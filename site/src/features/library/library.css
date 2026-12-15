@@ -7,3 +7,14 @@
 .library-entry h2:first-child {
   margin-block-start: 0;
 }
+
+/* Automatic term links: quiet until hovered, so a paragraph does not turn into a wall of blue. */
+.term-link {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--bw);
+}
+.term-link:hover,
+.term-link:focus-visible {
+  text-decoration-style: solid;
+}

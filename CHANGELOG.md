@@ -5,6 +5,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Wikipedia-style term links in the glossary: every mention of another entry in a definition or extended entry links to it (first mention per section, never in code or headings, Hebrew prefixes understood), with a hover/focus preview card and a "מופיע גם ב" back-links list.
 - Learning path with 211 lessons in 37 modules (Phase A and B, SQL academy m20-m25, Python academy m30-m35, beyond-the-project m14-m17, organisation and business m40-m44, AI Solution Architect m45), 260 practice problems and 30 architect design cases.
 - Project hub generated from the platform code (tables, lineage, jobs, ADRs, history) with Hebrew notes.
 - Organisation map, business English, interview room, progress meters, weak spots, "continue where I left off", gaps notebook, theme and accessibility panel.
