@@ -13,6 +13,7 @@ It teaches with a **real platform**: every lesson that talks about code links to
 | Learning path, SQL and Python academies, arena, project hub | done, in the next release | unreleased |
 | Organisation map, business modules, business English, AI Solution Architect track | done, in the next release | unreleased |
 | Interview room, progress meters, weak spots, gaps notebook | done, in the next release | unreleased |
+| Git sandbox and Git module, spaced repetition for terms, 147 SQL problems (38 modules, 223 lessons, 330 problems, 1,088 terms) | done, in the next release | unreleased |
 
 The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
 

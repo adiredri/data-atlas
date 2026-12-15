@@ -18,6 +18,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Repository split: this repository holds the site, content, backend and tools; the platform lives in `atlas-platform` and is pinned by `platform.lock`. New `scripts/fetch-platform.sh`, `bump-platform-pin` workflow, changelog check, `CLAUDE.md` with the release routine, `docs/VERSIONING.md`, ADR 0022.
 
 ### Changed
+- Production deploy of the full build after a site-wide scan (38 modules, 223 lessons, 330 problems, 1,088 terms).
 - Layout and type pass for phone, iPad, laptop and 27-inch screens: body text scale raised (small text 13 px, body 16 px), the root size grows on wide screens (112.5% from 1536 px, 125% from 1920 px, 150% from 2400 px) so the page no longer looks like a small column, the "missing here" button is a compact icon on phone, and segmented controls fill the row on phone.
 - Faster first load: supabase-js (about 40% of the old main bundle) is now loaded on demand behind the same `supabase` import, so a visitor who is not signed in never downloads it; vendor code (React, router, Radix) is split into its own cached chunks; the web fonts no longer block first paint. On an emulated slow phone (Pixel 5 profile, 4x CPU, slow 4G, brotli) first contentful paint went from about 3.5 s to 1.9 s and main-path JS from 201 KB to 164 KB.
 - First production deploy from this repository: Vercel project `data-atlas` is connected to `adiredri/data-atlas` (root `site`), and the build fetches the pinned platform checkout itself.
