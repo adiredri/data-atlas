@@ -5,6 +5,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Git sandbox: a simulated Git engine in the browser (`site/src/engines/git`, no dependencies: init, add, commit, branch, switch, merge with conflicts, rebase, reset, revert, stash, cherry-pick, reflog, bisect, tags, remote, fetch, pull, push and a tiny `gh pr`), a terminal, a visual commit graph, the lesson widget `git-sandbox*`, and 30 Hebrew Git problems `git-001..030` graded on the final state of the repository (`/arena?l=git`). ADR 0023, `course/AUTHORING-git.md`.
 - Wikipedia-style term links in the glossary: every mention of another entry in a definition or extended entry links to it (first mention per section, never in code or headings, Hebrew prefixes understood), with a hover/focus preview card and a "מופיע גם ב" back-links list. Lesson text gets the same links (tap opens the definition card).
 - Module m50 "Git and GitHub" (order 130): 12 Hebrew lessons with quizzes, bug hunts and interview questions, 55 glossary terms, eight runnable Git labs in `course/labs/git/` and two repository checks (workflows, release versions); `roles.yaml` gets a `git` skill and a weight per role. Lessons use the `git-sandbox*` widgets and the arena problems `git-001..030` from the Git sandbox work.
 - Learning path with 211 lessons in 37 modules (Phase A and B, SQL academy m20-m25, Python academy m30-m35, beyond-the-project m14-m17, organisation and business m40-m44, AI Solution Architect m45), 260 practice problems and 30 architect design cases.

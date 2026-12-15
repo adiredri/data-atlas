@@ -1,3 +1,4 @@
+import type { GitCheck } from '@/engines/git/check';
 import type { Cell, CheckSpec, CompareOptions, DatasetSpec, Diagnostic, DiagnosticWhen, SqlEngineKind } from '@/engines';
 
 /**
@@ -16,7 +17,7 @@ interface RawTable {
 
 export interface RawProblem {
   id: string;
-  lang: 'sql' | 'python' | 'design';
+  lang: 'sql' | 'python' | 'git' | 'design';
   title_he: string;
   difficulty: Difficulty;
   topics: string[];
@@ -32,6 +33,9 @@ export interface RawProblem {
   /** python: code run before / after the learner's code, in the same namespace (never shown) */
   python_prelude?: string;
   python_epilogue?: string;
+  /** git: setup script (one command per line, `@origin` acts as a teammate) and the checks on the final repository */
+  git_setup?: string;
+  git_checks?: GitCheck[];
   hints: string[];
   solution: string;
   expected?: { columns: string[]; rows: Cell[][]; compare?: string; tolerance?: number };
@@ -43,7 +47,7 @@ export interface RawProblem {
   lessons?: string[];
 }
 
-export type ArenaLang = 'sql' | 'python';
+export type ArenaLang = 'sql' | 'python' | 'git';
 
 export interface ArenaProblem {
   id: string;
@@ -62,6 +66,9 @@ export interface ArenaProblem {
   /** python problems only */
   pythonPrelude: string;
   pythonEpilogue: string;
+  /** git problems only */
+  gitSetup: string;
+  gitChecks: GitCheck[];
   hints: string[];
   solution: string;
   explanation: string;
@@ -130,11 +137,13 @@ export function problemNumber(id: string): number {
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
-  if (raw.lang !== 'sql' && raw.lang !== 'python') throw new Error(`${raw.id}: the arena only runs sql and python problems`);
-  if (!raw.expected) throw new Error(`${raw.id}: missing expected result`);
+  if (raw.lang !== 'sql' && raw.lang !== 'python' && raw.lang !== 'git') throw new Error(`${raw.id}: the arena only runs sql, python and git problems`);
+  if (raw.lang !== 'git' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
+  if (raw.lang === 'git' && (!raw.git_checks || raw.git_checks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks`);
   const datasetName = raw.dataset ?? raw.setup?.dataset ?? null;
   const inlineRaw = raw.inline_dataset ?? (raw.setup?.tables ? { tables: raw.setup.tables } : null);
-  const first = raw.expected.columns[0] ?? '';
+  const expected = raw.expected ?? { columns: [], rows: [] };
+  const first = expected.columns[0] ?? '';
   const diagnostics: Diagnostic[] = (raw.diagnostics ?? []).map((d) => ({ when: toDiagnosticWhen(d.when, first), message_he: d.message_he }));
   return {
     id: raw.id,
@@ -151,6 +160,8 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     starter: raw.starter ?? '',
     pythonPrelude: raw.python_prelude ?? '',
     pythonEpilogue: raw.python_epilogue ?? '',
+    gitSetup: raw.git_setup ?? '',
+    gitChecks: raw.git_checks ?? [],
     hints: raw.hints,
     solution: raw.solution.trim(),
     explanation: raw.explanation,
@@ -158,14 +169,14 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     sparkNote: raw.spark_note ?? null,
     lessons: raw.lessons ?? [],
     check: {
-      expected: { columns: raw.expected.columns, rows: raw.expected.rows },
+      expected: { columns: expected.columns, rows: expected.rows },
       compare: compareOptions(raw),
       diagnostics,
     },
   };
 }
 
-export const LANG_LABEL = { sql: 'SQL', python: 'Python' } as const satisfies Record<ArenaLang, string>;
+export const LANG_LABEL = { sql: 'SQL', python: 'Python', git: 'Git' } as const satisfies Record<ArenaLang, string>;
 
 /** Minutes allowed in interview mode. */
 export const INTERVIEW_MINUTES: Record<Difficulty, number> = { easy: 10, medium: 20, hard: 30 };

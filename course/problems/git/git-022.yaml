@@ -1,0 +1,54 @@
+id: git-022
+lang: git
+title_he: הורדת שינויים בלי לשלב אותם
+difficulty: easy
+topics:
+- git-fetch
+- remote
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  @origin git config user.name "Dana"
+  @origin git config user.email "dana@example.com"
+  @origin echo "v1" > app.py
+  @origin git add app.py
+  @origin git commit -m "Initial commit"
+  @clone origin
+  git config user.name "You"
+  git config user.email "you@example.com"
+  @origin echo "v2" >> app.py
+  @origin git commit -am "Dana: update app"
+prompt: דנה דחפה שינוי לשרת. לפני שאתם מוכנים לשלב אותו, אתם רוצים רק להוריד את המידע ולראות מה חדש, מבלי לשנות את `main` המקומי. הורידו את העדכון בלי לשלב.
+hints:
+- יש פקודה שרק מורידה מהשרת ולא משנה את הענפים המקומיים.
+- '`git fetch` מעדכן את `origin/main` ולא נוגע ב-`main`.'
+- אחרי fetch אפשר להשוות עם `git log origin/main` או `git diff main origin/main`.
+solution: |
+  git fetch
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Initial commit
+  hint_he: main המקומי לא אמור להשתנות.
+- type: log
+  ref: origin/main
+  messages:
+  - 'Dana: update app'
+  - Initial commit
+  hint_he: origin/main צריך להכיר את הקומיט של דנה.
+- type: used
+  command: git fetch
+  hint_he: צריך להשתמש ב-fetch.
+- type: not_used
+  command: git pull
+  hint_he: בלי pull.
+explanation: '`fetch` בטוח: הוא רק מעדכן את "המצביעים מרחוק" (`origin/main`). אתם בוחרים מתי לשלב. הרבה מפתחים מעדיפים fetch ואז merge או rebase במקום pull, כדי לשלוט במה שקורה.'
+interviewer_checks: 'שאלה קלאסית: fetch מול pull.'
+lessons:
+- m50-l7
+verified: '2026-12-15'
+status: ready

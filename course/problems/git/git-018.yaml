@@ -1,0 +1,66 @@
+id: git-018
+lang: git
+title_he: מיזוג ענף כקומיט אחד
+difficulty: medium
+topics:
+- squash-merge
+- squash
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "base" > base.txt
+  git add base.txt
+  git commit -m "Start"
+  git switch -c feature
+  echo "a" > reports.py
+  git add reports.py
+  git commit -m "Add skeleton"
+  echo "b" >> reports.py
+  git add reports.py
+  git commit -m "Add totals"
+  echo "c" >> reports.py
+  git add reports.py
+  git commit -m "Fix typo"
+  git switch main
+prompt: ב-`feature` יש שלושה קומיטים קטנים. צוות הנתונים מעדיף שב-`main` תהיה רק שורה אחת לכל פיצ׳ר. הביאו את כל העבודה ל-`main` כקומיט אחד בשם `Add reports module`, בלי קומיט מיזוג.
+hints:
+- יש דגל של `merge` שמביא את השינויים ל-staging בלי ליצור קומיט.
+- '`git merge --squash feature` ואז צריך ליצור את הקומיט בעצמכם.'
+- '`git commit -m "Add reports module"` אחרי ה-squash.'
+solution: |
+  git merge --squash feature
+  git commit -m "Add reports module"
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Add reports module
+  - Start
+  hint_he: צריך קומיט אחד מעל Start.
+- type: parents
+  ref: HEAD
+  count: 1
+  hint_he: לא אמור להיות קומיט מיזוג.
+- type: file
+  path: reports.py
+  at: head
+  contains:
+  - a
+  - b
+  - c
+  hint_he: כל העבודה של feature צריכה להגיע.
+- type: clean
+  hint_he: לא אמורים להישאר שינויים.
+explanation: '"Squash and merge" הוא כפתור נפוץ ב-GitHub: כל הענף הופך לקומיט אחד ב-`main`. היתרון הוא היסטוריה נקייה. החיסרון הוא שמידע על הקומיטים הקטנים אובד, והענף לא נחשב "ממוזג" ל-Git.'
+interviewer_checks: 'שאלת הכרעה: squash, merge או rebase, ומה כל אחד עושה להיסטוריה.'
+lessons:
+- m50-l6
+- m50-l8
+verified: '2026-12-15'
+status: ready

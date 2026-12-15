@@ -1,0 +1,55 @@
+id: git-027
+lang: git
+title_he: שחזור קומיטים אחרי reset
+difficulty: medium
+topics:
+- reflog
+- git-reset
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "# Commissions pipeline" > README.md
+  git add README.md
+  git commit -m "Add README"
+  echo "agent_id,amount" > payments.csv
+  git add payments.csv
+  git commit -m "Add payments file"
+  echo "SELECT * FROM payments;" > report.sql
+  git add report.sql
+  git commit -m "Add first report"
+  echo "agent_id,amount,currency" > payments.csv
+  git commit -am "Add currency column"
+  echo "SELECT agent_id, SUM(amount) FROM payments GROUP BY agent_id;" > report.sql
+  git commit -am "Aggregate by agent"
+  git reset --hard HEAD~3
+prompt: הרצתם `git reset --hard HEAD~3` ואבדו שלושה קומיטים (החל מ-`Add first report`). זה היה לא בכוונה. החזירו את `main` בדיוק למצב שלפני ה-reset, בלי ליצור קומיטים חדשים.
+hints:
+- Git לא מוחק קומיטים מיד. יש יומן של כל תזוזות HEAD.
+- '`git reflog` מציג את התזוזות האחרונות. חפשו את המצב שלפני ה-reset.'
+- '`git reset --hard HEAD@{1}` מחזיר ל-HEAD הקודם.'
+solution: |
+  git reset --hard HEAD@{1}
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Aggregate by agent
+  - Add currency column
+  - Add first report
+  - Add payments file
+  - Add README
+  hint_he: כל חמשת הקומיטים אמורים לחזור.
+- type: clean
+  hint_he: לא אמורים להישאר שינויים.
+explanation: 'ה-reflog הוא רשת הביטחון: הוא זוכר לאן HEAD הצביע, גם לקומיטים שאף ענף לא מצביע עליהם. קומיטים "אבודים" נשארים עד שה-garbage collection מנקה אותם (בדרך כלל אחרי חודשים).'
+interviewer_checks: 'שאלה קלאסית: "מחקתי קומיטים בטעות, מה עושים?"'
+lessons:
+- m50-l11
+verified: '2026-12-15'
+status: ready

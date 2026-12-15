@@ -1,0 +1,45 @@
+id: git-003
+lang: git
+title_he: ביטול שינוי שלא נשמר
+difficulty: easy
+topics:
+- working-tree
+- git-snapshot
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "rate = 0.10" > config.py
+  git add config.py
+  git commit -m "Add config"
+  echo "rate = 99" > config.py
+prompt: בטעות שיניתם את `config.py` ל-`rate = 99`. אתם לא רוצים את השינוי. החזירו את הקובץ לגרסה האחרונה שנשמרה בקומיט, בלי ליצור קומיט חדש.
+hints:
+- '`git status` יראה שהקובץ שונה. כדאי לקרוא מה הוא מציע לעשות.'
+- בגרסאות חדשות של Git יש פקודה בשם `restore` שמחזירה קובץ למצבו.
+- '`git restore config.py` מחזיר את הקובץ למצב שב-HEAD.'
+solution: |
+  git restore config.py
+git_checks:
+- type: file
+  path: config.py
+  content: rate = 0.10
+  hint_he: הקובץ צריך לחזור לערך 0.10.
+- type: clean
+  hint_he: לא אמורים להישאר שינויים בעץ העבודה.
+- type: log
+  ref: HEAD
+  messages:
+  - Add config
+  hint_he: לא צריך ליצור קומיט חדש.
+explanation: '`git restore <file>` מחליף את הקובץ בתיקייה בגרסה שב-staging (או ב-HEAD). הפעולה הרסנית: השינוי שלא נשמר לא ניתן לשחזור, כי Git לא ידע עליו מעולם. לכן קוראים קודם `git diff`.'
+interviewer_checks: בודקים שהמועמד יודע שהפעולה הרסנית ושהוא קורא `git diff` לפני כן.
+lessons:
+- m50-l2
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,53 @@
+id: git-012
+lang: git
+title_he: ביטול מיזוג שנתקע
+difficulty: easy
+topics:
+- merge-abort
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "rate = 0.10" > config.py
+  git add config.py
+  git commit -m "Add config"
+  git switch -c feature
+  echo "rate = 0.15" > config.py
+  git commit -am "Raise rate to 0.15"
+  git switch main
+  echo "rate = 0.12" > config.py
+  git commit -am "Raise rate to 0.12"
+  @try git merge feature
+prompt: ניסיתם למזג את `feature`, ונתקעתם באמצע קונפליקט. אתם לא בטוחים איזה ערך נכון, ורוצים לחזור למצב שלפני המיזוג כאילו כלום לא קרה.
+hints:
+- '`git status` יראה שאתם באמצע מיזוג.'
+- לפקודת `merge` יש דגל שמבטל פעולה בתהליך.
+- '`git merge --abort` מחזיר הכול למצב שלפני ההתחלה.'
+solution: |
+  git merge --abort
+git_checks:
+- type: no_operation
+  hint_he: המיזוג עדיין תקוע.
+- type: file
+  path: config.py
+  content: rate = 0.12
+  hint_he: הקובץ צריך לחזור לגרסה של main.
+- type: log
+  ref: main
+  messages:
+  - Raise rate to 0.12
+  - Add config
+  hint_he: ההיסטוריה של main לא אמורה להשתנות.
+- type: clean
+  hint_he: לא אמורים להישאר שינויים.
+explanation: '`--abort` הוא רשת הביטחון של המיזוג: לפני שמנסים לפתור קונפליקט חשוב לדעת שתמיד אפשר לחזור. הפקודה זמינה גם ב-`rebase` וב-`cherry-pick`.'
+interviewer_checks: בודקים שהמועמד יודע לצאת ממצב קונפליקט בלי לפחד.
+lessons:
+- m50-l5
+verified: '2026-12-15'
+status: ready

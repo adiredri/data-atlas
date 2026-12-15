@@ -1,0 +1,50 @@
+id: git-002
+lang: git
+title_he: קומיט של שינוי בקובץ מנוהל
+difficulty: easy
+topics:
+- commit
+- staging-area
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Add app"
+  echo "v2" > app.py
+  echo "todo" > notes.txt
+prompt: שיניתם את `app.py` (שכבר מנוהל), ויצרתם גם קובץ חדש `notes.txt`. צרו קומיט בשם `Update app` שמכיל את השינוי ב-`app.py`, בלי `notes.txt`, ובפקודה אחת בלבד לצורך הקומיט.
+hints:
+- לקובץ שכבר מנוהל אפשר לדלג על `git add`, אם משתמשים בדגל של `commit` שמוסיף קבצים מנוהלים ששונו.
+- הדגל הזה הוא `-a` (אפשר לשלב עם `-m`).
+- '`git commit -am "Update app"`. הדגל `-a` לא נוגע בקבצים חדשים, ולכן `notes.txt` נשאר בחוץ.'
+solution: |
+  git commit -am "Update app"
+git_checks:
+- type: log
+  ref: HEAD
+  messages:
+  - Update app
+  - Add app
+  hint_he: ההיסטוריה צריכה להכיל את Update app מעל Add app.
+- type: untracked
+  paths:
+  - notes.txt
+  hint_he: הקובץ notes.txt אמור להישאר לא מנוהל.
+- type: file
+  path: app.py
+  at: head
+  content: v2
+  hint_he: הקומיט צריך להכיל את הגרסה החדשה של app.py.
+explanation: 'הדגל `-a` ב-`git commit` הוא קיצור שמוסיף ל-staging כל קובץ מנוהל ששונה. הוא לא מוסיף קבצים חדשים, וזו תכונה ולא באג: קובץ חדש חייב להיכנס במפורש.'
+interviewer_checks: מחפשים הבנה של ההבדל בין קובץ מנוהל לקובץ חדש, ושל מה ש-`-a` לא עושה.
+lessons:
+- m50-l2
+verified: '2026-12-15'
+status: ready

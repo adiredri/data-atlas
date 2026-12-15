@@ -40,7 +40,7 @@ export default function ArenaPage() {
     let live = true;
     void loadTermNames().then((n) => live && setNames(n));
     if (filters.lang === 'python') prefetchPython();
-    else prefetchEngine('sqlite');
+    else if (filters.lang === 'sql') prefetchEngine('sqlite');
     return () => {
       live = false;
     };
@@ -55,7 +55,6 @@ export default function ArenaPage() {
     );
   const all = load.value;
   const problems = all.filter((p) => p.lang === filters.lang);
-  const isPy = filters.lang === 'python';
   if (all.length === 0) return <EmptyState icon={<Swords />} title="אין עדיין שאלות" hint="השאלות מתווספות עם כל שיעור." />;
 
   const solvedCount = problems.filter((p) => progress[p.id]?.passed).length;
@@ -68,11 +67,13 @@ export default function ArenaPage() {
   return (
     <div className="grid gap-4 pb-6">
       <header className="grid gap-2">
-        <h1 className="text-2xl font-semibold lg:text-3xl">{isPy ? 'זירת ה-Python' : 'זירת ה-SQL'}</h1>
+        <h1 className="text-2xl font-semibold lg:text-3xl">{filters.lang === 'python' ? 'זירת ה-Python' : filters.lang === 'git' ? 'זירת ה-Git' : 'זירת ה-SQL'}</h1>
         <p className="max-w-prose text-t2">
-          {isPy
+          {filters.lang === 'python'
             ? 'שאלות Python בסגנון ראיון, על נתוני פרויקט העמלות: שפה, pandas וקוד הנדסי. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'
-            : 'שאלות בסגנון ראיון, על הטבלאות של פרויקט העמלות. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'}
+            : filters.lang === 'git'
+              ? 'תרגילי Git על טרמינל מדומה בדפדפן: מקבלים ריפו במצב התחלתי ומשימה, מקלידים פקודות, והבדיקה בוחנת את מצב הריפו שנוצר (ענפים, היסטוריה, קבצים). אפשר לטעות ולהתחיל מחדש בלי נזק.'
+              : 'שאלות בסגנון ראיון, על הטבלאות של פרויקט העמלות. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'}
         </p>
         <SegmentedControl
           label="שפה"
@@ -81,6 +82,7 @@ export default function ArenaPage() {
           items={[
             { value: 'sql', label: 'SQL' },
             { value: 'python', label: 'Python' },
+            { value: 'git', label: 'Git' },
           ]}
         />
         <div className="flex flex-wrap items-center gap-3 text-sm">
