@@ -1,0 +1,47 @@
+id: git-004
+lang: git
+title_he: הוצאת קובץ מה-staging
+difficulty: easy
+topics:
+- staging-area
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "A1" > a.txt
+  git add a.txt
+  git commit -m "Add a"
+  echo "A2" > a.txt
+  echo "B" > b.txt
+  git add a.txt b.txt
+prompt: הוספתם ל-staging את `a.txt` (ששונה) ואת `b.txt` (חדש), אבל `b.txt` לא אמור להיכנס לקומיט הקרוב. הוציאו אותו מה-staging מבלי למחוק אותו או לשנות את תוכנו.
+hints:
+- אפשר להסתכל על `git status` כדי לראות מה מוכן לקומיט.
+- '`git restore` יודע לעבוד גם על ה-staging, בעזרת דגל שמציין זאת.'
+- '`git restore --staged b.txt` מוציא אותו מה-staging ושומר על הקובץ בתיקייה.'
+solution: |
+  git restore --staged b.txt
+git_checks:
+- type: staged
+  paths:
+  - a.txt
+  hint_he: רק a.txt צריך להישאר ב-staging.
+- type: untracked
+  paths:
+  - b.txt
+  hint_he: b.txt צריך לחזור להיות לא מנוהל.
+- type: file
+  path: b.txt
+  content: B
+  hint_he: b.txt צריך להישאר בתיקייה עם התוכן שלו.
+explanation: ב-staging בונים את הקומיט הבא. `git restore --staged` מוציא קובץ מהאזור הזה בלי לגעת בתיקיית העבודה. זו פעולה בטוחה, בניגוד ל-`git restore` בלי הדגל.
+interviewer_checks: בודקים שהמועמד מבדיל בין הוצאה מ-staging לבין ביטול שינוי.
+lessons:
+- m50-l2
+verified: '2026-12-15'
+status: ready

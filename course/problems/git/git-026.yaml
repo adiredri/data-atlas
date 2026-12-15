@@ -1,0 +1,61 @@
+id: git-026
+lang: git
+title_he: קומיט בטעות על main מוגן
+difficulty: hard
+topics:
+- branch-protection
+- upstream-branch
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  @origin git config user.name "Dana"
+  @origin git config user.email "dana@example.com"
+  @origin echo "v1" > app.py
+  @origin git add app.py
+  @origin git commit -m "Initial commit"
+  @clone origin
+  git config user.name "You"
+  git config user.email "you@example.com"
+  @protect origin main
+  echo "a" > alerts.py
+  git add alerts.py
+  git commit -m "Add alerts"
+prompt: 'הענף `main` בשרת מוגן: אסור לדחוף אליו ישירות, רק דרך pull request. בטעות יצרתם קומיט (`Add alerts`) מקומית על `main`. העבירו אותו לענף `feature/alerts`, דחפו את הענף לשרת עם מעקב, וודאו ש-`main` המקומי חזר להיות זהה ל-`origin/main`.'
+hints:
+- 'נסו קודם לדחוף את `main`: תקבלו שגיאה על ענף מוגן. קראו אותה.'
+- פתחו ענף חדש במקום שבו אתם עומדים, ודחפו אותו עם `-u`.
+- את `main` המקומי מחזירים עם `git branch -f main origin/main` (מותר, כי לא עומדים עליו).
+solution: |
+  git switch -c feature/alerts
+  git push -u origin feature/alerts
+  git branch -f main origin/main
+git_checks:
+- type: head_branch
+  name: feature/alerts
+  hint_he: צריך להיות על feature/alerts.
+- type: remote_log
+  remote: origin
+  branch: feature/alerts
+  messages:
+  - Add alerts
+  - Initial commit
+  hint_he: הענף החדש צריך להיות בשרת.
+- type: log
+  ref: main
+  messages:
+  - Initial commit
+  hint_he: main המקומי צריך לחזור למצב של origin.
+- type: upstream
+  branch: feature/alerts
+  to: origin/feature/alerts
+  hint_he: צריך להגדיר מעקב של הענף החדש.
+explanation: ענף מוגן הוא כלל בשרת, לא ב-Git המקומי. המסלול התקין הוא ענף, push ו-pull request. את `main` המקומי מסדרים אחרי כן כדי שלא תמשיכו לעבוד על מצב שונה מהשרת.
+interviewer_checks: בודקים הבנה של protected branches ושל תהליך עבודה עם PR.
+lessons:
+- m50-l10
+- m50-l7
+verified: '2026-12-15'
+status: ready

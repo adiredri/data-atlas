@@ -31,6 +31,7 @@ import { emitSubmit } from '@/features/social/challenge';
 import { ProblemBanner, ProblemDiscussion } from '@/features/social/ProblemSocial';
 import { SchemaPanel } from './SchemaPanel';
 import { SqlEditor } from './SqlEditor';
+import { GitPractice } from '@/features/git/GitPractice';
 import { useSqlRunner, verdict, type RunOutput } from './useSqlRunner';
 import type { CheckOutcome } from '@/engines';
 
@@ -70,7 +71,8 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
 
   const getDataset = useCallback(() => loadProblemDataset(problem), [problem]);
   const isPy = problem.lang === 'python';
-  const sqlRunner = useSqlRunner(problem.engine, problem.id, getDataset, !isPy);
+  const isGit = problem.lang === 'git';
+  const sqlRunner = useSqlRunner(problem.engine, problem.id, getDataset, problem.lang === 'sql');
   const pyRunner = usePythonRunner(problem, isPy);
   const runner = isPy ? pyRunner : sqlRunner;
 
@@ -129,14 +131,22 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
     if (runner.phase !== 'ready') return;
     const r = await runner.run(code);
     setLastRun(r);
-    const o = verdict(problem.check, r, problem.lang);
+    const o = verdict(problem.check, r, problem.lang === 'python' ? 'python' : 'sql');
     setOutcome(o);
     if (!r.error_he) {
       recordAttempt(problem.id, meta, o.ok, elapsed(), revealed);
-      emitSubmit({ id: problem.id, passed: o.ok, code, lang: problem.lang, ms: elapsed() });
+      if (problem.lang !== 'git') emitSubmit({ id: problem.id, passed: o.ok, code, lang: problem.lang, ms: elapsed() });
       if (o.ok && interviewing) finishInterview('solved', true);
     }
   }, [runner, code, problem, meta, revealed, interviewing, finishInterview]);
+
+  const submitGit = useCallback(
+    (passed: boolean) => {
+      recordAttempt(problem.id, meta, passed, elapsed(), revealed);
+      if (passed && interviewing) finishInterview('solved', true);
+    },
+    [problem.id, meta, revealed, interviewing, finishInterview],
+  );
 
   const reset = useCallback(() => {
     setCode(problem.starter);
@@ -191,7 +201,11 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
     >
       <TabPanel value="question" className="grid grid-cols-[minmax(0,1fr)] gap-4 pt-4">
         <RichText text={problem.prompt} className="text-base leading-relaxed" />
-        {isPy ? (
+        {isGit ? (
+          <Callout kind="tip" title="איך זה עובד">
+            מתחילים מריפו במצב שמתואר בשאלה. מקלידים פקודות Git בטרמינל (אפשר גם <code>echo "טקסט" &gt; קובץ</code> כדי לערוך קבצים), ואז לוחצים "בדוק תשובה". הבדיקה בוחנת את הריפו שיצא, לא את הפקודות שכתבתם, אז כל דרך נכונה מתקבלת. אפשר לטעות ולהתחיל מחדש בלי נזק.
+          </Callout>
+        ) : isPy ? (
           <>
             {problem.pythonPrelude && (
               <section aria-label="הנתונים" className="grid gap-2">
@@ -247,6 +261,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
           explanation={problem.explanation}
           interviewerChecks={problem.interviewerChecks}
           sparkNote={problem.sparkNote}
+          canCopy={!isGit}
           revealed={revealed}
           solved={solved}
           locked={locked}
@@ -261,7 +276,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   );
 
   const loadingLine =
-    runner.phase === 'loading' ? (
+    isGit ? null : runner.phase === 'loading' ? (
       <div role="status" className="grid gap-1.5 rounded-md border border-bd bg-s2 p-2.5 text-sm text-t2">
         <span>{isPy ? pythonProgressLabel(runner.progress) : progressLabel(problem.engine, runner.progress)}</span>
         {runner.progress?.phase === 'download' && runner.progress.total ? (
@@ -277,12 +292,14 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
       </div>
     ) : null;
 
-  const editorSection = (
+  const editorSection = isGit ? (
+    <GitPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
+  ) : (
     <section aria-label="עורך ותוצאה" className="grid min-w-0 content-start gap-3">
       {loadingLine}
       <SqlEditor
         filename={isPy ? 'solution.py' : 'query.sql'}
-        language={problem.lang}
+        language={isPy ? 'python' : 'sql'}
         value={code}
         onChange={setCode}
         onRun={() => void run()}

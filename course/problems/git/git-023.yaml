@@ -1,0 +1,49 @@
+id: git-023
+lang: git
+title_he: חיבור ריפו מקומי לשרת ודחיפה ראשונה
+difficulty: medium
+topics:
+- remote
+- upstream-branch
+- origin
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Initial commit"
+  echo "s" > sources.txt
+  git add sources.txt
+  git commit -m "Add sources"
+prompt: יצרתם ריפו מקומי עם שני קומיטים, ופתחתם ריפו ריק בכתובת `https://github.com/acme/project.git`. חברו אותו בשם `origin`, ודחפו את `main` כך שגם המעקב אחרי הענף בשרת יוגדר (כדי ש-`git push` ו-`git pull` ירוצו בעתיד בלי ארגומנטים).
+hints:
+- קודם צריך להכיר ל-Git את כתובת השרת ולתת לה שם.
+- '`git remote add origin <url>` מוסיף את השרת.'
+- '`git push -u origin main`: הדגל `-u` מגדיר מעקב.'
+solution: |
+  git remote add origin https://github.com/acme/project.git
+  git push -u origin main
+git_checks:
+- type: remote_log
+  remote: origin
+  branch: main
+  messages:
+  - Add sources
+  - Initial commit
+  hint_he: main בשרת צריך להכיל את הקומיטים.
+- type: upstream
+  branch: main
+  to: origin/main
+  hint_he: צריך להגדיר מעקב אחרי origin/main.
+explanation: '`origin` הוא רק שם נוח לכתובת. `-u` (או `--set-upstream`) קושר את הענף המקומי לענף בשרת, ולכן אחר כך `git status` מראה "ahead/behind" ו-`git pull` יודע מאיפה למשוך.'
+interviewer_checks: בודקים שהמועמד מבין ש-origin הוא כינוי ולא "השרת".
+lessons:
+- m50-l7
+verified: '2026-12-15'
+status: ready

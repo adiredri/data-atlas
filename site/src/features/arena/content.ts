@@ -60,10 +60,11 @@ export async function loadAreaItem<T>(area: string, id: string): Promise<T | nul
 }
 
 function isArena(p: RawProblem): boolean {
-  return p.lang === 'sql' || p.lang === 'python';
+  return p.lang === 'sql' || p.lang === 'python' || p.lang === 'git';
 }
 
 /** Every arena problem (SQL and Python), sorted by language and number. Design problems belong to another page. */
+const LANG_ORDER = { sql: 0, python: 1, git: 2 } as const;
 let loadedAll: ArenaProblem[] | null = null;
 
 export async function loadArenaProblems(): Promise<ArenaProblem[]> {
@@ -71,11 +72,12 @@ export async function loadArenaProblems(): Promise<ArenaProblem[]> {
   loadedAll = raw
     .filter(isArena)
     .map(normalizeProblem)
-    .sort((a, b) => (a.lang === b.lang ? a.number - b.number : a.lang === 'sql' ? -1 : 1));
+    .sort((a, b) => (a.lang === b.lang ? a.number - b.number : LANG_ORDER[a.lang] - LANG_ORDER[b.lang]));
   return loadedAll;
 }
 
 export const loadSqlProblems = async (): Promise<ArenaProblem[]> => (await loadArenaProblems()).filter((p) => p.lang === 'sql');
+export const loadGitProblems = async (): Promise<ArenaProblem[]> => (await loadArenaProblems()).filter((p) => p.lang === 'git');
 export const loadPythonProblems = async (): Promise<ArenaProblem[]> => (await loadArenaProblems()).filter((p) => p.lang === 'python');
 
 /** Synchronous view of the problems if they are already loaded (the palette must not wait for the network). */

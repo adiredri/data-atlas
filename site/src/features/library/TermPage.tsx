@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { ArrowRight, BookOpen, TriangleAlert } from 'lucide-react';
 import { AppLink, Badge, Button, Chip, EmptyState, IsoNode, Ltr, SkeletonBlock, ToolLogo } from '@/ui';
-import { LessonHtml } from '@/content/LessonHtml';
 import '@/features/lesson/prose.css';
 import './library.css';
 import { loadDomains, loadEntry, loadGlossary, loadLessonTitles, loadTerm } from './data';
 import { useIcons } from './icons';
 import { entryDomain, hasLogo, KIND_LABEL, TIER_LABEL } from './model';
 import { useAsync } from './useAsync';
+import { LinkedHtml, LinkedText, useBacklinks } from './linked';
 import type { GlossaryTerm } from './types';
 
 const backToLibrary = (
@@ -66,7 +66,7 @@ export default function TermPage({ params }: { params: Record<string, string | u
           {t.in_project && <Badge tone="ok">בפרויקט</Badge>}
           {t.used_by_site && <Badge tone="vio">באתר</Badge>}
         </div>
-        <p className="text-lg leading-relaxed"><IsoNode>{t.short}</IsoNode></p>
+        <p className="text-lg leading-relaxed"><LinkedText text={t.short} selfId={t.id} /></p>
         {t.aliases.length > 0 && (
           <p className="text-sm text-t2">
             נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>
@@ -76,6 +76,7 @@ export default function TermPage({ params }: { params: Record<string, string | u
 
       {(t.has_long || t.long) && <Extended id={t.id} />}
       <Related term={t} />
+      <AlsoIn id={t.id} />
       <Lessons term={t} />
     </article>
   );
@@ -85,7 +86,7 @@ function Extended({ id }: { id: string }) {
   const entry = useAsync(`entry:${id}`, () => loadEntry(id));
   if (entry.status === 'loading') return <SkeletonBlock lines={5} />;
   if (entry.status === 'failed' || !entry.value) return <p className="text-t2">לא הצלחנו לטעון את הערך המורחב.</p>;
-  return <LessonHtml html={entry.value.html} className="atlas-prose library-entry" />;
+  return <LinkedHtml html={entry.value.html} selfId={id} className="atlas-prose library-entry" />;
 }
 
 function Related({ term }: { term: GlossaryTerm }) {
@@ -122,6 +123,26 @@ function Lessons({ term }: { term: GlossaryTerm }) {
           <li key={l}>
             <AppLink to={`/lesson/${l}`} className="font-semibold">
               <IsoNode>{(titles.status === 'ready' && titles.value.get(l)) || l}</IsoNode>
+            </AppLink>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Back-links, like Wikipedia's "what links here": entries that mention this one in their definition or list it under "see also". */
+function AlsoIn({ id }: { id: string }) {
+  const items = useBacklinks(id);
+  if (!items || items.length === 0) return null;
+  return (
+    <section aria-labelledby="also-h" className="grid gap-2">
+      <h2 id="also-h" className="text-lg font-semibold">מופיע גם ב</h2>
+      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+        {items.slice(0, 40).map((x) => (
+          <li key={x.id}>
+            <AppLink to={`/term/${x.id}`} className="inline-flex min-h-touch items-center rounded-full border border-bd bg-s1 px-3 text-sm font-semibold no-underline lg:min-h-ctl-sm">
+              <IsoNode>{x.he}</IsoNode>
             </AppLink>
           </li>
         ))}

@@ -211,7 +211,7 @@ const DIFF: Record<Difficulty, { label: string; tone: 'ok' | 'warn' | 'bad' }> =
 export interface ProblemCardProps {
   title: string;
   difficulty: Difficulty;
-  lang: 'SQL' | 'Python' | 'Design';
+  lang: 'SQL' | 'Python' | 'Git' | 'Design';
   topic: string;
   /** share of learners who solve it, 0-100 */
   successRate?: number;

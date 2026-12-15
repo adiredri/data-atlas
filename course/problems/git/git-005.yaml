@@ -1,0 +1,56 @@
+id: git-005
+lang: git
+title_he: הצלת קומיט ב-detached HEAD
+difficulty: medium
+topics:
+- detached-head
+- branch
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start app"
+  echo "v2" > app.py
+  git add app.py
+  git commit -m "Add tax"
+  git switch --detach HEAD
+  echo "experiment" > exp.py
+  git add exp.py
+  git commit -m "Experiment"
+prompt: עברתם למצב detached HEAD, והוספתם שם קומיט בשם `Experiment`. אם תעברו עכשיו לענף אחר הקומיט יהפוך לקשה למציאה. שמרו אותו בענף חדש בשם `experiment` והישארו עליו.
+hints:
+- ב-`git status` אפשר לראות ש-HEAD לא על ענף. הקומיט קיים, אבל אף ענף לא מצביע עליו.
+- ענף חדש נוצר מהמקום שבו אתם עומדים, והוא נותן לקומיט שם.
+- '`git switch -c experiment` יוצר ענף מהמצב הנוכחי ועובר אליו.'
+solution: |
+  git switch -c experiment
+git_checks:
+- type: head_branch
+  name: experiment
+  hint_he: צריך להיות על הענף experiment.
+- type: log
+  ref: experiment
+  messages:
+  - Experiment
+  - Add tax
+  - Start app
+  hint_he: הענף experiment צריך להכיל את Experiment מעל ההיסטוריה של main.
+- type: log
+  ref: main
+  messages:
+  - Add tax
+  - Start app
+  hint_he: ענף main לא אמור להשתנות.
+explanation: ענף הוא רק מצביע לקומיט. בזמן ה-detached HEAD קומיטים חדשים לא שייכים לאף מצביע, ואם עוברים הלאה רק ה-reflog זוכר אותם. יצירת ענף מיד משמרת אותם.
+interviewer_checks: 'שאלת ריאיון קלאסית: מה זה detached HEAD ואיך מצילים עבודה שנעשתה בו.'
+lessons:
+- m50-l3
+verified: '2026-12-15'
+status: ready

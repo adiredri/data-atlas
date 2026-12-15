@@ -1,0 +1,71 @@
+id: git-015
+lang: git
+title_he: rebase עם קונפליקט באמצע
+difficulty: hard
+topics:
+- rebase
+- conflict-markers
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  printf "rate = 0.10\n# agent settings\nfee = 5\n" > config.py
+  git add config.py
+  git commit -m "Add config"
+  git switch -c feature
+  printf "rate = 0.12\n# agent settings\nfee = 5\ncurrency = ILS\n" > config.py
+  git commit -am "Add currency and set rate"
+  printf "rate = 0.12\n# agent settings\nfee = 7\ncurrency = ILS\n" > config.py
+  git commit -am "Raise fee"
+  git switch main
+  printf "rate = 0.15\n# agent settings\nfee = 5\n" > config.py
+  git commit -am "Raise rate"
+  git switch feature
+prompt: אתם על `feature` ורוצים לבצע rebase על `main`. הקומיט הראשון שלכם משנה את `rate` ל-`0.12`, ו-`main` כבר שינה אותו ל-`0.15`, ולכן ייתקע קונפליקט. סיימו את ה-rebase כך שהערך הסופי יהיה `rate = 0.15`, ושכל שאר השינויים שלכם (`currency = ILS`, `fee = 7`) יישמרו.
+hints:
+- התחילו ב-`git rebase main` וקראו את `git status`.
+- 'פתרו את הקובץ: `rate = 0.15`, שורת ההערה, `fee = 5` (כך זה בשלב הנוכחי) ו-`currency = ILS`. אחר כך `git add`.'
+- ב-rebase ממשיכים עם `git rebase --continue` ולא עושים `commit`. הקומיט הבא (`Raise fee`) יוחל לבד.
+solution: |
+  git rebase main
+  printf "rate = 0.15\n# agent settings\nfee = 5\ncurrency = ILS\n" > config.py
+  git add config.py
+  git rebase --continue
+git_checks:
+- type: no_operation
+  hint_he: ה-rebase עדיין פתוח.
+- type: head_branch
+  name: feature
+  hint_he: צריך לחזור להיות על feature.
+- type: log
+  ref: feature
+  messages:
+  - Raise fee
+  - Add currency and set rate
+  - Raise rate
+  - Add config
+  hint_he: ההיסטוריה צריכה להיות ליניארית מעל Raise rate.
+- type: file
+  path: config.py
+  contains:
+  - rate = 0.15
+  - fee = 7
+  - currency = ILS
+  not_contains:
+  - rate = 0.12
+  - <<<<<<<
+  hint_he: הערכים הסופיים לא תואמים.
+- type: no_conflict_markers
+  hint_he: נשארו סימוני קונפליקט.
+explanation: ב-rebase קונפליקט מתרחש בכל קומיט בנפרד, כי Git משחזר אותם אחד אחד. אחרי הפתרון `git add` ואז `--continue`. הערך `fee = 7` מגיע מהקומיט הבא, שמוחל נקי על גבי התוצאה.
+interviewer_checks: בודקים שהמועמד מבין שבקונפליקט ב-rebase ההכרעה היא על קומיט אחד, ושיודע `--continue`, `--skip` ו-`--abort`.
+lessons:
+- m50-l5
+- m50-l6
+verified: '2026-12-15'
+status: ready

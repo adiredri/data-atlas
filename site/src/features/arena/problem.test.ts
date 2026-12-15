@@ -37,7 +37,16 @@ describe('normalizeProblem', () => {
   });
 
   it('refuses design problems', () => {
-    expect(() => normalizeProblem({ ...RAW_17, lang: 'design' })).toThrow(/sql and python/);
+    expect(() => normalizeProblem({ ...RAW_17, lang: 'design' })).toThrow(/sql, python and git/);
+  });
+
+  it('reads a git problem without an expected result', () => {
+    const rest: Partial<typeof RAW_17> = { ...RAW_17 };
+    delete rest.expected;
+    const p = normalizeProblem({ ...(rest as typeof RAW_17), lang: 'git', id: 'git-001', git_setup: 'git init', git_checks: [{ type: 'clean' }] });
+    expect(p).toMatchObject({ lang: 'git', number: 1, gitSetup: 'git init' });
+    expect(p.gitChecks).toHaveLength(1);
+    expect(() => normalizeProblem({ ...(rest as typeof RAW_17), lang: 'git', git_checks: [] })).toThrow(/git_checks/);
   });
 
   it('keeps the python prelude and epilogue', () => {

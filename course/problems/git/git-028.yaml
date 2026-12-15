@@ -1,0 +1,58 @@
+id: git-028
+lang: git
+title_he: ביטול קומיט שכבר משותף עם revert
+difficulty: easy
+topics:
+- git-revert
+- git-reset
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "SELECT 1" > report.sql
+  git add report.sql
+  git commit -m "Add report"
+  echo "SELECT broken" > report.sql
+  git add report.sql
+  git commit -m "Break totals"
+  echo "c" > chart.py
+  git add chart.py
+  git commit -m "Add chart"
+prompt: 'הקומיט האמצעי (`Break totals`) שבר את הדוח, וכבר דחפתם והצוות עובד מעליו. ביטלו את השפעתו בלי לשכתב את ההיסטוריה (בלי `git reset`): צרו קומיט חדש שמבטל אותו, בלי לפתוח עורך הודעה.'
+hints:
+- ההיסטוריה משותפת, ולכן לא מוחקים קומיטים אלא מוסיפים קומיט מתקן.
+- '`git revert` יוצר קומיט שמבטל קומיט אחר.'
+- '`git revert HEAD~1 --no-edit` מבטל את הקומיט האמצעי.'
+solution: |
+  git revert HEAD~1 --no-edit
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Revert "Break totals"
+  - Add chart
+  - Break totals
+  - Add report
+  hint_he: צריך קומיט revert חדש מעל ההיסטוריה.
+- type: file
+  path: report.sql
+  content: SELECT 1
+  hint_he: הדוח צריך לחזור לגרסה התקינה.
+- type: file
+  path: chart.py
+  at: head
+  hint_he: הגרף שנוסף אחרי כן צריך להישאר.
+- type: not_used
+  command: git reset
+  hint_he: בלי reset.
+explanation: '`revert` הוא ביטול "פומבי": ההיסטוריה נשמרת ונוסף קומיט שהופך את השינוי. `reset` משכתב היסטוריה ולכן מתאים רק לקומיטים שעוד לא שותפו.'
+interviewer_checks: 'שאלת ריאיון: reset מול revert, ואיזה מהם בטוח על ענף משותף.'
+lessons:
+- m50-l11
+verified: '2026-12-15'
+status: ready

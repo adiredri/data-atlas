@@ -15,6 +15,7 @@ import { NoteTools } from '@/features/progress/NoteTools';
 import { LessonDiscussion } from '@/features/social/ProblemSocial';
 import { SqlLessonWidget } from './widgets/SqlLessonWidget';
 import { PyLessonWidget } from './widgets/PyLessonWidget';
+import { GitLessonWidget } from './widgets/GitLessonWidget';
 import type { Lesson } from './types';
 
 /** Which of the 10 sections is under the reading line. The learner's progress is the furthest section reached. */
@@ -79,6 +80,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             )}
             {!Widget && lesson.widget?.startsWith('sql-') && <SqlLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             {!Widget && lesson.widget?.startsWith('py-') && <PyLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
+            {!Widget && lesson.widget?.startsWith('git-') && <GitLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             <Prose html={s.html} />
           </>
         );

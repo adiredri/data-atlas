@@ -9,6 +9,7 @@ on:
       - "site/src/engines/**"
       - "site/src/platform/tutor/**"
       - "site/api/**"
+      - "course/problems/git/**"
       - ".github/workflows/engines.yml"
   push:
     branches: [main]
@@ -16,6 +17,7 @@ on:
       - "site/src/engines/**"
       - "site/src/platform/tutor/**"
       - "site/api/**"
+      - "course/problems/git/**"
       - ".github/workflows/engines.yml"
 
 jobs:

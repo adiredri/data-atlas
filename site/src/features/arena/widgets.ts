@@ -47,3 +47,11 @@ export const PY_WIDGETS: Record<string, PyWidget> = {
 export function pyWidget(id: string | undefined | null): PyWidget | null {
   return (id && PY_WIDGETS[id]) || null;
 }
+
+/**
+ * Lesson widgets of the Git module (m50): `git-sandbox` is an empty folder, the others start from a prepared repository
+ * (see engines/git/scenarios.ts). The starter commands come from the first code block of the lesson's "play" section.
+ */
+export function isGitWidget(id: string | undefined | null): boolean {
+  return Boolean(id && /^git-sandbox(-|$)/.test(id));
+}

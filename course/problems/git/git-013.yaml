@@ -1,0 +1,59 @@
+id: git-013
+lang: git
+title_he: קונפליקט שבו שתי התוספות נשארות
+difficulty: medium
+topics:
+- conflict-markers
+- ours-and-theirs
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "agent_portal" > sources.txt
+  git add sources.txt
+  git commit -m "Add portal"
+  git switch -c feature
+  echo "partner_api" >> sources.txt
+  git add sources.txt
+  git commit -m "Add partner API"
+  git switch main
+  echo "crm_export" >> sources.txt
+  git add sources.txt
+  git commit -m "Add CRM export"
+  @try git merge feature
+prompt: 'שני אנשים הוסיפו מקור נתונים לסוף `sources.txt`, ו-Git מדווח על קונפליקט. כאן אין צד "נכון": שני המקורות צריכים להישאר. סיימו את המיזוג כך שהקובץ יכיל את שלושת המקורות.'
+hints:
+- פתחו את הקובץ וראו מה כל צד הוסיף.
+- במקום לבחור צד, כתבו את הקובץ מחדש עם כל השורות.
+- כתבו שלוש שורות, `git add`, ואז `git commit`.
+solution: |
+  printf "agent_portal\ncrm_export\npartner_api\n" > sources.txt
+  git add sources.txt
+  git commit -m "Merge feature"
+git_checks:
+- type: no_operation
+  hint_he: המיזוג עדיין תקוע.
+- type: file
+  path: sources.txt
+  contains:
+  - agent_portal
+  - crm_export
+  - partner_api
+  hint_he: כל שלושת המקורות צריכים להיות בקובץ.
+- type: no_conflict_markers
+  hint_he: נשארו סימוני קונפליקט בקבצים.
+- type: parents
+  ref: HEAD
+  count: 2
+  hint_he: התוצאה צריכה להיות קומיט מיזוג.
+explanation: שתי תוספות לאותו מקום בקובץ נראות ל-Git כקונפליקט, גם כשאין סתירה אמיתית. הפתרון הוא לשלב. בקבצי רשימה אפשר לצמצם את הבעיה אם כל פריט יושב בקובץ משלו או אם הסדר ממוין.
+interviewer_checks: שואלים איך מצמצמים קונפליקטים כאלה בצוות (מבנה קבצים, קומיטים קטנים).
+lessons:
+- m50-l5
+verified: '2026-12-15'
+status: ready

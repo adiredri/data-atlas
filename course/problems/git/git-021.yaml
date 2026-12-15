@@ -1,0 +1,50 @@
+id: git-021
+lang: git
+title_he: משיכת עדכון של עמית
+difficulty: easy
+topics:
+- remote
+- origin
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  @origin git config user.name "Dana"
+  @origin git config user.email "dana@example.com"
+  @origin echo "v1" > app.py
+  @origin git add app.py
+  @origin git commit -m "Initial commit"
+  @clone origin
+  git config user.name "You"
+  git config user.email "you@example.com"
+  @origin echo "v2" >> app.py
+  @origin git commit -am "Dana: update app"
+prompt: עמית בשם דנה דחפה קומיט חדש לשרת (`origin`). אתם על `main` ולא שיניתם דבר מקומית. הביאו את השינוי אליכם בפקודה אחת.
+hints:
+- צריך פקודה שמורידה ומכניסה את השינויים לענף הנוכחי.
+- '`git pull` מבצע fetch ואחריו merge.'
+- '`git pull` מספיק, כי אין לכם קומיטים מקומיים והוא יהיה fast-forward.'
+solution: |
+  git pull
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - 'Dana: update app'
+  - Initial commit
+  hint_he: הקומיט של דנה צריך להופיע ב-main.
+- type: file
+  path: app.py
+  contains:
+  - v2
+  hint_he: הקובץ צריך להכיל את העדכון.
+- type: clean
+  hint_he: לא אמורים להישאר שינויים.
+explanation: '`git pull` הוא קיצור: `git fetch` (להוריד) ואז `git merge` (לשלב). כשאין שינויים מקומיים המיזוג הוא fast-forward ולכן אין קומיט מיזוג.'
+interviewer_checks: שואלים מה עושה pull מאחורי הקלעים.
+lessons:
+- m50-l7
+verified: '2026-12-15'
+status: ready
