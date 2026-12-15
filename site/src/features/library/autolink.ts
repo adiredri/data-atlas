@@ -17,6 +17,7 @@ const WORD = /[\p{L}\p{N}](?:[\p{L}\p{N}_+#'’-]|[./](?=[\p{L}\p{N}]))*/gu;
 const PREFIX = /^(?:[ו]?[הבכלמש]|[ובכלמש])/;
 const MIN_LENGTH = 3;
 const MAX_WORDS = 4;
+const isHebrew = (s: string) => /[֐-׿]/.test(s);
 
 /** The comparison form of a name: niqqud gone, final letters folded, lower case, punctuation as a single space. */
 export function normalizeName(text: string): string {
@@ -52,11 +53,17 @@ export function buildMatcher(terms: GlossaryTerm[]): Matcher {
     else if (cur !== null && rank === cur.rank && cur.id !== id) claims.set(n, null);
   };
   for (const t of terms) {
-    claim(t.he, t.id, 0);
+    // The Hebrew title of a tool, language or format describes it ("פורמט קבצים עמודתי"): it is not the name people write.
+    const named = t.kind === 'tool' || t.kind === 'language' || t.kind === 'format';
+    if (!named) claim(t.he, t.id, 0);
     claim(t.en, t.id, 0);
     claim(t.id, t.id, 0);
     for (const a of t.aliases) claim(a, t.id, 1);
   }
+  // A single ordinary Hebrew word ("טבלה", "משתנה", "סוכן") is far too common to link blindly: it would point at the wrong sense
+  // as often as the right one. Single Hebrew words link only as an alias of a named tool, language or format (a transliteration such as "ספארק").
+  const namedIds = new Set(terms.filter((t) => t.kind === 'tool' || t.kind === 'language' || t.kind === 'format').map((t) => t.id));
+  for (const [n, c] of claims) if (c && !n.includes(' ') && isHebrew(n) && !namedIds.has(c.id)) claims.delete(n);
   const names = new Map<string, string>();
   let maxWords = 1;
   for (const [n, c] of claims) {
@@ -72,8 +79,6 @@ export interface LinkRange {
   end: number;
   id: string;
 }
-
-const isHebrew = (s: string) => /[֐-׿]/.test(s);
 
 /** The entry a (possibly prefixed) word or phrase names, and how many leading characters are only a prefix. */
 function lookup(m: Matcher, phrase: string): { id: string; skip: number } | undefined {

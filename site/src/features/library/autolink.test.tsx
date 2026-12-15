@@ -9,12 +9,12 @@ const t = (id: string, en: string, he: string, aliases: string[] = [], extra: Pa
   id, en, he, kind: 'term', domains: [], tier: 1, icon: null, aliases, short: '', ...extra,
 });
 const TERMS = [
-  t('parquet', 'Parquet', 'פרקט'),
+  t('parquet', 'Parquet', 'פורמט עמודתי', ['פרקט'], { kind: 'format' }),
   t('delta-lake', 'Delta Lake', 'דלתא לייק', ['delta']),
   t('delta-table', 'Delta Table', 'טבלת דלתא', ['delta']),
-  t('spark', 'Apache Spark', 'ספארק', ['spark']),
+  t('spark', 'Apache Spark', 'מנוע עיבוד', ['spark', 'ספארק'], { kind: 'tool' }),
   t('ci-cd', 'CI/CD', 'אינטגרציה רציפה'),
-  t('sql', 'SQL', 'שאילתות'),
+  t('sql', 'SQL', 'שאילתות'), t('variable', 'Variable', 'משתנה'), t('schema-enforcement', 'Schema enforcement', 'אכיפת סכמה'),
 ];
 const m = buildMatcher(TERMS);
 const ids = (text: string, skip: string[] = []) => findLinks(text, m, new Set(skip)).map((r) => r.id);
@@ -37,6 +37,10 @@ describe('findLinks', () => {
   it('prefers the longest name and drops an alias two entries share', () => {
     expect(ids('Delta Lake מעל Parquet')).toEqual(['delta-lake', 'parquet']);
     expect(ids('delta')).toEqual([]);
+  });
+  it('links multi-word Hebrew names but not single ordinary Hebrew words or a tool\'s descriptive title', () => {
+    expect(ids('אכיפת סכמה חשובה')).toEqual(['schema-enforcement']);
+    expect(ids('משתנה ושאילתות ומנוע עיבוד')).toEqual([]);
   });
   it('does not match inside a longer word', () => {
     expect(ids('Parquetry sqlite')).toEqual([]);
