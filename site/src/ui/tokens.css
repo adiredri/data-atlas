@@ -173,16 +173,16 @@
   --font-latin: 'Geist', 'Heebo', ui-sans-serif, -apple-system, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* type scale 12/13/15/17/20/24/30/34, and display 48-64 (home page and module openers only).
+  /* type scale 13/14/16/18/20/24/30/34, and display 48-64 (home page and module openers only).
      Every size except display follows the reader's text-size choice: --fs-scale is 1 unless the accessibility panel sets it. */
   --text-*: initial;
-  --text-xs: calc(0.75rem * var(--fs-scale, 1));
+  --text-xs: calc(0.8125rem * var(--fs-scale, 1));
   --text-xs--line-height: 1.4;
-  --text-sm: calc(0.8125rem * var(--fs-scale, 1));
+  --text-sm: calc(0.875rem * var(--fs-scale, 1));
   --text-sm--line-height: 1.45;
-  --text-base: calc(0.9375rem * var(--fs-scale, 1));
+  --text-base: calc(1rem * var(--fs-scale, 1));
   --text-base--line-height: 1.55;
-  --text-md: calc(1.0625rem * var(--fs-scale, 1));
+  --text-md: calc(1.125rem * var(--fs-scale, 1));
   --text-md--line-height: 1.65;
   --text-lg: calc(1.25rem * var(--fs-scale, 1));
   --text-lg--line-height: 1.35;

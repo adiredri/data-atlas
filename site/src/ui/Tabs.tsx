@@ -89,7 +89,7 @@ export function SegmentedControl({
       aria-label={label}
       value={value}
       onValueChange={(v) => v && onValueChange(v)}
-      className={cn('relative inline-grid auto-cols-fr grid-flow-col rounded-md border border-bd bg-s2 p-0.75', className)}
+      className={cn('relative grid w-full auto-cols-fr grid-flow-col rounded-md sm:inline-grid sm:w-auto border border-bd bg-s2 p-0.75', className)}
     >
       {pos && (
         <span

@@ -12,6 +12,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Repository split: this repository holds the site, content, backend and tools; the platform lives in `atlas-platform` and is pinned by `platform.lock`. New `scripts/fetch-platform.sh`, `bump-platform-pin` workflow, changelog check, `CLAUDE.md` with the release routine, `docs/VERSIONING.md`, ADR 0022.
 
 ### Changed
+- Layout and type pass for phone, iPad, laptop and 27-inch screens: body text scale raised (small text 13 px, body 16 px), the root size grows on wide screens (110% from 1536 px, 125% from 1920 px, 150% from 2400 px) so the page no longer looks like a small column, the "missing here" button is a compact icon on phone, and segmented controls fill the row on phone.
 - First production deploy from this repository: Vercel project `data-atlas` is connected to `adiredri/data-atlas` (root `site`), and the build fetches the pinned platform checkout itself.
 - Content links to platform code point at the commit in `platform.lock`; coverage, the hub and the validators read the platform from `platform-src/`.
 - CI workflows check out the pinned platform before building.
