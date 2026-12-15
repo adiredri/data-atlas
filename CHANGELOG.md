@@ -26,6 +26,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - The platform repository is now `atlas-platform` (renamed from `insurance-agent-commissions`); `platform.lock`, code links and docs use the new name.
 
 ### Fixed
+- Home area cards no longer quote outdated counts (18 modules, about 600 terms); the wording now matches 38 modules and 1,000+ terms.
 ### Removed
 
 ## [0.1.0] - 2026-12-15
