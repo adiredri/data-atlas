@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from .common import Content
+from .common import ATLAS_REPO, Content, platform_root, read_lock
 
 ID_KEYS = ("task_key", "name", "id", "key")
 
@@ -26,6 +26,7 @@ class Resolved:
     path: str
     symbol: str
     line: int
+    root: str = "atlas"  # which repository holds the file: "atlas" (this one) or "platform" (pinned checkout)
 
 
 class RefError(Exception):
@@ -102,7 +103,7 @@ def _yaml_line(src: str, symbol: str, file: str) -> int:
     return line
 
 
-def resolve(repo: Path, path: str, symbol: str) -> Resolved:
+def _resolve_in(repo: Path, path: str, symbol: str) -> Resolved:
     p = repo / path
     try:
         inside = p.resolve().is_relative_to(repo.resolve())
@@ -130,17 +131,50 @@ def resolve(repo: Path, path: str, symbol: str) -> Resolved:
     raise RefError(f"anchor {symbol!r} does not occur in {path}")
 
 
+def resolve(repo: Path, path: str, symbol: str, platform: Path | None = None) -> Resolved:
+    """Find `symbol` in `path`, looking in this repo first and then in the platform checkout.
+
+    Lessons point at both: the data platform (src/, resources/, docs/adr/0001-0014 ...) lives in the
+    platform repository, pinned by platform.lock; the site, tools and backend live here."""
+    if platform is None:
+        platform = platform_root()
+    p = repo / path
+    if p.is_file() or not (platform / path).is_file():
+        return _resolve_in(repo, path, symbol)
+    r = _resolve_in(platform, path, symbol)
+    return Resolved(r.path, r.symbol, r.line, "platform")
+
+
+def ref_url(res: Resolved, atlas_sha: str) -> str:
+    """GitHub link to the resolved line, in whichever repository the file lives."""
+    if res.root == "platform":
+        lock = read_lock()
+        repo, sha = lock.get("repo", "adiredri/insurance-agent-commissions"), lock.get("sha") or "main"
+    else:
+        repo, sha = ATLAS_REPO, atlas_sha
+    return f"https://github.com/{repo}/blob/{sha}/{res.path}#L{res.line}"
+
+
+def adr_files(c: Content, n: str) -> list[Path]:
+    """docs/adr/<n>-*.md, from this repo (0015 and up) or the platform checkout (0001-0014)."""
+    found: dict[str, Path] = {}
+    for root in (c.platform, c.repo):
+        for p in (root / "docs" / "adr").glob(f"{n}-*.md"):
+            found[p.name] = p
+    return list(found.values())
+
+
 def check(c: Content) -> None:
     for lid, les in c.lessons.items():
         for ref in les.front.get("code_refs") or []:
             if not isinstance(ref, dict) or "path" not in ref or "symbol" not in ref:
                 continue  # the schema check reports the shape
             try:
-                resolve(c.repo, ref["path"], ref["symbol"])
+                resolve(c.repo, ref["path"], ref["symbol"], c.platform)
             except RefError as e:
                 c.error("code_refs", les.path, str(e))
         for n in les.front.get("adr") or []:
-            if not list((c.repo / "docs" / "adr").glob(f"{n}-*.md")):
+            if not adr_files(c, n):
                 c.error("code_refs", les.path, f"adr {n} has no docs/adr/{n}-*.md")
     for tid, d in c.tables.items():
         if not isinstance(d.data, dict):
@@ -149,6 +183,6 @@ def check(c: Content) -> None:
         for ref in refs:
             if isinstance(ref, dict) and "path" in ref and "symbol" in ref:
                 try:
-                    resolve(c.repo, ref["path"], ref["symbol"])
+                    resolve(c.repo, ref["path"], ref["symbol"], c.platform)
                 except RefError as e:
                     c.error("code_refs", d.path, str(e))

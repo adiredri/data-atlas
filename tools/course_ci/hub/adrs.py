@@ -11,9 +11,15 @@ _STATUS = re.compile(r"\*\*Status:\*\*\s*(.+)")
 _DATE = re.compile(r"\*\*Date:\*\*\s*(\d{4}-\d{2}-\d{2})")
 
 
-def read_adrs(repo: Path) -> list[dict]:
+def read_adrs(repo: Path, atlas: Path | None = None) -> list[dict]:
+    """ADRs 0001-0014 sit in the platform repo, 0015 and up in Data Atlas; a file in both counts once."""
+    files: dict[str, Path] = {}
+    for root in (repo, atlas):
+        if root is not None:
+            for f in (root / "docs" / "adr").glob("[0-9][0-9][0-9][0-9]-*.md"):
+                files[f.name] = f
     out = []
-    for f in sorted((repo / "docs" / "adr").glob("[0-9][0-9][0-9][0-9]-*.md")):
+    for f in (files[k] for k in sorted(files)):
         m = _FILE.match(f.name)
         text = f.read_text(encoding="utf8")
         title = _TITLE.search(text)

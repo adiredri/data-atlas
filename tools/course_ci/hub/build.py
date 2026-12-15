@@ -27,12 +27,14 @@ import yaml
 
 from . import adrs as adrs_mod
 from . import jobs as jobs_mod
+from ..common import platform_root, read_lock
 from .analyze import TableInfo, analyze_repo
 
-REPO = Path(__file__).resolve().parents[3]
+ATLAS = Path(__file__).resolve().parents[3]  # this repository: notes, schema snapshot, generated output
+REPO = platform_root()  # the pinned platform checkout: the code the hub describes
 HUB = "course/hub"
 OUT_JSON = "site/src/features/hub/data/hub.json"
-GITHUB = "https://github.com/adiredri/insurance-agent-commissions"
+GITHUB = "https://github.com/" + read_lock().get("repo", "adiredri/insurance-agent-commissions")
 LINEAGE_COLUMNS = ("_ingested_at", "_source_file", "_ingest_run_id", "_bronze_ingested_at")
 LAYER_ORDER = {"landing": 0, "bronze": 1, "silver": 2, "gold": 3, "serving": 4}
 
@@ -128,10 +130,10 @@ def landing_sources(repo: Path) -> list[dict]:
 # --------------------------------------------------------------------------------- the model
 
 
-def build_model(repo: Path = REPO) -> dict:
-    notes_t = _read_yaml(repo, f"{HUB}/notes/tables.yaml")
-    notes_cols = _read_yaml(repo, f"{HUB}/notes/columns.yaml")
-    snap = json.loads((repo / HUB / "schemas.json").read_text(encoding="utf8"))["tables"]
+def build_model(repo: Path = REPO, atlas: Path = ATLAS) -> dict:
+    notes_t = _read_yaml(atlas, f"{HUB}/notes/tables.yaml")
+    notes_cols = _read_yaml(atlas, f"{HUB}/notes/columns.yaml")
+    snap = json.loads((atlas / HUB / "schemas.json").read_text(encoding="utf8"))["tables"]
     analysis = analyze_repo(repo)
     cons = contracts(repo)
     sources = landing_sources(repo)
@@ -224,7 +226,7 @@ def build_model(repo: Path = REPO) -> dict:
         "sources": sources_out,
         "contracts": list(cons.values()),
         "jobs": jobs,
-        "adrs": adrs_mod.read_adrs(repo),
+        "adrs": adrs_mod.read_adrs(repo, atlas),
         "problems": problems,
         "published": [f"{a}.{b}" for a, b in published],
     }
@@ -337,7 +339,7 @@ def _sources(sources, cons, cards, notes_t, problems) -> list[dict]:
 # --------------------------------------------------------------------------- hand-written parts
 
 
-def attach_notes(repo: Path, model: dict) -> dict:
+def attach_notes(repo: Path, model: dict, atlas: Path = ATLAS) -> dict:
     """Merges course/hub/notes/*.yaml (Hebrew text) with the generated model and checks every reference."""
     problems: list[str] = model["problems"]
     warnings: list[str] = model.setdefault("warnings", [])
@@ -346,7 +348,7 @@ def attach_notes(repo: Path, model: dict) -> dict:
     jobs = {j["id"]: j for j in model["jobs"]}
     adr_ids = {a["id"] for a in model["adrs"]}
 
-    jn = _read_yaml(repo, f"{HUB}/notes/jobs.yaml")
+    jn = _read_yaml(atlas, f"{HUB}/notes/jobs.yaml")
     for j in model["jobs"]:
         note = (jn.get("jobs") or {}).get(j["id"])
         if not note:
@@ -368,7 +370,7 @@ def attach_notes(repo: Path, model: dict) -> dict:
     for j in set(jn.get("jobs") or {}) - set(jobs):
         problems.append(f"notes/jobs.yaml describes a job that does not exist: {j}")
 
-    an = _read_yaml(repo, f"{HUB}/notes/adrs.yaml")
+    an = _read_yaml(atlas, f"{HUB}/notes/adrs.yaml")
     ids = [a["id"] for a in model["adrs"]]
     for a in model["adrs"]:
         # two ADRs can share a number when threads work in parallel: such notes are keyed "<id>-<slug>"
@@ -389,7 +391,7 @@ def attach_notes(repo: Path, model: dict) -> dict:
                 f"ADR {a['key']} has no Hebrew note in notes/adrs.yaml yet, so the hub leaves it out"
             )
     model["adrs"] = [a for a in model["adrs"] if "summary" in a]
-    hn = _read_yaml(repo, f"{HUB}/notes/history.yaml")
+    hn = _read_yaml(atlas, f"{HUB}/notes/history.yaml")
     history = hn.get("history", [])
     for h in history:
         for a in h.get("adrs", []):
@@ -401,7 +403,7 @@ def attach_notes(repo: Path, model: dict) -> dict:
     model["history"] = history
     model["phases"] = hn.get("phases", [])
 
-    dn = _read_yaml(repo, f"{HUB}/notes/day.yaml")
+    dn = _read_yaml(atlas, f"{HUB}/notes/day.yaml")
     day = dn.get("day", [])
     for step in day:
         j = jobs.get(step.get("job", ""))
@@ -416,7 +418,7 @@ def attach_notes(repo: Path, model: dict) -> dict:
     model["day"] = day
     model["failures"] = dn.get("failures", [])
 
-    sn = _read_yaml(repo, f"{HUB}/notes/story.yaml")
+    sn = _read_yaml(atlas, f"{HUB}/notes/story.yaml")
     story = sn.get("story", {})
     for st in story.get("steps", []):
         for t in st.get("tables", []):
@@ -435,10 +437,10 @@ def attach_notes(repo: Path, model: dict) -> dict:
                 problems.append(f"guide {g['id']} links to a table that does not exist: {to}")
     model["guides"] = guides
 
-    arch = _read_yaml(repo, f"{HUB}/notes/architecture.yaml")
+    arch = _read_yaml(atlas, f"{HUB}/notes/architecture.yaml")
     for node in arch.get("nodes", []):
         for link in node.get("code", []):
-            if not (repo / link["path"]).exists():
+            if not (repo / link["path"]).exists() and not (atlas / link["path"]).exists():
                 problems.append(
                     f"architecture node {node['id']} points at a file that does not exist: {link['path']}"
                 )

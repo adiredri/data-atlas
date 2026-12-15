@@ -1,0 +1,48 @@
+# Data Atlas (אטלס הדאטה)
+
+A Hebrew-first (right-to-left) learning system for the data world: a learning path, SQL and Python academies with an in-browser practice arena, a glossary and library, an interview room, business and organisation modules, an AI Solution Architect track, and accounts with friends, progress comparison and challenges.
+
+It teaches with a **real platform**: every lesson that talks about code links to the exact line in [data-atlas-platform](https://github.com/adiredri/data-atlas-platform), the Databricks / PySpark / Delta lakehouse for insurance agent commissions. The two repositories are one project with two lifecycles: the platform deploys to Databricks, Data Atlas deploys to Vercel.
+
+| Area | Status | Version |
+|---|---|---|
+| App shell, design system, themes, accessibility panel | done | 0.1.0 |
+| Content pipeline (validators, build, coverage gate) and CI | done | 0.1.0 |
+| Engines: SQL and Python in the browser, answer checker | done | 0.1.0 |
+| Accounts, friends, social layer, backend (Supabase) | done | 0.1.0 |
+| Learning path, SQL and Python academies, arena, project hub | done, in the next release | unreleased |
+| Organisation map, business modules, business English, AI Solution Architect track | done, in the next release | unreleased |
+| Interview room, progress meters, weak spots, gaps notebook | done, in the next release | unreleased |
+
+The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
+
+## Structure
+
+| Path | What |
+|---|---|
+| `site/` | React 19 + Vite + TypeScript app, Playwright and Vitest tests (hosted on Vercel, root directory `site`) |
+| `course/` | all learning content as data: modules, lessons, problems, glossary, org map, interview, labs, design cases |
+| `backend/` | Supabase migrations, RLS tests and Edge Functions |
+| `tools/course_ci/` | validators, content build, coverage gate, hub generator |
+| `platform.lock` | the exact commit of the platform repository the lessons point into |
+| `scripts/fetch-platform.sh` | checks that commit out into `platform-src/` (CI and the site build do this automatically) |
+| `docs/adr/` | decisions 0015 and up (0001-0014 are in the platform repository) |
+
+## Run it
+
+```bash
+scripts/fetch-platform.sh                 # once, and after platform.lock changes
+pip install -r requirements-course.txt -r requirements-course-python.txt
+python -m tools.course_ci validate --enforce-coverage
+python -m tools.course_ci.hub --check     # the generated project hub is up to date
+cd site && npm ci && npm run dev          # http://localhost:5173
+```
+
+See [`site/README.md`](site/README.md) for the site's own commands and [`course/AUTHORING.md`](course/AUTHORING.md) for how to write content.
+
+## Working on it
+
+- [`CLAUDE.md`](CLAUDE.md): rules for Claude (and anyone), including the release routine.
+- [`docs/VERSIONING.md`](docs/VERSIONING.md): what a version means here and how the two repositories stay in step.
+- Every pull request adds a line to [`CHANGELOG.md`](CHANGELOG.md) (a check fails otherwise; the `no-changelog` label skips it).
+- Free tiers only: Vercel Hobby, Supabase free, GitHub Actions. Production deploys are rare and tagged (see `CLAUDE.md`).

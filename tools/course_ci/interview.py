@@ -15,7 +15,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-from .code_refs import RefError, resolve
+from .code_refs import RefError, adr_files, resolve
 from .common import Content, Doc, build_registry, schema_errors
 
 _VALIDATORS: dict[str, Draft202012Validator] = {}
@@ -108,11 +108,11 @@ def _refs(c: Content, doc: Doc, item: dict, label: str, skills: set[str]) -> Non
         if c.lessons and lid not in c.lessons:
             c.error("interview", doc.path, f"{label}: unknown lesson {lid!r}")
     for n in item.get("adr") or []:
-        if not list((c.repo / "docs" / "adr").glob(f"{n}-*.md")):
+        if not adr_files(c, n):
             c.error("interview", doc.path, f"{label}: adr {n} has no docs/adr/{n}-*.md")
     for ref in item.get("code_refs") or []:
         try:
-            resolve(c.repo, ref["path"], ref["symbol"])
+            resolve(c.repo, ref["path"], ref["symbol"], c.platform)
         except RefError as e:
             c.error("interview", doc.path, f"{label}: {e}")
 

@@ -9,7 +9,7 @@ import pytest
 from tools.course_ci.build_content import CHUNK_LIMIT, build, normalize_search, write_area
 from tools.course_ci.cli import load_content
 from tools.course_ci.code_refs import RefError, resolve
-from tools.course_ci.common import REPO_ROOT
+from tools.course_ci.common import REPO_ROOT, read_lock
 from tools.course_ci.iso import iso_html, isolate_plain, unisolated_runs
 from tools.course_ci.render import RenderContext, render_markdown
 
@@ -86,7 +86,8 @@ def test_renderer_term_links_ref_links_and_callouts():
         "[[scd2]] ו-[[scd2|טבלה]] ו-[`f`](ref:scd2_merge)\n\n:::trap\nזהירות\n:::\n", ctx
     )
     assert 'href="/term/scd2"' in out and 'data-term="scd2"' in out
-    assert "blob/abc1234/src/commissions_pipeline/utils/delta_helpers.py#L110" in out
+    lock = read_lock()  # a platform file links into the platform repo at the pinned commit
+    assert f"{lock['repo']}/blob/{lock['sha']}/src/commissions_pipeline/utils/delta_helpers.py#L110" in out
     assert 'class="callout callout-trap"' in out
     assert ctx.problems == []
 
@@ -172,7 +173,10 @@ def test_build_is_deterministic_and_pins_links_to_the_sha(tmp_path):
         "architect",
         "exercise",
     ]
-    assert all("deadbee" in r["url"] for r in lesson["code_refs"])
+    # platform files link at the commit pinned in platform.lock; Data Atlas's own files at the build sha
+    pin = read_lock()["sha"]
+    assert all(pin in r["url"] or "deadbee" in r["url"] for r in lesson["code_refs"])
+    assert ma["platform"] == read_lock()
     assert len(lesson["quiz"]) == 5
     assert ma["areas"]["glossary"]["count"] == 13 and ma["areas"]["library"]["count"] == 1
     # datasets: one file per dataset in the engines' DatasetSpec shape; inline datasets get the problem id

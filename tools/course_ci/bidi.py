@@ -145,7 +145,7 @@ def check(c: Content) -> None:
         where = c.rel(les.path)
         _source_rules(c, where, les.body)
         ctx = RenderContext(
-            term_names=names, code_refs=les.front.get("code_refs") or [], repo_root=c.repo
+            term_names=names, code_refs=les.front.get("code_refs") or [], repo_root=c.repo, platform_root=c.platform
         )
         html = render_markdown(les.body, ctx)
         left = unisolated_runs(html)
@@ -162,7 +162,7 @@ def check(c: Content) -> None:
             text = path.read_text(encoding="utf8")
             _source_rules(c, c.rel(path), text)
             left = unisolated_runs(
-                render_markdown(text, RenderContext(term_names=names, repo_root=c.repo))
+                render_markdown(text, RenderContext(term_names=names, repo_root=c.repo, platform_root=c.platform))
             )
             if left:
                 c.error(

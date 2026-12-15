@@ -33,9 +33,9 @@ from pathlib import Path
 from typing import Any
 
 from .anatomy import anatomy, split_sections
-from .code_refs import resolve
-from .common import Content
-from .render import REPO_URL, RenderContext, render_markdown
+from .code_refs import ref_url, resolve
+from .common import Content, read_lock
+from .render import RenderContext, render_markdown
 
 CHUNK_LIMIT = 100_000  # bytes per file
 _NIQQUD = re.compile(r"[֑-ׇ]")
@@ -99,7 +99,7 @@ def _ctx(c: Content, front: dict | None, sha: str) -> RenderContext:
         tid: str(d.data.get("en", tid)) for tid, d in c.terms.items() if isinstance(d.data, dict)
     }
     return RenderContext(
-        term_names=names, code_refs=(front or {}).get("code_refs") or [], repo_root=c.repo, sha=sha
+        term_names=names, code_refs=(front or {}).get("code_refs") or [], repo_root=c.repo, platform_root=c.platform, sha=sha
     )
 
 
@@ -121,9 +121,9 @@ def build_lessons(c: Content, sha: str) -> list[dict]:
         ]
         refs = []
         for r in f.get("code_refs") or []:
-            res = resolve(c.repo, r["path"], r["symbol"])
+            res = resolve(c.repo, r["path"], r["symbol"], c.platform)
             refs.append(
-                {**r, "line": res.line, "url": f"{REPO_URL}/blob/{sha}/{res.path}#L{res.line}"}
+                {**r, "line": res.line, "url": ref_url(res, sha)}
             )
         quiz = c.quizzes[(les.path.parent / f["quiz"]).resolve()].data
         items.append(
@@ -200,8 +200,8 @@ def _repo_link(c: Content, ref: Any, sha: str) -> dict | None:
     """A {path, symbol, line, url} link for a `repo_ref` ({path, symbol}) or None."""
     if not isinstance(ref, dict) or "path" not in ref:
         return None
-    res = resolve(c.repo, ref["path"], ref.get("symbol", "@file"))
-    return {**ref, "line": res.line, "url": f"{REPO_URL}/blob/{sha}/{res.path}#L{res.line}"}
+    res = resolve(c.repo, ref["path"], ref.get("symbol", "@file"), c.platform)
+    return {**ref, "line": res.line, "url": ref_url(res, sha)}
 
 
 def build_org(c: Content, sha: str) -> list[dict]:
@@ -247,7 +247,7 @@ def build_org(c: Content, sha: str) -> list[dict]:
 def build_templates(c: Content, sha: str) -> list[dict]:
     items = []
     for tid, t in sorted(c.templates.items()):
-        ctx = RenderContext(term_names={}, code_refs=[], repo_root=c.repo, sha=sha)
+        ctx = RenderContext(term_names={}, code_refs=[], repo_root=c.repo, platform_root=c.platform, sha=sha)
         items.append(
             {
                 "id": tid,
@@ -276,8 +276,8 @@ def build_interview(c: Content, sha: str = "main") -> tuple[list[dict], list[dic
         q = dict(c.questions[qid].data)
         refs = []
         for r in q.pop("code_refs", None) or []:
-            res = resolve(c.repo, r["path"], r["symbol"])
-            refs.append({**r, "line": res.line, "url": f"{REPO_URL}/blob/{sha}/{res.path}#L{res.line}"})
+            res = resolve(c.repo, r["path"], r["symbol"], c.platform)
+            refs.append({**r, "line": res.line, "url": ref_url(res, sha)})
         if refs:
             q["code_refs"] = refs
         questions.append(q)
@@ -430,6 +430,7 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
     manifest = {
         "version": 1,
         "commit": sha,
+        "platform": read_lock(),  # repo + sha of the platform checkout the code links point into
         "domains": [c.domains[k] for k in sorted(c.domains)],
         "search_normalize": "strip niqqud U+0591-05C7; final letters ך ם ן ף ץ -> כ מ נ פ צ; casefold; non-word chars (and _) -> single space",
         "areas": areas,

@@ -11,18 +11,21 @@ from pathlib import Path
 
 import yaml
 
+from .code_refs import adr_files
 from .common import Content
 
 CONFIG = Path(__file__).with_name("coverage.yaml")
 
 
-def significant_files(repo: Path) -> list[str]:
+def significant_files(*roots: Path) -> list[str]:
+    """Files matching coverage.yaml in the platform checkout and in this repo (its own ADRs)."""
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf8"))
     files: set[str] = set()
-    for pattern in cfg["include"]:
-        for p in repo.glob(pattern):
-            if p.is_file():
-                files.add(p.relative_to(repo).as_posix())
+    for repo in roots:
+        for pattern in cfg["include"]:
+            for p in repo.glob(pattern):
+                if p.is_file():
+                    files.add(p.relative_to(repo).as_posix())
     return sorted(
         f for f in files if not any(fnmatch.fnmatch(f, ex) for ex in cfg.get("exclude", []))
     )
@@ -35,10 +38,7 @@ def linked_files(c: Content) -> set[str]:
             if isinstance(ref, dict) and "path" in ref:
                 linked.add(str(ref["path"]))
         for n in les.front.get("adr") or []:
-            linked |= {
-                p.relative_to(c.repo).as_posix()
-                for p in (c.repo / "docs" / "adr").glob(f"{n}-*.md")
-            }
+            linked |= {f"docs/adr/{p.name}" for p in adr_files(c, n)}
     for t in c.tables.values():
         if isinstance(t.data, dict):
             for ref in [t.data.get("writer")] + list(t.data.get("readers") or []):
@@ -48,7 +48,7 @@ def linked_files(c: Content) -> set[str]:
 
 
 def report(c: Content) -> dict:
-    files = significant_files(c.repo)
+    files = significant_files(c.platform, c.repo)
     linked = linked_files(c)
     hit = [f for f in files if f in linked]
     return {

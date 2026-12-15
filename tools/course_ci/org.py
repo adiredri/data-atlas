@@ -55,7 +55,7 @@ def org_docs(c: Content):
 def _ref(c: Content, where, ref: Any) -> None:
     if isinstance(ref, dict) and "path" in ref and "symbol" in ref:
         try:
-            resolve(c.repo, ref["path"], ref["symbol"])
+            resolve(c.repo, ref["path"], ref["symbol"], c.platform)
         except RefError as e:
             c.error("org", where, str(e))
 
@@ -225,7 +225,7 @@ def _check_templates(c: Content) -> None:
             c.error("org", t.path, "template body is too short to be useful")
         _source_rules(c, c.rel(t.path), t.body)
         left = unisolated_runs(
-            render_markdown(t.body, RenderContext(term_names=names, repo_root=c.repo))
+            render_markdown(t.body, RenderContext(term_names=names, repo_root=c.repo, platform_root=c.platform))
         )
         if left:
             c.error(
