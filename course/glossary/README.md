@@ -20,7 +20,7 @@ Hebrew sections: מה זה, מתי משתמשים, דוגמה, חלופות, ע�
 | `long` | Path to the extended entry, relative to `course/`, or `null`. |
 | `lessons` | Lessons that introduce the term. Do not edit by hand: run `python -m tools.course_ci link-lessons` (CI warns when a list is stale). |
 | `see` | Ids of related entries. Every id must exist. |
-| `in_project` | True when `adiredri/data-atlas-platform` uses it. |
+| `in_project` | True when `adiredri/atlas-platform` uses it. |
 | `used_by_site` | True when the course site itself runs on it (Supabase, Vercel, JWT and so on). |
 | `status` | `ready` or `stub`. Lesson authors may add a `stub` (`he`, `en`, `short`, `domains`), and WS-D completes it. |
 | `verified` | Date the facts in the entry were last checked. |

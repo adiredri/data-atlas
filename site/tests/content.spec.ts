@@ -29,7 +29,7 @@ test('renders the golden lesson from the built content, with its headings and pi
   await expect(page.getByTestId('content-lab')).toContainText('שיעורים');
   // code refs are GitHub links pinned to a commit, opened in a new tab
   const ref = page.locator('ul a', { hasText: /delta_helpers\.py:\d+/ }).first();
-  await expect(ref).toHaveAttribute('href', /github\.com\/adiredri\/data-atlas-platform\/blob\/[0-9a-f]{7,40}\//);
+  await expect(ref).toHaveAttribute('href', /github\.com\/adiredri\/atlas-platform\/blob\/[0-9a-f]{7,40}\//);
   await expect(ref).toHaveAttribute('target', '_blank');
   expect(problems).toEqual([]);
 });

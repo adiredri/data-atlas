@@ -5,7 +5,7 @@ options considered, what was chosen, and the trade-offs accepted. They are
 never edited after acceptance; a changed decision gets a new ADR that
 supersedes the old one, so the history of *why* stays readable.
 
-ADRs 0001-0014 (the data platform) are in [data-atlas-platform](https://github.com/adiredri/data-atlas-platform/tree/main/docs/adr). This repository holds 0015 and up.
+ADRs 0001-0014 (the data platform) are in [atlas-platform](https://github.com/adiredri/atlas-platform/tree/main/docs/adr). This repository holds 0015 and up.
 
 | # | Decision | Status |
 |---|---|---|

@@ -22,7 +22,7 @@ export function codeLines(code: string): string[] {
 function repoLink(lesson: Lesson, realFix: string): string | null {
   const [path, symbol] = realFix.split('#');
   const hit = lesson.code_refs.find((r) => r.path === path && (!symbol || r.symbol === symbol));
-  return hit?.url ?? (path ? `https://github.com/adiredri/data-atlas-platform/blob/main/${path}` : null);
+  return hit?.url ?? (path ? `https://github.com/adiredri/atlas-platform/blob/main/${path}` : null);
 }
 
 /** "Find the bug": a broken version of the code. Tap the lines you think are wrong, then check. */

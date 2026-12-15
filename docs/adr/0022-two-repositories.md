@@ -15,7 +15,7 @@ The two are still tightly coupled in one direction: lessons point at exact lines
 4. **Git submodule or monorepo tooling** to share the platform with the site. Extra moving parts for a one-person project. Rejected in favour of a lock file.
 
 ## Decision
-- `data-atlas-platform` (renamed from `insurance-agent-commissions`) keeps the platform, its history, ADRs 0001-0014, the Databricks environments and secrets.
+- `atlas-platform` (renamed from `insurance-agent-commissions`; the umbrella name is Data Atlas) keeps the platform, its history, ADRs 0001-0014, the Databricks environments and secrets.
 - `data-atlas` (new) holds `site/`, `course/`, `backend/`, `tools/course_ci/`, the site's workflows and ADRs 0015 and up. It was extracted with `git filter-repo`, so the history of those paths is preserved.
 - The site depends on the platform through **`platform.lock`** (repository and commit SHA). `scripts/fetch-platform.sh` checks that commit out into `platform-src/` (CI, the Vercel build and a fresh laptop all do this); validators, the hub generator and the coverage gate read it through `PLATFORM_ROOT`. Links in built content point at the pinned commit of whichever repository holds the file.
 - The pin is moved on purpose: a weekly `bump-platform-pin` workflow opens a pull request that shows which lessons broke. The platform needs no knowledge of the site.
