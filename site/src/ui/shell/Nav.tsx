@@ -142,7 +142,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
           return (
             <li key={i} className="inline-flex items-center gap-1">
               {c.to && !last ? (
-                <AppLink to={c.to} className="text-t2 no-underline hover:text-t1 hover:underline">
+                <AppLink to={c.to} className="-my-2 inline-block py-2 text-t2 no-underline hover:text-t1 hover:underline">
                   <IsoNode>{c.label}</IsoNode>
                 </AppLink>
               ) : (

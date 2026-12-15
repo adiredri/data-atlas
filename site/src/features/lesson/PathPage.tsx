@@ -58,7 +58,7 @@ function ModuleMap({ modules, selected, track, built }: { modules: PathModule[];
         {STAGES.map((st) => (
           <div key={st.id} className="grid content-start gap-1.5">
             <b className="text-sm">{st.he}</b>
-            <small className="text-xs text-t2" dir="ltr">
+            <small className="text-end text-xs text-t2" dir="ltr">
               {st.en}
             </small>
             <div className="flex flex-wrap gap-1.5">
@@ -157,7 +157,7 @@ export default function PathPage({ params }: { params: { module?: string } }) {
             {sel.id === 'm-1' ? '' : `מודול ${Number(sel.id.slice(1))}: `}
             <IsoNode>{sel.title_he}</IsoNode>
           </h2>
-          <p className="text-sm text-t2" dir="ltr" lang="en">
+          <p className="text-end text-sm text-t2" dir="ltr" lang="en">
             {sel.title_en}
           </p>
           <div className="flex flex-wrap gap-2">
