@@ -1,17 +1,22 @@
-import { useMemo, useState } from 'react';
-import { Layers } from 'lucide-react';
-import { AppLink, Button, EmptyState, SkeletonBlock } from '@/ui';
-import { track } from '@/platform/progress/store';
-import { useAuth } from '@/platform/auth/store';
-import { AreaPage, PROGRESS_NAV, Panel } from './Frame';
-import { Flashcard } from './Flashcard';
-import { useIndex, useQuestions, useRoles, useTermsState } from './hooks';
-import { useProgressData } from './lib/data';
-import { resolveCard, termIdsOf, type ReviewCard } from './lib/review';
-import { dueCards } from './lib/srs';
-import { SignInNotice } from './parts';
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
+import { Layers, Plus } from "lucide-react";
+import { loadDomains, loadGlossary } from "@/features/library/data";
+import { useAsync } from "@/features/library/useAsync";
+import { AppLink, Button, EmptyState, SkeletonBlock } from "@/ui";
+import { track } from "@/platform/progress/store";
+import { useAuth } from "@/platform/auth/store";
+import { AreaPage, PROGRESS_NAV, Panel } from "./Frame";
+import { Flashcard } from "./Flashcard";
+import { useIndex, useQuestions, useRoles, useTermsState } from "./hooks";
+import { useProgressData } from "./lib/data";
+import { resolveCard, termIdsOf, type ReviewCard } from "./lib/review";
+import { pickNewTerms } from "./lib/newTerms";
+import { dueCards, termCard } from "./lib/srs";
+import { SignInNotice } from "./parts";
 
 const SESSION = 20;
+const NEW_BATCH = 10;
 
 export default function ReviewPage() {
   const auth = useAuth();
@@ -19,54 +24,169 @@ export default function ReviewPage() {
   const roles = useRoles();
   const index = useIndex();
   const bank = useQuestions();
-  const [session, setSession] = useState<{ ids: string[]; i: number; right: number } | null>(null);
+  const [session, setSession] = useState<{
+    ids: string[];
+    i: number;
+    right: number;
+  } | null>(null);
+  const [params] = useSearchParams();
+  const addId = params.get("add");
+  const [domain, setDomain] = useState("");
+  const glossary = useAsync("review-glossary", loadGlossary);
+  const domains = useAsync("review-domains", loadDomains);
   const now = useMemo(() => new Date(), []);
-  const due = useMemo(() => dueCards(data.srs, now, SESSION).map((c) => c.card_id), [data.srs, now]);
-  const { terms, ready: termsReady } = useTermsState(termIdsOf(session?.ids ?? due));
+  const due = useMemo(
+    () => dueCards(data.srs, now, SESSION).map((c) => c.card_id),
+    [data.srs, now],
+  );
+  const { terms, ready: termsReady } = useTermsState(
+    termIdsOf(session?.ids ?? due),
+  );
 
   const ctx = useMemo(
     () =>
-      roles.status === 'ready' && index.status === 'ready' && bank.status === 'ready' && termsReady
-        ? { lessons: new Map(index.data.lessons.map((l) => [l.id, l])), skills: roles.data.skills, bank: new Map(bank.data.map((q) => [q.id, q])), terms }
+      roles.status === "ready" &&
+      index.status === "ready" &&
+      bank.status === "ready" &&
+      termsReady
+        ? {
+            lessons: new Map(index.data.lessons.map((l) => [l.id, l])),
+            skills: roles.data.skills,
+            bank: new Map(bank.data.map((q) => [q.id, q])),
+            terms,
+          }
         : null,
     [roles, index, bank, terms, termsReady],
   );
-  const cards = useMemo(() => (ctx && session ? session.ids.map((id) => resolveCard(id, ctx)).filter((c): c is ReviewCard => !!c) : []), [ctx, session]);
+  const cards = useMemo(
+    () =>
+      ctx && session
+        ? session.ids
+            .map((id) => resolveCard(id, ctx))
+            .filter((c): c is ReviewCard => !!c)
+        : [],
+    [ctx, session],
+  );
 
   let body;
-  if (auth.status === 'anon') {
+  if (auth.status === "anon") {
     body = (
       <>
         <SignInNotice />
-        <EmptyState icon={<Layers />} title="החזרות המרווחות נשמרות בחשבון" hint="אחרי שתתחברו, כל שיעור שתסיימו יוסיף קלפים לחזרה." />
+        <EmptyState
+          icon={<Layers />}
+          title="החזרות המרווחות נשמרות בחשבון"
+          hint="אחרי שתתחברו, כל שיעור שתסיימו יוסיף קלפים לחזרה."
+        />
       </>
     );
-  } else if (data.status === 'loading' || !ctx) {
+  } else if (data.status === "loading" || !ctx) {
     body = <SkeletonBlock lines={5} />;
   } else if (!session) {
+    const known = new Set(data.srs.map((c) => c.card_id));
+    const done = new Set(
+      Object.entries(data.results)
+        .filter(([, r]) => r.completed)
+        .map(([id]) => id),
+    );
+    const pool = glossary.status === "ready" ? glossary.value : [];
+    const fresh = pickNewTerms(pool, known, {
+      domain: domain || null,
+      limit: NEW_BATCH,
+      doneLessons: done,
+    });
+    const addTerm =
+      addId && glossary.status === "ready"
+        ? glossary.value.find((t) => t.id === addId)
+        : undefined;
     body = (
-      <Panel>
-        <b className="text-md">{due.length === 0 ? 'אין חזרות ממתינות עכשיו' : `${due.length} חזרות ממתינות`}</b>
-        <p className="text-sm text-t2">
-          {data.srs.length === 0 ? 'עוד אין קלפים. כשתסיימו שיעור, המושגים והשאלה שלו נכנסים לכאן.' : `בסך הכול ${data.srs.length} קלפים בחשבון. קלף חוזר אחרי יום, יומיים, 4, 8 ו-16 ימים.`}
-        </p>
-        {due.length > 0 ? (
-          <Button onClick={() => setSession({ ids: due, i: 0, right: 0 })}>התחל חזרה</Button>
-        ) : (
-          <AppLink to="/path" className="no-underline">
-            <Button tabIndex={-1} variant="secondary">
-              למסלול
-            </Button>
-          </AppLink>
+      <>
+        {addTerm && (
+          <Panel>
+            <b className="text-md">הוספת מונח לחזרות: {addTerm.he}</b>
+            <p className="text-sm text-t2">
+              {known.has(termCard(addTerm.id))
+                ? "המונח הזה כבר בחזרות, והוא יחזור כשיגיע זמנו."
+                : "תרגלו אותו עכשיו פעם אחת: אם ידעתם הוא חוזר בעוד יום, ואם לא, מחר, ואחר כך במרווחים גדלים."}
+            </p>
+            {!known.has(termCard(addTerm.id)) && (
+              <Button
+                onClick={() =>
+                  setSession({ ids: [termCard(addTerm.id)], i: 0, right: 0 })
+                }
+                icon={<Plus className="size-4" aria-hidden="true" />}
+              >
+                הוסף ותרגל
+              </Button>
+            )}
+          </Panel>
         )}
-      </Panel>
+        <Panel>
+          <b className="text-md">
+            {due.length === 0
+              ? "אין חזרות ממתינות עכשיו"
+              : `${due.length} חזרות ממתינות`}
+          </b>
+          <p className="text-sm text-t2">
+            {data.srs.length === 0
+              ? "עוד אין קלפים. כשתסיימו שיעור, המושגים והשאלה שלו נכנסים לכאן."
+              : `בסך הכול ${data.srs.length} קלפים בחשבון. קלף חוזר אחרי יום, יומיים, 4, 8 ו-16 ימים.`}
+          </p>
+          {due.length > 0 ? (
+            <Button onClick={() => setSession({ ids: due, i: 0, right: 0 })}>
+              התחל חזרה
+            </Button>
+          ) : (
+            <AppLink to="/path" className="no-underline">
+              <Button tabIndex={-1} variant="secondary">
+                למסלול
+              </Button>
+            </AppLink>
+          )}
+        </Panel>
+        <Panel>
+          <b className="text-md">מונחים חדשים מהמילון</b>
+          <p className="text-sm text-t2">
+            כל מונח שתתרגלו פעם אחת נכנס לחזרות המרווחות ומסונכרן בחשבון. קודם
+            מגיעים מונחי הליבה, ובראשם אלה משיעורים שסיימתם.
+          </p>
+          <label className="grid gap-1 text-sm font-semibold">
+            תחום
+            <select
+              className="min-h-touch rounded-md border border-bd bg-s1 px-2 lg:min-h-ctl-sm"
+              value={domain}
+              onChange={(e) => setDomain(e.target.value)}
+            >
+              <option value="">כל התחומים</option>
+              {domains.status === "ready" &&
+                domains.value.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.he}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <Button
+            variant="secondary"
+            disabled={fresh.length === 0}
+            onClick={() => setSession({ ids: fresh, i: 0, right: 0 })}
+          >
+            {fresh.length === 0
+              ? glossary.status === "loading"
+                ? "טוען מונחים…"
+                : "אין מונחים חדשים בתחום הזה"
+              : `תרגלו ${fresh.length} מונחים חדשים`}
+          </Button>
+        </Panel>
+      </>
     );
   } else if (session.i >= cards.length) {
     body = (
       <Panel>
         <h2 className="text-lg font-semibold">סיימתם את החזרה</h2>
         <p className="text-md">
-          ידעתם {session.right} מתוך {cards.length}. הקלפים שלא ידעתם חוזרים מחר.
+          ידעתם {session.right} מתוך {cards.length}. הקלפים שלא ידעתם חוזרים
+          מחר.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -95,15 +215,26 @@ export default function ReviewPage() {
         position={session.i + 1}
         total={cards.length}
         onGrade={(correct) => {
-          track('srs_review', card.id, { correct, ...(card.skill ? { skill: card.skill } : {}), ...(card.term ? { term: card.term } : {}) });
-          setSession((s) => (s ? { ...s, i: s.i + 1, right: s.right + (correct ? 1 : 0) } : s));
+          track("srs_review", card.id, {
+            correct,
+            ...(card.skill ? { skill: card.skill } : {}),
+            ...(card.term ? { term: card.term } : {}),
+          });
+          setSession((s) =>
+            s ? { ...s, i: s.i + 1, right: s.right + (correct ? 1 : 0) } : s,
+          );
         }}
       />
     );
   }
 
   return (
-    <AreaPage title="חזרות מרווחות" lead="שיטת ליטנר: חמש קופסאות, ומה שקשה חוזר בתדירות גבוהה יותר." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות">
+    <AreaPage
+      title="חזרות מרווחות"
+      lead="שיטת ליטנר: חמש קופסאות, ומה שקשה חוזר בתדירות גבוהה יותר."
+      nav={PROGRESS_NAV}
+      navLabel="דפי ההתקדמות"
+    >
       {body}
     </AreaPage>
   );
