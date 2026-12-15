@@ -84,7 +84,8 @@ describe('TermPage', () => {
   it('shows the definition, the extended entry, related entries and the lessons that teach it', async () => {
     render(<Wrap path="/term/scd2"><TermPage params={{ id: 'scd2' }} /></Wrap>);
     expect(await screen.findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
-    expect(await screen.findByText('הסבר מורחב')).toBeInTheDocument();
+    // the entry is re-rendered with term links once the glossary has loaded, so wait for the final DOM
+    await waitFor(() => expect(screen.getByText('הסבר מורחב')).toBeInTheDocument());
     expect(await screen.findByRole('link', { name: 'תזמור' })).toHaveAttribute('href', '/term/orchestration');
     expect(await screen.findByRole('link', { name: 'איך דימנשן זוכר את העבר' })).toHaveAttribute('href', '/lesson/m05-l3');
   });
