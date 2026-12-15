@@ -1,0 +1,87 @@
+id: sql-147
+lang: sql
+title_he: מספר סוכנים בכל עומק בהיררכיה לפי סוכנות
+difficulty: hard
+topics:
+- recursive-cte
+- group-by
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: 'בנו את ההיררכיה של הסוכנים (מנהלים עליונים בעומק 0) והחזירו agency_id, depth ו-agents: כמה סוכנים בכל עומק
+  בתוך כל סוכנות. ממוינים לפי agency_id, depth.'
+starter: |
+  WITH RECURSIVE h(agent_id, agency_id, depth) AS (
+    -- בסיס ורקורסיה
+  )
+  SELECT agency_id, depth, COUNT(*) AS agents
+  FROM h
+  GROUP BY agency_id, depth
+  ORDER BY agency_id, depth;
+hints:
+- 'בסיס: מי שאין לו ממונה, עומק 0.'
+- בכל צעד מוסיפים את הכפופים ומעלים עומק ב-1.
+- 'הצורה: SELECT agent_id, agency_id, 0 FROM agents WHERE upline_agent_id IS NULL UNION ALL SELECT a.agent_id, a.agency_id,
+  h.depth + 1 FROM h JOIN agents a ON a.upline_agent_id = h.agent_id'
+solution: |
+  WITH RECURSIVE h(agent_id, agency_id, depth) AS (
+    SELECT agent_id, agency_id, 0 FROM agents WHERE upline_agent_id IS NULL
+    UNION ALL
+    SELECT a.agent_id, a.agency_id, h.depth + 1
+    FROM h
+    JOIN agents a ON a.upline_agent_id = h.agent_id
+  )
+  SELECT agency_id, depth, COUNT(*) AS agents
+  FROM h
+  GROUP BY agency_id, depth
+  ORDER BY agency_id, depth;
+expected:
+  columns:
+  - agency_id
+  - depth
+  - agents
+  rows:
+  - - AGY01
+    - 0
+    - 1
+  - - AGY01
+    - 1
+    - 1
+  - - AGY01
+    - 2
+    - 2
+  - - AGY01
+    - 3
+    - 2
+  - - AGY02
+    - 0
+    - 1
+  - - AGY02
+    - 1
+    - 2
+  - - AGY02
+    - 2
+    - 2
+  - - AGY03
+    - 0
+    - 1
+  - - AGY03
+    - 1
+    - 1
+  - - AGY03
+    - 2
+    - 1
+compare:
+  mode: ordered
+diagnostics: []
+explanation: הרקורסיה עוברת רמה אחרי רמה עד שאין עוד כפופים. חשוב להבטיח שאין מעגלים בנתונים, אחרת צריך מגבלת עומק.
+interviewer_checks: שואלים איך מגינים מפני מעגל בהיררכיה.
+spark_note: ב-Spark OSS בדקו תמיכה ב-WITH RECURSIVE לפי גרסה (נתמך ב-Databricks Runtime עדכני).
+lessons:
+- m25-l5
+verified: '2026-12-15'
+status: ready

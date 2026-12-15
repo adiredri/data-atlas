@@ -1,0 +1,118 @@
+id: sql-109
+lang: sql
+title_he: שינוי בתשלום לעומת התקופה הקודמת
+difficulty: medium
+topics:
+- window-function
+- cte
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'החזירו agent_id, pay_period ו-delta: ההפרש בין התשלום הנוכחי לתשלום הקודם של אותו סוכן, מעוגל לשתי ספרות.
+  השמיטו תקופה ראשונה (אין קודם). ממוינים לפי agent_id, pay_period.'
+starter: |
+  WITH x AS (
+    SELECT agent_id, pay_period, net_payment_amount,
+           -- השלימו: התשלום הקודם
+    FROM payments
+  )
+  SELECT agent_id, pay_period, ROUND(0, 2) AS delta
+  FROM x
+  ORDER BY agent_id, pay_period;
+hints:
+- חישוב על LAG חייב לעבור דרך CTE או תת-שאילתה, כי אי אפשר לסנן על חלון ב-WHERE.
+- אחרי שיש עמודת prev, מסננים WHERE prev IS NOT NULL.
+- 'הצורה: delta = ROUND(net_payment_amount - prev, 2)'
+solution: |
+  WITH x AS (
+    SELECT agent_id, pay_period, net_payment_amount,
+           LAG(net_payment_amount) OVER (PARTITION BY agent_id ORDER BY pay_period) AS prev
+    FROM payments
+  )
+  SELECT agent_id, pay_period, ROUND(net_payment_amount - prev, 2) AS delta
+  FROM x
+  WHERE prev IS NOT NULL
+  ORDER BY agent_id, pay_period;
+expected:
+  columns:
+  - agent_id
+  - pay_period
+  - delta
+  rows:
+  - - AGT001
+    - 2026-10
+    - 196.72
+  - - AGT001
+    - 2026-11
+    - 1563.69
+  - - AGT002
+    - 2026-10
+    - -115.51
+  - - AGT003
+    - 2026-10
+    - 1219.06
+  - - AGT003
+    - 2026-11
+    - 3497.65
+  - - AGT004
+    - 2026-10
+    - 278.92
+  - - AGT004
+    - 2026-11
+    - -1631.8
+  - - AGT005
+    - 2026-10
+    - -589.54
+  - - AGT005
+    - 2026-11
+    - 507.74
+  - - AGT006
+    - 2026-10
+    - -121.6
+  - - AGT006
+    - 2026-11
+    - 264.0
+  - - AGT007
+    - 2026-10
+    - -1693.58
+  - - AGT008
+    - 2026-10
+    - 64.35
+  - - AGT008
+    - 2026-11
+    - -217.15
+  - - AGT009
+    - 2026-10
+    - -11.33
+  - - AGT009
+    - 2026-11
+    - -98.86
+  - - AGT010
+    - 2026-10
+    - 1289.12
+  - - AGT011
+    - 2026-10
+    - -865.24
+  - - AGT012
+    - 2026-10
+    - -577.02
+  - - AGT013
+    - 2026-11
+    - -97.68
+  - - AGT014
+    - 2026-10
+    - -3257.6
+compare:
+  mode: ordered
+diagnostics: []
+explanation: פונקציית חלון מחושבת אחרי WHERE, ולכן סינון על התוצאה שלה דורש שכבה נוספת. זו שאלת ראיון קלאסית.
+interviewer_checks: 'מחפשים הבנה של סדר הביצוע: FROM, WHERE, GROUP BY, חלונות, SELECT.'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

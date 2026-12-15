@@ -1,0 +1,84 @@
+id: sql-116
+lang: sql
+title_he: מיקום יחסי של פוליסות רכב
+difficulty: medium
+topics:
+- window-function
+- ranking
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: 'עבור פוליסות במוצר AUTO החזירו policy_id, annual_premium ו-pct_rank: PERCENT_RANK לפי annual_premium עולה
+  (policy_id שובר שוויון), מעוגל לשלוש ספרות. ממוינים לפי policy_id.'
+starter: |
+  SELECT policy_id, annual_premium,
+    -- השלימו: pct_rank
+  FROM policies
+  WHERE product_id = 'AUTO'
+  ORDER BY policy_id;
+hints:
+- PERCENT_RANK נותן ערך בין 0 ל-1.
+- הסינון ב-WHERE קורה לפני החלון, לכן הדירוג הוא רק בתוך AUTO.
+- 'הצורה: ROUND(PERCENT_RANK() OVER (ORDER BY annual_premium, policy_id), 3)'
+solution: |
+  SELECT policy_id, annual_premium,
+    ROUND(PERCENT_RANK() OVER (ORDER BY annual_premium, policy_id), 3) AS pct_rank
+  FROM policies
+  WHERE product_id = 'AUTO'
+  ORDER BY policy_id;
+expected:
+  columns:
+  - policy_id
+  - annual_premium
+  - pct_rank
+  rows:
+  - - POL0002
+    - 2510.0
+    - 0.909
+  - - POL0004
+    - 2210.0
+    - 0.727
+  - - POL0008
+    - 1000.0
+    - 0.091
+  - - POL0026
+    - 1150.0
+    - 0.182
+  - - POL0027
+    - 890.0
+    - 0.0
+  - - POL0034
+    - 1590.0
+    - 0.273
+  - - POL0037
+    - 1840.0
+    - 0.455
+  - - POL0043
+    - 2300.0
+    - 0.818
+  - - POL0047
+    - 2100.0
+    - 0.636
+  - - POL0050
+    - 1790.0
+    - 0.364
+  - - POL0053
+    - 2530.0
+    - 1.0
+  - - POL0056
+    - 2090.0
+    - 0.545
+compare:
+  mode: ordered
+diagnostics: []
+explanation: הערך הנמוך ביותר מקבל 0 והגבוה ביותר מקבל 1. ה-WHERE חל לפני החלון, ולכן המיקום יחסי רק לפוליסות הרכב.
+interviewer_checks: בודקים שהמועמד יודע שסינון לפני חלון משנה את הדירוג.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,66 @@
+id: sql-126
+lang: sql
+title_he: עסקאות לפי הדרגה בזמן העסקה
+difficulty: hard
+topics:
+- scd2
+- as-of-join
+- group-by
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: לכל עסקה בטבלה commission_transactions מצאו את דרגת הסוכן בתאריך העסקה (לפי הטווחים). החזירו tier, transactions
+  (כמה עסקאות) ו-total_commission (סכום commission_amount, מעוגל לשתי ספרות). ממוינים לפי tier.
+starter: |
+  SELECT h.tier, COUNT(*) AS transactions, ROUND(SUM(t.commission_amount), 2) AS total_commission
+  FROM commission_transactions t
+  JOIN agent_tier_history h
+    ON h.agent_id = t.agent_id
+   -- השלימו את תנאי הטווח
+  GROUP BY h.tier
+  ORDER BY h.tier;
+hints:
+- צירוף לפי טווח ולא לפי שוויון.
+- התאריך בין תחילת הטווח לסופו.
+- 'הצורה: AND t.transaction_date BETWEEN h.effective_start_date AND COALESCE(h.effective_end_date, ''9999-12-31'')'
+solution: |
+  SELECT h.tier, COUNT(*) AS transactions, ROUND(SUM(t.commission_amount), 2) AS total_commission
+  FROM commission_transactions t
+  JOIN agent_tier_history h
+    ON h.agent_id = t.agent_id
+   AND t.transaction_date BETWEEN h.effective_start_date AND COALESCE(h.effective_end_date, '9999-12-31')
+  GROUP BY h.tier
+  ORDER BY h.tier;
+expected:
+  columns:
+  - tier
+  - transactions
+  - total_commission
+  rows:
+  - - Bronze
+    - 21
+    - 9453.26
+  - - Gold
+    - 31
+    - 8089.05
+  - - Platinum
+    - 8
+    - 3261.05
+  - - Silver
+    - 36
+    - 8030.32
+compare:
+  mode: ordered
+diagnostics: []
+explanation: צירוף לפי is_current היה משייך עסקאות ישנות לדרגה של היום ומעוות את הדוח. צירוף נקודתי בזמן שומר על
+  האמת ההיסטורית.
+interviewer_checks: מבקשים להסביר למה point-in-time join חשוב בדוחות היסטוריים.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l2
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,70 @@
+id: sql-138
+lang: sql
+title_he: סוכנים עם יותר פוליסות מהממונה
+difficulty: hard
+topics:
+- self-join
+- cte
+- group-by
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו agent_id, policies (מספר הפוליסות שלו), upline_agent_id ו-upline_policies, רק לסוכנים שיש להם יותר
+  פוליסות מהממונה שלהם. סוכן בלי פוליסות נחשב 0. ממוינים לפי agent_id.
+starter: |
+  WITH c AS (
+    SELECT a.agent_id, a.upline_agent_id, COUNT(p.policy_id) AS policies
+    FROM agents a
+    LEFT JOIN policies p ON p.agent_id = a.agent_id
+    GROUP BY a.agent_id, a.upline_agent_id
+  )
+  SELECT s.agent_id, s.policies, s.upline_agent_id, m.policies AS upline_policies
+  FROM c s
+  -- השלימו
+  ORDER BY s.agent_id;
+hints:
+- מצרפים את ה-CTE לעצמו.
+- הממונה הוא s.upline_agent_id.
+- 'הצורה: JOIN c m ON m.agent_id = s.upline_agent_id WHERE s.policies > m.policies'
+solution: |
+  WITH c AS (
+    SELECT a.agent_id, a.upline_agent_id, COUNT(p.policy_id) AS policies
+    FROM agents a
+    LEFT JOIN policies p ON p.agent_id = a.agent_id
+    GROUP BY a.agent_id, a.upline_agent_id
+  )
+  SELECT s.agent_id, s.policies, s.upline_agent_id, m.policies AS upline_policies
+  FROM c s
+  JOIN c m ON m.agent_id = s.upline_agent_id
+  WHERE s.policies > m.policies
+  ORDER BY s.agent_id;
+expected:
+  columns:
+  - agent_id
+  - policies
+  - upline_agent_id
+  - upline_policies
+  rows:
+  - - AGT002
+    - 6
+    - AGT001
+    - 5
+  - - AGT007
+    - 5
+    - AGT006
+    - 0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: COUNT(p.policy_id) ולא COUNT(*) לצד LEFT JOIN, אחרת סוכן בלי פוליסות נספר כ-1. את ה-CTE אפשר להשתמש
+  בו פעמיים באותה שאילתה.
+interviewer_checks: בודקים COUNT(*) מול COUNT(col) אחרי LEFT JOIN.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l4
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,104 @@
+id: sql-124
+lang: sql
+title_he: הדרגה הנוכחית של כל סוכן
+difficulty: easy
+topics:
+- scd2
+- join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: 'החזירו agent_id, first_name, last_name ו-tier: הדרגה הנוכחית (is_current = 1) של כל סוכן שיש לו רשומה כזו.
+  ממוינים לפי agent_id.'
+starter: |
+  SELECT a.agent_id, a.first_name, a.last_name, h.tier
+  FROM agents a
+  -- השלימו
+  ORDER BY a.agent_id;
+hints:
+- מצרפים לטבלת ההיסטוריה.
+- 'תנאי הצירוף: אותו agent_id.'
+- 'הצורה: JOIN agent_tier_history h ON h.agent_id = a.agent_id AND h.is_current = 1'
+solution: |
+  SELECT a.agent_id, a.first_name, a.last_name, h.tier
+  FROM agents a
+  JOIN agent_tier_history h ON h.agent_id = a.agent_id AND h.is_current = 1
+  ORDER BY a.agent_id;
+expected:
+  columns:
+  - agent_id
+  - first_name
+  - last_name
+  - tier
+  rows:
+  - - AGT001
+    - Noa
+    - Levi
+    - Platinum
+  - - AGT002
+    - Daniel
+    - Mizrahi
+    - Gold
+  - - AGT003
+    - Maya
+    - Katz
+    - Gold
+  - - AGT004
+    - Omer
+    - Peretz
+    - Silver
+  - - AGT005
+    - Tamar
+    - Biton
+    - Silver
+  - - AGT006
+    - Yossi
+    - Azulay
+    - Silver
+  - - AGT007
+    - Lior
+    - Friedman
+    - Silver
+  - - AGT008
+    - Shira
+    - Dahan
+    - Gold
+  - - AGT009
+    - Amir
+    - Cohen
+    - Silver
+  - - AGT010
+    - Rotem
+    - Shapiro
+    - Bronze
+  - - AGT011
+    - Gal
+    - Navon
+    - Bronze
+  - - AGT012
+    - Eden
+    - Barak
+    - Bronze
+  - - AGT013
+    - Itai
+    - Golan
+    - Bronze
+  - - AGT014
+    - Roni
+    - Segal
+    - Bronze
+compare:
+  mode: ordered
+diagnostics: []
+explanation: התנאי is_current בתוך ה-ON ולא ב-WHERE חשוב בצירוף חיצוני. כאן זה צירוף פנימי, ולכן שניהם שקולים, אבל
+  ההרגל נכון.
+interviewer_checks: בודקים שהמועמד זוכר שב-SCD2 יש כמה שורות לכל מפתח, ובוחר את הנוכחית.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l2
+verified: '2026-12-15'
+status: ready

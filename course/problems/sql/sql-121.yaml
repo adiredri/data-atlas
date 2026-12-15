@@ -1,0 +1,105 @@
+id: sql-121
+lang: sql
+title_he: הפערים בפעילות
+difficulty: hard
+topics:
+- gaps-and-islands
+- window-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: 'לכל סוכן מצאו פערים: ימים שבהם לא הייתה פעילות בין שני ימי פעילות. החזירו agent_id, gap_start (היום הראשון
+  ללא פעילות), gap_end (היום האחרון ללא פעילות) ו-missing_days. ממוינים לפי agent_id, gap_start.'
+starter: |
+  WITH n AS (
+    SELECT agent_id, activity_date,
+           -- השלימו: next_date
+    FROM agent_activity_days
+  )
+  SELECT agent_id,
+         DATE(activity_date, '+1 day') AS gap_start,
+         DATE(next_date, '-1 day') AS gap_end,
+         0 AS missing_days
+  FROM n
+  ORDER BY agent_id, gap_start;
+hints:
+- LEAD נותן את יום הפעילות הבא.
+- פער קיים כשההפרש לתאריך הבא גדול מיום אחד.
+- missing_days = CAST(JULIANDAY(next_date) - JULIANDAY(activity_date) AS INTEGER) - 1, וסינון WHERE next_date IS
+  NOT NULL AND missing_days > 0
+solution: |
+  WITH n AS (
+    SELECT agent_id, activity_date,
+           LEAD(activity_date) OVER (PARTITION BY agent_id ORDER BY activity_date) AS next_date
+    FROM agent_activity_days
+  )
+  SELECT agent_id,
+         DATE(activity_date, '+1 day') AS gap_start,
+         DATE(next_date, '-1 day') AS gap_end,
+         CAST(JULIANDAY(next_date) - JULIANDAY(activity_date) AS INTEGER) - 1 AS missing_days
+  FROM n
+  WHERE next_date IS NOT NULL
+    AND JULIANDAY(next_date) - JULIANDAY(activity_date) > 1
+  ORDER BY agent_id, gap_start;
+expected:
+  columns:
+  - agent_id
+  - gap_start
+  - gap_end
+  - missing_days
+  rows:
+  - - AGT001
+    - '2026-11-05'
+    - '2026-11-08'
+    - 4
+  - - AGT001
+    - '2026-11-11'
+    - '2026-11-11'
+    - 1
+  - - AGT001
+    - '2026-11-17'
+    - '2026-11-23'
+    - 7
+  - - AGT002
+    - '2026-11-03'
+    - '2026-11-03'
+    - 1
+  - - AGT002
+    - '2026-11-07'
+    - '2026-11-08'
+    - 2
+  - - AGT002
+    - '2026-11-13'
+    - '2026-11-17'
+    - 5
+  - - AGT003
+    - '2026-11-10'
+    - '2026-11-16'
+    - 7
+  - - AGT003
+    - '2026-11-19'
+    - '2026-11-25'
+    - 7
+  - - AGT007
+    - '2026-11-04'
+    - '2026-11-09'
+    - 6
+  - - AGT007
+    - '2026-11-14'
+    - '2026-11-22'
+    - 9
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'הפער הוא ההפך של רצף: כל זוג ימים עוקבים עם הפרש גדול מ-1 מגדיר טווח של ימים חסרים. הגישה הזו לא דורשת
+  שלד תאריכים.'
+interviewer_checks: שואלים איך זה נראה עם date spine ו-anti join, ומה היתרון של LEAD.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l1
+verified: '2026-12-15'
+status: ready

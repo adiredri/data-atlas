@@ -1,0 +1,60 @@
+id: sql-141
+lang: sql
+title_he: סוכנים עם יותר מארבע פוליסות
+difficulty: easy
+topics:
+- group-by
+- having
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו agent_id ו-policies (מספר הפוליסות) לסוכנים שיש להם יותר מארבע פוליסות. ממוינים לפי policies יורד
+  ואז agent_id.
+starter: |
+  SELECT agent_id, COUNT(*) AS policies
+  FROM policies
+  -- השלימו
+  ORDER BY policies DESC, agent_id;
+hints:
+- מקבצים לפי סוכן.
+- מסננים קבוצות אחרי הספירה.
+- 'הצורה: GROUP BY agent_id HAVING COUNT(*) > 4'
+solution: |
+  SELECT agent_id, COUNT(*) AS policies
+  FROM policies
+  GROUP BY agent_id
+  HAVING COUNT(*) > 4
+  ORDER BY policies DESC, agent_id;
+expected:
+  columns:
+  - agent_id
+  - policies
+  rows:
+  - - AGT002
+    - 6
+  - - AGT009
+    - 6
+  - - AGT001
+    - 5
+  - - AGT003
+    - 5
+  - - AGT004
+    - 5
+  - - AGT005
+    - 5
+  - - AGT007
+    - 5
+compare:
+  mode: ordered
+diagnostics: []
+explanation: HAVING מסנן אחרי צבירה, ו-WHERE לפניה. תנאי על COUNT אפשרי רק ב-HAVING.
+interviewer_checks: שאלה פשוטה שבודקת שהמועמד לא כותב COUNT בתוך WHERE.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l5
+verified: '2026-12-15'
+status: ready

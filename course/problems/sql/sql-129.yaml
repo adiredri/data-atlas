@@ -1,0 +1,87 @@
+id: sql-129
+lang: sql
+title_he: בדיקת רציפות בהיסטוריית הדרגות
+difficulty: medium
+topics:
+- scd2
+- window-function
+- data-quality
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: 'בדקו תקינות של טבלת ההיסטוריה: לכל סוכן החזירו agent_id ו-ok, כאשר ok הוא 1 אם כל רשומה מתחילה ביום שאחרי
+  הסיום של הרשומה הקודמת של אותו סוכן (בלי פער ובלי חפיפה), ו-0 אחרת. ממוינים לפי agent_id.'
+starter: |
+  WITH c AS (
+    SELECT agent_id, effective_start_date,
+           -- השלימו: prev_end
+    FROM agent_tier_history
+  )
+  SELECT agent_id, 1 AS ok
+  FROM c
+  GROUP BY agent_id
+  ORDER BY agent_id;
+hints:
+- LAG על effective_end_date.
+- רשומה ראשונה של סוכן אין לה קודמת, ולכן היא תקינה.
+- 'הצורה: ok = MIN(CASE WHEN prev_end IS NULL OR DATE(prev_end, ''+1 day'') = effective_start_date THEN 1 ELSE 0
+  END)'
+solution: |
+  WITH c AS (
+    SELECT agent_id, effective_start_date,
+           LAG(effective_end_date) OVER (PARTITION BY agent_id ORDER BY effective_start_date) AS prev_end
+    FROM agent_tier_history
+  )
+  SELECT agent_id,
+         MIN(CASE WHEN prev_end IS NULL OR DATE(prev_end, '+1 day') = effective_start_date THEN 1 ELSE 0 END) AS ok
+  FROM c
+  GROUP BY agent_id
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - ok
+  rows:
+  - - AGT001
+    - 1
+  - - AGT002
+    - 1
+  - - AGT003
+    - 1
+  - - AGT004
+    - 1
+  - - AGT005
+    - 1
+  - - AGT006
+    - 1
+  - - AGT007
+    - 1
+  - - AGT008
+    - 1
+  - - AGT009
+    - 1
+  - - AGT010
+    - 1
+  - - AGT011
+    - 1
+  - - AGT012
+    - 1
+  - - AGT013
+    - 1
+  - - AGT014
+    - 1
+compare:
+  mode: ordered
+diagnostics: []
+explanation: בדיקות איכות על SCD2 צריכות לגלות פערים וחפיפות. כאן כל הסוכנים תקינים, והשאלה מלמדת לכתוב את הבדיקה
+  כך שתתפוס בעיה אם תופיע.
+interviewer_checks: שואלים איך הופכים את הבדיקה לאסרט בפייפליין.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l4
+verified: '2026-12-15'
+status: ready

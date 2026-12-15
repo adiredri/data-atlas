@@ -1,0 +1,82 @@
+id: sql-142
+lang: sql
+title_he: שיעור ביטולים לכל מוצר
+difficulty: medium
+topics:
+- case-expression
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: לכל product_id החזירו policies (כמה פוליסות), cancelled (כמה במצב Cancelled) ו-cancel_rate (cancelled חלקי
+  policies באחוזים, ספרה אחת). ממוינים לפי cancel_rate יורד ואז product_id.
+starter: |
+  SELECT product_id, COUNT(*) AS policies,
+    -- השלימו: cancelled, cancel_rate
+  FROM policies
+  GROUP BY product_id
+  ORDER BY cancel_rate DESC, product_id;
+hints:
+- SUM של CASE סופר שורות מתאימות.
+- 100.0 כדי להימנע מחלוקה שלמה.
+- 'הצורה: ROUND(100.0 * SUM(CASE WHEN policy_status = ''Cancelled'' THEN 1 ELSE 0 END) / COUNT(*), 1)'
+solution: |
+  SELECT product_id, COUNT(*) AS policies,
+    SUM(CASE WHEN policy_status = 'Cancelled' THEN 1 ELSE 0 END) AS cancelled,
+    ROUND(100.0 * SUM(CASE WHEN policy_status = 'Cancelled' THEN 1 ELSE 0 END) / COUNT(*), 1) AS cancel_rate
+  FROM policies
+  GROUP BY product_id
+  ORDER BY cancel_rate DESC, product_id;
+expected:
+  columns:
+  - product_id
+  - policies
+  - cancelled
+  - cancel_rate
+  rows:
+  - - RENT
+    - 2
+    - 1
+    - 50.0
+  - - HOME
+    - 10
+    - 2
+    - 20.0
+  - - HLTH
+    - 18
+    - 3
+    - 16.7
+  - - UMB
+    - 6
+    - 1
+    - 16.7
+  - - AUTO
+    - 12
+    - 0
+    - 0.0
+  - - LTERM
+    - 8
+    - 0
+    - 0.0
+  - - LWHOLE
+    - 2
+    - 0
+    - 0.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    ne: 7
+  message_he: 'שימו לב לחלוקה שלמה: כפלו ב-100.0 לפני החלוקה.'
+explanation: חלוקה בשלמים נותנת 0 בהרבה מנועים. הכפלה ב-100.0 מכריחה חישוב עשרוני.
+interviewer_checks: 'מלכודת: חלוקה שלמה.'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l5
+verified: '2026-12-15'
+status: ready

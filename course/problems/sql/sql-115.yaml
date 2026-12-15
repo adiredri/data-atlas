@@ -1,0 +1,94 @@
+id: sql-115
+lang: sql
+title_he: הפוליסה הראשונה והאחרונה של כל סוכן
+difficulty: hard
+topics:
+- window-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: 'לכל סוכן שיש לו פוליסות החזירו agent_id, first_policy ו-last_policy: ה-policy_id של הפוליסה הראשונה והאחרונה
+  לפי issue_date (שוויון לפי policy_id). שורה אחת לכל סוכן, ממוינים לפי agent_id.'
+starter: |
+  SELECT DISTINCT agent_id,
+    -- השלימו: first_policy, last_policy
+  FROM policies
+  ORDER BY agent_id;
+hints:
+- FIRST_VALUE ו-LAST_VALUE עם אותו חלון.
+- 'מלכודת: LAST_VALUE בברירת המחדל רואה רק עד השורה הנוכחית.'
+- הוסיפו ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+solution: |
+  SELECT DISTINCT agent_id,
+    FIRST_VALUE(policy_id) OVER w AS first_policy,
+    LAST_VALUE(policy_id) OVER w AS last_policy
+  FROM policies
+  WINDOW w AS (
+    PARTITION BY agent_id ORDER BY issue_date, policy_id
+    ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+  )
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - first_policy
+  - last_policy
+  rows:
+  - - AGT001
+    - POL0001
+    - POL0052
+  - - AGT002
+    - POL0002
+    - POL0057
+  - - AGT003
+    - POL0003
+    - POL0056
+  - - AGT004
+    - POL0007
+    - POL0046
+  - - AGT005
+    - POL0004
+    - POL0051
+  - - AGT007
+    - POL0005
+    - POL0043
+  - - AGT008
+    - POL0009
+    - POL0045
+  - - AGT009
+    - POL0006
+    - POL0049
+  - - AGT010
+    - POL0027
+    - POL0048
+  - - AGT011
+    - POL0008
+    - POL0038
+  - - AGT012
+    - POL0017
+    - POL0050
+  - - AGT013
+    - POL0012
+    - POL0058
+  - - AGT014
+    - POL0022
+    - POL0028
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    ne: 13
+  message_he: 'שימו לב ל-LAST_VALUE: בלי מסגרת מפורשת הוא מחזיר את השורה הנוכחית ולא את האחרונה בקבוצה.'
+explanation: בלי מסגרת מפורשת LAST_VALUE מחזיר את השורה הנוכחית, כי המסגרת נגמרת בה. זו אחת המלכודות הידועות ביותר
+  של פונקציות חלון.
+interviewer_checks: 'מלכודת ראיון: מבקשים להסביר למה LAST_VALUE "לא עובד".'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready

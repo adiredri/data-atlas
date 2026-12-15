@@ -1,0 +1,52 @@
+id: sql-127
+lang: sql
+title_he: סוכנים שעלו בדרגה יותר מפעם אחת
+difficulty: medium
+topics:
+- scd2
+- having
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: 'החזירו agent_id ו-changes: כמה שינויי דרגה היו לסוכן (מספר הרשומות פחות 1), רק למי שהיו לו שני שינויים
+  או יותר. ממוינים לפי agent_id.'
+starter: |
+  SELECT agent_id, COUNT(*) - 1 AS changes
+  FROM agent_tier_history
+  GROUP BY agent_id
+  -- השלימו
+  ORDER BY agent_id;
+hints:
+- סינון על תוצאת צבירה נעשה ב-HAVING.
+- שינוי = רשומה נוספת.
+- 'הצורה: HAVING COUNT(*) - 1 >= 2'
+solution: |
+  SELECT agent_id, COUNT(*) - 1 AS changes
+  FROM agent_tier_history
+  GROUP BY agent_id
+  HAVING COUNT(*) - 1 >= 2
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - changes
+  rows:
+  - - AGT008
+    - 2
+  - - AGT009
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: HAVING מסנן קבוצות אחרי הצבירה, ו-WHERE מסנן שורות לפניה. בטבלת SCD2 מספר הרשומות פחות אחד הוא מספר
+  השינויים.
+interviewer_checks: בודקים WHERE מול HAVING.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l5
+verified: '2026-12-15'
+status: ready

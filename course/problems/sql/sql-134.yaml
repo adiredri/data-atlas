@@ -1,0 +1,64 @@
+id: sql-134
+lang: sql
+title_he: אירועי גבייה ללא כפילויות
+difficulty: medium
+topics:
+- deduplication
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: בטבלת payment_events יש אירועים שהתקבלו פעמיים. החזירו event_type ו-events (כמה אירועים ייחודיים לפי event_id)
+  ו-total_amount (סכום amount של אירועים ייחודיים, מעוגל לשתי ספרות). ממוינים לפי event_type.
+starter: |
+  WITH u AS (
+    SELECT -- השלימו: שורה אחת לכל event_id
+    FROM payment_events
+  )
+  SELECT event_type, COUNT(*) AS events, ROUND(SUM(amount), 2) AS total_amount
+  FROM u
+  GROUP BY event_type
+  ORDER BY event_type;
+hints:
+- SELECT DISTINCT על כל העמודות מסיר שורות זהות לגמרי.
+- או ROW_NUMBER לפי event_id.
+- 'הצורה: SELECT DISTINCT event_id, event_type, amount'
+solution: |
+  WITH u AS (
+    SELECT DISTINCT event_id, event_type, amount
+    FROM payment_events
+  )
+  SELECT event_type, COUNT(*) AS events, ROUND(SUM(amount), 2) AS total_amount
+  FROM u
+  GROUP BY event_type
+  ORDER BY event_type;
+expected:
+  columns:
+  - event_type
+  - events
+  - total_amount
+  rows:
+  - - CHARGED
+    - 13
+    - 2306.66
+  - - FAILED
+    - 4
+    - 760.0
+  - - REFUNDED
+    - 2
+    - 388.33
+compare:
+  mode: ordered
+diagnostics: []
+explanation: כפילויות זהות לגמרי (at-least-once delivery) נפתרות ב-DISTINCT. אם הכפילויות היו שונות בערך אחד, היינו
+  צריכים ROW_NUMBER וכלל הכרעה.
+interviewer_checks: שואלים על ההבדל בין כפילות מלאה לכפילות לוגית, ועל at-least-once.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l7
+verified: '2026-12-15'
+status: ready

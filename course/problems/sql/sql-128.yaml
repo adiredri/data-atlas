@@ -1,0 +1,68 @@
+id: sql-128
+lang: sql
+title_he: כמה ימים כל דרגה נמשכה
+difficulty: hard
+topics:
+- scd2
+- date-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: 'לכל רשומה בהיסטוריה של סוכן AGT001 עד AGT003 החזירו agent_id, tier ו-days_in_tier: מספר הימים בדרגה, כולל
+  יום ההתחלה. לרשומה פתוחה (ללא תאריך סיום) חשבו עד 2026-12-01. ממוינים לפי agent_id, effective_start_date.'
+starter: |
+  SELECT agent_id, tier,
+    -- השלימו: days_in_tier
+  FROM agent_tier_history
+  WHERE agent_id IN ('AGT001', 'AGT002', 'AGT003')
+  ORDER BY agent_id, effective_start_date;
+hints:
+- תאריך סיום NULL מוחלף בתאריך הייחוס.
+- 'ימים כולל התחלה: הפרש ועוד 1.'
+- 'הצורה: CAST(JULIANDAY(COALESCE(effective_end_date, ''2026-12-01'')) - JULIANDAY(effective_start_date) AS INTEGER)
+  + 1'
+solution: |
+  SELECT agent_id, tier,
+    CAST(JULIANDAY(COALESCE(effective_end_date, '2026-12-01')) - JULIANDAY(effective_start_date) AS INTEGER) + 1 AS days_in_tier
+  FROM agent_tier_history
+  WHERE agent_id IN ('AGT001', 'AGT002', 'AGT003')
+  ORDER BY agent_id, effective_start_date;
+expected:
+  columns:
+  - agent_id
+  - tier
+  - days_in_tier
+  rows:
+  - - AGT001
+    - Gold
+    - 1764
+  - - AGT001
+    - Platinum
+    - 1066
+  - - AGT002
+    - Silver
+    - 2269
+  - - AGT002
+    - Gold
+    - 92
+  - - AGT003
+    - Silver
+    - 901
+  - - AGT003
+    - Gold
+    - 1250
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'הטווחים סגורים בשני הקצוות, ולכן מוסיפים 1. תאריך הייחוס הקבוע חשוב: CURRENT_DATE היה הופך את התוצאה
+  לתלוית-יום ולבלתי ניתנת לבדיקה.'
+interviewer_checks: 'מדגישים דטרמיניזם: לא משתמשים בתאריך של היום בלוגיקה שנבדקת.'
+spark_note: 'ב-Spark SQL: DATEDIFF(end, start) + 1.'
+lessons:
+- m23-l2
+verified: '2026-12-15'
+status: ready

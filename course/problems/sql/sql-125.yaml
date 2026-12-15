@@ -1,0 +1,74 @@
+id: sql-125
+lang: sql
+title_he: הדרגה של כל סוכן ב-30.6.2025
+difficulty: medium
+topics:
+- scd2
+- as-of-join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: 'החזירו agent_id ו-tier: הדרגה של כל סוכן בתאריך 2025-06-30, לפי טווחי התוקף. סוכנים שלא היו קיימים אז לא
+  מופיעים. ממוינים לפי agent_id.'
+starter: |
+  SELECT agent_id, tier
+  FROM agent_tier_history
+  WHERE -- השלימו
+  ORDER BY agent_id;
+hints:
+- בודקים שהתאריך בתוך הטווח.
+- תאריך סיום NULL אומר "עד היום".
+- 'הצורה: ''2025-06-30'' BETWEEN effective_start_date AND COALESCE(effective_end_date, ''9999-12-31'')'
+solution: |
+  SELECT agent_id, tier
+  FROM agent_tier_history
+  WHERE '2025-06-30' BETWEEN effective_start_date AND COALESCE(effective_end_date, '9999-12-31')
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - tier
+  rows:
+  - - AGT001
+    - Platinum
+  - - AGT002
+    - Silver
+  - - AGT003
+    - Gold
+  - - AGT004
+    - Bronze
+  - - AGT005
+    - Silver
+  - - AGT006
+    - Silver
+  - - AGT007
+    - Silver
+  - - AGT008
+    - Silver
+  - - AGT009
+    - Gold
+  - - AGT010
+    - Bronze
+  - - AGT011
+    - Bronze
+  - - AGT012
+    - Bronze
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    ne: 12
+  message_he: 'בדקו את הטיפול ב-effective_end_date שהוא NULL: זו השורה הנוכחית ועליה צריך לכלול.'
+explanation: ה-COALESCE הופך סוף פתוח לתאריך רחוק. בלעדיו, השורה הנוכחית של כל סוכן נפלת החוצה כי NULL אינו עונה
+  על BETWEEN.
+interviewer_checks: 'שאלה קלאסית על SCD2: איך שואלים "מה היה המצב בתאריך X".'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l2
+verified: '2026-12-15'
+status: ready

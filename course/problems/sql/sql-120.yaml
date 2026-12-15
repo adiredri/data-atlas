@@ -1,0 +1,69 @@
+id: sql-120
+lang: sql
+title_he: הרצף הארוך ביותר של כל סוכן
+difficulty: hard
+topics:
+- gaps-and-islands
+- cte
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: 'החזירו לכל סוכן את אורך הרצף הארוך ביותר של ימי פעילות רצופים: agent_id ו-longest_streak. ממוינים לפי longest_streak
+  יורד ואז agent_id.'
+starter: |
+  WITH g AS (
+    SELECT agent_id, activity_date,
+           -- מזהה רצף
+    FROM agent_activity_days
+  ), s AS (
+    SELECT agent_id, grp, COUNT(*) AS days FROM g GROUP BY agent_id, grp
+  )
+  SELECT agent_id, MAX(days) AS longest_streak
+  FROM s
+  GROUP BY agent_id
+  ORDER BY longest_streak DESC, agent_id;
+hints:
+- קודם מזהים רצפים, אחר כך סופרים, ואז לוקחים מקסימום.
+- 'אותו טריק של sql-119: תאריך פחות מספר שורה.'
+- 'הצורה: DATE(activity_date, ''-'' || ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY activity_date) || '' day'')
+  AS grp'
+solution: |
+  WITH g AS (
+    SELECT agent_id, activity_date,
+           DATE(activity_date, '-' || ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY activity_date) || ' day') AS grp
+    FROM agent_activity_days
+  ), s AS (
+    SELECT agent_id, grp, COUNT(*) AS days FROM g GROUP BY agent_id, grp
+  )
+  SELECT agent_id, MAX(days) AS longest_streak
+  FROM s
+  GROUP BY agent_id
+  ORDER BY longest_streak DESC, agent_id;
+expected:
+  columns:
+  - agent_id
+  - longest_streak
+  rows:
+  - - AGT003
+    - 7
+  - - AGT001
+    - 5
+  - - AGT007
+    - 5
+  - - AGT002
+    - 4
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'שלוש שכבות: זיהוי רצף, גודל כל רצף, ומקסימום לכל סוכן. הפיצול ל-CTE-ים הופך את הלוגיקה לקריאה ולניתנת
+  לבדיקה.'
+interviewer_checks: שואלים איך משנים לאחרון (הרצף הנוכחי) במקום הארוך.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l1
+verified: '2026-12-15'
+status: ready

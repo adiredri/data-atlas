@@ -1,0 +1,89 @@
+id: sql-136
+lang: sql
+title_he: שני הסוכנים המובילים בכל סוכנות
+difficulty: hard
+topics:
+- ranking
+- window-function
+- join
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'סכמו commission_amount לכל סוכן, ולכל סוכנות (agency_id) החזירו את שני הסוכנים עם הסכום הגבוה ביותר: agency_id,
+  agent_id, total, rnk. השתמשו ב-ROW_NUMBER (שוויון לפי agent_id). הסכום מעוגל לשתי ספרות. ממוינים לפי agency_id,
+  rnk.'
+starter: |
+  WITH t AS (
+    SELECT a.agency_id, a.agent_id, ROUND(SUM(c.commission_amount), 2) AS total
+    FROM agents a
+    JOIN commission_transactions c ON c.agent_id = a.agent_id
+    GROUP BY a.agency_id, a.agent_id
+  ), r AS (
+    SELECT *, -- השלימו rnk
+    FROM t
+  )
+  SELECT agency_id, agent_id, total, rnk FROM r
+  WHERE rnk <= 2
+  ORDER BY agency_id, rnk;
+hints:
+- קודם צוברים לסוכן, אחר כך מדרגים בתוך הסוכנות.
+- 'הצורה: PARTITION BY agency_id, ORDER BY total DESC.'
+- 'הצורה: ROW_NUMBER() OVER (PARTITION BY agency_id ORDER BY total DESC, agent_id) AS rnk'
+solution: |
+  WITH t AS (
+    SELECT a.agency_id, a.agent_id, ROUND(SUM(c.commission_amount), 2) AS total
+    FROM agents a
+    JOIN commission_transactions c ON c.agent_id = a.agent_id
+    GROUP BY a.agency_id, a.agent_id
+  ), r AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY agency_id ORDER BY total DESC, agent_id) AS rnk
+    FROM t
+  )
+  SELECT agency_id, agent_id, total, rnk FROM r
+  WHERE rnk <= 2
+  ORDER BY agency_id, rnk;
+expected:
+  columns:
+  - agency_id
+  - agent_id
+  - total
+  - rnk
+  rows:
+  - - AGY01
+    - AGT001
+    - 3261.05
+    - 1
+  - - AGY01
+    - AGT014
+    - 3236.0
+    - 2
+  - - AGY02
+    - AGT003
+    - 6165.77
+    - 1
+  - - AGY02
+    - AGT004
+    - 2716.68
+    - 2
+  - - AGY03
+    - AGT007
+    - 2208.58
+    - 1
+  - - AGY03
+    - AGT011
+    - 1588.64
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'שילוב צבירה ודירוג: GROUP BY בשכבה אחת, חלון בשכבה הבאה, וסינון בשכבה אחרונה. זה דפוס Top-N לכל קבוצה.'
+interviewer_checks: שואלים מתי RANK עדיף על ROW_NUMBER כאן.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready

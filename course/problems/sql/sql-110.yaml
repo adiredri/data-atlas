@@ -1,0 +1,152 @@
+id: sql-110
+lang: sql
+title_he: סכום מצטבר לכל סוכן
+difficulty: medium
+topics:
+- window-function
+- running-total
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'החזירו agent_id, pay_period ו-cumulative: הסכום המצטבר של net_payment_amount לאותו סוכן עד התקופה הנוכחית
+  (כולל), מעוגל לשתי ספרות. ממוינים לפי agent_id, pay_period.'
+starter: |
+  SELECT agent_id, pay_period,
+    -- השלימו: cumulative
+  FROM payments
+  ORDER BY agent_id, pay_period;
+hints:
+- SUM אחרי OVER נותן סכום חלון.
+- ORDER BY בתוך החלון הופך אותו למצטבר.
+- 'הצורה: ROUND(SUM(net_payment_amount) OVER (PARTITION BY agent_id ORDER BY pay_period), 2)'
+solution: |
+  SELECT agent_id, pay_period,
+    ROUND(SUM(net_payment_amount) OVER (PARTITION BY agent_id ORDER BY pay_period), 2) AS cumulative
+  FROM payments
+  ORDER BY agent_id, pay_period;
+expected:
+  columns:
+  - agent_id
+  - pay_period
+  - cumulative
+  rows:
+  - - AGT001
+    - 2026-09
+    - 205.84
+  - - AGT001
+    - 2026-10
+    - 608.4
+  - - AGT001
+    - 2026-11
+    - 2574.65
+  - - AGT002
+    - 2026-09
+    - 656.41
+  - - AGT002
+    - 2026-10
+    - 1197.31
+  - - AGT003
+    - 2026-09
+    - 75.4
+  - - AGT003
+    - 2026-10
+    - 1369.86
+  - - AGT003
+    - 2026-11
+    - 6161.97
+  - - AGT004
+    - 2026-09
+    - 882.88
+  - - AGT004
+    - 2026-10
+    - 2044.68
+  - - AGT004
+    - 2026-11
+    - 1574.68
+  - - AGT005
+    - 2026-09
+    - 417.8
+  - - AGT005
+    - 2026-10
+    - 246.06
+  - - AGT005
+    - 2026-11
+    - 582.06
+  - - AGT006
+    - 2026-09
+    - 167.6
+  - - AGT006
+    - 2026-10
+    - 213.6
+  - - AGT006
+    - 2026-11
+    - 523.6
+  - - AGT007
+    - 2026-09
+    - 1614.08
+  - - AGT007
+    - 2026-10
+    - 1534.58
+  - - AGT008
+    - 2026-09
+    - 178.2
+  - - AGT008
+    - 2026-10
+    - 420.75
+  - - AGT008
+    - 2026-11
+    - 446.15
+  - - AGT009
+    - 2026-09
+    - 611.45
+  - - AGT009
+    - 2026-10
+    - 1211.57
+  - - AGT009
+    - 2026-11
+    - 1712.83
+  - - AGT010
+    - 2026-09
+    - 85.44
+  - - AGT010
+    - 2026-10
+    - 1460.0
+  - - AGT011
+    - 2026-09
+    - 1118.04
+  - - AGT011
+    - 2026-10
+    - 1370.84
+  - - AGT012
+    - 2026-09
+    - 634.04
+  - - AGT012
+    - 2026-10
+    - 691.06
+  - - AGT013
+    - 2026-09
+    - 265.32
+  - - AGT013
+    - 2026-11
+    - 432.96
+  - - AGT014
+    - 2026-09
+    - 3236.0
+  - - AGT014
+    - 2026-10
+    - 3214.4
+compare:
+  mode: ordered
+diagnostics: []
+explanation: ברירת המחדל של מסגרת החלון עם ORDER BY היא RANGE מההתחלה עד השורה הנוכחית. כשיש שוויון בעמודת המיון,
+  כל השורות השוות מקבלות אותו סכום, ולכן כדאי לכתוב ROWS במפורש.
+interviewer_checks: שואלים מה ההבדל בין ROWS ל-RANGE ומתי זה משנה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

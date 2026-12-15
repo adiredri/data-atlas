@@ -1,0 +1,83 @@
+id: sql-130
+lang: sql
+title_he: הגרסה האחרונה של כל תשלום
+difficulty: hard
+topics:
+- deduplication
+- window-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'בטבלה payments_raw כמה שורות לאותו payment_id. החזירו payment_id, net_payment_amount ו-payment_status של
+  הגרסה האחרונה לכל תשלום: updated_at הגבוה ביותר, ובשוויון source_file הגבוה ביותר. ממוינים לפי payment_id.'
+starter: |
+  WITH r AS (
+    SELECT payment_id, net_payment_amount, payment_status,
+           -- השלימו: rn
+    FROM payments_raw
+  )
+  SELECT payment_id, net_payment_amount, payment_status FROM r
+  WHERE rn = 1
+  ORDER BY payment_id;
+hints:
+- ROW_NUMBER לכל payment_id.
+- סדר יורד לפי updated_at ואז source_file.
+- 'הצורה: ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC, source_file DESC)'
+solution: |
+  WITH r AS (
+    SELECT payment_id, net_payment_amount, payment_status,
+           ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC, source_file DESC) AS rn
+    FROM payments_raw
+  )
+  SELECT payment_id, net_payment_amount, payment_status FROM r
+  WHERE rn = 1
+  ORDER BY payment_id;
+expected:
+  columns:
+  - payment_id
+  - net_payment_amount
+  - payment_status
+  rows:
+  - - PAY-2026-11-001
+    - 1966.25
+    - HELD
+  - - PAY-2026-11-003
+    - 4792.11
+    - PAID
+  - - PAY-2026-11-004
+    - 140.0
+    - PAID
+  - - PAY-2026-11-005
+    - 336.0
+    - PAID
+  - - PAY-2026-11-006
+    - 310.0
+    - PAID
+  - - PAY-2026-11-008
+    - 25.4
+    - PAID
+  - - PAY-2026-11-009
+    - 501.26
+    - PAID
+  - - PAY-2026-11-013
+    - 167.64
+    - PAID
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    ne: 8
+  message_he: 'בדקו את שובר השוויון: ל-PAY-2026-11-004 יש שתי גרסאות עם אותו updated_at, וההכרעה היא לפי source_file.'
+explanation: שני עדכונים באותו updated_at (כמו PAY-2026-11-004) דורשים שובר שוויון דטרמיניסטי, אחרת כל הרצה יכולה
+  להחזיר גרסה אחרת.
+interviewer_checks: שואלים מה קורה בשוויון, וכיצד הדבר קשור לאידמפוטנטיות.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l7
+verified: '2026-12-15'
+status: ready
