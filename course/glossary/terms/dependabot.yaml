@@ -1,0 +1,21 @@
+id: dependabot
+en: Dependabot
+he: Dependabot
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- dependabot.yml
+short: שירות של GitHub שפותח אוטומטית pull requests לעדכון תלויות, וכך עוזר לא לפגר אחרי גרסאות ופגיעויות.
+long: null
+lessons:
+- m50-l10
+see:
+- github-actions
+- branch-protection
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

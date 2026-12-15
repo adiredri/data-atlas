@@ -1,0 +1,22 @@
+id: history-rewriting
+en: History rewriting
+he: שכתוב היסטוריה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- rewrite history
+- history_rewriting
+short: כל פעולה שמשנה commits שכבר נוצרו, כמו rebase, amend ו-reset. אסור לעשות זאת להיסטוריה שאחרים כבר קיבלו.
+long: null
+lessons:
+- m50-l6
+see:
+- rebase
+- force-with-lease
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

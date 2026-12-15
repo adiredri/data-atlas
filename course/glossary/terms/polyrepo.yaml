@@ -1,0 +1,22 @@
+id: polyrepo
+en: Polyrepo
+he: מאגרים נפרדים (polyrepo)
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- multi-repo
+- multirepo
+short: גישה שבה לכל רכיב או צוות יש מאגר משלו. נותן עצמאות והרשאות נפרדות, ומחייב תיאום גרסאות.
+long: null
+lessons:
+- m50-l12
+see:
+- monorepo
+- git-tag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

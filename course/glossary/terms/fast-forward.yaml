@@ -1,0 +1,22 @@
+id: fast-forward
+en: Fast-forward
+he: קידום מהיר (fast-forward)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- ff
+- fast_forward
+short: מיזוג שבו Git רק מזיז את הענף קדימה, כי הענף הראשי לא התקדם. אין commit חדש.
+long: null
+lessons:
+- m50-l4
+see:
+- merge
+- merge-commit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

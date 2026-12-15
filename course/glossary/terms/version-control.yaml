@@ -1,0 +1,23 @@
+id: version-control
+en: Version control
+he: בקרת גרסאות
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- VCS
+- בקרת גרסאות
+- version_control
+short: תוכנה שמתעדת שינויים בקבצים לאורך זמן, מאפשרת לחזור לכל נקודה בעבר ולעבוד בכמה כיוונים במקביל. Git הוא הנפוץ שבהן.
+long: null
+lessons:
+- m50-l1
+see:
+- git
+- repository
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
