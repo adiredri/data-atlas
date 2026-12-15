@@ -1,0 +1,23 @@
+id: branch
+en: Branch
+he: ענף
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- ענפים
+- branches
+short: שם שמצביע על commit וזז קדימה עם כל commit חדש. הוא לא עותק של הקבצים, ולכן פתיחת ענף זולה ומיידית.
+long: null
+lessons:
+- m50-l3
+see:
+- git-head
+- merge
+- git-branch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

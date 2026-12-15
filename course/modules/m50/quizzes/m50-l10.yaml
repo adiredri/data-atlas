@@ -1,0 +1,38 @@
+lesson: m50-l10
+questions:
+- id: q1
+  q: מה עושה CODEOWNERS?
+  options:
+  - text: חוסם משתמשים מהמאגר.
+    correct: false
+    explain: זה עניין של הרשאות, לא של הקובץ.
+  - text: מחייב אישור של בעל הקבצים שהשתנו, כשההגנה מוגדרת כך.
+    correct: true
+    explain: נכון. הוא משייך נתיבים לבעלים.
+  - text: מריץ בדיקות.
+    correct: false
+    explain: בדיקות רצות מ-workflows.
+- id: q2
+  q: דחפתם בטעות מפתח API. מה הצעד הראשון?
+  options:
+  - text: למחוק את הקובץ ב-commit חדש.
+    correct: false
+    explain: המפתח נשאר בהיסטוריה.
+  - text: לבטל ולהחליף את המפתח.
+    correct: true
+    explain: נכון. הוא נחשב כחשוף מרגע הדחיפה.
+  - text: לשנות את שם הענף.
+    correct: false
+    explain: שינוי שם לא מסיר את הסוד מההיסטוריה.
+- id: q3
+  q: למה ההגנה צריכה לחול גם על מנהלים?
+  options:
+  - text: כי מנהלים לא מבינים בקוד.
+    correct: false
+    explain: זו לא הסיבה.
+  - text: כי חריגים מתבצעים בדיוק בלחץ, ושם הטעויות.
+    correct: true
+    explain: נכון. בלחץ מדלגים על כללים, ולכן הם חלים על כולם.
+  - text: כי GitHub מחייב.
+    correct: false
+    explain: אפשר להגדיר אחרת, וזה לא מומלץ.

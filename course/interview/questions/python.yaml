@@ -62,3 +62,17 @@
   skills: [python, spark]
   terms: [lazy-evaluation, driver-executor, apache-spark]
   verified: "2026-12-15"
+- id: iq-py-06
+  round: python
+  level: 2
+  roles: [ai_architect, engineer, bi_de]
+  q: "איך קוראים ל-API של מודל שפה מתוך pipeline בצורה יציבה, כך שתקלה זמנית לא מפילה את כל הריצה?"
+  model_answer: "מגדירים timeout לכל קריאה, ומנסים שוב רק בשגיאות זמניות (429, 5xx, timeout) עם backoff אקספוננציאלי וג'יטר, ועם מספר ניסיונות מוגבל. מוסיפים הגבלת קצב כדי לא לחצות את מכסת הבקשות. את הפלט מבקשים במבנה מוגדר (structured output) ומאמתים אותו מול סכמה, ופלט לא תקין נשלח לניסיון חוזר אחד או לתור של שגיאות. התוצאות נשמרות עם מפתח אידמפוטנטי כדי שהרצה חוזרת לא תשלם פעמיים על אותה שורה."
+  rubric:
+    - "timeout וניסיונות חוזרים עם backoff"
+    - "ניסיון חוזר רק בשגיאות זמניות"
+    - "אימות פלט מול סכמה"
+    - "אידמפוטנטיות כדי לא לשלם פעמיים"
+  skills: [python, ai-architect]
+  terms: [retry, idempotency, structured-output, runtime-validation, claude-api]
+  verified: "2026-12-15"

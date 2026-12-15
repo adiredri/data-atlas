@@ -1,0 +1,22 @@
+id: three-way-merge
+en: Three-way merge
+he: מיזוג שלוש-כיווני
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- 3-way merge
+- three_way_merge
+short: מיזוג שמשווה את שני הצדדים לאב הקדמון המשותף שלהם ומחבר את השינויים. כך Git מזהה קונפליקט.
+long: null
+lessons:
+- m50-l4
+see:
+- merge-base
+- merge-commit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

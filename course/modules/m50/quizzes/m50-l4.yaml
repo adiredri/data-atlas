@@ -1,0 +1,38 @@
+lesson: m50-l4
+questions:
+- id: q1
+  q: מתי Git יבצע fast-forward?
+  options:
+  - text: כש-main לא התקדם מאז שהענף יצא ממנו.
+    correct: true
+    explain: נכון. אין מה לחבר, רק להזיז מצביע.
+  - text: תמיד כשהענף קטן.
+    correct: false
+    explain: גודל הענף לא קובע.
+  - text: רק כשיש קונפליקט.
+    correct: false
+    explain: בקונפליקט אין fast-forward.
+- id: q2
+  q: כמה הורים יש ל-merge commit?
+  options:
+  - text: אחד.
+    correct: false
+    explain: זה commit רגיל.
+  - text: שניים.
+    correct: true
+    explain: נכון. אחד לכל צד שמוזג.
+  - text: שלושה, בגלל שלושת הכיוונים.
+    correct: false
+    explain: 'שלושה הם הצדדים בהשוואה: שני ענפים ואב קדמון, ולא הורים.'
+- id: q3
+  q: למה מיזוג צריך היסטוריה מלאה?
+  options:
+  - text: כדי להציג את הגרף יפה.
+    correct: false
+    explain: הסיבה היא חישובית.
+  - text: כי הוא מחפש את האב הקדמון המשותף.
+    correct: true
+    explain: נכון. בלי היסטוריה קטועה אין אב קדמון.
+  - text: כי Git מוחק commits ישנים אחרי מיזוג.
+    correct: false
+    explain: המיזוג לא מוחק היסטוריה.

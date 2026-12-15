@@ -1,0 +1,38 @@
+lesson: m50-l5
+questions:
+- id: q1
+  q: מה אומר הקטע שבין `<<<<<<< HEAD` ל-`=======`?
+  options:
+  - text: הגרסה של הענף שאתם עומדים עליו.
+    correct: true
+    explain: נכון. מתחתיו, אחרי ה-=======, הגרסה של הענף שמוזג.
+  - text: הגרסה שנמחקה.
+    correct: false
+    explain: שתי הגרסאות עדיין קיימות עד שמחליטים.
+  - text: הערה של Git שאפשר להשאיר.
+    correct: false
+    explain: הסימונים אסור להשאיר בקובץ.
+- id: q2
+  q: אתם באמצע מיזוג עם קונפליקטים ורוצים לחזור כאילו לא התחלתם. מה עושים?
+  options:
+  - text: '`git reset --hard origin/main`'
+    correct: false
+    explain: זה עלול למחוק עבודה לא קשורה, וגם אינו הפקודה המיועדת.
+  - text: '`git merge --abort`'
+    correct: true
+    explain: נכון. מחזיר למצב שלפני המיזוג.
+  - text: מוחקים את התיקייה ומשכפלים מחדש.
+    correct: false
+    explain: מיותר, ומאבד שינויים מקומיים.
+- id: q3
+  q: מה חייבים לעשות אחרי עריכת הקובץ בקונפליקט?
+  options:
+  - text: להריץ `git add` על הקובץ ולסיים ב-`git commit`.
+    correct: true
+    explain: נכון. ה-add מסמן אותו כפתור.
+  - text: לא צריך כלום, Git מזהה לבד.
+    correct: false
+    explain: Git מחכה להוספה מפורשת.
+  - text: למחוק את הענף.
+    correct: false
+    explain: הענף נשאר, ואין בכך צורך.

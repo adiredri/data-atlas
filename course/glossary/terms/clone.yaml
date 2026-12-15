@@ -1,0 +1,22 @@
+id: clone
+en: Clone
+he: שיכפול (clone)
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- git clone
+- שכפול
+short: יצירת עותק מקומי של מאגר, עם כל ההיסטוריה שלו, והגדרת origin.
+long: null
+lessons:
+- m50-l7
+see:
+- remote
+- repository
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

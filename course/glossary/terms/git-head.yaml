@@ -1,0 +1,22 @@
+id: git-head
+en: HEAD
+he: HEAD (המצביע הנוכחי)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- HEAD
+- git_head
+short: 'המצביע על המקום שבו אתם נמצאים: בדרך כלל על הענף הנוכחי, ודרכו על ה-commit האחרון שלו.'
+long: null
+lessons:
+- m50-l3
+see:
+- branch
+- detached-head
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

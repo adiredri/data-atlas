@@ -1,0 +1,22 @@
+id: fork
+en: Fork
+he: fork (עותק אישי של מאגר)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- פורק
+- forks
+short: עותק של מאגר בחשבון שלכם. עובדים בו כשאין הרשאת כתיבה למקור, ופותחים pull request אליו.
+long: null
+lessons:
+- m50-l7
+see:
+- clone
+- pull-request
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

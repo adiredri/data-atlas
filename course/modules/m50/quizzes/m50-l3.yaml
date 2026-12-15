@@ -1,0 +1,38 @@
+lesson: m50-l3
+questions:
+- id: q1
+  q: מה זה ענף ב-Git?
+  options:
+  - text: עותק מלא של כל הקבצים.
+    correct: false
+    explain: זה לא עותק, ולכן הוא זול.
+  - text: מצביע בעל שם אל commit.
+    correct: true
+    explain: נכון. הוא זז קדימה בכל commit חדש.
+  - text: קובץ שמכיל רשימת שינויים.
+    correct: false
+    explain: השינויים מחושבים מה-commits.
+- id: q2
+  q: עשיתם commit ב-detached HEAD ועברתם לענף אחר. מה קרה ל-commit?
+  options:
+  - text: הוא מוזג ל-main.
+    correct: false
+    explain: אין מיזוג אוטומטי.
+  - text: הוא נשאר, אבל אין שם שמצביע עליו, וקל לאבד אותו.
+    correct: true
+    explain: נכון. אפשר למצוא אותו עם reflog.
+  - text: הוא נמחק מיד.
+    correct: false
+    explain: הוא נשאר זמן מה ואפשר לשחזר.
+- id: q3
+  q: איזו פקודה פותחת ענף חדש ועוברת אליו?
+  options:
+  - text: git branch -d x
+    correct: false
+    explain: זה מוחק ענף.
+  - text: git switch -c x
+    correct: true
+    explain: נכון. הפקודה יוצרת את הענף ועוברת אליו בבת אחת.
+  - text: git merge x
+    correct: false
+    explain: זה ממזג ענף קיים.

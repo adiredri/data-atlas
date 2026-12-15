@@ -1,0 +1,22 @@
+id: conflict-markers
+en: Conflict markers
+he: סימוני קונפליקט
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- conflict_markers
+- סימוני התנגשות
+short: השורות `<<<<<<<`, `=======` ו-`>>>>>>>` ש-Git כותב בקובץ בקונפליקט כדי להפריד בין שתי הגרסאות. חייבים להסירן לפני commit.
+long: null
+lessons:
+- m50-l5
+see:
+- merge-conflict
+- merge-abort
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

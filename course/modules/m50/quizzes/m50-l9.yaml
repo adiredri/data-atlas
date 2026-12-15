@@ -1,0 +1,38 @@
+lesson: m50-l9
+questions:
+- id: q1
+  q: 'מה עושה `cancel-in-progress: true` בקבוצת concurrency?'
+  options:
+  - text: מבטל ריצה ישנה כשמגיעה חדשה לאותו מפתח.
+    correct: true
+    explain: נכון. חוסך דקות וזמן המתנה.
+  - text: מבטל את כל ה-workflows במאגר.
+    correct: false
+    explain: הוא פועל רק בתוך אותה קבוצה.
+  - text: מונע ממשתמשים אחרים להריץ.
+    correct: false
+    explain: הוא לא קשור להרשאות.
+- id: q2
+  q: איפה שומרים מפתח API ש-workflow צריך?
+  options:
+  - text: בקובץ ה-YAML, כמשתנה.
+    correct: false
+    explain: כל מי שקורא את המאגר יראה אותו.
+  - text: בהגדרות המאגר כ-secret, ומוזרק בזמן ריצה.
+    correct: true
+    explain: נכון. הוא מוצפן ולא מופיע בקוד.
+  - text: בהודעת ה-commit.
+    correct: false
+    explain: זו חשיפה מלאה.
+- id: q3
+  q: למה מגבילים טריגר לנתיבים?
+  options:
+  - text: כדי שבדיקות לא ירוצו על שינויים שלא קשורים אליהן.
+    correct: true
+    explain: נכון. חוסך דקות.
+  - text: כי GitHub דורש זאת.
+    correct: false
+    explain: זה לא חובה, ו-GitHub מאפשר לבחור אחרת.
+  - text: כדי להסתיר את הקוד.
+    correct: false
+    explain: אין קשר לגלוי.

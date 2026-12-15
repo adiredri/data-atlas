@@ -1,0 +1,23 @@
+id: merge-abort
+en: Merge abort
+he: ביטול מיזוג
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- merge --abort
+- abort
+- merge_abort
+short: הפקודה git merge --abort. מבטלת מיזוג באמצע ומחזירה למצב שלפני שהתחיל.
+long: null
+lessons:
+- m50-l5
+see:
+- merge-conflict
+- conflict-markers
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

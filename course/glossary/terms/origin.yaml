@@ -1,0 +1,21 @@
+id: origin
+en: origin
+he: origin (המאגר המקורי)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- origin/main
+short: השם הרגיל של ה-remote שממנו שיכפלתם את המאגר.
+long: null
+lessons:
+- m50-l7
+see:
+- remote
+- upstream-branch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

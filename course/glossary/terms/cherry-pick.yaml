@@ -1,0 +1,22 @@
+id: cherry-pick
+en: Cherry-pick
+he: הקטפת commit (cherry-pick)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- cherry pick
+- cherry_pick
+short: העתקת commit בודד לענף אחר, כמו הבאת תיקון לענף שחרור בלי להביא את שאר העבודה.
+long: null
+lessons:
+- m50-l6
+see:
+- rebase
+- branch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

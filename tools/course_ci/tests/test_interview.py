@@ -106,3 +106,20 @@ def test_build_writes_the_three_areas(tmp_path):
     assert {m["id"] for m in meta} == {"rounds", "stories"}
     q = json.loads((out / manifest["areas"]["interview"]["files"][0]["name"]).read_text(encoding="utf8"))["items"]
     assert any(i.get("code_refs") and "line" in i["code_refs"][0] for i in q)
+
+
+def test_ai_architect_has_a_full_mock_interview():
+    """The seventh role track must be as playable as the others: enough questions, every core round, a full warm-up."""
+    c = load_content(REAL)
+    rounds = {r["id"]: r for r in c.rounds_doc.data}
+    mine = [
+        q
+        for d in c.question_files.values()
+        for q in d.data
+        if "ai_architect" in (q.get("roles") or [])
+    ]
+    assert len(mine) >= 15
+    core = {r for r, v in rounds.items() if v["depth"]["ai_architect"] == 3}
+    assert core <= {q["round"] for q in mine}, core - {q["round"] for q in mine}
+    technical = {q["round"] for q in mine if q["level"] <= 2 and q["round"] not in {"behavioral", "management", "stakeholders", "system-design", "ai-design"}}
+    assert len(technical) >= 3

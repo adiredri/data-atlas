@@ -1,0 +1,22 @@
+id: diff
+en: Diff
+he: הפרש (diff)
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- הפרש
+- השוואה
+short: 'ההשוואה בין שתי גרסאות: אילו שורות נוספו ואילו נמחקו. git diff מציג אותה.'
+long: null
+lessons:
+- m50-l2
+see:
+- git-snapshot
+- commit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

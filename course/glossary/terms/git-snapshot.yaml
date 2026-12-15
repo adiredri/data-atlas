@@ -1,0 +1,23 @@
+id: git-snapshot
+en: Snapshot
+he: תצלום מצב
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- snapshot
+- תמונת מצב
+- git_snapshot
+short: 'מה ש-commit שומר: תצלום מלא של הקבצים ברגע השמירה, ולא רק רשימת שינויים. ההפרש מחושב ממנו.'
+long: null
+lessons:
+- m50-l2
+see:
+- commit
+- diff
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
