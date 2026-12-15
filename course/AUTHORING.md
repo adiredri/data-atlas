@@ -250,7 +250,7 @@ Validates first, then writes chunked JSON (every file at most 100 KB) to
 `glossary`, `library`, `problems`, `datasets`, `hub`, `org`, `templates`, `english`, `search`, and since WS-K `interview`, `interview-meta`, `roles`, `progress-index`), the chunk files with size and hash, plus an
 `id -> file` lookup, the commit SHA and the glossary domains. The site fetches by relative path.
 Lessons come out with the 10 sections as sanitised HTML, the quiz, and code refs resolved to
-`https://github.com/adiredri/insurance-agent-commissions/blob/<sha>/<path>#L<n>`. The search
+`https://github.com/adiredri/atlas-platform/blob/<sha>/<path>#L<n>`. The search
 records use `normalize_search()` (strip niqqud, map final letters to regular ones, case-fold,
 punctuation to spaces); the site must normalise the query the same way.
 

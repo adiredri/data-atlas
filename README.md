@@ -2,7 +2,7 @@
 
 A Hebrew-first (right-to-left) learning system for the data world: a learning path, SQL and Python academies with an in-browser practice arena, a glossary and library, an interview room, business and organisation modules, an AI Solution Architect track, and accounts with friends, progress comparison and challenges.
 
-It teaches with a **real platform**: every lesson that talks about code links to the exact line in [data-atlas-platform](https://github.com/adiredri/data-atlas-platform), the Databricks / PySpark / Delta lakehouse for insurance agent commissions. The two repositories are one project with two lifecycles: the platform deploys to Databricks, Data Atlas deploys to Vercel.
+It teaches with a **real platform**: every lesson that talks about code links to the exact line in [atlas-platform](https://github.com/adiredri/atlas-platform), the Databricks / PySpark / Delta lakehouse for insurance agent commissions. The two repositories are one project with two lifecycles: the platform deploys to Databricks, Data Atlas deploys to Vercel.
 
 | Area | Status | Version |
 |---|---|---|

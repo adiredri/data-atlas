@@ -1,6 +1,6 @@
 # CLAUDE.md: Data Atlas (אטלס הדאטה)
 
-Hebrew-first learning site and course content. The data platform it teaches with is a separate repository, [data-atlas-platform](https://github.com/adiredri/data-atlas-platform), pinned in `platform.lock`. Read `README.md` and `docs/VERSIONING.md` first.
+Hebrew-first learning site and course content. The data platform it teaches with is a separate repository, [atlas-platform](https://github.com/adiredri/atlas-platform), pinned in `platform.lock`. Read `README.md` and `docs/VERSIONING.md` first.
 
 ## Rules
 

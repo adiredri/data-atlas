@@ -2,7 +2,7 @@ import type { Domain } from '@/ui';
 import { matchScore } from '@/ui';
 import type { CodeRef, HubData, Job, Layer, TableCard, Task } from './types';
 
-export const GITHUB = 'https://github.com/adiredri/insurance-agent-commissions';
+export const GITHUB = 'https://github.com/adiredri/atlas-platform';
 
 /** A link into the repo. Line numbers are those of the generated catalog; the branch moves, so they can drift by a few lines. */
 export function codeUrl(ref: Pick<CodeRef, 'path'> & { line?: number }): string {

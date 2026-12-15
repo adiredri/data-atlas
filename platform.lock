@@ -2,5 +2,5 @@
 # scripts/fetch-platform.sh checks it out into ./platform-src (CI and Vercel do the same before building).
 # Refresh with the "Bump platform pin" workflow, or by hand: change sha, run `scripts/fetch-platform.sh`, then
 # `python -m tools.course_ci validate --enforce-coverage` and `python -m tools.course_ci.hub`.
-repo=adiredri/insurance-agent-commissions
-sha=6b18c76b95d036073f8374786a0223778a369141
+repo=adiredri/atlas-platform
+sha=e834f0bfb6d1a23a26cb8c595da21cc1951bbb52

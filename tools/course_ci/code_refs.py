@@ -149,7 +149,7 @@ def ref_url(res: Resolved, atlas_sha: str) -> str:
     """GitHub link to the resolved line, in whichever repository the file lives."""
     if res.root == "platform":
         lock = read_lock()
-        repo, sha = lock.get("repo", "adiredri/insurance-agent-commissions"), lock.get("sha") or "main"
+        repo, sha = lock.get("repo", "adiredri/atlas-platform"), lock.get("sha") or "main"
     else:
         repo, sha = ATLAS_REPO, atlas_sha
     return f"https://github.com/{repo}/blob/{sha}/{res.path}#L{res.line}"

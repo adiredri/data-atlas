@@ -5,7 +5,7 @@
 | Repository | Deploys to | Version lives in | Changelog |
 |---|---|---|---|
 | `data-atlas` (this one) | Vercel (site) and Supabase (backend migrations, applied by hand) | `site/package.json` and `course/VERSION` | `CHANGELOG.md` |
-| `data-atlas-platform` | Databricks (bundle, GitHub Actions CD) | `pyproject.toml` | its own `CHANGELOG.md` |
+| `atlas-platform` | Databricks (bundle, GitHub Actions CD) | `pyproject.toml` | its own `CHANGELOG.md` |
 
 They are versioned **independently**. The link between them is `platform.lock` (repo + commit SHA): every code link in the lessons points at that commit, and coverage ("every significant platform file is taught") is measured against it.
 
