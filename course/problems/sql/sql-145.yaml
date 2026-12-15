@@ -1,0 +1,65 @@
+id: sql-145
+lang: sql
+title_he: תשלומים שלא תואמים לסיכום
+difficulty: medium
+topics:
+- reconciliation
+- join
+- data-quality
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: recon
+prompt: השוו בין agent_commission_summary לבין payments לפי (agent_id, pay_period). החזירו agent_id, pay_period,
+  net_commission, net_payment_amount ו-diff (net_payment_amount פחות net_commission, מעוגל לשתי ספרות), רק היכן
+  ש-diff שונה מ-0 (סטייה של יותר מחצי אגורה). ממוינים לפי agent_id, pay_period.
+starter: |
+  SELECT s.agent_id, s.pay_period, s.net_commission, p.net_payment_amount,
+         -- השלימו: diff
+  FROM agent_commission_summary s
+  JOIN payments p ON p.agent_id = s.agent_id AND p.pay_period = s.pay_period
+  -- השלימו
+  ORDER BY s.agent_id, s.pay_period;
+hints:
+- הפרש בין שני הסכומים.
+- משווים כסף עם סובלנות, לא בשוויון מדויק.
+- 'הצורה: WHERE ABS(p.net_payment_amount - s.net_commission) > 0.005'
+solution: |
+  SELECT s.agent_id, s.pay_period, s.net_commission, p.net_payment_amount,
+         ROUND(p.net_payment_amount - s.net_commission, 2) AS diff
+  FROM agent_commission_summary s
+  JOIN payments p ON p.agent_id = s.agent_id AND p.pay_period = s.pay_period
+  WHERE ABS(p.net_payment_amount - s.net_commission) > 0.005
+  ORDER BY s.agent_id, s.pay_period;
+expected:
+  columns:
+  - agent_id
+  - pay_period
+  - net_commission
+  - net_payment_amount
+  - diff
+  rows:
+  - - AGT003
+    - 2026-10
+    - 1174.46
+    - 1294.46
+    - 120.0
+  - - AGT009
+    - 2026-11
+    - 546.76
+    - 501.26
+    - -45.5
+compare:
+  mode: ordered
+diagnostics: []
+explanation: השוואת מספרים עשרוניים בשוויון מדויק שביר, לכן משתמשים בסובלנות. התאמה בין מה שחושב למה ששולם היא לב
+  עבודת ה-reconciliation.
+interviewer_checks: בודקים שהמועמד לא משווה float בשוויון.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l3
+verified: '2026-12-15'
+status: ready

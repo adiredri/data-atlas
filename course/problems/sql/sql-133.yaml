@@ -1,0 +1,69 @@
+id: sql-133
+lang: sql
+title_he: סכום התשלום אחרי ניקוי כפילויות
+difficulty: hard
+topics:
+- deduplication
+- cte
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: לאחר שמשאירים רק את הגרסה האחרונה של כל תשלום (updated_at הגבוה, שוויון לפי source_file), חשבו לכל payment_status
+  את מספר התשלומים ואת סכום net_payment_amount, מעוגל לשתי ספרות. החזירו payment_status, payments ו-total. ממוינים
+  לפי payment_status.
+starter: |
+  WITH latest AS (
+    SELECT * FROM (
+      SELECT *, -- השלימו rn
+      FROM payments_raw
+    ) WHERE rn = 1
+  )
+  SELECT payment_status, COUNT(*) AS payments, ROUND(SUM(net_payment_amount), 2) AS total
+  FROM latest
+  GROUP BY payment_status
+  ORDER BY payment_status;
+hints:
+- קודם מנקים כפילויות, אחר כך צוברים.
+- ROW_NUMBER כמו בשאילתת הגרסה האחרונה.
+- 'הצורה: ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC, source_file DESC) AS rn'
+solution: |
+  WITH latest AS (
+    SELECT * FROM (
+      SELECT *, ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC, source_file DESC) AS rn
+      FROM payments_raw
+    ) WHERE rn = 1
+  )
+  SELECT payment_status, COUNT(*) AS payments, ROUND(SUM(net_payment_amount), 2) AS total
+  FROM latest
+  GROUP BY payment_status
+  ORDER BY payment_status;
+expected:
+  columns:
+  - payment_status
+  - payments
+  - total
+  rows:
+  - - HELD
+    - 1
+    - 1966.25
+  - - PAID
+    - 7
+    - 6272.41
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    ne: 2
+  message_he: הסכום שהתקבל נראה כאילו סופרים כל גרסה. נקו כפילויות לפני הצבירה.
+explanation: 'צבירה לפני ניקוי כפילויות סופרת כל גרסה, ומנפחת סכומים. סדר הפעולות כאן הוא העיקר: dedup, ואז aggregate.'
+interviewer_checks: בודקים סדר פעולות, ומה היה קורה אם צוברים על הטבלה הגולמית.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l7
+verified: '2026-12-15'
+status: ready

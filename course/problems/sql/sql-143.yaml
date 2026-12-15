@@ -1,0 +1,51 @@
+id: sql-143
+lang: sql
+title_he: פוליסות בלי אף עסקת עמלה
+difficulty: medium
+topics:
+- anti-join
+- left-join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו policy_id ו-policy_status של פוליסות שאין להן אף שורה ב-commission_transactions. ממוינות לפי policy_id.
+starter: |
+  SELECT p.policy_id, p.policy_status
+  FROM policies p
+  -- השלימו
+  ORDER BY p.policy_id;
+hints:
+- מחפשים פוליסות שחסר להן קשר.
+- NOT EXISTS עם תת-שאילתה מתואמת.
+- 'הצורה: WHERE NOT EXISTS (SELECT 1 FROM commission_transactions t WHERE t.policy_id = p.policy_id)'
+solution: |
+  SELECT p.policy_id, p.policy_status
+  FROM policies p
+  WHERE NOT EXISTS (
+    SELECT 1 FROM commission_transactions t WHERE t.policy_id = p.policy_id
+  )
+  ORDER BY p.policy_id;
+expected:
+  columns:
+  - policy_id
+  - policy_status
+  rows:
+  - - POL0055
+    - Pending
+  - - POL0057
+    - Pending
+compare:
+  mode: ordered
+diagnostics: []
+explanation: NOT EXISTS הוא ה-anti-join הבטוח מול NULL. NOT IN היה נכשל אם בעמודה של התת-שאילתה יש NULL. כאן הפוליסות
+  שלא קיבלו עמלה הן Pending.
+interviewer_checks: מחפשים הכרה בבעיית NOT IN עם NULL.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l4
+verified: '2026-12-15'
+status: ready

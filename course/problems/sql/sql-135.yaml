@@ -1,0 +1,69 @@
+id: sql-135
+lang: sql
+title_he: חיוב שנכשל ואחר כך הצליח
+difficulty: hard
+topics:
+- window-function
+- data-quality
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: 'החזירו policy_id ו-retry_hours: לפוליסות שיש להן אירוע FAILED ואחריו אירוע CHARGED באותו billing_period,
+  את מספר השעות בין הכישלון לחיוב המוצלח הראשון שאחריו, מעוגל לשעה שלמה. הניחו שאין כפילויות (השתמשו ב-DISTINCT
+  על event_id). ממוינים לפי policy_id.'
+starter: |
+  WITH e AS (
+    SELECT DISTINCT event_id, event_type, occurred_at, policy_id, billing_period
+    FROM payment_events
+  )
+  SELECT f.policy_id,
+         -- השלימו: retry_hours
+  FROM e f
+  JOIN e c ON c.policy_id = f.policy_id
+  ORDER BY f.policy_id;
+hints:
+- מצרפים כישלון לחיוב מוצלח של אותה פוליסה ותקופה.
+- 'התנאי: החיוב אחרי הכישלון.'
+- ON c.policy_id = f.policy_id AND c.billing_period = f.billing_period AND c.event_type = 'CHARGED' AND f.event_type
+  = 'FAILED' AND c.occurred_at > f.occurred_at, ולבסוף ROUND((JULIANDAY(c.occurred_at) - JULIANDAY(f.occurred_at))
+  * 24)
+solution: |
+  WITH e AS (
+    SELECT DISTINCT event_id, event_type, occurred_at, policy_id, billing_period
+    FROM payment_events
+  )
+  SELECT f.policy_id,
+         CAST(ROUND((JULIANDAY(c.occurred_at) - JULIANDAY(f.occurred_at)) * 24) AS INTEGER) AS retry_hours
+  FROM e f
+  JOIN e c ON c.policy_id = f.policy_id
+          AND c.billing_period = f.billing_period
+          AND c.event_type = 'CHARGED'
+          AND f.event_type = 'FAILED'
+          AND c.occurred_at > f.occurred_at
+  ORDER BY f.policy_id;
+expected:
+  columns:
+  - policy_id
+  - retry_hours
+  rows:
+  - - POL0004
+    - 49
+  - - POL0009
+    - 49
+  - - POL0014
+    - 49
+compare:
+  mode: ordered
+diagnostics: []
+explanation: self-join על אותה טבלה עם תנאי אי-שוויון מזווג כל כישלון לחיוב מאוחר. אם יש כמה חיובים, היינו צריכים
+  לבחור את הראשון בלבד.
+interviewer_checks: מבקשים לחשוב על מקרה של כמה כישלונות או כמה ניסיונות.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

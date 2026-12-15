@@ -1,0 +1,74 @@
+id: sql-139
+lang: sql
+title_he: חציון הפרמיה לכל מוצר
+difficulty: hard
+topics:
+- window-function
+- aggregate-function
+- group-by
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: חשבו את חציון annual_premium לכל product_id (ממוצע שני הערכים האמצעיים כשמספר הפוליסות זוגי), מעוגל לשתי
+  ספרות. החזירו product_id ו-median_premium. ממוינים לפי product_id.
+starter: |
+  WITH r AS (
+    SELECT product_id, annual_premium,
+           ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY annual_premium) AS rn,
+           COUNT(*) OVER (PARTITION BY product_id) AS n
+    FROM policies
+  )
+  SELECT product_id, -- השלימו: median_premium
+  FROM r
+  GROUP BY product_id
+  ORDER BY product_id;
+hints:
+- הערכים האמצעיים הם בשורות (n+1)/2 ו-(n+2)/2 בחלוקה שלמה.
+- 'לפי rn: rn IN ((n+1)/2, (n+2)/2).'
+- 'הצורה: ROUND(AVG(CASE WHEN rn IN ((n + 1) / 2, (n + 2) / 2) THEN annual_premium END), 2)'
+solution: |
+  WITH r AS (
+    SELECT product_id, annual_premium,
+           ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY annual_premium) AS rn,
+           COUNT(*) OVER (PARTITION BY product_id) AS n
+    FROM policies
+  )
+  SELECT product_id,
+         ROUND(AVG(CASE WHEN rn IN ((n + 1) / 2, (n + 2) / 2) THEN annual_premium END), 2) AS median_premium
+  FROM r
+  GROUP BY product_id
+  ORDER BY product_id;
+expected:
+  columns:
+  - product_id
+  - median_premium
+  rows:
+  - - AUTO
+    - 1965.0
+  - - HLTH
+    - 2480.0
+  - - HOME
+    - 1615.0
+  - - LTERM
+    - 2100.0
+  - - LWHOLE
+    - 4930.0
+  - - RENT
+    - 235.0
+  - - UMB
+    - 295.0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: כשהמספר אי-זוגי שני הביטויים מצביעים על אותה שורה, וכשהוא זוגי הם מצביעים על שתי השורות האמצעיות. ב-Databricks
+  יש גם PERCENTILE_CONT, אבל בראיון מבקשים לפעמים בלי.
+interviewer_checks: שאלת "חציון בלי פונקציית חציון".
+spark_note: 'ב-Spark SQL ו-Databricks: PERCENTILE(annual_premium, 0.5) או MEDIAN.'
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready

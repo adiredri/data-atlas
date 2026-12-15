@@ -1,0 +1,76 @@
+id: sql-112
+lang: sql
+title_he: רבעוני פרמיה
+difficulty: medium
+topics:
+- window-function
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: חלקו את כל הפוליסות לארבעה רבעונים לפי annual_premium (NTILE, מהנמוך לגבוה, שוויון לפי policy_id). החזירו
+  quartile, policies (כמה פוליסות), min_premium ו-max_premium, ממוינים לפי quartile.
+starter: |
+  WITH q AS (
+    SELECT policy_id, annual_premium,
+           -- השלימו: quartile
+    FROM policies
+  )
+  SELECT quartile, COUNT(*) AS policies,
+         MIN(annual_premium) AS min_premium, MAX(annual_premium) AS max_premium
+  FROM q
+  GROUP BY quartile
+  ORDER BY quartile;
+hints:
+- NTILE(4) מחלק לארבע קבוצות בגודל שווה בערך.
+- כשהמספר לא מתחלק, הקבוצות הראשונות גדולות ב-1.
+- 'הצורה: NTILE(4) OVER (ORDER BY annual_premium, policy_id)'
+solution: |
+  WITH q AS (
+    SELECT policy_id, annual_premium,
+           NTILE(4) OVER (ORDER BY annual_premium, policy_id) AS quartile
+    FROM policies
+  )
+  SELECT quartile, COUNT(*) AS policies,
+         MIN(annual_premium) AS min_premium, MAX(annual_premium) AS max_premium
+  FROM q
+  GROUP BY quartile
+  ORDER BY quartile;
+expected:
+  columns:
+  - quartile
+  - policies
+  - min_premium
+  - max_premium
+  rows:
+  - - 1
+    - 15
+    - 210.0
+    - 1170.0
+  - - 2
+    - 15
+    - 1250.0
+    - 1950.0
+  - - 3
+    - 14
+    - 2000.0
+    - 2510.0
+  - - 4
+    - 14
+    - 2530.0
+    - 5040.0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: שובר שוויון (policy_id) הופך את החלוקה לדטרמיניסטית. בלעדיו, שתי פוליסות באותה פרמיה על גבול רבעון
+  יכולות לעבור בין הרבעונים מריצה לריצה.
+interviewer_checks: שואלים מה קורה כש-58 לא מתחלק ב-4, ואיך מבטיחים תוצאה יציבה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,82 @@
+id: sql-137
+lang: sql
+title_he: כמה שנים אחרי הממונה התגייס כל סוכן
+difficulty: medium
+topics:
+- self-join
+- join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: 'לכל סוכן שיש לו ממונה (upline_agent_id) החזירו agent_id, upline_agent_id ו-years_after: כמה שנים אחרי הממונה
+  הוא התגייס (לפי hire_date, שנה = 365.25 ימים), מעוגל לשתי ספרות. ממוינים לפי agent_id.'
+starter: |
+  SELECT s.agent_id, s.upline_agent_id,
+         -- השלימו: years_after
+  FROM agents s
+  -- השלימו את הצירוף לממונה
+  ORDER BY s.agent_id;
+hints:
+- 'מצרפים את הטבלה לעצמה: כפוף וממונה.'
+- הממונה הוא השורה שה-agent_id שלה שווה ל-upline_agent_id של הכפוף.
+- 'הצורה: ROUND((JULIANDAY(s.hire_date) - JULIANDAY(m.hire_date)) / 365.25, 2) ... JOIN agents m ON m.agent_id =
+  s.upline_agent_id'
+solution: |
+  SELECT s.agent_id, s.upline_agent_id,
+         ROUND((JULIANDAY(s.hire_date) - JULIANDAY(m.hire_date)) / 365.25, 2) AS years_after
+  FROM agents s
+  JOIN agents m ON m.agent_id = s.upline_agent_id
+  ORDER BY s.agent_id;
+expected:
+  columns:
+  - agent_id
+  - upline_agent_id
+  - years_after
+  rows:
+  - - AGT002
+    - AGT001
+    - 1.28
+  - - AGT004
+    - AGT003
+    - 0.64
+  - - AGT005
+    - AGT003
+    - 1.09
+  - - AGT007
+    - AGT006
+    - 0.44
+  - - AGT008
+    - AGT002
+    - 2.76
+  - - AGT009
+    - AGT002
+    - 3.13
+  - - AGT010
+    - AGT005
+    - 1.92
+  - - AGT011
+    - AGT007
+    - 1.46
+  - - AGT012
+    - AGT004
+    - 3.43
+  - - AGT013
+    - AGT008
+    - 2.49
+  - - AGT014
+    - AGT009
+    - 2.58
+compare:
+  mode: ordered
+diagnostics: []
+explanation: self-join מתייחס לאותה טבלה בשני תפקידים, כפוף וממונה. צירוף פנימי מוציא ממילא סוכנים בלי ממונה.
+interviewer_checks: קלאסיקה של שאלות "עובד מול מנהל".
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l4
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,122 @@
+id: sql-123
+lang: sql
+title_he: רצפי חודשי תשלום
+difficulty: hard
+topics:
+- gaps-and-islands
+- window-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: לכל סוכן מצאו רצפים של pay_period (פורמט YYYY-MM) רצופים בטבלה payments. החזירו agent_id, first_period,
+  last_period ו-months. ממוינים לפי agent_id, first_period.
+starter: |
+  WITH m AS (
+    SELECT agent_id, pay_period,
+           -- אינדקס חודשים: שנה*12 + חודש
+           0 AS idx
+    FROM payments
+  ), g AS (
+    SELECT *, idx - ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY idx) AS grp FROM m
+  )
+  SELECT agent_id, MIN(pay_period) AS first_period, MAX(pay_period) AS last_period, COUNT(*) AS months
+  FROM g
+  GROUP BY agent_id, grp
+  ORDER BY agent_id, first_period;
+hints:
+- הופכים חודש למספר שלם כדי שאפשר יהיה לחסר.
+- 'הצורה: idx = CAST(SUBSTR(pay_period,1,4) AS INTEGER) * 12 + CAST(SUBSTR(pay_period,6,2) AS INTEGER)'
+- 'שאר השאילתה כבר בנויה: הפרש בין idx למספר השורה הוא מזהה הרצף.'
+solution: |
+  WITH m AS (
+    SELECT agent_id, pay_period,
+           CAST(SUBSTR(pay_period, 1, 4) AS INTEGER) * 12 + CAST(SUBSTR(pay_period, 6, 2) AS INTEGER) AS idx
+    FROM payments
+  ), g AS (
+    SELECT *, idx - ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY idx) AS grp FROM m
+  )
+  SELECT agent_id, MIN(pay_period) AS first_period, MAX(pay_period) AS last_period, COUNT(*) AS months
+  FROM g
+  GROUP BY agent_id, grp
+  ORDER BY agent_id, first_period;
+expected:
+  columns:
+  - agent_id
+  - first_period
+  - last_period
+  - months
+  rows:
+  - - AGT001
+    - 2026-09
+    - 2026-11
+    - 3
+  - - AGT002
+    - 2026-09
+    - 2026-10
+    - 2
+  - - AGT003
+    - 2026-09
+    - 2026-11
+    - 3
+  - - AGT004
+    - 2026-09
+    - 2026-11
+    - 3
+  - - AGT005
+    - 2026-09
+    - 2026-11
+    - 3
+  - - AGT006
+    - 2026-09
+    - 2026-11
+    - 3
+  - - AGT007
+    - 2026-09
+    - 2026-10
+    - 2
+  - - AGT008
+    - 2026-09
+    - 2026-11
+    - 3
+  - - AGT009
+    - 2026-09
+    - 2026-11
+    - 3
+  - - AGT010
+    - 2026-09
+    - 2026-10
+    - 2
+  - - AGT011
+    - 2026-09
+    - 2026-10
+    - 2
+  - - AGT012
+    - 2026-09
+    - 2026-10
+    - 2
+  - - AGT013
+    - 2026-09
+    - 2026-09
+    - 1
+  - - AGT013
+    - 2026-11
+    - 2026-11
+    - 1
+  - - AGT014
+    - 2026-09
+    - 2026-10
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: כשהמפתח הוא חודש ולא יום, צריך מספר סידורי רציף. המרה ל-year*12+month פותרת את חציית גבול השנה.
+interviewer_checks: שואלים מה קורה בין דצמבר לינואר ואיך הפתרון מתמודד עם זה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l1
+verified: '2026-12-15'
+status: ready

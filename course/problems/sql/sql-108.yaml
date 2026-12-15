@@ -1,0 +1,191 @@
+id: sql-108
+lang: sql
+title_he: התשלום הקודם של כל סוכן
+difficulty: medium
+topics:
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'לכל שורה בטבלת payments החזירו agent_id, pay_period, net_payment_amount ו-prev_net: סכום התשלום של אותו
+  סוכן בתקופה הקודמת (NULL בתקופה הראשונה). ממוינים לפי agent_id ואז pay_period.'
+starter: |
+  SELECT agent_id, pay_period, net_payment_amount,
+    -- השלימו: prev_net
+  FROM payments
+  ORDER BY agent_id, pay_period;
+hints:
+- LAG מסתכל שורה אחת אחורה בתוך החלון.
+- החלון מחולק לפי סוכן וממוין לפי תקופה.
+- 'הצורה: LAG(net_payment_amount) OVER (PARTITION BY agent_id ORDER BY pay_period)'
+solution: |
+  SELECT agent_id, pay_period, net_payment_amount,
+    LAG(net_payment_amount) OVER (PARTITION BY agent_id ORDER BY pay_period) AS prev_net
+  FROM payments
+  ORDER BY agent_id, pay_period;
+expected:
+  columns:
+  - agent_id
+  - pay_period
+  - net_payment_amount
+  - prev_net
+  rows:
+  - - AGT001
+    - 2026-09
+    - 205.84
+    - null
+  - - AGT001
+    - 2026-10
+    - 402.56
+    - 205.84
+  - - AGT001
+    - 2026-11
+    - 1966.25
+    - 402.56
+  - - AGT002
+    - 2026-09
+    - 656.41
+    - null
+  - - AGT002
+    - 2026-10
+    - 540.9
+    - 656.41
+  - - AGT003
+    - 2026-09
+    - 75.4
+    - null
+  - - AGT003
+    - 2026-10
+    - 1294.46
+    - 75.4
+  - - AGT003
+    - 2026-11
+    - 4792.11
+    - 1294.46
+  - - AGT004
+    - 2026-09
+    - 882.88
+    - null
+  - - AGT004
+    - 2026-10
+    - 1161.8
+    - 882.88
+  - - AGT004
+    - 2026-11
+    - -470.0
+    - 1161.8
+  - - AGT005
+    - 2026-09
+    - 417.8
+    - null
+  - - AGT005
+    - 2026-10
+    - -171.74
+    - 417.8
+  - - AGT005
+    - 2026-11
+    - 336.0
+    - -171.74
+  - - AGT006
+    - 2026-09
+    - 167.6
+    - null
+  - - AGT006
+    - 2026-10
+    - 46.0
+    - 167.6
+  - - AGT006
+    - 2026-11
+    - 310.0
+    - 46.0
+  - - AGT007
+    - 2026-09
+    - 1614.08
+    - null
+  - - AGT007
+    - 2026-10
+    - -79.5
+    - 1614.08
+  - - AGT008
+    - 2026-09
+    - 178.2
+    - null
+  - - AGT008
+    - 2026-10
+    - 242.55
+    - 178.2
+  - - AGT008
+    - 2026-11
+    - 25.4
+    - 242.55
+  - - AGT009
+    - 2026-09
+    - 611.45
+    - null
+  - - AGT009
+    - 2026-10
+    - 600.12
+    - 611.45
+  - - AGT009
+    - 2026-11
+    - 501.26
+    - 600.12
+  - - AGT010
+    - 2026-09
+    - 85.44
+    - null
+  - - AGT010
+    - 2026-10
+    - 1374.56
+    - 85.44
+  - - AGT011
+    - 2026-09
+    - 1118.04
+    - null
+  - - AGT011
+    - 2026-10
+    - 252.8
+    - 1118.04
+  - - AGT012
+    - 2026-09
+    - 634.04
+    - null
+  - - AGT012
+    - 2026-10
+    - 57.02
+    - 634.04
+  - - AGT013
+    - 2026-09
+    - 265.32
+    - null
+  - - AGT013
+    - 2026-11
+    - 167.64
+    - 265.32
+  - - AGT014
+    - 2026-09
+    - 3236.0
+    - null
+  - - AGT014
+    - 2026-10
+    - -21.6
+    - 3236.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    ne: 35
+  message_he: מספר השורות לא תואם. צריך שורה אחת לכל שורה ב-payments, כולל התקופה הראשונה של כל סוכן (עם NULL).
+explanation: בלי PARTITION BY ה-LAG היה מושך את התשלום האחרון של הסוכן הקודם. בשורה הראשונה של כל סוכן אין קודם,
+  ולכן התוצאה NULL וזה נכון.
+interviewer_checks: בודקים שהמועמד מחלק את החלון לפי הקבוצה, ושהוא יודע ש-LAG מחזיר NULL בקצה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

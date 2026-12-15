@@ -1,0 +1,61 @@
+id: sql-131
+lang: sql
+title_he: תשלומים עם כמה גרסאות
+difficulty: medium
+topics:
+- deduplication
+- group-by
+- having
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: החזירו payment_id ו-versions (כמה גרסאות יש) לתשלומים שמופיעים יותר מפעם אחת ב-payments_raw. ממוינים לפי
+  versions יורד ואז payment_id.
+starter: |
+  SELECT payment_id, COUNT(*) AS versions
+  FROM payments_raw
+  -- השלימו
+  ORDER BY versions DESC, payment_id;
+hints:
+- מקבצים לפי payment_id.
+- מסננים קבוצות עם יותר משורה אחת.
+- 'הצורה: GROUP BY payment_id HAVING COUNT(*) > 1'
+solution: |
+  SELECT payment_id, COUNT(*) AS versions
+  FROM payments_raw
+  GROUP BY payment_id
+  HAVING COUNT(*) > 1
+  ORDER BY versions DESC, payment_id;
+expected:
+  columns:
+  - payment_id
+  - versions
+  rows:
+  - - PAY-2026-11-004
+    - 3
+  - - PAY-2026-11-001
+    - 2
+  - - PAY-2026-11-003
+    - 2
+  - - PAY-2026-11-005
+    - 2
+  - - PAY-2026-11-006
+    - 2
+  - - PAY-2026-11-009
+    - 2
+  - - PAY-2026-11-013
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'זה השלב הראשון בכל בדיקת כפילויות: כמה מפתחות כפולים יש ועד כמה. רק אחר כך מחליטים איזו גרסה נשארת.'
+interviewer_checks: בודקים שהמועמד מתחיל במדידת הבעיה לפני תיקונה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l4
+verified: '2026-12-15'
+status: ready

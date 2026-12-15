@@ -1,0 +1,63 @@
+id: sql-146
+lang: sql
+title_he: צירופי סוכן ותקופה שמופיעים רק בצד אחד
+difficulty: hard
+topics:
+- reconciliation
+- anti-join
+- union
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: recon
+prompt: 'מצאו צירופים (agent_id, pay_period) שמופיעים רק באחת משתי הטבלאות: agent_commission_summary או payments.
+  החזירו agent_id, pay_period ו-missing_in (שם הטבלה שבה הצירוף חסר). ממוינים לפי agent_id, pay_period.'
+starter: |
+  -- השלימו: EXCEPT בשני הכיוונים
+  SELECT agent_id, pay_period, '' AS missing_in
+  FROM agent_commission_summary
+  ORDER BY agent_id, pay_period;
+hints:
+- EXCEPT מחזיר מה שיש בצד אחד ואין בשני.
+- עושים אותו פעמיים, בכל כיוון, ומחברים ב-UNION ALL.
+- 'הצורה: SELECT agent_id, pay_period, ''payments'' AS missing_in FROM (SELECT agent_id, pay_period FROM agent_commission_summary
+  EXCEPT SELECT agent_id, pay_period FROM payments)'
+solution: |
+  SELECT agent_id, pay_period, 'payments' AS missing_in FROM (
+    SELECT agent_id, pay_period FROM agent_commission_summary
+    EXCEPT
+    SELECT agent_id, pay_period FROM payments
+  )
+  UNION ALL
+  SELECT agent_id, pay_period, 'agent_commission_summary' AS missing_in FROM (
+    SELECT agent_id, pay_period FROM payments
+    EXCEPT
+    SELECT agent_id, pay_period FROM agent_commission_summary
+  )
+  ORDER BY agent_id, pay_period;
+expected:
+  columns:
+  - agent_id
+  - pay_period
+  - missing_in
+  rows:
+  - - AGT006
+    - 2026-11
+    - agent_commission_summary
+  - - AGT011
+    - 2026-11
+    - payments
+compare:
+  mode: ordered
+diagnostics: []
+explanation: התאמה מלאה דורשת בדיקה בשני הכיוונים, כי FULL JOIN לא קיים בכל מנוע. EXCEPT בשני הכיוונים הוא הדרך
+  התמציתית. בדוח אמיתי היינו משאירים את השורות עצמן ולא רק ספירה.
+interviewer_checks: שואלים איך עושים FULL OUTER JOIN במנוע שלא תומך בו.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l3
+verified: '2026-12-15'
+status: ready

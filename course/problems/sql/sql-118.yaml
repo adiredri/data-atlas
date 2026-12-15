@@ -1,0 +1,87 @@
+id: sql-118
+lang: sql
+title_he: הפער הגדול ביותר בין עסקאות
+difficulty: hard
+topics:
+- window-function
+- date-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'לכל סוכן חשבו את מספר הימים בין עסקאות עוקבות (לפי transaction_date, transaction_id). החזירו agent_id ו-max_gap_days:
+  הפער הגדול ביותר. סוכנים עם עסקה אחת לא מופיעים. ממוינים לפי max_gap_days יורד ואז agent_id.'
+starter: |
+  WITH g AS (
+    SELECT agent_id,
+           -- השלימו: gap (ימים מהעסקה הקודמת)
+    FROM commission_transactions
+  )
+  SELECT agent_id, MAX(gap) AS max_gap_days
+  FROM g
+  WHERE gap IS NOT NULL
+  GROUP BY agent_id
+  ORDER BY max_gap_days DESC, agent_id;
+hints:
+- LAG על transaction_date.
+- ב-SQLite הפרש ימים הוא JULIANDAY(a) - JULIANDAY(b).
+- 'הצורה: CAST(JULIANDAY(transaction_date) - JULIANDAY(LAG(transaction_date) OVER (PARTITION BY agent_id ORDER BY
+  transaction_date, transaction_id)) AS INTEGER)'
+solution: |
+  WITH g AS (
+    SELECT agent_id,
+           CAST(JULIANDAY(transaction_date) - JULIANDAY(LAG(transaction_date) OVER (PARTITION BY agent_id ORDER BY transaction_date, transaction_id)) AS INTEGER) AS gap
+    FROM commission_transactions
+  )
+  SELECT agent_id, MAX(gap) AS max_gap_days
+  FROM g
+  WHERE gap IS NOT NULL
+  GROUP BY agent_id
+  ORDER BY max_gap_days DESC, agent_id;
+expected:
+  columns:
+  - agent_id
+  - max_gap_days
+  rows:
+  - - AGT013
+    - 57
+  - - AGT011
+    - 48
+  - - AGT001
+    - 39
+  - - AGT008
+    - 36
+  - - AGT012
+    - 31
+  - - AGT003
+    - 30
+  - - AGT004
+    - 24
+  - - AGT005
+    - 21
+  - - AGT006
+    - 21
+  - - AGT007
+    - 21
+  - - AGT009
+    - 21
+  - - AGT010
+    - 18
+  - - AGT002
+    - 17
+  - - AGT014
+    - 13
+compare:
+  mode: ordered
+diagnostics: []
+explanation: LAG נותן את התאריך הקודם, והפרש תאריכים נותן פער. פונקציית התאריכים משתנה בין מנועים (DATEDIFF ב-Spark
+  ו-Databricks), והרעיון זהה.
+interviewer_checks: בודקים ש-LAG משולב עם חישוב תאריכים, ושמסננים את שורת ה-NULL הראשונה.
+spark_note: ב-Spark SQL כותבים DATEDIFF(end, start) במקום JULIANDAY.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

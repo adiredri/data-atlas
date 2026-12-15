@@ -1,0 +1,339 @@
+id: sql-113
+lang: sql
+title_he: ממוצע נע של שלוש עסקאות
+difficulty: hard
+topics:
+- window-function
+- running-total
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'לכל סוכן, ממוינות לפי transaction_date ואז transaction_id, החזירו transaction_id, agent_id ו-moving_avg:
+  ממוצע commission_amount של העסקה הנוכחית ושתי הקודמות לה (פחות אם אין), מעוגל לשתי ספרות. ממוינים לפי agent_id,
+  transaction_date, transaction_id.'
+starter: |
+  SELECT transaction_id, agent_id,
+    -- השלימו: moving_avg
+  FROM commission_transactions
+  ORDER BY agent_id, transaction_date, transaction_id;
+hints:
+- צריך מסגרת חלון עם ROWS.
+- 'הצורה: ROWS BETWEEN 2 PRECEDING AND CURRENT ROW'
+- 'הצורה: ROUND(AVG(commission_amount) OVER (PARTITION BY agent_id ORDER BY transaction_date, transaction_id ROWS
+  BETWEEN 2 PRECEDING AND CURRENT ROW), 2)'
+solution: |
+  SELECT transaction_id, agent_id,
+    ROUND(AVG(commission_amount) OVER (
+      PARTITION BY agent_id ORDER BY transaction_date, transaction_id
+      ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS moving_avg
+  FROM commission_transactions
+  ORDER BY agent_id, transaction_date, transaction_id;
+expected:
+  columns:
+  - transaction_id
+  - agent_id
+  - moving_avg
+  rows:
+  - - T0003
+    - AGT001
+    - 686.4
+  - - T0032
+    - AGT001
+    - 405.97
+  - - T0034
+    - AGT001
+    - 283.11
+  - - T0041
+    - AGT001
+    - 68.61
+  - - T0056
+    - AGT001
+    - 38.7
+  - - T0064
+    - AGT001
+    - 28.37
+  - - T0078
+    - AGT001
+    - 134.19
+  - - T0089
+    - AGT001
+    - 777.67
+  - - T0002
+    - AGT002
+    - 46.8
+  - - T0009
+    - AGT002
+    - 27.4
+  - - T0013
+    - AGT002
+    - 40.6
+  - - T0025
+    - AGT002
+    - 29.27
+  - - T0033
+    - AGT002
+    - 169.97
+  - - T0036
+    - AGT002
+    - 155.3
+  - - T0042
+    - AGT002
+    - 214.54
+  - - T0055
+    - AGT002
+    - 208.4
+  - - T0063
+    - AGT002
+    - 213.0
+  - - T0068
+    - AGT002
+    - 151.17
+  - - T0073
+    - AGT002
+    - 15.47
+  - - T0075
+    - AGT002
+    - 13.0
+  - - T0082
+    - AGT002
+    - 29.13
+  - - T0005
+    - AGT003
+    - 48.2
+  - - T0011
+    - AGT003
+    - 56.6
+  - - T0015
+    - AGT003
+    - 41.27
+  - - T0019
+    - AGT003
+    - 37.0
+  - - T0021
+    - AGT003
+    - 28.67
+  - - T0057
+    - AGT003
+    - 118.24
+  - - T0060
+    - AGT003
+    - 367.29
+  - - T0066
+    - AGT003
+    - 374.02
+  - - T0077
+    - AGT003
+    - 298.38
+  - - T0088
+    - AGT003
+    - 48.73
+  - - T0090
+    - AGT003
+    - 156.68
+  - - T0092
+    - AGT003
+    - 1491.62
+  - - T0094
+    - AGT003
+    - 1586.17
+  - - T0010
+    - AGT004
+    - 520.0
+  - - T0017
+    - AGT004
+    - 270.0
+  - - T0018
+    - AGT004
+    - 465.56
+  - - T0046
+    - AGT004
+    - 300.96
+  - - T0065
+    - AGT004
+    - 494.96
+  - - T0076
+    - AGT004
+    - 384.07
+  - - T0084
+    - AGT004
+    - 387.27
+  - - T0091
+    - AGT004
+    - 230.6
+  - - T0004
+    - AGT005
+    - 397.65
+  - - T0014
+    - AGT005
+    - 225.32
+  - - T0020
+    - AGT005
+    - 283.55
+  - - T0038
+    - AGT005
+    - 156.93
+  - - T0062
+    - AGT005
+    - 151.0
+  - - T0071
+    - AGT005
+    - 66.29
+  - - T0080
+    - AGT005
+    - 76.09
+  - - T0087
+    - AGT005
+    - 176.35
+  - - T0023
+    - AGT006
+    - 67.4
+  - - T0044
+    - AGT006
+    - 67.9
+  - - T0052
+    - AGT006
+    - 55.87
+  - - T0070
+    - AGT006
+    - 48.73
+  - - T0022
+    - AGT007
+    - 674.0
+  - - T0043
+    - AGT007
+    - 679.0
+  - - T0048
+    - AGT007
+    - 468.07
+  - - T0051
+    - AGT007
+    - 313.36
+  - - T0054
+    - AGT007
+    - 93.69
+  - - T0059
+    - AGT007
+    - 88.83
+  - - T0069
+    - AGT007
+    - 120.07
+  - - T0085
+    - AGT007
+    - 189.83
+  - - T0001
+    - AGT008
+    - 468.0
+  - - T0007
+    - AGT008
+    - 261.1
+  - - T0012
+    - AGT008
+    - 397.4
+  - - T0035
+    - AGT008
+    - 287.4
+  - - T0050
+    - AGT008
+    - 282.73
+  - - T0074
+    - AGT008
+    - 140.25
+  - - T0096
+    - AGT008
+    - 102.72
+  - - T0008
+    - AGT009
+    - 46.0
+  - - T0024
+    - AGT009
+    - 245.63
+  - - T0027
+    - AGT009
+    - 195.88
+  - - T0029
+    - AGT009
+    - 194.48
+  - - T0031
+    - AGT009
+    - 53.6
+  - - T0040
+    - AGT009
+    - 23.27
+  - - T0067
+    - AGT009
+    - 23.71
+  - - T0072
+    - AGT009
+    - 23.84
+  - - T0081
+    - AGT009
+    - 200.04
+  - - T0086
+    - AGT009
+    - 382.29
+  - - T0037
+    - AGT010
+    - 85.44
+  - - T0061
+    - AGT010
+    - 158.88
+  - - T0079
+    - AGT010
+    - 486.67
+  - - T0047
+    - AGT011
+    - 1118.04
+  - - T0053
+    - AGT011
+    - 641.52
+  - - T0058
+    - AGT011
+    - 511.95
+  - - T0093
+    - AGT011
+    - 156.87
+  - - T0016
+    - AGT012
+    - 132.0
+  - - T0045
+    - AGT012
+    - 383.02
+  - - T0083
+    - AGT012
+    - 318.35
+  - - T0006
+    - AGT013
+    - 357.72
+  - - T0049
+    - AGT013
+    - 311.52
+  - - T0095
+    - AGT013
+    - 263.56
+  - - T0026
+    - AGT014
+    - 2699.2
+  - - T0028
+    - AGT014
+    - 1516.8
+  - - T0030
+    - AGT014
+    - 1071.47
+  - - T0039
+    - AGT014
+    - 178.93
+compare:
+  mode: ordered
+diagnostics: []
+explanation: בשתי העסקאות הראשונות של סוכן החלון קטן מ-3 שורות, והממוצע נעשה על מה שיש. אם הדרישה הייתה "רק חלון
+  מלא", היינו מסננים לפי מספר השורות בחלון.
+interviewer_checks: בודקים הבנה של מסגרות ושל התנהגות בקצה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

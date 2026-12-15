@@ -1,0 +1,77 @@
+id: sql-132
+lang: sql
+title_he: תשלומים שהסטטוס שלהם השתנה
+difficulty: hard
+topics:
+- deduplication
+- window-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: לכל תשלום שהסטטוס שלו השתנה בין הגרסה הראשונה לאחרונה (לפי updated_at, שוויון לפי source_file) החזירו payment_id,
+  first_status ו-last_status. ממוינים לפי payment_id.
+starter: |
+  WITH w AS (
+    SELECT DISTINCT payment_id,
+           -- השלימו: first_status, last_status
+    FROM payments_raw
+  )
+  SELECT payment_id, first_status, last_status FROM w
+  WHERE first_status <> last_status
+  ORDER BY payment_id;
+hints:
+- FIRST_VALUE ו-LAST_VALUE עם מסגרת מלאה.
+- 'אותו חלון לשניהם: PARTITION BY payment_id ORDER BY updated_at, source_file'
+- הוסיפו ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+solution: |
+  WITH w AS (
+    SELECT DISTINCT payment_id,
+           FIRST_VALUE(payment_status) OVER win AS first_status,
+           LAST_VALUE(payment_status) OVER win AS last_status
+    FROM payments_raw
+    WINDOW win AS (
+      PARTITION BY payment_id ORDER BY updated_at, source_file
+      ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
+  )
+  SELECT payment_id, first_status, last_status FROM w
+  WHERE first_status <> last_status
+  ORDER BY payment_id;
+expected:
+  columns:
+  - payment_id
+  - first_status
+  - last_status
+  rows:
+  - - PAY-2026-11-001
+    - PENDING
+    - HELD
+  - - PAY-2026-11-003
+    - HELD
+    - PAID
+  - - PAY-2026-11-005
+    - PENDING
+    - PAID
+  - - PAY-2026-11-006
+    - HELD
+    - PAID
+  - - PAY-2026-11-009
+    - PENDING
+    - PAID
+  - - PAY-2026-11-013
+    - HELD
+    - PAID
+compare:
+  mode: ordered
+diagnostics: []
+explanation: השוואה בין הגרסה הראשונה לאחרונה מגלה "מסע" של סטטוס. בלי מסגרת מלאה LAST_VALUE היה מחזיר את הסטטוס
+  של השורה הנוכחית.
+interviewer_checks: שאלה על מלכודת LAST_VALUE בהקשר של CDC.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l7
+verified: '2026-12-15'
+status: ready

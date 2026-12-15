@@ -1,0 +1,112 @@
+id: sql-144
+lang: sql
+title_he: הפרש שערים בין שני ספקים
+difficulty: hard
+topics:
+- pivot
+- join
+- case-expression
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: fx
+prompt: לכל rate_date שבו שני הספקים (ecb ו-treasury) פרסמו שער USD/ILS, החזירו rate_date, ecb, treasury ו-spread
+  (ecb פחות treasury, מעוגל לארבע ספרות). ממוינים לפי rate_date.
+starter: |
+  SELECT rate_date,
+    -- השלימו: ecb, treasury, spread
+  FROM fx_rates
+  WHERE quote_currency = 'ILS'
+  GROUP BY rate_date
+  ORDER BY rate_date;
+hints:
+- pivot עם MAX(CASE ...) לכל ספק.
+- HAVING שהיום כולל את שני הספקים.
+- 'הצורה: HAVING COUNT(DISTINCT provider) = 2'
+solution: |
+  SELECT rate_date,
+    MAX(CASE WHEN provider = 'ecb' THEN rate END) AS ecb,
+    MAX(CASE WHEN provider = 'treasury' THEN rate END) AS treasury,
+    ROUND(MAX(CASE WHEN provider = 'ecb' THEN rate END) - MAX(CASE WHEN provider = 'treasury' THEN rate END), 4) AS spread
+  FROM fx_rates
+  WHERE quote_currency = 'ILS'
+  GROUP BY rate_date
+  HAVING COUNT(DISTINCT provider) = 2
+  ORDER BY rate_date;
+expected:
+  columns:
+  - rate_date
+  - ecb
+  - treasury
+  - spread
+  rows:
+  - - '2026-11-02'
+    - 3.5872
+    - 3.5853
+    - 0.0019
+  - - '2026-11-03'
+    - 3.6283
+    - 3.6275
+    - 0.0008
+  - - '2026-11-04'
+    - 3.621
+    - 3.6205
+    - 0.0005
+  - - '2026-11-05'
+    - 3.6449
+    - 3.6436
+    - 0.0013
+  - - '2026-11-06'
+    - 3.6485
+    - 3.6487
+    - -0.0002
+  - - '2026-11-09'
+    - 3.6683
+    - 3.6669
+    - 0.0014
+  - - '2026-11-10'
+    - 3.6404
+    - 3.6386
+    - 0.0018
+  - - '2026-11-12'
+    - 3.67
+    - 3.671
+    - -0.001
+  - - '2026-11-13'
+    - 3.6811
+    - 3.6801
+    - 0.001
+  - - '2026-11-16'
+    - 3.7211
+    - 3.7205
+    - 0.0006
+  - - '2026-11-17'
+    - 3.7016
+    - 3.703
+    - -0.0014
+  - - '2026-11-18'
+    - 3.698
+    - 3.6992
+    - -0.0012
+  - - '2026-11-19'
+    - 3.6816
+    - 3.6802
+    - 0.0014
+  - - '2026-11-20'
+    - 3.6387
+    - 3.6381
+    - 0.0006
+compare:
+  mode: ordered
+diagnostics: []
+explanation: הפיכת שורות לעמודות מאפשרת השוואה בין ספקים באותה שורה. ה-HAVING מוציא ימים שבהם ספק אחד לא פרסם, ובהם
+  ההפרש היה NULL.
+interviewer_checks: שואלים מה קורה עם יום חסר ואיך מטפלים בו.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l5
+verified: '2026-12-15'
+status: ready

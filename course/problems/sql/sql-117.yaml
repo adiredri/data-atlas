@@ -1,0 +1,97 @@
+id: sql-117
+lang: sql
+title_he: העסקה השנייה בגודלה של כל סוכן
+difficulty: medium
+topics:
+- window-function
+- ranking
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'לכל סוכן החזירו את העסקה בעלת ה-commission_amount השני בגודלו (שוויון לפי transaction_id): agent_id, transaction_id,
+  commission_amount. ממוינים לפי agent_id.'
+starter: |
+  WITH r AS (
+    SELECT agent_id, transaction_id, commission_amount,
+           -- השלימו: rn
+    FROM commission_transactions
+  )
+  SELECT agent_id, transaction_id, commission_amount FROM r
+  WHERE rn = 2
+  ORDER BY agent_id;
+hints:
+- ROW_NUMBER נותן מספר ייחודי בכל קבוצה.
+- סדר יורד לפי הסכום, ושובר שוויון לפי transaction_id.
+- 'הצורה: ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY commission_amount DESC, transaction_id)'
+solution: |
+  WITH r AS (
+    SELECT agent_id, transaction_id, commission_amount,
+           ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY commission_amount DESC, transaction_id) AS rn
+    FROM commission_transactions
+  )
+  SELECT agent_id, transaction_id, commission_amount FROM r
+  WHERE rn = 2
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - transaction_id
+  - commission_amount
+  rows:
+  - - AGT001
+    - T0003
+    - 686.4
+  - - AGT002
+    - T0055
+    - 411.7
+  - - AGT003
+    - T0060
+    - 782.55
+  - - AGT004
+    - T0065
+    - 602.0
+  - - AGT005
+    - T0004
+    - 397.65
+  - - AGT006
+    - T0023
+    - 67.4
+  - - AGT007
+    - T0022
+    - 674.0
+  - - AGT008
+    - T0001
+    - 468.0
+  - - AGT009
+    - T0081
+    - 534.0
+  - - AGT010
+    - T0061
+    - 232.32
+  - - AGT011
+    - T0058
+    - 252.8
+  - - AGT012
+    - T0083
+    - 189.02
+  - - AGT013
+    - T0049
+    - 265.32
+  - - AGT014
+    - T0028
+    - 334.4
+compare:
+  mode: ordered
+diagnostics: []
+explanation: N-th highest לכל קבוצה הוא דפוס של ROW_NUMBER. סוכנים שיש להם עסקה אחת בלבד לא יופיעו, וזה התנהגות
+  רצויה כאן.
+interviewer_checks: שואלים איך משנים ל-N אחר, ומה קורה כשיש פחות מ-N שורות.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready

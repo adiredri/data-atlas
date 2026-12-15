@@ -1,0 +1,71 @@
+id: sql-122
+lang: sql
+title_he: סוכנים עם רצף של שלושה ימים לפחות
+difficulty: hard
+topics:
+- gaps-and-islands
+- having
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: 'החזירו את agent_id של סוכנים שהיה להם רצף של 3 ימי פעילות רצופים או יותר, ו-streaks: כמה רצפים כאלה היו
+  להם. ממוינים לפי agent_id.'
+starter: |
+  WITH g AS (
+    SELECT agent_id, activity_date,
+           -- מזהה רצף
+    FROM agent_activity_days
+  ), s AS (
+    SELECT agent_id, grp, COUNT(*) AS days FROM g GROUP BY agent_id, grp
+  )
+  SELECT agent_id, COUNT(*) AS streaks
+  FROM s
+  -- השלימו
+  GROUP BY agent_id
+  ORDER BY agent_id;
+hints:
+- סננו רצפים באורך 3 ומעלה לפני הספירה.
+- WHERE days >= 3 על שכבת הרצפים.
+- 'אותו מזהה רצף: DATE(activity_date, ''-'' || ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY activity_date)
+  || '' day'')'
+solution: |
+  WITH g AS (
+    SELECT agent_id, activity_date,
+           DATE(activity_date, '-' || ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY activity_date) || ' day') AS grp
+    FROM agent_activity_days
+  ), s AS (
+    SELECT agent_id, grp, COUNT(*) AS days FROM g GROUP BY agent_id, grp
+  )
+  SELECT agent_id, COUNT(*) AS streaks
+  FROM s
+  WHERE days >= 3
+  GROUP BY agent_id
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - streaks
+  rows:
+  - - AGT001
+    - 2
+  - - AGT002
+    - 2
+  - - AGT003
+    - 1
+  - - AGT007
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: הסינון על אורך הרצף חל על רצפים ולא על ימים בודדים, ולכן הוא בשכבה השנייה. סוכן עם שני רצפים ארוכים
+  נספר פעם אחת בשורה אחת עם streaks = 2.
+interviewer_checks: 'בודקים סדר שכבות: קודם לבנות רצפים, אחר כך לסנן.'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l1
+verified: '2026-12-15'
+status: ready

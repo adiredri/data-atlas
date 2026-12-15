@@ -1,0 +1,90 @@
+id: sql-114
+lang: sql
+title_he: חלק כל סוכן מסך העמלות
+difficulty: medium
+topics:
+- window-function
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'החזירו agent_id, total (סך commission_amount) ו-share_pct: האחוז של הסוכן מסך כל העמלות, מעוגל לספרה אחת.
+  ממוינים לפי total יורד ואז agent_id.'
+starter: |
+  SELECT agent_id, ROUND(SUM(commission_amount), 2) AS total,
+    -- השלימו: share_pct
+  FROM commission_transactions
+  GROUP BY agent_id
+  ORDER BY total DESC, agent_id;
+hints:
+- אפשר לשים חלון על תוצאת GROUP BY.
+- SUM(SUM(x)) OVER () נותן את הסכום הכולל.
+- 'הצורה: ROUND(100.0 * SUM(commission_amount) / SUM(SUM(commission_amount)) OVER (), 1)'
+solution: |
+  SELECT agent_id, ROUND(SUM(commission_amount), 2) AS total,
+    ROUND(100.0 * SUM(commission_amount) / SUM(SUM(commission_amount)) OVER (), 1) AS share_pct
+  FROM commission_transactions
+  GROUP BY agent_id
+  ORDER BY total DESC, agent_id;
+expected:
+  columns:
+  - agent_id
+  - total
+  - share_pct
+  rows:
+  - - AGT003
+    - 6165.77
+    - 21.4
+  - - AGT001
+    - 3261.05
+    - 11.3
+  - - AGT014
+    - 3236.0
+    - 11.2
+  - - AGT004
+    - 2716.68
+    - 9.4
+  - - AGT007
+    - 2208.58
+    - 7.7
+  - - AGT009
+    - 1847.45
+    - 6.4
+  - - AGT008
+    - 1638.35
+    - 5.7
+  - - AGT011
+    - 1588.64
+    - 5.5
+  - - AGT010
+    - 1460.0
+    - 5.1
+  - - AGT005
+    - 1432.71
+    - 5.0
+  - - AGT002
+    - 1319.11
+    - 4.6
+  - - AGT012
+    - 955.06
+    - 3.3
+  - - AGT013
+    - 790.68
+    - 2.7
+  - - AGT006
+    - 213.6
+    - 0.7
+compare:
+  mode: ordered
+diagnostics: []
+explanation: חלון חסר PARTITION BY רואה את כל התוצאה. החלון מחושב אחרי ה-GROUP BY, ולכן אפשר לעטוף צבירה בחלון.
+interviewer_checks: 'שאלה נפוצה: אחוז מהסך בלי תת-שאילתה ובלי self-join.'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l4
+verified: '2026-12-15'
+status: ready

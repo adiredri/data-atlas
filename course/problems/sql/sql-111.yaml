@@ -1,0 +1,112 @@
+id: sql-111
+lang: sql
+title_he: שתי הפוליסות היקרות בכל מוצר, כולל שוויון
+difficulty: hard
+topics:
+- window-function
+- ranking
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו product_id, policy_id, annual_premium ו-rnk (DENSE_RANK לפי פרמיה יורדת בתוך המוצר) לפוליסות שדירוגן
+  1 או 2. ממוינים לפי product_id, rnk, policy_id.
+starter: |
+  WITH r AS (
+    SELECT product_id, policy_id, annual_premium,
+           -- השלימו: rnk
+    FROM policies
+  )
+  SELECT * FROM r
+  WHERE rnk <= 2
+  ORDER BY product_id, rnk, policy_id;
+hints:
+- DENSE_RANK לא מדלג על מספרים אחרי שוויון.
+- 'הצורה: PARTITION BY product_id, ORDER BY annual_premium DESC.'
+- 'הצורה: DENSE_RANK() OVER (PARTITION BY product_id ORDER BY annual_premium DESC)'
+solution: |
+  WITH r AS (
+    SELECT product_id, policy_id, annual_premium,
+           DENSE_RANK() OVER (PARTITION BY product_id ORDER BY annual_premium DESC) AS rnk
+    FROM policies
+  )
+  SELECT * FROM r
+  WHERE rnk <= 2
+  ORDER BY product_id, rnk, policy_id;
+expected:
+  columns:
+  - product_id
+  - policy_id
+  - annual_premium
+  - rnk
+  rows:
+  - - AUTO
+    - POL0053
+    - 2530.0
+    - 1
+  - - AUTO
+    - POL0002
+    - 2510.0
+    - 2
+  - - HLTH
+    - POL0030
+    - 3420.0
+    - 1
+  - - HLTH
+    - POL0020
+    - 3370.0
+    - 2
+  - - HOME
+    - POL0005
+    - 2840.0
+    - 1
+  - - HOME
+    - POL0012
+    - 2710.0
+    - 2
+  - - LTERM
+    - POL0052
+    - 2500.0
+    - 1
+  - - LTERM
+    - POL0048
+    - 2360.0
+    - 2
+  - - LWHOLE
+    - POL0054
+    - 5040.0
+    - 1
+  - - LWHOLE
+    - POL0022
+    - 4820.0
+    - 2
+  - - RENT
+    - POL0042
+    - 250.0
+    - 1
+  - - RENT
+    - POL0029
+    - 220.0
+    - 2
+  - - UMB
+    - POL0016
+    - 530.0
+    - 1
+  - - UMB
+    - POL0013
+    - 400.0
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: ROW_NUMBER היה חותך שוויון באופן שרירותי, RANK היה מדלג ל-3 אחרי שוויון, ו-DENSE_RANK מחזיר את כל מי
+  שבשני המקומות הראשונים.
+interviewer_checks: בודקים שהמועמד בוחר פונקציית דירוג מתוך הבנה של שוויון, ולא מתוך הרגל.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready
