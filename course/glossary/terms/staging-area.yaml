@@ -1,0 +1,25 @@
+id: staging-area
+en: Staging area
+he: אזור ההכנה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- index
+- staging
+- stage
+- אינדקס
+- staging_area
+short: הרשימה של מה שייכנס ל-commit הבא. מוסיפים אליה עם git add, ובוחרים בכך אילו שינויים ייכנסו.
+long: null
+lessons:
+- m50-l1
+see:
+- working-tree
+- commit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: merge-commit
+en: Merge commit
+he: commit מיזוג
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- merge_commit
+short: commit עם שני הורים שנוצר כשממזגים ענפים ששניהם התקדמו. הוא מסמן במפורש שענף נכנס.
+long: null
+lessons:
+- m50-l4
+see:
+- merge
+- fast-forward
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

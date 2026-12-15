@@ -1,0 +1,22 @@
+id: codeowners
+en: CODEOWNERS
+he: CODEOWNERS (בעלי קבצים)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- code owners
+- code_owners
+short: קובץ שמשייך נתיבים בבעלים. אם ההגנה על הענף מוגדרת כך, שינוי בנתיב כזה מחייב את אישורם.
+long: null
+lessons:
+- m50-l10
+see:
+- branch-protection
+- code-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

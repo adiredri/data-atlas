@@ -49,3 +49,17 @@
   terms: [workload-identity-federation, service-principal, secrets-management, least-privilege]
   adr: ["0005"]
   verified: "2026-12-15"
+- id: iq-ops-05
+  round: devops
+  level: 2
+  roles: [ai_architect, platform, engineer]
+  q: "מה מנטרים באפליקציית LLM בפרודקשן, מעבר ל-CPU וזיכרון?"
+  model_answer: "מנטרים latency (כולל זמן עד התו הראשון), שיעור שגיאות ו-rate limits, טוקנים ועלות לכל בקשה ולכל תכונה, ואיכות: שיעור סירובים, ציוני הערכה אוטומטיים על מדגם ומשוב משתמשים (אגודל מעלה או מטה). שומרים trace של כל בקשה: ה-prompt, המקטעים שאוחזרו, הקריאות לכלים והתשובה, עם מסכת PII. מגדירים התראות על קפיצת עלות, ירידה באיכות או עלייה בשגיאות."
+  rubric:
+    - "latency, שגיאות ו-rate limits"
+    - "טוקנים ועלות"
+    - "איכות: הערכה אוטומטית ומשוב משתמשים"
+    - "trace מלא עם הגנה על PII והתראות"
+  skills: [observability, ai-architect]
+  terms: [llm-observability, latency, token, cost-per-token, pii]
+  verified: "2026-12-15"

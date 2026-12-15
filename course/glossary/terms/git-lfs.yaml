@@ -1,0 +1,23 @@
+id: git-lfs
+en: Git LFS
+he: Git LFS (אחסון קבצים גדולים)
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- LFS
+- large file storage
+- git_lfs
+short: הרחבה של Git ששומרת קבצים גדולים מחוץ להיסטוריה הרגילה ומשאירה במאגר רק הפניה אליהם.
+long: null
+lessons:
+- m50-l12
+see:
+- gitignore
+- repository
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

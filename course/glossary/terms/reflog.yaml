@@ -1,0 +1,22 @@
+id: reflog
+en: Reflog
+he: reflog (יומן HEAD)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- git reflog
+- יומן
+short: יומן מקומי של כל המקומות ש-HEAD ביקר בהם. מאפשר לשחזר commits שנראים אבודים אחרי reset או rebase.
+long: null
+lessons:
+- m50-l11
+see:
+- git-reset
+- detached-head
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

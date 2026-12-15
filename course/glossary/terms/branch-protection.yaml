@@ -1,0 +1,23 @@
+id: branch-protection
+en: Branch protection
+he: הגנה על ענף
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- protected branch
+- rulesets
+- branch_protection
+short: 'כללים ש-GitHub אוכף על ענף כמו main: חובה pull request, בדיקות ירוקות ואישורים, ואיסור על דחיפה ישירה ושכתוב.'
+long: null
+lessons:
+- m50-l10
+see:
+- required-status-check
+- codeowners
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

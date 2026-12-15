@@ -1,0 +1,23 @@
+id: concurrency-group
+en: Concurrency group
+he: קבוצת concurrency
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- concurrency
+- cancel-in-progress
+- concurrency_group
+short: קבוצה שמבטיחה שרק ריצה אחת של workflow פועלת לכל מפתח, ובאפשרות לבטל ריצות ישנות. חוסכת דקות CI.
+long: null
+lessons:
+- m50-l9
+see:
+- workflow-trigger
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

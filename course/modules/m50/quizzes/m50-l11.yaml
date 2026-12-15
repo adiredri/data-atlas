@@ -1,0 +1,38 @@
+lesson: m50-l11
+questions:
+- id: q1
+  q: הרצתם `git reset --hard HEAD~2` ואיבדתם עבודה שנשמרה ב-commits. איך משחזרים?
+  options:
+  - text: אי אפשר, זה בלתי הפיך.
+    correct: false
+    explain: ה-commits עדיין קיימים ומופיעים ב-reflog.
+  - text: '`git reflog` ואז `git reset --hard <המזהה>`.'
+    correct: true
+    explain: נכון. ה-commits עדיין ביומן, וה-hard מחזיר אליהם.
+  - text: '`git revert HEAD`'
+    correct: false
+    explain: revert יוצר commit חדש ואינו מחזיר את המחוקים.
+- id: q2
+  q: מתי מעדיפים `revert` על `reset`?
+  options:
+  - text: בענף משותף שאחרים כבר משכו.
+    correct: true
+    explain: נכון. הוא לא משכתב היסטוריה.
+  - text: כשרוצים למחוק commit לגמרי.
+    correct: false
+    explain: revert לא מוחק, הוא מוסיף ביטול.
+  - text: רק בענפים מקומיים.
+    correct: false
+    explain: 'בדיוק להפך: הוא נועד לענפים משותפים.'
+- id: q3
+  q: דחפתם סוד למאגר. מה קודם?
+  options:
+  - text: לנקות את ההיסטוריה.
+    correct: false
+    explain: זה חשוב, אבל לא ראשון.
+  - text: לבטל ולהחליף את הסוד.
+    correct: true
+    explain: נכון. מרגע הדחיפה הוא חשוף.
+  - text: לבקש מכולם לא לשכפל.
+    correct: false
+    explain: אי אפשר לסמוך על זה.

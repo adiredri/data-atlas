@@ -1,0 +1,23 @@
+id: commit
+en: Commit
+he: שמירה (commit)
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- קומיט
+- commits
+short: 'שמירה אחת בהיסטוריה: תצלום של הקבצים עם מחבר, זמן והודעה. כל commit מצביע על הקודם לו.'
+long: null
+lessons:
+- m50-l1
+see:
+- git-snapshot
+- commit-hash
+- repository
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

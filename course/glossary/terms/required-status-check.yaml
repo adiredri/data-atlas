@@ -1,0 +1,23 @@
+id: required-status-check
+en: Required status check
+he: בדיקה נדרשת
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- required check
+- status check
+- required_status_check
+short: בדיקה של CI שחייבת לעבור לפני שמותר למזג. נבחרת לפי שם ה-job.
+long: null
+lessons:
+- m50-l10
+see:
+- branch-protection
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

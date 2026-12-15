@@ -1,0 +1,23 @@
+id: repository
+en: Repository
+he: מאגר
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- repo
+- ריפו
+- מאגר קוד
+short: תיקייה עם הקבצים וההיסטוריה המלאה שלהם, שנשמרת בתיקייה `.git`. גם שרת כמו GitHub מארח מאגרים.
+long: null
+lessons:
+- m50-l1
+see:
+- git
+- commit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

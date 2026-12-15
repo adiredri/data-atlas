@@ -111,3 +111,17 @@
   skills: [architecture, spark, incremental]
   terms: [scalability, auto-loader, liquid-clustering, optimize-vacuum]
   verified: "2026-12-15"
+- id: iq-pipe-09
+  round: pipeline
+  level: 3
+  roles: [ai_architect, architect, engineer]
+  q: "איך בונים pipeline שמכין מסמכים ל-RAG (חלוקה, embeddings, אינדקס) וגם נשאר מעודכן כשהמסמכים משתנים?"
+  model_answer: "קוראים מסמכים מהמקור עם מזהה וגרסה, מחלקים למקטעים (chunking) ומחשבים hash לכל מקטע. רק מקטעים חדשים או ששונו מקבלים embedding, ומקטעים של מסמך שנמחק מוסרים מהאינדקס, כך ההרצה אידמפוטנטית וזולה. שומרים לכל מקטע מטא-דאטה: מקור, גרסה, הרשאות ותאריך. שינוי של מודל ה-embedding או של אסטרטגיית החלוקה מחייב בניית אינדקס חדש במקביל ומעבר אליו רק אחרי בדיקת איכות. מנטרים רעננות האינדקס וכמות מקטעים שנכשלו."
+  rubric:
+    - "עדכון מצטבר לפי hash וגרסה"
+    - "מחיקה של מקטעים ממסמכים שהוסרו"
+    - "מטא-דאטה והרשאות לכל מקטע"
+    - "בניית אינדקס חדש במקביל כשמחליפים מודל"
+  skills: [ingestion, ai-architect]
+  terms: [chunking, embedding, idempotency, vector-database]
+  verified: "2026-12-15"

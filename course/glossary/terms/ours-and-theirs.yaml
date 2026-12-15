@@ -1,0 +1,23 @@
+id: ours-and-theirs
+en: Ours and theirs
+he: שלנו ושלהם
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- ours
+- theirs
+- ours_and_theirs
+short: 'בקונפליקט: ours הוא הצד של הענף שאתם עומדים עליו, ו-theirs הוא הצד של הענף שמוזג.'
+long: null
+lessons:
+- m50-l5
+see:
+- conflict-markers
+- merge-conflict
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

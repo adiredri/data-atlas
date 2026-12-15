@@ -1,0 +1,22 @@
+id: git-stash
+en: git stash
+he: stash (מגירה זמנית)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- stash
+- git_stash
+short: שמירה זמנית של שינויים לא שמורים בצד, כדי לעבור ענף ולהחזיר אותם אחר כך.
+long: null
+lessons:
+- m50-l11
+see:
+- working-tree
+- branch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

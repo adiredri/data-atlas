@@ -1,0 +1,27 @@
+id: m50
+order: 130
+stage: entry
+coverage: full
+title_he: עולם Git ו-GitHub
+title_en: The world of Git and GitHub
+summary: 'ניהול קוד כמו צוות אמיתי: מהפקודה הראשונה, דרך ענפים, מיזוג, קונפליקטים ו-rebase, ועד pull request, GitHub Actions, הגנה על ענפים, התאוששות מטעויות ושיטות עבודה בצוות. שמונה מעבדות רצות על Git אמיתי, והדוגמאות נשענות על המאגרים של הפרויקט.'
+lessons:
+- m50-l1
+- m50-l2
+- m50-l3
+- m50-l4
+- m50-l5
+- m50-l6
+- m50-l7
+- m50-l8
+- m50-l9
+- m50-l10
+- m50-l11
+- m50-l12
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 2

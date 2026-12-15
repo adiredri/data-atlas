@@ -1,0 +1,22 @@
+id: squash-merge
+en: Squash merge
+he: מיזוג כ-squash
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- squash and merge
+- squash_merge
+short: דרך למזג pull request שמאחדת את כל ה-commits של הענף ל-commit אחד על main. ההיסטוריה נשארת קווית.
+long: null
+lessons:
+- m50-l8
+see:
+- squash
+- pull-request
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

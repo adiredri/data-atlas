@@ -6,13 +6,16 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ### Added
 - Git sandbox: a simulated Git engine in the browser (`site/src/engines/git`, no dependencies: init, add, commit, branch, switch, merge with conflicts, rebase, reset, revert, stash, cherry-pick, reflog, bisect, tags, remote, fetch, pull, push and a tiny `gh pr`), a terminal, a visual commit graph, the lesson widget `git-sandbox*`, and 30 Hebrew Git problems `git-001..030` graded on the final state of the repository (`/arena?l=git`). ADR 0023, `course/AUTHORING-git.md`.
+- Module m50 "Git and GitHub" (order 130): 12 Hebrew lessons with quizzes, bug hunts and interview questions, 55 glossary terms, eight runnable Git labs in `course/labs/git/` and two repository checks (workflows, release versions); `roles.yaml` gets a `git` skill and a weight per role. Lessons use the `git-sandbox*` widgets and the arena problems `git-001..030` from the Git sandbox work.
 - Learning path with 211 lessons in 37 modules (Phase A and B, SQL academy m20-m25, Python academy m30-m35, beyond-the-project m14-m17, organisation and business m40-m44, AI Solution Architect m45), 260 practice problems and 30 architect design cases.
 - Project hub generated from the platform code (tables, lineage, jobs, ADRs, history) with Hebrew notes.
 - Organisation map, business English, interview room, progress meters, weak spots, "continue where I left off", gaps notebook, theme and accessibility panel.
 - Social layer: friends, progress comparison, challenges, discussion and chat (Supabase, RLS).
+- AI Solution Architect interview track: 13 new questions (6 to 19 for the role) across AI design, Python, pipeline, quality, DevOps, cloud, modeling, stakeholders and behavioral rounds, so the mock interview gets a full warm-up, core and design stage for this role; a CI test keeps every core round covered.
 - Repository split: this repository holds the site, content, backend and tools; the platform lives in `atlas-platform` and is pinned by `platform.lock`. New `scripts/fetch-platform.sh`, `bump-platform-pin` workflow, changelog check, `CLAUDE.md` with the release routine, `docs/VERSIONING.md`, ADR 0022.
 
 ### Changed
+- Faster first load: supabase-js (about 40% of the old main bundle) is now loaded on demand behind the same `supabase` import, so a visitor who is not signed in never downloads it; vendor code (React, router, Radix) is split into its own cached chunks; the web fonts no longer block first paint. On an emulated slow phone (Pixel 5 profile, 4x CPU, slow 4G, brotli) first contentful paint went from about 3.5 s to 1.9 s and main-path JS from 201 KB to 164 KB.
 - First production deploy from this repository: Vercel project `data-atlas` is connected to `adiredri/data-atlas` (root `site`), and the build fetches the pinned platform checkout itself.
 - Content links to platform code point at the commit in `platform.lock`; coverage, the hub and the validators read the platform from `platform-src/`.
 - CI workflows check out the pinned platform before building.

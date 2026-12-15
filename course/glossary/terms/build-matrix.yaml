@@ -1,0 +1,23 @@
+id: build-matrix
+en: Build matrix
+he: מטריצת הרצה
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- matrix
+- strategy.matrix
+- build_matrix
+short: הרצה של אותו job על כמה צירופים של הגדרות, כמו כמה גרסאות Python, בהגדרה אחת.
+long: null
+lessons:
+- m50-l9
+see:
+- github-actions
+- runner
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

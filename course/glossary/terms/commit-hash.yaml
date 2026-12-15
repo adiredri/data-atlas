@@ -1,0 +1,24 @@
+id: commit-hash
+en: Commit hash
+he: מזהה commit
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- SHA
+- hash
+- commit_hash
+- מזהה
+short: מחרוזת של 40 תווים הקסדצימליים שמחושבת מתוכן ה-commit, מההורה ומההודעה. 7 התווים הראשונים בדרך כלל מספיקים.
+long: null
+lessons:
+- m50-l2
+see:
+- commit
+- history-rewriting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
