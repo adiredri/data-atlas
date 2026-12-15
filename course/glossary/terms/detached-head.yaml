@@ -1,0 +1,22 @@
+id: detached-head
+en: Detached HEAD
+he: HEAD מנותק
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- detached
+- detached_head
+short: מצב ש-HEAD מצביע ישר על commit ולא על ענף. commit חדש בו לא שייך לשום ענף וקל לאבד אותו.
+long: null
+lessons:
+- m50-l3
+see:
+- git-head
+- reflog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

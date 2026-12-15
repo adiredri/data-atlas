@@ -1,0 +1,23 @@
+id: rebase
+en: Rebase
+he: רבייס (rebase)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- rebasing
+- רבייס
+short: העברת commits כך שיתחילו מנקודה חדשה. יוצר commits חדשים עם מזהים חדשים, ומותיר היסטוריה קווית.
+long: null
+lessons:
+- m50-l6
+see:
+- merge
+- history-rewriting
+- squash
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

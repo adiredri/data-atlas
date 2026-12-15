@@ -1,0 +1,23 @@
+id: draft-pull-request
+en: Draft pull request
+he: טיוטת pull request
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- draft PR
+- draft_pull_request
+- טיוטה
+short: pull request שמסומן כלא מוכן לסקירה. נותן משוב מוקדם ו-CI בלי לבקש מסוקרים להשקיע זמן.
+long: null
+lessons:
+- m50-l8
+see:
+- pull-request
+- squash-merge
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,38 @@
+lesson: m50-l1
+questions:
+- id: q1
+  q: איפה נמצא קובץ שערכתם ועוד לא הרצתם עליו `git add`?
+  options:
+  - text: בעץ העבודה בלבד.
+    correct: true
+    explain: נכון. השינוי קיים בקובץ, אבל לא הוכן ולא נשמר.
+  - text: באזור ההכנה.
+    correct: false
+    explain: קובץ מגיע לאזור ההכנה רק אחרי `git add`.
+  - text: במאגר, בתוך `.git`.
+    correct: false
+    explain: המאגר מכיל רק מה שנשמר ב-commit.
+- id: q2
+  q: מה קורה להיסטוריה אם GitHub לא זמין?
+  options:
+  - text: היא אבדה, כי היא מאוחסנת רק ב-GitHub.
+    correct: false
+    explain: זה בדיוק הבלבול בין Git ל-GitHub.
+  - text: היא נמחקת מהמחשב.
+    correct: false
+    explain: המחיקה לא קשורה לשירות.
+  - text: היא נשארת שלמה בכל עותק מקומי של המאגר.
+    correct: true
+    explain: 'נכון. Git מבוזר: כל עותק מחזיק את כל ההיסטוריה.'
+- id: q3
+  q: מדוע יש אזור הכנה ולא שומרים ישר מעץ העבודה?
+  options:
+  - text: כדי שכל commit יכיל רק שינויים שקשורים לנושא אחד.
+    correct: true
+    explain: נכון. אפשר לבחור מה נכנס, וכך ההיסטוריה קריאה.
+  - text: כי Git חייב לגבות קודם את הקבצים.
+    correct: false
+    explain: אין קשר לגיבוי.
+  - text: כי אי אפשר לשמור יותר מקובץ אחד בכל פעם.
+    correct: false
+    explain: אפשר לשמור קבצים רבים ב-commit אחד.

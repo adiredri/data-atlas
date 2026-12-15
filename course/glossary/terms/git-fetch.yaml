@@ -1,0 +1,22 @@
+id: git-fetch
+en: git fetch
+he: הורדת עדכונים (fetch)
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- fetch
+- git_fetch
+short: הורדת שינויים מה-remote ועדכון ענפים כמו origin/main, בלי לשנות את הענף ואת הקבצים שלכם.
+long: null
+lessons:
+- m50-l7
+see:
+- remote
+- upstream-branch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

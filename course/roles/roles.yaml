@@ -31,6 +31,7 @@ skills:
   - {id: finance, he: "כספים ועסקים לדאטה", en: "Finance and business for data", module: null}
   - {id: english, he: אנגלית עסקית, en: "Business English", module: m44}
   - {id: ai-architect, he: AI Solution Architect, en: "AI solution architecture", module: m45}
+  - {id: git, he: "Git ו-GitHub", en: "Git and GitHub", module: m50}
   - {id: sql, he: SQL, en: "SQL", module: null, modules: [m20, m21, m22, m23, m24, m25]}
   - {id: python, he: Python, en: "Python", module: null, modules: [m30, m31, m32, m33, m34, m35]}
 
@@ -65,6 +66,7 @@ roles:
       "m43": 1
       "m44": 3
       "m45": 2
+      "m50": 2
     extra: {sql: 3, python: 3, finance: 1}
   - id: analyst
     he: "Data Analyst"
@@ -96,6 +98,7 @@ roles:
       "m43": 2
       "m44": 2
       "m45": 2
+      "m50": 1
     extra: {sql: 3, python: 1, finance: 1}
   - id: analytics_engineer
     he: "Analytics Engineer"
@@ -127,6 +130,7 @@ roles:
       "m43": 2
       "m44": 2
       "m45": 2
+      "m50": 2
     extra: {sql: 3, python: 2, finance: 1}
   - id: engineer
     he: "Data Engineer"
@@ -158,6 +162,7 @@ roles:
       "m43": 1
       "m44": 2
       "m45": 3
+      "m50": 3
     extra: {sql: 3, python: 3, finance: 1}
   - id: platform
     he: "Platform Engineer"
@@ -189,6 +194,7 @@ roles:
       "m43": 0
       "m44": 2
       "m45": 3
+      "m50": 3
     extra: {sql: 1, python: 3, finance: 1}
   - id: architect
     he: "Data Architect"
@@ -220,6 +226,7 @@ roles:
       "m43": 2
       "m44": 3
       "m45": 3
+      "m50": 2
     extra: {sql: 3, python: 2, finance: 2}
   - id: head
     he: "Head of Data"
@@ -251,6 +258,7 @@ roles:
       "m43": 3
       "m44": 3
       "m45": 2
+      "m50": 1
     extra: {sql: 1, python: 1, finance: 3}
   - id: ai_architect
     he: "AI Solution Architect"
@@ -282,4 +290,5 @@ roles:
       "m43": 2
       "m44": 3
       "m45": 3
+      "m50": 2
     extra: {sql: 1, python: 2, finance: 2}

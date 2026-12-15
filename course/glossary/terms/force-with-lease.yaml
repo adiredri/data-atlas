@@ -1,0 +1,23 @@
+id: force-with-lease
+en: Force with lease
+he: דחיפה בכוח עם הגנה
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- --force-with-lease
+- force push
+- force_with_lease
+short: git push --force-with-lease. דחיפה בכוח שנכשלת אם בשרת יש commits שלא ראיתם, ולכן לא דורסת עבודה של אחרים.
+long: null
+lessons:
+- m50-l6
+see:
+- history-rewriting
+- remote
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

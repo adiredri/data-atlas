@@ -1,0 +1,22 @@
+id: git-bisect
+en: git bisect
+he: bisect (חיפוש בינארי של באג)
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- bisect
+- git_bisect
+short: 'חיפוש בינארי של ה-commit שהכניס באג: Git בוחר commit אמצעי, אתם אומרים תקין או פגום, והוא מצמצם. 1,000 commits דורשים כ-10 צעדים.'
+long: null
+lessons:
+- m50-l11
+see:
+- git-reset
+- reflog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

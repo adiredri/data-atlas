@@ -1,0 +1,38 @@
+lesson: m50-l12
+questions:
+- id: q1
+  q: מה ההבדל בין ענף לתגית?
+  options:
+  - text: ענף זז עם commits חדשים, תגית קבועה על commit אחד.
+    correct: true
+    explain: נכון. לכן תגית מתאימה לגרסה.
+  - text: ענף שמור בשרת ותגית רק מקומית.
+    correct: false
+    explain: שניהם יכולים להיות בשני המקומות.
+  - text: אין הבדל.
+    correct: false
+    explain: יש הבדל מהותי.
+- id: q2
+  q: תיקון באג בלי שינוי בממשק, באיזו גרסה זה מסומן בגרסה סמנטית?
+  options:
+  - text: MAJOR
+    correct: false
+    explain: major שמור לשינוי שוברת-חוזה.
+  - text: MINOR
+    correct: false
+    explain: minor ליכולת חדשה.
+  - text: PATCH
+    correct: true
+    explain: נכון. תיקון תואם לאחור מעלה patch.
+- id: q3
+  q: איך מטפלים בקובץ בינארי גדול שחייבים לשמור עם הקוד?
+  options:
+  - text: Git LFS, שמחזיק את הקובץ מחוץ להיסטוריה הרגילה.
+    correct: true
+    explain: נכון. שומר על המאגר קל.
+  - text: מוסיפים אותו כרגיל, כל גרסה.
+    correct: false
+    explain: המאגר יתנפח לתמיד.
+  - text: מוחקים אותו אחרי כל commit.
+    correct: false
+    explain: זה לא פתרון.

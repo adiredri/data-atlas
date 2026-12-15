@@ -1,0 +1,22 @@
+id: runner
+en: Runner
+he: runner (מכונת הרצה)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- runners
+- self-hosted runner
+short: המכונה שמריצה job ב-GitHub Actions. GitHub מספק מכונות לינוקס, Windows ו-macOS, ואפשר גם להקים משלכם.
+long: null
+lessons:
+- m50-l9
+see:
+- github-actions
+- workflow-trigger
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

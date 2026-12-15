@@ -1,0 +1,22 @@
+id: git-revert
+en: git revert
+he: revert (ביטול בטוח)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- revert
+- git_revert
+short: יצירת commit חדש שמבטל את השינוי של commit קודם. לא משכתב היסטוריה, ולכן בטוח בענף משותף.
+long: null
+lessons:
+- m50-l11
+see:
+- git-reset
+- history-rewriting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

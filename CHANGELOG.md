@@ -5,6 +5,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Module m50 "Git and GitHub" (order 130): 12 Hebrew lessons with quizzes, bug hunts and interview questions, 55 glossary terms, eight runnable Git labs in `course/labs/git/` and two repository checks (workflows, release versions); `roles.yaml` gets a `git` skill and a weight per role. Lessons use the `git-sandbox*` widgets and the arena problems `git-001..030` from the Git sandbox work.
 - Learning path with 211 lessons in 37 modules (Phase A and B, SQL academy m20-m25, Python academy m30-m35, beyond-the-project m14-m17, organisation and business m40-m44, AI Solution Architect m45), 260 practice problems and 30 architect design cases.
 - Project hub generated from the platform code (tables, lineage, jobs, ADRs, history) with Hebrew notes.
 - Organisation map, business English, interview room, progress meters, weak spots, "continue where I left off", gaps notebook, theme and accessibility panel.

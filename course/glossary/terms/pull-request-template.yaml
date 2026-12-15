@@ -1,0 +1,22 @@
+id: pull-request-template
+en: Pull request template
+he: תבנית pull request
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- PR template
+- pull_request_template
+short: קובץ שמופיע כטקסט התחלתי בכל PR חדש, בדרך כלל עם שאלות ורשימת בדיקה.
+long: null
+lessons:
+- m50-l8
+see:
+- pull-request
+- code-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
