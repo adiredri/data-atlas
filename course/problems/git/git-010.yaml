@@ -3,7 +3,7 @@ lang: git
 title_he: מחיקת ענף שכבר מוזג
 difficulty: easy
 topics:
-- git-branch
+- branch
 interview: false
 roles:
 - analyst
@@ -49,6 +49,7 @@ git_checks:
   hint_he: צריך להישאר על main.
 explanation: '`-d` (קטנה) מסרבת למחוק ענף שיש בו קומיטים שלא מוזגו, ולכן מגינה מפני אובדן עבודה. `-D` (גדולה) מוחקת בכל מקרה. ההרגל הנכון הוא להתחיל תמיד ב-`-d`.'
 interviewer_checks: בודקים שהמועמד מכיר את ההבדל בין `-d` ל-`-D` ושהמחיקה היא רק של מצביע.
-lessons: []
+lessons:
+- m50-l3
 verified: '2026-12-15'
 status: ready

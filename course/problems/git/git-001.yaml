@@ -3,7 +3,8 @@ lang: git
 title_he: קומיט של קובץ אחד בלבד
 difficulty: easy
 topics:
-- git
+- staging-area
+- commit
 interview: false
 roles:
 - analyst
@@ -40,6 +41,8 @@ git_checks:
   hint_he: sales.csv לא אמור להיות בקומיט.
 explanation: 'ב-Git יש שלושה אזורים: תיקיית העבודה, ה-staging וההיסטוריה. קומיט לוקח רק את מה שהועבר ל-staging. `git add README.md` מעביר קובץ אחד, ולכן `sales.csv` נשאר בתיקייה כקובץ לא מנוהל. זה בדיוק מה שמונע דליפה של קובצי נתונים או סודות להיסטוריה.'
 interviewer_checks: בודקים שהמועמד מבין את שלושת האזורים ולא מריץ `git add .` מתוך הרגל.
-lessons: []
+lessons:
+- m50-l1
+- m50-l2
 verified: '2026-12-15'
 status: ready

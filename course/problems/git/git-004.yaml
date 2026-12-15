@@ -3,7 +3,7 @@ lang: git
 title_he: הוצאת קובץ מה-staging
 difficulty: easy
 topics:
-- git
+- staging-area
 interview: false
 roles:
 - analyst
@@ -41,6 +41,7 @@ git_checks:
   hint_he: b.txt צריך להישאר בתיקייה עם התוכן שלו.
 explanation: ב-staging בונים את הקומיט הבא. `git restore --staged` מוציא קובץ מהאזור הזה בלי לגעת בתיקיית העבודה. זו פעולה בטוחה, בניגוד ל-`git restore` בלי הדגל.
 interviewer_checks: בודקים שהמועמד מבדיל בין הוצאה מ-staging לבין ביטול שינוי.
-lessons: []
+lessons:
+- m50-l2
 verified: '2026-12-15'
 status: ready

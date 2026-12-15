@@ -3,7 +3,8 @@ lang: git
 title_he: שחזור קומיטים אחרי reset
 difficulty: medium
 topics:
-- git
+- reflog
+- git-reset
 interview: false
 roles:
 - analyst
@@ -48,6 +49,7 @@ git_checks:
   hint_he: לא אמורים להישאר שינויים.
 explanation: 'ה-reflog הוא רשת הביטחון: הוא זוכר לאן HEAD הצביע, גם לקומיטים שאף ענף לא מצביע עליהם. קומיטים "אבודים" נשארים עד שה-garbage collection מנקה אותם (בדרך כלל אחרי חודשים).'
 interviewer_checks: 'שאלה קלאסית: "מחקתי קומיטים בטעות, מה עושים?"'
-lessons: []
+lessons:
+- m50-l11
 verified: '2026-12-15'
 status: ready

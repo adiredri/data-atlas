@@ -3,8 +3,9 @@ lang: git
 title_he: חיבור ריפו מקומי לשרת ודחיפה ראשונה
 difficulty: medium
 topics:
-- github
-- push-vs-pull
+- remote
+- upstream-branch
+- origin
 interview: false
 roles:
 - analyst
@@ -42,6 +43,7 @@ git_checks:
   hint_he: צריך להגדיר מעקב אחרי origin/main.
 explanation: '`origin` הוא רק שם נוח לכתובת. `-u` (או `--set-upstream`) קושר את הענף המקומי לענף בשרת, ולכן אחר כך `git status` מראה "ahead/behind" ו-`git pull` יודע מאיפה למשוך.'
 interviewer_checks: בודקים שהמועמד מבין ש-origin הוא כינוי ולא "השרת".
-lessons: []
+lessons:
+- m50-l7
 verified: '2026-12-15'
 status: ready

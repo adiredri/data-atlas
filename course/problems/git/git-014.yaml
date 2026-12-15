@@ -3,8 +3,7 @@ lang: git
 title_he: הצמדת ענף לראש main עם rebase
 difficulty: medium
 topics:
-- merge
-- git-branch
+- rebase
 interview: true
 roles:
 - analyst
@@ -52,6 +51,7 @@ git_checks:
   hint_he: ה-rebase לא אמור להיות תקוע.
 explanation: '`rebase` לוקח את הקומיטים של הענף ומשחזר אותם על בסיס חדש. זה יוצר קומיטים חדשים עם מזהים חדשים, ולכן לא עושים rebase לענפים שאחרים כבר משתמשים בהם. התוצאה: היסטוריה ליניארית וקריאה.'
 interviewer_checks: 'שאלת ריאיון מובילה: rebase מול merge, ומה הכלל הזהב (לא לשכתב היסטוריה משותפת).'
-lessons: []
+lessons:
+- m50-l6
 verified: '2026-12-15'
 status: ready

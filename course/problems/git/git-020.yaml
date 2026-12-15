@@ -3,8 +3,8 @@ lang: git
 title_he: העברת קומיטים שנשמרו בטעות ב-main
 difficulty: hard
 topics:
-- git-branch
-- trunk-based-development
+- branch
+- git-reset
 interview: true
 roles:
 - analyst
@@ -51,6 +51,8 @@ git_checks:
   hint_he: לא אמורים להישאר שינויים.
 explanation: 'הסדר חשוב: קודם יוצרים ענף כדי שהקומיטים יהיו מוצבעים, ואז מזיזים את `main` אחורה. אם עושים הפוך, הקומיטים נשארים רק ב-reflog. כשהקומיטים כבר נדחפו הפתרון שונה (revert), כי אי אפשר לשכתב היסטוריה משותפת.'
 interviewer_checks: 'תרחיש אמיתי: "דחפתי ל-main בטעות". מבחינים בין מקרה מקומי למקרה שנדחף.'
-lessons: []
+lessons:
+- m50-l3
+- m50-l11
 verified: '2026-12-15'
 status: ready

@@ -3,8 +3,8 @@ lang: git
 title_he: ביטול קומיט שכבר משותף עם revert
 difficulty: easy
 topics:
-- git
-- pull-request
+- git-revert
+- git-reset
 interview: true
 roles:
 - analyst
@@ -52,6 +52,7 @@ git_checks:
   hint_he: בלי reset.
 explanation: '`revert` הוא ביטול "פומבי": ההיסטוריה נשמרת ונוסף קומיט שהופך את השינוי. `reset` משכתב היסטוריה ולכן מתאים רק לקומיטים שעוד לא שותפו.'
 interviewer_checks: 'שאלת ריאיון: reset מול revert, ואיזה מהם בטוח על ענף משותף.'
-lessons: []
+lessons:
+- m50-l11
 verified: '2026-12-15'
 status: ready

@@ -3,8 +3,8 @@ lang: git
 title_he: הורדת שינויים בלי לשלב אותם
 difficulty: easy
 topics:
-- push-vs-pull
-- github
+- git-fetch
+- remote
 interview: true
 roles:
 - analyst
@@ -48,6 +48,7 @@ git_checks:
   hint_he: בלי pull.
 explanation: '`fetch` בטוח: הוא רק מעדכן את "המצביעים מרחוק" (`origin/main`). אתם בוחרים מתי לשלב. הרבה מפתחים מעדיפים fetch ואז merge או rebase במקום pull, כדי לשלוט במה שקורה.'
 interviewer_checks: 'שאלה קלאסית: fetch מול pull.'
-lessons: []
+lessons:
+- m50-l7
 verified: '2026-12-15'
 status: ready

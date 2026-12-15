@@ -3,7 +3,7 @@ lang: git
 title_he: ביטול מיזוג שנתקע
 difficulty: easy
 topics:
-- merge-conflict
+- merge-abort
 interview: false
 roles:
 - analyst
@@ -47,6 +47,7 @@ git_checks:
   hint_he: לא אמורים להישאר שינויים.
 explanation: '`--abort` הוא רשת הביטחון של המיזוג: לפני שמנסים לפתור קונפליקט חשוב לדעת שתמיד אפשר לחזור. הפקודה זמינה גם ב-`rebase` וב-`cherry-pick`.'
 interviewer_checks: בודקים שהמועמד יודע לצאת ממצב קונפליקט בלי לפחד.
-lessons: []
+lessons:
+- m50-l5
 verified: '2026-12-15'
 status: ready

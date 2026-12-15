@@ -3,8 +3,8 @@ lang: git
 title_he: מיזוג עם קומיט מיזוג מפורש
 difficulty: medium
 topics:
-- merge
-- pull-request
+- merge-commit
+- fast-forward
 interview: true
 roles:
 - analyst
@@ -47,6 +47,7 @@ git_checks:
   hint_he: צריך להישאר על main.
 explanation: '`--no-ff` שומר עקבות של הענף בהיסטוריה: אפשר לראות מתי התחילה העבודה ומתי מוזגה. הוא מוסיף "רעש" של קומיט מיזוג, ולכן צוותים מחליטים אם זה רצוי או שמעדיפים ליניאריות (rebase או squash).'
 interviewer_checks: 'שאלה נפוצה: fast-forward מול no-ff, והיתרונות של כל אחד.'
-lessons: []
+lessons:
+- m50-l4
 verified: '2026-12-15'
 status: ready

@@ -3,7 +3,8 @@ lang: git
 title_he: קומיט של שינוי בקובץ מנוהל
 difficulty: easy
 topics:
-- git
+- commit
+- staging-area
 interview: false
 roles:
 - analyst
@@ -43,6 +44,7 @@ git_checks:
   hint_he: הקומיט צריך להכיל את הגרסה החדשה של app.py.
 explanation: 'הדגל `-a` ב-`git commit` הוא קיצור שמוסיף ל-staging כל קובץ מנוהל ששונה. הוא לא מוסיף קבצים חדשים, וזו תכונה ולא באג: קובץ חדש חייב להיכנס במפורש.'
 interviewer_checks: מחפשים הבנה של ההבדל בין קובץ מנוהל לקובץ חדש, ושל מה ש-`-a` לא עושה.
-lessons: []
+lessons:
+- m50-l2
 verified: '2026-12-15'
 status: ready

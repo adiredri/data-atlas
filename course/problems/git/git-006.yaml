@@ -3,7 +3,7 @@ lang: git
 title_he: תיקון דחוף בענף נפרד
 difficulty: easy
 topics:
-- git-branch
+- branch
 interview: false
 roles:
 - analyst
@@ -43,6 +43,7 @@ git_checks:
   hint_he: ב-main הקובץ צריך להישאר עם הערך הישן.
 explanation: 'ענף מבודד עבודה: התיקון חי בענף שלו עד שמחליטים למזג אותו. כך `main` נשאר יציב. בצוותי נתונים זה קריטי כשמשהו כבר רץ בפרודקשן מתוך `main`.'
 interviewer_checks: בודקים שהמועמד מתחיל עבודה בענף, ולא עושה קומיט ישיר ל-`main`.
-lessons: []
+lessons:
+- m50-l3
 verified: '2026-12-15'
 status: ready

@@ -3,7 +3,8 @@ lang: git
 title_he: קונפליקט שבו שתי התוספות נשארות
 difficulty: medium
 topics:
-- merge-conflict
+- conflict-markers
+- ours-and-theirs
 interview: false
 roles:
 - analyst
@@ -52,6 +53,7 @@ git_checks:
   hint_he: התוצאה צריכה להיות קומיט מיזוג.
 explanation: שתי תוספות לאותו מקום בקובץ נראות ל-Git כקונפליקט, גם כשאין סתירה אמיתית. הפתרון הוא לשלב. בקבצי רשימה אפשר לצמצם את הבעיה אם כל פריט יושב בקובץ משלו או אם הסדר ממוין.
 interviewer_checks: שואלים איך מצמצמים קונפליקטים כאלה בצוות (מבנה קבצים, קומיטים קטנים).
-lessons: []
+lessons:
+- m50-l5
 verified: '2026-12-15'
 status: ready

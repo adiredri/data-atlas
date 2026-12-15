@@ -3,8 +3,7 @@ lang: git
 title_he: מציאת הקומיט שהכניס באג עם bisect
 difficulty: hard
 topics:
-- git
-- data-versioning
+- git-bisect
 interview: false
 roles:
 - analyst
@@ -62,6 +61,7 @@ git_checks:
   hint_he: לא אמורים להישאר שינויים.
 explanation: '`bisect` מבצע חיפוש בינארי בהיסטוריה: בכל צעד חצי מהאפשרויות נפסלות, ולכן 7 קומיטים דורשים רק 2-3 בדיקות, ומיליון קומיטים כ-20. אפשר גם להריץ אותו אוטומטית עם `git bisect run <script>`.'
 interviewer_checks: 'שאלה לבדיקת חשיבה אלגוריתמית: למה bisect יעיל, ואיך מאמתים "טוב" ו"רע" אוטומטית.'
-lessons: []
+lessons:
+- m50-l11
 verified: '2026-12-15'
 status: ready

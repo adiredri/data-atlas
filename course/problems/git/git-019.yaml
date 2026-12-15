@@ -3,8 +3,8 @@ lang: git
 title_he: תיקון קומיט ישן עם fixup ו-autosquash
 difficulty: hard
 topics:
-- git
-- pull-request
+- rebase
+- history-rewriting
 interview: true
 roles:
 - analyst
@@ -57,6 +57,7 @@ git_checks:
   hint_he: לא אמורים להישאר שינויים.
 explanation: '`commit --fixup` יוצר קומיט עם הודעה `fixup! <הקומיט המקורי>`, ו-`rebase -i --autosquash` מסדר אותו מיד אחרי המקור ומאחד. כך בונים היסטוריה נקייה לפני code review בלי עורך טקסט ידני.'
 interviewer_checks: בודקים שהמועמד מכיר עבודה נקייה עם ענפים וקומיטים לפני review, ולא מסתפק בקומיט "fix typo" נוסף.
-lessons: []
+lessons:
+- m50-l6
 verified: '2026-12-15'
 status: ready

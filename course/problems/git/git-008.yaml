@@ -3,8 +3,8 @@ lang: git
 title_he: קובץ .gitignore לפני הקומיט הראשון
 difficulty: medium
 topics:
-- git
-- data-versioning
+- gitignore
+- secret-leak
 interview: true
 roles:
 - analyst
@@ -59,6 +59,8 @@ git_checks:
   hint_he: תיקיית build לא אמורה להיכנס.
 explanation: '`.gitignore` מונע מ-Git אפילו להציע קבצים שלא שייכים להיסטוריה. חשוב להוסיף אותו לפני הקומיט הראשון, כי אחרי שקובץ נכנס להיסטוריה (למשל סיסמה), מחיקה מאוחרת לא מוחקת אותו מהקומיטים הישנים.'
 interviewer_checks: בודקים שהמועמד מבין שקובץ שכבר נכנס להיסטוריה נשאר שם, ושסודות מטופלים בסריקה ולא רק ב-`.gitignore`.
-lessons: []
+lessons:
+- m50-l2
+- m50-l11
 verified: '2026-12-15'
 status: ready

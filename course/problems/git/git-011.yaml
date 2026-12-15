@@ -3,8 +3,8 @@ lang: git
 title_he: פתרון קונפליקט במיזוג
 difficulty: medium
 topics:
-- merge-conflict
-- merge
+- conflict-markers
+- three-way-merge
 interview: false
 roles:
 - analyst
@@ -48,6 +48,7 @@ git_checks:
   hint_he: התוצאה צריכה להיות קומיט מיזוג.
 explanation: 'קונפליקט קורה כששני ענפים שינו את אותו אזור. Git לא מנחש: הוא מסמן את שתי הגרסאות ומחכה להחלטה אנושית. אחרי העריכה `git add` אומר "פתרתי", והקומיט סוגר את המיזוג.'
 interviewer_checks: בודקים שהמועמד קורא את הסימונים, מחליט לגופו של עניין, ולא פשוט בוחר צד.
-lessons: []
+lessons:
+- m50-l5
 verified: '2026-12-15'
 status: ready

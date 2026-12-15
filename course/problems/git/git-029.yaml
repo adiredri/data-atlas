@@ -3,8 +3,7 @@ lang: git
 title_he: עצירת עבודה עם stash ותיקון דחוף
 difficulty: medium
 topics:
-- git-branch
-- git-worktree
+- git-stash
 interview: true
 roles:
 - analyst
@@ -59,6 +58,7 @@ git_checks:
   hint_he: ה-stash צריך להיות ריק אחרי pop.
 explanation: '`stash` הוא מגירה זמנית: שמירה מהירה של שינויים לא גמורים כדי לעבור הקשר. `stash pop` מחזיר ומוחק את הרשומה. הוא שימושי, אבל קל לשכוח בו דברים, ולכן עדיף קומיט wip בענף אם העבודה תימשך זמן.'
 interviewer_checks: בודקים מה עושים כשצריך לעבור משימה באמצע עבודה.
-lessons: []
+lessons:
+- m50-l11
 verified: '2026-12-15'
 status: ready

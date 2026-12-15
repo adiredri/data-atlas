@@ -3,8 +3,8 @@ lang: git
 title_he: הצלת קומיט ב-detached HEAD
 difficulty: medium
 topics:
-- git
-- git-branch
+- detached-head
+- branch
 interview: false
 roles:
 - analyst
@@ -50,6 +50,7 @@ git_checks:
   hint_he: ענף main לא אמור להשתנות.
 explanation: ענף הוא רק מצביע לקומיט. בזמן ה-detached HEAD קומיטים חדשים לא שייכים לאף מצביע, ואם עוברים הלאה רק ה-reflog זוכר אותם. יצירת ענף מיד משמרת אותם.
 interviewer_checks: 'שאלת ריאיון קלאסית: מה זה detached HEAD ואיך מצילים עבודה שנעשתה בו.'
-lessons: []
+lessons:
+- m50-l3
 verified: '2026-12-15'
 status: ready

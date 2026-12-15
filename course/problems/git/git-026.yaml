@@ -3,9 +3,8 @@ lang: git
 title_he: קומיט בטעות על main מוגן
 difficulty: hard
 topics:
-- github
-- pull-request
-- trunk-based-development
+- branch-protection
+- upstream-branch
 interview: true
 roles:
 - analyst
@@ -55,6 +54,8 @@ git_checks:
   hint_he: צריך להגדיר מעקב של הענף החדש.
 explanation: ענף מוגן הוא כלל בשרת, לא ב-Git המקומי. המסלול התקין הוא ענף, push ו-pull request. את `main` המקומי מסדרים אחרי כן כדי שלא תמשיכו לעבוד על מצב שונה מהשרת.
 interviewer_checks: בודקים הבנה של protected branches ושל תהליך עבודה עם PR.
-lessons: []
+lessons:
+- m50-l10
+- m50-l7
 verified: '2026-12-15'
 status: ready

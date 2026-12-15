@@ -3,8 +3,8 @@ lang: git
 title_he: דחיפה בטוחה אחרי תיקון קומיט
 difficulty: hard
 topics:
-- push-vs-pull
-- pull-request
+- force-with-lease
+- history-rewriting
 interview: true
 roles:
 - analyst
@@ -48,6 +48,8 @@ git_checks:
   hint_he: בלי force רגיל.
 explanation: '`--force-with-lease` דורס רק אם הענף בשרת הוא בדיוק מה שראיתם בפעם האחרונה. כך לא תמחקו בטעות עבודה של עמית. על ענפים משותפים או מוגנים (כמו `main`) לא משכתבים היסטוריה בכלל.'
 interviewer_checks: 'שאלת בטיחות: force מול force-with-lease, ובאילו ענפים אסור לשכתב.'
-lessons: []
+lessons:
+- m50-l6
+- m50-l7
 verified: '2026-12-15'
 status: ready

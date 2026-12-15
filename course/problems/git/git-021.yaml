@@ -3,8 +3,8 @@ lang: git
 title_he: משיכת עדכון של עמית
 difficulty: easy
 topics:
-- push-vs-pull
-- github
+- remote
+- origin
 interview: false
 roles:
 - analyst
@@ -44,6 +44,7 @@ git_checks:
   hint_he: לא אמורים להישאר שינויים.
 explanation: '`git pull` הוא קיצור: `git fetch` (להוריד) ואז `git merge` (לשלב). כשאין שינויים מקומיים המיזוג הוא fast-forward ולכן אין קומיט מיזוג.'
 interviewer_checks: שואלים מה עושה pull מאחורי הקלעים.
-lessons: []
+lessons:
+- m50-l7
 verified: '2026-12-15'
 status: ready

@@ -3,8 +3,8 @@ lang: git
 title_he: מיזוג ענף כקומיט אחד
 difficulty: medium
 topics:
-- merge
-- pull-request
+- squash-merge
+- squash
 interview: false
 roles:
 - analyst
@@ -59,6 +59,8 @@ git_checks:
   hint_he: לא אמורים להישאר שינויים.
 explanation: '"Squash and merge" הוא כפתור נפוץ ב-GitHub: כל הענף הופך לקומיט אחד ב-`main`. היתרון הוא היסטוריה נקייה. החיסרון הוא שמידע על הקומיטים הקטנים אובד, והענף לא נחשב "ממוזג" ל-Git.'
 interviewer_checks: 'שאלת הכרעה: squash, merge או rebase, ומה כל אחד עושה להיסטוריה.'
-lessons: []
+lessons:
+- m50-l6
+- m50-l8
 verified: '2026-12-15'
 status: ready

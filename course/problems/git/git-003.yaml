@@ -3,7 +3,8 @@ lang: git
 title_he: ביטול שינוי שלא נשמר
 difficulty: easy
 topics:
-- git
+- working-tree
+- git-snapshot
 interview: false
 roles:
 - analyst
@@ -38,6 +39,7 @@ git_checks:
   hint_he: לא צריך ליצור קומיט חדש.
 explanation: '`git restore <file>` מחליף את הקובץ בתיקייה בגרסה שב-staging (או ב-HEAD). הפעולה הרסנית: השינוי שלא נשמר לא ניתן לשחזור, כי Git לא ידע עליו מעולם. לכן קוראים קודם `git diff`.'
 interviewer_checks: בודקים שהמועמד יודע שהפעולה הרסנית ושהוא קורא `git diff` לפני כן.
-lessons: []
+lessons:
+- m50-l2
 verified: '2026-12-15'
 status: ready

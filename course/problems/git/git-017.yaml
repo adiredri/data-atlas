@@ -3,8 +3,8 @@ lang: git
 title_he: איחוד קומיטי wip לקומיט אחד
 difficulty: easy
 topics:
-- git
-- conventional-commits
+- squash
+- history-rewriting
 interview: false
 roles:
 - analyst
@@ -58,6 +58,7 @@ git_checks:
   hint_he: לא אמורים להישאר שינויים.
 explanation: '`reset --soft` מזיז את הענף אחורה אבל משאיר את השינויים ב-staging. כך מאחדים (squash) קומיטים לפני שיתוף. פעולה זו משכתבת היסטוריה, ולכן עושים אותה רק על ענף שעוד לא דחפתם.'
 interviewer_checks: בודקים שהמועמד מכיר את שלושת סוגי ה-reset ושהוא מבין מתי בטוח לשכתב.
-lessons: []
+lessons:
+- m50-l6
 verified: '2026-12-15'
 status: ready

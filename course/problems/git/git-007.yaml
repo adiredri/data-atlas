@@ -3,8 +3,8 @@ lang: git
 title_he: מיזוג ענף לפני שהשתנה main
 difficulty: easy
 topics:
-- merge
-- git-branch
+- fast-forward
+- branch
 interview: true
 roles:
 - analyst
@@ -49,6 +49,7 @@ git_checks:
   hint_he: הקומיט העליון אמור להיות רגיל ולא קומיט מיזוג.
 explanation: 'כש-`main` הוא אב קדמון של הענף, אין מה למזג: Git מזיז את המצביע של `main` קדימה. זה fast-forward, ולא נוצר קומיט חדש. ההיסטוריה נשארת ליניארית.'
 interviewer_checks: 'שאלה נפוצה: מתי מיזוג יוצר קומיט ומתי לא.'
-lessons: []
+lessons:
+- m50-l4
 verified: '2026-12-15'
 status: ready

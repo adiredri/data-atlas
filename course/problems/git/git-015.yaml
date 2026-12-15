@@ -3,8 +3,8 @@ lang: git
 title_he: rebase עם קונפליקט באמצע
 difficulty: hard
 topics:
-- merge-conflict
-- git-branch
+- rebase
+- conflict-markers
 interview: false
 roles:
 - analyst
@@ -64,6 +64,8 @@ git_checks:
   hint_he: נשארו סימוני קונפליקט.
 explanation: ב-rebase קונפליקט מתרחש בכל קומיט בנפרד, כי Git משחזר אותם אחד אחד. אחרי הפתרון `git add` ואז `--continue`. הערך `fee = 7` מגיע מהקומיט הבא, שמוחל נקי על גבי התוצאה.
 interviewer_checks: בודקים שהמועמד מבין שבקונפליקט ב-rebase ההכרעה היא על קומיט אחד, ושיודע `--continue`, `--skip` ו-`--abort`.
-lessons: []
+lessons:
+- m50-l5
+- m50-l6
 verified: '2026-12-15'
 status: ready

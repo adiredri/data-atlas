@@ -3,8 +3,8 @@ lang: git
 title_he: דחיפה שנדחתה כשההיסטוריה התפצלה
 difficulty: hard
 topics:
-- push-vs-pull
-- merge
+- rebase
+- upstream-branch
 interview: true
 roles:
 - analyst
@@ -54,6 +54,8 @@ git_checks:
   hint_he: לא אמור להיות קומיט מיזוג.
 explanation: הדחייה (rejected, fetch first) מגינה על קומיטים של אחרים. `pull --rebase` מושך ואז מניח את הקומיטים המקומיים מעל, ולכן ההיסטוריה ישרה. אפשר גם `pull` רגיל שיוצר קומיט מיזוג. זו החלטת צוות.
 interviewer_checks: 'שאלה בראיון: למה push נדחה ומה האפשרויות לפתור.'
-lessons: []
+lessons:
+- m50-l6
+- m50-l7
 verified: '2026-12-15'
 status: ready
