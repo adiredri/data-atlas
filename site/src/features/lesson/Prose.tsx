@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { AppLink, IsoNode, highlight, type CodeLang } from '@/ui';
 import { TOKEN_CLASS } from '@/ui/highlight';
+import { autolinkHtml, useTermLinks } from '@/features/library/linked';
 import { content } from './content';
 import type { Term } from './types';
 import './prose.css';
@@ -73,7 +74,7 @@ function TermPopup({ open, onClose }: { open: Open; onClose: () => void }) {
     const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     const away = (e: PointerEvent) => {
       const t = e.target as Element | null;
-      if (!ref.current?.contains(t) && !t?.closest('a.term')) onClose();
+      if (!ref.current?.contains(t) && !t?.closest('a.term, a.term-link')) onClose();
     };
     const scroll = () => onClose();
     document.addEventListener('keydown', key);
@@ -130,12 +131,15 @@ export function placeCard(rect: { top: number; bottom: number; left: number; rig
 
 export function Prose({ html, className }: { html: string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const markup = useMemo(() => ({ __html: html }), [html]);
+  // Wikipedia-style: the first mention of every other glossary entry in this block links to it (plain text until the glossary has loaded)
+  const links = useTermLinks();
+  const linked = useMemo(() => (links ? autolinkHtml(html, links, '') : html), [html, links]);
+  const markup = useMemo(() => ({ __html: linked }), [linked]);
   const [open, setOpen] = useState<Open | null>(null);
 
   useEffect(() => {
     if (ref.current) enhance(ref.current);
-  }, [html]);
+  }, [linked]);
 
   const show = (a: HTMLAnchorElement) => {
     const id = a.dataset.term;
@@ -151,13 +155,13 @@ export function Prose({ html, className }: { html: string; className?: string })
         className={`atlas-prose ${className ?? ''}`}
         dangerouslySetInnerHTML={markup}
         onClick={(e) => {
-          const a = (e.target as Element).closest<HTMLAnchorElement>('a.term');
+          const a = (e.target as Element).closest<HTMLAnchorElement>('a.term, a.term-link');
           if (!a) return;
           e.preventDefault();
           show(a);
         }}
         onKeyDown={(e) => {
-          const a = (e.target as Element).closest<HTMLAnchorElement>('a.term');
+          const a = (e.target as Element).closest<HTMLAnchorElement>('a.term, a.term-link');
           if (a && e.key === ' ') {
             e.preventDefault();
             show(a);
