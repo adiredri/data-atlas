@@ -14,6 +14,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ### Changed
 - Content links to platform code point at the commit in `platform.lock`; coverage, the hub and the validators read the platform from `platform-src/`.
 - CI workflows check out the pinned platform before building.
+- The platform repository is now `data-atlas-platform` (renamed from `insurance-agent-commissions`); `platform.lock`, code links and docs use the new name.
 
 ### Fixed
 ### Removed

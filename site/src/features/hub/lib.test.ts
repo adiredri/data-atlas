@@ -17,8 +17,8 @@ const t = (key: string, up: string[] = [], down: string[] = [], extra: Partial<T
 
 describe('code links', () => {
   it('pins to main with a line number, and leaves the line off for whole files', () => {
-    expect(codeUrl({ path: 'a/b.py', line: 12 })).toBe('https://github.com/adiredri/insurance-agent-commissions/blob/main/a/b.py#L12');
-    expect(codeUrl({ path: 'a/b.py', line: 1 })).toBe('https://github.com/adiredri/insurance-agent-commissions/blob/main/a/b.py');
+    expect(codeUrl({ path: 'a/b.py', line: 12 })).toBe('https://github.com/adiredri/data-atlas-platform/blob/main/a/b.py#L12');
+    expect(codeUrl({ path: 'a/b.py', line: 1 })).toBe('https://github.com/adiredri/data-atlas-platform/blob/main/a/b.py');
   });
   it('labels a symbol as file#symbol', () => {
     expect(codeLabel({ path: 'src/x/dim_agent.py', symbol: 'run' })).toBe('dim_agent.py#run');

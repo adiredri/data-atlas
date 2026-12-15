@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "אטלס הדאטה: the Hebrew-first (RTL) learning site for adiredri/insurance-agent-commissions",
+  "description": "אטלס הדאטה: the Hebrew-first (RTL) learning site for adiredri/data-atlas",
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/prepare.mjs",

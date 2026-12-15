@@ -34,7 +34,7 @@ ATLAS = Path(__file__).resolve().parents[3]  # this repository: notes, schema sn
 REPO = platform_root()  # the pinned platform checkout: the code the hub describes
 HUB = "course/hub"
 OUT_JSON = "site/src/features/hub/data/hub.json"
-GITHUB = "https://github.com/" + read_lock().get("repo", "adiredri/insurance-agent-commissions")
+GITHUB = "https://github.com/" + read_lock().get("repo", "adiredri/data-atlas-platform")
 LINEAGE_COLUMNS = ("_ingested_at", "_source_file", "_ingest_run_id", "_bronze_ingested_at")
 LAYER_ORDER = {"landing": 0, "bronze": 1, "silver": 2, "gold": 3, "serving": 4}
 
