@@ -92,12 +92,13 @@ export default function GapOverlay() {
           onClick={() => openWith({}, window.getSelection())}
           aria-keyshortcuts="Alt+Shift+G"
           className={cn(
-            'motion-press pointer-events-auto inline-flex min-h-touch items-center gap-2 rounded-full border border-bd bg-glass px-4 text-sm font-semibold text-t1 shadow-2',
+            'motion-press pointer-events-auto inline-flex min-h-touch items-center gap-2 rounded-full border border-bd bg-glass text-sm font-semibold text-t1 shadow-2',
+            device === 'phone' ? 'min-w-touch justify-center px-0' : 'px-4',
             'backdrop-blur-glass transition-transform hover:bg-s2 active:scale-(--press-scale) lg:min-h-ctl',
           )}
         >
           <NotebookPen className="size-4 text-pri-ink" aria-hidden="true" />
-          חסר לי כאן
+          <span className={device === 'phone' ? 'sr-only' : undefined}>חסר לי כאן</span>
         </button>
       </div>
 

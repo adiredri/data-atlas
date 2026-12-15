@@ -131,7 +131,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
         <h1 className="text-2xl font-extrabold tracking-tight [text-wrap:balance] lg:text-3xl">
           <IsoNode>{lesson.title_he}</IsoNode>
         </h1>
-        <p className="text-base text-t2" dir="ltr" lang="en">
+        <p className="text-end text-base text-t2" dir="ltr" lang="en">
           {lesson.title_en}
         </p>
         <div className="flex flex-wrap items-center gap-2">

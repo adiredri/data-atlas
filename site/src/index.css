@@ -15,6 +15,22 @@
     scroll-padding-block-start: calc(var(--spacing-topbar) + var(--safe-top) + calc(var(--spacing) * 4));
     color-scheme: light dark;
   }
+  /* every size is in rem, so a larger root scales type, spacing and the page width together: a laptop keeps 100%, a 27-inch screen no longer shows a small column */
+  @media (min-width: 96rem) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (min-width: 120rem) {
+    html {
+      font-size: 125%;
+    }
+  }
+  @media (min-width: 150rem) {
+    html {
+      font-size: 150%;
+    }
+  }
   html[data-theme='light'] {
     color-scheme: light;
   }
