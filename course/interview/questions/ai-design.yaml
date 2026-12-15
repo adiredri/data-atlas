@@ -53,3 +53,73 @@
   skills: [ai-architect, governance]
   terms: [data-classification, pii, data-masking, llm]
   verified: "2026-12-15"
+- id: iq-ai-05
+  round: ai-design
+  level: 2
+  roles: [ai_architect, architect, head, engineer]
+  q: "מה זה embedding, ולמה הוא מאפשר חיפוש לפי משמעות ולא לפי מילים?"
+  model_answer: "embedding הוא וקטור של מספרים שמייצג את המשמעות של טקסט: טקסטים דומים במשמעות מקבלים וקטורים קרובים במרחב. לכן שאלה כמו \"איך מבטלים פוליסה\" תמצא מסמך על \"סיום הסכם ביטוח\" גם בלי מילה משותפת. מודד הקרבה הנפוץ הוא cosine similarity, והוקטורים נשמרים ב-vector database עם אינדקס שמאפשר חיפוש מהיר של השכנים הקרובים. חשוב לציין שאותו מודל embedding חייב לשמש גם להכנת המסמכים וגם לשאלות, ושחיפוש מילות מפתח עדיין עדיף על מספרים, שמות ומזהים."
+  rubric:
+    - "וקטור שמייצג משמעות, קרבה בין וקטורים"
+    - "דוגמה לחיפוש בלי מילה משותפת"
+    - "אותו מודל למסמכים ולשאלות"
+    - "מגבלה: מזהים ומספרים, ולכן חיפוש משולב"
+  skills: [ai-architect, ml-ai]
+  terms: [embedding, vector-database, rag]
+  verified: "2026-12-15"
+- id: iq-ai-06
+  round: ai-design
+  level: 3
+  roles: [ai_architect, architect, head, engineer]
+  q: "הצוות רוצה לשפר תשובות של מודל על נושאי ביטוח. מתי prompt, מתי RAG ומתי fine-tuning?"
+  model_answer: "מתחילים בזול ובמהיר: prompt טוב עם הוראות ודוגמאות (few-shot), ומודדים. אם המודל חסר ידע, בעיקר ידע פרטי או שמשתנה, מוסיפים RAG, כי אפשר לעדכן מסמכים בלי לאמן מחדש ולצטט מקור. fine-tuning מתאים להתאמת סגנון, פורמט או התנהגות עקבית כשכבר ברור שה-prompt לא מספיק, ואינו דרך טובה להכניס עובדות שמתעדכנות. כל שלב נמדד מול אותו סט הערכה, ונשארים בשלב הפשוט ביותר שעומד ביעד."
+  rubric:
+    - "סדר: prompt, אחר כך RAG, ורק בסוף fine-tuning"
+    - "RAG לידע פרטי ומתעדכן, עם ציטוט"
+    - "fine-tuning לסגנון והתנהגות, לא לעובדות"
+    - "מדידה מול סט הערכה קבוע"
+  skills: [ai-architect, ml-ai]
+  terms: [prompt-engineering, rag, fine-tuning, few-shot-prompting, evals]
+  verified: "2026-12-15"
+- id: iq-ai-07
+  round: ai-design
+  level: 3
+  roles: [ai_architect, architect, head, platform]
+  q: "העלות של עוזר AI פנימי קפצה פי ארבעה בחודש. איך חוקרים ואיך מורידים אותה?"
+  model_answer: "קודם מודדים: עלות לפי טוקנים (קלט ופלט), לפי מודל, לפי תכונה ומשתמש. בדרך כלל הסיבות הן הקשר ארוך מדי, אחזור שמחזיר יותר מדי מקטעים, לולאות של סוכן, וניסיונות חוזרים. מטפלים: מקצרים הקשר ומקטינים את מספר המקטעים, משתמשים ב-prompt caching לחלק קבוע של ההוראות, מנתבים משימות פשוטות למודל קטן וזול, מגבילים אורך פלט ומספר צעדים, ומציבים תקציב והתראה לכל תכונה. בודקים שהחיסכון לא פוגע באיכות בעזרת אותו סט הערכה."
+  rubric:
+    - "מדידה לפי טוקנים, מודל ותכונה"
+    - "לפחות שלוש דרכים להוריד עלות"
+    - "ניתוב למודל קטן ו-prompt caching"
+    - "בדיקת איכות אחרי החיסכון, ותקציב והתראות"
+  skills: [ai-architect, finance]
+  terms: [token, cost-per-token, prompt-caching, finops, evals]
+  verified: "2026-12-15"
+- id: iq-ai-08
+  round: ai-design
+  level: 4
+  roles: [ai_architect, architect, head]
+  q: "איך מגינים על סוכן AI שיש לו גישה לכלים, כמו שליחת מייל או עדכון רשומה, מפני prompt injection?"
+  model_answer: "מניחים שכל טקסט שהסוכן קורא, מסמך, מייל או דף אינטרנט, יכול להכיל הוראות עוינות (indirect prompt injection). לכן: מעניקים לסוכן הרשאות מינימליות ורק לכלים הנחוצים, מפרידים בין הוראות המערכת לבין תוכן לא מהימן, מאמתים פרמטרים של כל קריאה לכלי מול סכמה, ודורשים אישור אנושי לפעולות בלתי הפיכות או רגישות. מוסיפים guardrails לפלט, רושמים כל פעולה בלוג, ומריצים בדיקות red-team קבועות. אין הגנה אחת שמספיקה, ולכן שכבות."
+  rubric:
+    - "הכרה ב-indirect prompt injection"
+    - "הרשאות מינימליות לכלים"
+    - "אימות פרמטרים ואישור אנושי לפעולות רגישות"
+    - "לוגים ובדיקות red-team, הגנה בשכבות"
+  skills: [ai-architect, governance]
+  terms: [prompt-injection, indirect-prompt-injection, guardrail, ai-agent, mcp]
+  verified: "2026-12-15"
+- id: iq-ai-09
+  round: ai-design
+  level: 3
+  roles: [ai_architect, architect, engineer, head]
+  q: "איך הייתם מכניסים את Claude Code לעבודה של צוות דאטה בלי לאבד שליטה באיכות ובאבטחה?"
+  model_answer: "מגדירים קובץ CLAUDE.md בכל ריפו עם הכללים: פקודות בדיקה, מוסכמות קוד, ומה אסור לגעת בו. הרשאות מצומצמות, בלי סודות בסביבה, ופעולות הרסניות דורשות אישור. כל שינוי עובר pull request וביקורת אנושית ו-CI כרגיל: הכלי מאיץ כתיבה ואינו מחליף אחריות. מתחילים במשימות קטנות וברורות כמו בדיקות, תיעוד ו-refactor, ומודדים זמן מחזור ואיכות. לבסוף חשוב לפרסם הנחיות לצוות ולעדכן אותן מלקחים."
+  rubric:
+    - "CLAUDE.md וכללי הריפו"
+    - "הרשאות מינימליות ובלי סודות"
+    - "ביקורת אנושית ו-CI נשארים"
+    - "התחלה קטנה ומדידה"
+  skills: [ai-architect, devops]
+  terms: [claude-code, claude-md, agentic-coding, guardrail]
+  verified: "2026-12-15"

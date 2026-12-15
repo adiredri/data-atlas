@@ -29,6 +29,19 @@ export default defineConfig({
     sourcemap: false,
     cssCodeSplit: true,
     chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        // Vendor code changes rarely: its own files stay cached across deploys and download in parallel with the app chunk.
+        // supabase-js is not listed: it is a dynamic import (platform/client.ts) and becomes its own chunk.
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'vendor-react';
+          if (/node_modules\/react-router/.test(id)) return 'vendor-router';
+          if (/node_modules\/(@radix-ui|radix-ui|@floating-ui|react-remove-scroll|aria-hidden)/.test(id)) return 'vendor-radix';
+          return undefined;
+        },
+      },
+    },
   },
   test: {
     environment: 'jsdom',

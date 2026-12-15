@@ -81,3 +81,17 @@
   skills: [modeling, serving]
   terms: [semantic-layer, metric-definition, gold-layer]
   verified: "2026-12-15"
+- id: iq-model-07
+  round: modeling
+  level: 2
+  roles: [ai_architect, engineer, architect]
+  q: "איך מתכננים את הטבלאות של מאגר מסמכים ל-RAG: מה שומרים לכל מקטע?"
+  model_answer: "טבלת מסמכים עם מזהה, מקור, גרסה ותאריך עדכון, וטבלת מקטעים עם מזהה, מזהה מסמך, מיקום בתוך המסמך, הטקסט, hash, וקטור embedding ושם מודל ה-embedding. מוסיפים מטא-דאטה לסינון ולהרשאות (מחלקה, רמת רגישות, מוצר), כדי לסנן לפני החיפוש ולא אחריו. הגרעין (grain) של טבלת המקטעים הוא מקטע אחד לגרסה אחת של מסמך, וכך אפשר למחוק ולעדכן בלי לאבד היסטוריה."
+  rubric:
+    - "הפרדה בין מסמכים למקטעים, וגרעין ברור"
+    - "hash, גרסה ושם מודל ה-embedding"
+    - "מטא-דאטה להרשאות וסינון"
+    - "מחיקה ועדכון בלי לאבד היסטוריה"
+  skills: [modeling, ai-architect]
+  terms: [chunking, embedding, metadata-management, schema]
+  verified: "2026-12-15"

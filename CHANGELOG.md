@@ -10,9 +10,11 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Project hub generated from the platform code (tables, lineage, jobs, ADRs, history) with Hebrew notes.
 - Organisation map, business English, interview room, progress meters, weak spots, "continue where I left off", gaps notebook, theme and accessibility panel.
 - Social layer: friends, progress comparison, challenges, discussion and chat (Supabase, RLS).
+- AI Solution Architect interview track: 13 new questions (6 to 19 for the role) across AI design, Python, pipeline, quality, DevOps, cloud, modeling, stakeholders and behavioral rounds, so the mock interview gets a full warm-up, core and design stage for this role; a CI test keeps every core round covered.
 - Repository split: this repository holds the site, content, backend and tools; the platform lives in `atlas-platform` and is pinned by `platform.lock`. New `scripts/fetch-platform.sh`, `bump-platform-pin` workflow, changelog check, `CLAUDE.md` with the release routine, `docs/VERSIONING.md`, ADR 0022.
 
 ### Changed
+- Faster first load: supabase-js (about 40% of the old main bundle) is now loaded on demand behind the same `supabase` import, so a visitor who is not signed in never downloads it; vendor code (React, router, Radix) is split into its own cached chunks; the web fonts no longer block first paint. On an emulated slow phone (Pixel 5 profile, 4x CPU, slow 4G, brotli) first contentful paint went from about 3.5 s to 1.9 s and main-path JS from 201 KB to 164 KB.
 - First production deploy from this repository: Vercel project `data-atlas` is connected to `adiredri/data-atlas` (root `site`), and the build fetches the pinned platform checkout itself.
 - Content links to platform code point at the commit in `platform.lock`; coverage, the hub and the validators read the platform from `platform-src/`.
 - CI workflows check out the pinned platform before building.

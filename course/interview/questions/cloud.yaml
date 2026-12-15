@@ -37,3 +37,17 @@
   skills: [architecture, devops]
   terms: [environments, unity-catalog, infrastructure-as-code, least-privilege]
   verified: "2026-12-15"
+- id: iq-cloud-04
+  round: cloud
+  level: 3
+  roles: [ai_architect, architect, platform, head]
+  q: "חברת ביטוח ישראלית רוצה להשתמש במודל שפה. איך בוחרים בין API של ספק, מודל מנוהל בענן ומודל שמתארח אצלנו?"
+  model_answer: "מתחילים בדרישות: איזה מידע נשלח (PII, מידע רפואי), איפה מותר לעבד אותו (data residency ורגולציה), מה ה-latency והנפח, ומה התקציב. API של ספק מהיר להתחלה ובעל המודלים החזקים ביותר, אבל דורש הסכמי פרטיות וללא שימוש בנתונים לאימון. שירות מנוהל בענן של החברה מוסיף שליטה באזור, ברשת ובהרשאות. אירוח עצמי נותן שליטה מלאה במחיר של תפעול, GPU ואיכות נמוכה יותר בדרך כלל. מתכננים שכבת הפשטה כדי שאפשר יהיה להחליף ספק, ובודקים כל אפשרות מול אותו סט הערכה."
+  rubric:
+    - "התחלה מסיווג נתונים ורגולציה"
+    - "יתרונות וחסרונות של שלוש האפשרויות"
+    - "שכבת הפשטה להחלפת ספק"
+    - "השוואה מול סט הערכה ועלות"
+  skills: [architecture, ai-architect]
+  terms: [data-residency, model-serving, claude-api, pii, finops]
+  verified: "2026-12-15"

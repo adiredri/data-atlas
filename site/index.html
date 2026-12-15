@@ -7,10 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <!-- No preconnect hints here: Chrome checks them against connect-src, and the CSP (vercel.json) rightly does not allow connecting to the font hosts. -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;600&family=Heebo:wght@400;600;800&display=swap"
-    />
+    <!-- The web fonts are added by /theme-init.js after first paint (a stylesheet in <head> would block rendering on the font host). -->
     <script src="/theme-init.js"></script>
   </head>
   <body>
