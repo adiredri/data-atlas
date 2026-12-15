@@ -1,0 +1,22 @@
+id: gitflow
+en: GitFlow
+he: GitFlow
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- git flow
+- git_flow
+short: אסטרטגיית ענפים עם ענפים קבועים develop ו-release ו-hotfix. מתאימה למוצר עם כמה גרסאות פעילות, ומסורבלת לרוב צוותי הדאטה.
+long: null
+lessons:
+- m50-l12
+see:
+- trunk-based-development
+- git-tag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

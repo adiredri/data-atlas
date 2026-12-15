@@ -1,0 +1,22 @@
+id: github-release
+en: GitHub Release
+he: Release ב-GitHub
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- release
+- github_release
+short: דף של גרסה ב-GitHub, מחובר לתגית, עם הערות שחרור וקבצים מצורפים.
+long: null
+lessons:
+- m50-l12
+see:
+- git-tag
+- semantic-versioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

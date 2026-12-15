@@ -1,0 +1,23 @@
+id: remote
+en: Remote
+he: remote (מאגר מרוחק)
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- remotes
+- מרוחק
+short: עותק של המאגר בשרת, כמו GitHub, שאליו דוחפים ומשם מורידים.
+long: null
+lessons:
+- m50-l7
+see:
+- origin
+- git-fetch
+- clone
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

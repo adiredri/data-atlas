@@ -1,0 +1,23 @@
+id: gitignore
+en: gitignore
+he: .gitignore (רשימת התעלמות)
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- .gitignore
+- התעלמות
+- ignore
+short: קובץ שמפרט תבניות של קבצים ש-Git יתעלם מהם, כמו סודות, נתונים גדולים וקבצי מטמון.
+long: null
+lessons:
+- m50-l2
+see:
+- repository
+- secret-leak
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

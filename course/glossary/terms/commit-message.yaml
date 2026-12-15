@@ -1,0 +1,22 @@
+id: commit-message
+en: Commit message
+he: הודעת commit
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- commit_message
+- הודעה
+short: 'הטקסט שמתאר את ה-commit: שורה קצרה על מה ולמה. התיעוד היחיד שנשאר צמוד לשינוי.'
+long: null
+lessons:
+- m50-l2
+see:
+- commit
+- conventional-commits
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

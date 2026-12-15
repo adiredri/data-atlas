@@ -1,0 +1,38 @@
+lesson: m50-l8
+questions:
+- id: q1
+  q: מתי פותחים PR כטיוטה?
+  options:
+  - text: כשעדיין עובדים עליו ולא מבקשים סקירה.
+    correct: true
+    explain: נכון. מקבלים משוב מוקדם ו-CI בלי לבקש סקירה מלאה.
+  - text: כשרוצים שהוא ימוזג אוטומטית.
+    correct: false
+    explain: טיוטה לא ממוזגת.
+  - text: כשאין בו קוד.
+    correct: false
+    explain: אין קשר לתוכן.
+- id: q2
+  q: מה עושה squash merge?
+  options:
+  - text: מוחק את הענף מהשרת.
+    correct: false
+    explain: מחיקת ענף היא אפשרות נפרדת.
+  - text: מאחד את כל ה-commits של הענף ל-commit אחד ב-main.
+    correct: true
+    explain: נכון. כך ההיסטוריה של main נשארת קווית.
+  - text: מדלג על הבדיקות.
+    correct: false
+    explain: הבדיקות רצות לפני כן.
+- id: q3
+  q: מה הכי חשוב בתיאור של PR?
+  options:
+  - text: להעתיק את ה-diff.
+    correct: false
+    explain: ה-diff כבר מופיע ב-PR.
+  - text: להסביר למה השינוי נעשה ומה נבדק.
+    correct: true
+    explain: נכון. את ה-מה אפשר לראות בקוד, את ה-למה לא.
+  - text: לציין כמה שעות זה לקח.
+    correct: false
+    explain: זה לא מועיל לסוקר.

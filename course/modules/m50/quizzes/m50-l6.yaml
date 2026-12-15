@@ -1,0 +1,38 @@
+lesson: m50-l6
+questions:
+- id: q1
+  q: למה commits אחרי rebase מקבלים מזהים חדשים?
+  options:
+  - text: כי Git מוחק את הישנים.
+    correct: false
+    explain: הישנים עדיין קיימים זמן מה, וניתן למצוא אותם ב-reflog.
+  - text: כי המזהה תלוי בהורה, וההורה השתנה.
+    correct: true
+    explain: נכון. מזהה מחושב מתוכן, הורה והודעה.
+  - text: כי הקוד השתנה.
+    correct: false
+    explain: התוכן יכול להישאר זהה, והמזהה בכל זאת משתנה.
+- id: q2
+  q: מתי אסור לעשות rebase?
+  options:
+  - text: על ענף מקומי שלא נדחף.
+    correct: false
+    explain: זה בטוח, כי אף אחד אחר לא קיבל את ה-commits האלה.
+  - text: על היסטוריה שאחרים כבר משכו.
+    correct: true
+    explain: נכון. המזהים ישתנו אצלכם ולא אצלם.
+  - text: כשיש יותר מ-3 commits.
+    correct: false
+    explain: אין קשר למספר.
+- id: q3
+  q: איזו פקודה מעתיקה commit בודד?
+  options:
+  - text: git merge
+    correct: false
+    explain: ממזג ענף שלם.
+  - text: git cherry-pick
+    correct: true
+    explain: נכון. היא מעתיקה commit אחד לענף הנוכחי.
+  - text: git rebase -i
+    correct: false
+    explain: מסדר מחדש commits בענף, לא מעתיק לענף אחר.

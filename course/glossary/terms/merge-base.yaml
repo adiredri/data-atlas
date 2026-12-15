@@ -1,0 +1,22 @@
+id: merge-base
+en: Merge base
+he: אב קדמון משותף
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- merge_base
+- common ancestor
+short: ה-commit האחרון ששני ענפים חולקים. ממנו Git מחשב את השינויים של כל צד בעת מיזוג.
+long: null
+lessons:
+- m50-l4
+see:
+- three-way-merge
+- branch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: git-reset
+en: git reset
+he: reset (החזרת הענף אחורה)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- reset
+- reset --hard
+- git_reset
+short: הזזת הענף ל-commit אחר. soft משאיר הכול מוכן ל-commit, mixed משאיר בעץ העבודה, ו-hard מוחק שינויים. משכתב היסטוריה.
+long: null
+lessons:
+- m50-l11
+see:
+- reflog
+- git-revert
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

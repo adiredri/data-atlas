@@ -1,0 +1,38 @@
+lesson: m50-l2
+questions:
+- id: q1
+  q: מה בדיוק שומר commit?
+  options:
+  - text: רק את השורות ששונו.
+    correct: false
+    explain: Git שומר תצלום מלא, וההפרש מחושב ממנו.
+  - text: תצלום מלא של הקבצים ברגע השמירה.
+    correct: true
+    explain: נכון. ההפרש הוא חישוב, לא מה שנשמר.
+  - text: רק את שמות הקבצים ששונו.
+    correct: false
+    explain: התוכן נשמר, לא רק השמות.
+- id: q2
+  q: הרצתם `git commit -am` ויש קובץ חדש שלא הוספתם. מה יקרה לו?
+  options:
+  - text: הוא ייכנס אוטומטית.
+    correct: false
+    explain: הדגל -a לא מכיל קבצים שאינם במעקב.
+  - text: Git יחזיר שגיאה.
+    correct: false
+    explain: אין שגיאה, והפקודה מצליחה.
+  - text: הוא לא ייכנס ל-commit.
+    correct: true
+    explain: נכון. צריך `git add` לקובץ חדש.
+- id: q3
+  q: איזו הודעה מתאימה יותר לפרויקט?
+  options:
+  - text: fix
+    correct: false
+    explain: קצרה מדי. לא ברור מה תוקן.
+  - text: 'fix: round commission to 2 digits'
+    correct: true
+    explain: נכון. סוג, נקודתיים ותיאור של מה שתוקן.
+  - text: שיניתי כמה דברים ותיקנתי באגים
+    correct: false
+    explain: לא ממוקדת ולא בפורמט הפרויקט.
