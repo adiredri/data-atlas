@@ -1,5 +1,5 @@
-import type { RealtimeChannel } from '@supabase/supabase-js';
-import { supabase } from './client';
+import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js';
+import { loadSupabase } from './client';
 
 export type ChangeEvent = 'INSERT' | 'UPDATE' | 'DELETE' | '*';
 
@@ -14,15 +14,24 @@ export function subscribeChanges<T extends Record<string, unknown>>(
   opts: { event?: ChangeEvent; filter?: string; channel?: string } = {},
 ): () => void {
   const name = opts.channel ?? `atlas:${table}:${opts.filter ?? 'all'}:${Math.random().toString(36).slice(2, 8)}`;
-  const channel: RealtimeChannel = supabase
-    .channel(name)
-    .on(
-      'postgres_changes' as never,
-      { event: opts.event ?? '*', schema: 'public', table, ...(opts.filter ? { filter: opts.filter } : {}) } as never,
-      ((p: { eventType: Exclude<ChangeEvent, '*'>; new: T; old: Partial<T> }) => onChange({ event: p.eventType, row: p.new, old: p.old })) as never,
-    )
-    .subscribe();
+  // realtime needs the real client, so it is loaded here (the first realtime subscription is the first need)
+  let cancelled = false;
+  let channel: RealtimeChannel | null = null;
+  let client: SupabaseClient | null = null;
+  void loadSupabase().then((c) => {
+    if (cancelled) return;
+    client = c;
+    channel = c
+      .channel(name)
+      .on(
+        'postgres_changes' as never,
+        { event: opts.event ?? '*', schema: 'public', table, ...(opts.filter ? { filter: opts.filter } : {}) } as never,
+        ((p: { eventType: Exclude<ChangeEvent, '*'>; new: T; old: Partial<T> }) => onChange({ event: p.eventType, row: p.new, old: p.old })) as never,
+      )
+      .subscribe();
+  });
   return () => {
-    void supabase.removeChannel(channel);
+    cancelled = true;
+    if (client && channel) void client.removeChannel(channel);
   };
 }

@@ -77,3 +77,17 @@
   skills: [governance]
   terms: [gdpr, crypto-shredding, audit-log, optimize-vacuum, time-travel]
   verified: "2026-12-15"
+- id: iq-dq-07
+  round: quality
+  level: 3
+  roles: [ai_architect, architect, head, engineer]
+  q: "המודל או ה-RAG התחילו לענות פחות טוב בלי שמישהו שינה קוד. איך בודקים אם זה drift בנתונים?"
+  model_answer: "משווים את ההתפלגות של הקלט היום מול תקופת בסיס: סוגי שאלות חדשים, שפה, אורך, מסמכים חדשים באינדקס או שדות שהשתנו במקור. בודקים שינוי סכמה ואיכות (ריקים, כפילויות, פורמט) לפני שחושדים במודל. מריצים את סט ההערכה הקבוע על הגרסה הנוכחית ומשווים לציון הבסיס, כדי להפריד בין שינוי בנתונים לבין שינוי בהתנהגות המודל או הספק. אם יש drift מגדירים התראה אוטומטית, ומחליטים אם לעדכן אינדקס, prompt או סט הערכה."
+  rubric:
+    - "השוואה להתפלגות בסיס"
+    - "בדיקת סכמה ואיכות לפני האשמת המודל"
+    - "הרצת סט הערכה קבוע להפרדת הסיבה"
+    - "התראה אוטומטית והחלטה על תיקון"
+  skills: [data-quality, ai-architect]
+  terms: [data-drift, model-drift, drift-detection, evals, schema-drift]
+  verified: "2026-12-15"
