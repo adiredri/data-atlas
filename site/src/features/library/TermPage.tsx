@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, BookOpen, TriangleAlert } from 'lucide-react';
+import { ArrowRight, BookOpen, Layers, TriangleAlert } from 'lucide-react';
 import { AppLink, Badge, Button, Chip, EmptyState, IsoNode, Ltr, SkeletonBlock, ToolLogo } from '@/ui';
 import '@/features/lesson/prose.css';
 import './library.css';
@@ -73,6 +73,14 @@ export default function TermPage({ params }: { params: Record<string, string | u
           </p>
         )}
       </header>
+
+      <div>
+        <AppLink to={`/progress/review?add=${encodeURIComponent(t.id)}`} className="no-underline">
+          <Button tabIndex={-1} variant="secondary" icon={<Layers className="size-4" aria-hidden="true" />}>
+            הוסף לחזרות מרווחות
+          </Button>
+        </AppLink>
+      </div>
 
       {(t.has_long || t.long) && <Extended id={t.id} />}
       <Related term={t} />
