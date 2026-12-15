@@ -2,7 +2,8 @@ name: Course
 
 # The Data Atlas course content (course/) and its pipeline (tools/course_ci): validators, the
 # validators' own tests, and the content build. The site (site/) is checked by site.yml, the
-# backend by backend.yml. Kept apart from ci.yml and cd-databricks.yml, which ignore these paths.
+# backend by backend.yml. The platform repository (code the lessons point at) is checked out at the commit
+# pinned in platform.lock.
 on:
   pull_request:
     branches: [main]
@@ -11,6 +12,8 @@ on:
       - "tools/course_ci/**"
       - "requirements-course.txt"
       - "requirements-course-python.txt"
+      - "platform.lock"
+      - "scripts/fetch-platform.sh"
       - "site/src/engines/workers/result_table.py"
       - ".github/workflows/course.yml"
   push:
@@ -20,8 +23,12 @@ on:
       - "tools/course_ci/**"
       - "requirements-course.txt"
       - "requirements-course-python.txt"
+      - "platform.lock"
+      - "scripts/fetch-platform.sh"
       - "site/src/engines/workers/result_table.py"
       - ".github/workflows/course.yml"
+
+  workflow_dispatch:
 
 concurrency:
   group: course-${{ github.ref }}
@@ -33,6 +40,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Platform checkout (the commit pinned in platform.lock)
+        run: scripts/fetch-platform.sh
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

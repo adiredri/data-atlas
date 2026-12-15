@@ -10,10 +10,10 @@ name: site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'tools/course_ci/**', 'requirements-course.txt', 'requirements-course-python.txt', '.github/workflows/site.yml']
+    paths: ['site/**', 'tools/course_ci/**', 'requirements-course.txt', 'requirements-course-python.txt', 'platform.lock', 'scripts/fetch-platform.sh', '.github/workflows/site.yml']
   pull_request:
     types: [opened, synchronize, reopened, labeled]
-    paths: ['site/**', 'tools/course_ci/**', 'requirements-course.txt', 'requirements-course-python.txt', '.github/workflows/site.yml']
+    paths: ['site/**', 'tools/course_ci/**', 'requirements-course.txt', 'requirements-course-python.txt', 'platform.lock', 'scripts/fetch-platform.sh', '.github/workflows/site.yml']
 
 concurrency:
   group: site-${{ github.ref }}
@@ -34,6 +34,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref || github.ref_name }}
+      - name: Platform checkout (the commit pinned in platform.lock)
+        run: scripts/fetch-platform.sh
+        working-directory: .
       - uses: actions/setup-node@v4
         with:
           node-version: 22

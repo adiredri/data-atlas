@@ -14,11 +14,9 @@ import nh3
 from markdown_it import MarkdownIt
 from mdit_py_plugins.container import container_plugin
 
-from .code_refs import RefError, resolve
+from .code_refs import RefError, ref_url, resolve
 from .iso import iso_html
 from .markup import CALLOUT_KINDS, TERM_REF, mask_code, match_ref
-
-REPO_URL = "https://github.com/adiredri/insurance-agent-commissions"
 
 ALLOWED_TAGS = {
     "p",
@@ -66,7 +64,8 @@ class RenderContext:
 
     term_names: dict[str, str] = field(default_factory=dict)  # id -> display text (English name)
     code_refs: list[dict] = field(default_factory=list)
-    repo_root: "object | None" = None
+    repo_root: "object | None" = None  # this repository
+    platform_root: "object | None" = None  # the pinned platform checkout (None: the default one)
     sha: str = "main"
     problems: list[str] = field(
         default_factory=list
@@ -104,8 +103,8 @@ def _make_md(ctx: RenderContext) -> MarkdownIt:
                 tok.attrSet("href", "#")
             else:
                 try:
-                    r = resolve(ctx.repo_root, ref["path"], ref["symbol"])  # type: ignore[arg-type]
-                    tok.attrSet("href", f"{REPO_URL}/blob/{ctx.sha}/{r.path}#L{r.line}")
+                    r = resolve(ctx.repo_root, ref["path"], ref["symbol"], ctx.platform_root)  # type: ignore[arg-type]
+                    tok.attrSet("href", ref_url(r, ctx.sha))
                 except RefError:
                     ctx.problems.append(name)
                     tok.attrSet("href", "#")

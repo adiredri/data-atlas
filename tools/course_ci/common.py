@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -13,8 +14,30 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 from referencing.jsonschema import DRAFT202012
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[2]  # the Data Atlas repository (this one)
 SCHEMA_DIR = REPO_ROOT / "course" / "schema"
+ATLAS_REPO = "adiredri/data-atlas"
+
+
+def platform_root() -> Path:
+    """The checkout of the data platform repository that lessons point into (code_refs, hub, coverage).
+
+    $PLATFORM_ROOT, or <repo>/platform-src, which scripts/fetch-platform.sh fills with the commit
+    pinned in platform.lock."""
+    return Path(os.environ.get("PLATFORM_ROOT") or REPO_ROOT / "platform-src").resolve()
+
+
+def read_lock(root: Path = REPO_ROOT) -> dict[str, str]:
+    """platform.lock: `key=value` lines (repo, sha). Comments start with #."""
+    out: dict[str, str] = {}
+    f = root / "platform.lock"
+    if f.is_file():
+        for line in f.read_text(encoding="utf8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                out[k.strip()] = v.strip()
+    return out
 
 ERROR, WARN = "error", "warn"
 
@@ -114,7 +137,8 @@ class Content:
     """Everything under one content root (course/ or course/examples/)."""
 
     root: Path
-    repo: Path = REPO_ROOT
+    repo: Path = REPO_ROOT  # this repository (Data Atlas)
+    platform: Path = field(default_factory=platform_root)  # the pinned platform checkout
     findings: list[Finding] = field(default_factory=list)
     modules: dict[str, Doc] = field(default_factory=dict)
     lessons: dict[str, LessonDoc] = field(default_factory=dict)

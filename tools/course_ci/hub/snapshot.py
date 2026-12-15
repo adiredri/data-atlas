@@ -22,8 +22,11 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
-OUT = REPO / "course" / "hub" / "schemas.json"
+from ..common import platform_root
+
+ATLAS = Path(__file__).resolve().parents[3]
+REPO = platform_root()  # the pipeline code lives in the platform repo (pinned checkout)
+OUT = ATLAS / "course" / "hub" / "schemas.json"
 SAMPLE_ROWS = 3
 LINEAGE = {"_ingested_at", "_source_file", "_ingest_run_id", "_bronze_ingested_at"}
 # values that change on every run: left out of the samples so the file stays reproducible

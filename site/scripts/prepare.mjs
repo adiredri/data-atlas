@@ -40,8 +40,19 @@ function findPython() {
   return venvPy;
 }
 
+// The lessons link into the platform repository (code_refs). It is checked out at the commit pinned in
+// platform.lock; CI does this in a step of its own, Vercel and a fresh laptop do it here.
+function ensurePlatform() {
+  const dest = process.env.PLATFORM_ROOT || join(repo, 'platform-src');
+  if (existsSync(join(dest, '.git')) || existsSync(join(dest, 'src'))) return;
+  console.log('[prepare] platform-src is missing, running scripts/fetch-platform.sh');
+  if (!run('bash', [join(repo, 'scripts', 'fetch-platform.sh')], repo))
+    throw new Error('scripts/fetch-platform.sh failed: the platform repository must be reachable (it is public)');
+}
+
 function content(args, label) {
   console.log(`[prepare] ${label}`);
+  ensurePlatform();
   const py = findPython();
   if (!run(py, ['-m', 'tools.course_ci', 'build', ...args], repo)) throw new Error('the content build failed (see the validator messages above)');
 }

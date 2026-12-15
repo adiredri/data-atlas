@@ -69,3 +69,6 @@ site/.vercel/
 site/public/content/
 site/public/engines/
 site/.cache/
+
+## Platform checkout (scripts/fetch-platform.sh)
+platform-src/

@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .build import REPO, HubError, attach_notes, build_model, stale, to_files, write
+from .build import ATLAS, REPO, HubError, attach_notes, build_model, stale, to_files, write
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -15,7 +15,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true", help="write nothing; fail when out of date")
     args = ap.parse_args(argv)
     try:
-        model = attach_notes(REPO, build_model(REPO))
+        model = attach_notes(REPO, build_model(REPO, ATLAS), ATLAS)
     except HubError as e:
         print(f"hub: {e}", file=sys.stderr)
         return 1
@@ -24,9 +24,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"hub: warning: {w}", file=sys.stderr)
     for p in problems:
         print(f"hub: {p}", file=sys.stderr)
-    files = to_files(REPO, {**model, "problems": problems})
+    files = to_files(ATLAS, {**model, "problems": problems})
     if args.check:
-        old = stale(REPO, files)
+        old = stale(ATLAS, files)
         for o in old:
             print(f"hub: out of date: {o}", file=sys.stderr)
         if old:
@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if problems or old else 0
     if problems:
         return 1
-    write(REPO, files)
+    write(ATLAS, files)
     print(
         f"hub: {len([t for t in model['tables']])} tables, {len(model['jobs'])} jobs, {len(model['adrs'])} ADRs"
     )

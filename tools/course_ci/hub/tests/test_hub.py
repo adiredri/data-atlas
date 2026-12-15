@@ -13,17 +13,18 @@ from tools.course_ci.hub import build
 from tools.course_ci.hub.analyze import analyze_repo
 from tools.course_ci.hub.build import attach_notes, build_model, stale, to_files
 
-REPO = build.REPO
+REPO = build.REPO  # platform checkout
+ATLAS = build.ATLAS
 
 
 @pytest.fixture(scope="module")
 def model() -> dict:
-    return attach_notes(REPO, build_model(REPO))
+    return attach_notes(REPO, build_model(REPO, ATLAS), ATLAS)
 
 
 def test_analysis_finds_exactly_the_tables_the_pipeline_wrote():
     """The Spark snapshot (a real run of the pipeline) is the reference for which tables exist."""
-    snap = json.loads((REPO / "course/hub/schemas.json").read_text(encoding="utf8"))["tables"]
+    snap = json.loads((ATLAS / "course/hub/schemas.json").read_text(encoding="utf8"))["tables"]
     assert set(analyze_repo(REPO)) == set(snap)
 
 
@@ -40,7 +41,7 @@ def test_every_table_has_a_grain_a_key_and_a_summary(model):
 
 
 def test_generated_cards_satisfy_the_course_schema(model):
-    files = to_files(REPO, model)
+    files = to_files(ATLAS, model)
     cards = {p: yaml.safe_load(c) for p, c in files.items() if p.endswith(".yaml")}
     assert len(cards) == len(model["tables"])
     for path, card in cards.items():
@@ -73,7 +74,7 @@ def test_task_graph_matches_the_job_definition(model):
 
 def test_outputs_are_up_to_date_with_the_repository(model):
     """Fails when a PR changes the pipeline but forgets `python -m tools.course_ci.hub`."""
-    assert stale(REPO, to_files(REPO, model)) == []
+    assert stale(ATLAS, to_files(ATLAS, model)) == []
 
 
 def test_pii_columns_are_flagged_and_masked_in_serving(model):

@@ -1,0 +1,63 @@
+name: Bump platform pin
+
+# Moves platform.lock to the head of the platform repository's default branch and opens a pull request
+# with the validator output, so lessons whose code_refs broke are visible. Weekly and on demand.
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-course.txt -r requirements-course-python.txt
+      - name: Find the platform's latest commit
+        id: head
+        run: |
+          repo=$(sed -n 's/^repo=//p' platform.lock)
+          old=$(sed -n 's/^sha=//p' platform.lock)
+          new=$(git ls-remote "https://github.com/$repo.git" HEAD | cut -f1)
+          echo "old=$old" >> "$GITHUB_OUTPUT"; echo "new=$new" >> "$GITHUB_OUTPUT"; echo "repo=$repo" >> "$GITHUB_OUTPUT"
+          [ "$old" != "$new" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || echo "pin is current ($old)"
+      - name: Bump, validate, regenerate the hub
+        if: steps.head.outputs.changed == 'true'
+        run: |
+          sed -i "s/^sha=.*/sha=${{ steps.head.outputs.new }}/" platform.lock
+          scripts/fetch-platform.sh
+          python -m tools.course_ci validate --enforce-coverage > validate.log 2>&1 || true
+          python -m tools.course_ci.hub > hub.log 2>&1 || true
+          tail -n 40 validate.log hub.log > report.txt
+          if grep -q "^\[ERROR\]" validate.log; then echo "broken=true" >> "$GITHUB_ENV"; fi
+      - name: Open the pull request
+        if: steps.head.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="bot/bump-platform-${{ steps.head.outputs.new }}"
+          branch="${branch:0:60}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add platform.lock course/hub site/src/features/hub/data
+          git commit -m "Bump platform pin to ${{ steps.head.outputs.new }}"
+          git push origin "$branch"
+          {
+            echo "Moves \`platform.lock\` from \`${{ steps.head.outputs.old }}\` to \`${{ steps.head.outputs.new }}\` of \`${{ steps.head.outputs.repo }}\`."
+            echo
+            [ "${broken:-}" = "true" ] && echo "**Some lessons no longer resolve against the new platform commit. Fix them in this pull request before merging.**" || echo "Validators found no broken code references."
+            echo
+            echo '```'; cat report.txt; echo '```'
+          } > body.md
+          gh pr create --title "Bump platform pin to ${{ steps.head.outputs.new }}" --body-file body.md --label no-changelog || gh pr create --title "Bump platform pin to ${{ steps.head.outputs.new }}" --body-file body.md

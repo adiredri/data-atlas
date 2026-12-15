@@ -3,13 +3,14 @@ name: Project hub
 # The Data Atlas project hub is generated from the repository (tools/course_ci/hub). This workflow makes
 # sure the generated catalog still describes the code: the generator's tests, a freshness check, and
 # (slower) a real run of the pipeline that compares table schemas with course/hub/schemas.json.
+# The platform code it describes is the commit pinned in platform.lock (checked out into platform-src).
 # The site itself is checked by site.yml, the course content by course.yml.
 on:
   pull_request:
     branches: [main]
     paths:
-      - "src/commissions_pipeline/**"
-      - "resources/**"
+      - "platform.lock"
+      - "scripts/fetch-platform.sh"
       - "tools/course_ci/hub/**"
       - "course/hub/**"
       - "site/src/features/hub/data/**"
@@ -18,13 +19,15 @@ on:
   push:
     branches: [main]
     paths:
-      - "src/commissions_pipeline/**"
-      - "resources/**"
+      - "platform.lock"
+      - "scripts/fetch-platform.sh"
       - "tools/course_ci/hub/**"
       - "course/hub/**"
       - "site/src/features/hub/data/**"
       - "requirements-course.txt"
       - ".github/workflows/hub.yml"
+
+  workflow_dispatch:
 
 concurrency:
   group: hub-${{ github.ref }}
@@ -36,6 +39,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Platform checkout (the commit pinned in platform.lock)
+        run: scripts/fetch-platform.sh
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -54,6 +59,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Platform checkout (the commit pinned in platform.lock)
+        run: scripts/fetch-platform.sh
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -62,7 +69,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements-dev.txt
+      - run: pip install -r platform-src/requirements-dev.txt
       - run: pip install -r requirements-course.txt
       - uses: actions/cache@v4
         with:
