@@ -62,9 +62,10 @@ export function SolutionPanel({
   locked,
   onReveal,
   onCopy,
+  canCopy = true,
   lang = 'sql',
 }: {
-  lang?: 'sql' | 'python';
+  lang?: 'sql' | 'python' | 'git';
   solution: string;
   explanation: string;
   interviewerChecks: string | null;
@@ -74,6 +75,7 @@ export function SolutionPanel({
   locked: boolean;
   onReveal: () => void;
   onCopy: (code: string) => void;
+  canCopy?: boolean;
 }) {
   const [confirm, setConfirm] = useState(false);
   const open = revealed || solved;
@@ -115,15 +117,19 @@ export function SolutionPanel({
   return (
     <div className="grid gap-3">
       <CodePanel
-        filename={lang === 'python' ? 'solution.py' : 'solution.sql'}
+        filename={lang === 'python' ? 'solution.py' : lang === 'git' ? 'solution.sh' : 'solution.sql'}
         value={solution}
-        lang={lang}
+        lang={lang === 'git' ? 'text' : lang}
         readOnly
-        actions={
-          <Button size="sm" variant="secondary" onClick={() => onCopy(solution)} icon={<Copy className="size-3.5" aria-hidden="true" />}>
-            העתק לעורך
-          </Button>
-        }
+        {...(canCopy
+          ? {
+              actions: (
+                <Button size="sm" variant="secondary" onClick={() => onCopy(solution)} icon={<Copy className="size-3.5" aria-hidden="true" />}>
+                  העתק לעורך
+                </Button>
+              ),
+            }
+          : {})}
       />
       <section aria-label="למה זה נכון">
         <h3 className="mb-1 text-md font-semibold">למה זה נכון</h3>

@@ -1,0 +1,61 @@
+id: git-016
+lang: git
+title_he: אימוץ קומיט בודד עם cherry-pick
+difficulty: medium
+topics:
+- git-branch
+- merge
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "base" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c feature
+  echo "e" > exp.py
+  git add exp.py
+  git commit -m "Add experiment"
+  echo "r" > rounding.py
+  git add rounding.py
+  git commit -m "Fix rounding bug"
+  echo "c" > chart.py
+  git add chart.py
+  git commit -m "Add chart"
+  git switch main
+prompt: 'בענף `feature` יש שלושה קומיטים: ניסוי, תיקון באג עיגול, וגרף. רק תיקון העיגול (`Fix rounding bug`) מוכן לפרודקשן. אתם על `main`. הביאו אליו את הקומיט הזה בלבד.'
+hints:
+- מיזוג יביא את כל הקומיטים. כאן צריך לבחור אחד.
+- פקודה שמעתיקה קומיט בודד למקום שאתם עומדים בו.
+- '`git cherry-pick feature~1`: הקומיט שלפני האחרון בענף.'
+solution: |
+  git cherry-pick feature~1
+git_checks:
+- type: head_branch
+  name: main
+  hint_he: צריך להישאר על main.
+- type: log
+  ref: main
+  messages:
+  - Fix rounding bug
+  - Start
+  hint_he: ב-main צריך להיות רק התיקון מעל Start.
+- type: file
+  path: rounding.py
+  at: head
+  hint_he: קובץ התיקון צריך להגיע.
+- type: file
+  path: exp.py
+  at: head
+  exists: false
+  hint_he: קובץ הניסוי לא אמור להגיע.
+explanation: '`cherry-pick` מעתיק את השינוי של קומיט אחד כקומיט חדש (עם מזהה חדש). שימושי לתיקון חם או להעברת תיקון בין ענפי גרסאות. ההיסטוריה של הקומיט המקורי נשארת בענף שלו.'
+interviewer_checks: בודקים מתי cherry-pick הוא כלי נכון ומתי הוא סימן לתהליך ענפים שבור.
+lessons: []
+verified: '2026-12-15'
+status: ready

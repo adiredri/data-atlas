@@ -19,7 +19,7 @@ const problemSearch = {
     const items = problems.map((p) => ({
       id: `problem-${p.id}`,
       title: `${p.number}. ${p.title}`,
-      subtitle: p.lang === 'python' ? 'שאלת Python' : 'שאלת SQL',
+      subtitle: p.lang === 'python' ? 'שאלת Python' : p.lang === 'git' ? 'שאלת Git' : 'שאלת SQL',
       to: `/arena/${p.id}`,
       keywords: [p.id, ...p.topics],
     }));

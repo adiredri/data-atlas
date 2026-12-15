@@ -1,0 +1,63 @@
+id: git-017
+lang: git
+title_he: איחוד קומיטי wip לקומיט אחד
+difficulty: easy
+topics:
+- git
+- conventional-commits
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "base" > base.txt
+  git add base.txt
+  git commit -m "Start"
+  git switch -c feature/report
+  echo "line1" > report.py
+  git add report.py
+  git commit -m "wip 1"
+  echo "line2" >> report.py
+  git add report.py
+  git commit -m "wip 2"
+  echo "line3" >> report.py
+  git add report.py
+  git commit -m "wip 3"
+  echo "line4" >> report.py
+  git add report.py
+  git commit -m "wip 4"
+prompt: 'על `feature/report` נערמו ארבעה קומיטים בשם `wip`. לפני שפותחים pull request נקו את ההיסטוריה: קומיט אחד בשם `Add monthly report` מעל `Start`, עם כל התוכן של `report.py`.'
+hints:
+- אפשר לחזור 4 קומיטים אחורה בלי לאבד את השינויים, כך שהם נשארים ב-staging.
+- דגל של `reset` ששומר את השינויים מוכנים לקומיט הבא.
+- '`git reset --soft HEAD~4` ואז `git commit -m "Add monthly report"`.'
+solution: |
+  git reset --soft HEAD~4
+  git commit -m "Add monthly report"
+git_checks:
+- type: log
+  ref: HEAD
+  messages:
+  - Add monthly report
+  - Start
+  hint_he: צריך קומיט אחד מעל Start.
+- type: file
+  path: report.py
+  at: head
+  contains:
+  - line1
+  - line2
+  - line3
+  - line4
+  hint_he: כל הקוד של report.py צריך להישאר.
+- type: clean
+  hint_he: לא אמורים להישאר שינויים.
+explanation: '`reset --soft` מזיז את הענף אחורה אבל משאיר את השינויים ב-staging. כך מאחדים (squash) קומיטים לפני שיתוף. פעולה זו משכתבת היסטוריה, ולכן עושים אותה רק על ענף שעוד לא דחפתם.'
+interviewer_checks: בודקים שהמועמד מכיר את שלושת סוגי ה-reset ושהוא מבין מתי בטוח לשכתב.
+lessons: []
+verified: '2026-12-15'
+status: ready

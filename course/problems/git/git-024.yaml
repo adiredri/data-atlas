@@ -1,0 +1,59 @@
+id: git-024
+lang: git
+title_he: דחיפה שנדחתה כשההיסטוריה התפצלה
+difficulty: hard
+topics:
+- push-vs-pull
+- merge
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  @origin git config user.name "Dana"
+  @origin git config user.email "dana@example.com"
+  @origin echo "v1" > app.py
+  @origin git add app.py
+  @origin git commit -m "Initial commit"
+  @clone origin
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "helper" > local.py
+  git add local.py
+  git commit -m "Add local helper"
+  @origin echo "v2" >> app.py
+  @origin git commit -am "Dana: update app"
+prompt: 'יצרתם קומיט מקומי (`Add local helper`), ובמקביל דנה דחפה קומיט משלה (`Dana: update app`). ניסיון `git push` יידחה. שלבו את השינויים של דנה לפני הקומיט שלכם כך שההיסטוריה תהיה ליניארית (בלי קומיט מיזוג), ואז דחפו.'
+hints:
+- 'נסו `git push`: יוצג שהשרת מקדים אתכם. קראו את ההודעה.'
+- כדי להניח את הקומיטים שלכם מעל מה שבשרת, אפשר למשוך עם דגל rebase.
+- '`git pull --rebase` ואז `git push`.'
+solution: |
+  git pull --rebase
+  git push
+git_checks:
+- type: remote_log
+  remote: origin
+  branch: main
+  messages:
+  - Add local helper
+  - 'Dana: update app'
+  - Initial commit
+  hint_he: בשרת צריכה להיות היסטוריה ליניארית עם שני הקומיטים.
+- type: log
+  ref: main
+  messages:
+  - Add local helper
+  - 'Dana: update app'
+  - Initial commit
+  hint_he: מקומית צריך אותו דבר.
+- type: parents
+  ref: HEAD
+  count: 1
+  hint_he: לא אמור להיות קומיט מיזוג.
+explanation: הדחייה (rejected, fetch first) מגינה על קומיטים של אחרים. `pull --rebase` מושך ואז מניח את הקומיטים המקומיים מעל, ולכן ההיסטוריה ישרה. אפשר גם `pull` רגיל שיוצר קומיט מיזוג. זו החלטת צוות.
+interviewer_checks: 'שאלה בראיון: למה push נדחה ומה האפשרויות לפתור.'
+lessons: []
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,57 @@
+id: git-014
+lang: git
+title_he: הצמדת ענף לראש main עם rebase
+difficulty: medium
+topics:
+- merge
+- git-branch
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "base" > app.py
+  git add app.py
+  git commit -m "Start app"
+  git switch -c feature
+  echo "f1" > feature.py
+  git add feature.py
+  git commit -m "Add feature"
+  echo "f2" >> feature.py
+  git add feature.py
+  git commit -m "Extend feature"
+  git switch main
+  echo "docs" > docs.md
+  git add docs.md
+  git commit -m "Add docs"
+  git switch feature
+prompt: 'ב-`main` נוסף קומיט (`Add docs`) אחרי שפתחתם את `feature`. אתם על `feature`. סדרו שההיסטוריה תהיה שורה אחת ישרה: קומיטי `feature` מעל `main`, בלי קומיט מיזוג.'
+hints:
+- המטרה היא להזיז את תחילת הענף שלכם לקצה של main.
+- פקודה שמשכתבת את קומיטי הענף מעל בסיס חדש.
+- '`git rebase main` כשאתם על `feature`.'
+solution: |
+  git rebase main
+git_checks:
+- type: head_branch
+  name: feature
+  hint_he: צריך להישאר על feature.
+- type: log
+  ref: feature
+  messages:
+  - Extend feature
+  - Add feature
+  - Add docs
+  - Start app
+  hint_he: הקומיטים של feature צריכים לשבת מעל Add docs.
+- type: no_operation
+  hint_he: ה-rebase לא אמור להיות תקוע.
+explanation: '`rebase` לוקח את הקומיטים של הענף ומשחזר אותם על בסיס חדש. זה יוצר קומיטים חדשים עם מזהים חדשים, ולכן לא עושים rebase לענפים שאחרים כבר משתמשים בהם. התוצאה: היסטוריה ליניארית וקריאה.'
+interviewer_checks: 'שאלת ריאיון מובילה: rebase מול merge, ומה הכלל הזהב (לא לשכתב היסטוריה משותפת).'
+lessons: []
+verified: '2026-12-15'
+status: ready

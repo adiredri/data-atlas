@@ -1,0 +1,48 @@
+id: git-006
+lang: git
+title_he: תיקון דחוף בענף נפרד
+difficulty: easy
+topics:
+- git-branch
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "rate = 0.1" > app.py
+  git add app.py
+  git commit -m "Start app"
+prompt: נמצא באג בחישוב העמלה. פתחו ענף `hotfix/rate-bug`, שנו את `app.py` ל-`rate = 0.15`, צרו קומיט בשם `Fix rate`, וחזרו ל-`main`. ב-`main` אסור שהתיקון יופיע עדיין.
+hints:
+- כדאי לפתוח ענף ולעבור אליו בפקודה אחת.
+- '`git switch -c hotfix/rate-bug` יוצר ענף ועובר אליו.'
+- אחרי הקומיט חזרו עם `git switch main`.
+solution: |
+  git switch -c hotfix/rate-bug
+  echo "rate = 0.15" > app.py
+  git commit -am "Fix rate"
+  git switch main
+git_checks:
+- type: head_branch
+  name: main
+  hint_he: בסוף צריך לחזור ל-main.
+- type: log
+  ref: hotfix/rate-bug
+  messages:
+  - Fix rate
+  - Start app
+  hint_he: בענף התיקון צריך להיות הקומיט Fix rate.
+- type: file
+  path: app.py
+  at: main
+  content: rate = 0.1
+  hint_he: ב-main הקובץ צריך להישאר עם הערך הישן.
+explanation: 'ענף מבודד עבודה: התיקון חי בענף שלו עד שמחליטים למזג אותו. כך `main` נשאר יציב. בצוותי נתונים זה קריטי כשמשהו כבר רץ בפרודקשן מתוך `main`.'
+interviewer_checks: בודקים שהמועמד מתחיל עבודה בענף, ולא עושה קומיט ישיר ל-`main`.
+lessons: []
+verified: '2026-12-15'
+status: ready

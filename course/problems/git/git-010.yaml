@@ -1,0 +1,54 @@
+id: git-010
+lang: git
+title_he: מחיקת ענף שכבר מוזג
+difficulty: easy
+topics:
+- git-branch
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c feature
+  echo "f" > f.py
+  git add f.py
+  git commit -m "Add feature"
+  git switch main
+  git merge feature
+  git switch -c hotfix
+  echo "h" > h.py
+  git add h.py
+  git commit -m "Hotfix draft"
+  git switch main
+prompt: 'הענף `feature` כבר מוזג ל-`main`, והענף `hotfix` עדיין מכיל עבודה שלא מוזגה. מחקו רק את `feature`, ובדרך הבטוחה: בלי הפקודה שמוחקת בכוח (`-D`).'
+hints:
+- לא ניתן למחוק את הענף שאתם עומדים עליו. אתם על `main`, אז זה בסדר.
+- '`git branch -d` מוחק רק ענף שכבר מוזג, ולכן הוא בטוח.'
+- '`git branch -d feature`. אם תנסו אותו על `hotfix` Git ימנע זאת.'
+solution: |
+  git branch -d feature
+git_checks:
+- type: branch_missing
+  name: feature
+  hint_he: הענף feature צריך להימחק.
+- type: branch_exists
+  name: hotfix
+  hint_he: הענף hotfix צריך להישאר.
+- type: not_used
+  command: branch -D
+  hint_he: לא משתמשים ב-D גדולה.
+- type: head_branch
+  name: main
+  hint_he: צריך להישאר על main.
+explanation: '`-d` (קטנה) מסרבת למחוק ענף שיש בו קומיטים שלא מוזגו, ולכן מגינה מפני אובדן עבודה. `-D` (גדולה) מוחקת בכל מקרה. ההרגל הנכון הוא להתחיל תמיד ב-`-d`.'
+interviewer_checks: בודקים שהמועמד מכיר את ההבדל בין `-d` ל-`-D` ושהמחיקה היא רק של מצביע.
+lessons: []
+verified: '2026-12-15'
+status: ready

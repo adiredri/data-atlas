@@ -1,0 +1,53 @@
+id: git-011
+lang: git
+title_he: פתרון קונפליקט במיזוג
+difficulty: medium
+topics:
+- merge-conflict
+- merge
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "rate = 0.10" > config.py
+  git add config.py
+  git commit -m "Add config"
+  git switch -c feature
+  echo "rate = 0.15" > config.py
+  git commit -am "Raise rate to 0.15"
+  git switch main
+  echo "rate = 0.12" > config.py
+  git commit -am "Raise rate to 0.12"
+prompt: 'מזגו את `feature` ל-`main`. שני הענפים שינו את אותה שורה ב-`config.py`: אחד ל-`0.12` ואחד ל-`0.15`. הסכימו שהערך הנכון הוא `rate = 0.15`, פתרו את הקונפליקט והשלימו את המיזוג.'
+hints:
+- הרצת `git merge feature` תיכשל חלקית. `git status` מראה איזה קובץ בקונפליקט.
+- בקובץ יש סימונים `<<<<<<<` `=======` `>>>>>>>`. צריך להחליף את כל הבלוק בגרסה הסופית.
+- כתבו את הקובץ מחדש עם הערך הנכון, `git add config.py`, ואז `git commit` להשלמת המיזוג.
+solution: |
+  git merge feature
+  echo "rate = 0.15" > config.py
+  git add config.py
+  git commit -m "Merge feature"
+git_checks:
+- type: no_operation
+  hint_he: המיזוג צריך להיות גמור.
+- type: file
+  path: config.py
+  content: rate = 0.15
+  hint_he: הערך צריך להיות 0.15.
+- type: no_conflict_markers
+  hint_he: נשארו סימוני קונפליקט בקבצים.
+- type: parents
+  ref: HEAD
+  count: 2
+  hint_he: התוצאה צריכה להיות קומיט מיזוג.
+explanation: 'קונפליקט קורה כששני ענפים שינו את אותו אזור. Git לא מנחש: הוא מסמן את שתי הגרסאות ומחכה להחלטה אנושית. אחרי העריכה `git add` אומר "פתרתי", והקומיט סוגר את המיזוג.'
+interviewer_checks: בודקים שהמועמד קורא את הסימונים, מחליט לגופו של עניין, ולא פשוט בוחר צד.
+lessons: []
+verified: '2026-12-15'
+status: ready

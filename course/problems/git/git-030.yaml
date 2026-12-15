@@ -1,0 +1,67 @@
+id: git-030
+lang: git
+title_he: מציאת הקומיט שהכניס באג עם bisect
+difficulty: hard
+topics:
+- git
+- data-versioning
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "rounding = \"half_up\"" > calc.py
+  git add calc.py
+  git commit -m "Add calc"
+  echo "t" > tests.py
+  git add tests.py
+  git commit -m "Add tests"
+  echo "l" > log.py
+  git add log.py
+  git commit -m "Add logging"
+  echo "rounding = \"floor\"" > calc.py
+  git commit -am "Change rounding"
+  echo "d" > docs.md
+  git add docs.md
+  git commit -m "Add docs"
+  echo "c" > cli.py
+  git add cli.py
+  git commit -m "Add CLI"
+  echo "y" > config.yml
+  git add config.yml
+  git commit -m "Add config"
+prompt: העמלות מתעגלות לא נכון. ב-`calc.py` נכון הערך `half_up`, והערך הלא נכון הוא `floor`. הבאג הוכנס באחד משבעת הקומיטים, והקומיט הראשון (`Add calc`) תקין. השתמשו ב-`git bisect` כדי למצוא את הקומיט הראשון שבו הבאג מופיע, וסמנו אותו בתג `first-bad`. בסוף חזרו ל-`main` עם `git bisect reset`.
+hints:
+- '`git bisect start`, אחר כך סמנו את הנוכחי כרע (`bad`) ואת הראשון כטוב (`good`).'
+- בכל צעד Git עובר לקומיט באמצע. בדקו עם `cat calc.py`, וסמנו `git bisect good` או `git bisect bad`.
+- כשהחיפוש נגמר, `git bisect reset` מחזיר ל-main, ואז `git tag first-bad <קומיט>` על הקומיט שנמצא.
+solution: |
+  git bisect start
+  git bisect bad HEAD
+  git bisect good HEAD~6
+  git bisect bad
+  git bisect good
+  git bisect reset
+  git tag first-bad HEAD~3
+git_checks:
+- type: head_branch
+  name: main
+  hint_he: אחרי bisect reset צריך לחזור ל-main.
+- type: tag
+  name: first-bad
+  points_to: Change rounding
+  hint_he: התג first-bad צריך להצביע על הקומיט שהכניס את הבאג.
+- type: used
+  command: git bisect start
+  hint_he: צריך להשתמש ב-bisect.
+- type: clean
+  hint_he: לא אמורים להישאר שינויים.
+explanation: '`bisect` מבצע חיפוש בינארי בהיסטוריה: בכל צעד חצי מהאפשרויות נפסלות, ולכן 7 קומיטים דורשים רק 2-3 בדיקות, ומיליון קומיטים כ-20. אפשר גם להריץ אותו אוטומטית עם `git bisect run <script>`.'
+interviewer_checks: 'שאלה לבדיקת חשיבה אלגוריתמית: למה bisect יעיל, ואיך מאמתים "טוב" ו"רע" אוטומטית.'
+lessons: []
+verified: '2026-12-15'
+status: ready

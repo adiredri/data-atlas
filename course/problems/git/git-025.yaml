@@ -1,0 +1,53 @@
+id: git-025
+lang: git
+title_he: דחיפה בטוחה אחרי תיקון קומיט
+difficulty: hard
+topics:
+- push-vs-pull
+- pull-request
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  @origin git config user.name "Dana"
+  @origin git config user.email "dana@example.com"
+  @origin echo "v1" > app.py
+  @origin git add app.py
+  @origin git commit -m "Initial commit"
+  @clone origin
+  git config user.name "You"
+  git config user.email "you@example.com"
+  git switch -c feature/export
+  echo "e" > export.py
+  git add export.py
+  git commit -m "Add expor feature"
+  git push -u origin feature/export
+  git commit --amend -m "Add export feature"
+prompt: דחפתם את `feature/export` עם שגיאת כתיב בהודעת הקומיט, ותיקנתם אותה מקומית עם `--amend` (זה שינה את מזהה הקומיט). עכשיו `git push` רגיל נדחה. עדכנו את הענף בשרת בדרך הבטוחה, שמסרבת לדרוס אם מישהו אחר דחף בינתיים, ובלי `--force` רגיל.
+hints:
+- השרת מכיר קומיט אחר מזה שיש לכם, ולכן הדחיפה הרגילה נדחית.
+- יש גרסה זהירה של force שבודקת שהשרת עדיין במצב שאתם מכירים.
+- 'הפקודה: `git push --force-with-lease origin feature/export`.'
+solution: |
+  git push --force-with-lease origin feature/export
+git_checks:
+- type: remote_log
+  remote: origin
+  branch: feature/export
+  messages:
+  - Add export feature
+  - Initial commit
+  hint_he: הענף בשרת צריך להכיל את הקומיט המתוקן.
+- type: used
+  command: --force-with-lease
+  hint_he: צריך להשתמש ב-force-with-lease.
+- type: not_used
+  command: 'push --force '
+  hint_he: בלי force רגיל.
+explanation: '`--force-with-lease` דורס רק אם הענף בשרת הוא בדיוק מה שראיתם בפעם האחרונה. כך לא תמחקו בטעות עבודה של עמית. על ענפים משותפים או מוגנים (כמו `main`) לא משכתבים היסטוריה בכלל.'
+interviewer_checks: 'שאלת בטיחות: force מול force-with-lease, ובאילו ענפים אסור לשכתב.'
+lessons: []
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,64 @@
+id: git-029
+lang: git
+title_he: עצירת עבודה עם stash ותיקון דחוף
+difficulty: medium
+topics:
+- git-branch
+- git-worktree
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c feature/work
+  echo "v2" > app.py
+  git commit -am "Feature v2"
+  echo "v2 wip" > app.py
+prompt: 'אתם באמצע עבודה על `feature/work` עם שינוי שלא נשמר (`v2 wip`). דרוש תיקון דחוף ב-`main`: שנו שם את `app.py` ל-`rate = 0.15` וצרו קומיט `Hotfix rate`. אל תיצרו קומיט של העבודה הלא גמורה. בסוף חזרו ל-`feature/work` ושחזרו את העבודה.'
+hints:
+- ניסיון `git switch main` יידחה כי יש שינויים שלא נשמרו. אפשר "להניח בצד" אותם.
+- '`git stash` שומר את השינויים ומנקה את התיקייה.'
+- 'אחרי התיקון: `git switch feature/work` ואז `git stash pop` להחזרה.'
+solution: |
+  git stash
+  git switch main
+  echo "rate = 0.15" > app.py
+  git commit -am "Hotfix rate"
+  git switch feature/work
+  git stash pop
+git_checks:
+- type: head_branch
+  name: feature/work
+  hint_he: צריך לחזור ל-feature/work.
+- type: log
+  ref: main
+  messages:
+  - Hotfix rate
+  - Start
+  hint_he: התיקון צריך להיות ב-main.
+- type: log
+  ref: feature/work
+  messages:
+  - Feature v2
+  - Start
+  hint_he: הענף feature/work לא אמור לקבל את התיקון.
+- type: file
+  path: app.py
+  contains:
+  - wip
+  hint_he: העבודה הלא גמורה צריכה לחזור.
+- type: stash_count
+  n: 0
+  hint_he: ה-stash צריך להיות ריק אחרי pop.
+explanation: '`stash` הוא מגירה זמנית: שמירה מהירה של שינויים לא גמורים כדי לעבור הקשר. `stash pop` מחזיר ומוחק את הרשומה. הוא שימושי, אבל קל לשכוח בו דברים, ולכן עדיף קומיט wip בענף אם העבודה תימשך זמן.'
+interviewer_checks: בודקים מה עושים כשצריך לעבור משימה באמצע עבודה.
+lessons: []
+verified: '2026-12-15'
+status: ready

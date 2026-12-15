@@ -1,0 +1,54 @@
+id: git-007
+lang: git
+title_he: מיזוג ענף לפני שהשתנה main
+difficulty: easy
+topics:
+- merge
+- git-branch
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c feature
+  echo "p1" > parser.py
+  git add parser.py
+  git commit -m "Add parser"
+  echo "t1" > tests.py
+  git add tests.py
+  git commit -m "Add tests"
+  git switch main
+prompt: 'בענף `feature` יש שני קומיטים, ו-`main` לא זז מאז שהענף נפתח. מזגו את `feature` לתוך `main`. שימו לב ל-`parents` של התוצאה: כשהמיזוג פשוט, לא אמור להיווצר קומיט מיזוג.'
+hints:
+- קודם עמדו על הענף שמקבל את השינויים, כלומר `main`.
+- '`git merge <branch>` מביא את הענף אליכם.'
+- '`git merge feature`. כש-main לא התקדם Git רק מזיז את המצביע (fast-forward).'
+solution: |
+  git merge feature
+git_checks:
+- type: head_branch
+  name: main
+  hint_he: צריך להישאר על main.
+- type: log
+  ref: main
+  messages:
+  - Add tests
+  - Add parser
+  - Start
+  hint_he: בהיסטוריה אמורים להיות כל הקומיטים בשורה אחת.
+- type: parents
+  ref: HEAD
+  count: 1
+  hint_he: הקומיט העליון אמור להיות רגיל ולא קומיט מיזוג.
+explanation: 'כש-`main` הוא אב קדמון של הענף, אין מה למזג: Git מזיז את המצביע של `main` קדימה. זה fast-forward, ולא נוצר קומיט חדש. ההיסטוריה נשארת ליניארית.'
+interviewer_checks: 'שאלה נפוצה: מתי מיזוג יוצר קומיט ומתי לא.'
+lessons: []
+verified: '2026-12-15'
+status: ready

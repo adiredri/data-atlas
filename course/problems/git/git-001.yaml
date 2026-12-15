@@ -1,0 +1,45 @@
+id: git-001
+lang: git
+title_he: קומיט של קובץ אחד בלבד
+difficulty: easy
+topics:
+- git
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "# Commissions" > README.md
+  echo "agent_id,amount" > sales.csv
+prompt: 'בתיקייה שני קבצים חדשים: `README.md` ו-`sales.csv`. קבצי נתונים לא שייכים להיסטוריה של הקוד. צרו קומיט בשם `Add README` שמכיל את `README.md` בלבד, והשאירו את `sales.csv` מחוץ לקומיט.'
+hints:
+- קובץ חדש לא נכנס לקומיט עד שמוסיפים אותו במפורש לאזור ההכנה (staging).
+- הפקודה `git add` מקבלת שם של קובץ. לא צריך להוסיף הכול.
+- הוסיפו רק את `README.md`, ואז `git commit -m` עם ההודעה הנדרשת.
+solution: |
+  git add README.md
+  git commit -m "Add README"
+git_checks:
+- type: log
+  ref: HEAD
+  messages:
+  - Add README
+  hint_he: בדקו שנוצר קומיט אחד עם ההודעה Add README.
+- type: untracked
+  paths:
+  - sales.csv
+  hint_he: הקובץ sales.csv אמור להישאר לא מנוהל.
+- type: file
+  path: sales.csv
+  at: head
+  exists: false
+  hint_he: sales.csv לא אמור להיות בקומיט.
+explanation: 'ב-Git יש שלושה אזורים: תיקיית העבודה, ה-staging וההיסטוריה. קומיט לוקח רק את מה שהועבר ל-staging. `git add README.md` מעביר קובץ אחד, ולכן `sales.csv` נשאר בתיקייה כקובץ לא מנוהל. זה בדיוק מה שמונע דליפה של קובצי נתונים או סודות להיסטוריה.'
+interviewer_checks: בודקים שהמועמד מבין את שלושת האזורים ולא מריץ `git add .` מתוך הרגל.
+lessons: []
+verified: '2026-12-15'
+status: ready

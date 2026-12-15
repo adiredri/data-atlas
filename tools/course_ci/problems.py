@@ -6,6 +6,9 @@ the problem declares.
           tables come from a shared dataset (course/datasets/<name>.yaml) or `inline_dataset`,
           turned into SQL the same way the site does (site/src/engines/sql/dataset.ts)
   python  -> CPython in a separate `python -I` process with a timeout; the code must set `result`
+  git     -> structure only here (known check types, their parameters, topics, lessons). The solution is
+             run on the Git simulator and graded by the checks in site/src/engines/git/problems.test.ts
+             (engines.yml), because the simulator is TypeScript.
   design  -> not executed (graded by rubric)
 
 The result is judged by tools/course_ci/checker.py, a port of the site's checker, so CI and the
@@ -162,9 +165,65 @@ def dataset_for(c: Content, p: dict) -> dict | None:
     return None
 
 
+GIT_CHECK_PARAMS: dict[str, list[str]] = {
+    "head_branch": ["name"],
+    "head_detached": [],
+    "branch_exists": ["name"],
+    "branch_missing": ["name"],
+    "log": ["ref", "messages"],
+    "log_set": ["ref", "messages"],
+    "contains_commit": ["ref", "message"],
+    "not_contains_commit": ["ref", "message"],
+    "parents": ["ref", "count"],
+    "file": ["path"],
+    "clean": [],
+    "tracked_clean": [],
+    "no_operation": [],
+    "no_conflict_markers": [],
+    "staged": ["paths"],
+    "untracked": ["paths"],
+    "tag": ["name"],
+    "stash_count": ["n"],
+    "same_commit": ["a", "b"],
+    "different_commit": ["a", "b"],
+    "remote_log": ["branch", "messages"],
+    "remote_branch_missing": ["branch"],
+    "upstream": ["branch", "to"],
+    "config": ["key", "value"],
+    "used": ["command"],
+    "not_used": ["command"],
+    "in_progress": ["kind"],
+    "conflicts": ["paths"],
+}
+
+
+def _check_git(c: Content, d, p: dict) -> None:
+    for t in p.get("topics") or []:
+        if t not in c.terms:
+            c.error("problems", d.path, f"topic {t!r} is not a glossary term")
+    for lid in p.get("lessons") or []:
+        if lid not in c.lessons:
+            c.error("problems", d.path, f"lessons: {lid!r} is not a lesson")
+    for i, chk in enumerate(p.get("git_checks") or []):
+        if not isinstance(chk, dict):
+            continue
+        for key in GIT_CHECK_PARAMS.get(chk.get("type"), []):
+            if key not in chk:
+                c.error("problems", d.path, f"git_checks[{i}] ({chk.get('type')}) needs `{key}`")
+    for field in ("git_setup", "solution"):
+        for line in str(p.get(field) or "").splitlines():
+            if line.strip() and not line.strip().startswith("#") and field == "solution" and line.strip().startswith("@"):
+                c.error("problems", d.path, "the solution may not use @-directives (they are for setup only)")
+    if not [x for x in str(p.get("solution") or "").splitlines() if x.strip() and not x.strip().startswith("#")]:
+        c.error("problems", d.path, "the solution has no commands")
+
+
 def check(c: Content) -> None:
     for pid, d in c.problems.items():
         p = d.data
+        if isinstance(p, dict) and p.get("lang") == "git":
+            _check_git(c, d, p)
+            continue
         if not isinstance(p, dict) or p.get("lang") not in ("sql", "python"):
             continue
         if not isinstance(p.get("expected"), dict) or not isinstance(p.get("solution"), str):

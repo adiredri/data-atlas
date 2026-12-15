@@ -25,7 +25,8 @@
       "enum": [
         "sql",
         "python",
-        "design"
+        "design",
+        "git"
       ]
     },
     "title_he": {
@@ -228,6 +229,31 @@
         }
       }
     },
+    "git_setup": {
+      "description": "git: the starting state of the repository as commands, one per line (# starts a comment). `@origin <cmd>` runs the command in the remote repository as a teammate; `@clone origin` makes the local repository a clone of it. Shown to nobody; the prompt must describe the situation.",
+      "type": "string"
+    },
+    "git_checks": {
+      "description": "git: checks on the repository the learner ends up with (all must pass). They name branches and commit messages, never commit ids. See course/AUTHORING-git.md for every type.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": [
+              "head_branch", "head_detached", "branch_exists", "branch_missing", "log", "log_set",
+              "contains_commit", "not_contains_commit", "parents", "file", "clean", "tracked_clean",
+              "no_operation", "no_conflict_markers", "staged", "untracked", "tag", "stash_count",
+              "same_commit", "different_commit", "remote_log", "remote_branch_missing", "upstream",
+              "config", "used", "not_used", "in_progress", "conflicts"
+            ]
+          },
+          "hint_he": { "$ref": "common.schema.json#/$defs/hebrewText" }
+        }
+      }
+    },
     "python_epilogue": {
       "description": "python: code run after the learner's code, in the same namespace. It calls what the learner defined and sets `result` (for function-writing problems).",
       "type": "string"
@@ -322,6 +348,21 @@
       "then": {
         "required": [
           "rubric"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "git"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "git_setup",
+          "git_checks"
         ]
       }
     },
