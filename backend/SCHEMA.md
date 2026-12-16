@@ -26,7 +26,19 @@ limits) is not readable by clients at all; use the Edge Functions.
 ## Tables
 **Accounts:** `profiles(id, username, display_name, avatar)`, `profile_details(user_id, bio, role_current, role_target,
 weekly_goal_minutes, weekly_goal_lessons, privacy, study_day, study_time, timezone)`, `admins`. Clients may update `display_name`,
-`avatar` and the detail columns; never `username`. Avatars are preset ids `a01`..`a24` for now.
+`avatar` and the detail columns; never `username`. Avatars are preset ids `a01`..`a24`, or an uploaded photo (see "Personal profile").
+
+**Personal profile (migration 8, redesign D3a):**
+- `profiles.avatar_path`: path of the uploaded photo in the public Storage bucket `avatars` (`<user id>/<file>`; null means use the preset
+  `avatar`). Any member can read it (like the rest of `profiles`). The owner updates it; the database refuses a path outside their folder.
+  Public URL: `supabase.storage.from('avatars').getPublicUrl(path)`.
+- `profile_details` gains `first_name`, `last_name` (≤ 40), `years_experience` (0..60), `company` (≤ 80), `links` (`{linkedin?, github?}`, https URLs
+  only, enforced by a trigger). Friend-visible by the usual `privacy` tiers; the owner updates them.
+- `profile_private(user_id, birth_year 1920..2030, city ≤ 60)`: **owner only**, never visible to friends or admins' clients. Upsert with
+  `from('profile_private').upsert({user_id, birth_year, city})`. Compute the age in the browser from `birth_year`.
+- Storage `avatars`: public read by URL, 512 KB limit, `image/webp|jpeg|png`. A member writes, lists and deletes only inside their own
+  `<user id>/` folder. The browser shrinks the photo to 256x256 webp before upload; use a new file name per upload and delete the old file.
+- Password change: Edge Function `change-password` (below). Remember-me is client-only (session storage choice), no backend part.
 
 **Friends:** `friendships(requester, addressee, status pending|accepted)`. Insert `{addressee}` to request. The addressee updates
 `status` to `accepted`. Either side deletes to cancel or unfriend. At most 25 pending outgoing requests.
@@ -101,6 +113,7 @@ private memory of where the learner stopped and what they answered, so another d
 | `signup` | `{username, password, invite_code, display_name?}` | `{session, recovery_code, user}` |
 | `login` | `{username, password}` | `{session}` (use `supabase.auth.setSession`) |
 | `recover` | `{username, recovery_code, new_password}` | `{recovery_code}` (new one-time code) |
+| `change-password` | `{current_password, new_password}` + the user's own bearer token | `{ok: true}` (the current password is re-checked with the same lockout as `login`; other sessions stay valid until they expire, so call `auth.signOut({scope: 'others'})` afterwards if wanted) |
 | `admin-reset` | `{username, new_password?}` + admin bearer token | `{temporary_password}` |
 | `gap-admin` | `{action: 'list', status?}`, `{action: 'set_status', id, status: 'sent'\|'in_progress'\|'added'\|'rejected', note?, ref?}`, `{action: 'merge', ids, target}`, `{action: 'unmerge', ids}` + admin bearer token | `{items}` / `{changed}` (a decision applies to the note and the duplicates grouped under it) |
 | `admin-invites` | `{action: 'list'}`, `{action: 'create', count?, max_uses?, expires_days?, note?}`, `{action: 'revoke', code}` + admin bearer token | `{invites}` / `{codes}` / `{ok}` |
