@@ -13,9 +13,15 @@ export interface NavItem {
   to: string;
 }
 
-/** The mark: a rounded square in the brand gradient (one of the four places the gradient is allowed). */
+/** The mark: a compass rose in a ring, drawn with currentColor so it follows the theme (navy on white, light navy on black). */
 export function BrandMark({ className }: { className?: string }) {
-  return <i aria-hidden="true" className={cn('inline-block size-6 shrink-0 rounded-sm bg-grad', className)} />;
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={cn('size-6 shrink-0 text-pri', className)} fill="none" stroke="currentColor" strokeWidth="1.5">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 3.5 14 12 12 20.5 10 12Z" fill="currentColor" stroke="none" />
+      <path d="M3.5 12H20.5" strokeLinecap="round" />
+    </svg>
+  );
 }
 
 /** Desktop sidebar: 240px wide, 8 areas, the active one in soft blue. */

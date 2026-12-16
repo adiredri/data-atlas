@@ -25,12 +25,4 @@
   // reading mode only applies on lesson pages; the app keeps this attribute up to date on every navigation
   root.setAttribute('data-page', location.pathname.indexOf('/lesson/') === 0 ? 'lesson' : 'other');
 })();
-
-// Web fonts: a script-inserted stylesheet does not block the first paint (a <link> in the HTML would, for as long as the font
-// host takes to answer). The fallback fonts show first and `display=swap` replaces them. Not in the HTML because the CSP blocks inline handlers.
-(function () {
-  var link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;600&family=Heebo:wght@400;600;800&display=swap';
-  document.head.appendChild(link);
-})();
+// Fonts are self-hosted (@fontsource, imported in src/main.tsx), so there is no font host to wait for.
