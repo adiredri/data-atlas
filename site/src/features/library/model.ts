@@ -211,3 +211,6 @@ export function entryDomain(t: GlossaryTerm, domains: GlossaryDomain[]): { label
 
 /** Tools, languages and formats get a logo tile; terms and roles are text cards. */
 export const hasLogo = (t: GlossaryTerm) => t.kind === 'tool' || t.kind === 'language' || t.kind === 'format';
+
+/** "Same name in both languages" entries (Apache Spark) show the name once. */
+export const sameName = (t: Pick<GlossaryTerm, 'he' | 'en'>) => t.he.trim().toLowerCase() === t.en.trim().toLowerCase();

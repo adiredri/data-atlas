@@ -17,6 +17,8 @@ export default defineConfig({
     locale: 'he-IL',
     reducedMotion: 'reduce',
     trace: 'off',
+    // the launch-page gate hides the site from signed-out visitors; the specs drive the public pages, so they open it (specs that test the gate clear it)
+    storageState: { cookies: [], origins: [{ origin: 'http://127.0.0.1:4173', localStorage: [{ name: 'atlas:open', value: '1' }] }] },
   },
   expect: {
     toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled', caret: 'hide' },

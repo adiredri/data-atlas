@@ -19,6 +19,8 @@
   --t2: light-dark(#505568, #a3a3a3);
   --glass: light-dark(rgb(255 255 255 / 0.82), rgb(0 0 0 / 0.78));
   --scrim: light-dark(rgb(10 10 10 / 0.35), rgb(0 0 0 / 0.7));
+  /* the tile a brand logo sits on: paper in both themes, so dark marks (GitHub, Kafka) stay readable on black */
+  --logo-tile: light-dark(#ffffff, #f2f3f6);
 
   /* brand: navy. Links and primary actions are navy on white, light navy on black. */
   --pri: light-dark(#1e3a8a, #8ea6ff);
@@ -114,6 +116,7 @@
   --color-bg: var(--bg);
   --color-s1: var(--s1);
   --color-s2: var(--s2);
+  --color-logo-tile: var(--logo-tile);
   --color-bd: var(--bd);
   --color-t1: var(--t1);
   --color-t2: var(--t2);
@@ -240,6 +243,7 @@
   --container-phone: 24.375rem;
   --container-toast: 28rem;
   --container-search: 22.5rem;
+  --container-auth: 30rem;
   --container-palette: 35rem;
 
   --breakpoint-*: initial;

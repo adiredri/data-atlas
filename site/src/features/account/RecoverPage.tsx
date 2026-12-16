@@ -4,7 +4,7 @@ import { ApiError } from '@/platform/api';
 import { recover } from '@/platform/auth/store';
 import { formatRecoveryCode, normalizeUsername, passwordError } from '@/platform/validators';
 import { AuthCard, Field } from './fields';
-import { RecoveryCodeScreen } from './SignupPage';
+import { RecoveryCodeScreen } from './RecoveryCodeScreen';
 
 export default function RecoverPage() {
   const [form, setForm] = useState({ username: '', code: '', password: '' });
