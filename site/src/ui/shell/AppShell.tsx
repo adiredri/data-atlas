@@ -5,7 +5,7 @@ import { Sidebar, SkipLink, TabBar, TopBar, type NavItem } from './Nav';
 
 /**
  * The frame of every page.
- *  - Desktop (1024px and up): a 240px sidebar, a glass top bar with search, and the page.
+ *  - Desktop (1024px and up): a 240px sticky sidebar with groups and a profile block, a glass top bar with search and the avatar menu, and the page.
  *  - Phone: a top bar and a 5-tab bottom bar that respects the safe area.
  * `embedded` is for the #ui gallery, which previews the shell inside a frame instead of the full window.
  */
@@ -15,6 +15,7 @@ export function AppShell({
   activeId,
   onSearch,
   topActions,
+  sidebarFooter,
   scrolled,
   embedded,
   children,
@@ -25,6 +26,8 @@ export function AppShell({
   activeId?: string;
   onSearch: () => void;
   topActions?: ReactNode;
+  /** the profile block at the bottom of the desktop sidebar */
+  sidebarFooter?: ReactNode;
   scrolled?: boolean;
   embedded?: boolean;
   children: ReactNode;
@@ -43,7 +46,12 @@ export function AppShell({
       )}
     >
       {!embedded && <SkipLink />}
-      {desktop && <Sidebar items={sidebarItems} activeId={activeId} className={cn(embedded ? 'h-full overflow-y-auto' : 'sticky top-0 h-dvh')} />}
+      {desktop && (
+        // the grid cell paints the sidebar's surface for the full page height; the sidebar inside it sticks to the window
+        <div className={cn('border-e border-bd bg-s1', embedded && 'h-full overflow-y-auto')}>
+          <Sidebar items={sidebarItems} activeId={activeId} footer={sidebarFooter} className={cn(embedded ? 'h-full' : 'sticky top-0 h-dvh')} />
+        </div>
+      )}
       <div className={cn('flex min-w-0 flex-col', embedded && 'h-full min-h-0 overflow-y-auto')}>
         <TopBar onSearch={onSearch} showShortcut={desktop} actions={topActions} scrolled={scrolled} brandOnPhone={!desktop} />
         {/* the embedded preview is not a page: no landmark and no skip target, so a page never has two */}

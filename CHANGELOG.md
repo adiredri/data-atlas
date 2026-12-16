@@ -5,6 +5,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
+- Site shell (redesign D1): the top bar now ends in one round avatar that opens a menu (profile, progress, friends, personal settings, theme, accessibility panel, keyboard shortcuts, sign out; visitors get sign-in and sign-up), replacing the separate theme, accessibility and sign-in icons. The desktop sidebar is sticky for the full page height, grouped (learning, project and business, library, personal), marks the current page with a navy edge, and ends with a profile block. The "חסר לי כאן" button moved to the opposite edge so it no longer sits against the sidebar. `ui/Menu` gains `header`, `align`, label and checked entries; new `Avatar` primitive. The phone bottom bar is unchanged.
 - Redesign D4: the learning path is a transit map (every stage of the data lifecycle is a column, every module a named station with state done / in progress / next / optional / soon, cross-cutting topics as their own line, one legend, hover card with the first lessons). The seven role buttons became one menu (a bottom sheet on phone), the module's lessons are rows instead of cards, and on phone a sticky "next lesson" bar sits above the tab bar. The home page drops the gradient title and the identical area cards: a greeting, continue and reviews, the next stations on your own line, numbers only when there is something to show, and a quiet list of areas.
 
 ### Added

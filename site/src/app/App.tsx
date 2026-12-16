@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Direction } from 'radix-ui';
 import { BrowserRouter, Link, Navigate, useLocation, useNavigate } from 'react-router';
-import { Check, LogIn, Monitor, Moon, Sun } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 import {
   AppShell,
   BrandMark,
@@ -10,14 +10,11 @@ import {
   DeviceProvider,
   IconButton,
   LinkProvider,
-  Menu,
   SkeletonBlock,
   ToastProvider,
   isInternalPath,
-  useTheme,
   type LinkProps,
   type SearchResult,
-  type ThemeChoice,
 } from '@/ui';
 import { useAuth } from '@/platform/auth/store';
 import { isGateOpen, welcomeUrl } from '@/platform/auth/gate';
@@ -31,24 +28,6 @@ const SITE = 'אטלס הדאטה';
 
 /** Router-aware link for the UI library: client-side navigation, and an external-looking `to` is refused. */
 const renderLink = ({ to, ...rest }: LinkProps) => <Link to={isInternalPath(to) ? to : '/'} {...rest} />;
-
-function ThemeMenu() {
-  const { choice, set } = useTheme();
-  const icon = choice === 'dark' ? <Moon /> : choice === 'light' ? <Sun /> : <Monitor />;
-  const entry = (value: ThemeChoice, label: string) => ({
-    type: 'item' as const,
-    label,
-    icon: choice === value ? <Check className="size-4" /> : <span className="size-4" />,
-    onSelect: () => set(value),
-  });
-  return (
-    <Menu
-      label="ערכת נושא"
-      trigger={<IconButton label="ערכת נושא">{icon}</IconButton>}
-      entries={[entry('system', 'לפי המכשיר'), entry('light', 'יום'), entry('dark', 'לילה')]}
-    />
-  );
-}
 
 /** Reserved by the shell until the accounts workstream provides the real ones through its manifest. */
 function DefaultAccountMenu() {
@@ -75,7 +54,7 @@ function Shell() {
   const providers = useMemo(() => [navProvider, ...registry.providers], []);
   const AccountMenu = registry.slots.accountMenu ?? DefaultAccountMenu;
   const Notifications = registry.slots.notifications;
-  const Appearance = registry.slots.appearance ?? ThemeMenu;
+  const SidebarProfile = registry.slots.sidebarProfile;
   const onMiss = useCallback((q: string) => registry.searchMissHandlers.forEach((h) => h(q)), []);
 
   // global shortcuts: "/" and ⌘K / Ctrl+K open the palette
@@ -167,10 +146,10 @@ function Shell() {
         topActions={
           <>
             {Notifications ? <Notifications /> : null}
-            <Appearance />
             <AccountMenu />
           </>
         }
+        sidebarFooter={SidebarProfile ? <SidebarProfile /> : undefined}
         scrolled={scrolled}
       >
         {crumbs && <Breadcrumbs items={crumbs} className="mb-3" />}
