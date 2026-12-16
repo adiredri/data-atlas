@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Redesign D4: the learning path is a transit map (every stage of the data lifecycle is a column, every module a named station with state done / in progress / next / optional / soon, cross-cutting topics as their own line, one legend, hover card with the first lessons). The seven role buttons became one menu (a bottom sheet on phone), the module's lessons are rows instead of cards, and on phone a sticky "next lesson" bar sits above the tab bar. The home page drops the gradient title and the identical area cards: a greeting, continue and reviews, the next stations on your own line, numbers only when there is something to show, and a quiet list of areas.
+
 ### Added
 - Profile backend (redesign D3a, migration 8): personal fields (first and last name, experience, company, links) for `profile_details`, an owner-only `profile_private` table (birth year, city), an uploaded-photo path on `profiles` with a public `avatars` Storage bucket (512 KB, own folder only), and a `change-password` Edge Function that re-checks the current password. pgTAP and e2e tests included. See `backend/SCHEMA.md`.
 - 40 more SQL arena problems `sql-108..147` (147 in total), interview-oriented and in Hebrew: window functions (LAG, running totals, moving average, NTILE, FIRST/LAST_VALUE), gaps-and-islands, SCD2 point-in-time joins, deduplication of versioned rows, reconciliation, pivots, recursive hierarchy. They use the existing eight datasets and are validated by running each solution on sqlite.
