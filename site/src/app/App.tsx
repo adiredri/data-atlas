@@ -1,9 +1,10 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Direction } from 'radix-ui';
-import { BrowserRouter, Link, useLocation, useNavigate } from 'react-router';
+import { BrowserRouter, Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { Check, LogIn, Monitor, Moon, Sun } from 'lucide-react';
 import {
   AppShell,
+  BrandMark,
   Breadcrumbs,
   CommandPalette,
   DeviceProvider,
@@ -18,6 +19,8 @@ import {
   type SearchResult,
   type ThemeChoice,
 } from '@/ui';
+import { useAuth } from '@/platform/auth/store';
+import { isGateOpen, welcomeUrl } from '@/platform/auth/gate';
 import { AREA_BY_PATH, RESERVED_PAGES, SIDEBAR_ITEMS, TAB_ITEMS } from './areas';
 import { registry } from './features';
 import { navProvider } from './navSearch';
@@ -58,7 +61,8 @@ function DefaultAccountMenu() {
 }
 
 function Shell() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const auth = useAuth();
   const navigate = useNavigate();
   const path = normalizePath(pathname);
   const matched = useMemo(() => matchRoute(path, registry.routes), [path]);
@@ -124,6 +128,33 @@ function Shell() {
     page = <AreaPlaceholder title={reserved.label} hint={reserved.blurb} />;
   } else {
     page = <NotFound />;
+  }
+
+  // signed-out visitors see only the launch page and the account pages, drawn without the site shell
+  const bare = path === '/welcome' || path === '/login' || path === '/signup' || (path === '/recover' && auth.status !== 'authed');
+  const open = isGateOpen();
+  if (!bare && !open && auth.status === 'loading') {
+    return (
+      <div role="status" aria-label="טוען" className="grid min-h-dvh place-items-center bg-bg">
+        <BrandMark className="size-10 animate-pulse" />
+      </div>
+    );
+  }
+  if (!bare && !open && auth.status === 'anon') {
+    return <Navigate to={welcomeUrl(pathname, search)} replace />;
+  }
+  if (bare) {
+    return path === '/recover' ? (
+      <main id="main-content" tabIndex={-1} className="mx-auto grid min-h-dvh w-full max-w-md content-center gap-6 px-4 py-8 outline-none">
+        <Link to="/welcome" className="flex items-center gap-2 text-t1 no-underline">
+          <BrandMark className="size-7" />
+          <span className="font-display text-lg">אטלס הדאטה</span>
+        </Link>
+        <Suspense fallback={<SkeletonBlock lines={4} />}>{page}</Suspense>
+      </main>
+    ) : (
+      <Suspense fallback={<div className="min-h-dvh bg-bg" />}>{page}</Suspense>
+    );
   }
 
   return (

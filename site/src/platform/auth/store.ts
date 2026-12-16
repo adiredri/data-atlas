@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { loginRequest, recoverRequest, signupRequest, type AuthResult } from '../api';
 import { supabase } from '../client';
+import { setRemember } from './remember';
 import { flushNow, startProgressSync } from '../progress/controller';
 import { queue, setProgressOwner, notifyProgress } from '../progress/store';
 import type { Profile } from '../types';
@@ -73,13 +74,15 @@ async function adoptSession(res: AuthResult): Promise<boolean> {
   return true;
 }
 
-export async function login(username: string, password: string): Promise<void> {
+export async function login(username: string, password: string, remember = true): Promise<void> {
+  setRemember(remember);
   const res = await loginRequest({ username, password });
   await adoptSession(res);
 }
 
 /** Returns the recovery code, which the person must be shown exactly once. */
-export async function signup(input: { username: string; password: string; invite_code: string; display_name?: string }): Promise<string> {
+export async function signup(input: { username: string; password: string; invite_code: string; display_name?: string }, remember = true): Promise<string> {
+  setRemember(remember);
   const res = await signupRequest(input);
   await adoptSession(res);
   return res.recovery_code;

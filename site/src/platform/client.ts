@@ -1,8 +1,9 @@
 import type { AuthChangeEvent, Session, SupabaseClient } from '@supabase/supabase-js';
+import { hasStoredSession, sessionStorageAdapter } from './auth/remember';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './config';
 
 /**
- * The one Supabase client of the site. Sessions live in localStorage under `atlas.auth` and refresh themselves.
+ * The one Supabase client of the site. Sessions live under `atlas.auth` in localStorage, or in sessionStorage when the person did not tick "remember me" (auth/remember.ts) and refresh themselves.
  * Sign-in goes through the `login` Edge Function (see api.ts), which hands the session to `setSession`.
  *
  * supabase-js is about 40% of the old main bundle, and an anonymous visitor never needs it, so it is loaded on demand:
@@ -20,7 +21,7 @@ let loading: Promise<SupabaseClient> | null = null;
 export function loadSupabase(): Promise<SupabaseClient> {
   loading ??= import('@supabase/supabase-js').then(({ createClient }) => {
     const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: STORAGE_KEY },
+      auth: { persistSession: true, storage: sessionStorageAdapter, autoRefreshToken: true, detectSessionInUrl: false, storageKey: STORAGE_KEY },
       realtime: { params: { eventsPerSecond: 10 } },
     });
     // one real subscription feeds every callback that was registered before the client existed (and after)
@@ -33,11 +34,7 @@ export function loadSupabase(): Promise<SupabaseClient> {
 
 /** True when a session may be stored on this device, so the client must be loaded to read or refresh it. */
 function mayHaveSession(): boolean {
-  try {
-    return localStorage.getItem(STORAGE_KEY) !== null;
-  } catch {
-    return false;
-  }
+  return hasStoredSession(STORAGE_KEY);
 }
 
 type AuthListener = (event: AuthChangeEvent, session: Session | null) => void;
