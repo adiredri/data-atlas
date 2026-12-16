@@ -1,5 +1,6 @@
 import { LogIn } from 'lucide-react';
 import { AppLink, Avatar } from '@/ui';
+import { avatarUrl } from '@/platform/profile';
 import { useAuth } from '@/platform/auth/store';
 
 /** The profile block at the bottom of the desktop sidebar: who is signed in and a link to the profile, or a sign-in link. */
@@ -17,7 +18,7 @@ export default function SidebarProfile() {
   const name = auth.profile?.display_name || auth.profile?.username || '';
   return (
     <AppLink to="/me" className="motion-press flex items-center gap-2.5 rounded-sm px-2 py-1.5 text-t1 no-underline hover:bg-s2">
-      <Avatar name={name} size="md" />
+      <Avatar name={name} src={avatarUrl(auth.profile?.avatar_path)} size="md" />
       <span className="min-w-0">
         <span className="block truncate text-sm font-semibold">{name}</span>
         <span className="block text-xs text-t2">הפרופיל וההגדרות</span>

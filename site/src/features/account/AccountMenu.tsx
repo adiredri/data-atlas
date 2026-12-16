@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Accessibility, ChartNoAxesColumn, Keyboard, LogIn, LogOut, Settings, UserPlus, UserRound, Users } from 'lucide-react';
 import { Avatar, IconButton, Menu, useDevice, type MenuEntry } from '@/ui';
+import { avatarUrl } from '@/platform/profile';
 import { logout, useAuth } from '@/platform/auth/store';
 import { usePendingCount } from '@/platform/progress/store';
 import { Dialog } from '@/features/prefs/Dialog';
@@ -62,7 +63,7 @@ export default function AccountMenu() {
 
   const header = authed ? (
     <div className="flex items-center gap-3 px-2.5 pt-2 pb-2.5">
-      <Avatar name={name} size="lg" />
+      <Avatar name={name} src={avatarUrl(auth.profile?.avatar_path)} size="lg" />
       <div className="min-w-0">
         <p className="m-0 truncate text-base font-semibold text-t1">{name}</p>
         {auth.profile?.username && <p className="m-0 truncate text-xs text-t2 [direction:ltr] text-start">@{auth.profile.username}</p>}
@@ -79,7 +80,7 @@ export default function AccountMenu() {
         entries={entries}
         trigger={
           <IconButton label={authed ? `החשבון של ${name}` : 'התחברות והגדרות'} variant="quiet" className="rounded-full p-0">
-            {authed ? <Avatar name={name} size="md" /> : <UserRound />}
+            {authed ? <Avatar name={name} src={avatarUrl(auth.profile?.avatar_path)} size="md" /> : <UserRound />}
           </IconButton>
         }
       />
