@@ -5,7 +5,7 @@ kind: tool
 domains:
 - cloud
 tier: 2
-icon: null
+icon: devicon:googlecloud
 aliases:
 - gcp
 - google cloud

@@ -18,3 +18,39 @@
 .term-link:focus-visible {
   text-decoration-style: solid;
 }
+
+/*
+  A row that scrolls sideways fades out on the side where more chips wait (the inline end), so a cut-off last chip reads
+  as "more this way". Where scroll-driven animation exists, the fade is gone once the row is scrolled to its end.
+*/
+@property --fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 1.75rem;
+}
+.scroll-fade {
+  mask-image: linear-gradient(to right, transparent 0, black var(--fade), black 100%);
+}
+.scroll-fade:dir(ltr) {
+  mask-image: linear-gradient(to left, transparent 0, black var(--fade), black 100%);
+}
+@keyframes scroll-fade-end {
+  0%,
+  92% {
+    --fade: 1.75rem;
+  }
+  100% {
+    --fade: 0rem;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-fade {
+    animation: scroll-fade-end linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+@media (min-width: 40rem) {
+  .sm\:scroll-fade-off {
+    mask-image: none !important;
+  }
+}

@@ -6,7 +6,7 @@ domains:
 - foundations
 - devops
 tier: 1
-icon: null
+icon: yaml
 aliases:
 - yml
 short: 'פורמט טקסט להגדרות שמשתמש בהזחה במקום סוגריים. בפרויקט: חוזי הנתונים, הגדרות ה-Job וה-CI.'

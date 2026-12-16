@@ -6,7 +6,7 @@ domains:
 - storage
 - cloud
 tier: 2
-icon: null
+icon: devicon:azuresqldatabase
 aliases: []
 short: מסד נתונים יחסי מנוהל של Azure על בסיס מנוע SQL Server.
 long: null

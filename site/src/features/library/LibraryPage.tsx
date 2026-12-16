@@ -134,7 +134,7 @@ export default function LibraryPage() {
           </div>
         </div>
 
-        <div role="group" aria-label="סוג ערך" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+        <div role="group" aria-label="סוג ערך" className="scroll-fade flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           <ToggleChip pressed={filters.kind === 'all'} onClick={() => set({ kind: 'all' })}>
             הכל
           </ToggleChip>
@@ -154,7 +154,7 @@ export default function LibraryPage() {
           </ToggleChip>
         </div>
 
-        <div role="group" aria-label="תחום" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+        <div role="group" aria-label="תחום" className="scroll-fade flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:scroll-fade-off sm:flex-wrap sm:overflow-visible">
           <ToggleChip pressed={filters.domain === 'all'} onClick={() => set({ domain: 'all' })}>
             כל התחומים
           </ToggleChip>
@@ -175,7 +175,7 @@ export default function LibraryPage() {
               { value: 'en', label: 'English' },
             ]}
           />
-          <div role="group" aria-label={filters.script === 'he' ? 'אותיות בעברית' : 'אותיות באנגלית'} className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
+          <div role="group" aria-label={filters.script === 'he' ? 'אותיות בעברית' : 'אותיות באנגלית'} className="scroll-fade flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
             {letters.map((l) => (
               <LetterButton key={l} letter={l} latin={filters.script === 'en'} count={counts.get(l) ?? 0} pressed={filters.letter === l} onClick={() => set({ letter: filters.letter === l ? '' : l })} />
             ))}
