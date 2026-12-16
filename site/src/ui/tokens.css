@@ -243,6 +243,7 @@
   --container-phone: 24.375rem;
   --container-toast: 28rem;
   --container-search: 22.5rem;
+  --container-auth: 30rem;
   --container-palette: 35rem;
 
   --breakpoint-*: initial;
