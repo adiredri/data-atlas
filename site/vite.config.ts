@@ -28,6 +28,8 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     cssCodeSplit: true,
+    // Small font subsets would be inlined as data: URIs, which the CSP (font-src 'self') blocks; fonts stay real files.
+    assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
