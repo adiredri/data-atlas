@@ -1,0 +1,277 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { CloudOff, Cloud, Lock, Settings } from 'lucide-react';
+import { AppLink, Button, Callout, Display, EmptyState, Eyebrow, Ltr, Rule, Skeleton, StatTile, UserText, useToast } from '@/ui';
+import { refreshProfile, useAuth } from '@/platform/auth/store';
+import { supabase } from '@/platform/client';
+import { useLocalProgress, usePendingCount } from '@/platform/progress/store';
+import { ageFromBirthYear, clampInt, linkError, loadPrivate, parseBirthYear, savePrivate } from '@/platform/profile';
+import type { ProfileDetails, ProgressSummary } from '@/platform/types';
+import { Field } from '../account/fields';
+import { PhotoPicker } from './PhotoPicker';
+import { ProfileAvatar } from './ProfileAvatar';
+import { Section } from './Section';
+
+const textOrNull = (s: string | null | undefined) => (s && s.trim() ? s.trim() : null);
+
+function Anonymous() {
+  const local = useLocalProgress();
+  return (
+    <div className="mx-auto grid max-w-2xl gap-5 py-6">
+      <h1 className="sr-only">הפרופיל שלי</h1>
+      <EmptyState
+        icon={<CloudOff />}
+        title="אתה לא מחובר"
+        hint="ההתקדמות נשמרת כרגע רק במכשיר הזה. כשתיכנס או תירשם, היא תעבור לחשבון ותהיה זמינה בכל מכשיר."
+        action={
+          <div className="flex flex-wrap justify-center gap-2">
+            <AppLink to="/login">
+              <Button tabIndex={-1}>התחברות</Button>
+            </AppLink>
+            <AppLink to="/signup">
+              <Button variant="secondary" tabIndex={-1}>
+                הרשמה
+              </Button>
+            </AppLink>
+          </div>
+        }
+      />
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <StatTile value={Object.keys(local.lessons).length} label="שיעורים שהושלמו" />
+        <StatTile value={local.streak} label="ימים ברצף" />
+        <StatTile value={local.minutes} label="דקות למידה" />
+      </div>
+    </div>
+  );
+}
+
+interface Draft {
+  /** null means untouched: the profile row is shown and saved as it is */
+  display_name: string | null;
+  avatar: string | null;
+  details: ProfileDetails;
+  birth_year: string;
+  city: string;
+  linkedin: string;
+  github: string;
+  experience: string;
+}
+
+/** /me: the personal profile. Photo and names, work, private details (only the owner), links and study goals. */
+export default function ProfilePage() {
+  const auth = useAuth();
+  const toast = useToast();
+  const pending = usePendingCount();
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [summary, setSummary] = useState<ProgressSummary | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [errors, setErrors] = useState<Partial<Record<'birth' | 'linkedin' | 'github', string>>>({});
+  const userId = auth.userId;
+  const profile = auth.profile;
+
+  useEffect(() => {
+    if (!userId) return;
+    let live = true;
+    void (async () => {
+      const [d, s, priv] = await Promise.all([
+        supabase.from('profile_details').select('*').eq('user_id', userId).maybeSingle(),
+        supabase.from('progress_summary').select('*').eq('user_id', userId).maybeSingle(),
+        loadPrivate(userId),
+      ]);
+      if (!live) return;
+      setSummary((s.data as ProgressSummary | null) ?? null);
+      const details = d.data as ProfileDetails | null;
+      if (!details) return;
+      setDraft({
+        display_name: null,
+        avatar: null,
+        details,
+        birth_year: priv.birth_year ? String(priv.birth_year) : '',
+        city: priv.city ?? '',
+        linkedin: details.links?.linkedin ?? '',
+        github: details.links?.github ?? '',
+        experience: details.years_experience != null ? String(details.years_experience) : '',
+      });
+    })();
+    return () => {
+      live = false;
+    };
+  }, [userId]);
+
+  if (auth.status === 'loading') return <Skeleton className="mx-auto my-6 h-64 max-w-3xl" />;
+  if (auth.status === 'anon' || !userId) return <Anonymous />;
+
+  const patch = (p: Partial<Draft>) => setDraft((d) => (d ? { ...d, ...p } : d));
+  const setDetail = <K extends keyof ProfileDetails>(k: K, v: ProfileDetails[K]) => setDraft((d) => (d ? { ...d, details: { ...d.details, [k]: v } } : d));
+
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    if (!draft || !userId) return;
+    const birth = parseBirthYear(draft.birth_year);
+    const next = { birth: birth.error ?? undefined, linkedin: linkError(draft.linkedin, 'linkedin.com') ?? undefined, github: linkError(draft.github, 'github.com') ?? undefined };
+    setErrors(next);
+    if (next.birth || next.linkedin || next.github) return setError('יש שדות שצריך לתקן.');
+    setBusy(true);
+    setError(null);
+    const d = draft.details;
+    const links: Record<string, string> = {};
+    if (draft.linkedin.trim()) links.linkedin = draft.linkedin.trim();
+    if (draft.github.trim()) links.github = draft.github.trim();
+    const exp = draft.experience.trim() ? clampInt(draft.experience, 0, 60) : null;
+    const [p, det, priv] = await Promise.all([
+      supabase.from('profiles').update({ display_name: (draft.display_name ?? profile?.display_name ?? '').trim().slice(0, 40) || profile?.username, avatar: draft.avatar ?? profile?.avatar }).eq('id', userId),
+      supabase
+        .from('profile_details')
+        .update({
+          bio: d.bio.slice(0, 280),
+          first_name: textOrNull(d.first_name),
+          last_name: textOrNull(d.last_name),
+          role_current: textOrNull(d.role_current),
+          role_target: textOrNull(d.role_target),
+          company: textOrNull(d.company),
+          years_experience: exp,
+          links,
+          weekly_goal_minutes: d.weekly_goal_minutes,
+          weekly_goal_lessons: d.weekly_goal_lessons,
+        })
+        .eq('user_id', userId),
+      savePrivate(userId, { birth_year: birth.value, city: textOrNull(draft.city) }),
+    ]);
+    setBusy(false);
+    if (p.error || det.error || priv.error) return setError('השמירה נכשלה. בדוק את הערכים ונסה שוב.');
+    await refreshProfile();
+    toast.show({ title: 'הפרופיל נשמר' });
+  }
+
+  const age = draft ? ageFromBirthYear(parseBirthYear(draft.birth_year).value) : null;
+  const fullName = draft ? [draft.details.first_name, draft.details.last_name].filter(Boolean).join(' ') : '';
+
+  return (
+    <div className="mx-auto grid max-w-4xl gap-10 py-6 lg:py-10">
+      <header className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
+        <ProfileAvatar preset={draft?.avatar ?? profile?.avatar ?? 'a01'} path={profile?.avatar_path} size="xl" />
+        <div className="grid gap-2">
+          <Eyebrow>הפרופיל שלי</Eyebrow>
+          <Display as="h1">
+            <UserText>{profile?.display_name ?? ''}</UserText>
+          </Display>
+          <p className="m-0 flex flex-wrap items-center gap-x-2 text-sm text-t2">
+            <Ltr mono>@{profile?.username}</Ltr>
+            {fullName && (
+              <>
+                <span aria-hidden="true">·</span>
+                <UserText>{fullName}</UserText>
+              </>
+            )}
+            {age != null && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>גיל {age}</span>
+              </>
+            )}
+          </p>
+          {draft && (draft.details.role_current || draft.details.role_target) && (
+            <p className="m-0 text-base text-t1">
+              <UserText>{draft.details.role_current || '—'}</UserText> <span aria-label="לכיוון">←</span> <UserText>{draft.details.role_target || '—'}</UserText>
+            </p>
+          )}
+          <p className="m-0 flex items-center gap-2 text-xs text-t2">
+            {pending ? (
+              <>
+                <CloudOff className="size-4" aria-hidden="true" />
+                {pending} פעולות ממתינות לסנכרון
+              </>
+            ) : (
+              <>
+                <Cloud className="size-4" aria-hidden="true" />
+                ההתקדמות מסונכרנת
+              </>
+            )}
+            <span aria-hidden="true">·</span>
+            <AppLink to="/me/settings" className="inline-flex items-center gap-1 font-semibold">
+              <Settings className="size-4" aria-hidden="true" />
+              הגדרות
+            </AppLink>
+          </p>
+        </div>
+      </header>
+
+      <section aria-label="סיכום התקדמות" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <StatTile value={summary?.lessons_completed ?? 0} label="שיעורים" />
+        <StatTile value={summary?.problems_solved ?? 0} label="תרגילים נפתרו" />
+        <StatTile value={summary?.streak_current ?? 0} label="ימים ברצף" hint={summary ? `שיא: ${summary.streak_best}` : undefined} />
+        <StatTile value={summary?.points_total ?? 0} label="נקודות" />
+      </section>
+
+      {!draft ? (
+        <Skeleton className="h-96" />
+      ) : (
+        <form onSubmit={save} className="grid gap-10" noValidate>
+          <Section eyebrow="זהות" title="תמונה ושם" hint="כך אחרים רואים אותך ברשימת החברים, בלוח ובצ׳אט.">
+            <PhotoPicker userId={userId} preset={draft.avatar ?? profile?.avatar ?? 'a01'} path={profile?.avatar_path} onPreset={(id) => patch({ avatar: id })} />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="שם פרטי" maxLength={40} value={draft.details.first_name ?? ''} onChange={(e) => setDetail('first_name', e.target.value)} />
+              <Field label="שם משפחה" maxLength={40} value={draft.details.last_name ?? ''} onChange={(e) => setDetail('last_name', e.target.value)} />
+            </div>
+            <Field label="שם לתצוגה" hint="זה השם שמופיע ליד התמונה." maxLength={40} value={draft.display_name ?? profile?.display_name ?? ''} onChange={(e) => patch({ display_name: e.target.value })} />
+            <Field label="קצת עליי (לא חובה)" maxLength={280} value={draft.details.bio} onChange={(e) => setDetail('bio', e.target.value)} />
+          </Section>
+
+          <Section eyebrow="מקצוע" title="איפה אני ולאן אני הולך">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="התפקיד היום" maxLength={60} value={draft.details.role_current ?? ''} onChange={(e) => setDetail('role_current', e.target.value)} />
+              <Field label="שואף להיות" maxLength={60} value={draft.details.role_target ?? ''} onChange={(e) => setDetail('role_target', e.target.value)} />
+              <Field label="חברה" maxLength={80} value={draft.details.company ?? ''} onChange={(e) => setDetail('company', e.target.value)} />
+              <Field label="שנות ניסיון" latin inputMode="numeric" maxLength={2} value={draft.experience} onChange={(e) => patch({ experience: e.target.value.replace(/\D/g, '') })} />
+            </div>
+          </Section>
+
+          <Section
+            eyebrow="פרטי"
+            title="רק אני רואה"
+            hint={
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="size-4" aria-hidden="true" />
+                לא מוצג לחברים ולא למנהל.
+              </span>
+            }
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field
+                label="שנת לידה"
+                latin
+                inputMode="numeric"
+                maxLength={4}
+                value={draft.birth_year}
+                error={errors.birth}
+                hint={age != null ? `גיל: ${age}` : 'הגיל מחושב בדפדפן משנת הלידה.'}
+                onChange={(e) => patch({ birth_year: e.target.value.replace(/\D/g, '') })}
+              />
+              <Field label="עיר" maxLength={60} value={draft.city} onChange={(e) => patch({ city: e.target.value })} />
+            </div>
+          </Section>
+
+          <Section eyebrow="קישורים" title="קישורים מקצועיים" hint="רק כתובות https. מוצגים לפי הפרטיות שבהגדרות.">
+            <Field label="LinkedIn" latin type="url" placeholder="https://www.linkedin.com/in/…" value={draft.linkedin} error={errors.linkedin} onChange={(e) => patch({ linkedin: e.target.value })} />
+            <Field label="GitHub" latin type="url" placeholder="https://github.com/…" value={draft.github} error={errors.github} onChange={(e) => patch({ github: e.target.value })} />
+          </Section>
+
+          <Section eyebrow="למידה" title="יעדים שבועיים">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="דקות בשבוע" latin inputMode="numeric" value={String(draft.details.weekly_goal_minutes)} onChange={(e) => setDetail('weekly_goal_minutes', clampInt(e.target.value, 0, 3000))} />
+              <Field label="שיעורים בשבוע" latin inputMode="numeric" value={String(draft.details.weekly_goal_lessons)} onChange={(e) => setDetail('weekly_goal_lessons', clampInt(e.target.value, 0, 100))} />
+            </div>
+          </Section>
+
+          <Rule />
+          <div className="grid gap-3 sm:flex sm:items-center sm:justify-between">
+            <div className="grid gap-2">{error && <Callout kind="trap" title="לא נשמר">{error}</Callout>}</div>
+            <Button type="submit" loading={busy}>
+              שמירת הפרופיל
+            </Button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}
