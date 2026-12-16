@@ -35,6 +35,7 @@ async function mockBackend(page: Page, calls: { events: unknown[][] } = { events
   await page.route('**/rest/v1/profile_details*', (route) =>
     route.fulfill({ json: { user_id: USER_ID, bio: '', role_current: null, role_target: null, weekly_goal_minutes: 120, weekly_goal_lessons: 3, privacy: 'summary', study_day: null, study_time: null, timezone: 'Asia/Jerusalem' } }),
   );
+  await page.route('**/rest/v1/profile_private*', (route) => route.fulfill({ json: null }));
   await page.route('**/rest/v1/progress_summary*', (route) => route.fulfill({ json: null }));
   await page.route('**/rest/v1/notifications*', (route) => route.fulfill({ json: [] }));
   await page.route('**/rest/v1/rpc/record_events', async (route) => {
@@ -127,6 +128,7 @@ test('the profile page shows privacy choices and logging out returns to a visito
   await expect(page).toHaveURL(/\/$/);
   await page.goto('/me');
   await expect(page.getByRole('heading', { name: 'דנה' })).toBeVisible();
+  await page.goto('/me/settings');
   await expect(page.getByRole('radio', { name: /חברים רואים סיכום/ })).toBeChecked();
   await page.getByRole('button', { name: 'התנתקות' }).last().click();
   await expect(page).toHaveURL(/\/$/);

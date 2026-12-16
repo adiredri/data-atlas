@@ -8,6 +8,8 @@ export interface Profile {
   username: string;
   display_name: string;
   avatar: string;
+  /** path of the uploaded photo in the public `avatars` bucket; null means use the preset `avatar` */
+  avatar_path?: string | null;
 }
 
 export interface ProfileDetails {
@@ -21,6 +23,11 @@ export interface ProfileDetails {
   study_day: number | null;
   study_time: string | null;
   timezone: string;
+  first_name?: string | null;
+  last_name?: string | null;
+  years_experience?: number | null;
+  company?: string | null;
+  links?: { linkedin?: string; github?: string } | null;
 }
 
 export interface ProgressSummary {
