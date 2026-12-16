@@ -11,12 +11,12 @@
   },
   "devDependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "esbuild": "0.28.2",
-    "playwright": "1.63.0",
+    "playwright": "1.66.0",
     "pyodide": "314.0.8",
     "sql.js": "1.17.0",
-    "typescript": "6.0.3",
+    "typescript": "7.0.2",
     "vitest": "5.1.2",
     "yaml": "^2.9.1"
   }
