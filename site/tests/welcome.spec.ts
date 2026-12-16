@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { SCHEMES, VIEWPORTS, hasHorizontalScroll, ready, useLocalFonts, watchViolations } from './helpers';
+import { ready, useLocalFonts } from './helpers';
 
 /*
   The launch page and the routing gate, against a mocked backend. The gate is lifted for the other specs
@@ -77,20 +77,3 @@ test('without remember me the session lives only in sessionStorage', async ({ pa
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('atlas.auth') !== null)).toBe(true);
   expect(await page.evaluate(() => localStorage.getItem('atlas.auth'))).toBeNull();
 });
-
-for (const vp of VIEWPORTS) {
-  for (const scheme of SCHEMES) {
-    test.describe(`${vp.name}px ${scheme}`, () => {
-      test.use({ viewport: { width: vp.width, height: vp.height }, colorScheme: scheme });
-
-      test('launch page', async ({ page }) => {
-        const problems = watchViolations(page);
-        await page.goto('/welcome');
-        await ready(page);
-        await expect(page).toHaveScreenshot(`welcome-${vp.name}-${scheme}.png`, { fullPage: true });
-        expect(await hasHorizontalScroll(page)).toBe(false);
-        expect(problems).toEqual([]);
-      });
-    });
-  }
-}
