@@ -19,6 +19,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Repository split: this repository holds the site, content, backend and tools; the platform lives in `atlas-platform` and is pinned by `platform.lock`. New `scripts/fetch-platform.sh`, `bump-platform-pin` workflow, changelog check, `CLAUDE.md` with the release routine, `docs/VERSIONING.md`, ADR 0022.
 
 ### Changed
+- Design foundations (redesign D0, ADR 0024): palette is now white / near-black / navy with a true-black dark theme, no gradients or glow, three radius tiers, self-hosted Frank Ruhl Libre (headings), IBM Plex Sans Hebrew (UI) and IBM Plex Mono (code) instead of Heebo and Geist, a compass-rose brand mark, new `Display`, `Eyebrow` and `Rule` primitives, and the repo design skill `.claude/skills/atlas-design`.
 - Production deploy of the full build after a site-wide scan (38 modules, 223 lessons, 330 problems, 1,088 terms).
 - Layout and type pass for phone, iPad, laptop and 27-inch screens: body text scale raised (small text 13 px, body 16 px), the root size grows on wide screens (112.5% from 1536 px, 125% from 1920 px, 150% from 2400 px) so the page no longer looks like a small column, the "missing here" button is a compact icon on phone, and segmented controls fill the row on phone.
 - Faster first load: supabase-js (about 40% of the old main bundle) is now loaded on demand behind the same `supabase` import, so a visitor who is not signed in never downloads it; vendor code (React, router, Radix) is split into its own cached chunks; the web fonts no longer block first paint. On an emulated slow phone (Pixel 5 profile, 4x CPU, slow 4G, brotli) first contentful paint went from about 3.5 s to 1.9 s and main-path JS from 201 KB to 164 KB.
@@ -28,6 +29,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - The platform repository is now `atlas-platform` (renamed from `insurance-agent-commissions`); `platform.lock`, code links and docs use the new name.
 
 ### Fixed
+- The desktop top bar was clipped: the `safe-pt` utility replaced the bar's own top padding with the (zero on desktop) safe-area inset; it now keeps the larger of the two.
 - Home area cards no longer quote outdated counts (18 modules, about 600 terms); the wording now matches 38 modules and 1,000+ terms.
 ### Removed
 

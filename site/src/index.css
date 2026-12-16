@@ -100,6 +100,13 @@
     margin: 0;
     font-weight: var(--font-weight-semibold);
   }
+  /* page and section titles use the serif display face; h3 and below stay in the UI face */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    letter-spacing: var(--tracking-display);
+  }
   p {
     margin: 0;
   }

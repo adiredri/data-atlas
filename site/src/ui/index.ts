@@ -18,5 +18,6 @@ export { highlight, type CodeLang, type Token } from './highlight';
 export { ProgressBar, ProgressRing, Skeleton, SkeletonBlock, EmptyState } from './Status';
 export { ToastProvider, ToastView, useToast } from './Toast';
 export { Spinner } from './Spinner';
+export { Display, Eyebrow, Rule } from './Typography';
 export { AppShell } from './shell/AppShell';
 export { Sidebar, TabBar, TopBar, Breadcrumbs, Stepper, SkipLink, BrandMark, type NavItem, type Crumb } from './shell/Nav';
