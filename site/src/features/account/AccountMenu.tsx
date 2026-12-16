@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Accessibility, ChartNoAxesColumn, Keyboard, LogIn, LogOut, Settings, UserPlus, UserRound, Users } from 'lucide-react';
+import { Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, Settings, UserPlus, UserRound, Users } from 'lucide-react';
 import { Avatar, IconButton, Menu, useDevice, type MenuEntry } from '@/ui';
 import { avatarUrl } from '@/platform/profile';
 import { logout, useAuth } from '@/platform/auth/store';
@@ -39,6 +39,7 @@ export default function AccountMenu() {
     { type: 'item', label: 'לפי המכשיר', checked: theme === 'system', onSelect: () => setPref('theme', 'system') },
     { type: 'separator' },
     { type: 'item', label: 'נראות ונגישות', icon: <Accessibility className="size-4" />, shortcut: device === 'desktop' ? 'Alt+Shift+A' : undefined, onSelect: openPrefs },
+    { type: 'item', label: 'מדריך לאתר', icon: <CircleHelp className="size-4" />, onSelect: () => navigate('/guide') },
     { type: 'item', label: 'קיצורי מקלדת', icon: <Keyboard className="size-4" />, shortcut: device === 'desktop' ? '?' : undefined, onSelect: openShortcuts },
   ];
 
