@@ -22,6 +22,8 @@ export default defineConfig({
   base: '/',
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  // course/guide/areas.yaml (the site guide) lives next to the rest of the course content, one level above site/
+  server: { fs: { allow: ['..'] } },
   preview: { headers: previewHeaders },
   build: {
     target: 'es2022',
