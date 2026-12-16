@@ -8,7 +8,7 @@ backend/
   supabase/
     config.toml                 local stack (CI) and function settings
     migrations/                 the only way the schema changes
-    functions/                  Edge Functions (Deno): signup, login, recover, admin-reset, admin-invites, gap-admin
+    functions/                  Edge Functions (Deno): signup, login, recover, change-password, admin-reset, admin-invites, gap-admin
       _shared/                  http.ts (CORS, errors, rate-limit helpers), rules.ts (pure, unit tested)
     tests/database/*.sql        pgTAP: RLS, privacy tiers, progress engine, signup guard
     tests/functions/            rules.test.ts (unit), e2e.test.ts (against the local stack)

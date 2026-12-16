@@ -119,6 +119,36 @@ Deno.test('recover: one-time code sets a new password and rotates the code', asy
   assertEquals((await call('login', { username, password: 'brand new pw 2' })).status, 200);
 });
 
+Deno.test('profile: personal fields, owner-only private fields, password change', async () => {
+  const a = await signup();
+  const b = await signup();
+  const at = a.res.body.session.access_token as string;
+  const ac = userClient(at);
+  const bc = userClient(b.res.body.session.access_token);
+  const aid = a.res.body.user.id as string;
+
+  const up = await ac.from('profile_details').update({ first_name: 'Dana', years_experience: 4, links: { github: 'https://github.com/dana' } }).eq('user_id', aid);
+  assert(!up.error, up.error?.message);
+  const priv = await ac.from('profile_private').upsert({ user_id: aid, birth_year: 1992, city: 'Haifa' });
+  assert(!priv.error, priv.error?.message);
+  assertEquals((await bc.from('profile_private').select('*').eq('user_id', aid)).data?.length, 0);
+  assertEquals((await ac.from('profile_private').select('birth_year').single()).data?.birth_year, 1992);
+
+  const png = new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' });
+  assert(!(await ac.storage.from('avatars').upload(`${aid}/me.png`, png, { upsert: true })).error);
+  assert((await bc.storage.from('avatars').upload(`${aid}/evil.png`, png)).error);
+  const big = new Blob([new Uint8Array(600 * 1024)], { type: 'image/png' });
+  assert((await ac.storage.from('avatars').upload(`${aid}/big.png`, big)).error);
+
+  // password change: wrong current password is refused, the right one switches the password
+  assertEquals((await call('change-password', { current_password: 'not my password', new_password: 'changed pw 77' }, at)).status, 401);
+  assertEquals((await call('change-password', { current_password: 'correct horse 1', new_password: 'short' }, at)).status, 400);
+  assertEquals((await call('change-password', { current_password: 'correct horse 1', new_password: 'changed pw 77' }, at)).status, 200);
+  assertEquals((await call('login', { username: a.username, password: 'correct horse 1' })).status, 401);
+  assertEquals((await call('login', { username: a.username, password: 'changed pw 77' })).status, 200);
+  assertEquals((await call('change-password', { current_password: 'changed pw 77', new_password: 'changed pw 88' })).status, 401);
+});
+
 Deno.test('admin: invites and password reset need the admin flag', async () => {
   const adminName = uniq();
   const a = await call('signup', { username: adminName, password: 'admin pass 123', invite_code: await invite({ grantsAdmin: true, reserved: adminName }) });
