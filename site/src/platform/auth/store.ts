@@ -33,7 +33,7 @@ export function useAuth(): AuthState {
 }
 
 async function loadProfile(userId: string): Promise<Profile | null> {
-  const { data } = await supabase.from('profiles').select('id, username, display_name, avatar').eq('id', userId).maybeSingle();
+  const { data } = await supabase.from('profiles').select('id, username, display_name, avatar, avatar_path').eq('id', userId).maybeSingle();
   return (data as Profile | null) ?? null;
 }
 
@@ -92,6 +92,14 @@ export async function signup(input: { username: string; password: string; invite
 export async function recover(username: string, recoveryCode: string, newPassword: string): Promise<string> {
   const res = await recoverRequest({ username, recovery_code: recoveryCode, new_password: newPassword });
   return res.recovery_code;
+}
+
+/** Reloads the signed-in member's profile row after the profile page changed it. */
+export async function refreshProfile(): Promise<void> {
+  const userId = state.userId;
+  if (!userId) return;
+  const profile = await loadProfile(userId);
+  if (getAuth().userId === userId) set({ status: 'authed', userId, profile });
 }
 
 export async function logout(): Promise<void> {
