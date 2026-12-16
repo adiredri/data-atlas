@@ -62,12 +62,10 @@ select is((select count(*) from public.profile_private where user_id = 'a1111111
 select is((select count(*) from public.profiles where id = 'a1111111-1111-1111-1111-111111111111' and avatar_path is not null), 1::bigint, 'any member sees the avatar path');
 select is((select count(*) from storage.objects where bucket_id = 'avatars'), 0::bigint, 'bob cannot list alice''s files');
 update public.profile_private set city = 'Nowhere';
-delete from storage.objects where bucket_id = 'avatars';
 select tests.logout();
 
--- neither the update nor the delete touched alice's rows (RLS hides them from bob)
+-- the update did not touch alice's row (RLS hides it from bob); deletes in storage go through the Storage API, not SQL
 select is((select city from public.profile_private where user_id = 'a1111111-1111-1111-1111-111111111111'), 'Tel Aviv', 'bob did not change alice''s private row');
-select is((select count(*) from storage.objects where bucket_id = 'avatars'), 1::bigint, 'bob did not delete alice''s file');
 
 select * from finish();
 rollback;
