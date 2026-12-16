@@ -59,7 +59,7 @@ create policy profile_private_update_own on public.profile_private for update to
   using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 grant select on public.profile_private to authenticated;
 grant insert (user_id, birth_year, city) on public.profile_private to authenticated;
-grant update (birth_year, city) on public.profile_private to authenticated;
+grant update (user_id, birth_year, city) on public.profile_private to authenticated;
 
 -- Storage: public bucket (a photo URL needs no token, like any avatar), 512 KB, images only. Members write only inside their own
 -- `<user id>/` folder and may list only that folder; the public URL needs no policy to be read.
