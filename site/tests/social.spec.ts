@@ -268,5 +268,5 @@ test('visitors without an account are asked to sign in, not shown an error', asy
   await page.goto('/friends');
   await ready(page);
   await expect(page.getByText('צריך חשבון כדי ללמוד עם חברים')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'הרשמה' })).toBeVisible();
+  await expect(page.locator('#main-content').getByRole('link', { name: 'הרשמה' })).toBeVisible();
 });
