@@ -1,9 +1,13 @@
 import { useMemo } from 'react';
-import { AppLink, Button, IsoNode, StatTile, cn } from '@/ui';
+import { AppLink, Button, Display, Eyebrow, IsoNode, Rule, StatTile } from '@/ui';
 import { AREAS } from '@/app/areas';
 import { useAuth } from '@/platform/auth/store';
 import { content } from '@/features/lesson/content';
 import { useAsync } from '@/features/lesson/hooks';
+import { mergeModules, orderForTrack, weightFor } from '@/features/lesson/order';
+import { routeAhead } from '@/features/lesson/pathMap';
+import { StationDot } from '@/features/lesson/PathMapView';
+import { useProgress } from '@/features/lesson/progress';
 import { ContinueCard } from '@/features/progress/ContinueCard';
 import { useIndex, useRoleChoice, useRoles } from '@/features/progress/hooks';
 import { useProgressData } from '@/features/progress/lib/data';
@@ -28,8 +32,47 @@ function useAreaCounts(): Record<string, string> {
   }, [res]);
 }
 
-/** Which areas get a large tile in the bento grid (two columns wide on desktop). */
-const WIDE = new Set(['path', 'arena']);
+/** The next few stations on the learner's own line, drawn as a short stretch of the map. */
+function RouteAhead() {
+  const res = useAsync(() => content.modules(), 'modules');
+  const p = useProgress();
+  const track = p.track ?? 'bi_de';
+  const stops = useMemo(() => {
+    if (res.status !== 'ready') return [];
+    const built = new Map(res.data.map((m) => [m.id, m]));
+    const ordered = orderForTrack(mergeModules(res.data), track);
+    return routeAhead(ordered, p, (m) => weightFor(track, m.id, built.get(m.id)?.roles), 4);
+  }, [res, p, track]);
+  if (stops.length === 0) return null;
+  return (
+    <section aria-labelledby="route-title" className="grid gap-3">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="route-title" className="font-display text-xl font-bold">
+          התחנות הבאות שלך
+        </h2>
+        <AppLink to="/path" className="text-sm font-semibold">
+          כל המפה
+        </AppLink>
+      </div>
+      <ol className="m-0 grid list-none gap-x-4 p-0 md:grid-flow-col md:auto-cols-fr">
+        {stops.map((s, i) => (
+          <li key={s.module.id} className="grid grid-cols-[calc(var(--spacing)*5)_minmax(0,1fr)] gap-x-3 md:grid-cols-1 md:gap-y-2">
+            <div className="relative grid justify-items-center md:justify-items-start">
+              <StationDot station={s} className="mt-2.5 md:mt-0" />
+              {i < stops.length - 1 && <span aria-hidden="true" className="absolute inset-x-0 top-5 bottom-0 mx-auto w-0 border-s-2 border-pri md:inset-x-auto md:inset-y-0 md:start-5 md:top-2.5 md:bottom-auto md:mx-0 md:h-0 md:w-full md:border-s-0 md:border-t-2" />}
+            </div>
+            <AppLink to={`/path/${s.module.id}`} className="mb-3 grid content-start gap-0.5 text-t1 no-underline md:mb-0">
+              <span className="text-sm font-semibold">
+                <IsoNode>{s.module.title_he}</IsoNode>
+              </span>
+              <span className="text-xs text-t2">{s.state === 'next' ? 'הבא בתור' : `${s.done}/${s.total} שיעורים`}</span>
+            </AppLink>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
 export default function HomePage() {
   const areas = AREAS.filter((a) => a.id !== 'home');
@@ -45,29 +88,33 @@ export default function HomePage() {
   const readiness = role && roles.status === 'ready' ? roleReadiness(role, roles.data.skills, data.levels).percent : null;
   const totalLessons = index.status === 'ready' ? index.data.lessons.length : 0;
   const due = dueCards(data.srs, now).length;
-  const stats = [
-    { value: data.status === 'loading' ? '–' : data.streak, label: 'ימים ברצף', hint: data.streakBest > data.streak ? `השיא: ${data.streakBest}` : undefined },
-    { value: data.status === 'loading' ? '–' : totalLessons ? `${data.lessons}/${totalLessons}` : data.lessons, label: 'שיעורים שהושלמו' },
-    { value: data.status === 'loading' ? '–' : data.problems, label: 'בעיות שנפתרו' },
-    { value: readiness === null ? '–' : `${readiness}%`, label: role ? `מוכנות לתפקיד: ${role.he}` : 'מוכנות לתפקיד' },
-  ];
+  // numbers only appear once there is something to show: a new learner sees no row of zeros
+  const stats: Array<{ value: string | number; label: string; hint?: string }> = [
+    data.streak > 0 && { value: data.streak, label: 'ימים ברצף', hint: data.streakBest > data.streak ? `השיא: ${data.streakBest}` : undefined },
+    data.lessons > 0 && { value: totalLessons ? `${data.lessons}/${totalLessons}` : data.lessons, label: 'שיעורים שהושלמו' },
+    data.problems > 0 && { value: data.problems, label: 'בעיות שנפתרו' },
+    readiness !== null && readiness > 0 && { value: `${readiness}%`, label: role ? `מוכנות לתפקיד: ${role.he}` : 'מוכנות לתפקיד' },
+  ].filter((s) => s !== false) as Array<{ value: string | number; label: string; hint?: string }>;
+  const name = auth.status === 'authed' ? (auth.profile?.display_name || auth.profile?.username) : null;
+
   return (
-    <div className="grid gap-8 lg:gap-10">
-      <section aria-labelledby="home-title" className="grid gap-4 pt-2 lg:pt-6">
-        <h1 id="home-title" className="text-display font-display tracking-display [text-wrap:balance]">
-          ממשיכים מ<em className="bg-grad bg-clip-text pe-1 text-transparent not-italic">איפה שעצרת</em>
-        </h1>
+    <div className="grid gap-10 lg:gap-12">
+      <section aria-labelledby="home-title" className="grid gap-3 pt-2 lg:pt-6">
+        <Eyebrow>{name ? 'ברוך שובך' : 'אטלס הדאטה'}</Eyebrow>
+        <Display>
+          <span id="home-title">{name ? <>שלום, <IsoNode>{name}</IsoNode></> : 'ממשיכים ללמוד'}</span>
+        </Display>
         <p className="max-w-prose text-md text-t2">
-          <IsoNode>אטלס הדאטה מלמד את כל עולם הנתונים על גבי פרויקט אמיתי: עמלות סוכני ביטוח, מהקליטה ועד הדשבורד.</IsoNode>
+          <IsoNode>כל עולם הנתונים על גבי פרויקט אמיתי: עמלות סוכני ביטוח, מהקליטה ועד הדשבורד.</IsoNode>
         </p>
         {auth.status === 'anon' && <SignInNotice />}
       </section>
 
       <Reveal>
-        <section aria-label="המשך מאיפה שעצרת" className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <section aria-label="המשך מאיפה שעצרת" className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8">
           <ContinueCard />
-          <div className="grid content-center gap-2 rounded-xl border border-bd bg-s1 p-4 lg:p-5">
-            <h2 className="text-md font-semibold">חזרות מרווחות</h2>
+          <div className="grid content-start gap-2 border-t-2 border-t1 pt-3">
+            <h2 className="text-md font-bold">חזרות מרווחות</h2>
             {auth.status !== 'authed' ? (
               <p className="text-sm text-t2">חזרות נשמרות בחשבון: מושגים ושאלות שחוזרים בדיוק כשצריך.</p>
             ) : due > 0 ? (
@@ -87,41 +134,39 @@ export default function HomePage() {
       </Reveal>
 
       <Reveal>
-        <section aria-label="סיכום" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {stats.map((s) => (
-            <StatTile key={s.label} {...s} />
-          ))}
-        </section>
+        <RouteAhead />
       </Reveal>
 
-      <section aria-labelledby="areas-title" className="grid gap-3">
-        <h2 id="areas-title" className="text-xl font-semibold">
+      {stats.length > 0 && (
+        <Reveal>
+          <section aria-label="סיכום" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {stats.map((s) => (
+              <StatTile key={s.label} {...s} />
+            ))}
+          </section>
+        </Reveal>
+      )}
+
+      <section aria-labelledby="areas-title" className="grid gap-2">
+        <Rule label="לאן עוד" />
+        <h2 id="areas-title" className="sr-only">
           כל האזורים
         </h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <ul className="m-0 grid list-none gap-x-8 p-0 md:grid-cols-2">
           {areas.map((a) => (
-            <Reveal key={a.id} className={cn(WIDE.has(a.id) && 'lg:col-span-2')}>
-              <AppLink
-                to={a.path}
-                className={cn(
-                  'motion-state flex h-full flex-col gap-3 rounded-xl border border-bd bg-s1 p-4 text-t1 no-underline transition-[transform,box-shadow] hover:-translate-y-(--lift) hover:shadow-1 lg:p-5',
-                  WIDE.has(a.id) && 'lg:min-h-48',
-                )}
-              >
-                <span aria-hidden="true" className="grid size-11 place-items-center rounded-md bg-pri-s text-pri-ink [&_svg]:size-5.5">
-                  {a.icon}
-                </span>
-                <span className="grid gap-1">
-                  <span className="text-lg font-semibold">{a.label}</span>
-                  <span className="text-sm text-t2">
+            <li key={a.id} className="border-b border-bd">
+              <AppLink to={a.path} className="grid min-h-touch grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-2.5 text-t1 no-underline hover:bg-s2 lg:px-2">
+                <span className="grid gap-0.5">
+                  <span className="text-base font-semibold">{a.label}</span>
+                  <span className="text-xs text-t2">
                     <IsoNode>{a.blurb}</IsoNode>
                   </span>
                 </span>
-                <span className="mt-auto text-sm font-semibold text-pri-ink">{counts[a.id] ?? ''}</span>
+                <span className="text-sm font-semibold text-pri-ink">{counts[a.id] ?? ''}</span>
               </AppLink>
-            </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </div>
   );

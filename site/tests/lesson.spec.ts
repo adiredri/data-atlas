@@ -55,8 +55,9 @@ for (const size of VIEWPORTS) {
       test('path page has a module map and no sideways scroll', async ({ page }) => {
         await page.goto('/path');
         await ready(page);
-        await expect(page.getByRole('heading', { level: 1, name: 'המסלול' })).toBeVisible();
-        await expect(page.getByRole('radiogroup', { name: 'התפקיד שלי' })).toBeVisible();
+        await expect(page.getByRole('heading', { level: 1, name: 'מפת הלמידה' })).toBeVisible();
+        await expect(page.getByRole('button', { name: /המסלול שלי/ })).toBeVisible();
+        await expect(page.getByRole('region', { name: 'מפת המסלול' })).toBeVisible();
         expect(await hasHorizontalScroll(page)).toBe(false);
         expect(await seriousViolations(page)).toEqual([]);
       });
