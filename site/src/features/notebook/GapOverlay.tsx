@@ -83,7 +83,7 @@ export default function GapOverlay() {
     <>
       <div
         className={cn(
-          'pointer-events-none fixed inset-x-0 z-20 flex justify-start px-3 safe-ps safe-pe',
+          'pointer-events-none fixed inset-x-0 z-20 flex justify-end px-3 safe-ps safe-pe',
           device === 'phone' ? 'bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] pb-3' : 'bottom-0 pb-5',
         )}
       >

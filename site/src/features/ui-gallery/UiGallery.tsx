@@ -3,6 +3,7 @@ import { siApachekafka, siApachespark, siDatabricks } from 'simple-icons';
 import { Database, FileText, House, Map as MapIcon, Moon, Sun } from 'lucide-react';
 import {
   AchievementCard,
+  Avatar,
   AppShell,
   Badge,
   Breadcrumbs,
@@ -471,6 +472,9 @@ export default function UiGallery() {
             {shown && <Breadcrumbs items={[{ label: 'מסלול', to: '/path' }, { label: 'מודול 5' }]} />}
             <Row>
               <IconButton label="מסלול"><MapIcon /></IconButton>
+              <Avatar name="דנה" size="sm" />
+              <Avatar name="דנה" />
+              <Avatar name="Adir" size="lg" />
             </Row>
           </Block>
         </div>

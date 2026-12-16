@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import type { FeatureManifest } from '@/app/features';
 import AccountMenu from './AccountMenu';
+import SidebarProfile from './SidebarProfile';
 import NotificationsBell from './NotificationsBell';
 import { initAuth } from '@/platform/auth/store';
 
@@ -18,6 +19,7 @@ const manifest: FeatureManifest = {
   slots: {
     accountMenu: AccountMenu,
     notifications: NotificationsBell,
+    sidebarProfile: SidebarProfile,
   },
 };
 export default manifest;

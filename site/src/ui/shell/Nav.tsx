@@ -11,6 +11,8 @@ export interface NavItem {
   icon: ReactNode;
   /** the site path the link goes to, e.g. `/path` */
   to: string;
+  /** the sidebar heading this item sits under; items without one stay at the top */
+  group?: string;
 }
 
 /** The mark: a compass rose in a ring, drawn with currentColor so it follows the theme (navy on white, light navy on black). */
@@ -24,33 +26,60 @@ export function BrandMark({ className }: { className?: string }) {
   );
 }
 
-/** Desktop sidebar: 240px wide, 8 areas, the active one in soft blue. */
-export function Sidebar({ items, activeId, brand = 'אטלס הדאטה', className }: { items: NavItem[]; activeId?: string; brand?: string; className?: string }) {
+/**
+ * Desktop sidebar: 240px, sticky for the whole page height, grouped under small headings.
+ * `footer` is the profile block pinned to the bottom; the nav scrolls on its own when the window is short.
+ */
+export function Sidebar({
+  items,
+  activeId,
+  brand = 'אטלס הדאטה',
+  footer,
+  className,
+}: {
+  items: NavItem[];
+  activeId?: string;
+  brand?: string;
+  footer?: ReactNode;
+  className?: string;
+}) {
+  const groups: Array<{ name?: string; items: NavItem[] }> = [];
+  for (const it of items) {
+    const last = groups[groups.length - 1];
+    if (last && last.name === it.group) last.items.push(it);
+    else groups.push({ name: it.group, items: [it] });
+  }
   return (
-    <aside data-chrome="sidebar" className={cn('flex flex-col gap-0.5 border-e border-bd bg-s1 px-2.5 py-3', className)}>
-      <AppLink to="/" className="flex items-center gap-2 rounded-md px-2 pt-1 pb-3 text-t1 no-underline">
+    <aside data-chrome="sidebar" className={cn('flex flex-col px-2.5 pt-3', className)}>
+      <AppLink to="/" className="flex items-center gap-2 rounded-md px-2 pt-1 pb-4 text-t1 no-underline">
         <BrandMark />
-        <span className="text-md font-display">{brand}</span>
+        <span className="text-md font-display font-bold">{brand}</span>
       </AppLink>
-      <nav aria-label="אזורי האתר" className="flex flex-col gap-0.5">
-        {items.map((it) => {
-          const current = it.id === activeId;
-          return (
-            <AppLink
-              key={it.id}
-              to={it.to}
-              aria-current={current ? 'page' : undefined}
-              className={cn(
-                'motion-press flex items-center gap-2.5 rounded-md px-2.5 py-2 text-base font-semibold no-underline transition-colors [&_svg]:size-4.5 [&_svg]:shrink-0',
-                current ? 'bg-pri-s text-pri-ink' : 'text-t2 hover:bg-s2 hover:text-t1',
-              )}
-            >
-              {it.icon}
-              {it.label}
-            </AppLink>
-          );
-        })}
+      <nav aria-label="אזורי האתר" className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pb-3">
+        {groups.map((g, gi) => (
+          <div key={g.name ?? gi} role="group" aria-label={g.name} className="flex flex-col gap-0.5">
+            {g.name && <p className="m-0 px-2.5 pb-1 text-xs font-semibold text-t2">{g.name}</p>}
+            {g.items.map((it) => {
+              const current = it.id === activeId;
+              return (
+                <AppLink
+                  key={it.id}
+                  to={it.to}
+                  aria-current={current ? 'page' : undefined}
+                  className={cn(
+                    'motion-press flex items-center gap-2.5 rounded-sm border-s-2 px-2.5 py-2 text-base no-underline transition-colors [&_svg]:size-4.5 [&_svg]:shrink-0',
+                    current ? 'border-pri bg-pri-s font-semibold text-pri-ink' : 'border-transparent text-t2 hover:bg-s2 hover:text-t1',
+                  )}
+                >
+                  {it.icon}
+                  {it.label}
+                </AppLink>
+              );
+            })}
+          </div>
+        ))}
       </nav>
+      {footer && <div className="border-t border-bd py-3">{footer}</div>}
     </aside>
   );
 }

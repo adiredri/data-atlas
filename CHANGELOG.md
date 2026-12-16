@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Site shell (redesign D1): the top bar now ends in one round avatar that opens a menu (profile, progress, friends, personal settings, theme, accessibility panel, keyboard shortcuts, sign out; visitors get sign-in and sign-up), replacing the separate theme, accessibility and sign-in icons. The desktop sidebar is sticky for the full page height, grouped (learning, project and business, library, personal), marks the current page with a navy edge, and ends with a profile block. The "חסר לי כאן" button moved to the opposite edge so it no longer sits against the sidebar. `ui/Menu` gains `header`, `align`, label and checked entries; new `Avatar` primitive. The phone bottom bar is unchanged.
+
 ### Added
 - Profile backend (redesign D3a, migration 8): personal fields (first and last name, experience, company, links) for `profile_details`, an owner-only `profile_private` table (birth year, city), an uploaded-photo path on `profiles` with a public `avatars` Storage bucket (512 KB, own folder only), and a `change-password` Edge Function that re-checks the current password. pgTAP and e2e tests included. See `backend/SCHEMA.md`.
 - 40 more SQL arena problems `sql-108..147` (147 in total), interview-oriented and in Hebrew: window functions (LAG, running totals, moving average, NTILE, FIRST/LAST_VALUE), gaps-and-islands, SCD2 point-in-time joins, deduplication of versioned rows, reconciliation, pivots, recursive hierarchy. They use the existing eight datasets and are validated by running each solution on sqlite.

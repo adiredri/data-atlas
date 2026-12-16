@@ -7,6 +7,7 @@ export { Button, IconButton, type ButtonProps, type ButtonVariant, type ButtonSi
 export { Chip, Badge, StatusDot, DOMAIN_LABEL, DOMAIN_BG, type Domain, type Tone } from './Chip';
 export * from './Cards';
 export { Tabs, TabPanel, SegmentedControl, type TabItem } from './Tabs';
+export { Avatar, initialOf } from './Avatar';
 export { Menu, Popover, type MenuEntry } from './Menu';
 export { Modal, Sheet, type Detent } from './Modal';
 export { CommandPalette } from './CommandPalette';

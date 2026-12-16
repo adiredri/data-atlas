@@ -23,7 +23,9 @@ export interface FeatureManifest {
 export interface ShellSlots {
   accountMenu: ComponentType;
   notifications: ComponentType;
-  /** the theme switch and the accessibility panel button (WS-Q); the shell has a plain theme menu until then */
+  /** the profile block at the bottom of the desktop sidebar */
+  sidebarProfile: ComponentType;
+  /** superseded by the avatar menu (D1): the shell no longer renders it; kept so existing manifests still type-check */
   appearance: ComponentType;
 }
 

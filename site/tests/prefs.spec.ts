@@ -14,7 +14,8 @@ test.beforeEach(async ({ page }) => {
 const html = (page: Page) => page.locator('html');
 
 async function openPanel(page: Page) {
-  await page.getByRole('button', { name: 'נראות ונגישות' }).click();
+  await page.getByRole('button', { name: /החשבון של|התחברות והגדרות/ }).click();
+  await page.getByRole('menuitem', { name: /נראות ונגישות/ }).click();
   await expect(page.getByRole('dialog', { name: 'נראות ונגישות' })).toBeVisible();
 }
 
@@ -38,7 +39,7 @@ async function serious(page: Page) {
     .map((v) => `${v.id} (${v.impact}): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
 }
 
-test('the panel opens from the top bar and from Alt+Shift+A, and Esc closes it', async ({ page }) => {
+test('the panel opens from the avatar menu and from Alt+Shift+A, and Esc closes it', async ({ page }) => {
   await page.goto('/');
   await ready(page);
   await openPanel(page);
