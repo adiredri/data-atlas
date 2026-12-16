@@ -6,7 +6,7 @@ domains:
 - processing
 - cloud
 tier: 3
-icon: null
+icon: googledataflow
 aliases: []
 short: שירות מנוהל להרצת צינורות Apache Beam בעיבוד אצווה וזרם ב-GCP.
 long: null

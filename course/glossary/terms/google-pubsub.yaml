@@ -6,7 +6,7 @@ domains:
 - streaming
 - cloud
 tier: 3
-icon: null
+icon: googlepubsub
 aliases:
 - pubsub
 - google_pubsub

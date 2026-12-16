@@ -6,7 +6,7 @@ domains:
 - cloud
 - orchestration
 tier: 2
-icon: null
+icon: devicon:azuredatafactory
 aliases:
 - ADF
 - data factory

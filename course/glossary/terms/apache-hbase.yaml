@@ -5,7 +5,7 @@ kind: tool
 domains:
 - storage
 tier: 3
-icon: null
+icon: apachehbase
 aliases: []
 short: מסד עמודות רחב על גבי HDFS, למפתח-ערך בהיקפים עצומים. פחות נפוץ היום.
 long: null

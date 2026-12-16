@@ -6,7 +6,7 @@ domains:
 - processing
 - storage
 tier: 2
-icon: null
+icon: apachearrow
 aliases:
 - arrow
 short: פורמט זיכרון עמודתי משותף, שמאפשר להעביר נתונים בין מערכות וספריות בלי המרות יקרות.

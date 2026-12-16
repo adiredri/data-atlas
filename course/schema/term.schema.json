@@ -18,7 +18,7 @@
       "items": { "$ref": "common.schema.json#/$defs/termId" }
     },
     "tier": { "description": "1 core, 2 common, 3 advanced or niche.", "type": "integer", "minimum": 1, "maximum": 3 },
-    "icon": { "description": "Simple Icons slug, or null (the UI draws a monogram).", "type": ["string", "null"], "pattern": "^[a-z0-9]+$" },
+    "icon": { "description": "Simple Icons slug, `devicon:<name>`, or null (the UI draws a monogram).", "type": ["string", "null"], "pattern": "^(devicon:)?[a-z0-9]+$" },
     "aliases": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/nonEmptyString" } },
     "short": { "$ref": "common.schema.json#/$defs/hebrewText" },
     "long": {

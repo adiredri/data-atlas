@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { ArrowRight, BookOpen, Layers, TriangleAlert } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, EmptyState, IsoNode, Ltr, SkeletonBlock, ToolLogo } from '@/ui';
+import { AppLink, Badge, Button, Chip, EmptyState, Eyebrow, IsoNode, Ltr, SkeletonBlock } from '@/ui';
 import '@/features/lesson/prose.css';
 import './library.css';
 import { loadDomains, loadEntry, loadGlossary, loadLessonTitles, loadTerm } from './data';
+import { EntryMark } from './EntryMark';
 import { useIcons } from './icons';
-import { entryDomain, hasLogo, KIND_LABEL, TIER_LABEL } from './model';
+import { entryDomain, hasLogo, KIND_LABEL, sameName, TIER_LABEL } from './model';
 import { useAsync } from './useAsync';
 import { LinkedHtml, LinkedText, useBacklinks } from './linked';
 import type { GlossaryTerm } from './types';
@@ -47,26 +48,26 @@ export default function TermPage({ params }: { params: Record<string, string | u
   return (
     <article className="mx-auto grid min-w-0 max-w-prose grid-cols-[minmax(0,1fr)] gap-5 pb-8">
       <nav aria-label="ניווט">{backToLibrary}</nav>
-      <header className="grid gap-3">
-        <div className="flex items-center gap-3">
-          {logo && <ToolLogo name={t.en} icon={t.icon ? icons[t.icon] : undefined} />}
+      <header className="grid gap-4 border-b border-bd pb-5">
+        <div className="flex items-center gap-4">
+          <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="lg" />
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold leading-snug lg:text-3xl"><IsoNode>{t.he}</IsoNode></h1>
-            <Ltr as="div" className="block font-latin text-md text-t2">{t.en}</Ltr>
+            <Eyebrow>{KIND_LABEL[t.kind]}</Eyebrow>
+            <h1 className="font-display text-3xl leading-tight font-bold lg:text-4xl">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
+            {!sameName(t) && (logo ? <div className="text-md text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-mono text-sm text-t2">{t.en}</Ltr>)}
           </div>
         </div>
+        <p className="font-display text-xl leading-relaxed lg:text-2xl"><LinkedText text={t.short} selfId={t.id} /></p>
         <div className="flex flex-wrap items-center gap-1.5">
           {doms.map((d, i) => (
             <AppLink key={d.id} to={`/library?d=${d.id}`} className="no-underline">
               <Chip domain={i === 0 ? dom.ui : undefined}>{d.he}</Chip>
             </AppLink>
           ))}
-          <Badge>{KIND_LABEL[t.kind]}</Badge>
           <Badge>{TIER_LABEL[t.tier]}</Badge>
           {t.in_project && <Badge tone="ok">בפרויקט</Badge>}
           {t.used_by_site && <Badge tone="vio">באתר</Badge>}
         </div>
-        <p className="text-lg leading-relaxed"><LinkedText text={t.short} selfId={t.id} /></p>
         {t.aliases.length > 0 && (
           <p className="text-sm text-t2">
             נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>

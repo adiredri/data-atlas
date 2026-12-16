@@ -5,7 +5,7 @@ kind: tool
 domains:
 - devops
 tier: 2
-icon: null
+icon: devicon:azuredevops
 aliases:
 - ADO
 - azure pipelines

@@ -14,7 +14,7 @@ Hebrew sections: מה זה, מתי משתמשים, דוגמה, חלופות, ע�
 | `kind` | `term`, `tool`, `language`, `format` or `role`. |
 | `domains` | One or more ids from `domains.yaml`. The first one sets the card colour. |
 | `tier` | 1 core (every Data Engineer should know it), 2 common, 3 advanced or niche. |
-| `icon` | A Simple Icons slug that exists in `simple-icons@16.39.0`, or `null` (the UI draws a monogram). |
+| `icon` | A Simple Icons slug that exists in `simple-icons@16.39.0` (CC0), `devicon:<name>` for a brand Simple Icons dropped (the one-colour variant from the `devicon` package, MIT), or `null` (the UI draws the entry's domain symbol, never a letter). |
 | `aliases` | Spellings that search must match: Hebrew spellings, abbreviations, and the `snake_case` form of the id. |
 | `short` | One or two sentences in Hebrew. |
 | `long` | Path to the extended entry, relative to `course/`, or `null`. |

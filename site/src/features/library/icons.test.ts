@@ -9,7 +9,7 @@ describe('icons.data.json', () => {
   it('holds exactly the icon slugs the glossary uses (run `npm run gen:icons` when this fails)', () => {
     const used = new Set<string>();
     for (const name of readdirSync(termsDir)) {
-      const m = /^icon: ([a-z0-9]+)\s*$/m.exec(readFileSync(join(termsDir, name), 'utf8'));
+      const m = /^icon: ((?:devicon:)?[a-z0-9]+)\s*$/m.exec(readFileSync(join(termsDir, name), 'utf8'));
       if (m && m[1] !== 'null') used.add(m[1]!);
     }
     expect(Object.keys(data).sort()).toEqual([...used].sort());

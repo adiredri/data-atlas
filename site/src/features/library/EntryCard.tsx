@@ -1,71 +1,92 @@
-import { Badge, CardShell, Chip, IsoNode, Ltr, ToolLogo, type ToolIcon } from '@/ui';
+import { CardShell, IsoNode, Ltr, type ToolIcon } from '@/ui';
 import { cn } from '@/ui/cn';
-import { entryDomain, hasLogo, KIND_LABEL, TIER_LABEL } from './model';
+import { EntryMark } from './EntryMark';
+import { entryDomain, hasLogo, KIND_LABEL, sameName } from './model';
 import type { GlossaryDomain, GlossaryTerm } from './types';
 
 export const termHref = (id: string) => `/term/${id}`;
 
-/** "Same name in both languages" entries (Apache Spark) show the name once. */
-const sameName = (t: GlossaryTerm) => t.he.trim().toLowerCase() === t.en.trim().toLowerCase();
+interface Props {
+  term: GlossaryTerm;
+  domains: GlossaryDomain[];
+  icons: Record<string, ToolIcon>;
+}
 
-function Marks({ t }: { t: GlossaryTerm }) {
+/** The one meta line under a card: kind (bold), domain, and whether the project uses it. Plain text, no badges. */
+function MetaLine({ t, domainLabel }: { t: GlossaryTerm; domainLabel?: string }) {
   return (
-    <>
-      {t.in_project && <Badge tone="ok">בפרויקט</Badge>}
-      {t.used_by_site && <Badge tone="vio">באתר</Badge>}
-      {(t.has_long || t.long) && <Badge tone="brand">ערך מורחב</Badge>}
-    </>
+    <p className="mt-auto flex flex-wrap items-center gap-x-1.5 pt-1 text-xs text-t2">
+      <span className="font-semibold text-t1">{KIND_LABEL[t.kind]}</span>
+      {domainLabel && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>{domainLabel}</span>
+        </>
+      )}
+      {t.in_project && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span className="font-semibold text-pri-ink">בפרויקט</span>
+        </>
+      )}
+      {t.used_by_site && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>באתר</span>
+        </>
+      )}
+    </p>
   );
 }
 
-/** A card in the grid view. Tools, languages and formats get a logo tile (or a monogram); terms and roles are text cards. */
-export function EntryCard({ term: t, domains, icons }: { term: GlossaryTerm; domains: GlossaryDomain[]; icons: Record<string, ToolIcon> }) {
+/** Title block: Hebrew name in the display face, English name in mono beneath (tools lead with the English name they are known by). */
+function Names({ t, big }: { t: GlossaryTerm; big?: boolean }) {
+  const logo = hasLogo(t);
+  const size = big ? 'text-xl lg:text-2xl' : 'text-lg';
+  return (
+    <div className="min-w-0 flex-1">
+      <h3 className={cn('font-display font-bold leading-snug text-t1', size)}>{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h3>
+      {!sameName(t) && (logo ? <div className="truncate text-sm text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block truncate font-mono text-xs text-t2">{t.en}</Ltr>)}
+    </div>
+  );
+}
+
+/** A card in the grid view. Tools, languages and formats lead with a logo; everything else with its domain symbol. */
+export function EntryCard({ term: t, domains, icons }: Props) {
   const dom = entryDomain(t, domains);
   const logo = hasLogo(t);
-  const icon = t.icon ? icons[t.icon] : undefined;
   return (
-    <CardShell to={termHref(t.id)} strip={dom.ui} className="h-full">
+    <CardShell to={termHref(t.id)} className={cn('h-full gap-3', t.in_project && 'border-s-2 border-s-pri')}>
       <div className="flex items-start gap-3">
-        {logo && <ToolLogo name={t.en} icon={icon} />}
-        <div className="min-w-0 flex-1">
-          <h3 className="text-md font-semibold leading-snug">
-            {logo ? <Ltr className="font-latin">{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}
-          </h3>
-          {!sameName(t) && (logo ? <div className="truncate text-sm text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-latin text-sm text-t2">{t.en}</Ltr>)}
-        </div>
+        <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size={logo ? 'md' : 'sm'} />
+        <Names t={t} />
       </div>
-      <p className="line-clamp-2 text-sm text-t2">
+      <p className="line-clamp-2 text-sm leading-relaxed text-t2">
         <IsoNode>{t.short}</IsoNode>
       </p>
-      <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1">
-        {dom.label && <Chip domain={dom.ui}>{dom.label}</Chip>}
-        {t.kind !== 'term' && <Badge>{KIND_LABEL[t.kind]}</Badge>}
-        <Marks t={t} />
-      </div>
+      <MetaLine t={t} domainLabel={dom.label} />
     </CardShell>
   );
 }
 
 /** A row in the compact list view. */
-export function EntryRow({ term: t, domains, icons }: { term: GlossaryTerm; domains: GlossaryDomain[]; icons: Record<string, ToolIcon> }) {
+export function EntryRow({ term: t, domains, icons }: Props) {
   const dom = entryDomain(t, domains);
-  const icon = t.icon ? icons[t.icon] : undefined;
+  const logo = hasLogo(t);
   return (
-    <CardShell to={termHref(t.id)} className={cn('flex-row items-center gap-3 rounded-md p-2.5 lg:p-3')}>
-      <ToolLogo name={t.en} icon={icon} className="size-9" />
+    <CardShell to={termHref(t.id)} className={cn('flex-row items-center gap-3 rounded-md p-2.5 lg:p-3', t.in_project && 'border-s-2 border-s-pri')}>
+      <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="sm" />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2">
-          {hasLogo(t) ? <Ltr className="font-latin font-semibold">{t.en}</Ltr> : <span className="font-semibold"><IsoNode>{t.he}</IsoNode></span>}
-          {!sameName(t) &&
-            (hasLogo(t) ? <span className="text-sm text-t2"><IsoNode>{t.he}</IsoNode></span> : <Ltr className="font-latin text-sm text-t2">{t.en}</Ltr>)}
+          {logo ? <Ltr className="font-display text-md font-bold">{t.en}</Ltr> : <span className="font-display text-md font-bold"><IsoNode>{t.he}</IsoNode></span>}
+          {!sameName(t) && (logo ? <span className="text-sm text-t2"><IsoNode>{t.he}</IsoNode></span> : <Ltr className="font-mono text-xs text-t2">{t.en}</Ltr>)}
         </div>
         <p className="line-clamp-1 text-sm text-t2"><IsoNode>{t.short}</IsoNode></p>
       </div>
-      <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
-        {dom.label && <Chip domain={dom.ui}>{dom.label}</Chip>}
-        <Badge>{TIER_LABEL[t.tier]}</Badge>
-        {t.in_project && <Badge tone="ok">בפרויקט</Badge>}
-      </div>
+      <p className="hidden shrink-0 text-xs text-t2 sm:block">
+        <span className="font-semibold text-t1">{KIND_LABEL[t.kind]}</span>
+        {dom.label && <> · {dom.label}</>}
+      </p>
     </CardShell>
   );
 }

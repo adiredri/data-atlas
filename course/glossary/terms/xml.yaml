@@ -5,7 +5,7 @@ kind: format
 domains:
 - foundations
 tier: 3
-icon: null
+icon: xml
 aliases:
 - xml
 short: פורמט טקסט היררכי ותיק שנפוץ במערכות ארגוניות. מילולי יותר מ-JSON, ולכן מוחלף בהדרגה, אך עדיין
