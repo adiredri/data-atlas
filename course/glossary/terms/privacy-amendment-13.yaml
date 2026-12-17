@@ -1,0 +1,26 @@
+id: privacy-amendment-13
+en: Privacy Protection Law, Amendment 13
+he: תיקון 13 לחוק הגנת הפרטיות
+kind: term
+domains:
+- insurance
+- governance
+- security
+tier: 1
+icon: null
+aliases:
+- privacy amendment 13
+- תיקון 13
+- חוק הגנת הפרטיות
+- Israeli privacy law
+short: תיקון לחוק הגנת הפרטיות הישראלי שנכנס לתוקף באוגוסט 2025. מרחיב את הגדרת המידע האישי, מוסיף ממונה הגנת פרטיות וחיזק את האכיפה.
+long: null
+lessons: []
+see:
+- pii
+- data-governance
+- data-masking
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

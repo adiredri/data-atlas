@@ -11,9 +11,8 @@ aliases:
 - drift
 - שינוי סכמה
 - schema_drift
-short: 'מצב שבו המקור משנה את המבנה בלי להודיע: עמודה נוספת, שם שונה או טיפוס אחר. בפרויקט drift_report
-  מזהה אותו מול החוזה.'
-long: null
+short: 'מצב שבו המקור משנה את המבנה בלי להודיע: עמודה נוספת, שם שונה או טיפוס אחר. בפרויקט drift_report מזהה אותו מול החוזה.'
+long: library/schema-drift.md
 lessons:
 - m02-l3
 - m07-l4

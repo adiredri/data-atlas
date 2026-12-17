@@ -1,0 +1,24 @@
+id: team-topologies
+en: Team topologies
+he: מבנה צוותים
+kind: term
+domains:
+- roles
+- architecture
+tier: 3
+icon: null
+aliases:
+- team structure
+- topologies
+- team structure he
+short: 'ספר ורעיון שמתארים ארבעה סוגי צוותים: מוצר, פלטפורמה, תומך ומורכב. עוזר להחליט איך מארגנים צוותי נתונים.'
+long: null
+lessons: []
+see:
+- data-mesh
+- head-of-data
+- ceo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

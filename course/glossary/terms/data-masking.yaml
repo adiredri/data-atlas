@@ -11,9 +11,8 @@ aliases:
 - masking
 - מיסוך
 - data_masking
-short: 'הצגת ערך חלקי או מוסתר במקום ערך אמיתי, כמו ****1234, למי שאין לו הרשאה. בפרויקט: פונקציות mask
-  בשכבת ה-serving.'
-long: null
+short: 'הצגת ערך חלקי או מוסתר במקום ערך אמיתי, כמו ****1234, למי שאין לו הרשאה. בפרויקט: פונקציות mask בשכבת ה-serving.'
+long: library/data-masking.md
 lessons: []
 see:
 - pii

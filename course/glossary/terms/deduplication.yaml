@@ -10,9 +10,8 @@ aliases:
 - dedup
 - dedupe
 - כפילויות
-short: השארת שורה אחת לכל מפתח, בדרך כלל האחרונה, בעזרת ROW_NUMBER. הכרחי כי מקורות מוסרים אירועים יותר
-  מפעם אחת.
-long: null
+short: השארת שורה אחת לכל מפתח, בדרך כלל האחרונה, בעזרת ROW_NUMBER. הכרחי כי מקורות מוסרים אירועים יותר מפעם אחת.
+long: library/deduplication.md
 lessons:
 - m04-l5
 - m06-l2

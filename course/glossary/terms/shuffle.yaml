@@ -9,9 +9,8 @@ icon: null
 aliases:
 - שאפל
 - exchange
-short: העברת שורות בין מחשבים ברשת כדי שיגיעו למקום הנכון, למשל ב-join או groupBy. הפעולה היקרה ביותר
-  ב-Spark.
-long: null
+short: העברת שורות בין מחשבים ברשת כדי שיגיעו למקום הנכון, למשל ב-join או groupBy. הפעולה היקרה ביותר ב-Spark.
+long: library/shuffle.md
 lessons:
 - m04-l3
 see:

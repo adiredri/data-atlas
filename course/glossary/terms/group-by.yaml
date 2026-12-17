@@ -13,7 +13,7 @@ aliases:
 - agg
 - group_by
 short: חישוב ערך אחד לכל קבוצת שורות, כמו SUM, COUNT ו-AVG לפי סוכן או חודש. הבסיס של כל דוח.
-long: null
+long: library/group-by.md
 lessons:
 - m-1-l5
 - m04-l3

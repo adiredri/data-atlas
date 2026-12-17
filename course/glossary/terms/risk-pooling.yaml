@@ -1,0 +1,22 @@
+id: risk-pooling
+en: Risk pooling
+he: איגום סיכונים
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- pooling
+- פיזור סיכון
+short: 'הרעיון שמאחורי ביטוח: הרבה מבוטחים משלמים פרמיה קטנה, ומי שנפגע מקבל פיצוי גדול. הגדלת הקבוצה מקטינה את אי הוודאות.'
+long: null
+lessons: []
+see:
+- underwriting
+- reinsurance
+- actuary
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

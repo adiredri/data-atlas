@@ -1,0 +1,23 @@
+id: portfolio-project
+en: Portfolio project
+he: פרויקט תיק עבודות
+kind: term
+domains:
+- roles
+tier: 1
+icon: null
+aliases:
+- portfolio
+- תיק עבודות
+- side project
+short: 'פרויקט שמראה יכולת בפועל: קוד, מסמכי החלטה ותוצאה שאפשר להריץ. הפרויקט שהאתר הזה מלמד עליו הוא דוגמה כזאת.'
+long: null
+lessons: []
+see:
+- resume
+- adr
+- system-design-interview
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-17'

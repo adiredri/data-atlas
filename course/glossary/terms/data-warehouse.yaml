@@ -13,7 +13,7 @@ aliases:
 - מחסן
 - data_warehouse
 short: 'מסד נתונים אנליטי עם מבנה קבוע, מותאם לשאילתות ולדוחות. דוגמאות: Snowflake, BigQuery, Synapse.'
-long: null
+long: library/data-warehouse.md
 lessons:
 - m00-l3
 see:

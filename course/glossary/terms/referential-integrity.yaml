@@ -12,7 +12,7 @@ aliases:
 - orphan records
 - רשומות יתומות
 short: כל מפתח זר מצביע על שורה שקיימת. כשהיא נשברת נוצרות רשומות יתומות, למשל תשלום לסוכן שלא קיים.
-long: null
+long: library/referential-integrity.md
 lessons: []
 see:
 - foreign-key

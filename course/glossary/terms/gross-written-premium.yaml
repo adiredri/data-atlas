@@ -1,0 +1,23 @@
+id: gross-written-premium
+en: Gross written premium (GWP)
+he: פרמיה ברוטו שנכתבה
+kind: term
+domains:
+- insurance
+tier: 1
+icon: null
+aliases:
+- GWP
+- פרמיה שנכתבה
+- written premium
+short: סך הפרמיות של פוליסות שנחתמו בתקופה, לפני הפחתת ביטוח משנה ולפני שמחשבים כמה מהן כבר "הורווחה".
+long: null
+lessons: []
+see:
+- earned-premium
+- insurance-premium
+- reinsurance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

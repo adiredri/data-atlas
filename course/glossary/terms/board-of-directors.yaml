@@ -1,0 +1,21 @@
+id: board-of-directors
+en: Board of directors
+he: דירקטוריון
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- board
+- דירקטוריון
+short: גוף שממנה את ההנהלה ומפקח עליה בשם הבעלים. בחברות ביטוח הוא אחראי גם על בקרה וניהול סיכונים.
+long: null
+lessons: []
+see:
+- ceo
+- c-level
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,24 @@
+id: solvency-ii
+en: Solvency II
+he: Solvency II
+kind: term
+domains:
+- insurance
+- governance
+tier: 1
+icon: null
+aliases:
+- solvency2
+- סולבנסי 2
+- כושר פירעון
+short: משטר הון אירופי שקובע כמה הון חברת ביטוח חייבת להחזיק יחסית לסיכוניה. בישראל נקבע משטר הון על בסיס אותו רעיון.
+long: null
+lessons: []
+see:
+- ifrs-17
+- capital-market-authority
+- reinsurance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

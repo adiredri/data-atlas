@@ -1,0 +1,21 @@
+id: salary-negotiation
+en: Salary negotiation
+he: משא ומתן על שכר
+kind: term
+domains:
+- roles
+tier: 2
+icon: null
+aliases:
+- שכר
+- הצעת שכר
+short: שיחה על שכר, בונוס, מניות ותנאים אחרי הצעה. מתכוננים עם טווח שוק ועם הישגים מוכחים.
+long: null
+lessons: []
+see:
+- career-ladder
+- hiring-plan
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

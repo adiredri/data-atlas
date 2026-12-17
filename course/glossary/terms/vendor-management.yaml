@@ -1,0 +1,21 @@
+id: vendor-management
+en: Vendor management
+he: ניהול ספקים
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- ניהול ספקים וחוזים
+short: 'בחירה, חוזה ומעקב אחרי ספקים וכלים: מחיר, SLA, יציאה מהחוזה. חלק יומיומי מעבודת Head of Data.'
+long: null
+lessons: []
+see:
+- vendor-lock-in
+- budget
+- head-of-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

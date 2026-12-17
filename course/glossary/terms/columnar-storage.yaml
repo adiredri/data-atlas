@@ -12,7 +12,7 @@ aliases:
 - עמודתי
 - column-oriented
 short: שומר כל עמודה ברצף במקום כל שורה. שאילתה אנליטית קוראת רק את העמודות שהיא צריכה, והדחיסה יעילה יותר.
-long: null
+long: library/columnar-storage.md
 lessons: []
 see:
 - apache-parquet

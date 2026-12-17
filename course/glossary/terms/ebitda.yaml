@@ -1,0 +1,22 @@
+id: ebitda
+en: EBITDA
+he: EBITDA
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- רווח תפעולי לפני פחת
+- operating profit
+short: רווח לפני ריבית, מס, פחת והפחתות. מדד נפוץ לרווחיות תפעולית וליחס שוויים של חברות.
+long: null
+lessons: []
+see:
+- profit-and-loss
+- revenue
+- gross-margin
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

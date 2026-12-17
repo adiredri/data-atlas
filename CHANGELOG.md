@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Glossary and library (content W1b): a new `insurance` domain with 55 new entries across insurance (policy lifecycle, premium types, commission and agent hierarchy, loss and combined ratio, reinsurance, IFRS 17, Solvency II, the Israeli Capital Market Authority, privacy law amendment 13), business finance (P&L, EBITDA, cash flow, vendor management), roles (MLOps, AI engineer, solution architect) and career (resume, portfolio project, system design interview, salary negotiation, mentoring). Nine existing insurance entries also join the domain, and `chargeback` gets the alias clawback. 60 more core entries now have a long library page (data modeling, SQL, medallion layers, processing, security, KPIs, insurance), each linked to real platform files. The library marks the new domain with an umbrella symbol. No files renamed or removed.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

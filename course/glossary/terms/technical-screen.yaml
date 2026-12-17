@@ -1,0 +1,22 @@
+id: technical-screen
+en: Technical screen
+he: סינון טכני
+kind: term
+domains:
+- roles
+tier: 2
+icon: null
+aliases:
+- phone screen
+- סינון ראשוני
+- ראיון טלפוני
+short: ראיון קצר ראשון, בדרך כלל SQL או Python, שבודק רמה בסיסית לפני סבב ארוך.
+long: null
+lessons: []
+see:
+- live-coding-interview
+- take-home-assignment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

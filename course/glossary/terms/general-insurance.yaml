@@ -1,0 +1,24 @@
+id: general-insurance
+en: General insurance
+he: ביטוח כללי
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- non-life insurance
+- property and casualty
+- ביטוח כללי (אלמנטרי)
+- אלמנטרי
+short: 'ביטוח לא-חיים: רכב, דירה, אחריות. בדרך כלל פוליסות שנתיות שמתחדשות, ותביעות תכופות יחסית.'
+long: null
+lessons: []
+see:
+- life-insurance
+- policy
+- claims
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

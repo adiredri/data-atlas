@@ -5,6 +5,7 @@ kind: role
 domains:
 - business
 - roles
+- insurance
 tier: 2
 icon: null
 aliases:

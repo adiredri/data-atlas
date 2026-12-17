@@ -1,0 +1,23 @@
+id: claims-adjuster
+en: Claims adjuster
+he: בודק תביעות (שמאי)
+kind: role
+domains:
+- insurance
+- roles
+tier: 3
+icon: null
+aliases:
+- loss adjuster
+- שמאי ביטוח
+- מטפל תביעות
+short: מי שבודק תביעה, מעריך את הנזק וממליץ כמה לשלם. עבודתו יוצרת את נתוני התביעות.
+long: null
+lessons: []
+see:
+- claims
+- insurance-fraud
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

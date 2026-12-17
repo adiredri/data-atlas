@@ -11,9 +11,8 @@ aliases:
 - table formats
 - open table formats
 - table_format
-short: שכבת מטא-דאטה מעל קבצי Parquet שהופכת אוסף קבצים לטבלה עם טרנזקציות, סכמה ו-time travel. Delta,
-  Iceberg ו-Hudi.
-long: null
+short: שכבת מטא-דאטה מעל קבצי Parquet שהופכת אוסף קבצים לטבלה עם טרנזקציות, סכמה ו-time travel. Delta, Iceberg ו-Hudi.
+long: library/table-format.md
 lessons:
 - m03-l1
 see:

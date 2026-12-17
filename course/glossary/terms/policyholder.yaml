@@ -1,0 +1,24 @@
+id: policyholder
+en: Policyholder
+he: בעל פוליסה
+kind: term
+domains:
+- insurance
+tier: 1
+icon: null
+aliases:
+- מבוטח
+- policy holder
+- insured
+- בעל הפוליסה
+short: 'מי שהפוליסה רשומה על שמו ומשלם את הפרמיה. לא תמיד הוא המבוטח עצמו: למשל מעסיק שמבטח את עובדיו.'
+long: null
+lessons: []
+see:
+- policy
+- insurance-premium
+- claims
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

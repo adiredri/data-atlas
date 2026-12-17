@@ -11,9 +11,8 @@ aliases:
 - ETL
 - ELT
 - extract transform load
-short: ETL ממיר לפני הטעינה ליעד. ELT טוען קודם את הנתון הגולמי וממיר בתוך היעד. ב-Lakehouse מודרני עובדים
-  בעיקר ב-ELT.
-long: null
+short: ETL ממיר לפני הטעינה ליעד. ELT טוען קודם את הנתון הגולמי וממיר בתוך היעד. ב-Lakehouse מודרני עובדים בעיקר ב-ELT.
+long: library/elt.md
 lessons: []
 see:
 - pipeline

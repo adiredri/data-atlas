@@ -8,9 +8,8 @@ tier: 1
 icon: null
 aliases:
 - דשבורד
-short: 'מסך שמרכז ויזואליזציות ומדדים מרכזיים. דשבורד טוב עונה על שאלה אחת ברורה ונשען על טבלת Gold מוכנה.
-  בפרויקט: sql/dashboard.'
-long: null
+short: 'מסך שמרכז ויזואליזציות ומדדים מרכזיים. דשבורד טוב עונה על שאלה אחת ברורה ונשען על טבלת Gold מוכנה. בפרויקט: sql/dashboard.'
+long: library/dashboard.md
 lessons:
 - m-1-l9
 see:

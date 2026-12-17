@@ -10,7 +10,7 @@ aliases:
 - denormalize
 - שטוח
 short: 'הכנסה מכוונת של כפילות לטבלה כדי לחסוך צירופים ולהאיץ שאילתות אנליטיות. המחיר: קשה יותר לעדכן.'
-long: null
+long: library/denormalization.md
 lessons: []
 see:
 - normalization

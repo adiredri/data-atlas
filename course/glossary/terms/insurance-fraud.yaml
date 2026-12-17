@@ -1,0 +1,23 @@
+id: insurance-fraud
+en: Insurance fraud
+he: הונאת ביטוח
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- claims fraud
+- תביעת סרק
+- הונאות
+short: תביעה או מכירה שמבוססות על מידע כוזב. מקרה שימוש קלאסי לזיהוי חריגים וללמידת מכונה.
+long: null
+lessons: []
+see:
+- claims
+- claims-adjuster
+- machine-learning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

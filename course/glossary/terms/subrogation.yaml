@@ -1,0 +1,21 @@
+id: subrogation
+en: Subrogation
+he: תחלוף
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- שיפוי חוזר
+- recovery
+short: זכות חברת הביטוח, אחרי ששילמה תביעה, לדרוש את הכסף מהאחראי לנזק. מקור להכנסה שמופיעה בנתוני התביעות.
+long: null
+lessons: []
+see:
+- claims
+- claims-adjuster
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

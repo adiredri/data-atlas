@@ -12,9 +12,8 @@ aliases:
 - delta load
 - טעינה מצטברת
 - incremental_load
-short: קליטה או עיבוד של מה שהשתנה מאז הפעם הקודמת בלבד, בעזרת watermark או CDC. מהירה וזולה, אבל דורשת
-  טיפול בנתונים מאחרים.
-long: null
+short: קליטה או עיבוד של מה שהשתנה מאז הפעם הקודמת בלבד, בעזרת watermark או CDC. מהירה וזולה, אבל דורשת טיפול בנתונים מאחרים.
+long: library/incremental-load.md
 lessons:
 - m02-l2
 - m06-l1

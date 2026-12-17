@@ -4,13 +4,14 @@ he: פוליסה
 kind: term
 domains:
 - business
+- insurance
 tier: 1
 icon: null
 aliases:
 - פוליסת ביטוח
 - insurance policy
 short: ההסכם בין חברת הביטוח למבוטח, שמגדיר מה מכוסה, לכמה זמן ובאיזה מחיר.
-long: null
+long: library/policy.md
 lessons: []
 see:
 - insurance-premium

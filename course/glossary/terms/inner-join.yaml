@@ -11,7 +11,7 @@ aliases:
 - join
 - inner
 short: צירוף שמחזיר רק שורות שיש להן התאמה בשתי הטבלאות. שורה בלי התאמה נעלמת.
-long: null
+long: library/inner-join.md
 lessons:
 - m21-l3
 see:

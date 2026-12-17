@@ -11,7 +11,7 @@ aliases:
 - data catalog entry
 - מילון מונחים עסקי
 short: 'תיעוד של כל טבלה ועמודה: שם, משמעות, סוג, בעלים ומקור. בלעדיו כל אחד מנחש.'
-long: null
+long: library/data-dictionary.md
 lessons:
 - m42-l1
 see:

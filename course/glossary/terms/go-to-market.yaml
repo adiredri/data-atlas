@@ -1,0 +1,21 @@
+id: go-to-market
+en: Go-to-market (GTM)
+he: אסטרטגיית כניסה לשוק
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- GTM
+- go to market
+short: 'התוכנית איך מוצר מגיע ללקוחות: ערוצי מכירה, תמחור, שיווק. בביטוח, הערוץ הוא לרוב סוכנים ומתווכים.'
+long: null
+lessons: []
+see:
+- insurance-broker
+- revenue
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,24 @@
+id: profit-and-loss
+en: Profit and loss statement (P&L)
+he: דוח רווח והפסד
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- P&L
+- income statement
+- דוח רווח והפסד
+- PnL
+short: דוח שמראה הכנסות פחות הוצאות בתקופה והרווח שנשאר. מנהל נתונים צריך לדעת איפה הצוות והפלטפורמה נמצאים בו.
+long: null
+lessons: []
+see:
+- revenue
+- ebitda
+- cost-center
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,21 @@
+id: unearned-premium-reserve
+en: Unearned premium reserve
+he: רזרבה לפרמיה שטרם הורווחה
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- UPR
+- unearned premium
+short: החלק מהפרמיה ששולם אבל מתייחס לתקופה עתידית. החברה מחויבת לכסות אותו ולכן מחזיקה אותו כהתחייבות.
+long: null
+lessons: []
+see:
+- earned-premium
+- technical-reserves
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

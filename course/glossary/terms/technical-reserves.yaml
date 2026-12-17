@@ -1,0 +1,23 @@
+id: technical-reserves
+en: Technical reserves
+he: רזרבות ביטוחיות
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- insurance reserves
+- התחייבויות ביטוחיות
+- reserves
+short: הסכומים שחברת הביטוח מחזיקה כדי לשלם תביעות עתידיות מפוליסות קיימות. הערכתם היא עבודת אקטוארים.
+long: null
+lessons: []
+see:
+- ibnr
+- actuary
+- ifrs-17
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

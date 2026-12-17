@@ -1,0 +1,25 @@
+id: agent-hierarchy
+en: Agent hierarchy
+he: היררכיית סוכנים
+kind: term
+domains:
+- insurance
+tier: 1
+icon: null
+aliases:
+- agent hierarchy
+- upline
+- downline
+- מבנה סוכנויות
+- סוכן ראשי
+short: 'מבנה העבודה של רשת מכירות: סוכן, מנהל שלו, סוכנות. הוא קובע מי מקבל עמלה ועמלת על.'
+long: null
+lessons: []
+see:
+- override-commission
+- commission
+- insurance-agent
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-17'

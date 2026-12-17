@@ -11,7 +11,7 @@ aliases:
 - decoupled storage
 - compute storage separation
 short: הנתונים יושבים באחסון זול ומשותף, והחישוב מופעל ונכבה בנפרד. אפשר להגדיל כל צד לבד ולשלם רק על מה שרץ.
-long: null
+long: library/storage-compute-separation.md
 lessons:
 - m15-l1
 see:
