@@ -11,7 +11,8 @@ aliases:
 - holdout
 short: הפרדת הנתונים לחלק שהמודל לומד ממנו ולחלק שלא ראה, כדי להעריך ביצועים אמיתיים.
 long: null
-lessons: []
+lessons:
+- m16-l5
 see:
 - overfitting
 - machine-learning

@@ -13,7 +13,8 @@ aliases:
 short: 'סקירה סטטיסטית של טבלה: שיעור NULL, ערכים ייחודיים, מינימום ומקסימום. הצעד הראשון לפני שכותבים
   בדיקות.'
 long: null
-lessons: []
+lessons:
+- m07-l1
 see:
 - data-quality
 in_project: false

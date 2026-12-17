@@ -15,7 +15,8 @@ aliases:
 short: היכולת להתמודד עם יותר נתונים או משתמשים על ידי הוספת משאבים. אופקית (עוד מחשבים) או אנכית (מחשב
   חזק יותר).
 long: null
-lessons: []
+lessons:
+- m40-l3
 see:
 - distributed-computing
 in_project: false

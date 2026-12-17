@@ -10,7 +10,8 @@ aliases:
 - spark_task
 short: 'יחידת העבודה הקטנה ביותר ב-Spark: פעולה אחת על מחיצה אחת. מספר המשימות נקבע לפי מספר המחיצות, והן רצות במקביל על ה-executors.'
 long: null
-lessons: []
+lessons:
+- m04-l3
 see:
 - driver-executor
 - repartition-coalesce

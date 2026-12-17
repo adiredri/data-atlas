@@ -10,7 +10,8 @@ icon: snowflake
 aliases: []
 short: stream עוקב אחרי שינויים בטבלה, ו-task מריץ SQL בתזמון. יחד הם מאפשרים עיבוד מצטבר בתוך Snowflake.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - snowflake
 - cdc

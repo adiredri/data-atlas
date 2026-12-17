@@ -10,7 +10,8 @@ aliases:
 - lead time
 short: הזמן מרגע שמתחילים משימה ועד שהיא מסתיימת. מדד לקצב הצוות ולמקומות שבהם עבודה תקועה.
 long: null
-lessons: []
+lessons:
+- m41-l1
 see:
 - kanban
 - wip-limit

@@ -14,7 +14,8 @@ aliases:
 short: זמן אמת אמיתי הוא מילישניות והוא נדיר בדאטה. "כמעט זמן אמת" הוא שניות עד דקות, ובדרך כלל זה מה
   שהעסק באמת צריך.
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - stream-processing
 - batch-processing

@@ -14,7 +14,8 @@ aliases:
 short: בונה מודלים סטטיסטיים ולמידת מכונה כדי לחזות ולהסביר. תלוי בנתונים נקיים ובפיצ׳רים אמינים שמהנדס
   הנתונים מספק.
 long: null
-lessons: []
+lessons:
+- m17-l1
 see:
 - machine-learning
 - ml-engineer

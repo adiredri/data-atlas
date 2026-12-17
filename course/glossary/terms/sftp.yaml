@@ -12,7 +12,8 @@ aliases:
 - secure file transfer
 short: העברת קבצים מאובטחת לשרת. מקור נפוץ בעולם הביטוח והבנקאות, שבו שותפים משאירים קבצי CSV בתיקייה.
 long: null
-lessons: []
+lessons:
+- m01-l2
 see:
 - csv
 - atomic-delivery

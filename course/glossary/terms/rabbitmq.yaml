@@ -9,7 +9,8 @@ icon: rabbitmq
 aliases: []
 short: מתווך הודעות מבוסס תורים, נפוץ באפליקציות לתקשורת בין שירותים. שונה מ-Kafka שהוא יומן אירועים.
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - message-broker
 - apache-kafka

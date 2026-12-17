@@ -10,7 +10,8 @@ aliases:
 - snowflaking
 short: ממד שפוצל לכמה טבלאות מנורמלות. חוסך מקום אך מוסיף צירופים, ולכן ברוב המקרים מעדיפים סכמת כוכב.
 long: null
-lessons: []
+lessons:
+- m05-l4
 see:
 - snowflake-schema
 - normalization

@@ -11,7 +11,8 @@ aliases:
 - capacity_planning
 short: הערכת המשאבים שהמערכת תצטרך בעתיד לפי צמיחה בנפח ובעומס. מונעת גם קריסה וגם בזבוז.
 long: null
-lessons: []
+lessons:
+- m15-l5
 see:
 - capacity-estimation
 - autoscaling

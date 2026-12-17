@@ -10,7 +10,8 @@ aliases:
 - customer retention
 short: היכולת להשאיר לקוחות או משתמשים לאורך זמן. הצד המשלים של churn.
 long: null
-lessons: []
+lessons:
+- m47-l3
 see:
 - churn
 - cohort-analysis

@@ -14,7 +14,8 @@ aliases:
 - privacy
 short: 'כל נתון שמזהה אדם: שם, ת"ז, טלפון, אימייל. חייב הגנה, מיסוך, הרשאות מצומצמות ויכולת מחיקה. בפרויקט: מסומן בחוזים.'
 long: library/pii.md
-lessons: []
+lessons:
+- m06-l4
 see:
 - data-masking
 - gdpr

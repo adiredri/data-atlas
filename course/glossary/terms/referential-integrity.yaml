@@ -13,7 +13,8 @@ aliases:
 - רשומות יתומות
 short: כל מפתח זר מצביע על שורה שקיימת. כשהיא נשברת נוצרות רשומות יתומות, למשל תשלום לסוכן שלא קיים.
 long: library/referential-integrity.md
-lessons: []
+lessons:
+- m07-l2
 see:
 - foreign-key
 - dq-gate

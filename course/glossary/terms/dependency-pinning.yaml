@@ -12,7 +12,8 @@ aliases:
 - pip freeze
 short: קביעת גרסה מדויקת לכל תלות, כדי שהבנייה תהיה זהה בכל מחשב ובכל זמן, גם כשיוצאת גרסה חדשה.
 long: null
-lessons: []
+lessons:
+- m11-l6
 see:
 - dependency-conflict
 - python-wheel

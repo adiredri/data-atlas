@@ -11,7 +11,8 @@ aliases:
 - lakeflow_connect
 short: מחברים מנוהלים של Databricks לקליטה ממערכות כמו Salesforce ומסדי נתונים, כחלק מחבילת Lakeflow.
 long: null
-lessons: []
+lessons:
+- m01-l4
 see:
 - databricks
 - fivetran

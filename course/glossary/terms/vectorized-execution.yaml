@@ -11,7 +11,8 @@ aliases:
 - vectorization
 short: המנוע מעבד קבוצות של ערכים בבת אחת במקום שורה אחרי שורה, ומנצל טוב יותר את המעבד.
 long: null
-lessons: []
+lessons:
+- m04-l7
 see:
 - columnar-storage
 - apache-spark

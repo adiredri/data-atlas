@@ -11,7 +11,8 @@ aliases:
 - ltv
 short: הערכה כמה הכנסה לקוח צפוי להביא לאורך כל קשרו עם החברה. עוזרת להחליט כמה כדאי להשקיע ברכישתו.
 long: null
-lessons: []
+lessons:
+- m43-l4
 see:
 - churn
 - roi

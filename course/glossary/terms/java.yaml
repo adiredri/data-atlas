@@ -12,7 +12,8 @@ aliases:
 short: 'שפה על ה-JVM שעליה בנויות מערכות רבות בעולם הדאטה: Kafka, Hadoop, Flink ו-Spark (שרצים על ה-JVM).
   חשוב להכיר ברמה של קריאת שגיאות.'
 long: null
-lessons: []
+lessons:
+- m29-l1
 see:
 - scala
 - apache-kafka

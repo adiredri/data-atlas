@@ -14,7 +14,8 @@ aliases:
 short: מסד הנתונים היחסי של Microsoft. נפוץ מאוד בארגונים בישראל, ושפת השאילתות שלו היא T-SQL. מקור נפוץ
   לדאטה ב-BI.
 long: null
-lessons: []
+lessons:
+- m25-l1
 see:
 - relational-database
 - power-bi

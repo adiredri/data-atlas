@@ -12,7 +12,8 @@ aliases:
 - ג׳ופיטר
 short: מחברת שמשלבת קוד, תוצאות והסברים. נפוצה לחקר נתונים ולמידה.
 long: null
-lessons: []
+lessons:
+- m30-l2
 see:
 - python
 - databricks

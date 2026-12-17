@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: התנהגות של scheduler שמריץ גם את מרווחי הזמן שהוחמצו מאז תאריך ההתחלה. נוח להשלמה, אבל בלי שליטה יכול להפעיל מאות הרצות.
 long: null
-lessons: []
+lessons:
+- m08-l5
 see:
 - backfill
 - apache-airflow

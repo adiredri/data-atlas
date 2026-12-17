@@ -10,7 +10,8 @@ aliases:
 - sensors
 short: משימה שממתינה לתנאי חיצוני, כמו הגעת קובץ, ורק אז מאפשרת לתלויות להמשיך.
 long: null
-lessons: []
+lessons:
+- m08-l2
 see:
 - sensor
 - apache-airflow

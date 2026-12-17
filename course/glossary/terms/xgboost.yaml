@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: ספריית gradient boosting על עצי החלטה, ידועה בדיוק גבוה על נתונים טבלאיים. לרוב בחירה ראשונה לבעיות סיווג וחיזוי על נתונים מובנים.
 long: null
-lessons: []
+lessons:
+- m16-l5
 see:
 - scikit-learn
 - feature-engineering

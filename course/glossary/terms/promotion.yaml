@@ -11,7 +11,8 @@ aliases:
 - קידום בדרגה
 short: מעבר לדרגה או תפקיד בכיר יותר. סולם קריירה ברור מגדיר מה נדרש בכל דרגה, ממהנדס לארכיטקט.
 long: null
-lessons: []
+lessons:
+- m16-l2
 see:
 - performance-review
 - career-ladder

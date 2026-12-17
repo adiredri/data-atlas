@@ -16,7 +16,8 @@ aliases:
 short: 'שלושת עמודי התצפית: לוגים (מה קרה), מדדים (כמה ומתי) ו-traces (מסלול בקשה). בדאטה מוסיפים נפח,
   עדכניות ואיכות.'
 long: null
-lessons: []
+lessons:
+- m32-l7
 see:
 - data-observability
 - alerting

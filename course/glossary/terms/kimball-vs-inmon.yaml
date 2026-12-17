@@ -13,7 +13,8 @@ aliases:
 - bottom-up top-down
 short: שתי גישות לבניית מחסן נתונים. קימבול בונה data marts מימדיים ומחבר ביניהם. אינמון בונה קודם מחסן מנורמל מרכזי ומפיק ממנו marts.
 long: null
-lessons: []
+lessons:
+- m05-l4
 see:
 - star-schema
 - data-warehouse

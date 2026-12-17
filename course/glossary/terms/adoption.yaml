@@ -12,7 +12,8 @@ aliases:
 - usage
 short: מידה שבה המשתמשים אכן משתמשים במוצר. מדד חשוב למוצרי נתונים, שנבנים לשמש ולא לשבת.
 long: null
-lessons: []
+lessons:
+- m43-l3
 see:
 - data-product
 - change-management

@@ -14,7 +14,8 @@ aliases:
 short: מודל תכנות אחד לעיבוד batch ו-streaming שרץ על כמה מנועים, כמו Dataflow ו-Flink. פחות נפוץ מ-Spark
   ומ-Flink.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - apache-flink
 - apache-spark

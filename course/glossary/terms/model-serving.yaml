@@ -11,7 +11,8 @@ aliases:
 - endpoint
 short: הפעלת מודל כשירות שאפשר לקרוא לו מיישומים, עם סקיילינג, ניטור וגרסאות.
 long: null
-lessons: []
+lessons:
+- m10-l6
 see:
 - inference
 - mlops

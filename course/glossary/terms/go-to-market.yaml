@@ -11,7 +11,8 @@ aliases:
 - go to market
 short: 'התוכנית איך מוצר מגיע ללקוחות: ערוצי מכירה, תמחור, שיווק. בביטוח, הערוץ הוא לרוב סוכנים ומתווכים.'
 long: null
-lessons: []
+lessons:
+- m19-l3
 see:
 - insurance-broker
 - revenue

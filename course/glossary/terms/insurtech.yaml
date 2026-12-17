@@ -11,7 +11,8 @@ aliases:
 - InsurTech
 short: 'חברות טכנולוגיה שמשנות את הביטוח: מכירה דיגיטלית, תמחור לפי נתונים, תביעות אוטומטיות.'
 long: null
-lessons: []
+lessons:
+- m19-l4
 see:
 - underwriting
 - claims

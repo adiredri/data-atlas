@@ -14,7 +14,8 @@ aliases:
 short: מודל שהוכשר על כמויות טקסט עצומות ומסוגל להבין ולייצר שפה, קוד ותשובות. Claude, GPT ו-Gemini הם
   דוגמאות.
 long: library/llm.md
-lessons: []
+lessons:
+- m16-l3
 see:
 - rag
 - vector-database

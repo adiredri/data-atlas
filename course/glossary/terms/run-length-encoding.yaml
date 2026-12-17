@@ -10,7 +10,8 @@ aliases:
 - run_length_encoding
 short: דחיסה ששומרת ערך וכמה פעמים הוא חוזר ברצף, במקום לשמור כל חזרה. עובדת היטב על עמודות ממוינות.
 long: null
-lessons: []
+lessons:
+- m26-l6
 see:
 - dictionary-encoding
 - compression

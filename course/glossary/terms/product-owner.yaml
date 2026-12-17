@@ -13,7 +13,8 @@ aliases:
 - scrum product owner
 short: התפקיד ב-Scrum שאחראי על ה-backlog וקובע סדר עדיפויות. לעיתים אותו אדם כמו מנהל המוצר.
 long: null
-lessons: []
+lessons:
+- m41-l4
 see:
 - product-manager
 - backlog

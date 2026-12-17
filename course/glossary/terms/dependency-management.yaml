@@ -10,7 +10,8 @@ aliases:
 - dependency_management
 short: קביעה ונעילה של הספריות שהפרויקט צריך ובאילו גרסאות, כדי שהסביבה תהיה שחזורית. קובץ lock מבטיח אותן גרסאות בכל מכונה.
 long: null
-lessons: []
+lessons:
+- m11-l6
 see:
 - dependency-pinning
 - dependency-conflict

@@ -12,7 +12,8 @@ aliases:
 - openid connect
 short: תקן להרשאה שמאפשר לאפליקציה לקבל גישה מוגבלת לחשבון בלי לקבל את הסיסמה. OIDC מוסיף עליו זיהוי משתמש.
 long: null
-lessons: []
+lessons:
+- m11-l5
 see:
 - authentication
 - jwt

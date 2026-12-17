@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: שירות עיבוד זרם מנוהל ב-Azure עם שפת SQL, שקורא מ-Event Hubs.
 long: null
-lessons: []
+lessons:
+- m14-l3
 see:
 - azure-event-hubs
 - stream-processing

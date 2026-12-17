@@ -10,7 +10,8 @@ aliases:
 - nifi
 short: כלי העברת נתונים עם ממשק גרפי לבניית זרימות בין מערכות, עם ניטור ושמירה על מקור הנתונים.
 long: null
-lessons: []
+lessons:
+- m02-l1
 see:
 - ingestion
 - apache-kafka

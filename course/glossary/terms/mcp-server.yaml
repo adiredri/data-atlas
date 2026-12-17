@@ -11,7 +11,8 @@ aliases:
 - mcp tools
 short: שרת שמציג כלים ומקורות מידע בפרוטוקול MCP, כך שכל אפליקציית AI תואמת יכולה להשתמש בהם.
 long: null
-lessons: []
+lessons:
+- m45-l5
 see:
 - mcp
 - ai-agent

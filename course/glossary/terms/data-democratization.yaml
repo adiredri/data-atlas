@@ -11,7 +11,8 @@ aliases:
 - democratization
 short: נגישות לנתונים לכל מי שצריך אותם, בכפוף להרשאות, כדי לקבל החלטות מהירות יותר.
 long: null
-lessons: []
+lessons:
+- m18-l7
 see:
 - self-service-analytics
 - data-governance

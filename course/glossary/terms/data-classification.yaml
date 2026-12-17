@@ -14,7 +14,8 @@ aliases:
 short: 'הצמדת תגיות לעמודות וטבלאות (PII, פיננסי, פנימי) כדי שמדיניות הגנה תחול אוטומטית לפי הסיווג. בפרויקט:
   tag_sql.'
 long: null
-lessons: []
+lessons:
+- m10-l5
 see:
 - pii
 - data-governance

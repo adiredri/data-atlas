@@ -10,7 +10,8 @@ aliases:
 - סקאלה
 short: השפה שבה נכתב Spark. היום רוב העבודה עם Spark נעשית ב-Python, ו-Scala נשארה בעיקר למערכות ותיקות.
 long: null
-lessons: []
+lessons:
+- m-1-l6
 see:
 - apache-spark
 - java

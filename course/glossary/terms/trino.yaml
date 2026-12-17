@@ -11,7 +11,8 @@ aliases:
 - פרסטו
 short: 'מריץ SQL על הרבה מקורות בבת אחת, בלי להעתיק אותם: אגם, מסדי נתונים ו-Kafka.'
 long: null
-lessons: []
+lessons:
+- m04-l3
 see:
 - apache-iceberg
 - data-lake

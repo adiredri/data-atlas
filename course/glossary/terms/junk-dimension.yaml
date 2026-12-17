@@ -10,7 +10,8 @@ aliases:
 - junk dim
 short: ממד אחד שאוסף כמה דגלים ואינדיקטורים קטנים מטבלת העובדות, כדי לא ליצור הרבה ממדים זעירים.
 long: null
-lessons: []
+lessons:
+- m05-l1
 see:
 - dimension
 - fact-table

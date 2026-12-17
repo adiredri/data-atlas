@@ -10,7 +10,8 @@ aliases:
 - data_aware_scheduling
 short: תזמון שמפעיל משימה כשנתוני הקלט שלה התעדכנו, ולא לפי שעון. מצמצם הרצות מיותרות ופותר תלויות בין צוותים.
 long: null
-lessons: []
+lessons:
+- m08-l2
 see:
 - workflow-trigger
 - sensor

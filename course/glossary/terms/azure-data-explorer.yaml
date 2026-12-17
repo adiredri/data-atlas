@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: שירות אנליטי של Azure לניתוח מהיר של לוגים וטלמטריה, עם שפת השאילתות KQL.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - observability-logs
 - microsoft-azure

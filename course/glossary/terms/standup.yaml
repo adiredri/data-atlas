@@ -12,7 +12,8 @@ aliases:
 - דיילי
 short: 'פגישה קצרה יומית של הצוות: מה עשיתי, מה אעשה, מה חוסם. שומרת על סנכרון בלי ישיבות ארוכות.'
 long: null
-lessons: []
+lessons:
+- m41-l4
 see:
 - sprint
 - retrospective

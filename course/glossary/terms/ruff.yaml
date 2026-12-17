@@ -13,7 +13,8 @@ aliases:
 - lint
 short: בודק סגנון קוד (linter) ומעצב מהיר מאוד ל-Python. בפרויקט הוא רץ ב-CI ובכלי pre-commit.
 long: null
-lessons: []
+lessons:
+- m11-l1
 see:
 - python
 - ci-cd

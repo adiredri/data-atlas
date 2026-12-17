@@ -12,7 +12,8 @@ aliases:
 - ארכיטקט
 short: מתרגם דרישה עסקית לתכנון טכני שלם עם כלים, עלויות וסיכונים. מגיע לעתים מול לקוח או הנהלה.
 long: null
-lessons: []
+lessons:
+- m45-l8
 see:
 - data-architect
 - ai-solution-architect

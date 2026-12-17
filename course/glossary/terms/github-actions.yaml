@@ -12,7 +12,8 @@ aliases:
 - github_actions
 short: 'מריץ בדיקות ופריסה אוטומטית על כל שינוי בקוד. בפרויקט: CI עם pytest ופריסה ל-Databricks.'
 long: library/github-actions.md
-lessons: []
+lessons:
+- m11-l4
 see:
 - ci-cd
 - github

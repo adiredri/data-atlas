@@ -11,7 +11,8 @@ aliases:
 - cash flow statement
 short: כסף שנכנס ויוצא בפועל. חברה יכולה להיות רווחית על הנייר ולהיגמר לה המזומן, ולכן מנהלים עוקבים אחריו.
 long: null
-lessons: []
+lessons:
+- m18-l5
 see:
 - profit-and-loss
 - budget

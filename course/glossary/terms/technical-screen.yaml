@@ -12,7 +12,8 @@ aliases:
 - ראיון טלפוני
 short: ראיון קצר ראשון, בדרך כלל SQL או Python, שבודק רמה בסיסית לפני סבב ארוך.
 long: null
-lessons: []
+lessons:
+- m17-l3
 see:
 - live-coding-interview
 - take-home-assignment

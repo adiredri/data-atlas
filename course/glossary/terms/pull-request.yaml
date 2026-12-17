@@ -11,7 +11,8 @@ aliases:
 - merge request
 short: הצעה למזג שינויים מענף לענף, שמאפשרת לאחרים לבדוק את הקוד, להריץ בדיקות ולהגיב לפני המיזוג.
 long: null
-lessons: []
+lessons:
+- m-1-l7
 see:
 - git-branch
 - code-review

@@ -12,7 +12,8 @@ aliases:
 - trigger once
 short: הרצת זרם שמעבד את כל הנתונים שהצטברו ונעצר. מאפשר להשתמש ב-checkpoint ובקוד סטרימינג בתזמון של Job רגיל.
 long: null
-lessons: []
+lessons:
+- m02-l4
 see:
 - checkpoint
 - micro-batch

@@ -11,7 +11,8 @@ aliases:
 - data_clean_room
 short: סביבה מבוקרת שבה שני צדדים מריצים ניתוח משותף על נתונים שלהם בלי שאף צד יראה את הנתונים הגולמיים של השני.
 long: null
-lessons: []
+lessons:
+- m10-l7
 see:
 - data-sharing
 - delta-sharing

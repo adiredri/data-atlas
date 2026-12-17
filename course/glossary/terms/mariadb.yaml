@@ -9,7 +9,8 @@ icon: mariadb
 aliases: []
 short: מסד יחסי בקוד פתוח שפוצל מ-MySQL ותואם לו ברובו.
 long: null
-lessons: []
+lessons:
+- m-1-l4
 see:
 - mysql
 - relational-database

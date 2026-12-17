@@ -14,7 +14,8 @@ aliases:
 - business_intelligence
 short: דוחות ודשבורדים שמסכמים את מצב העסק לפי נתונים. זו נקודת ההתחלה שלך, ושכבת ה-Gold בנויה בשבילה.
 long: library/business-intelligence.md
-lessons: []
+lessons:
+- m47-l5
 see:
 - power-bi
 - star-schema

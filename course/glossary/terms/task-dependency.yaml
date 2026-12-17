@@ -14,7 +14,8 @@ aliases:
 short: 'כלל שאומר שמשימה B רצה רק אחרי ש-A הסתיימה (בהצלחה, או בכל מצב, לפי ההגדרה). בפרויקט: depends_on
   ו-run_if.'
 long: null
-lessons: []
+lessons:
+- m08-l1
 see:
 - dag
 - orchestration

@@ -12,7 +12,8 @@ aliases:
 - oracle_database
 short: מסד נתונים יחסי ארגוני וותיק, נפוץ בארגונים גדולים ובמערכות ליבה. מקור CDC קלאסי לצנרת אנליטית.
 long: null
-lessons: []
+lessons:
+- m-1-l4
 see:
 - relational-database
 - cdc

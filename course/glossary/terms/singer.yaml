@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: 'מפרט קוד פתוח לשליפת נתונים: tap קורא ממקור, target כותב ליעד, והם מדברים דרך הפלט הסטנדרטי בהודעות JSON. Meltano בנוי עליו.'
 long: null
-lessons: []
+lessons:
+- m32-l3
 see:
 - meltano
 - airbyte

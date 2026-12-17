@@ -10,7 +10,8 @@ icon: databricks
 aliases: []
 short: Databricks כשירות מנוהל על Azure, משולב עם ADLS ו-Entra ID. הפריסה הנפוצה ביותר ב-Azure.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - databricks
 - microsoft-azure

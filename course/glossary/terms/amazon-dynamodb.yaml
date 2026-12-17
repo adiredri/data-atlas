@@ -12,7 +12,8 @@ aliases:
 - dynamo
 short: מסד מפתח-ערך ומסמכים מנוהל של AWS, בנוי לעומסי קריאה וכתיבה גדולים בהשהיה נמוכה. מתאים ליישומים, פחות לניתוח.
 long: null
-lessons: []
+lessons:
+- m26-l4
 see:
 - nosql
 - amazon-web-services

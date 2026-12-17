@@ -11,7 +11,8 @@ aliases:
 - memory store
 short: מנגנון ששומר ידע בין שיחות או משימות, כמו הערות וקבצים, כי המודל עצמו לא זוכר בין הרצות.
 long: null
-lessons: []
+lessons:
+- m45-l3
 see:
 - context-engineering
 - claude-md

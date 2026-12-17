@@ -11,7 +11,8 @@ aliases:
 - partition elimination
 short: המנוע קורא רק את המחיצות שהתנאי בשאילתה יכול להתאים להן, ומדלג על השאר.
 long: null
-lessons: []
+lessons:
+- m24-l4
 see:
 - partitioning
 - predicate-pushdown

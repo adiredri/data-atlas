@@ -11,7 +11,8 @@ aliases:
 - incremental extract
 short: שליפה מלאה מעתיקה את כל הטבלה בכל פעם. שליפת שינויים לוקחת רק מה שהשתנה מאז הפעם הקודמת.
 long: null
-lessons: []
+lessons:
+- m02-l2
 see:
 - full-load
 - incremental-load

@@ -11,7 +11,8 @@ aliases:
 - serving
 short: שימוש במודל מאומן כדי לקבל תוצאה על קלט חדש, בניגוד לאימון. עלות והשהיית ההסקה קובעות את התמחור והחוויה.
 long: null
-lessons: []
+lessons:
+- m13-l3
 see:
 - latency
 - model-serving

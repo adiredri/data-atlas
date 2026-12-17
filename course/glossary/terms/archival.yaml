@@ -11,7 +11,8 @@ aliases:
 - ארכיון
 short: העברת נתונים שאין בהם שימוש שוטף לאחסון זול, תוך שמירה על היכולת לשחזר אותם.
 long: null
-lessons: []
+lessons:
+- m48-l4
 see:
 - retention-policy
 - hot-warm-cold

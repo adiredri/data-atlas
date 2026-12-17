@@ -11,7 +11,8 @@ aliases:
 - dataset versioning
 short: שמירת גרסאות של נתונים כמו שמורים גרסאות של קוד, כדי לשחזר תוצאה או לחזור למצב קודם.
 long: null
-lessons: []
+lessons:
+- m25-l6
 see:
 - time-travel
 - delta-lake

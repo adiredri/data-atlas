@@ -10,7 +10,8 @@ aliases:
 - redis
 short: מאגר מפתח-ערך בזיכרון, מהיר מאוד, משמש למטמון ולתורים. כמעט אף פעם לא מקור אנליטי עיקרי.
 long: null
-lessons: []
+lessons:
+- m15-l5
 see:
 - nosql
 in_project: false

@@ -14,7 +14,8 @@ aliases:
 - טוקן
 short: 'אסימון חתום שמכיל פרטי משתמש ותוקף, ושהלקוח שולח עם כל בקשה כדי להוכיח מי הוא. השרת מאמת את החתימה בלי לפנות למסד. באתר: Supabase מנפיק JWT אחרי התחברות.'
 long: library/jwt.md
-lessons: []
+lessons:
+- m32-l8
 see:
 - authentication
 - authorization

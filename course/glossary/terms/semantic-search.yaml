@@ -11,7 +11,8 @@ aliases:
 - similarity search
 short: חיפוש לפי משמעות ולא לפי מילים זהות. משווים וקטורי embedding וממיינים לפי דמיון.
 long: null
-lessons: []
+lessons:
+- m16-l3
 see:
 - embedding
 - vector-database

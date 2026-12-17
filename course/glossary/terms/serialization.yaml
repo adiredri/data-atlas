@@ -13,7 +13,8 @@ aliases:
 short: 'הפיכת אובייקט בזיכרון לרצף בתים שאפשר לשמור או לשלוח, והחזרה ממנו. פורמטים: JSON, Avro, Protobuf,
   Parquet.'
 long: null
-lessons: []
+lessons:
+- m32-l3
 see:
 - apache-avro
 - json

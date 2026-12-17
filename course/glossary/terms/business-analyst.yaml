@@ -12,7 +12,8 @@ aliases:
 - אנליסט תהליכים
 short: מתרגם צורך עסקי לדרישות מדויקות, בודק תהליכים ומבקש נתונים. לעיתים הלקוח הפנימי הראשון של צוות נתונים.
 long: null
-lessons: []
+lessons:
+- m40-l2
 see:
 - data-analyst
 - acceptance-criteria

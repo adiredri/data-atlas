@@ -12,7 +12,8 @@ aliases:
 - קו"ח
 short: מסמך של עמוד או שניים שמציג ניסיון והישגים. בנתונים מדגישים תוצאות מדידות ולא רק רשימת כלים.
 long: null
-lessons: []
+lessons:
+- m17-l2
 see:
 - portfolio-project
 - technical-screen

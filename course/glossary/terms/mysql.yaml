@@ -10,7 +10,8 @@ aliases:
 - mariadb
 short: מסד נתונים יחסי פתוח נפוץ מאוד באתרים וביישומים. כמו PostgreSQL, הוא מקור נפוץ ל-CDC.
 long: null
-lessons: []
+lessons:
+- m26-l6
 see:
 - postgresql
 - relational-database

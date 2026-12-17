@@ -12,7 +12,8 @@ aliases:
 - תוספת
 short: 'שינוי בפוליסה קיימת באמצע התקופה: כיסוי חדש, שינוי סכום או כתובת. בנתונים זו גרסה חדשה של אותה פוליסה.'
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - policy
 - policy-lifecycle

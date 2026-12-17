@@ -10,7 +10,8 @@ aliases:
 - דאק
 short: מסד SQL אנליטי שרץ בתוך התהליך, בלי שרת. קורא Parquet ו-CSV ישירות ומהיר מאוד על מחשב אחד.
 long: library/duckdb.md
-lessons: []
+lessons:
+- m25-l2
 see:
 - apache-spark
 - pandas

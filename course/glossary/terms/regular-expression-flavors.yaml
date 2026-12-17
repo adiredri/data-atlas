@@ -12,7 +12,8 @@ aliases:
 - rlike
 short: דרך לתאר תבניות טקסט. כל מנוע תומך בגרסה מעט שונה, ולכן צריך לבדוק את התחביר בכל שפה.
 long: null
-lessons: []
+lessons:
+- m32-l5
 see:
 - regex
 - string-function

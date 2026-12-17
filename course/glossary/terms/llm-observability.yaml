@@ -12,7 +12,8 @@ aliases:
 - llmops
 short: 'תיעוד כל קריאה למודל: פרומפט, תשובה, כלים, עלות והשהיה, כדי לחקור תקלות ולהעריך איכות לאורך זמן.'
 long: null
-lessons: []
+lessons:
+- m45-l7
 see:
 - observability-logs
 - evals

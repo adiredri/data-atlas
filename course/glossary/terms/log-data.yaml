@@ -11,7 +11,8 @@ aliases:
 - log_data
 short: 'שורות שמערכות כותבות על מה שקרה בהן: בקשות, שגיאות ופעולות. מקור נתונים גדול ופחות מובנה, ובסיס לניטור ולחקירת תקלות.'
 long: null
-lessons: []
+lessons:
+- m32-l7
 see:
 - logging
 - structured-logging

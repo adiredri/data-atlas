@@ -16,7 +16,8 @@ aliases:
 short: branch הוא קו עבודה נפרד, commit הוא נקודת שמירה, ו-Pull Request הוא בקשה למזג שינויים שעוברת בדיקה
   וסקירה. כך הפרויקט הזה נבנה.
 long: null
-lessons: []
+lessons:
+- m-1-l7
 see:
 - git
 - ci-cd

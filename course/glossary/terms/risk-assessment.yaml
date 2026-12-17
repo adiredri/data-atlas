@@ -11,7 +11,8 @@ aliases:
 - risk analysis
 short: זיהוי סיכונים, דירוג לפי הסתברות והשפעה, ובחירת טיפול. בביטוח זה גם הלב העסקי, לא רק ניהול פרויקט.
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - risk-register
 - underwriting

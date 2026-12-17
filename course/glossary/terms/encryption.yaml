@@ -13,7 +13,8 @@ aliases:
 short: 'at rest: הקבצים מוצפנים באחסון. in transit: התקשורת מוצפנת (TLS). שני אלה הם ברירת מחדל בספקי
   ענן גדולים.'
 long: null
-lessons: []
+lessons:
+- m10-l4
 see:
 - secrets-management
 in_project: false

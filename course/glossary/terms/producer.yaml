@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: רכיב ששולח הודעות לנושא (topic) במערכת כמו Kafka. מחליט לאיזו מחיצה ללכת ומה רמת האישור שנדרשת.
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - consumer-group
 - topic

@@ -11,7 +11,8 @@ aliases:
 - m2m
 short: טבלה שפותרת קשר רבים-לרבים בין עובדה לממד, למשל סוכן שמשויך לכמה סוכנויות.
 long: null
-lessons: []
+lessons:
+- m05-l2
 see:
 - dimension
 - foreign-key

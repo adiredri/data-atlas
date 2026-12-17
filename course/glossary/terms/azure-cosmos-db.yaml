@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: מסד נתונים מבוזר גלובלית של Azure עם כמה מודלים, בהם מסמכים ומפתח-ערך, בהשהיה נמוכה.
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - nosql
 - microsoft-azure

@@ -10,7 +10,8 @@ aliases:
 - compacted topic
 short: ב-Kafka שומרים רק את ההודעה האחרונה לכל מפתח. מתאים לנושא שמייצג מצב נוכחי, ולא סדרת אירועים.
 long: null
-lessons: []
+lessons:
+- m29-l4
 see:
 - topic
 - tombstone

@@ -11,7 +11,8 @@ aliases:
 - multi repo
 short: כל הקוד של כמה רכיבים בריפו אחד. מקל על שינויים חוצי רכיבים, ודורש CI שמריץ רק מה שהשתנה.
 long: null
-lessons: []
+lessons:
+- m50-l12
 see:
 - git
 - ci-cd

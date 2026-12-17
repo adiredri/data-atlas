@@ -11,7 +11,8 @@ aliases:
 - feature creation
 short: יצירת עמודות חדשות מהנתונים הגולמיים שהמודל יכול ללמוד מהן, כמו סכום עמלות ב-30 הימים האחרונים.
 long: null
-lessons: []
+lessons:
+- m16-l1
 see:
 - feature-store
 - machine-learning

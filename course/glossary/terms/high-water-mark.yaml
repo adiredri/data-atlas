@@ -11,7 +11,8 @@ aliases:
 - last loaded timestamp
 short: הערך האחרון שנקלט, למשל חותמת זמן או מזהה, ששומרים כדי שהטעינה הבאה תתחיל ממנו.
 long: null
-lessons: []
+lessons:
+- m06-l1
 see:
 - incremental-load
 - watermark

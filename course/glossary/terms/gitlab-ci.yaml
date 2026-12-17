@@ -11,7 +11,8 @@ aliases:
 - gitlab_ci
 short: מנגנון ה-CI/CD המובנה של GitLab. הרעיון זהה ל-GitHub Actions, וההגדרות נכתבות בקובץ .gitlab-ci.yml.
 long: null
-lessons: []
+lessons:
+- m11-l4
 see:
 - ci-cd
 - github-actions

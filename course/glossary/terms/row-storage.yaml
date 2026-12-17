@@ -10,7 +10,8 @@ aliases:
 - row_storage
 short: פורמט קובץ שבו שורה שלמה נשמרת ברצף, כמו Avro או CSV. טוב לכתיבה ולקריאת רשומות שלמות, פחות לשאילתות אנליטיות על עמודות בודדות.
 long: null
-lessons: []
+lessons:
+- m26-l6
 see:
 - row-oriented-storage
 - apache-avro

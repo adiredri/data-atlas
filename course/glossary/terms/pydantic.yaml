@@ -11,7 +11,8 @@ aliases:
 short: ספריית Python שמאמתת נתונים לפי הגדרת טיפוסים, ומשמשת הרבה לאימות הגדרות וקלט API. מקבילה בעולם
   הקוד לחוזה נתונים.
 long: null
-lessons: []
+lessons:
+- m35-l2
 see:
 - python
 - data-contract

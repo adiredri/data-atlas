@@ -11,7 +11,8 @@ aliases:
 - monte_carlo
 short: פלטפורמת data observability מסחרית שמזהה חריגות בעדכניות, נפח וסכמה באופן אוטומטי ושולחת התראות.
 long: null
-lessons: []
+lessons:
+- m12-l1
 see:
 - data-observability
 - anomaly-detection
