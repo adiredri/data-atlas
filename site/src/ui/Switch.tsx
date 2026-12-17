@@ -36,7 +36,7 @@ export function Switch({
     >
       <S.Thumb
         className={cn(
-          'grid size-6 place-items-center rounded-full bg-white text-pri shadow-2 transition-[inset-inline-start,width] duration-300 ease-spring',
+          'grid size-6 place-items-center rounded-full bg-on-sys text-pri shadow-2 transition-[inset-inline-start,width] duration-300 ease-spring',
           'absolute top-1 inset-s-1 group-active:w-7 data-[state=checked]:inset-s-6 group-data-[state=checked]:group-active:inset-s-5',
         )}
       >

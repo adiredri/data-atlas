@@ -12,16 +12,16 @@ export type TileSize = 's' | 'm' | 'l' | 'xl';
 
 const TONE: Record<TileTone, string> = {
   navy: 'bg-pri text-on-pri',
-  blue: 'bg-sys-blue text-white',
-  green: 'bg-sys-green text-white',
-  orange: 'bg-sys-orange text-white',
-  red: 'bg-sys-red text-white',
-  indigo: 'bg-sys-indigo text-white',
-  teal: 'bg-sys-teal text-white',
-  pink: 'bg-sys-pink text-white',
-  purple: 'bg-sys-purple text-white',
-  yellow: 'bg-sys-yellow text-black',
-  gray: 'bg-t3 text-white',
+  blue: 'bg-sys-blue text-on-sys',
+  green: 'bg-sys-green text-on-sys',
+  orange: 'bg-sys-orange text-on-sys',
+  red: 'bg-sys-red text-on-sys',
+  indigo: 'bg-sys-indigo text-on-sys',
+  teal: 'bg-sys-teal text-on-sys',
+  pink: 'bg-sys-pink text-on-sys',
+  purple: 'bg-sys-purple text-on-sys',
+  yellow: 'bg-sys-yellow text-on-sys',
+  gray: 'bg-t3 text-on-sys',
 };
 const SIZE: Record<TileSize, string> = {
   s: 'size-7.5 rounded-sm [&_svg]:size-4',
@@ -93,7 +93,7 @@ export function Surface({ className, children, as: Tag = 'div' }: { className?: 
 /** A small round tick for a finished step (the green check of "done"). */
 export function DoneCheck({ className }: { className?: string }) {
   return (
-    <span aria-hidden="true" className={cn('inline-grid size-5.5 shrink-0 place-items-center rounded-full bg-ok text-white', className)}>
+    <span aria-hidden="true" className={cn('inline-grid size-5.5 shrink-0 place-items-center rounded-full bg-ok text-on-sys', className)}>
       <Check className="size-3.5" strokeWidth={3.4} />
     </span>
   );

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Clock, Map as MapIcon } from 'lucide-react';
-import { AppLink, Button, EmptyState, IconForward, IsoNode, ProgressRing, SkeletonBlock, useDevice } from '@/ui';
+import { AppLink, Button, EmptyState, IconForward, IsoNode, PhoneNavBar, ProgressRing, SkeletonBlock, useDevice } from '@/ui';
 import { Surface, Tile } from '@/ui/kit';
 import { ROLE_TRACKS } from './curriculum';
 import { content } from './content';
@@ -72,6 +72,33 @@ export default function PathPage({ params }: { params: { module?: string } }) {
       <ProgressRing value={pct} label={`התקדמות במסלול: ${pct}%`} />
     </Surface>
   );
+
+  if (device === 'phone' && params.module && modules.some((m) => m.id === params.module)) {
+    const done = moduleDone(sel, p);
+    const mp = done.total ? Math.round((done.done / done.total) * 100) : 0;
+    const firstOpen = sel.lessons.find((l) => !p.lessons[l.id]?.completed);
+    return (
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
+        <PhoneNavBar title={<IsoNode>{sel.title_he}</IsoNode>} heading to="/path" backLabel="חזרה למפת הלמידה" />
+        <header className="grid justify-items-center gap-2 text-center">
+          <Tile icon={v.icon} tone={v.tone} size="xl" />
+          <p className="text-sm text-t2">
+            {selStation ? `${done.total} שיעורים` : ''}
+            {selColumn ? ` · שלב ${selColumn.stage.he}` : ''}
+          </p>
+          <ProgressRing small value={mp} label={`התקדמות בפרק: ${mp}%`} />
+        </header>
+        <LessonList module={sel} p={p} nextLessonId={firstOpen?.id ?? null} />
+        {firstOpen && (
+          <AppLink to={`/lesson/${firstOpen.id}`} className="no-underline">
+            <Button tabIndex={-1} className="w-full" icon={<IconForward />}>
+              {done.done > 0 ? 'להמשיך' : 'להתחיל'}
+            </Button>
+          </AppLink>
+        )}
+      </div>
+    );
+  }
 
   if (device === 'phone') {
     return (
