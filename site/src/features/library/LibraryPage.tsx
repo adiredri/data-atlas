@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { BookOpen, Layers, Search, SearchX, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
 import { Button, EmptyState, IconExpand, Modal, SegmentedControl, SkeletonBlock, Switch, useDevice } from '@/ui';
@@ -88,7 +88,7 @@ export default function LibraryPage() {
   const filters = useMemo(() => filtersFromParams(params), [params]);
   const [shown, setShown] = useState({ key: '', n: PAGE });
   const [sheet, setSheet] = useState<'domain' | 'more' | null>(null);
-  const [sel, setSel] = useState<string | null>(null);
+  const [pick, setPick] = useState<{ key: string; id: string } | null>(null);
   const [width, setWidth] = useState(readWidth);
   const wrap = useRef<HTMLDivElement>(null);
   const items = useMemo(() => (glossary.status === 'ready' ? prepare(glossary.value.terms) : []), [glossary]);
@@ -107,10 +107,6 @@ export default function LibraryPage() {
     }
   }, []);
 
-  useEffect(() => {
-    setSel(null);
-  }, [params]);
-
   if (glossary.status === 'loading') return <SkeletonBlock lines={8} className="py-6" onRetry={() => setTick((n) => n + 1)} />;
   if (glossary.status === 'failed')
     return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את המילון" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>} />;
@@ -125,7 +121,9 @@ export default function LibraryPage() {
   const page = visible.slice(0, limit);
   const tools = page.filter(hasLogo);
   const concepts = page.filter((t) => !hasLogo(t));
-  const selected = sel ?? visible[0]?.id ?? null;
+  // a pick belongs to the filters it was made under: changing them goes back to the first entry
+  const selected = (pick?.key === key ? pick.id : null) ?? tools[0]?.id ?? concepts[0]?.id ?? null;
+  const setSel = (id: string) => setPick({ key, id });
   const domLabel = (id: string) => domains.find((d) => d.id === id)?.he ?? id;
   const moreCount = (filters.tier !== 'all' ? 1 : 0) + (filters.inProject ? 1 : 0) + (filters.letter ? 1 : 0) + (filters.sort !== 'popular' ? 1 : 0);
 
@@ -222,7 +220,7 @@ export default function LibraryPage() {
         <div ref={wrap} className="grid items-start gap-0" style={{ gridTemplateColumns: `${width}px 1rem minmax(0,1fr)` }}>
           {list}
           <Divider width={width} onChange={saveWidth} wrap={wrap} />
-          <aside aria-label="פרטי הערך" className="sticky top-4 max-h-[calc(100dvh-2rem)] min-w-0 overflow-y-auto rounded-xl border border-bd bg-fill-2 p-4">
+          <aside aria-label="פרטי הערך" className="sticky top-4 split-panel min-w-0 overflow-y-auto rounded-xl border border-bd bg-fill-2 p-4">
             {selected ? <TermView key={selected} id={selected} /> : null}
           </aside>
         </div>

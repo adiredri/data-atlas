@@ -77,7 +77,7 @@
     background-color: var(--fill-2);
   }
   .piano-row:hover [data-mark] {
-    transform: translateY(-2px) rotate(-6deg) scale(1.06);
+    transform: translateY(calc(var(--spacing) * -0.5)) rotate(-6deg) scale(1.06);
   }
   .piano-list li:hover + li > .piano-row,
   .piano-list li:has(+ li:hover) > .piano-row {
@@ -125,4 +125,8 @@
 .split-handle {
   cursor: col-resize;
   touch-action: none;
+}
+
+.split-panel {
+  max-height: calc(100dvh - 2rem);
 }
