@@ -69,3 +69,112 @@
   skills: [observability, architecture]
   terms: [finops, cost-optimization, serverless, data-lifecycle]
   verified: "2026-12-15"
+- id: iq-design-06
+  round: system-design
+  level: 4
+  roles: [architect, head]
+  q: 'תכננו מערכת דוחות חודשית לרגולטור: מה הדרישות הלא-פונקציונליות החשובות?'
+  model_answer: דיוק לאגורה, עקיבות מדיווח למקור, שחזוריות לפי תאריך, אבטחה והרשאות, זמן סיום מובטח (SLA סגירה) ושמירה לפי חוק. מתכננים אחסון עם time travel או snapshots לדוחות, lineage, בקרות התאמה, ותהליך שינוי מבוקר. הדרישות הלא-פונקציונליות מכתיבות את הארכיטקטורה יותר מהפיצ׳רים.
+  rubric: [דרישות לא-פונקציונליות, שחזוריות ועקיבות, בקרות, SLA סגירה]
+  skills: [architecture, governance]
+  terms: [non-functional-requirements, audit-trail, time-travel, reconciliation, sla]
+  lessons: [m15-l1]
+  verified: '2026-12-17'
+- id: iq-design-07
+  round: system-design
+  level: 4
+  roles: [architect]
+  q: איך מתכננים פלטפורמת נתונים שעומדת בעלייה פי 10 בנפח?
+  model_answer: 'מזהים צווארי בקבוק צפויים (מקור, אחסון, shuffle, יעד), מפרידים אחסון וחישוב, בוחרים אחסון אובייקטים עם חלוקה ופורמט עמודתי, ובודקים עומס בנפח מדומה. מונעים skew וקבצים קטנים, משתמשים בעיבוד אינקרמנטלי ובתורים לספיגת פיקים. בודקים גם עלות: סקיילינג שמעלה עלות לינארית הוא בסדר, אקספוננציאלי לא.'
+  rubric: [צווארי בקבוק, הפרדת אחסון וחישוב, אינקרמנטלי, עלות]
+  skills: [architecture]
+  terms: [scalability, storage-compute-separation, incremental-load, capacity-planning]
+  lessons: [m15-l1]
+  verified: '2026-12-17'
+- id: iq-design-08
+  round: system-design
+  level: 4
+  roles: [architect]
+  q: איך תבחרו בין שכבת הגשה ב-SQL warehouse לבין API מבוסס שירות?
+  model_answer: SQL warehouse מתאים לאנליטיקה, BI ושאילתות חופשיות. API או מסד תפעולי מתאים כשיש צורך בהשהיה נמוכה ובמקביליות גבוהה על אותן שאילתות חוזרות (למשל נתון בממשק משתמש). לרוב מחשבים מראש טבלת הגשה מצטברת ומעבירים אותה למאגר מתאים. מגדירים SLA, מקביליות ועלות לכל דפוס.
+  rubric: [שני דפוסי שימוש, טבלת הגשה מחושבת, SLA ועלות]
+  skills: [architecture, serving]
+  terms: [api-serving, denormalized-serving-table, latency, oltp-olap]
+  lessons: [m13-l3]
+  verified: '2026-12-17'
+- id: iq-design-09
+  round: system-design
+  level: 5
+  roles: [architect, head]
+  q: איך מתכננים מעבר מ-data warehouse ישן ל-lakehouse, ומה סדר הפעולות?
+  model_answer: 'ממפים נכסים וצרכנים, בוחרים פרוסה ראשונה (דוח קריטי), בונים במקביל וקובעים בדיקות התאמה כמותיות. מעבירים צרכנים בהדרגה, מקפיאים שינויים בישן. קובעים קריטריוני יציאה ותאריך כיבוי, ובינתיים מנהלים כפילות עלות. מסמנים סיכונים: לוגיקה לא מתועדת במערכת הישנה, ביצועים ו-SLA.'
+  rubric: [מיפוי וסדר, הרצה מקבילה, יציאה, סיכוני לוגיקה לא מתועדת]
+  skills: [architecture]
+  terms: [database-migration, reconciliation, lakehouse, data-warehouse]
+  lessons: [m15-l1]
+  verified: '2026-12-17'
+- id: iq-design-10
+  round: system-design
+  level: 4
+  roles: [architect]
+  q: איך מתכננים סביבות dev, test ו-prod לנתונים?
+  model_answer: 'הפרדת סביבות לפי catalog או workspace, נתונים סינתטיים או מדגם מוסווה ב-dev, תשתית וקוד זהים בכל סביבה (IaC), וקידום באמצעות CI. מגבילים הרשאות prod, ואין עריכה ידנית. בודקים שהתצורה היא הנתון היחיד ששונה. בעיה נפוצה: נתוני prod אמיתיים בפיתוח מסיבות נוחות, וזו הפרה של פרטיות.'
+  rubric: [הפרדה, IaC וקידום, נתונים בסביבות, הרשאות]
+  skills: [architecture, devops]
+  terms: [environments, environment-promotion, infrastructure-as-code, data-masking]
+  lessons: [m11-l4]
+  verified: '2026-12-17'
+- id: iq-design-11
+  round: system-design
+  level: 4
+  roles: [architect]
+  q: איך נראה monitoring end-to-end של פלטפורמת נתונים?
+  model_answer: 'ארבע שכבות: תשתית (משאבים), ריצות (הצלחה, משך, SLA), נתונים (freshness, נפח, איכות, schema drift) ועסק (מדדים מרכזיים). התראות לפי חומרה לבעלים מוגדרים, ולוח מחוונים ליום-יום. מנטרים גם צרכנים: איזה דוח נשבר. הנתונים נפגעים בשקט, ולכן ניטור ריצה לבדו לא מספיק.'
+  rubric: [ארבע שכבות, התראות לבעלים, ניטור נתונים]
+  skills: [architecture, observability]
+  terms: [data-observability, data-freshness, alerting, sla, observability-three-pillars]
+  lessons: [m12-l1]
+  verified: '2026-12-17'
+- id: iq-design-12
+  round: system-design
+  level: 4
+  roles: [architect]
+  q: איך בוחרים בין batch ל-streaming ל-micro-batch לתחום חדש?
+  model_answer: מתחילים מ-latency שהעסק צריך ומה קורה אם הנתון מאחר. אם דקות עד שעות מספיקות, micro-batch או batch תכוף. אם שניות ובעלות הדמיית אירועים, streaming. שוקלים צוות, תחזוקה ועלות. אפשר להתחיל ב-batch ולעבור כשיש צורך מוכח, כי המעבר לא מסובך כשהנתונים באחסון מאוחד.
+  rubric: [latency נדרש, עלות תחזוקה, התחלה פשוטה]
+  skills: [architecture, streaming]
+  terms: [batch-processing, micro-batch, stream-processing, latency]
+  lessons: [m14-l1]
+  verified: '2026-12-17'
+- id: iq-design-13
+  round: system-design
+  level: 5
+  roles: [architect, head]
+  q: איך מתכננים נתוני לקוח 360 מרכזיים עם מקורות רבים ופרטיות?
+  model_answer: 'זיהוי ישות (entity resolution) עם כללי התאמה ומזהה אחיד, golden record לכל לקוח, ושכבת הגשה נפרדת מהפרטית. הרשאות לפי מטרה וסיווג, מיסוך, ויומן גישה. ניהול הסכמות והזכות להישכח מתפשט לכל העותקים. מדדים: דיוק התאמה, כיסוי ואיכות. חשוב להימנע מבניית מאגר ענק שאף אחד לא מורשה להשתמש בו.'
+  rubric: [התאמת ישויות, יצירת golden record, פרטיות והסכמה, מדדים]
+  skills: [architecture, governance]
+  terms: [master-data-management, entity-resolution, golden-record, consent-management, data-governance]
+  verified: '2026-12-17'
+- id: iq-design-14
+  round: system-design
+  level: 4
+  roles: [architect]
+  q: אילו שאלות שואלים בראיון system design לפני שמציירים?
+  model_answer: מי המשתמשים ומה ההחלטה, נפח וקצב צמיחה, latency וטריות נדרשים, דרישות דיוק ורגולציה, אילוצי עלות וצוות, ומה קיים כבר. מסכמים הנחות בקול ומציעים ארכיטקטורה מינימלית שמתפתחת. שאלות טובות מראות חשיבה, ובלעדיהן תכנון הוא ניחוש.
+  rubric: [משתמשים והחלטה, נפח וטריות, אילוצים, סיכום הנחות]
+  skills: [architecture, career]
+  terms: [system-design-interview, non-functional-requirements, trade-off]
+  lessons: [m15-l5]
+  verified: '2026-12-17'
+- id: iq-design-15
+  round: system-design
+  level: 5
+  roles: [architect, head]
+  q: איך תנמקו trade-off בין עקביות לזמינות במערכת נתוני תשלומים?
+  model_answer: 'בתשלומים עקביות חשובה יותר: עדיף לדחות פעולה מאשר לשלם פעמיים, ולכן משתמשים בכתיבה לנקודה אחת, מפתחות אידמפוטנטיים וטרנזקציות. לקריאה אנליטית אפשר להסתפק בעקביות בסופו של דבר. מגדירים לכל פעולה מה מותר ומה לא, ומוסיפים התאמה כבקרה שמתקנת סטיות.'
+  rubric: [הבחנה פעולות כספיות מול אנליטיקה, אידמפוטנטיות, התאמה כבקרה]
+  skills: [architecture, databases-distributed]
+  terms: [cap-theorem, eventual-consistency, idempotency-key, reconciliation, pacelc]
+  lessons: [m26-l5]
+  verified: '2026-12-17'

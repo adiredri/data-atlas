@@ -60,3 +60,13 @@
   skills: [spark, devops]
   terms: [pytest, test-pyramid, code-coverage, smoke-test]
   verified: "2026-12-15"
+- id: iq-spark-06
+  round: spark
+  level: 3
+  roles: [engineer, bi_de, platform]
+  q: "מתי משתמשים ב-cache או persist ב-Spark, ומתי זה מזיק?"
+  model_answer: "כש-DataFrame יקר לחישוב ומשמש כמה פעמים באותה עבודה, שמירה בזיכרון (או בדיסק) חוסכת חישוב חוזר. מזיק כשהנתון נקרא פעם אחת, כשהוא גדול מהזיכרון ולכן מוצא פחות מקום למשימות אחרות או גולש לדיסק, ובקלאסטר סרברלס שבו המטמון לא תמיד זמין. מודדים לפני ואחרי, ומשחררים ב-unpersist כשמסיימים."
+  rubric: ["שימוש חוזר כקריטריון", "מחיר זיכרון", "מדידה ושחרור"]
+  skills: [spark]
+  terms: [cache-persist, lazy-evaluation, spill-to-disk, execution-plan]
+  verified: "2026-12-17"

@@ -1,0 +1,30 @@
+id: design-047
+lang: design
+title_he: 'מידול: factless fact להרשאות שיווק'
+difficulty: medium
+topics:
+- factless-fact-table
+- grain
+- dimension
+interview: true
+roles:
+- engineer
+- analytics_engineer
+- analyst
+- architect
+prompt: צריך לענות על "אילו סוכנים היו מורשים למכור מוצר מסוים בתאריך מסוים", גם כשאין מכירות. אין מדדים מספריים. איך מודלים?
+hints:
+- איזה אירוע מתעד את ההרשאה?
+- איך עונים על שאלת היעדר?
+- מה הגרגיר?
+solution: 'factless fact table: שורה לכל סוכן, מוצר ותקופת הרשאה (או סוכן-מוצר-יום), עם מפתחות בלבד. עונים על השאלה על ידי סינון תאריך. לשאלת היעדר ("מורשים שלא מכרו") מצרפים LEFT JOIN מהטבלה לעובדות המכירה ומסננים NULL.'
+explanation: המחוון מציג מה תשובה טובה מכסה. ראו את שיעורי מודול 5 (מידול נתונים).
+interviewer_checks: האם הגדרתם גרגיר, בחרתם SCD או סוג טבלת עובדות לפי הצורך, ואמרתם מה המחיר של הבחירה.
+lessons:
+- m05-l1
+verified: '2026-12-17'
+status: ready
+rubric:
+- בחירה ב-factless fact table
+- גרגיר מוגדר
+- שאלת היעדר עם LEFT JOIN

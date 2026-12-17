@@ -1,0 +1,198 @@
+- id: iq-azure-01
+  round: azure
+  level: 2
+  roles: [engineer, architect]
+  q: מהם מרכיבי הליבה של פלטפורמת נתונים ב-Azure ואיך הם מתמפים לרכיבי Databricks?
+  model_answer: 'אחסון: ADLS Gen2 (אחסון אובייקטים עם namespace היררכי). עיבוד: Azure Databricks או Synapse/Fabric. קליטה ותזמור: Data Factory ו-Event Hubs לזרמים. זהות: Microsoft Entra ID. סודות: Key Vault. ממשל: Purview. ניטור: Azure Monitor. ב-Databricks אותם תפקידים: Delta ב-ADLS, Spark, Workflows, Unity Catalog, וכולי. מכירים את המיפוי כי בראיון מבקשים לחבר רכיבים לפלטפורמה.'
+  rubric: [אחסון ועיבוד, קליטה וזרמים, זהות וסודות, ממשל וניטור]
+  skills: [architecture]
+  terms: [microsoft-azure, adls, azure-databricks, azure-data-factory, microsoft-purview]
+  lessons: [m15-l3]
+  verified: '2026-12-17'
+- id: iq-azure-02
+  round: azure
+  level: 3
+  roles: [engineer, architect]
+  q: למה ADLS Gen2 ולא Blob רגיל ללייקהאוס?
+  model_answer: 'ADLS Gen2 הוא Blob Storage עם namespace היררכי: תיקיות אמיתיות, פעולות שינוי שם ומחיקה אטומיות בתיקיה (קריטי ליומני טרנזקציות), הרשאות ברמת תיקיה וקובץ (ACL) וביצועים טובים לעומסי אנליטיקה. Blob רגיל מדמה תיקיות על ידי שמות, ושינוי שם של תיקיה גדולה הוא פעולה יקרה. לכן Delta ו-Spark ממליצים על ADLS Gen2.'
+  rubric: [namespace היררכי, פעולות אטומיות, ACL ברמת תיקיה]
+  skills: [architecture, lakehouse]
+  terms: [adls, hierarchical-namespace, azure-blob-storage, object-storage]
+  lessons: [m15-l3]
+  verified: '2026-12-17'
+- id: iq-azure-03
+  round: azure
+  level: 3
+  roles: [engineer, platform]
+  q: מה ההבדל בין service principal ל-managed identity, ובמה מעדיפים?
+  model_answer: service principal הוא זהות אפליקציה ב-Entra ID עם סוד או אישור שצריך לנהל ולסובב. managed identity היא זהות שהפלטפורמה מנהלת ומסובבת בעצמה ומוצמדת למשאב (למשל workspace או Function), בלי סוד בקוד. מעדיפים managed identity בכל מקום שנתמך, ו-service principal עם federation כש-CI חיצוני צריך גישה.
+  rubric: [סוד מול זהות מנוהלת, סיבוב אוטומטי, 'חריג: CI חיצוני']
+  skills: [governance, devops]
+  terms: [service-principal, managed-identity, azure-active-directory, workload-identity-federation]
+  lessons: [m11-l4]
+  verified: '2026-12-17'
+- id: iq-azure-04
+  round: azure
+  level: 3
+  roles: [engineer, platform]
+  q: איך מאחסנים סודות ב-Azure ואיך Databricks ניגש אליהם?
+  model_answer: סודות נשמרים ב-Key Vault עם הרשאות מינימליות וביקורת. Databricks משתמש ב-secret scope שמגובה ב-Key Vault, וניגש דרך dbutils.secrets בלי שהערך מוצג בבהירות. עדיף להימנע לגמרי מסודות באמצעות זהות מנוהלת או Unity Catalog credentials. מסובבים סודות בקביעות ולא שומרים אותם ב-notebook או ב-repo.
+  rubric: [שימוש ב-Key Vault, שימוש ב-secret scope, מזעור סודות, סיבוב]
+  skills: [governance]
+  terms: [azure-key-vault, secret-management, managed-identity, secrets-management]
+  lessons: [m11-l4]
+  verified: '2026-12-17'
+- id: iq-azure-05
+  round: azure
+  level: 4
+  roles: [engineer, architect]
+  q: איך מבודדים רשת של פלטפורמת נתונים ב-Azure (VNet, Private Endpoint)?
+  model_answer: 'פורסים את ה-workspace בתוך VNet ללא כתובות ציבוריות, ומחברים שירותי PaaS (אחסון, Key Vault) דרך Private Endpoint כך שהתעבורה נשארת ברשת הפרטית. מוסיפים כללי NSG לתעבורה יוצאת כדי למנוע הדלפה, ו-DNS פרטי. שומרים מבנה של hub-and-spoke כשיש הרבה סביבות. המחיר: מורכבות, עלות, ותפעול רשת שדורש בעלים.'
+  rubric: [פריסה ב-VNet, חיבור דרך Private Endpoint, בקרת תעבורה יוצאת, מחיר מורכבות]
+  skills: [governance, architecture]
+  terms: [vnet, private-endpoint, network-security-group, data-exfiltration, zero-trust]
+  lessons: [m10-l6]
+  verified: '2026-12-17'
+- id: iq-azure-06
+  round: azure
+  level: 3
+  roles: [engineer, architect]
+  q: מה ההבדל בין Event Hubs ל-Kafka, ואיך הם מתחברים?
+  model_answer: Event Hubs הוא שירות הודעות מנוהל של Azure, עם מודל דומה (partitions, consumer groups, retention) וגם נקודת קצה תואמת פרוטוקול Kafka, כך שאפשר להשתמש בלקוחות Kafka. Kafka עצמו נותן שליטה מלאה ורכיבים כמו Connect ו-Schema Registry, ודורש תפעול. בוחרים Event Hubs להקטנת תפעול, ו-Kafka (או Confluent) כשצריך את האקוסיסטם המלא.
+  rubric: [דמיון במודל, תאימות לפרוטוקול, תפעול מול שליטה]
+  skills: [streaming, architecture]
+  terms: [azure-event-hubs, apache-kafka, confluent, consumer-group]
+  lessons: [m15-l3]
+  verified: '2026-12-17'
+- id: iq-azure-07
+  round: azure
+  level: 3
+  roles: [engineer]
+  q: מתי Azure Data Factory ומתי Databricks Workflows?
+  model_answer: 'Data Factory טוב להעברת נתונים בין מקורות רבים (connectors מוכנים), ולתזמור בין שירותים שונים עם ממשק גרפי. Databricks Workflows טוב לתזמור לוגיקת Spark ו-SQL בתוך הפלטפורמה, בקוד ועם תלות הדוקה בנתונים. לעיתים משתמשים בשניהם: ADF לקליטה מהמקורות, ו-Workflows לעיבוד. מזהים כפל תזמורים כסיכון: מקור אחד לאמת לתלויות.'
+  rubric: [חוזקות כל כלי, שילוב בין השניים, סיכון כפל תזמורים]
+  skills: [orchestration, architecture]
+  terms: [azure-data-factory, databricks-workflows, orchestration, azure-databricks]
+  lessons: [m15-l3]
+  verified: '2026-12-17'
+- id: iq-azure-08
+  round: azure
+  level: 4
+  roles: [architect]
+  q: מה ההבדל בין Synapse, Fabric ו-Databricks ב-Azure ואיך בוחרים?
+  model_answer: Synapse הוא שירות אנליטיקה של Azure עם מחסן SQL ו-Spark. Fabric היא פלטפורמת SaaS מאוחדת של Microsoft שמבוססת על OneLake ומשלבת הנדסה, מחסן ו-Power BI בקיבולת אחת. Databricks היא פלטפורמת lakehouse עם דגש על Spark, ML ופתיחות. בוחרים לפי חיבור ל-Power BI ולמערכת Microsoft, כישורי הצוות, מורכבות הנדסה ו-ML, ומודל תמחור. מצב המוצרים משתנה, ולכן מאמתים מול תיעוד עדכני.
+  rubric: [תיאור קצר של כל אחד, קריטריוני בחירה, אזהרה על שינוי מוצרים]
+  skills: [architecture, second-cloud]
+  terms: [azure-synapse, microsoft-fabric, azure-databricks, onelake, vendor-lock-in]
+  lessons: [m48-l3]
+  verified: '2026-12-17'
+- id: iq-azure-09
+  round: azure
+  level: 3
+  roles: [engineer, platform]
+  q: 'איך מנטרים פלטפורמת נתונים ב-Azure: Azure Monitor ו-Log Analytics?'
+  model_answer: Azure Monitor אוסף מדדים ויומנים מהשירותים, ו-Log Analytics מאפשר לשאול אותם ב-KQL ולהגדיר התראות. אוספים diagnostic logs מ-Databricks, ADF ו-Storage, ומחברים התראות לערוץ הצוות. משלימים עם ניטור ברמת הנתונים (freshness, איכות) כי ניטור תשתית לא יראה נתון שגוי.
+  rubric: [מדדים ויומנים, KQL והתראות, ניטור נתונים בנפרד]
+  skills: [observability]
+  terms: [azure-monitor, alerting, data-observability, observability-logs]
+  lessons: [m12-l1]
+  verified: '2026-12-17'
+- id: iq-azure-10
+  round: azure
+  level: 3
+  roles: [engineer, platform]
+  q: 'איך מנהלים עלות ב-Azure: תגיות, תקציבים ו-reservations?'
+  model_answer: תגיות (עלות לפי צוות או פרויקט) מאפשרות הקצאת עלות, ו-Cost Management מציג ומתריע על תקציבים. להתחייבות לטווח ארוך משתמשים ב-reserved instances או savings plan עבור עומס יציב, וב-spot לעומס שמסוגל להיפסק. מכבים אוטומטית סביבות פיתוח ובודקים egress בין אזורים. כל מדד מתחיל בתגית עקבית.
+  rubric: [תגיות ותקציבים, reservations ו-spot, כיבוי אוטומטי, עלות egress]
+  skills: [observability, architecture]
+  terms: [cloud-cost-tags, reserved-instances, savings-plan, spot-instances, egress-cost]
+  lessons: [m15-l4]
+  verified: '2026-12-17'
+- id: iq-azure-11
+  round: azure
+  level: 4
+  roles: [architect]
+  q: איך מתכננים DR ו-high availability לפלטפורמת נתונים ב-Azure?
+  model_answer: 'מגדירים RPO ו-RTO מהעסק. ל-HA: availability zones ואחסון עם עמידות מתאימה (ZRS). ל-DR: אחסון מגובה גאוגרפית (GRS) או שכפול לאזור שני, ופריסה של התשתית בקוד כדי לשחזר workspace באזור אחר, כולל Unity Catalog והרשאות. מתרגלים failover באמת, כי DR שלא נבדק הוא הנחה. עלות מול דרישת RTO היא ההחלטה המרכזית.'
+  rubric: [RPO ו-RTO, zones מול אזור שני, תשתית כקוד, תרגול]
+  skills: [architecture]
+  terms: [disaster-recovery, high-availability, region-availability-zone, infrastructure-as-code, failover]
+  lessons: [m15-l3]
+  verified: '2026-12-17'
+- id: iq-azure-12
+  round: azure
+  level: 3
+  roles: [engineer, platform]
+  q: 'מה Infrastructure as Code ל-Azure: Terraform, Bicep ו-ARM?'
+  model_answer: 'ARM templates הם JSON מקורי של Azure, ו-Bicep היא שפה קריאה יותר שמתקמפלת אליהם. Terraform הוא כלי חוצה עננים עם state משלו. בוחרים Bicep כשעובדים רק ב-Azure, ו-Terraform כשיש רב-ענן או Databricks provider. בכל מקרה: state מנוהל בבטחה, סקירת שינויים (plan) לפני החלה, הפרדה בין תשתית לעומסי עבודה.'
+  rubric: [שלוש האפשרויות, קריטריוני בחירה, state ו-plan]
+  skills: [devops]
+  terms: [terraform, bicep, arm-template, infrastructure-as-code]
+  lessons: [m11-l5]
+  verified: '2026-12-17'
+- id: iq-azure-13
+  round: azure
+  level: 4
+  roles: [engineer, architect]
+  q: איך עוברים מ-Azure Data Factory ל-pipeline מבוסס קוד בלי להפיל פרודקשן?
+  model_answer: 'עושים הרצה מקבילה: ה-pipeline החדש כותב ליעד נפרד ומשווים תוצאות (התאמה לאגורה) לאורך כמה מחזורים. מעבירים צרכנים בהדרגה, ומשאירים את הישן במצב קריאה עד שהאמון יציב. מתעדים הבדלי התנהגות (טיפול ב-null, אזורי זמן) ויש תוכנית rollback ברורה. ההחלטה לכבות את הישן מתקבלת לפי קריטריוני יציאה מוגדרים.'
+  rubric: [הרצה מקבילה והשוואה, מעבר הדרגתי, rollback וקריטריוני יציאה]
+  skills: [architecture, orchestration]
+  terms: [database-migration, reconciliation, azure-data-factory, rollback]
+  lessons: [m15-l5]
+  verified: '2026-12-17'
+- id: iq-azure-14
+  round: azure
+  level: 3
+  roles: [engineer]
+  q: איך Purview משתלב בממשל ב-Azure ומה היחס שלו ל-Unity Catalog?
+  model_answer: 'Purview הוא שירות ממשל רחב: סריקת מקורות רבים, קטלוג, סיווג ו-lineage חוצה מערכות. Unity Catalog הוא ממשל בתוך Databricks, עם הרשאות ואכיפה ברמת הנתונים. הם משלימים: Purview נותן תמונה ארגונית, ו-Unity Catalog אוכף ומספק lineage מדויק בפלטפורמה. חשוב להגדיר מי מקור האמת למה, כדי שלא תהיה סתירה בין הקטלוגים.'
+  rubric: [תפקיד כל אחד, הצלבה והשלמה, מקור אמת מוגדר]
+  skills: [governance, architecture]
+  terms: [microsoft-purview, unity-catalog, data-catalog-tool, data-lineage]
+  lessons: [m10-l1]
+  verified: '2026-12-17'
+- id: iq-azure-15
+  round: azure
+  level: 4
+  roles: [architect, head]
+  q: חברה בישראל רוצה לשמור נתונים באזור מסוים. איך מתמודדים עם data residency ב-Azure?
+  model_answer: בוחרים אזור פריסה שעומד בדרישות (בודקים מה זמין ומה מעבד נתונים מחוץ לאזור, כולל שירותי PaaS ותמיכה), מגדירים Azure Policy שחוסמת יצירת משאבים באזורים אחרים, ובודקים גיבויים ושכפול גאוגרפי כך שלא יוצאים מהאזור. שירותי AI מנוהלים עשויים לעבד נתונים במקום אחר, ולכן בודקים לכל שירות. מתעדים את ההחלטה להתאמה רגולטורית.
+  rubric: [בחירת אזור, הגדרת Azure Policy, שכפול ושירותי AI, תיעוד]
+  skills: [governance, architecture]
+  terms: [data-residency, region-availability-zone, compliance, privacy-amendment-13]
+  lessons: [m15-l3]
+  verified: '2026-12-17'
+- id: iq-azure-16
+  round: azure
+  level: 3
+  roles: [engineer]
+  q: מה Azure Functions ומתי הוא מתאים לצינור נתונים?
+  model_answer: 'Azure Functions הוא חישוב serverless מונע אירועים: קוד קטן שרץ בהפעלה (HTTP, הודעה, קובץ, טיימר). מתאים לקליטה קלה, קריאה ל-API, התראות וגלגול אירועים. לא מתאים לעיבוד נתונים כבד או ארוך, כי יש מגבלות זמן וזיכרון. מעבדים נפח ב-Spark, ומשתמשים ב-Functions כדבק.'
+  rubric: [מודל אירועים, שימוש מתאים, מגבלות]
+  skills: [architecture, ingestion]
+  terms: [azure-functions, serverless-function, event-driven-architecture]
+  lessons: [m15-l3]
+  verified: '2026-12-17'
+- id: iq-azure-17
+  round: azure
+  level: 4
+  roles: [engineer, architect]
+  q: איך נראית CI/CD ב-Azure DevOps או GitHub Actions לפריסת Databricks?
+  model_answer: PR מפעיל lint, בדיקות יחידה ו-bundle validate. מיזוג ל-main פורס ל-dev עם זהות פריסה ייעודית (service principal עם federation), ואז קידום מבוקר ל-prod באישור ידני או לפי תג. סודות ב-environments עם הרשאות מוגבלות, ובדיקת עשן אחרי הפריסה. שומרים על אותו artefact לכל הסביבות.
+  rubric: [בדיקות ב-PR, פריסה לפי סביבה, זהות ללא סוד, בדיקת עשן]
+  skills: [devops]
+  terms: [ci-cd, github-actions, azure-devops, environment-promotion, databricks-asset-bundles]
+  lessons: [m11-l4]
+  verified: '2026-12-17'
+- id: iq-azure-18
+  round: azure
+  level: 5
+  roles: [architect, head]
+  q: תארו ארכיטקטורת lakehouse מלאה ל-Azure לחברת ביטוח, כולל ממשל, רשת ועלות.
+  model_answer: 'מקורות (מערכות פנימיות, קבצים, CDC) נקלטים דרך ADF או Event Hubs ל-ADLS Gen2 בשכבות Bronze, Silver, Gold ב-Delta. Databricks עם Unity Catalog אוכף הרשאות, מיסוך ו-lineage, ו-Purview נותן קטלוג ארגוני. הרשת פרטית (VNet, Private Endpoint), הזהויות מנוהלות וסודות ב-Key Vault. תשתית ב-Bicep או Terraform ופריסה ב-CI. עלות: תגיות, serverless לעבודות קצרות, reservations ליציב, ומדדי עלות לריצה. מתחילים בפרוסה אחת ומתעדים החלטות ב-ADR.'
+  rubric: [שכבות ורכיבים, ממשל ורשת, CI/CD ותשתית כקוד, עלות, סדר בנייה]
+  skills: [architecture, governance]
+  terms: [lakehouse, medallion-architecture, unity-catalog, microsoft-azure, adr]
+  lessons: [m15-l1]
+  verified: '2026-12-17'

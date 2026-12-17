@@ -1,0 +1,274 @@
+- id: iq-strm-01
+  round: streaming
+  level: 2
+  roles: [engineer, bi_de, architect]
+  q: מה ההבדל בין עיבוד batch לעיבוד stream, ומתי אפילו כדאי לוותר על streaming?
+  model_answer: 'ב-batch מעבדים קבוצה סופית של נתונים בזמן מתוכנן, ב-stream מעבדים אירועים כשהם מגיעים, בלי סוף מוגדר. Streaming נותן latency נמוך אבל מוסיף מורכבות: סדר אירועים, state, התאוששות מכשל, ופריסה שרצה 24/7. מוותרים עליו כשהעסק מסתפק בעדכון יומי או שעתי, כי micro-batch מתוזמן זול ופשוט יותר. שואלים קודם איזו החלטה תשתנה אם הנתון יגיע בעוד שניות במקום בעוד שעה.'
+  rubric: [הגדרה נכונה של שניהם, מחיר המורכבות של streaming, 'שאלת העסק: איזו החלטה תלויה ב-latency']
+  skills: [streaming]
+  terms: [batch-processing, stream-processing, latency, real-time]
+  lessons: [m14-l1]
+  verified: '2026-12-17'
+- id: iq-strm-02
+  round: streaming
+  level: 2
+  roles: [engineer, architect]
+  q: מה זה Kafka topic ו-partition, ומה מבטיח הסדר?
+  model_answer: topic הוא יומן אירועים בשם, ו-partition הוא פלח שלו שמתווסף אליו רק בסוף. הסדר מובטח רק בתוך partition אחד, לא בין partitions. לכן בוחרים מפתח הודעה (למשל מזהה פוליסה) כך שכל האירועים של אותה ישות יגיעו לאותו partition. מספר ה-partitions קובע את מקסימום הצרכנים המקביליים בקבוצה אחת, וקשה להקטין אותו אחר כך.
+  rubric: [הסדר רק בתוך partition, בחירת מפתח לפי ישות, קשר בין partitions למקביליות]
+  skills: [streaming]
+  terms: [apache-kafka, topic, kafka-partition, partition-key]
+  lessons: [m14-l1]
+  verified: '2026-12-17'
+- id: iq-strm-03
+  round: streaming
+  level: 3
+  roles: [engineer, architect]
+  q: מה זה consumer group ו-offset, ומה קורה כשצרכן נופל?
+  model_answer: 'consumer group הוא קבוצת צרכנים שחולקים ביניהם את ה-partitions של topic, וכל partition נקרא על ידי צרכן אחד בקבוצה. offset הוא המיקום האחרון שעובד בכל partition, והוא נשמר ב-Kafka. כשצרכן נופל מתבצע rebalance: ה-partitions שלו עוברים לאחרים והם ממשיכים מה-offset האחרון שנשמר. אם ה-offset נשמר לפני עיבוד מלא נאבד נתונים, ואם אחריו נקבל כפילות, ולכן צריך צרכן אידמפוטנטי.'
+  rubric: [הגדרת קבוצה ו-offset, rebalance בנפילה, הקשר לאידמפוטנטיות]
+  skills: [streaming]
+  terms: [consumer-group, offset, idempotent-consumer]
+  lessons: [m14-l1]
+  verified: '2026-12-17'
+- id: iq-strm-04
+  round: streaming
+  level: 3
+  roles: [engineer, architect, head]
+  q: מה ההבדל בין at-most-once, at-least-once ו-exactly-once, ואיזו אפשר להשיג בפועל?
+  model_answer: 'at-most-once: הודעה עלולה ללכת לאיבוד אך לא תכפיל. at-least-once: לא הולך לאיבוד אבל יכולות להיות כפילויות בניסיון חוזר. exactly-once: כל הודעה משפיעה פעם אחת על התוצאה. בפועל מגיעים לזה על ידי at-least-once בצירוף כתיבה אידמפוטנטית או טרנזקציונית, כלומר אפקט פעם אחת ולא העברה פעם אחת. הערבות נשברת בגבול המערכת: כתיבה למערכת חיצונית שאינה אידמפוטנטית.'
+  rubric: [שלוש הערבויות, exactly-once כאפקט ולא כהעברה, גבול המערכת]
+  skills: [streaming]
+  terms: [at-most-once-delivery, at-least-once-delivery, exactly-once-semantics, idempotency]
+  lessons: [m14-l2]
+  verified: '2026-12-17'
+- id: iq-strm-05
+  round: streaming
+  level: 3
+  roles: [engineer, architect]
+  q: מה זה event time מול processing time, ולמה זה משנה לחישוב סכום שעתי?
+  model_answer: event time הוא מתי האירוע קרה בעולם, processing time הוא מתי המערכת עיבדה אותו. אירועים מגיעים באיחור ובלי סדר, כך שחלון לפי processing time ישייך אירוע לשעה הלא נכונה ויתן סכום שונה בכל הרצה. חלון לפי event time נותן תוצאה יציבה, אבל דורש להחליט כמה זמן מחכים לאיחורים, וזה תפקידו של ה-watermark.
+  rubric: [הבחנה בין שני סוגי זמן, תוצאה לא יציבה ב-processing time, קישור ל-watermark]
+  skills: [streaming]
+  terms: [event-time, processing-time, watermark, out-of-order-events]
+  lessons: [m14-l4]
+  verified: '2026-12-17'
+- id: iq-strm-06
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: מה זה watermark ואיך בוחרים את ההשהיה שלו?
+  model_answer: 'watermark הוא הערכה של המערכת: כל האירועים עד זמן T כבר הגיעו, ולכן אפשר לסגור חלונות ולשחרר state. ההשהיה היא הפשרה: קצרה נותנת תוצאה מהירה ומפילה אירועים מאוחרים, ארוכה שומרת יותר state ומאחרת תוצאות. בוחרים לפי התפלגות האיחור שנמדדה בפועל (למשל אחוזון 99), ושומרים בצד את האירועים שנפלו לבדיקה או לתיקון מאוחר.'
+  rubric: [הגדרה כהערכת התקדמות, הפשרה בין latency לשלמות, בחירה לפי מדידה, טיפול באירועים שנפלו]
+  skills: [streaming]
+  terms: [watermark, late-arriving-data, state-ttl]
+  lessons: [m14-l4]
+  verified: '2026-12-17'
+- id: iq-strm-07
+  round: streaming
+  level: 3
+  roles: [engineer, bi_de]
+  q: מה ההבדל בין חלון tumbling, sliding ו-session?
+  model_answer: 'tumbling הוא חלון קבוע שלא חופף (כל שעה עגולה). sliding הוא חלון קבוע שנע בצעדים קטנים מגודלו ולכן אירוע שייך לכמה חלונות, מתאים לממוצע נע. session נקבע לפי פעילות: נסגר אחרי פער חוסר פעילות, מתאים לגלישה או לשיחות. הבחירה נגזרת מהשאלה העסקית, ו-session הוא הכבד ביותר כי גודלו לא ידוע מראש.'
+  rubric: [שלושת סוגי החלונות, דוגמה לכל סוג, קישור לשאלה עסקית]
+  skills: [streaming]
+  terms: [tumbling-window, sliding-window, session-window]
+  lessons: [m14-l4]
+  verified: '2026-12-17'
+- id: iq-strm-08
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: איך מתמודדים עם אירוע שמגיע באיחור גדול אחרי שהחלון נסגר?
+  model_answer: 'אפשרויות: להרחיב את ה-watermark (משלמים ב-latency), לשלוח את האירוע המאוחר ל-side output או לטבלת "מאוחרים" לא נזרקת, ולהריץ בנייה מחדש (reconciliation) של החלון בעיבוד batch אחרי שהנתונים התייצבו. בנתונים כספיים לא זורקים בשקט: ארכיטקטורת Lambda או Kappa עם תיקון תקופתי מבטיחה שהתוצאה הסופית נכונה גם כשהזרם הראשוני מקורב.'
+  rubric: [לא זורקים בשקט, side output או טבלת מאוחרים, תיקון batch מאוחר, התאמה לרמת הדיוק הנדרשת]
+  skills: [streaming, incremental]
+  terms: [late-arriving-data, lambda-architecture, kappa-architecture, reconciliation]
+  lessons: [m14-l4]
+  verified: '2026-12-17'
+- id: iq-strm-09
+  round: streaming
+  level: 3
+  roles: [engineer, architect]
+  q: מה זה backpressure, ואיך מזהים ומטפלים בו?
+  model_answer: backpressure הוא מצב שבו הצרכן איטי מהמפיק ולכן עומס מצטבר במעלה הזרם. מזהים אותו לפי עלייה ב-consumer lag, תורים מלאים וזמן עיבוד שגדל. מטפלים בהגדלת מקביליות (partitions וצרכנים), אופטימיזציה של הצעד האיטי, הגבלת קצב המקור, או באימוץ מנגנון שהמערכת מאטה בו את המקור אוטומטית. חשוב להבדיל בין עומס רגעי לחוסר קיבולת קבוע.
+  rubric: [הגדרה ותסמינים, לפחות שתי דרכי טיפול, הבחנה בין עומס רגעי לקבוע]
+  skills: [streaming]
+  terms: [backpressure, throughput, latency]
+  lessons: [m14-l1]
+  verified: '2026-12-17'
+- id: iq-strm-10
+  round: streaming
+  level: 3
+  roles: [engineer, platform]
+  q: מה זה consumer lag ואילו התראות מגדירים עליו?
+  model_answer: lag הוא ההפרש בין ה-offset האחרון שנכתב ל-offset האחרון שנצרך, ביחידות הודעות או זמן. מתריעים על lag שגדל באופן מתמשך (מגמה) ולא על קפיצה רגעית, ועל lag בזמן מול SLA, למשל "הנתון בן יותר מ-5 דקות". מפרידים lag בצד הצרכן (הוא איטי) מ-lag בגלל שהמפיק התאפס או נתקע.
+  rubric: [הגדרת lag, התראה על מגמה ולא על קפיצה, קישור ל-SLA]
+  skills: [streaming, observability]
+  terms: [consumer-group, offset, alerting, sla]
+  lessons: [m14-l1]
+  verified: '2026-12-17'
+- id: iq-strm-11
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: איך מתכננים טופולוגיית partitions לטופיק חדש?
+  model_answer: 'מתחילים מתפוקה צפויה ומקביליות צרכנים נדרשת, ומוסיפים מרווח צמיחה, כי הוספת partitions אחר כך משנה את מיפוי המפתחות ושוברת סדר היסטורי. בוחרים מפתח עם פיזור טוב כדי להימנע מ-hot partition, ושוקלים עלות של יותר מדי partitions: זיכרון, זמן rebalance ושחזור. מתעדים את ההנחות כדי שאפשר יהיה לבדוק אותן מול המציאות.'
+  rubric: [חישוב מתפוקה ומקביליות, סיכון בשינוי מספר partitions, הימנעות מ-hot partition, תיעוד הנחות]
+  skills: [streaming, architecture]
+  terms: [kafka-partition, hot-partition, partition-key, capacity-planning]
+  lessons: [m14-l1]
+  verified: '2026-12-17'
+- id: iq-strm-12
+  round: streaming
+  level: 3
+  roles: [engineer, architect]
+  q: מה זה dead-letter queue, ומתי הוא רע?
+  model_answer: 'DLQ הוא יעד לאירועים שלא ניתן לעבד אחרי ניסיונות חוזרים, כדי שאירוע אחד פגום לא יחסום את כל הזרם. הוא רע כשהופכים אותו לפח בלי בעלים: אין התראה, אין תהליך תיקון והודעות נעלמות. צריך לשמור סיבת כשל, ספירה ו-SLA לטיפול, ולאפשר replay אחרי תיקון. בנתונים כספיים כל הודעה ב-DLQ היא פער בהתאמה.'
+  rubric: [מטרת ה-DLQ, סיכון של תיבה בלי בעלים, 'סיבת כשל, התראה ו-replay']
+  skills: [streaming, data-quality]
+  terms: [dead-letter-queue, dead-letter-topic, malformed-record, quarantine]
+  lessons: [m14-l2]
+  verified: '2026-12-17'
+- id: iq-strm-13
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: איך מממשים פעולה אידמפוטנטית בצרכן Kafka שכותב לטבלת Delta?
+  model_answer: 'שומרים מפתח ייחודי לכל אירוע (event id או שילוב topic, partition, offset) וכותבים באמצעות MERGE לפי המפתח, כך שעיבוד חוזר לא מוסיף שורה כפולה. ב-Structured Streaming משתמשים ב-checkpoint ובכתיבה עם foreachBatch ו-MERGE, או בטבלה עם dropDuplicates על מפתח תחת watermark. בודקים בכוונה: מפילים את הצרכן באמצע batch ומוודאים שהתוצאה זהה.'
+  rubric: [מפתח אירוע ייחודי, MERGE או dedup תחת watermark, בדיקת נפילה באמצע batch]
+  skills: [streaming, incremental]
+  terms: [idempotent-consumer, upsert, checkpoint, deduplication, delta-lake]
+  lessons: [m14-l3]
+  verified: '2026-12-17'
+- id: iq-strm-14
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: מה זה outbox pattern ואיזו בעיה הוא פותר?
+  model_answer: 'הבעיה: שירות צריך גם לעדכן את בסיס הנתונים שלו וגם לפרסם אירוע, ושתי הפעולות לא יכולות להיות טרנזקציה אחת. ב-outbox כותבים את האירוע לטבלה באותה טרנזקציה של העדכון, ותהליך נפרד (או CDC) קורא אותה ומפרסם ל-Kafka. כך לא נוצר מצב של שינוי בלי אירוע או אירוע בלי שינוי, במחיר של at-least-once שדורש צרכן אידמפוטנטי.'
+  rubric: [בעיית הכתיבה הכפולה, כתיבה לטבלה באותה טרנזקציה, 'מחיר: כפילויות אפשריות']
+  skills: [streaming, architecture]
+  terms: [outbox-pattern, cdc, two-phase-commit, idempotent-consumer]
+  verified: '2026-12-17'
+- id: iq-strm-15
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: מה ההבדל בין CDC מבוסס לוג לבין polling לפי עמודת updated_at?
+  model_answer: CDC מבוסס לוג (Debezium) קורא את יומן הטרנזקציות של הבסיס, ולכן לוכד גם מחיקות ושינויים בלי עומס שאילתות על הטבלה, עם סדר ומיקום מדויקים. polling לפי updated_at פשוט יותר, אבל מפספס מחיקות, תלוי בשעון ובדיסציפלינה של האפליקציה, ויכול לפספס שורות שנכתבו באותה שנייה. מעדיפים לוג כשצריך נאמנות, ו-polling כשהמקור לא מאפשר גישה ליומן.
+  rubric: [לכידת מחיקות, עומס על המקור, תלות ב-updated_at, מתי polling מספיק]
+  skills: [ingestion, streaming]
+  terms: [cdc, debezium, write-ahead-log, high-water-mark]
+  lessons: [m29-l4]
+  verified: '2026-12-17'
+- id: iq-strm-16
+  round: streaming
+  level: 5
+  roles: [architect, head]
+  q: מתי תבחרו Lambda, מתי Kappa, ומתי אף אחד מהם?
+  model_answer: 'Lambda מחזיק שני נתיבים: מהיר (stream) ואיטי-מדויק (batch), והמחיר הוא קוד כפול ושמירה על התאמה ביניהם. Kappa מחזיק רק stream, ומחשב מחדש על ידי ניגון היומן, וזה מתאים כשהלוגיקה אחת והיומן נשמר ארוך. היום עם lakehouse ו-Structured Streaming על אותן טבלאות Delta לרוב אין צורך בשני נתיבים: מאחדים batch ו-stream על אחסון אחד, ומתקנים עם backfill.'
+  rubric: [הגדרת שתי הארכיטקטורות, מחיר הקוד הכפול, חלופת lakehouse מאוחד, קריטריון בחירה]
+  skills: [streaming, architecture]
+  terms: [lambda-architecture, kappa-architecture, stream-batch-unification, lakehouse]
+  lessons: [m14-l1]
+  verified: '2026-12-17'
+- id: iq-strm-17
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: מה זה stream-table duality?
+  model_answer: 'זרם של שינויים והטבלה שהוא מייצר הם שני ייצוגים של אותו דבר: אם מנגנים את זרם השינויים אפשר לבנות את הטבלה, ואם מתעדים כל שינוי בטבלה מקבלים זרם. לכן log compaction ב-Kafka (שמירת הערך האחרון לכל מפתח) הוא למעשה טבלה. התובנה מסבירה למה CDC, event sourcing ו-state בצד המעבד הם אותו רעיון בצורות שונות.'
+  rubric: [שני ייצוגים של אותו דבר, 'דוגמה: log compaction או CDC', קישור ל-state]
+  skills: [streaming, databases-distributed]
+  terms: [stream-table-duality, log-compaction, event-sourcing, change-data-capture-log]
+  lessons: [m29-l4]
+  verified: '2026-12-17'
+- id: iq-strm-18
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: איך נראה state ב-Flink או ב-Structured Streaming, ומה הסיכון בו?
+  model_answer: 'state הוא מידע שהעיבוד זוכר בין אירועים: ספירות, חלונות פתוחים, צדי צירוף. הוא נשמר במאגר מקומי (למשל RocksDB) ובצ׳קפוינטים לאחסון עמיד. הסיכונים: גדילה בלתי מוגבלת (state בלי TTL), זמן התאוששות ארוך כשהוא ענק, ושינוי סכימה שמשבית שחזור. מתכננים TTL, מנטרים את גודלו, ובודקים שחזור מצ׳קפוינט כחלק מהתרגול.'
+  rubric: [מה נשמר ואיפה, גדילה ללא TTL, בדיקת שחזור]
+  skills: [streaming-deep, streaming]
+  terms: [stateful-processing, flink-state-backend, state-ttl, checkpoint]
+  lessons: [m29-l2]
+  verified: '2026-12-17'
+- id: iq-strm-19
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: מה ההבדל בין צ׳קפוינט ל-savepoint?
+  model_answer: צ׳קפוינט הוא תמונת מצב אוטומטית ותקופתית שמטרתה התאוששות מכשל, והמערכת מנהלת אותה. savepoint הוא תמונת מצב שהמפעיל מפעיל ידנית כדי לשדרג, לשנות מקביליות או להעביר עבודה, והוא נשמר בפורמט יציב לשימוש לטווח ארוך. לפני שדרוג של עבודה עם state לוקחים savepoint, ומוודאים שהמפעילים והמזהים של ה-state לא השתנו.
+  rubric: [מטרה שונה לכל אחד, מי מפעיל, שימוש בשדרוג]
+  skills: [streaming-deep]
+  terms: [checkpoint, savepoint, stateful-processing]
+  lessons: [m29-l2]
+  verified: '2026-12-17'
+- id: iq-strm-20
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: איך מצרפים שני זרמים, ומה הסכנה?
+  model_answer: 'צירוף זרם לזרם דורש לשמור state לכל צד כדי להתאים אירועים שמגיעים בזמנים שונים, ולכן מגבילים אותו בטווח זמן (interval join) כדי שה-state לא יגדל ללא סוף. חלופה זולה היא צירוף לטבלת הפניה (lookup או temporal join) כשצד אחד כמעט קבוע. סכנות: state ענק, אירועים מאוחרים שלא מתחברים, וצירוף שמכפיל שורות כשהמפתח לא ייחודי.'
+  rubric: [state בשני הצדדים, הגבלת זמן, lookup כחלופה, כפל שורות]
+  skills: [streaming-deep]
+  terms: [interval-join, temporal-join, lookup-join, stateful-processing]
+  lessons: [m29-l3]
+  verified: '2026-12-17'
+- id: iq-strm-21
+  round: streaming
+  level: 3
+  roles: [engineer, architect]
+  q: מה זה Schema Registry ולמה צריך אותו?
+  model_answer: Schema Registry הוא שירות מרכזי שמאחסן את סכימות ההודעות (Avro, Protobuf, JSON Schema) ומנהל גרסאות וכללי תאימות. המפיק רושם סכימה, וההודעה נושאת רק מזהה שלה, כך שהצרכנים יודעים לפענח. הוא מונע מפיק משנות סכימה בצורה שוברת בלי שהצרכנים יידעו, ובכך מממש חוזה נתונים אכוף בזרם.
+  rubric: [אחסון וגרסאות, אכיפת תאימות, קישור לחוזה נתונים]
+  skills: [streaming, data-quality]
+  terms: [schema-registry, apache-avro, schema-compatibility, data-contract]
+  lessons: [m29-l5]
+  verified: '2026-12-17'
+- id: iq-strm-22
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: מה ההבדל בין תאימות backward, forward ו-full, ואיזו מתאימה לזרם עם הרבה צרכנים?
+  model_answer: 'backward: צרכן עם הסכימה החדשה קורא נתונים ישנים, ולכן אפשר לשדרג צרכנים קודם. forward: צרכן עם הסכימה הישנה קורא נתונים חדשים, ולכן אפשר לשדרג מפיקים קודם. full: שני הכיוונים. כשיש הרבה צרכנים שלא שולטים בהם, forward או full בטוחים יותר, כי המפיק יכול להתקדם בלי לחכות. שינויים שבורים (שינוי טיפוס, מחיקת שדה חובה) דורשים נושא חדש.'
+  rubric: [שלושת הסוגים, סדר שדרוג לכל סוג, בחירה לפי מצב הצרכנים, טיפול בשינוי שובר]
+  skills: [streaming, data-quality]
+  terms: [backward-compatibility, forward-compatibility, schema-compatibility, schema-evolution]
+  lessons: [m29-l5]
+  verified: '2026-12-17'
+- id: iq-strm-23
+  round: streaming
+  level: 5
+  roles: [architect, head]
+  q: איך תתכננו מערכת גילוי הונאה בזמן אמת על תשלומי עמלות?
+  model_answer: 'מקור: אירועי תשלום וביטול דרך CDC או Kafka. עיבוד: Flink או Structured Streaming עם חלונות וחישוב features (מספר תשלומים לסוכן בשעה, חריגה מהחציון) ושמירת state. החלטה: חוקים דטרמיניסטיים תחילה ומודל ML אחר כך, עם latency יעד והחלטת fail-open או fail-closed בהתאם לסיכון. תוצאות לאחסון Delta, התראה לאנליסט, ולולאת משוב שמזינה תוויות חזרה לאימון. מודדים precision, recall ועלות של התראת שווא.'
+  rubric: [תרשים מקצה לקצה, features בזמן אמת, fail-open או fail-closed, לולאת משוב, מדדים]
+  skills: [streaming, ml-ai, architecture]
+  terms: [fraud-detection, feature-store, online-scoring, stateful-processing, apache-flink]
+  lessons: [m14-l4]
+  verified: '2026-12-17'
+- id: iq-strm-24
+  round: streaming
+  level: 4
+  roles: [engineer, architect]
+  q: איך בודקים צינור streaming לפני פרודקשן?
+  model_answer: 'בדיקות יחידה ללוגיקה על DataFrame סטטי קטן, בדיקות אינטגרציה עם מקור סינתטי שמזריק אירועים באיחור, בכפילות ובלי סדר, והשוואת התוצאה לחישוב batch על אותם נתונים. מריצים בדיקת כשל: הפלה של העבודה באמצע ושחזור מצ׳קפוינט. מודדים lag תחת עומס, ואת צריכת ה-state לאורך זמן, ולא רק נכונות בריצה קצרה.'
+  rubric: [בדיקות מקרי קצה בזמן, השוואה ל-batch, בדיקת כשל ושחזור, עומס וזיכרון]
+  skills: [streaming, devops]
+  terms: [spark-structured-streaming, regression-test, integration-test, checkpoint]
+  lessons: [m14-l3]
+  verified: '2026-12-17'
+- id: iq-strm-25
+  round: streaming
+  level: 3
+  roles: [engineer, platform]
+  q: מה זה trigger availableNow ומתי עדיף על עיבוד רציף?
+  model_answer: availableNow מריץ את עבודת ה-streaming כך שהיא מעבדת את כל מה שהצטבר מאז הריצה האחרונה (ב-micro-batches) ואז מסתיימת. מקבלים את מודל ה-checkpoint והעיבוד פעם אחת של streaming בלי לשלם על קלאסטר שרץ כל הזמן. מתאים כשהצורך הוא עדכון כל כמה דקות עד שעות, ויעיל במיוחד בחשבון Free Edition או בעבודה מתוזמנת.
+  rubric: [הגדרת הטריגר, יתרון עלות, מתי לא מספיק (latency נמוך)]
+  skills: [streaming, ingestion]
+  terms: [trigger-available-now, micro-batch, checkpoint, auto-loader]
+  lessons: [m14-l3]
+  verified: '2026-12-17'
