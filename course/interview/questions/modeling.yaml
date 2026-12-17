@@ -95,3 +95,91 @@
   skills: [modeling, ai-architect]
   terms: [chunking, embedding, metadata-management, schema]
   verified: "2026-12-15"
+- id: iq-model-08
+  round: modeling
+  level: 2
+  roles: [bi_de, analyst, analytics_engineer]
+  q: מה ההבדל בין טבלת עובדות לטבלת ממד, ואיך מזהים כל אחת?
+  model_answer: 'טבלת עובדות מכילה אירועים או מדידות (סכום עמלה, כמות) עם מפתחות זרים לממדים, והיא ארוכה ומתעדכנת בתדירות גבוהה. ממד מכיל מאפיינים תיאוריים (סוכן, מוצר, תאריך) שבהם מסננים ומקבצים. שואלים: האם זה מספר שמסכמים (עובדה) או תיאור שמסננים לפיו (ממד).'
+  rubric: [הגדרת שניהם, מדידה מול תיאור, דוגמה]
+  skills: [modeling]
+  terms: [fact-table, dimension, star-schema, grain]
+  lessons: [m05-l1]
+  verified: '2026-12-17'
+- id: iq-model-09
+  round: modeling
+  level: 3
+  roles: [bi_de, analytics_engineer]
+  q: מהם שלושה סוגי טבלאות עובדות, ומתי כל אחד?
+  model_answer: 'transaction: שורה לכל אירוע (עמלה בודדת). periodic snapshot: מצב בנקודות קבועות (יתרה חודשית לסוכן). accumulating snapshot: שורה לאורך תהליך עם תאריכי אבני דרך (תביעה מפתיחה עד סגירה) שמתעדכנת. הבחירה נגזרת מהשאלה העסקית: אירועים, מצב, או משך תהליך.'
+  rubric: [שלושת הסוגים, דוגמה לכל סוג, קשר לשאלה]
+  skills: [modeling]
+  terms: [transaction-fact, periodic-snapshot, accumulating-snapshot, fact-table]
+  lessons: [m05-l1]
+  verified: '2026-12-17'
+- id: iq-model-10
+  round: modeling
+  level: 3
+  roles: [bi_de, analytics_engineer]
+  q: מה זה degenerate dimension, junk dimension ו-role-playing dimension?
+  model_answer: 'degenerate: מזהה (מספר חשבונית) שנשמר בטבלת העובדות בלי טבלת ממד. junk: טבלה שמאגדת דגלים ומאפיינים קטנים כדי לא לנפח את העובדות. role-playing: אותו ממד (תאריך) בשימושים שונים (תאריך הנפקה, תאריך תביעה). כל אחד פותר בעיה קטנה במידול ומקצר עיצוב.'
+  rubric: [שלושת המושגים, דוגמה לכל אחד, מתי משתמשים]
+  skills: [modeling]
+  terms: [degenerate-dimension, junk-dimension, role-playing-dimension, dimension]
+  lessons: [m05-l2]
+  verified: '2026-12-17'
+- id: iq-model-11
+  round: modeling
+  level: 4
+  roles: [bi_de, analytics_engineer, engineer]
+  q: איך מטפלים ביחס רבים-לרבים בין עובדה לממד (פוליסה עם כמה מוטבים)?
+  model_answer: 'טבלת גשר (bridge table) בין העובדה או הממד לממד, עם משקל לחלוקה, כדי שסכום לא יכפיל. אפשרות אחרת: להרחיב את גרגיר העובדה לשורה לכל מוטב. מוודאים שהמדדים לא נספרים פעמיים: הגדרת מדד ברמת הגשר או שימוש במשקלים. מתעדים את הסיכון בצירוף.'
+  rubric: [טבלת גשר, שינוי גרגיר, משקל מול כפל, תיעוד סיכון]
+  skills: [modeling]
+  terms: [bridge-table, join-cardinality, row-explosion, grain]
+  lessons: [m05-l2]
+  verified: '2026-12-17'
+- id: iq-model-12
+  round: modeling
+  level: 4
+  roles: [analytics_engineer, engineer]
+  q: איך בוחרים surrogate key מול natural key, ומה הבעיות?
+  model_answer: 'natural key הוא מפתח עסקי (מספר פוליסה) שעלול להשתנות, להשתכפל בין מערכות או להיות מורכב. surrogate key הוא מזהה מלאכותי יציב שמאפשר SCD2 ושילוב כמה מקורות. הבעיות: צריך מיפוי ממזהה עסקי, לא ניתן לקריאה, ושימוש בו בטעינות מקביליות דורש יצירה דטרמיניסטית (hash). שומרים את ה-natural key כעמודה לאיתור.'
+  rubric: [הגדרות, צורך ב-SCD2 ואיחוד, יצירה דטרמיניסטית]
+  skills: [modeling]
+  terms: [surrogate-key, natural-key, scd2, hash-function]
+  lessons: [m05-l2]
+  verified: '2026-12-17'
+- id: iq-model-13
+  round: modeling
+  level: 3
+  roles: [bi_de, analytics_engineer]
+  q: מה זה bus matrix ולמה מתחילים ממנו?
+  model_answer: bus matrix היא טבלה שבה השורות הן תהליכים עסקיים (עובדות) והעמודות ממדים משותפים (conformed). היא מראה אילו ממדים משותפים לאילו תהליכים ומתעדפת בנייה. מבטיחה שהממדים הזהים (סוכן, תאריך) יוגדרו פעם אחת וייתנו מספרים שמתחברים בין דוחות.
+  rubric: [מבנה המטריצה, ממדים משותפים, עקביות בין דוחות]
+  skills: [modeling]
+  terms: [bus-matrix, conformed-dimension, kimball-vs-inmon, data-mart]
+  lessons: [m05-l1]
+  verified: '2026-12-17'
+- id: iq-model-14
+  round: modeling
+  level: 4
+  roles: [architect, analytics_engineer]
+  q: מה ההבדל בין Kimball ל-Inmon, ומה בוחרים בלייקהאוס?
+  model_answer: 'Kimball בונה מבנים לפי תהליכים עסקיים (data marts עם star schemas) מלמטה למעלה, ו-Inmon בונה מחסן מנורמל ארגוני ואז marts ממנו. בלייקהאוס נהוג להשתמש ב-medallion: Silver מנורמל-חלקית כשכבת integration ו-Gold כ-star schemas לצרכנים. ההחלטה תלויה במספר המקורות, בגודל הצוות ובמהירות השינוי.'
+  rubric: [שתי הגישות, התאמה ל-medallion, קריטריוני בחירה]
+  skills: [modeling, architecture]
+  terms: [kimball-vs-inmon, medallion-architecture, star-schema, data-warehouse]
+  lessons: [m05-l4]
+  verified: '2026-12-17'
+- id: iq-model-15
+  round: modeling
+  level: 4
+  roles: [analytics_engineer, engineer]
+  q: איך מתמודדים עם late-arriving dimension (עובדה מגיעה לפני הממד)?
+  model_answer: 'יוצרים שורת ממד "מושהה" (inferred member) עם surrogate key זמני וערכי ברירת מחדל, ומעדכנים אותה כשהממד האמיתי מגיע. בטבלת עובדות המפתח כבר נכון, ולכן לא צריך לעדכן אותה. מסמנים שורות מושהות ומודדים כמה נשארו פתוחות. חלופה פחות טובה: לדחות את העובדה, שמעכבת דוחות.'
+  rubric: [שורת ממד מושהה, לא לעדכן עובדות, מדידת פערים]
+  skills: [modeling, incremental]
+  terms: [late-arriving-data, surrogate-key, dimension, scd2]
+  lessons: [m06-l3]
+  verified: '2026-12-17'

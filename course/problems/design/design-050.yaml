@@ -1,0 +1,31 @@
+id: design-050
+lang: design
+title_he: 'מידול: star או snowflake'
+difficulty: easy
+topics:
+- snowflake-schema
+- star-schema
+- normalization
+interview: true
+roles:
+- engineer
+- analytics_engineer
+- analyst
+- architect
+prompt: ממד מוצר מכיל קטגוריה וקבוצת מוצר ובעלי קטגוריה משותפים לכמה ממדים. האם לנרמל את הממד (snowflake) או להשאיר שטוח (star)? הכריעו ונמקו.
+hints:
+- מה העלות של joins נוספים?
+- מה העלות של כפילות נתונים?
+- מי צורך את המודל?
+solution: 'ברירת מחדל: star שטוח, כי הוא פשוט לשאילתות ול-BI והכפילות בממד זולה. snowflake מצדיק את עצמו כשהיררכיה גדולה ומשותפת ומשתנה לעיתים קרובות (למשל קטגוריה שמתעדכנת בנפרד). אפשר לנרמל בשכבת integration ולהציג שטוח בשכבת ההגשה.'
+explanation: המחוון מציג מה תשובה טובה מכסה. ראו את שיעורי מודול 5 (מידול נתונים).
+interviewer_checks: האם הגדרתם גרגיר, בחרתם SCD או סוג טבלת עובדות לפי הצורך, ואמרתם מה המחיר של הבחירה.
+lessons:
+- m05-l2
+- m05-l1
+verified: '2026-12-17'
+status: ready
+rubric:
+- ברירת מחדל star
+- מתי snowflake
+- שכבות שונות

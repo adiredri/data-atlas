@@ -1,0 +1,246 @@
+- id: iq-gov-01
+  round: governance
+  level: 2
+  roles: [engineer, bi_de, head]
+  q: מה ההבדל בין data governance לבין data management?
+  model_answer: 'data management הוא הביצוע היומיומי: אחסון, איכות, אבטחה, קטלוג. governance הוא מסגרת ההחלטות: מי מחליט מה, אילו כללים חלים, מי אחראי ומי מאשר חריגים. כמו הבדל בין תחזוקת כבישים לבין חוקי התנועה. בלי governance כל צוות מנהל נתונים אחרת, ובלי management הכללים נשארים על הנייר.'
+  rubric: [הבחנה בין החלטה לביצוע, דוגמה, סיכון בהיעדר כל אחד]
+  skills: [governance]
+  terms: [data-governance, data-owner, data-steward, dama-dmbok]
+  lessons: [m10-l1]
+  verified: '2026-12-17'
+- id: iq-gov-02
+  round: governance
+  level: 3
+  roles: [architect, head]
+  q: מה ההבדל בין data owner ל-data steward, ולמה צריך את שניהם?
+  model_answer: 'ה-owner הוא איש עסק עם סמכות והאחריות על הנתון: מאשר גישה, מגדיר מה נחשב נכון ומקבל החלטות סיכון. ה-steward הוא המומחה התפעולי שמתחזק הגדרות, איכות ותיעוד ביום-יום ומטפל בשאלות. owner בלי steward לא מקבל פעולה, ו-steward בלי owner לא מקבל סמכות להחליט. צריך שם ספציפי לכל נכס מרכזי, לא תפקיד כללי.'
+  rubric: [סמכות מול ביצוע, שם ספציפי לכל נכס, סיכון בהיעדר אחד מהם]
+  skills: [governance]
+  terms: [data-owner, data-steward, data-asset, decision-rights]
+  verified: '2026-12-17'
+- id: iq-gov-03
+  round: governance
+  level: 3
+  roles: [engineer, architect]
+  q: איך בונים סיווג נתונים (data classification) שאנשים באמת משתמשים בו?
+  model_answer: 'מגדירים מעט רמות (למשל ציבורי, פנימי, חסוי, מוגבל), עם כלל ברור לכל אחת: מי רשאי לראות, איפה מותר לשמור, האם נדרש הצפנה או מיסוך. מסווגים אוטומטית ככל האפשר (תבניות כמו תעודת זהות, תגיות בקטלוג) ומבקשים אישור אנושי רק על חריגים. הסיווג מוגדר ב-data contract כך שהוא מלווה את העמודה, והאכיפה (מיסוך, הרשאות) נגזרת ממנו ולא נשענת על זיכרון.'
+  rubric: [מעט רמות עם כללים, סיווג אוטומטי עם אישור חריגים, אכיפה נגזרת מהסיווג]
+  skills: [governance]
+  terms: [data-classification, pii, data-contract, data-masking]
+  lessons: [m10-l1]
+  verified: '2026-12-17'
+- id: iq-gov-04
+  round: governance
+  level: 3
+  roles: [engineer, platform]
+  q: מה ההבדל בין RBAC ל-ABAC, ומתי עוברים ל-ABAC?
+  model_answer: 'RBAC נותן הרשאות לפי תפקיד (קבוצה): פשוט וקל לביקורת. ABAC מחליט לפי תכונות של המשתמש, הנתון והקשר (מחלקה, סיווג העמודה, מיקום), וגמיש יותר כשיש הרבה כללים. עוברים ל-ABAC כשמספר התפקידים מתפוצץ (role explosion) או כשהחלטה תלויה בתכונות הנתון, כמו "אנליסט רואה רק נתוני הסוכנות שלו". המחיר הוא מורכבות בבדיקה ובהסבר.'
+  rubric: [הגדרת שניהם, בעיית role explosion, דוגמה מהפרויקט, מחיר ה-ABAC]
+  skills: [governance]
+  terms: [rbac, abac, least-privilege, row-level-security]
+  lessons: [m10-l5]
+  verified: '2026-12-17'
+- id: iq-gov-05
+  round: governance
+  level: 3
+  roles: [engineer, platform]
+  q: איך מיישמים row-level security ו-column masking ב-Unity Catalog?
+  model_answer: מגדירים row filter (פונקציה שמחזירה אמת או שקר לכל שורה לפי המשתמש או הקבוצה שלו) ו-column mask (פונקציה שמחזירה ערך מוסווה לפי קבוצה) ומצמידים אותם לטבלה. הכללים נאכפים בכל מנוע שניגש דרך Unity Catalog, בלי לשכפל נתונים. חלופה היא תצוגה מאובטחת (secure view). בודקים בהתחזות לקבוצות שונות, וזוכרים שמיפוי משתמשים לסוכנויות הוא נתון שמתחזקים כמו כל נתון.
+  rubric: [row filter ו-column mask, אכיפה בלי שכפול, בדיקה לפי קבוצות, מיפוי כנתון]
+  skills: [governance, lakehouse]
+  terms: [unity-catalog, row-level-security, dynamic-data-masking, secure-view]
+  lessons: [m10-l2]
+  verified: '2026-12-17'
+- id: iq-gov-06
+  round: governance
+  level: 4
+  roles: [engineer, architect]
+  q: איך מטפלים בבקשת "הזכות להישכח" כשהנתון נמצא ב-Bronze, Silver ו-Gold וגם בגיבויים?
+  model_answer: 'מזהים את הנושא דרך מפתח הפסאודונימי, מוחקים או מאנונימים בכל השכבות עם DELETE או MERGE, ומריצים VACUUM כדי שהקבצים הישנים לא ישמרו ב-time travel מעבר לתקופת השמירה. לגיבויים מגדירים תקופת שמירה סופית ומתעדים שהמחיקה תושלם בתוכה. מנהלים רישום של הבקשה והביצוע. אפשר להקטין סיכון מראש על ידי crypto-shredding: הצפנה לפי נושא ומחיקת המפתח.'
+  rubric: [כל השכבות, VACUUM ו-time travel, גיבויים, תיעוד, אפשרות crypto-shredding]
+  skills: [governance, lakehouse]
+  terms: [right-to-be-forgotten, crypto-shredding, optimize-vacuum, time-travel]
+  lessons: [m10-l4]
+  verified: '2026-12-17'
+- id: iq-gov-07
+  round: governance
+  level: 3
+  roles: [engineer, architect]
+  q: מה ההבדל בין אנונימיזציה לפסאודונימיזציה, ומה מעמדם בחוק?
+  model_answer: פסאודונימיזציה מחליפה מזהה במפתח מלאכותי, ועדיין אפשר לשחזר זהות אם יש גישה לטבלת המיפוי, ולכן הנתון נשאר מידע אישי לפי רוב הדינים (GDPR, ובדומה בישראל). אנונימיזציה אמיתית אינה הפיכה, כולל הסיכון לזיהוי מחדש בשילוב עם נתונים אחרים, ואז הנתון יוצא מתחולת החוק. קשה להשיג אותה ולכן בודקים סיכון זיהוי מחדש ולא סומכים על הסרת שם בלבד.
+  rubric: [הגדרת שני המושגים, האם הנתון נשאר מידע אישי, סיכון זיהוי מחדש]
+  skills: [governance]
+  terms: [anonymization, pseudonymization, pii, gdpr, israeli-privacy-law]
+  lessons: [m10-l7]
+  verified: '2026-12-17'
+- id: iq-gov-08
+  round: governance
+  level: 4
+  roles: [architect, head]
+  q: מה השתנה בתיקון 13 לחוק הגנת הפרטיות הישראלי ומה זה אומר על צוות נתונים?
+  model_answer: 'התיקון מחזק את חובות מאגרי המידע, כולל מינוי ממונה הגנת פרטיות במקרים מסוימים, הרחבת הגדרת מידע רגיש, חובות שקיפות, הגבלת איסוף והשימוש בנתונים, וסמכויות אכיפה וקנסות נרחבות. מבחינת צוות נתונים: מיפוי מאגרים ותפקידים, סיווג מידע, מדיניות שמירה ומחיקה, ויכולת להוכיח מי ניגש למה. יש לאמת את הנוסח והתחולה מול ייעוץ משפטי עדכני לפני שמסתמכים עליו.'
+  rubric: [נקודות עיקריות בלי להמציא, השפעה על צוות הנתונים, הפניה לייעוץ משפטי]
+  skills: [governance]
+  terms: [privacy-amendment-13, israeli-privacy-law, data-classification, retention-policy]
+  lessons: [m10-l7]
+  verified: '2026-12-17'
+- id: iq-gov-09
+  round: governance
+  level: 3
+  roles: [architect, head]
+  q: איך עובד data lineage, ולמה לא מספיק lineage ברמת טבלה?
+  model_answer: 'lineage מתעד מאיפה כל נתון הגיע ואילו טרנספורמציות עבר: ברמת טבלה, ובמצב מתקדם ברמת עמודה. ברמת טבלה רואים מי מזין את מי, אבל לא איזו עמודה מקורית מאכילה מדד מסוים. lineage ברמת עמודה חיוני לניתוח השפעה (מה ישבור אם נשנה עמודה), לביקורת רגולטורית ולמעקב אחר מידע אישי שהתפשט. הוא מתקבל אוטומטית מ-Unity Catalog או OpenLineage ולא מתיעוד ידני.'
+  rubric: [הגדרת lineage, ההבדל טבלה מול עמודה, 'שימושים: השפעה וביקורת', איסוף אוטומטי]
+  skills: [governance]
+  terms: [data-lineage, column-level-lineage, openlineage, unity-catalog]
+  lessons: [m10-l1]
+  verified: '2026-12-17'
+- id: iq-gov-10
+  round: governance
+  level: 3
+  roles: [engineer, bi_de, analytics_engineer]
+  q: מה זה data contract ומה ההבדל בינו לבין בדיקת איכות?
+  model_answer: 'חוזה נתונים הוא הסכם בין מפיק לצרכן: סכימה, משמעות השדות, איכות מובטחת, רענון ובעלים. הוא נאכף בכניסה וקובע מה נחשב שבירה. בדיקת איכות היא מנגנון שבודק אם הנתונים עומדים בציפיות, ויכולה לשמש לאכיפת החוזה. החוזה מגדיר מה מובטח, והבדיקה מוודאת שזה אכן מתקיים.'
+  rubric: [הגדרת חוזה, הבחנה מבדיקה, בעלות ואכיפה]
+  skills: [data-quality, governance]
+  terms: [data-contract, data-quality, dq-gate, schema-contract-enforcement]
+  lessons: [m07-l3]
+  verified: '2026-12-17'
+- id: iq-gov-11
+  round: governance
+  level: 4
+  roles: [architect, head]
+  q: איך מקימים מועצת ממשל נתונים שלא הופכת לצוואר בקבוק?
+  model_answer: 'מגדירים לה מנדט צר: סטנדרטים, חריגות וחילוקי דעות בין תחומים, לא אישור כל שינוי. מרכיבים אותה מנציגי עסק וטכנולוגיה עם סמכות החלטה, נפגשת בקצב קבוע עם סדר יום והחלטות מתועדות. מאצילים החלטות שגרתיות לבעלי נתונים ולאוטומציה (בדיקות בצינור). מודדים את זמן התגובה ואת מספר ההחלטות, ובודקים שהיא אכן מקצרת סכסוכים ולא מוסיפה שלב.'
+  rubric: [מנדט צר, הרכב עם סמכות, האצלה ואוטומציה, מדידה]
+  skills: [governance, head-of-data]
+  terms: [governance-council, data-governance, decision-rights, federated-governance]
+  lessons: [m18-l7]
+  verified: '2026-12-17'
+- id: iq-gov-12
+  round: governance
+  level: 4
+  roles: [architect]
+  q: איך נראה ממשל פדרטיבי ב-data mesh, ומה נשאר מרכזי?
+  model_answer: 'ממשל פדרטיבי משאיר למרכז את מה שחייב להיות אחיד: סטנדרטים משותפים (שמות, זהות, סיווג, חוזים), יכולות פלטפורמה ואכיפה אוטומטית. הדומיינים מחליטים לבד על מה שבתחום שלהם: מודל, איכות, SLA למוצר הנתונים. הממשל "ממוחשב" ככל האפשר: כללים כקוד ובדיקות בצינור, כדי שהדומיינים לא ישלמו מס ידני. כשזה לא קורה מקבלים אנרכיה או צוואר בקבוק מרכזי.'
+  rubric: [מה מרכזי ומה בדומיין, אכיפה כקוד, סיכוני קיצון]
+  skills: [governance, architecture]
+  terms: [federated-governance, data-mesh, data-product, domain-ownership]
+  lessons: [m15-l2]
+  verified: '2026-12-17'
+- id: iq-gov-13
+  round: governance
+  level: 3
+  roles: [engineer, architect]
+  q: איך מגדירים מדיניות שמירה (retention) על נתונים בלייקהאוס?
+  model_answer: 'מתחילים מדרישות: רגולציה (למשל שמירת תיעוד כספי לשנים), עסק ופרטיות (מזעור). מגדירים תקופה לפי סיווג ושכבה: Bronze כמקור לשחזור, Silver ו-Gold לפי צורך. מיישמים בעבודות מחיקה מתוזמנות, VACUUM, וכללי lifecycle באחסון, ומתעדים. החריגה: legal hold שעוצר מחיקה. בודקים בפועל שהנתונים אכן נמחקים.'
+  rubric: [דרישות רגולציה מול מזעור, תקופה לפי סיווג, אכיפה בפועל, חריגת legal hold]
+  skills: [governance, lakehouse]
+  terms: [retention-policy, archival, optimize-vacuum, data-minimization]
+  verified: '2026-12-17'
+- id: iq-gov-14
+  round: governance
+  level: 3
+  roles: [engineer, architect]
+  q: מה בודק ביקורת (audit) טובה של גישה לנתונים, ומה לא כדאי לרשום ביומן?
+  model_answer: 'ביומן ביקורת רושמים מי, מה, מתי ומאיפה: גישה לטבלאות רגישות, שינויי הרשאות, ייצוא נתונים. אסור לרשום את הערכים הרגישים עצמם (הלוג עצמו הופך לדליפה), וצריך להגן על היומן משינוי ולשמור אותו לפי דרישות. בונים התראות על דפוסים חריגים: גישה בהיקף גדול, שעות לא רגילות, ושואלים את היומן בביקורת תקופתית של הרשאות.'
+  rubric: ['מי, מה, מתי, מאיפה', לא לרשום ערכים רגישים, הגנה מפני שינוי, התראות וביקורת תקופתית]
+  skills: [governance]
+  terms: [audit-log, audit-trail, least-privilege, data-exfiltration]
+  verified: '2026-12-17'
+- id: iq-gov-15
+  round: governance
+  level: 4
+  roles: [architect, head]
+  q: איך מתכוננים לביקורת רגולטורית על נתוני דיווח, למשל רשות שוק ההון?
+  model_answer: 'מוודאים שכל מספר מדווח עוקב עד מקורו: lineage, גרסאות קוד ו-time travel לשחזור המצב בתאריך הדיווח. מתעדים הגדרות, בעלים ובקרות (התאמות, בדיקות איכות) ושומרים ראיות של הרצות. מנהלים תהליך שינויים מבוקר ותרגול של שאלות ביקורת. אין לפתח "תיקון" ידני בלי תיעוד: כל תיקון הוא עסקת תיקון עם סיבה.'
+  rubric: [עקיבות מדיווח למקור, שחזור מצב היסטורי, בקרות וראיות, ניהול שינויים]
+  skills: [governance, insurance]
+  terms: [reconciliation, data-lineage, time-travel, audit-trail, capital-market-authority]
+  lessons: [m19-l6]
+  verified: '2026-12-17'
+- id: iq-gov-16
+  round: governance
+  level: 3
+  roles: [engineer, bi_de]
+  q: מה ההבדל בין קטלוג נתונים, מילון נתונים ו-business glossary?
+  model_answer: 'קטלוג הוא מלאי של נכסי הנתונים עם metadata, חיפוש, בעלים ו-lineage. מילון נתונים מתאר את המבנה הטכני: טבלאות, עמודות, טיפוסים. business glossary מגדיר את המונחים העסקיים ("עמלה", "פוליסה פעילה") בשפה של העסק, וקושר אותם לעמודות. בלי glossary אותו מונח מחושב אחרת בשני דוחות.'
+  rubric: [שלוש הגדרות, קישור ביניהן, סיכון של הגדרות סותרות]
+  skills: [governance]
+  terms: [data-catalog-tool, data-dictionary, business-glossary, metadata-management]
+  verified: '2026-12-17'
+- id: iq-gov-17
+  round: governance
+  level: 4
+  roles: [architect, head]
+  q: מה זה master data management ומתי הוא שווה את המאמץ?
+  model_answer: 'MDM יוצר גרסה אחת מאושרת ל"ישויות ליבה" (לקוח, סוכן, מוצר) שמופיעות במערכות רבות עם מזהים שונים: מזהים, מתאימים (entity resolution), ממזגים ל-golden record ומפיצים בחזרה. שווה את המאמץ כשיש כפילות אמיתית בין מערכות והיא פוגעת בהחלטות או בציות. לא שווה כשיש מערכת מקור יחידה או כשהעלות עולה על הנזק. מתחילים בישות אחת שהכאב בה גדול ביותר.'
+  rubric: [הגדרה ותהליך, יצירת golden record, מתי כן ומתי לא, התחלה בישות אחת]
+  skills: [governance, modeling]
+  terms: [master-data-management, golden-record, entity-resolution, reference-data]
+  verified: '2026-12-17'
+- id: iq-gov-18
+  round: governance
+  level: 3
+  roles: [engineer, architect]
+  q: 'איך עובדת זהות ללא סודות: managed identity ו-workload identity federation?'
+  model_answer: 'במקום לשמור סיסמה או מפתח בקוד, שירות מקבל זהות מנוהלת מהפלטפורמה, והיא מקבלת הרשאות מוגבלות למשאבים. workload identity federation מאפשרת לתהליך חיצוני (למשל GitHub Actions) לקבל טוקן קצר מועד על סמך אמון OIDC בלי סוד לטווח ארוך. היתרון: אין מה לסובב או להדליף, וההרשאה מצומצמת ומתועדת.'
+  rubric: [בעיית הסוד, זהות מנוהלת, federation ל-CI, יתרון אבטחה]
+  skills: [governance, devops]
+  terms: [managed-identity, workload-identity-federation, secret-management, service-principal]
+  lessons: [m11-l4]
+  verified: '2026-12-17'
+- id: iq-gov-19
+  round: governance
+  level: 3
+  roles: [engineer, platform]
+  q: איך מונעים הדלפת סודות ל-repo ול-CI?
+  model_answer: סריקת סודות ב-pre-commit ובצד השרת (secret scanning) שחוסמת דחיפה, קבצי קונפיגורציה בלי סודות, וסודות ב-vault או ב-secrets של CI עם הרשאה מצומצמת לסביבה. מסובבים סוד שנחשף מיד ולא רק מוחקים אותו מההיסטוריה. מונעים הדפסה ללוגים ומשתמשים בזהות קצרת מועד במקום מפתח קבוע כשאפשר.
+  rubric: [סריקה לפני ובצד שרת, vault וסביבות, סיבוב מיידי, זהות קצרת מועד]
+  skills: [governance, devops]
+  terms: [secret-scanning, secret-leak, secrets-in-ci, azure-key-vault]
+  lessons: [m11-l4]
+  verified: '2026-12-17'
+- id: iq-gov-20
+  round: governance
+  level: 4
+  roles: [architect, head]
+  q: איך מודדים את הצלחת ממשל נתונים?
+  model_answer: 'לא ספירת מסמכים, אלא תוצאות: אחוז הנכסים הקריטיים עם בעלים וחוזה, אחוז העמודות הרגישות מסווגות ומוגנות, זמן לטיפול בבקשת גישה, מספר תקריות איכות ופרטיות, וביטחון המשתמשים בנתון (סקר או שימוש בקטלוג). מדד מוביל כמו כיסוי בקרות ומדד מאחר כמו תקריות. חיבור לתוצאה עסקית (פחות מחלוקות על מספרים) חשוב יותר מציון בגרות.'
+  rubric: [מדדי תוצאה ולא פעילות, מדד מוביל ומאחר, חיבור לעסק]
+  skills: [governance, head-of-data]
+  terms: [data-governance, kpi, leading-indicator, data-trust]
+  lessons: [m18-l7]
+  verified: '2026-12-17'
+- id: iq-gov-21
+  round: governance
+  level: 3
+  roles: [engineer, architect]
+  q: מה זה data clean room ומתי משתמשים בו?
+  model_answer: 'clean room הוא סביבה מבוקרת שבה שני צדדים מצליבים נתונים בלי לחשוף זה לזה נתוני גלם: אפשר להריץ רק שאילתות מאושרות ולקבל תוצאות מצטברות. משתמשים בו לשיתוף עם שותף (למשל חברת ביטוח וגוף פרסום) כשיש חשש פרטיות או הסכם שמגביל העברת נתונים. המחיר: הגבלות על סוגי השאילתות ועלות הקמה.'
+  rubric: [הגדרה, דוגמת שימוש, הגבלות]
+  skills: [governance]
+  terms: [data-clean-room, data-sharing, differential-privacy, delta-sharing]
+  verified: '2026-12-17'
+- id: iq-gov-22
+  round: governance
+  level: 4
+  roles: [architect]
+  q: 'איך משתפים נתונים עם גורם חיצוני בלי להעתיק אותם: Delta Sharing?'
+  model_answer: Delta Sharing הוא פרוטוקול פתוח שמאפשר למקבל לקרוא טבלאות או חלקים מהן ישירות מאחסון הספק, בלי העתקה ובלי תלות בפלטפורמה שלו. הספק שולט במה משותף, וניתן לבטל. ההסדר המשפטי (הסכם שיתוף נתונים) והסיווג עדיין נדרשים, וצריך לשים לב לעלות egress ולמידע אישי שלא אמור לצאת.
+  rubric: [קריאה בלי העתקה, שליטה וביטול, הסכם ותנאים משפטיים, עלות egress]
+  skills: [governance, lakehouse]
+  terms: [delta-sharing, data-sharing, data-sharing-agreement, egress-cost]
+  verified: '2026-12-17'
+- id: iq-gov-23
+  round: governance
+  level: 5
+  roles: [head, architect]
+  q: סוכן AI שהוטמע בחברה מבקש גישה ללקוחות. איך מרחיבים את הממשל אליו?
+  model_answer: 'מתייחסים לסוכן כזהות עם הרשאות מינימליות: גישה רק לנתונים שהמשתמש המפעיל מורשה לראות, ולא חשבון שירות רחב. מסווגים מה מותר להישלח למודל, מסכים PII, שומרים יומן של כל קריאה לכלי, ומחייבים אישור אנושי לפעולות בלתי הפיכות. מוסיפים הערכה קבועה ובדיקות prompt injection, ובעלים לכל סוכן. מדיניות AI נכנסת למועצת הממשל כסעיף קבוע.'
+  rubric: [זהות והרשאות מינימליות, מה נשלח למודל, יומן ואישור אנושי, בעלות והערכה]
+  skills: [governance, ai-architect]
+  terms: [ai-governance, ai-agent, least-privilege, approval-gate, prompt-injection]
+  lessons: [m45-l1]
+  verified: '2026-12-17'

@@ -1,0 +1,33 @@
+id: design-042
+lang: design
+title_he: 'מידול: Data Vault לארבעה מקורות'
+difficulty: hard
+topics:
+- data-vault
+- hub-link-satellite
+- surrogate-key
+interview: true
+roles:
+- engineer
+- analytics_engineer
+- analyst
+- architect
+prompt: ארבע מערכות מקור מכילות סוכנים, פוליסות ועמלות, כל אחת עם מזהה משלה והמבנה משתנה. יש דרישת ביקורת לשחזר מה כל מערכת אמרה ומתי. מתי תבחרו ב-Data Vault, ואיך תתכננו hubs, links ו-satellites? ומה עם שכבת ההגשה?
+hints:
+- מה מגדיר hub?
+- איפה נכנסים מאפיינים משתנים?
+- האם צרכנים ניגשים ישירות?
+solution: 'hubs: סוכן, פוליסה (מפתח עסקי בלבד). links: סוכן-פוליסה, עסקת עמלה. satellites: מאפיינים לכל מקור עם חותמת טעינה ומקור, כך שרואים מה כל מערכת אמרה. מתאים כשיש הרבה מקורות משתנים ודרישת ביקורת. מעל ה-vault בונים שכבת הגשה (star schemas) כי צרכנים לא שואלים vault ישירות. המחיר: מורכבות וצוות שמכיר.'
+explanation: המחוון מציג מה תשובה טובה מכסה. ראו את שיעורי מודול 5 (מידול נתונים).
+interviewer_checks: האם הגדרתם גרגיר, בחרתם SCD או סוג טבלת עובדות לפי הצורך, ואמרתם מה המחיר של הבחירה.
+lessons:
+- m05-l4
+- m05-l1
+verified: '2026-12-17'
+status: ready
+rubric:
+- הגדרת hubs, links ו-satellites
+- חותמת טעינה ומקור
+- מתי מתאים
+- שכבת הגשה
+- מחיר

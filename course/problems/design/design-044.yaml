@@ -1,0 +1,31 @@
+id: design-044
+lang: design
+title_he: 'מידול: late-arriving dimension'
+difficulty: medium
+topics:
+- late-arriving-data
+- surrogate-key
+- scd2
+interview: true
+roles:
+- engineer
+- analytics_engineer
+- analyst
+- architect
+prompt: עסקאות עמלה מגיעות לפני שהסוכן החדש נרשם בממד הסוכנים (הרישום מאחר בכמה ימים). תכננו טעינה שלא מאבדת את העסקאות ולא יוצרת סוכן כפול כשהרישום מגיע.
+hints:
+- מה עושים בעסקה בלי סוכן בממד?
+- איך מתקנים את הממד כשהוא מגיע?
+- איך מודדים בעיה?
+solution: יוצרים שורת ממד מושהה (inferred member) עם surrogate key ו-natural key של הסוכן וערכי ברירת מחדל, והעסקה מפנה אליה. כשהרישום האמיתי מגיע מעדכנים את אותה שורה (ולא מוסיפים חדשה), כך שהעובדות כבר נכונות. מסמנים שורות מושהות ומתריעים כשהן פתוחות מעל סף.
+explanation: המחוון מציג מה תשובה טובה מכסה. ראו את שיעורי מודול 5 (מידול נתונים).
+interviewer_checks: האם הגדרתם גרגיר, בחרתם SCD או סוג טבלת עובדות לפי הצורך, ואמרתם מה המחיר של הבחירה.
+lessons:
+- m06-l3
+- m05-l1
+verified: '2026-12-17'
+status: ready
+rubric:
+- שורה מושהית
+- עדכון לא הכפלה
+- סימון והתראה

@@ -91,3 +91,80 @@
   skills: [data-quality, ai-architect]
   terms: [data-drift, model-drift, drift-detection, evals, schema-drift]
   verified: "2026-12-15"
+- id: iq-dq-08
+  round: quality
+  level: 3
+  roles: [engineer, analytics_engineer]
+  q: אילו ששת מימדי איכות נתונים אתם בודקים, ומה הדוגמה לכל אחד?
+  model_answer: 'שלמות (completeness: אין ערכים חסרים), דיוק (accuracy: מתאים למציאות), עקביות (בין מערכות), תקפות (validity: עומד בפורמט וטווח), ייחודיות (uniqueness) ועדכניות (timeliness). לכל מימד בדיקה קונקרטית, למשל "אין סוכן בלי מזהה" או "סכום העמלות שווה לכספים". בוחרים לפי סיכון עסקי ולא בודקים הכול.'
+  rubric: [שישה מימדים, דוגמה לכל אחד, עדיפות לפי סיכון]
+  skills: [data-quality]
+  terms: [data-quality, completeness-accuracy, data-validation-test, data-freshness]
+  lessons: [m07-l1]
+  verified: '2026-12-17'
+- id: iq-dq-09
+  round: quality
+  level: 3
+  roles: [engineer, analytics_engineer]
+  q: איזו בדיקה חוסמת צינור ואיזו רק מתריעת, ואיך מחליטים?
+  model_answer: 'חוסמים כשהנתון הפגום יגרום נזק שקשה לתקן (תשלום שגוי, דוח רגולטורי). מתריעים כשהפגם מקומי וניתן לתיקון. מגדירים סף: שורה אחת פגומה מוסגרת (quarantine), ושיעור גבוה עוצר את הריצה. הכלל נקבע עם בעלי העניין ונכתב ב-data contract.'
+  rubric: [נזק ובלתי הפיך, הסגר מול עצירה, סף, הסכמה עם בעלי עניין]
+  skills: [data-quality]
+  terms: [dq-gate, quarantine, expectations, data-contract]
+  lessons: [m07-l2]
+  verified: '2026-12-17'
+- id: iq-dq-10
+  round: quality
+  level: 4
+  roles: [engineer]
+  q: איך מנטרים data drift ואיך שונה מ-schema drift?
+  model_answer: schema drift הוא שינוי במבנה (עמודה נוספת, טיפוס שונה), ו-data drift הוא שינוי בהתפלגות הערכים (שיעור ריקים, טווח סכומים, שונות בקטגוריות) כשהמבנה זהה. מזהים schema drift בחוזה ובהשוואת סכימה, ו-data drift בפרופיל סטטיסטי לאורך זמן והתראה לחריגה. שני הסוגים מסוכנים כי לא שוברים ריצה.
+  rubric: [הבחנה, זיהוי בכל סוג, התראה]
+  skills: [data-quality, observability]
+  terms: [schema-drift, data-drift, data-profiling, anomaly-detection]
+  lessons: [m07-l4]
+  verified: '2026-12-17'
+- id: iq-dq-11
+  round: quality
+  level: 3
+  roles: [engineer, analytics_engineer]
+  q: איך כותבים בדיקה טובה, ולמה שורות רעות נשמרות ולא רק נספרות?
+  model_answer: בדיקה טובה היא פונקציה שמחזירה את השורות הרעות, לא רק ספירה, כך שמי שמקבל התראה מקבל ראיות לאיתור. היא דטרמיניסטית, מהירה, עם שם שמסביר מה נכשל, ובעלת בעלים. שומרים את השורות הפגומות בטבלת הסגר לטיפול ולהתאמה.
+  rubric: [מחזירה שורות, דטרמיניסטית ובעלים, הסגר]
+  skills: [data-quality]
+  terms: [data-validation-test, quarantine, dbt-tests, great-expectations]
+  lessons: [m07-l1]
+  verified: '2026-12-17'
+- id: iq-dq-12
+  round: quality
+  level: 4
+  roles: [analytics_engineer, architect]
+  q: מה ההבדל בין בדיקות ברמת הצינור לבין observability?
+  model_answer: 'בדיקות הן כללים מראש שנכשלים בצורה בינארית ומפעילות פעולה. observability היא ניטור רציף של בריאות הנתונים (טריות, נפח, התפלגות, סכימה, lineage) שמגלה גם בעיות שלא חזינו. צריך את שניהם: בדיקות לדברים שאנחנו יודעים שחשובים, observability לגילוי לא ידוע.'
+  rubric: [בינארי מול רציף, ידוע מול לא ידוע, שילוב]
+  skills: [data-quality, observability]
+  terms: [data-observability, data-quality, dq-gate, anomaly-detection]
+  lessons: [m12-l1]
+  verified: '2026-12-17'
+- id: iq-dq-13
+  round: quality
+  level: 3
+  roles: [engineer, bi_de]
+  q: איך מונעים סכום כפול אחרי JOIN, ומה בדיקה שתופסת את זה?
+  model_answer: 'סכום כפול נוצר כשהמפתח אינו ייחודי בצד אחד של הצירוף (join fan-out). בודקים ייחודות מפתח לפני הצירוף, מצרפים לטבלה ברמת הגרגיר המתאים, או מצברים לפני הצירוף. בדיקה: סך המדד אחרי הצירוף שווה לסך לפני, וספירת שורות לא גדלה.'
+  rubric: ['הסיבה: מפתח לא ייחודי', מניעה, בדיקת סכומים]
+  skills: [data-quality, modeling]
+  terms: [row-explosion, join-cardinality, grain, reconciliation-total]
+  lessons: [m13-l1]
+  verified: '2026-12-17'
+- id: iq-dq-14
+  round: quality
+  level: 4
+  roles: [engineer, architect]
+  q: איך מגדירים בדיקות התאמה בין שכבות (Bronze, Silver, Gold)?
+  model_answer: 'בכל מעבר בודקים שסכומי בקרה ושורות מתאימים אחרי חריגים מוסברים: ספירה, סכום מדד מרכזי ומפתחות ייחודיים. שורות שנדחו נספרות במפורש (מוסגרות), כך שהמשוואה היא נכנס = עבר + נדחה. התאמה לפי תקופה חושפת איחורים. כשל מתריע ובעל תפקיד בודק.'
+  rubric: [ספירה וסכום, נכנס = עבר + נדחה, לפי תקופה]
+  skills: [data-quality]
+  terms: [reconciliation-total, reconciliation, medallion-architecture, quarantine]
+  lessons: [m13-l2]
+  verified: '2026-12-17'

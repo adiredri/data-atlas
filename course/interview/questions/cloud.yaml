@@ -51,3 +51,23 @@
   skills: [architecture, ai-architect]
   terms: [data-residency, model-serving, claude-api, pii, finops]
   verified: "2026-12-15"
+- id: iq-cloud-05
+  round: cloud
+  level: 3
+  roles: [engineer, platform, architect]
+  q: "מה ההבדל בין IaaS, PaaS ו-SaaS, ואיפה כל שירות נתונים מתמקם?"
+  model_answer: "IaaS נותן מכונות ורשת ואתם מנהלים הכול מעליהן. PaaS נותן פלטפורמה מנוהלת (בסיס נתונים, Spark מנוהל) ואתם מנהלים נתונים וקוד. SaaS נותן יישום מוכן (Power BI, Fabric ברמה מסוימת). ככל שעולים בשכבות מקבלים פחות תפעול ופחות שליטה. בנתונים נוטים ל-PaaS כדי לחסוך תפעול, ומשאירים IaaS למקרים שבהם צריך שליטה."
+  rubric: ["הגדרת שלוש הרמות", "דוגמה לכל רמה", "הפשרה בין תפעול לשליטה"]
+  skills: [architecture]
+  terms: [iaas-paas, saas, cloud-computing, shared-responsibility-model]
+  verified: "2026-12-17"
+- id: iq-cloud-06
+  round: cloud
+  level: 4
+  roles: [architect, platform, head]
+  q: "מהו מודל האחריות המשותפת בענן, ומה האחריות של צוות הנתונים בו?"
+  model_answer: "הספק אחראי לאבטחת התשתית עצמה (מרכזי נתונים, חומרה, שכבת הווירטואליזציה), והלקוח אחראי למה שהוא מגדיר: זהויות והרשאות, הגדרות רשת, הצפנה ומפתחות, סיווג נתונים ותצורה נכונה של השירותים. רוב הדליפות בענן נובעות מתצורה שגויה אצל הלקוח ולא מפריצה לספק. לכן בונים בקרות: מדיניות, סריקת תצורה, מינימום הרשאות וביקורת."
+  rubric: ["חלוקת אחריות ספק ולקוח", "תצורה שגויה כסיבה עיקרית", "בקרות מונעות"]
+  skills: [architecture, governance]
+  terms: [shared-responsibility-model, least-privilege, iam, compliance]
+  verified: "2026-12-17"

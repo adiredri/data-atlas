@@ -125,3 +125,69 @@
   skills: [ingestion, ai-architect]
   terms: [chunking, embedding, idempotency, vector-database]
   verified: "2026-12-15"
+- id: iq-pipe-10
+  round: pipeline
+  level: 3
+  roles: [engineer, architect]
+  q: מה זה idempotent pipeline ואיך בודקים שהוא כזה?
+  model_answer: הרצה חוזרת עם אותם קלטים נותנת אותה תוצאה, בלי כפילויות ובלי שינויים נוספים. משיגים באמצעות MERGE או דריסת חלוקה לפי מפתח או תאריך ולא INSERT עיוור, ופרמטר תאריך עסקי במקום "היום". בודקים בהרצה כפולה על אותו קלט והשוואת ספירות וסכומים, וגם בהרצה אחרי נפילה באמצע.
+  rubric: [הגדרה, מנגנון כתיבה, בדיקה בהרצה כפולה]
+  skills: [incremental, orchestration]
+  terms: [idempotency, upsert, idempotent-task, backfill]
+  lessons: [m06-l1]
+  verified: '2026-12-17'
+- id: iq-pipe-11
+  round: pipeline
+  level: 4
+  roles: [engineer]
+  q: איך מריצים backfill בטוח של שישה חודשים אחורה בפרודקשן?
+  model_answer: עושים בחלקים (חלון לכל פעם) במקום הכול ביחד, ממקבלים רק כשהכתיבה אידמפוטנטית, ומבודדים כדי שלא יתנגש עם הריצה היומית (נעילה או concurrency). בודקים בדגימה לפני, מעקב אחר התקדמות וניתן להפסיק ולהמשיך. אחרי הסיום מוודאים התאמה מול סכומי בקרה ומודיעים לצרכנים שערכים היסטוריים עודכנו.
+  rubric: [חלקים, בידוד מהריצה השוטפת, בדיקה והמשכיות, התאמה והודעה]
+  skills: [orchestration, incremental]
+  terms: [backfill, idempotent-task, concurrency-group, reconciliation]
+  lessons: [m08-l5]
+  verified: '2026-12-17'
+- id: iq-pipe-12
+  round: pipeline
+  level: 3
+  roles: [engineer]
+  q: מה זה watermark בעיבוד אינקרמנטלי, ומה הסיכון בו?
+  model_answer: 'עמודת watermark (למשל max updated_at שנטען) קובעת מאיפה ממשיכים בריצה הבאה. הסיכון: שורות שמגיעות באיחור עם חותמת ישנה לא ייקלטו, וחותמות זהות באותה שנייה עלולות להיפספס. פותרים עם חפיפה (lookback window), מפתח ייחודי ו-MERGE, והתאמה תקופתית מול המקור.'
+  rubric: [הגדרה, איחורים וחפיפה, MERGE והתאמה]
+  skills: [incremental]
+  terms: [high-water-mark, lookback-window, late-arriving-data, upsert]
+  lessons: [m06-l1]
+  verified: '2026-12-17'
+- id: iq-pipe-13
+  round: pipeline
+  level: 4
+  roles: [engineer, architect]
+  q: איך מעבדים נתוני CDC עם מחיקות וסדר מבולגן?
+  model_answer: 'שומרים את יומן השינויים כמות שהוא (Bronze), ובשכבה הבאה מחשבים מצב: לכל מפתח לוקחים את האירוע האחרון לפי sequence דטרמיניסטי (LSN או חותמת), ומיישמים INSERT, UPDATE ו-DELETE. מחיקה אמיתית או סימון (tombstone) לפי הצורך. בודקים מול ספירת המקור, ובונים מחדש מהיומן כשיש תקלה.'
+  rubric: [שמירת היומן, סדר לפי sequence, מחיקות, בנייה מחדש]
+  skills: [incremental, ingestion]
+  terms: [cdc, auto-cdc, tombstone, lsn, out-of-order-events]
+  lessons: [m06-l4]
+  verified: '2026-12-17'
+- id: iq-pipe-14
+  round: pipeline
+  level: 4
+  roles: [engineer, platform]
+  q: איך מתכננים טיפול בכשלים וניסיונות חוזרים בתזמור?
+  model_answer: מבדילים כשל זמני (רשת, מכסת API) שמטפלים בו ב-retry עם exponential backoff וגבול, מכשל קבוע (באג או נתון שגוי) שנכשל מהר ומתריע. ללא ניסיון חוזר על פעולות שאינן אידמפוטנטיות. מגדירים timeout, התראה אחרי כשל סופי, ומסלול לטיפול ידני. שומרים הקשר (run id) לאיתור.
+  rubric: [זמני מול קבוע, backoff וגבול, אידמפוטנטיות, התראה]
+  skills: [orchestration]
+  terms: [exponential-backoff, transient-error, idempotent-task, timeout, alerting]
+  lessons: [m02-l5]
+  verified: '2026-12-17'
+- id: iq-pipe-15
+  round: pipeline
+  level: 4
+  roles: [engineer, architect]
+  q: איך מגדירים SLA ו-SLO לצינור נתונים?
+  model_answer: SLI הוא מדד (טריות הנתון בשעת הבוקר), SLO הוא יעד (95% מהימים הנתון זמין עד 8:00), ו-SLA הוא התחייבות מול צרכן עם השלכות. מגדירים עם הצרכנים, מודדים אוטומטית ומתריעים לפני החריגה. תקציב טעות (error budget) מאפשר להחליט מתי להאט שינויים ולהשקיע ביציבות.
+  rubric: ['SLI, SLO ו-SLA', מדידה והתראה, שימוש ב-error budget]
+  skills: [orchestration, observability]
+  terms: [sli, slo, sla, error-budget, data-freshness]
+  lessons: [m08-l4]
+  verified: '2026-12-17'
