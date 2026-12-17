@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { BookOpen, Building2, CircleCheck, Clock, Database, FileCode2, Flame, GitBranch, Mic, Repeat, Target, Workflow, Mic as MicIcon, TrendingUp } from 'lucide-react';
-import { AppLink, Button, IconEnter, IconForward, IsoNode, Ltr, ProgressRing } from '@/ui';
+import { AppLink, Button, IconEnter, IconForward, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
 import { cn } from '@/ui/cn';
 import { SectionTitle, Surface, Tag, Tile, type TileTone } from '@/ui/kit';
 import { useAuth } from '@/platform/auth/store';
@@ -65,9 +65,9 @@ function StreakCard({ streak, best, bars }: { streak: number; best: number; bars
   return (
     <section
       aria-label="רצף ימים"
-      className="flex flex-col items-center justify-center gap-2.5 rounded-xl bg-linear-to-br from-sys-orange to-sys-pink p-4 text-center text-white shadow-1 xl:bg-none xl:bg-s1 xl:p-5 xl:text-t1"
+      className="flex flex-col items-center justify-center gap-2.5 rounded-xl bg-linear-to-br from-sys-orange to-sys-pink p-4 text-center text-on-sys shadow-1 xl:bg-none xl:bg-s1 xl:p-5 xl:text-t1"
     >
-      <span aria-hidden="true" className="hidden size-12 place-items-center rounded-md bg-sys-orange text-white xl:grid">
+      <span aria-hidden="true" className="hidden size-12 place-items-center rounded-md bg-sys-orange text-on-sys xl:grid">
         <Flame className="size-6" />
       </span>
       <p className="flex items-baseline justify-center gap-1.5 xl:flex-col xl:gap-0">
@@ -126,6 +126,8 @@ export default function HomePage() {
     { id: 'git', to: '/arena?l=git', label: 'Git', tone: 'red', icon: <GitBranch />, sub: () => `${daily.total('git')} תרגילים`, percent: gitPct },
     { id: 'library', to: '/library', label: 'מילון', tone: 'pink', icon: <BookOpen />, sub: (c) => (c.glossary ? `${c.glossary.toLocaleString('he-IL')} מושגים` : null), percent: null },
   ];
+
+  if (index.status === 'loading') return <HomeSkeleton />;
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:gap-7">
@@ -293,3 +295,25 @@ export default function HomePage() {
   );
 }
 
+
+/** The home screen while the lesson index loads (board S-05): the same blocks, grey and shimmering, so nothing jumps. */
+function HomeSkeleton() {
+  return (
+    <div role="status" aria-label="טוען" className="grid grid-cols-[minmax(0,1fr)] gap-6">
+      <div className="grid gap-2">
+        <Skeleton className="h-6 w-2/5" />
+        <Skeleton className="h-3.5 w-3/5" />
+      </div>
+      <Skeleton className="h-40 w-full rounded-xl" />
+      <div className="grid grid-cols-2 gap-3">
+        <Skeleton className="h-28 rounded-xl" />
+        <Skeleton className="h-28 rounded-xl" />
+      </div>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => (
+          <Skeleton key={i} className="h-16 rounded-xl" />
+        ))}
+      </div>
+    </div>
+  );
+}

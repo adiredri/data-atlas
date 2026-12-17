@@ -56,7 +56,7 @@ export function StageStepper({ columns, current, selected, onSelect }: { columns
                 aria-hidden="true"
                 className={cn(
                   'grid size-6 place-items-center rounded-full border-2',
-                  st === 'done' ? 'border-ok bg-ok text-white' : st === 'current' ? 'border-pri bg-pri ring-4 ring-pri-m' : 'border-t3 bg-s1',
+                  st === 'done' ? 'border-ok bg-ok text-on-sys' : st === 'current' ? 'border-pri bg-pri ring-4 ring-pri-m' : 'border-t3 bg-s1',
                 )}
               >
                 {st === 'done' && <Check className="size-3.5" strokeWidth={3.4} />}
@@ -194,7 +194,7 @@ export function StageTimeline({ columns, current, p, nextLessonId, selectedModul
             <button type="button" aria-expanded={open} onClick={() => setOpenStage((o) => ({ ...o, [c.stage.id]: !open }))} className="flex min-h-touch items-center gap-3 text-start">
               <span
                 aria-hidden="true"
-                className={cn('grid size-6 shrink-0 place-items-center rounded-full border-2', st === 'done' ? 'border-ok bg-ok text-white' : st === 'current' ? 'border-pri bg-pri ring-4 ring-pri-m' : 'border-t3 bg-s1')}
+                className={cn('grid size-6 shrink-0 place-items-center rounded-full border-2', st === 'done' ? 'border-ok bg-ok text-on-sys' : st === 'current' ? 'border-pri bg-pri ring-4 ring-pri-m' : 'border-t3 bg-s1')}
               >
                 {st === 'done' && <Check className="size-3.5" strokeWidth={3.4} />}
               </span>

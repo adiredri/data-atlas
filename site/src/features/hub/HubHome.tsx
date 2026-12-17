@@ -75,7 +75,7 @@ export default function HubHome() {
                 const [Icon, tone] = ICONS[p.to] ?? [Route, 'bg-sys-blue'];
                 return (
                   <CardShell key={p.to} to={p.to} className="flex-row items-center gap-3 !rounded-2xl">
-                    <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-xl text-white ${tone}`}>
+                    <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-xl text-on-sys ${tone}`}>
                       <Icon className="size-6" />
                     </span>
                     <span className="grid min-w-0 flex-1 gap-0.5">

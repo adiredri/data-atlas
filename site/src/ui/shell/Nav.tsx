@@ -58,7 +58,7 @@ const TILE_BG: Record<Tone, string> = {
 /** The rounded square an area icon sits on (28px in the sidebar). */
 export function NavTile({ tone = 'navy', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
-    <span aria-hidden="true" className={cn('grid size-7 shrink-0 place-items-center rounded-sm text-white shadow-1 [&_svg]:size-4', TILE_BG[tone], className)}>
+    <span aria-hidden="true" className={cn('grid size-7 shrink-0 place-items-center rounded-sm text-on-sys shadow-1 [&_svg]:size-4', TILE_BG[tone], className)}>
       {children}
     </span>
   );
