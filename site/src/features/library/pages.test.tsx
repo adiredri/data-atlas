@@ -67,6 +67,7 @@ describe('LibraryPage', () => {
     expect(screen.getByRole('link', { name: /תזמור/ })).toHaveAttribute('href', '/term/orchestration');
 
     fireEvent.change(screen.getByRole('searchbox', { name: 'חיפוש במילון' }), { target: { value: '' } });
+    await waitFor(() => expect(screen.getByText('3 ערכים')).toBeInTheDocument());
     fireEvent.click(screen.getByRole('radio', { name: 'כלים' }));
     await waitFor(() => expect(screen.getByText('1 מתוך 3 ערכים')).toBeInTheDocument());
     expect(screen.getByRole('link', { name: /Delta Lake/ })).toBeInTheDocument();

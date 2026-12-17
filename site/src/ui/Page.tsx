@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Search, X } from 'lucide-react';
 import { cn } from './cn';
 
@@ -56,7 +56,7 @@ export function PageHeader({
   );
 }
 
-/** An in-page search field: never wider than 480px, so it reads as a field and not a stripe across the page. */
+/** An in-page search field: never wider than 480px, so it reads as a field and not a stripe across the page. Filtering follows 120ms after the last key, so a long list is not re-filtered on every letter. */
 export function SearchField({
   value,
   onChange,
@@ -70,19 +70,34 @@ export function SearchField({
   label: string;
   className?: string;
 }) {
+  const [text, setText] = useState(value);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // the value changed from outside (a reset, the URL): show it
+  const [seen, setSeen] = useState(value);
+  if (seen !== value) {
+    setSeen(value);
+    setText(value);
+  }
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const change = (v: string, wait = 120) => {
+    setText(v);
+    clearTimeout(timer.current);
+    if (wait === 0) onChange(v);
+    else timer.current = setTimeout(() => onChange(v), wait);
+  };
   return (
     <label className={cn('flex h-touch w-full max-w-find items-center gap-2 rounded-full bg-fill px-4 lg:h-ctl', className)}>
       <Search className="size-4.5 shrink-0 text-t3" aria-hidden="true" />
       <span className="sr-only">{label}</span>
       <input
         type="search"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
+        value={text}
+        onChange={(e) => change(e.target.value)}
         placeholder={placeholder}
         className="min-w-0 flex-1 border-0 bg-transparent text-base text-t1 outline-none placeholder:text-t3 [&::-webkit-search-cancel-button]:hidden"
       />
-      {value && (
-        <button type="button" onClick={() => onChange('')} aria-label="ניקוי החיפוש" className="-me-1.5 grid size-7 shrink-0 place-items-center rounded-full text-t3 hover:bg-s2 hover:text-t1">
+      {text && (
+        <button type="button" onClick={() => change('', 0)} aria-label="ניקוי החיפוש" className="-me-1.5 grid size-7 shrink-0 place-items-center rounded-full text-t3 hover:bg-s2 hover:text-t1">
           <X className="size-4" aria-hidden="true" />
         </button>
       )}
