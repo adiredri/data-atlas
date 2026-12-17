@@ -13,7 +13,8 @@ aliases:
 - בעל הפוליסה
 short: 'מי שהפוליסה רשומה על שמו ומשלם את הפרמיה. לא תמיד הוא המבוטח עצמו: למשל מעסיק שמבטח את עובדיו.'
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - policy
 - insurance-premium

@@ -12,7 +12,8 @@ aliases:
 - הונאות
 short: תביעה או מכירה שמבוססות על מידע כוזב. מקרה שימוש קלאסי לזיהוי חריגים וללמידת מכונה.
 long: null
-lessons: []
+lessons:
+- m19-l4
 see:
 - claims
 - claims-adjuster

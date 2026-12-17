@@ -12,7 +12,8 @@ aliases:
 - ceding
 short: ביטוח שחברת ביטוח קונה מחברה אחרת כדי לפזר סיכון, למשל כנגד אסון גדול. מקטין את הסיכון בתמורה לחלק מהפרמיה.
 long: null
-lessons: []
+lessons:
+- m19-l4
 see:
 - bordereau
 - risk-pooling

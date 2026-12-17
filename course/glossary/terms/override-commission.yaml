@@ -12,7 +12,8 @@ aliases:
 - עמלת מנהל
 short: עמלה שמקבל מנהל או סוכנות על מכירות של הסוכנים שמתחתיו, בנוסף לעמלה של הסוכן עצמו.
 long: null
-lessons: []
+lessons:
+- m19-l3
 see:
 - agent-hierarchy
 - commission

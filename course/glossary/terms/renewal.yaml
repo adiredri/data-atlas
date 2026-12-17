@@ -11,7 +11,8 @@ aliases:
 - renewal premium
 short: המשך הפוליסה לתקופה נוספת. בביטוח כללי זה בדרך כלל כל שנה, והמחיר נקבע מחדש.
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - policy-lifecycle
 - persistency

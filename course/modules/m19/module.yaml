@@ -1,0 +1,22 @@
+id: m19
+order: 19
+stage: career
+coverage: part
+title_he: תחום הביטוח לאנשי דאטה
+title_en: The insurance domain for data people
+summary: >-
+  מה צריך לדעת על ביטוח כדי לבנות עליו דאטה נכון: מחזור חיי פוליסה, פרמיות, עמלות והיררכיית סוכנים, תביעות, מדדי רווחיות כמו יחס תביעות ויחס משולב, ורגולציה (IFRS 17, Solvency II והרשות לשוק ההון). כל שיעור קושר את התחום לטבלאות של הפרויקט, שבנוי על עמלות סוכנים.
+lessons:
+  - m19-l1
+  - m19-l2
+  - m19-l3
+  - m19-l4
+  - m19-l5
+  - m19-l6
+roles:
+  analyst: 2
+  analytics_engineer: 2
+  engineer: 2
+  platform: 1
+  architect: 2
+  head: 2

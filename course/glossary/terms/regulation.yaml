@@ -12,7 +12,8 @@ aliases:
 - תקנות
 short: חוקים ותקנות שהחברה חייבת לעמוד בהם, ורגולטור שבודק אותה. בישראל למשל רשות שוק ההון בביטוח.
 long: null
-lessons: []
+lessons:
+- m19-l6
 see:
 - compliance
 - data-governance

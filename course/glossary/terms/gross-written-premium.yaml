@@ -12,7 +12,8 @@ aliases:
 - written premium
 short: סך הפרמיות של פוליסות שנחתמו בתקופה, לפני הפחתת ביטוח משנה ולפני שמחשבים כמה מהן כבר "הורווחה".
 long: null
-lessons: []
+lessons:
+- m19-l2
 see:
 - earned-premium
 - insurance-premium

@@ -11,7 +11,8 @@ aliases:
 - יועץ ביטוח
 short: גוף שמייצג את הלקוח מול כמה חברות ביטוח ומשווה הצעות. מקבל עמלה מהחברה שנבחרה.
 long: null
-lessons: []
+lessons:
+- m19-l3
 see:
 - insurance-agent
 - commission

@@ -12,7 +12,8 @@ aliases:
 - אקטוארית
 short: מומחה מתמטי לסיכון, שמתמחר ביטוח ומחשב עתודות. שותף מרכזי לצוות נתונים בחברת ביטוח.
 long: null
-lessons: []
+lessons:
+- m19-l5
 see:
 - underwriting
 - insurance-premium

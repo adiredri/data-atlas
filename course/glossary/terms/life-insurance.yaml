@@ -11,7 +11,8 @@ aliases:
 - life
 short: ביטוח לטווח ארוך שמשלם בפטירה או בנכות, לפעמים כולל חיסכון. הפוליסות נמשכות עשרות שנים ולכן הנתונים ארוכי טווח.
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - general-insurance
 - policy

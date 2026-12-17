@@ -11,7 +11,8 @@ aliases:
 - risk assessment
 short: התהליך שבו חברת ביטוח מעריכה סיכון ומחליטה אם לבטח ובאילו תנאים.
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - underwriter
 - insurance-premium

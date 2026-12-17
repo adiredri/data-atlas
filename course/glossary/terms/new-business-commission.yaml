@@ -12,7 +12,8 @@ aliases:
 - עמלת היקף
 short: העמלה על פוליסה חדשה, בדרך כלל הגבוהה ביותר, בניגוד לעמלת חידוש שנמוכה יותר.
 long: null
-lessons: []
+lessons:
+- m19-l3
 see:
 - commission
 - renewal
