@@ -12,7 +12,8 @@ aliases:
 - amazon_kinesis
 short: שירות Streaming מנוהל של AWS לקליטת זרמי אירועים ועיבודם. המקבילה של AWS ל-Kafka ול-Event Hubs.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - apache-kafka
 - amazon-web-services

@@ -11,7 +11,8 @@ aliases:
 - shared_responsibility_model
 short: 'חלוקת אחריות אבטחה בין ספק הענן ללקוח: הספק מאבטח את התשתית, והלקוח את הנתונים, ההרשאות וההגדרות. ככל ששירות מנוהל יותר, האחריות של הלקוח קטנה.'
 long: null
-lessons: []
+lessons:
+- m48-l2
 see:
 - iaas-paas
 - least-privilege

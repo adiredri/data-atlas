@@ -1,0 +1,20 @@
+id: m48
+order: 23
+stage: storage
+coverage: part
+title_he: 'ענן שני: AWS ו-GCP מול Azure'
+title_en: 'A second cloud: AWS and GCP mapped to Azure'
+summary: 'איך מתרגמים את הפלטפורמה שלנו מ-Azure ל-AWS ול-GCP: מפת שירותים, זהות וסודות ורשת, השוואת מחסנים (Snowflake, BigQuery, Fabric, Databricks), מודל עלות בין עננים, ומתי רב-ענן שווה את המחיר.'
+lessons:
+- m48-l1
+- m48-l2
+- m48-l3
+- m48-l4
+- m48-l5
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 3
+  architect: 3
+  head: 2

@@ -11,7 +11,8 @@ aliases:
 - spot vm
 short: מכונות זולות בענן שהספק יכול לקחת בחזרה בהתראה קצרה. מתאימות לעבודת אצווה שיכולה לחזור על עצמה.
 long: null
-lessons: []
+lessons:
+- m48-l4
 see:
 - cost-optimization
 - idempotency

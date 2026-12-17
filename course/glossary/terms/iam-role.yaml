@@ -1,0 +1,22 @@
+id: iam-role
+en: IAM role
+he: תפקיד IAM
+kind: term
+domains:
+- cloud
+- governance
+tier: 2
+icon: null
+aliases:
+- iam_role
+- תפקיד הרשאות
+short: זהות עם מדיניות הרשאות ב-AWS שיישום או שירות יכול לקחת על עצמו זמנית, בלי סיסמה קבועה. מדיניות אמון קובעת מי רשאי לקחת אותו.
+long: null
+lessons:
+- m48-l2
+see:
+- aws-iam
+- managed-identity
+- least-privilege
+status: ready
+verified: '2026-12-17'

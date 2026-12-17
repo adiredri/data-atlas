@@ -1,0 +1,23 @@
+id: committed-use-discount
+en: Committed use discount
+he: הנחה על התחייבות שימוש
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases:
+- CUD
+- committed_use_discount
+- committed use
+short: המקבילה של GCP להתחייבות מחשוב לתקופה בתמורה להנחה. מתאימה לעומס יציב שנמדד.
+long: null
+lessons:
+- m48-l4
+see:
+- reserved-instances
+- finops
+- savings-plan
+status: ready
+verified: '2026-12-17'

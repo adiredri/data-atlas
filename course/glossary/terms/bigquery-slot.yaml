@@ -1,0 +1,22 @@
+id: bigquery-slot
+en: BigQuery slot
+he: סלוט ב-BigQuery
+kind: term
+domains:
+- cloud
+- processing
+tier: 3
+icon: null
+aliases:
+- slot
+- slots
+- bigquery_slot
+short: יחידת מחשוב של BigQuery. בתמחור קיבולת משלמים על מספר סלוטים ולא על נתונים שנסרקו.
+long: null
+lessons:
+- m48-l3
+see:
+- google-bigquery
+- finops
+status: ready
+verified: '2026-12-17'

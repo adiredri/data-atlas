@@ -9,7 +9,8 @@ icon: databricks
 aliases: []
 short: 'שכבת המחסן ב-Databricks: SQL warehouses, עורך שאילתות ודשבורדים מעל טבלאות Delta.'
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - sql-warehouse
 - databricks

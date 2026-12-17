@@ -1,0 +1,22 @@
+id: warehouse-credit
+en: Warehouse credit
+he: קרדיט ב-Snowflake
+kind: term
+domains:
+- cloud
+- processing
+tier: 3
+icon: null
+aliases:
+- credit
+- snowflake credit
+- warehouse_credit
+short: יחידת החיוב של Snowflake. מחסן וירטואלי צורך קרדיטים לפי גודלו ולפי הזמן שהוא פועל.
+long: null
+lessons:
+- m48-l3
+see:
+- snowflake
+- finops
+status: ready
+verified: '2026-12-17'
