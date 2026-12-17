@@ -12,7 +12,8 @@ aliases:
 - amazon_athena
 short: שאילתות SQL ישירות על קבצים ב-S3 בלי תשתית, בתשלום לפי כמות הנתונים שנסרקו. מבוסס על Trino.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - amazon-s3
 - trino

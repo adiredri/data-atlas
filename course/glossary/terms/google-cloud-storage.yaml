@@ -11,7 +11,8 @@ aliases:
 - gcs
 short: אחסון אובייקטים של גוגל, המקביל ל-S3 ול-ADLS. משמש כאגם נתונים ב-GCP.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - object-storage
 - google-cloud-platform

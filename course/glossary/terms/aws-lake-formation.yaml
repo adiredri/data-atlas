@@ -1,0 +1,22 @@
+id: aws-lake-formation
+en: AWS Lake Formation
+he: AWS Lake Formation
+kind: tool
+domains:
+- governance
+- cloud
+tier: 3
+icon: null
+aliases:
+- lake formation
+- lake_formation
+short: שירות ממשל של AWS שמנהל הרשאות לטבלאות ולעמודות באגם נתונים על S3, יחד עם Glue Data Catalog.
+long: null
+lessons:
+- m48-l5
+see:
+- amazon-s3
+- glue-data-catalog
+- data-governance
+status: ready
+verified: '2026-12-17'

@@ -13,6 +13,7 @@ short: כתובת פרטית בתוך הרשת הוירטואלית שלך לש�
 long: null
 lessons:
 - m10-l6
+- m48-l2
 see:
 - vnet
 - network-security-group

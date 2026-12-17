@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: 'שירות הזהויות וההרשאות של AWS: משתמשים, תפקידים ומדיניות שקובעת מי רשאי לעשות מה.'
 long: null
-lessons: []
+lessons:
+- m48-l2
 see:
 - rbac
 - least-privilege

@@ -1,0 +1,22 @@
+id: dataplex
+en: Dataplex
+he: Dataplex
+kind: tool
+domains:
+- governance
+- cloud
+tier: 3
+icon: null
+aliases:
+- google dataplex
+- dataplex universal catalog
+short: שירות הממשל והקטלוג של Google Cloud, שמאתר נתונים, מנהל מדיניות ומריץ בדיקות איכות על נתונים ב-GCP.
+long: null
+lessons:
+- m48-l5
+see:
+- google-bigquery
+- data-governance
+- catalog
+status: ready
+verified: '2026-12-17'

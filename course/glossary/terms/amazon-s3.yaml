@@ -13,7 +13,8 @@ aliases:
 - amazon_s3
 short: אחסון האובייקטים של AWS והבסיס של אגמי נתונים רבים. הפך לסטנדרט שנתמך על ידי כל כלי הדאטה.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - object-storage
 - amazon-web-services

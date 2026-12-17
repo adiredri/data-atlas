@@ -14,7 +14,8 @@ aliases:
 short: ענן הציבורי של Microsoft. נפוץ בארגונים בישראל וברחבי העולם, ושם רוב עבודת Databricks, ADF ו-Fabric.
   תשתית הפרויקט מוגדרת עליו ב-Terraform.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - databricks
 - adls
