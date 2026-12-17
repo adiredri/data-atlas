@@ -4,6 +4,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
 ### Added
 - Motion and speed (UI/UX audit U4): moving between pages by clicking a link now uses a View Transition (fade, plus an 8px slide when going from a list into an item or back; only the page area moves, the bars stay). Off under reduced motion and in browsers without the API. Links fetch their page's code on hover or focus (`lazyRoute` in `src/app/lazyRoute.ts`), the command palette's code loads when the browser is idle, and the palette waits 120 ms between keystrokes before searching. CI now has a bundle budget (`npm run check:bundle`, initial JavaScript gzip, currently 185 KB) and `knip` for unused files and dependencies. The atlas-design skill describes the sizing and motion rules.
 
@@ -11,6 +13,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Dead code and dependencies found by knip: `account/MapBoard.tsx`, `profile/Section.tsx`, `arena/index.ts`, the three `@fontsource` packages and `class-variance-authority`.
 
 ### Fixed
+- Lesson m41-l5 links ADRs 0025 and 0026, so the coverage gate is green again.
+- Vercel no longer starts a skipped deployment for every push to a `claude/...` or `dependabot/...` branch (`*` does not match a slash); those counted toward the free plan's 100 deployments a day.
 - UI/UX audit U5 rescan leftovers: long Latin glossary names in the library list are cut at their end (own LTR line), the hub tables search is capped at 480px, and the signed-out settings title is hidden on phones like other tab roots.
 - Two leftover texts still said an account needs an invite code (signup route blurb, friends empty state); they now say username and password.
 

@@ -15,6 +15,7 @@ It teaches with a **real platform**: every lesson that talks about code links to
 | Organisation map, business modules, business English, AI Solution Architect track | done | 0.2.0 |
 | Interview room, progress meters, weak spots, gaps notebook | done | 0.2.0 |
 | Git sandbox and Git module, spaced repetition for terms, 147 SQL problems (38 modules, 223 lessons, 330 problems, 1,088 terms) | done | 0.2.0 |
+| UI/UX audit: fixed 16px root and page widths by kind (ADR 0026), list/split/reading pages resized, view transitions, route prefetch, bundle budget and knip in CI | done | 0.3.0 |
 
 The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
 
