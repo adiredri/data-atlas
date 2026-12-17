@@ -11,7 +11,8 @@ aliases:
 - IBNR reserve
 short: הערכה לתביעות שהאירוע שלהן כבר קרה אבל טרם דווחו לחברה. אקטוארים מעריכים אותן לפי היסטוריה.
 long: null
-lessons: []
+lessons:
+- m19-l4
 see:
 - technical-reserves
 - loss-triangle

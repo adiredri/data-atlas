@@ -12,7 +12,8 @@ aliases:
 - דמי ביטוח
 short: הסכום שהמבוטח משלם עבור הכיסוי הביטוחי. מקור הכנסה מרכזי של חברת ביטוח, ובסיס לחישוב עמלות סוכנים.
 long: library/insurance-premium.md
-lessons: []
+lessons:
+- m19-l2
 see:
 - commission
 - policy

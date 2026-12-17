@@ -12,7 +12,8 @@ aliases:
 - סכום מבוטח
 short: התקרה המקסימלית שחברת הביטוח תשלם על אירוע או על הפוליסה כולה.
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - policy
 - deductible

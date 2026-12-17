@@ -11,7 +11,8 @@ aliases:
 - combined_ratio
 short: יחס תביעות ועוד יחס הוצאות. מתחת ל-100% חיתום הביטוח רווחי לפני הכנסות מהשקעות.
 long: null
-lessons: []
+lessons:
+- m19-l5
 see:
 - loss-ratio
 - expense-ratio

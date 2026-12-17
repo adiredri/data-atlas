@@ -10,7 +10,8 @@ aliases:
 - פרמיה מורווחת
 short: החלק מהפרמיה שמתייחס לתקופה שכבר עברה. פוליסה שנתית ששולמה מראש מורווחת ב-1/12 בכל חודש.
 long: null
-lessons: []
+lessons:
+- m19-l2
 see:
 - gross-written-premium
 - unearned-premium-reserve
