@@ -12,7 +12,8 @@ aliases:
 - protocol buffers
 short: פורמט הסריאליזציה הבינארי של Google, מהיר וקומפקטי, עם סכמה בקובץ proto. נפוץ ב-gRPC ובשירותים.
 long: null
-lessons: []
+lessons:
+- m29-l5
 see:
 - apache-avro
 - serialization

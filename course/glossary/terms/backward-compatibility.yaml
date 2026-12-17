@@ -1,0 +1,21 @@
+id: backward-compatibility
+en: Backward compatibility
+he: תאימות לאחור
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- backward
+short: סכמה חדשה יכולה לקרוא נתונים שנכתבו בסכמה הישנה. ברירת המחדל ב-Confluent Schema Registry. הצרכנים משדרגים ראשונים.
+long: null
+lessons:
+- m29-l5
+see:
+- schema-compatibility
+- forward-compatibility
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

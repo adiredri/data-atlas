@@ -1,0 +1,22 @@
+id: schema-compatibility
+en: Schema compatibility
+he: תאימות סכמות
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- compatibility mode
+short: כלל ב-Schema Registry שקובע אילו שינויים בסכמה מותרים (BACKWARD, FORWARD, FULL ועוד) כדי שיצרנים וצרכנים לא ישברו.
+long: null
+lessons:
+- m29-l5
+see:
+- schema-registry
+- schema-evolution
+- backward-compatibility
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

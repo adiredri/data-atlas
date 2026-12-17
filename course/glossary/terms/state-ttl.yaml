@@ -1,0 +1,22 @@
+id: state-ttl
+en: State TTL
+he: תפוגת state
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- ttl
+- idle state retention
+short: כלל שמוחק state שלא נגעו בו תקופה מוגדרת, כדי למנוע גדילה אינסופית של state בצירופים ובקיבוצים.
+long: null
+lessons:
+- m29-l2
+see:
+- state-management
+- stateful-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

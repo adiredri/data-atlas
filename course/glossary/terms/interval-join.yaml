@@ -1,0 +1,20 @@
+id: interval-join
+en: Interval join
+he: צירוף בטווח זמן
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases: []
+short: צירוף של שני זרמי אירועים שמותנה בכך שהאירועים קרו בטווח זמן מוגדר זה מזה. הטווח מגביל את ה-state.
+long: null
+lessons:
+- m29-l3
+see:
+- temporal-join
+- watermark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -11,7 +11,8 @@ aliases:
 - transactional outbox
 short: השירות כותב את השינוי ואת האירוע לטבלה אחת באותה טרנזקציה, ותהליך נפרד מפרסם את האירועים. מונע אובדן או כפילות בין מסד להודעה.
 long: null
-lessons: []
+lessons:
+- m29-l4
 see:
 - cdc
 - at-least-once-delivery

@@ -35,6 +35,7 @@ skills:
   - {id: ai-architect, he: AI Solution Architect, en: "AI solution architecture", module: m45}
   - {id: dbt, he: "dbt והנדסת אנליטיקה", en: "dbt and analytics engineering", module: m46}
   - {id: databases-distributed, he: "מסדי נתונים ומערכות מבוזרות", en: "Databases and distributed systems", module: m26}
+  - {id: streaming-deep, he: "Streaming לעומק", en: "Streaming in depth", module: m29}
   - {id: git, he: "Git ו-GitHub", en: "Git and GitHub", module: m50}
   - {id: sql, he: SQL, en: "SQL", module: null, modules: [m20, m21, m22, m23, m24, m25]}
   - {id: python, he: Python, en: "Python", module: null, modules: [m30, m31, m32, m33, m34, m35]}
@@ -73,6 +74,7 @@ roles:
       "m44": 3
       "m45": 2
       "m46": 2
+      "m29": 1
       "m26": 1
       "m50": 2
     extra: {sql: 3, python: 3, finance: 1}
@@ -109,6 +111,7 @@ roles:
       "m44": 2
       "m45": 2
       "m46": 1
+      "m29": 0
       "m26": 1
       "m50": 1
     extra: {sql: 3, python: 1, finance: 1}
@@ -145,6 +148,7 @@ roles:
       "m44": 2
       "m45": 2
       "m46": 3
+      "m29": 1
       "m26": 2
       "m50": 2
     extra: {sql: 3, python: 2, finance: 1}
@@ -181,6 +185,7 @@ roles:
       "m44": 2
       "m45": 3
       "m46": 2
+      "m29": 3
       "m26": 3
       "m50": 3
     extra: {sql: 3, python: 3, finance: 1}
@@ -217,6 +222,7 @@ roles:
       "m44": 2
       "m45": 3
       "m46": 1
+      "m29": 2
       "m26": 3
       "m50": 3
     extra: {sql: 1, python: 3, finance: 1}
@@ -253,6 +259,7 @@ roles:
       "m44": 3
       "m45": 3
       "m46": 2
+      "m29": 3
       "m26": 3
       "m50": 2
     extra: {sql: 3, python: 2, finance: 2}
@@ -289,6 +296,7 @@ roles:
       "m44": 3
       "m45": 2
       "m46": 1
+      "m29": 1
       "m26": 2
       "m50": 1
     extra: {sql: 1, python: 1, finance: 3}
@@ -325,6 +333,7 @@ roles:
       "m44": 3
       "m45": 3
       "m46": 0
+      "m29": 1
       "m26": 1
       "m50": 2
     extra: {sql: 1, python: 2, finance: 2}

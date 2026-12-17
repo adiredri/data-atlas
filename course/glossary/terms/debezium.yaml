@@ -14,6 +14,7 @@ short: 'כלי קוד פתוח ל-CDC: קורא את יומן הטרנזקציו
 long: null
 lessons:
 - m01-l4
+- m29-l4
 see:
 - cdc
 - apache-kafka

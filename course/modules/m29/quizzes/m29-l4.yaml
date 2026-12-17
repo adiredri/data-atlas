@@ -1,0 +1,38 @@
+lesson: m29-l4
+questions:
+- id: q1
+  q: למה ה-replication slot מסוכן כשה-connector לא פעיל?
+  options:
+  - text: הוא מוחק את הטבלה במקור.
+    correct: false
+    explain: הוא לא מוחק נתונים. הוא שומר WAL.
+  - text: המסד ממשיך לשמור WAL עבורו, והדיסק יכול להתמלא.
+    correct: true
+    explain: נכון. לכן מנטרים את גודל ה-WAL ואת ה-lag.
+  - text: הוא שולח כל אירוע פעמיים.
+    correct: false
+    explain: כפילויות הן עניין אחר, של at-least-once.
+- id: q2
+  q: איך נכון לסדר גרסאות של שורה בפיד CDC?
+  options:
+  - text: לפי זמן ההגעה לצנרת.
+    correct: false
+    explain: אירועים יכולים להגיע שלא לפי הסדר.
+  - text: לפי שם הקובץ בלבד.
+    correct: false
+    explain: שם הקובץ לא מבטא את סדר השינויים במקור.
+  - text: לפי LSN, המיקום ביומן המקור.
+    correct: true
+    explain: נכון. הוא קובע את סדר השינויים כפי שקרו במקור.
+- id: q3
+  q: מה היתרון של outbox על פני פרסום ישיר ל-Kafka מהשירות?
+  options:
+  - text: האירוע נכתב באותה טרנזקציה עם השינוי העסקי, ולכן הם לא מתפצלים.
+    correct: true
+    explain: נכון. אחרת אפשר לשמור בבסיס נתונים ולפספס את הפרסום, או להפך.
+  - text: הוא מהיר יותר מכל דרך אחרת.
+    correct: false
+    explain: הוא מוסיף צעד. היתרון הוא בעקביות.
+  - text: הוא מבטל את הצורך ב-Kafka.
+    correct: false
+    explain: 'ההפך: Debezium מעביר את ה-outbox ל-Kafka.'

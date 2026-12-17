@@ -1,0 +1,50 @@
+lesson: m29-l5
+questions:
+- id: q1
+  q: מה אומר מצב BACKWARD ב-Schema Registry?
+  options:
+  - text: צרכן עם הסכמה הישנה קורא הודעות חדשות.
+    correct: false
+    explain: זה הגדרה של FORWARD, לא של BACKWARD.
+  - text: צרכן עם הסכמה החדשה קורא גם הודעות שנכתבו בסכמה הישנה.
+    correct: true
+    explain: נכון. לכן הצרכנים משדרגים ראשונים, ושדה חדש חייב ברירת מחדל.
+  - text: אי אפשר לשנות סכמה בכלל.
+    correct: false
+    explain: שינויים תואמים מותרים.
+- id: q2
+  q: איזה שינוי ב-Avro נחסם במצב BACKWARD?
+  options:
+  - text: הוספת שדה עם ערך ברירת מחדל.
+    correct: false
+    explain: שינוי כזה מותר ואינו נחסם.
+  - text: הרחבת סוג מ-int ל-long.
+    correct: false
+    explain: הרחבה כזו מותרת.
+  - text: הוספת שדה בלי ערך ברירת מחדל.
+    correct: true
+    explain: נכון. הצרכן החדש לא יודע מה לשים בשדה בהודעות הישנות.
+- id: q3
+  q: מה כלל חשוב ב-Protobuf לגבי מספרי שדות?
+  options:
+  - text: אף פעם לא ממחזרים מספר שדה שנמחק.
+    correct: true
+    explain: נכון. מספר שדה מזהה את השדה בהודעה, ומיחזור ישבש הודעות ישנות.
+  - text: אפשר לשנות מספרים בחופשיות.
+    correct: false
+    explain: שינוי מספר שובר כל הודעה קיימת.
+  - text: מספרים לא משנים, רק שמות.
+    correct: false
+    explain: ב-Protobuf המספר הוא המזהה ולא השם.
+- id: q4
+  q: מתי כדאי transitive?
+  options:
+  - text: כשיש צרכנים שעשויים לקרוא הודעות מכל הגרסאות הקודמות, כמו הפעלה מחדש מההתחלה.
+    correct: true
+    explain: נכון. הבדיקה מול כל הגרסאות מבטיחה שגם היסטוריה ישנה נקראת.
+  - text: כשרוצים לכבות את הבדיקה.
+    correct: false
+    explain: כיבוי הוא NONE.
+  - text: רק כשיש סכמה אחת.
+    correct: false
+    explain: עם גרסה אחת אין מה להשוות.

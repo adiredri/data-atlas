@@ -1,0 +1,21 @@
+id: flink-sql
+en: Flink SQL
+he: שאילתות SQL על זרמים
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- flink sql
+short: SQL שרץ ברציפות על זרם אירועים ב-Flink. התוצאה מתעדכנת כשאירועים חדשים מגיעים.
+long: null
+lessons:
+- m29-l1
+see:
+- apache-flink
+- stream-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'
