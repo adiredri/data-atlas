@@ -47,7 +47,6 @@ test('phone: the symbol row types into the editor and nothing scrolls sideways',
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/arena/sql-003');
   await ready(page);
-  await page.getByRole('radio', { name: 'העורך' }).click();
   const editor = page.getByLabel(EDITOR);
   await expect(editor).toBeVisible({ timeout: 20_000 });
   await editor.fill('');

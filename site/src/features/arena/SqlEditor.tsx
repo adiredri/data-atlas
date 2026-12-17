@@ -24,7 +24,9 @@ export const PYTHON_SYMBOLS: ReadonlyArray<{ label: string; text: string }> = [
   { label: '_', text: '_' },
   { label: '#', text: '#' },
 ];
-const SQL_SYMBOL_ROW = SYMBOLS.map((s) => ({ label: s, text: s }));
+/** The words that start most queries, one tap each (board P-16). They type the keyword and a space. */
+export const KEYWORDS = ['SELECT', 'FROM', 'WHERE', 'JOIN', 'GROUP BY', 'ORDER BY'] as const;
+const SQL_SYMBOL_ROW = [...KEYWORDS.map((k) => ({ label: k, text: `${k} ` })), ...SYMBOLS.map((s) => ({ label: s, text: s }))];
 
 /** What Enter should type in Python: a new line with the current indent, one level deeper after a colon. */
 export function pythonNewline(value: string, caret: number): string {
@@ -57,18 +59,21 @@ export function SymbolRow({
   onChange,
   className,
   symbols = SQL_SYMBOL_ROW,
+  floating = false,
 }: {
   editor: RefObject<HTMLTextAreaElement | null>;
   onChange: (v: string) => void;
   className?: string;
   symbols?: ReadonlyArray<{ label: string; text: string }>;
+  /** above the keyboard: a light bar with white pills (board P-16); inside the code panel it stays dark */
+  floating?: boolean;
 }) {
   return (
     <div
       dir="ltr"
       role="toolbar"
       aria-label="סימנים מהירים"
-      className={cn('flex gap-1.5 overflow-x-auto border-t border-code-line bg-code-bg px-2 py-1.5 [scrollbar-width:none]', className)}
+      className={cn('flex gap-1.5 overflow-x-auto border-t px-2 py-1.5 [scrollbar-width:none]', floating ? 'border-bd bg-fill-2' : 'border-code-line bg-code-bg', className)}
     >
       {symbols.map((s) => (
         <button
@@ -79,7 +84,10 @@ export function SymbolRow({
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => editor.current && insertAtCaret(editor.current, s.text, onChange)}
           aria-label={s.text.trim() === '' ? 'הזחה' : undefined}
-          className="min-h-touch min-w-touch shrink-0 rounded-md border border-code-line bg-transparent font-mono text-base text-code-t hover:bg-code-line"
+          className={cn(
+            'min-h-touch min-w-touch shrink-0 rounded-full border px-3 font-mono text-sm',
+            floating ? 'border-bd bg-s1 text-t1' : 'border-code-line bg-transparent text-code-t hover:bg-code-line',
+          )}
         >
           {s.label}
         </button>
@@ -186,6 +194,8 @@ export interface SqlEditorProps {
   symbols?: boolean;
   /** `python` also changes the symbol row and makes Tab and Enter indent. Default `sql`. */
   language?: 'sql' | 'python';
+  /** tells the page whether the editor has focus (the phone folds the statement away while you type) */
+  onFocusChange?: (focused: boolean) => void;
   editorRef?: RefObject<HTMLTextAreaElement | null>;
   className?: string;
 }
@@ -194,11 +204,15 @@ export interface SqlEditorProps {
  * The SQL editor used by the arena and by lesson playgrounds: CodePanel's chrome, our textarea, and on phone a
  * symbol row that rides above the keyboard.
  */
-export function SqlEditor({ filename, value, onChange, onRun, running, actions, children, symbols = true, language = 'sql', editorRef, className }: SqlEditorProps) {
+export function SqlEditor({ filename, value, onChange, onRun, running, actions, children, symbols = true, language = 'sql', editorRef, onFocusChange, className }: SqlEditorProps) {
   const symbolList = language === 'python' ? PYTHON_SYMBOLS : SQL_SYMBOL_ROW;
   const own = useRef<HTMLTextAreaElement | null>(null);
   const ref = editorRef ?? own;
-  const [focused, setFocused] = useState(false);
+  const [focused, setFocusedState] = useState(false);
+  const setFocused = (f: boolean) => {
+    setFocusedState(f);
+    onFocusChange?.(f);
+  };
   const inset = useKeyboardInset(focused && symbols);
   const floating = focused && symbols && inset > 0;
   return (
@@ -221,7 +235,7 @@ export function SqlEditor({ filename, value, onChange, onRun, running, actions, 
       </CodePanel>
       {floating && (
         <div className="fixed inset-x-0 z-50" style={{ bottom: inset }}>
-          <SymbolRow editor={ref} onChange={onChange} symbols={symbolList} />
+          <SymbolRow editor={ref} onChange={onChange} symbols={symbolList} floating />
         </div>
       )}
     </>
