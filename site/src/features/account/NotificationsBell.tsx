@@ -94,7 +94,7 @@ export default function NotificationsBell() {
     <Popover
       label="התראות"
       arrow
-      className="w-[min(22rem,calc(100vw-1rem))] p-2"
+      className="w-88 p-2"
       onOpenChange={(open) => {
         // News stay marked while the list is open; closing it counts as having read them.
         if (!open && unread) void markAllRead();
