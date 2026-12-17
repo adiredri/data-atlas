@@ -1,0 +1,21 @@
+id: generic-test
+en: generic test
+he: בדיקה גנרית
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- generic_test
+short: 'בדיקה לשימוש חוזר שמצורפת לעמודה ב-YAML: unique, not_null, accepted_values ו-relationships. אפשר לכתוב גם משלכם.'
+long: null
+lessons:
+- m46-l2
+see:
+- dbt-tests
+- singular-test
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

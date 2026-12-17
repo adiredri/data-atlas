@@ -1,0 +1,22 @@
+id: dbt-manifest
+en: dbt manifest
+he: manifest של dbt
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- manifest.json
+- dbt_manifest
+short: 'קובץ JSON שנוצר בכל קומפילציה ומתאר את כל הפרויקט: מודלים, בדיקות, מקורות והתלויות ביניהם.'
+long: null
+lessons:
+- m46-l5
+see:
+- dbt-docs
+- dag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

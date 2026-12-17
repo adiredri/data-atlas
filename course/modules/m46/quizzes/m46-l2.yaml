@@ -1,0 +1,38 @@
+lesson: m46-l2
+questions:
+- id: q1
+  q: מה אומר ש-dbt test עבר?
+  options:
+  - text: השאילתה של הבדיקה החזירה אפס שורות.
+    correct: true
+    explain: נכון. הבדיקה מחזירה שורות כושלות, ובלי שורות אין הפרה.
+  - text: הנתון נכון עסקית.
+    correct: false
+    explain: בדיקה בודקת כלל מסוים בלבד. נתון יכול לעבור הכול ועדיין לא להיות נכון.
+  - text: dbt סינן את השורות הפגומות.
+    correct: false
+    explain: dbt לא מסנן. הוא מדווח.
+- id: q2
+  q: מתי כותבים בדיקה יחידנית ולא גנרית?
+  options:
+  - text: כשצריך לוודא ש-id לא ריק.
+    correct: false
+    explain: זה מקרה קלאסי של `not_null`, בדיקה גנרית.
+  - text: כשהכלל עסקי וייחודי, למשל סכום החזרים שלא עולה על העמלה.
+    correct: true
+    explain: נכון. כלל כזה כותבים ב-SQL שמחזיר את השורות הכושלות.
+  - text: כשרוצים שהבדיקה תסנן שורות.
+    correct: false
+    explain: אף בדיקה לא מסננת שורות ב-dbt.
+- id: q3
+  q: מה בודקת רעננות של מקור?
+  options:
+  - text: שהסכמה של הטבלה לא השתנתה.
+    correct: false
+    explain: זו בדיקת סכמה או חוזה. רעננות בודקת זמן.
+  - text: שאין שורות כפולות.
+    correct: false
+    explain: זו בדיקת `unique`.
+  - text: שהשורה האחרונה במקור לא ישנה מהסף שהוגדר.
+    correct: true
+    explain: נכון. משווים את `loaded_at_field` לזמן הנוכחי.

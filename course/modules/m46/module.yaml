@@ -1,0 +1,21 @@
+id: m46
+order: 126
+stage: processing
+coverage: part
+title_he: dbt והנדסת אנליטיקה
+title_en: dbt and analytics engineering
+summary: 'איך בונים את שכבת המידול ב-SQL עם dbt: מודלים ו-ref, מקורות ובדיקות, snapshots, מודלים אינקרמנטליים, macros ותיעוד, ושכבה סמנטית. בכל שיעור משווים לצנרת ההצהרתית ולקוד של הפרויקט, כדי שתדעו מתי dbt מתאים ומתי לא.'
+lessons:
+- m46-l1
+- m46-l2
+- m46-l3
+- m46-l4
+- m46-l5
+- m46-l6
+roles:
+  analyst: 1
+  analytics_engineer: 3
+  engineer: 2
+  platform: 1
+  architect: 2
+  head: 1

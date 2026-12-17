@@ -1,0 +1,22 @@
+id: dbt-project
+en: dbt project
+he: פרויקט dbt
+kind: term
+domains:
+- processing
+- modeling
+tier: 2
+icon: null
+aliases:
+- dbt_project
+short: תיקייה עם `dbt_project.yml`, מודלים, בדיקות ו-macros, שנבנית ונבדקת כיחידה אחת.
+long: null
+lessons:
+- m46-l1
+see:
+- dbt
+- dbt-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

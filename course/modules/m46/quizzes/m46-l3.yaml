@@ -1,0 +1,38 @@
+lesson: m46-l3
+questions:
+- id: q1
+  q: מתי snapshot הוא הכלי הנכון?
+  options:
+  - text: כשהמקור כבר שומר את כל ההיסטוריה.
+    correct: false
+    explain: אז בונים את הממד ישירות מההיסטוריה. צילום רק מאבד שינויים בין ריצות.
+  - text: כשהמקור מחזיק רק מצב נוכחי ורוצים לשמור שינויים.
+    correct: true
+    explain: נכון. snapshot מצטבר גרסאות מריצה לריצה.
+  - text: כשצריך לבנות טבלת עובדות גדולה.
+    correct: false
+    explain: עובדות לא נשמרות כ-SCD2, ולשם משתמשים ב-incremental.
+- id: q2
+  q: מה הסיכון בבחירת `check_cols` צרה מדי?
+  options:
+  - text: הטבלה תהיה גדולה מדי.
+    correct: false
+    explain: בדיוק ההפך. פחות עמודות, פחות גרסאות.
+  - text: dbt ייכשל בהרצה.
+    correct: false
+    explain: ההרצה מצליחה. הבעיה שקטה.
+  - text: שינוי בעמודה שלא נבדקת לא ייצור גרסה, וההיסטוריה שלו תיעלם.
+    correct: true
+    explain: נכון. זה כשל שקט, ולכן בוחרים עמודות במודע.
+- id: q3
+  q: מה קורה כששורה משתנה פעמיים בין שתי ריצות של snapshot?
+  options:
+  - text: נשמרות שתי הגרסאות.
+    correct: false
+    explain: snapshot רואה רק את המצב ברגע הריצה.
+  - text: נשמרת רק הגרסה האחרונה שנראתה בריצה.
+    correct: true
+    explain: נכון. לכן מריצים בתדירות שמתאימה לקצב השינוי.
+  - text: dbt מזהה את הכפילות ומפסיק.
+    correct: false
+    explain: אין כשל. השינוי הביניים פשוט לא נראה.

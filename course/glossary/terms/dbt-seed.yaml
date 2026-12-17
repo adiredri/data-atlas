@@ -1,0 +1,22 @@
+id: dbt-seed
+en: dbt seed
+he: קובץ seed
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- seed
+- dbt_seed
+short: קובץ CSV קטן בריפו ש-dbt טוען כטבלה, למשל מיפוי קודים.
+long: null
+lessons:
+- m46-l1
+see:
+- dbt
+- reference-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,23 @@
+id: dbt-model
+en: dbt model
+he: מודל dbt
+kind: term
+domains:
+- processing
+- modeling
+tier: 1
+icon: null
+aliases:
+- dbt_model
+- מודל
+short: קובץ SQL אחד עם SELECT אחד. dbt הופך אותו לטבלה או ל-view בשם הקובץ.
+long: null
+lessons:
+- m46-l1
+see:
+- dbt
+- dbt-ref
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

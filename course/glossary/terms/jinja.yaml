@@ -11,7 +11,8 @@ aliases:
 - jinja2
 short: שפת תבניות שמאפשרת לייצר טקסט, כמו SQL, מתוך משתנים ותנאים. dbt משתמש בה כדי להפוך SQL לדינמי.
 long: null
-lessons: []
+lessons:
+- m46-l5
 see:
 - dbt
 - sql

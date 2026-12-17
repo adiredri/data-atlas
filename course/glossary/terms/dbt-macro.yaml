@@ -1,0 +1,23 @@
+id: dbt-macro
+en: dbt macro
+he: macro ב-dbt
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases:
+- macro
+- dbt_macro
+short: פונקציה ב-Jinja שמחזירה קטע SQL, כדי לא לכתוב את אותה לוגיקה בכמה מודלים.
+long: null
+lessons:
+- m46-l5
+see:
+- jinja
+- dbt-package
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

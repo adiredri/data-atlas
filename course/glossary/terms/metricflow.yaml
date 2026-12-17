@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: מנוע מדדים שמקבל הגדרות ומייצר SQL. משמש ב-dbt Semantic Layer.
 long: null
-lessons: []
+lessons:
+- m46-l6
 see:
 - semantic-layer
 - dbt
