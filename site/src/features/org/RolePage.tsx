@@ -8,7 +8,7 @@ import type { Params } from '@/app/router';
 
 export default function RolePage({ params }: { params: Params }) {
   return (
-    <OrgPage title="כרטיס תפקיד">
+    <OrgPage title="כרטיס תפקיד" back="/org">
       {(org) => {
         const role = params.id ? org.roles.get(params.id) : undefined;
         if (!role) return <NotFound what="את התפקיד" />;

@@ -21,7 +21,7 @@ export default function ChallengePage({ params }: { params: Params }) {
   const people = usePeople(ids);
   const { problems } = useProblems();
   return (
-    <SocialPage title="אתגר" lead="התוצאות מחושבות מהנתונים שנשמרים בשרת, כך ששני הצדדים רואים אותו דבר.">
+    <SocialPage title="אתגר" back="/friends/challenges" lead="התוצאות מחושבות מהנתונים שנשמרים בשרת, כך ששני הצדדים רואים אותו דבר.">
       {f.status === 'loading' || q.status === 'loading' ? (
         <SkeletonBlock lines={5} />
       ) : q.status === 'failed' ? (

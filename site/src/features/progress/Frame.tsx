@@ -47,12 +47,12 @@ export const INTERVIEW_NAV: NavLinkDef[] = [
   { to: '/interview/stories', label: 'הפרויקט כסיפור' },
 ];
 
-export function AreaPage({ title, lead, nav, navLabel, children }: { title: string; lead?: string; nav: NavLinkDef[]; navLabel: string; children: ReactNode }) {
+export function AreaPage({ title, lead, nav, navLabel, children, phoneBar }: { title: string; lead?: string; nav: NavLinkDef[]; navLabel: string; children: ReactNode; /** a PhoneNavBar or LargeTitle for phones; the page's own title then shows from the `lg` breakpoint only */ phoneBar?: ReactNode }) {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
-      <PhoneNavBar title={title} heading to="/me" backLabel="חזרה לחשבון" />
-      <header className="hidden gap-2 lg:grid">
-        <h1 className="text-2xl font-semibold leading-tight lg:text-3xl [text-wrap:balance]">
+      {phoneBar ?? <PhoneNavBar title={title} heading to="/me" backLabel="חזרה לחשבון" />}
+      <header className={cn('gap-2', phoneBar ? 'grid' : 'hidden lg:grid')}>
+        <h1 className={cn('text-2xl font-semibold leading-tight lg:text-3xl [text-wrap:balance]', phoneBar && 'hidden lg:block')}>
           <IsoNode>{title}</IsoNode>
         </h1>
         {lead && (

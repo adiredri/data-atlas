@@ -19,7 +19,7 @@ export default function ComparePage({ params }: { params: Params }) {
   const username = params.username?.toLowerCase();
   const friend = username ? [...f.people.values()].find((p) => p.username === username && f.lists.friends.includes(p.id)) : undefined;
   return (
-    <SocialPage title="ראש בראש" lead="שני פרופילים זה לצד זה: קריאות הפרויקט, מוכנות לתפקיד, רצף ודקות, מפת מיומנויות ושמונה שבועות של קצב. הכול מחושב מהנתונים, בלי AI.">
+    <SocialPage title="ראש בראש" {...(username ? { back: '/friends/compare' } : {})} lead="שני פרופילים זה לצד זה: קריאות הפרויקט, מוכנות לתפקיד, רצף ודקות, מפת מיומנויות ושמונה שבועות של קצב. הכול מחושב מהנתונים, בלי AI.">
       {f.status === 'loading' ? (
         <SkeletonBlock lines={6} />
       ) : !username ? (

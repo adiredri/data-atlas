@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { ExternalLink } from 'lucide-react';
-import { AppLink, Badge, EmptyState, IsoNode, Ltr, SkeletonBlock, cn } from '@/ui';
+import { AppLink, Badge, EmptyState, IsoNode, LargeTitle, Ltr, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
 import { useHub } from './data';
 import { LAYER_BY_ID, codeLabel, codeUrl, tableHref } from './lib';
 import type { CodeRef, HubData, Layer, TableCard } from './types';
@@ -45,12 +45,14 @@ export function SubNav() {
 }
 
 /** Title, one-line lead and sub-navigation, then the page once the data has arrived. */
-export function HubPage({ title, lead, children, wide = false }: { title: ReactNode; lead?: string; children: (data: HubData) => ReactNode; wide?: boolean }) {
+export function HubPage({ title, lead, children, wide = false, back, phoneTitle }: { title: ReactNode; lead?: string; children: (data: HubData) => ReactNode; wide?: boolean; /** detail pages: where the phone back button goes */ back?: string; /** plain-text title for the phone bar when `title` is not a string */ phoneTitle?: string }) {
   const hub = useHub();
+  const barTitle = phoneTitle ?? (typeof title === 'string' ? title : '');
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
+      {back ? <PhoneNavBar title={barTitle} to={back} heading /> : <LargeTitle title={barTitle} />}
       <header className="grid gap-2">
-        <h1 className="text-2xl font-semibold leading-tight lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
+        <h1 className="hidden text-2xl font-semibold leading-tight lg:block lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
         {lead && <p className="max-w-prose text-md text-t2"><IsoNode>{lead}</IsoNode></p>}
       </header>
       <SubNav />

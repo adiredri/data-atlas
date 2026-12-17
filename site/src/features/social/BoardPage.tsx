@@ -27,12 +27,12 @@ export default function BoardPage() {
               const person = f.people.get(r.user_id);
               return (
                 <li key={r.user_id}>
-                  <Panel className={r.me ? 'border-pri' : ''}>
+                  <Panel className={r.me ? 'ring-2 ring-pri' : ''}>
                     <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
                       <span className="grid size-9 place-items-center rounded-full bg-s2 text-base font-bold">
                         <span className="sr-only">מקום {r.rank}</span>
                         <span aria-hidden="true" className="grid place-items-center">
-                          {r.rank === 1 ? <Medal className="size-5 text-warn" /> : r.rank}
+                          {r.rank <= 3 ? <Medal className={r.rank === 1 ? 'size-5 text-warn' : r.rank === 2 ? 'size-5 text-t2' : 'size-5 text-bad-ink'} /> : r.rank}
                         </span>
                       </span>
                       <span className="flex min-w-0 items-center gap-2">

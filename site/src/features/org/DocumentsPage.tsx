@@ -25,7 +25,7 @@ export function DocumentsPage() {
 
 export function DocumentPage({ params }: { params: Params }) {
   return (
-    <OrgPage title="מסמך">
+    <OrgPage title="מסמך" back="/org/documents">
       {(org) => {
         const d = org.documents.find((x) => x.slug === params.id);
         if (!d) return <NotFound what="את המסמך" />;
