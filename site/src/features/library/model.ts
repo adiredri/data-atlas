@@ -49,6 +49,8 @@ export interface Filters {
   /** the top switch: tools (with a logo: tools, languages, formats) or concepts (terms and roles) */
   group: Group;
   kind: EntryKind | 'all';
+  /** a role track id (roles.yaml); only entries that the lessons of that role's important modules use. 'all' for every entry */
+  role: string | 'all';
   /** domain ids, any of them matches; empty means every domain */
   domains: string[];
   tier: 1 | 2 | 3 | 'all';
@@ -60,7 +62,7 @@ export interface Filters {
   view: ViewMode;
 }
 
-export const DEFAULT_FILTERS: Filters = { q: '', group: 'all', kind: 'all', domains: [], tier: 'all', script: 'he', letter: '', inProject: false, sort: 'popular', view: 'cards' };
+export const DEFAULT_FILTERS: Filters = { q: '', group: 'all', kind: 'all', role: 'all', domains: [], tier: 'all', script: 'he', letter: '', inProject: false, sort: 'popular', view: 'cards' };
 
 export function filtersFromParams(p: URLSearchParams): Filters {
   const kind = p.get('k');
@@ -72,6 +74,7 @@ export function filtersFromParams(p: URLSearchParams): Filters {
     q: p.get('q') ?? '',
     group: p.get('g') === 'tools' ? 'tools' : p.get('g') === 'concepts' ? 'concepts' : 'all',
     kind: KINDS.includes(kind as EntryKind) ? (kind as EntryKind) : 'all',
+    role: p.get('r') || 'all',
     domains: (p.get('d') ?? '').split(',').filter(Boolean),
     tier: tier === '1' || tier === '2' || tier === '3' ? (Number(tier) as 1 | 2 | 3) : 'all',
     script,
@@ -87,6 +90,7 @@ export function filtersToParams(f: Filters): URLSearchParams {
   if (f.q.trim()) p.set('q', f.q.trim());
   if (f.group !== 'all') p.set('g', f.group);
   if (f.kind !== 'all') p.set('k', f.kind);
+  if (f.role !== 'all') p.set('r', f.role);
   if (f.domains.length) p.set('d', f.domains.join(','));
   if (f.tier !== 'all') p.set('t', String(f.tier));
   if (f.letter) {
@@ -158,13 +162,41 @@ export function matchesLetter(t: GlossaryTerm, script: Script, letter: string): 
   return (script === 'he' ? hebrewInitial(t.he) : englishInitial(t.en)) === letter;
 }
 
-export function applyFilters(items: Prepared[], f: Filters): GlossaryTerm[] {
+/** The module of a lesson id: "m05-l3" is "m05", "m-1-l2" is "m-1". */
+export const moduleOfLesson = (lessonId: string): string => /^(m-?\d+)-/.exec(lessonId)?.[1] ?? '';
+
+interface RoleLike {
+  modules: Record<string, number>;
+  extra?: Record<string, number>;
+}
+interface SkillLike {
+  id: string;
+  modules?: string[];
+}
+
+/**
+ * The modules that matter for a role: those it weights 2 (important) or 3 (core), plus the modules behind the extra
+ * skills it weights that high (SQL and Python live in their academies, not in the numbered modules).
+ */
+export function roleModules(role: RoleLike | undefined, skills: SkillLike[]): Set<string> {
+  const out = new Set<string>();
+  if (!role) return out;
+  for (const [m, w] of Object.entries(role.modules)) if (w >= 2) out.add(m);
+  for (const [sid, w] of Object.entries(role.extra ?? {})) if (w >= 2) for (const m of skills.find((s) => s.id === sid)?.modules ?? []) out.add(m);
+  return out;
+}
+
+/** An entry belongs to a role when one of the lessons that teach it is in one of the role's modules. */
+export const inRoleModules = (t: Pick<GlossaryTerm, 'lessons'>, mods: ReadonlySet<string>): boolean => (t.lessons ?? []).some((l) => mods.has(moduleOfLesson(l)));
+
+export function applyFilters(items: Prepared[], f: Filters, roleMods?: ReadonlySet<string>): GlossaryTerm[] {
   const out: Array<{ t: GlossaryTerm; score: number }> = [];
   for (const { term: t, h } of items) {
     if (f.group === 'tools' && !hasLogo(t)) continue;
     if (f.group === 'concepts' && hasLogo(t)) continue;
     if (f.kind !== 'all' && t.kind !== f.kind) continue;
     if (f.domains.length && !f.domains.some((d) => t.domains.includes(d))) continue;
+    if (roleMods && !inRoleModules(t, roleMods)) continue;
     if (f.tier !== 'all' && t.tier !== f.tier) continue;
     if (f.inProject && !t.in_project) continue;
     if (!matchesLetter(t, f.script, f.letter)) continue;
@@ -179,10 +211,10 @@ export function applyFilters(items: Prepared[], f: Filters): GlossaryTerm[] {
 }
 
 /** How many entries each letter has under the other filters, so empty letters can be dimmed. */
-export function letterCounts(items: Prepared[], f: Filters, script: Script): Map<string, number> {
+export function letterCounts(items: Prepared[], f: Filters, script: Script, roleMods?: ReadonlySet<string>): Map<string, number> {
   const m = new Map<string, number>();
   const base: Filters = { ...f, letter: '', script };
-  for (const t of applyFilters(items, base)) {
+  for (const t of applyFilters(items, base, roleMods)) {
     const l = script === 'he' ? hebrewInitial(t.he) : englishInitial(t.en);
     if (l) m.set(l, (m.get(l) ?? 0) + 1);
   }
@@ -190,9 +222,9 @@ export function letterCounts(items: Prepared[], f: Filters, script: Script): Map
 }
 
 /** Domains ordered as domains.yaml lists them, with how many entries each holds (under the other filters). */
-export function domainCounts(items: Prepared[], f: Filters, domains: GlossaryDomain[]): Array<[GlossaryDomain, number]> {
+export function domainCounts(items: Prepared[], f: Filters, domains: GlossaryDomain[], roleMods?: ReadonlySet<string>): Array<[GlossaryDomain, number]> {
   const counts = new Map<string, number>();
-  for (const t of applyFilters(items, { ...f, domains: [] })) for (const d of t.domains) counts.set(d, (counts.get(d) ?? 0) + 1);
+  for (const t of applyFilters(items, { ...f, domains: [] }, roleMods)) for (const d of t.domains) counts.set(d, (counts.get(d) ?? 0) + 1);
   return domains.map((d) => [d, counts.get(d.id) ?? 0] as [GlossaryDomain, number]);
 }
 

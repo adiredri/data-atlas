@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCheck, RotateCcw, TriangleAlert } from 'lucide-react';
+import { CheckCheck, Lightbulb, Play, RotateCcw, TriangleAlert } from 'lucide-react';
 import {
   AppLink,
   Badge,
@@ -14,6 +14,7 @@ import {
   ProgressBar,
   ResultPanel,
   SegmentedControl,
+  Sheet,
   SkeletonBlock,
   TabPanel,
   Tabs,
@@ -84,7 +85,19 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   const [lastRun, setLastRun] = useState<RunOutput | null>(null);
   const [outcome, setOutcome] = useState<CheckOutcome | null>(null);
   const [tab, setTab] = useState('question');
-  const [view, setView] = useState<'question' | 'code'>('question');
+  // phone: the help sheet (hints and solution) and whether the editor has focus (the statement folds away while typing)
+  const [gitView, setGitView] = useState<'question' | 'code'>('question');
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
+  // Unfold the statement a moment after blur: a tap on a button blurs the editor first, and a layout shift
+  // before the click lands would make the tap miss.
+  const blurTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const onEditorFocus = useCallback((on: boolean) => {
+    clearTimeout(blurTimer.current);
+    if (on) setEditing(true);
+    else blurTimer.current = setTimeout(() => setEditing(false), 400);
+  }, []);
+  useEffect(() => () => clearTimeout(blurTimer.current), []);
   const [hintsOpen, setHintsOpen] = useState(rec?.hints ?? 0);
   const [revealed, setRevealed] = useState(false);
   const [names, setNames] = useState<Record<string, string>>({});
@@ -189,6 +202,84 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
     </header>
   );
 
+  const questionBody = (
+    <>
+      <RichText text={problem.prompt} className="text-base leading-relaxed" />
+      {isGit ? (
+        <Callout kind="tip" title="איך זה עובד">
+          מתחילים מריפו במצב שמתואר בשאלה. מקלידים פקודות Git בטרמינל (אפשר גם <code>echo "טקסט" &gt; קובץ</code> כדי לערוך קבצים), ואז לוחצים "בדוק תשובה". הבדיקה בוחנת את הריפו שיצא, לא את הפקודות שכתבתם, אז כל דרך נכונה מתקבלת. אפשר לטעות ולהתחיל מחדש בלי נזק.
+        </Callout>
+      ) : isPy ? (
+        <>
+          {problem.pythonPrelude && (
+            <section aria-label="הנתונים" className="grid gap-2">
+              <h2 className="text-md font-semibold">הנתונים</h2>
+              <p className="text-sm text-t2">הקוד הזה רץ לפני הקוד שלכם, והמשתנים שבו כבר מוגדרים:</p>
+              <CodePanel filename="data.py" value={problem.pythonPrelude} lang="python" readOnly />
+            </section>
+          )}
+          {problem.pythonEpilogue && (
+            <section aria-label="הבדיקה" className="grid gap-2">
+              <h2 className="text-md font-semibold">איך הקוד שלכם נבדק</h2>
+              <p className="text-sm text-t2">אחרי הקוד שלכם ירוץ הקוד הזה, והוא קורא למה שהגדרתם:</p>
+              <CodePanel filename="check.py" value={problem.pythonEpilogue} lang="python" readOnly />
+            </section>
+          )}
+          <Callout kind="tip" title="איך בודקים">
+            התשובה שלכם צריכה להישמר במשתנה בשם <code>result</code>. אפשר להדפיס עם print כדי לבדוק את עצמכם, אבל רק <code>result</code> נבדק.
+          </Callout>
+        </>
+      ) : (
+        <section aria-label="הטבלאות">
+          <h2 className="mb-2 text-md font-semibold">הטבלאות</h2>
+          <SchemaPanel dataset={runner.dataset} />
+        </section>
+      )}
+      {problem.lessons.length > 0 && (
+        <p className="text-sm text-t2">
+          רוצים להבין לפני שמנסים? השיעורים הקשורים:{' '}
+          {problem.lessons.map((l, i) => (
+            <span key={l}>
+              {i > 0 && ', '}
+              <AppLink to={`/lesson/${l}`}>{l}</AppLink>
+            </span>
+          ))}
+        </p>
+      )}
+    </>
+  );
+
+  const hintsPanel = (
+    <HintsPanel
+      hints={problem.hints}
+      opened={hintsOpen}
+      locked={locked}
+      onOpen={(n) => {
+        setHintsOpen(n);
+        recordHint(problem.id, meta, n);
+      }}
+    />
+  );
+
+  const solutionPanel = (
+    <SolutionPanel
+      lang={problem.lang}
+      solution={problem.solution}
+      explanation={problem.explanation}
+      interviewerChecks={problem.interviewerChecks}
+      sparkNote={problem.sparkNote}
+      canCopy={!isGit}
+      revealed={revealed}
+      solved={solved}
+      locked={locked}
+      onReveal={() => setRevealed(true)}
+      onCopy={(c) => {
+        setCode(c);
+        setHelpOpen(false);
+      }}
+    />
+  );
+
   const statement = (
     <Tabs
       label="חלקי השאלה"
@@ -201,77 +292,13 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
       ]}
     >
       <TabPanel value="question" className="grid grid-cols-[minmax(0,1fr)] gap-4 pt-4">
-        <RichText text={problem.prompt} className="text-base leading-relaxed" />
-        {isGit ? (
-          <Callout kind="tip" title="איך זה עובד">
-            מתחילים מריפו במצב שמתואר בשאלה. מקלידים פקודות Git בטרמינל (אפשר גם <code>echo "טקסט" &gt; קובץ</code> כדי לערוך קבצים), ואז לוחצים "בדוק תשובה". הבדיקה בוחנת את הריפו שיצא, לא את הפקודות שכתבתם, אז כל דרך נכונה מתקבלת. אפשר לטעות ולהתחיל מחדש בלי נזק.
-          </Callout>
-        ) : isPy ? (
-          <>
-            {problem.pythonPrelude && (
-              <section aria-label="הנתונים" className="grid gap-2">
-                <h2 className="text-md font-semibold">הנתונים</h2>
-                <p className="text-sm text-t2">הקוד הזה רץ לפני הקוד שלכם, והמשתנים שבו כבר מוגדרים:</p>
-                <CodePanel filename="data.py" value={problem.pythonPrelude} lang="python" readOnly />
-              </section>
-            )}
-            {problem.pythonEpilogue && (
-              <section aria-label="הבדיקה" className="grid gap-2">
-                <h2 className="text-md font-semibold">איך הקוד שלכם נבדק</h2>
-                <p className="text-sm text-t2">אחרי הקוד שלכם ירוץ הקוד הזה, והוא קורא למה שהגדרתם:</p>
-                <CodePanel filename="check.py" value={problem.pythonEpilogue} lang="python" readOnly />
-              </section>
-            )}
-            <Callout kind="tip" title="איך בודקים">
-              התשובה שלכם צריכה להישמר במשתנה בשם <code>result</code>. אפשר להדפיס עם print כדי לבדוק את עצמכם, אבל רק <code>result</code> נבדק.
-            </Callout>
-          </>
-        ) : (
-          <section aria-label="הטבלאות">
-            <h2 className="mb-2 text-md font-semibold">הטבלאות</h2>
-            <SchemaPanel dataset={runner.dataset} />
-          </section>
-        )}
-        {problem.lessons.length > 0 && (
-          <p className="text-sm text-t2">
-            רוצים להבין לפני שמנסים? השיעורים הקשורים:{' '}
-            {problem.lessons.map((l, i) => (
-              <span key={l}>
-                {i > 0 && ', '}
-                <AppLink to={`/lesson/${l}`}>{l}</AppLink>
-              </span>
-            ))}
-          </p>
-        )}
+        {questionBody}
       </TabPanel>
       <TabPanel value="hints" className="pt-4">
-        <HintsPanel
-          hints={problem.hints}
-          opened={hintsOpen}
-          locked={locked}
-          onOpen={(n) => {
-            setHintsOpen(n);
-            recordHint(problem.id, meta, n);
-          }}
-        />
+        {hintsPanel}
       </TabPanel>
       <TabPanel value="solution" className="pt-4">
-        <SolutionPanel
-          lang={problem.lang}
-          solution={problem.solution}
-          explanation={problem.explanation}
-          interviewerChecks={problem.interviewerChecks}
-          sparkNote={problem.sparkNote}
-          canCopy={!isGit}
-          revealed={revealed}
-          solved={solved}
-          locked={locked}
-          onReveal={() => setRevealed(true)}
-          onCopy={(c) => {
-            setCode(c);
-            setView('code');
-          }}
-        />
+        {solutionPanel}
       </TabPanel>
     </Tabs>
   );
@@ -307,6 +334,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
         running={runner.running}
         editorRef={editor}
         symbols={device === 'phone'}
+        onFocusChange={onEditorFocus}
       >
         <ResultPanel
           {...(lastRun
@@ -378,24 +406,65 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
           nextTo={next ? `/arena/${next.id}` : null}
           onExplain={() => {
             setTab('solution');
-            setView('question');
+            setHelpOpen(true);
           }}
         />
       )}
 
-      {device === 'phone' ? (
+      {device === 'phone' && !isGit ? (
+        <>
+          <section aria-label="השאלה" hidden={editing} className="grid grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border border-bd bg-s1 p-4 shadow-1">
+            {questionBody}
+          </section>
+          {editorSection}
+          <div className="sticky bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] z-10 -mx-1 flex gap-3 bg-bg/90 px-1 pb-3 pt-2.5 ps-14 backdrop-blur-glass">
+            <Button
+              className="flex-1"
+              variant="secondary"
+              icon={<Lightbulb className="size-4" aria-hidden="true" />}
+              onClick={() => {
+                if (tab === 'question') setTab('hints');
+                setHelpOpen(true);
+              }}
+            >
+              {hintsOpen > 0 ? `רמז (${hintsOpen}/${problem.hints.length})` : 'רמז'}
+            </Button>
+            <Button className="flex-1" onClick={() => void run()} loading={runner.running} disabled={runner.phase !== 'ready'} icon={<Play className="size-4" aria-hidden="true" />}>
+              הרצה
+            </Button>
+          </div>
+          <Sheet open={helpOpen} onOpenChange={setHelpOpen} title="עזרה" hideTitle hideClose detents={['half', 'full']}>
+            <Tabs
+              label="עזרה"
+              value={tab === 'solution' ? 'solution' : 'hints'}
+              onValueChange={setTab}
+              items={[
+                { value: 'hints', label: hintsOpen > 0 ? `רמזים (${hintsOpen}/${problem.hints.length})` : 'רמזים' },
+                { value: 'solution', label: 'פתרון' },
+              ]}
+            >
+              <TabPanel value="hints" className="pt-4">
+                {hintsPanel}
+              </TabPanel>
+              <TabPanel value="solution" className="pt-4">
+                {solutionPanel}
+              </TabPanel>
+            </Tabs>
+          </Sheet>
+        </>
+      ) : device === 'phone' ? (
         <>
           <SegmentedControl
             label="תצוגה"
-            value={view}
-            onValueChange={(v) => setView(v as 'question' | 'code')}
+            value={gitView}
+            onValueChange={(v) => setGitView(v as 'question' | 'code')}
             items={[
               { value: 'question', label: 'השאלה' },
               { value: 'code', label: 'העורך' },
             ]}
             className="w-full"
           />
-          {view === 'question' ? statement : editorSection}
+          {gitView === 'question' ? statement : editorSection}
         </>
       ) : (
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">

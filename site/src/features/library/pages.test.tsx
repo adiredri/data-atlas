@@ -11,6 +11,13 @@ vi.mock('./data', () => ({
   loadEntry: vi.fn(),
   loadLessonTitles: vi.fn(),
 }));
+vi.mock('@/features/progress/lib/content', () => ({
+  loadRoles: async () => ({
+    id: 'roles',
+    skills: [],
+    roles: [{ id: 'engineer', he: 'Data Engineer', en: 'Data Engineer', summary: '', modules: { m05: 3, m08: 1 } }],
+  }),
+}));
 vi.mock('./icons', () => ({ useIcons: () => ({}), loadIcons: async () => ({}) }));
 
 import * as data from './data';
@@ -79,6 +86,20 @@ describe('LibraryPage', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'הצגת 2 ערכים' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     fireEvent.click(screen.getByRole('button', { name: 'הסר את התחום אחסון' }));
+    expect(await screen.findByText('3 ערכים')).toBeInTheDocument();
+  });
+
+  it('filters by role: only entries taught in the important modules of the role', async () => {
+    render(<Wrap><LibraryPage /></Wrap>);
+    await screen.findByText('3 ערכים');
+    fireEvent.click(screen.getByRole('button', { name: /^תפקיד/ }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Data Engineer' }));
+    expect(within(dialog).getByRole('button', { name: 'הצגת 1 ערכים' })).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'הצגת 1 ערכים' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(screen.getByRole('link', { name: /ממד משתנה לאט/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'הסר את התפקיד Data Engineer' }));
     expect(await screen.findByText('3 ערכים')).toBeInTheDocument();
   });
 

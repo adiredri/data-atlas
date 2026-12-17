@@ -30,11 +30,11 @@ const dataset: DatasetSpec = {
 };
 const ok = (rows: SqlResult['rows'], columns = ['agent_id', 'net_paid']): SqlResult => ({ columns, rows, error_he: null, error_raw: null, ms: 1, truncated: false, rowCount: rows.length });
 
-function Wrap({ children, path = '/' }: { children: ReactNode; path?: string }) {
+function Wrap({ children, path = '/', device = 'desktop' }: { children: ReactNode; path?: string; device?: 'desktop' | 'phone' }) {
   return (
     <MemoryRouter initialEntries={[path]}>
       <LinkProvider render={({ to, ...rest }) => <a href={to} {...rest} />}>
-        <DeviceProvider device="desktop">
+        <DeviceProvider device={device}>
           <ToastProvider>{children}</ToastProvider>
         </DeviceProvider>
       </LinkProvider>
@@ -167,6 +167,48 @@ describe('ProblemPage', () => {
   it('links to the next problem', async () => {
     await openProblem();
     expect(screen.getByRole('link', { name: /שאלה 18/ })).toHaveAttribute('href', '/arena/sql-018');
+  });
+});
+
+describe('ProblemPage on a phone', () => {
+  async function openPhone() {
+    render(
+      <Wrap path="/arena/sql-017" device="phone">
+        <ProblemPage params={{ id: 'sql-017' }} />
+      </Wrap>,
+    );
+    await screen.findByRole('heading', { level: 1 });
+    await waitFor(() => expect(screen.getByRole('button', { name: 'בדוק תשובה' })).toBeEnabled());
+  }
+
+  it('is one scroll: statement, editor and a bottom bar with hint and run', async () => {
+    await openPhone();
+    expect(screen.getByRole('region', { name: 'השאלה' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'עורך SQL' })).toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: 'העורך' })).toBeNull();
+    run.mockResolvedValue(ok([['AGT001']], ['agent_id']));
+    fireEvent.click(screen.getByRole('button', { name: 'הרצה' }));
+    await waitFor(() => expect(run).toHaveBeenCalled());
+  });
+
+  it('opens hints and the solution in a sheet', async () => {
+    await openPhone();
+    fireEvent.click(screen.getByRole('button', { name: /^רמז/ }));
+    const sheet = await screen.findByRole('dialog');
+    expect(within(sheet).getByRole('tab', { name: /רמזים/ })).toBeInTheDocument();
+    expect(within(sheet).getByRole('tab', { name: 'פתרון' })).toBeInTheDocument();
+  });
+
+  it('folds the statement away while the editor has focus and offers SQL keywords', async () => {
+    await openPhone();
+    const editor = screen.getByRole('textbox', { name: 'עורך SQL' });
+    fireEvent.focus(editor);
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'השאלה' })).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: 'WHERE' }));
+    await waitFor(() => expect((editor as HTMLTextAreaElement).value).toMatch(/^WHERE /));
+    await new Promise((r) => setTimeout(r, 50)); // let the caret-restoring animation frame run first
+    fireEvent.blur(editor);
+    expect(await screen.findByRole('region', { name: 'השאלה' }, { timeout: 2000 })).toBeInTheDocument();
   });
 });
 
