@@ -1,0 +1,24 @@
+id: metric-tree
+en: 'metric tree'
+he: 'עץ מדדים'
+kind: term
+domains:
+- serving-bi
+- business
+tier: 2
+icon: null
+aliases:
+- driver tree
+- kpi tree
+short: 'פירוק של מדד ראשי לגורמים שמרכיבים אותו, בצורת עץ. כך רואים איזה צוות מזיז כל חלק, ואיפה לחפש כשהמדד זז.'
+long: null
+lessons:
+- m47-l1
+see:
+- kpi
+- north-star-metric
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

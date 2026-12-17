@@ -1,0 +1,25 @@
+id: leading-indicator
+en: 'leading indicator'
+he: 'מדד מוביל'
+kind: term
+domains:
+- business
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- leading metric
+- lagging indicator
+- מדד מאחר
+short: 'מדד שמזהיר לפני שהתוצאה מתרחשת, כמו שיעור ביטולים בחודשים הראשונים של פוליסה. מדד מאחר, כמו קלאבק ששולם, מאשר אחרי שקרה.'
+long: null
+lessons:
+- m47-l1
+see:
+- kpi
+- churn
+- chargeback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

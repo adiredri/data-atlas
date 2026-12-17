@@ -1,0 +1,23 @@
+id: survivorship-bias
+en: 'survivorship bias'
+he: 'הטיית שורדים'
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- survivor bias
+short: 'הטיה שנוצרת כשמנתחים רק את מי שנשאר בנתונים ומתעלמים ממי שעזב או נכשל. למשל, ממוצע עמלה בלוח מובילים שלא כולל סוכנים שעזבו.'
+long: null
+lessons:
+- m47-l4
+see:
+- selection-bias
+- cohort-analysis
+- churn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

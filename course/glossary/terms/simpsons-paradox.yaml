@@ -1,0 +1,24 @@
+id: simpsons-paradox
+en: 'Simpson''s paradox'
+he: 'הפרדוקס של סימפסון'
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- simpson paradox
+- simpsons paradox
+short: 'מגמה שמופיעה בכל תת-קבוצה אבל מתהפכת כשמאחדים אותן, בגלל הרכב שונה של הקבוצות. לכן מפרקים לפי המשתנה הרלוונטי לפני שמסיקים.'
+long: null
+lessons:
+- m47-l4
+see:
+- confounder
+- selection-bias
+- cohort-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

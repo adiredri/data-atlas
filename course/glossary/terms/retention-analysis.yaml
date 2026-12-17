@@ -10,7 +10,8 @@ aliases:
 - retention_analysis
 short: מדידה של כמה משתמשים או לקוחות נשארים פעילים לאורך זמן, בדרך כלל לפי cohort. מדד מרכזי לבריאות מוצר.
 long: null
-lessons: []
+lessons:
+- m47-l3
 see:
 - cohort-analysis
 - churn

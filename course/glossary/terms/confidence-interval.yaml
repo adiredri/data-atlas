@@ -1,0 +1,24 @@
+id: confidence-interval
+en: 'confidence interval'
+he: 'רווח סמך'
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- ci
+- רווח בר סמך
+short: 'טווח ערכים סביר להבדל או לערך האמיתי, מחושב מהמדגם. מראה גם את גודל ההשפעה וגם את אי-הוודאות, ולכן נותן יותר מידע מ-p-value לבדו.'
+long: null
+lessons:
+- m47-l2
+see:
+- p-value
+- ab-testing
+- sampling
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

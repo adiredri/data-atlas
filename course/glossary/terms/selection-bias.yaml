@@ -1,0 +1,24 @@
+id: selection-bias
+en: 'selection bias'
+he: 'הטיית בחירה'
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- sampling bias
+- self-selection
+short: 'הטיה שנוצרת כשהקבוצות שמשווים לא נבחרו באקראי, למשל כשמשתתפים בוחרים בעצמם. ההבדל נובע מהם ולא מהטיפול.'
+long: null
+lessons:
+- m47-l4
+see:
+- ab-testing
+- confounder
+- sampling
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'
