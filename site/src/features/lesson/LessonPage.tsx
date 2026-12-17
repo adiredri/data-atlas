@@ -152,7 +152,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   };
 
   return (
-    <article className="me-auto grid w-full min-w-0 max-w-[calc(var(--container-read)+var(--container-menu)+1.25rem)] grid-cols-[minmax(0,1fr)] gap-4">
+    <article className="me-auto grid w-full min-w-0 max-w-lesson grid-cols-[minmax(0,1fr)] gap-4">
       <PhoneNavBar
         close
         heading

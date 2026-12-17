@@ -302,6 +302,7 @@
   --container-page: 80rem;
   --container-split: 90rem;
   --container-read: 45rem;
+  --container-lesson: 61.25rem; /* lesson: 720px text + 240px outline + gap */
   --container-form: 40rem;
   --container-find: 30rem;
   --container-dialog: 40rem;
