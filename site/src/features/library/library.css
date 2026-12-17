@@ -54,3 +54,79 @@
     mask-image: none !important;
   }
 }
+
+/*
+  List rows play like piano keys (board D-07). Under a pointer, the row under it moves a little aside, its mark hops and
+  turns gently, and the neighbours follow with half the motion. Off under reduced motion (tokens.css) and where there is no hover.
+*/
+.piano-list {
+  --piano-x: 0.375rem;
+}
+.piano-row {
+  border-radius: var(--radius-md);
+  transition:
+    transform 320ms var(--spring),
+    background-color 200ms var(--ease);
+}
+.piano-row [data-mark] {
+  transition: transform 420ms var(--spring);
+}
+@media (hover: hover) {
+  .piano-row:hover {
+    transform: translateX(calc(var(--piano-x) * -1));
+    background-color: var(--fill-2);
+  }
+  .piano-row:hover [data-mark] {
+    transform: translateY(calc(var(--spacing) * -0.5)) rotate(-6deg) scale(1.06);
+  }
+  .piano-list li:hover + li > .piano-row,
+  .piano-list li:has(+ li:hover) > .piano-row {
+    transform: translateX(calc(var(--piano-x) * -0.4));
+  }
+}
+
+/* the small arrow of a term preview points at the middle of the word that opened it */
+@keyframes term-pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 0.35rem;
+  }
+}
+.term-pop {
+  animation: term-pop 260ms var(--spring) both;
+  transform-origin: center bottom;
+}
+.term-pop[data-below='true'] {
+  transform-origin: center top;
+}
+.term-pop::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: var(--arrow-x, 50%);
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--s1);
+  border: var(--bw) solid var(--bd);
+  transform: translateX(-50%) rotate(45deg);
+}
+.term-pop[data-below='false']::after {
+  bottom: -0.4rem;
+  border-top: 0;
+  border-inline-start: 0;
+}
+.term-pop[data-below='true']::after {
+  top: -0.4rem;
+  border-bottom: 0;
+  border-inline-end: 0;
+}
+
+/* the draggable divider between the list and the entry in the split view */
+.split-handle {
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.split-panel {
+  max-height: calc(100dvh - 2rem);
+}

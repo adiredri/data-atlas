@@ -1,14 +1,16 @@
-import { BookOpenText, Contrast, Eye, Link2, Move, RotateCcw, Rows3, Type } from 'lucide-react';
+import { BookOpenText, Contrast, Eye, Link2, Monitor, Moon, Move, RotateCcw, Rows3, Sun, Type } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { AppLink, Button } from '@/ui';
 import { Choice } from './Choice';
-import { TEXT_SCALES, isDefaultPrefs, type TextScale, type ThemeChoice } from './prefs';
+import { isDefaultPrefs, type ThemeChoice } from './prefs';
+import { TextSize } from './TextSize';
 import { resetPrefs, setPref, usePrefs } from './store';
 import { Toggle } from './Toggle';
 
-const THEMES: Array<{ value: ThemeChoice; label: string }> = [
-  { value: 'system', label: 'לפי המכשיר' },
-  { value: 'light', label: 'יום' },
-  { value: 'dark', label: 'לילה' },
+const THEMES: Array<{ value: ThemeChoice; label: string; icon: ReactNode }> = [
+  { value: 'system', label: 'לפי המכשיר', icon: <Monitor /> },
+  { value: 'light', label: 'יום', icon: <Sun /> },
+  { value: 'dark', label: 'לילה', icon: <Moon /> },
 ];
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
@@ -30,12 +32,7 @@ export function PrefsForm({ onNavigate }: { onNavigate?: () => void }) {
       </Group>
 
       <Group title="גודל טקסט">
-        <Choice
-          label="גודל טקסט"
-          items={TEXT_SCALES.map((s) => ({ value: String(s), label: `${s}%` }))}
-          value={String(p.textScale)}
-          onValueChange={(v) => setPref('textScale', Number(v) as TextScale)}
-        />
+        <TextSize value={p.textScale} onValueChange={(v) => setPref('textScale', v)} />
       </Group>
 
       <Group title="קריאות">

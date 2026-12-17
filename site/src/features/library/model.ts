@@ -42,10 +42,15 @@ export type Script = 'he' | 'en';
 export type SortKey = 'popular' | 'he' | 'en';
 export type ViewMode = 'cards' | 'list';
 
+export type Group = 'all' | 'tools' | 'concepts';
+
 export interface Filters {
   q: string;
+  /** the top switch: tools (with a logo: tools, languages, formats) or concepts (terms and roles) */
+  group: Group;
   kind: EntryKind | 'all';
-  domain: string | 'all';
+  /** domain ids, any of them matches; empty means every domain */
+  domains: string[];
   tier: 1 | 2 | 3 | 'all';
   /** which alphabet the letter strip filters on, and the letter ('' for none) */
   script: Script;
@@ -55,7 +60,7 @@ export interface Filters {
   view: ViewMode;
 }
 
-export const DEFAULT_FILTERS: Filters = { q: '', kind: 'all', domain: 'all', tier: 'all', script: 'he', letter: '', inProject: false, sort: 'popular', view: 'cards' };
+export const DEFAULT_FILTERS: Filters = { q: '', group: 'all', kind: 'all', domains: [], tier: 'all', script: 'he', letter: '', inProject: false, sort: 'popular', view: 'cards' };
 
 export function filtersFromParams(p: URLSearchParams): Filters {
   const kind = p.get('k');
@@ -65,8 +70,9 @@ export function filtersFromParams(p: URLSearchParams): Filters {
   const sort = p.get('o');
   return {
     q: p.get('q') ?? '',
+    group: p.get('g') === 'tools' ? 'tools' : p.get('g') === 'concepts' ? 'concepts' : 'all',
     kind: KINDS.includes(kind as EntryKind) ? (kind as EntryKind) : 'all',
-    domain: p.get('d') ?? 'all',
+    domains: (p.get('d') ?? '').split(',').filter(Boolean),
     tier: tier === '1' || tier === '2' || tier === '3' ? (Number(tier) as 1 | 2 | 3) : 'all',
     script,
     letter: (script === 'he' ? HE_LETTERS : EN_LETTERS).includes(letter) ? letter : '',
@@ -79,8 +85,9 @@ export function filtersFromParams(p: URLSearchParams): Filters {
 export function filtersToParams(f: Filters): URLSearchParams {
   const p = new URLSearchParams();
   if (f.q.trim()) p.set('q', f.q.trim());
+  if (f.group !== 'all') p.set('g', f.group);
   if (f.kind !== 'all') p.set('k', f.kind);
-  if (f.domain !== 'all') p.set('d', f.domain);
+  if (f.domains.length) p.set('d', f.domains.join(','));
   if (f.tier !== 'all') p.set('t', String(f.tier));
   if (f.letter) {
     p.set('s', f.script);
@@ -154,8 +161,10 @@ export function matchesLetter(t: GlossaryTerm, script: Script, letter: string): 
 export function applyFilters(items: Prepared[], f: Filters): GlossaryTerm[] {
   const out: Array<{ t: GlossaryTerm; score: number }> = [];
   for (const { term: t, h } of items) {
+    if (f.group === 'tools' && !hasLogo(t)) continue;
+    if (f.group === 'concepts' && hasLogo(t)) continue;
     if (f.kind !== 'all' && t.kind !== f.kind) continue;
-    if (f.domain !== 'all' && !t.domains.includes(f.domain)) continue;
+    if (f.domains.length && !f.domains.some((d) => t.domains.includes(d))) continue;
     if (f.tier !== 'all' && t.tier !== f.tier) continue;
     if (f.inProject && !t.in_project) continue;
     if (!matchesLetter(t, f.script, f.letter)) continue;
@@ -183,7 +192,7 @@ export function letterCounts(items: Prepared[], f: Filters, script: Script): Map
 /** Domains ordered as domains.yaml lists them, with how many entries each holds (under the other filters). */
 export function domainCounts(items: Prepared[], f: Filters, domains: GlossaryDomain[]): Array<[GlossaryDomain, number]> {
   const counts = new Map<string, number>();
-  for (const t of applyFilters(items, { ...f, domain: 'all' })) for (const d of t.domains) counts.set(d, (counts.get(d) ?? 0) + 1);
+  for (const t of applyFilters(items, { ...f, domains: [] })) for (const d of t.domains) counts.set(d, (counts.get(d) ?? 0) + 1);
   return domains.map((d) => [d, counts.get(d.id) ?? 0] as [GlossaryDomain, number]);
 }
 

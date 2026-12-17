@@ -56,7 +56,7 @@ describe('filters and sorting', () => {
   const run = (f: Partial<typeof DEFAULT_FILTERS>) => applyFilters(prepare(TERMS), { ...DEFAULT_FILTERS, ...f }).map((x) => x.id);
   it('filters by kind, domain, tier, project flag and letter', () => {
     expect(run({ kind: 'tool' })).toEqual(['apache-spark', 'pulsar']);
-    expect(run({ domain: 'streaming' })).toEqual(['pulsar']);
+    expect(run({ domains: ['streaming'] })).toEqual(['pulsar']);
     expect(run({ tier: 3 })).toEqual(['ending', 'pulsar']);
     expect(run({ inProject: true })).toEqual(['scd2', 'apache-spark']);
     expect(run({ script: 'he', letter: 'ת' })).toEqual(['orchestration']);
@@ -82,7 +82,7 @@ describe('filters and sorting', () => {
 
 describe('url form', () => {
   it('round-trips and ignores nonsense', () => {
-    const f = { ...DEFAULT_FILTERS, q: 'delta', kind: 'tool' as const, domain: 'storage', tier: 2 as const, script: 'en' as const, letter: 'D', inProject: true, sort: 'he' as const, view: 'list' as const };
+    const f = { ...DEFAULT_FILTERS, q: 'delta', group: 'tools' as const, kind: 'tool' as const, domains: ['storage'], tier: 2 as const, script: 'en' as const, letter: 'D', inProject: true, sort: 'he' as const, view: 'list' as const };
     expect(filtersFromParams(filtersToParams(f))).toEqual(f);
     expect(filtersToParams(DEFAULT_FILTERS).toString()).toBe('');
     expect(filtersFromParams(new URLSearchParams('k=bogus&t=9&l=zz&o=x'))).toEqual(DEFAULT_FILTERS);
