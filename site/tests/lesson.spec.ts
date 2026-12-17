@@ -56,8 +56,8 @@ for (const size of VIEWPORTS) {
         await page.goto('/path');
         await ready(page);
         await expect(page.getByRole('heading', { level: 1, name: 'מפת הלמידה' })).toBeVisible();
-        await expect(page.getByRole('button', { name: /המסלול שלי/ })).toBeVisible();
-        await expect(page.getByRole('region', { name: 'מפת המסלול' })).toBeVisible();
+        await expect(page.getByRole('button', { name: /^המסלול:/ })).toBeVisible();
+        await expect(page.getByRole('list', { name: /שלבי המסלול/ }).first()).toBeVisible();
         expect(await hasHorizontalScroll(page)).toBe(false);
         expect(await seriousViolations(page)).toEqual([]);
       });

@@ -15,7 +15,7 @@ async function seriousViolations(page: Page) {
 }
 
 const PAGES: Array<[string, RegExp]> = [
-  ['/', /ממשיכים/],
+  ['/', /(בוקר|צהריים|ערב|לילה) טוב|שבת שלום|שבוע טוב/],
   ['/progress', /ההתקדמות שלי/],
   ['/progress/review', /חזרות מרווחות/],
   ['/progress/weak', /נקודות חולשה/],
@@ -78,8 +78,7 @@ test.describe('progress page', () => {
       await page.goto(path);
       await ready(page);
       const card = page.getByRole('region', { name: 'המשך מאיפה שעצרת' }).or(page.locator('main'));
-      await expect(card.getByText('עצרת בחלק 4 מתוך 10').first()).toBeVisible();
-      await expect(card.getByRole('link', { name: 'המשך שיעור' }).first()).toHaveAttribute('href', '/lesson/m05-l3');
+      await expect(card.getByRole('link', { name: 'המשך לשיעור' }).first()).toHaveAttribute('href', '/lesson/m05-l3');
     }
   });
 

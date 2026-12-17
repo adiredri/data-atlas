@@ -50,7 +50,7 @@ export function StageStepper({ columns, current, selected, onSelect }: { columns
         const isSel = c.stage.id === selected;
         return (
           <li key={c.stage.id} className="relative flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-            {i < columns.length - 1 && <span aria-hidden="true" className={cn('absolute start-1/2 end-[-50%] top-3 h-0.5 rounded-full', st === 'done' ? 'bg-ok' : 'bg-fill')} style={{ insetInlineStart: '-50%', insetInlineEnd: '50%' }} />}
+            {i < columns.length - 1 && <span aria-hidden="true" className={cn('absolute start-1/2 top-3 h-0.5 w-full rounded-full', st === 'done' ? 'bg-ok' : 'bg-fill')} />}
             <button type="button" onClick={() => onSelect(c.stage.id)} aria-current={isSel ? 'step' : undefined} className="relative z-10 grid justify-items-center gap-2 motion-spring">
               <span
                 aria-hidden="true"
@@ -99,7 +99,7 @@ export function ModuleCard({ s, selected }: { s: Station; selected: boolean }) {
 /** The lessons of a module as one card: a round state mark, the title, the length. The lesson to do next carries a play mark. */
 export function LessonList({ module: m, p, nextLessonId }: { module: PathModule; p: ProgressState; nextLessonId: string | null }) {
   return (
-    <ol className="m-0 grid list-none divide-y divide-bd rounded-xl bg-s1 p-0 shadow-1">
+    <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] divide-y divide-bd rounded-xl bg-s1 p-0 shadow-1">
       {m.lessons.map((l, i) => {
         const st = statusOf(p.lessons[l.id]);
         const isNext = l.id === nextLessonId;
@@ -143,7 +143,7 @@ export function ModuleAccordion({ s, p, nextLessonId, open, onToggle }: { s: Sta
   const v = visOf(s.module);
   const panel = `mod-${s.module.id}`;
   return (
-    <div className="overflow-hidden rounded-xl bg-s1 shadow-1">
+    <div className="min-w-0 overflow-hidden rounded-xl bg-s1 shadow-1">
       <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={panel} className="flex min-h-touch w-full items-center gap-3 px-4 py-3 text-start">
         <Tile icon={v.icon} tone={v.tone} />
         <span className="min-w-0 flex-1">
@@ -157,7 +157,7 @@ export function ModuleAccordion({ s, p, nextLessonId, open, onToggle }: { s: Sta
       </button>
       {open && s.module.built && (
         <div id={panel} className="border-t border-bd">
-          <ol className="m-0 grid list-none divide-y divide-bd p-0">
+          <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] divide-y divide-bd p-0">
             {s.module.lessons.map((l, i) => (
               <li key={l.id}>
                 <AppLink to={`/lesson/${l.id}`} className="flex min-h-touch items-center gap-3.5 px-4 py-2 text-t1 no-underline">
@@ -238,7 +238,7 @@ export function RoleMenu({ track, onChange }: { track: string; onChange: (id: (t
       trigger={
         <button
           type="button"
-          aria-label={`המסלול שלי: ${current.label}. לחצו כדי לשנות תפקיד`}
+          aria-label={`המסלול: ${current.label}`}
           className="inline-flex h-ctl items-center gap-2 rounded-full bg-fill px-4 text-base font-semibold motion-spring lg:h-ctl"
         >
           <Briefcase className="size-4 text-t2" aria-hidden="true" />

@@ -48,6 +48,8 @@ export function weekBars(events: ReadonlyArray<{ kind: string; occurred_at: stri
 
 export function useWeek(now: Date): WeekBar[] {
   const local = useLocalProgress();
+  // `local` changes whenever the event queue does, so it is the dependency that refreshes the bars
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   return useMemo(() => weekBars(queue.all(), now), [local, now]);
 }
 
