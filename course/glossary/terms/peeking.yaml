@@ -1,0 +1,24 @@
+id: peeking
+en: 'peeking'
+he: 'הצצה באמצע ניסוי'
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- optional stopping
+- early stopping
+short: 'בדיקת תוצאות הניסוי כמה פעמים ועצירה כשהן נראות טוב. מנפחת את שיעור התוצאות החיוביות השגויות הרבה מעבר לסף שהובטח, ולכן קובעים גודל מדגם ומשך מראש.'
+long: null
+lessons:
+- m47-l2
+see:
+- ab-testing
+- p-value
+- multiple-testing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

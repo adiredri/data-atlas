@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: שיוך ההמרה או המכירה לנקודות המגע שקדמו לה, כמו מודעה ודוא"ל. לכל מודל ייחוס, כמו last-touch, נותן תמונה אחרת.
 long: null
-lessons: []
+lessons:
+- m47-l3
 see:
 - conversion-rate
 - funnel-analysis

@@ -11,7 +11,8 @@ aliases:
 - ab_testing
 short: השוואה מבוקרת בין שתי גרסאות, כשמשתמשים מחולקים אקראית ביניהן. מגדירים מראש מדד ומשך, ובודקים מובהקות סטטיסטית לפני שמסיקים.
 long: null
-lessons: []
+lessons:
+- m47-l2
 see:
 - statistics
 - conversion-rate

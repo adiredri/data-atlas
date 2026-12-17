@@ -10,7 +10,8 @@ aliases:
 - funnel_analysis
 short: מדידה של כמה משתמשים עוברים בכל שלב של תהליך, ואיפה הם נושרים. למשל מהצעת מחיר ועד חתימה על פוליסה.
 long: null
-lessons: []
+lessons:
+- m47-l3
 see:
 - sales-funnel
 - conversion-rate
