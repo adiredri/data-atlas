@@ -14,11 +14,26 @@ export function RoleBody({ role, org, className }: { role: RoleCard; org: OrgDat
 
       <section className="grid gap-1.5" aria-label="יום בחיי התפקיד">
         <H>יום בחיי התפקיד</H>
-        <ul className="m-0 grid list-disc gap-1 ps-5 text-sm">
-          {role.day.map((d) => (
-            <li key={d}><IsoNode>{d}</IsoNode></li>
-          ))}
-        </ul>
+        {role.day_hours && role.day_hours.length === role.day.length ? (
+          <ol className="m-0 grid list-none gap-0 p-0 text-sm">
+            {role.day.map((d, i) => (
+              <li key={d} className="grid grid-cols-[3.25rem_auto_minmax(0,1fr)] gap-3 pb-3 last:pb-0">
+                <b className="pt-0.5 text-t2 [direction:ltr] [text-align:start] rtl:text-end">{role.day_hours?.[i]}</b>
+                <span aria-hidden="true" className="flex flex-col items-center">
+                  <i className="mt-1.5 size-2 rounded-full bg-pri" />
+                  {i < role.day.length - 1 && <i className="mt-1 w-px flex-1 bg-bd" />}
+                </span>
+                <span><IsoNode>{d}</IsoNode></span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <ul className="m-0 grid list-disc gap-1 ps-5 text-sm">
+            {role.day.map((d) => (
+              <li key={d}><IsoNode>{d}</IsoNode></li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="grid gap-1.5" aria-label="כלים">
