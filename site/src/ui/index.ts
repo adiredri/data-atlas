@@ -10,7 +10,7 @@ export { Tabs, TabPanel, SegmentedControl, type TabItem } from './Tabs';
 export { Avatar, initialOf } from './Avatar';
 export { Menu, Popover, type MenuEntry } from './Menu';
 export { Modal, Sheet, type Detent } from './Modal';
-export { CommandPalette } from './CommandPalette';
+// CommandPalette is not exported here on purpose: the app loads it on first use (src/app/App.tsx), so its Dialog code stays out of the first download
 export * from './search';
 export { AppLink, LinkProvider, isInternalPath, type LinkRenderer, type LinkProps } from './link';
 export { QuizOption, Callout, type QuizState, type CalloutKind } from './Quiz';

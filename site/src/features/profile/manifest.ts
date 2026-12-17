@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { matchScore } from '@/ui';
 
@@ -10,7 +10,7 @@ const ENTRIES = [
 
 const manifest: FeatureManifest = {
   id: 'profile',
-  routes: [{ path: '/me/settings', area: 'me', title: 'הגדרות', component: lazy(() => import('./SettingsPage')) }],
+  routes: [{ path: '/me/settings', area: 'me', title: 'הגדרות', component: lazyRoute(() => import('./SettingsPage')) }],
   search: [
     {
       id: 'profile',

@@ -14,7 +14,8 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 - Colour never carries meaning alone: pair status colours with an icon or text. The seven `--dom-*` colours stay for lifecycle stages only.
 
 ## Type
-- Headings h1/h2 and `<Display>`: Frank Ruhl Libre (serif), weight 700 to 900. UI and body: IBM Plex Sans Hebrew. Code: IBM Plex Mono (always LTR). Self-hosted via `@fontsource` in `src/main.tsx`; never add a font host (CSP).
+- System font stack (`--font-sans`, `--font-display`, `--font-mono` in tokens.css): SF on Apple, Segoe UI / Inter / Heebo elsewhere. No web fonts and no font host (CSP); the `@fontsource` packages are gone. Code is always LTR monospace.
+- The root font is a fixed 16px on every screen (ADR 0026): never scale `html` with the viewport. Body text 16px, lesson prose 18px from 1024px, h1 clamps up to 40px.
 - Scale is the `text-*` tokens (they follow the reader's text-size choice). `<Eyebrow>` for the small label above a title, `<Rule>` instead of a box border.
 
 ## Shape and space
@@ -25,7 +26,14 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 ## Layout rules that bit us
 - Padding utilities named `safe-*` take the larger of the gutter and the device safe area; a bare `var(--safe-top)` is 0 on desktop and wipes out the bar's own padding (this clipped the top bar). Never set `padding-block-start` from `--safe-top` alone.
 - RTL first: logical properties only (`ms-`, `ps-`, `start`, `border-e`). Wrap Latin names, numbers and code in `<Ltr>` / `<IsoNode>`.
-- Check every change at 360, 768, 1280 and 2560 px in light and dark.
+- Page widths come from `Page` in `src/ui/Page.tsx` (read 720, list 1280, split 1440, form 640) and `SearchField` is at most 480px; never stretch a search box or a text column to the full width. Latin names inside Hebrew rows get `dir="auto"` or the `bidi.tsx` helpers.
+- Check every change at 390, 768, 1024, 1366, 1440, 1920 and 2560 px in light and dark.
+
+## Motion and speed (UX audit U4)
+- Route changes go through `RouterLink` in `src/app/App.tsx`: a click runs inside a View Transition (`src/app/transition.ts`; list to detail pushes in, detail to list slides back, same depth fades). Only `#main-content` animates (html[data-vt] rules at the end of tokens.css); the shell stays put. Keep it 140 ms out, 260 ms in, 8px slide. No transition under `prefers-reduced-motion` or without the API.
+- Every feature route is declared with `lazyRoute()` (not `lazy()`), so hovering or focusing a link fetches its chunk. Do not import a feature page statically from the shell.
+- Anything opened on demand (the command palette, dialogs, the Supabase client, engines) is lazy. Initial JavaScript is capped by `npm run check:bundle` (CI); `npm run knip` fails on unused files and dependencies, so delete dead code instead of leaving it.
+- Searching while typing waits 120 ms for the next letter (the palette does; use the same for list filters that scan a big list).
 
 ## Components
 Reuse `site/src/ui` (Button, Cards, Chip, Menu, Modal, Sheet, Tabs, Status, Typography) and the `/ui` gallery. Add a new primitive there with a gallery entry, not inline in a feature.

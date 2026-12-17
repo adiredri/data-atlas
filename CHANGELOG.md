@@ -4,6 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Motion and speed (UI/UX audit U4): moving between pages by clicking a link now uses a View Transition (fade, plus an 8px slide when going from a list into an item or back; only the page area moves, the bars stay). Off under reduced motion and in browsers without the API. Links fetch their page's code on hover or focus (`lazyRoute` in `src/app/lazyRoute.ts`), the command palette's code loads when the browser is idle, and the palette waits 120 ms between keystrokes before searching. CI now has a bundle budget (`npm run check:bundle`, initial JavaScript gzip, currently 185 KB) and `knip` for unused files and dependencies. The atlas-design skill describes the sizing and motion rules.
+
+### Removed
+- Dead code and dependencies found by knip: `account/MapBoard.tsx`, `profile/Section.tsx`, `arena/index.ts`, the three `@fontsource` packages and `class-variance-authority`.
+
 ### Fixed
 - Two leftover texts still said an account needs an invite code (signup route blurb, friends empty state); they now say username and password.
 

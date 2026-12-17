@@ -52,7 +52,9 @@ export function CommandPalette({
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
-    Promise.all(
+    // typing waits 120 ms for the next letter (one search per pause, not per key); the first look and an emptied box answer at once
+    const wait = query.trim() ? 120 : 0;
+    const run = () => Promise.all(
       ordered.map(async (provider) => {
         try {
           return { provider, results: await provider.search(query) };
@@ -70,8 +72,10 @@ export function CommandPalette({
         missTimer.current = setTimeout(() => onMissRef.current?.(query.trim()), 1200);
       }
     });
+    const timer = setTimeout(() => void run(), wait);
     return () => {
       cancelled = true;
+      clearTimeout(timer);
       clearTimeout(missTimer.current);
     };
   }, [open, query, ordered]);

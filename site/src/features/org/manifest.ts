@@ -1,4 +1,5 @@
-import { lazy, createElement } from 'react';
+import { createElement } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { Network } from 'lucide-react';
 import { rank } from '@/ui';
@@ -10,45 +11,45 @@ const sub = (label: string, to?: string) => ({ label, ...(to ? { to } : {}) });
 const manifest: FeatureManifest = {
   id: 'org',
   routes: [
-    { path: '/org', area: 'org', title: 'תרשים הארגון', component: lazy(() => import('./OrgChartPage')) },
+    { path: '/org', area: 'org', title: 'תרשים הארגון', component: lazyRoute(() => import('./OrgChartPage')) },
     {
       path: '/org/role/:id',
       area: 'org',
       title: (p) => `תפקיד ${p.id ?? ''}`,
       crumbs: (p) => [orgCrumb, sub('תפקידים'), sub(p.id ?? '')],
-      component: lazy(() => import('./RolePage')),
+      component: lazyRoute(() => import('./RolePage')),
     },
-    { path: '/org/journey', area: 'org', title: 'מסע של בקשה', crumbs: () => [orgCrumb, sub('מסע של בקשה')], component: lazy(() => import('./JourneyPage')) },
+    { path: '/org/journey', area: 'org', title: 'מסע של בקשה', crumbs: () => [orgCrumb, sub('מסע של בקשה')], component: lazyRoute(() => import('./JourneyPage')) },
     {
       path: '/org/meetings',
       area: 'org',
       title: 'סוגי פגישות',
       crumbs: () => [orgCrumb, sub('פגישות')],
-      component: lazy(() => import('./MeetingsPage').then((m) => ({ default: m.MeetingsPage }))),
+      component: lazyRoute(() => import('./MeetingsPage').then((m) => ({ default: m.MeetingsPage }))),
     },
     {
       path: '/org/meeting/:id',
       area: 'org',
       title: (p) => `פגישה ${p.id ?? ''}`,
       crumbs: (p) => [orgCrumb, sub('פגישות', '/org/meetings'), sub(p.id ?? '')],
-      component: lazy(() => import('./MeetingsPage').then((m) => ({ default: m.MeetingPage }))),
+      component: lazyRoute(() => import('./MeetingsPage').then((m) => ({ default: m.MeetingPage }))),
     },
     {
       path: '/org/documents',
       area: 'org',
       title: 'סוגי מסמכים',
       crumbs: () => [orgCrumb, sub('מסמכים')],
-      component: lazy(() => import('./DocumentsPage').then((m) => ({ default: m.DocumentsPage }))),
+      component: lazyRoute(() => import('./DocumentsPage').then((m) => ({ default: m.DocumentsPage }))),
     },
     {
       path: '/org/document/:id',
       area: 'org',
       title: (p) => `מסמך ${p.id ?? ''}`,
       crumbs: (p) => [orgCrumb, sub('מסמכים', '/org/documents'), sub(p.id ?? '')],
-      component: lazy(() => import('./DocumentsPage').then((m) => ({ default: m.DocumentPage }))),
+      component: lazyRoute(() => import('./DocumentsPage').then((m) => ({ default: m.DocumentPage }))),
     },
-    { path: '/org/templates', area: 'org', title: 'תבניות למסמכים', crumbs: () => [orgCrumb, sub('תבניות')], component: lazy(() => import('./TemplatesPage')) },
-    { path: '/org/english', area: 'org', title: 'אנגלית עסקית', crumbs: () => [orgCrumb, sub('אנגלית עסקית')], component: lazy(() => import('./EnglishPage')) },
+    { path: '/org/templates', area: 'org', title: 'תבניות למסמכים', crumbs: () => [orgCrumb, sub('תבניות')], component: lazyRoute(() => import('./TemplatesPage')) },
+    { path: '/org/english', area: 'org', title: 'אנגלית עסקית', crumbs: () => [orgCrumb, sub('אנגלית עסקית')], component: lazyRoute(() => import('./EnglishPage')) },
   ],
   search: [
     {
