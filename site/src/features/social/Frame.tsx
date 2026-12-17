@@ -74,10 +74,10 @@ export function Avatar({ person, size = 'md', presence }: { person: Pick<Person,
 }
 
 /** Avatar, display name and @username on one line. */
-export function PersonLine({ person, trailing }: { person: Person | undefined; trailing?: ReactNode }) {
+export function PersonLine({ person, trailing, presence, percent }: { person: Person | undefined; trailing?: ReactNode; presence?: 'online' | 'offline'; percent?: number }) {
   return (
     <span className="flex min-w-0 items-center gap-2.5">
-      <Avatar person={person} />
+      <Avatar person={person} {...(presence ? { presence } : {})} />
       <span className="grid min-w-0">
         <b className="truncate text-base text-t1">
           <IsoNode>{displayName(person)}</IsoNode>
@@ -87,6 +87,7 @@ export function PersonLine({ person, trailing }: { person: Person | undefined; t
             @{person.username}
           </span>
         )}
+        {percent !== undefined && <span className="text-xs text-t2">{percent}% מהמסלול{presence === 'online' ? ' · פעיל עכשיו' : ''}</span>}
       </span>
       {trailing}
     </span>

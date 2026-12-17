@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { Check, MessageCircle, Search, Swords, UserMinus, UserPlus, Users, X } from 'lucide-react';
 import { AppLink, Badge, Button, Chip, EmptyState, IconButton, SkeletonBlock, useToast } from '@/ui';
-import { acceptFriend, deleteFriendship, errorText, requestFriend, searchPeople } from './api';
+import { acceptFriend, deleteFriendship, errorText, loadFriendActivity, requestFriend, searchPeople } from './api';
+import { useIndex } from '@/features/progress/hooks';
 import { Field } from '@/features/account/fields';
 import { PersonLine, Panel, Section, SocialPage } from './Frame';
 import { useFriends, useQuery, type Friends } from './hooks';
-import { isUsernameQuery, normalizeUsername, otherSide, relationOf, type Relation } from './lib/friends';
+import { isUsernameQuery, normalizeUsername, otherSide, percentDone, presenceOf, relationOf, type Relation } from './lib/friends';
 import type { FriendshipRow, Person } from './types';
 
 const TIER_HE = { all: 'רואה הכול', summary: 'רואה סיכום', none: 'פרטי' } as const;
@@ -34,6 +35,10 @@ function Body({ f }: { f: Friends }) {
       setBusy(null);
     }
   };
+  const activity = useQuery(`friend-activity:${f.lists.friends.join(',')}`, () => loadFriendActivity(f.lists.friends));
+  const index = useIndex();
+  const total = index.status === 'ready' ? index.data.lessons.length : 0;
+  const [nowMs] = useState(() => Date.now());
   const byFriend = (id: string): FriendshipRow | undefined => f.rows.find((r) => r.status === 'accepted' && otherSide(r, f.me ?? '') === id);
   return (
     <>
@@ -70,7 +75,10 @@ function Body({ f }: { f: Friends }) {
               const row = byFriend(id);
               return (
                 <li key={id} className="flex items-center gap-2 rounded-2xl bg-s1 p-3 shadow-1">
-                  <PersonLine person={person} />
+                  {(() => {
+                    const a = activity.status === 'ready' ? activity.value.get(id) : undefined;
+                    return <PersonLine person={person} {...(a ? { presence: presenceOf(a.updatedAt, nowMs), ...(total ? { percent: percentDone(a.lessons, total) } : {}) } : {})} />;
+                  })()}
                   <span className="ms-auto flex shrink-0 items-center gap-1.5">
                     <Chip tone={tier === 'all' ? 'ok' : tier === 'summary' ? 'level' : 'neutral'}>{TIER_HE[tier]}</Chip>
                     {person && (

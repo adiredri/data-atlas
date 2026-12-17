@@ -249,3 +249,15 @@ export async function loadSolvedIds(me: string): Promise<Set<string>> {
   const rows = await ok<Array<{ problem_id: string }>>(supabase.from('attempts').select('problem_id').eq('user_id', me).eq('passed', true).limit(2000));
   return new Set(rows.map((r) => r.problem_id));
 }
+
+export interface FriendActivity {
+  lessons: number;
+  updatedAt: string | null;
+}
+
+/** Lessons completed and last activity of my friends. RLS decides who is visible: a friend with privacy `none` simply has no row. */
+export async function loadFriendActivity(ids: readonly string[]): Promise<Map<string, FriendActivity>> {
+  if (ids.length === 0) return new Map();
+  const rows = await ok<Array<{ user_id: string; lessons_completed: number; updated_at: string | null }>>(supabase.from('progress_summary').select('user_id, lessons_completed, updated_at').in('user_id', [...ids]));
+  return new Map((rows ?? []).map((r) => [r.user_id, { lessons: r.lessons_completed, updatedAt: r.updated_at }]));
+}
