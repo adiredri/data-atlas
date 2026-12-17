@@ -8,6 +8,11 @@ day:
 - איפוס סיסמאות.
 - התקנת תוכנות.
 - העברת תקלות לטיפול גבוה.
+day_hours:
+- '09:00'
+- '11:00'
+- '14:00'
+- '16:30'
 tools:
 - ServiceNow
 - Jira Service Management

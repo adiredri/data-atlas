@@ -81,6 +81,16 @@ def test_role_works_with_must_name_a_role(org):
     assert any("no-such-role" in e for e in org.errors("org"))
 
 
+def test_role_day_hours_must_match_the_day(org):
+    org.mutate("org/roles/ceo.yaml", lambda d: d["day_hours"].pop())
+    assert any("day_hours" in e for e in org.errors("org"))
+
+
+def test_role_day_hours_must_ascend(org):
+    org.mutate("org/roles/ceo.yaml", lambda d: d["day_hours"].reverse())
+    assert any("ascending" in e for e in org.errors("org"))
+
+
 def test_document_template_must_exist(org):
     org.mutate("org/documents/runbook.yaml", lambda d: d.update(template="no-such-template"))
     assert any("no-such-template" in e for e in org.errors("org"))

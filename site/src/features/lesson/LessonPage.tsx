@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { BookX, Check, Undo2, X } from 'lucide-react';
-import { AppLink, Button, Chip, EmptyState, IconBack, IconEnter, IconForward, IsoNode, Ltr, SegmentedControl, SkeletonBlock, cn } from '@/ui';
+import { AppLink, Button, Chip, EmptyState, IconBack, IconEnter, IconForward, IsoNode, Ltr, PhoneNavBar, SegmentedControl, SkeletonBlock, cn } from '@/ui';
 import { DoneCheck, Surface } from '@/ui/kit';
 import { ArchitectQuestion } from './Architect';
 import { BugHunt } from './BugHunt';
@@ -147,7 +147,20 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
 
   return (
     <article className="mx-auto grid min-w-0 max-w-page grid-cols-[minmax(0,1fr)] gap-4">
-      <header className="sticky top-topbar z-10 -mx-1 grid gap-2 bg-bg/90 px-1 pb-1 pt-2 backdrop-blur-glass">
+      <PhoneNavBar
+        close
+        heading
+        to={`/path/${lesson.module}`}
+        backLabel="סגירה וחזרה לפרק"
+        title={<IsoNode>{lesson.title_he}</IsoNode>}
+        end={
+          <span className="text-sm font-semibold tabular-nums text-t2" aria-hidden="true">
+            {part}/{labels.length}
+          </span>
+        }
+        below={<PartBar labels={labels} part={part} onGo={setPart} />}
+      />
+      <header className="sticky top-topbar z-10 -mx-1 hidden gap-2 bg-bg/90 px-1 pb-1 pt-2 backdrop-blur-glass lg:grid">
         <div className="flex items-center gap-3">
           <h1 className="min-w-0 flex-1 truncate text-lg font-bold tracking-tight lg:text-xl">
             <IsoNode>{lesson.title_he}</IsoNode>

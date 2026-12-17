@@ -2,7 +2,7 @@ import { useId, useState, type InputHTMLAttributes, type ReactNode } from 'react
 import { Eye, EyeOff, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { cn } from '@/ui';
 
-const INPUT =
+export const INPUT =
   'h-touch w-full rounded-md border-0 bg-s1 ps-3.5 pe-3.5 text-base text-t1 shadow-[inset_0_0_0_1px_var(--bd)] placeholder:text-t3 lg:h-ctl ' +
   'motion-state transition-shadow outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--pri),0_0_0_4px_var(--pri-s)] disabled:opacity-45';
 

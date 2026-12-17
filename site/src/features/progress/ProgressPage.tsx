@@ -4,6 +4,7 @@ import { AppLink, Button, EmptyState, IsoNode, SkeletonBlock, StatTile } from '@
 import { useAuth } from '@/platform/auth/store';
 import { AreaPage, PROGRESS_NAV, Panel, Section } from './Frame';
 import { ContinueCard } from './ContinueCard';
+import { ProgressRings } from './ProgressRings';
 import { useIndex, useRoleChoice, useRoles, useTerms } from './hooks';
 import { useProgressData } from './lib/data';
 import { projectReadability, modulesDone } from './lib/readability';
@@ -80,6 +81,13 @@ export default function ProgressPage() {
     return (
       <>
         {auth.status === 'anon' && <SignInNotice />}
+        <ProgressRings
+          items={[
+            { id: 'role', label: 'מסלול', value: readiness.percent, tone: 'navy' },
+            { id: 'week', label: 'יעד שבועי', value: Math.min(100, Math.round((goal.minutes / WEEK_GOAL_MINUTES) * 100)), tone: 'green' },
+            { id: 'skills', label: 'תרגול', value: Math.round((mastery / 4) * 100), tone: 'orange' },
+          ]}
+        />
         <ContinueCard />
 
         <section aria-label="המדדים שלי" className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3">
