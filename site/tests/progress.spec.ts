@@ -83,7 +83,7 @@ test.describe('progress page', () => {
   });
 
   test('a quiz answer in a lesson becomes a progress event with its skill', async ({ page }) => {
-    await page.goto('/lesson/m05-l3');
+    await page.goto('/lesson/m05-l3?part=quiz');
     await ready(page);
     const group = page.getByRole('radiogroup', { name: 'שאלה 1' });
     await group.scrollIntoViewIfNeeded();

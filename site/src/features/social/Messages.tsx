@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { BookOpen, Code2, EyeOff, Reply, Send, Sparkles, Target, Trash2 } from 'lucide-react';
-import { AppLink, Button, IsoNode, UserText, cn, useToast } from '@/ui';
+import { AppLink, Button, IconButton, IsoNode, UserText, cn, useToast } from '@/ui';
 import { supabase } from '@/platform/client';
 import { askTutor, tutorEnabled, TutorError } from '@/platform/tutor';
 import { deleteMessage, errorText } from './api';
@@ -19,12 +19,13 @@ export function LinkCard({ kind, id }: { kind: 'lesson' | 'problem'; id: string 
   const p = kind === 'problem' ? problems.find((x) => x.id === id) : undefined;
   const title = kind === 'lesson' ? (lessons.get(id) ?? id) : p ? `${p.number}. ${p.title}` : id;
   return (
-    <AppLink to={kind === 'lesson' ? `/lesson/${id}` : `/arena/${id}`} className="inline-flex max-w-full items-center gap-2 rounded-md border border-bd bg-s2 px-2.5 py-1.5 text-sm no-underline hover:bg-s1">
-      {kind === 'lesson' ? <BookOpen className="size-4 shrink-0 text-pri-ink" aria-hidden="true" /> : <Target className="size-4 shrink-0 text-pri-ink" aria-hidden="true" />}
-      <span className="min-w-0 truncate">
-        <span className="text-t2">{kind === 'lesson' ? 'שיעור' : 'שאלה'}: </span>
-        <IsoNode>{title}</IsoNode>
+    <AppLink to={kind === 'lesson' ? `/lesson/${id}` : `/arena/${id}`} className="inline-flex max-w-full items-center gap-2.5 rounded-xl bg-s1 px-3 py-2 text-sm text-t1 no-underline shadow-1 hover:bg-s2">
+      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-pri-s text-pri-ink">{kind === 'lesson' ? <BookOpen className="size-5" aria-hidden="true" /> : <Target className="size-5" aria-hidden="true" />}</span>
+      <span className="grid min-w-0">
+        <span className="text-xs text-t2">{kind === 'lesson' ? 'שיעור' : 'שאלה'}</span>
+        <b className="truncate"><IsoNode>{title}</IsoNode></b>
       </span>
+      <span className="ms-1 shrink-0 rounded-full bg-pri px-3 py-1 text-xs font-semibold text-on-pri">פתיחה</span>
     </AppLink>
   );
 }
@@ -35,7 +36,7 @@ function useTutorOn(): boolean {
 }
 
 /** One message. Text only: the body is never interpreted as HTML or Markdown, so a message cannot inject anything. */
-export function Bubble({ m, mine, author, onReply, onDeleted, tutorContext }: { m: MessageRow; mine: boolean; author: Person | undefined; onReply?: () => void; onDeleted: () => void; tutorContext?: { kind: 'lesson' | 'problem'; id: string } }) {
+export function Bubble({ m, mine, author, onReply, onDeleted, tutorContext, chat = false }: { m: MessageRow; mine: boolean; author: Person | undefined; onReply?: () => void; onDeleted: () => void; tutorContext?: { kind: 'lesson' | 'problem'; id: string }; /** direct-chat look: mine navy at the end edge, theirs grey at the start edge, a small time in the corner */ chat?: boolean }) {
   const { show } = useToast();
   const [shown, setShown] = useState(!m.meta.spoiler);
   const [answer, setAnswer] = useState<string | null>(null);
@@ -57,6 +58,30 @@ export function Bubble({ m, mine, author, onReply, onDeleted, tutorContext }: { 
       setAsking(false);
     }
   };
+  if (chat) {
+    return (
+      <article className={cn('grid min-w-0 max-w-[85%] gap-1.5 rounded-2xl px-3.5 py-2', mine ? 'justify-self-end rounded-es-md bg-pri text-on-pri' : 'justify-self-start rounded-ee-md bg-fill text-t1')} aria-label={`הודעה מ${mine ? 'אני' : (author?.display_name ?? 'חבר')}`}>
+        {shown ? (
+          <p className="m-0 whitespace-pre-wrap break-words text-base">
+            <UserText>{m.body}</UserText>
+          </p>
+        ) : (
+          <Button size="sm" variant="secondary" icon={<EyeOff className="size-4" aria-hidden="true" />} onClick={() => setShown(true)}>
+            ספוילר: לחצו כדי להציג
+          </Button>
+        )}
+        {cards.length > 0 && <div className="flex flex-wrap gap-2">{cards.map((c) => <LinkCard key={`${c.kind}:${c.id}`} {...c} />)}</div>}
+        <span className="flex items-center justify-end gap-1.5 text-xs opacity-80">
+          <time dateTime={m.created_at}>{time(m.created_at)}</time>
+          {mine && (
+            <button type="button" className="inline-flex min-h-0 items-center bg-transparent p-0 text-inherit underline" onClick={() => void deleteMessage(m.id).then(onDeleted, (e) => show({ title: errorText(e) }))}>
+              מחיקה
+            </button>
+          )}
+        </span>
+      </article>
+    );
+  }
   return (
     <article className={cn('grid min-w-0 gap-1.5 rounded-lg border p-3', mine ? 'border-pri bg-pri-s' : 'border-bd bg-s1')} aria-label={`הודעה מ${mine ? 'אני' : (author?.display_name ?? 'חבר')}`}>
       <header className="flex items-center gap-2 text-xs text-t2">
@@ -114,7 +139,7 @@ export function Bubble({ m, mine, author, onReply, onDeleted, tutorContext }: { 
 }
 
 /** The box that writes a message. `allowSpoiler` and `allowQuote` are for the discussion under a lesson or a problem. */
-export function Composer({ onSend, placeholder, allowSpoiler = false, allowQuote = false, replyingTo, onCancelReply }: { onSend: (body: string, meta: MessageMeta) => Promise<void>; placeholder: string; allowSpoiler?: boolean; allowQuote?: boolean; replyingTo?: string | null; onCancelReply?: () => void }) {
+export function Composer({ onSend, placeholder, allowSpoiler = false, allowQuote = false, replyingTo, onCancelReply, compact = false }: { compact?: boolean; onSend: (body: string, meta: MessageMeta) => Promise<void>; placeholder: string; allowSpoiler?: boolean; allowQuote?: boolean; replyingTo?: string | null; onCancelReply?: () => void }) {
   const [text, setText] = useState('');
   const [spoiler, setSpoiler] = useState(false);
   const [quote, setQuote] = useState('');
@@ -140,6 +165,40 @@ export function Composer({ onSend, placeholder, allowSpoiler = false, allowQuote
       setBusy(false);
     }
   };
+  if (compact) {
+    return (
+      <form onSubmit={(e) => void submit(e)} className="grid gap-1.5">
+        <div className="flex items-end gap-2 rounded-3xl bg-s1 p-1.5 ps-4 shadow-1">
+          <label className="sr-only" htmlFor="composer-text">
+            הודעה
+          </label>
+          <textarea
+            id="composer-text"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                void submit();
+              }
+            }}
+            placeholder={placeholder}
+            rows={1}
+            maxLength={MAX_BODY}
+            className="max-h-32 min-h-10 flex-1 resize-none bg-transparent py-2 text-base text-t1 placeholder:text-t3 focus-visible:outline-none"
+          />
+          <IconButton label="שליחה" type="submit" variant="primary" loading={busy} disabled={!body} className="!rounded-full">
+            <Send className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+          </IconButton>
+        </div>
+        {error && (
+          <p role="alert" className="m-0 text-sm font-semibold text-bad-ink">
+            {error}
+          </p>
+        )}
+      </form>
+    );
+  }
   return (
     <form onSubmit={(e) => void submit(e)} className="grid gap-2">
       {replyingTo && (
