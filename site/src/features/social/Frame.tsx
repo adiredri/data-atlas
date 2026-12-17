@@ -31,7 +31,7 @@ export function SocialPage({ title, lead, children, needsAccount = true, back }:
         <EmptyState
           icon={<UserRound />}
           title="צריך חשבון כדי ללמוד עם חברים"
-          hint="חברים הם אופציה: האתר עובד מצוין גם לבד. אם תרצו להשוות קצב, לשלוח אתגרים ולדבר על שיעור, התחברו או פתחו חשבון עם קוד הזמנה."
+          hint="חברים הם אופציה: האתר עובד מצוין גם לבד. אם תרצו להשוות קצב, לשלוח אתגרים ולדבר על שיעור, התחברו או פתחו חשבון: שם משתמש וסיסמה וזהו."
           action={
             <div className="flex flex-wrap justify-center gap-2">
               <AppLink to="/login" className="no-underline">

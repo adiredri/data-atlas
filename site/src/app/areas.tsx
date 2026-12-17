@@ -55,6 +55,6 @@ export const TAB_ITEMS: NavItem[] = [
 /** Pages reserved for the accounts workstream. Until it ships them, they show an "under construction" page. */
 export const RESERVED_PAGES: Record<string, { label: string; area: string; blurb: string }> = {
   '/login': { label: 'התחברות', area: 'me', blurb: 'כניסה עם שם משתמש וסיסמה.' },
-  '/signup': { label: 'הרשמה', area: 'me', blurb: 'פתיחת חשבון עם קוד הזמנה.' },
+  '/signup': { label: 'הרשמה', area: 'me', blurb: 'פתיחת חשבון עם שם משתמש וסיסמה.' },
   '/me': { label: 'אני', area: 'me', blurb: 'הפרופיל, ההתקדמות והחברים שלך.' },
 };
