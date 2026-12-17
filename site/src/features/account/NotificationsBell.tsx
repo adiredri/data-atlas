@@ -116,7 +116,7 @@ export default function NotificationsBell() {
       <div className="flex items-center gap-2 px-2.5 pt-1.5 pb-2">
         <b className="grow text-base text-t1">התראות</b>
         {unread > 0 && (
-          <Button variant="ghost" size="sm" onClick={() => void markAllRead()}>
+          <Button variant="quiet" size="sm" onClick={() => void markAllRead()}>
             סימון הכול כנקרא
           </Button>
         )}
