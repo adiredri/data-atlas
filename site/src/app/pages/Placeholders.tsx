@@ -24,7 +24,7 @@ export function AreaPlaceholder({ title, hint, icon }: { title: string; hint: st
 export function NotFound() {
   return (
     <div className="grid place-items-center py-10">
-      <EmptyState icon={<SearchX />} title="הדף לא נמצא" hint="בדוק את הכתובת, או חזור לדף הבית." action={<HomeButton />} />
+      <EmptyState icon={<SearchX />} title="לא מצאנו את הדף הזה" hint="בדקו את הכתובת, או חזרו לדף הבית." action={<HomeButton />} />
     </div>
   );
 }

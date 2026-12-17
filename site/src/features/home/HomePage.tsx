@@ -62,6 +62,17 @@ function WeekCard({ now }: { now: Date }) {
 }
 
 function StreakCard({ streak, best, bars }: { streak: number; best: number; bars: ReturnType<typeof useWeek> }) {
+  if (streak === 0) {
+    // no streak yet: an invitation in a normal card, not a loud orange block
+    return (
+      <section aria-label="רצף ימים" className="flex flex-col justify-center gap-2 rounded-xl bg-s1 p-4 shadow-1 lg:p-5">
+        <Tile icon={<Flame />} tone="orange" />
+        <b>עוד לא התחיל רצף</b>
+        <p className="text-xs text-t2">שיעור או תרגיל אחד היום פותחים אותו.</p>
+        {best > 0 && <span className="text-xs text-t2">השיא שלך: {best}</span>}
+      </section>
+    );
+  }
   return (
     <section
       aria-label="רצף ימים"
@@ -163,7 +174,7 @@ export default function HomePage() {
                 <Tile icon={<Target />} tone="orange" />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-t2">אתגר היום</p>
-                  <p className="truncate font-bold">
+                  <p className="line-clamp-2 font-bold">
                     <Ltr>{String(daily.challenge.number).padStart(3, '0')}</Ltr> · <IsoNode>{daily.challenge.title}</IsoNode>
                   </p>
                   <div className="mt-1.5 flex gap-1.5">
@@ -179,10 +190,10 @@ export default function HomePage() {
                 <Tile icon={<BookOpen />} tone="pink" />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-t2">מושג היום</p>
-                  <p className="truncate font-bold">
+                  <p className="line-clamp-2 font-bold">
                     <IsoNode>{daily.term.en}</IsoNode>
                   </p>
-                  <p className="truncate text-xs text-t2">
+                  <p className="line-clamp-2 text-xs text-t2">
                     <IsoNode>{daily.term.short}</IsoNode>
                   </p>
                 </div>
@@ -192,8 +203,8 @@ export default function HomePage() {
               <Tile icon={<CircleCheck />} tone="green" />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-t2">הפרויקט</p>
-                <p className="truncate font-bold">מה רץ אצלנו בלילה</p>
-                <p className="truncate text-xs text-t2">הטבלאות, הריצות וההחלטות של פרויקט העמלות</p>
+                <p className="line-clamp-2 font-bold">מה רץ אצלנו בלילה</p>
+                <p className="line-clamp-2 text-xs text-t2">הטבלאות, הריצות וההחלטות של פרויקט העמלות</p>
               </div>
             </ChevronRow>
           </div>
@@ -216,7 +227,7 @@ export default function HomePage() {
                       </b>
                       {sub && <span className="block truncate text-xs text-t2">{sub}</span>}
                     </span>
-                    {a.percent != null && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} />}
+                    {a.percent != null && a.percent > 0 && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} />}
                   </AppLink>
                 </li>
               );

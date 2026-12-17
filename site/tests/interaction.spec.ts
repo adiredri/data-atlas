@@ -18,7 +18,7 @@ test('a deep link loads directly (SPA rewrite) and unknown paths show not-found'
   await page.goto('/ui');
   await expect(page.getByRole('heading', { name: 'גלריית הרכיבים' })).toBeVisible();
   await page.goto('/definitely/not/here');
-  await expect(page.getByText('הדף לא נמצא')).toBeVisible();
+  await expect(page.getByText('לא מצאנו את הדף הזה')).toBeVisible();
 });
 
 test.describe('desktop', () => {

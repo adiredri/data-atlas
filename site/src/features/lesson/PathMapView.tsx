@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Briefcase, ChartNoAxesColumn, Check, ChevronDown, Compass, Download, Factory, Layers, Play, Shield, Zap, Rocket } from 'lucide-react';
+import { Briefcase, ChartNoAxesColumn, Check, ChevronDown, Cloud, Compass, Download, Factory, GitBranch, Layers, Lock, Play, Shield, ShieldCheck, Zap, Rocket, Timer, Activity } from 'lucide-react';
 import { AppLink, Button, IconEnter, IconExpand, IsoNode, Menu, ProgressRing, cn, type MenuEntry } from '@/ui';
 import { DoneCheck, Tile, type TileTone } from '@/ui/kit';
 import { ROLE_TRACKS } from './curriculum';
@@ -22,7 +22,16 @@ export const STAGE_VIS: Record<string, { icon: ReactNode; tone: TileTone }> = {
   career: { icon: <Rocket />, tone: 'pink' },
   cross: { icon: <Shield />, tone: 'gray' },
 };
-export const visOf = (m: PathModule) => (m.cross ? STAGE_VIS.cross! : (STAGE_VIS[m.stage] ?? STAGE_VIS.entry!));
+/** Cross-cutting areas get their own icon, so the row of "נושאים חוצים" is not a wall of identical grey shields. */
+const CROSS_VIS: Record<string, { icon: ReactNode; tone: TileTone }> = {
+  m07: { icon: <ShieldCheck />, tone: 'green' },
+  m08: { icon: <Timer />, tone: 'orange' },
+  m10: { icon: <Lock />, tone: 'red' },
+  m11: { icon: <GitBranch />, tone: 'indigo' },
+  m12: { icon: <Activity />, tone: 'teal' },
+  m15: { icon: <Cloud />, tone: 'blue' },
+};
+export const visOf = (m: PathModule) => (m.cross ? (CROSS_VIS[m.id] ?? STAGE_VIS.cross!) : (STAGE_VIS[m.stage] ?? STAGE_VIS.entry!));
 
 export type StageState = 'done' | 'current' | 'upcoming';
 export function stageState(c: MapColumn, currentModuleId: string | null): StageState {
@@ -86,7 +95,7 @@ export function ModuleCard({ s, selected }: { s: Station; selected: boolean }) {
     >
       <Tile icon={v.icon} tone={v.tone} />
       <span className="min-w-0 flex-1">
-        <b className="block truncate">
+        <b className="line-clamp-2 leading-snug">
           <IsoNode>{s.module.title_he}</IsoNode>
         </b>
         <span className="block text-xs text-t2">{s.module.built && s.total ? `${s.total} שיעורים` : 'בקרוב'}</span>
@@ -147,7 +156,7 @@ export function ModuleAccordion({ s, p, nextLessonId, open, onToggle }: { s: Sta
       <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={panel} className="flex min-h-touch w-full items-center gap-3 px-4 py-3 text-start">
         <Tile icon={v.icon} tone={v.tone} />
         <span className="min-w-0 flex-1">
-          <b className="block truncate">
+          <b className="line-clamp-2 leading-snug">
             <IsoNode>{s.module.title_he}</IsoNode>
           </b>
           <span className="block text-xs text-t2">{s.module.built && s.total ? `${s.total} שיעורים` : 'בקרוב'}</span>

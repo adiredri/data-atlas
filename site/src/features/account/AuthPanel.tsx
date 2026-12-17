@@ -28,11 +28,11 @@ function RememberMe({ checked, onChange }: { checked: boolean; onChange: (v: boo
               aria-checked={on}
               onClick={() => onChange(o.v)}
               className={cn(
-                'motion-spring flex flex-col items-center gap-2.5 rounded-lg border-0 px-3 py-3.5 text-center',
+                'motion-spring flex items-center gap-2.5 rounded-lg border-0 px-3 py-2.5 text-start sm:flex-col sm:py-3.5 sm:text-center',
                 on ? 'bg-pri-s shadow-[inset_0_0_0_2px_var(--pri)]' : 'bg-s1 shadow-[inset_0_0_0_1.5px_var(--bd)] hover:bg-fill-2',
               )}
             >
-              <span aria-hidden="true" className={cn('grid size-9 place-items-center rounded-sm text-on-sys motion-state transition-colors', on ? 'bg-pri' : 'bg-t3')}>
+              <span aria-hidden="true" className={cn('grid size-8 shrink-0 place-items-center rounded-sm sm:size-9 text-on-sys motion-state transition-colors', on ? 'bg-pri' : 'bg-t3')}>
                 <o.icon className="size-5" />
               </span>
               <span className="grid gap-0.5">
