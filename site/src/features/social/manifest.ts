@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import ChallengeTracker from './ChallengeTracker';
 
@@ -23,16 +23,16 @@ const manifest: FeatureManifest = {
   id: 'social',
   overlay: ChallengeTracker,
   routes: [
-    { path: '/friends', area: 'me', title: 'חברים', component: lazy(() => import('./FriendsPage')) },
-    { path: '/friends/feed', area: 'me', title: 'פיד וכל הכבוד', crumbs: crumbs('פיד'), component: lazy(() => import('./FeedPage')) },
-    { path: '/friends/board', area: 'me', title: 'דירוג שבועי', crumbs: crumbs('דירוג שבועי'), component: lazy(() => import('./BoardPage')) },
-    { path: '/friends/compare', area: 'me', title: 'ראש בראש', crumbs: crumbs('ראש בראש'), component: lazy(() => import('./ComparePage')) },
-    { path: '/friends/compare/:username', area: 'me', title: 'ראש בראש', crumbs: () => [{ label: 'חברים', to: '/friends' }, { label: 'ראש בראש', to: '/friends/compare' }], component: lazy(() => import('./ComparePage')) },
-    { path: '/friends/challenges', area: 'me', title: 'אתגרים', crumbs: crumbs('אתגרים'), component: lazy(() => import('./ChallengesPage')) },
-    { path: '/friends/challenges/:id', area: 'me', title: 'אתגר', crumbs: () => [{ label: 'חברים', to: '/friends' }, { label: 'אתגרים', to: '/friends/challenges' }], component: lazy(() => import('./ChallengePage')) },
-    { path: '/friends/chat', area: 'me', title: 'צ׳אט', crumbs: crumbs('צ׳אט'), component: lazy(() => import('./ChatPage')) },
-    { path: '/friends/chat/:username', area: 'me', title: 'צ׳אט', crumbs: () => [{ label: 'חברים', to: '/friends' }, { label: 'צ׳אט', to: '/friends/chat' }], component: lazy(() => import('./ChatPage')) },
-    { path: '/friends/goals', area: 'me', title: 'יעדים משותפים', crumbs: crumbs('יעדים משותפים'), component: lazy(() => import('./GoalsPage')) },
+    { path: '/friends', area: 'me', title: 'חברים', component: lazyRoute(() => import('./FriendsPage')) },
+    { path: '/friends/feed', area: 'me', title: 'פיד וכל הכבוד', crumbs: crumbs('פיד'), component: lazyRoute(() => import('./FeedPage')) },
+    { path: '/friends/board', area: 'me', title: 'דירוג שבועי', crumbs: crumbs('דירוג שבועי'), component: lazyRoute(() => import('./BoardPage')) },
+    { path: '/friends/compare', area: 'me', title: 'ראש בראש', crumbs: crumbs('ראש בראש'), component: lazyRoute(() => import('./ComparePage')) },
+    { path: '/friends/compare/:username', area: 'me', title: 'ראש בראש', crumbs: () => [{ label: 'חברים', to: '/friends' }, { label: 'ראש בראש', to: '/friends/compare' }], component: lazyRoute(() => import('./ComparePage')) },
+    { path: '/friends/challenges', area: 'me', title: 'אתגרים', crumbs: crumbs('אתגרים'), component: lazyRoute(() => import('./ChallengesPage')) },
+    { path: '/friends/challenges/:id', area: 'me', title: 'אתגר', crumbs: () => [{ label: 'חברים', to: '/friends' }, { label: 'אתגרים', to: '/friends/challenges' }], component: lazyRoute(() => import('./ChallengePage')) },
+    { path: '/friends/chat', area: 'me', title: 'צ׳אט', crumbs: crumbs('צ׳אט'), component: lazyRoute(() => import('./ChatPage')) },
+    { path: '/friends/chat/:username', area: 'me', title: 'צ׳אט', crumbs: () => [{ label: 'חברים', to: '/friends' }, { label: 'צ׳אט', to: '/friends/chat' }], component: lazyRoute(() => import('./ChatPage')) },
+    { path: '/friends/goals', area: 'me', title: 'יעדים משותפים', crumbs: crumbs('יעדים משותפים'), component: lazyRoute(() => import('./GoalsPage')) },
   ],
 };
 export default manifest;
