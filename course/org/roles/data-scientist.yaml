@@ -8,6 +8,11 @@ day:
 - הכנת נתונים ו-feature engineering.
 - הצגת תוצאות.
 - עבודה עם ML Engineer על הטמעה.
+day_hours:
+- '09:00'
+- '11:00'
+- '14:00'
+- '16:30'
 tools:
 - Python
 - Jupyter

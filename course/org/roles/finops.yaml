@@ -8,6 +8,11 @@ day:
 - הקצאת עלות לפי תגיות.
 - חיפוש בזבוז והמלצות.
 - תחזיות ודוחות showback.
+day_hours:
+- '09:00'
+- '11:00'
+- '14:00'
+- '16:30'
 tools:
 - Cost Explorer
 - Databricks system tables

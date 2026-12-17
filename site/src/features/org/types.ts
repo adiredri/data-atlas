@@ -26,6 +26,8 @@ export interface RoleCard {
   he: string;
   summary: string;
   day: string[];
+  /** the clock time of each item in `day` (HH:MM), same length */
+  day_hours?: string[];
   tools: string[];
   works_with: string[];
   data_meets: string;

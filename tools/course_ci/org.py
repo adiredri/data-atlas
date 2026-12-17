@@ -87,6 +87,12 @@ def _check_cards(c: Content) -> None:
                 c.error("org", d.path, f"works_with: {w!r} is not a role")
             if w == rid:
                 c.error("org", d.path, "works_with lists the role itself")
+        hours = r.get("day_hours")
+        if hours is not None:
+            if len(hours) != len(r.get("day") or []):
+                c.error("org", d.path, "day_hours must have one time per item in day")
+            elif list(hours) != sorted(hours):
+                c.error("org", d.path, "day_hours must be in ascending order")
         t = r.get("term")
         if t and c.terms and t not in c.terms:
             c.error("org", d.path, f"term {t!r} is not in the glossary")
