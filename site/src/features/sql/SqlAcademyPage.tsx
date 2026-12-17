@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Code2, Database, FileCode2, Play, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, EmptyState, IconEnter, IconExpand, IsoNode, ProgressRing, SkeletonBlock } from '@/ui';
+import { AppLink, Button, EmptyState, IconEnter, IconExpand, IsoNode, Page, ProgressRing, SkeletonBlock } from '@/ui';
 import { cn } from '@/ui/cn';
 import { useProgress as useLessonProgress } from '../lesson/progress';
 import { loadModules, loadSqlProblems, type ModuleDoc } from '../arena/content';
@@ -45,7 +45,10 @@ export function shortTitle(t: string): string {
 
 async function loadAcademy(cfg: AcademyConfig): Promise<{ modules: ModuleDoc[]; problems: ArenaProblem[] }> {
   const [modules, problems] = await Promise.all([loadModules(), cfg.loadProblems().catch(() => [] as ArenaProblem[])]);
-  return { modules: modules.filter((m) => cfg.modules.test(m.id)).sort((a, b) => a.order - b.order), problems };
+  return {
+    modules: modules.filter((m) => cfg.modules.test(m.id)).sort((a, b) => a.order - b.order),
+    problems,
+  };
 }
 
 export default function SqlAcademyPage() {
@@ -62,10 +65,18 @@ export function Academy({ config }: { config: AcademyConfig }) {
 
   if (data.status === 'loading') return <SkeletonBlock lines={6} className="py-6" onRetry={() => setTick((n) => n + 1)} />;
   if (data.status === 'failed')
-    return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את האקדמיה" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>} />;
+    return (
+      <EmptyState
+        icon={<TriangleAlert />}
+        title="לא הצלחנו לטעון את האקדמיה"
+        hint="בדקו את החיבור ונסו שוב."
+        action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>}
+      />
+    );
   const { modules, problems } = data.value;
   const Icon = config.icon === 'code' ? Code2 : Database;
-  if (modules.length === 0) return <EmptyState icon={config.icon === 'code' ? <FileCode2 /> : <Database />} title="האקדמיה עוד בבנייה" hint="השיעורים הראשונים בדרך." />;
+  if (modules.length === 0)
+    return <EmptyState icon={config.icon === 'code' ? <FileCode2 /> : <Database />} title="האקדמיה עוד בבנייה" hint="השיעורים הראשונים בדרך." />;
 
   const totalSolved = problems.filter((p) => progress[p.id]?.passed).length;
   const allLessons = modules.flatMap((m) => m.lesson_index);
@@ -74,7 +85,7 @@ export function Academy({ config }: { config: AcademyConfig }) {
   const nextLesson = allLessons.find((l) => !lessons.lessons[l.id]?.completed) ?? allLessons[0];
 
   return (
-    <div className="grid gap-5 pb-6">
+    <Page kind="list" className="gap-5 pb-6">
       <header className="grid gap-3 rounded-xl border border-bd bg-s1 p-4 shadow-1">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-lg bg-sys-indigo text-on-sys">
@@ -89,20 +100,28 @@ export function Academy({ config }: { config: AcademyConfig }) {
           <ProgressRing value={percent} label={`התקדמות ב${config.title}`} />
         </div>
         <p className="max-w-prose text-sm text-t2">{config.intro}</p>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="text-sm text-t2">
+            נפתרו {totalSolved} מתוך {problems.length} תרגילים
+          </span>
+          <AppLink to={`/arena${config.arenaQuery}`} className="text-sm font-semibold">
+            לכל הזירה
+          </AppLink>
           {nextLesson && (
-            <AppLink to={`/lesson/${nextLesson.id}`} className="no-underline">
-              <Button variant="secondary" tabIndex={-1} icon={<span className="grid size-6 place-items-center rounded-full bg-pri-m"><Play className="size-3 fill-current" aria-hidden="true" /></span>}>
+            <AppLink to={`/lesson/${nextLesson.id}`} className="ms-auto no-underline">
+              <Button
+                variant="secondary"
+                tabIndex={-1}
+                icon={
+                  <span className="grid size-6 place-items-center rounded-full bg-pri-m">
+                    <Play className="size-3 fill-current" aria-hidden="true" />
+                  </span>
+                }
+              >
                 להמשיך לתרגל
               </Button>
             </AppLink>
           )}
-          <span className="text-sm text-t2">
-            נפתרו {totalSolved} מתוך {problems.length} תרגילים
-          </span>
-          <AppLink to={`/arena${config.arenaQuery}`} className="ms-auto text-sm font-semibold">
-            לכל הזירה
-          </AppLink>
         </div>
       </header>
 
@@ -142,11 +161,7 @@ export function Academy({ config }: { config: AcademyConfig }) {
                   <ProgressRing small value={pct} label={`התקדמות ב${config.unit} ${i + 1}`} />
                   <IconExpand open={isOpen} className="size-5 shrink-0 text-t3" />
                 </button>
-                <div
-                  id={`lvl-${m.id}`}
-                  hidden={!isOpen}
-                  className="grid gap-1 border-t border-bd bg-fill-2 p-3"
-                >
+                <div id={`lvl-${m.id}`} hidden={!isOpen} className="grid gap-1 border-t border-bd bg-fill-2 p-3">
                   <p className="px-2 text-sm text-t2">
                     <IsoNode>{m.summary}</IsoNode>
                   </p>
@@ -165,7 +180,8 @@ export function Academy({ config }: { config: AcademyConfig }) {
                               <IsoNode>{l.title_he}</IsoNode>
                             </span>
                             <span className="flex shrink-0 items-center gap-2 text-xs text-t2">
-                              {l.minutes} דק׳{exercises.length > 0 ? ` · ${solved}/${exercises.length} תרגילים` : ''}
+                              {l.minutes} דק׳
+                              {exercises.length > 0 ? ` · ${solved}/${exercises.length} תרגילים` : ''}
                               <IconEnter className="size-4 text-t3" />
                             </span>
                           </AppLink>
@@ -188,6 +204,6 @@ export function Academy({ config }: { config: AcademyConfig }) {
           })}
         </ol>
       </section>
-    </div>
+    </Page>
   );
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Flame, Lock, Target, Trophy } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, IsoNode, Ltr, ProgressBar, ProgressRing, cn } from '@/ui';
+import { Briefcase, Check, ChevronDown, Flame, Lock, Target, Trophy } from 'lucide-react';
+import { AppLink, Badge, Button, Chip, IsoNode, Ltr, ProgressBar, ProgressRing, cn, Menu, type MenuEntry } from '@/ui';
 import type { RoleDef, SkillDef, WeakRow, WeeklyRow } from './lib/types';
 import { LEVEL_HE, levelProgress, missingToTarget, type Readiness } from './lib/readiness';
 import { weakReasonHe } from './lib/weak';
@@ -10,7 +10,48 @@ import { Panel } from './Frame';
 export const WEEK_GOAL_MINUTES = 90;
 
 /** Which role the learner is aiming at: one radio group, the same on the path page, the progress page and the interview room. */
-export function RolePicker({ roles, value, onChange, label = 'התפקיד שאני מכוון אליו' }: { roles: RoleDef[]; value: string; onChange: (id: string) => void; label?: string }) {
+export function RolePicker({
+  roles,
+  value,
+  onChange,
+  label = 'התפקיד שאני מכוון אליו',
+  variant = 'radios',
+}: {
+  roles: RoleDef[];
+  value: string;
+  onChange: (id: string) => void;
+  label?: string;
+  /** `menu`: one pill button with a menu (the same as the path page), for pages with many roles */
+  variant?: 'radios' | 'menu';
+}) {
+  if (variant === 'menu') {
+    const current = roles.find((r) => r.id === value) ?? roles[0];
+    const entries: MenuEntry[] = roles.map((r) => ({
+      type: 'item',
+      label: r.he,
+      icon: r.id === value ? <Check className="size-4" aria-hidden="true" /> : <span className="size-4" aria-hidden="true" />,
+      onSelect: () => onChange(r.id),
+    }));
+    return (
+      <Menu
+        label={label}
+        entries={entries}
+        trigger={
+          <button
+            type="button"
+            aria-label={`${label}: ${current?.he ?? ''}`}
+            className="motion-spring inline-flex h-ctl items-center gap-2 justify-self-start rounded-full border-0 bg-fill px-4 text-base font-semibold text-t1"
+          >
+            <Briefcase className="size-4 text-t2" aria-hidden="true" />
+            <span>
+              <IsoNode>{current?.he ?? ''}</IsoNode>
+            </span>
+            <ChevronDown className="size-4 text-t2" aria-hidden="true" />
+          </button>
+        }
+      />
+    );
+  }
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
       {roles.map((r) => (
@@ -20,7 +61,10 @@ export function RolePicker({ roles, value, onChange, label = 'התפקיד שא�
           role="radio"
           aria-checked={r.id === value}
           onClick={() => onChange(r.id)}
-          className={cn('min-h-touch rounded-full border px-3.5 text-sm font-semibold lg:min-h-ctl-sm', r.id === value ? 'border-pri bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2')}
+          className={cn(
+            'min-h-touch rounded-full border px-3.5 text-sm font-semibold lg:min-h-ctl-sm',
+            r.id === value ? 'border-pri bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2',
+          )}
         >
           <IsoNode>{r.he}</IsoNode>
         </button>
@@ -117,7 +161,11 @@ export function MissingList({ role, readiness }: { role: RoleDef; readiness: Rea
         ))}
       </ol>
       {!reachable && <p className="text-sm text-t2">גם אחרי כל הצעדים האלה תישארו מתחת ליעד: חלק מהמודולים של התפקיד עוד לא נבנו.</p>}
-      {reachable && steps.length > 6 && <p className="text-sm text-t2">ועוד {steps.length - 6} צעדים. אחרי כולם: {percentAfter}%.</p>}
+      {reachable && steps.length > 6 && (
+        <p className="text-sm text-t2">
+          ועוד {steps.length - 6} צעדים. אחרי כולם: {percentAfter}%.
+        </p>
+      )}
     </div>
   );
 }
@@ -162,7 +210,8 @@ export function StreakBadge({ days, best }: { days: number; best: number }) {
 }
 
 export function WeakList({ spots, names, action }: { spots: WeakRow[]; names: Map<string, { he: string }>; action?: ReactNode }) {
-  if (spots.length === 0) return <p className="text-sm text-t2">אין נקודות חולשה פתוחות. טעות בחידון או בחזרה תופיע כאן, ונסגרת אחרי 3 תשובות נכונות בימים שונים.</p>;
+  if (spots.length === 0)
+    return <p className="text-sm text-t2">אין נקודות חולשה פתוחות. טעות בחידון או בחזרה תופיע כאן, ונסגרת אחרי 3 תשובות נכונות בימים שונים.</p>;
   return (
     <div className="grid gap-2">
       <ol className="m-0 grid list-none gap-2 p-0">

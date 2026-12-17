@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { Database, Search, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, EmptyState, IconExpand, Ltr, ProgressRing, SegmentedControl, SkeletonBlock } from '@/ui';
+import { Code2, Database, GitBranch, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
+import { AppLink, Button, EmptyState, IconExpand, ListToolbar, Ltr, Page, PageHeader, ProgressRing, SearchField, SegmentedControl, SkeletonBlock } from '@/ui';
 import { FilterSheet } from './FilterSheet';
 import { ProblemRow } from './ProblemRow';
 import { loadArenaProblems, loadTermNames } from './content';
@@ -12,12 +12,16 @@ import { applyFilters, DEFAULT_FILTERS, filtersFromParams, filtersToParams, topi
 import { DIFFICULTY_LABEL } from './problem';
 import { useProgress } from './progress';
 
+const PAGE = 30;
+const LANG_ICON = { sql: Database, python: Code2, git: GitBranch } as const;
+
 const filterButton =
   'motion-spring hover-lift flex h-touch min-w-0 items-center gap-2 rounded-full border-0 bg-fill px-4 text-sm font-semibold text-t1 lg:h-ctl';
 
 export default function ArenaPage() {
   const [tick, setTick] = useState(0);
   const [sheet, setSheet] = useState(false);
+  const [more, setMore] = useState({ key: '', n: PAGE });
   const load = useAsync(`list:${tick}`, loadArenaProblems);
   const [names, setNames] = useState<Record<string, string>>({});
   const [params, setParams] = useSearchParams();
@@ -39,7 +43,12 @@ export default function ArenaPage() {
   if (load.status === 'loading') return <SkeletonBlock lines={6} className="py-6" onRetry={() => setTick((n) => n + 1)} />;
   if (load.status === 'failed')
     return (
-      <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את השאלות" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>} />
+      <EmptyState
+        icon={<TriangleAlert />}
+        title="לא הצלחנו לטעון את השאלות"
+        hint="בדקו את החיבור ונסו שוב."
+        action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>}
+      />
     );
   const all = load.value;
   const problems = all.filter((p) => p.lang === filters.lang);
@@ -57,63 +66,57 @@ export default function ArenaPage() {
   const reset = () => setParams(new URLSearchParams(filters.lang === 'sql' ? {} : { l: filters.lang === 'python' ? 'py' : 'git' }), { replace: true });
   const percent = problems.length ? Math.round((solvedCount / problems.length) * 100) : 0;
 
+  const key = params.toString();
+  const limit = more.key === key ? more.n : PAGE;
+  const LangIcon = LANG_ICON[filters.lang];
+  const count = visible.length === problems.length ? `${problems.length} תרגילים · נפתרו ${solvedCount}` : `${visible.length} מתוך ${problems.length} תרגילים`;
+
   return (
-    <div className="grid gap-4 pb-6">
-      <header className="grid gap-1 max-lg:sr-only">
-        <h1 className="text-2xl font-semibold lg:text-3xl">{filters.lang === 'python' ? 'זירת ה-Python' : filters.lang === 'git' ? 'זירת ה-Git' : 'זירת ה-SQL'}</h1>
-        <p className="max-w-prose text-t2">
-          {filters.lang === 'python'
-            ? 'שאלות Python בסגנון ראיון, על נתוני פרויקט העמלות. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'
+    <Page kind="list" className="pb-6">
+      <PageHeader
+        hideTitleOnPhone
+        title={filters.lang === 'python' ? 'זירת ה-Python' : filters.lang === 'git' ? 'זירת ה-Git' : 'זירת ה-SQL'}
+        lead={
+          filters.lang === 'python'
+            ? 'שאלות Python בסגנון ראיון, על נתוני פרויקט העמלות, עם בדיקה אוטומטית שמסבירה מה לא תואם.'
             : filters.lang === 'git'
-              ? 'תרגילי Git על טרמינל מדומה בדפדפן. מקבלים ריפו במצב התחלתי ומשימה, מקלידים פקודות, והבדיקה בוחנת את הריפו שנוצר. אפשר לטעות ולהתחיל מחדש.'
-              : 'שאלות בסגנון ראיון, על הטבלאות של פרויקט העמלות. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'}
-        </p>
-      </header>
-
-      <label className="flex h-touch items-center gap-2 rounded-full bg-fill px-4 lg:h-ctl">
-        <Search className="size-5 shrink-0 text-t3" aria-hidden="true" />
-        <span className="sr-only">חיפוש שאלה</span>
-        <input
-          type="search"
-          value={filters.q}
-          onChange={(e) => set({ q: e.target.value })}
-          placeholder="חיפוש תרגיל"
-          className="min-w-0 flex-1 border-0 bg-transparent text-base text-t1 outline-none placeholder:text-t3"
-        />
-      </label>
-
-      <SegmentedControl
-        label="סטטוס"
-        value={filters.status}
-        onValueChange={(v) => set({ status: v as Filters['status'] })}
-        className="sm:w-full"
-        items={[
-          { value: 'all', label: 'הכול' },
-          { value: 'open', label: 'לפתור' },
-          { value: 'done', label: 'נפתרו' },
-        ]}
+              ? 'תרגילי Git על טרמינל מדומה בדפדפן: מקבלים ריפו ומשימה, מקלידים פקודות, והבדיקה בוחנת את התוצאה.'
+              : 'שאלות בסגנון ראיון, על הטבלאות של פרויקט העמלות, עם בדיקה אוטומטית שמסבירה מה לא תואם.'
+        }
+        actions={<SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש שאלה" placeholder="חיפוש תרגיל" />}
       />
 
-      <div className="grid grid-cols-2 gap-3">
+      <ListToolbar>
+        <SegmentedControl
+          label="סטטוס"
+          value={filters.status}
+          onValueChange={(v) => set({ status: v as Filters['status'] })}
+          className="max-sm:w-full"
+          items={[
+            { value: 'all', label: 'הכול' },
+            { value: 'open', label: 'לפתור' },
+            { value: 'done', label: 'נפתרו' },
+          ]}
+        />
         <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={filterButton}>
           <SlidersHorizontal className="size-4.5 shrink-0" aria-hidden="true" />
           <span className="truncate">קושי: {diffLabel}</span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
         <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={filterButton}>
-          <Database className="size-4.5 shrink-0" aria-hidden="true" />
+          <LangIcon className="size-4.5 shrink-0" aria-hidden="true" />
           <span className="truncate">
             נושא: <Ltr>{langLabel}</Ltr>
             {filters.topic !== 'all' && ` · ${label(filters.topic)}`}
           </span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
-      </div>
+      </ListToolbar>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-t2">
         <ProgressRing small value={percent} label="התקדמות בזירה" />
         <span role="status" className="font-semibold text-t1">
-          {visible.length === problems.length ? `${problems.length} תרגילים · נפתרו ${solvedCount}` : `${visible.length} מתוך ${problems.length} תרגילים`}
+          {count}
         </span>
         {nextOpen && (
           <AppLink to={`/arena/${nextOpen.id}`} className="ms-auto font-semibold">
@@ -130,33 +133,34 @@ export default function ArenaPage() {
           action={dirty ? <Button onClick={() => setParams({}, { replace: true })}>נקה סינון</Button> : undefined}
         />
       ) : (
-        <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((p) => (
-            <li key={p.id} className="flex">
-              <ProblemRow
-                className="w-full"
-                to={`/arena/${p.id}`}
-                number={p.number}
-                title={p.title}
-                difficulty={p.difficulty}
-                interview={p.interview}
-                solved={Boolean(progress[p.id]?.passed)}
-              />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
+            {visible.slice(0, limit).map((p) => (
+              <li key={p.id} className="flex">
+                <ProblemRow
+                  className="w-full"
+                  to={`/arena/${p.id}`}
+                  number={p.number}
+                  title={p.title}
+                  difficulty={p.difficulty}
+                  interview={p.interview}
+                  solved={Boolean(progress[p.id]?.passed)}
+                  icon={LangIcon}
+                />
+              </li>
+            ))}
+          </ul>
+          {visible.length > limit && (
+            <div className="flex justify-center">
+              <Button variant="secondary" onClick={() => setMore({ key, n: limit + PAGE })}>
+                הצג עוד ({visible.length - limit})
+              </Button>
+            </div>
+          )}
+        </>
       )}
 
-      <FilterSheet
-        open={sheet}
-        onOpenChange={setSheet}
-        filters={filters}
-        set={set}
-        reset={reset}
-        count={visible.length}
-        topics={topics}
-        topicLabel={label}
-      />
-    </div>
+      <FilterSheet open={sheet} onOpenChange={setSheet} filters={filters} set={set} reset={reset} count={visible.length} topics={topics} topicLabel={label} />
+    </Page>
   );
 }

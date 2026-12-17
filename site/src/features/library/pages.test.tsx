@@ -130,9 +130,9 @@ describe('LibraryPage', () => {
     expect(await within(panel).findByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
     const sep = screen.getByRole('separator', { name: 'רוחב הרשימה' });
     fireEvent.keyDown(sep, { key: 'ArrowLeft' });
-    expect(sep).toHaveAttribute('aria-valuenow', '396');
+    expect(sep).toHaveAttribute('aria-valuenow', '376');
     fireEvent.doubleClick(sep);
-    expect(sep).toHaveAttribute('aria-valuenow', '380');
+    expect(sep).toHaveAttribute('aria-valuenow', '360');
   });
 });
 

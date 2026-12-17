@@ -211,7 +211,7 @@ export default function MockPage() {
       <>
         <Panel>
           <h2 className="text-lg font-semibold">ראיון מדומה של 45 דקות</h2>
-          <RolePicker roles={roles.data.roles} value={roleId} onChange={setRoleId} label="התפקיד לראיון" />
+          <RolePicker variant="menu" roles={roles.data.roles} value={roleId} onChange={setRoleId} label="התפקיד לראיון" />
           {preview && (
             <ul className="m-0 grid list-none gap-1.5 p-0 text-sm">
               {preview.stages.map((s) => (
