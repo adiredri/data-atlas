@@ -14,6 +14,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ### Fixed
 - Lesson m41-l5 links ADRs 0025 and 0026, so the coverage gate is green again.
+- Vercel no longer starts a skipped deployment for every push to a `claude/...` or `dependabot/...` branch (`*` does not match a slash); those counted toward the free plan's 100 deployments a day.
 - UI/UX audit U5 rescan leftovers: long Latin glossary names in the library list are cut at their end (own LTR line), the hub tables search is capped at 480px, and the signed-out settings title is hidden on phones like other tab roots.
 - Two leftover texts still said an account needs an invite code (signup route blurb, friends empty state); they now say username and password.
 
