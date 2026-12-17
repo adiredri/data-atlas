@@ -110,7 +110,7 @@ private memory of where the learner stopped and what they answered, so another d
 ## Edge Functions (all `POST`, JSON)
 | function | body | returns |
 |---|---|---|
-| `signup` | `{username, password, invite_code, display_name?}` | `{session, recovery_code, user}` |
+| `signup` | `{username, password, invite_code?, display_name?}` (open; a code is optional, ADR 0025) | `{session, recovery_code, user}` |
 | `login` | `{username, password}` | `{session}` (use `supabase.auth.setSession`) |
 | `recover` | `{username, recovery_code, new_password}` | `{recovery_code}` (new one-time code) |
 | `change-password` | `{current_password, new_password}` + the user's own bearer token | `{ok: true}` (the current password is re-checked with the same lockout as `login`; other sessions stay valid until they expire, so call `auth.signOut({scope: 'others'})` afterwards if wanted) |
@@ -118,5 +118,5 @@ private memory of where the learner stopped and what they answered, so another d
 | `gap-admin` | `{action: 'list', status?}`, `{action: 'set_status', id, status: 'sent'\|'in_progress'\|'added'\|'rejected', note?, ref?}`, `{action: 'merge', ids, target}`, `{action: 'unmerge', ids}` + admin bearer token | `{items}` / `{changed}` (a decision applies to the note and the duplicates grouped under it) |
 | `admin-invites` | `{action: 'list'}`, `{action: 'create', count?, max_uses?, expires_days?, note?}`, `{action: 'revoke', code}` + admin bearer token | `{invites}` / `{codes}` / `{ok}` |
 
-Errors: `{error: {code, message_he, retry_after?}}` with a stable `code` (`invalid_invite`, `username_taken`, `invalid_credentials`,
+Errors: `{error: {code, message_he, retry_after?}}` with a stable `code` (`invalid_invite`, `reserved_username`, `username_taken`, `invalid_credentials`,
 `locked`, ...). Usernames are 3 to 20 characters of `a-z 0-9 _`. Passwords are 8 to 72 bytes.

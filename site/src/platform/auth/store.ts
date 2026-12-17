@@ -81,7 +81,7 @@ export async function login(username: string, password: string, remember = true)
 }
 
 /** Returns the recovery code, which the person must be shown exactly once. */
-export async function signup(input: { username: string; password: string; invite_code: string; display_name?: string }, remember = true): Promise<string> {
+export async function signup(input: { username: string; password: string; invite_code?: string; display_name?: string }, remember = true): Promise<string> {
   setRemember(remember);
   const res = await signupRequest(input);
   await adoptSession(res);

@@ -10,7 +10,7 @@ const AREAS = ["מסלול לימוד", "זירת תרגול", "הפרויקט",
 const STATS = [
   ["223", "שיעורים"],
   ["1,088", "מושגים"],
-  ["260", "תרגילים"],
+  ["297", "תרגילים"],
 ] as const;
 
 /** Where to go after signing in: the page the visitor asked for (`?next=`), never another site and never this page. */
@@ -137,7 +137,7 @@ export function WelcomeView({
               <p className="m-0 text-sm text-t2">
                 {tab === "login"
                   ? "טוב לראות אותך שוב. ההתקדמות נשמרת בכל מכשיר."
-                  : "ההרשמה בהזמנה בלבד, בלי אימייל ובלי אימות."}
+                  : "שם משתמש וסיסמה וזהו, בלי אימייל ובלי אימות."}
               </p>
             </header>
             <AuthPanel
