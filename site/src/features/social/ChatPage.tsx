@@ -16,7 +16,7 @@ export default function ChatPage({ params }: { params: Params }) {
   const username = params.username?.toLowerCase();
   const friend = username ? [...f.people.values()].find((p) => p.username === username && f.lists.friends.includes(p.id)) : undefined;
   return (
-    <SocialPage title="צ׳אט" {...(username ? { back: '/friends/chat' } : {})} lead="שיחה אחד על אחד עם חבר, בזמן אמת. טקסט בלבד, עם קישורים לשיעורים ולשאלות שנפתחים ככרטיס. בלי קבצים ובלי קבוצות.">
+    <SocialPage narrow title="צ׳אט" {...(username ? { back: '/friends/chat' } : {})} lead="שיחה אחד על אחד עם חבר, בזמן אמת. טקסט בלבד, עם קישורים לשיעורים ולשאלות שנפתחים ככרטיס. בלי קבצים ובלי קבוצות.">
       {f.status === 'loading' ? <SkeletonBlock lines={5} /> : !username ? <List f={f} /> : friend ? <Conversation f={f} friendId={friend.id} /> : <EmptyState icon={<MessageCircle />} title="אפשר לדבר רק עם חבר" hint="החבר הזה לא ברשימה שלך." action={<AppLink to="/friends/chat" className="text-sm font-semibold">לשיחות</AppLink>} />}
     </SocialPage>
   );

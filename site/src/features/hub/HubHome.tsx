@@ -31,10 +31,10 @@ export default function HubHome() {
       {(d) => (
         <>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatTile value={d.tables.filter((t) => t.layer !== 'serving').length} label="טבלאות בצינור" hint="Bronze, Silver, Gold" />
-            <StatTile value={d.tables.filter((t) => t.layer === 'serving').length} label="תצוגות הגשה" hint="חשופות לאנליסטים" />
-            <StatTile value={d.jobs.length} label="jobs ו־pipelines" />
-            <StatTile value={d.adrs.length} label="החלטות מתועדות" />
+            <StatTile compact value={d.tables.filter((t) => t.layer !== 'serving').length} label="טבלאות בצינור" hint="Bronze, Silver, Gold" />
+            <StatTile compact value={d.tables.filter((t) => t.layer === 'serving').length} label="תצוגות הגשה" hint="חשופות לאנליסטים" />
+            <StatTile compact value={d.jobs.length} label="jobs ו־pipelines" />
+            <StatTile compact value={d.adrs.length} label="החלטות מתועדות" />
           </div>
 
           <Section id="guides" title="איפה להתחיל" hint="מסלולי קריאה לפי מי שאתה היום. כל שלב הוא קישור.">
