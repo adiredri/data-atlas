@@ -7,6 +7,7 @@ import {
   Callout,
   Chip,
   CodePanel,
+  BarButton,
   EmptyState,
   IconBack,
   IconForward,
@@ -14,6 +15,7 @@ import {
   ProgressBar,
   ResultPanel,
   SegmentedControl,
+  PhoneNavBar,
   Sheet,
   SkeletonBlock,
   TabPanel,
@@ -373,26 +375,42 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
 
   return (
     <div className="grid gap-4 pb-6">
-      <nav aria-label="בין שאלות" className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
-        <AppLink to="/arena" aria-label="כל השאלות" className={roundBtn}>
-          <IconBack className="size-5" />
-        </AppLink>
-        <span className="truncate text-center text-base font-semibold [direction:ltr]">
-          {LANG_LABEL[problem.lang]} · {String(problem.number).padStart(3, '0')}
-        </span>
-        <span className="flex items-center gap-2">
-          {prev && (
-            <AppLink to={`/arena/${prev.id}`} aria-label={`שאלה ${prev.number}`} className={roundBtn}>
-              <IconBack className="size-5" />
-            </AppLink>
-          )}
-          {next && (
-            <AppLink to={`/arena/${next.id}`} aria-label={`שאלה ${next.number}`} className={roundBtn}>
-              <IconForward className="size-5" />
-            </AppLink>
-          )}
-        </span>
-      </nav>
+      {device === 'phone' ? (
+        <PhoneNavBar
+          title={<span className="[direction:ltr]">{LANG_LABEL[problem.lang]} · {String(problem.number).padStart(3, '0')}</span>}
+          heading={false}
+          to="/arena"
+          backLabel="כל השאלות"
+          end={
+            next && (
+              <BarButton label={`שאלה ${next.number}`} to={`/arena/${next.id}`}>
+                <IconForward />
+              </BarButton>
+            )
+          }
+        />
+      ) : (
+        <nav aria-label="בין שאלות" className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+          <AppLink to="/arena" aria-label="כל השאלות" className={roundBtn}>
+            <IconBack className="size-5" />
+          </AppLink>
+          <span className="truncate text-center text-base font-semibold [direction:ltr]">
+            {LANG_LABEL[problem.lang]} · {String(problem.number).padStart(3, '0')}
+          </span>
+          <span className="flex items-center gap-2">
+            {prev && (
+              <AppLink to={`/arena/${prev.id}`} aria-label={`שאלה ${prev.number}`} className={roundBtn}>
+                <IconBack className="size-5" />
+              </AppLink>
+            )}
+            {next && (
+              <AppLink to={`/arena/${next.id}`} aria-label={`שאלה ${next.number}`} className={roundBtn}>
+                <IconForward className="size-5" />
+              </AppLink>
+            )}
+          </span>
+        </nav>
+      )}
 
       {header}
       <ProblemBanner problemId={problem.id} />
