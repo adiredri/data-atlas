@@ -104,7 +104,7 @@ function Duel({ friendId }: { friendId: string }) {
 
   return (
     <>
-      <Panel className="grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
+      <Panel className="grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center !rounded-2xl !border-0 shadow-1">
         <span className="flex min-w-0 items-center justify-center gap-2">
           <Avatar person={undefined} />
           <b>אני</b>
@@ -125,37 +125,36 @@ function Duel({ friendId }: { friendId: string }) {
       )}
 
       <Section id="numbers" title="במספרים">
-        <table className="w-full border-collapse text-base">
-          <caption className="sr-only">השוואת מדדים בין אני לבין {theirs.name}</caption>
-          <thead>
-            <tr className="text-sm text-t2">
-              <th scope="col" className="p-2 text-start font-semibold">מדד</th>
-              <th scope="col" className="p-2 text-center font-semibold">אני</th>
-              <th scope="col" className="p-2 text-center font-semibold">{theirs.name}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => {
-              const lead = r.a !== null && r.b !== null && r.a !== r.b ? (r.a > r.b ? 'a' : 'b') : null;
-              const show = (n: number | null) => (r.fmt ? r.fmt(n) : n === null ? '—' : String(n));
-              return (
-                <tr key={r.label} className="border-t border-bd">
-                  <th scope="row" className="p-2 text-start font-normal">{r.label}</th>
-                  <td className="p-2 text-center">
-                    <b className={lead === 'a' ? 'text-ok-ink' : ''}>{show(r.a)}</b>
+        <ul className="m-0 grid list-none gap-2 p-0" aria-label={`השוואת מדדים בין אני לבין ${theirs.name}`}>
+          {rows.map((r) => {
+            const lead = r.a !== null && r.b !== null && r.a !== r.b ? (r.a > r.b ? 'a' : 'b') : null;
+            const show = (n: number | null) => (r.fmt ? r.fmt(n) : n === null ? '—' : String(n));
+            const max = Math.max(r.a ?? 0, r.b ?? 0, 1);
+            const pct = (n: number | null) => Math.round(((n ?? 0) / max) * 100);
+            return (
+              <li key={r.label} className="grid gap-2 rounded-2xl bg-s1 p-3.5 shadow-1">
+                <span className="text-sm font-semibold text-t2">{r.label}</span>
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5">
+                  <b className={lead === 'a' ? 'text-ok-ink' : ''}>
+                    {show(r.a)}
                     {lead === 'a' && <span className="sr-only"> מוביל</span>}
-                    {lead === 'a' && <span aria-hidden="true"> ▲</span>}
-                  </td>
-                  <td className="p-2 text-center">
-                    <b className={lead === 'b' ? 'text-ok-ink' : ''}>{show(r.b)}</b>
+                  </b>
+                  <span aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-fill-2">
+                    <i className="block h-full rounded-full bg-pri" style={{ width: `${pct(r.a)}%` }} />
+                  </span>
+                  <b className={lead === 'b' ? 'text-ok-ink' : ''}>
+                    {show(r.b)}
                     {lead === 'b' && <span className="sr-only"> מוביל</span>}
-                    {lead === 'b' && <span aria-hidden="true"> ▲</span>}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                  </b>
+                  <span aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-fill-2">
+                    <i className="block h-full rounded-full bg-sys-teal" style={{ width: `${pct(r.b)}%` }} />
+                  </span>
+                </div>
+                <span className="sr-only">אני: {show(r.a)}. {theirs.name}: {show(r.b)}.</span>
+              </li>
+            );
+          })}
+        </ul>
       </Section>
 
       <Section id="insights" title="מה אפשר להבין מזה" hint="משפטים שנכתבים אוטומטית מהמספרים למעלה.">
