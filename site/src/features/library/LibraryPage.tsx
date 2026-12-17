@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookOpen, LayoutGrid, List, SearchX, TriangleAlert } from 'lucide-react';
-import { Button, EmptyState, IconButton, SegmentedControl, SkeletonBlock } from '@/ui';
+import { BookOpen, Layers, Search, SearchX, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
+import { Button, EmptyState, IconExpand, Modal, SegmentedControl, SkeletonBlock, Switch, useDevice } from '@/ui';
 import { cn } from '@/ui/cn';
+import './library.css';
 import { loadDomains, loadGlossary } from './data';
-import { EntryCard, EntryRow } from './EntryCard';
+import { EntryRow } from './EntryRow';
 import { useIcons } from './icons';
 import {
   applyFilters,
@@ -14,19 +15,33 @@ import {
   filtersFromParams,
   filtersToParams,
   HE_LETTERS,
-  KIND_LABEL,
-  KINDS,
+  hasLogo,
   letterCounts,
   prepare,
   TIER_LABEL,
   type Filters,
   type Script,
 } from './model';
+import { TermView } from './TermPage';
+import type { GlossaryTerm } from './types';
 import { useAsync } from './useAsync';
 
-const PAGE = 60;
+const PAGE = 80;
+const SPLIT_KEY = 'atlas:gloss-w';
+const SPLIT_MIN = 300;
+const SPLIT_MAX = 560;
+const SPLIT_DEFAULT = 380;
 
-function ToggleChip({ pressed, onClick, children, disabled }: { pressed: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
+const readWidth = () => {
+  try {
+    const n = Number(localStorage.getItem(SPLIT_KEY));
+    return n >= SPLIT_MIN && n <= SPLIT_MAX ? n : SPLIT_DEFAULT;
+  } catch {
+    return SPLIT_DEFAULT;
+  }
+};
+
+function Pill({ pressed, onClick, children, disabled }: { pressed: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
   return (
     <button
       type="button"
@@ -35,7 +50,7 @@ function ToggleChip({ pressed, onClick, children, disabled }: { pressed: boolean
       onClick={onClick}
       className={cn(
         'min-h-touch shrink-0 rounded-full border px-3 text-sm font-semibold lg:min-h-ctl-sm',
-        'motion-state transition-colors disabled:opacity-40',
+        'motion-spring transition-colors disabled:opacity-40',
         pressed ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
       )}
     >
@@ -44,23 +59,22 @@ function ToggleChip({ pressed, onClick, children, disabled }: { pressed: boolean
   );
 }
 
-function LetterButton({ letter, count, pressed, onClick, latin }: { letter: string; count: number; pressed: boolean; onClick: () => void; latin: boolean }) {
+const triggerCls =
+  'motion-spring hover-lift flex h-touch min-w-0 flex-1 items-center gap-2 rounded-full border-0 bg-fill px-4 text-sm font-semibold text-t1 lg:h-ctl lg:max-w-56';
+
+/** A list of entries as one inset group, with the keys-of-a-piano hover on its rows. */
+function Group({ label, items, ...rest }: { label?: string; items: GlossaryTerm[]; icons: Parameters<typeof EntryRow>[0]['icons']; selected?: string; onSelect?: (id: string) => void }) {
   return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      aria-label={`${letter}, ${count} ערכים`}
-      disabled={count === 0 && !pressed}
-      onClick={onClick}
-      className={cn(
-        'grid min-h-touch min-w-touch shrink-0 place-items-center rounded-md border text-sm font-semibold lg:min-h-ctl-sm lg:min-w-ctl-sm',
-        'motion-state transition-colors disabled:opacity-35',
-        latin && 'font-latin',
-        pressed ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
-      )}
-    >
-      {letter}
-    </button>
+    <section aria-label={label} className="grid gap-1.5">
+      {label && <h2 className="px-2 text-sm font-semibold text-t2">{label}</h2>}
+      <ul className="piano-list m-0 grid list-none overflow-hidden rounded-lg border border-bd bg-s1 p-0.5 shadow-1">
+        {items.map((t) => (
+          <li key={t.id} className="min-w-0 border-b border-bd last:border-b-0">
+            <EntryRow term={t} icons={rest.icons} {...(rest.onSelect ? { onSelect: rest.onSelect, selected: rest.selected === t.id } : {})} />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -68,14 +82,30 @@ export default function LibraryPage() {
   const [tick, setTick] = useState(0);
   const glossary = useAsync(`glossary:${tick}`, async () => ({ terms: await loadGlossary(), domains: await loadDomains() }));
   const icons = useIcons();
+  const device = useDevice();
+  const split = device !== 'phone';
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => filtersFromParams(params), [params]);
   const [shown, setShown] = useState({ key: '', n: PAGE });
+  const [sheet, setSheet] = useState<'domain' | 'more' | null>(null);
+  const [pick, setPick] = useState<{ key: string; id: string } | null>(null);
+  const [width, setWidth] = useState(readWidth);
+  const wrap = useRef<HTMLDivElement>(null);
   const items = useMemo(() => (glossary.status === 'ready' ? prepare(glossary.value.terms) : []), [glossary]);
 
   const set = (patch: Partial<Filters>) => {
     setParams(filtersToParams({ ...filters, ...patch }), { replace: true });
   };
+
+  const saveWidth = useCallback((w: number) => {
+    const next = Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, Math.round(w)));
+    setWidth(next);
+    try {
+      localStorage.setItem(SPLIT_KEY, String(next));
+    } catch {
+      /* private mode: the width just is not remembered */
+    }
+  }, []);
 
   if (glossary.status === 'loading') return <SkeletonBlock lines={8} className="py-6" onRetry={() => setTick((n) => n + 1)} />;
   if (glossary.status === 'failed')
@@ -88,105 +118,17 @@ export default function LibraryPage() {
   const key = params.toString();
   const limit = shown.key === key ? shown.n : PAGE;
   const dirty = key !== '' && JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
-  const letters: string[] = filters.script === 'he' ? HE_LETTERS : EN_LETTERS;
-  const counts = letterCounts(items, filters, filters.script);
-  const doms = domainCounts(items, filters, domains);
-  const Row = filters.view === 'list' ? EntryRow : EntryCard;
+  const page = visible.slice(0, limit);
+  const tools = page.filter(hasLogo);
+  const concepts = page.filter((t) => !hasLogo(t));
+  // a pick belongs to the filters it was made under: changing them goes back to the first entry
+  const selected = (pick?.key === key ? pick.id : null) ?? tools[0]?.id ?? concepts[0]?.id ?? null;
+  const setSel = (id: string) => setPick({ key, id });
+  const domLabel = (id: string) => domains.find((d) => d.id === id)?.he ?? id;
+  const moreCount = (filters.tier !== 'all' ? 1 : 0) + (filters.inProject ? 1 : 0) + (filters.letter ? 1 : 0) + (filters.sort !== 'popular' ? 1 : 0);
 
-  return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 pb-6">
-      <header className="grid gap-2">
-        <h1 className="text-2xl font-semibold lg:text-3xl">מילון וספרייה</h1>
-        <p className="max-w-prose text-t2">
-          {terms.length} מונחים, כלים, שפות ופורמטים, בעברית ובאנגלית. חפשו לפי שם, כינוי או הגדרה, או סננו לפי אות, תחום וסוג.
-        </p>
-      </header>
-
-      <section aria-label="סינון" className="grid grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-bd bg-s1 p-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex min-w-48 flex-1 items-center">
-            <span className="sr-only">חיפוש במילון</span>
-            <input
-              type="search"
-              value={filters.q}
-              onChange={(e) => set({ q: e.target.value })}
-              placeholder="חיפוש: תזמור, delta, SCD..."
-              className="h-touch w-full rounded-md border border-bd bg-s1 px-3 text-base text-t1 lg:h-ctl"
-            />
-          </label>
-          <SegmentedControl
-            label="מיון"
-            value={filters.sort}
-            onValueChange={(v) => set({ sort: v as Filters['sort'] })}
-            items={[
-              { value: 'popular', label: 'פופולריות' },
-              { value: 'he', label: 'א-ב' },
-              { value: 'en', label: 'A-Z' },
-            ]}
-          />
-          <div className="flex gap-1" role="group" aria-label="תצוגה">
-            <IconButton label="תצוגת כרטיסים" aria-pressed={filters.view === 'cards'} variant={filters.view === 'cards' ? 'secondary' : 'quiet'} onClick={() => set({ view: 'cards' })}>
-              <LayoutGrid />
-            </IconButton>
-            <IconButton label="תצוגת רשימה" aria-pressed={filters.view === 'list'} variant={filters.view === 'list' ? 'secondary' : 'quiet'} onClick={() => set({ view: 'list' })}>
-              <List />
-            </IconButton>
-          </div>
-        </div>
-
-        <div role="group" aria-label="סוג ערך" className="scroll-fade flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-          <ToggleChip pressed={filters.kind === 'all'} onClick={() => set({ kind: 'all' })}>
-            הכל
-          </ToggleChip>
-          {KINDS.map((k) => (
-            <ToggleChip key={k} pressed={filters.kind === k} onClick={() => set({ kind: filters.kind === k ? 'all' : k })}>
-              {KIND_LABEL[k]}
-            </ToggleChip>
-          ))}
-          <span aria-hidden="true" className="mx-1 w-px shrink-0 bg-bd" />
-          {([1, 2, 3] as const).map((n) => (
-            <ToggleChip key={n} pressed={filters.tier === n} onClick={() => set({ tier: filters.tier === n ? 'all' : n })}>
-              {TIER_LABEL[n]}
-            </ToggleChip>
-          ))}
-          <ToggleChip pressed={filters.inProject} onClick={() => set({ inProject: !filters.inProject })}>
-            בפרויקט
-          </ToggleChip>
-        </div>
-
-        <div role="group" aria-label="תחום" className="scroll-fade flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:scroll-fade-off sm:flex-wrap sm:overflow-visible">
-          <ToggleChip pressed={filters.domain === 'all'} onClick={() => set({ domain: 'all' })}>
-            כל התחומים
-          </ToggleChip>
-          {doms.map(([d, n]) => (
-            <ToggleChip key={d.id} pressed={filters.domain === d.id} disabled={n === 0 && filters.domain !== d.id} onClick={() => set({ domain: filters.domain === d.id ? 'all' : d.id })}>
-              {d.he} ({n})
-            </ToggleChip>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <SegmentedControl
-            label="אלפבית"
-            value={filters.script}
-            onValueChange={(v) => set({ script: v as Script, letter: '' })}
-            items={[
-              { value: 'he', label: 'עברית' },
-              { value: 'en', label: 'English' },
-            ]}
-          />
-          <div role="group" aria-label={filters.script === 'he' ? 'אותיות בעברית' : 'אותיות באנגלית'} className="scroll-fade flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
-            {letters.map((l) => (
-              <LetterButton key={l} letter={l} latin={filters.script === 'en'} count={counts.get(l) ?? 0} pressed={filters.letter === l} onClick={() => set({ letter: filters.letter === l ? '' : l })} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <p role="status" className="text-sm text-t2">
-        {visible.length === terms.length ? `${terms.length} ערכים` : `${visible.length} מתוך ${terms.length} ערכים`}
-      </p>
-
+  const list = (
+    <div className="grid min-w-0 content-start gap-3">
       {visible.length === 0 ? (
         <EmptyState
           icon={<SearchX />}
@@ -196,15 +138,8 @@ export default function LibraryPage() {
         />
       ) : (
         <>
-          <ul className={cn('m-0 grid list-none gap-3 p-0', filters.view === 'list' ? 'grid-cols-[minmax(0,1fr)]' : 'sm:grid-cols-2 xl:grid-cols-3')}>
-            {visible.slice(0, limit).map((t) => (
-              <li key={t.id} className="flex min-w-0">
-                <div className="w-full min-w-0">
-                  <Row term={t} domains={domains} icons={icons} />
-                </div>
-              </li>
-            ))}
-          </ul>
+          {tools.length > 0 && <Group label={concepts.length > 0 ? 'כלים' : undefined} items={tools} icons={icons} selected={selected ?? ''} {...(split ? { onSelect: setSel } : {})} />}
+          {concepts.length > 0 && <Group label={tools.length > 0 ? 'מושגים' : undefined} items={concepts} icons={icons} selected={selected ?? ''} {...(split ? { onSelect: setSel } : {})} />}
           {visible.length > limit && (
             <div className="flex justify-center">
               <Button variant="secondary" onClick={() => setShown({ key, n: limit + PAGE })}>
@@ -214,6 +149,246 @@ export default function LibraryPage() {
           )}
         </>
       )}
+    </div>
+  );
+
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 pb-6">
+      <header className="grid gap-1">
+        <h1 className="text-2xl font-semibold lg:text-3xl">מילון וספרייה</h1>
+        <p className="max-w-prose text-t2">
+          {terms.length} מונחים, כלים, שפות ופורמטים, בעברית ובאנגלית. חפשו לפי שם, כינוי או הגדרה.
+        </p>
+      </header>
+
+      <label className="flex h-touch items-center gap-2 rounded-full bg-fill px-4 lg:h-ctl">
+        <Search className="size-5 shrink-0 text-t3" aria-hidden="true" />
+        <span className="sr-only">חיפוש במילון</span>
+        <input
+          type="search"
+          value={filters.q}
+          onChange={(e) => set({ q: e.target.value })}
+          placeholder="חיפוש מושג או כלי"
+          className="min-w-0 flex-1 border-0 bg-transparent text-base text-t1 outline-none placeholder:text-t3"
+        />
+      </label>
+
+      <SegmentedControl
+        label="סוג ערך"
+        value={filters.group}
+        onValueChange={(v) => set({ group: v as Filters['group'] })}
+        className="sm:w-full lg:w-fit"
+        items={[
+          { value: 'all', label: 'הכול' },
+          { value: 'tools', label: 'כלים' },
+          { value: 'concepts', label: 'מושגים' },
+        ]}
+      />
+
+      <div className="flex gap-3">
+        <button type="button" aria-haspopup="dialog" onClick={() => setSheet('domain')} className={triggerCls}>
+          <Layers className="size-4.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">תחום{filters.domains.length > 0 ? ` · ${filters.domains.length}` : ''}</span>
+          <IconExpand open={false} className="ms-auto size-4 text-t3" />
+        </button>
+        <button type="button" aria-haspopup="dialog" onClick={() => setSheet('more')} className={triggerCls}>
+          <SlidersHorizontal className="size-4.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">עוד סינון{moreCount > 0 ? ` · ${moreCount}` : ''}</span>
+          <IconExpand open={false} className="ms-auto size-4 text-t3" />
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <span role="status" className="text-sm text-t2">
+          {visible.length === terms.length ? `${terms.length} ערכים` : `${visible.length} מתוך ${terms.length} ערכים`}
+        </span>
+        {filters.domains.map((d) => (
+          <button
+            key={d}
+            type="button"
+            aria-label={`הסר את התחום ${domLabel(d)}`}
+            onClick={() => set({ domains: filters.domains.filter((x) => x !== d) })}
+            className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
+          >
+            {domLabel(d)}
+            <X className="size-3.5" aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+
+      {split ? (
+        <div ref={wrap} className="grid items-start gap-0" style={{ gridTemplateColumns: `${width}px 1rem minmax(0,1fr)` }}>
+          {list}
+          <Divider width={width} onChange={saveWidth} wrap={wrap} />
+          <aside aria-label="פרטי הערך" className="sticky top-4 split-panel min-w-0 overflow-y-auto rounded-xl border border-bd bg-fill-2 p-4">
+            {selected ? <TermView key={selected} id={selected} /> : null}
+          </aside>
+        </div>
+      ) : (
+        list
+      )}
+
+      <Modal open={sheet === 'domain'} onOpenChange={(o) => !o && setSheet(null)} title="תחום" hideClose fit>
+        <DomainPicker
+          filters={filters}
+          set={set}
+          counts={domainCounts(items, filters, domains)}
+          count={visible.length}
+          onDone={() => setSheet(null)}
+        />
+      </Modal>
+      <Modal open={sheet === 'more'} onOpenChange={(o) => !o && setSheet(null)} title="עוד סינון" hideClose fit>
+        <MorePicker filters={filters} set={set} letters={letterCounts(items, filters, filters.script)} count={visible.length} onDone={() => setSheet(null)} reset={() => setParams({}, { replace: true })} />
+      </Modal>
+    </div>
+  );
+}
+
+/** The draggable bar between the list and the entry. Arrow keys move it 16px; a double click puts it back. */
+function Divider({ width, onChange, wrap }: { width: number; onChange: (w: number) => void; wrap: React.RefObject<HTMLDivElement | null> }) {
+  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.hasPointerCapture(e.pointerId) || !wrap.current) return;
+    // the list is on the right (RTL): its width is the distance from the container's right edge
+    onChange(wrap.current.getBoundingClientRect().right - e.clientX - 8);
+  };
+  return (
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="רוחב הרשימה"
+      aria-valuemin={SPLIT_MIN}
+      aria-valuemax={SPLIT_MAX}
+      aria-valuenow={width}
+      tabIndex={0}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onDoubleClick={() => onChange(SPLIT_DEFAULT)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') onChange(width + 16);
+        else if (e.key === 'ArrowRight') onChange(width - 16);
+        else if (e.key === 'Home') onChange(SPLIT_DEFAULT);
+        else return;
+        e.preventDefault();
+      }}
+      className="split-handle group grid h-full min-h-24 place-items-center self-stretch"
+    >
+      <span aria-hidden="true" className="h-12 w-1 rounded-full bg-fill transition-colors group-hover:bg-pri-m group-focus-visible:bg-pri" />
+    </div>
+  );
+}
+
+function SheetTop({ onReset, label }: { onReset: () => void; label?: string }) {
+  return (
+    <div className="flex justify-end">
+      <button type="button" onClick={onReset} className="min-h-touch rounded-full border-0 bg-transparent px-2 text-base font-semibold text-pri-ink lg:min-h-ctl">
+        {label ?? 'איפוס'}
+      </button>
+    </div>
+  );
+}
+
+function DoneButton({ count, onDone }: { count: number; onDone: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onDone}
+      className="motion-spring hover-lift h-touch w-full rounded-full border-0 bg-pri text-base font-semibold text-on-pri shadow-brand hover:bg-pri-2"
+    >
+      הצגת {count} ערכים
+    </button>
+  );
+}
+
+/** Several domains at once (board P-17, D-07): any entry in any chosen domain shows. */
+function DomainPicker({ filters, set, counts, count, onDone }: { filters: Filters; set: (p: Partial<Filters>) => void; counts: ReturnType<typeof domainCounts>; count: number; onDone: () => void }) {
+  const toggle = (id: string) => set({ domains: filters.domains.includes(id) ? filters.domains.filter((d) => d !== id) : [...filters.domains, id] });
+  return (
+    <div className="grid gap-4 pb-1">
+      <SheetTop onReset={() => set({ domains: [] })} />
+      <div role="group" aria-label="תחומים" className="flex max-h-72 flex-wrap gap-2 overflow-y-auto">
+        {counts.map(([d, n]) => (
+          <Pill key={d.id} pressed={filters.domains.includes(d.id)} disabled={n === 0 && !filters.domains.includes(d.id)} onClick={() => toggle(d.id)}>
+            {d.he} ({n})
+          </Pill>
+        ))}
+      </div>
+      <DoneButton count={count} onDone={onDone} />
+    </div>
+  );
+}
+
+function MorePicker({ filters, set, letters, count, onDone, reset }: { filters: Filters; set: (p: Partial<Filters>) => void; letters: Map<string, number>; count: number; onDone: () => void; reset: () => void }) {
+  const list: string[] = filters.script === 'he' ? HE_LETTERS : EN_LETTERS;
+  return (
+    <div className="grid gap-5 pb-1">
+      <SheetTop onReset={reset} />
+      <section className="grid gap-2">
+        <h3 className="px-1 text-sm font-semibold text-t2">מיון</h3>
+        <SegmentedControl
+          label="מיון"
+          value={filters.sort}
+          onValueChange={(v) => set({ sort: v as Filters['sort'] })}
+          items={[
+            { value: 'popular', label: 'פופולריות' },
+            { value: 'he', label: 'א-ב' },
+            { value: 'en', label: 'A-Z' },
+          ]}
+        />
+      </section>
+      <section className="grid gap-2">
+        <h3 className="px-1 text-sm font-semibold text-t2">רמה</h3>
+        <div role="group" aria-label="רמת ערך" className="flex flex-wrap gap-2">
+          {([1, 2, 3] as const).map((n) => (
+            <Pill key={n} pressed={filters.tier === n} onClick={() => set({ tier: filters.tier === n ? 'all' : n })}>
+              {TIER_LABEL[n]}
+            </Pill>
+          ))}
+        </div>
+      </section>
+      <div className="flex min-h-touch items-center justify-between gap-3 rounded-lg bg-fill-2 px-3 text-base font-semibold lg:min-h-ctl">
+        <span id="lib-in-project">רק מה שהפרויקט שלנו משתמש בו</span>
+        <Switch checked={filters.inProject} onCheckedChange={(v) => set({ inProject: v })} aria-labelledby="lib-in-project" />
+      </div>
+      <section className="grid gap-2">
+        <h3 className="px-1 text-sm font-semibold text-t2">אות</h3>
+        <SegmentedControl
+          label="אלפבית"
+          value={filters.script}
+          onValueChange={(v) => set({ script: v as Script, letter: '' })}
+          items={[
+            { value: 'he', label: 'עברית' },
+            { value: 'en', label: 'English' },
+          ]}
+        />
+        <div role="group" aria-label={filters.script === 'he' ? 'אותיות בעברית' : 'אותיות באנגלית'} className="flex flex-wrap gap-1.5">
+          {list.map((l) => {
+            const n = letters.get(l) ?? 0;
+            const on = filters.letter === l;
+            return (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={on}
+                aria-label={`${l}, ${n} ערכים`}
+                disabled={n === 0 && !on}
+                onClick={() => set({ letter: on ? '' : l })}
+                className={cn(
+                  'grid min-h-touch min-w-touch place-items-center rounded-md border text-sm font-semibold lg:min-h-ctl-sm lg:min-w-ctl-sm',
+                  'motion-state transition-colors disabled:opacity-35',
+                  filters.script === 'en' && 'font-latin',
+                  on ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
+                )}
+              >
+                {l}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+      <DoneButton count={count} onDone={onDone} />
     </div>
   );
 }
