@@ -12,7 +12,7 @@ long: null
 lessons:
 - m41-l3
 see:
-- blameless-postmortem
+- postmortem
 - escalation
 in_project: false
 used_by_site: false

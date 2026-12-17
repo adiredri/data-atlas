@@ -11,6 +11,8 @@ aliases:
 - mypy
 - type hints
 - pyright
+- static-type-checking
+- static type checking
 short: כלי שבודק לפני ההרצה שהטיפוסים בקוד מתאימים, על סמך הערות טיפוס. תופס באגים שבדיקות לא מגיעות אליהם.
 long: null
 lessons:

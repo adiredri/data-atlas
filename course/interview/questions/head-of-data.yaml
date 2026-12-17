@@ -138,7 +138,7 @@
   model_answer: 'שלבים: עוצרים את ההדממה (משהים דוחות או תשלומים מושפעים), מתקשרים מיד בשפה פשוטה מה ידוע ומה לא, מתקנים, ובודקים רטרואקטיבית מי הושפע. אחר כך postmortem ללא האשמה עם שורש הבעיה והשינוי במנגנון שימנע חזרה. עוד קודם: להגדיר מראש חומרה, בעלים ו-SLA לתקשורת.'
   rubric: [עצירה ותקשורת מיידית, תיקון והשפעה, postmortem בלי האשמה, שינוי מנגנון]
   skills: [head-of-data, observability]
-  terms: [data-incident, blameless-postmortem, incident, escalation]
+  terms: [data-incident, postmortem, incident, escalation]
   lessons: [m12-l2]
   verified: '2026-12-17'
 - id: iq-head-14

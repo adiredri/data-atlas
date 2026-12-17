@@ -5,6 +5,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Fixed
+- Content QA after the content gap waves: six duplicate glossary entries merged into one each (optimistic-concurrency into optimistic-concurrency-control, encryption into encryption-at-rest, static-type-checking into type-checking, blameless-postmortem into postmortem, daily-standup into standup, observability-three-pillars into observability-logs); the old ids live on as aliases and their lesson, problem and design-case references point at the kept entry. An old term link (`/term/<old id>`) now opens the entry it was merged into. Lesson m48-l1 fixed: its bug hunt had a second wrong mapping (Kinesis and Pub/Sub listed as managed Kafka), and it now names MSK and Google Cloud Managed Service for Apache Kafka. No platform files renamed or removed; glossary files removed: the six merged ids.
 - Module m26 (databases and distributed systems) had path order 106, inside the academy range (100-119), so it was hidden from the learning path and from both academies. It now has order 21 and shows on the path after Head of Data. No files renamed or removed.
 
 ### Added

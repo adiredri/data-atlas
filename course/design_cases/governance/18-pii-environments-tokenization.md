@@ -73,7 +73,7 @@
 
 **שיעורים:** `m10-l1`, `m10-l2`, `m11-l4`, `m16-l1`
 
-**מונחים:** `pii`, `data-masking`, `tokenization-security`, `encryption`, `derived-pii`
+**מונחים:** `pii`, `data-masking`, `tokenization-security`, `encryption-at-rest`, `derived-pii`
 
 **ADR בריפו:** 0010
 

@@ -10,6 +10,9 @@ aliases:
 - daily
 - stand up
 - דיילי
+- daily-standup
+- daily stand-up
+- daily scrum
 short: 'פגישה קצרה יומית של הצוות: מה עשיתי, מה אעשה, מה חוסם. שומרת על סנכרון בלי ישיבות ארוכות.'
 long: null
 lessons:

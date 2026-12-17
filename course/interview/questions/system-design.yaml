@@ -132,7 +132,7 @@
   model_answer: 'ארבע שכבות: תשתית (משאבים), ריצות (הצלחה, משך, SLA), נתונים (freshness, נפח, איכות, schema drift) ועסק (מדדים מרכזיים). התראות לפי חומרה לבעלים מוגדרים, ולוח מחוונים ליום-יום. מנטרים גם צרכנים: איזה דוח נשבר. הנתונים נפגעים בשקט, ולכן ניטור ריצה לבדו לא מספיק.'
   rubric: [ארבע שכבות, התראות לבעלים, ניטור נתונים]
   skills: [architecture, observability]
-  terms: [data-observability, data-freshness, alerting, sla, observability-three-pillars]
+  terms: [data-observability, data-freshness, alerting, sla, observability-logs]
   lessons: [m12-l1]
   verified: '2026-12-17'
 - id: iq-design-12

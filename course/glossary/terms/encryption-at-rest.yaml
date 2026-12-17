@@ -10,11 +10,15 @@ aliases:
 - encryption in transit
 - tls
 - at rest
+- encryption
+- encryption at rest and in transit
+- TLS
+- הצפנה
 short: 'במנוחה: נתונים שמורים בדיסק מוצפנים. במעבר: נתונים בין מערכות מוצפנים, בדרך כלל עם TLS.'
 long: library/encryption-at-rest.md
-lessons: []
+lessons:
+- m10-l4
 see:
-- encryption
 - key-management
 in_project: false
 used_by_site: false
