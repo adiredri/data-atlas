@@ -89,12 +89,12 @@ export function SegmentedControl({
       aria-label={label}
       value={value}
       onValueChange={(v) => v && onValueChange(v)}
-      className={cn('relative grid w-full auto-cols-fr grid-flow-col rounded-md sm:inline-grid sm:w-auto border border-bd bg-s2 p-0.75', className)}
+      className={cn('relative grid w-full auto-cols-fr grid-flow-col rounded-seg sm:inline-grid sm:w-auto bg-fill p-0.75', className)}
     >
       {pos && (
         <span
           aria-hidden="true"
-          className="motion-state pointer-events-none absolute inset-y-0.75 rounded-sm bg-s1 shadow-1 transition-[inset-inline-start,width]"
+          className="motion-state pointer-events-none absolute inset-y-0.75 rounded-seg-thumb bg-s1 shadow-2 transition-[inset-inline-start,width]"
           style={{ insetInlineStart: pos.start, width: pos.size }}
         />
       )}
@@ -103,7 +103,7 @@ export function SegmentedControl({
           key={it.value}
           value={it.value}
           className={cn(
-            'relative z-1 min-h-touch rounded-sm border-0 bg-transparent px-3.5 text-sm font-semibold text-t2 lg:min-h-ctl-sm',
+            'relative z-1 min-h-touch rounded-seg-thumb border-0 bg-transparent px-3.5 text-sm font-medium text-t2 lg:min-h-ctl-sm',
             'motion-state transition-colors data-[state=checked]:text-t1',
           )}
         >
