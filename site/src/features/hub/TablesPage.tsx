@@ -26,7 +26,7 @@ export default function TablesPage() {
         return (
           <>
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-              <label className="relative block">
+              <label className="relative block w-full max-w-find">
                 <span className="sr-only">חיפוש טבלה או עמודה</span>
                 <Search aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-t2" />
                 <input

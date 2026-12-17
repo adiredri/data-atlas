@@ -26,8 +26,9 @@ export function EntryRow({ term: t, icons, onSelect, selected }: Props) {
     <>
       <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size={logo ? 'md' : 'sm'} solid />
       <span className="grid min-w-0 flex-1">
-        <span className="truncate font-display text-md font-bold leading-snug">
-          {logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}
+        {/* a Latin name is its own LTR line, so a long one is cut at its end ("Azure Data Lake…"), not at its start; text-end keeps it on the right like the Hebrew rows */}
+        <span dir={logo ? 'ltr' : undefined} className={cn('truncate font-display text-md font-bold leading-snug', logo && 'text-end')}>
+          {logo ? t.en : <IsoNode>{t.he}</IsoNode>}
         </span>
         <span className="truncate text-sm text-t2">
           {sameName(t) ? <IsoNode>{t.short}</IsoNode> : logo ? <IsoNode>{t.he}</IsoNode> : <Ltr>{t.en}</Ltr>}
