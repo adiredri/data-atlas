@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ArrowLeft, CheckCheck, RotateCcw, TriangleAlert } from 'lucide-react';
+import { CheckCheck, RotateCcw, TriangleAlert } from 'lucide-react';
 import {
   AppLink,
   Badge,
@@ -8,6 +8,8 @@ import {
   Chip,
   CodePanel,
   EmptyState,
+  IconBack,
+  IconForward,
   IsoNode,
   ProgressBar,
   ResultPanel,
@@ -23,7 +25,8 @@ import { pythonProgressLabel } from './pythonHost';
 import { usePythonRunner } from './usePythonRunner';
 import { useAsync } from './useAsync';
 import { progressLabel } from './engineHost';
-import { DIFFICULTY_LABEL, INTERVIEW_MINUTES, type ArenaProblem } from './problem';
+import { INTERVIEW_MINUTES, LANG_LABEL, type ArenaProblem } from './problem';
+import { DifficultyPill } from './ProblemRow';
 import { HintsPanel, InterviewBar, InterviewIntro, InterviewSummary, SolutionPanel, SolvedBanner, useCountdown, type InterviewResult } from './panels';
 import { loadDraft, recordAttempt, recordHint, recordInterview, saveDraft, useProgress } from './progress';
 import { RichText } from './RichText';
@@ -35,7 +38,8 @@ import { GitPractice } from '@/features/git/GitPractice';
 import { useSqlRunner, verdict, type RunOutput } from './useSqlRunner';
 import type { CheckOutcome } from '@/engines';
 
-const TONE = { easy: 'ok', medium: 'warn', hard: 'bad' } as const;
+const roundBtn =
+  'motion-spring hover-lift grid size-9 place-items-center rounded-full bg-fill text-t1 no-underline shadow-1 lg:size-ctl';
 
 export default function ProblemPage({ params }: { params: Params }) {
   const id = params.id ?? '';
@@ -166,11 +170,9 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   const topicLabel = (t: string) => names[t] ?? t.replace(/-/g, ' ');
 
   const header = (
-    <header className="grid gap-2">
-      <div className="flex flex-wrap items-center gap-1.5">
-        <Chip tone={TONE[problem.difficulty]} dot>
-          {DIFFICULTY_LABEL[problem.difficulty]}
-        </Chip>
+    <header className="grid justify-items-center gap-3 rounded-xl border border-bd bg-s1 p-4 text-center shadow-1">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
+        <DifficultyPill difficulty={problem.difficulty} />
         {problem.topics.map((t) => (
           <Chip key={t}>{topicLabel(t)}</Chip>
         ))}
@@ -182,7 +184,6 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
         )}
       </div>
       <h1 className="text-xl font-semibold leading-snug lg:text-2xl">
-        <span className="me-2 text-t2">שאלה {problem.number}</span>
         <IsoNode>{problem.title}</IsoNode>
       </h1>
     </header>
@@ -331,11 +332,11 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
           </p>
         )}
       </SqlEditor>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button onClick={() => void submit()} loading={runner.running} disabled={runner.phase !== 'ready'} icon={<CheckCheck className="size-4" aria-hidden="true" />}>
+      <div className="flex items-center gap-2">
+        <Button className="flex-1" onClick={() => void submit()} loading={runner.running} disabled={runner.phase !== 'ready'} icon={<CheckCheck className="size-4" aria-hidden="true" />}>
           בדוק תשובה
         </Button>
-        <Button variant="secondary" onClick={reset} icon={<RotateCcw className="size-4" aria-hidden="true" />}>
+        <Button className="flex-1" variant="secondary" onClick={reset} icon={<RotateCcw className="size-4" aria-hidden="true" />}>
           אפס
         </Button>
       </div>
@@ -344,21 +345,22 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
 
   return (
     <div className="grid gap-4 pb-6">
-      <nav aria-label="בין שאלות" className="flex items-center justify-between text-sm">
-        <AppLink to="/arena" className="inline-flex items-center gap-1 text-t2 no-underline hover:text-t1">
-          <ArrowRight className="size-4" aria-hidden="true" />
-          כל השאלות
+      <nav aria-label="בין שאלות" className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+        <AppLink to="/arena" aria-label="כל השאלות" className={roundBtn}>
+          <IconBack className="size-5" />
         </AppLink>
-        <span className="flex items-center gap-3">
+        <span className="truncate text-center text-base font-semibold [direction:ltr]">
+          {LANG_LABEL[problem.lang]} · {String(problem.number).padStart(3, '0')}
+        </span>
+        <span className="flex items-center gap-2">
           {prev && (
-            <AppLink to={`/arena/${prev.id}`} className="no-underline">
-              שאלה {prev.number}
+            <AppLink to={`/arena/${prev.id}`} aria-label={`שאלה ${prev.number}`} className={roundBtn}>
+              <IconBack className="size-5" />
             </AppLink>
           )}
           {next && (
-            <AppLink to={`/arena/${next.id}`} className="inline-flex items-center gap-1 no-underline">
-              שאלה {next.number}
-              <ArrowLeft className="size-4" aria-hidden="true" />
+            <AppLink to={`/arena/${next.id}`} aria-label={`שאלה ${next.number}`} className={roundBtn}>
+              <IconForward className="size-5" />
             </AppLink>
           )}
         </span>
