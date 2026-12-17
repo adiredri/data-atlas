@@ -105,7 +105,7 @@ function StationRow({ s, selected, last, nextCore }: { s: Station; selected: boo
 export function TransitMap({ columns, cross, selected }: { columns: MapColumn[]; cross: Station[]; selected: string }) {
   return (
     <section aria-label="מפת המסלול" className="grid gap-6">
-      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7">
         {columns.map((c) => (
           <div key={c.stage.id} className="grid content-start gap-2">
             <header className="sticky top-(--spacing-topbar) z-10 flex items-baseline gap-2 border-b-2 border-t1 bg-bg py-1.5 lg:static">
@@ -132,7 +132,7 @@ export function TransitMap({ columns, cross, selected }: { columns: MapColumn[];
             <h2 className="m-0 text-md font-bold">נושאים חוצים</h2>
             <small className="text-xs text-t2">עוברים לאורך כל השלבים</small>
           </header>
-          <ol className="m-0 grid list-none gap-x-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="m-0 grid list-none gap-x-6 p-0 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7">
             {cross.map((s) => (
               <StationRow key={s.module.id} s={s} selected={s.module.id === selected} last nextCore={false} />
             ))}

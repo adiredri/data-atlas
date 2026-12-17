@@ -251,6 +251,7 @@
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
 
   --blur-*: initial;
   --blur-glass: 20px;
@@ -437,4 +438,11 @@
   --ok-ink: light-dark(#004a75, #8fd0f5);
   --bad: light-dark(#8a3200, #ffb27a);
   --bad-ink: light-dark(#7a2b00, #ffc9a0);
+}
+
+/* Very wide screens (2560 px and the like): the page column grows so content is not a narrow strip in a sea of margin. Prose keeps its own measure (max-w-prose). */
+@media (min-width: 96rem) {
+  :root {
+    --container-page: 104rem;
+  }
 }

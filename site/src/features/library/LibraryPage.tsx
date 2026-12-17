@@ -196,7 +196,7 @@ export default function LibraryPage() {
         />
       ) : (
         <>
-          <ul className={cn('m-0 grid list-none gap-3 p-0', filters.view === 'list' ? 'grid-cols-[minmax(0,1fr)]' : 'sm:grid-cols-2 xl:grid-cols-3')}>
+          <ul className={cn('m-0 grid list-none gap-3 p-0', filters.view === 'list' ? 'grid-cols-[minmax(0,1fr)]' : 'sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4')}>
             {visible.slice(0, limit).map((t) => (
               <li key={t.id} className="flex min-w-0">
                 <div className="w-full min-w-0">
