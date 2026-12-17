@@ -1,0 +1,21 @@
+id: argo-workflows
+en: Argo Workflows
+he: Argo Workflows
+kind: tool
+domains:
+- orchestration
+tier: 3
+icon: null
+aliases:
+- argo_workflows
+short: מנוע תזמור קוד פתוח שרץ על Kubernetes ומריץ כל שלב כ-container. נפוץ בצוותי ML ו-platform שכבר עובדים עם Kubernetes.
+long: null
+lessons: []
+see:
+- kubernetes
+- container
+- dag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

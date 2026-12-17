@@ -1,0 +1,21 @@
+id: virtual-machine
+en: virtual machine
+he: מכונה וירטואלית (VM)
+kind: term
+domains:
+- cloud
+tier: 1
+icon: null
+aliases:
+- virtual_machine
+short: מחשב מדומה שרץ על חומרה משותפת בענן. נותנת שליטה מלאה על מערכת ההפעלה, אבל אתה אחראי על עדכונים וניהול.
+long: null
+lessons: []
+see:
+- iaas-paas
+- container
+- serverless
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

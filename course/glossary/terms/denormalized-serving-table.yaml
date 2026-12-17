@@ -1,0 +1,22 @@
+id: denormalized-serving-table
+en: denormalized serving table
+he: טבלת הגשה מנורמלת-הפוכה
+kind: term
+domains:
+- serving-bi
+- modeling
+tier: 2
+icon: null
+aliases:
+- denormalized_serving_table
+short: טבלה שטוחה שכבר צירפה את כל הנדרש לשאילתה או לדוח, כדי שהקורא לא יעשה join. מהירה וקלה לשימוש, אבל כוללת כפילות ודורשת בנייה מחדש.
+long: null
+lessons: []
+see:
+- denormalization
+- one-big-table
+- gold-layer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

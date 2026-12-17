@@ -49,6 +49,10 @@ The library UI is `site/src/features/library/` (routes `/library` and `/term/:id
 `icons.data.json`, generated from the `icon:` slugs by `npm run gen:icons` in `site/`; a test fails when it is out of date.
 The sort "popularity" is `tier`, then entries the repo uses, then entries with an extended entry or lessons (`popularityRank` in `model.ts`).
 
+## Batch 3 (technical gaps), 2026-12-17
+
+136 technical entries from the content gap scan (`ready`, `verified` 2026-12-17). Candidates that already existed under another id or alias were skipped (for example Step Functions, IAM, Dataproc, tokenization, Lambda/Kappa). Business, insurance and career terms come in a separate batch.
+
 ## Popularity and tier: sources and limits
 
 Tiers are an editorial judgement from public signals, not a computed rank. What was actually consulted:

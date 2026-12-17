@@ -1,0 +1,21 @@
+id: big-o
+en: Big O notation
+he: סימון O גדול (Big O)
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- big_o
+short: דרך לתאר איך זמן הריצה או הזיכרון גדלים עם גודל הקלט, למשל O(n) או O(n log n). עוזר להבין למה join או מיון על נתונים גדולים כואבים.
+long: null
+lessons: []
+see:
+- scalability
+- hash-function
+- data-skew
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

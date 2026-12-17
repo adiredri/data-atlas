@@ -1,0 +1,20 @@
+id: catchup
+en: catchup
+he: השלמת הרצות (catchup)
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases: []
+short: התנהגות של scheduler שמריץ גם את מרווחי הזמן שהוחמצו מאז תאריך ההתחלה. נוח להשלמה, אבל בלי שליטה יכול להפעיל מאות הרצות.
+long: null
+lessons: []
+see:
+- backfill
+- apache-airflow
+- idempotency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

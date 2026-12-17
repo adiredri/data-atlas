@@ -1,0 +1,22 @@
+id: database-replica
+en: database replica
+he: רפליקה של בסיס נתונים
+kind: term
+domains:
+- sources
+- architecture
+tier: 2
+icon: null
+aliases:
+- database_replica
+short: עותק של בסיס נתונים תפעולי שמתעדכן אוטומטית מהראשי. שולפים ממנו נתונים כדי לא להעמיס על המערכת החיה.
+long: null
+lessons: []
+see:
+- replication
+- change-data-capture-log
+- full-load
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

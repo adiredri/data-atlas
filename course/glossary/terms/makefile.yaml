@@ -1,0 +1,20 @@
+id: makefile
+en: Makefile
+he: Makefile
+kind: tool
+domains:
+- devops
+tier: 2
+icon: null
+aliases: []
+short: קובץ שמגדיר פקודות בשם קצר, כמו make test. נותן לצוות נקודת כניסה אחידה לבנייה, בדיקות ולינטינג.
+long: null
+lessons: []
+see:
+- ci-cd
+- linting
+- command-line
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

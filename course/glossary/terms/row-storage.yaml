@@ -1,0 +1,21 @@
+id: row-storage
+en: row-based table format
+he: פורמט שורות (row format)
+kind: format
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- row_storage
+short: פורמט קובץ שבו שורה שלמה נשמרת ברצף, כמו Avro או CSV. טוב לכתיבה ולקריאת רשומות שלמות, פחות לשאילתות אנליטיות על עמודות בודדות.
+long: null
+lessons: []
+see:
+- row-oriented-storage
+- apache-avro
+- columnar-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

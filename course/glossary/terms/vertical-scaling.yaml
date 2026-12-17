@@ -1,0 +1,21 @@
+id: vertical-scaling
+en: vertical scaling
+he: הרחבה אנכית (scale up)
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- vertical_scaling
+short: 'הגדלת מכונה קיימת: יותר CPU וזיכרון. פשוטה, אבל יש תקרה ונקודת כשל יחידה.'
+long: null
+lessons: []
+see:
+- horizontal-scaling
+- scalability
+- single-point-of-failure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

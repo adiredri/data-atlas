@@ -1,0 +1,21 @@
+id: dictionary-encoding
+en: dictionary encoding
+he: קידוד מילון
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- dictionary_encoding
+short: דחיסה שמחליפה ערכים חוזרים במספרים קטנים לפי מילון. יעילה בעמודות עם מעט ערכים שונים, והיא חלק מ-Parquet.
+long: null
+lessons: []
+see:
+- run-length-encoding
+- compression
+- apache-parquet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

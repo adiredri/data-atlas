@@ -1,0 +1,21 @@
+id: airflow-operator
+en: Airflow operator
+he: Operator ב-Airflow
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- airflow_operator
+short: תבנית שמגדירה סוג משימה ב-Airflow, כמו הרצת SQL, פקודת bash או קריאה ל-API. מופע של operator בתוך DAG הוא task.
+long: null
+lessons: []
+see:
+- apache-airflow
+- dag
+- airflow-sensor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

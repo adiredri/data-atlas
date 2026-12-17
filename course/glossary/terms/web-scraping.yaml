@@ -1,0 +1,21 @@
+id: web-scraping
+en: web scraping
+he: גרידת אתרים (web scraping)
+kind: term
+domains:
+- sources
+tier: 2
+icon: null
+aliases:
+- web_scraping
+short: שליפת נתונים מדפי אתר באופן אוטומטי. שביר, כי שינוי בעיצוב שובר אותו, ויש לבדוק תנאי שימוש וחוק לפני שמשתמשים בו.
+long: null
+lessons: []
+see:
+- rest-api
+- rate-limiting
+- third-party-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

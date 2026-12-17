@@ -1,0 +1,21 @@
+id: retention-analysis
+en: retention analysis
+he: ניתוח שימור (retention)
+kind: term
+domains:
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- retention_analysis
+short: מדידה של כמה משתמשים או לקוחות נשארים פעילים לאורך זמן, בדרך כלל לפי cohort. מדד מרכזי לבריאות מוצר.
+long: null
+lessons: []
+see:
+- cohort-analysis
+- churn
+- funnel-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

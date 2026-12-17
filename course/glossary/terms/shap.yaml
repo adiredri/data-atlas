@@ -1,0 +1,20 @@
+id: shap
+en: SHAP
+he: SHAP
+kind: tool
+domains:
+- ml-ai
+tier: 3
+icon: null
+aliases: []
+short: שיטה להסביר חיזוי של מודל על ידי חלוקת התרומה של כל פיצ'ר לתוצאה לפי ערכי Shapley. נפוצה להסבר מודלי עצים.
+long: null
+lessons: []
+see:
+- explainability
+- xgboost
+- feature-engineering
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

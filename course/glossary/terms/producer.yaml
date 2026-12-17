@@ -1,0 +1,20 @@
+id: producer
+en: producer
+he: יצרן (producer)
+kind: term
+domains:
+- streaming
+tier: 1
+icon: null
+aliases: []
+short: רכיב ששולח הודעות לנושא (topic) במערכת כמו Kafka. מחליט לאיזו מחיצה ללכת ומה רמת האישור שנדרשת.
+long: null
+lessons: []
+see:
+- consumer-group
+- topic
+- kafka-partition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

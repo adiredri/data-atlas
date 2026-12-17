@@ -1,0 +1,21 @@
+id: run-length-encoding
+en: run-length encoding
+he: קידוד אורך ריצה (RLE)
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- run_length_encoding
+short: דחיסה ששומרת ערך וכמה פעמים הוא חוזר ברצף, במקום לשמור כל חזרה. עובדת היטב על עמודות ממוינות.
+long: null
+lessons: []
+see:
+- dictionary-encoding
+- compression
+- columnar-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

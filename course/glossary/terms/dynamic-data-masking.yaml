@@ -1,0 +1,21 @@
+id: dynamic-data-masking
+en: dynamic data masking
+he: מיסוך נתונים דינמי
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- dynamic_data_masking
+short: 'הסתרת ערך בעת השאילתה לפי זהות הקורא: מי שמורשה רואה אותו, והשאר רואים ****. הנתון נשמר כמות שהוא וההסתרה נעשית בזמן קריאה.'
+long: null
+lessons: []
+see:
+- data-masking
+- row-level-security
+- pii
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

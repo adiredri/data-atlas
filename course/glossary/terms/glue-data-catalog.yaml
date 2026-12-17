@@ -1,0 +1,22 @@
+id: glue-data-catalog
+en: AWS Glue Data Catalog
+he: AWS Glue Data Catalog
+kind: tool
+domains:
+- storage
+- cloud
+tier: 2
+icon: null
+aliases:
+- glue_data_catalog
+short: 'קטלוג המטא-דאטה של AWS: מחזיק סכמות ומיקומי טבלאות ש-Athena, EMR ו-Redshift Spectrum משתמשים בהן. תחליף מנוהל ל-Hive metastore.'
+long: null
+lessons: []
+see:
+- aws-glue
+- hive-metastore
+- amazon-athena
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

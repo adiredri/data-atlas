@@ -1,0 +1,21 @@
+id: idempotent-task
+en: idempotent task
+he: משימה אידמפוטנטית
+kind: term
+domains:
+- orchestration
+tier: 1
+icon: null
+aliases:
+- idempotent_task
+short: משימה שאפשר להריץ שוב ושוב עם אותה תוצאה, למשל דריסה של מחיצה או MERGE במקום INSERT. תנאי לכך ש-retry ו-backfill יהיו בטוחים.
+long: null
+lessons: []
+see:
+- idempotency
+- retry
+- backfill
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,21 @@
+id: funnel-analysis
+en: funnel analysis
+he: ניתוח משפך (funnel)
+kind: term
+domains:
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- funnel_analysis
+short: מדידה של כמה משתמשים עוברים בכל שלב של תהליך, ואיפה הם נושרים. למשל מהצעת מחיר ועד חתימה על פוליסה.
+long: null
+lessons: []
+see:
+- sales-funnel
+- conversion-rate
+- cohort-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

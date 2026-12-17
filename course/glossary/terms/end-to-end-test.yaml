@@ -1,0 +1,21 @@
+id: end-to-end-test
+en: end-to-end test
+he: בדיקת קצה לקצה (E2E)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- end_to_end_test
+short: בדיקה שמריצה תהליך שלם מהמקור ועד התוצאה, כמו pipeline על נתוני דוגמה. איטית ויקרה, ולכן מעטות מהן.
+long: null
+lessons: []
+see:
+- test-pyramid
+- integration-test
+- smoke-test
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

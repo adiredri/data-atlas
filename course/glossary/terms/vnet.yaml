@@ -1,0 +1,21 @@
+id: vnet
+en: virtual network
+he: רשת וירטואלית (VNet)
+kind: term
+domains:
+- security
+- cloud
+tier: 2
+icon: null
+aliases: []
+short: רשת פרטית ומבודדת בענן שבה משרתים ושירותים מתקשרים. ב-Azure היא VNet וב-AWS ו-GCP היא VPC.
+long: null
+lessons: []
+see:
+- private-endpoint
+- network-security-group
+- landing-zone
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

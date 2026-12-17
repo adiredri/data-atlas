@@ -1,0 +1,22 @@
+id: consistent-hashing
+en: consistent hashing
+he: גיבוב עקבי
+kind: term
+domains:
+- foundations
+- architecture
+tier: 3
+icon: null
+aliases:
+- consistent_hashing
+short: שיטת חלוקת מפתחות בין צמתים כך שהוספה או הסרה של צומת מזיזה רק חלק קטן מהמפתחות. נפוצה ב-cache מבוזר וב-NoSQL.
+long: null
+lessons: []
+see:
+- hash-function
+- sharding
+- partitioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

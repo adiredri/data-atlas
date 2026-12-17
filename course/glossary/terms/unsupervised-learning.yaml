@@ -1,0 +1,21 @@
+id: unsupervised-learning
+en: unsupervised learning
+he: למידה בלתי מונחית
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- unsupervised_learning
+short: למידה מנתונים בלי תשובות מוכנות, כדי לגלות מבנה כמו קבוצות או חריגים. למשל חלוקת לקוחות לפלחים.
+long: null
+lessons: []
+see:
+- supervised-learning
+- clustering
+- anomaly-detection
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,21 @@
+id: stream-table-duality
+en: stream-table duality
+he: דואליות זרם-טבלה
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- stream_table_duality
+short: הרעיון שטבלה היא תמונת מצב של זרם שינויים, וזרם הוא היסטוריית השינויים של טבלה. הבסיס ל-CDC, ל-materialized views ול-Kafka Streams.
+long: null
+lessons: []
+see:
+- change-data-capture-log
+- materialized-view
+- streaming-table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

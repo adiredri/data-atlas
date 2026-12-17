@@ -1,0 +1,22 @@
+id: data-storytelling
+en: data storytelling
+he: סיפור באמצעות נתונים
+kind: term
+domains:
+- serving-bi
+- business
+tier: 2
+icon: null
+aliases:
+- data_storytelling
+short: 'הצגת ניתוח כסיפור: הקשר, תובנה והמלצה לפעולה. מה שהופך תרשים נכון להחלטה שמקבלים.'
+long: null
+lessons: []
+see:
+- data-visualization
+- decision-making-with-data
+- bluf
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

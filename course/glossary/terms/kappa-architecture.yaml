@@ -1,0 +1,22 @@
+id: kappa-architecture
+en: Kappa architecture
+he: ארכיטקטורת Kappa
+kind: term
+domains:
+- architecture
+- streaming
+tier: 2
+icon: null
+aliases:
+- kappa_architecture
+short: נתיב streaming אחד שמטפל בהכל, ועיבוד מחדש נעשה בהשמעה חוזרת של הלוג. פשוטה מ-Lambda אם הלוג שומר מספיק היסטוריה.
+long: null
+lessons: []
+see:
+- lambda-architecture
+- lambda-kappa
+- apache-kafka
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

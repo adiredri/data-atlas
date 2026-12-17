@@ -1,0 +1,22 @@
+id: shared-responsibility-model
+en: shared responsibility model
+he: מודל האחריות המשותפת
+kind: term
+domains:
+- cloud
+- security
+tier: 1
+icon: null
+aliases:
+- shared_responsibility_model
+short: 'חלוקת אחריות אבטחה בין ספק הענן ללקוח: הספק מאבטח את התשתית, והלקוח את הנתונים, ההרשאות וההגדרות. ככל ששירות מנוהל יותר, האחריות של הלקוח קטנה.'
+long: null
+lessons: []
+see:
+- iaas-paas
+- least-privilege
+- cloud-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

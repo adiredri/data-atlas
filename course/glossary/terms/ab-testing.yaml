@@ -1,0 +1,22 @@
+id: ab-testing
+en: A/B testing
+he: בדיקת A/B
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- ab_testing
+short: השוואה מבוקרת בין שתי גרסאות, כשמשתמשים מחולקים אקראית ביניהן. מגדירים מראש מדד ומשך, ובודקים מובהקות סטטיסטית לפני שמסיקים.
+long: null
+lessons: []
+see:
+- statistics
+- conversion-rate
+- sampling
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

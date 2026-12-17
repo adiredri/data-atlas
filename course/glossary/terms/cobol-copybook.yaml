@@ -1,0 +1,21 @@
+id: cobol-copybook
+en: COBOL copybook
+he: COBOL copybook
+kind: format
+domains:
+- sources
+tier: 3
+icon: null
+aliases:
+- cobol_copybook
+short: 'קובץ שמתאר את מבנה הרשומה בקבצי mainframe: שדות, אורכים וטיפוסים. בלעדיו אי אפשר לפענח את הקובץ הבינארי.'
+long: null
+lessons: []
+see:
+- mainframe
+- flat-file
+- character-encoding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

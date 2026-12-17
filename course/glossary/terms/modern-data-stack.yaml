@@ -1,0 +1,21 @@
+id: modern-data-stack
+en: modern data stack
+he: ה-Modern Data Stack
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- modern_data_stack
+short: 'ערימת כלים ענניים ומודולריים: קליטה מנוהלת, מחסן בענן, dbt לטרנספורמציה וכלי BI. כל שכבה מוחלפת בנפרד.'
+long: null
+lessons: []
+see:
+- elt
+- dbt
+- data-warehouse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

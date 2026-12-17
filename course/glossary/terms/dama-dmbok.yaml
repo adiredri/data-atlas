@@ -1,0 +1,21 @@
+id: dama-dmbok
+en: DAMA-DMBOK
+he: DAMA-DMBOK
+kind: term
+domains:
+- governance
+tier: 3
+icon: null
+aliases:
+- dama_dmbok
+short: ספר ידע של ארגון DAMA שמגדיר את תחומי ניהול הנתונים, כמו ממשל, איכות, אבטחה ומטא-דאטה. מסגרת ייחוס נפוצה ל-Head of Data.
+long: null
+lessons: []
+see:
+- data-governance
+- data-strategy
+- data-maturity-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

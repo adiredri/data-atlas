@@ -1,0 +1,21 @@
+id: singer
+en: Singer
+he: Singer
+kind: tool
+domains:
+- ingestion
+- sources
+tier: 3
+icon: null
+aliases: []
+short: 'מפרט קוד פתוח לשליפת נתונים: tap קורא ממקור, target כותב ליעד, והם מדברים דרך הפלט הסטנדרטי בהודעות JSON. Meltano בנוי עליו.'
+long: null
+lessons: []
+see:
+- meltano
+- airbyte
+- json-lines
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

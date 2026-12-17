@@ -1,0 +1,22 @@
+id: dbt-tests
+en: dbt tests
+he: בדיקות dbt
+kind: term
+domains:
+- quality
+- modeling
+tier: 2
+icon: null
+aliases:
+- dbt_tests
+short: 'בדיקות איכות ב-dbt: not_null, unique, relationships ו-accepted_values, וכן בדיקות SQL מותאמות. רצות אחרי הבנייה וחוסמות מודל שנכשל.'
+long: null
+lessons: []
+see:
+- dbt
+- data-validation-test
+- great-expectations
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

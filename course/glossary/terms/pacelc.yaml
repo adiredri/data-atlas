@@ -1,0 +1,21 @@
+id: pacelc
+en: PACELC theorem
+he: משפט PACELC
+kind: term
+domains:
+- foundations
+- architecture
+tier: 3
+icon: null
+aliases: []
+short: 'הרחבה של CAP: בזמן partition בוחרים בין זמינות לעקביות, ואחרת (Else) בוחרים בין latency לעקביות. מסביר למה גם מערכת תקינה משלמת מחיר על עקביות.'
+long: null
+lessons: []
+see:
+- cap-theorem
+- latency
+- replication
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

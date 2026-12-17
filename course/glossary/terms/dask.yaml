@@ -1,0 +1,20 @@
+id: dask
+en: Dask
+he: Dask
+kind: tool
+domains:
+- processing
+tier: 3
+icon: null
+aliases: []
+short: ספריית Python לעיבוד מקבילי ומבוזר שמזכירה pandas ו-NumPy. מתאימה כשהנתונים גדולים מהזיכרון אבל לא דורשים אשכול Spark.
+long: null
+lessons: []
+see:
+- ray
+- pandas
+- distributed-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

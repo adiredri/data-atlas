@@ -1,0 +1,20 @@
+id: xgboost
+en: XGBoost
+he: XGBoost
+kind: tool
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases: []
+short: ספריית gradient boosting על עצי החלטה, ידועה בדיוק גבוה על נתונים טבלאיים. לרוב בחירה ראשונה לבעיות סיווג וחיזוי על נתונים מובנים.
+long: null
+lessons: []
+see:
+- scikit-learn
+- feature-engineering
+- overfitting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

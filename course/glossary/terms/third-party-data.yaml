@@ -1,0 +1,22 @@
+id: third-party-data
+en: third-party data
+he: נתוני צד שלישי
+kind: term
+domains:
+- sources
+- governance
+tier: 2
+icon: null
+aliases:
+- third_party_data
+short: 'נתונים שמגיעים מגורם חיצוני: ספק, רגולטור או מאגר ציבורי. צריך לבדוק רישיון, איכות, עדכניות וחוזה שימוש.'
+long: null
+lessons: []
+see:
+- data-contract
+- data-sharing-agreement
+- source-system
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

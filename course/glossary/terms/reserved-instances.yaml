@@ -1,0 +1,21 @@
+id: reserved-instances
+en: reserved instances
+he: הזמנה מראש (reserved instances)
+kind: term
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- reserved_instances
+short: התחייבות לשימוש במשאב ענן לשנה או שלוש תמורת הנחה משמעותית. משתלמת לעומס יציב, ופחות לעומס שמשתנה.
+long: null
+lessons: []
+see:
+- spot-instances
+- finops
+- cost-optimization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

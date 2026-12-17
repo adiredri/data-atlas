@@ -1,0 +1,21 @@
+id: bus-matrix
+en: bus matrix
+he: מטריצת Bus
+kind: term
+domains:
+- modeling
+tier: 2
+icon: null
+aliases:
+- bus_matrix
+short: טבלה של תהליכים עסקיים מול dimensions משותפים לפי Kimball. מראה אילו dimensions אפשר לחלוק ומשמשת כתוכנית למחסן.
+long: null
+lessons: []
+see:
+- conformed-dimension
+- kimball-vs-inmon
+- star-schema
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

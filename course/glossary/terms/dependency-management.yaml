@@ -1,0 +1,21 @@
+id: dependency-management
+en: dependency management
+he: ניהול תלויות
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- dependency_management
+short: קביעה ונעילה של הספריות שהפרויקט צריך ובאילו גרסאות, כדי שהסביבה תהיה שחזורית. קובץ lock מבטיח אותן גרסאות בכל מכונה.
+long: null
+lessons: []
+see:
+- dependency-pinning
+- dependency-conflict
+- virtual-environment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,21 @@
+id: c4-model
+en: C4 model
+he: מודל C4
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- c4_model
+short: 'דרך לתעד ארכיטקטורה בארבע רמות זום: הקשר, containers, components וקוד. עוזרת לדבר על אותה מערכת מול קהלים שונים.'
+long: null
+lessons: []
+see:
+- design-doc
+- system-design
+- adr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,21 @@
+id: caching
+en: caching
+he: שמירה במטמון (caching)
+kind: term
+domains:
+- processing
+- architecture
+tier: 1
+icon: null
+aliases: []
+short: שמירת תוצאה שכבר חושבה או נקראה במקום קרובה ומהירה כדי לא לחשב שוב. המחיר הוא נתונים שעלולים להתיישן, ולכן צריך מדיניות פקיעה.
+long: null
+lessons: []
+see:
+- cache-persist
+- cache-miss
+- latency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

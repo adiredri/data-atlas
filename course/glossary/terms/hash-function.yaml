@@ -1,0 +1,21 @@
+id: hash-function
+en: hash function
+he: פונקציית גיבוב (hash)
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- hash_function
+short: פונקציה שממירה קלט בכל אורך לערך קבוע, בלי יכולת לחזור אחורה בפועל. משמשת לחלוקה למחיצות, ל-join, לזיהוי כפילויות ולמפתחות חלופיים.
+long: null
+lessons: []
+see:
+- consistent-hashing
+- surrogate-key
+- partitioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

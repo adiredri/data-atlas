@@ -1,0 +1,20 @@
+id: utf-8
+en: UTF-8
+he: UTF-8
+kind: format
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- utf_8
+short: 'הקידוד הנפוץ של Unicode: כל תו תופס בין בית אחד לארבעה, ו-ASCII נשאר זהה. קובץ שנקרא בקידוד אחר מציג עברית מקולקלת.'
+long: null
+lessons: []
+see:
+- character-encoding
+- csv
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

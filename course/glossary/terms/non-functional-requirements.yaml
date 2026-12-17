@@ -1,0 +1,21 @@
+id: non-functional-requirements
+en: non-functional requirements
+he: דרישות לא פונקציונליות (NFR)
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- non_functional_requirements
+short: 'דרישות על איכות המערכת ולא על מה שהיא עושה: ביצועים, זמינות, אבטחה ועלות. הן שמכתיבות את רוב ההחלטות הארכיטקטוניות.'
+long: null
+lessons: []
+see:
+- sla-vs-slo
+- scalability
+- trade-off
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

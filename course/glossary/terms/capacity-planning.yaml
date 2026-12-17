@@ -1,0 +1,22 @@
+id: capacity-planning
+en: capacity planning
+he: תכנון קיבולת
+kind: term
+domains:
+- architecture
+- devops
+tier: 2
+icon: null
+aliases:
+- capacity_planning
+short: הערכת המשאבים שהמערכת תצטרך בעתיד לפי צמיחה בנפח ובעומס. מונעת גם קריסה וגם בזבוז.
+long: null
+lessons: []
+see:
+- capacity-estimation
+- autoscaling
+- finops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'
