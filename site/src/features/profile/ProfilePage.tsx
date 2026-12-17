@@ -153,7 +153,7 @@ export default function ProfilePage() {
   return (
     <div className="mx-auto grid w-full max-w-form gap-8 pb-24 pt-2 lg:pb-12 lg:pt-6">
       <PhoneNavBar title="הפרופיל שלי" heading to="/" end={<AppLink to="/me/settings" className="text-sm font-semibold">הגדרות</AppLink>} />
-      <h1 className="sr-only">הפרופיל שלי</h1>
+      <h1 className="hidden lg:sr-only lg:block">הפרופיל שלי</h1>
       <header className="grid justify-items-center gap-4 text-center sm:grid-cols-[auto_1fr] sm:items-center sm:justify-items-stretch sm:text-start">
         <ProfileAvatar preset={draft?.avatar ?? profile?.avatar ?? 'a01'} path={profile?.avatar_path} size="xl" />
         <div className="grid gap-2">
