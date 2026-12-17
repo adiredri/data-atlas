@@ -1,0 +1,38 @@
+lesson: m48-l1
+questions:
+- id: q1
+  q: איזה שירות הוא המקביל הקרוב ביותר ל-ADLS Gen2 עם namespace היררכי, כפי שמוגדר ב-Terraform שלנו?
+  options:
+  - text: אחסון אובייקטים כמו S3 או Cloud Storage, שבהם התיקיות הן קידומת בשם ולא אובייקט אמיתי.
+    correct: true
+    explain: נכון. בשלושת העננים האחסון הוא אחסון אובייקטים, וההבדל הוא איך כל אחד מטפל בתיקיות ובשינוי שם.
+  - text: מסד נתונים יחסי מנוהל.
+    correct: false
+    explain: אחסון אובייקטים הוא קבצים בדלי, לא טבלאות במסד.
+  - text: דיסק מחובר למכונה וירטואלית.
+    correct: false
+    explain: דיסק מחובר למכונה אחת, ואילו הלייקהאוס צריך אחסון משותף לכל האשכולות.
+- id: q2
+  q: מה הדבר שהכי קשה להעביר בין ענן לענן בפלטפורמה כמו שלנו?
+  options:
+  - text: קבצי Parquet וטבלאות Delta.
+    correct: false
+    explain: הפורמטים פתוחים וקריאים בכל ענן, ולכן הם הכי ניידים.
+  - text: הרשאות, זהויות וחיבורי רשת.
+    correct: true
+    explain: נכון. כל ענן בונה אותם אחרת, ושם רוב העבודה בפועל.
+  - text: קוד ה-PySpark של הטרנספורמציות.
+    correct: false
+    explain: Spark רץ זהה על EMR, Dataproc ו-Databricks בכל ענן, בהבדלים קטנים.
+- id: q3
+  q: למה ההחלטה הראשונה בפרויקט הייתה להתחיל מ-Databricks Free Edition ולא מענן אחד מהשלושה?
+  options:
+  - text: כי ל-Free Edition יש SLA ברמה גבוהה.
+    correct: false
+    explain: אין לו SLA, ולכן לא מציגים אותו כייצור.
+  - text: כי הוא בלי עלות ובלי כרטיס אשראי, והלמידה לא תלויה בבחירת ספק.
+    correct: true
+    explain: נכון. ADR 0004 קובע ש-Azure נשאר כנתיב מתועד לסביבה בתשלום.
+  - text: כי הוא הענן היחיד שתומך ב-Unity Catalog.
+    correct: false
+    explain: Unity Catalog זמין בכל שלושת העננים.

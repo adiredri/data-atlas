@@ -12,7 +12,8 @@ aliases:
 - amazon_web_services
 short: 'ענן הציבורי הגדול בעולם, עם הכי הרבה שירותים: S3, Glue, EMR, Redshift, Athena ו-Kinesis.'
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - amazon-s3
 - amazon-redshift

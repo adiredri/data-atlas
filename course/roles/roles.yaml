@@ -35,6 +35,7 @@ skills:
   - {id: ai-architect, he: AI Solution Architect, en: "AI solution architecture", module: m45}
   - {id: dbt, he: "dbt והנדסת אנליטיקה", en: "dbt and analytics engineering", module: m46}
   - {id: databases-distributed, he: "מסדי נתונים ומערכות מבוזרות", en: "Databases and distributed systems", module: m26}
+  - {id: second-cloud, he: "ענן שני: AWS ו-GCP", en: "A second cloud (AWS and GCP)", module: m48}
   - {id: git, he: "Git ו-GitHub", en: "Git and GitHub", module: m50}
   - {id: sql, he: SQL, en: "SQL", module: null, modules: [m20, m21, m22, m23, m24, m25]}
   - {id: python, he: Python, en: "Python", module: null, modules: [m30, m31, m32, m33, m34, m35]}
@@ -74,6 +75,7 @@ roles:
       "m45": 2
       "m46": 2
       "m26": 1
+      "m48": 1
       "m50": 2
     extra: {sql: 3, python: 3, finance: 1}
   - id: analyst
@@ -110,6 +112,7 @@ roles:
       "m45": 2
       "m46": 1
       "m26": 1
+      "m48": 0
       "m50": 1
     extra: {sql: 3, python: 1, finance: 1}
   - id: analytics_engineer
@@ -146,6 +149,7 @@ roles:
       "m45": 2
       "m46": 3
       "m26": 2
+      "m48": 1
       "m50": 2
     extra: {sql: 3, python: 2, finance: 1}
   - id: engineer
@@ -182,6 +186,7 @@ roles:
       "m45": 3
       "m46": 2
       "m26": 3
+      "m48": 2
       "m50": 3
     extra: {sql: 3, python: 3, finance: 1}
   - id: platform
@@ -218,6 +223,7 @@ roles:
       "m45": 3
       "m46": 1
       "m26": 3
+      "m48": 3
       "m50": 3
     extra: {sql: 1, python: 3, finance: 1}
   - id: architect
@@ -254,6 +260,7 @@ roles:
       "m45": 3
       "m46": 2
       "m26": 3
+      "m48": 3
       "m50": 2
     extra: {sql: 3, python: 2, finance: 2}
   - id: head
@@ -290,6 +297,7 @@ roles:
       "m45": 2
       "m46": 1
       "m26": 2
+      "m48": 2
       "m50": 1
     extra: {sql: 1, python: 1, finance: 3}
   - id: ai_architect
@@ -326,5 +334,6 @@ roles:
       "m45": 3
       "m46": 0
       "m26": 1
+      "m48": 1
       "m50": 2
     extra: {sql: 1, python: 2, finance: 2}

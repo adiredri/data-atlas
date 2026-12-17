@@ -10,7 +10,8 @@ icon: googledataflow
 aliases: []
 short: שירות מנוהל להרצת צינורות Apache Beam בעיבוד אצווה וזרם ב-GCP.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - apache-beam
 - stream-processing

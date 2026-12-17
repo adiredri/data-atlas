@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: orchestrator של AWS שמגדיר זרימה כמכונת מצבים ומחבר שירותים. חלופה לתזמור ברמת שירותי ענן.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - orchestration
 - aws-lambda

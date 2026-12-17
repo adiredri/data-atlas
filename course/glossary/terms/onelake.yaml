@@ -1,0 +1,21 @@
+id: onelake
+en: OneLake
+he: OneLake
+kind: tool
+domains:
+- storage
+- cloud
+tier: 3
+icon: null
+aliases:
+- one lake
+- onelake
+short: אגם הנתונים הלוגי האחד של Microsoft Fabric, בפורמט Delta. קיצורי דרך מאפשרים לקרוא נתונים ממקומות אחרים בלי להעתיק אותם.
+long: null
+lessons:
+- m48-l3
+see:
+- microsoft-fabric
+- delta-lake
+status: ready
+verified: '2026-12-17'

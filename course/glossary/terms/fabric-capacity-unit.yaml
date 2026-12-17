@@ -1,0 +1,22 @@
+id: fabric-capacity-unit
+en: Fabric capacity unit
+he: יחידת קיבולת ב-Fabric
+kind: term
+domains:
+- cloud
+- serving-bi
+tier: 3
+icon: null
+aliases:
+- CU
+- capacity unit
+- fabric_capacity_unit
+short: יחידת המדידה של קיבולת ב-Microsoft Fabric. כל העומסים של ה-capacity חולקים את אותן יחידות, ולכן עומס כבד יכול להאט עומסים אחרים.
+long: null
+lessons:
+- m48-l3
+see:
+- microsoft-fabric
+- finops
+status: ready
+verified: '2026-12-17'

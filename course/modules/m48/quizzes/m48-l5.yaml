@@ -1,0 +1,38 @@
+lesson: m48-l5
+questions:
+- id: q1
+  q: מה הדרך הזולה ביותר להיות פחות תלויים בספק?
+  options:
+  - text: פורמטים פתוחים, קטלוג אחד ותשתית ככתובת בקוד.
+    correct: true
+    explain: נכון. אלה מקטינים עלות מעבר בלי להריץ שני עננים.
+  - text: להריץ כל עומס בשני עננים.
+    correct: false
+    explain: זה יקר בגלל יציאת נתונים וצוות כפול.
+  - text: להימנע מכל שירות מנוהל.
+    correct: false
+    explain: זה מעלה את העלות של התפעול.
+- id: q2
+  q: למה קוראים טבלה בשם `catalog.schema.table` ולא בנתיב קובץ?
+  options:
+  - text: כי הקטלוג מסתיר את מיקום הנתונים, והקוד לא משתנה כשעוברים.
+    correct: true
+    explain: נכון. זה מה ש-table_ref עושה בפרויקט.
+  - text: כי נתיב קובץ לא עובד בספארק.
+    correct: false
+    explain: נתיב עובד, אבל מקשה על ניידות.
+  - text: כי כך הטבלה מהירה יותר.
+    correct: false
+    explain: הביצועים אותו דבר.
+- id: q3
+  q: מה תפקיד Lake Formation, Dataplex ו-Purview?
+  options:
+  - text: ממשל ונראות על נתונים בענן, כל אחד בענן שלו.
+    correct: true
+    explain: נכון. אלה כלי ממשל של AWS, GCP ו-Microsoft, ולכן קטלוג ממשל משותף בין עננים דורש בחירה.
+  - text: הם מנועי SQL.
+    correct: false
+    explain: הם כלי ממשל, לא מנועי שאילתות.
+  - text: הם שירותי הזרמה.
+    correct: false
+    explain: הזרמה היא נושא אחר.

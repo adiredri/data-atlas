@@ -11,7 +11,8 @@ aliases:
 - סנובלייק
 short: מחסן נתונים מנוהל שמפריד בין אחסון לחישוב. פשוט מאוד לתפעול, ומתחרה מרכזי של Databricks.
 long: library/snowflake.md
-lessons: []
+lessons:
+- m48-l3
 see:
 - databricks
 - google-bigquery

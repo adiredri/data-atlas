@@ -13,7 +13,8 @@ aliases:
 - google_bigquery
 short: 'מחסן serverless של Google: מריצים SQL ומשלמים לפי כמות הנתונים שנסרקו.'
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - snowflake
 - google-cloud-platform

@@ -12,7 +12,8 @@ aliases:
 - google_cloud_platform
 short: 'הענן של Google, חזק במיוחד באנליטיקה וב-AI: BigQuery, Dataflow, Pub/Sub ו-Vertex AI.'
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - google-bigquery
 - google-pubsub

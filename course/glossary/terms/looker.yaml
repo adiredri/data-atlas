@@ -11,7 +11,8 @@ aliases:
 short: כלי BI של Google Cloud שמבוסס על שכבה סמנטית מוגדרת בקוד (LookML), כך שכל הדוחות משתמשים באותם
   מדדים.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - semantic-layer
 - google-cloud-platform
