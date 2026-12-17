@@ -99,7 +99,7 @@ export default function BankPage() {
   return (
     <AreaPage title="בנק שאלות" lead="סננו לפי סבב, רמה ותפקיד, פתחו שאלה וענו לפני שאתם מציצים בתשובה." nav={INTERVIEW_NAV} navLabel="דפי חדר הראיונות">
       <Panel>
-        {roles.status === 'ready' && <RolePicker roles={roles.data.roles} value={roleId} onChange={setRoleId} />}
+        {roles.status === 'ready' && <RolePicker variant="menu" roles={roles.data.roles} value={roleId} onChange={setRoleId} />}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-4">
           <label className="grid gap-1 text-sm font-semibold">
             סבב

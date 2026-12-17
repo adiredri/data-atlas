@@ -37,7 +37,7 @@ export default function InterviewPage() {
     body = (
       <>
         <Section id="role" title="לאיזה תפקיד אתם מתכוננים?" hint={role.summary}>
-          <RolePicker roles={list} value={role.id} onChange={setRoleId} />
+          <RolePicker variant="menu" roles={list} value={role.id} onChange={setRoleId} />
         </Section>
         <section aria-label="מוכנות" className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">
           <Panel>

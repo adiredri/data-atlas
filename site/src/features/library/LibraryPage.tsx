@@ -1,8 +1,22 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookOpen, Briefcase, Layers, Search, SearchX, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
+import { BookOpen, Briefcase, Layers, SearchX, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
 import { loadRoles } from '@/features/progress/lib/content';
-import { Button, EmptyState, IconButton, IconExpand, Modal, SegmentedControl, SkeletonBlock, Switch, useDevice } from '@/ui';
+import {
+  Button,
+  EmptyState,
+  IconButton,
+  IconExpand,
+  ListToolbar,
+  Modal,
+  Page,
+  PageHeader,
+  SearchField,
+  SegmentedControl,
+  SkeletonBlock,
+  Switch,
+  useDevice,
+} from '@/ui';
 import { cn } from '@/ui/cn';
 import './library.css';
 import { loadDomains, loadGlossary } from './data';
@@ -31,8 +45,8 @@ import { useAsync } from './useAsync';
 const PAGE = 80;
 const SPLIT_KEY = 'atlas:gloss-w';
 const SPLIT_MIN = 300;
-const SPLIT_MAX = 560;
-const SPLIT_DEFAULT = 380;
+const SPLIT_MAX = 480;
+const SPLIT_DEFAULT = 360;
 
 const readWidth = () => {
   try {
@@ -62,10 +76,20 @@ function Pill({ pressed, onClick, children, disabled }: { pressed: boolean; onCl
 }
 
 const triggerCls =
-  'motion-spring hover-lift flex h-touch min-w-0 flex-1 items-center gap-2 rounded-full border-0 bg-fill px-4 text-sm font-semibold text-t1 lg:h-ctl lg:max-w-56';
+  'motion-spring hover-lift flex h-touch min-w-0 flex-1 items-center gap-2 rounded-full border-0 bg-fill px-4 text-sm font-semibold text-t1 lg:h-ctl lg:max-w-48';
 
 /** A list of entries as one inset group, with the keys-of-a-piano hover on its rows. */
-function Group({ label, items, ...rest }: { label?: string; items: GlossaryTerm[]; icons: Parameters<typeof EntryRow>[0]['icons']; selected?: string; onSelect?: (id: string) => void }) {
+function Group({
+  label,
+  items,
+  ...rest
+}: {
+  label?: string;
+  items: GlossaryTerm[];
+  icons: Parameters<typeof EntryRow>[0]['icons'];
+  selected?: string;
+  onSelect?: (id: string) => void;
+}) {
   return (
     <section aria-label={label} className="grid gap-1.5">
       {label && <h2 className="px-2 text-sm font-semibold text-t2">{label}</h2>}
@@ -82,7 +106,15 @@ function Group({ label, items, ...rest }: { label?: string; items: GlossaryTerm[
 
 export default function LibraryPage() {
   const [tick, setTick] = useState(0);
-  const glossary = useAsync(`glossary:${tick}`, async () => ({ terms: await loadGlossary(), domains: await loadDomains(), roles: await loadRoles().catch(() => ({ id: 'roles' as const, skills: [], roles: [] })) }));
+  const glossary = useAsync(`glossary:${tick}`, async () => ({
+    terms: await loadGlossary(),
+    domains: await loadDomains(),
+    roles: await loadRoles().catch(() => ({
+      id: 'roles' as const,
+      skills: [],
+      roles: [],
+    })),
+  }));
   const icons = useIcons();
   const device = useDevice();
   const split = device !== 'phone';
@@ -111,7 +143,14 @@ export default function LibraryPage() {
 
   if (glossary.status === 'loading') return <SkeletonBlock lines={8} className="py-6" onRetry={() => setTick((n) => n + 1)} />;
   if (glossary.status === 'failed')
-    return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את המילון" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>} />;
+    return (
+      <EmptyState
+        icon={<TriangleAlert />}
+        title="לא הצלחנו לטעון את המילון"
+        hint="בדקו את החיבור ונסו שוב."
+        action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>}
+      />
+    );
 
   const { terms, domains, roles } = glossary.value;
   const roleDef = roles.roles.find((r) => r.id === filters.role);
@@ -142,8 +181,24 @@ export default function LibraryPage() {
         />
       ) : (
         <>
-          {tools.length > 0 && <Group label={concepts.length > 0 ? 'כלים' : undefined} items={tools} icons={icons} selected={selected ?? ''} {...(split ? { onSelect: setSel } : {})} />}
-          {concepts.length > 0 && <Group label={tools.length > 0 ? 'מושגים' : undefined} items={concepts} icons={icons} selected={selected ?? ''} {...(split ? { onSelect: setSel } : {})} />}
+          {tools.length > 0 && (
+            <Group
+              label={concepts.length > 0 ? 'כלים' : undefined}
+              items={tools}
+              icons={icons}
+              selected={selected ?? ''}
+              {...(split ? { onSelect: setSel } : {})}
+            />
+          )}
+          {concepts.length > 0 && (
+            <Group
+              label={tools.length > 0 ? 'מושגים' : undefined}
+              items={concepts}
+              icons={icons}
+              selected={selected ?? ''}
+              {...(split ? { onSelect: setSel } : {})}
+            />
+          )}
           {visible.length > limit && (
             <div className="flex justify-center">
               <Button variant="secondary" onClick={() => setShown({ key, n: limit + PAGE })}>
@@ -156,43 +211,34 @@ export default function LibraryPage() {
     </div>
   );
 
+  const count = visible.length === terms.length ? `${terms.length} ערכים` : `${visible.length} מתוך ${terms.length} ערכים`;
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 pb-6">
-      <header className="grid gap-1 max-lg:sr-only">
-        <h1 className="text-2xl font-semibold lg:text-3xl">מילון וספרייה</h1>
-        <p className="max-w-prose text-t2">
-          {terms.length} מונחים, כלים, שפות ופורמטים, בעברית ובאנגלית. חפשו לפי שם, כינוי או הגדרה.
-        </p>
-      </header>
-
-      <label className="flex h-touch items-center gap-2 rounded-full bg-fill px-4 lg:h-ctl">
-        <Search className="size-5 shrink-0 text-t3" aria-hidden="true" />
-        <span className="sr-only">חיפוש במילון</span>
-        <input
-          type="search"
-          value={filters.q}
-          onChange={(e) => set({ q: e.target.value })}
-          placeholder="חיפוש מושג או כלי"
-          className="min-w-0 flex-1 border-0 bg-transparent text-base text-t1 outline-none placeholder:text-t3"
-        />
-      </label>
-
-      <SegmentedControl
-        label="סוג ערך"
-        value={filters.group}
-        onValueChange={(v) => set({ group: v as Filters['group'] })}
-        className="sm:w-full lg:w-fit"
-        items={[
-          { value: 'all', label: 'הכול' },
-          { value: 'tools', label: 'כלים' },
-          { value: 'concepts', label: 'מושגים' },
-        ]}
+    <Page kind="split" className="pb-6">
+      <PageHeader
+        hideTitleOnPhone
+        title="מילון וספרייה"
+        lead={`${terms.length} מונחים, כלים, שפות ופורמטים, בעברית ובאנגלית.`}
+        actions={<SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="חיפוש מושג או כלי" />}
       />
 
-      <div className="flex gap-3">
+      <ListToolbar count={split ? count : undefined}>
+        <SegmentedControl
+          label="סוג ערך"
+          value={filters.group}
+          onValueChange={(v) => set({ group: v as Filters['group'] })}
+          className="max-sm:w-full"
+          items={[
+            { value: 'all', label: 'הכול' },
+            { value: 'tools', label: 'כלים' },
+            { value: 'concepts', label: 'מושגים' },
+          ]}
+        />
         <button type="button" aria-haspopup="dialog" onClick={() => setSheet('domain')} className={triggerCls}>
           <Layers className="size-4.5 shrink-0" aria-hidden="true" />
-          <span className="truncate">תחום{filters.domains.length > 0 ? ` · ${filters.domains.length}` : ''}</span>
+          <span className="truncate">
+            תחום
+            {filters.domains.length > 0 ? ` · ${filters.domains.length}` : ''}
+          </span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
         <button type="button" aria-haspopup="dialog" onClick={() => setSheet('role')} className={triggerCls}>
@@ -200,46 +246,57 @@ export default function LibraryPage() {
           <span className="truncate">תפקיד{filters.role !== 'all' ? ' · 1' : ''}</span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
-        <IconButton label={moreCount > 0 ? `עוד סינון (${moreCount})` : 'עוד סינון'} aria-haspopup="dialog" variant="quiet" onClick={() => setSheet('more')} className="shrink-0 bg-fill">
+        <IconButton
+          label={moreCount > 0 ? `עוד סינון (${moreCount})` : 'עוד סינון'}
+          aria-haspopup="dialog"
+          variant="quiet"
+          onClick={() => setSheet('more')}
+          className="shrink-0 bg-fill"
+        >
           <SlidersHorizontal />
         </IconButton>
-      </div>
+      </ListToolbar>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <span role="status" className="text-sm text-t2">
-          {visible.length === terms.length ? `${terms.length} ערכים` : `${visible.length} מתוך ${terms.length} ערכים`}
-        </span>
-        {roleDef && (
-          <button
-            type="button"
-            aria-label={`הסר את התפקיד ${roleDef.he}`}
-            onClick={() => set({ role: 'all' })}
-            className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
-          >
-            {roleDef.he}
-            <X className="size-3.5" aria-hidden="true" />
-          </button>
-        )}
-        {filters.domains.map((d) => (
-          <button
-            key={d}
-            type="button"
-            aria-label={`הסר את התחום ${domLabel(d)}`}
-            onClick={() => set({ domains: filters.domains.filter((x) => x !== d) })}
-            className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
-          >
-            {domLabel(d)}
-            <X className="size-3.5" aria-hidden="true" />
-          </button>
-        ))}
-      </div>
+      {!split && (
+        <p role="status" className="text-sm text-t2 tabular-nums">
+          {count}
+        </p>
+      )}
+
+      {(roleDef || filters.domains.length > 0) && (
+        <div className="flex flex-wrap items-center gap-2">
+          {roleDef && (
+            <button
+              type="button"
+              aria-label={`הסר את התפקיד ${roleDef.he}`}
+              onClick={() => set({ role: 'all' })}
+              className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
+            >
+              {roleDef.he}
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
+          )}
+          {filters.domains.map((d) => (
+            <button
+              key={d}
+              type="button"
+              aria-label={`הסר את התחום ${domLabel(d)}`}
+              onClick={() => set({ domains: filters.domains.filter((x) => x !== d) })}
+              className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
+            >
+              {domLabel(d)}
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      )}
 
       {split ? (
         <div ref={wrap} className="grid items-start gap-0" style={{ gridTemplateColumns: `${width}px 1rem minmax(0,1fr)` }}>
           {list}
           <Divider width={width} onChange={saveWidth} wrap={wrap} />
           <aside aria-label="פרטי הערך" className="sticky top-4 split-panel min-w-0 overflow-y-auto rounded-xl border border-bd bg-fill-2 p-4">
-            {selected ? <TermView key={selected} id={selected} /> : null}
+            <div className="mx-auto max-w-read">{selected ? <TermView key={selected} id={selected} /> : null}</div>
           </aside>
         </div>
       ) : (
@@ -270,9 +327,16 @@ export default function LibraryPage() {
         </div>
       </Modal>
       <Modal open={sheet === 'more'} onOpenChange={(o) => !o && setSheet(null)} title="עוד סינון" hideClose fit>
-        <MorePicker filters={filters} set={set} letters={letterCounts(items, filters, filters.script, roleMods)} count={visible.length} onDone={() => setSheet(null)} reset={() => setParams({}, { replace: true })} />
+        <MorePicker
+          filters={filters}
+          set={set}
+          letters={letterCounts(items, filters, filters.script, roleMods)}
+          count={visible.length}
+          onDone={() => setSheet(null)}
+          reset={() => setParams({}, { replace: true })}
+        />
       </Modal>
-    </div>
+    </Page>
   );
 }
 
@@ -315,7 +379,11 @@ function Divider({ width, onChange, wrap }: { width: number; onChange: (w: numbe
 function SheetTop({ onReset, label }: { onReset: () => void; label?: string }) {
   return (
     <div className="flex justify-end">
-      <button type="button" onClick={onReset} className="min-h-touch rounded-full border-0 bg-transparent px-2 text-base font-semibold text-pri-ink lg:min-h-ctl">
+      <button
+        type="button"
+        onClick={onReset}
+        className="min-h-touch rounded-full border-0 bg-transparent px-2 text-base font-semibold text-pri-ink lg:min-h-ctl"
+      >
         {label ?? 'איפוס'}
       </button>
     </div>
@@ -335,8 +403,23 @@ function DoneButton({ count, onDone }: { count: number; onDone: () => void }) {
 }
 
 /** Several domains at once (board P-17, D-07): any entry in any chosen domain shows. */
-function DomainPicker({ filters, set, counts, count, onDone }: { filters: Filters; set: (p: Partial<Filters>) => void; counts: ReturnType<typeof domainCounts>; count: number; onDone: () => void }) {
-  const toggle = (id: string) => set({ domains: filters.domains.includes(id) ? filters.domains.filter((d) => d !== id) : [...filters.domains, id] });
+function DomainPicker({
+  filters,
+  set,
+  counts,
+  count,
+  onDone,
+}: {
+  filters: Filters;
+  set: (p: Partial<Filters>) => void;
+  counts: ReturnType<typeof domainCounts>;
+  count: number;
+  onDone: () => void;
+}) {
+  const toggle = (id: string) =>
+    set({
+      domains: filters.domains.includes(id) ? filters.domains.filter((d) => d !== id) : [...filters.domains, id],
+    });
   return (
     <div className="grid gap-4 pb-1">
       <SheetTop onReset={() => set({ domains: [] })} />
@@ -352,7 +435,21 @@ function DomainPicker({ filters, set, counts, count, onDone }: { filters: Filter
   );
 }
 
-function MorePicker({ filters, set, letters, count, onDone, reset }: { filters: Filters; set: (p: Partial<Filters>) => void; letters: Map<string, number>; count: number; onDone: () => void; reset: () => void }) {
+function MorePicker({
+  filters,
+  set,
+  letters,
+  count,
+  onDone,
+  reset,
+}: {
+  filters: Filters;
+  set: (p: Partial<Filters>) => void;
+  letters: Map<string, number>;
+  count: number;
+  onDone: () => void;
+  reset: () => void;
+}) {
   const list: string[] = filters.script === 'he' ? HE_LETTERS : EN_LETTERS;
   return (
     <div className="grid gap-5 pb-1">

@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { Check, Target } from 'lucide-react';
 import { AppLink, IconEnter, IsoNode } from '@/ui';
 import { cn } from '@/ui/cn';
@@ -21,6 +22,8 @@ interface Props {
   difficulty: Difficulty;
   interview?: boolean;
   solved: boolean;
+  /** the language's icon for an open exercise (SQL, Python, Git); falls back to a target */
+  icon?: ComponentType<{ className?: string }>;
   className?: string;
 }
 
@@ -29,7 +32,7 @@ interface Props {
  * (a green check once solved, an orange target while open), then the title and a line with the difficulty and number,
  * and a chevron pointing left at the end.
  */
-export function ProblemRow({ to, number, title, difficulty, interview, solved, className }: Props) {
+export function ProblemRow({ to, number, title, difficulty, interview, solved, icon: Icon = Target, className }: Props) {
   return (
     <AppLink
       to={to}
@@ -39,11 +42,8 @@ export function ProblemRow({ to, number, title, difficulty, interview, solved, c
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn('grid size-12 shrink-0 place-items-center rounded-md text-on-sys', solved ? 'bg-sys-green' : 'bg-sys-orange')}
-      >
-        {solved ? <Check className="size-6" strokeWidth={3} /> : <Target className="size-6" />}
+      <span aria-hidden="true" className={cn('grid size-12 shrink-0 place-items-center rounded-md text-on-sys', solved ? 'bg-sys-green' : 'bg-sys-orange')}>
+        {solved ? <Check className="size-6" strokeWidth={3} /> : <Icon className="size-6" />}
       </span>
       <span className="grid min-w-0 flex-1 gap-1.5">
         <span className="text-md font-semibold leading-snug">

@@ -31,7 +31,7 @@ function Block({ label, children, className }: { label: string; children: React.
 
 /** A tag in the header: grey for the kind, navy tint for the domain. */
 function Tag({ children, to, navy }: { children: React.ReactNode; to?: string; navy?: boolean }) {
-  const cls = cn('inline-flex rounded-full px-3 py-1 text-xs font-semibold no-underline', navy ? 'bg-pri-s text-pri-ink' : 'bg-fill text-t2');
+  const cls = cn('inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold no-underline', navy ? 'bg-pri-s text-pri-ink' : 'bg-fill text-t2');
   return to ? (
     <AppLink to={to} className={cls}>
       {children}
@@ -87,10 +87,10 @@ export function TermView({ id }: { id: string }) {
   const logo = hasLogo(t);
   return (
     <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
-      <header className="grid justify-items-center gap-3 text-center">
+      <header className="grid justify-items-center gap-2 text-center">
         <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="lg" solid />
         <div className="grid gap-0.5">
-          <h1 className="font-display text-3xl leading-tight font-bold lg:text-4xl">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
+          <h1 className="font-display text-2xl leading-tight font-bold lg:text-3xl">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
           {!sameName(t) && (logo ? <div className="text-md text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-mono text-sm text-t2">{t.en}</Ltr>)}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-1.5">

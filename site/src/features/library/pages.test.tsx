@@ -67,6 +67,7 @@ describe('LibraryPage', () => {
     expect(screen.getByRole('link', { name: /תזמור/ })).toHaveAttribute('href', '/term/orchestration');
 
     fireEvent.change(screen.getByRole('searchbox', { name: 'חיפוש במילון' }), { target: { value: '' } });
+    await waitFor(() => expect(screen.getByText('3 ערכים')).toBeInTheDocument());
     fireEvent.click(screen.getByRole('radio', { name: 'כלים' }));
     await waitFor(() => expect(screen.getByText('1 מתוך 3 ערכים')).toBeInTheDocument());
     expect(screen.getByRole('link', { name: /Delta Lake/ })).toBeInTheDocument();
@@ -130,9 +131,9 @@ describe('LibraryPage', () => {
     expect(await within(panel).findByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
     const sep = screen.getByRole('separator', { name: 'רוחב הרשימה' });
     fireEvent.keyDown(sep, { key: 'ArrowLeft' });
-    expect(sep).toHaveAttribute('aria-valuenow', '396');
+    expect(sep).toHaveAttribute('aria-valuenow', '376');
     fireEvent.doubleClick(sep);
-    expect(sep).toHaveAttribute('aria-valuenow', '380');
+    expect(sep).toHaveAttribute('aria-valuenow', '360');
   });
 });
 
