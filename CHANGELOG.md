@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Fixed
+- The launch page counted 260 exercises; it now says 297 (147 SQL, 120 Python, 30 Git).
+
 ## [0.2.0] - 2026-12-17
 
 ### Changed

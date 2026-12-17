@@ -10,7 +10,7 @@ const AREAS = ["מסלול לימוד", "זירת תרגול", "הפרויקט",
 const STATS = [
   ["223", "שיעורים"],
   ["1,088", "מושגים"],
-  ["260", "תרגילים"],
+  ["297", "תרגילים"],
 ] as const;
 
 /** Where to go after signing in: the page the visitor asked for (`?next=`), never another site and never this page. */
