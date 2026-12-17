@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { BookOpen, Boxes, ChartNoAxesColumn, Database, FileCode2, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound } from 'lucide-react';
+import { BookOpen, Boxes, CircleHelp, ChartNoAxesColumn, Database, FileCode2, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound } from 'lucide-react';
 import type { Domain, NavItem } from '@/ui';
 import type { Tone } from '@/ui/shell/Nav';
 
@@ -23,6 +23,7 @@ export interface Area {
 
 export const AREAS: Area[] = [
   { id: 'home', tone: 'blue', path: '/', label: 'בית', icon: <House />, blurb: 'ממשיכים מאיפה שעצרת', domain: 'foundations', sidebar: true, tab: { label: 'בית', order: 1 } },
+  { id: 'guide', tone: 'teal', path: '/guide', label: 'מדריך לאתר', icon: <CircleHelp />, blurb: 'מה יש בכל אזור ומאיפה מתחילים', domain: 'foundations', sidebar: true },
   { id: 'path', tone: 'indigo', group: 'למידה', path: '/path', label: 'מסלול', icon: <MapIcon />, blurb: 'יותר מ-35 מודולים, מ-BI אל הנדסת נתונים ועד ארכיטקטורה', domain: 'foundations', sidebar: true, tab: { label: 'מסלול', order: 2 } },
   { id: 'sql', tone: 'orange', group: 'למידה', path: '/sql', label: 'SQL', icon: <Database />, blurb: 'שש רמות, מ-SELECT ועד חלונות ו-MERGE', domain: 'serving', sidebar: true },
   { id: 'python', tone: 'green', group: 'למידה', path: '/python', label: 'Python', icon: <FileCode2 />, blurb: 'שפה, ספריות נתונים ותרגול הנדסי', domain: 'processing', sidebar: true },
