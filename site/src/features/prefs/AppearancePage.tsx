@@ -1,5 +1,5 @@
 import { Accessibility, Keyboard } from 'lucide-react';
-import { AppLink, Button } from '@/ui';
+import { AppLink, Button, PhoneNavBar } from '@/ui';
 import { openShortcuts } from './events';
 import { PrefsForm } from './PrefsForm';
 
@@ -7,8 +7,9 @@ import { PrefsForm } from './PrefsForm';
 export default function AppearancePage() {
   return (
     <div className="mx-auto grid max-w-2xl gap-5 py-6">
+      <PhoneNavBar title="נראות ונגישות" heading to="/me/settings" />
       <header className="grid gap-1.5">
-        <h1 className="m-0 flex items-center gap-2 text-2xl font-bold text-t1">
+        <h1 className="m-0 hidden items-center gap-2 text-2xl lg:flex font-bold text-t1">
           <Accessibility className="size-6" aria-hidden="true" />
           נראות ונגישות
         </h1>
