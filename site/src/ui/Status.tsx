@@ -1,4 +1,5 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Check } from 'lucide-react';
 import { cn } from './cn';
 import { Button } from './Button';
 import { IsoNode } from './bidi';
@@ -13,53 +14,65 @@ export function ProgressBar({ value, label, className }: { value: number; label?
       aria-valuemax={100}
       aria-valuenow={v}
       aria-label={label ?? 'התקדמות'}
-      className={cn('h-bar w-full overflow-hidden rounded-full bg-s2', className)}
+      className={cn('h-2 w-full overflow-hidden rounded-full bg-fill', className)}
     >
       <i className="block h-full rounded-[inherit] bg-pri motion-layer transition-[width]" style={{ width: `${v}%` }} />
     </div>
   );
 }
 
-const RING_R = 27;
+const RING_R = 28;
 const RING_C = 2 * Math.PI * RING_R;
 
-/** The only gradient inside the app. The number is always written as text too. */
-export function ProgressRing({ value, label, className }: { value: number; label?: string; className?: string }) {
+/**
+ * Progress as a ring (the default progress shape; a bar stays only inside a lesson and in comparisons).
+ * Large (default): the percentage sits inside. `small` (under 50px): no text inside, the percentage is written beside the ring as "64%",
+ * and 100% becomes a green check with "הושלם". The number is always available as text and to assistive tech.
+ */
+export function ProgressRing({ value, label, className, small = false }: { value: number; label?: string; className?: string; small?: boolean }) {
   const v = Math.max(0, Math.min(100, Math.round(value)));
-  const gid = useId();
-  return (
+  const done = v === 100;
+  const ring = (
     <div
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={v}
       aria-label={label ?? 'התקדמות במודול'}
-      className={cn('relative size-ring shrink-0', className)}
+      className={cn('relative shrink-0', small ? 'size-8' : 'size-ring', className)}
     >
       <svg viewBox="0 0 64 64" className="size-full -rotate-90" aria-hidden="true">
-        <defs>
-          <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--grad-a)" />
-            <stop offset="0.55" stopColor="var(--grad-b)" />
-            <stop offset="1" stopColor="var(--grad-c)" />
-          </linearGradient>
-        </defs>
-        <circle cx="32" cy="32" r={RING_R} fill="none" stroke="var(--s2)" strokeWidth="7" />
+        <circle cx="32" cy="32" r={RING_R} fill="none" stroke="var(--fill)" strokeWidth={small ? 8 : 5.5} />
         <circle
           cx="32"
           cy="32"
           r={RING_R}
           fill="none"
-          stroke={`url(#${gid})`}
-          strokeWidth="7"
+          stroke={done ? 'var(--ok)' : 'var(--pri)'}
+          strokeWidth={small ? 8 : 5.5}
           strokeLinecap="round"
           strokeDasharray={RING_C}
           strokeDashoffset={RING_C * (1 - v / 100)}
           className="motion-layer transition-[stroke-dashoffset]"
         />
       </svg>
-      <b className="absolute inset-0 grid place-items-center text-sm font-semibold [direction:ltr]">{v}%</b>
+      {small ? (
+        done ? (
+          <span className="absolute inset-0 grid place-items-center text-ok">
+            <Check aria-hidden="true" className="size-3.5" strokeWidth={3.4} />
+          </span>
+        ) : null
+      ) : (
+        <b className="absolute inset-0 grid place-items-center text-xs font-semibold [direction:ltr]">{v}%</b>
+      )}
     </div>
+  );
+  if (!small) return ring;
+  return (
+    <span className="inline-flex items-center gap-2">
+      {ring}
+      <span className={cn('text-xs font-semibold tabular-nums [direction:ltr]', done ? 'text-ok-ink [direction:rtl]' : 'text-pri-ink')}>{done ? 'הושלם' : `${v}%`}</span>
+    </span>
   );
 }
 
@@ -69,7 +82,7 @@ export function Skeleton({ className }: { className?: string }) {
     <div
       aria-hidden="true"
       className={cn(
-        'h-3 animate-shimmer rounded-sm bg-[linear-gradient(90deg,var(--s2)_25%,var(--bd)_50%,var(--s2)_75%)] [background-size:200%_100%]',
+        'h-3 animate-shimmer rounded-sm bg-[linear-gradient(90deg,var(--fill-2)_25%,var(--fill)_50%,var(--fill-2)_75%)] [background-size:200%_100%]',
         className,
       )}
     />

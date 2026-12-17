@@ -1,14 +1,14 @@
 import type { ElementType, ReactNode } from 'react';
 import { cn } from './cn';
 
-/** A page or hero title in the serif display face. Use one per page. */
+/** A page or hero title: the system display face, bold, tight tracking. Use one per page. */
 export function Display({ as: Tag = 'h1', className, children }: { as?: ElementType; className?: string; children: ReactNode }) {
   return <Tag className={cn('font-display text-3xl leading-tight text-t1 lg:text-display', className)}>{children}</Tag>;
 }
 
 /** A small label above a title: the section's "map legend". Not a heading, so screen readers skip it. */
 export function Eyebrow({ className, children }: { className?: string; children: ReactNode }) {
-  return <p className={cn('text-xs font-semibold tracking-label text-pri-ink uppercase', className)}>{children}</p>;
+  return <p className={cn('text-xs font-semibold text-pri-ink', className)}>{children}</p>;
 }
 
 /** A hairline rule, optionally with a centred label, used instead of a card border to separate sections. */

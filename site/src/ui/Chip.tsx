@@ -26,7 +26,7 @@ export const DOMAIN_BG: Record<Domain, string> = {
 };
 
 const TONE: Record<Tone, string> = {
-  neutral: 'border-bd bg-s2 text-t2',
+  neutral: 'border-transparent bg-fill text-t2',
   level: 'border-transparent bg-pri-s text-pri-ink',
   ok: 'border-transparent bg-ok-s text-ok-ink',
   warn: 'border-transparent bg-warn-s text-warn',
@@ -56,7 +56,7 @@ export function Chip({ tone = 'neutral', dot, domain, icon, className, children,
       data-tone={tone}
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap',
-        domain ? 'border-bd bg-s2 text-t1' : TONE[tone],
+        domain ? 'border-transparent bg-fill text-t1' : TONE[tone],
         className,
       )}
       {...rest}
@@ -77,7 +77,7 @@ export function Badge({ tone = 'neutral', className, children, ...rest }: HTMLAt
         ? 'bg-s2 text-vio border-transparent'
         : TONE[tone];
   return (
-    <span className={cn('inline-flex items-center rounded-sm border px-2 py-0.5 text-xs font-semibold', t, className)} {...rest}>
+    <span className={cn('inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold', t, className)} {...rest}>
       <IsoNode>{children}</IsoNode>
     </span>
   );

@@ -8,11 +8,11 @@ export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger' | 'bran
 export type ButtonSize = 'md' | 'sm';
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: 'bg-pri text-on-pri hover:bg-pri-ink',
-  secondary: 'border-bd bg-s2 text-t1 hover:bg-bd',
+  primary: 'bg-pri text-on-pri shadow-brand hover:bg-pri-2',
+  secondary: 'bg-pri-s text-pri-ink hover:bg-pri-m',
   quiet: 'bg-transparent text-pri-ink hover:bg-pri-s',
   danger: 'bg-bad-s text-bad-ink hover:brightness-95',
-  brand: 'bg-grad text-on-brand shadow-brand hover:brightness-110',
+  brand: 'bg-pri text-on-brand shadow-brand hover:bg-pri-2',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -33,11 +33,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   const height =
     size === 'sm'
       ? device === 'phone'
-        ? 'h-touch text-sm px-3 rounded-md'
-        : 'h-ctl-sm text-sm px-3 rounded-sm'
+        ? 'h-touch text-sm px-3 rounded-full'
+        : 'h-ctl-sm text-sm px-3 rounded-full'
       : device === 'phone'
-        ? 'h-touch text-base px-4 rounded-md'
-        : 'h-ctl text-base px-4 rounded-md';
+        ? 'h-touch text-base px-4 rounded-full'
+        : 'h-ctl text-base px-4 rounded-full';
   return (
     <button
       ref={ref}
@@ -46,8 +46,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       aria-busy={loading || undefined}
       className={cn(
         'relative inline-flex select-none items-center justify-center gap-2 border border-transparent font-semibold whitespace-nowrap',
-        'motion-press transition-[transform,background-color,box-shadow,filter] active:scale-(--press-scale)',
-        'disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100',
+        'motion-spring hover-nudge hover-lift',
+        'disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none',
         height,
         VARIANT[variant],
         className,
