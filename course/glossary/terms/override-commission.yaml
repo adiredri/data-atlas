@@ -1,0 +1,23 @@
+id: override-commission
+en: Override commission
+he: עמלת על
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- override
+- עמלת אוברייד
+- עמלת מנהל
+short: עמלה שמקבל מנהל או סוכנות על מכירות של הסוכנים שמתחתיו, בנוסף לעמלה של הסוכן עצמו.
+long: null
+lessons: []
+see:
+- agent-hierarchy
+- commission
+- chargeback
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -11,9 +11,8 @@ aliases:
 - transformation vs action
 - action
 - lazy_evaluation
-short: ב-Spark פעולות כמו filter ו-select רק נרשמות, ושום דבר לא רץ עד שמבקשים תוצאה (write, count, show).
-  כך האופטימייזר רואה את התמונה כולה.
-long: null
+short: ב-Spark פעולות כמו filter ו-select רק נרשמות, ושום דבר לא רץ עד שמבקשים תוצאה (write, count, show). כך האופטימייזר רואה את התמונה כולה.
+long: library/lazy-evaluation.md
 lessons:
 - m04-l2
 see:

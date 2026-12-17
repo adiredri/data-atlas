@@ -1,0 +1,22 @@
+id: combined-ratio
+en: Combined ratio
+he: יחס משולב
+kind: term
+domains:
+- insurance
+- business
+tier: 1
+icon: null
+aliases:
+- combined_ratio
+short: יחס תביעות ועוד יחס הוצאות. מתחת ל-100% חיתום הביטוח רווחי לפני הכנסות מהשקעות.
+long: null
+lessons: []
+see:
+- loss-ratio
+- expense-ratio
+- underwriting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

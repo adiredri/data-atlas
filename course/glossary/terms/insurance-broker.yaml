@@ -1,0 +1,21 @@
+id: insurance-broker
+en: Insurance broker
+he: מתווך ביטוח
+kind: role
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- ברוקר ביטוח
+- יועץ ביטוח
+short: גוף שמייצג את הלקוח מול כמה חברות ביטוח ומשווה הצעות. מקבל עמלה מהחברה שנבחרה.
+long: null
+lessons: []
+see:
+- insurance-agent
+- commission
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

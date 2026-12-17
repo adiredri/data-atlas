@@ -1,0 +1,21 @@
+id: bordereau
+en: Bordereau
+he: בורדרו (דוח ביטוח משנה)
+kind: format
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- bordereaux
+- דוח בורדרו
+short: דוח מפורט, בדרך כלל קובץ, ששולחת חברת ביטוח למבטח המשנה על פוליסות או תביעות. לרוב מגיע בקובץ Excel או CSV.
+long: null
+lessons: []
+see:
+- reinsurance
+- csv
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -11,7 +11,7 @@ aliases:
 - tls
 - at rest
 short: 'במנוחה: נתונים שמורים בדיסק מוצפנים. במעבר: נתונים בין מערכות מוצפנים, בדרך כלל עם TLS.'
-long: null
+long: library/encryption-at-rest.md
 lessons: []
 see:
 - encryption

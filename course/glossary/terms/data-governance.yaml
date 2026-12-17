@@ -10,9 +10,8 @@ aliases:
 - governance
 - ממשל
 - data_governance
-short: מי הבעלים של כל נתון, מי רשאי לראות אותו, איך מגדירים אותו ואיך מבטיחים עמידה בחוק. כולל קטלוג,
-  הרשאות ו-lineage.
-long: null
+short: מי הבעלים של כל נתון, מי רשאי לראות אותו, איך מגדירים אותו ואיך מבטיחים עמידה בחוק. כולל קטלוג, הרשאות ו-lineage.
+long: library/data-governance.md
 lessons: []
 see:
 - unity-catalog

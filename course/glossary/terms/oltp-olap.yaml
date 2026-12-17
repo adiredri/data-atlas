@@ -11,9 +11,8 @@ aliases:
 - OLTP
 - OLAP
 - oltp_olap
-short: OLTP הן מערכות תפעוליות שכותבות שורה אחת מהר (מערכת פוליסות). OLAP הן מערכות שקוראות מיליוני שורות
-  לדוח.
-long: null
+short: OLTP הן מערכות תפעוליות שכותבות שורה אחת מהר (מערכת פוליסות). OLAP הן מערכות שקוראות מיליוני שורות לדוח.
+long: library/oltp-olap.md
 lessons:
 - m00-l3
 see:

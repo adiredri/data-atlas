@@ -1,0 +1,22 @@
+id: networking
+en: Networking
+he: נטוורקינג (היכרויות מקצועיות)
+kind: term
+domains:
+- roles
+tier: 3
+icon: null
+aliases:
+- רשת קשרים
+- LinkedIn
+- professional network
+short: 'בניית קשרים מקצועיים: קהילות, מפגשים, LinkedIn. הרבה משרות נסגרות דרך הפניות.'
+long: null
+lessons: []
+see:
+- resume
+- mentoring
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,23 @@
+id: revenue
+en: Revenue
+he: הכנסות
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- sales
+- מחזור
+- top line
+short: הסכום שהחברה מקבלת ממכירות לפני שמורידים הוצאות. בביטוח אלה בעיקר פרמיות והכנסות מהשקעות.
+long: null
+lessons: []
+see:
+- profit-and-loss
+- gross-margin
+- arr-mrr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

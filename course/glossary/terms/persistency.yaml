@@ -1,0 +1,23 @@
+id: persistency
+en: Persistency
+he: שימור פוליסות (התמדה)
+kind: term
+domains:
+- insurance
+tier: 1
+icon: null
+aliases:
+- persistency rate
+- שיעור התמדה
+- שימור פוליסות
+short: שיעור הפוליסות שעדיין בתוקף אחרי תקופה מסוימת, למשל אחרי 13 חודשים. מדד מרכזי לאיכות מכירה של סוכנים.
+long: null
+lessons: []
+see:
+- lapse
+- chargeback
+- renewal
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

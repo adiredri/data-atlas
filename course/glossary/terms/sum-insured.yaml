@@ -1,0 +1,23 @@
+id: sum-insured
+en: Sum insured
+he: סכום ביטוח
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- coverage limit
+- תקרת כיסוי
+- סכום מבוטח
+short: התקרה המקסימלית שחברת הביטוח תשלם על אירוע או על הפוליסה כולה.
+long: null
+lessons: []
+see:
+- policy
+- deductible
+- claims
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

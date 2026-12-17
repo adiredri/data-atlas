@@ -12,7 +12,7 @@ aliases:
 - פייפליין
 - צנרת
 short: 'רצף שלבים שמעביר נתונים ממקור ליעד ומעבד אותם בדרך. בפרויקט: מקורות, Bronze, Silver, Gold.'
-long: null
+long: library/pipeline.md
 lessons:
 - m-1-l9
 see:

@@ -11,7 +11,7 @@ aliases:
 - טעינה מלאה
 - full_load
 short: קליטה של כל הטבלה בכל פעם. פשוטה ובטוחה, אבל לא מתאימה כשהטבלה גדולה, ולא רואה מחיקות אלא אם משווים.
-long: null
+long: library/full-load.md
 lessons:
 - m02-l2
 - m06-l1

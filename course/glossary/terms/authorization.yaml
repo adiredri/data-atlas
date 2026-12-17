@@ -12,9 +12,8 @@ aliases:
 - permissions
 - הרשאות
 - גישה
-short: 'ההחלטה מה משתמש מזוהה רשאי לעשות או לראות. אחרי authentication מגיע authorization: תפקידים, מדיניות
-  וכללי גישה. באתר: מדיניות RLS בבסיס הנתונים.'
-long: null
+short: 'ההחלטה מה משתמש מזוהה רשאי לעשות או לראות. אחרי authentication מגיע authorization: תפקידים, מדיניות וכללי גישה. באתר: מדיניות RLS בבסיס הנתונים.'
+long: library/authorization.md
 lessons: []
 see:
 - authentication

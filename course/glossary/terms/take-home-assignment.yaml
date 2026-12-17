@@ -1,0 +1,23 @@
+id: take-home-assignment
+en: Take-home assignment
+he: מטלת בית
+kind: term
+domains:
+- roles
+tier: 2
+icon: null
+aliases:
+- take home
+- מטלה לבית
+- home task
+short: משימה שמבצעים בבית בזמן חופשי, ואחר כך מסבירים בריאיון. חשוב להראות מסמך קצר על החלטות ולא רק קוד.
+long: null
+lessons: []
+see:
+- technical-screen
+- portfolio-project
+- adr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

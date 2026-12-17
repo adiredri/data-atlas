@@ -1,0 +1,22 @@
+id: renewal
+en: Policy renewal
+he: חידוש פוליסה
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- חידוש
+- renewal premium
+short: המשך הפוליסה לתקופה נוספת. בביטוח כללי זה בדרך כלל כל שנה, והמחיר נקבע מחדש.
+long: null
+lessons: []
+see:
+- policy-lifecycle
+- persistency
+- lapse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

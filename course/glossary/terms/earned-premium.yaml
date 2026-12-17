@@ -1,0 +1,21 @@
+id: earned-premium
+en: Earned premium
+he: פרמיה שהורווחה
+kind: term
+domains:
+- insurance
+tier: 1
+icon: null
+aliases:
+- פרמיה מורווחת
+short: החלק מהפרמיה שמתייחס לתקופה שכבר עברה. פוליסה שנתית ששולמה מראש מורווחת ב-1/12 בכל חודש.
+long: null
+lessons: []
+see:
+- gross-written-premium
+- unearned-premium-reserve
+- loss-ratio
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

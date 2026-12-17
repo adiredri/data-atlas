@@ -1,0 +1,24 @@
+id: ifrs-17
+en: IFRS 17
+he: תקן IFRS 17
+kind: term
+domains:
+- insurance
+- governance
+tier: 1
+icon: null
+aliases:
+- IFRS17
+- insurance contracts standard
+- תקן חוזי ביטוח
+short: תקן חשבונאי בינלאומי להצגת חוזי ביטוח בדוחות כספיים. דורש חישוב מפורט של רווחיות ושל התחייבויות, ולכן הרבה נתונים וחישובים.
+long: null
+lessons: []
+see:
+- technical-reserves
+- solvency-ii
+- capital-market-authority
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

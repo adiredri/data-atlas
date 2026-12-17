@@ -1,0 +1,22 @@
+id: resume
+en: Resume (CV)
+he: קורות חיים
+kind: term
+domains:
+- roles
+tier: 1
+icon: null
+aliases:
+- CV
+- curriculum vitae
+- קו"ח
+short: מסמך של עמוד או שניים שמציג ניסיון והישגים. בנתונים מדגישים תוצאות מדידות ולא רק רשימת כלים.
+long: null
+lessons: []
+see:
+- portfolio-project
+- technical-screen
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

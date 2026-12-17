@@ -1,0 +1,23 @@
+id: new-business-commission
+en: New business commission
+he: עמלת מכירה חדשה
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- first-year commission
+- עמלת שנה ראשונה
+- עמלת היקף
+short: העמלה על פוליסה חדשה, בדרך כלל הגבוהה ביותר, בניגוד לעמלת חידוש שנמוכה יותר.
+long: null
+lessons: []
+see:
+- commission
+- renewal
+- chargeback
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-17'

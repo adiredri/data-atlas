@@ -4,6 +4,7 @@ he: החזר עמלה
 kind: term
 domains:
 - business
+- insurance
 tier: 2
 icon: null
 aliases:
@@ -13,9 +14,12 @@ short: כשפוליסה מתבטלת בתוך תקופה מוגדרת, העמל�
 long: null
 lessons: []
 see:
+- agent-hierarchy
 - commission
+- lapse
+- override-commission
 - policy
-in_project: false
+in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'

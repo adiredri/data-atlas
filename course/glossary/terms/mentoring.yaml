@@ -1,0 +1,22 @@
+id: mentoring
+en: Mentoring
+he: חונכות
+kind: term
+domains:
+- roles
+tier: 2
+icon: null
+aliases:
+- mentor
+- חונך
+- coaching
+short: מנטור מנוסה מלווה אדם בתחילת הדרך. חונכות היא גם דרך ללמוד ניהול בלי להיות מנהל.
+long: null
+lessons: []
+see:
+- career-ladder
+- one-on-one
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,24 @@
+id: lapse
+en: Lapse
+he: פקיעת פוליסה
+kind: term
+domains:
+- insurance
+tier: 1
+icon: null
+aliases:
+- ביטול פוליסה
+- cancellation
+- פקיעה
+- policy lapse
+short: פוליסה שהסתיימה לפני הזמן, בדרך כלל כי הפרמיה לא שולמה או כי הלקוח ביטל. ביטול מוקדם מפעיל החזר עמלה.
+long: null
+lessons: []
+see:
+- chargeback
+- persistency
+- policy-lifecycle
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-17'

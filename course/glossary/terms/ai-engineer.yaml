@@ -1,0 +1,23 @@
+id: ai-engineer
+en: AI engineer
+he: מהנדס AI
+kind: role
+domains:
+- roles
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- LLM engineer
+- מהנדס בינה מלאכותית
+short: 'בונה מוצרים שמשתמשים במודלי שפה ובסוכנים: פרומפטים, RAG, הערכה ובקרה. פחות אימון מודלים ויותר חיבור שלהם לעסק.'
+long: null
+lessons: []
+see:
+- ai-solution-architect
+- ai-agent
+- evals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

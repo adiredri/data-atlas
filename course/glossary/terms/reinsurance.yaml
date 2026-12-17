@@ -1,0 +1,23 @@
+id: reinsurance
+en: Reinsurance
+he: ביטוח משנה
+kind: term
+domains:
+- insurance
+tier: 1
+icon: null
+aliases:
+- ביטוח משנה
+- reinsurer
+- ceding
+short: ביטוח שחברת ביטוח קונה מחברה אחרת כדי לפזר סיכון, למשל כנגד אסון גדול. מקטין את הסיכון בתמורה לחלק מהפרמיה.
+long: null
+lessons: []
+see:
+- bordereau
+- risk-pooling
+- solvency-ii
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

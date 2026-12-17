@@ -1,0 +1,23 @@
+id: policy-lifecycle
+en: Policy lifecycle
+he: מחזור חיי פוליסה
+kind: term
+domains:
+- insurance
+tier: 1
+icon: null
+aliases:
+- policy_lifecycle
+- חיי פוליסה
+short: 'השלבים מהצעה ועד סיום: הצעה, חיתום, הנפקה, תשלום פרמיות, שינויים, חידוש וביטול. כל שלב משאיר אירועים בנתונים.'
+long: null
+lessons: []
+see:
+- policy
+- renewal
+- lapse
+- endorsement
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,21 @@
+id: cash-flow
+en: Cash flow
+he: תזרים מזומנים
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- תזרים
+- cash flow statement
+short: כסף שנכנס ויוצא בפועל. חברה יכולה להיות רווחית על הנייר ולהיגמר לה המזומן, ולכן מנהלים עוקבים אחריו.
+long: null
+lessons: []
+see:
+- profit-and-loss
+- budget
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

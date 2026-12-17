@@ -1,0 +1,23 @@
+id: insurance-agent
+en: Insurance agent
+he: סוכן ביטוח
+kind: role
+domains:
+- insurance
+- roles
+tier: 1
+icon: null
+aliases:
+- insurance producer
+- סוכן מכירות
+short: איש מכירות שמוכר פוליסות ומקבל עמלה. סוכן קשור לחברה אחת או יותר, בניגוד למתווך שעובד מול הלקוח.
+long: null
+lessons: []
+see:
+- insurance-broker
+- commission
+- agent-hierarchy
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-17'

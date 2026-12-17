@@ -1,0 +1,25 @@
+id: capital-market-authority
+en: Capital Market, Insurance and Savings Authority
+he: רשות שוק ההון, ביטוח וחיסכון
+kind: term
+domains:
+- insurance
+- governance
+tier: 1
+icon: null
+aliases:
+- CMA
+- רשות שוק ההון
+- רשות שוק ההון ביטוח וחיסכון
+- הרגולטור
+short: הרגולטור הישראלי של הביטוח, הפנסיה והחיסכון. מגדיר דיווחים, כללי הון והגנת צרכן, ולכן הנתונים בחברה מדווחים אליו.
+long: null
+lessons: []
+see:
+- solvency-ii
+- ifrs-17
+- privacy-amendment-13
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -10,9 +10,8 @@ icon: null
 aliases:
 - טרנזקציה
 - transaction
-short: 'ארבע ערבויות של טרנזקציה: Atomicity (הכול או כלום), Consistency (עקביות), Isolation (בידוד), Durability
-  (עמידות). Delta Lake מביא אותן לקבצים באגם.'
-long: null
+short: 'ארבע ערבויות של טרנזקציה: Atomicity (הכול או כלום), Consistency (עקביות), Isolation (בידוד), Durability (עמידות). Delta Lake מביא אותן לקבצים באגם.'
+long: library/acid.md
 lessons:
 - m03-l2
 see:

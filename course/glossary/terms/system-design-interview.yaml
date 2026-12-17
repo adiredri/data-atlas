@@ -1,0 +1,22 @@
+id: system-design-interview
+en: System design interview
+he: ראיון תכנון מערכות
+kind: term
+domains:
+- roles
+tier: 1
+icon: null
+aliases:
+- design interview
+- ראיון ארכיטקטורה
+short: 'ראיון שבו מתכננים מערכת על לוח לבן: דרישות, זרימת נתונים, אחסון, כשלים ופשרות. בודק חשיבה ולא שינון.'
+long: null
+lessons: []
+see:
+- data-architect
+- design-doc
+- technical-screen
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

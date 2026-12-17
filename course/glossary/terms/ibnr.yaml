@@ -1,0 +1,22 @@
+id: ibnr
+en: IBNR
+he: תביעות שאירעו ולא דווחו
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- incurred but not reported
+- IBNR reserve
+short: הערכה לתביעות שהאירוע שלהן כבר קרה אבל טרם דווחו לחברה. אקטוארים מעריכים אותן לפי היסטוריה.
+long: null
+lessons: []
+see:
+- technical-reserves
+- loss-triangle
+- actuary
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

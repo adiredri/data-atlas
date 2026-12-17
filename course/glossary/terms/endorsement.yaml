@@ -1,0 +1,22 @@
+id: endorsement
+en: Endorsement
+he: תוספת לפוליסה
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- נספח לפוליסה
+- policy amendment
+- תוספת
+short: 'שינוי בפוליסה קיימת באמצע התקופה: כיסוי חדש, שינוי סכום או כתובת. בנתונים זו גרסה חדשה של אותה פוליסה.'
+long: null
+lessons: []
+see:
+- policy
+- policy-lifecycle
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

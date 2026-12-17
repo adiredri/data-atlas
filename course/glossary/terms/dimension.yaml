@@ -11,7 +11,7 @@ aliases:
 - dim
 - ממד
 short: טבלה שמתארת ישויות (סוכן, פוליסה, מוצר) ונותנת הקשר לעובדות.
-long: null
+long: library/dimension.md
 lessons:
 - m05-l1
 see:

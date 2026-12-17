@@ -13,7 +13,7 @@ aliases:
 - זרם
 - stream_processing
 short: עיבוד אירועים תוך כדי שהם מגיעים, בהשהיה של שניות או פחות, במקום לחכות לקבוצה שלמה.
-long: null
+long: library/stream-processing.md
 lessons:
 - m14-l3
 see:

@@ -1,0 +1,22 @@
+id: mlops-engineer
+en: MLOps engineer
+he: מהנדס MLOps
+kind: role
+domains:
+- roles
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- ML platform engineer
+short: 'מי שמריץ מודלי למידת מכונה בייצור: אימון חוזר, פריסה, ניטור וגרסאות. תפקיד גשר בין data science ל-DevOps.'
+long: null
+lessons: []
+see:
+- mlops
+- machine-learning
+- data-engineer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

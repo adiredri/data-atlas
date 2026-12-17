@@ -1,0 +1,24 @@
+id: loss-ratio
+en: Loss ratio
+he: יחס תביעות
+kind: term
+domains:
+- insurance
+- business
+tier: 1
+icon: null
+aliases:
+- loss_ratio
+- שיעור תביעות
+- claims ratio
+short: סך התביעות ששולמו ונצברו חלקי הפרמיות שהורווחו. מעל 100% פירושו שהחברה משלמת על תביעות יותר ממה שהיא גובה.
+long: null
+lessons: []
+see:
+- earned-premium
+- expense-ratio
+- combined-ratio
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

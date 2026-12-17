@@ -13,7 +13,7 @@ aliases:
 - דוחות
 - business_intelligence
 short: דוחות ודשבורדים שמסכמים את מצב העסק לפי נתונים. זו נקודת ההתחלה שלך, ושכבת ה-Gold בנויה בשבילה.
-long: null
+long: library/business-intelligence.md
 lessons: []
 see:
 - power-bi

@@ -4,13 +4,14 @@ he: פרמיה
 kind: term
 domains:
 - business
+- insurance
 tier: 1
 icon: null
 aliases:
 - premium
 - דמי ביטוח
 short: הסכום שהמבוטח משלם עבור הכיסוי הביטוחי. מקור הכנסה מרכזי של חברת ביטוח, ובסיס לחישוב עמלות סוכנים.
-long: null
+long: library/insurance-premium.md
 lessons: []
 see:
 - commission

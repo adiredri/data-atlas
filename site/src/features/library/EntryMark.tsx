@@ -6,6 +6,7 @@ import {
   Bot,
   Braces,
   Briefcase,
+  Umbrella,
   ChartColumn,
   Cloud,
   Compass,
@@ -26,7 +27,7 @@ import {
 import { cn } from '@/ui/cn';
 import type { GlossaryTerm } from './types';
 
-/** One drawn symbol per glossary domain (21). Used for terms, and for tools that have no licensed logo. */
+/** One drawn symbol per glossary domain (22). Used for terms, and for tools that have no licensed logo. */
 export const DOMAIN_GLYPH: Record<string, LucideIcon> = {
   foundations: Compass,
   sources: Plug,
@@ -48,6 +49,7 @@ export const DOMAIN_GLYPH: Record<string, LucideIcon> = {
   languages: Braces,
   roles: UserRound,
   business: Briefcase,
+  insurance: Umbrella,
   'product-management': Target,
   'ai-architecture': Bot,
 };
@@ -73,6 +75,7 @@ const DOMAIN_TILE: Record<string, string> = {
   languages: 'bg-sys-blue',
   roles: 'bg-sys-pink',
   business: 'bg-sys-orange',
+  insurance: 'bg-sys-teal',
   'product-management': 'bg-sys-green',
   'ai-architecture': 'bg-sys-purple',
 };

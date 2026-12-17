@@ -1,0 +1,22 @@
+id: deductible
+en: Deductible
+he: השתתפות עצמית
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- excess
+- השתתפות עצמית בתביעה
+short: הסכום שהמבוטח משלם מכיסו בכל תביעה לפני שהביטוח משלם את השאר. השתתפות גבוהה מורידה פרמיה.
+long: null
+lessons: []
+see:
+- claims
+- sum-insured
+- policy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

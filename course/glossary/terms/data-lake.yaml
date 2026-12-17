@@ -12,7 +12,7 @@ aliases:
 - Data Lake
 - data_lake
 short: אחסון זול של קבצים בכל פורמט, בלי מבנה מחייב. גמיש וזול, אבל בלי טרנזקציות הוא הופך בקלות ל"ביצה".
-long: null
+long: library/data-lake.md
 lessons:
 - m15-l1
 see:

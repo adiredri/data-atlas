@@ -12,7 +12,7 @@ aliases:
 - מפתח
 - primary_key
 short: עמודה (או כמה) שמזהה כל שורה באופן חד-ערכי. ב-payments זה payment_id.
-long: null
+long: library/primary-key.md
 lessons:
 - m-1-l4
 see:

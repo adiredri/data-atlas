@@ -12,9 +12,8 @@ aliases:
 - least privilege
 - GRANT
 - הרשאות
-short: 'הרשאות ניתנות לקבוצות ותפקידים ולא לאנשים, ולפי עיקרון המינימום הנדרש (least privilege). בפרויקט:
-  GRANT לקבוצת analysts בלבד על schema ה-serving.'
-long: null
+short: 'הרשאות ניתנות לקבוצות ותפקידים ולא לאנשים, ולפי עיקרון המינימום הנדרש (least privilege). בפרויקט: GRANT לקבוצת analysts בלבד על schema ה-serving.'
+long: library/rbac.md
 lessons: []
 see:
 - unity-catalog

@@ -1,0 +1,22 @@
+id: expense-ratio
+en: Expense ratio
+he: יחס הוצאות
+kind: term
+domains:
+- insurance
+- business
+tier: 2
+icon: null
+aliases:
+- expense_ratio
+short: הוצאות התפעול, השיווק והעמלות חלקי הפרמיות. עמלות סוכנים הן חלק גדול ממנו.
+long: null
+lessons: []
+see:
+- loss-ratio
+- combined-ratio
+- commission
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

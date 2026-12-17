@@ -11,7 +11,7 @@ aliases:
 - extract transform load
 - אי טי אל
 short: גישה שבה מחלצים נתונים, מתמירים אותם מחוץ ליעד וטוענים אותם. ב-ELT טוענים קודם וממירים ביעד.
-long: null
+long: library/etl.md
 lessons: []
 see:
 - elt

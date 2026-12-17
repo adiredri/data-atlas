@@ -1,0 +1,21 @@
+id: insurtech
+en: Insurtech
+he: אינשורטק
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- insurance technology
+- InsurTech
+short: 'חברות טכנולוגיה שמשנות את הביטוח: מכירה דיגיטלית, תמחור לפי נתונים, תביעות אוטומטיות.'
+long: null
+lessons: []
+see:
+- underwriting
+- claims
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

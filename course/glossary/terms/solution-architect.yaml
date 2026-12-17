@@ -1,0 +1,23 @@
+id: solution-architect
+en: Solution architect
+he: ארכיטקט פתרונות
+kind: role
+domains:
+- roles
+- architecture
+tier: 2
+icon: null
+aliases:
+- solutions architect
+- ארכיטקט
+short: מתרגם דרישה עסקית לתכנון טכני שלם עם כלים, עלויות וסיכונים. מגיע לעתים מול לקוח או הנהלה.
+long: null
+lessons: []
+see:
+- data-architect
+- ai-solution-architect
+- adr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'
