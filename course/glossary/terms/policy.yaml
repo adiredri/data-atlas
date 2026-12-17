@@ -12,7 +12,8 @@ aliases:
 - insurance policy
 short: ההסכם בין חברת הביטוח למבוטח, שמגדיר מה מכוסה, לכמה זמן ובאיזה מחיר.
 long: library/policy.md
-lessons: []
+lessons:
+- m19-l1
 see:
 - insurance-premium
 - underwriting

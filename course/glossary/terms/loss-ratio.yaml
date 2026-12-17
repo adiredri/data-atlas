@@ -13,7 +13,8 @@ aliases:
 - claims ratio
 short: סך התביעות ששולמו ונצברו חלקי הפרמיות שהורווחו. מעל 100% פירושו שהחברה משלמת על תביעות יותר ממה שהיא גובה.
 long: null
-lessons: []
+lessons:
+- m19-l5
 see:
 - earned-premium
 - expense-ratio

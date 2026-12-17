@@ -25,6 +25,7 @@ skills:
   - {id: architecture, he: ארכיטקטורה וענן, en: "Architecture and cloud", module: m15}
   - {id: ml-ai, he: ML ו-AI על הנתונים, en: "ML and AI on data", module: m16}
   - {id: career, he: קריירה וראיונות, en: "Career and interviews", module: m17}
+  - {id: insurance, he: תחום הביטוח, en: "The insurance domain", module: m19}
   - {id: tech-org, he: עולם ההייטק והארגון, en: "The tech world and organisations", module: m40}
   - {id: pm-docs, he: "ניהול פרויקטים, פגישות ומסמכים", en: "Project management, meetings and documents", module: m41, modules: [m42]}
   - {id: product, he: "ניהול מוצר ומוצרי דאטה", en: "Product and data products", module: m43}
@@ -63,6 +64,7 @@ roles:
       "m16": 1
       "m17": 3
       "m18": 1
+      "m19": 2
       "m40": 1
       "m41": 1
       "m43": 1
@@ -96,6 +98,7 @@ roles:
       "m16": 1
       "m17": 2
       "m18": 0
+      "m19": 3
       "m40": 1
       "m41": 1
       "m43": 2
@@ -129,6 +132,7 @@ roles:
       "m16": 0
       "m17": 2
       "m18": 1
+      "m19": 3
       "m40": 1
       "m41": 1
       "m43": 2
@@ -162,6 +166,7 @@ roles:
       "m16": 1
       "m17": 2
       "m18": 1
+      "m19": 2
       "m40": 1
       "m41": 2
       "m43": 1
@@ -195,6 +200,7 @@ roles:
       "m16": 1
       "m17": 1
       "m18": 1
+      "m19": 1
       "m40": 1
       "m41": 1
       "m43": 0
@@ -228,6 +234,7 @@ roles:
       "m16": 2
       "m17": 3
       "m18": 2
+      "m19": 2
       "m40": 2
       "m41": 3
       "m43": 2
@@ -261,6 +268,7 @@ roles:
       "m16": 2
       "m17": 3
       "m18": 3
+      "m19": 3
       "m40": 3
       "m41": 3
       "m43": 3
@@ -294,6 +302,7 @@ roles:
       "m16": 3
       "m17": 2
       "m18": 1
+      "m19": 2
       "m40": 2
       "m41": 3
       "m43": 2

@@ -13,7 +13,8 @@ aliases:
 - אלמנטרי
 short: 'ביטוח לא-חיים: רכב, דירה, אחריות. בדרך כלל פוליסות שנתיות שמתחדשות, ותביעות תכופות יחסית.'
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - life-insurance
 - policy

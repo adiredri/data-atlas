@@ -12,7 +12,8 @@ aliases:
 - עמלות
 short: תשלום לסוכן או למתווך כאחוז ממכירה או מפרמיה. הנושא המרכזי של הפרויקט הזה.
 long: library/commission.md
-lessons: []
+lessons:
+- m19-l3
 see:
 - insurance-premium
 - chargeback

@@ -11,7 +11,8 @@ aliases:
 - unearned premium
 short: החלק מהפרמיה ששולם אבל מתייחס לתקופה עתידית. החברה מחויבת לכסות אותו ולכן מחזיקה אותו כהתחייבות.
 long: null
-lessons: []
+lessons:
+- m19-l2
 see:
 - earned-premium
 - technical-reserves

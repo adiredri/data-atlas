@@ -13,7 +13,8 @@ aliases:
 - policy lapse
 short: פוליסה שהסתיימה לפני הזמן, בדרך כלל כי הפרמיה לא שולמה או כי הלקוח ביטל. ביטול מוקדם מפעיל החזר עמלה.
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - chargeback
 - persistency

@@ -13,7 +13,8 @@ aliases:
 - מטפל תביעות
 short: מי שבודק תביעה, מעריך את הנזק וממליץ כמה לשלם. עבודתו יוצרת את נתוני התביעות.
 long: null
-lessons: []
+lessons:
+- m19-l4
 see:
 - claims
 - insurance-fraud

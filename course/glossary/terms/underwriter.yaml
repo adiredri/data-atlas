@@ -12,7 +12,8 @@ aliases:
 - חיתום
 short: מחליט אם לבטח לקוח ובאיזה מחיר, לפי הערכת סיכון. מקבל החלטות על סמך נתונים ושיקול דעת.
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - underwriting
 - actuary
