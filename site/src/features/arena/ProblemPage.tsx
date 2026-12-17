@@ -89,6 +89,15 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   const [gitView, setGitView] = useState<'question' | 'code'>('question');
   const [helpOpen, setHelpOpen] = useState(false);
   const [editing, setEditing] = useState(false);
+  // Unfold the statement a moment after blur: a tap on a button blurs the editor first, and a layout shift
+  // before the click lands would make the tap miss.
+  const blurTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const onEditorFocus = useCallback((on: boolean) => {
+    clearTimeout(blurTimer.current);
+    if (on) setEditing(true);
+    else blurTimer.current = setTimeout(() => setEditing(false), 400);
+  }, []);
+  useEffect(() => () => clearTimeout(blurTimer.current), []);
   const [hintsOpen, setHintsOpen] = useState(rec?.hints ?? 0);
   const [revealed, setRevealed] = useState(false);
   const [names, setNames] = useState<Record<string, string>>({});
@@ -325,7 +334,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
         running={runner.running}
         editorRef={editor}
         symbols={device === 'phone'}
-        onFocusChange={setEditing}
+        onFocusChange={onEditorFocus}
       >
         <ResultPanel
           {...(lastRun

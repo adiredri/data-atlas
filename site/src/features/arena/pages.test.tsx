@@ -207,7 +207,7 @@ describe('ProblemPage on a phone', () => {
     fireEvent.click(screen.getByRole('button', { name: 'WHERE' }));
     await waitFor(() => expect((editor as HTMLTextAreaElement).value).toMatch(/^WHERE /));
     fireEvent.blur(editor);
-    expect(await screen.findByRole('region', { name: 'השאלה' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'השאלה' }, { timeout: 2000 })).toBeInTheDocument();
   });
 });
 
