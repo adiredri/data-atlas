@@ -10,7 +10,8 @@ aliases:
 - spill
 short: כשהזיכרון לא מספיק למיון או לצירוף, המנוע כותב נתוני ביניים לדיסק. השאילתה ממשיכה אבל איטית בהרבה.
 long: null
-lessons: []
+lessons:
+- m04-l6
 see:
 - shuffle
 - data-skew

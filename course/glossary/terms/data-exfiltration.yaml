@@ -10,7 +10,8 @@ aliases:
 - data_exfiltration
 short: הוצאת נתונים מהארגון בלי הרשאה, בידי תוקף או עובד. מצמצמים אותה בהרשאות מינימליות, ניטור הורדות וחסימת יציאה מהרשת.
 long: null
-lessons: []
+lessons:
+- m10-l6
 see:
 - least-privilege
 - audit-log

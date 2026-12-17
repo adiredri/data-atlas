@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: רשת פרטית ומבודדת בענן שבה משרתים ושירותים מתקשרים. ב-Azure היא VNet וב-AWS ו-GCP היא VPC.
 long: null
-lessons: []
+lessons:
+- m10-l6
 see:
 - private-endpoint
 - network-security-group

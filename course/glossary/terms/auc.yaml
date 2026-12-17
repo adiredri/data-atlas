@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: מדד שמסכם עד כמה מודל סיווג מפריד בין שתי מחלקות, מ-0.5 (אקראי) עד 1 (מושלם). לא תלוי בסף החלטה אחד.
 long: null
-lessons: []
+lessons:
+- m16-l6
 see:
 - confusion-matrix
 - precision-recall

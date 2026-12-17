@@ -10,7 +10,8 @@ aliases:
 - supervised_learning
 short: אימון מודל על דוגמאות עם תשובה ידועה (label), כמו תביעה שסומנה כהונאה או לא. מנבא את התשובה לדוגמאות חדשות.
 long: null
-lessons: []
+lessons:
+- m16-l5
 see:
 - unsupervised-learning
 - label

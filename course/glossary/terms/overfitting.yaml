@@ -12,7 +12,8 @@ aliases:
 - התאמת יתר
 short: מודל שלמד את נתוני האימון בעל פה, כולל רעש, ולכן נכשל בנתונים חדשים. בודקים עם נתוני בדיקה נפרדים.
 long: null
-lessons: []
+lessons:
+- m16-l5
 see:
 - machine-learning
 - train-test-split

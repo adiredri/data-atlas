@@ -1,0 +1,38 @@
+lesson: m16-l6
+questions:
+- id: q1
+  q: למה accuracy מטעה כשהחריגים נדירים?
+  options:
+  - text: כי מודל שתמיד אומר "תקין" מקבל accuracy גבוה בלי לתפוס אף חריג.
+    correct: true
+    explain: נכון. המחלקה הנדירה לא משפיעה על הציון.
+  - text: כי accuracy לא מוגדר לבעיות בינאריות.
+    correct: false
+    explain: הוא מוגדר, אבל לא מתאים כשיש חוסר איזון.
+  - text: כי הוא תלוי בסף של המודל.
+    correct: false
+    explain: זה נכון גם ל-precision ו-recall, ואינו מסביר את הבעיה.
+- id: q2
+  q: מה AUC של 0.5 אומר?
+  options:
+  - text: המודל מדרג מושלם.
+    correct: false
+    explain: דירוג מושלם הוא 1.0.
+  - text: המודל טועה תמיד.
+    correct: false
+    explain: טעות תמידית נותנת ערך נמוך מ-0.5.
+  - text: המודל מדרג כמו ניחוש אקראי.
+    correct: true
+    explain: נכון. אין יכולת הבחנה.
+- id: q3
+  q: איך בוחרים סף להתראה?
+  options:
+  - text: תמיד 0.5.
+    correct: false
+    explain: 0.5 הוא ברירת מחדל שאינה קשורה לעלויות.
+  - text: לפי העלות של התראה מיותרת מול העלות של פספוס.
+    correct: true
+    explain: נכון. זו החלטה עסקית, כמו ב-best_threshold.
+  - text: לפי הסף שנותן את ה-AUC הגבוה ביותר.
+    correct: false
+    explain: AUC לא תלוי בסף, ולכן אין סף "אופטימלי" לפיו.

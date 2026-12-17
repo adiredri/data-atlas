@@ -1,0 +1,38 @@
+lesson: m04-l6
+questions:
+- id: q1
+  q: איפה כמעט תמיד נוצר OOM ב-driver?
+  options:
+  - text: ב-shuffle גדול בין שני executors.
+    correct: false
+    explain: shuffle עמוס משפיע בעיקר על ה-executors.
+  - text: ב-collect או toPandas על טבלה גדולה.
+    correct: true
+    explain: נכון. כל השורות מועברות לתהליך בודד.
+  - text: ב-filter לפני select.
+    correct: false
+    explain: filter מצמצם נתונים ולא יוצר עומס על ה-driver.
+- id: q2
+  q: מה אומר ערך Spill (Disk) גבוה ב-stage?
+  options:
+  - text: המשימה נכשלה ותורץ מחדש.
+    correct: false
+    explain: גלישה אינה כישלון. השאילתה ממשיכה.
+  - text: המיון או הצירוף לא נכנסו לזיכרון, ולכן נכתבו לדיסק, והביצוע איטי.
+    correct: true
+    explain: נכון. זה אות אזהרה לפני OOM.
+  - text: הדיסק של ה-driver מלא.
+    correct: false
+    explain: הגלישה היא של ה-executor, בזמן עיבוד.
+- id: q3
+  q: משימה בודדת ארוכה בהרבה מהאחרות וגולשת לדיסק. מה הצעד הראשון?
+  options:
+  - text: להגדיל את המכונה פי שניים.
+    correct: false
+    explain: ה-partition הגדול עדיין יגיע לביצוע אחד. זה מסתיר skew.
+  - text: לבדוק skew במפתח הצירוף או הקיבוץ.
+    correct: true
+    explain: נכון. partition אחד גדול הוא הסימן הקלאסי ל-skew.
+  - text: להוסיף cache לכל הטבלאות.
+    correct: false
+    explain: cache תופס עוד זיכרון ולא פותר partition גדול.
