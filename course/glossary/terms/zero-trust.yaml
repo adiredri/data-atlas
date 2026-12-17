@@ -10,7 +10,8 @@ aliases:
 - zero trust architecture
 short: 'מודל אבטחה שלא סומך על שום בקשה רק בגלל שהיא מגיעה מרשת פנימית: כל בקשה מאומתת ומורשית בנפרד.'
 long: null
-lessons: []
+lessons:
+- m10-l3
 see:
 - least-privilege
 - authorization

@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: ספריית פייתון לאימות מבנה ותוכן של DataFrame באמצעות הגדרת סכמה.
 long: null
-lessons: []
+lessons:
+- m07-l1
 see:
 - pandas
 - data-quality

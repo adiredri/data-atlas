@@ -11,7 +11,8 @@ aliases:
 - valid time transaction time
 short: 'שמירה של שני צירי זמן: מתי העובדה נכונה בעולם, ומתי המערכת למדה עליה. מאפשר לתקן עבר בלי לאבד מה ידענו אז.'
 long: null
-lessons: []
+lessons:
+- m05-l3
 see:
 - scd2
 - late-arriving-data

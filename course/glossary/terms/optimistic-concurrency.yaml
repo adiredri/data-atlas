@@ -11,7 +11,8 @@ aliases:
 - occ
 short: כותבים מניחים שלא תהיה התנגשות ובודקים רק בסוף. אם מישהו שינה בינתיים את אותם נתונים, הכתיבה נכשלת ומנסים שוב.
 long: null
-lessons: []
+lessons:
+- m26-l2
 see:
 - delta-lake
 - retry

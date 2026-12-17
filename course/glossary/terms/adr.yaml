@@ -13,7 +13,8 @@ aliases:
 short: 'מסמך קצר שמתעד החלטה: הקשר, אפשרויות, מה נבחר ולמה, ומה המחיר. בפרויקט יש 14 ADR בתיקיית docs/adr,
   ובראיון אומרים אותם.'
 long: null
-lessons: []
+lessons:
+- m00-l3
 see:
 - data-architecture
 - lakehouse

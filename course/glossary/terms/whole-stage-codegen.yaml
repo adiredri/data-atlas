@@ -10,7 +10,8 @@ aliases:
 - codegen
 short: Spark מאחד כמה אופרטורים בשלב אחד ומייצר עבורם קוד Java יחיד, כדי להימנע מקריאות פונקציה בין אופרטורים.
 long: null
-lessons: []
+lessons:
+- m04-l2
 see:
 - catalyst-optimizer
 - apache-spark

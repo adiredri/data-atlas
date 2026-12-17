@@ -9,7 +9,8 @@ icon: googlebigquery
 aliases: []
 short: מאפשר לאמן ולהריץ מודלי ML בתוך BigQuery באמצעות SQL.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - google-bigquery
 - machine-learning

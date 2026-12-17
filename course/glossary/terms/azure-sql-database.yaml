@@ -10,7 +10,8 @@ icon: devicon:azuresqldatabase
 aliases: []
 short: מסד נתונים יחסי מנוהל של Azure על בסיס מנוע SQL Server.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - sql-server
 - microsoft-azure

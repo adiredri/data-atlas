@@ -10,7 +10,8 @@ aliases:
 - airflow_operator
 short: תבנית שמגדירה סוג משימה ב-Airflow, כמו הרצת SQL, פקודת bash או קריאה ל-API. מופע של operator בתוך DAG הוא task.
 long: null
-lessons: []
+lessons:
+- m08-l1
 see:
 - apache-airflow
 - dag

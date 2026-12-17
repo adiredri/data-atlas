@@ -13,7 +13,8 @@ aliases:
 - pyright
 short: כלי שבודק לפני ההרצה שהטיפוסים בקוד מתאימים, על סמך הערות טיפוס. תופס באגים שבדיקות לא מגיעות אליהם.
 long: null
-lessons: []
+lessons:
+- m35-l4
 see:
 - linting
 - python

@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: מסד וקטורים בקוד פתוח נוח לפיתוח מקומי ולאבות טיפוס של RAG.
 long: null
-lessons: []
+lessons:
+- m16-l3
 see:
 - vector-database
 - rag

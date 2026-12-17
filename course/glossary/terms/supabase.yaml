@@ -14,7 +14,8 @@ aliases:
 short: 'פלטפורמת Backend בקוד פתוח מעל PostgreSQL: מסד נתונים, Auth, Realtime, אחסון קבצים ו-Edge Functions.
   באתר: חשבונות, התקדמות, חברים ושיחה.'
 long: null
-lessons: []
+lessons:
+- m26-l1
 see:
 - postgresql
 - row-level-security

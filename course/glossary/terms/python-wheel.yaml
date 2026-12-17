@@ -16,7 +16,8 @@ aliases:
 short: קובץ .whl שמאגד חבילת Python מוכנה להתקנה. בפרויקט ה-pipeline נארז כ-wheel ש-Databricks מתקין בכל
   פריסה (ADR 0011).
 long: null
-lessons: []
+lessons:
+- m11-l3
 see:
 - python
 - ci-cd

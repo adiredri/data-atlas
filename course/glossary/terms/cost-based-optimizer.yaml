@@ -11,7 +11,8 @@ aliases:
 - optimizer
 short: מעריך כמה עולה כל תוכנית ביצוע אפשרית לפי סטטיסטיקות על הנתונים, ובוחר את הזולה ביותר.
 long: null
-lessons: []
+lessons:
+- m04-l2
 see:
 - query-plan
 - catalyst-optimizer

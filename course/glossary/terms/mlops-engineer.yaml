@@ -11,7 +11,8 @@ aliases:
 - ML platform engineer
 short: 'מי שמריץ מודלי למידת מכונה בייצור: אימון חוזר, פריסה, ניטור וגרסאות. תפקיד גשר בין data science ל-DevOps.'
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - mlops
 - machine-learning

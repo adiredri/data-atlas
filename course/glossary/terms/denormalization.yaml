@@ -11,7 +11,8 @@ aliases:
 - שטוח
 short: 'הכנסה מכוונת של כפילות לטבלה כדי לחסוך צירופים ולהאיץ שאילתות אנליטיות. המחיר: קשה יותר לעדכן.'
 long: library/denormalization.md
-lessons: []
+lessons:
+- m05-l4
 see:
 - normalization
 - one-big-table

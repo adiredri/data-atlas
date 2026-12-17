@@ -10,7 +10,8 @@ aliases:
 - floating_point
 short: דרך לייצג מספרים עשרוניים בקירוב בבינארי, ולכן 0.1+0.2 אינו בדיוק 0.3. בכסף משתמשים ב-decimal ולא ב-float.
 long: null
-lessons: []
+lessons:
+- m-1-l2
 see:
 - decimal-type
 - data-type

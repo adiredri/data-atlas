@@ -14,7 +14,8 @@ aliases:
 short: 'חקירת נתונים כדי לענות על שאלות עסקיות: מגמות, סיבות, חיזוי. בדרך כלל מעל נתונים שמהנדס הנתונים
   הכין.'
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - business-intelligence
 - data-analyst

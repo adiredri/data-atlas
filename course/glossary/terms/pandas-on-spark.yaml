@@ -11,7 +11,8 @@ aliases:
 - pyspark.pandas
 short: ממשק שמאפשר לכתוב קוד בסגנון pandas שרץ בצורה מבוזרת על Spark.
 long: null
-lessons: []
+lessons:
+- m04-l1
 see:
 - pandas
 - apache-spark

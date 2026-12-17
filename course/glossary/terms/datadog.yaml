@@ -11,7 +11,8 @@ aliases:
 - datadog
 short: פלטפורמת ניטור מסחרית ללוגים, מדדים ו-traces של תשתית ויישומים. נפוצה גם בניטור של pipelines.
 long: null
-lessons: []
+lessons:
+- m12-l2
 see:
 - observability-logs
 - alerting

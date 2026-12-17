@@ -11,7 +11,8 @@ aliases:
 - glossary
 short: הגדרות אחידות של מושגים עסקיים, כמו מה נחשב לקוח פעיל. מונע ממחלקות לדווח מספרים שונים על אותו מושג.
 long: null
-lessons: []
+lessons:
+- m50-l4
 see:
 - data-dictionary
 - metric-definition

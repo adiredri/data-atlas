@@ -10,7 +10,8 @@ aliases:
 - utf_8
 short: 'הקידוד הנפוץ של Unicode: כל תו תופס בין בית אחד לארבעה, ו-ASCII נשאר זהה. קובץ שנקרא בקידוד אחר מציג עברית מקולקלת.'
 long: null
-lessons: []
+lessons:
+- m32-l2
 see:
 - character-encoding
 - csv

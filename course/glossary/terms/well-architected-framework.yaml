@@ -11,7 +11,8 @@ aliases:
 - well_architected_framework
 short: 'סט עקרונות וצ''קליסטים של ספקי ענן לבדיקת ארכיטקטורה: אמינות, אבטחה, עלות, ביצועים ותפעול. בסיס טוב ל-design review.'
 long: null
-lessons: []
+lessons:
+- m41-l5
 see:
 - design-review
 - finops

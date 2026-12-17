@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: כלי להכנת נתונים ב-Excel וב-Power BI, עם שפת M, שמאפשר לחבר, לנקות ולהמיר מקורות בלי קוד.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - power-bi
 - data-transformation

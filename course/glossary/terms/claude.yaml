@@ -12,7 +12,8 @@ aliases:
 - anthropic claude
 short: משפחת מודלי שפה של Anthropic. זמינה כאפליקציה, כ-API וכחלק מכלי פיתוח כמו Claude Code.
 long: null
-lessons: []
+lessons:
+- m45-l1
 see:
 - llm
 - claude-api

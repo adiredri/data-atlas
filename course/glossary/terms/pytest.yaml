@@ -13,7 +13,8 @@ aliases:
 short: 'מסגרת הבדיקות הנפוצה ב-Python. כותבים פונקציות test_ שמשתמשות ב-assert, ויש fixtures לשיתוף הכנה.
   בפרויקט: tests/unit.'
 long: null
-lessons: []
+lessons:
+- m35-l1
 see:
 - test-pyramid
 - python

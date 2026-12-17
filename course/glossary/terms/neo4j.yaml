@@ -9,7 +9,8 @@ icon: neo4j
 aliases: []
 short: מסד גרפים שמאחסן ישויות וקשרים ביניהן ומתאים לשאילתות של רשתות, כמו זיהוי הונאות.
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - graph-database
 - nosql

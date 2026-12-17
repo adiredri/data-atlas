@@ -11,7 +11,8 @@ aliases:
 - margin
 short: ההכנסה פחות עלות ישירה, באחוזים. מראה כמה נשאר מכל שקל מכירה לפני הוצאות כלליות.
 long: null
-lessons: []
+lessons:
+- m43-l4
 see:
 - roi
 - unit-economics

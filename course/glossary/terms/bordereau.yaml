@@ -11,7 +11,8 @@ aliases:
 - דוח בורדרו
 short: דוח מפורט, בדרך כלל קובץ, ששולחת חברת ביטוח למבטח המשנה על פוליסות או תביעות. לרוב מגיע בקובץ Excel או CSV.
 long: null
-lessons: []
+lessons:
+- m19-l4
 see:
 - reinsurance
 - csv

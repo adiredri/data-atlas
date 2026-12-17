@@ -12,7 +12,8 @@ aliases:
 - structured streaming
 short: אותו קוד ואותה טבלה משרתים גם עיבוד אצוות וגם עיבוד מתמשך. בכך נמנעים משני קווי עיבוד נפרדים.
 long: null
-lessons: []
+lessons:
+- m14-l4
 see:
 - lambda-kappa
 - micro-batch

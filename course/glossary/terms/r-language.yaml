@@ -12,7 +12,8 @@ aliases:
 - r_language
 short: שפה לסטטיסטיקה וויזואליזציה, נפוצה באקדמיה ובצוותי מחקר. בהנדסת נתונים פחות נפוצה מ-Python.
 long: null
-lessons: []
+lessons:
+- m-1-l6
 see:
 - python
 - data-scientist

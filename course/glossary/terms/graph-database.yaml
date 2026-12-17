@@ -11,7 +11,8 @@ aliases:
 - גרף
 short: מסד שמאחסן צמתים וקשרים כישויות מרכזיות, ומתאים לשאלות על חיבורים, כמו מי קשור למי.
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - neo4j
 - nosql

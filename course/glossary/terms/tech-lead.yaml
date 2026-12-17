@@ -12,7 +12,8 @@ aliases:
 - team lead
 short: מוביל את ההחלטות הטכניות של צוות, מכוון את הארכיטקטורה ועדיין כותב קוד, בלי להיות מנהל אנשים.
 long: null
-lessons: []
+lessons:
+- m42-l1
 see:
 - engineering-manager
 - data-architect

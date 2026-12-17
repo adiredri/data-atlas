@@ -13,7 +13,8 @@ aliases:
 short: חבילה מבודדת שמכילה קוד וכל מה שהוא צריך כדי לרוץ, ומתנהגת אותו דבר בכל מחשב. נבנית מ-Dockerfile
   ורצה בעזרת Docker או Kubernetes.
 long: null
-lessons: []
+lessons:
+- m11-l6
 see:
 - docker
 - kubernetes

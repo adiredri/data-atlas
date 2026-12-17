@@ -10,7 +10,8 @@ aliases:
 - reference_architecture
 short: תבנית מומלצת וניתנת לשימוש חוזר לפתרון בעיה נפוצה, בדרך כלל מספק ענן או מהארגון. נקודת פתיחה שמתאימים לצרכים.
 long: null
-lessons: []
+lessons:
+- m15-l5
 see:
 - data-architecture
 - well-architected-framework

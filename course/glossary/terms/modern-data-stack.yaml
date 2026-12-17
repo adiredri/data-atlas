@@ -10,7 +10,8 @@ aliases:
 - modern_data_stack
 short: 'ערימת כלים ענניים ומודולריים: קליטה מנוהלת, מחסן בענן, dbt לטרנספורמציה וכלי BI. כל שכבה מוחלפת בנפרד.'
 long: null
-lessons: []
+lessons:
+- m00-l3
 see:
 - elt
 - dbt

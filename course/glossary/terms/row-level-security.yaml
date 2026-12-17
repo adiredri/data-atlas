@@ -15,7 +15,8 @@ aliases:
 short: 'כל משתמש רואה רק שורות מותרות, למשל סוכן רואה רק את הסוכנות שלו. בפרויקט: טבלת agency_access וסינון
   בתוך ה-views. באתר הזה המימוש הוא מדיניות RLS של PostgreSQL ב-Supabase.'
 long: null
-lessons: []
+lessons:
+- m10-l3
 see:
 - data-masking
 - unity-catalog

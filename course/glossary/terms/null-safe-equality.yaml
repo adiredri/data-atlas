@@ -14,7 +14,8 @@ aliases:
 short: האופרטור <=> ב-Spark SQL מחזיר true כששני הצדדים NULL, ו-false כשרק אחד מהם NULL. השוואה רגילה
   מחזירה NULL.
 long: null
-lessons: []
+lessons:
+- m-1-l2
 see:
 - 'null'
 in_project: true

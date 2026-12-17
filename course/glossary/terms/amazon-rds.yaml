@@ -12,7 +12,8 @@ aliases:
 - aurora
 short: שירות מסדי נתונים יחסיים מנוהל של AWS, כמו PostgreSQL ו-MySQL, עם גיבויים ושדרוגים שמנוהלים על ידי הספק.
 long: null
-lessons: []
+lessons:
+- m26-l1
 see:
 - postgresql
 - mysql

@@ -15,7 +15,8 @@ aliases:
 short: 'שפת הפקודות של לינוקס ו-macOS. משמשת לסקריפטים קצרים, אוטומציה ב-CI ועבודה מול שרתים. בפרויקט:
   scripts/run_pipeline.sh.'
 long: null
-lessons: []
+lessons:
+- m50-l7
 see:
 - command-line
 - ci-cd

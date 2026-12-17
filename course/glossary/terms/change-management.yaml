@@ -10,7 +10,8 @@ aliases:
 - organizational change
 short: 'הטיפול בצד האנושי של שינוי: תקשורת, הדרכה והתנגדות. מערכת נתונים חדשה נכשלת בלי אימוץ, גם אם היא מצוינת.'
 long: null
-lessons: []
+lessons:
+- m40-l1
 see:
 - stakeholder
 - adoption

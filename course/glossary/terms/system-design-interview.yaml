@@ -11,7 +11,8 @@ aliases:
 - ראיון ארכיטקטורה
 short: 'ראיון שבו מתכננים מערכת על לוח לבן: דרישות, זרימת נתונים, אחסון, כשלים ופשרות. בודק חשיבה ולא שינון.'
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - data-architect
 - design-doc

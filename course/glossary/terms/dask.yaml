@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: ספריית Python לעיבוד מקבילי ומבוזר שמזכירה pandas ו-NumPy. מתאימה כשהנתונים גדולים מהזיכרון אבל לא דורשים אשכול Spark.
 long: null
-lessons: []
+lessons:
+- m04-l1
 see:
 - ray
 - pandas

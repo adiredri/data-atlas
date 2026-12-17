@@ -10,7 +10,8 @@ aliases:
 - transactional fact
 short: שורה אחת לכל אירוע בודד בזמן אמת, בדרגת הפירוט הנמוכה ביותר. הסוג הנפוץ ביותר של טבלת עובדות.
 long: null
-lessons: []
+lessons:
+- m05-l1
 see:
 - fact-table
 - grain

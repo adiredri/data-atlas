@@ -12,7 +12,8 @@ aliases:
 - llm cost
 short: עלות נקבעת בטוקנים של קלט ופלט. מורידים אותה בפרומפט קצר, מטמון, מודל קטן יותר ובחירה מתי להפעיל מודל בכלל.
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
 - token
 - finops

@@ -13,7 +13,8 @@ aliases:
 - conda env
 short: תיקייה מבודדת עם גרסת פייתון וחבילות משלה לכל פרויקט, כדי שפרויקטים לא יפריעו זה לזה.
 long: null
-lessons: []
+lessons:
+- m11-l6
 see:
 - python
 - dependency-conflict

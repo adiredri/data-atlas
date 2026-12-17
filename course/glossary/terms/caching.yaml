@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: שמירת תוצאה שכבר חושבה או נקראה במקום קרובה ומהירה כדי לא לחשב שוב. המחיר הוא נתונים שעלולים להתיישן, ולכן צריך מדיניות פקיעה.
 long: null
-lessons: []
+lessons:
+- m45-l5
 see:
 - cache-persist
 - cache-miss

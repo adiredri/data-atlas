@@ -13,7 +13,8 @@ aliases:
 - prometheus_grafana
 short: Prometheus אוסף מדדים. Grafana מציג אותם בדשבורדים ומתריע. הזוג הנפוץ ביותר לניטור תשתית בקוד פתוח.
 long: null
-lessons: []
+lessons:
+- m12-l3
 see:
 - observability-logs
 - alerting

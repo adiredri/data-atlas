@@ -9,7 +9,8 @@ icon: timescale
 aliases: []
 short: הרחבה ל-PostgreSQL לטיפול בסדרות זמן, עם חלוקה אוטומטית לפי זמן.
 long: null
-lessons: []
+lessons:
+- m26-l1
 see:
 - postgresql
 - time-series

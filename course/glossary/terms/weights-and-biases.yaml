@@ -10,7 +10,8 @@ aliases:
 - wandb
 short: פלטפורמה למעקב אחרי ניסויי ML, לשמירת מדדים והשוואה בין ריצות.
 long: null
-lessons: []
+lessons:
+- m16-l2
 see:
 - mlflow
 - mlops

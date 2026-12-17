@@ -13,7 +13,8 @@ aliases:
 - ansi sql
 short: SQL הוא תקן, אך כל מנוע מוסיף תחביר ופונקציות משלו. מעבר בין T-SQL, Spark SQL ו-PostgreSQL דורש התאמות.
 long: null
-lessons: []
+lessons:
+- m25-l6
 see:
 - sql
 - portability

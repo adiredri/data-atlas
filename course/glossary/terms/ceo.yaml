@@ -12,7 +12,8 @@ aliases:
 - מנכל
 short: 'האחראי הבכיר על החברה כולה: אסטרטגיה, תוצאות ותרבות. מדווח לדירקטוריון.'
 long: null
-lessons: []
+lessons:
+- m43-l5
 see:
 - c-level
 - cfo

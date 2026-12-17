@@ -13,7 +13,8 @@ aliases:
 - PnL
 short: דוח שמראה הכנסות פחות הוצאות בתקופה והרווח שנשאר. מנהל נתונים צריך לדעת איפה הצוות והפלטפורמה נמצאים בו.
 long: null
-lessons: []
+lessons:
+- m18-l5
 see:
 - revenue
 - ebitda

@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: מסמך שמגדיר מה בודקים, באילו נתונים ועל ידי מי, ומה קריטריון המעבר.
 long: null
-lessons: []
+lessons:
+- m40-l2
 see:
 - uat
 in_project: false

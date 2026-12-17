@@ -10,7 +10,8 @@ icon: temporal
 aliases: []
 short: מערכת להרצת תהליכים ארוכים וחסינים לכשל, בקוד רגיל, עם שמירת מצב וניסיונות חוזרים אוטומטיים.
 long: null
-lessons: []
+lessons:
+- m29-l3
 see:
 - workflow-as-code
 - retry

@@ -11,7 +11,8 @@ aliases:
 - numpy
 short: ספריית חישוב מספרי ב-Python שבנויה על מערכים יעילים. בסיס ל-pandas ולרוב ספריות ה-ML.
 long: null
-lessons: []
+lessons:
+- m33-l1
 see:
 - pandas
 - python

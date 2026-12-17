@@ -12,7 +12,8 @@ aliases:
 - elastic
 short: הוספה והסרה של משאבי חישוב אוטומטית לפי עומס. חוסך עלות, אך דורש הגדרת גבולות כדי למנוע הפתעות.
 long: null
-lessons: []
+lessons:
+- m15-l4
 see:
 - scalability
 - cost-optimization

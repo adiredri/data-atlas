@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: פלטפורמת ML מנוהלת ב-Azure לאימון, מעקב ופריסה של מודלים.
 long: null
-lessons: []
+lessons:
+- m16-l2
 see:
 - mlops
 - microsoft-azure

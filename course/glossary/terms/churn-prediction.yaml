@@ -11,7 +11,8 @@ aliases:
 - churn_prediction
 short: מודל שמעריך איזה לקוחות צפויים לעזוב, כדי לפעול מראש. דורש הגדרה ברורה של "נטישה" וחלון זמן.
 long: null
-lessons: []
+lessons:
+- m16-l5
 see:
 - churn
 - supervised-learning

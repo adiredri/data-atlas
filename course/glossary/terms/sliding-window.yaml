@@ -11,7 +11,8 @@ aliases:
 - חלון חופף
 short: חלון זמן שזז בצעדים קטנים מגודלו ולכן חופף לחלון הבא. אירוע אחד יכול להשתייך לכמה חלונות.
 long: null
-lessons: []
+lessons:
+- m33-l7
 see:
 - tumbling-window
 - session-window

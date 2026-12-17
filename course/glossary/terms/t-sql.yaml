@@ -10,7 +10,8 @@ aliases:
 - transact sql
 short: הדיאלקט של Microsoft ל-SQL, שרץ ב-SQL Server וב-Azure SQL, עם תוספות כמו משתנים ולולאות.
 long: null
-lessons: []
+lessons:
+- m25-l1
 see:
 - sql-server
 - sql-dialects

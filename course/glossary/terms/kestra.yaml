@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: כלי תזמור בקוד פתוח שמגדיר תהליכים ב-YAML ושואף לפשטות.
 long: null
-lessons: []
+lessons:
+- m08-l1
 see:
 - orchestration
 - yaml

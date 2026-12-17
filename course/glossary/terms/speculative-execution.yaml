@@ -10,7 +10,8 @@ aliases:
 - speculation
 short: כשמשימה איטית מהאחרות, המערכת מריצה עותק שלה במקביל וממשיכה עם זה שמסיים ראשון.
 long: null
-lessons: []
+lessons:
+- m04-l4
 see:
 - data-skew
 - distributed-computing

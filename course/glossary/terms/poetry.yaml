@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: כלי לניהול תלויות ואריזה ב-Python עם קובץ lock ו-pyproject.toml. נפוץ בפרויקטים שמפרסמים חבילה.
 long: null
-lessons: []
+lessons:
+- m35-l3
 see:
 - uv
 - pyproject-toml

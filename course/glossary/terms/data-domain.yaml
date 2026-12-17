@@ -12,7 +12,8 @@ aliases:
 - דומיין
 short: תחום עסקי עם נתונים משלו ובעלים ברור, כמו ביטוח חיים או גבייה. ב-data mesh כל תחום אחראי על מוצרי הנתונים שלו.
 long: null
-lessons: []
+lessons:
+- m15-l2
 see:
 - data-mesh
 - data-product

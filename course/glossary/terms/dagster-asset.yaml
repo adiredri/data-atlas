@@ -11,7 +11,8 @@ aliases:
 - software defined assets
 short: גישה שבה מגדירים נכסי נתונים ותלויותיהם, והמתזמן גוזר מהם את סדר ההרצה, במקום להגדיר משימות.
 long: null
-lessons: []
+lessons:
+- m08-l1
 see:
 - dagster
 - dag

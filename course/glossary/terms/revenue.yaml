@@ -12,7 +12,8 @@ aliases:
 - top line
 short: הסכום שהחברה מקבלת ממכירות לפני שמורידים הוצאות. בביטוח אלה בעיקר פרמיות והכנסות מהשקעות.
 long: null
-lessons: []
+lessons:
+- m40-l4
 see:
 - profit-and-loss
 - gross-margin

@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: כלי תזמור וצינורות נתונים בקוד פתוח עם ממשק מחברות.
 long: null
-lessons: []
+lessons:
+- m08-l1
 see:
 - orchestration
 - prefect

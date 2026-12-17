@@ -12,7 +12,8 @@ aliases:
 - מערכת פוליסות
 short: 'מערכת הליבה של חברת ביטוח: מנהלת פוליסות, פרמיות וכיסויים. בפרויקט היא מייצאת קבצי CSV יומיים.'
 long: null
-lessons: []
+lessons:
+- m01-l1
 see:
 - source-system
 - oltp-olap

@@ -11,7 +11,8 @@ aliases:
 - apache_hudi
 short: פורמט טבלאות פתוח שמתמחה בעדכונים ו-upserts תכופים ובקליטה כמעט בזמן אמת. פחות נפוץ מ-Delta ו-Iceberg.
 long: null
-lessons: []
+lessons:
+- m03-l1
 see:
 - delta-lake
 - apache-iceberg

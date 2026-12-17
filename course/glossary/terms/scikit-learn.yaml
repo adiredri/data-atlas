@@ -11,7 +11,8 @@ aliases:
 - scikit_learn
 short: 'ספריית ה-ML הקלאסית של Python: סיווג, רגרסיה, אשכול והכנת נתונים. נקודת הכניסה הנפוצה ללמידת מכונה.'
 long: null
-lessons: []
+lessons:
+- m16-l5
 see:
 - machine-learning
 - python

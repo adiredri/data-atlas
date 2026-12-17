@@ -10,7 +10,8 @@ aliases:
 - checkpoint gx
 short: ב-Great Expectations, הגדרה שמריצה סט כללים על נתונים ומחליטה מה לעשות בכישלון.
 long: null
-lessons: []
+lessons:
+- m07-l1
 see:
 - great-expectations
 - expectations

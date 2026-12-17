@@ -14,7 +14,8 @@ aliases:
 short: מודלים שלומדים דפוסים מנתונים כדי לחזות או לסווג, בלי שמישהו כתב את הכללים. Data Engineer מספק
   להם נתוני אימון נקיים ועקביים.
 long: null
-lessons: []
+lessons:
+- m16-l2
 see:
 - feature-store
 - mlflow

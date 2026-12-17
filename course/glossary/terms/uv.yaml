@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: מנהל חבילות וסביבות של Python שנכתב ב-Rust בידי Astral, ומחליף pip ו-virtualenv. מהיר מאוד ויוצר קובץ lock.
 long: null
-lessons: []
+lessons:
+- m35-l3
 see:
 - poetry
 - pyproject-toml

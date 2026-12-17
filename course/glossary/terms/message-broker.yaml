@@ -11,7 +11,8 @@ aliases:
 - broker
 short: מערכת שמקבלת הודעות ממפיקים ומעבירה אותן לצרכנים, כך שהצדדים לא צריכים להכיר זה את זה או לפעול באותו זמן.
 long: null
-lessons: []
+lessons:
+- m19-l3
 see:
 - apache-kafka
 - pub-sub

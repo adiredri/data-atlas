@@ -11,7 +11,8 @@ aliases:
 - dod
 short: 'ready: מה צריך להיות ידוע לפני שמתחילים משימה. done: מה נדרש כדי שנחשיב אותה גמורה, כולל בדיקות ותיעוד.'
 long: null
-lessons: []
+lessons:
+- m41-l4
 see:
 - acceptance-criteria
 - backlog

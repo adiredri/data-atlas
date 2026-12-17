@@ -10,7 +10,8 @@ aliases:
 - sort_merge_join
 short: אלגוריתם join שממיין את שני הצדדים לפי מפתח וממזג אותם. ברירת המחדל של Spark ל-join בין טבלאות גדולות, והוא דורש shuffle.
 long: null
-lessons: []
+lessons:
+- m04-l3
 see:
 - broadcast-join
 - shuffle

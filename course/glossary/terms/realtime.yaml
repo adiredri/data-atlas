@@ -18,7 +18,8 @@ aliases:
 short: 'WebSocket הוא חיבור פתוח בין דפדפן לשרת שמאפשר לשרת לדחוף עדכונים מיד, בלי שהדפדפן ישאל כל הזמן.
   באתר: הודעות שיחה והתראות מגיעות כך דרך Supabase Realtime.'
 long: null
-lessons: []
+lessons:
+- m50-l7
 see:
 - stream-processing
 - supabase

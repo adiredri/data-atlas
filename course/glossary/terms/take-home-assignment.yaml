@@ -12,7 +12,8 @@ aliases:
 - home task
 short: משימה שמבצעים בבית בזמן חופשי, ואחר כך מסבירים בריאיון. חשוב להראות מסמך קצר על החלטות ולא רק קוד.
 long: null
-lessons: []
+lessons:
+- m17-l3
 see:
 - technical-screen
 - portfolio-project

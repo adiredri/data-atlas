@@ -11,7 +11,8 @@ aliases:
 - dev test prod
 short: העברת אותה גרסה דרך סביבות פיתוח, בדיקות וייצור, בלי לבנות אותה מחדש. מה שנבדק הוא מה שמתפרס.
 long: null
-lessons: []
+lessons:
+- m11-l4
 see:
 - environments
 - approval-gate

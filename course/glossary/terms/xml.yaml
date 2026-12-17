@@ -11,7 +11,8 @@ aliases:
 short: פורמט טקסט היררכי ותיק שנפוץ במערכות ארגוניות. מילולי יותר מ-JSON, ולכן מוחלף בהדרגה, אך עדיין
   נקלט ממקורות ישנים.
 long: null
-lessons: []
+lessons:
+- m-1-l3
 see:
 - json
 in_project: false

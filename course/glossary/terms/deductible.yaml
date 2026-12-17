@@ -11,7 +11,8 @@ aliases:
 - השתתפות עצמית בתביעה
 short: הסכום שהמבוטח משלם מכיסו בכל תביעה לפני שהביטוח משלם את השאר. השתתפות גבוהה מורידה פרמיה.
 long: null
-lessons: []
+lessons:
+- m19-l1
 see:
 - claims
 - sum-insured

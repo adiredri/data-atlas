@@ -13,7 +13,8 @@ aliases:
 - audit_log
 short: תיעוד מי ניגש למה ומתי ומה שינה. נדרש לרגולציה, ומאפשר לחקור אירוע אבטחה.
 long: null
-lessons: []
+lessons:
+- m15-l4
 see:
 - data-governance
 in_project: false

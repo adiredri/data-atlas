@@ -17,7 +17,8 @@ aliases:
 short: 'קוד קצר שרץ לפי בקשה בלי שרת שמנהלים. הספק מקצה משאבים לכל הפעלה, ומחייב לפי שימוש. דוגמאות: Vercel
   Functions, Supabase Edge Functions, AWS Lambda. באתר: הרשמה והמורה.'
 long: null
-lessons: []
+lessons:
+- m48-l2
 see:
 - serverless
 - vercel

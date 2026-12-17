@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'פרויקט ביצועים ב-Spark: ניהול זיכרון מחוץ ל-heap, פורמט בינארי וייצור קוד. הוא הסיבה שעבודה עם DataFrame מהירה מעבודה עם RDD.'
 long: null
-lessons: []
+lessons:
+- m04-l2
 see:
 - whole-stage-codegen
 - catalyst-optimizer

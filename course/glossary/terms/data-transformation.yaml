@@ -13,7 +13,8 @@ aliases:
 short: 'שינוי נתונים ממצב אחד לאחר: ניקוי, המרת טיפוסים, צירוף, חישוב מדדים. מה שקורה בין Bronze ל-Silver
   ובין Silver ל-Gold.'
 long: null
-lessons: []
+lessons:
+- m33-l5
 see:
 - elt
 - medallion-architecture

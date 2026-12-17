@@ -12,7 +12,8 @@ aliases:
 short: 'החברה שמאחורי Kafka המסחרי: שירות Confluent Cloud מנוהל, Schema Registry ו-ksqlDB. הדרך הנפוצה
   להפעיל Kafka בלי לתפעל אשכול.'
 long: null
-lessons: []
+lessons:
+- m29-l5
 see:
 - apache-kafka
 - schema-registry

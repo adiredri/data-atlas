@@ -14,7 +14,8 @@ aliases:
 short: 'הקטנת גודל הקבצים. פורמט עמודתי כמו Parquet דוחס היטב כי ערכים באותה עמודה דומים. קודקים נפוצים:
   Snappy, ZSTD.'
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
 - apache-parquet
 in_project: false

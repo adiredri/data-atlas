@@ -10,7 +10,8 @@ icon: apachespark
 aliases: []
 short: 'מנוע הזרם של Spark: כותבים אותו קוד כמו ב-DataFrame והמנוע מעבד נתונים חדשים בצורה מצטברת.'
 long: null
-lessons: []
+lessons:
+- m02-l4
 see:
 - apache-spark
 - micro-batch

@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: מסגרת Python לחישוב מבוזר, נפוצה באימון מודלים, הגשת מודלים ועומסי AI. מתמקדת במשימות כלליות ולא ב-SQL.
 long: null
-lessons: []
+lessons:
+- m04-l1
 see:
 - dask
 - apache-spark

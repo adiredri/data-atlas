@@ -11,7 +11,8 @@ aliases:
 - model documentation
 short: 'מסמך קצר שמתאר מודל: מה אומן עליו, לאיזה שימוש מתאים, מגבלות ומדדי איכות.'
 long: null
-lessons: []
+lessons:
+- m45-l8
 see:
 - ai-governance
 - mlops

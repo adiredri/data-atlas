@@ -10,7 +10,8 @@ aliases:
 - vendor negotiation
 short: תהליך הסכמה על תנאים. מנהל נתונים מנהל משא ומתן עם ספקים על מחיר ועם צוותים על עדיפויות.
 long: null
-lessons: []
+lessons:
+- m40-l6
 see:
 - procurement
 - stakeholder

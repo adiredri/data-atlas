@@ -11,7 +11,8 @@ aliases:
 - inverted index
 short: חיפוש בתוכן טקסטואלי בעזרת אינדקס הפוך, עם דירוג רלוונטיות, בניגוד להשוואה מדויקת של ערכים.
 long: null
-lessons: []
+lessons:
+- m26-l1
 see:
 - elasticsearch
 - index

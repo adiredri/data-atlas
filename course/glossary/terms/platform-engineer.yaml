@@ -15,7 +15,8 @@ aliases:
 short: 'בונה את התשתית המשותפת שהצוותים משתמשים בה: סביבות, הרשאות, CI/CD, ניטור ועלויות. מתמקד בפלטפורמה
   ולא בצנרת אחת.'
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - data-engineer
 - infrastructure-as-code

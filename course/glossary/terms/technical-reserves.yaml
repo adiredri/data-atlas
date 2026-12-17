@@ -12,7 +12,8 @@ aliases:
 - reserves
 short: הסכומים שחברת הביטוח מחזיקה כדי לשלם תביעות עתידיות מפוליסות קיימות. הערכתם היא עבודת אקטוארים.
 long: null
-lessons: []
+lessons:
+- m19-l6
 see:
 - ibnr
 - actuary

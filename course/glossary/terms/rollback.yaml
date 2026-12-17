@@ -11,7 +11,8 @@ aliases:
 - roll back
 short: ביטול שינוי שפרץ בייצור והחזרת המערכת לגרסה שעבדה. בנתונים עוזר time travel, כי אפשר לחזור לגרסת טבלה קודמת.
 long: null
-lessons: []
+lessons:
+- m50-l11
 see:
 - time-travel
 - blue-green-deployment
