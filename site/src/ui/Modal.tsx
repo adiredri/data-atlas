@@ -132,7 +132,7 @@ export function Sheet({
   const [detent, setDetent] = useState<Detent>(detents[0] ?? 'half');
   const [drag, setDrag] = useState(0);
   const start = useRef<number | null>(null);
-  const canToggle = detents.length > 1;
+  const canToggle = detents.length > 1 && !fit;
   const abs = container ? 'absolute' : 'fixed';
 
   const onDown = (e: RPointerEvent<HTMLElement>) => {
@@ -173,7 +173,7 @@ export function Sheet({
           style={drag > 0 ? { transform: `translateY(${drag}px)` } : undefined}
           className={cn(
             abs,
-            'inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border border-b-0 border-bd bg-s1 shadow-2',
+            'inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl bg-s1 shadow-3',
             'motion-layer transition-[height]',
             'animate-sheet-in data-[state=closed]:animate-sheet-out',
             fit ? 'max-h-sheet-full' : detent === 'full' ? 'h-sheet-full' : 'h-sheet-half',
@@ -202,7 +202,7 @@ export function Sheet({
                 }
               }}
             >
-              <span aria-hidden="true" className="mx-auto block h-1.25 w-10 rounded-full bg-bd" />
+              <span aria-hidden="true" className="mx-auto block h-1.25 w-10 rounded-full bg-t3" />
             </button>
           </div>
           <div className={cn('flex items-start justify-between gap-3 px-4', hideTitle && hideClose && 'h-0')}>

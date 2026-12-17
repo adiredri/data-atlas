@@ -23,4 +23,4 @@ export { Switch } from './Switch';
 export { IconBack, IconForward, IconEnter, IconExpand } from './icons';
 export { Display, Eyebrow, Rule } from './Typography';
 export { AppShell } from './shell/AppShell';
-export { Sidebar, TabBar, TopBar, Breadcrumbs, Stepper, SkipLink, BrandMark, type NavItem, type Crumb } from './shell/Nav';
+export { Sidebar, TabBar, TopBar, Breadcrumbs, Stepper, SkipLink, BrandMark, type NavItem, type Crumb, type Tone as NavTone, NavTile } from './shell/Nav';
