@@ -12,7 +12,8 @@ aliases:
 - דיבי טי
 short: כותבים מודלים כ-SELECT ב-SQL, ו-dbt בונה מהם טבלאות לפי הסדר הנכון, עם בדיקות ותיעוד.
 long: library/dbt.md
-lessons: []
+lessons:
+- m46-l1
 see:
 - analytics-engineer
 - sqlmesh

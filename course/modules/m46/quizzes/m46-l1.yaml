@@ -1,0 +1,38 @@
+lesson: m46-l1
+questions:
+- id: q1
+  q: מה קובע את סדר ההרצה של המודלים ב-dbt?
+  options:
+  - text: סדר השמות של הקבצים בתיקייה.
+    correct: false
+    explain: הסדר האלפביתי לא משפיע. dbt מחשב אותו מהתלויות.
+  - text: קריאות ה-ref שבתוך המודלים.
+    correct: true
+    explain: נכון. כל ref יוצר קשת בגרף, ו-dbt מריץ מודל רק אחרי התלויות שלו.
+  - text: ההגדרה של הסדר בקובץ job נפרד.
+    correct: false
+    explain: אין צורך בקובץ כזה. זה בדיוק מה ש-ref חוסך.
+- id: q2
+  q: למה כותבים `{{ ref('x') }}` ולא את שם הטבלה המלא?
+  options:
+  - text: כדי שהשאילתה תרוץ מהר יותר.
+    correct: false
+    explain: ref לא משפיע על ביצועים. הוא משפיע על ניהול תלויות וסביבות.
+  - text: כי dbt לא מבין שמות עם נקודות.
+    correct: false
+    explain: dbt מריץ SQL רגיל. הסיבה היא תלות וסביבה.
+  - text: כי dbt מחליף אותו בשם הנכון לסביבה ורושם תלות בגרף.
+    correct: true
+    explain: נכון. אותו קוד רץ בפיתוח ובייצור, והגרף יודע מי צריך את מי.
+- id: q3
+  q: איזה materialization מתאים לשלב ביניים קטן שמשמש מודל אחד בלבד ואין סיבה לשמור אותו?
+  options:
+  - text: ephemeral, שמוטמע כ-CTE.
+    correct: true
+    explain: נכון. אין אובייקט במערכת, והקוד נכנס למודל שמשתמש בו.
+  - text: table, כי תמיד עדיף לשמור.
+    correct: false
+    explain: שמירה עולה אחסון וזמן הרצה, ואין צורך בה כאן.
+  - text: incremental, כי הוא תמיד מהיר.
+    correct: false
+    explain: incremental מוסיף מורכבות ומתאים לנתונים גדולים שגדלים, לא לשלב קטן.

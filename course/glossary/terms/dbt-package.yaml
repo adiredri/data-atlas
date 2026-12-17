@@ -1,0 +1,23 @@
+id: dbt-package
+en: dbt package
+he: חבילת dbt
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- package
+- dbt_package
+- dbt_utils
+short: אוסף מוכן של macros ומודלים שמתקינים עם `dbt deps` לפי `packages.yml`, למשל dbt_utils. מצמידים לטווח גרסאות.
+long: null
+lessons:
+- m46-l5
+see:
+- dbt-macro
+- dbt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

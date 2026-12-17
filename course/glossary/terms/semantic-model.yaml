@@ -10,7 +10,8 @@ aliases:
 - semantic_model
 short: שכבה שמגדירה מדדים, קשרים ושמות עסקיים מעל טבלאות, כך שכל הדוחות מחשבים אותו דבר. ב-Power BI זה ה-dataset.
 long: null
-lessons: []
+lessons:
+- m46-l6
 see:
 - semantic-layer
 - power-bi

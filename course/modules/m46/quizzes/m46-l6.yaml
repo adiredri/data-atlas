@@ -1,0 +1,38 @@
+lesson: m46-l6
+questions:
+- id: q1
+  q: איזה סוג מדד מתאים ל'אחוז החזרי עמלה מהעמלה'?
+  options:
+  - text: '`simple`.'
+    correct: false
+    explain: simple הוא measure אחד, ואחוז הוא יחס בין שניים.
+  - text: '`cumulative`.'
+    correct: false
+    explain: cumulative צובר לאורך זמן, וזו לא השאלה כאן.
+  - text: '`ratio`, מונה ומכנה.'
+    correct: true
+    explain: נכון. יחס בין שני מדדים, כשכל אחד מחושב בנפרד.
+- id: q2
+  q: מה היתרון העיקרי של הגדרת מדד בשכבה סמנטית?
+  options:
+  - text: הוא מבטיח שהנתונים תמיד נכונים.
+    correct: false
+    explain: השכבה לא מתקנת טבלה שגויה. היא משכפלת את אותה תשובה.
+  - text: כל כלי וכל דוח מחשבים אותו בדיוק אותו דבר, ואפשר לחתוך לפי ממדים.
+    correct: true
+    explain: נכון. זו הגדרה אחת במקום מספר גרסאות.
+  - text: הוא מבטל את הצורך בבדיקות.
+    correct: false
+    explain: הגדרה צריכה בדיקות כמו כל קוד.
+- id: q3
+  q: מה נכון לגבי MetricFlow?
+  options:
+  - text: הוא מנוע קוד פתוח שמייצר SQL מהגדרות, ואילו השירות המנוהל סביבו בתשלום.
+    correct: true
+    explain: נכון, לפי התיעוד שנבדק. לכן בודקים מה בדיוק צריך.
+  - text: הוא חלק מ-Spark.
+    correct: false
+    explain: הוא כלי של dbt ואינו קשור ל-Spark.
+  - text: הוא מחליף את ה-dbt tests.
+    correct: false
+    explain: הוא עוסק במדדים ולא בבדיקות.

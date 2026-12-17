@@ -1,0 +1,23 @@
+id: dbt-source
+en: dbt source
+he: מקור (source) ב-dbt
+kind: term
+domains:
+- processing
+- sources
+tier: 2
+icon: null
+aliases:
+- source
+- dbt_source
+short: הצהרה ב-YAML על טבלה ש-dbt לא בנה. מפנים אליה ב-`source()`, ואפשר לבדוק אותה ולבדוק את הרעננות שלה.
+long: null
+lessons:
+- m46-l2
+see:
+- dbt
+- source-freshness
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,23 @@
+id: dbt-snapshot
+en: dbt snapshot
+he: snapshot ב-dbt
+kind: term
+domains:
+- modeling
+- processing
+tier: 2
+icon: null
+aliases:
+- snapshot
+- dbt_snapshot
+short: צילום מצטבר של טבלה בכל ריצה, עם תאריכי תוקף לכל גרסה. כך מקבלים SCD מסוג 2 ממקור שמחזיק רק את המצב הנוכחי.
+long: null
+lessons:
+- m46-l3
+see:
+- scd2
+- snapshot-strategy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,38 @@
+lesson: m46-l5
+questions:
+- id: q1
+  q: מתי כדאי לכתוב macro?
+  options:
+  - text: כשיש לוגיקה שחוזרת בכמה מודלים ויש לה שם ברור.
+    correct: true
+    explain: נכון. כך מתקנים במקום אחד ומונעים סטייה.
+  - text: תמיד, כדי להימנע מ-SQL ישיר.
+    correct: false
+    explain: macros מסתירים לוגיקה, ולכן משתמשים בהם במידה.
+  - text: כשרוצים להאיץ שאילתה.
+    correct: false
+    explain: macro הוא תבנית שמייצרת SQL ולא משפיע על ביצועים.
+- id: q2
+  q: מה הסיכון בחבילה בלי גבול עליון לגרסה?
+  options:
+  - text: החבילה לא תתקין.
+    correct: false
+    explain: היא תתקין, וזה הסיכון.
+  - text: שדרוג אוטומטי ימשוך גרסה ראשית שוברת.
+    correct: true
+    explain: נכון. מצמידים לטווח ומשדרגים בכוונה.
+  - text: ה-manifest יהיה גדול מדי.
+    correct: false
+    explain: גודל ה-manifest לא קשור לגרסת חבילה.
+- id: q3
+  q: מה ה-manifest של dbt מכיל?
+  options:
+  - text: רק את תוצאות הבדיקות האחרונות.
+    correct: false
+    explain: תוצאות הריצה נשמרות בקובץ נפרד.
+  - text: רק את קוד ה-SQL המקומפל.
+    correct: false
+    explain: 'יש בו יותר: מודלים, בדיקות, מקורות ותלויות.'
+  - text: תיאור של כל הפרויקט והתלויות בין האובייקטים.
+    correct: true
+    explain: נכון. ממנו נגזרים התיעוד, השושלת והבחירה לפי גרף.

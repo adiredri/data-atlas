@@ -1,0 +1,22 @@
+id: incremental-model
+en: incremental model
+he: מודל אינקרמנטלי
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- incremental
+- dbt_incremental
+short: מודל שבונה בכל ריצה רק את השורות החדשות ומוסיף או מעדכן אותן בטבלה הקיימת.
+long: null
+lessons:
+- m46-l4
+see:
+- incremental-load
+- incremental-strategy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

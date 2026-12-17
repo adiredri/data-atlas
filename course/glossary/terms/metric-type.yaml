@@ -1,0 +1,21 @@
+id: metric-type
+en: metric type
+he: סוג מדד
+kind: term
+domains:
+- serving-bi
+tier: 3
+icon: null
+aliases:
+- metric_type
+short: 'הסוג של מדד בשכבה סמנטית: simple (measure אחד), ratio (יחס), derived (חישוב על מדדים) או cumulative (צבירה בזמן).'
+long: null
+lessons:
+- m46-l6
+see:
+- metric-definition
+- metricflow
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

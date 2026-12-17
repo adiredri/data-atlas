@@ -1,0 +1,23 @@
+id: source-freshness
+en: source freshness
+he: רעננות מקור
+kind: term
+domains:
+- quality
+- processing
+tier: 2
+icon: null
+aliases:
+- freshness
+- dbt_source_freshness
+short: בדיקה שהנתון האחרון במקור לא ישן מסף שהוגדר, עם סף אזהרה וסף שגיאה.
+long: null
+lessons:
+- m46-l2
+see:
+- dbt-source
+- data-contract
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

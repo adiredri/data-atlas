@@ -1,0 +1,22 @@
+id: full-refresh
+en: full refresh
+he: בנייה מחדש מלאה
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- full_refresh
+- --full-refresh
+short: בניית טבלה אינקרמנטלית מאפס מכל הנתונים, לצורך תיקון לוגיקה, backfill או השוואה לתוצאה המצטברת.
+long: null
+lessons:
+- m46-l4
+see:
+- incremental-model
+- backfill
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

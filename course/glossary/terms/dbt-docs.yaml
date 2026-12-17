@@ -1,0 +1,23 @@
+id: dbt-docs
+en: dbt docs
+he: תיעוד dbt
+kind: term
+domains:
+- processing
+- governance
+tier: 3
+icon: null
+aliases:
+- dbt_docs
+- dbt docs generate
+short: 'אתר תיעוד שנוצר מהפרויקט עם `dbt docs generate`: עמודות, בדיקות, קוד ושושלת.'
+long: null
+lessons:
+- m46-l5
+see:
+- dbt-manifest
+- data-lineage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

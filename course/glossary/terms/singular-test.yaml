@@ -1,0 +1,21 @@
+id: singular-test
+en: singular test
+he: בדיקה יחידנית
+kind: term
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- singular_test
+short: קובץ SQL בתיקיית tests שמחזיר את השורות הכושלות. מתאים לכלל עסקי ספציפי.
+long: null
+lessons:
+- m46-l2
+see:
+- dbt-tests
+- generic-test
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

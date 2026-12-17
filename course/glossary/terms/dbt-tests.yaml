@@ -11,7 +11,8 @@ aliases:
 - dbt_tests
 short: 'בדיקות איכות ב-dbt: not_null, unique, relationships ו-accepted_values, וכן בדיקות SQL מותאמות. רצות אחרי הבנייה וחוסמות מודל שנכשל.'
 long: null
-lessons: []
+lessons:
+- m46-l2
 see:
 - dbt
 - data-validation-test

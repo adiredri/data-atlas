@@ -1,0 +1,22 @@
+id: lookback-window
+en: lookback window
+he: חלון חפיפה
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- lookback
+- lookback_window
+short: קריאה כמה ימים אחורה בכל ריצה אינקרמנטלית כדי לתפוס נתונים שהגיעו באיחור. ה-merge מונע כפילויות.
+long: null
+lessons:
+- m46-l4
+see:
+- late-arriving-data
+- incremental-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

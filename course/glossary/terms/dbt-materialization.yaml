@@ -1,0 +1,22 @@
+id: dbt-materialization
+en: dbt materialization
+he: מימוש (materialization)
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- materialization
+- dbt_materialization
+short: 'האופן שבו מודל נשמר: view, table, incremental, ephemeral ובחלק מהמתאמים materialized view.'
+long: null
+lessons:
+- m46-l1
+see:
+- dbt-model
+- materialized-view
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'
