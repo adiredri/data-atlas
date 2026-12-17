@@ -37,6 +37,8 @@
   --vio: light-dark(#3b4a8f, #9aa9ff);
   --cy: light-dark(#0e6b8a, #5cc8e6);
   --on-brand: light-dark(#ffffff, #000000);
+  /* the glyph on a system-colour icon tile: white in both themes */
+  --on-sys: #ffffff;
 
   /* status */
   --ok: light-dark(#15692c, #30d158);
@@ -165,6 +167,7 @@
   --color-vio: var(--vio);
   --color-cy: var(--cy);
   --color-on-brand: var(--on-brand);
+  --color-on-sys: var(--on-sys);
   --color-ok: var(--ok);
   --color-ok-ink: var(--ok-ink);
   --color-ok-s: var(--ok-s);

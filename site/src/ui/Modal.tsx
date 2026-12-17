@@ -14,6 +14,10 @@ interface BaseProps {
   title: string;
   description?: string;
   hideTitle?: boolean;
+  /** a sheet or dialog without the corner close button (it still closes with Esc, a tap outside, or a drag down) */
+  hideClose?: boolean;
+  /** a bottom sheet sized by its content instead of the half or full detent */
+  fit?: boolean;
   children: ReactNode;
 }
 
@@ -78,7 +82,7 @@ export function Modal(props: BaseProps & { className?: string }) {
   const container = usePortalContainer();
   const focus = useRestoreFocus();
   if (device === 'phone') return <Sheet {...props} />;
-  const { open, onOpenChange, title, description, hideTitle, children, className } = props;
+  const { open, onOpenChange, title, description, hideTitle, hideClose, children, className } = props;
   const abs = container ? 'absolute' : 'fixed';
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
@@ -97,7 +101,7 @@ export function Modal(props: BaseProps & { className?: string }) {
           >
             <div className="mb-3 flex items-start justify-between gap-3">
               <Heading title={title} description={description} hide={hideTitle} />
-              <Close className="-mt-2 -me-2" />
+              {!hideClose && <Close className="-mt-2 -me-2" />}
             </div>
             {children}
           </D.Content>
@@ -120,6 +124,8 @@ export function Sheet({
   children,
   detents = ['half', 'full'],
   className,
+  hideClose = false,
+  fit = false,
 }: BaseProps & { detents?: Detent[]; className?: string }) {
   const container = usePortalContainer();
   const focus = useRestoreFocus();
@@ -170,7 +176,7 @@ export function Sheet({
             'inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border border-b-0 border-bd bg-s1 shadow-2',
             'motion-layer transition-[height]',
             'animate-sheet-in data-[state=closed]:animate-sheet-out',
-            detent === 'full' ? 'h-sheet-full' : 'h-sheet-half',
+            fit ? 'max-h-sheet-full' : detent === 'full' ? 'h-sheet-full' : 'h-sheet-half',
             className,
           )}
         >
@@ -199,9 +205,9 @@ export function Sheet({
               <span aria-hidden="true" className="mx-auto block h-1.25 w-10 rounded-full bg-bd" />
             </button>
           </div>
-          <div className="flex items-start justify-between gap-3 px-4">
+          <div className={cn('flex items-start justify-between gap-3 px-4', hideTitle && hideClose && 'h-0')}>
             <Heading title={title} description={description} hide={hideTitle} />
-            <Close className="-mt-1 -me-2" />
+            {!hideClose && <Close className="-mt-1 -me-2" />}
           </div>
           <div className="flex-1 overflow-y-auto px-4 pt-3 pb-4 safe-pb">{children}</div>
         </D.Content>
