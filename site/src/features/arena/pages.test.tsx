@@ -206,6 +206,7 @@ describe('ProblemPage on a phone', () => {
     await waitFor(() => expect(screen.queryByRole('region', { name: 'השאלה' })).toBeNull());
     fireEvent.click(screen.getByRole('button', { name: 'WHERE' }));
     await waitFor(() => expect((editor as HTMLTextAreaElement).value).toMatch(/^WHERE /));
+    await new Promise((r) => setTimeout(r, 50)); // let the caret-restoring animation frame run first
     fireEvent.blur(editor);
     expect(await screen.findByRole('region', { name: 'השאלה' }, { timeout: 2000 })).toBeInTheDocument();
   });
