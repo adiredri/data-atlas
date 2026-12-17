@@ -21,10 +21,10 @@ export const SOCIAL_NAV: NavLinkDef[] = [
 ];
 
 /** The shared frame of the social pages: title, the row of links between them, and the sign-in gate. */
-export function SocialPage({ title, lead, children, needsAccount = true, back }: { title: string; lead?: string; children: ReactNode; needsAccount?: boolean; /** detail screens: where the phone back button goes */ back?: string }) {
+export function SocialPage({ title, lead, children, needsAccount = true, back, narrow = false }: { title: string; lead?: string; children: ReactNode; needsAccount?: boolean; /** detail screens: where the phone back button goes */ back?: string; narrow?: boolean }) {
   const auth = useAuth();
   return (
-    <AreaPage title={title} {...(lead ? { lead } : {})} nav={SOCIAL_NAV} navLabel="חברים ולמידה משותפת" phoneBar={<PhoneNavBar title={title} to={back ?? '/me'} heading {...(back ? {} : { backLabel: 'חזרה לחשבון' })} />}>
+    <AreaPage title={title} {...(lead ? { lead } : {})} nav={SOCIAL_NAV} navLabel="חברים ולמידה משותפת" narrow={narrow} phoneBar={<PhoneNavBar title={title} to={back ?? '/me'} heading {...(back ? {} : { backLabel: 'חזרה לחשבון' })} />}>
       {needsAccount && auth.status === 'loading' ? (
         <SkeletonBlock lines={4} />
       ) : needsAccount && auth.status === 'anon' ? (

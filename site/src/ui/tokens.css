@@ -304,6 +304,7 @@
   --container-read: 45rem;
   --container-form: 40rem;
   --container-find: 30rem;
+  --container-aside: 24rem;
   --container-dialog: 40rem;
   --container-menu: 15rem;
   --container-phone: 24.375rem;
@@ -419,6 +420,20 @@
 }
 
 /* Motion utilities: durations are tokens, so the 120/200/320 rule lives in one place. */
+/* A scrolling row whose edges fade out where more content hides (ScrollTabs sets data-fade-left/right). */
+@utility scroll-fade {
+  --fade-size: 1.75rem;
+  &[data-fade-left='true'] {
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-size));
+  }
+  &[data-fade-right='true'] {
+    mask-image: linear-gradient(to left, transparent 0, #000 var(--fade-size));
+  }
+  &[data-fade-left='true'][data-fade-right='true'] {
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-size), #000 calc(100% - var(--fade-size)), transparent 100%);
+  }
+}
+
 @utility motion-press {
   transition-duration: var(--d-press);
   transition-timing-function: var(--ease);

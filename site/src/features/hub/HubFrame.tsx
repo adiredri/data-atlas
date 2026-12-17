@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { ExternalLink } from 'lucide-react';
-import { AppLink, Badge, EmptyState, IsoNode, Ltr, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
+import { AppLink, Badge, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn } from '@/ui';
 import { useHub } from './data';
 import { LAYER_BY_ID, codeLabel, codeUrl, tableHref } from './lib';
 import type { CodeRef, HubData, Layer, TableCard } from './types';
@@ -18,30 +18,11 @@ const NAV = [
   { to: '/hub/history', label: 'היסטוריה' },
 ];
 
-/** The row of links between the parts of the hub. On a phone it scrolls sideways. */
+/** The row of links between the parts of the hub. It scrolls sideways, with a fade, when it does not fit. */
 export function SubNav() {
   const { pathname } = useLocation();
   const here = (to: string) => (to === '/hub' ? pathname === '/hub' : pathname === to || pathname.startsWith(`${to}/`) || (to === '/hub/tables' && pathname.startsWith('/hub/table/')) || (to === '/hub/jobs' && pathname.startsWith('/hub/job/')));
-  return (
-    <nav aria-label="חלקי הפרויקט" className="-mx-4 min-w-0 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
-      <ul className="m-0 flex w-max list-none gap-1.5 p-0 lg:w-auto lg:flex-wrap">
-        {NAV.map((n) => (
-          <li key={n.to}>
-            <AppLink
-              to={n.to}
-              aria-current={here(n.to) ? 'page' : undefined}
-              className={cn(
-                'motion-state inline-flex min-h-touch items-center whitespace-nowrap rounded-full border px-3.5 text-sm font-semibold no-underline transition-colors lg:min-h-ctl-sm',
-                here(n.to) ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
-              )}
-            >
-              <IsoNode>{n.label}</IsoNode>
-            </AppLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+  return <ScrollTabs items={NAV} label="חלקי הפרויקט" isActive={here} />;
 }
 
 /** Title, one-line lead and sub-navigation, then the page once the data has arrived. */
@@ -49,7 +30,7 @@ export function HubPage({ title, lead, children, wide = false, back, phoneTitle 
   const hub = useHub();
   const barTitle = phoneTitle ?? (typeof title === 'string' ? title : '');
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
+    <Page kind={wide ? 'split' : 'list'} className="gap-5">
       <PhoneNavBar title={barTitle} to={back ?? '/'} heading />
       <header className="grid gap-2">
         <h1 className="hidden text-2xl font-semibold leading-tight lg:block lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
@@ -58,8 +39,8 @@ export function HubPage({ title, lead, children, wide = false, back, phoneTitle 
       <SubNav />
       {hub.status === 'loading' && <SkeletonBlock lines={5} className="py-4" onRetry={() => window.location.reload()} />}
       {hub.status === 'error' && <EmptyState icon={<ExternalLink />} title="לא הצלחנו לטעון את נתוני הפרויקט" hint="רענן את הדף. אם זה חוזר, הנתונים נוצרים ב־python -m tools.course_ci.hub." />}
-      {hub.status === 'ready' && <div className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6', !wide && 'max-w-page')}>{children(hub.data)}</div>}
-    </div>
+      {hub.status === 'ready' && <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">{children(hub.data)}</div>}
+    </Page>
   );
 }
 

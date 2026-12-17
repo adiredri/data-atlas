@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronsDownUp, ChevronsUpDown, Search, X } from 'lucide-react';
-import { Button, Chip, IsoNode, SegmentedControl, Sheet, cn, useDevice } from '@/ui';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ChevronsDownUp, ChevronsUpDown, Maximize2, Minimize2, X } from 'lucide-react';
+import { Button, Chip, IconButton, IsoNode, ListToolbar, Ltr, SearchField, SegmentedControl, Sheet, cn, useDevice } from '@/ui';
 import { Avatar } from './Avatar';
-import { OrgPage, Section } from './OrgFrame';
+import { OrgPage } from './OrgFrame';
 import { OrgTree } from './OrgTree';
 import { PersonDetails } from './RoleCard';
 import { childMap, defaultExpanded, divisionDomain, expandToShow, filterPeople, visibleOrder } from './lib';
@@ -10,12 +10,14 @@ import type { OrgData } from './types';
 
 type View = 'chart' | 'list' | 'table';
 
+const MIN_FIT = 0.62;
+
 export default function OrgChartPage() {
   return (
     <OrgPage
       wide
       title="תרשים הארגון"
-      lead="חברת ביטוח מדומה עם 54 דמויות. לחצו על אדם כדי לראות מה התפקיד שלו עושה, איך נראה יום שלו ואיפה הדאטה פוגש אותו. אתם המנכ״ל, רק לחוויה."
+      lead="חברת ביטוח מדומה עם 54 דמויות. לחצו על אדם כדי לראות מה התפקיד שלו עושה ואיפה הדאטה פוגש אותו. אתם המנכ״ל, רק לחוויה."
     >
       {(org) => <Chart org={org} />}
     </OrgPage>
@@ -50,9 +52,35 @@ function Chart({ org }: { org: OrgData }) {
   const order = useMemo(() => visibleOrder(kids, expanded, filter?.show ?? null), [kids, expanded, filter]);
   const person = selected ? org.personById.get(selected) : undefined;
   const scroller = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  // "fit": scale the whole chart down to the width of its box; "full": real size, scrolling sideways when it is wider
+  const [choice, setChoice] = useState<'fit' | 'full' | null>(null);
+  const [size, setSize] = useState({ box: 0, w: 0, h: 0 });
+  useLayoutEffect(() => {
+    const box = scroller.current;
+    const el = inner.current;
+    if (view !== 'chart' || !box || !el) return;
+    const measure = () => {
+      const cs = getComputedStyle(box);
+      const inside = box.clientWidth - parseFloat(cs.paddingInlineStart) - parseFloat(cs.paddingInlineEnd);
+      setSize((cur) => (cur.box === inside && cur.w === el.offsetWidth && cur.h === el.offsetHeight ? cur : { box: inside, w: el.offsetWidth, h: el.offsetHeight }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [view, order, choice]);
+  const fitScale = size.w > 0 && size.box > 0 ? Math.min(1, size.box / size.w) : 1;
+  const tooWide = fitScale < 0.995;
+  // below this the cards turn into specks: the chart then keeps its real size and scrolls sideways
+  const canFit = tooWide && fitScale >= MIN_FIT;
+  // until the person chooses: shrink the chart to fit when that stays readable, else keep real size and scroll
+  const zoom = choice ?? 'fit';
+  const fitting = view === 'chart' && zoom === 'fit' && canFit;
   // the chart is wider than the screen: bring the chosen card (or the top person) to the middle
   useEffect(() => {
-    if (view !== 'chart') return;
+    if (view !== 'chart' || fitting) return;
     const box = scroller.current;
     const card = box?.querySelector<HTMLElement>(`[data-org-id="${selected ?? order[0] ?? ''}"] > .org-card`);
     if (!box || !card) return;
@@ -61,7 +89,7 @@ function Chart({ org }: { org: OrgData }) {
     box.scrollBy({ left: c.left + c.width / 2 - (b.left + b.width / 2), behavior: 'auto' });
     // only when the chosen person changes or the view opens
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, selected]);
+  }, [view, selected, fitting]);
 
   const toggleDivision = (id: string) =>
     setDivisions((cur) => {
@@ -84,97 +112,98 @@ function Chart({ org }: { org: OrgData }) {
   };
 
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
-      <Section id="org-filters" title="סינון" hint="בחרו אגפים או חפשו לפי שם ותפקיד. מי שמעל התוצאות נשאר בתרשים כדי שיהיה ברור לאן הן שייכות.">
-        <div className="grid gap-3">
-          <label className="relative block max-w-dialog">
-            <span className="sr-only">חיפוש לפי שם או תפקיד</span>
-            <Search aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-t2" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="חיפוש לפי שם או תפקיד"
-              className="min-h-ctl w-full rounded-md border border-bd bg-s1 ps-9 pe-3 text-sm text-t1 placeholder:text-t2"
-            />
-          </label>
-          <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="אגפים">
-            {org.divisions.map((d) => {
-              const on = divisions.has(d.slug);
-              const count = org.people.filter((p) => roleDivision(p.role) === d.slug).length;
-              return (
-                <li key={d.slug}>
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => toggleDivision(d.slug)}
-                    className={cn(
-                      'motion-state inline-flex min-h-touch items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition-colors lg:min-h-ctl-sm',
-                      on ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
-                    )}
-                  >
-                    <Chip domain={divisionDomain(d.slug)} className="border-0 bg-transparent px-0 py-0">{d.he}</Chip>
-                    <span className="text-xs text-t2">{count}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="flex flex-wrap items-center gap-2">
-            <SegmentedControl
-              label="תצוגה"
-              value={view}
-              onValueChange={(v) => setView(v as View)}
-              items={[
-                { value: 'chart', label: 'תרשים' },
-                { value: 'list', label: 'רשימה' },
-                { value: 'table', label: 'טבלה' },
-              ]}
-            />
-            {view !== 'table' && (
-              <>
-                <Button variant="quiet" size="sm" onClick={() => setOpen(new Set(hasKids))} icon={<ChevronsUpDown />}>פתח הכול</Button>
-                <Button variant="quiet" size="sm" onClick={() => setOpen(defaultExpanded(kids))} icon={<ChevronsDownUp />}>סגור</Button>
-              </>
-            )}
-            {anyFilter && <Button variant="quiet" size="sm" onClick={clear} icon={<X />}>נקה סינון</Button>}
-            <p role="status" className="ms-auto text-sm text-t2">{shown} מתוך {org.people.length} אנשים</p>
-          </div>
-        </div>
-      </Section>
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
+      <div className="grid gap-3">
+        <ListToolbar count={`${shown} מתוך ${org.people.length} אנשים`}>
+          <SearchField value={query} onChange={setQuery} placeholder="חיפוש לפי שם או תפקיד" label="חיפוש לפי שם או תפקיד" className="min-w-0 flex-1 sm:flex-none sm:basis-80" />
+          <SegmentedControl
+            label="תצוגה"
+            value={view}
+            onValueChange={(v) => setView(v as View)}
+            items={[
+              { value: 'chart', label: 'תרשים' },
+              { value: 'list', label: 'רשימה' },
+              { value: 'table', label: 'טבלה' },
+            ]}
+          />
+          {view !== 'table' && (
+            <>
+              <Button variant="quiet" size="sm" onClick={() => setOpen(new Set(hasKids))} icon={<ChevronsUpDown />}>פתח הכול</Button>
+              <Button variant="quiet" size="sm" onClick={() => setOpen(defaultExpanded(kids))} icon={<ChevronsDownUp />}>סגור</Button>
+            </>
+          )}
+          {view === 'chart' && (canFit || fitting) && (
+            <Button variant="quiet" size="sm" onClick={() => setChoice(fitting ? 'full' : 'fit')} icon={fitting ? <Maximize2 /> : <Minimize2 />}>
+              {fitting ? 'גודל מלא' : 'התאם למסך'}
+            </Button>
+          )}
+          {anyFilter && <Button variant="quiet" size="sm" onClick={clear} icon={<X />}>נקה סינון</Button>}
+        </ListToolbar>
+        <ul className="m-0 -mx-4 flex list-none gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden" aria-label="אגפים">
+          {org.divisions.map((d) => {
+            const on = divisions.has(d.slug);
+            const count = org.people.filter((p) => roleDivision(p.role) === d.slug).length;
+            return (
+              <li key={d.slug} className="shrink-0">
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggleDivision(d.slug)}
+                  className={cn(
+                    'motion-state inline-flex min-h-touch items-center gap-1.5 rounded-full border px-3 text-sm font-semibold whitespace-nowrap transition-colors lg:min-h-ctl-sm',
+                    on ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
+                  )}
+                >
+                  <Chip domain={divisionDomain(d.slug)} className="border-0 bg-transparent px-0 py-0"><DivisionName name={d.he} /></Chip>
+                  <span className="text-xs text-t2 tabular-nums">{count}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
-      <div className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-4', device === 'desktop' && 'lg:grid-cols-[minmax(0,1fr)_auto]')} data-org-layout>
-        <div ref={scroller} className="min-w-0 overflow-x-auto rounded-lg border border-bd bg-s2 p-3">
+      <div className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-4', device === 'desktop' && person && 'lg:grid-cols-[minmax(0,1fr)_var(--container-aside)]')} data-org-layout>
+        <div ref={scroller} className={cn('min-w-0 rounded-lg border border-bd bg-s2 p-3', fitting ? 'overflow-hidden' : 'overflow-x-auto')}>
           {view === 'table' ? (
             <PeopleTable org={org} ids={filter ? filter.match : null} onSelect={setSelected} selected={selected} />
           ) : order.length === 0 ? (
             <p className="p-4 text-sm text-t2">אף אחד לא מתאים לסינון. נסו להסיר אגף או לשנות את החיפוש.</p>
           ) : (
-            <div className={cn(view === 'chart' ? 'w-max min-w-full' : 'min-w-0')}>
-              <OrgTree
-                layout={view === 'chart' ? 'chart' : 'list'}
-                kidsOf={kids}
-                order={order}
-                roles={org.roles}
-                divisions={org.divisionById}
-                expanded={expanded}
-                onToggle={toggleOpen}
-                selectedId={selected}
-                onSelect={(id) => {
-                  setSelected(id);
-                  setFocusId(id);
-                }}
-                focusId={order.includes(focusId) ? focusId : (order[0] ?? '')}
-                setFocusId={setFocusId}
-                match={filter?.match ?? null}
-                show={filter?.show ?? null}
-              />
+            <div style={fitting ? { height: size.h * fitScale } : undefined} className={cn(fitting && 'relative')}>
+              <div
+                ref={inner}
+                style={fitting ? { transform: `translateX(-50%) scale(${fitScale})`, transformOrigin: 'top center', left: '50%' } : undefined}
+                className={cn(view === 'chart' ? (fitting ? 'absolute top-0 w-max' : 'w-max min-w-full') : 'min-w-0')}
+              >
+                <OrgTree
+                  layout={view === 'chart' ? 'chart' : 'list'}
+                  kidsOf={kids}
+                  order={order}
+                  roles={org.roles}
+                  divisions={org.divisionById}
+                  expanded={expanded}
+                  onToggle={toggleOpen}
+                  selectedId={selected}
+                  onSelect={(id) => {
+                    setSelected(id);
+                    setFocusId(id);
+                  }}
+                  focusId={order.includes(focusId) ? focusId : (order[0] ?? '')}
+                  setFocusId={setFocusId}
+                  match={filter?.match ?? null}
+                  show={filter?.show ?? null}
+                />
+              </div>
             </div>
           )}
         </div>
-        {device === 'desktop' && (
-          <aside aria-label="פרטי האדם" className="sticky top-4 hidden w-96 max-h-sheet-full overflow-y-auto rounded-lg border border-bd bg-s1 p-4 lg:block">
-            {person ? <PersonDetails person={person} org={org} onSelect={setSelected} /> : <p className="text-sm text-t2">בחרו אדם בתרשים כדי לראות מה התפקיד שלו עושה.</p>}
+        {device === 'desktop' && person && (
+          <aside aria-label="פרטי האדם" className="sticky top-4 hidden max-h-sheet-full overflow-y-auto rounded-lg border border-bd bg-s1 p-4 lg:block">
+            <div className="mb-2 flex justify-end">
+              <IconButton label="סגירת הפרטים" size="sm" onClick={() => setSelected(null)}><X /></IconButton>
+            </div>
+            <PersonDetails person={person} org={org} onSelect={setSelected} />
           </aside>
         )}
       </div>
@@ -185,6 +214,17 @@ function Chart({ org }: { org: OrgData }) {
         </Sheet>
       )}
     </div>
+  );
+}
+
+/** A division name such as "הנדסה (R&D)": the bracketed Latin part stays one left-to-right unit, brackets inside. */
+function DivisionName({ name }: { name: string }) {
+  return (
+    <>
+      {name.split(/(\([^)]*[A-Za-z][^)]*\))/).map((part, i) =>
+        /^\(.*[A-Za-z].*\)$/.test(part) ? <Ltr key={i}>{part}</Ltr> : <IsoNode key={i}>{part}</IsoNode>,
+      )}
+    </>
   );
 }
 
