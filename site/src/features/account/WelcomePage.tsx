@@ -89,7 +89,7 @@ export function WelcomeView({
           {STATS.map(([n, l]) => (
             <li
               key={l}
-              className="rounded-xl bg-white/10 px-5 py-3.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] backdrop-blur-md"
+              className="rounded-xl bg-on-sys/10 px-5 py-3.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] backdrop-blur-md"
             >
               <b className="block text-3xl font-extrabold tracking-tight">
                 {n}
@@ -105,7 +105,7 @@ export function WelcomeView({
           {AREAS.map((a) => (
             <li
               key={a}
-              className="rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold"
+              className="rounded-full bg-on-sys/10 px-3.5 py-1.5 text-sm font-semibold"
             >
               {a}
             </li>
