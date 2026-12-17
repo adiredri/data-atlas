@@ -10,7 +10,8 @@ aliases:
 - soda core
 short: כלי לבדיקות איכות נתונים שמגדירים בקובץ YAML קריא (SodaCL), ומריצים מול מחסנים ו-Spark.
 long: null
-lessons: []
+lessons:
+- m07-l2
 see:
 - great-expectations
 - data-quality

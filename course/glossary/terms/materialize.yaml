@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: בסיס נתונים סטרימינג תואם PostgreSQL ששומר materialized views מתעדכנים בזמן אמת מעל זרמי נתונים. נבנה על Differential Dataflow.
 long: null
-lessons: []
+lessons:
+- m14-l3
 see:
 - risingwave
 - materialized-view

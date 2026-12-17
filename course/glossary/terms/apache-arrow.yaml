@@ -11,7 +11,8 @@ aliases:
 - arrow
 short: פורמט זיכרון עמודתי משותף, שמאפשר להעביר נתונים בין מערכות וספריות בלי המרות יקרות.
 long: null
-lessons: []
+lessons:
+- m04-l6
 see:
 - columnar-storage
 - pandas

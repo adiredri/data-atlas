@@ -13,7 +13,8 @@ aliases:
 - tracing
 short: 'שלושת סוגי המידע לניטור: לוגים מתארים אירועים, מדדים מספרים התנהגות לאורך זמן, ו-traces עוקבים אחרי בקשה בין רכיבים.'
 long: null
-lessons: []
+lessons:
+- m45-l7
 see:
 - observability-logs
 - alerting

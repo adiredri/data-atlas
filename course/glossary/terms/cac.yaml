@@ -10,7 +10,8 @@ aliases:
 - customer acquisition cost
 short: כמה עולה בממוצע להביא לקוח חדש. משווים אותה לערך חיי הלקוח כדי לבדוק כדאיות.
 long: null
-lessons: []
+lessons:
+- m40-l4
 see:
 - customer-lifetime-value
 - sales-funnel

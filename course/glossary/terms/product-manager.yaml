@@ -13,7 +13,8 @@ aliases:
 - מנהל מוצר
 short: 'מחליט מה לבנות ולמה: מגדיר בעיה, מתעדף ומתאם בין לקוחות, עיצוב והנדסה. לא קובע איך לבנות.'
 long: null
-lessons: []
+lessons:
+- m40-l5
 see:
 - product-owner
 - roadmap

@@ -10,7 +10,8 @@ aliases:
 - idempotent_task
 short: משימה שאפשר להריץ שוב ושוב עם אותה תוצאה, למשל דריסה של מחיצה או MERGE במקום INSERT. תנאי לכך ש-retry ו-backfill יהיו בטוחים.
 long: null
-lessons: []
+lessons:
+- m08-l5
 see:
 - idempotency
 - retry

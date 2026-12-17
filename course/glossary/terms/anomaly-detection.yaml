@@ -13,7 +13,8 @@ aliases:
 short: זיהוי אוטומטי של ערכים או נפחים שחורגים מהרגיל, למשל ירידה פתאומית של 80% במספר התשלומים. משלים
   בדיקות קבועות.
 long: null
-lessons: []
+lessons:
+- m12-l1
 see:
 - data-observability
 in_project: false

@@ -11,7 +11,8 @@ aliases:
 - data_engineering
 short: התחום שבונה ומתחזק את התשתית והצנרת שמביאות נתונים אמינים לצרכנים. האתר הזה מוביל אליו.
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - data-engineer
 - pipeline

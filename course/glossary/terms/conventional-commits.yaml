@@ -10,7 +10,8 @@ aliases:
 - commit convention
 short: מוסכמה לכתיבת הודעות commit עם קידומת כמו feat או fix. מאפשרת ליצור changelog וגרסאות אוטומטית.
 long: null
-lessons: []
+lessons:
+- m50-l2
 see:
 - git
 - semantic-versioning

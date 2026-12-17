@@ -13,7 +13,8 @@ aliases:
 - extract transform load
 short: ETL ממיר לפני הטעינה ליעד. ELT טוען קודם את הנתון הגולמי וממיר בתוך היעד. ב-Lakehouse מודרני עובדים בעיקר ב-ELT.
 long: library/elt.md
-lessons: []
+lessons:
+- m02-l1
 see:
 - pipeline
 - medallion-architecture

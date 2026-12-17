@@ -12,7 +12,8 @@ aliases:
 - data unit test
 short: בדיקת קוד בודקת שהלוגיקה נכונה על קלט מדומה. בדיקת נתונים בודקת שהנתונים האמיתיים עומדים בכללים. צריך את שתיהן.
 long: null
-lessons: []
+lessons:
+- m07-l1
 see:
 - test-pyramid
 - expectations

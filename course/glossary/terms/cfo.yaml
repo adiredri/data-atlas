@@ -12,7 +12,8 @@ aliases:
 - סמנכל כספים
 short: אחראי על התקציב, הדיווח הפיננסי והחלטות השקעה. בעל עניין מרכזי בעלויות ענן וב-FinOps.
 long: null
-lessons: []
+lessons:
+- m43-l2
 see:
 - c-level
 - finops

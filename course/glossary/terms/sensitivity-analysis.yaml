@@ -10,7 +10,8 @@ aliases:
 - what if
 short: בדיקה איך התוצאה משתנה כשמשנים הנחה אחת, כמו כמות נתונים או מחיר ענן. מראה אילו הנחות חשובות באמת.
 long: null
-lessons: []
+lessons:
+- m44-l4
 see:
 - forecast
 - business-case

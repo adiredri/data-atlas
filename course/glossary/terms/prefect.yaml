@@ -10,7 +10,8 @@ aliases:
 - prefect
 short: 'כלי תזמור בסגנון Python טבעי: הופכים פונקציות ל-flows עם דקורטורים, וקל להתחיל. חלופה קלה ל-Airflow.'
 long: null
-lessons: []
+lessons:
+- m08-l3
 see:
 - apache-airflow
 - dagster

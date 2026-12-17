@@ -11,7 +11,8 @@ aliases:
 - aws_dms
 short: שירות מנוהל ב-AWS להעברת נתונים בין בסיסי נתונים, כולל שכפול רציף (CDC). משמש להגירה וגם לזרימת נתונים לאגם.
 long: null
-lessons: []
+lessons:
+- m01-l4
 see:
 - database-migration
 - cdc

@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: מספר השניות (או אלפיות השנייה) שעברו מ-1 בינואר 1970 UTC. דרך פשוטה לשמור זמן בלי אזור זמן, אבל צריך לדעת באיזו יחידה מדובר.
 long: null
-lessons: []
+lessons:
+- m-1-l2
 see:
 - timezone
 - event-time

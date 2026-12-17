@@ -10,7 +10,8 @@ aliases:
 - mongo
 short: מסד NoSQL שמאחסן מסמכים בצורת JSON. גמיש בסכמה ונפוץ ביישומי אינטרנט, מקור שצריך לשטח כדי לנתח.
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - nosql
 - json

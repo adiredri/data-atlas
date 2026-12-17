@@ -9,7 +9,8 @@ icon: databricks
 aliases: []
 short: שם קודם של Lakeflow Jobs, מתזמן ה-Jobs המובנה של Databricks.
 long: null
-lessons: []
+lessons:
+- m08-l1
 see:
 - lakeflow-jobs
 - orchestration

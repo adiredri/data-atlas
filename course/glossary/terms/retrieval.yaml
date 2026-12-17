@@ -11,7 +11,8 @@ aliases:
 - semantic search
 short: שליפת המסמכים או הקטעים הרלוונטיים ביותר לשאלה, לפי דמיון או מילות מפתח, ולפני שהמודל עונה.
 long: null
-lessons: []
+lessons:
+- m16-l3
 see:
 - rag
 - vector-database

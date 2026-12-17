@@ -12,7 +12,8 @@ aliases:
 - חלון עיבוד
 short: פרק הזמן בלילה שבו מותר לרוץ עיבוד כבד בלי לפגוע בשימוש היומי, ושבסופו הנתונים חייבים להיות מוכנים.
 long: null
-lessons: []
+lessons:
+- m01-l1
 see:
 - batch-processing
 - sla

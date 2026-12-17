@@ -12,7 +12,8 @@ aliases:
 - טבלת התאמה
 short: רשימות קבועות יחסית שמשמשות לסיווג, כמו קודי מדינה, סוגי מוצר ורמות סוכן. משתנות לעיתים רחוקות.
 long: null
-lessons: []
+lessons:
+- m05-l4
 see:
 - dimension
 - master-data-management

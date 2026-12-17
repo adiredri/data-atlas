@@ -14,7 +14,8 @@ aliases:
 short: 'API מגביל כמה בקשות מותר לשלוח. הלקוח חייב לנסות שוב בהמתנה גדלה (exponential backoff) ולא להפציץ.
   בפרויקט: לקוח שערי המטבע.'
 long: null
-lessons: []
+lessons:
+- m02-l5
 see:
 - api
 - retry

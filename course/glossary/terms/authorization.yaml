@@ -14,7 +14,8 @@ aliases:
 - גישה
 short: 'ההחלטה מה משתמש מזוהה רשאי לעשות או לראות. אחרי authentication מגיע authorization: תפקידים, מדיניות וכללי גישה. באתר: מדיניות RLS בבסיס הנתונים.'
 long: library/authorization.md
-lessons: []
+lessons:
+- m10-l6
 see:
 - authentication
 - rbac

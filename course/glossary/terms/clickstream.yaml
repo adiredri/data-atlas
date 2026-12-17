@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: 'רצף האירועים שמשתמש מייצר באתר או באפליקציה: צפיות, לחיצות וגלילות. נפח גדול, נשלח כ-streaming, ומזין ניתוח התנהגות.'
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - event-driven-architecture
 - apache-kafka

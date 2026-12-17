@@ -12,7 +12,8 @@ aliases:
 - data_lineage
 short: מעקב מאיפה כל טבלה ועמודה הגיעו ולאן הן זורמות. עוזר לנתח השפעה של שינוי ולענות למבקר.
 long: library/data-lineage.md
-lessons: []
+lessons:
+- m00-l1
 see:
 - catalog
 - openlineage

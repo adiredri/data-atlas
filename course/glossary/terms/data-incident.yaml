@@ -12,7 +12,8 @@ aliases:
 - incident
 short: 'מצב שבו נתונים שגויים הגיעו לצרכנים. מטופל כמו תקלת מערכת: זיהוי, תקשורת, תיקון ותחקיר.'
 long: null
-lessons: []
+lessons:
+- m41-l3
 see:
 - data-downtime
 - postmortem

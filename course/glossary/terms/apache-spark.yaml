@@ -13,7 +13,8 @@ aliases:
 - apache_spark
 short: מנוע שמחלק עבודה על נתונים גדולים בין הרבה מחשבים. כותבים אליו ב-Python (PySpark), ב-SQL או ב-Scala.
 long: library/apache-spark.md
-lessons: []
+lessons:
+- m04-l2
 see:
 - databricks
 - pandas

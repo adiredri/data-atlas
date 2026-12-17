@@ -10,7 +10,8 @@ aliases:
 - jenkins
 short: שרת CI/CD ותיק, גמיש עם הרבה תוספים. נפוץ בארגונים ותיקים, ובפרויקטים חדשים לרוב מחליפים אותו.
 long: null
-lessons: []
+lessons:
+- m11-l4
 see:
 - ci-cd
 in_project: false

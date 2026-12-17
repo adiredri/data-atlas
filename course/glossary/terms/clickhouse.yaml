@@ -10,7 +10,8 @@ aliases:
 - click house
 short: מסד אנליטי מהיר מאוד לשאילתות בזמן אמת על כמויות גדולות, כמו לוגים ואירועים.
 long: null
-lessons: []
+lessons:
+- m26-l6
 see:
 - data-warehouse
 - apache-parquet

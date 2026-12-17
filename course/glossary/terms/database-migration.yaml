@@ -17,7 +17,8 @@ aliases:
 short: 'קובץ SQL מסודר וממוספר שמשנה את מבנה המסד (טבלה, עמודה, מדיניות) בצורה שניתנת לשחזור ולבדיקה ב-Git.
   כך כל סביבה מגיעה לאותו מבנה. באתר: backend/supabase/migrations.'
 long: null
-lessons: []
+lessons:
+- m50-l3
 see:
 - infrastructure-as-code
 - environments

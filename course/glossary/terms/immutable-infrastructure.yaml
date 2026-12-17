@@ -12,7 +12,8 @@ aliases:
 - cattle not pets
 short: לא משנים שרת קיים אלא מחליפים אותו בחדש מתמונה מוכנה. מונע סטייה בין סביבות ומקל על שחזור.
 long: null
-lessons: []
+lessons:
+- m35-l2
 see:
 - infrastructure-as-code
 - docker

@@ -12,7 +12,8 @@ aliases:
 - link table
 short: 'שלושת רכיבי Data Vault: hub מחזיק מפתחות עסקיים, link מחבר ביניהם, ו-satellite שומר תכונות והיסטוריה.'
 long: null
-lessons: []
+lessons:
+- m05-l4
 see:
 - data-vault
 - surrogate-key

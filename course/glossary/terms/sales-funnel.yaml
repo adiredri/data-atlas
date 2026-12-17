@@ -11,7 +11,8 @@ aliases:
 - conversion funnel
 short: שלבי התהליך מליד ועד לקוח משלם, עם נשירה בכל שלב. מנתחים אותו כדי לדעת איפה מאבדים לקוחות.
 long: null
-lessons: []
+lessons:
+- m47-l3
 see:
 - conversion-rate
 - churn

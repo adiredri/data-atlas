@@ -11,7 +11,8 @@ aliases:
 - תחזית כספית
 short: הערכה של מספרים עתידיים, כמו עלות ענן או הכנסות, על בסיס מגמות ותוכניות.
 long: null
-lessons: []
+lessons:
+- m18-l5
 see:
 - budget
 - kpi

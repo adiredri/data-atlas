@@ -9,7 +9,8 @@ icon: apachehbase
 aliases: []
 short: מסד עמודות רחב על גבי HDFS, למפתח-ערך בהיקפים עצומים. פחות נפוץ היום.
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - hadoop
 - nosql

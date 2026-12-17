@@ -12,7 +12,8 @@ aliases:
 - dsar
 short: זכותו של אדם לדרוש מחיקת המידע האישי שלו. מהנדסי נתונים צריכים ליישם מחיקה גם בגיבויים ובנתונים נגזרים.
 long: null
-lessons: []
+lessons:
+- m10-l4
 see:
 - gdpr
 - crypto-shredding

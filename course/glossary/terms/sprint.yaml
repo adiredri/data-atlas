@@ -11,7 +11,8 @@ aliases:
 - איטרציה
 short: פרק זמן קצוב, בדרך כלל שבועיים, שבו הצוות מתחייב לסט משימות ומסיים אותו.
 long: null
-lessons: []
+lessons:
+- m41-l4
 see:
 - scrum
 - backlog

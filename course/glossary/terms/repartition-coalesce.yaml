@@ -11,7 +11,8 @@ aliases:
 - coalesce partitions
 short: repartition מחלק את הנתונים מחדש לפי מספר או עמודה ומבצע shuffle. coalesce מקטין את מספר המחיצות בלי shuffle מלא.
 long: null
-lessons: []
+lessons:
+- m04-l3
 see:
 - shuffle
 - partitioning

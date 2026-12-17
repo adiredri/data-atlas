@@ -12,7 +12,8 @@ aliases:
 - prompt_engineering
 short: ניסוח הוראות והקשר למודל שפה כך שיתן תשובה אמינה וקבועה. כולל דוגמאות, מבנה פלט ובדיקות.
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
 - llm
 in_project: false

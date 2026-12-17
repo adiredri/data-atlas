@@ -10,7 +10,8 @@ aliases:
 - fault_tolerance
 short: יכולת מערכת להמשיך לעבוד כשרכיב נכשל, באמצעות רפליקות, retry והעברה אוטומטית. מתכננים מראש מה קורה כשרכיב נופל.
 long: null
-lessons: []
+lessons:
+- m26-l3
 see:
 - high-availability
 - retry

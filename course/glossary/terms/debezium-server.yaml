@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: הרצת Debezium בלי Kafka Connect, ששולחת שינויים ישירות ליעדים כמו Pub/Sub או Kinesis.
 long: null
-lessons: []
+lessons:
+- m01-l4
 see:
 - debezium
 - cdc

@@ -9,7 +9,8 @@ icon: snowflake
 aliases: []
 short: ממשק תכנות ב-Snowflake שמאפשר לכתוב עיבוד ב-Python או Java שרץ בתוך המחסן.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - snowflake
 - dataframe

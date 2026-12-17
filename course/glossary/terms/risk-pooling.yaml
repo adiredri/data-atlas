@@ -11,7 +11,8 @@ aliases:
 - פיזור סיכון
 short: 'הרעיון שמאחורי ביטוח: הרבה מבוטחים משלמים פרמיה קטנה, ומי שנפגע מקבל פיצוי גדול. הגדלת הקבוצה מקטינה את אי הוודאות.'
 long: null
-lessons: []
+lessons:
+- m19-l5
 see:
 - underwriting
 - reinsurance

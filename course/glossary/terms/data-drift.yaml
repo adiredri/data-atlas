@@ -12,7 +12,8 @@ aliases:
 - concept drift
 short: שינוי בהתפלגות הנתונים לאורך זמן. מקלקל מודלים שאומנו על העבר, וגם חוקי איכות שהוגדרו על מצב ישן.
 long: null
-lessons: []
+lessons:
+- m07-l4
 see:
 - schema-drift
 - mlops

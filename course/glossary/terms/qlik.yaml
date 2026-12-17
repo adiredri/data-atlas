@@ -11,7 +11,8 @@ aliases:
 - qlikview
 short: פלטפורמת BI עם מנוע אסוציאטיבי בזיכרון, נפוצה בארגונים גדולים.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - business-intelligence
 - power-bi

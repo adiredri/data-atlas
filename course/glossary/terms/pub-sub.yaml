@@ -11,7 +11,8 @@ aliases:
 - publish subscribe
 short: מפיקים מפרסמים הודעות לנושא, וכל מי שנרשם אליו מקבל אותן. המפיק לא יודע מי הצרכנים.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - message-broker
 - topic

@@ -11,7 +11,8 @@ aliases:
 - מטא דאטה
 short: 'ניהול המידע על הנתונים: מבנה, בעלות, שושלת, סיווג ושימוש. הבסיס לקטלוג ולממשל.'
 long: null
-lessons: []
+lessons:
+- m00-l1
 see:
 - catalog
 - data-lineage

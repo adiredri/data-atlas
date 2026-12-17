@@ -12,7 +12,8 @@ aliases:
 short: 'המנוע מנוהל לגמרי על ידי הספק: אין אשכול להגדיר, והוא עולה ויורד לבד. בפרויקט ב-Free Edition כל
   הריצות serverless (ADR 0011).'
 long: null
-lessons: []
+lessons:
+- m04-l6
 see:
 - databricks
 - cluster

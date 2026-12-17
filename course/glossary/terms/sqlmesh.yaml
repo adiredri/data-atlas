@@ -10,7 +10,8 @@ aliases:
 - sqlmesh
 short: כלי טרנספורמציות ב-SQL שמתחרה ב-dbt, עם סביבות וירטואליות וזיהוי שינויי סכמה. פחות נפוץ.
 long: null
-lessons: []
+lessons:
+- m46-l1
 see:
 - dbt
 in_project: false

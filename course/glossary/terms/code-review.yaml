@@ -11,7 +11,8 @@ aliases:
 - קוד ריוויו
 short: בדיקה של שינוי קוד בידי אדם נוסף לפני מיזוג. תופסת באגים ומפיצה ידע, ולכן היא חלק מהתרבות ההנדסית.
 long: null
-lessons: []
+lessons:
+- m41-l5
 see:
 - pull-request
 - git-branch

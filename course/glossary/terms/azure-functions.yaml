@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: פונקציות ללא שרת ב-Azure, שמופעלות בתגובה לאירוע או בתזמון.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - serverless-function
 - microsoft-azure

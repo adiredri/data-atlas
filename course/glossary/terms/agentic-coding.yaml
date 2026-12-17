@@ -13,7 +13,8 @@ aliases:
 - ai pair programming
 short: 'עבודה שבה סוכן קוד מבצע משימות פיתוח שלמות: קורא קוד, מריץ בדיקות ועורך. המפתח מגדיר מטרה וסוקר.'
 long: null
-lessons: []
+lessons:
+- m45-l6
 see:
 - claude-code
 - human-in-the-loop

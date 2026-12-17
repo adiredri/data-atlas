@@ -12,7 +12,8 @@ aliases:
 - explain plan
 short: 'הדרך שבה המנוע מחליט להריץ שאילתה: באיזה סדר לצרף, איזה אינדקס להשתמש ואילו שלבים לדלג. מציגים אותה עם EXPLAIN.'
 long: library/query-plan.md
-lessons: []
+lessons:
+- m04-l2
 see:
 - catalyst-optimizer
 - predicate-pushdown

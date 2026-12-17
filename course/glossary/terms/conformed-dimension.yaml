@@ -12,7 +12,8 @@ aliases:
 short: ממד אחד שמשמש כמה טבלאות עובדות באותה צורה, כך שאפשר לשלב מדדים ממקורות שונים לפי אותו סוכן או
   תאריך.
 long: null
-lessons: []
+lessons:
+- m05-l1
 see:
 - dimension
 - star-schema

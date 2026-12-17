@@ -12,7 +12,8 @@ aliases:
 short: במקום לשכתב קובץ שלם כשמוחקים או מעדכנים שורה, מסמנים ליד הקובץ אילו שורות מחוקות. מקצר מאוד MERGE
   ו-DELETE.
 long: null
-lessons: []
+lessons:
+- m25-l6
 see:
 - delta-lake
 - merge

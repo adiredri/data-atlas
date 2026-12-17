@@ -14,7 +14,8 @@ short: 'ספריית Python לבדיקות איכות נתונים: מגדירי
   לבדיקות ב-dq/expectations.py. הפרויקט נשאר Apache 2.0, ו-Fivetran הודיעה במאי 2026 שתהיה הגורם המנהל
   אותו.'
 long: null
-lessons: []
+lessons:
+- m07-l1
 see:
 - expectations
 - data-quality

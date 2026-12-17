@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: בסיס נתונים סטרימינג מבוזר, קוד פתוח בכתיבה ב-Rust ותואם PostgreSQL, שמחזיק materialized views מתעדכנים מעל Kafka וזרמים אחרים.
 long: null
-lessons: []
+lessons:
+- m14-l3
 see:
 - materialize
 - materialized-view

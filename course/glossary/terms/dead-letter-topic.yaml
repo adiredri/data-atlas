@@ -12,7 +12,8 @@ aliases:
 - dead letter queue topic
 short: נושא שאליו נשלחות הודעות שלא עברו עיבוד אחרי כמה ניסיונות, כדי לבדוק אותן אחר כך ולא לחסום את הזרם.
 long: null
-lessons: []
+lessons:
+- m14-l3
 see:
 - dead-letter-queue
 - quarantine

@@ -10,7 +10,8 @@ aliases:
 - redpanda
 short: פלטפורמת Streaming תואמת ל-Kafka API, שנכתבה מחדש ב-C++ בלי JVM. מוצעת כחלופה פשוטה יותר לתפעול.
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - apache-kafka
 in_project: false

@@ -10,7 +10,8 @@ aliases:
 - טאבלו
 short: כלי ויזואליזציה ודשבורדים, מתחרה ותיק של Power BI.
 long: null
-lessons: []
+lessons:
+- m05-l4
 see:
 - power-bi
 in_project: false

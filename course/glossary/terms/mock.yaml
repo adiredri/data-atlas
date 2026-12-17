@@ -12,7 +12,8 @@ aliases:
 - test double
 short: רכיב מזויף שמחליף תלות אמיתית, כמו מסד או API, כדי שהבדיקה תהיה מהירה ויציבה.
 long: null
-lessons: []
+lessons:
+- m09-l4
 see:
 - pytest
 - test-pyramid

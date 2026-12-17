@@ -11,7 +11,8 @@ aliases:
 - fact-less
 short: עובדה שרושמת שאירוע קרה בלי מדד מספרי, כמו נוכחות בהכשרה או זכאות לעמלה. סופרים בה שורות.
 long: null
-lessons: []
+lessons:
+- m05-l1
 see:
 - fact-table
 - grain

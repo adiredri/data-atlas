@@ -11,7 +11,8 @@ aliases:
 - rls_in_bi
 short: אותו דוח מציג לכל משתמש רק את השורות שמותר לו, למשל סוכן רואה רק את הלקוחות שלו. מוגדר בכלי ה-BI או בשכבת הנתונים.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - row-level-security
 - power-bi

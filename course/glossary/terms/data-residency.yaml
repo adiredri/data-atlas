@@ -12,7 +12,8 @@ aliases:
 - region
 short: הדרישה ששמירה ועיבוד של נתונים יישארו באזור גאוגרפי מסוים, בגלל חוק או מדיניות.
 long: null
-lessons: []
+lessons:
+- m48-l2
 see:
 - gdpr
 - cloud-computing

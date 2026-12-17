@@ -10,7 +10,8 @@ aliases:
 - break even point
 short: הנקודה שבה ההכנסות שוות להוצאות. מתחתיה מפסידים ומעליה מרוויחים.
 long: null
-lessons: []
+lessons:
+- m43-l4
 see:
 - budget
 - roi

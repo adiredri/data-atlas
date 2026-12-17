@@ -10,7 +10,8 @@ aliases:
 - דוקר
 short: 'אורז קוד יחד עם כל מה שהוא צריך, כדי שירוץ אותו דבר בכל מחשב. בפרויקט: סביבת Spark מקומית.'
 long: library/docker.md
-lessons: []
+lessons:
+- m11-l6
 see:
 - container
 - kubernetes

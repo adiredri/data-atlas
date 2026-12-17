@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: מתזמן עבודות ארגוני מסורתי, נפוץ בבנקים ובחברות ביטוח, שמנהל תלויות בין משימות במערכות ישנות וחדשות.
 long: null
-lessons: []
+lessons:
+- m08-l4
 see:
 - orchestration
 - cron

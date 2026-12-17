@@ -9,7 +9,8 @@ icon: databricks
 aliases: []
 short: חבילת היכולות של Databricks ל-ML ול-AI, כולל אימון, שירות מודלים ו-Agents.
 long: null
-lessons: []
+lessons:
+- m16-l2
 see:
 - databricks
 - mlops

@@ -14,7 +14,8 @@ aliases:
 short: חבילת הגדרות (databricks.yml) שמתארת jobs, pipelines וסכמות כקוד, ומפרסת אותם לכל סביבה בפקודה
   אחת. כך הפרויקט נפרס.
 long: library/databricks-asset-bundles.md
-lessons: []
+lessons:
+- m11-l3
 see:
 - workflow-as-code
 - databricks

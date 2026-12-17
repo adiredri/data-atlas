@@ -15,7 +15,8 @@ aliases:
 short: 'הפרדה בין מקום שבו מפתחים (dev), בודקים (staging) ורצים באמת (prod), כדי שטעות לא תפגע בנתוני
   אמת. בפרויקט: מטרות dev ו-prod ב-databricks.yml.'
 long: null
-lessons: []
+lessons:
+- m11-l3
 see:
 - ci-cd
 - infrastructure-as-code

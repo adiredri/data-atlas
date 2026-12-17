@@ -12,7 +12,8 @@ aliases:
 short: השיטה שבה מחשב מארגן קבצים בתיקיות. בענן, אחסון אובייקטים (object storage) מחליף אותה בקבצים שטוחים
   עם מפתח.
 long: null
-lessons: []
+lessons:
+- m00-l3
 see:
 - object-storage
 in_project: false

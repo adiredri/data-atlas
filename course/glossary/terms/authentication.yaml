@@ -15,7 +15,8 @@ aliases:
 - זיהוי
 short: 'בדיקה שהמשתמש הוא מי שהוא טוען שהוא, בדרך כלל בשם משתמש וסיסמה, קוד חד-פעמי או התחברות חיצונית. שונה מהרשאה, שבודקת מה מותר לו לעשות. באתר: Supabase Auth.'
 long: library/authentication.md
-lessons: []
+lessons:
+- m45-l7
 see:
 - authorization
 - jwt

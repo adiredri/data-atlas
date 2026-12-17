@@ -11,7 +11,8 @@ aliases:
 - סט נתונים
 short: אוסף נתונים קשורים שמטפלים בו כיחידה אחת, למשל כל התשלומים של חודש או קובץ הסוכנים של ה-CRM.
 long: null
-lessons: []
+lessons:
+- m45-l7
 see:
 - data
 - table

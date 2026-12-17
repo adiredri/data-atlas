@@ -13,7 +13,8 @@ aliases:
 short: 'פלטפורמת אירוח לאתרים וליישומי Frontend: כל Pull Request מקבל כתובת תצוגה מקדימה, וכל מיזוג ל-main
   נפרס לייצור. באתר: האירוח הציבורי של הקורס.'
 long: null
-lessons: []
+lessons:
+- m50-l12
 see:
 - serverless-function
 - ci-cd

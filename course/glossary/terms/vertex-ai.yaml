@@ -10,7 +10,8 @@ icon: googlecloud
 aliases: []
 short: פלטפורמת ה-ML וה-AI של גוגל בענן, לאימון, פריסה ושימוש במודלים.
 long: null
-lessons: []
+lessons:
+- m16-l2
 see:
 - machine-learning
 - google-cloud-platform

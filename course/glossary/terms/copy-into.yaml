@@ -10,7 +10,8 @@ aliases:
 - copy_into
 short: פקודת SQL ב-Databricks שטוענת קבצים מאחסון לטבלת Delta ודואגת לא לטעון קובץ פעמיים. מתאימה לכמה אלפי קבצים, ו-Auto Loader מתאים לנפחים גדולים יותר.
 long: null
-lessons: []
+lessons:
+- m02-l4
 see:
 - auto-loader
 - delta-lake

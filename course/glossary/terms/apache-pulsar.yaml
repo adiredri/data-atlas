@@ -10,7 +10,8 @@ aliases:
 - pulsar
 short: פלטפורמת הודעות וזרמים, חלופה ל-Kafka עם הפרדה בין שכבת ההודעות לשכבת האחסון.
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - apache-kafka
 - message-broker

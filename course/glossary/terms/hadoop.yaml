@@ -14,7 +14,8 @@ aliases:
 short: 'מערכת ה-big data הקלאסית: HDFS לאחסון ו-MapReduce לעיבוד. כמעט נעלמה מפרויקטים חדשים, אבל המונחים
   והארכיטקטורה נשארו.'
 long: null
-lessons: []
+lessons:
+- m04-l4
 see:
 - apache-spark
 - data-lake

@@ -11,7 +11,8 @@ aliases:
 - fraud_detection
 short: שימוש בכללים ובמודלים לזיהוי עסקאות או תביעות חשודות. בעיה קלאסית של מחלקות לא מאוזנות, ושל איזון בין הונאה שפוספסה להתראת שווא.
 long: null
-lessons: []
+lessons:
+- m16-l4
 see:
 - anomaly-detection
 - class-imbalance

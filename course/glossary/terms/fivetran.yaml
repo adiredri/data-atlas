@@ -11,7 +11,8 @@ aliases:
 short: שירות מנוהל עם מחברים מוכנים שמעתיק נתונים ממערכות SaaS ומסדי נתונים למחסן. מתחרה של Airbyte. התמזגה
   עם dbt Labs ב-1 ביוני 2026.
 long: null
-lessons: []
+lessons:
+- m01-l4
 see:
 - airbyte
 - dbt

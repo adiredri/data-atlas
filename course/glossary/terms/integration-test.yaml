@@ -10,7 +10,8 @@ aliases:
 - integration testing
 short: בדיקה שמריצה כמה רכיבים יחד, למשל קריאה מקובץ אמיתי וכתיבה לטבלה, כדי לגלות בעיות שבדיקות יחידה לא רואות.
 long: null
-lessons: []
+lessons:
+- m11-l1
 see:
 - test-pyramid
 - smoke-test

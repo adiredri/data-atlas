@@ -13,7 +13,8 @@ aliases:
 - data_masking
 short: 'הצגת ערך חלקי או מוסתר במקום ערך אמיתי, כמו ****1234, למי שאין לו הרשאה. בפרויקט: פונקציות mask בשכבת ה-serving.'
 long: library/data-masking.md
-lessons: []
+lessons:
+- m10-l2
 see:
 - pii
 - row-level-security

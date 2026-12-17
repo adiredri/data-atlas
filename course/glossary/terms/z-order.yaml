@@ -11,7 +11,8 @@ aliases:
 - z order
 short: טכניקה שמסדרת את הנתונים בקבצים לפי כמה עמודות יחד, כדי לדלג על קבצים בקריאה. בטבלאות חדשות ב-Databricks מעדיפים Liquid Clustering.
 long: null
-lessons: []
+lessons:
+- m03-l3
 see:
 - liquid-clustering
 - data-skipping

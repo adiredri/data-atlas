@@ -12,7 +12,8 @@ aliases:
 - specification driven
 short: כותבים מפרט ברור ובדיקות קבלה לפני שהסוכן כותב קוד. המפרט הוא הממשק בין המפתח לסוכן.
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
 - agentic-coding
 - acceptance-criteria

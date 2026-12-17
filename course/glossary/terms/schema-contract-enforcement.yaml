@@ -11,7 +11,8 @@ aliases:
 - schema validation
 short: הטבלה דוחה כתיבה שהמבנה שלה לא תואם. מונע זיהום שקט של נתונים, בניגוד ל-schema evolution שמרחיב מבנה בכוונה.
 long: library/schema-contract-enforcement.md
-lessons: []
+lessons:
+- m07-l4
 see:
 - schema-evolution
 - data-contract

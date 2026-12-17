@@ -11,7 +11,8 @@ aliases:
 - yml
 short: 'פורמט טקסט להגדרות שמשתמש בהזחה במקום סוגריים. בפרויקט: חוזי הנתונים, הגדרות ה-Job וה-CI.'
 long: null
-lessons: []
+lessons:
+- m07-l3
 see:
 - data-contract
 - infrastructure-as-code

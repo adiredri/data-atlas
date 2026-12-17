@@ -12,7 +12,8 @@ aliases:
 - chief data and analytics officer
 short: אחראי ברמת הנהלה על אסטרטגיית הנתונים, הממשל והערך מהם. תפקיד שיעד קריירה אפשרי מ-Head of Data.
 long: null
-lessons: []
+lessons:
+- m18-l7
 see:
 - head-of-data
 - data-governance
