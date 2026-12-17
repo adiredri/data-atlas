@@ -1,36 +1,17 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
-import { AppLink, IsoNode, PhoneNavBar, cn } from '@/ui';
+import { IsoNode, PhoneNavBar, ScrollTabs, cn } from '@/ui';
 
 export interface NavLinkDef {
   to: string;
   label: string;
 }
 
-/** The row of links between the pages of one area. On a phone it scrolls sideways, like the project hub's. */
+/** The row of links between the pages of one area. It scrolls sideways, with a fade, when it does not fit. */
 export function SubNav({ items, label }: { items: NavLinkDef[]; label: string }) {
   const { pathname } = useLocation();
   const here = (to: string, i: number) => (i === 0 ? pathname === to : pathname === to || pathname.startsWith(`${to}/`));
-  return (
-    <nav aria-label={label} className="-mx-4 min-w-0 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
-      <ul className="m-0 flex w-max list-none gap-1.5 p-0 lg:w-auto lg:flex-wrap">
-        {items.map((n, i) => (
-          <li key={n.to}>
-            <AppLink
-              to={n.to}
-              aria-current={here(n.to, i) ? 'page' : undefined}
-              className={cn(
-                'motion-state inline-flex min-h-touch items-center whitespace-nowrap rounded-full border px-3.5 text-sm font-semibold no-underline transition-colors lg:min-h-ctl-sm',
-                here(n.to, i) ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
-              )}
-            >
-              <IsoNode>{n.label}</IsoNode>
-            </AppLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+  return <ScrollTabs items={items} label={label} isActive={here} />;
 }
 
 export const PROGRESS_NAV: NavLinkDef[] = [
@@ -47,7 +28,7 @@ export const INTERVIEW_NAV: NavLinkDef[] = [
   { to: '/interview/stories', label: 'הפרויקט כסיפור' },
 ];
 
-export function AreaPage({ title, lead, nav, navLabel, children, phoneBar }: { title: string; lead?: string; nav: NavLinkDef[]; navLabel: string; children: ReactNode; /** a PhoneNavBar or LargeTitle for phones; the page's own title then shows from the `lg` breakpoint only */ phoneBar?: ReactNode }) {
+export function AreaPage({ title, lead, nav, navLabel, children, phoneBar, narrow = false }: { title: string; lead?: string; nav: NavLinkDef[]; navLabel: string; children: ReactNode; /** a PhoneNavBar or LargeTitle for phones; the page's own title then shows from the `lg` breakpoint only */ phoneBar?: ReactNode; /** a list of rows (friends, chats): keeps the content in a 720px column instead of stretching it across the page */ narrow?: boolean }) {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
       {phoneBar ?? <PhoneNavBar title={title} heading to="/me" backLabel="חזרה לחשבון" />}
@@ -62,7 +43,7 @@ export function AreaPage({ title, lead, nav, navLabel, children, phoneBar }: { t
         )}
       </header>
       <SubNav items={nav} label={navLabel} />
-      <div className="grid min-w-0 max-w-page grid-cols-[minmax(0,1fr)] gap-6">{children}</div>
+      <div className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6', narrow ? 'max-w-read' : 'max-w-page')}>{children}</div>
     </div>
   );
 }
