@@ -66,7 +66,7 @@ test.describe('progress page', () => {
     // the choice sticks on the interview page too
     await page.goto('/interview');
     await ready(page);
-    await expect(page.getByRole('radio', { name: 'Head of Data', checked: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: /התפקיד שאני מכוון אליו: Head of Data/ })).toBeVisible();
   });
 
   test('"continue where I left off" points at the lesson that was stopped in the middle, on home and on progress', async ({ page }) => {
