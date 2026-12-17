@@ -1,0 +1,21 @@
+id: explainability
+en: explainability
+he: יכולת הסבר (explainability)
+kind: term
+domains:
+- ml-ai
+- governance
+tier: 2
+icon: null
+aliases: []
+short: היכולת להסביר למה מודל החליט כך, לעסק ולרגולטור. דרישה בתחומים מפוקחים כמו ביטוח ואשראי.
+long: null
+lessons: []
+see:
+- shap
+- bias-fairness
+- ai-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

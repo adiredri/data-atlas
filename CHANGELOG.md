@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Glossary: 136 technical terms (content gap wave 1a): foundations (BASE, PACELC, B-tree, LSM tree, isolation levels), sources, ingestion, streaming, storage, processing, modeling, orchestration, quality, governance, security (ABAC, pseudonymization, SQL injection, private endpoints), BI and analytics, ML basics, cloud, DevOps and architecture. Every entry has Hebrew text, aliases and `see` links; lessons are linked by `link-lessons`.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

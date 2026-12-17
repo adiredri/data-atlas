@@ -1,0 +1,22 @@
+id: churn-prediction
+en: churn prediction
+he: חיזוי נטישה
+kind: term
+domains:
+- ml-ai
+- business
+tier: 2
+icon: null
+aliases:
+- churn_prediction
+short: מודל שמעריך איזה לקוחות צפויים לעזוב, כדי לפעול מראש. דורש הגדרה ברורה של "נטישה" וחלון זמן.
+long: null
+lessons: []
+see:
+- churn
+- supervised-learning
+- customer-lifetime-value
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

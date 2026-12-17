@@ -1,0 +1,22 @@
+id: lambda-architecture
+en: Lambda architecture
+he: ארכיטקטורת Lambda
+kind: term
+domains:
+- architecture
+- streaming
+tier: 2
+icon: null
+aliases:
+- lambda_architecture
+short: 'שני נתיבים במקביל: batch מדויק ואיטי ו-speed מהיר ובקירוב, שמתאחדים בשכבת הגשה. עלות: לוגיקה כפולה לתחזק.'
+long: null
+lessons: []
+see:
+- lambda-kappa
+- kappa-architecture
+- stream-batch-unification
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

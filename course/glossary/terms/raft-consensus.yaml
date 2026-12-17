@@ -1,0 +1,25 @@
+id: raft-consensus
+en: Raft consensus
+he: קונצנזוס Raft
+kind: term
+domains:
+- architecture
+- foundations
+tier: 3
+icon: null
+aliases:
+- raft
+- paxos
+- consensus
+- raft_consensus
+short: אלגוריתם שמאפשר לצמתים במערכת מבוזרת להסכים על ערך או על מנהיג גם כשחלקם נופלים. עומד מאחורי KRaft ב-Kafka וב-etcd.
+long: null
+lessons: []
+see:
+- apache-kafka
+- replication
+- fault-tolerance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

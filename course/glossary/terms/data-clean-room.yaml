@@ -1,0 +1,22 @@
+id: data-clean-room
+en: data clean room
+he: חדר נקי לנתונים (clean room)
+kind: term
+domains:
+- governance
+- security
+tier: 3
+icon: null
+aliases:
+- data_clean_room
+short: סביבה מבוקרת שבה שני צדדים מריצים ניתוח משותף על נתונים שלהם בלי שאף צד יראה את הנתונים הגולמיים של השני.
+long: null
+lessons: []
+see:
+- data-sharing
+- delta-sharing
+- differential-privacy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

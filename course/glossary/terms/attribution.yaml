@@ -1,0 +1,21 @@
+id: attribution
+en: attribution
+he: ייחוס (attribution)
+kind: term
+domains:
+- serving-bi
+- business
+tier: 3
+icon: null
+aliases: []
+short: שיוך ההמרה או המכירה לנקודות המגע שקדמו לה, כמו מודעה ודוא"ל. לכל מודל ייחוס, כמו last-touch, נותן תמונה אחרת.
+long: null
+lessons: []
+see:
+- conversion-rate
+- funnel-analysis
+- cac
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

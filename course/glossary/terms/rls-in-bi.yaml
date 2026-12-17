@@ -1,0 +1,22 @@
+id: rls-in-bi
+en: row-level security in BI
+he: אבטחה ברמת שורה ב-BI
+kind: term
+domains:
+- serving-bi
+- security
+tier: 2
+icon: null
+aliases:
+- rls_in_bi
+short: אותו דוח מציג לכל משתמש רק את השורות שמותר לו, למשל סוכן רואה רק את הלקוחות שלו. מוגדר בכלי ה-BI או בשכבת הנתונים.
+long: null
+lessons: []
+see:
+- row-level-security
+- power-bi
+- abac
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

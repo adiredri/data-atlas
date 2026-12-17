@@ -1,0 +1,21 @@
+id: time-series-database
+en: time series database
+he: בסיס נתוני סדרות עתיות
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- time_series_database
+short: 'בסיס נתונים שמותאם לנתונים עם חותמת זמן: כתיבה מהירה, דחיסה טובה ושאילתות לפי טווחי זמן. דוגמאות: InfluxDB ו-TimescaleDB.'
+long: null
+lessons: []
+see:
+- time-series
+- influxdb
+- timescaledb
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

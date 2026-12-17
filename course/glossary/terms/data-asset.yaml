@@ -1,0 +1,22 @@
+id: data-asset
+en: data asset
+he: נכס נתונים (asset)
+kind: term
+domains:
+- orchestration
+- governance
+tier: 2
+icon: null
+aliases:
+- data_asset
+short: טבלה, קובץ או מודל שה-pipeline מייצר ושיש לו בעלים ותלויות. תזמור מבוסס assets, כמו ב-Dagster, מגדיר מה צריך להתקיים ולא רק מה להריץ.
+long: null
+lessons: []
+see:
+- dagster-asset
+- dagster
+- data-product
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

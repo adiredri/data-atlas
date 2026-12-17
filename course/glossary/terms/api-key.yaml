@@ -1,0 +1,22 @@
+id: api-key
+en: API key
+he: מפתח API
+kind: term
+domains:
+- sources
+- security
+tier: 1
+icon: null
+aliases:
+- api_key
+short: מחרוזת סודית שמזהה את הקורא ל-API ומאפשרת לו גישה. לא שומרים בקוד אלא ב-secret store, ומחליפים אותו מדי פעם.
+long: null
+lessons: []
+see:
+- secrets-management
+- authentication
+- rate-limiting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

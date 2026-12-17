@@ -1,0 +1,21 @@
+id: data-aware-scheduling
+en: data-aware scheduling
+he: תזמון מבוסס נתונים
+kind: term
+domains:
+- orchestration
+tier: 3
+icon: null
+aliases:
+- data_aware_scheduling
+short: תזמון שמפעיל משימה כשנתוני הקלט שלה התעדכנו, ולא לפי שעון. מצמצם הרצות מיותרות ופותר תלויות בין צוותים.
+long: null
+lessons: []
+see:
+- workflow-trigger
+- sensor
+- dagster-asset
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

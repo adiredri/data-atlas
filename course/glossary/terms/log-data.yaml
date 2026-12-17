@@ -1,0 +1,22 @@
+id: log-data
+en: log data
+he: נתוני לוג (log)
+kind: term
+domains:
+- sources
+- devops
+tier: 1
+icon: null
+aliases:
+- log_data
+short: 'שורות שמערכות כותבות על מה שקרה בהן: בקשות, שגיאות ופעולות. מקור נתונים גדול ופחות מובנה, ובסיס לניטור ולחקירת תקלות.'
+long: null
+lessons: []
+see:
+- logging
+- structured-logging
+- observability-three-pillars
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,21 @@
+id: reference-architecture
+en: reference architecture
+he: ארכיטקטורת ייחוס
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- reference_architecture
+short: תבנית מומלצת וניתנת לשימוש חוזר לפתרון בעיה נפוצה, בדרך כלל מספק ענן או מהארגון. נקודת פתיחה שמתאימים לצרכים.
+long: null
+lessons: []
+see:
+- data-architecture
+- well-architected-framework
+- system-design
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

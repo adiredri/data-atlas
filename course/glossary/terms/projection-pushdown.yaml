@@ -1,0 +1,22 @@
+id: projection-pushdown
+en: projection pushdown
+he: דחיפת בחירת עמודות (projection pushdown)
+kind: term
+domains:
+- processing
+- storage
+tier: 2
+icon: null
+aliases:
+- projection_pushdown
+short: אופטימיזציה שקוראת מהאחסון רק את העמודות שהשאילתה צריכה. במיוחד חזקה בפורמט עמודתי כמו Parquet.
+long: null
+lessons: []
+see:
+- predicate-pushdown
+- columnar-storage
+- apache-parquet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

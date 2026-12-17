@@ -1,0 +1,21 @@
+id: single-point-of-failure
+en: single point of failure
+he: נקודת כשל יחידה (SPOF)
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- single_point_of_failure
+short: רכיב שאם ייפול כל המערכת תיפול. מזהים אותו בתרשים הארכיטקטורה ומסירים אותו בעזרת כפילות.
+long: null
+lessons: []
+see:
+- fault-tolerance
+- high-availability
+- blast-radius
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

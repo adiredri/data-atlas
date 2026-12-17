@@ -1,0 +1,26 @@
+id: israeli-privacy-law
+en: Israeli Privacy Protection Law
+he: חוק הגנת הפרטיות (ישראל)
+kind: term
+domains:
+- governance
+- security
+tier: 2
+icon: null
+aliases:
+- privacy protection law
+- חוק הגנת הפרטיות
+- הרשות להגנת הפרטיות
+- ppa
+- israeli_privacy_law
+short: חוק הפרטיות הישראלי מ-1981, שמסדיר מאגרי מידע על אנשים, חובות אבטחה וזכויות עיון ותיקון. מפוקח בידי הרשות להגנת הפרטיות, והוא מתעדכן ומחמיר.
+long: null
+lessons: []
+see:
+- gdpr
+- pii
+- data-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

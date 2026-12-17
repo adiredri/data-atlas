@@ -1,0 +1,21 @@
+id: trade-off
+en: architectural trade-off
+he: פשרה ארכיטקטונית (trade-off)
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- trade_off
+short: בחירה שמשפרת תכונה אחת על חשבון אחרת, כמו מהירות מול עלות או עקביות מול זמינות. ארכיטקט טוב מציג את הפשרות ואת הסיבה לבחירה.
+long: null
+lessons: []
+see:
+- adr
+- design-review
+- build-vs-buy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

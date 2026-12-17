@@ -1,0 +1,21 @@
+id: data-app
+en: data app
+he: אפליקציית נתונים
+kind: term
+domains:
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- data_app
+short: אפליקציה קטנה על נתונים עם ממשק וקלט, שנכתבת ב-Python או SQL, כמו Streamlit. מתווכת בין דוח סטטי למוצר מלא.
+long: null
+lessons: []
+see:
+- streamlit
+- dashboard
+- self-service-analytics
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

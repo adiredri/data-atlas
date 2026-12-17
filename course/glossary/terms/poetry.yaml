@@ -1,0 +1,21 @@
+id: poetry
+en: Poetry
+he: Poetry
+kind: tool
+domains:
+- devops
+- languages
+tier: 2
+icon: null
+aliases: []
+short: כלי לניהול תלויות ואריזה ב-Python עם קובץ lock ו-pyproject.toml. נפוץ בפרויקטים שמפרסמים חבילה.
+long: null
+lessons: []
+see:
+- uv
+- pyproject-toml
+- dependency-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

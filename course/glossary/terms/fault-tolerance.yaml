@@ -1,0 +1,21 @@
+id: fault-tolerance
+en: fault tolerance
+he: עמידות בתקלות
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- fault_tolerance
+short: יכולת מערכת להמשיך לעבוד כשרכיב נכשל, באמצעות רפליקות, retry והעברה אוטומטית. מתכננים מראש מה קורה כשרכיב נופל.
+long: null
+lessons: []
+see:
+- high-availability
+- retry
+- disaster-recovery
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

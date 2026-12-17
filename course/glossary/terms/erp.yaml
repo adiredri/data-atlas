@@ -1,0 +1,20 @@
+id: erp
+en: ERP
+he: ERP (תכנון משאבי ארגון)
+kind: term
+domains:
+- sources
+tier: 2
+icon: null
+aliases: []
+short: 'מערכת ארגונית אחת לכספים, רכש, מלאי ומשאבי אנוש, כמו SAP. מקור נתונים עיקרי ומסובך: טבלאות רבות, מבנה פנימי וגרסאות.'
+long: null
+lessons: []
+see:
+- source-system
+- crm
+- full-vs-delta-extract
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

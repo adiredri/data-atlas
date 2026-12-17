@@ -1,0 +1,21 @@
+id: drill-down
+en: drill down
+he: חיתוך לעומק (drill down)
+kind: term
+domains:
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- drill_down
+short: יכולת לעבור בדוח מסיכום לפירוט, למשל מסכום שנתי לחודש ולעסקה. דורשת שהנתונים ירדו לרמת הפירוט הנדרשת.
+long: null
+lessons: []
+see:
+- dashboard
+- grain
+- data-visualization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

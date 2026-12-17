@@ -1,0 +1,21 @@
+id: data-exfiltration
+en: data exfiltration
+he: הדלפת נתונים (exfiltration)
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- data_exfiltration
+short: הוצאת נתונים מהארגון בלי הרשאה, בידי תוקף או עובד. מצמצמים אותה בהרשאות מינימליות, ניטור הורדות וחסימת יציאה מהרשת.
+long: null
+lessons: []
+see:
+- least-privilege
+- audit-log
+- private-endpoint
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

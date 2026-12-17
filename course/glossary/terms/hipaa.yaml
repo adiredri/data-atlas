@@ -1,0 +1,21 @@
+id: hipaa
+en: HIPAA
+he: HIPAA (חוק פרטיות רפואי אמריקאי)
+kind: term
+domains:
+- governance
+- security
+tier: 3
+icon: null
+aliases: []
+short: חוק אמריקאי שמגן על מידע רפואי מזוהה (PHI). דורש הצפנה, בקרת גישה ותיעוד גישה, ורלוונטי לכל מי שמחזיק נתוני בריאות.
+long: null
+lessons: []
+see:
+- pii
+- audit-log
+- compliance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

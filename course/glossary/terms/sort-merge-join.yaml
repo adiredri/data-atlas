@@ -1,0 +1,21 @@
+id: sort-merge-join
+en: sort merge join
+he: Sort-Merge Join
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- sort_merge_join
+short: אלגוריתם join שממיין את שני הצדדים לפי מפתח וממזג אותם. ברירת המחדל של Spark ל-join בין טבלאות גדולות, והוא דורש shuffle.
+long: null
+lessons: []
+see:
+- broadcast-join
+- shuffle
+- join
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

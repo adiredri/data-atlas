@@ -1,0 +1,21 @@
+id: saga
+en: saga pattern
+he: תבנית Saga
+kind: term
+domains:
+- streaming
+- architecture
+tier: 3
+icon: null
+aliases: []
+short: 'תבנית לטרנזקציה מבוזרת: שרשרת צעדים מקומיים, ולכל צעד פעולת פיצוי שמבטלת אותו אם שלב מאוחר נכשל. חלופה ל-2PC בין שירותים.'
+long: null
+lessons: []
+see:
+- microservices
+- outbox-pattern
+- event-driven-architecture
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

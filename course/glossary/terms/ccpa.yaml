@@ -1,0 +1,21 @@
+id: ccpa
+en: CCPA
+he: CCPA (חוק הפרטיות של קליפורניה)
+kind: term
+domains:
+- governance
+- security
+tier: 3
+icon: null
+aliases: []
+short: חוק פרטיות אמריקאי שנותן לתושבי קליפורניה זכות לדעת, למחוק ולסרב למכירת המידע שלהם. דומה ברוחו ל-GDPR אבל עם הגדרות שונות.
+long: null
+lessons: []
+see:
+- gdpr
+- right-to-be-forgotten
+- consent-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,20 @@
+id: risingwave
+en: RisingWave
+he: RisingWave
+kind: tool
+domains:
+- streaming
+tier: 3
+icon: null
+aliases: []
+short: בסיס נתונים סטרימינג מבוזר, קוד פתוח בכתיבה ב-Rust ותואם PostgreSQL, שמחזיק materialized views מתעדכנים מעל Kafka וזרמים אחרים.
+long: null
+lessons: []
+see:
+- materialize
+- materialized-view
+- stream-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

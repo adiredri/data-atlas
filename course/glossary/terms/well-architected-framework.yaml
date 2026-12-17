@@ -1,0 +1,22 @@
+id: well-architected-framework
+en: Well-Architected Framework
+he: Well-Architected Framework
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases:
+- well_architected_framework
+short: 'סט עקרונות וצ''קליסטים של ספקי ענן לבדיקת ארכיטקטורה: אמינות, אבטחה, עלות, ביצועים ותפעול. בסיס טוב ל-design review.'
+long: null
+lessons: []
+see:
+- design-review
+- finops
+- architecture-review-board
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

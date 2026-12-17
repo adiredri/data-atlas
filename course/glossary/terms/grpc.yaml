@@ -1,0 +1,21 @@
+id: grpc
+en: gRPC
+he: gRPC
+kind: term
+domains:
+- sources
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: מסגרת קריאות בין שירותים מעל HTTP/2 עם Protobuf, בינארית וטיפוסית. מהירה יותר מ-REST, וחלק ממערכות ה-streaming משתמשות בה.
+long: null
+lessons: []
+see:
+- protobuf
+- rest-api
+- microservices
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

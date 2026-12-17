@@ -1,0 +1,20 @@
+id: mainframe
+en: mainframe
+he: מחשב מרכזי (mainframe)
+kind: term
+domains:
+- sources
+tier: 2
+icon: null
+aliases: []
+short: מחשב ענק שמריץ מערכות ליבה ותיקות בבנקים ובחברות ביטוח. הנתונים יוצאים ממנו בדרך כלל כקבצים או כ-CDC, לפעמים בקידוד לא סטנדרטי.
+long: null
+lessons: []
+see:
+- cobol-copybook
+- flat-file
+- change-data-capture-log
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

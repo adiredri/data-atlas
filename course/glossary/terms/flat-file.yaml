@@ -1,0 +1,21 @@
+id: flat-file
+en: flat file
+he: קובץ שטוח (flat file)
+kind: format
+domains:
+- sources
+tier: 1
+icon: null
+aliases:
+- flat_file
+short: קובץ טקסט בלי מבנה יחסי, כמו CSV או קובץ ברוחב קבוע. הדרך הנפוצה ביותר שבה גופים חיצוניים מעבירים נתונים.
+long: null
+lessons: []
+see:
+- csv
+- sftp
+- file-manifest
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

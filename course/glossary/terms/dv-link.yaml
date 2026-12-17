@@ -1,0 +1,21 @@
+id: dv-link
+en: Data Vault link
+he: טבלת קישור (Link) ב-Data Vault
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- dv_link
+short: טבלה ב-Data Vault שמתעדת קשר בין שני Hubs או יותר, למשל סוכן ופוליסה. הקשר עצמו הוא ישות עם מפתח ותאריך טעינה.
+long: null
+lessons: []
+see:
+- data-vault
+- hub-link-satellite
+- bridge-table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

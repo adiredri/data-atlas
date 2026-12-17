@@ -1,0 +1,21 @@
+id: graphql
+en: GraphQL
+he: GraphQL
+kind: term
+domains:
+- sources
+- serving-bi
+tier: 2
+icon: null
+aliases: []
+short: שפת שאילתות ל-API שבה הלקוח מבקש בדיוק את השדות שהוא צריך בבקשה אחת. נוח ללקוחות, אבל קשה לחלץ ממנו נתונים מלאים במנות.
+long: null
+lessons: []
+see:
+- rest-api
+- grpc
+- api-pagination-cursor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

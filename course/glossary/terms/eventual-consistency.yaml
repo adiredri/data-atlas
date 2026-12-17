@@ -1,0 +1,24 @@
+id: eventual-consistency
+en: eventual consistency
+he: עקביות בסופו של דבר
+kind: term
+domains:
+- foundations
+- architecture
+tier: 2
+icon: null
+aliases:
+- eventually consistent
+- עקביות מאוחרת
+- eventual_consistency
+short: הבטחה שאם לא יהיו עדכונים חדשים, כל העותקים יתיישרו בסופו של דבר. בינתיים קורא עלול לראות ערך ישן.
+long: null
+lessons: []
+see:
+- base-consistency
+- replication
+- cap-theorem
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

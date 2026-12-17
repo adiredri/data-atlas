@@ -1,0 +1,21 @@
+id: copy-into
+en: COPY INTO
+he: COPY INTO
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- copy_into
+short: פקודת SQL ב-Databricks שטוענת קבצים מאחסון לטבלת Delta ודואגת לא לטעון קובץ פעמיים. מתאימה לכמה אלפי קבצים, ו-Auto Loader מתאים לנפחים גדולים יותר.
+long: null
+lessons: []
+see:
+- auto-loader
+- delta-lake
+- idempotency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

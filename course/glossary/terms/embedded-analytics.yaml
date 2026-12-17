@@ -1,0 +1,21 @@
+id: embedded-analytics
+en: embedded analytics
+he: אנליטיקה משובצת
+kind: term
+domains:
+- serving-bi
+tier: 3
+icon: null
+aliases:
+- embedded_analytics
+short: הטמעת דוחות ותרשימים בתוך מוצר או אפליקציה של הארגון, כך שהלקוח רואה אותם בלי להיכנס לכלי BI נפרד.
+long: null
+lessons: []
+see:
+- dashboard
+- self-service-analytics
+- row-level-security
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'
