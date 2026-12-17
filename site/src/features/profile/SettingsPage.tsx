@@ -103,7 +103,7 @@ export default function SettingsPage() {
   if (auth.status === 'anon' || !userId) {
     return (
       <div className="mx-auto grid max-w-2xl gap-4 py-8">
-        <h1 className="m-0 font-display text-2xl text-t1">הגדרות</h1>
+        <h1 className="m-0 font-display text-2xl text-t1 max-lg:sr-only">הגדרות</h1>
         <p className="m-0 text-t2">ההגדרות האישיות זמינות אחרי התחברות. את הנראות והנגישות אפשר לשנות גם בלי חשבון.</p>
         <div className="flex flex-wrap gap-2">
           <AppLink to="/login">
