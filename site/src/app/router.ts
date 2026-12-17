@@ -1,5 +1,5 @@
 import { matchPath } from 'react-router';
-import type { ComponentType, LazyExoticComponent } from 'react';
+import type { PreloadableRoute } from './lazyRoute';
 import type { Crumb } from '@/ui';
 
 /*
@@ -17,7 +17,7 @@ export interface RouteDef {
   area: string | null;
   title: string | ((params: Params) => string);
   crumbs?: (params: Params) => Crumb[];
-  component: LazyExoticComponent<ComponentType<{ params: Params }>>;
+  component: PreloadableRoute<{ params: Params }>;
 }
 
 export interface Matched {

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/main.tsx",
+    "scripts/*.mjs",
+    "src/engines/workers/*.mjs",
+    "src/engines/e2e/run.mjs",
+    "src/engines/e2e/harness/harness.ts",
+    "src/engines/scripts/*.mjs",
+    "src/engines/vitest.config.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx,mjs}", "scripts/**/*.mjs"],
+  "ignoreDependencies": ["devicon"]
+}

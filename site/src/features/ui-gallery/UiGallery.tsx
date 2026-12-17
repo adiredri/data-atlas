@@ -12,7 +12,6 @@ import {
   CardSkeleton,
   Chip,
   CodePanel,
-  CommandPalette,
   EmptyState,
   IconButton,
   LessonCard,
@@ -45,6 +44,7 @@ import {
   type QuizState,
   type SearchProvider,
 } from '@/ui';
+import { CommandPalette } from '@/ui/CommandPalette';
 import { SIDEBAR_ITEMS, TAB_ITEMS } from '@/app/areas';
 import { Block, Label, Row } from './Block';
 import { Frame } from './Frame';

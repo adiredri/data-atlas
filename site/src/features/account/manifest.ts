@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import AccountMenu from './AccountMenu';
 import SidebarProfile from './SidebarProfile';
@@ -11,11 +11,11 @@ initAuth();
 const manifest: FeatureManifest = {
   id: 'account',
   routes: [
-    { path: '/welcome', area: null, title: 'The Atlas Data', component: lazy(() => import('./WelcomePage')) },
-    { path: '/login', area: 'me', title: 'התחברות', component: lazy(() => import('./LoginPage')) },
-    { path: '/signup', area: 'me', title: 'הרשמה', component: lazy(() => import('./SignupPage')) },
-    { path: '/recover', area: 'me', title: 'שחזור סיסמה', component: lazy(() => import('./RecoverPage')) },
-    { path: '/me', area: 'me', title: 'אני', component: lazy(() => import('./MePage')) },
+    { path: '/welcome', area: null, title: 'The Atlas Data', component: lazyRoute(() => import('./WelcomePage')) },
+    { path: '/login', area: 'me', title: 'התחברות', component: lazyRoute(() => import('./LoginPage')) },
+    { path: '/signup', area: 'me', title: 'הרשמה', component: lazyRoute(() => import('./SignupPage')) },
+    { path: '/recover', area: 'me', title: 'שחזור סיסמה', component: lazyRoute(() => import('./RecoverPage')) },
+    { path: '/me', area: 'me', title: 'אני', component: lazyRoute(() => import('./MePage')) },
   ],
   slots: {
     accountMenu: AccountMenu,

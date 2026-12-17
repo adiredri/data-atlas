@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { content, normalizeSearch, type SearchRecord } from '@/content/client';
 import type { SearchResult } from '@/ui';
@@ -39,13 +39,13 @@ function termSearch(query: string): SearchResult[] {
 const manifest: FeatureManifest = {
   id: 'library',
   routes: [
-    { path: '/library', area: 'library', title: 'מילון וספרייה', component: lazy(() => import('./LibraryPage')) },
+    { path: '/library', area: 'library', title: 'מילון וספרייה', component: lazyRoute(() => import('./LibraryPage')) },
     {
       path: '/term/:id',
       area: 'library',
       title: (p) => `ערך: ${p.id ?? ''}`,
       crumbs: (p) => [{ label: 'מילון וספרייה', to: '/library' }, { label: p.id ?? '' }],
-      component: lazy(() => import('./TermPage')),
+      component: lazyRoute(() => import('./TermPage')),
     },
   ],
   search: [{ id: 'library-terms', group: 'מילון', order: 25, search: termSearch }],

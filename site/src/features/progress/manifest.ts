@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { installProgressBridge, startStudyTimer } from './lib/bridge';
 import { startResumeSync } from './lib/resume';
@@ -23,11 +23,11 @@ const crumbs = (label?: string) => () => [{ label: 'ההתקדמות שלי', to
 const manifest: FeatureManifest = {
   id: 'progress',
   routes: [
-    { path: '/progress', area: 'progress', title: 'ההתקדמות שלי', component: lazy(() => import('./ProgressPage')) },
-    { path: '/progress/review', area: 'progress', title: 'חזרות מרווחות', crumbs: crumbs('חזרות'), component: lazy(() => import('./ReviewPage')) },
-    { path: '/progress/weak', area: 'progress', title: 'נקודות חולשה', crumbs: crumbs('נקודות חולשה'), component: lazy(() => import('./WeakPage')) },
-    { path: '/progress/journal', area: 'progress', title: 'יומן טעויות', crumbs: crumbs('יומן טעויות'), component: lazy(() => import('./JournalPage')) },
-    { path: '/progress/notes', area: 'progress', title: 'סימניות והערות', crumbs: crumbs('סימניות והערות'), component: lazy(() => import('./NotesPage')) },
+    { path: '/progress', area: 'progress', title: 'ההתקדמות שלי', component: lazyRoute(() => import('./ProgressPage')) },
+    { path: '/progress/review', area: 'progress', title: 'חזרות מרווחות', crumbs: crumbs('חזרות'), component: lazyRoute(() => import('./ReviewPage')) },
+    { path: '/progress/weak', area: 'progress', title: 'נקודות חולשה', crumbs: crumbs('נקודות חולשה'), component: lazyRoute(() => import('./WeakPage')) },
+    { path: '/progress/journal', area: 'progress', title: 'יומן טעויות', crumbs: crumbs('יומן טעויות'), component: lazyRoute(() => import('./JournalPage')) },
+    { path: '/progress/notes', area: 'progress', title: 'סימניות והערות', crumbs: crumbs('סימניות והערות'), component: lazyRoute(() => import('./NotesPage')) },
   ],
 };
 export default manifest;

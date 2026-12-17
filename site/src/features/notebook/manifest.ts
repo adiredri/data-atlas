@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { matchScore } from '@/ui';
 import GapOverlay from './GapOverlay';
@@ -10,8 +10,8 @@ startNotebookSync();
 const manifest: FeatureManifest = {
   id: 'notebook',
   routes: [
-    { path: '/me/notebook', area: 'me', title: 'המחברת שלי', component: lazy(() => import('./NotebookPage')) },
-    { path: '/admin/gaps', area: 'me', title: 'תיבת מנהל: מחברת חסרים', component: lazy(() => import('./AdminInbox')) },
+    { path: '/me/notebook', area: 'me', title: 'המחברת שלי', component: lazyRoute(() => import('./NotebookPage')) },
+    { path: '/admin/gaps', area: 'me', title: 'תיבת מנהל: מחברת חסרים', component: lazyRoute(() => import('./AdminInbox')) },
   ],
   search: [
     {

@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { normalize } from '@/ui';
 import { content } from './content';
@@ -12,19 +12,19 @@ import { content } from './content';
 const manifest: FeatureManifest = {
   id: 'lesson',
   routes: [
-    { path: '/path', area: 'path', title: 'מסלול', component: lazy(() => import('./PathPage')) },
+    { path: '/path', area: 'path', title: 'מסלול', component: lazyRoute(() => import('./PathPage')) },
     {
       path: '/path/:module',
       area: 'path',
       title: 'מסלול',
       crumbs: () => [{ label: 'מסלול', to: '/path' }, { label: 'מודול' }],
-      component: lazy(() => import('./PathPage')),
+      component: lazyRoute(() => import('./PathPage')),
     },
     {
       path: '/lesson/:id',
       area: 'path',
       title: (p) => `שיעור ${p.id ?? ''}`,
-      component: lazy(() => import('./LessonPage')),
+      component: lazyRoute(() => import('./LessonPage')),
     },
   ],
   search: [

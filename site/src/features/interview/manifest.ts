@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { normalize } from '@/ui';
 import { content } from '@/features/lesson/content';
@@ -16,11 +16,11 @@ const crumbs = (label?: string) => () => [{ label: 'ראיונות', to: '/inter
 const manifest: FeatureManifest = {
   id: 'interview',
   routes: [
-    { path: '/interview', area: 'interview', title: 'חדר ראיונות', component: lazy(() => import('./InterviewPage')) },
-    { path: '/interview/bank', area: 'interview', title: 'בנק שאלות', crumbs: crumbs('בנק שאלות'), component: lazy(() => import('./BankPage')) },
-    { path: '/interview/q/:id', area: 'interview', title: 'תרגול שאלה', crumbs: crumbs('תרגול שאלה'), component: lazy(() => import('./QuestionPage')) },
-    { path: '/interview/mock', area: 'interview', title: 'ראיון מדומה', crumbs: crumbs('ראיון מדומה'), component: lazy(() => import('./MockPage')) },
-    { path: '/interview/stories', area: 'interview', title: 'הפרויקט כסיפור', crumbs: crumbs('הפרויקט כסיפור'), component: lazy(() => import('./StoriesPage')) },
+    { path: '/interview', area: 'interview', title: 'חדר ראיונות', component: lazyRoute(() => import('./InterviewPage')) },
+    { path: '/interview/bank', area: 'interview', title: 'בנק שאלות', crumbs: crumbs('בנק שאלות'), component: lazyRoute(() => import('./BankPage')) },
+    { path: '/interview/q/:id', area: 'interview', title: 'תרגול שאלה', crumbs: crumbs('תרגול שאלה'), component: lazyRoute(() => import('./QuestionPage')) },
+    { path: '/interview/mock', area: 'interview', title: 'ראיון מדומה', crumbs: crumbs('ראיון מדומה'), component: lazyRoute(() => import('./MockPage')) },
+    { path: '/interview/stories', area: 'interview', title: 'הפרויקט כסיפור', crumbs: crumbs('הפרויקט כסיפור'), component: lazyRoute(() => import('./StoriesPage')) },
   ],
   search: [
     {
