@@ -13,7 +13,8 @@ aliases:
 - sql_warehouse
 short: משאב חישוב של Databricks שמיועד לשאילתות SQL ודשבורדים, עם תמחור ופרופיל שונים מאשכול Spark רגיל.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - databricks
 - business-intelligence

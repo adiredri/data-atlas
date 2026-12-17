@@ -13,7 +13,8 @@ aliases:
 short: שירות AWS להרצת Spark, Hadoop ו-Flink על אשכולות מנוהלים. אחד המקומות שבהם Spark מורץ בניהול עצמי
   יחסי.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - apache-spark
 - amazon-web-services

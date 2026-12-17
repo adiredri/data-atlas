@@ -1,0 +1,23 @@
+id: storage-class
+en: Storage class
+he: מחלקת אחסון
+kind: term
+domains:
+- cloud
+- storage
+tier: 2
+icon: null
+aliases:
+- storage_class
+- storage tier
+- tiering
+short: דרגת מחיר ונגישות של אחסון אובייקטים, חם, קר וארכיון. ככל שהמחלקה קרה יותר האחסון זול יותר והשליפה יקרה ואיטית יותר.
+long: null
+lessons:
+- m48-l4
+see:
+- object-storage
+- finops
+- cost-optimization
+status: ready
+verified: '2026-12-17'

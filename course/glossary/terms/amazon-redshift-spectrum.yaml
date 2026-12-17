@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: יכולת של Redshift לשאול קבצים ישירות מ-S3 בלי לטעון אותם למחסן.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - amazon-redshift
 - amazon-s3

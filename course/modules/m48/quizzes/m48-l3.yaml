@@ -1,0 +1,38 @@
+lesson: m48-l3
+questions:
+- id: q1
+  q: במה שונה מודל התשלום של BigQuery on-demand מזה של Snowflake?
+  options:
+  - text: ב-BigQuery משלמים לפי הנתונים שנסרקו, וב-Snowflake לפי זמן ריצה של מחסן וירטואלי.
+    correct: true
+    explain: נכון. כך עומס קטן ובלתי צפוי יוצא זול ב-BigQuery, ועומס רציף יציב ב-Snowflake.
+  - text: בשניהם משלמים רק על אחסון.
+    correct: false
+    explain: יש גם חיוב על מחשוב, בשני הפורמטים.
+  - text: שניהם גובים סכום קבוע בחודש.
+    correct: false
+    explain: יש תוכניות קיבולת, אבל ברירת המחדל משתנה לפי שימוש.
+- id: q2
+  q: מתי Databricks SQL הוא בחירה טבעית?
+  options:
+  - text: כשכבר יש לייקהאוס ב-Delta ורוצים להגיש BI בלי להעתיק נתונים.
+    correct: true
+    explain: נכון. אותה טבלה משרתת עיבוד ו-BI, תחת אותו קטלוג והרשאות.
+  - text: כשצריך מסד נתונים תנועתי.
+    correct: false
+    explain: מחסן הוא לא מסד OLTP.
+  - text: כשאין בכלל נתונים בענן.
+    correct: false
+    explain: בלי נתונים בענן אין מה לשרת.
+- id: q3
+  q: מה מאפשר OneLake ב-Fabric?
+  options:
+  - text: אגם לוגי אחד לכל הארגון, בפורמט Delta, עם קיצורי דרך לנתונים במקומות אחרים.
+    correct: true
+    explain: נכון. זה מפחית העתקות בתוך Fabric.
+  - text: החלפת Power BI.
+    correct: false
+    explain: Power BI הוא חלק מ-Fabric, לא מוחלף בו.
+  - text: הרצת Snowflake בלי חשבון.
+    correct: false
+    explain: אין קשר ל-Snowflake.

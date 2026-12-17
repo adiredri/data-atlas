@@ -12,7 +12,8 @@ aliases:
 - microsoft_purview
 short: 'פתרון הממשל של Microsoft: קטלוג, lineage, סיווג ומדיניות נתונים לאורך Azure, Fabric ומקורות אחרים.'
 long: null
-lessons: []
+lessons:
+- m48-l5
 see:
 - data-governance
 - catalog

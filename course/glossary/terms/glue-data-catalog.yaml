@@ -11,7 +11,8 @@ aliases:
 - glue_data_catalog
 short: 'קטלוג המטא-דאטה של AWS: מחזיק סכמות ומיקומי טבלאות ש-Athena, EMR ו-Redshift Spectrum משתמשים בהן. תחליף מנוהל ל-Hive metastore.'
 long: null
-lessons: []
+lessons:
+- m48-l5
 see:
 - aws-glue
 - hive-metastore

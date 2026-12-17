@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: שפה של Azure להגדרת תשתית כקוד, שמתקמפלת לתבניות ARM. קריאה וקצרה יותר מ-JSON.
 long: null
-lessons: []
+lessons:
+- m48-l2
 see:
 - arm-template
 - infrastructure-as-code
