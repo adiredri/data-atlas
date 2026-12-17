@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
-import { ArrowLeft, Play } from 'lucide-react';
-import { AppLink, Button, IsoNode, ProgressRing, SkeletonBlock } from '@/ui';
+import { Clock, Layers, Play } from 'lucide-react';
+import { AppLink, Button, IconForward, IsoNode, ProgressRing, SkeletonBlock } from '@/ui';
+import { Segs, Surface, Tile } from '@/ui/kit';
 import { content } from '@/features/lesson/content';
 import { useAsync } from '@/features/lesson/hooks';
 import { lessonSequence, mergeModules, orderForTrack, type PathModule } from '@/features/lesson/order';
@@ -11,6 +12,8 @@ export interface ContinueTarget {
   lessonId: string;
   title: string;
   moduleTitle: string;
+  /** the module the lesson belongs to */
+  moduleId: string;
   /** "resume" a lesson that was started and not finished, "next" the next one on the path, "start" for a new learner */
   kind: 'resume' | 'next' | 'start';
   /** 0..100 */
@@ -41,7 +44,7 @@ export function pickContinue(
     const l = byId.get(id);
     if (!l) return null;
     const s = state.lessons[id];
-    return { lessonId: id, title: l.title_he, moduleTitle: moduleTitle(l.module), kind, percent: percentOf(s), reached: s?.reached ?? 0 };
+    return { lessonId: id, title: l.title_he, moduleTitle: moduleTitle(l.module), moduleId: l.module, kind, percent: percentOf(s), reached: s?.reached ?? 0 };
   };
   if (pointerLesson && byId.has(pointerLesson) && !state.lessons[pointerLesson]?.completed) {
     const t = make(pointerLesson, 'resume');
@@ -76,60 +79,81 @@ export function useContinue() {
   }, [res, state, pointer.lesson, track]);
 }
 
-const LABEL = { resume: 'המשך מאיפה שעצרת', next: 'השיעור הבא שלך', start: 'מתחילים כאן' } as const;
-const BUTTON = { resume: 'המשך שיעור', next: 'התחל שיעור', start: 'התחל שיעור' } as const;
+const LABEL = { resume: 'להמשיך מאיפה שעצרת', next: 'השיעור הבא שלך', start: 'מתחילים כאן' } as const;
+const BUTTON = { resume: 'המשך לשיעור', next: 'התחל שיעור', start: 'התחל שיעור' } as const;
 
-/** The first-class "continue where I left off" card. The same card sits on the home page and on the progress page. */
+/** The first-class "continue where I left off" card (kit K-13): tile, title, segments under the text, a big ring at the left end, a calm button. */
 export function ContinueCard({ className }: { className?: string }) {
   const { status, target } = useContinue();
   const pointer = usePointer();
+  const mods = useAsync(() => content.modules(), 'modules');
+  const state = useProgress();
   if (status === 'loading') return <SkeletonBlock lines={3} />;
   if (!target) {
     return (
-      <div className={className}>
-        <div className="rounded-xl border border-bd bg-s1 p-4 text-md text-t2">
+      <Surface className={className}>
+        <p className="text-base text-t2">
           <IsoNode>עוד אין שיעור להמשיך. פתחו את המסלול ובחרו שיעור ראשון.</IsoNode>{' '}
           <AppLink to="/path" className="font-semibold text-pri-ink">
             למסלול
           </AppLink>
-        </div>
-      </div>
+        </p>
+      </Surface>
     );
   }
+  const lessons = mods.status === 'ready' ? (mergeModules(mods.data).find((m) => m.id === target.moduleId)?.lessons ?? []) : [];
+  const idx = Math.max(0, lessons.findIndex((l) => l.id === target.lessonId));
+  const done = lessons.filter((l) => state.lessons[l.id]?.completed).length;
+  const minutes = lessons[idx]?.minutes;
+  const n = lessons.length;
   return (
-    <div className={className}>
-      <div className="grid items-center gap-4 rounded-xl border border-bd bg-s1 p-4 sm:grid-cols-[auto_minmax(0,1fr)] lg:p-5">
-        <ProgressRing value={target.percent} label={`התקדמות בשיעור: ${target.percent}%`} />
-        <div className="grid min-w-0 gap-2">
-          <span className="text-sm text-t2">
-            {LABEL[target.kind]}
-            {target.moduleTitle && (
-              <>
-                {' · '}
+    <Surface className={className}>
+      <div className="grid gap-3.5">
+        <div className="flex items-center justify-between gap-3 text-xs text-t2">
+          <span className="font-semibold">{LABEL[target.kind]}</span>
+          {minutes ? (
+            <span className="inline-flex items-center gap-1">
+              <Clock className="size-3.5" aria-hidden="true" />
+              בערך {minutes} דק׳
+            </span>
+          ) : null}
+        </div>
+        <div className="flex items-center gap-3.5">
+          <Tile icon={<Layers />} tone="teal" size="xl" />
+          <div className="grid min-w-0 flex-1 gap-2">
+            <div className="min-w-0">
+              <h2 className="truncate text-lg font-bold leading-snug">
+                <IsoNode>{target.title}</IsoNode>
+              </h2>
+              <p className="truncate text-sm text-t2">
                 <IsoNode>{target.moduleTitle}</IsoNode>
-              </>
-            )}
-          </span>
-          <h2 className="text-lg font-semibold">
-            <IsoNode>{target.title}</IsoNode>
-          </h2>
-          {target.kind === 'resume' && target.reached > 0 && <span className="text-sm text-t2">עצרת בחלק {Math.min(target.reached, 10)} מתוך 10</span>}
-          <div className="flex flex-wrap gap-2">
-            <AppLink to={`/lesson/${target.lessonId}`} className="no-underline">
-              <Button tabIndex={-1} icon={<ArrowLeft className="size-4" aria-hidden="true" />}>
-                {BUTTON[target.kind]}
+              </p>
+            </div>
+            {n > 0 && <Segs total={n} done={done} />}
+          </div>
+          <ProgressRing value={target.percent} label={`התקדמות בשיעור: ${target.percent}%`} className="ms-3" />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          {n > 0 && (
+            <span className="text-xs text-t2">
+              שיעור {idx + 1} מתוך {n}
+            </span>
+          )}
+          <span className="flex-1" />
+          {pointer.problem && (
+            <AppLink to={`/arena/${pointer.problem}`} className="no-underline">
+              <Button variant="quiet" tabIndex={-1} icon={<Play className="size-4" aria-hidden="true" />}>
+                הבעיה האחרונה
               </Button>
             </AppLink>
-            {pointer.problem && (
-              <AppLink to={`/arena/${pointer.problem}`} className="no-underline">
-                <Button variant="secondary" tabIndex={-1} icon={<Play className="size-4" aria-hidden="true" />}>
-                  הבעיה האחרונה
-                </Button>
-              </AppLink>
-            )}
-          </div>
+          )}
+          <AppLink to={`/lesson/${target.lessonId}`} className="no-underline">
+            <Button variant="secondary" tabIndex={-1} icon={<IconForward className="size-4" />}>
+              {BUTTON[target.kind]}
+            </Button>
+          </AppLink>
         </div>
       </div>
-    </div>
+    </Surface>
   );
 }

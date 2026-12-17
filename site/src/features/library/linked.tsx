@@ -80,7 +80,7 @@ export function autolinkHtml(html: string, links: TermLinks, selfId: string): st
 
 /** Hover and keyboard-focus preview card: the entry's names and one-line definition. Touch just follows the link. */
 function usePreview(byId: Map<string, GlossaryTerm> | undefined) {
-  const [shown, setShown] = useState<{ term: GlossaryTerm; x: number; y: number; below: boolean } | null>(null);
+  const [shown, setShown] = useState<{ term: GlossaryTerm; x: number; y: number; below: boolean; arrow: number } | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const hide = () => {
     window.clearTimeout(timer.current);
@@ -106,7 +106,10 @@ function usePreview(byId: Map<string, GlossaryTerm> | undefined) {
     timer.current = window.setTimeout(() => {
       const r = a.getBoundingClientRect();
       const below = r.top < 140;
-      setShown({ term, x: Math.min(Math.max(r.left + r.width / 2, 150), window.innerWidth - 150), y: below ? r.bottom + 6 : r.top - 6, below });
+      const cx = r.left + r.width / 2;
+      const x = Math.min(Math.max(cx, 150), window.innerWidth - 150);
+      // the arrow's distance from the card's start edge (the right one, in RTL): the card is 288px wide and centred on x
+      setShown({ term, x, y: below ? r.bottom + 10 : r.top - 10, below, arrow: x + 144 - cx });
     }, delay);
   }
   const handlers = {
@@ -118,8 +121,9 @@ function usePreview(byId: Map<string, GlossaryTerm> | undefined) {
   const card = shown && (
     <div
       role="tooltip"
-      className="pointer-events-none fixed z-40 w-72 max-w-full -translate-x-1/2 rounded-lg border border-bd bg-s1 p-3 text-sm shadow-lg"
-      style={{ left: shown.x, top: shown.y, transform: `translate(-50%, ${shown.below ? '0' : '-100%'})` }}
+      data-below={shown.below}
+      className="term-pop pointer-events-none fixed z-40 w-72 max-w-full rounded-lg border border-bd bg-s1 p-3 text-sm shadow-2"
+      style={{ left: shown.x, top: shown.y, transform: `translate(-50%, ${shown.below ? '0' : '-100%'})`, ['--arrow-x' as string]: `${shown.arrow}px` }}
     >
       <div className="font-semibold"><IsoNode>{shown.term.he}</IsoNode></div>
       <div dir="ltr" className="font-latin text-xs text-t2">{shown.term.en}</div>
