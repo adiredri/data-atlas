@@ -11,6 +11,9 @@ lessons:
   - m10-l2
   - m10-l3
   - m10-l4
+  - m10-l5
+  - m10-l6
+  - m10-l7
 roles:
   analyst: 1
   analytics_engineer: 2

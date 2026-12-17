@@ -11,7 +11,8 @@ aliases:
 - network_security_group
 short: סט כללים ב-Azure שמתיר או חוסם תעבורה לפי כתובת, פורט ופרוטוקול. ב-AWS קוראים לזה security group.
 long: null
-lessons: []
+lessons:
+- m10-l6
 see:
 - vnet
 - private-endpoint

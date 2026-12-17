@@ -1,0 +1,38 @@
+lesson: m10-l6
+questions:
+- id: q1
+  q: מה Private Endpoint נותן לשירות כמו אחסון?
+  options:
+  - text: הצפנה חזקה יותר של הקבצים.
+    correct: false
+    explain: הצפנה היא נושא אחר. Private Endpoint עוסק בנתיב הרשת.
+  - text: כתובת פרטית בתוך ה-VNet, כך שאפשר לסגור גישה ציבורית.
+    correct: true
+    explain: נכון. התעבורה לא עוברת באינטרנט.
+  - text: גיבוי אוטומטי בין אזורים.
+    correct: false
+    explain: זו תכונה של שכפול, לא של רשת פרטית.
+- id: q2
+  q: סגרנו גישה ציבורית לאחסון. מה עדיין חסר כדי למנוע data exfiltration?
+  options:
+  - text: כלום, הסגירה מספיקה.
+    correct: false
+    explain: נתונים אפשר להדליף מתוך הרשת אל יעד חיצוני.
+  - text: הגבלת התעבורה היוצאת של ה-compute עם NSG או firewall.
+    correct: true
+    explain: נכון. הדלפה היא בעיה של תעבורה יוצאת.
+  - text: להגדיל את מספר הגיבויים.
+    correct: false
+    explain: גיבוי לא קשור למניעת הדלפה.
+- id: q3
+  q: למה הפרויקט שלנו לא משתמש ברשת פרטית?
+  options:
+  - text: כי רשת פרטית לא נתמכת ב-Azure.
+    correct: false
+    explain: היא נתמכת. אנחנו רצים ב-Free Edition.
+  - text: כי ב-Free Edition אין רשת פרטית, והנתונים סינתטיים, ולכן הסיכון מקובל.
+    correct: true
+    explain: נכון. זו החלטה מכוונת שמתועדת ב-ADR.
+  - text: כי זה לא משפיע על אבטחה.
+    correct: false
+    explain: זה משפיע מאוד. לכן זו שאלה בראיונות.

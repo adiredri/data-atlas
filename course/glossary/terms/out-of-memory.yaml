@@ -11,7 +11,8 @@ aliases:
 - java heap space
 short: 'תהליך שביקש יותר זיכרון ממה שיש ונהרג. סיבות נפוצות ב-Spark: skew, collect על הרבה נתונים, או מחיצות גדולות מדי.'
 long: null
-lessons: []
+lessons:
+- m04-l6
 see:
 - data-skew
 - driver-executor

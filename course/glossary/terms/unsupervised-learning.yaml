@@ -10,7 +10,8 @@ aliases:
 - unsupervised_learning
 short: למידה מנתונים בלי תשובות מוכנות, כדי לגלות מבנה כמו קבוצות או חריגים. למשל חלוקת לקוחות לפלחים.
 long: null
-lessons: []
+lessons:
+- m16-l5
 see:
 - supervised-learning
 - clustering
