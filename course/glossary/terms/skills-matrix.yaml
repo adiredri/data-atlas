@@ -1,0 +1,22 @@
+id: skills-matrix
+en: Skills matrix
+he: מטריצת כישורים
+kind: term
+domains:
+- roles
+- business
+tier: 3
+icon: null
+aliases:
+- skill matrix
+short: טבלה של אנשים מול כישורים עם רמה בכל תא. מראה פערים בצוות וריכוזי ידע אצל אדם אחד.
+long: null
+lessons:
+- m18-l4
+see:
+- bus-factor
+- t-shaped-skills
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

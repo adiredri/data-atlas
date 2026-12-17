@@ -10,7 +10,8 @@ aliases:
 - reserved_instances
 short: התחייבות לשימוש במשאב ענן לשנה או שלוש תמורת הנחה משמעותית. משתלמת לעומס יציב, ופחות לעומס שמשתנה.
 long: null
-lessons: []
+lessons:
+- m18-l5
 see:
 - spot-instances
 - finops

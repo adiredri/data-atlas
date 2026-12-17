@@ -1,0 +1,22 @@
+id: m18
+order: 19
+stage: career
+coverage: theory
+title_he: 'ראש נתונים: אסטרטגיה, צוות ותקציב'
+title_en: 'Head of Data: strategy, team and budget'
+summary: 'מה ראש צוות נתונים עושה מעבר לקוד: אסטרטגיה שמחוברת ליעדי העסק, מודל בגרות, מודל תפעול (מרכזי, hub-and-spoke או mesh), בניית צוות וגיוס, תקציב ו-FinOps, תעדוף מפת דרכים וממשל וספקים. כל שיעור קשור להחלטות שכבר מופיעות בפרויקט, כמו עלות לריצה ו-ADR.'
+lessons:
+- m18-l1
+- m18-l2
+- m18-l3
+- m18-l4
+- m18-l5
+- m18-l6
+- m18-l7
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 1
+  platform: 2
+  architect: 2
+  head: 3

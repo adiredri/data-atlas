@@ -12,7 +12,8 @@ aliases:
 - data_governance
 short: מי הבעלים של כל נתון, מי רשאי לראות אותו, איך מגדירים אותו ואיך מבטיחים עמידה בחוק. כולל קטלוג, הרשאות ו-lineage.
 long: library/data-governance.md
-lessons: []
+lessons:
+- m18-l7
 see:
 - unity-catalog
 - data-lineage

@@ -12,7 +12,8 @@ aliases:
 - chargeback showback
 short: הוספת תוויות למשאבי ענן, כמו צוות ופרויקט, כדי לשייך עלויות. בסיס ל-showback ול-chargeback.
 long: null
-lessons: []
+lessons:
+- m18-l5
 see:
 - finops
 - unit-economics

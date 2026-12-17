@@ -1,0 +1,22 @@
+id: bus-factor
+en: Bus factor
+he: Bus factor (גורם האוטובוס)
+kind: term
+domains:
+- roles
+- business
+tier: 2
+icon: null
+aliases:
+- truck factor
+short: מספר האנשים שצריכים להיעלם כדי שצוות או מערכת יעצרו. ערך של אחד אומר שכל הידע תלוי באדם אחד.
+long: null
+lessons:
+- m18-l4
+see:
+- skills-matrix
+- head-of-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

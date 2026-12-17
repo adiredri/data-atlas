@@ -11,7 +11,8 @@ aliases:
 - דרייבר
 short: הגדרה ברורה מי מחליט בכל סוג החלטה. כשאין כזו, החלטות נתקעות או מתקבלות בכמה מקומות.
 long: null
-lessons: []
+lessons:
+- m18-l3
 see:
 - raci
 - data-governance

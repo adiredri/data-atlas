@@ -11,7 +11,8 @@ aliases:
 - תקציב שנתי
 short: תוכנית הוצאות והכנסות לתקופה. ראש נתונים צריך לדעת לתכנן ולהצדיק תקציב עלויות ענן ושכר.
 long: null
-lessons: []
+lessons:
+- m18-l5
 see:
 - capex-opex
 - forecast

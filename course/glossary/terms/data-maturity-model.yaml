@@ -11,7 +11,8 @@ aliases:
 - maturity assessment
 short: מסגרת שמדרגת את בגרות הארגון בנתונים ברמות, מדוחות ידניים ועד קבלת החלטות אוטומטית, ומציעה צעדי שיפור.
 long: null
-lessons: []
+lessons:
+- m18-l2
 see:
 - data-strategy
 - data-literacy

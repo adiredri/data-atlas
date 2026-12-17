@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'מנהל מוצרי דאטה כמו מוצר: טבלאות, דשבורדים, API ומודלים.'
 long: null
-lessons: []
+lessons:
+- m18-l4
 see:
 - data-product
 in_project: false

@@ -12,7 +12,8 @@ aliases:
 - קיזוז עמלה
 short: כשפוליסה מתבטלת בתוך תקופה מוגדרת, העמלה ששולמה מוחזרת או מקוזזת מהסוכן.
 long: null
-lessons: []
+lessons:
+- m18-l5
 see:
 - agent-hierarchy
 - commission
