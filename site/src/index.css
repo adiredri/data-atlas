@@ -15,22 +15,7 @@
     scroll-padding-block-start: calc(var(--spacing-topbar) + var(--safe-top) + calc(var(--spacing) * 4));
     color-scheme: light dark;
   }
-  /* every size is in rem, so a larger root scales type, spacing and the page width together: a laptop keeps 100%, a 27-inch screen no longer shows a small column */
-  @media (min-width: 96rem) {
-    html {
-      font-size: 112.5%;
-    }
-  }
-  @media (min-width: 120rem) {
-    html {
-      font-size: 125%;
-    }
-  }
-  @media (min-width: 150rem) {
-    html {
-      font-size: 150%;
-    }
-  }
+  /* the root stays 16px on every screen (ADR 0026): a bigger screen gets more room, not bigger letters; people who want bigger text use the browser zoom or the text-size setting */
   html[data-theme='light'] {
     color-scheme: light;
   }
@@ -48,12 +33,6 @@
     -webkit-font-smoothing: antialiased;
     transition-property: background-color, color;
     transition-duration: var(--d-state);
-  }
-  @variant lg {
-    body {
-      font-size: var(--text-md);
-      line-height: var(--text-md--line-height);
-    }
   }
   *,
   *::before,

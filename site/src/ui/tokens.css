@@ -298,7 +298,12 @@
 
   --container-*: initial;
   --container-prose: 72ch;
-  --container-page: 77.5rem;
+  /* page widths by kind of page (ADR 0026); the shell's main is page-wide, a split page widens it */
+  --container-page: 80rem;
+  --container-split: 90rem;
+  --container-read: 45rem;
+  --container-form: 40rem;
+  --container-find: 30rem;
   --container-dialog: 40rem;
   --container-menu: 15rem;
   --container-phone: 24.375rem;

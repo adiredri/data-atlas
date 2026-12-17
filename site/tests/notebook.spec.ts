@@ -11,7 +11,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function openComposer(page: Page) {
-  await page.getByRole('button', { name: 'חסר לי כאן' }).click();
+  const fab = page.getByRole('button', { name: 'חסר לי כאן' });
+  if (await fab.count()) await fab.click();
+  // a phone has no floating button ("חסר לי כאן" is in the avatar sheet); the shortcut opens the same composer
+  else await page.keyboard.press('Alt+Shift+KeyG');
   const dlg = page.getByRole('dialog', { name: 'חסר לי כאן' });
   await expect(dlg).toBeVisible();
   return dlg;

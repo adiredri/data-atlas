@@ -201,12 +201,12 @@ export function AppShell({
         {!embedded && <OfflineBar />}
         {/* the embedded preview is not a page: no landmark and no skip target, so a page never has two */}
         {embedded ? (
-          <div className={cn('mx-auto w-full max-w-page flex-1 px-4 py-4 lg:px-8 lg:py-6', !desktop && 'pb-28')}>{children}</div>
+          <div className={cn('mx-auto w-full max-w-page flex-1 px-4 py-4 has-[[data-layout=split]]:max-w-split lg:px-8 lg:py-6 lg:pb-16', !desktop && 'pb-28')}>{children}</div>
         ) : (
           <main
             id="main-content"
             tabIndex={-1}
-            className={cn('mx-auto w-full max-w-page flex-1 px-4 py-4 outline-none lg:px-8 lg:py-6 safe-ps safe-pe', !desktop && 'pb-28')}
+            className={cn('mx-auto w-full max-w-page flex-1 px-4 py-4 outline-none has-[[data-layout=split]]:max-w-split lg:px-8 lg:py-6 lg:pb-16 safe-ps safe-pe', !desktop && 'pb-28')}
           >
             {children}
           </main>

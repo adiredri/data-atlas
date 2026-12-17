@@ -176,7 +176,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
       </header>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_var(--container-menu)]">
-        <div className="mx-auto grid w-full min-w-0 max-w-prose grid-cols-[minmax(0,1fr)] gap-4">
+        <div className="mx-auto grid w-full min-w-0 max-w-prose grid-cols-[minmax(0,1fr)] gap-4 lg:text-md">
           {part === 1 && (
             <div className="flex flex-wrap items-center gap-2">
               <p className="me-auto text-sm text-t2" dir="ltr" lang="en">

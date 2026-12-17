@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, Settings, UserPlus, UserRound, Users } from 'lucide-react';
+import { Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, NotebookPen, Settings, UserPlus, UserRound, Users } from 'lucide-react';
 import { Avatar, IconButton, Menu, cn, useDevice, type MenuEntry } from '@/ui';
 import { avatarUrl, loadRoleTarget } from '@/platform/profile';
 import { logout, useAuth } from '@/platform/auth/store';
@@ -8,6 +8,7 @@ import { usePendingCount } from '@/platform/progress/store';
 import { Dialog } from '@/features/prefs/Dialog';
 import { openPrefs, openPrefsEvent, openShortcuts } from '@/features/prefs/events';
 import { PrefsForm } from '@/features/prefs/PrefsForm';
+import { openGap } from '@/features/notebook/events';
 
 /**
  * The top-bar account slot: one round avatar that opens a menu with the profile, settings and the display choices
@@ -43,6 +44,8 @@ export default function AccountMenu() {
   const display: MenuEntry[] = [
     { type: 'item', label: 'נראות ונגישות', icon: <Accessibility className="size-4" />, shortcut: device === 'desktop' ? 'Alt+Shift+A' : undefined, onSelect: openPrefs },
     { type: 'item', label: 'מדריך לאתר', icon: <CircleHelp className="size-4" />, onSelect: () => navigate('/guide') },
+    // on a phone the floating button is gone (it covered content): the notebook opens from here
+    ...(device === 'phone' ? [{ type: 'item' as const, label: 'חסר לי כאן', icon: <NotebookPen className="size-4" />, onSelect: () => openGap() }] : []),
     { type: 'item', label: 'קיצורי מקלדת', icon: <Keyboard className="size-4" />, shortcut: device === 'desktop' ? '?' : undefined, onSelect: openShortcuts },
   ];
 
