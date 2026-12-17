@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Database, Download, KeyRound, LogOut, Palette, ShieldCheck } from 'lucide-react';
-import { AppLink, Button, Callout, Ltr, Skeleton, useToast } from '@/ui';
+import { AppLink, Button, Callout, Ltr, PhoneNavBar, Skeleton, useToast } from '@/ui';
 import { logout, useAuth } from '@/platform/auth/store';
 import { supabase } from '@/platform/client';
 import { ApiError } from '@/platform/api';
@@ -147,8 +147,9 @@ export default function SettingsPage() {
 
   return (
     <div className="mx-auto grid max-w-5xl gap-6 py-6 lg:py-10">
+      <PhoneNavBar title="הגדרות" heading to="/me" />
       <header className="grid gap-1">
-        <h1 className="m-0 text-3xl font-bold text-t1">הגדרות</h1>
+        <h1 className="m-0 hidden text-3xl lg:block font-bold text-t1">הגדרות</h1>
         <p className="m-0 text-sm text-t2">
           הפרטים האישיים נמצאים ב<AppLink to="/me">פרופיל</AppLink>.
         </p>

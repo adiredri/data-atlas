@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CloudOff, Cloud, Lock, Settings } from 'lucide-react';
-import { AppLink, Button, Callout, Display, EmptyState, Eyebrow, Ltr, Rule, Skeleton, StatTile, UserText, useToast } from '@/ui';
+import { Briefcase, Cloud, CloudOff, Link2, Lock, Settings, Target, UserRound } from 'lucide-react';
+import { AppLink, Button, Callout, Display, PhoneNavBar, EmptyState, Eyebrow, Ltr, Rule, Skeleton, StatTile, UserText, useToast } from '@/ui';
 import { refreshProfile, useAuth } from '@/platform/auth/store';
 import { supabase } from '@/platform/client';
 import { useLocalProgress, usePendingCount } from '@/platform/progress/store';
@@ -9,7 +9,8 @@ import type { ProfileDetails, ProgressSummary } from '@/platform/types';
 import { Field } from '../account/fields';
 import { PhotoPicker } from './PhotoPicker';
 import { ProfileAvatar } from './ProfileAvatar';
-import { Section } from './Section';
+import { Panel } from './SettingsNav';
+import { ExperienceSelect, RoleSelect, SaveButton } from './pickers';
 
 const textOrNull = (s: string | null | undefined) => (s && s.trim() ? s.trim() : null);
 
@@ -17,7 +18,7 @@ function Anonymous() {
   const local = useLocalProgress();
   return (
     <div className="mx-auto grid max-w-2xl gap-5 py-6">
-      <h1 className="sr-only">הפרופיל שלי</h1>
+      <h1 className="hidden lg:sr-only lg:block">הפרופיל שלי</h1>
       <EmptyState
         icon={<CloudOff />}
         title="אתה לא מחובר"
@@ -64,6 +65,7 @@ export default function ProfilePage() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [summary, setSummary] = useState<ProgressSummary | null>(null);
   const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Partial<Record<'birth' | 'linkedin' | 'github', string>>>({});
   const userId = auth.userId;
@@ -141,6 +143,8 @@ export default function ProfilePage() {
     if (p.error || det.error || priv.error) return setError('השמירה נכשלה. בדוק את הערכים ונסה שוב.');
     await refreshProfile();
     toast.show({ title: 'הפרופיל נשמר' });
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
   }
 
   const age = draft ? ageFromBirthYear(parseBirthYear(draft.birth_year).value) : null;
@@ -148,11 +152,13 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto grid max-w-4xl gap-10 py-6 lg:py-10">
+      <PhoneNavBar title="הפרופיל שלי" heading to="/" end={<AppLink to="/me/settings" className="text-sm font-semibold">הגדרות</AppLink>} />
+      <h1 className="hidden lg:sr-only lg:block">הפרופיל שלי</h1>
       <header className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
         <ProfileAvatar preset={draft?.avatar ?? profile?.avatar ?? 'a01'} path={profile?.avatar_path} size="xl" />
         <div className="grid gap-2">
           <Eyebrow>הפרופיל שלי</Eyebrow>
-          <Display as="h1">
+          <Display as="h2">
             <UserText>{profile?.display_name ?? ''}</UserText>
           </Display>
           <p className="m-0 flex flex-wrap items-center gap-x-2 text-sm text-t2">
@@ -206,8 +212,8 @@ export default function ProfilePage() {
       {!draft ? (
         <Skeleton className="h-96" />
       ) : (
-        <form onSubmit={save} className="grid gap-10" noValidate>
-          <Section eyebrow="זהות" title="תמונה ושם" hint="כך אחרים רואים אותך ברשימת החברים, בלוח ובצ׳אט.">
+        <form onSubmit={save} className="grid gap-5" noValidate>
+          <Panel id="identity" icon={UserRound} title="תמונה ושם" hint="כך אחרים רואים אותך ברשימת החברים, בלוח ובצ׳אט.">
             <PhotoPicker userId={userId} preset={draft.avatar ?? profile?.avatar ?? 'a01'} path={profile?.avatar_path} onPreset={(id) => patch({ avatar: id })} />
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="שם פרטי" maxLength={40} value={draft.details.first_name ?? ''} onChange={(e) => setDetail('first_name', e.target.value)} />
@@ -215,19 +221,20 @@ export default function ProfilePage() {
             </div>
             <Field label="שם לתצוגה" hint="זה השם שמופיע ליד התמונה." maxLength={40} value={draft.display_name ?? profile?.display_name ?? ''} onChange={(e) => patch({ display_name: e.target.value })} />
             <Field label="קצת עליי (לא חובה)" maxLength={280} value={draft.details.bio} onChange={(e) => setDetail('bio', e.target.value)} />
-          </Section>
+          </Panel>
 
-          <Section eyebrow="מקצוע" title="איפה אני ולאן אני הולך">
+          <Panel id="work" icon={Briefcase} title="איפה אני ולאן אני הולך">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="התפקיד היום" maxLength={60} value={draft.details.role_current ?? ''} onChange={(e) => setDetail('role_current', e.target.value)} />
-              <Field label="שואף להיות" maxLength={60} value={draft.details.role_target ?? ''} onChange={(e) => setDetail('role_target', e.target.value)} />
+              <RoleSelect label="התפקיד היום" value={draft.details.role_current ?? ''} onChange={(v) => setDetail('role_current', v)} />
+              <RoleSelect label="שואף להיות" value={draft.details.role_target ?? ''} onChange={(v) => setDetail('role_target', v)} />
               <Field label="חברה" maxLength={80} value={draft.details.company ?? ''} onChange={(e) => setDetail('company', e.target.value)} />
-              <Field label="שנות ניסיון" latin inputMode="numeric" maxLength={2} value={draft.experience} onChange={(e) => patch({ experience: e.target.value.replace(/\D/g, '') })} />
+              <ExperienceSelect value={draft.experience} onChange={(v) => patch({ experience: v })} />
             </div>
-          </Section>
+          </Panel>
 
-          <Section
-            eyebrow="פרטי"
+          <Panel
+            id="private"
+            icon={Lock}
             title="רק אני רואה"
             hint={
               <span className="inline-flex items-center gap-1.5">
@@ -249,26 +256,26 @@ export default function ProfilePage() {
               />
               <Field label="עיר" maxLength={60} value={draft.city} onChange={(e) => patch({ city: e.target.value })} />
             </div>
-          </Section>
+          </Panel>
 
-          <Section eyebrow="קישורים" title="קישורים מקצועיים" hint="רק כתובות https. מוצגים לפי הפרטיות שבהגדרות.">
+          <Panel id="links" icon={Link2} title="קישורים מקצועיים" hint="רק כתובות https. מוצגים לפי הפרטיות שבהגדרות.">
             <Field label="LinkedIn" latin type="url" placeholder="https://www.linkedin.com/in/…" value={draft.linkedin} error={errors.linkedin} onChange={(e) => patch({ linkedin: e.target.value })} />
             <Field label="GitHub" latin type="url" placeholder="https://github.com/…" value={draft.github} error={errors.github} onChange={(e) => patch({ github: e.target.value })} />
-          </Section>
+          </Panel>
 
-          <Section eyebrow="למידה" title="יעדים שבועיים">
+          <Panel id="goals" icon={Target} title="יעדים שבועיים">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="דקות בשבוע" latin inputMode="numeric" value={String(draft.details.weekly_goal_minutes)} onChange={(e) => setDetail('weekly_goal_minutes', clampInt(e.target.value, 0, 3000))} />
               <Field label="שיעורים בשבוע" latin inputMode="numeric" value={String(draft.details.weekly_goal_lessons)} onChange={(e) => setDetail('weekly_goal_lessons', clampInt(e.target.value, 0, 100))} />
             </div>
-          </Section>
+          </Panel>
 
           <Rule />
           <div className="grid gap-3 sm:flex sm:items-center sm:justify-between">
             <div className="grid gap-2">{error && <Callout kind="trap" title="לא נשמר">{error}</Callout>}</div>
-            <Button type="submit" loading={busy}>
+            <SaveButton busy={busy} saved={saved}>
               שמירת הפרופיל
-            </Button>
+            </SaveButton>
           </div>
         </form>
       )}
