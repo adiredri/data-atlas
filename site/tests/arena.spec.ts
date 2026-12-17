@@ -23,10 +23,12 @@ test('the list shows the problems and filters by difficulty', async ({ page }) =
   await page.goto('/arena');
   await ready(page);
   await expect(page.getByRole('heading', { name: /זירת ה-SQL/ })).toBeVisible();
-  await expect(page.getByText('1. רשימת הסוכנים')).toBeVisible();
+  await expect(page.getByText('רשימת הסוכנים')).toBeVisible();
+  await page.getByRole('button', { name: /קושי:/ }).click();
   await page.getByRole('radio', { name: 'קשה' }).click();
   await expect(page).toHaveURL(/d=hard/);
-  await expect(page.getByText('1. רשימת הסוכנים')).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(page.getByText('רשימת הסוכנים')).toBeHidden();
 });
 
 test('a right answer is accepted, a wrong one gets a hint about what went wrong', async ({ page }) => {
