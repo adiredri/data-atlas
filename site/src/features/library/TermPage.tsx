@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { BookOpen, Layers, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, EmptyState, IconBack, IconEnter, IsoNode, Ltr, SkeletonBlock } from '@/ui';
+import { AppLink, Button, EmptyState, IconBack, IconEnter, IsoNode, Ltr, PhoneNavBar, SkeletonBlock, useDevice } from '@/ui';
 import { cn } from '@/ui/cn';
 import '@/features/lesson/prose.css';
 import './library.css';
@@ -44,9 +44,14 @@ function Tag({ children, to, navy }: { children: React.ReactNode; to?: string; n
 /** One glossary entry on its own page. */
 export default function TermPage({ params }: { params: Record<string, string | undefined> }) {
   const id = params.id ?? '';
+  const device = useDevice();
   return (
     <div className="mx-auto grid max-w-prose gap-4 pb-8">
-      <nav aria-label="ניווט">{backToLibrary}</nav>
+      {device === 'phone' ? (
+        <PhoneNavBar title="ערך במילון" to="/library" backLabel="חזרה למילון" />
+      ) : (
+        <nav aria-label="ניווט">{backToLibrary}</nav>
+      )}
       <TermView id={id} />
     </div>
   );
