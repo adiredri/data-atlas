@@ -54,8 +54,12 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
+      - name: Unused files and dependencies (knip)
+        run: npm run knip
       - name: Build (prebuild makes the course content and the engine assets)
         run: npm run build
+      - name: Bundle budget (initial JavaScript, gzip)
+        run: npm run check:bundle
       - name: Install the browser
         run: npx playwright install --with-deps chromium
       - name: Regenerate visual baselines (label update-visual, same-repo pull requests only)

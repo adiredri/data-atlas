@@ -566,3 +566,48 @@
     display: none;
   }
 }
+
+/*
+  Route transitions (U4). src/app/transition.ts sets html[data-vt] to forward | back | fade around a link click and the
+  browser animates the old and new page. Only the main column moves: the sidebar and bars keep their place, so the
+  shell never flickers. RTL: "forward" enters from the left (the end side), "back" from the right.
+*/
+html[data-vt] #main-content {
+  view-transition-name: page;
+}
+html[data-vt]::view-transition-group(root) {
+  animation: none;
+}
+html[data-vt]::view-transition-old(page) {
+  animation: vt-out 140ms var(--ease) both;
+}
+html[data-vt]::view-transition-new(page) {
+  animation: vt-in 260ms var(--ease) both;
+}
+html[data-vt='forward'] {
+  --vt-x: -8px;
+}
+html[data-vt='back'] {
+  --vt-x: 8px;
+}
+html[data-vt='fade'] {
+  --vt-x: 0px;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--vt-x, 0));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-vt]::view-transition-group(*),
+  html[data-vt]::view-transition-old(*),
+  html[data-vt]::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,11 +1,11 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { Component } from 'lucide-react';
 import { createElement } from 'react';
 
 const manifest: FeatureManifest = {
   id: 'ui-gallery',
-  routes: [{ path: '/ui', area: null, title: 'גלריית רכיבים', component: lazy(() => import('./UiGallery')) }],
+  routes: [{ path: '/ui', area: null, title: 'גלריית רכיבים', component: lazyRoute(() => import('./UiGallery')) }],
   search: [
     {
       id: 'ui-gallery',
