@@ -10,10 +10,11 @@ It teaches with a **real platform**: every lesson that talks about code links to
 | Content pipeline (validators, build, coverage gate) and CI | done | 0.1.0 |
 | Engines: SQL and Python in the browser, answer checker | done | 0.1.0 |
 | Accounts, friends, social layer, backend (Supabase) | done | 0.1.0 |
-| Learning path, SQL and Python academies, arena, project hub | done, in the next release | unreleased |
-| Organisation map, business modules, business English, AI Solution Architect track | done, in the next release | unreleased |
-| Interview room, progress meters, weak spots, gaps notebook | done, in the next release | unreleased |
-| Git sandbox and Git module, spaced repetition for terms, 147 SQL problems (38 modules, 223 lessons, 330 problems, 1,088 terms) | done, in the next release | unreleased |
+| Apple-style redesign of every screen (phone, iPad, desktop), launch page with remember-me, profile and settings, site guide | done | 0.2.0 |
+| Learning path, SQL and Python academies, arena, project hub | done | 0.2.0 |
+| Organisation map, business modules, business English, AI Solution Architect track | done | 0.2.0 |
+| Interview room, progress meters, weak spots, gaps notebook | done | 0.2.0 |
+| Git sandbox and Git module, spaced repetition for terms, 147 SQL problems (38 modules, 223 lessons, 330 problems, 1,088 terms) | done | 0.2.0 |
 
 The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
 

@@ -4,6 +4,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Changed
 - QA pass before release (redesign T7): inner phone screens of the hub, org map and friends now open with the round back button and a centred title instead of a large title, and breadcrumbs and the long intro line show from the `lg` breakpoint only (board P-19, P-21, P-25). Phone tab roots (home, arena, glossary) drop the big heading: home shows the greeting as one small line, arena and glossary keep their heading for screen readers only (board P-06, P-14, P-17). The phone login has no card or second title (board P-01). The phone "חסר לי כאן" button steps aside on lesson and problem screens, where it covered the bottom action bar. A failed engine load shows a short message instead of the raw error (which also stretched the page sideways). A crash inside a page now shows a recovery screen (refresh, home) instead of a blank page. Guide step numbers meet contrast. The CSP allows inline `<style>` (style-src 'unsafe-inline'): the scroll lock that dialogs and menus inject was blocked, so the page behind an open sheet still scrolled and the console showed an error. On very wide screens (from 1536px, where the root font grows) the sidebar now grows with it, so its labels no longer get cut.
 - Phone bars on the practice and glossary inner screens (redesign T4, board K-19): the problem page and a glossary entry open with the round glass back button and a centred title (`PhoneNavBar`; the problem page's end button goes to the next problem). Tab roots (arena, glossary, academy) keep the shell top bar with search, as the round-6 rule says.
