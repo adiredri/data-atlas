@@ -1,0 +1,24 @@
+id: goodharts-law
+en: 'Goodhart''s law'
+he: 'חוק גודהארט'
+kind: term
+domains:
+- business
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- goodhart
+- goodharts law
+short: 'כשמדד הופך ליעד, הוא מפסיק להיות מדד טוב: אנשים מתאימים את ההתנהגות למספר ולא למה שהוא אמור לייצג. מצמצמים את הסיכון עם מעקות בטיחות ועם כמה מדדים.'
+long: null
+lessons:
+- m47-l1
+see:
+- kpi
+- guardrail-metric
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

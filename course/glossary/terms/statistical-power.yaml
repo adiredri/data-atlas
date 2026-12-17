@@ -1,0 +1,25 @@
+id: statistical-power
+en: 'statistical power'
+he: 'עוצמה סטטיסטית'
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- power
+- mde
+- minimum detectable effect
+short: 'הסיכוי לזהות הבדל אמיתי כשהוא קיים. תלויה בגודל ההבדל שרוצים לזהות (MDE), בשונות ובגודל המדגם, ולכן קובעים אותה לפני הניסוי.'
+long: null
+lessons:
+- m47-l2
+see:
+- ab-testing
+- p-value
+- sampling
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

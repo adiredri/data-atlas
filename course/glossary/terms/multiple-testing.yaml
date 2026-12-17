@@ -1,0 +1,25 @@
+id: multiple-testing
+en: 'multiple testing'
+he: 'בדיקות מרובות'
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- multiple comparisons
+- bonferroni
+- p-hacking
+short: 'בדיקת הרבה השערות או מדדים באותו ניסוי, שמגדילה את הסיכוי למצוא תוצאה מובהקת במקרה. מתמודדים עם מדד ראשי אחד מראש או עם תיקון לסף, כמו Bonferroni.'
+long: null
+lessons:
+- m47-l4
+see:
+- p-value
+- peeking
+- ab-testing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,24 @@
+id: confounder
+en: 'confounder'
+he: 'משתנה מבלבל'
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- confounding variable
+- confounding
+short: 'גורם שלישי שמשפיע גם על ה"סיבה" וגם על התוצאה ויוצר קשר שנראה סיבתי. הדרך להתמודד: הקצאה אקראית, או השוואה בתוך כל רמה של הגורם.'
+long: null
+lessons:
+- m47-l4
+see:
+- selection-bias
+- simpsons-paradox
+- ab-testing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

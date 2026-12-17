@@ -1,0 +1,24 @@
+id: p-value
+en: 'p-value'
+he: 'ערך p'
+kind: term
+domains:
+- serving-bi
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- p value
+- pvalue
+short: 'ההסתברות לראות הבדל לפחות כזה במדגם, אם בעצם אין הבדל אמיתי. זו לא ההסתברות שהשינוי עובד, ולא מדד לגודל ההשפעה.'
+long: null
+lessons:
+- m47-l2
+see:
+- ab-testing
+- confidence-interval
+- statistical-power
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

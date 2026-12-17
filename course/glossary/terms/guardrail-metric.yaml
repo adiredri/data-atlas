@@ -1,0 +1,24 @@
+id: guardrail-metric
+en: 'guardrail metric'
+he: 'מדד מעקה בטיחות'
+kind: term
+domains:
+- serving-bi
+- business
+tier: 2
+icon: null
+aliases:
+- guardrail metrics
+- counter metric
+short: 'מדד שחייב לא להידרדר בזמן ששואפים לשפר מדד אחר, או בזמן ניסוי. מונע שיפור מדד על חשבון נזק במקום אחר.'
+long: null
+lessons:
+- m47-l1
+see:
+- goodharts-law
+- ab-testing
+- kpi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -11,7 +11,8 @@ aliases:
 - cohort
 short: בדיקת התנהגות של קבוצות שהצטרפו באותה תקופה לאורך זמן, כדי להבין שימור ושינויים לאורך זמן.
 long: null
-lessons: []
+lessons:
+- m47-l3
 see:
 - retention
 - churn
