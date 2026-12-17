@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { cn } from '../cn';
 import { useDevice } from '../device';
+import { OfflineBar } from '../OfflineBar';
 import { Sidebar, SidebarToggle, SkipLink, TabBar, TopBar, type NavItem } from './Nav';
 
 const KEY = 'atlas:sidebar';
@@ -195,6 +196,7 @@ export function AppShell({
       {overlay && <div aria-hidden="true" onClick={() => setPeek(false)} className="fixed inset-0 z-50 bg-scrim animate-fade-in" />}
       <div className={cn('flex min-w-0 flex-col', embedded && 'h-full min-h-0 overflow-y-auto')}>
         <TopBar leading={desktop && rail ? <SidebarToggle collapsed onToggle={toggle} /> : undefined} onSearch={onSearch} actions={topActions} scrolled={scrolled} brandOnPhone={!desktop} />
+        {!embedded && <OfflineBar />}
         {/* the embedded preview is not a page: no landmark and no skip target, so a page never has two */}
         {embedded ? (
           <div className={cn('mx-auto w-full max-w-page flex-1 px-4 py-4 lg:px-8 lg:py-6', !desktop && 'pb-28')}>{children}</div>

@@ -49,6 +49,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ### Removed
 - Org map and project hub (redesign T5, board P-21, P-22, P-19): org cards are rounded borderless cards with a soft shadow and a spring lift, the role card's links and interview questions use the same soft style, and the hub home lists its eight parts as rows with a coloured icon tile at the start and an enter chevron at the end.
 - Friends and chat (redesign T5, board P-25, P-27, P-28, K-28, S-07): friend rows with the picture at the start, @username, privacy chip and round compare/chat buttons; chat conversation with a centred header and a back button, navy bubbles for you and grey for the friend with a small time, shared lessons and problems as a rich card with an open button, and a pill composer with a round send button (Enter sends). Head-to-head compare shows each metric as a double bar with the leader marked. Each friend row shows the share of lessons completed and a green dot while their progress was updated in the last 10 minutes (read from `progress_summary`, so friends with privacy `none` show neither).
+- Offline notice (redesign T5, board S-06): a soft orange strip under the top bar while the browser is offline, saying progress is kept on the device; it never blocks the page. New `OfflineBar` in `ui`.
 
 ## [0.1.0] - 2026-12-15
 ### Added
