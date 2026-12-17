@@ -1,0 +1,21 @@
+id: single-message-transform
+en: Single Message Transform
+he: טרנספורמציה להודעה בודדת
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- smt
+short: שינוי קטן שמבצע Kafka Connect על כל הודעה בדרך, כמו שינוי שם שדה או ניתוב ל-topic אחר.
+long: null
+lessons:
+- m29-l4
+see:
+- kafka-connect
+- debezium
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

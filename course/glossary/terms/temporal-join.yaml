@@ -1,0 +1,21 @@
+id: temporal-join
+en: Temporal join
+he: צירוף לפי גרסה בזמן
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases: []
+short: צירוף של אירוע לגרסה של טבלה שהייתה בתוקף בזמן האירוע. התוצאה דטרמיניסטית גם בהרצה חוזרת.
+long: null
+lessons:
+- m29-l3
+see:
+- as-of-join
+- lookup-join
+- scd2
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,38 @@
+lesson: m29-l1
+questions:
+- id: q1
+  q: מה ההבדל המרכזי בין Flink ל-Structured Streaming בברירת המחדל?
+  options:
+  - text: Flink רץ רק על Kafka, ו-Spark רק על קבצים.
+    correct: false
+    explain: שניהם קוראים ממקורות רבים. זה לא ההבדל.
+  - text: Flink מעבד אירוע אחרי אירוע, ו-Spark אוסף אירועים לקבוצות קטנות.
+    correct: true
+    explain: נכון. זה ההבדל במודל העיבוד, והוא משפיע על ההשהיה ועל הפשטות.
+  - text: Flink לא תומך ב-SQL.
+    correct: false
+    explain: Flink SQL הוא ממשק מרכזי ב-Flink.
+- id: q2
+  q: מה עושה `keyBy(agent_id)`?
+  options:
+  - text: מוחק אירועים כפולים לפי agent_id.
+    correct: false
+    explain: זה dedup. keyBy רק מחלק את האירועים.
+  - text: ממיין את הזרם לפי agent_id לפני כל חלון.
+    correct: false
+    explain: אין מיון גלובלי בזרם. יש חלוקה.
+  - text: מפזר את האירועים לפי hash של המפתח, כך שכל אירועי הסוכן מגיעים לאותה משימה.
+    correct: true
+    explain: נכון. כך אפשר לשמור state לכל סוכן באותו מקום בלי רשת ובלי נעילות.
+- id: q3
+  q: מתי עדיף להישאר עם `availableNow` ולא לעבור ל-Flink?
+  options:
+  - text: כשצריך להתריע על תשלום חשוד בתוך שנייה.
+    correct: false
+    explain: זו בדיוק דרישה שמצדיקה מנוע זרמים.
+  - text: כשההשהיה שהעסק צריך היא שעות, והצוות כבר מתפעל Databricks.
+    correct: true
+    explain: נכון. אין צורך באשכול נוסף כשההשהיה הנדרשת גבוהה.
+  - text: כשיש state של מאות גיגה לכל מפתח.
+    correct: false
+    explain: state גדול הוא סיבה לשקול Flink, לא להימנע ממנו.

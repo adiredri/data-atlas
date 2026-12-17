@@ -1,0 +1,21 @@
+id: initial-snapshot
+en: Initial snapshot
+he: תמונת מצב ראשונית
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- snapshot
+short: קריאה של כל הטבלה כשה-connector של CDC מתחיל לראשונה, לפני המעבר לקריאת היומן. האירועים מסומנים op=r.
+long: null
+lessons:
+- m29-l4
+see:
+- debezium
+- cdc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

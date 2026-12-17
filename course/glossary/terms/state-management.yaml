@@ -14,7 +14,8 @@ aliases:
 short: מידע שהעיבוד זוכר בין אירועים, כמו ספירות, חלונות וצירופים. מנועים כמו Flink ו-Spark שומרים אותו
   בנקודות ביקורת (checkpoints).
 long: null
-lessons: []
+lessons:
+- m29-l2
 see:
 - apache-flink
 - watermark

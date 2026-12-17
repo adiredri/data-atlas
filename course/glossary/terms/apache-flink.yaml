@@ -12,7 +12,8 @@ aliases:
 - apache_flink
 short: מנוע לעיבוד אירועים בזמן אמת עם מצב (state) ודיוק גבוה. נפוץ בחברות עם Streaming כבד.
 long: library/apache-flink.md
-lessons: []
+lessons:
+- m29-l1
 see:
 - apache-kafka
 - stream-processing

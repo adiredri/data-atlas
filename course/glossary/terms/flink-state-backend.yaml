@@ -1,0 +1,22 @@
+id: flink-state-backend
+en: State backend
+he: מנגנון שמירת state
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- state backend
+- rocksdb
+short: 'המנגנון ש-Flink שומר בו את ה-state: בזיכרון ה-JVM (HashMap) או בדיסק מקומי עם RocksDB, שמתאים ל-state גדול.'
+long: null
+lessons:
+- m29-l2
+see:
+- state-management
+- checkpoint
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

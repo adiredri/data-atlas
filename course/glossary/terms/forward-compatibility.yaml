@@ -1,0 +1,21 @@
+id: forward-compatibility
+en: Forward compatibility
+he: תאימות קדימה
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- forward
+short: סכמה ישנה יכולה לקרוא נתונים שנכתבו בסכמה החדשה. היצרנים משדרגים ראשונים.
+long: null
+lessons:
+- m29-l5
+see:
+- schema-compatibility
+- backward-compatibility
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

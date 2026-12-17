@@ -1,0 +1,23 @@
+id: keyed-stream
+en: Keyed stream
+he: זרם לפי מפתח
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- keyby
+- key by
+short: זרם שחולק לפי hash של מפתח, כך שכל האירועים של אותו מפתח מטופלים באותה משימה ויכולים לשמור state מקומי.
+long: null
+lessons:
+- m29-l1
+see:
+- apache-flink
+- kafka-partition
+- stateful-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

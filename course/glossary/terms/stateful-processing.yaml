@@ -11,7 +11,8 @@ aliases:
 - state store
 short: חישוב שזוכר מידע בין אירועים, כמו ספירה או צירוף של שני זרמים. המצב נשמר ב-checkpoint כדי לשרוד כשל.
 long: null
-lessons: []
+lessons:
+- m29-l2
 see:
 - state-management
 - checkpoint

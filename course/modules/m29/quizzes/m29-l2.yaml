@@ -1,0 +1,50 @@
+lesson: m29-l2
+questions:
+- id: q1
+  q: מתי כדאי לעבור ל-backend של RocksDB?
+  options:
+  - text: כשה-state קטן ורוצים את הגישה המהירה ביותר.
+    correct: false
+    explain: בגישה בודדת heap מהיר יותר. RocksDB מתאים כש-state גדול.
+  - text: כשה-state גדול מהזיכרון, ורוצים checkpoints אינקרמנטליים.
+    correct: true
+    explain: נכון. RocksDB שומר בדיסק מקומי ושולח לאחסון רק את מה ששונה.
+  - text: כשרוצים לבטל את ה-checkpoints.
+    correct: false
+    explain: ה-checkpoints נשארים. ה-backend קובע רק איפה ה-state חי.
+- id: q2
+  q: במה savepoint שונה מ-checkpoint רגיל?
+  options:
+  - text: הוא מופעל ביד לצורכי תפעול, כמו שדרוג, ונשמר עד שמוחקים אותו.
+    correct: true
+    explain: נכון. checkpoint נועד להתאוששות אוטומטית מכשל.
+  - text: הוא שומר רק את המיקום בקריאה ולא את ה-state.
+    correct: false
+    explain: הוא שומר את ה-state המלא.
+  - text: הוא מתאים רק ל-Spark.
+    correct: false
+    explain: savepoint הוא מונח של Flink.
+- id: q3
+  q: מה הסיבה הנפוצה לגדילה אינסופית של state?
+  options:
+  - text: מקביליות גבוהה מדי.
+    correct: false
+    explain: מקביליות משפיעה על חלוקה, לא על גדילה אינסופית.
+  - text: צירוף, קיבוץ או DISTINCT על זרם בלי גבול זמן ובלי TTL.
+    correct: true
+    explain: נכון. המערכת חייבת לזכור כל מפתח כי אין מתי לשכוח אותו.
+  - text: שימוש ב-watermark.
+    correct: false
+    explain: watermark דווקא מאפשר למחוק state של חלונות שנסגרו.
+- id: q4
+  q: מה צריך כדי שה-output לבסיס נתונים חיצוני יהיה exactly-once?
+  options:
+  - text: מספיק שה-checkpoint פעיל.
+    correct: false
+    explain: checkpoint מבטיח את ה-state, אבל לא את מה שנכתב החוצה.
+  - text: לכתוב ל-sink שתומך ב-two-phase commit, או לכתוב בצורה אידמפוטנטית.
+    correct: true
+    explain: נכון. אחרת אירוע שחוזר אחרי כשל ייכתב פעמיים.
+  - text: להגדיל את מרווח ה-checkpoint.
+    correct: false
+    explain: זה רק משנה כמה עבודה חוזרת אחרי כשל.

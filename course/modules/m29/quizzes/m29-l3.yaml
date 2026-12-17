@@ -1,0 +1,38 @@
+lesson: m29-l3
+questions:
+- id: q1
+  q: איזה join מתאים לתשלום והחזר שלו שקרו בטווח של כמה דקות זה מזה?
+  options:
+  - text: interval join, עם תנאי זמן בין שני האירועים.
+    correct: true
+    explain: נכון. התנאי מגביל את ה-state, וה-watermark אומר מתי למחוק.
+  - text: lookup join מול בסיס נתונים.
+    correct: false
+    explain: ההחזר הוא אירוע בזרם, לא שורה בבסיס נתונים חיצוני.
+  - text: temporal join מול טבלת שערים.
+    correct: false
+    explain: temporal מתאים לטבלה מגורסת, לא לשני אירועים.
+- id: q2
+  q: מה היתרון של temporal join על פני lookup join?
+  options:
+  - text: הוא תמיד מהיר יותר.
+    correct: false
+    explain: מהירות תלויה במצב. היתרון הוא בנכונות.
+  - text: הוא בוחר גרסה לפי זמן האירוע, ולכן הרצה חוזרת נותנת אותה תוצאה.
+    correct: true
+    explain: נכון. lookup מחזיר את הערך של עכשיו, והוא משתנה בין הרצות.
+  - text: הוא לא דורש watermark.
+    correct: false
+    explain: 'ההפך: temporal join לפי זמן אירוע דורש watermark.'
+- id: q3
+  q: למה צירוף בין שני זרמים בלי הגבלת זמן הוא בעייתי?
+  options:
+  - text: כי SQL לא תומך בו.
+    correct: false
+    explain: הוא נתמך. הבעיה היא התפעולית.
+  - text: כי הוא מחזיר כפילויות תמיד.
+    correct: false
+    explain: כפילויות תלויות במפתחות, לא בהגבלת הזמן.
+  - text: כי שני הצדדים נשמרים ב-state לנצח.
+    correct: true
+    explain: נכון. כל אירוע חדש עלול להתאים לאירוע ישן, ולכן אי אפשר למחוק.

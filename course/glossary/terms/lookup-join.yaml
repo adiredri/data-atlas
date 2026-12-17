@@ -1,0 +1,20 @@
+id: lookup-join
+en: Lookup join
+he: צירוף שליפה
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases: []
+short: צירוף שמבצע שליפה ממערכת חיצונית לכל אירוע. מחזיר את הערך של עכשיו ולכן אינו דטרמיניסטי בהרצה חוזרת.
+long: null
+lessons:
+- m29-l3
+see:
+- temporal-join
+- apache-flink
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'
