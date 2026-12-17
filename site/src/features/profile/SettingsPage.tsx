@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
-import { Download, LogOut, Palette } from 'lucide-react';
-import { AppLink, Button, Callout, Display, Eyebrow, Ltr, Skeleton, useToast } from '@/ui';
+import { Database, Download, KeyRound, LogOut, Palette, ShieldCheck } from 'lucide-react';
+import { AppLink, Button, Callout, Ltr, Skeleton, useToast } from '@/ui';
 import { logout, useAuth } from '@/platform/auth/store';
 import { supabase } from '@/platform/client';
 import { ApiError } from '@/platform/api';
@@ -9,7 +9,15 @@ import { changePassword } from '@/platform/profile';
 import { passwordError } from '@/platform/validators';
 import type { Privacy } from '@/platform/types';
 import { Field } from '../account/fields';
-import { Section } from './Section';
+import { PrefsForm } from '../prefs/PrefsForm';
+import { Panel, SettingsNav } from './SettingsNav';
+
+const NAV = [
+  { id: 'account', label: 'חשבון וסיסמה', icon: KeyRound },
+  { id: 'privacy', label: 'פרטיות', icon: ShieldCheck },
+  { id: 'appearance', label: 'נראות ונגישות', icon: Palette },
+  { id: 'data', label: 'הנתונים שלי', icon: Database },
+];
 
 const PRIVACY: Array<{ value: Privacy; label: string; hint: string }> = [
   { value: 'none', label: 'פרטי', hint: 'רק אני רואה את ההתקדמות שלי.' },
@@ -138,68 +146,66 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-4xl gap-10 py-6 lg:py-10">
-      <header className="grid gap-2">
-        <Eyebrow>החשבון שלי</Eyebrow>
-        <Display as="h1">הגדרות</Display>
+    <div className="mx-auto grid max-w-5xl gap-6 py-6 lg:py-10">
+      <header className="grid gap-1">
+        <h1 className="m-0 text-3xl font-bold text-t1">הגדרות</h1>
         <p className="m-0 text-sm text-t2">
           הפרטים האישיים נמצאים ב<AppLink to="/me">פרופיל</AppLink>.
         </p>
       </header>
 
-      <Section eyebrow="חשבון" title="שם משתמש וסיסמה" hint="שם המשתמש קבוע. אם שכחת סיסמה, יש קוד שחזור שקיבלת בהרשמה.">
-        <p className="m-0 text-sm text-t2">
-          שם משתמש: <Ltr mono>@{auth.profile?.username}</Ltr>
-        </p>
-        <PasswordForm username={auth.profile?.username ?? ''} />
-      </Section>
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
+        <SettingsNav items={NAV} />
+        <div className="grid min-w-0 gap-5">
+          <Panel id="account" icon={KeyRound} title="חשבון וסיסמה" hint="שם המשתמש קבוע. אם שכחת סיסמה, יש קוד שחזור שקיבלת בהרשמה.">
+            <p className="m-0 text-sm text-t2">
+              שם משתמש: <Ltr mono>@{auth.profile?.username}</Ltr>
+            </p>
+            <PasswordForm username={auth.profile?.username ?? ''} />
+          </Panel>
 
-      <Section eyebrow="פרטיות" title="מי רואה את ההתקדמות שלי" hint="שנת הלידה והעיר אף פעם לא מוצגות לאחרים.">
-        {!privacy ? (
-          <Skeleton className="h-40" />
-        ) : (
-          <>
-            <fieldset className="m-0 grid gap-2 border-0 p-0">
-              <legend className="sr-only">מי רואה את ההתקדמות שלי</legend>
-              {PRIVACY.map((o) => (
-                <label key={o.value} className="flex items-start gap-2.5 rounded-md border border-bd p-3 text-sm has-checked:border-pri has-checked:bg-pri-s">
-                  <input type="radio" name="privacy" className="mt-1 size-4 accent-(--pri)" checked={privacy === o.value} onChange={() => setPrivacy(o.value)} />
-                  <span className="grid gap-0.5">
-                    <b className="font-semibold text-t1">{o.label}</b>
-                    <span className="text-t2">{o.hint}</span>
-                  </span>
-                </label>
-              ))}
-            </fieldset>
-            <div>
-              <Button onClick={() => void savePrivacy()} loading={busy} disabled={privacy === saved}>
-                שמירת פרטיות
+          <Panel id="privacy" icon={ShieldCheck} title="פרטיות" hint="שנת הלידה והעיר אף פעם לא מוצגות לאחרים.">
+            {!privacy ? (
+              <Skeleton className="h-40" />
+            ) : (
+              <>
+                <fieldset className="m-0 grid gap-2 border-0 p-0">
+                  <legend className="mb-2 p-0 text-sm font-semibold text-t2">מי רואה את ההתקדמות שלי</legend>
+                  {PRIVACY.map((o) => (
+                    <label key={o.value} className="flex items-start gap-2.5 rounded-lg bg-fill p-3.5 text-sm has-checked:bg-pri-s has-checked:shadow-[inset_0_0_0_2px_var(--pri)]">
+                      <input type="radio" name="privacy" className="mt-1 size-4 accent-(--pri)" checked={privacy === o.value} onChange={() => setPrivacy(o.value)} />
+                      <span className="grid gap-0.5">
+                        <b className="font-semibold text-t1">{o.label}</b>
+                        <span className="text-t2">{o.hint}</span>
+                      </span>
+                    </label>
+                  ))}
+                </fieldset>
+                <div>
+                  <Button onClick={() => void savePrivacy()} loading={busy} disabled={privacy === saved}>
+                    שמירת פרטיות
+                  </Button>
+                </div>
+              </>
+            )}
+          </Panel>
+
+          <Panel id="appearance" icon={Palette} title="נראות ונגישות" hint="ערכת הנושא נבחרת רק כאן: יום, לילה או לפי המכשיר.">
+            <PrefsForm />
+          </Panel>
+
+          <Panel id="data" icon={Database} title="הנתונים שלי" hint="הייצוא הוא קובץ JSON עם הפרופיל וההתקדמות שלך, עד 5,000 האירועים האחרונים.">
+            <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" icon={<Download className="size-4" />} onClick={() => void exportData()}>
+                ייצוא הנתונים שלי
+              </Button>
+              <Button variant="danger" icon={<LogOut className="size-4" />} onClick={() => void logout().then(() => navigate('/'))}>
+                התנתקות
               </Button>
             </div>
-          </>
-        )}
-      </Section>
-
-      <Section eyebrow="נראות" title="ערכת נושא ונגישות" hint="יום או לילה, גודל טקסט, ניגודיות וצבעים לעיוורי צבעים.">
-        <div>
-          <AppLink to="/me/appearance">
-            <Button variant="secondary" icon={<Palette className="size-4" />} tabIndex={-1}>
-              נראות ונגישות
-            </Button>
-          </AppLink>
+          </Panel>
         </div>
-      </Section>
-
-      <Section eyebrow="הנתונים שלי" title="ייצוא ויציאה" hint="הייצוא הוא קובץ JSON עם הפרופיל וההתקדמות שלך, עד 5,000 האירועים האחרונים.">
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" icon={<Download className="size-4" />} onClick={() => void exportData()}>
-            ייצוא הנתונים שלי
-          </Button>
-          <Button variant="danger" icon={<LogOut className="size-4" />} onClick={() => void logout().then(() => navigate('/'))}>
-            התנתקות
-          </Button>
-        </div>
-      </Section>
+      </div>
     </div>
   );
 }

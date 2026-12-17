@@ -60,7 +60,7 @@ for (const w of [360, 768, 1280, 2560]) {
         await page.goto(path);
         await ready(page);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-        await expect(page.getByRole('heading', { name: /שם משתמש וסיסמה|תמונה ושם/ })).toBeVisible();
+        await expect(page.getByRole('heading', { name: /חשבון וסיסמה|תמונה ושם/ })).toBeVisible();
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow, `${path} scrolls sideways`).toBeLessThanOrEqual(0);
         if (process.env.ATLAS_SHOTS) await page.screenshot({ path: `${process.env.ATLAS_SHOTS}/${path.replace(/\W+/g, '_')}-${w}-${scheme}.png`, fullPage: true });
