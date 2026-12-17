@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Briefcase, Cloud, CloudOff, Link2, Lock, Settings, Target, UserRound } from 'lucide-react';
-import { AppLink, Button, Callout, Display, EmptyState, Eyebrow, Ltr, Rule, Skeleton, StatTile, UserText, useToast } from '@/ui';
+import { AppLink, Button, Callout, Display, PhoneNavBar, EmptyState, Eyebrow, Ltr, Rule, Skeleton, StatTile, UserText, useToast } from '@/ui';
 import { refreshProfile, useAuth } from '@/platform/auth/store';
 import { supabase } from '@/platform/client';
 import { useLocalProgress, usePendingCount } from '@/platform/progress/store';
@@ -18,7 +18,7 @@ function Anonymous() {
   const local = useLocalProgress();
   return (
     <div className="mx-auto grid max-w-2xl gap-5 py-6">
-      <h1 className="sr-only">הפרופיל שלי</h1>
+      <h1 className="hidden lg:sr-only lg:block">הפרופיל שלי</h1>
       <EmptyState
         icon={<CloudOff />}
         title="אתה לא מחובר"
@@ -152,11 +152,13 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto grid max-w-4xl gap-10 py-6 lg:py-10">
+      <PhoneNavBar title="הפרופיל שלי" heading to="/" end={<AppLink to="/me/settings" className="text-sm font-semibold">הגדרות</AppLink>} />
+      <h1 className="hidden lg:sr-only lg:block">הפרופיל שלי</h1>
       <header className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
         <ProfileAvatar preset={draft?.avatar ?? profile?.avatar ?? 'a01'} path={profile?.avatar_path} size="xl" />
         <div className="grid gap-2">
           <Eyebrow>הפרופיל שלי</Eyebrow>
-          <Display as="h1">
+          <Display as="h2">
             <UserText>{profile?.display_name ?? ''}</UserText>
           </Display>
           <p className="m-0 flex flex-wrap items-center gap-x-2 text-sm text-t2">
