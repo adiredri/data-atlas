@@ -1,6 +1,6 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { SearchX } from 'lucide-react';
-import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr, useDevice } from '@/ui';
+import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr, SegmentedControl, useDevice } from '@/ui';
 import { CodeLink, HubPage, LayerBadge, Section, TableChipLink } from './HubFrame';
 import { tableIndex } from './lib';
 import type { Column, HubData, TableCard } from './types';
@@ -83,6 +83,8 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
   const base = t.of ? byId.get(t.of) : undefined;
   const pk = t.keys.primary;
   const rows = t.sample.length ? Object.keys(t.sample[0] ?? {}) : [];
+  const [view, setView] = useState<'data' | 'columns' | 'source'>('columns');
+  const shown = view === 'data' && rows.length === 0 ? 'columns' : view;
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
@@ -130,6 +132,19 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
         </Callout>
       )}
 
+      <SegmentedControl
+        label="מה להציג על הטבלה"
+        value={shown}
+        onValueChange={(v) => setView(v as 'data' | 'columns' | 'source')}
+        items={[
+          ...(rows.length > 0 ? [{ value: 'data', label: 'נתונים' }] : []),
+          { value: 'columns', label: 'עמודות' },
+          { value: 'source', label: 'מקור' },
+        ]}
+      />
+
+      {shown === 'columns' && (
+        <>
       <Section id="columns" title="עמודות" hint="מידע אישי מסומן, ומוסתר בתצוגת ההגשה.">
         <ul className="m-0 list-none divide-y divide-bd rounded-lg border border-bd bg-s1 px-3.5 p-0">
           {own.map((c) => <ColumnRow key={c.name} c={c} t={t} masked={masked.has(c.name)} />)}
@@ -171,6 +186,10 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
         </Section>
       )}
 
+        </>
+      )}
+
+      {shown === 'source' && (
       <Section id="lineage" title="מאיפה היא באה ולאן היא הולכת">
         <div className="grid gap-3 lg:grid-cols-2">
           <div className="grid content-start gap-1.5">
@@ -196,8 +215,9 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
           </div>
         )}
       </Section>
+      )}
 
-      {rows.length > 0 && (
+      {shown === 'data' && rows.length > 0 && (
         <Section id="sample" title="שורות לדוגמה" hint="מהרצה של הצינור על נתונים סינתטיים קטנים. מידע אישי מוחלף בערך מומצא.">
           <SampleRows t={t} cols={rows} />
         </Section>
