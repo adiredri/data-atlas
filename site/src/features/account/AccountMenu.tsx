@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Accessibility, ChartNoAxesColumn, Keyboard, LogIn, LogOut, Monitor, Moon, Settings, Sun, UserPlus, UserRound, Users } from 'lucide-react';
+import { Accessibility, ChartNoAxesColumn, Keyboard, LogIn, LogOut, Settings, UserPlus, UserRound, Users } from 'lucide-react';
 import { Avatar, IconButton, Menu, cn, useDevice, type MenuEntry } from '@/ui';
 import { avatarUrl, loadRoleTarget } from '@/platform/profile';
 import { logout, useAuth } from '@/platform/auth/store';
@@ -8,11 +8,10 @@ import { usePendingCount } from '@/platform/progress/store';
 import { Dialog } from '@/features/prefs/Dialog';
 import { openPrefs, openPrefsEvent, openShortcuts } from '@/features/prefs/events';
 import { PrefsForm } from '@/features/prefs/PrefsForm';
-import { setPref, usePrefs } from '@/features/prefs/store';
 
 /**
  * The top-bar account slot: one round avatar that opens a menu with the profile, settings and the display choices
- * (theme, accessibility panel, keyboard shortcuts). Visitors get the same menu with sign-in instead of the profile.
+ * (accessibility panel, keyboard shortcuts; the theme lives only in Settings). Visitors get the same menu with sign-in instead of the profile.
  * It also mounts the accessibility panel, so the panel opens from the menu and from Alt+Shift+A.
  */
 export default function AccountMenu() {
@@ -20,7 +19,6 @@ export default function AccountMenu() {
   const device = useDevice();
   const auth = useAuth();
   const pending = usePendingCount();
-  const { theme } = usePrefs();
   const [panel, setPanel] = useState(false);
   const [target, setTarget] = useState<string | null>(null);
 
@@ -43,17 +41,6 @@ export default function AccountMenu() {
   const name = auth.profile?.display_name || auth.profile?.username || '';
 
   const display: MenuEntry[] = [
-    {
-      type: 'choice',
-      label: 'ערכת נושא',
-      value: theme,
-      onChange: (v) => setPref('theme', v as 'light' | 'dark' | 'system'),
-      options: [
-        { value: 'light', label: 'יום', icon: <Sun aria-hidden="true" /> },
-        { value: 'dark', label: 'לילה', icon: <Moon aria-hidden="true" /> },
-        { value: 'system', label: 'לפי המכשיר', icon: <Monitor aria-hidden="true" /> },
-      ],
-    },
     { type: 'item', label: 'נראות ונגישות', icon: <Accessibility className="size-4" />, shortcut: device === 'desktop' ? 'Alt+Shift+A' : undefined, onSelect: openPrefs },
     { type: 'item', label: 'קיצורי מקלדת', icon: <Keyboard className="size-4" />, shortcut: device === 'desktop' ? '?' : undefined, onSelect: openShortcuts },
   ];

@@ -167,26 +167,32 @@ export function Popover({
   children,
   label,
   className,
+  arrow,
+  onOpenChange,
 }: {
   trigger: ReactNode;
   children: ReactNode;
   label: string;
   className?: string;
+  /** Draw a small arrow that points at the trigger. */
+  arrow?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const container = usePortalContainer();
   return (
-    <P.Root>
+    <P.Root onOpenChange={onOpenChange}>
       <P.Trigger asChild>{trigger}</P.Trigger>
       <P.Portal container={container}>
         <P.Content
           dir="rtl"
           aria-label={label}
           align="start"
-          sideOffset={6}
+          sideOffset={arrow ? 10 : 6}
           collisionPadding={8}
           className={cn(GLASS_PANEL, 'max-w-(--radix-popover-content-available-width) animate-pop p-3.5 text-sm', className)}
         >
           {children}
+          {arrow && <P.Arrow className="fill-glass" width={16} height={8} />}
         </P.Content>
       </P.Portal>
     </P.Root>
