@@ -16,8 +16,8 @@
   --s2: light-dark(#f2f2f7, #2c2c2e);
   --bd: light-dark(rgb(60 60 67 / 0.18), rgb(84 84 88 / 0.55));
   --t1: light-dark(#0a0a0a, #ffffff);
-  --t2: light-dark(rgb(60 60 67 / 0.72), rgb(235 235 245 / 0.66));
-  --t3: light-dark(rgb(60 60 67 / 0.4), rgb(235 235 245 / 0.34));
+  --t2: light-dark(rgb(60 60 67 / 0.84), rgb(235 235 245 / 0.7));
+  --t3: light-dark(rgb(60 60 67 / 0.5), rgb(235 235 245 / 0.42));
   /* neutral fills for segmented controls, tracks, switches and quiet buttons (iOS "fill" greys) */
   --fill: light-dark(rgb(120 120 128 / 0.12), rgb(120 120 128 / 0.26));
   --fill-2: light-dark(rgb(120 120 128 / 0.08), rgb(120 120 128 / 0.16));
@@ -39,13 +39,13 @@
   --on-brand: light-dark(#ffffff, #000000);
 
   /* status */
-  --ok: light-dark(#1a7f37, #30d158);
-  --ok-ink: light-dark(#1a7f37, #30d158);
-  --ok-s: light-dark(rgb(52 199 89 / 0.14), rgb(48 209 88 / 0.16));
-  --warn: light-dark(#b25d00, #ffb340);
-  --warn-s: light-dark(rgb(255 149 0 / 0.15), rgb(255 159 10 / 0.16));
-  --bad: light-dark(#c4291f, #ff6961);
-  --bad-ink: light-dark(#c4291f, #ff6961);
+  --ok: light-dark(#15692c, #30d158);
+  --ok-ink: light-dark(#15692c, #30d158);
+  --ok-s: light-dark(rgb(52 199 89 / 0.12), rgb(48 209 88 / 0.16));
+  --warn: light-dark(#8a4600, #ffb340);
+  --warn-s: light-dark(rgb(255 149 0 / 0.12), rgb(255 159 10 / 0.16));
+  --bad: light-dark(#b01f17, #ff6961);
+  --bad-ink: light-dark(#b01f17, #ff6961);
   --bad-s: light-dark(rgb(255 59 48 / 0.12), rgb(255 69 58 / 0.18));
 
   /* Apple system colours: used only for icon tiles and area identity, never for text on a surface */
