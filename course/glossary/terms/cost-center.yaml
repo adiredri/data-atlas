@@ -12,7 +12,8 @@ aliases:
 - מרכז רווח
 short: יחידה שמייצרת בעיקר הוצאות (למשל נתונים או IT) לעומת יחידה שמביאה הכנסות. משפיע על איך מבקשים תקציב.
 long: null
-lessons: []
+lessons:
+- m18-l5
 see:
 - budget
 - profit-and-loss

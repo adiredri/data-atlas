@@ -13,7 +13,8 @@ aliases:
 - value vs effort
 short: 'שיטות להחלטה מה קודם: RICE, MoSCoW וערך מול מאמץ. מכריחות לדרג בצורה שקופה במקום לפי מי שצועק חזק.'
 long: null
-lessons: []
+lessons:
+- m18-l6
 see:
 - backlog
 - roadmap

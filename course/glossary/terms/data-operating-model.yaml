@@ -1,0 +1,23 @@
+id: data-operating-model
+en: Data operating model
+he: מודל תפעול נתונים
+kind: term
+domains:
+- business
+- architecture
+tier: 2
+icon: null
+aliases:
+- operating model
+short: 'ההחלטה מי עושה מה בנתונים: איפה הצוותים יושבים, מי מחזיק פלטפורמה ומי מחליט. צורות נפוצות: מרכזי, hub-and-spoke ו-mesh.'
+long: null
+lessons:
+- m18-l3
+see:
+- data-mesh
+- center-of-excellence
+- team-topologies
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

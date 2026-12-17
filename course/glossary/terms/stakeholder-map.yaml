@@ -11,7 +11,8 @@ aliases:
 - power interest grid
 short: תרשים שממפה כל בעל עניין לפי השפעה והתעניינות, כדי להחליט כמה ואיך לשתף אותו.
 long: null
-lessons: []
+lessons:
+- m18-l2
 see:
 - stakeholder
 - raci

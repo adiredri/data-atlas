@@ -11,7 +11,8 @@ aliases:
 - ממונה נתונים
 short: מי שמטפל בשוטף באיכות ובהגדרות של נתונים בתחום מסוים ומקשר בין העסק לצוות הנתונים.
 long: null
-lessons: []
+lessons:
+- m18-l7
 see:
 - data-owner
 - data-quality

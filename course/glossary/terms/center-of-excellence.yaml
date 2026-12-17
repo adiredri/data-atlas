@@ -12,7 +12,8 @@ aliases:
 - ccoe
 short: צוות קטן שמרכז ידע ושיטות עבודה בתחום, כמו אנליטיקה, ומסייע לצוותים אחרים לאמץ אותן.
 long: null
-lessons: []
+lessons:
+- m18-l3
 see:
 - data-platform-team
 - change-management

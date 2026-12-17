@@ -1,0 +1,22 @@
+id: hub-and-spoke-model
+en: Hub-and-spoke model
+he: מודל Hub-and-spoke
+kind: term
+domains:
+- business
+- architecture
+tier: 3
+icon: null
+aliases:
+- hub and spoke
+short: מודל תפעול שבו פלטפורמה וסטנדרטים יושבים במרכז (hub) ואנשי נתונים יושבים בתוך תחומי העסק (spokes).
+long: null
+lessons:
+- m18-l3
+see:
+- data-operating-model
+- data-mesh
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

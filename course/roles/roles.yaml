@@ -29,6 +29,7 @@ skills:
   - {id: tech-org, he: עולם ההייטק והארגון, en: "The tech world and organisations", module: m40}
   - {id: pm-docs, he: "ניהול פרויקטים, פגישות ומסמכים", en: "Project management, meetings and documents", module: m41, modules: [m42]}
   - {id: product, he: "ניהול מוצר ומוצרי דאטה", en: "Product and data products", module: m43}
+  - {id: head-of-data, he: "ראש נתונים: אסטרטגיה, צוות ותקציב", en: "Head of Data leadership", module: m18}
   - {id: finance, he: "כספים ועסקים לדאטה", en: "Finance and business for data", module: null}
   - {id: english, he: אנגלית עסקית, en: "Business English", module: m44}
   - {id: ai-architect, he: AI Solution Architect, en: "AI solution architecture", module: m45}
@@ -63,6 +64,7 @@ roles:
       "m15": 1
       "m16": 1
       "m17": 3
+      "m18": 1
       "m19": 2
       "m40": 1
       "m41": 1
@@ -97,6 +99,7 @@ roles:
       "m15": 0
       "m16": 1
       "m17": 2
+      "m18": 0
       "m19": 3
       "m40": 1
       "m41": 1
@@ -131,6 +134,7 @@ roles:
       "m15": 1
       "m16": 0
       "m17": 2
+      "m18": 1
       "m19": 3
       "m40": 1
       "m41": 1
@@ -165,6 +169,7 @@ roles:
       "m15": 2
       "m16": 1
       "m17": 2
+      "m18": 1
       "m19": 2
       "m40": 1
       "m41": 2
@@ -199,6 +204,7 @@ roles:
       "m15": 3
       "m16": 1
       "m17": 1
+      "m18": 1
       "m19": 1
       "m40": 1
       "m41": 1
@@ -233,6 +239,7 @@ roles:
       "m15": 3
       "m16": 2
       "m17": 3
+      "m18": 2
       "m19": 2
       "m40": 2
       "m41": 3
@@ -267,6 +274,7 @@ roles:
       "m15": 3
       "m16": 2
       "m17": 3
+      "m18": 3
       "m19": 3
       "m40": 3
       "m41": 3
@@ -301,6 +309,7 @@ roles:
       "m15": 3
       "m16": 3
       "m17": 2
+      "m18": 1
       "m19": 2
       "m40": 2
       "m41": 3

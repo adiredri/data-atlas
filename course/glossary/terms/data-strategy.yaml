@@ -11,7 +11,8 @@ aliases:
 - data and ai strategy
 short: 'תוכנית ארוכת טווח איך הארגון ישתמש בנתונים כדי להשיג מטרות עסקיות: יעדים, יכולות, ארגון, טכנולוגיה וממשל.'
 long: null
-lessons: []
+lessons:
+- m18-l1
 see:
 - head-of-data
 - data-governance

@@ -13,7 +13,8 @@ aliases:
 - team structure he
 short: 'ספר ורעיון שמתארים ארבעה סוגי צוותים: מוצר, פלטפורמה, תומך ומורכב. עוזר להחליט איך מארגנים צוותי נתונים.'
 long: null
-lessons: []
+lessons:
+- m18-l3
 see:
 - data-mesh
 - head-of-data

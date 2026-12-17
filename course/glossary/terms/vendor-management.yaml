@@ -10,7 +10,8 @@ aliases:
 - ניהול ספקים וחוזים
 short: 'בחירה, חוזה ומעקב אחרי ספקים וכלים: מחיר, SLA, יציאה מהחוזה. חלק יומיומי מעבודת Head of Data.'
 long: null
-lessons: []
+lessons:
+- m18-l7
 see:
 - vendor-lock-in
 - budget
