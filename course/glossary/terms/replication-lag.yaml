@@ -1,0 +1,22 @@
+id: replication-lag
+en: Replication lag
+he: השהיית שכפול
+kind: term
+domains:
+- architecture
+- storage
+tier: 3
+icon: null
+aliases: []
+short: "הפער בזמן או במיקום ביומן בין המסד הראשי לעותק שלו. גורם לכך שקריאה מעותק לא רואה כתיבה אחרונה."
+long: null
+lessons:
+- m26-l3
+see:
+- replication
+- database-replica
+- eventual-consistency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

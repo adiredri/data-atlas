@@ -10,7 +10,8 @@ aliases:
 - single_point_of_failure
 short: רכיב שאם ייפול כל המערכת תיפול. מזהים אותו בתרשים הארכיטקטורה ומסירים אותו בעזרת כפילות.
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - fault-tolerance
 - high-availability

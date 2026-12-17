@@ -13,7 +13,8 @@ aliases:
 - eventual_consistency
 short: הבטחה שאם לא יהיו עדכונים חדשים, כל העותקים יתיישרו בסופו של דבר. בינתיים קורא עלול לראות ערך ישן.
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - base-consistency
 - replication

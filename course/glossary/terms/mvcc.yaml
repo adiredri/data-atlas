@@ -10,7 +10,8 @@ aliases:
 - multi-version concurrency control
 short: המסד שומר כמה גרסאות של אותה שורה, כדי שקוראים יראו מצב עקבי בלי לנעול את הכותבים.
 long: null
-lessons: []
+lessons:
+- m26-l2
 see:
 - snapshot-isolation
 - transaction

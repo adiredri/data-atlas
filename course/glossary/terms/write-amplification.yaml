@@ -1,0 +1,21 @@
+id: write-amplification
+en: Write amplification
+he: הגברת כתיבה
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases: []
+short: "היחס בין כמות הנתונים שנכתבת בפועל לדיסק לכמות שהאפליקציה ביקשה לכתוב. נגרמת מיומנים, מיזוג קבצים ועדכון דפים."
+long: null
+lessons:
+- m26-l1
+see:
+- lsm-tree
+- compaction
+- write-ahead-log
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,22 @@
+id: optimistic-concurrency-control
+en: Optimistic concurrency control
+he: שליטה אופטימית במקביליות
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- OCC
+short: "בלי נעילה מראש: כל כותב עובד על גרסה, ובזמן ה-commit נבדק אם מישהו שינה בינתיים משהו מתנגש. אם כן, ה-commit נכשל ומנסים שוב. כך עובד Delta Lake."
+long: null
+lessons:
+- m26-l2
+see:
+- delta-lake
+- isolation-level
+- idempotency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

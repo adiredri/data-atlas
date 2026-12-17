@@ -13,7 +13,8 @@ aliases:
 - column-oriented
 short: שומר כל עמודה ברצף במקום כל שורה. שאילתה אנליטית קוראת רק את העמודות שהיא צריכה, והדחיסה יעילה יותר.
 long: library/columnar-storage.md
-lessons: []
+lessons:
+- m26-l6
 see:
 - apache-parquet
 - compression

@@ -1,0 +1,50 @@
+lesson: m26-l1
+questions:
+- id: q1
+  q: למה אינדקס B-tree עלול להאט טעינה גדולה של שורות חדשות?
+  options:
+  - text: כל הוספה צריכה לעדכן גם את דפי האינדקס, ולעיתים לפצל דפים.
+    correct: true
+    explain: "נכון. כל אינדקס הוא מבנה שנכתב מחדש בכל הוספה, והמחיר גדל עם מספר האינדקסים."
+  - text: כי אינדקס חוסם קריאות בזמן הטעינה.
+    correct: false
+    explain: אינדקס לא חוסם קריאות כשלעצמו. הבעיה היא עבודת כתיבה נוספת.
+  - text: כי העץ מתמיין מחדש את כל הטבלה בכל פעם.
+    correct: false
+    explain: אין מיון מחדש של כל הטבלה. מעדכנים דפים בודדים.
+- id: q2
+  q: מה התפקיד של bloom filter ב-LSM tree?
+  options:
+  - text: לדחוס את הקבצים כדי לחסוך מקום.
+    correct: false
+    explain: "דחיסה היא עניין נפרד. ה-bloom filter הוא מבנה קטן שנוסף לקובץ."
+  - text: "לדלג על קבצים שבוודאות אין בהם את המפתח, וכך להקטין את מספר הקריאות."
+    correct: true
+    explain: "נכון. 'לא' ודאי, 'כן' רק אולי, ולכן הוא יכול לטעות רק לכיוון של קריאה מיותרת."
+  - text: לוודא שכל כתיבה הגיעה ליומן לפני שהיא נקלטת.
+    correct: false
+    explain: זה תפקיד היומן (WAL), לא ה-bloom filter.
+- id: q3
+  q: "יש אינדקס על `(agent_id, pay_period)`. איזו שאילתה לא תוכל להשתמש בו ביעילות?"
+  options:
+  - text: WHERE agent_id = 7
+    correct: false
+    explain: זו הרישא השמאלית של האינדקס, ולכן הוא מתאים.
+  - text: WHERE agent_id = 7 AND pay_period = '2026-11'
+    correct: false
+    explain: שתי העמודות לפי הסדר. זה המקרה האידיאלי.
+  - text: WHERE pay_period = '2026-11'
+    correct: true
+    explain: "נכון. בלי העמודה הראשונה אי אפשר לנווט בעץ ממוין לפי הסדר שלו."
+- id: q4
+  q: מה זה write amplification?
+  options:
+  - text: כמה שורות נכתבות בשנייה.
+    correct: false
+    explain: זו תפוקה. ההגברה היא יחס בין שתי כמויות.
+  - text: היחס בין מה שנכתב בפועל לדיסק למה שהאפליקציה ביקשה לכתוב.
+    correct: true
+    explain: נכון. compaction ו-WAL גורמים לכך שאותו מידע נכתב כמה פעמים.
+  - text: הוספת עמודות לטבלה קיימת.
+    correct: false
+    explain: זה שינוי סכמה, לא קשור לעומס הכתיבה.

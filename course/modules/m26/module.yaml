@@ -1,0 +1,21 @@
+id: m26
+order: 106
+stage: storage
+coverage: part
+title_he: מסדי נתונים ומערכות מבוזרות
+title_en: Databases and distributed systems
+summary: "מה קורה מתחת למסד: אינדקסים ו-LSM, בידוד טרנזקציות ו-MVCC, שכפול, חלוקה ו-consistent hashing, CAP ו-PACELC, והבדל בין מנועים תפעוליים לאנליטיים. כל נושא מקושר לקוד של הפרויקט, ואחרי המודול אפשר לענות בראיון על שאלות ארכיטקטורה של מערכות מבוזרות."
+lessons:
+- m26-l1
+- m26-l2
+- m26-l3
+- m26-l4
+- m26-l5
+- m26-l6
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 2

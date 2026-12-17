@@ -1,0 +1,20 @@
+id: dirty-read
+en: Dirty read
+he: קריאה מלוכלכת
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases: []
+short: "קריאה של שינוי שטרנזקציה אחרת עוד לא עשתה לו commit, ושאולי יבוטל. נמנעת כבר ברמת הבידוד Read Committed."
+long: null
+lessons:
+- m26-l2
+see:
+- isolation-level
+- transaction
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

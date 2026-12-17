@@ -1,0 +1,21 @@
+id: phantom-read
+en: Phantom read
+he: קריאת פאנטום
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- phantom
+short: "שאילתת טווח שמחזירה בתוך אותה טרנזקציה שורות חדשות שנוספו על ידי אחרים בין שתי הקריאות."
+long: null
+lessons:
+- m26-l2
+see:
+- isolation-level
+- snapshot-isolation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

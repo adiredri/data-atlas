@@ -1,0 +1,21 @@
+id: deadlock
+en: Deadlock
+he: קיפאון הדדי
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- deadlock
+short: "שתי טרנזקציות או יותר שכל אחת מחכה לנעילה שהאחרת מחזיקה, ואף אחת לא יכולה להתקדם. המסד מזהה ומבטל אחת מהן."
+long: null
+lessons:
+- m26-l2
+see:
+- isolation-level
+- mvcc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

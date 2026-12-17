@@ -11,7 +11,8 @@ aliases:
 - lsm_tree
 short: מבנה אחסון שכותב קודם לזיכרון ואז לקבצים ממוינים בלתי משתנים, ומאחד אותם ברקע (compaction). מהיר בכתיבה, בבסיסים כמו Cassandra ו-RocksDB.
 long: null
-lessons: []
+lessons:
+- m26-l1
 see:
 - b-tree
 - compaction

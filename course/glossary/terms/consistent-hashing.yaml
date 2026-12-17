@@ -11,7 +11,8 @@ aliases:
 - consistent_hashing
 short: שיטת חלוקת מפתחות בין צמתים כך שהוספה או הסרה של צומת מזיזה רק חלק קטן מהמפתחות. נפוצה ב-cache מבוזר וב-NoSQL.
 long: null
-lessons: []
+lessons:
+- m26-l4
 see:
 - hash-function
 - sharding

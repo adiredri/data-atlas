@@ -15,7 +15,8 @@ aliases:
 short: מערכת מבוזרת בזמן תקלת רשת חייבת לבחור בין עקביות (Consistency) לזמינות (Availability). בסיס לדיון
   על מסדי NoSQL.
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - distributed-computing
 - nosql

@@ -1,0 +1,50 @@
+lesson: m26-l2
+questions:
+- id: q1
+  q: מה היתרון המרכזי של MVCC?
+  options:
+  - text: "קוראים לא חוסמים כותבים, כי כל קורא רואה גרסה עקבית של השורה."
+    correct: true
+    explain: נכון. כך אפשר להריץ דוח בזמן שכותבים לטבלה.
+  - text: אין צורך בניקוי של נתונים ישנים.
+    correct: false
+    explain: להפך. גרסאות ישנות צוברות מקום ומנקים אותן ברקע.
+  - text: המסד מבטל את הבעיות של deadlock לגמרי.
+    correct: false
+    explain: "MVCC מצמצם נעילות של קוראים, אבל כותבים עדיין יכולים להיתקע זה בזה."
+- id: q2
+  q: "שתי טרנזקציות נועלות שורות בסדר הפוך וכל אחת מחכה לשנייה. איך קוראים לזה?"
+  options:
+  - text: phantom read
+    correct: false
+    explain: זו שורה חדשה שמופיעה בשאילתת טווח.
+  - text: dirty read
+    correct: false
+    explain: זו קריאה של שינוי שלא נעשה לו commit.
+  - text: deadlock
+    correct: true
+    explain: נכון. המסד מזהה את המעגל ומבטל אחת הטרנזקציות.
+- id: q3
+  q: מה עושה optimistic concurrency control ב-commit?
+  options:
+  - text: נועל את כל הטבלה עד סוף הכתיבה.
+    correct: false
+    explain: זו נעילה פסימית. כאן לא נועלים מראש.
+  - text: "בודק אם מישהו שינה בינתיים משהו שמתנגש, ואם כן ה-commit נכשל."
+    correct: true
+    explain: נכון. אפשר לנסות שוב מגרסה חדשה.
+  - text: ממזג אוטומטית כל שינוי בלי לבדוק.
+    correct: false
+    explain: מיזוג אוטומטי ללא בדיקה היה מפר את ההבטחה לעקביות.
+- id: q4
+  q: למה retry אחרי קונפליקט חייב להיות אידמפוטנטי?
+  options:
+  - text: כדי שהריצה השנייה תהיה מהירה יותר.
+    correct: false
+    explain: המהירות לא קשורה לאידמפוטנטיות.
+  - text: "כי אם הכתיבה הראשונה הספיקה חלקית, הרצה חוזרת לא תכפיל נתונים."
+    correct: true
+    explain: נכון. merge על מפתח נותן אותה תוצאה בכל ניסיון.
+  - text: כי Delta דורשת זאת בתוך התחביר.
+    correct: false
+    explain: Delta לא כופה את זה. זו אחריות של מי שכותב את הג׳וב.

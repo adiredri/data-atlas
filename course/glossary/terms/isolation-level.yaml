@@ -11,7 +11,8 @@ aliases:
 - isolation_level
 short: 'ההגדרה שקובעת כמה טרנזקציות מקבילות "רואות" זו את זו: מ-Read Committed ועד Serializable. רמה גבוהה יותר נותנת עקביות חזקה בתשלום של ביצועים.'
 long: null
-lessons: []
+lessons:
+- m26-l2
 see:
 - acid
 - transaction
