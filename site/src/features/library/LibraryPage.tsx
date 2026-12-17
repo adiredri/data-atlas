@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookOpen, Layers, Search, SearchX, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
-import { Button, EmptyState, IconExpand, Modal, SegmentedControl, SkeletonBlock, Switch, useDevice } from '@/ui';
+import { BookOpen, Briefcase, Layers, Search, SearchX, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
+import { loadRoles } from '@/features/progress/lib/content';
+import { Button, EmptyState, IconButton, IconExpand, Modal, SegmentedControl, SkeletonBlock, Switch, useDevice } from '@/ui';
 import { cn } from '@/ui/cn';
 import './library.css';
 import { loadDomains, loadGlossary } from './data';
@@ -18,6 +19,7 @@ import {
   hasLogo,
   letterCounts,
   prepare,
+  roleModules,
   TIER_LABEL,
   type Filters,
   type Script,
@@ -80,14 +82,14 @@ function Group({ label, items, ...rest }: { label?: string; items: GlossaryTerm[
 
 export default function LibraryPage() {
   const [tick, setTick] = useState(0);
-  const glossary = useAsync(`glossary:${tick}`, async () => ({ terms: await loadGlossary(), domains: await loadDomains() }));
+  const glossary = useAsync(`glossary:${tick}`, async () => ({ terms: await loadGlossary(), domains: await loadDomains(), roles: await loadRoles().catch(() => ({ id: 'roles' as const, skills: [], roles: [] })) }));
   const icons = useIcons();
   const device = useDevice();
   const split = device !== 'phone';
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => filtersFromParams(params), [params]);
   const [shown, setShown] = useState({ key: '', n: PAGE });
-  const [sheet, setSheet] = useState<'domain' | 'more' | null>(null);
+  const [sheet, setSheet] = useState<'domain' | 'role' | 'more' | null>(null);
   const [pick, setPick] = useState<{ key: string; id: string } | null>(null);
   const [width, setWidth] = useState(readWidth);
   const wrap = useRef<HTMLDivElement>(null);
@@ -111,10 +113,12 @@ export default function LibraryPage() {
   if (glossary.status === 'failed')
     return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את המילון" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>} />;
 
-  const { terms, domains } = glossary.value;
+  const { terms, domains, roles } = glossary.value;
+  const roleDef = roles.roles.find((r) => r.id === filters.role);
+  const roleMods = filters.role === 'all' ? undefined : roleModules(roleDef, roles.skills);
   if (terms.length === 0) return <EmptyState icon={<BookOpen />} title="המילון עדיין ריק" hint="המונחים מתווספים עם כל שיעור." />;
 
-  const visible = applyFilters(items, filters);
+  const visible = applyFilters(items, filters, roleMods);
   const key = params.toString();
   const limit = shown.key === key ? shown.n : PAGE;
   const dirty = key !== '' && JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
@@ -191,17 +195,31 @@ export default function LibraryPage() {
           <span className="truncate">תחום{filters.domains.length > 0 ? ` · ${filters.domains.length}` : ''}</span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
-        <button type="button" aria-haspopup="dialog" onClick={() => setSheet('more')} className={triggerCls}>
-          <SlidersHorizontal className="size-4.5 shrink-0" aria-hidden="true" />
-          <span className="truncate">עוד סינון{moreCount > 0 ? ` · ${moreCount}` : ''}</span>
+        <button type="button" aria-haspopup="dialog" onClick={() => setSheet('role')} className={triggerCls}>
+          <Briefcase className="size-4.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">תפקיד{filters.role !== 'all' ? ' · 1' : ''}</span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
+        <IconButton label={moreCount > 0 ? `עוד סינון (${moreCount})` : 'עוד סינון'} aria-haspopup="dialog" variant="quiet" onClick={() => setSheet('more')} className="shrink-0 bg-fill">
+          <SlidersHorizontal />
+        </IconButton>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
         <span role="status" className="text-sm text-t2">
           {visible.length === terms.length ? `${terms.length} ערכים` : `${visible.length} מתוך ${terms.length} ערכים`}
         </span>
+        {roleDef && (
+          <button
+            type="button"
+            aria-label={`הסר את התפקיד ${roleDef.he}`}
+            onClick={() => set({ role: 'all' })}
+            className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
+          >
+            {roleDef.he}
+            <X className="size-3.5" aria-hidden="true" />
+          </button>
+        )}
         {filters.domains.map((d) => (
           <button
             key={d}
@@ -232,13 +250,27 @@ export default function LibraryPage() {
         <DomainPicker
           filters={filters}
           set={set}
-          counts={domainCounts(items, filters, domains)}
+          counts={domainCounts(items, filters, domains, roleMods)}
           count={visible.length}
           onDone={() => setSheet(null)}
         />
       </Modal>
+      <Modal open={sheet === 'role'} onOpenChange={(o) => !o && setSheet(null)} title="תפקיד" hideClose fit>
+        <div className="grid gap-4 pb-1">
+          <SheetTop onReset={() => set({ role: 'all' })} />
+          <p className="px-1 text-sm text-t2">מראה את הערכים שמופיעים בשיעורים החשובים למסלול התפקיד.</p>
+          <div role="group" aria-label="תפקידים" className="flex flex-wrap gap-2">
+            {roles.roles.map((r) => (
+              <Pill key={r.id} pressed={filters.role === r.id} onClick={() => set({ role: filters.role === r.id ? 'all' : r.id })}>
+                {r.he}
+              </Pill>
+            ))}
+          </div>
+          <DoneButton count={visible.length} onDone={() => setSheet(null)} />
+        </div>
+      </Modal>
       <Modal open={sheet === 'more'} onOpenChange={(o) => !o && setSheet(null)} title="עוד סינון" hideClose fit>
-        <MorePicker filters={filters} set={set} letters={letterCounts(items, filters, filters.script)} count={visible.length} onDone={() => setSheet(null)} reset={() => setParams({}, { replace: true })} />
+        <MorePicker filters={filters} set={set} letters={letterCounts(items, filters, filters.script, roleMods)} count={visible.length} onDone={() => setSheet(null)} reset={() => setParams({}, { replace: true })} />
       </Modal>
     </div>
   );

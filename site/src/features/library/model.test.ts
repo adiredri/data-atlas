@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyFilters, compareBy, DEFAULT_FILTERS, domainCounts, englishInitial, filtersFromParams, filtersToParams, hebrewInitial, letterCounts, matchScore, haystack, popularityRank, prepare, uiDomain } from './model';
+import { inRoleModules, moduleOfLesson, roleModules, applyFilters, compareBy, DEFAULT_FILTERS, domainCounts, englishInitial, filtersFromParams, filtersToParams, hebrewInitial, letterCounts, matchScore, haystack, popularityRank, prepare, uiDomain } from './model';
 import type { GlossaryTerm } from './types';
 
 const t = (o: Partial<GlossaryTerm> & { id: string }): GlossaryTerm => ({
@@ -77,6 +77,18 @@ describe('filters and sorting', () => {
     expect(counts.get('O')).toBeUndefined();
     const doms = [{ id: 'storage', he: 'אחסון', en: 'Storage', stage: 'storage' }, { id: 'streaming', he: 'Streaming', en: 'Streaming', stage: 'ingestion' }];
     expect(domainCounts(items, { ...DEFAULT_FILTERS, tier: 3 }, doms).map(([d, n]) => [d.id, n])).toEqual([['storage', 1], ['streaming', 1]]);
+  });
+});
+
+describe('roles', () => {
+  it('finds a lesson module and keeps only the important modules of a role', () => {
+    expect(moduleOfLesson('m05-l3')).toBe('m05');
+    expect(moduleOfLesson('m-1-l2')).toBe('m-1');
+    const mods = roleModules({ modules: { m05: 3, m08: 1, m20: 2 }, extra: { sql: 3, python: 1 } }, [{ id: 'sql', modules: ['m21'] }, { id: 'python', modules: ['m30'] }]);
+    expect([...mods].sort()).toEqual(['m05', 'm20', 'm21']);
+    expect(inRoleModules({ lessons: ['m05-l3'] }, mods)).toBe(true);
+    expect(inRoleModules({ lessons: ['m08-l1'] }, mods)).toBe(false);
+    expect(inRoleModules({}, mods)).toBe(false);
   });
 });
 
