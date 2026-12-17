@@ -109,12 +109,12 @@ function SignupForm({ onCode, onPending }: { onCode: (code: string) => void; onP
   async function submit(e: FormEvent) {
     e.preventDefault();
     setTouched(true);
-    if (usernameError(form.username) || passwordError(form.password, username) || !invite) return;
+    if (usernameError(form.username) || passwordError(form.password, username) ) return;
     setBusy(true);
     setError(null);
     onPending(true); // the session exists before the recovery code is shown: keep the page until it has been seen
     try {
-      onCode(await signup({ username, password: form.password, invite_code: invite ?? '', display_name: form.display_name.trim() || undefined }, remember));
+      onCode(await signup({ username, password: form.password, ...(invite ? { invite_code: invite } : {}), display_name: form.display_name.trim() || undefined }, remember));
     } catch (err) {
       onPending(false);
       setError(messageOf(err));
@@ -123,12 +123,6 @@ function SignupForm({ onCode, onPending }: { onCode: (code: string) => void; onP
     }
   }
 
-  if (!invite)
-    return (
-      <Callout kind="tip" title="ההרשמה בהזמנה בלבד">
-        כדי לפתוח חשבון צריך את קישור ההזמנה האישי. פתח אותו מההודעה שקיבלת, ותגיע לכאן עם הכול מוכן.
-      </Callout>
-    );
   return (
     <form onSubmit={submit} className="grid gap-4" noValidate aria-label="הרשמה">
       <Field

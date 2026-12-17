@@ -57,10 +57,11 @@ test('/login and /signup are the launch page with the matching tab open', async 
   await expect(page.getByRole('button', { name: 'יצירת חשבון' })).toHaveCount(0);
 });
 
-test('signup without an invitation link says it is by invitation only', async ({ page }) => {
+test('signup is open: without an invitation link the form is there', async ({ page }) => {
   await page.goto('/signup');
   await ready(page);
-  await expect(page.getByText('ההרשמה בהזמנה בלבד').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'יצירת חשבון' })).toBeVisible();
+  await expect(page.getByText('ההרשמה בהזמנה בלבד')).toHaveCount(0);
 });
 
 test('remember me keeps the session in localStorage', async ({ page }) => {

@@ -56,7 +56,7 @@ export interface SignupResult extends AuthResult {
   user: { id: string; username: string };
 }
 
-export const signupRequest = (b: { username: string; password: string; invite_code: string; display_name?: string }) =>
+export const signupRequest = (b: { username: string; password: string; invite_code?: string; display_name?: string }) =>
   callFunction<SignupResult>('signup', b);
 export const loginRequest = (b: { username: string; password: string }) => callFunction<AuthResult>('login', b);
 export const recoverRequest = (b: { username: string; recovery_code: string; new_password: string }) =>

@@ -46,7 +46,17 @@ async function signup(over: Record<string, unknown> = {}) {
   return { username, res };
 }
 
-Deno.test('signup: invite codes gate registration and are single use', async () => {
+Deno.test('signup: open without a code, but a reserved username needs its invite', async () => {
+  const open = await call('signup', { username: uniq(), password: 'correct horse 1' });
+  assertEquals(open.status, 201);
+  const held = uniq();
+  await invite({ reserved: held });
+  const blocked = await call('signup', { username: held, password: 'correct horse 1' });
+  assertEquals(blocked.status, 409);
+  assertEquals(blocked.body.error.code, 'reserved_username');
+});
+
+Deno.test('signup: a given invite code must be valid and is single use', async () => {
   const bad = await call('signup', { username: uniq(), password: 'correct horse 1', invite_code: 'AAAA-BBBB-CCCC' });
   assertEquals(bad.status, 403);
   assertEquals(bad.body.error.code, 'invalid_invite');

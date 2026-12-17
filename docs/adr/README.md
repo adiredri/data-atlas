@@ -18,6 +18,7 @@ ADRs 0001-0014 (the data platform) are in [atlas-platform](https://github.com/ad
 | [0020](0020-org-map-and-business-english.md) | The organisation map is data, not lessons, and business English is a first-class course area | Accepted |
 | [0021](0021-social-layer.md) | The social layer is friends-only, enforced by RLS, with the server's clock deciding races | Accepted |
 | [0022](0022-two-repositories.md) | Two repositories: the platform and Data Atlas, joined by a pinned commit | Accepted |
+| [0025](0025-open-signup.md) | Open signup: username and password, no invite | Accepted |
 
 Note: two ADRs carry the number 0016 because two threads picked the free number at the same time (see lesson m45-l4). Both stay as they are, since ADRs are never renumbered; the next free number is 0023.
 

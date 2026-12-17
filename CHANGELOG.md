@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Signup is open (ADR 0025): anyone can create an account with a username and a password, without an invite link or code. A code is still accepted (admin grants, reserved usernames); a username held by a live invite stays closed without it. Migration `20261217000100_open_signup.sql`, `signup` function updated.
+
 ### Fixed
 - The launch page counted 260 exercises; it now says 297 (147 SQL, 120 Python, 30 Git).
 
