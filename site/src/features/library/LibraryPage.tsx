@@ -158,7 +158,7 @@ export default function LibraryPage() {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3 pb-6">
-      <header className="grid gap-1">
+      <header className="grid gap-1 max-lg:sr-only">
         <h1 className="text-2xl font-semibold lg:text-3xl">מילון וספרייה</h1>
         <p className="max-w-prose text-t2">
           {terms.length} מונחים, כלים, שפות ופורמטים, בעברית ובאנגלית. חפשו לפי שם, כינוי או הגדרה.

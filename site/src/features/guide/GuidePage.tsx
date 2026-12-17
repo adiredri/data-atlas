@@ -36,7 +36,7 @@ export default function GuidePage() {
                 <Tile icon={icon} tone={tone} size="m" />
                 <div className="grid min-w-0 gap-0.5">
                   <AppLink to={g.start.to} className="text-base font-semibold text-t1 no-underline">
-                    <span className="text-t3">{i + 1}. </span>
+                    <span className="text-t2">{i + 1}. </span>
                     {g.title}
                   </AppLink>
                   <p className="m-0 text-sm text-t2">{g.who}</p>

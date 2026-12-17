@@ -22,6 +22,7 @@ import { AREA_BY_PATH, RESERVED_PAGES, SIDEBAR_ITEMS, TAB_ITEMS } from './areas'
 import { registry } from './features';
 import { navProvider } from './navSearch';
 import { AreaPlaceholder, NotFound } from './pages/Placeholders';
+import { PageErrorBoundary } from './PageErrorBoundary';
 import { matchRoute, normalizePath, resolveTitle } from './router';
 
 const SITE = 'אטלס הדאטה';
@@ -153,8 +154,10 @@ function Shell() {
         collapsedFooter={SidebarProfile ? <SidebarProfile collapsed /> : undefined}
         scrolled={scrolled}
       >
-        {crumbs && <Breadcrumbs items={crumbs} className="mb-3" />}
-        <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
+        {crumbs && <Breadcrumbs items={crumbs} className="mb-3 max-lg:hidden" />}
+        <PageErrorBoundary key={pathname}>
+          <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
+        </PageErrorBoundary>
       </AppShell>
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} providers={providers} onSelect={onSelect} onMiss={onMiss} />
       {registry.overlays.map((Overlay, i) => (

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Network } from 'lucide-react';
-import { AppLink, EmptyState, IsoNode, LargeTitle, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
+import { AppLink, EmptyState, IsoNode, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
 import { useOrg, type Loaded } from './data';
 import type { OrgData } from './types';
 
@@ -55,10 +55,10 @@ export function Frame<T>({ title, lead, state, children, wide = false, back }: {
   const barTitle = typeof title === 'string' ? title : '';
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
-      {back ? <PhoneNavBar title={barTitle} to={back} heading /> : <LargeTitle title={barTitle} />}
+      <PhoneNavBar title={barTitle} to={back ?? '/'} heading />
       <header className="grid gap-2">
         <h1 className="hidden text-2xl font-semibold leading-tight lg:block lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
-        {lead && <p className="max-w-prose text-md text-t2"><IsoNode>{lead}</IsoNode></p>}
+        {lead && <p className="max-w-prose text-md text-t2 max-lg:hidden"><IsoNode>{lead}</IsoNode></p>}
       </header>
       <SubNav />
       {state.status === 'loading' && <SkeletonBlock lines={5} className="py-4" onRetry={() => window.location.reload()} />}

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { ExternalLink } from 'lucide-react';
-import { AppLink, Badge, EmptyState, IsoNode, LargeTitle, Ltr, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
+import { AppLink, Badge, EmptyState, IsoNode, Ltr, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
 import { useHub } from './data';
 import { LAYER_BY_ID, codeLabel, codeUrl, tableHref } from './lib';
 import type { CodeRef, HubData, Layer, TableCard } from './types';
@@ -50,10 +50,10 @@ export function HubPage({ title, lead, children, wide = false, back, phoneTitle 
   const barTitle = phoneTitle ?? (typeof title === 'string' ? title : '');
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
-      {back ? <PhoneNavBar title={barTitle} to={back} heading /> : <LargeTitle title={barTitle} />}
+      <PhoneNavBar title={barTitle} to={back ?? '/'} heading />
       <header className="grid gap-2">
         <h1 className="hidden text-2xl font-semibold leading-tight lg:block lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
-        {lead && <p className="max-w-prose text-md text-t2"><IsoNode>{lead}</IsoNode></p>}
+        {lead && <p className="max-w-prose text-md text-t2 max-lg:hidden"><IsoNode>{lead}</IsoNode></p>}
       </header>
       <SubNav />
       {hub.status === 'loading' && <SkeletonBlock lines={5} className="py-4" onRetry={() => window.location.reload()} />}

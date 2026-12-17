@@ -132,7 +132,7 @@ export default function HomePage() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:gap-7">
       <header className="grid grid-cols-[minmax(0,1fr)] gap-1 lg:pt-2">
-        <h1 className="text-xl font-bold tracking-tight lg:text-2xl">
+        <h1 className="text-sm font-medium text-t2 lg:text-2xl lg:font-bold lg:tracking-tight lg:text-t1">
           {greeting(now)}
           {first && (
             <>
@@ -140,7 +140,7 @@ export default function HomePage() {
             </>
           )}
         </h1>
-        <p className="text-sm text-t2">
+        <p className="text-sm text-t2 max-lg:hidden">
           <IsoNode>כל עולם הנתונים על גבי פרויקט אמיתי: עמלות סוכני ביטוח, מהקליטה ועד הדשבורד.</IsoNode>
         </p>
         {auth.status === 'anon' && <SignInNotice />}

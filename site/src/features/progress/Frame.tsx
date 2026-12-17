@@ -56,7 +56,7 @@ export function AreaPage({ title, lead, nav, navLabel, children, phoneBar }: { t
           <IsoNode>{title}</IsoNode>
         </h1>
         {lead && (
-          <p className="max-w-prose text-md text-t2">
+          <p className="max-w-prose text-md text-t2 max-lg:hidden">
             <IsoNode>{lead}</IsoNode>
           </p>
         )}
