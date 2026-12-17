@@ -1,0 +1,1 @@
+import{WelcomeView as e}from"./WelcomePage-kjEFWnqd.js";import{F as t}from"./vendor-radix-DQE5VSLy.js";var n=t();function r(){return(0,n.jsx)(e,{initialTab:`login`})}export{r as default};

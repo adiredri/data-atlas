@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{L as t}from"./vendor-radix-DQE5VSLy.js";var n=e(t(),1);function r(e,t){let[r,i]=(0,n.useState)(null);return(0,n.useEffect)(()=>{let n=!0;return e().then(e=>n&&i({key:t,value:{status:`ready`,data:e}}),()=>n&&i({key:t,value:{status:`error`}})),()=>{n=!1}},[t]),r&&r.key===t?r.value:{status:`loading`}}export{r as t};

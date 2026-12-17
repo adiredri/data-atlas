@@ -1,0 +1,1 @@
+import{WelcomeView as e}from"./WelcomePage-kjEFWnqd.js";import{F as t}from"./vendor-radix-DQE5VSLy.js";import{t as n}from"./RecoveryCodeScreen-DobAApT6.js";var r=t();function i(){return(0,r.jsx)(e,{initialTab:`signup`})}export{n as RecoveryCodeScreen,i as default};
