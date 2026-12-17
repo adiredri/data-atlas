@@ -1,26 +1,62 @@
 import { useState } from 'react';
-import { ArrowRight, BookOpen, Layers, TriangleAlert } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, EmptyState, Eyebrow, IsoNode, Ltr, SkeletonBlock } from '@/ui';
+import { BookOpen, Layers, TriangleAlert } from 'lucide-react';
+import { AppLink, Button, EmptyState, IconBack, IconEnter, IsoNode, Ltr, SkeletonBlock } from '@/ui';
+import { cn } from '@/ui/cn';
 import '@/features/lesson/prose.css';
 import './library.css';
 import { loadDomains, loadEntry, loadGlossary, loadLessonTitles, loadTerm } from './data';
 import { EntryMark } from './EntryMark';
 import { useIcons } from './icons';
-import { entryDomain, hasLogo, KIND_LABEL, sameName, TIER_LABEL } from './model';
+import { hasLogo, KIND_LABEL, sameName, TIER_LABEL } from './model';
 import { useAsync } from './useAsync';
 import { LinkedHtml, LinkedText, useBacklinks } from './linked';
 import type { GlossaryTerm } from './types';
 
 const backToLibrary = (
   <AppLink to="/library" className="inline-flex items-center gap-1 font-semibold">
-    <ArrowRight aria-hidden="true" className="size-4" />
+    <IconBack className="size-4" />
     חזרה למילון
   </AppLink>
 );
 
-/** One glossary entry: the definition, the extended entry when there is one, related entries and the lessons that teach it. */
+/** A soft card with a small grey label above its content (board P-18). */
+function Block({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
+  return (
+    <section aria-label={label} className={cn('grid gap-1.5 rounded-lg border border-bd bg-s1 p-4 shadow-1', className)}>
+      <h2 className="text-sm font-semibold text-t2">{label}</h2>
+      {children}
+    </section>
+  );
+}
+
+/** A tag in the header: grey for the kind, navy tint for the domain. */
+function Tag({ children, to, navy }: { children: React.ReactNode; to?: string; navy?: boolean }) {
+  const cls = cn('inline-flex rounded-full px-3 py-1 text-xs font-semibold no-underline', navy ? 'bg-pri-s text-pri-ink' : 'bg-fill text-t2');
+  return to ? (
+    <AppLink to={to} className={cls}>
+      {children}
+    </AppLink>
+  ) : (
+    <span className={cls}>{children}</span>
+  );
+}
+
+/** One glossary entry on its own page. */
 export default function TermPage({ params }: { params: Record<string, string | undefined> }) {
   const id = params.id ?? '';
+  return (
+    <div className="mx-auto grid max-w-prose gap-4 pb-8">
+      <nav aria-label="ניווט">{backToLibrary}</nav>
+      <TermView id={id} />
+    </div>
+  );
+}
+
+/**
+ * The entry itself, used by the term page and by the split view of the library. A large mark in the middle, the name, tags,
+ * then cards: one sentence, the extended entry, see also, the lessons that teach it, and where else it appears.
+ */
+export function TermView({ id }: { id: string }) {
   const [tick, setTick] = useState(0);
   const load = useAsync(`term:${id}:${tick}`, async () => {
     const term = (await loadTerm(id)) ?? null;
@@ -42,31 +78,26 @@ export default function TermPage({ params }: { params: Record<string, string | u
       />
     );
 
-  const dom = entryDomain(t, domains);
   const doms = t.domains.map((d) => domains.find((x) => x.id === d)).filter((d) => d !== undefined);
   const logo = hasLogo(t);
   return (
-    <article className="mx-auto grid min-w-0 max-w-prose grid-cols-[minmax(0,1fr)] gap-5 pb-8">
-      <nav aria-label="ניווט">{backToLibrary}</nav>
-      <header className="grid gap-4 border-b border-bd pb-5">
-        <div className="flex items-center gap-4">
-          <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="lg" />
-          <div className="min-w-0">
-            <Eyebrow>{KIND_LABEL[t.kind]}</Eyebrow>
-            <h1 className="font-display text-3xl leading-tight font-bold lg:text-4xl">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
-            {!sameName(t) && (logo ? <div className="text-md text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-mono text-sm text-t2">{t.en}</Ltr>)}
-          </div>
+    <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
+      <header className="grid justify-items-center gap-3 text-center">
+        <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="lg" solid />
+        <div className="grid gap-0.5">
+          <h1 className="font-display text-3xl leading-tight font-bold lg:text-4xl">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
+          {!sameName(t) && (logo ? <div className="text-md text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-mono text-sm text-t2">{t.en}</Ltr>)}
         </div>
-        <p className="font-display text-xl leading-relaxed lg:text-2xl"><LinkedText text={t.short} selfId={t.id} /></p>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {doms.map((d, i) => (
-            <AppLink key={d.id} to={`/library?d=${d.id}`} className="no-underline">
-              <Chip domain={i === 0 ? dom.ui : undefined}>{d.he}</Chip>
-            </AppLink>
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          <Tag>{KIND_LABEL[t.kind]}</Tag>
+          {doms.map((d) => (
+            <Tag key={d.id} navy to={`/library?d=${d.id}`}>
+              {d.he}
+            </Tag>
           ))}
-          <Badge>{TIER_LABEL[t.tier]}</Badge>
-          {t.in_project && <Badge tone="ok">בפרויקט</Badge>}
-          {t.used_by_site && <Badge tone="vio">באתר</Badge>}
+          <Tag>{TIER_LABEL[t.tier]}</Tag>
+          {t.in_project && <Tag navy>בפרויקט</Tag>}
+          {t.used_by_site && <Tag>באתר</Tag>}
         </div>
         {t.aliases.length > 0 && (
           <p className="text-sm text-t2">
@@ -75,7 +106,13 @@ export default function TermPage({ params }: { params: Record<string, string | u
         )}
       </header>
 
-      <div>
+      <Block label="במשפט אחד">
+        <p className="text-lg leading-relaxed">
+          <LinkedText text={t.short} selfId={t.id} />
+        </p>
+      </Block>
+
+      <div className="flex justify-center">
         <AppLink to={`/progress/review?add=${encodeURIComponent(t.id)}`} className="no-underline">
           <Button tabIndex={-1} variant="secondary" icon={<Layers className="size-4" aria-hidden="true" />}>
             הוסף לחזרות מרווחות
@@ -85,8 +122,8 @@ export default function TermPage({ params }: { params: Record<string, string | u
 
       {(t.has_long || t.long) && <Extended id={t.id} />}
       <Related term={t} />
-      <AlsoIn id={t.id} />
       <Lessons term={t} />
+      <AlsoIn id={t.id} />
     </article>
   );
 }
@@ -95,8 +132,14 @@ function Extended({ id }: { id: string }) {
   const entry = useAsync(`entry:${id}`, () => loadEntry(id));
   if (entry.status === 'loading') return <SkeletonBlock lines={5} />;
   if (entry.status === 'failed' || !entry.value) return <p className="text-t2">לא הצלחנו לטעון את הערך המורחב.</p>;
-  return <LinkedHtml html={entry.value.html} selfId={id} className="atlas-prose library-entry" />;
+  return (
+    <section aria-label="הערך המורחב" className="rounded-lg border border-bd bg-s1 p-4 shadow-1">
+      <LinkedHtml html={entry.value.html} selfId={id} className="atlas-prose library-entry" />
+    </section>
+  );
 }
+
+const pill = 'inline-flex min-h-touch items-center rounded-full bg-fill px-3 text-sm font-semibold text-t1 no-underline lg:min-h-ctl-sm';
 
 function Related({ term }: { term: GlossaryTerm }) {
   const all = useAsync('glossary', loadGlossary);
@@ -105,18 +148,17 @@ function Related({ term }: { term: GlossaryTerm }) {
   const byId = new Map(all.value.map((x) => [x.id, x] as const));
   const items = see.map((s) => byId.get(s)).filter((x) => x !== undefined);
   return (
-    <section aria-labelledby="see-h" className="grid gap-2">
-      <h2 id="see-h" className="text-lg font-semibold">ראו גם</h2>
+    <Block label="ראו גם">
       <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
         {items.map((x) => (
           <li key={x.id}>
-            <AppLink to={`/term/${x.id}`} className="inline-flex min-h-touch items-center rounded-full border border-bd bg-s1 px-3 text-sm font-semibold no-underline lg:min-h-ctl-sm">
+            <AppLink to={`/term/${x.id}`} className={pill}>
               <IsoNode>{x.he}</IsoNode>
             </AppLink>
           </li>
         ))}
       </ul>
-    </section>
+    </Block>
   );
 }
 
@@ -125,13 +167,19 @@ function Lessons({ term }: { term: GlossaryTerm }) {
   const ids = term.lessons ?? [];
   if (ids.length === 0) return null;
   return (
-    <section aria-labelledby="lessons-h" className="grid gap-2">
-      <h2 id="lessons-h" className="text-lg font-semibold">מופיע בשיעורים</h2>
-      <ul className="m-0 grid list-none gap-1.5 p-0">
+    <section aria-label="מופיע בשיעורים" className="grid gap-1.5">
+      <h2 className="px-2 text-sm font-semibold text-t2">מופיע בשיעורים</h2>
+      <ul className="m-0 grid list-none overflow-hidden rounded-lg border border-bd bg-s1 p-0 shadow-1">
         {ids.map((l) => (
-          <li key={l}>
-            <AppLink to={`/lesson/${l}`} className="font-semibold">
-              <IsoNode>{(titles.status === 'ready' && titles.value.get(l)) || l}</IsoNode>
+          <li key={l} className="border-b border-bd last:border-b-0">
+            <AppLink to={`/lesson/${l}`} className="flex min-h-touch items-center gap-3 px-3 py-2 font-semibold text-t1 no-underline hover:bg-fill-2 lg:min-h-ctl">
+              <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-sm bg-sys-teal text-on-sys">
+                <BookOpen className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <IsoNode>{(titles.status === 'ready' && titles.value.get(l)) || l}</IsoNode>
+              </span>
+              <IconEnter className="size-5 shrink-0 text-t3" />
             </AppLink>
           </li>
         ))}
@@ -145,17 +193,16 @@ function AlsoIn({ id }: { id: string }) {
   const items = useBacklinks(id);
   if (!items || items.length === 0) return null;
   return (
-    <section aria-labelledby="also-h" className="grid gap-2">
-      <h2 id="also-h" className="text-lg font-semibold">מופיע גם ב</h2>
+    <Block label="מופיע גם ב">
       <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
         {items.slice(0, 40).map((x) => (
           <li key={x.id}>
-            <AppLink to={`/term/${x.id}`} className="inline-flex min-h-touch items-center rounded-full border border-bd bg-s1 px-3 text-sm font-semibold no-underline lg:min-h-ctl-sm">
+            <AppLink to={`/term/${x.id}`} className={pill}>
               <IsoNode>{x.he}</IsoNode>
             </AppLink>
           </li>
         ))}
       </ul>
-    </section>
+    </Block>
   );
 }

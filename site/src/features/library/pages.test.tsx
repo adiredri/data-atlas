@@ -29,11 +29,11 @@ const TERMS: GlossaryTerm[] = [
   { ...base, id: 'delta-lake', en: 'Delta Lake', he: 'פורמט טבלאות', kind: 'tool', domains: ['storage'], tier: 1, short: 'שכבת טבלאות מעל Parquet' },
 ];
 
-function Wrap({ children, path = '/library' }: { children: ReactNode; path?: string }) {
+function Wrap({ children, path = '/library', device = 'phone' }: { children: ReactNode; path?: string; device?: 'phone' | 'desktop' }) {
   return (
     <MemoryRouter initialEntries={[path]}>
       <LinkProvider render={({ to, ...rest }) => <a href={to} {...rest} />}>
-        <DeviceProvider device="desktop">{children}</DeviceProvider>
+        <DeviceProvider device={device}>{children}</DeviceProvider>
       </LinkProvider>
     </MemoryRouter>
   );
@@ -48,28 +48,48 @@ beforeEach(() => {
 });
 
 describe('LibraryPage', () => {
-  it('lists every entry and filters by search, kind and letter', async () => {
+  it('lists every entry in groups and filters by search and type', async () => {
     render(<Wrap><LibraryPage /></Wrap>);
     expect(await screen.findByText('3 ערכים')).toBeInTheDocument();
     expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(screen.getByRole('heading', { name: 'כלים' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'מושגים' })).toBeInTheDocument();
 
     fireEvent.change(screen.getByRole('searchbox', { name: 'חיפוש במילון' }), { target: { value: 'תזמון' } });
     await waitFor(() => expect(screen.getByText('1 מתוך 3 ערכים')).toBeInTheDocument());
     expect(screen.getByRole('link', { name: /תזמור/ })).toHaveAttribute('href', '/term/orchestration');
 
     fireEvent.change(screen.getByRole('searchbox', { name: 'חיפוש במילון' }), { target: { value: '' } });
-    fireEvent.click(within(screen.getByRole('group', { name: 'סוג ערך' })).getByRole('button', { name: 'כלי' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'כלים' }));
     await waitFor(() => expect(screen.getByText('1 מתוך 3 ערכים')).toBeInTheDocument());
     expect(screen.getByRole('link', { name: /Delta Lake/ })).toBeInTheDocument();
+  });
+
+  it('picks several domains at once and shows them as removable chips', async () => {
+    render(<Wrap><LibraryPage /></Wrap>);
+    await screen.findByText('3 ערכים');
+    fireEvent.click(screen.getByRole('button', { name: /^תחום/ }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: /אחסון/ }));
+    fireEvent.click(within(dialog).getByRole('button', { name: /תזמור/ }));
+    expect(within(dialog).getByRole('button', { name: 'הצגת 3 ערכים' })).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'איפוס' }));
+    expect(await within(dialog).findByRole('button', { name: /אחסון/ })).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(within(dialog).getByRole('button', { name: /אחסון/ }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'הצגת 2 ערכים' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: 'הסר את התחום אחסון' }));
+    expect(await screen.findByText('3 ערכים')).toBeInTheDocument();
   });
 
   it('dims letters that have no entries and filters on the Hebrew letter', async () => {
     render(<Wrap><LibraryPage /></Wrap>);
     await screen.findByText('3 ערכים');
-    const strip = screen.getByRole('group', { name: 'אותיות בעברית' });
+    fireEvent.click(screen.getByRole('button', { name: /^עוד סינון/ }));
+    const strip = await screen.findByRole('group', { name: 'אותיות בעברית' });
     expect(within(strip).getByRole('button', { name: /^ב,/ })).toBeDisabled();
     fireEvent.click(within(strip).getByRole('button', { name: /^ת,/ }));
-    await waitFor(() => expect(screen.getByText('1 מתוך 3 ערכים')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'הצגת 1 ערכים' })).toBeInTheDocument());
   });
 
   it('says so, and offers to clear the filters, when nothing matches', async () => {
@@ -77,6 +97,21 @@ describe('LibraryPage', () => {
     expect(await screen.findByText('לא נמצא ערך שמתאים')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'נקה סינון' }));
     expect(await screen.findByText('3 ערכים')).toBeInTheDocument();
+  });
+
+  it('on a wide screen shows the entry beside the list and a divider that resizes it', async () => {
+    localStorage.clear();
+    render(<Wrap device="desktop"><LibraryPage /></Wrap>);
+    await screen.findByText('3 ערכים');
+    const panel = await screen.findByRole('complementary', { name: 'פרטי הערך' });
+    expect(await within(panel).findByRole('heading', { level: 1 })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Delta Lake/ }));
+    expect(await within(panel).findByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
+    const sep = screen.getByRole('separator', { name: 'רוחב הרשימה' });
+    fireEvent.keyDown(sep, { key: 'ArrowLeft' });
+    expect(sep).toHaveAttribute('aria-valuenow', '396');
+    fireEvent.doubleClick(sep);
+    expect(sep).toHaveAttribute('aria-valuenow', '380');
   });
 });
 

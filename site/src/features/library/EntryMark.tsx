@@ -52,6 +52,32 @@ export const DOMAIN_GLYPH: Record<string, LucideIcon> = {
   'ai-architecture': Bot,
 };
 
+/** The system colour of a concept's tile, by its first domain. Colour is only identity: the name always sits beside it. */
+const DOMAIN_TILE: Record<string, string> = {
+  foundations: 'bg-sys-blue',
+  sources: 'bg-sys-orange',
+  ingestion: 'bg-sys-teal',
+  streaming: 'bg-sys-teal',
+  storage: 'bg-sys-indigo',
+  processing: 'bg-sys-purple',
+  modeling: 'bg-sys-indigo',
+  orchestration: 'bg-sys-pink',
+  quality: 'bg-sys-green',
+  governance: 'bg-sys-blue',
+  security: 'bg-sys-red',
+  'serving-bi': 'bg-sys-orange',
+  ['ml' + '-ai']: 'bg-sys-purple',
+  cloud: 'bg-sys-blue',
+  devops: 'bg-sys-teal',
+  architecture: 'bg-sys-indigo',
+  languages: 'bg-sys-blue',
+  roles: 'bg-sys-pink',
+  business: 'bg-sys-orange',
+  'product-management': 'bg-sys-green',
+  'ai-architecture': 'bg-sys-purple',
+};
+const tileFor = (t: Pick<GlossaryTerm, 'domains'>) => DOMAIN_TILE[t.domains[0] ?? ''] ?? 'bg-sys-indigo';
+
 export interface MarkIcon {
   path: string;
   hex: string;
@@ -73,7 +99,7 @@ export function glyphFor(t: Pick<GlossaryTerm, 'domains' | 'kind'>): LucideIcon 
   A real brand mark sits on a paper tile (so black logos survive dark mode); with no mark, the entry's
   domain symbol is drawn in navy on a navy tint. Never a letter, never a scraped logo.
 */
-export function EntryMark({ term, icon, size = 'md', className }: { term: Pick<GlossaryTerm, 'domains' | 'kind'>; icon?: MarkIcon; size?: MarkSize; className?: string }) {
+export function EntryMark({ term, icon, size = 'md', solid = false, className }: { term: Pick<GlossaryTerm, 'domains' | 'kind'>; icon?: MarkIcon; size?: MarkSize; /** a system-colour tile with a white glyph (the list rows) instead of the navy tint */ solid?: boolean; className?: string }) {
   if (icon) {
     const vb = icon.vb ?? 24;
     return (
@@ -85,7 +111,11 @@ export function EntryMark({ term, icon, size = 'md', className }: { term: Pick<G
     );
   }
   return (
-    <span aria-hidden="true" data-mark="glyph" className={cn('grid shrink-0 place-items-center bg-pri-s text-pri-ink', BOX[size], className)}>
+    <span
+      aria-hidden="true"
+      data-mark="glyph"
+      className={cn('grid shrink-0 place-items-center', solid ? `${tileFor(term)} text-on-sys` : 'bg-pri-s text-pri-ink', BOX[size], className)}
+    >
       {createElement(glyphFor(term), { className: INNER[size], strokeWidth: 1.6 })}
     </span>
   );
