@@ -5,7 +5,8 @@ import { cn } from './cn';
 import { IsoNode } from './bidi';
 import { useDevice, usePortalContainer } from './device';
 
-export type Detent = 'half' | 'full';
+/** `auto` fits the content (up to the full height); a sheet with only `auto` has no second height to toggle to. */
+export type Detent = 'half' | 'full' | 'auto';
 
 interface BaseProps {
   open: boolean;
@@ -120,13 +121,14 @@ export function Sheet({
   children,
   detents = ['half', 'full'],
   className,
-}: BaseProps & { detents?: Detent[]; className?: string }) {
+  hideClose,
+}: BaseProps & { detents?: Detent[]; className?: string; hideClose?: boolean }) {
   const container = usePortalContainer();
   const focus = useRestoreFocus();
   const [detent, setDetent] = useState<Detent>(detents[0] ?? 'half');
   const [drag, setDrag] = useState(0);
   const start = useRef<number | null>(null);
-  const canToggle = detents.length > 1;
+  const canToggle = detents.length > 1 && !detents.includes('auto');
   const abs = container ? 'absolute' : 'fixed';
 
   const onDown = (e: RPointerEvent<HTMLElement>) => {
@@ -167,10 +169,10 @@ export function Sheet({
           style={drag > 0 ? { transform: `translateY(${drag}px)` } : undefined}
           className={cn(
             abs,
-            'inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl border border-b-0 border-bd bg-s1 shadow-2',
+            'inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl bg-s1 shadow-3',
             'motion-layer transition-[height]',
             'animate-sheet-in data-[state=closed]:animate-sheet-out',
-            detent === 'full' ? 'h-sheet-full' : 'h-sheet-half',
+            detent === 'full' ? 'h-sheet-full' : detent === 'auto' ? 'max-h-sheet-full' : 'h-sheet-half',
             className,
           )}
         >
@@ -196,12 +198,12 @@ export function Sheet({
                 }
               }}
             >
-              <span aria-hidden="true" className="mx-auto block h-1.25 w-10 rounded-full bg-bd" />
+              <span aria-hidden="true" className="mx-auto block h-1.25 w-10 rounded-full bg-t3" />
             </button>
           </div>
           <div className="flex items-start justify-between gap-3 px-4">
             <Heading title={title} description={description} hide={hideTitle} />
-            <Close className="-mt-1 -me-2" />
+            {!hideClose && <Close className="-mt-1 -me-2" />}
           </div>
           <div className="flex-1 overflow-y-auto px-4 pt-3 pb-4 safe-pb">{children}</div>
         </D.Content>

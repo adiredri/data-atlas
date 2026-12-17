@@ -1,3 +1,3 @@
-/** Shared class strings for floating layers: matte glass, hairline, radius 12, level-2 depth, 160ms pop. */
+/** Shared class strings for floating layers: glass with a hairline, sheet radius, level-3 depth, springy pop. */
 export const GLASS_PANEL =
-  'z-50 rounded-lg border border-bd bg-glass shadow-2 backdrop-blur-glass backdrop-saturate-150';
+  'z-50 rounded-xl border border-glass-b bg-glass shadow-3 backdrop-blur-glass backdrop-saturate-180';
