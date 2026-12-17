@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: כלי BI מנוהל של AWS לדשבורדים, עם תמחור לפי משתמש וחיבור ישיר ל-Athena ול-Redshift.
 long: null
-lessons: []
+lessons:
+- m48-l3
 see:
 - business-intelligence
 - amazon-athena

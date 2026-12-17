@@ -1,0 +1,22 @@
+id: savings-plan
+en: Savings plan
+he: תוכנית חיסכון
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases:
+- savings_plan
+- compute savings plan
+short: התחייבות לצריכת מחשוב בסכום קבוע לשעה לתקופה, בתמורה להנחה. גמישה יותר מהתחייבות על סוג מופע מסוים.
+long: null
+lessons:
+- m48-l4
+see:
+- reserved-instances
+- finops
+- committed-use-discount
+status: ready
+verified: '2026-12-17'

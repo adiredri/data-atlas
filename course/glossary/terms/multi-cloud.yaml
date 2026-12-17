@@ -12,7 +12,8 @@ aliases:
 - hybrid cloud
 short: שימוש בכמה ספקי ענן. נותן גמישות ומפחית נעילה, אך מוסיף מורכבות תפעולית ועלויות ידע.
 long: null
-lessons: []
+lessons:
+- m48-l5
 see:
 - vendor-lock-in
 - cloud-computing

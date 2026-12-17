@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: שירות IaC של AWS שמגדיר משאבים בתבנית YAML או JSON ומנהל אותם כ-stack. המקבילה של Bicep ב-Azure.
 long: null
-lessons: []
+lessons:
+- m48-l2
 see:
 - infrastructure-as-code
 - terraform

@@ -11,7 +11,8 @@ aliases:
 - private_endpoint
 short: כתובת פרטית בתוך הרשת הוירטואלית שלך לשירות ענן כמו אחסון או בסיס נתונים. התעבורה לא יוצאת לאינטרנט הציבורי.
 long: null
-lessons: []
+lessons:
+- m48-l2
 see:
 - vnet
 - network-security-group

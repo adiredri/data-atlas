@@ -12,7 +12,8 @@ aliases:
 - aws_glue
 short: שירות ETL וקטלוג מנוהל של AWS שמריץ Spark בלי אשכול. משמש גם כ-metastore של Athena ו-EMR.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - amazon-web-services
 - apache-spark

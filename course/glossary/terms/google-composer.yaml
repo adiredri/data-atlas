@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: Apache Airflow מנוהל של גוגל.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - apache-airflow
 - google-cloud-platform

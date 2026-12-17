@@ -13,7 +13,8 @@ aliases:
 - power_bi
 short: כלי ה-BI הנפוץ בארגונים. מכיר אותו? המודל הסמנטי שלו הוא סכמת כוכב.
 long: library/power-bi.md
-lessons: []
+lessons:
+- m48-l3
 see:
 - star-schema
 - microsoft-fabric

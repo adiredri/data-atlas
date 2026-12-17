@@ -1,0 +1,38 @@
+lesson: m48-l2
+questions:
+- id: q1
+  q: מה המקביל הקרוב ב-AWS ל-azurerm_role_assignment שנותן ל-workspace גישה לאחסון?
+  options:
+  - text: תפקיד IAM עם מדיניות הרשאות ו-trust policy.
+    correct: true
+    explain: נכון. התפקיד נלקח על ידי השירות, והמדיניות קובעת מה מותר לו.
+  - text: מפתח גישה סטטי שנשמר בקוד.
+    correct: false
+    explain: מפתח סטטי הוא בדיוק מה שמנסים להימנע ממנו.
+  - text: כלל חומת אש ברשת.
+    correct: false
+    explain: חומת אש מגבילה תעבורה, לא מעניקה הרשאות לזהות.
+- id: q2
+  q: מה אומר מודל האחריות המשותפת?
+  options:
+  - text: הספק אחראי לאבטחת התשתית, ואתם אחראים להגדרות ולנתונים שלכם.
+    correct: true
+    explain: נכון. הגבול משתנה לפי סוג השירות, אבל ההגדרות והנתונים תמיד שלכם.
+  - text: הספק אחראי על כל דבר, כולל טעויות בהרשאות.
+    correct: false
+    explain: הרשאה שגויה היא באחריות הלקוח.
+  - text: הלקוח אחראי גם על המרכז הנתונים.
+    correct: false
+    explain: המרכז הפיזי הוא באחריות הספק.
+- id: q3
+  q: למה Terraform נבחר לתשתית ולא CloudFormation או Bicep?
+  options:
+  - text: כי הוא עובד על כל העננים, וכך ידע אחד מספיק לשלושתם.
+    correct: true
+    explain: נכון. CloudFormation עובד רק ב-AWS ו-Bicep רק ב-Azure.
+  - text: כי הוא המהיר ביותר.
+    correct: false
+    explain: מהירות לא הייתה הקריטריון.
+  - text: כי הוא נתמך רק על ידי Databricks.
+    correct: false
+    explain: Terraform הוא כלי כללי ולא של Databricks.

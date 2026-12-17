@@ -10,7 +10,8 @@ icon: googledataproc
 aliases: []
 short: שירות מנוהל להרצת Spark ו-Hadoop ב-GCP.
 long: null
-lessons: []
+lessons:
+- m48-l1
 see:
 - apache-spark
 - hadoop
