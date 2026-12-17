@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
-import { AppLink, IsoNode, cn } from '@/ui';
+import { AppLink, IsoNode, PhoneNavBar, cn } from '@/ui';
 
 export interface NavLinkDef {
   to: string;
@@ -50,7 +50,8 @@ export const INTERVIEW_NAV: NavLinkDef[] = [
 export function AreaPage({ title, lead, nav, navLabel, children }: { title: string; lead?: string; nav: NavLinkDef[]; navLabel: string; children: ReactNode }) {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
-      <header className="grid gap-2">
+      <PhoneNavBar title={title} heading to="/me" backLabel="חזרה לחשבון" />
+      <header className="hidden gap-2 lg:grid">
         <h1 className="text-2xl font-semibold leading-tight lg:text-3xl [text-wrap:balance]">
           <IsoNode>{title}</IsoNode>
         </h1>
@@ -86,5 +87,5 @@ export function Section({ id, title, hint, children, className }: { id: string; 
 
 /** A plain bordered panel. */
 export function Panel({ children, className, role }: { children: ReactNode; className?: string; role?: 'status' | 'note' }) {
-  return <div role={role} className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-bd bg-s1 p-3.5 lg:p-4', className)}>{children}</div>;
+  return <div role={role} className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-xl bg-s1 p-4 shadow-1 lg:p-5', className)}>{children}</div>;
 }
