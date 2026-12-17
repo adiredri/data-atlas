@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { BookOpen, Boxes, CircleHelp, CircleHelp, ChartNoAxesColumn, Database, FileCode2, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound } from 'lucide-react';
+import { BookOpen, Boxes, CircleHelp, ChartNoAxesColumn, Database, FileCode2, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound } from 'lucide-react';
 import type { Domain, NavItem } from '@/ui';
 import type { Tone } from '@/ui/shell/Nav';
 
