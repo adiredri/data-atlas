@@ -1,7 +1,7 @@
 {
   "name": "data-atlas-site",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "אטלס הדאטה: the Hebrew-first (RTL) learning site for adiredri/data-atlas",
   "scripts": {
