@@ -8,6 +8,11 @@ day:
 - sprint planning וישיבות עם ה-PM.
 - ביצוע performance review.
 - טיפול בתקלות ובהסלמות.
+day_hours:
+- '09:00'
+- '11:00'
+- '14:00'
+- '16:30'
 tools:
 - Jira
 - GitHub

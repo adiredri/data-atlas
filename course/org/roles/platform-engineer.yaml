@@ -8,6 +8,11 @@ day:
 - אוטומציית Terraform ו-CI/CD.
 - מעקב עלויות.
 - תמיכה בצוותי הדאטה.
+day_hours:
+- '09:00'
+- '11:00'
+- '14:00'
+- '16:30'
 tools:
 - Terraform
 - Databricks
