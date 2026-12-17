@@ -214,6 +214,7 @@ export function TopBar({
 }) {
   return (
     <header
+      data-topbar
       className={cn(
         'sticky top-0 z-30 flex items-center gap-2.5 border-b px-3.5 py-2.5 backdrop-blur-glass backdrop-saturate-180 safe-pt safe-ps safe-pe',
         'bg-glass motion-state transition-[border-color]',
