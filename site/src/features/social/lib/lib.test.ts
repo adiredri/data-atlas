@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SkillDef, WeeklyRow } from '@/features/progress/lib/types';
+import { percentDone, presenceOf } from './friends';
 import { buildMeta, cleanBody, dayLabel, extractCards, parseMeta, threadTree, unreadCount } from './chat';
 import { buildInsights, headToHead, inList, judge, leadingSkills, paceChange, radarPoint, radarPolygon, radarSkills, sharedWeakness, type AttemptInfo, type PersonView } from './compare';
 import { isUsernameQuery, normalizeUsername, relationOf, splitFriendships } from './friends';
@@ -291,5 +292,19 @@ describe('person view', () => {
     expect(v.attempts).toBeNull();
     expect(v.weak).toBeNull();
     expect(v.points).toBe(25);
+  });
+});
+
+describe('friend activity', () => {
+  const now = Date.parse('2026-12-17T10:00:00Z');
+  it('is online only for a recent update', () => {
+    expect(presenceOf('2026-12-17T09:55:00Z', now)).toBe('online');
+    expect(presenceOf('2026-12-17T09:40:00Z', now)).toBe('offline');
+    expect(presenceOf(null, now)).toBe('offline');
+  });
+  it('turns lessons into a percent', () => {
+    expect(percentDone(21, 211)).toBe(10);
+    expect(percentDone(300, 211)).toBe(100);
+    expect(percentDone(5, 0)).toBe(0);
   });
 });

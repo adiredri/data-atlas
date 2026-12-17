@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
-import { AppLink, Badge, Button, EmptyState, SkeletonBlock } from '@/ui';
+import { MessageCircle } from 'lucide-react';
+import { AppLink, Badge, Button, EmptyState, IconBack, IconEnter, IsoNode, SkeletonBlock } from '@/ui';
 import type { Params } from '@/app/router';
 import { loadDirectSummaries, loadMessages, markRead, openDirectThread, sendMessage } from './api';
-import { Avatar, Panel, PersonLine, SocialPage } from './Frame';
+import { Avatar, SocialPage } from './Frame';
 import { Bubble, Composer } from './Messages';
 import { useFriends, useQuery, useRealtime, type Friends } from './hooks';
 import { dayLabel } from './lib/chat';
@@ -36,14 +36,16 @@ function List({ f }: { f: Friends }) {
         const d = byFriend.get(id);
         return (
           <li key={id}>
-            <AppLink to={`/friends/chat/${p?.username ?? ''}`} className="block no-underline">
-              <Panel>
-                <div className="flex items-center justify-between gap-2">
-                  <PersonLine person={p} />
+            <AppLink to={`/friends/chat/${p?.username ?? ''}`} className="flex items-center gap-3 rounded-2xl bg-s1 p-3 text-t1 no-underline shadow-1 motion-spring hover-lift">
+              <Avatar person={p} size="lg" />
+              <span className="grid min-w-0 flex-1 gap-0.5">
+                <span className="flex items-center justify-between gap-2">
+                  <b className="truncate"><IsoNode>{displayName(p)}</IsoNode></b>
                   {d && d.unread > 0 && <Badge tone="brand">{d.unread} חדשות</Badge>}
-                </div>
-                {d?.last ? <p className="m-0 truncate text-sm text-t2">{d.last.sender_id === f.me ? 'אני: ' : ''}{d.last.body}</p> : <p className="m-0 text-sm text-t2">עוד לא כתבתם. אפשר להתחיל.</p>}
-              </Panel>
+                </span>
+                {d?.last ? <span className="truncate text-sm text-t2">{d.last.sender_id === f.me ? 'אני: ' : ''}{d.last.body}</span> : <span className="text-sm text-t2">עוד לא כתבתם. אפשר להתחיל.</span>}
+              </span>
+              <IconEnter className="size-5 shrink-0 text-t3" />
             </AppLink>
           </li>
         );
@@ -81,17 +83,17 @@ function Conversation({ f, friendId }: { f: Friends; friendId: string }) {
   const now = new Date();
   return (
     <div className="grid min-w-0 gap-3">
-      <div className="flex items-center justify-between gap-2">
-        <AppLink to="/friends/chat" className="inline-flex items-center gap-1 text-sm no-underline">
-          <ArrowRight className="size-4" aria-hidden="true" />
-          כל השיחות
+      <header className="relative flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-s1 px-3 py-2 shadow-1">
+        <AppLink to="/friends/chat" aria-label="כל השיחות" className="absolute inset-y-0 start-2 my-auto grid size-10 place-items-center rounded-full bg-fill text-t1 no-underline">
+          <IconBack className="size-5" />
         </AppLink>
-        <span className="flex items-center gap-2">
-          <Avatar person={friend} size="sm" />
-          <b>{displayName(friend)}</b>
+        <Avatar person={friend} size="md" />
+        <span className="grid text-center">
+          <b className="text-lg"><IsoNode>{displayName(friend)}</IsoNode></b>
+          {friend && <span dir="ltr" className="text-xs text-t2">@{friend.username}</span>}
         </span>
-      </div>
-      <div role="log" aria-live="polite" aria-label={`השיחה עם ${displayName(friend)}`} className="grid max-h-[60vh] min-h-40 content-start gap-2 overflow-y-auto rounded-lg border border-bd bg-s2 p-2.5" tabIndex={0}>
+      </header>
+      <div role="log" aria-live="polite" aria-label={`השיחה עם ${displayName(friend)}`} className="grid max-h-[60vh] min-h-40 content-start gap-2 overflow-y-auto rounded-2xl bg-s2 p-3" tabIndex={0}>
         {messages.length === 0 && <p className="m-0 p-2 text-sm text-t2">עוד לא כתבתם. כתבו הודעה ראשונה. אפשר להדביק קישור לשיעור או לשאלה (למשל /lesson/m05-l3), והוא יופיע ככרטיס.</p>}
         {messages.map((m, i) => {
           const day = dayLabel(m.created_at, now);
@@ -99,13 +101,13 @@ function Conversation({ f, friendId }: { f: Friends; friendId: string }) {
           return (
             <div key={m.id} className="grid gap-2">
               {(!prev || dayLabel(prev.created_at, now) !== day) && <p className="m-0 text-center text-xs text-t2">{day}</p>}
-              <Bubble m={m} mine={m.sender_id === me} author={m.sender_id === me ? undefined : friend} onDeleted={() => setTick((n) => n + 1)} />
+              <Bubble chat m={m} mine={m.sender_id === me} author={m.sender_id === me ? undefined : friend} onDeleted={() => setTick((n) => n + 1)} />
             </div>
           );
         })}
         <div ref={end} />
       </div>
-      <Composer onSend={send} placeholder={`הודעה ל${displayName(friend)}`} />
+      <Composer compact onSend={send} placeholder={`הודעה ל${displayName(friend)}`} />
     </div>
   );
 }

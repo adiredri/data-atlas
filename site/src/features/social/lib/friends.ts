@@ -39,3 +39,14 @@ export function relationOf(person: Pick<Person, 'id'>, me: string, lists: Friend
 }
 
 export const displayName = (p: Pick<Person, 'display_name' | 'username'> | undefined | null): string => p?.display_name?.trim() || p?.username || 'חבר';
+
+/** A friend counts as active while the last progress update is at most `windowMs` old (default 10 minutes). */
+export function presenceOf(updatedAt: string | null | undefined, now: number, windowMs = 10 * 60_000): 'online' | 'offline' {
+  const t = updatedAt ? Date.parse(updatedAt) : NaN;
+  return Number.isFinite(t) && now - t <= windowMs && now >= t - 60_000 ? 'online' : 'offline';
+}
+
+/** Share of the course a friend has completed, 0 to 100. */
+export function percentDone(lessons: number, total: number): number {
+  return total > 0 ? Math.max(0, Math.min(100, Math.round((lessons / total) * 100))) : 0;
+}
