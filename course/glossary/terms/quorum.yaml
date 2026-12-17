@@ -1,0 +1,21 @@
+id: quorum
+en: Quorum
+he: קוורום
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases: []
+short: "המספר המינימלי של צמתים שחייבים להסכים כדי שפעולה תיחשב. בדרך כלל רוב. אם R + W > N, קריאה פוגשת לפחות עותק אחד עם הכתיבה האחרונה."
+long: null
+lessons:
+- m26-l3
+see:
+- replication
+- raft-consensus
+- cap-theorem
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

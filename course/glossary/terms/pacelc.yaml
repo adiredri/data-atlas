@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: 'הרחבה של CAP: בזמן partition בוחרים בין זמינות לעקביות, ואחרת (Else) בוחרים בין latency לעקביות. מסביר למה גם מערכת תקינה משלמת מחיר על עקביות.'
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - cap-theorem
 - latency

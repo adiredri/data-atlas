@@ -1,0 +1,21 @@
+id: covering-index
+en: Covering index
+he: אינדקס מכסה
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- index-only scan
+short: "אינדקס שמכיל את כל העמודות שהשאילתה צריכה, כך שהמסד עונה מהאינדקס בלבד בלי לחזור לטבלה."
+long: null
+lessons:
+- m26-l1
+see:
+- index
+- b-tree
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

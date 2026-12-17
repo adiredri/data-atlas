@@ -1,0 +1,50 @@
+lesson: m26-l5
+questions:
+- id: q1
+  q: מה ההבדל בין ה-C של CAP ל-C של ACID?
+  options:
+  - text: אין הבדל, זו אותה הבטחה.
+    correct: false
+    explain: אלה שני רעיונות שונים שנקראים באותו שם.
+  - text: "ב-CAP זו linearizability (כאילו עותק אחד), וב-ACID זו שמירה על אילוצי תקינות."
+    correct: true
+    explain: נכון. הראשון על עותקים, השני על חוקים של המסד.
+  - text: ב-ACID זו זמינות, וב-CAP זו מהירות.
+    correct: false
+    explain: שתיהן עוסקות בעקביות, לא בזמינות או במהירות.
+- id: q2
+  q: מדוע הניסוח 'בחרו שניים מתוך שלושה' מטעה?
+  options:
+  - text: "כי לא ניתן לוותר על partition tolerance ברשת אמיתית, ולכן הבחירה היא בין C ל-A בזמן כשל."
+    correct: true
+    explain: נכון. partition קורה, והשאלה מה עושים כשהוא קורה.
+  - text: כי אפשר לקבל את שלושתם בחומרה טובה.
+    correct: false
+    explain: המשפט הוכח ואין חומרה שעוקפת אותו.
+  - text: כי CAP חלה רק על מסדים יחסיים.
+    correct: false
+    explain: CAP חלה על כל מערכת מבוזרת.
+- id: q3
+  q: מה PACELC מוסיפה ל-CAP?
+  options:
+  - text: בחירה בין latency לעקביות גם כשאין partition.
+    correct: true
+    explain: נכון. עקביות חזקה דורשת תיאום, ותיאום עולה בזמן.
+  - text: דרך לוותר על partition tolerance.
+    correct: false
+    explain: PACELC לא מבטלת את CAP.
+  - text: דרישה לשכפל כל נתון פי שלושה.
+    correct: false
+    explain: אין דרישה כזו. זה נושא של שכפול, לא של PACELC.
+- id: q4
+  q: N = 3. אילו הגדרות מבטיחות קריאה של הכתיבה האחרונה?
+  options:
+  - text: כתיבה ב-ONE וקריאה ב-ONE
+    correct: false
+    explain: 1 + 1 = 2, שאינו גדול מ-3.
+  - text: כתיבה ב-ONE וקריאה ב-QUORUM
+    correct: false
+    explain: 1 + 2 = 3, שאינו גדול מ-3.
+  - text: כתיבה ב-QUORUM וקריאה ב-QUORUM
+    correct: true
+    explain: נכון. 2 + 2 = 4, וזה גדול מ-3.

@@ -1,0 +1,21 @@
+id: split-brain
+en: Split-brain
+he: מוח מפוצל
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases: []
+short: "מצב שבו שני צמתים סבורים שכל אחד מהם הראשי וכותבים במקביל, בדרך כלל אחרי ניתוק רשת. מונעים בעזרת קוורום והסכמה."
+long: null
+lessons:
+- m26-l3
+see:
+- failover
+- quorum
+- raft-consensus
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

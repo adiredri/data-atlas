@@ -10,7 +10,8 @@ aliases:
 - high_availability
 short: תכנון שמבטיח שהמערכת זמינה אחוז גבוה מהזמן, באמצעות כפילות ומעבר אוטומטי בין רכיבים. נמדדת ב"תשיעיות", כמו 99.9%.
 long: null
-lessons: []
+lessons:
+- m26-l3
 see:
 - fault-tolerance
 - sla-vs-slo

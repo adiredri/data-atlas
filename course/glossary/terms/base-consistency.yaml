@@ -11,7 +11,8 @@ aliases:
 - base_consistency
 short: 'מודל שמוותר על עקביות מיידית לטובת זמינות: המערכת תמיד עונה, והנתונים מתיישרים בין העותקים עם הזמן. הניגוד של ACID בעולם ה-NoSQL.'
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - acid
 - cap-theorem

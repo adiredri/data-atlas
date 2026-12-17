@@ -1,0 +1,23 @@
+id: htap
+en: HTAP
+he: עיבוד תפעולי ואנליטי משולב
+kind: term
+domains:
+- architecture
+- storage
+tier: 3
+icon: null
+aliases:
+- hybrid transactional analytical processing
+short: "מערכת שמנסה לשרת גם עומס תפעולי (OLTP) וגם אנליטי (OLAP) על אותם נתונים, לרוב עם עותק שורות ועותק עמודות."
+long: null
+lessons:
+- m26-l6
+see:
+- oltp-olap
+- row-oriented-storage
+- columnar-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

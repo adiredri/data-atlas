@@ -11,7 +11,8 @@ aliases:
 - שורתי
 short: שומר כל שורה שלמה יחד. מתאים למערכות תפעוליות שקוראות וכותבות רשומה אחת בכל פעם.
 long: null
-lessons: []
+lessons:
+- m26-l6
 see:
 - columnar-storage
 - oltp-olap

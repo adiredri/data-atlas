@@ -10,7 +10,8 @@ aliases:
 - snapshot
 short: כל קורא רואה את הנתונים כפי שהיו ברגע שהחל, גם כשאחרים כותבים במקביל. קוראים וכותבים לא חוסמים זה את זה.
 long: null
-lessons: []
+lessons:
+- m26-l2
 see:
 - mvcc
 - acid

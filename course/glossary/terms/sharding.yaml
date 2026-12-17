@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: פיצול בסיס נתונים לכמה בסיסים לפי מפתח, כך שכל אחד מחזיק חלק מהנתונים. מגדיל קיבולת, אבל מסבך joins וטרנזקציות.
 long: null
-lessons: []
+lessons:
+- m26-l4
 see:
 - partitioning
 - consistent-hashing

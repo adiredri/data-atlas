@@ -12,7 +12,8 @@ aliases:
 short: מבנה עזר שמאיץ חיפוש בטבלה לפי עמודה, כמו אינדקס בסוף ספר. במחסני נתונים עמודתיים מחליפים אותו
   לרוב בסידור ובדילוג על קבצים.
 long: null
-lessons: []
+lessons:
+- m26-l1
 see:
 - partitioning
 - clustering

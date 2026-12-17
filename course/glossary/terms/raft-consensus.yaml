@@ -14,7 +14,8 @@ aliases:
 - raft_consensus
 short: אלגוריתם שמאפשר לצמתים במערכת מבוזרת להסכים על ערך או על מנהיג גם כשחלקם נופלים. עומד מאחורי KRaft ב-Kafka וב-etcd.
 long: null
-lessons: []
+lessons:
+- m26-l3
 see:
 - apache-kafka
 - replication

@@ -11,7 +11,8 @@ aliases:
 - database_replica
 short: עותק של בסיס נתונים תפעולי שמתעדכן אוטומטית מהראשי. שולפים ממנו נתונים כדי לא להעמיס על המערכת החיה.
 long: null
-lessons: []
+lessons:
+- m26-l3
 see:
 - replication
 - change-data-capture-log

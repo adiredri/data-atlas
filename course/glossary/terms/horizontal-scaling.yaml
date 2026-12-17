@@ -10,7 +10,8 @@ aliases:
 - horizontal_scaling
 short: הוספת מכונות נוספות כדי לשאת עומס. כמעט בלתי מוגבלת, אבל דורשת עיבוד מבוזר ומורכבות של תיאום.
 long: null
-lessons: []
+lessons:
+- m26-l4
 see:
 - vertical-scaling
 - autoscaling

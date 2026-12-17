@@ -1,0 +1,20 @@
+id: memtable
+en: Memtable
+he: טבלת זיכרון
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases: []
+short: "המבנה בזיכרון ב-LSM tree שבו כתיבות חדשות מחכות, ממוינות, עד שהן נשטפות לדיסק כקובץ בלתי משתנה."
+long: null
+lessons:
+- m26-l1
+see:
+- lsm-tree
+- write-ahead-log
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

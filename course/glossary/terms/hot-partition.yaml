@@ -1,0 +1,24 @@
+id: hot-partition
+en: Hot partition
+he: שבר חם
+kind: term
+domains:
+- architecture
+- storage
+tier: 3
+icon: null
+aliases:
+- hot shard
+- hotspot
+short: "חלוקה או שבר שמקבלים הרבה יותר עומס מהאחרים, למשל בגלל מפתח עוקב כמו חותמת זמן או מפתח פופולרי במיוחד."
+long: null
+lessons:
+- m26-l4
+see:
+- sharding
+- partition-key
+- data-skew
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -12,7 +12,8 @@ aliases:
 - redo log
 short: המסד כותב כל שינוי ליומן לפני שהוא מבצע אותו, כדי לשחזר אחרי קריסה. גם המקור ל-CDC מבוסס יומן.
 long: null
-lessons: []
+lessons:
+- m26-l1
 see:
 - transaction-log
 - change-data-capture-log

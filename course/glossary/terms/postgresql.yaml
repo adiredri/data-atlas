@@ -11,7 +11,8 @@ aliases:
 - פוסטגרס
 short: מסד הנתונים הפתוח הפופולרי ביותר. מקור נפוץ ל-CDC ובסיס למערכות תפעוליות.
 long: null
-lessons: []
+lessons:
+- m26-l1
 see:
 - relational-database
 - cdc

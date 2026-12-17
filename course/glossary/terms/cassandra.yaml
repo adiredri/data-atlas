@@ -10,7 +10,8 @@ aliases:
 - cassandra
 short: מסד NoSQL מבוזר לכתיבה בקצב גבוה ולזמינות גבוהה. מתאים לעומסים תפעוליים אדירים, פחות לשאילתות אנליטיות.
 long: null
-lessons: []
+lessons:
+- m26-l1
 see:
 - nosql
 - cap-theorem

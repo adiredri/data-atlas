@@ -12,7 +12,8 @@ aliases:
 short: 'משפחה של מסדים שאינם בנויים על טבלאות קשיחות: מסמכים (MongoDB), מפתח-ערך (Redis), עמודות רחבות
   (Cassandra) וגרפים.'
 long: null
-lessons: []
+lessons:
+- m26-l5
 see:
 - mongodb
 - redis

@@ -10,7 +10,8 @@ aliases:
 - vertical_scaling
 short: 'הגדלת מכונה קיימת: יותר CPU וזיכרון. פשוטה, אבל יש תקרה ונקודת כשל יחידה.'
 long: null
-lessons: []
+lessons:
+- m26-l4
 see:
 - horizontal-scaling
 - scalability
