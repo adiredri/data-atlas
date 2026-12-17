@@ -124,6 +124,13 @@ export function MissingList({ role, readiness }: { role: RoleDef; readiness: Rea
 
 export function WeeklyChart({ weeks, goalMinutes }: { weeks: WeeklyRow[]; goalMinutes: number }) {
   const max = Math.max(goalMinutes, ...weeks.map((w) => w.minutes), 1);
+  if (weeks.every((w) => w.minutes === 0))
+    return (
+      <div className="grid h-full min-h-28 content-center justify-items-center gap-1 text-center">
+        <b>עוד אין פעילות להציג</b>
+        <p className="text-xs text-t2">אחרי השיעור הראשון יופיע כאן הקצב השבועי. יעד שבועי: {goalMinutes} דקות.</p>
+      </div>
+    );
   return (
     <div className="grid gap-2">
       <ul className="m-0 grid h-28 list-none grid-flow-col auto-cols-fr items-end gap-1.5 p-0" aria-label="דקות לימוד בשמונה השבועות האחרונים">

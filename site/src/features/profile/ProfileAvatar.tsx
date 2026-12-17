@@ -4,8 +4,8 @@ import { AVATAR_PRESETS, avatarUrl } from '@/platform/profile';
 
 const GLYPHS: LucideIcon[] = [Compass, MapIcon, Mountain, Anchor, Sailboat, Telescope, Orbit, Rocket, Database, Layers, Boxes, Binary, Cpu, Cloud, Terminal, GitBranch, Workflow, BarChart3, Zap, Sparkles, Waves, Leaf, Sprout, Globe];
 const TONE = ['bg-pri-s text-pri-ink', 'bg-t1 text-bg', 'bg-pri text-on-pri', 'bg-s2 text-t1'] as const;
-const SIZE = { sm: 'size-9', md: 'size-12', lg: 'size-24 sm:size-28', xl: 'size-32' } as const;
-const GLYPH_SIZE = { sm: 'size-4', md: 'size-5', lg: 'size-10', xl: 'size-12' } as const;
+const SIZE = { sm: 'size-9', md: 'size-12', lg: 'size-24 sm:size-28', xl: 'size-24' } as const;
+const GLYPH_SIZE = { sm: 'size-4', md: 'size-5', lg: 'size-10', xl: 'size-10' } as const;
 
 export function presetIndex(id: string): number {
   const i = AVATAR_PRESETS.indexOf(id);

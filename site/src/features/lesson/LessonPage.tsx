@@ -41,6 +41,12 @@ function usePart(lesson: Lesson, started: number): [number, (n: number) => void]
   return [part, set];
 }
 
+/** The title for the narrow phone bar: the part before the first colon or dash, so it fits on one line. */
+export function shortTitle(t: string): string {
+  const head = t.split(/\s[-–—]\s|:\s/)[0]!.trim();
+  return head.length >= 6 ? head : t;
+}
+
 /** The lesson's parts as one segmented bar. A finished part is navy, the open one is half-filled, every part is a button. */
 function PartBar({ labels, part, onGo }: { labels: string[]; part: number; onGo: (n: number) => void }) {
   return (
@@ -146,13 +152,13 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   };
 
   return (
-    <article className="mx-auto grid min-w-0 max-w-page grid-cols-[minmax(0,1fr)] gap-4">
+    <article className="me-auto grid w-full min-w-0 max-w-lesson grid-cols-[minmax(0,1fr)] gap-4">
       <PhoneNavBar
         close
         heading
         to={`/path/${lesson.module}`}
         backLabel="סגירה וחזרה לפרק"
-        title={<IsoNode>{lesson.title_he}</IsoNode>}
+        title={<IsoNode>{shortTitle(lesson.title_he)}</IsoNode>}
         end={
           <span className="text-sm font-semibold tabular-nums text-t2" aria-hidden="true">
             {part}/{labels.length}
@@ -175,8 +181,8 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
         <PartBar labels={labels} part={part} onGo={setPart} />
       </header>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_var(--container-menu)]">
-        <div className="mx-auto grid w-full min-w-0 max-w-prose grid-cols-[minmax(0,1fr)] gap-4 lg:text-md">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,var(--container-read))_var(--container-menu)]">
+        <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-4 lg:text-md">
           {part === 1 && (
             <div className="flex flex-wrap items-center gap-2">
               <p className="me-auto text-sm text-t2" dir="ltr" lang="en">
@@ -210,22 +216,22 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             <Surface className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">{body(section)}</Surface>
           </SectionShell>
 
-          <nav aria-label="ניווט בין חלקי השיעור" className="sticky bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] z-10 -mx-1 flex gap-3 bg-bg/90 px-1 py-2.5 backdrop-blur-glass lg:bottom-0">
-            <Button variant="secondary" className="flex-1 !bg-fill !text-t1" disabled={part === 1} onClick={() => setPart(part - 1)} icon={<IconBack className="size-4" />}>
+          <nav aria-label="ניווט בין חלקי השיעור" className="sticky bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] z-10 -mx-1 flex items-center justify-between gap-3 bg-bg/90 px-1 py-2.5 backdrop-blur-glass lg:bottom-0">
+            <Button variant="secondary" className="!bg-fill !text-t1" disabled={part === 1} onClick={() => setPart(part - 1)} icon={<IconBack className="size-4" />}>
               הקודם
             </Button>
             {last ? (
               st?.completed ? (
-                <Button variant="secondary" className="flex-[1.6]" icon={<Undo2 className="size-4" aria-hidden="true" />} onClick={() => progress.uncomplete(lesson.id)}>
+                <Button variant="secondary" icon={<Undo2 className="size-4" aria-hidden="true" />} onClick={() => progress.uncomplete(lesson.id)}>
                   בטל סימון כהושלם
                 </Button>
               ) : (
-                <Button variant="brand" className="flex-[1.6]" icon={<Check className="size-4" aria-hidden="true" />} onClick={() => progress.complete(lesson.id)}>
+                <Button variant="brand" icon={<Check className="size-4" aria-hidden="true" />} onClick={() => progress.complete(lesson.id)}>
                   סיימתי את השיעור
                 </Button>
               )
             ) : (
-              <Button className="flex-[1.6]" onClick={() => setPart(part + 1)} icon={<IconForward className="size-4" />}>
+              <Button onClick={() => setPart(part + 1)} icon={<IconForward className="size-4" />}>
                 הבא
               </Button>
             )}

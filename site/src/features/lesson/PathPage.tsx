@@ -40,6 +40,20 @@ export default function PathPage({ params }: { params: { module?: string } }) {
   if (res.status === 'loading') return <SkeletonBlock lines={8} />;
   if (res.status === 'error') return <EmptyState icon={<MapIcon />} title="לא הצלחנו לטעון את המסלול" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={() => location.reload()}>נסה שוב</Button>} />;
 
+  if (params.module && !modules.some((m) => m.id === params.module))
+    return (
+      <EmptyState
+        icon={<MapIcon />}
+        title="הפרק הזה לא נמצא"
+        hint="ייתכן שהקישור ישן. חזרו למפת הלמידה."
+        action={
+          <AppLink to="/path">
+            <Button tabIndex={-1}>למפת הלמידה</Button>
+          </AppLink>
+        }
+      />
+    );
+
   const selId = params.module && modules.some((m) => m.id === params.module) ? params.module : (next?.module.id ?? ordered[0]?.id ?? 'm-1');
   const sel = modules.find((m) => m.id === selId)!;
   const seq = lessonSequence(modules);

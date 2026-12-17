@@ -146,7 +146,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-6 py-6 lg:py-10">
+    <div className="mx-auto grid max-w-5xl gap-6 pb-24 pt-2 lg:pb-12 lg:pt-6">
       <PhoneNavBar title="הגדרות" heading to="/me" />
       <header className="grid gap-1">
         <h1 className="m-0 hidden text-3xl lg:block font-bold text-t1">הגדרות</h1>
