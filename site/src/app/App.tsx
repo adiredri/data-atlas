@@ -150,6 +150,7 @@ function Shell() {
           </>
         }
         sidebarFooter={SidebarProfile ? <SidebarProfile /> : undefined}
+        collapsedFooter={SidebarProfile ? <SidebarProfile collapsed /> : undefined}
         scrolled={scrolled}
       >
         {crumbs && <Breadcrumbs items={crumbs} className="mb-3" />}

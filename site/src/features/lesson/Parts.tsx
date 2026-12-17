@@ -242,10 +242,8 @@ export function CodeRefs({ refs }: { refs: Lesson['code_refs'] }) {
 export function SectionShell({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
   return (
     <section id={`sec-${id}`} data-section={n} aria-labelledby={`h-${id}`} className="scroll-mt-24 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3.5">
-      <h2 id={`h-${id}`} className="flex items-baseline gap-2.5 text-xl font-semibold">
-        <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-s2 text-sm text-t2">
-          {n}
-        </span>
+      <h2 id={`h-${id}`} className="text-xl font-bold tracking-tight">
+        <span className="sr-only">חלק {n}: </span>
         <IsoNode>{title}</IsoNode>
       </h2>
       {children}

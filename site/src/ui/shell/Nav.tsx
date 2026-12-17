@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { ChevronLeft, Search } from 'lucide-react';
+import { useId, type ReactNode } from 'react';
+import { ChevronLeft, PanelRight, Search } from 'lucide-react';
 import { cn } from '../cn';
 import { AppLink } from '../link';
 import { IsoNode } from '../bidi';
@@ -13,35 +13,99 @@ export interface NavItem {
   to: string;
   /** the sidebar heading this item sits under; items without one stay at the top */
   group?: string;
+  /** the colour of the icon tile in the sidebar */
+  tone?: Tone;
 }
 
-/** The mark: a compass rose in a ring, drawn with currentColor so it follows the theme (navy on white, light navy on black). */
+/** The mark: a globe (an atlas) with three connected dots, like tables joined by a pipeline, on a navy rounded square. A brand mark keeps its colours in both themes. */
 export function BrandMark({ className }: { className?: string }) {
+  const id = useId();
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={cn('size-6 shrink-0 text-pri', className)} fill="none" stroke="currentColor" strokeWidth="1.5">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 3.5 14 12 12 20.5 10 12Z" fill="currentColor" stroke="none" />
-      <path d="M3.5 12H20.5" strokeLinecap="round" />
+    <svg aria-hidden="true" viewBox="0 0 32 32" className={cn('size-6 shrink-0', className)}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--logo-a)" />
+          <stop offset="1" stopColor="var(--logo-b)" />
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="9" fill={`url(#${id})`} />
+      <circle cx="16" cy="16" r="9.2" fill="none" stroke="var(--logo-ink)" strokeOpacity=".92" strokeWidth="1.7" />
+      <ellipse cx="16" cy="16" rx="4.2" ry="9.2" fill="none" stroke="var(--logo-ink)" strokeOpacity=".5" strokeWidth="1.3" />
+      <path d="M6.8 16h18.4M8.4 11h15.2M8.4 21h15.2" stroke="var(--logo-ink)" strokeOpacity=".35" strokeWidth="1.1" />
+      <path d="M16 6.8 22.2 21 9.8 21Z" fill="none" stroke="var(--logo-hi)" strokeWidth="1.3" strokeLinejoin="round" opacity=".9" />
+      <circle cx="16" cy="6.8" r="2.1" fill="var(--logo-ink)" />
+      <circle cx="22.2" cy="21" r="2.1" fill="var(--logo-hi)" />
+      <circle cx="9.8" cy="21" r="2.1" fill="var(--logo-ink)" />
     </svg>
   );
 }
 
+/** The system colour of an icon tile. Colour is identity only: the label always sits next to it. */
+export type Tone = 'blue' | 'green' | 'orange' | 'red' | 'indigo' | 'teal' | 'pink' | 'purple' | 'yellow' | 'navy';
+const TILE_BG: Record<Tone, string> = {
+  blue: 'bg-sys-blue',
+  green: 'bg-sys-green',
+  orange: 'bg-sys-orange',
+  red: 'bg-sys-red',
+  indigo: 'bg-sys-indigo',
+  teal: 'bg-sys-teal',
+  pink: 'bg-sys-pink',
+  purple: 'bg-sys-purple',
+  yellow: 'bg-sys-yellow',
+  navy: 'bg-pri',
+};
+
+/** The rounded square an area icon sits on (28px in the sidebar). */
+export function NavTile({ tone = 'navy', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
+  return (
+    <span aria-hidden="true" className={cn('grid size-7 shrink-0 place-items-center rounded-sm text-white shadow-1 [&_svg]:size-4', TILE_BG[tone], className)}>
+      {children}
+    </span>
+  );
+}
+
+/** The sidebar button: collapses the sidebar to icons, or (in the top bar) opens it again. */
+export function SidebarToggle({ collapsed, onToggle, className }: { collapsed: boolean; onToggle: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={collapsed ? 'פתיחת סרגל הצד' : 'כיווץ סרגל הצד'}
+      title={collapsed ? 'פתיחת סרגל הצד' : 'כיווץ סרגל הצד'}
+      className={cn('grid size-8 shrink-0 place-items-center rounded-sm border-0 bg-transparent text-t2 motion-state transition-colors hover:bg-fill-2 hover:text-t1', className)}
+    >
+      <PanelRight aria-hidden="true" className="size-5" />
+    </button>
+  );
+}
+
 /**
- * Desktop sidebar: 240px, sticky for the whole page height, grouped under small headings.
- * `footer` is the profile block pinned to the bottom; the nav scrolls on its own when the window is short.
+ * Desktop sidebar: a Mac-style list. Grouped under small headings, each area on a coloured icon tile, the current one in a soft navy pill.
+ * Collapsed (76px) it shows only the tiles, the brand mark on top and the profile at the bottom; a click on a tile opens the area.
+ * The toggle button collapses it; the inline-end edge drags to resize (see AppShell). `footer` is the profile block pinned to the bottom.
  */
 export function Sidebar({
   items,
   activeId,
   brand = 'אטלס הדאטה',
   footer,
+  collapsed = false,
+  onToggle,
+  onItemClick,
   className,
+  children,
 }: {
   items: NavItem[];
   activeId?: string;
   brand?: string;
   footer?: ReactNode;
+  collapsed?: boolean;
+  onToggle?: () => void;
+  /** called after a click on an area (in the icon rail it opens the sidebar; over the page it closes it) */
+  onItemClick?: () => void;
   className?: string;
+  /** the resize handle */
+  children?: ReactNode;
 }) {
   const groups: Array<{ name?: string; items: NavItem[] }> = [];
   for (const it of items) {
@@ -50,82 +114,97 @@ export function Sidebar({
     else groups.push({ name: it.group, items: [it] });
   }
   return (
-    <aside data-chrome="sidebar" className={cn('flex flex-col px-2.5 pt-3', className)}>
-      <AppLink to="/" className="flex items-center gap-2 rounded-md px-2 pt-1 pb-4 text-t1 no-underline">
-        <BrandMark />
-        <span className="text-md font-display font-bold">{brand}</span>
-      </AppLink>
-      <nav aria-label="אזורי האתר" className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pb-3">
+    <aside data-chrome="sidebar" data-collapsed={collapsed || undefined} className={cn('relative flex flex-col overflow-hidden bg-glass px-3 pt-3.5', className)}>
+      <div className={cn('flex gap-2', collapsed ? 'flex-col items-center pb-2' : 'items-center pb-3')}>
+        <AppLink to="/" aria-label={brand} className="flex min-w-0 items-center gap-2.5 rounded-sm px-1.5 text-t1 no-underline">
+          <BrandMark className="size-7" />
+          {!collapsed && <span className="truncate text-md font-bold">{brand}</span>}
+        </AppLink>
+      </div>
+      <nav aria-label="אזורי האתר" className="flex min-h-0 flex-1 flex-col gap-1 overflow-x-hidden overflow-y-auto pb-3 [scrollbar-width:none]">
         {groups.map((g, gi) => (
           <div key={g.name ?? gi} role="group" aria-label={g.name} className="flex flex-col gap-0.5">
-            {g.name && <p className="m-0 px-2.5 pb-1 text-xs font-semibold text-t2">{g.name}</p>}
+            {g.name &&
+              (collapsed ? (
+                <span aria-hidden="true" className="mx-3 my-2 h-px bg-bd" />
+              ) : (
+                <p className="m-0 px-2.5 pt-3.5 pb-1.5 text-xs font-semibold whitespace-nowrap text-t2">{g.name}</p>
+              ))}
             {g.items.map((it) => {
               const current = it.id === activeId;
               return (
                 <AppLink
                   key={it.id}
                   to={it.to}
+                  onClick={onItemClick}
+                  title={collapsed ? it.label : undefined}
+                  aria-label={collapsed ? it.label : undefined}
                   aria-current={current ? 'page' : undefined}
                   className={cn(
-                    'motion-press flex items-center gap-2.5 rounded-sm border-s-2 px-2.5 py-2 text-base no-underline transition-colors [&_svg]:size-4.5 [&_svg]:shrink-0',
-                    current ? 'border-pri bg-pri-s font-semibold text-pri-ink' : 'border-transparent text-t2 hover:bg-s2 hover:text-t1',
+                    'motion-state flex h-10 items-center gap-3 rounded-sm px-1.5 text-base whitespace-nowrap no-underline transition-colors',
+                    collapsed && 'justify-center',
+                    current ? 'bg-pri-s font-semibold text-pri-ink' : 'text-t1 hover:bg-fill-2',
                   )}
                 >
-                  {it.icon}
-                  {it.label}
+                  <NavTile tone={it.tone}>{it.icon}</NavTile>
+                  {!collapsed && <span className="truncate">{it.label}</span>}
                 </AppLink>
               );
             })}
           </div>
         ))}
       </nav>
-      {footer && <div className="border-t border-bd py-3">{footer}</div>}
+      {(footer || onToggle) && (
+        <div className={cn('flex items-center gap-1 border-t border-bd py-3', collapsed && 'justify-center')}>
+          <div className="min-w-0 flex-1">{footer}</div>
+          {onToggle && !collapsed && <SidebarToggle collapsed={false} onToggle={onToggle} />}
+        </div>
+      )}
+      {children}
     </aside>
   );
 }
 
-/** Phone bottom bar with five areas. Respects the iPhone safe area. */
+/** Phone bottom bar: a floating glass pill with five tabs. The current tab is a soft navy capsule. Respects the iPhone safe area. */
 export function TabBar({ items, activeId, className }: { items: NavItem[]; activeId?: string; className?: string }) {
   return (
-    <nav
-      aria-label="ניווט ראשי"
-      data-chrome="tabbar"
-      className={cn(
-        'grid grid-cols-5 border-t border-bd bg-glass px-1 pt-1.5 backdrop-blur-glass safe-pb',
-        className,
-      )}
-    >
-      {items.map((it) => {
-        const current = it.id === activeId;
-        return (
-          <AppLink
-            key={it.id}
-            to={it.to}
-            aria-current={current ? 'page' : undefined}
-            className={cn(
-              'flex min-h-touch flex-col items-center justify-center gap-0.5 rounded-md text-xs font-semibold no-underline [&_svg]:size-5.5',
-              current ? 'text-pri-ink' : 'text-t2',
-            )}
-          >
-            {it.icon}
-            {it.label}
-          </AppLink>
-        );
-      })}
+    <nav aria-label="ניווט ראשי" data-chrome="tabbar" className={cn('pointer-events-none px-3.5 pb-2 safe-pb', className)}>
+      <div className="pointer-events-auto flex h-16 items-center justify-around rounded-full border border-glass-b bg-glass px-1 shadow-2 backdrop-blur-glass backdrop-saturate-180">
+        {items.map((it) => {
+          const current = it.id === activeId;
+          return (
+            <AppLink
+              key={it.id}
+              to={it.to}
+              aria-current={current ? 'page' : undefined}
+              className={cn(
+                'motion-state relative flex min-h-touch min-w-14 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1 text-xs font-semibold no-underline transition-colors [&_svg]:size-6',
+                current ? 'bg-pri-s text-pri-ink' : 'text-t2',
+              )}
+            >
+              {it.icon}
+              {it.label}
+            </AppLink>
+          );
+        })}
+      </div>
     </nav>
   );
 }
 
-/** The top bar: matte glass, a search field that opens the command palette, and slots for actions. */
+/** The top bar: translucent glass, a round search field that opens the command palette (no keyboard hint: Windows users do not know it), and slots for round actions. */
 export function TopBar({
+  leading,
   onSearch,
-  showShortcut,
   actions,
   scrolled,
   brandOnPhone,
   className,
 }: {
+  /** a control before the search field (the sidebar button while the sidebar is collapsed) */
+  leading?: ReactNode;
   onSearch: () => void;
+  /** kept for the old call sites; the hint is gone */
   showShortcut?: boolean;
   actions?: ReactNode;
   /** adds the hairline under the bar once the page has scrolled */
@@ -136,12 +215,13 @@ export function TopBar({
   return (
     <header
       className={cn(
-        'sticky top-0 z-30 flex items-center gap-2.5 border-b px-3.5 py-2.5 backdrop-blur-glass backdrop-saturate-150 safe-pt safe-ps safe-pe',
-        ' bg-glass motion-state transition-[border-color]',
+        'sticky top-0 z-30 flex items-center gap-2.5 border-b px-3.5 py-2.5 backdrop-blur-glass backdrop-saturate-180 safe-pt safe-ps safe-pe',
+        'bg-glass motion-state transition-[border-color]',
         scrolled ? 'border-bd' : 'border-transparent',
         className,
       )}
     >
+      {leading}
       {brandOnPhone && (
         <AppLink to="/" aria-label="אטלס הדאטה, לדף הבית" className="shrink-0 no-underline">
           <BrandMark />
@@ -150,14 +230,13 @@ export function TopBar({
       <button
         type="button"
         onClick={onSearch}
-        aria-keyshortcuts="Meta+K Control+K /"
-        className="flex min-h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-md border border-bd bg-s2 px-2.5 text-start text-sm text-t2 lg:min-h-ctl"
+        aria-keyshortcuts="Control+K /"
+        className="flex h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-full border-0 bg-fill px-3.5 text-start text-base text-t2 motion-state transition-colors hover:bg-pri-s lg:h-ctl"
       >
-        <Search className="size-4 shrink-0" aria-hidden="true" />
+        <Search className="size-4.5 shrink-0" aria-hidden="true" />
         <span className="flex-1 truncate">חיפוש מונח, כלי או שיעור</span>
-        {showShortcut && <kbd className="ms-auto rounded-sm border border-bd px-1.5 text-xs [direction:ltr]">⌘K</kbd>}
       </button>
-      <div className="ms-auto flex items-center gap-1.5">{actions}</div>
+      <div className="ms-auto flex items-center gap-2">{actions}</div>
     </header>
   );
 }

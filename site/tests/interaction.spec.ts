@@ -63,11 +63,13 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test('theme menu switches data-theme', async ({ page }) => {
+  test('the theme is chosen in the accessibility panel, not in the avatar menu', async ({ page }) => {
     await page.goto('/');
     await ready(page);
     await page.getByRole('button', { name: 'התחברות והגדרות' }).click();
-    await page.getByRole('menuitem', { name: 'לילה' }).click();
+    await expect(page.getByRole('button', { name: 'לילה' })).toHaveCount(0);
+    await page.getByRole('menuitem', { name: /נראות ונגישות/ }).click();
+    await page.getByRole('radio', { name: 'לילה' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
@@ -122,8 +124,8 @@ test.describe('phone', () => {
     await page.goto('/');
     await ready(page);
     const bar = page.getByRole('navigation', { name: 'ניווט ראשי' });
-    await expect(bar.getByRole('link')).toHaveText(['בית', 'מסלול', 'זירה', 'מילון', 'אני']);
-    await bar.getByRole('link', { name: 'אני' }).click();
+    await expect(bar.getByRole('link')).toHaveText(['בית', 'מסלול', 'זירה', 'מילון', 'חשבון']);
+    await bar.getByRole('link', { name: 'חשבון' }).click();
     await expect(page).toHaveURL(/\/me$/);
     expect(problems).toEqual([]);
   });

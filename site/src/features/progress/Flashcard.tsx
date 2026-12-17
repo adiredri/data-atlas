@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Check, Eye, X } from 'lucide-react';
+import { Check, Eye, RotateCcw } from 'lucide-react';
 import { AppLink, Button, IsoNode } from '@/ui';
+import { Segs } from '@/ui/kit';
 import type { ReviewCard } from './lib/review';
 import { Panel } from './Frame';
 
@@ -13,14 +14,17 @@ export function Flashcard({ card, position, total, onGrade }: { card: ReviewCard
   const [ticked, setTicked] = useState<number[]>([]);
   return (
     <Panel>
-      <p className="text-sm text-t2" aria-live="polite">
-        כרטיס {position} מתוך {total}
-      </p>
-      <h2 className="text-lg font-semibold leading-snug">
+      <div className="flex items-center gap-3">
+        <Segs total={total} done={position - 1} />
+        <p className="shrink-0 text-sm text-t2" aria-live="polite">
+          כרטיס {position} מתוך {total}
+        </p>
+      </div>
+      <h2 className="mt-2 text-center text-xl font-bold leading-snug">
         <IsoNode>{card.front}</IsoNode>
       </h2>
       {card.sub && (
-        <p className="text-sm text-t2">
+        <p className="text-center text-sm text-t2">
           <IsoNode>{card.sub}</IsoNode>
         </p>
       )}
@@ -59,11 +63,11 @@ export function Flashcard({ card, position, total, onGrade }: { card: ReviewCard
             )}
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <Button variant="danger" onClick={() => onGrade(false, ticked.length)} icon={<X className="size-4" aria-hidden="true" />}>
+            <Button variant="secondary" onClick={() => onGrade(false, ticked.length)} icon={<RotateCcw className="size-4" aria-hidden="true" />}>
               לא ידעתי
             </Button>
             <Button variant="primary" onClick={() => onGrade(true, ticked.length)} icon={<Check className="size-4" aria-hidden="true" />}>
-              ידעתי
+              זכרתי
             </Button>
           </div>
         </div>

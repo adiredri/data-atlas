@@ -6,7 +6,7 @@ import { IsoNode } from './bidi';
 export type QuizState = 'idle' | 'selected' | 'correct' | 'wrong';
 
 const STATE: Record<QuizState, { box: string; key: string }> = {
-  idle: { box: 'border-bd bg-s1', key: 'border-bd' },
+  idle: { box: 'border-transparent bg-s1 shadow-1', key: 'border-transparent bg-fill text-t2' },
   selected: { box: 'border-pri bg-pri-s', key: 'border-pri bg-pri text-on-pri' },
   correct: { box: 'border-ok bg-ok-s', key: 'border-ok bg-ok text-on-brand' },
   wrong: { box: 'border-bad bg-bad-s', key: 'border-bad bg-bad text-on-brand' },
@@ -55,12 +55,12 @@ export function QuizOption({
         disabled={disabled}
         onClick={onSelect}
         className={cn(
-          'motion-state flex min-h-touch w-full items-center gap-2.5 rounded-lg border-[length:var(--bw-strong)] px-3 py-2.5 text-start text-base transition-colors',
+          'motion-state flex min-h-touch w-full items-center gap-3 rounded-xl border-[length:var(--bw-strong)] px-3.5 py-3 text-start text-base transition-colors',
           s.box,
           'disabled:cursor-default',
         )}
       >
-        <span className={cn('grid size-6 shrink-0 place-items-center rounded-sm border-[length:var(--bw-strong)] text-xs font-semibold', s.key)}>
+        <span className={cn('grid size-7 shrink-0 place-items-center rounded-sm border-[length:var(--bw-strong)] text-xs font-semibold', s.key)}>
           {state === 'correct' ? <Check className="size-3.5" aria-hidden="true" /> : state === 'wrong' ? <X className="size-3.5" aria-hidden="true" /> : letter}
         </span>
         <span className="flex-1"><IsoNode>{children}</IsoNode></span>
@@ -68,7 +68,7 @@ export function QuizOption({
         {state === 'wrong' && <span className="sr-only">תשובה שגויה</span>}
       </button>
       {explanation && (state === 'correct' || state === 'wrong') && (
-        <p role="status" className={cn('ps-9 text-sm', state === 'correct' ? 'text-ok-ink' : 'text-bad-ink')}>
+        <p role="status" className={cn('ps-10 text-sm', state === 'correct' ? 'text-ok-ink' : 'text-bad-ink')}>
           <IsoNode>{explanation}</IsoNode>
         </p>
       )}
@@ -79,10 +79,10 @@ export function QuizOption({
 export type CalloutKind = 'tip' | 'trap' | 'interview' | 'repo';
 
 const CALLOUT: Record<CalloutKind, { title: string; box: string; icon: ReactNode }> = {
-  tip: { title: 'טיפ', box: 'border-pri bg-pri-s', icon: <Lightbulb className="size-4.5" /> },
-  trap: { title: 'מלכודת נפוצה', box: 'border-warn bg-warn-s', icon: <TriangleAlert className="size-4.5" /> },
-  interview: { title: 'בראיון', box: 'border-vio bg-s2', icon: <MessageSquareQuote className="size-4.5" /> },
-  repo: { title: 'מהפרויקט', box: 'border-ok bg-ok-s', icon: <Package className="size-4.5" /> },
+  tip: { title: 'טיפ', box: 'bg-pri-s', icon: <Lightbulb className="size-4.5" /> },
+  trap: { title: 'מלכודת נפוצה', box: 'bg-warn-s', icon: <TriangleAlert className="size-4.5" /> },
+  interview: { title: 'בראיון', box: 'bg-fill-2', icon: <MessageSquareQuote className="size-4.5" /> },
+  repo: { title: 'בפרויקט שלנו', box: 'bg-pri-s', icon: <Package className="size-4.5" /> },
 };
 
 /**
@@ -92,8 +92,8 @@ const CALLOUT: Record<CalloutKind, { title: string; box: string; icon: ReactNode
 export function Callout({ kind, title, children, className }: { kind: CalloutKind; title?: string; children: ReactNode; className?: string }) {
   const c = CALLOUT[kind];
   return (
-    <aside className={cn('flex gap-2.5 rounded-lg border-s-3 p-3 text-sm', c.box, className)} aria-label={title ?? c.title}>
-      <span aria-hidden="true" className="mt-0.5 shrink-0 text-t2">
+    <aside className={cn('flex gap-3 rounded-xl p-4 text-sm', c.box, className)} aria-label={title ?? c.title}>
+      <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-sm bg-pri text-on-pri">
         {c.icon}
       </span>
       <div className="min-w-0">
