@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { matchScore } from '@/ui';
 import AppearanceMenu from './AppearanceMenu';
@@ -18,8 +18,8 @@ const ENTRIES = [
 const manifest: FeatureManifest = {
   id: 'prefs',
   routes: [
-    { path: '/me/appearance', area: 'me', title: 'נראות ונגישות', component: lazy(() => import('./AppearancePage')) },
-    { path: '/accessibility', area: null, title: 'הצהרת נגישות', component: lazy(() => import('./AccessibilityStatement')) },
+    { path: '/me/appearance', area: 'me', title: 'נראות ונגישות', component: lazyRoute(() => import('./AppearancePage')) },
+    { path: '/accessibility', area: null, title: 'הצהרת נגישות', component: lazyRoute(() => import('./AccessibilityStatement')) },
   ],
   search: [
     {

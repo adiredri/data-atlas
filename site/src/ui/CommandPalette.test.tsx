@@ -28,7 +28,7 @@ describe('CommandPalette', () => {
     fireEvent.keyDown(box, { key: 'Enter' }); // the results for "python" have not arrived yet
     expect(onSelect).not.toHaveBeenCalled();
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(40);
+      await vi.advanceTimersByTimeAsync(160); // the 120 ms typing pause plus the search
     });
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onSelect.mock.calls[0]![0]).toMatchObject({ to: '/python' });

@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import type { SearchResult } from '@/ui';
 import { rank } from '@/ui';
@@ -30,13 +30,13 @@ const problemSearch = {
 const manifest: FeatureManifest = {
   id: 'arena',
   routes: [
-    { path: '/arena', area: 'arena', title: 'זירה', component: lazy(() => import('./ArenaPage')) },
+    { path: '/arena', area: 'arena', title: 'זירה', component: lazyRoute(() => import('./ArenaPage')) },
     {
       path: '/arena/:id',
       area: 'arena',
       title: (p) => `שאלה ${p.id ?? ''}`,
       crumbs: (p) => [{ label: 'זירה', to: '/arena' }, { label: p.id ?? '' }],
-      component: lazy(() => import('./ProblemPage')),
+      component: lazyRoute(() => import('./ProblemPage')),
     },
   ],
   search: [problemSearch],

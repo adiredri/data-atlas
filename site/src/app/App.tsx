@@ -1,12 +1,12 @@
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Direction } from 'radix-ui';
 import { BrowserRouter, Link, Navigate, useLocation, useNavigate } from 'react-router';
+import type { MouseEvent } from 'react';
 import { LogIn } from 'lucide-react';
 import {
   AppShell,
   BrandMark,
   Breadcrumbs,
-  CommandPalette,
   DeviceProvider,
   IconButton,
   LinkProvider,
@@ -24,11 +24,48 @@ import { navProvider } from './navSearch';
 import { AreaPlaceholder, NotFound } from './pages/Placeholders';
 import { PageErrorBoundary } from './PageErrorBoundary';
 import { matchRoute, normalizePath, resolveTitle } from './router';
+import { transitionKind, withTransition } from './transition';
 
 const SITE = 'אטלס הדאטה';
 
+// the palette opens on a key or a click, so its code is fetched then (or when the pointer nears the search button)
+const loadPalette = () => import('@/ui/CommandPalette');
+const CommandPalette = lazy(() => loadPalette().then((m) => ({ default: m.CommandPalette })));
+
 /** Router-aware link for the UI library: client-side navigation, and an external-looking `to` is refused. */
-const renderLink = ({ to, ...rest }: LinkProps) => <Link to={isInternalPath(to) ? to : '/'} {...rest} />;
+function RouterLink({ to, onClick, onPointerEnter, onFocus, ...rest }: LinkProps) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const target = isInternalPath(to) ? to : '/';
+
+  /** Fetches the page's code ahead of the click, so the click renders at once instead of showing the skeleton. */
+  const prefetch = () => matchRoute(normalizePath((target.split(/[?#]/)[0] ?? '')), registry.routes)?.def.component.preload();
+
+  const click = (e: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(e);
+    const plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && (!rest.target || rest.target === '_self') && !rest.download;
+    if (e.defaultPrevented || !plain || (target.split(/[?#]/)[0] ?? '') === pathname) return;
+    e.preventDefault();
+    withTransition(transitionKind(pathname, target), () => navigate(target));
+  };
+
+  return (
+    <Link
+      to={target}
+      {...rest}
+      onClick={click}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') prefetch();
+        onPointerEnter?.(e);
+      }}
+      onFocus={(e) => {
+        prefetch();
+        onFocus?.(e);
+      }}
+    />
+  );
+}
+const renderLink = (props: LinkProps) => <RouterLink {...props} />;
 
 /** Reserved by the shell until the accounts workstream provides the real ones through its manifest. */
 function DefaultAccountMenu() {
@@ -48,7 +85,13 @@ function Shell() {
   const matched = useMemo(() => matchRoute(path, registry.routes), [path]);
   const area = AREA_BY_PATH.get(path);
   const reserved = RESERVED_PAGES[path];
-  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteOpen, setPaletteState] = useState(false);
+  /** once opened the palette stays mounted (closed), so Radix can play its exit animation */
+  const [paletteSeen, setPaletteSeen] = useState(false);
+  const setPaletteOpen = useCallback((open: boolean) => {
+    if (open) setPaletteSeen(true);
+    setPaletteState(open);
+  }, []);
   const [scrolled, setScrolled] = useState(false);
   const first = useRef(true);
 
@@ -57,6 +100,12 @@ function Shell() {
   const Notifications = registry.slots.notifications;
   const SidebarProfile = registry.slots.sidebarProfile;
   const onMiss = useCallback((q: string) => registry.searchMissHandlers.forEach((h) => h(q)), []);
+
+  // fetch the palette's code when the browser is idle, so the first "/" or click opens it at once
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2000));
+    idle(() => void loadPalette());
+  }, []);
 
   // global shortcuts: "/" and ⌘K / Ctrl+K open the palette
   useEffect(() => {
@@ -73,7 +122,7 @@ function Shell() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [setPaletteOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -159,7 +208,11 @@ function Shell() {
           <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
         </PageErrorBoundary>
       </AppShell>
-      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} providers={providers} onSelect={onSelect} onMiss={onMiss} />
+      {paletteSeen && (
+        <Suspense fallback={null}>
+          <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} providers={providers} onSelect={onSelect} onMiss={onMiss} />
+        </Suspense>
+      )}
       {registry.overlays.map((Overlay, i) => (
         <Overlay key={i} />
       ))}
