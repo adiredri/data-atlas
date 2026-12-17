@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NotebookPen, TextQuote } from 'lucide-react';
-import { useLocation } from 'react-router';
 import { cn, useDevice } from '@/ui';
 import { registerShortcuts } from '@/features/prefs/shortcuts';
 import { captureContext, type GapContext } from './context';
@@ -24,9 +23,8 @@ const SELECTION_ROOT = '#main-content';
  */
 export default function GapOverlay() {
   const device = useDevice();
-  const { pathname } = useLocation();
-  // phone screens with their own bottom action bar (lesson, problem): the round button would cover it
-  const hideFab = device === 'phone' && /^\/(lesson|arena)\/[^/]+/.test(pathname);
+  // a phone has no floating button (it covered cards and the tab bar): the avatar sheet has "חסר לי כאן"
+  const hideFab = device === 'phone';
   const [open, setOpen] = useState(false);
   const [context, setContext] = useState<GapContext>(() => captureContext(null));
   const [initial, setInitial] = useState<OpenGapDetail>({});
@@ -85,24 +83,21 @@ export default function GapOverlay() {
 
   return (
     <>
-      {!hideFab && <div
-        className={cn(
-          'pointer-events-none fixed inset-x-0 z-20 flex justify-end px-3 safe-ps safe-pe',
-          device === 'phone' ? 'bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] pb-3' : 'bottom-0 pb-5',
-        )}
-      >
+      {!hideFab && <div className="pointer-events-none fixed bottom-0 inset-x-0 z-20 flex justify-end px-3 pb-4 safe-ps safe-pe">
+        {/* a small round icon in the corner; the label slides out on hover or focus, so it never sits on top of a card */}
         <button
           type="button"
           onClick={() => openWith({}, window.getSelection())}
           aria-keyshortcuts="Alt+Shift+G"
+          aria-label="חסר לי כאן"
+          title="חסר לי כאן (Alt+Shift+G)"
           className={cn(
-            'motion-press pointer-events-auto inline-flex min-h-touch items-center gap-2 rounded-full border border-bd bg-glass text-sm font-semibold text-t1 shadow-2',
-            device === 'phone' ? 'min-w-touch justify-center px-0' : 'px-4',
-            'backdrop-blur-glass transition-transform hover:bg-s2 active:scale-(--press-scale) lg:min-h-ctl',
+            'group motion-press pointer-events-auto inline-flex h-ctl items-center gap-0 overflow-hidden rounded-full border border-bd bg-glass px-2.5 text-sm font-semibold text-t1 shadow-2',
+            'backdrop-blur-glass transition-[gap,background-color] hover:gap-2 hover:bg-s2 focus-visible:gap-2 active:scale-(--press-scale)',
           )}
         >
-          <NotebookPen className="size-4 text-pri-ink" aria-hidden="true" />
-          <span className={device === 'phone' ? 'sr-only' : undefined}>חסר לי כאן</span>
+          <NotebookPen className="size-4 shrink-0 text-pri-ink" aria-hidden="true" />
+          <span aria-hidden="true" className="max-w-0 whitespace-nowrap opacity-0 transition-[max-width,opacity] group-hover:max-w-32 group-hover:opacity-100 group-focus-visible:max-w-32 group-focus-visible:opacity-100">חסר לי כאן</span>
         </button>
       </div>}
 

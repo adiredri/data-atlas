@@ -8,6 +8,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Two leftover texts still said an account needs an invite code (signup route blurb, friends empty state); they now say username and password.
 
 ### Changed
+- Sizing standard (ADR 0026, UI/UX audit U0): the root font stays 16px on every screen instead of growing to 20-24px on large monitors, so desktop screens show more content instead of bigger letters; body text is 16px everywhere and lesson prose 18px from 1024px. New page primitives `Page` (read / list / split / form widths), `PageHeader`, `SearchField` (max 480px) and `ListToolbar` in `src/ui/Page.tsx`. The "חסר לי כאן" button is a small corner icon on desktop (label on hover) and moved into the avatar sheet on phones, so it no longer covers cards.
 - Signup is open (ADR 0025): anyone can create an account with a username and a password, without an invite link or code. A code is still accepted (admin grants, reserved usernames); a username held by a live invite stays closed without it. Migration `20261217000100_open_signup.sql`, `signup` function updated.
 
 ### Fixed

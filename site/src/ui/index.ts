@@ -22,6 +22,7 @@ export { Spinner } from './Spinner';
 export { Switch } from './Switch';
 export { IconBack, IconForward, IconEnter, IconExpand } from './icons';
 export { Display, Eyebrow, Rule } from './Typography';
+export { Page, PageHeader, SearchField, ListToolbar, type PageKind } from './Page';
 export { AppShell } from './shell/AppShell';
 export { PhoneNavBar, LargeTitle, BarButton, GLASS_ROUND } from './shell/PhoneBars';
 export { Sidebar, TabBar, TopBar, Breadcrumbs, Stepper, SkipLink, BrandMark, type NavItem, type Crumb, type Tone as NavTone, NavTile } from './shell/Nav';
