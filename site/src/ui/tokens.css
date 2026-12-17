@@ -539,3 +539,10 @@
   --bad: light-dark(#8a3200, #ffb27a);
   --bad-ink: light-dark(#7a2b00, #ffc9a0);
 }
+
+/* A phone screen with its own bar (PhoneNavBar / LargeTitle) replaces the shell's top bar below the lg breakpoint. */
+@media (width < 64rem) {
+  html[data-phone-bar] [data-topbar] {
+    display: none;
+  }
+}

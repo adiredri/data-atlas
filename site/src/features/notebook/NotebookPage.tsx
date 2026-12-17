@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CloudOff, Inbox, NotebookPen, Plus, Search } from 'lucide-react';
-import { AppLink, Button, Chip, EmptyState, UserText, cn } from '@/ui';
+import { AppLink, Button, Chip, EmptyState, PhoneNavBar, UserText, cn } from '@/ui';
 import { useAuth } from '@/platform/auth/store';
 import { openGap } from './events';
 import { KINDS, KIND_LABEL, STATUSES, STATUS_LABEL, filterNotes, type GapKind, type GapStatus } from './model';
@@ -29,9 +29,10 @@ export default function NotebookPage() {
 
   return (
     <div className="mx-auto grid max-w-2xl gap-5 py-6">
+      <PhoneNavBar title="המחברת שלי" heading to="/me" />
       <header className="grid gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="m-0 flex items-center gap-2 text-2xl font-bold text-t1">
+          <h1 className="m-0 hidden items-center gap-2 text-2xl lg:flex font-bold text-t1">
             <NotebookPen className="size-6" aria-hidden="true" />
             המחברת שלי
           </h1>
