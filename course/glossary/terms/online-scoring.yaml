@@ -1,0 +1,22 @@
+id: online-scoring
+en: online scoring
+he: חיזוי בזמן אמת (online scoring)
+kind: term
+domains:
+- ml-ai
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- online_scoring
+short: הרצת המודל בכל בקשה בנפרד, בתוך אלפיות שנייה, בניגוד ל-batch. דורשת שירות זמין ו-feature store שמחזיר פיצ'רים מהר.
+long: null
+lessons: []
+see:
+- batch-inference
+- model-serving
+- feature-store
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

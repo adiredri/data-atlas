@@ -1,0 +1,21 @@
+id: iot
+en: IoT
+he: IoT (אינטרנט של דברים)
+kind: term
+domains:
+- sources
+- streaming
+tier: 2
+icon: null
+aliases: []
+short: מכשירים וחיישנים ששולחים מדידות באופן רציף. הנתונים תדירים, קטנים ומאחרים לפעמים, ולכן מתאימים ל-time series ול-streaming.
+long: null
+lessons: []
+see:
+- time-series
+- late-arriving-data
+- stream-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

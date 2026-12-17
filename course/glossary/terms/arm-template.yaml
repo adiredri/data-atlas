@@ -1,0 +1,22 @@
+id: arm-template
+en: ARM template
+he: תבנית ARM
+kind: term
+domains:
+- cloud
+- devops
+tier: 2
+icon: null
+aliases:
+- arm_template
+short: תבנית JSON של Azure Resource Manager שמגדירה משאבים בצורה הצהרתית. Bicep מקמפלת אליה.
+long: null
+lessons: []
+see:
+- bicep
+- infrastructure-as-code
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

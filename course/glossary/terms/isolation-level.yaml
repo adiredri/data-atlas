@@ -1,0 +1,23 @@
+id: isolation-level
+en: isolation level
+he: רמת בידוד (isolation level)
+kind: term
+domains:
+- foundations
+- storage
+tier: 2
+icon: null
+aliases:
+- isolation_level
+short: 'ההגדרה שקובעת כמה טרנזקציות מקבילות "רואות" זו את זו: מ-Read Committed ועד Serializable. רמה גבוהה יותר נותנת עקביות חזקה בתשלום של ביצועים.'
+long: null
+lessons: []
+see:
+- acid
+- transaction
+- mvcc
+- snapshot-isolation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

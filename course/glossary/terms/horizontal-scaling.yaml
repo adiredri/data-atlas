@@ -1,0 +1,21 @@
+id: horizontal-scaling
+en: horizontal scaling
+he: הרחבה אופקית (scale out)
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- horizontal_scaling
+short: הוספת מכונות נוספות כדי לשאת עומס. כמעט בלתי מוגבלת, אבל דורשת עיבוד מבוזר ומורכבות של תיאום.
+long: null
+lessons: []
+see:
+- vertical-scaling
+- autoscaling
+- sharding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

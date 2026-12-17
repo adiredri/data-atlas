@@ -1,0 +1,21 @@
+id: high-availability
+en: high availability
+he: זמינות גבוהה (HA)
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- high_availability
+short: תכנון שמבטיח שהמערכת זמינה אחוז גבוה מהזמן, באמצעות כפילות ומעבר אוטומטי בין רכיבים. נמדדת ב"תשיעיות", כמו 99.9%.
+long: null
+lessons: []
+see:
+- fault-tolerance
+- sla-vs-slo
+- region-availability-zone
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

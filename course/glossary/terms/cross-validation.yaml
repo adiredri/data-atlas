@@ -1,0 +1,21 @@
+id: cross-validation
+en: cross-validation
+he: ולידציה צולבת
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- cross_validation
+short: חלוקת הנתונים לכמה חלקים והרצת אימון ובדיקה בסבבים, בכל סבב חלק אחר משמש לבדיקה. נותנת הערכה יציבה יותר מפיצול יחיד.
+long: null
+lessons: []
+see:
+- train-test-split
+- overfitting
+- data-leakage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

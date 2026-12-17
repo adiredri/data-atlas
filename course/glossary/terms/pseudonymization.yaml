@@ -1,0 +1,21 @@
+id: pseudonymization
+en: pseudonymization
+he: פסאודונימיזציה
+kind: term
+domains:
+- security
+- governance
+tier: 2
+icon: null
+aliases: []
+short: החלפת מזהים אישיים בכינוי, כך שאי אפשר לזהות אדם בלי מפתח נפרד. הנתון עדיין נחשב אישי לפי GDPR.
+long: null
+lessons: []
+see:
+- anonymization
+- tokenization-security
+- gdpr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

@@ -1,0 +1,22 @@
+id: lsm-tree
+en: LSM tree
+he: עץ LSM (Log-Structured Merge)
+kind: term
+domains:
+- foundations
+- storage
+tier: 3
+icon: null
+aliases:
+- lsm_tree
+short: מבנה אחסון שכותב קודם לזיכרון ואז לקבצים ממוינים בלתי משתנים, ומאחד אותם ברקע (compaction). מהיר בכתיבה, בבסיסים כמו Cassandra ו-RocksDB.
+long: null
+lessons: []
+see:
+- b-tree
+- compaction
+- cassandra
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

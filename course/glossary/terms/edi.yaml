@@ -1,0 +1,20 @@
+id: edi
+en: EDI
+he: EDI (החלפת נתונים אלקטרונית)
+kind: format
+domains:
+- sources
+tier: 3
+icon: null
+aliases: []
+short: תקנים ותיקים להחלפת מסמכים עסקיים בין ארגונים (X12, EDIFACT). נפוץ בביטוח ובלוגיסטיקה, וצריך parser ייעודי.
+long: null
+lessons: []
+see:
+- flat-file
+- xml
+- sftp
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

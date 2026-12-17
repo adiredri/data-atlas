@@ -1,0 +1,20 @@
+id: auc
+en: AUC-ROC
+he: AUC (שטח מתחת לעקומת ROC)
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases: []
+short: מדד שמסכם עד כמה מודל סיווג מפריד בין שתי מחלקות, מ-0.5 (אקראי) עד 1 (מושלם). לא תלוי בסף החלטה אחד.
+long: null
+lessons: []
+see:
+- confusion-matrix
+- precision-recall
+- class-imbalance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

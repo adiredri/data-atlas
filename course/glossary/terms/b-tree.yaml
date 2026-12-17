@@ -1,0 +1,22 @@
+id: b-tree
+en: B-tree
+he: עץ B (B-tree)
+kind: term
+domains:
+- foundations
+- storage
+tier: 2
+icon: null
+aliases:
+- b_tree
+short: מבנה אינדקס מאוזן שמחזיק מפתחות ממוינים ומאפשר חיפוש, הוספה ומחיקה בזמן לוגריתמי. הבסיס לאינדקסים ברוב בסיסי הנתונים היחסיים.
+long: null
+lessons: []
+see:
+- index
+- lsm-tree
+- relational-database
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

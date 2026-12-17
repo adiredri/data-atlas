@@ -1,0 +1,21 @@
+id: pandas-udf
+en: pandas UDF
+he: pandas UDF (פונקציית וקטור)
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- pandas_udf
+short: פונקציה מוגדרת-משתמש ב-PySpark שמקבלת חבילות נתונים כ-pandas דרך Arrow. מהירה בהרבה מ-UDF רגילה שפועלת שורה אחר שורה.
+long: null
+lessons: []
+see:
+- udf
+- apache-arrow
+- vectorization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

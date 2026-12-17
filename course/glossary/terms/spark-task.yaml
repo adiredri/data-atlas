@@ -1,0 +1,21 @@
+id: spark-task
+en: Spark task
+he: משימת Spark (task)
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- spark_task
+short: 'יחידת העבודה הקטנה ביותר ב-Spark: פעולה אחת על מחיצה אחת. מספר המשימות נקבע לפי מספר המחיצות, והן רצות במקביל על ה-executors.'
+long: null
+lessons: []
+see:
+- driver-executor
+- repartition-coalesce
+- shuffle
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

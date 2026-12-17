@@ -1,0 +1,24 @@
+id: two-phase-commit
+en: two-phase commit
+he: התחייבות דו-שלבית (2PC)
+kind: term
+domains:
+- architecture
+- foundations
+tier: 3
+icon: null
+aliases:
+- 2pc
+- two phase commit
+- two_phase_commit
+short: 'פרוטוקול לטרנזקציה בין כמה מערכות: קודם כולן מצהירות שהן מוכנות, ואז כולן מבצעות. נותן עקביות, אך חוסם אם המתאם נופל.'
+long: null
+lessons: []
+see:
+- saga
+- transaction
+- acid
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

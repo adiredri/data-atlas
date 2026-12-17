@@ -1,0 +1,22 @@
+id: zero-etl
+en: zero-ETL
+he: zero-ETL
+kind: term
+domains:
+- ingestion
+- architecture
+tier: 3
+icon: null
+aliases:
+- zero_etl
+short: שירות מנוהל שמשכפל נתונים ממערכת תפעולית למחסן נתונים אוטומטית, בלי לבנות pipeline. חוסך עבודה, אבל מגביל שליטה בטרנספורמציות.
+long: null
+lessons: []
+see:
+- elt
+- change-data-capture-log
+- data-warehouse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

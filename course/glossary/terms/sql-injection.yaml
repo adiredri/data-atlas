@@ -1,0 +1,21 @@
+id: sql-injection
+en: SQL injection
+he: הזרקת SQL
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- sql_injection
+short: תקיפה שבה קלט משתמש משתרשר לתוך שאילתה ומשנה אותה. מונעים בשאילתות עם פרמטרים ולא בשרשור מחרוזות.
+long: null
+lessons: []
+see:
+- prompt-injection
+- authentication
+- sql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

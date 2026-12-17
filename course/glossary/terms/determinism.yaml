@@ -1,0 +1,21 @@
+id: determinism
+en: determinism
+he: דטרמיניסטיות
+kind: term
+domains:
+- foundations
+- processing
+tier: 2
+icon: null
+aliases: []
+short: תכונה של חישוב שנותן תמיד אותה תוצאה לאותו קלט. בלי זה אי אפשר לשחזר, לבדוק או להריץ שוב pipeline בבטחה.
+long: null
+lessons: []
+see:
+- idempotency
+- backfill
+- side-effect
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

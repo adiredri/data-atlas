@@ -1,0 +1,22 @@
+id: differential-privacy
+en: differential privacy
+he: פרטיות דיפרנציאלית
+kind: term
+domains:
+- security
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- differential_privacy
+short: שיטה שמוסיפה רעש מחושב לתוצאות כדי שאי אפשר לדעת אם אדם מסוים היה בנתונים. נותנת הבטחה מתמטית ומשמשת בסטטיסטיקה ובאימון מודלים.
+long: null
+lessons: []
+see:
+- anonymization
+- data-clean-room
+- pii
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

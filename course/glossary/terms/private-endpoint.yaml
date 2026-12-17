@@ -1,0 +1,22 @@
+id: private-endpoint
+en: private endpoint
+he: נקודת קצה פרטית (private endpoint)
+kind: term
+domains:
+- security
+- cloud
+tier: 2
+icon: null
+aliases:
+- private_endpoint
+short: כתובת פרטית בתוך הרשת הוירטואלית שלך לשירות ענן כמו אחסון או בסיס נתונים. התעבורה לא יוצאת לאינטרנט הציבורי.
+long: null
+lessons: []
+see:
+- vnet
+- network-security-group
+- zero-trust
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

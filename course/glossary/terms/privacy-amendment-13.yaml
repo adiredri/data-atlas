@@ -11,12 +11,11 @@ icon: null
 aliases:
 - privacy amendment 13
 - תיקון 13
-- חוק הגנת הפרטיות
-- Israeli privacy law
 short: תיקון לחוק הגנת הפרטיות הישראלי שנכנס לתוקף באוגוסט 2025. מרחיב את הגדרת המידע האישי, מוסיף ממונה הגנת פרטיות וחיזק את האכיפה.
 long: null
 lessons: []
 see:
+- israeli-privacy-law
 - pii
 - data-governance
 - data-masking

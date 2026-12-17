@@ -1,0 +1,20 @@
+id: microservices
+en: microservices
+he: מיקרו-שירותים
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases: []
+short: ארכיטקטורה של הרבה שירותים קטנים ועצמאיים, כל אחד עם נתונים משלו. מקלה על קצב פיתוח, ומקשה על נתונים מבוזרים ועל עקביות.
+long: null
+lessons: []
+see:
+- saga
+- event-driven-architecture
+- outbox-pattern
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

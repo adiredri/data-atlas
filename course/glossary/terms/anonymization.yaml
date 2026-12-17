@@ -1,0 +1,21 @@
+id: anonymization
+en: anonymization
+he: אנונימיזציה
+kind: term
+domains:
+- security
+- governance
+tier: 2
+icon: null
+aliases: []
+short: הסרה בלתי הפיכה של האפשרות לזהות אדם, גם בשילוב עם מקורות אחרים. נתון באמת אנונימי יוצא מגדר דיני הפרטיות, אבל קשה להשיג זאת.
+long: null
+lessons: []
+see:
+- pseudonymization
+- differential-privacy
+- pii
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

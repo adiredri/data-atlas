@@ -1,0 +1,21 @@
+id: confusion-matrix
+en: confusion matrix
+he: מטריצת בלבול
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases:
+- confusion_matrix
+short: 'טבלה שמראה כמה חיזויים היו נכונים וכמה שגויים בכל סוג: חיובי אמת, חיובי שווא, שלילי אמת ושלילי שווא. ממנה נגזרים precision ו-recall.'
+long: null
+lessons: []
+see:
+- precision-recall
+- auc
+- class-imbalance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

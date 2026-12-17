@@ -1,0 +1,22 @@
+id: api-serving
+en: API serving
+he: הגשה דרך API
+kind: term
+domains:
+- serving-bi
+- architecture
+tier: 2
+icon: null
+aliases:
+- api_serving
+short: חשיפת נתונים מעובדים לאפליקציות דרך API במקום דרך דוח. מתאימה לשימוש חוזר ולעומסים תפעוליים, וצריכה אימות, מגבלות קצב ו-cache.
+long: null
+lessons: []
+see:
+- rest-api
+- rate-limiting
+- caching
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

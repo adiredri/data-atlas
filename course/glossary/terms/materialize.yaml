@@ -1,0 +1,20 @@
+id: materialize
+en: Materialize
+he: Materialize
+kind: tool
+domains:
+- streaming
+tier: 3
+icon: null
+aliases: []
+short: בסיס נתונים סטרימינג תואם PostgreSQL ששומר materialized views מתעדכנים בזמן אמת מעל זרמי נתונים. נבנה על Differential Dataflow.
+long: null
+lessons: []
+see:
+- risingwave
+- materialized-view
+- stream-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

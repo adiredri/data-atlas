@@ -1,0 +1,21 @@
+id: supervised-learning
+en: supervised learning
+he: למידה מונחית
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases:
+- supervised_learning
+short: אימון מודל על דוגמאות עם תשובה ידועה (label), כמו תביעה שסומנה כהונאה או לא. מנבא את התשובה לדוגמאות חדשות.
+long: null
+lessons: []
+see:
+- unsupervised-learning
+- label
+- machine-learning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

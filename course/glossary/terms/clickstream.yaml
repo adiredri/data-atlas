@@ -1,0 +1,21 @@
+id: clickstream
+en: clickstream
+he: זרם קליקים (clickstream)
+kind: term
+domains:
+- sources
+- streaming
+tier: 2
+icon: null
+aliases: []
+short: 'רצף האירועים שמשתמש מייצר באתר או באפליקציה: צפיות, לחיצות וגלילות. נפח גדול, נשלח כ-streaming, ומזין ניתוח התנהגות.'
+long: null
+lessons: []
+see:
+- event-driven-architecture
+- apache-kafka
+- funnel-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

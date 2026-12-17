@@ -1,0 +1,21 @@
+id: canary-release
+en: canary release
+he: שחרור הדרגתי (canary)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- canary_release
+short: חשיפת גרסה חדשה לאחוז קטן מהתעבורה, וניטור שגיאות לפני הרחבה. מאפשר לגלות בעיות בלי לפגוע בכולם.
+long: null
+lessons: []
+see:
+- blue-green-deployment
+- rollback
+- feature-flag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

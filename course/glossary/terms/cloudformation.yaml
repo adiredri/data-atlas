@@ -1,0 +1,21 @@
+id: cloudformation
+en: AWS CloudFormation
+he: AWS CloudFormation
+kind: tool
+domains:
+- cloud
+- devops
+tier: 2
+icon: null
+aliases: []
+short: שירות IaC של AWS שמגדיר משאבים בתבנית YAML או JSON ומנהל אותם כ-stack. המקבילה של Bicep ב-Azure.
+long: null
+lessons: []
+see:
+- infrastructure-as-code
+- terraform
+- amazon-web-services
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

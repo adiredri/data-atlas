@@ -1,0 +1,22 @@
+id: ai-bi-genie
+en: AI/BI Genie
+he: AI/BI Genie
+kind: tool
+domains:
+- serving-bi
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- ai_bi_genie
+short: ממשק של Databricks לשאול שאלות על נתונים בשפה טבעית ולקבל תשובות מבוססות SQL. איכות התשובות תלויה במטא-דאטה ובמודל הסמנטי.
+long: null
+lessons: []
+see:
+- databricks-genie
+- unity-catalog
+- semantic-layer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

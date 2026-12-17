@@ -1,0 +1,22 @@
+id: network-security-group
+en: network security group
+he: קבוצת אבטחת רשת (NSG)
+kind: term
+domains:
+- security
+- cloud
+tier: 3
+icon: null
+aliases:
+- network_security_group
+short: סט כללים ב-Azure שמתיר או חוסם תעבורה לפי כתובת, פורט ופרוטוקול. ב-AWS קוראים לזה security group.
+long: null
+lessons: []
+see:
+- vnet
+- private-endpoint
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

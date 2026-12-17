@@ -1,0 +1,21 @@
+id: column-level-lineage
+en: column-level lineage
+he: שושלת ברמת עמודה
+kind: term
+domains:
+- governance
+tier: 2
+icon: null
+aliases:
+- column_level_lineage
+short: מעקב אחרי מאיפה כל עמודה הגיעה ואילו חישובים עברה, ולא רק איזו טבלה תלויה באיזו. מאפשר לדעת איזה דוח ישבר משינוי עמודה.
+long: null
+lessons: []
+see:
+- data-lineage
+- lineage-columns
+- openlineage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

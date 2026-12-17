@@ -1,0 +1,21 @@
+id: sharding
+en: sharding
+he: חלוקה ל-shards
+kind: term
+domains:
+- architecture
+- storage
+tier: 2
+icon: null
+aliases: []
+short: פיצול בסיס נתונים לכמה בסיסים לפי מפתח, כך שכל אחד מחזיק חלק מהנתונים. מגדיל קיבולת, אבל מסבך joins וטרנזקציות.
+long: null
+lessons: []
+see:
+- partitioning
+- consistent-hashing
+- horizontal-scaling
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

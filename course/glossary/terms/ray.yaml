@@ -1,0 +1,21 @@
+id: ray
+en: Ray
+he: Ray
+kind: tool
+domains:
+- processing
+- ml-ai
+tier: 3
+icon: null
+aliases: []
+short: מסגרת Python לחישוב מבוזר, נפוצה באימון מודלים, הגשת מודלים ועומסי AI. מתמקדת במשימות כלליות ולא ב-SQL.
+long: null
+lessons: []
+see:
+- dask
+- apache-spark
+- distributed-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

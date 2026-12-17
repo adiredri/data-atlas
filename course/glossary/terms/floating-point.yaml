@@ -1,0 +1,21 @@
+id: floating-point
+en: floating point
+he: נקודה צפה (floating point)
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- floating_point
+short: דרך לייצג מספרים עשרוניים בקירוב בבינארי, ולכן 0.1+0.2 אינו בדיוק 0.3. בכסף משתמשים ב-decimal ולא ב-float.
+long: null
+lessons: []
+see:
+- decimal-type
+- data-type
+- nan
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'
