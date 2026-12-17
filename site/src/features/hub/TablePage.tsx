@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { SearchX } from 'lucide-react';
-import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr } from '@/ui';
+import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr, useDevice } from '@/ui';
 import { CodeLink, HubPage, LayerBadge, Section, TableChipLink } from './HubFrame';
 import { tableIndex } from './lib';
 import type { Column, HubData, TableCard } from './types';
@@ -34,6 +34,43 @@ function ColumnRow({ c, t, masked }: { c: Column; t: TableCard; masked: boolean 
       <Ltr mono className="text-xs text-t2">{c.type}</Ltr>
       <p className="text-sm text-t1">{c.description ? <IsoNode>{c.description}</IsoNode> : <span className="text-t2">עמודת שושלת שהצינור מוסיף</span>}</p>
     </li>
+  );
+}
+
+/** Sample rows: a scrolling table on desktop, one readable card per row on a phone (board P-20). */
+function SampleRows({ t, cols }: { t: TableCard; cols: string[] }) {
+  const device = useDevice();
+  if (device === 'phone') {
+    return (
+      <ul aria-label={`שורות לדוגמה מ־${t.key}`} className="m-0 grid list-none gap-2.5 p-0">
+        {t.sample.map((r, i) => (
+          <li key={i} className="rounded-2xl bg-s1 p-3.5 shadow-1">
+            <dl dir="ltr" className="m-0 grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-xs">
+              {cols.map((c) => (
+                <Fragment key={c}>
+                  <dt className="text-t2 [overflow-wrap:anywhere]">{c}</dt>
+                  <dd className="m-0 text-start [overflow-wrap:anywhere]">{String(r[c] ?? '∅')}</dd>
+                </Fragment>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <div role="region" aria-label={`שורות לדוגמה מ־${t.key}`} tabIndex={0} dir="ltr" className="max-w-full overflow-x-auto rounded-2xl bg-s1 shadow-1">
+      <table className="w-full border-collapse font-mono text-xs">
+        <thead>
+          <tr>{cols.map((c) => <th key={c} scope="col" className="whitespace-nowrap border-b border-bd px-2.5 py-1.5 text-start font-semibold text-t2">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {t.sample.map((r, i) => (
+            <tr key={i}>{cols.map((c) => <td key={c} className="whitespace-nowrap border-b border-bd px-2.5 py-1.5 text-start last:border-b-0">{String(r[c] ?? '∅')}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -162,18 +199,7 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
 
       {rows.length > 0 && (
         <Section id="sample" title="שורות לדוגמה" hint="מהרצה של הצינור על נתונים סינתטיים קטנים. מידע אישי מוחלף בערך מומצא.">
-          <div role="region" aria-label={`שורות לדוגמה מ־${t.key}`} tabIndex={0} dir="ltr" className="max-w-full overflow-x-auto rounded-lg border border-bd bg-s1">
-            <table className="w-full border-collapse font-mono text-xs">
-              <thead>
-                <tr>{rows.map((c) => <th key={c} scope="col" className="whitespace-nowrap border-b border-bd px-2.5 py-1.5 text-start font-semibold text-t2">{c}</th>)}</tr>
-              </thead>
-              <tbody>
-                {t.sample.map((r, i) => (
-                  <tr key={i}>{rows.map((c) => <td key={c} className="whitespace-nowrap border-b border-bd px-2.5 py-1.5 text-start last:border-b-0">{String(r[c] ?? '∅')}</td>)}</tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <SampleRows t={t} cols={rows} />
         </Section>
       )}
     </>

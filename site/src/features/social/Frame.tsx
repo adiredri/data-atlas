@@ -2,11 +2,16 @@ import type { ReactNode } from 'react';
 import { UserRound } from 'lucide-react';
 import { AppLink, Button, EmptyState, IsoNode, SkeletonBlock, cn } from '@/ui';
 import { useAuth } from '@/platform/auth/store';
-import { AreaPage, Panel, Section, type NavLinkDef } from '@/features/progress/Frame';
+import { AreaPage, Panel as BasePanel, Section, type NavLinkDef } from '@/features/progress/Frame';
 import type { Person } from './types';
 import { displayName } from './lib/friends';
 
-export { Panel, Section };
+export { Section };
+
+/** The shared progress Panel, restyled locally for the social pages: rounded card, no hairline, soft shadow (board). */
+export function Panel({ className, ...rest }: React.ComponentProps<typeof BasePanel>) {
+  return <BasePanel className={cn('!rounded-2xl !border-0 shadow-1', className)} {...rest} />;
+}
 
 export const SOCIAL_NAV: NavLinkDef[] = [
   { to: '/friends', label: 'חברים' },
