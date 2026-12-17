@@ -13,6 +13,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Dead code and dependencies found by knip: `account/MapBoard.tsx`, `profile/Section.tsx`, `arena/index.ts`, the three `@fontsource` packages and `class-variance-authority`.
 
 ### Fixed
+- Lesson m41-l5 links ADRs 0025 and 0026, so the coverage gate is green again.
 - UI/UX audit U5 rescan leftovers: long Latin glossary names in the library list are cut at their end (own LTR line), the hub tables search is capped at 480px, and the signed-out settings title is hidden on phones like other tab roots.
 - Two leftover texts still said an account needs an invite code (signup route blurb, friends empty state); they now say username and password.
 
