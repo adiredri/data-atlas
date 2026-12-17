@@ -40,12 +40,15 @@ for (const size of VIEWPORTS) {
     test.describe(`lesson page ${size.name}px ${scheme}`, () => {
       test.use({ viewport: { width: size.width, height: size.height }, colorScheme: scheme });
 
-      test('renders the ten parts without sideways scroll or violations', async ({ page }) => {
+      test('renders a lesson part and steps through the ten parts without sideways scroll or violations', async ({ page }) => {
         const problems = watchViolations(page);
         await page.goto('/lesson/m05-l3');
         await ready(page);
         await expect(page.getByRole('heading', { level: 1 })).toContainText('איך דימנשן זוכר את העבר');
-        expect(await page.getByRole('heading', { level: 2 }).count()).toBeGreaterThanOrEqual(10);
+        const first = await page.getByRole('heading', { level: 2 }).first().textContent();
+        await page.getByRole('button', { name: 'הבא', exact: true }).click();
+        await expect(page.getByRole('heading', { level: 2 }).first()).not.toHaveText(first ?? '');
+        await expect(page.getByRole('navigation', { name: 'ניווט בין חלקי השיעור' })).toBeVisible();
         expect(await hasHorizontalScroll(page)).toBe(false);
         expect(await seriousViolations(page)).toEqual([]);
         // the shell's own font preload is refused by connect-src in this build; it is not part of the lesson
@@ -69,7 +72,7 @@ test.describe('lesson interactions', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('a quiz answer locks and explains', async ({ page }) => {
-    await page.goto('/lesson/m05-l3');
+    await page.goto('/lesson/m05-l3?part=quiz');
     await ready(page);
     const group = page.getByRole('radiogroup', { name: 'שאלה 1' });
     await group.scrollIntoViewIfNeeded();
@@ -80,7 +83,7 @@ test.describe('lesson interactions', () => {
   });
 
   test('clicking the culprit line solves the bug hunt', async ({ page }) => {
-    await page.goto('/lesson/m05-l3');
+    await page.goto('/lesson/m05-l3?part=bug');
     await ready(page);
     await page.getByRole('button', { name: 'שורה 2' }).click();
     await page.getByRole('button', { name: 'בדוק' }).click();
