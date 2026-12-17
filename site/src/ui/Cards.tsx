@@ -292,7 +292,15 @@ export function TableCard({ name, layer, columns, keyCols, writer, to, className
 
 /* ───────────────────────── StatTile & AchievementCard ───────────────────────── */
 
-export function StatTile({ value, label, hint, className }: { value: string | number; label: string; hint?: string; className?: string }) {
+export function StatTile({ value, label, hint, className, compact = false }: { value: string | number; label: string; hint?: string; className?: string; /** a slim tile for a row of overview numbers: the number and its label on one line */ compact?: boolean }) {
+  if (compact) {
+    return (
+      <div className={cn('flex min-w-0 items-center gap-2 rounded-lg border border-bd bg-s1 px-3.5 py-2.5', className)} title={hint}>
+        <b className="text-xl font-semibold leading-none tabular-nums [direction:ltr]">{value}</b>
+        <span className="min-w-0 text-sm leading-tight text-t2">{label}</span>
+      </div>
+    );
+  }
   return (
     <div className={cn('flex flex-col gap-1 rounded-lg border border-bd bg-s1 p-3.5 lg:p-4', className)}>
       <b className="text-2xl font-semibold leading-none [direction:ltr] [text-align:start] rtl:text-end">{value}</b>

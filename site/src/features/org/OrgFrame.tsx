@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Network } from 'lucide-react';
-import { AppLink, EmptyState, IsoNode, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
+import { EmptyState, IsoNode, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn } from '@/ui';
 import { useOrg, type Loaded } from './data';
 import type { OrgData } from './types';
 
@@ -14,30 +14,11 @@ const NAV = [
   { to: '/org/english', label: 'אנגלית עסקית' },
 ];
 
-/** The row of links between the parts of the org world. On a phone it scrolls sideways. */
+/** The row of links between the parts of the org world. It scrolls sideways, with a fade, when it does not fit. */
 export function SubNav() {
   const { pathname } = useLocation();
   const here = (to: string) => (to === '/org' ? pathname === '/org' || pathname.startsWith('/org/role/') : pathname === to || pathname.startsWith(`${to}/`) || (to === '/org/meetings' && pathname.startsWith('/org/meeting/')) || (to === '/org/documents' && pathname.startsWith('/org/document/')));
-  return (
-    <nav aria-label="חלקי עולם הארגון" className="-mx-4 min-w-0 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
-      <ul className="m-0 flex w-max list-none gap-1.5 p-0 lg:w-auto lg:flex-wrap">
-        {NAV.map((n) => (
-          <li key={n.to}>
-            <AppLink
-              to={n.to}
-              aria-current={here(n.to) ? 'page' : undefined}
-              className={cn(
-                'motion-state inline-flex min-h-touch items-center whitespace-nowrap rounded-full border px-3.5 text-sm font-semibold no-underline transition-colors lg:min-h-ctl-sm',
-                here(n.to) ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
-              )}
-            >
-              <IsoNode>{n.label}</IsoNode>
-            </AppLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+  return <ScrollTabs items={NAV} label="חלקי עולם הארגון" isActive={here} />;
 }
 
 /** Title, one-line lead and sub-navigation, then the page. `children` runs once the org data has arrived. */
@@ -54,7 +35,7 @@ export function OrgPage({ title, lead, children, wide = false, back }: { title: 
 export function Frame<T>({ title, lead, state, children, wide = false, back }: { title: ReactNode; lead?: string; state: Loaded<T>; children: (data: T) => ReactNode; wide?: boolean; back?: string }) {
   const barTitle = typeof title === 'string' ? title : '';
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
+    <Page kind={wide ? 'split' : 'list'} className="gap-5">
       <PhoneNavBar title={barTitle} to={back ?? '/'} heading />
       <header className="grid gap-2">
         <h1 className="hidden text-2xl font-semibold leading-tight lg:block lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
@@ -63,8 +44,8 @@ export function Frame<T>({ title, lead, state, children, wide = false, back }: {
       <SubNav />
       {state.status === 'loading' && <SkeletonBlock lines={5} className="py-4" onRetry={() => window.location.reload()} />}
       {state.status === 'error' && <EmptyState icon={<Network />} title="לא הצלחנו לטעון את התוכן" hint="רענן את הדף. התוכן נבנה בפקודה python -m tools.course_ci build." />}
-      {state.status === 'ready' && <div className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6', !wide && 'max-w-page')}>{children(state.data)}</div>}
-    </div>
+      {state.status === 'ready' && <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">{children(state.data)}</div>}
+    </Page>
   );
 }
 
