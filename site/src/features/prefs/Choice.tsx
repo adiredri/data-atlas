@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { cn } from '@/ui';
 
 /**
@@ -11,7 +12,7 @@ export function Choice<T extends string>({
   onValueChange,
 }: {
   label: string;
-  items: Array<{ value: T; label: string }>;
+  items: Array<{ value: T; label: string; icon?: ReactNode }>;
   value: T;
   onValueChange: (v: T) => void;
 }) {
@@ -25,10 +26,11 @@ export function Choice<T extends string>({
           aria-checked={value === it.value}
           onClick={() => onValueChange(it.value)}
           className={cn(
-            'motion-press min-h-touch rounded-full border px-3.5 text-sm font-semibold transition-colors lg:min-h-ctl',
+            'motion-press inline-flex min-h-touch items-center gap-2 rounded-full border px-3.5 text-sm [&_svg]:size-4.5 font-semibold transition-colors lg:min-h-ctl',
             value === it.value ? 'border-pri bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t1 hover:bg-s2',
           )}
         >
+          {it.icon}
           {it.label}
         </button>
       ))}

@@ -95,3 +95,13 @@ export type DetailsDraft = Pick<
   ProfileDetails,
   'bio' | 'role_current' | 'role_target' | 'weekly_goal_minutes' | 'weekly_goal_lessons' | 'privacy' | 'first_name' | 'last_name' | 'years_experience' | 'company' | 'links'
 >;
+
+const targetCache = new Map<string, string | null>();
+/** The member's target role ("בדרך ל-Data Engineer"), read once per session; null when none is set or the read fails. */
+export async function loadRoleTarget(userId: string): Promise<string | null> {
+  if (targetCache.has(userId)) return targetCache.get(userId) ?? null;
+  const { data } = await supabase.from('profile_details').select('role_target').eq('user_id', userId).maybeSingle();
+  const v = (data as { role_target: string | null } | null)?.role_target?.trim() || null;
+  targetCache.set(userId, v);
+  return v;
+}

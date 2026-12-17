@@ -1,6 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { Switch } from 'radix-ui';
-import { cn } from '@/ui';
+import { Switch } from '@/ui';
 
 /**
  * A labelled on/off switch in a row that is at least 44px tall and fully clickable.
@@ -27,23 +26,7 @@ export function Toggle({
         <span className="text-base font-semibold text-t1">{label}</span>
         {hint && <span className="text-sm text-t2">{hint}</span>}
       </label>
-      <Switch.Root
-        id={id}
-        checked={checked}
-        onCheckedChange={onCheckedChange}
-        className={cn(
-          'motion-state relative h-7 w-12 shrink-0 cursor-pointer rounded-full border border-bd p-0 transition-colors',
-          'bg-s2 data-[state=checked]:border-transparent data-[state=checked]:bg-pri',
-        )}
-      >
-        <Switch.Thumb
-          className={cn(
-            'motion-state block size-5.5 rounded-full bg-t2 shadow-1 transition-[margin,background-color]',
-            // the thumb sits at the start edge when off and the end edge when on (logical, so it flips in RTL)
-            'ms-0.5 data-[state=checked]:ms-6 data-[state=checked]:bg-on-pri',
-          )}
-        />
-      </Switch.Root>
+      <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} />
     </div>
   );
 }

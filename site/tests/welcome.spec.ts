@@ -28,10 +28,9 @@ async function mockBackend(page: Page) {
 
 async function signIn(page: Page, remember: boolean) {
   await page.getByLabel('שם משתמש').fill('dana');
-  await page.getByLabel('סיסמה', { exact: true }).fill('correct horse 1');
-  const box = page.getByLabel('זכור אותי במכשיר הזה');
-  await expect(box).toBeChecked(); // remembered by default
-  if (!remember) await box.uncheck();
+  await page.getByLabel(/^סיסמה\*?$/).fill('correct horse 1');
+  await expect(page.getByRole('radio', { name: /המכשיר שלי/ })).toBeChecked(); // remembered by default
+  if (!remember) await page.getByRole('radio', { name: /מכשיר משותף/ }).click();
   await page.locator('#main-content').getByRole('button', { name: 'התחברות', exact: true }).click();
 }
 
@@ -50,12 +49,18 @@ test('a signed-out visitor is sent to the launch page and returns to the page th
 });
 
 test('/login and /signup are the launch page with the matching tab open', async ({ page }) => {
+  await page.goto('/signup?invite=ABCD-EFGH-JKMN');
+  await ready(page);
+  await expect(page.getByRole('radio', { name: 'הרשמה' })).toBeChecked();
+  await expect(page.getByRole('button', { name: 'יצירת חשבון' })).toBeVisible();
+  await page.getByRole('radio', { name: 'התחברות' }).click();
+  await expect(page.getByRole('button', { name: 'יצירת חשבון' })).toHaveCount(0);
+});
+
+test('signup without an invitation link says it is by invitation only', async ({ page }) => {
   await page.goto('/signup');
   await ready(page);
-  await expect(page.getByRole('tab', { name: 'הרשמה' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByLabel('קוד הזמנה')).toBeVisible();
-  await page.getByRole('tab', { name: 'התחברות' }).click();
-  await expect(page.getByLabel('קוד הזמנה')).toHaveCount(0);
+  await expect(page.getByText('ההרשמה בהזמנה בלבד').first()).toBeVisible();
 });
 
 test('remember me keeps the session in localStorage', async ({ page }) => {
