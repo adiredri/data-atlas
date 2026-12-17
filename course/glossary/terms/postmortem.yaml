@@ -11,10 +11,12 @@ aliases:
 - post mortem
 - post-incident review
 - תחקיר אירוע
+- blameless-postmortem
+- blameless postmortem
 short: 'מסמך שנכתב אחרי תקלה: מה קרה, למה, מה למדנו ומה משנים. ללא האשמה של אדם, כדי שאנשים ידווחו בכנות.'
 long: null
 lessons:
-- m42-l4
+- m41-l5
 see:
 - root-cause-analysis
 - runbook

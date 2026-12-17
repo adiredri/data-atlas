@@ -13,7 +13,7 @@ short: יצירה, שמירה, החלפה וביטול של מפתחות הצפ�
 long: null
 lessons: []
 see:
-- encryption
+- encryption-at-rest
 - azure-key-vault
 in_project: false
 used_by_site: false

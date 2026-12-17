@@ -14,7 +14,7 @@ short: מצפינים את המידע האישי של כל אדם במפתח מ�
 lessons:
 - m10-l4
 see:
-- encryption
+- encryption-at-rest
 - gdpr
 - key-management
 - right-to-be-forgotten

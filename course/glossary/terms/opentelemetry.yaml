@@ -12,7 +12,7 @@ short: תקן וכלים פתוחים לאיסוף לוגים, מדדים ו-tra
 long: null
 lessons: []
 see:
-- observability-three-pillars
+- observability-logs
 - prometheus-grafana
 in_project: false
 used_by_site: false

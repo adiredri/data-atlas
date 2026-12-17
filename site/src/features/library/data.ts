@@ -23,5 +23,13 @@ export const loadLessonTitles = once(async () => {
   return new Map(recs.filter((r) => r.k === 'lesson').map((r) => [r.id, r.t] as const));
 });
 
-export const loadTerm = (id: string) => content.item<GlossaryTerm>('glossary', id);
+/**
+ * One entry by id. An id that was merged into another entry lives on as that entry's alias, so an old link or a saved review
+ * item still opens the entry it was folded into.
+ */
+export async function loadTerm(id: string): Promise<GlossaryTerm | undefined> {
+  const term = await content.item<GlossaryTerm>('glossary', id);
+  if (term) return term;
+  return (await loadGlossary()).find((t) => t.aliases.includes(id));
+}
 export const loadEntry = (id: string) => content.item<LibraryEntry>('library', id);

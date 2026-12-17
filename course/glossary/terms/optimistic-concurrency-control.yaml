@@ -8,7 +8,12 @@ tier: 3
 icon: null
 aliases:
 - OCC
-short: "בלי נעילה מראש: כל כותב עובד על גרסה, ובזמן ה-commit נבדק אם מישהו שינה בינתיים משהו מתנגש. אם כן, ה-commit נכשל ומנסים שוב. כך עובד Delta Lake."
+- optimistic-concurrency
+- Optimistic concurrency control
+- optimistic locking
+- occ
+short: 'בלי נעילה מראש: כל כותב עובד על גרסה, ובזמן ה-commit נבדק אם מישהו שינה בינתיים משהו מתנגש. אם כן, ה-commit נכשל ומנסים
+  שוב. כך עובד Delta Lake.'
 long: null
 lessons:
 - m26-l2

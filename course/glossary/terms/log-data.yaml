@@ -16,7 +16,7 @@ lessons:
 see:
 - logging
 - structured-logging
-- observability-three-pillars
+- observability-logs
 in_project: false
 used_by_site: false
 status: ready

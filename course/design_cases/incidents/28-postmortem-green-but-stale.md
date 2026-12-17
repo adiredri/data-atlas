@@ -74,7 +74,7 @@
 
 **שיעורים:** `m12-l1`, `m12-l2`, `m08-l2`, `m08-l4`
 
-**מונחים:** `postmortem`, `data-freshness`, `data-downtime`, `sla`, `observability-three-pillars`
+**מונחים:** `postmortem`, `data-freshness`, `data-downtime`, `sla`, `observability-logs`
 
 **ADR בריפו:** 0013, 0014
 
