@@ -104,7 +104,11 @@ def test_build_writes_the_three_areas(tmp_path):
     assert {r["id"] for r in roles["roles"]} >= {"bi_de", "engineer", "ai_architect"}
     meta = json.loads((out / manifest["areas"]["interview-meta"]["files"][0]["name"]).read_text(encoding="utf8"))["items"]
     assert {m["id"] for m in meta} == {"rounds", "stories"}
-    q = json.loads((out / manifest["areas"]["interview"]["files"][0]["name"]).read_text(encoding="utf8"))["items"]
+    q = [
+        item
+        for f in manifest["areas"]["interview"]["files"]
+        for item in json.loads((out / f["name"]).read_text(encoding="utf8"))["items"]
+    ]
     assert any(i.get("code_refs") and "line" in i["code_refs"][0] for i in q)
 
 
