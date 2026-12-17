@@ -1,0 +1,22 @@
+id: photon
+en: Photon
+he: Photon (מנוע ביצוע וקטורי)
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- databricks photon
+short: מנוע ביצוע מקורי ווקטורי של Databricks, שמאיץ אופרטורים נתמכים של Spark SQL ו-DataFrame בלי לשנות את הקוד. פעולות לא נתמכות, כמו Python UDF, חוזרות ל-Spark הרגיל.
+long: null
+lessons:
+- m04-l7
+see:
+- vectorized-execution
+- catalyst-optimizer
+- columnar-storage
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-17'

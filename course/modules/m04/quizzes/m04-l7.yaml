@@ -1,0 +1,38 @@
+lesson: m04-l7
+questions:
+- id: q1
+  q: מה Photon משנה בקוד שכתבתם?
+  options:
+  - text: צריך לכתוב מחדש את השאילתות בשפה חדשה.
+    correct: false
+    explain: לא צריך. הקוד נשאר אותו קוד.
+  - text: כלום. הוא מחליף את מנוע הביצוע מאחורי הקלעים.
+    correct: true
+    explain: נכון. אותה תוצאה, ביצוע שונה.
+  - text: הוא מחליף את ה-optimizer של Spark.
+    correct: false
+    explain: Catalyst עדיין בונה את התוכנית. Photon מבצע אותה.
+- id: q2
+  q: איזה קוד לא יושפע מ-Photon?
+  options:
+  - text: צירוף של שתי טבלאות Delta.
+    correct: false
+    explain: צירוף הוא סוג האופרטורים ש-Photon מאיץ.
+  - text: צבירה עם groupBy.
+    correct: false
+    explain: גם צבירה נתמכת ומואצת.
+  - text: Python UDF שרץ על כל שורה.
+    correct: true
+    explain: נכון. UDF רץ ב-Spark הרגיל, מחוץ למנוע המקורי.
+- id: q3
+  q: מה קורה כש-Photon נתקל באופרטור שהוא לא תומך בו?
+  options:
+  - text: השאילתה נכשלת עם שגיאה.
+    correct: false
+    explain: המנוע חוזר ל-Spark עבור הפעולה הזו, בלי כישלון.
+  - text: הפעולה רצה ב-Spark הרגיל, והתוצאה נכונה בלי האצה.
+    correct: true
+    explain: נכון. זה נקרא חזרה אוטומטית.
+  - text: השאילתה מדלגת על השורות האלה.
+    correct: false
+    explain: אסור להתעלם משורות. התוצאה תמיד נכונה.

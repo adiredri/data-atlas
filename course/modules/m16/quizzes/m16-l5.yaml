@@ -1,0 +1,38 @@
+lesson: m16-l5
+questions:
+- id: q1
+  q: מה ההבדל בין למידה מונחית ללא מונחית?
+  options:
+  - text: מונחית משתמשת בדוגמאות עם תשובה ידועה, לא מונחית מחפשת מבנה בלי תוויות.
+    correct: true
+    explain: נכון. זה ההבדל המרכזי.
+  - text: לא מונחית מהירה יותר.
+    correct: false
+    explain: מהירות אינה ההבדל.
+  - text: מונחית עובדת רק על טקסט.
+    correct: false
+    explain: היא עובדת על כל סוג נתונים.
+- id: q2
+  q: לחיזוי chargeback לפי חודשים, איזה פיצול מתאים?
+  options:
+  - text: ערבוב אקראי של כל השורות.
+    correct: false
+    explain: ערבוב מכניס מידע מהעתיד לאימון.
+  - text: לפי זמן, אימון מהעבר ובדיקה מהתקופה שאחריה, עם רווח ביניהם.
+    correct: true
+    explain: נכון. כך הציון מדמה את הייצור.
+  - text: אימון ובדיקה על אותן שורות.
+    correct: false
+    explain: כך מקבלים ציון מושלם ומטעה.
+- id: q3
+  q: איך מזהים overfitting?
+  options:
+  - text: הציון על האימון גבוה בהרבה מהציון על המבחן.
+    correct: true
+    explain: נכון. המודל זוכר ולא מכליל.
+  - text: הציון על המבחן גבוה מהציון על האימון.
+    correct: false
+    explain: זה סימן מוזר אחר, לא overfitting קלאסי.
+  - text: המודל רץ לאט.
+    correct: false
+    explain: ביצוע איטי לא קשור להתאמת יתר.

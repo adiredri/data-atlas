@@ -1,0 +1,23 @@
+id: roc-curve
+en: ROC curve
+he: עקומת ROC
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- roc
+- receiver operating characteristic
+short: גרף של שיעור החיוביים האמיתיים מול שיעור ההתראות השגויות לכל סף אפשרי. השטח מתחתיו הוא AUC.
+long: null
+lessons:
+- m16-l6
+see:
+- auc
+- confusion-matrix
+- precision-recall
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-17'

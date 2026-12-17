@@ -10,7 +10,8 @@ aliases:
 - confusion_matrix
 short: 'טבלה שמראה כמה חיזויים היו נכונים וכמה שגויים בכל סוג: חיובי אמת, חיובי שווא, שלילי אמת ושלילי שווא. ממנה נגזרים precision ו-recall.'
 long: null
-lessons: []
+lessons:
+- m16-l6
 see:
 - precision-recall
 - auc

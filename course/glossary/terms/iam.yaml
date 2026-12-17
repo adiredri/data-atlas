@@ -1,0 +1,23 @@
+id: iam
+en: IAM
+he: IAM (ניהול זהויות וגישה)
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- identity and access management
+- identity access management
+short: המערכת שמגדירה מי כל זהות, אדם או שירות, ומה מותר לה לעשות. כוללת אימות, הרשאות ותפקידים.
+long: null
+lessons:
+- m10-l5
+see:
+- rbac
+- abac
+- least-privilege
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-17'

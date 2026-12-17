@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: החלפת מזהים אישיים בכינוי, כך שאי אפשר לזהות אדם בלי מפתח נפרד. הנתון עדיין נחשב אישי לפי GDPR.
 long: null
-lessons: []
+lessons:
+- m10-l7
 see:
 - anonymization
 - tokenization-security

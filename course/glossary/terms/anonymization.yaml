@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: הסרה בלתי הפיכה של האפשרות לזהות אדם, גם בשילוב עם מקורות אחרים. נתון באמת אנונימי יוצא מגדר דיני הפרטיות, אבל קשה להשיג זאת.
 long: null
-lessons: []
+lessons:
+- m10-l7
 see:
 - pseudonymization
 - differential-privacy

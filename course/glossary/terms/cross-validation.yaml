@@ -10,7 +10,8 @@ aliases:
 - cross_validation
 short: חלוקת הנתונים לכמה חלקים והרצת אימון ובדיקה בסבבים, בכל סבב חלק אחר משמש לבדיקה. נותנת הערכה יציבה יותר מפיצול יחיד.
 long: null
-lessons: []
+lessons:
+- m16-l5
 see:
 - train-test-split
 - overfitting

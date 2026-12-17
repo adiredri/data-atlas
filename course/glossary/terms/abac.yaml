@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: בקרת גישה שמחליטה לפי תכונות של המשתמש, של הנתון ושל ההקשר, כמו מחלקה, סיווג ושעה. גמישה מ-RBAC כשיש הרבה כללים.
 long: null
-lessons: []
+lessons:
+- m10-l5
 see:
 - rbac
 - row-level-security

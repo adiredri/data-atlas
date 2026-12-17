@@ -12,6 +12,8 @@ lessons:
   - m04-l3
   - m04-l4
   - m04-l5
+  - m04-l6
+  - m04-l7
 roles:
   analyst: 1
   analytics_engineer: 2

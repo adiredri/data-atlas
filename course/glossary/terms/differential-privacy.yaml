@@ -11,7 +11,8 @@ aliases:
 - differential_privacy
 short: שיטה שמוסיפה רעש מחושב לתוצאות כדי שאי אפשר לדעת אם אדם מסוים היה בנתונים. נותנת הבטחה מתמטית ומשמשת בסטטיסטיקה ובאימון מודלים.
 long: null
-lessons: []
+lessons:
+- m10-l7
 see:
 - anonymization
 - data-clean-room
