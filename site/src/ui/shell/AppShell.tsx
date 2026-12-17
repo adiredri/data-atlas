@@ -106,7 +106,9 @@ export function AppShell({
     if (!dragging || !sbRef.current) return;
     const r = sbRef.current.getBoundingClientRect();
     // RTL: the sidebar sits on the right, so it grows as the pointer moves left
-    const w = document.dir === 'ltr' ? e.clientX - r.left : r.right - e.clientX;
+    // widths are kept at the 100% root size; a wide screen scales the root font (index.css), so divide by that scale
+    const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+    const w = (document.dir === 'ltr' ? e.clientX - r.left : r.right - e.clientX) / scale;
     // dragging past the narrowest width folds the sidebar into its icon rail
     if (w < SNAP) {
       setDragging(false);
@@ -162,7 +164,7 @@ export function AppShell({
   return (
     <div
       data-shell={desktop ? 'desktop' : 'phone'}
-      style={desktop ? ({ '--sbw': `${narrow && !embedded ? 76 : width}px` } as React.CSSProperties) : undefined}
+      style={desktop ? ({ '--sbw': `${(narrow && !embedded ? 76 : width) / 16}rem` } as React.CSSProperties) : undefined}
       className={cn(
         'bg-bg text-t1',
         desktop ? 'grid grid-cols-[var(--sbw)_minmax(0,1fr)]' : 'flex flex-col',

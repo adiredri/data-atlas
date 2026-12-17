@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NotebookPen, TextQuote } from 'lucide-react';
+import { useLocation } from 'react-router';
 import { cn, useDevice } from '@/ui';
 import { registerShortcuts } from '@/features/prefs/shortcuts';
 import { captureContext, type GapContext } from './context';
@@ -23,6 +24,9 @@ const SELECTION_ROOT = '#main-content';
  */
 export default function GapOverlay() {
   const device = useDevice();
+  const { pathname } = useLocation();
+  // phone screens with their own bottom action bar (lesson, problem): the round button would cover it
+  const hideFab = device === 'phone' && /^\/(lesson|arena)\/[^/]+/.test(pathname);
   const [open, setOpen] = useState(false);
   const [context, setContext] = useState<GapContext>(() => captureContext(null));
   const [initial, setInitial] = useState<OpenGapDetail>({});
@@ -81,7 +85,7 @@ export default function GapOverlay() {
 
   return (
     <>
-      <div
+      {!hideFab && <div
         className={cn(
           'pointer-events-none fixed inset-x-0 z-20 flex justify-end px-3 safe-ps safe-pe',
           device === 'phone' ? 'bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] pb-3' : 'bottom-0 pb-5',
@@ -100,7 +104,7 @@ export default function GapOverlay() {
           <NotebookPen className="size-4 text-pri-ink" aria-hidden="true" />
           <span className={device === 'phone' ? 'sr-only' : undefined}>חסר לי כאן</span>
         </button>
-      </div>
+      </div>}
 
       {pill && !open && (
         <button

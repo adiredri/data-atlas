@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { UserRound } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, LargeTitle, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
+import { AppLink, Button, EmptyState, IsoNode, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
 import { useAuth } from '@/platform/auth/store';
 import { AreaPage, Panel, Section, type NavLinkDef } from '@/features/progress/Frame';
 import type { Person } from './types';
@@ -24,7 +24,7 @@ export const SOCIAL_NAV: NavLinkDef[] = [
 export function SocialPage({ title, lead, children, needsAccount = true, back }: { title: string; lead?: string; children: ReactNode; needsAccount?: boolean; /** detail screens: where the phone back button goes */ back?: string }) {
   const auth = useAuth();
   return (
-    <AreaPage title={title} {...(lead ? { lead } : {})} nav={SOCIAL_NAV} navLabel="חברים ולמידה משותפת" phoneBar={back ? <PhoneNavBar title={title} to={back} heading /> : <LargeTitle title={title} />}>
+    <AreaPage title={title} {...(lead ? { lead } : {})} nav={SOCIAL_NAV} navLabel="חברים ולמידה משותפת" phoneBar={<PhoneNavBar title={title} to={back ?? '/me'} heading {...(back ? {} : { backLabel: 'חזרה לחשבון' })} />}>
       {needsAccount && auth.status === 'loading' ? (
         <SkeletonBlock lines={4} />
       ) : needsAccount && auth.status === 'anon' ? (

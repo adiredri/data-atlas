@@ -129,8 +129,8 @@ export function WelcomeView({
               לומדים את עולם הדאטה, צעד אחר צעד, מהפרויקט האמיתי.
             </p>
           </header>
-          <div className="rounded-2xl bg-s1 p-6 shadow-3 sm:p-8">
-            <header className="mb-5 grid gap-1 text-center">
+          <div className="lg:rounded-2xl lg:bg-s1 lg:p-8 lg:shadow-3">
+            <header className="mb-5 hidden gap-1 text-center lg:grid">
               <h2 className="m-0 text-2xl font-bold text-t1">
                 {tab === "login" ? "התחברות" : "פותחים חשבון"}
               </h2>

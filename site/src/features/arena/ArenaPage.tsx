@@ -59,7 +59,7 @@ export default function ArenaPage() {
 
   return (
     <div className="grid gap-4 pb-6">
-      <header className="grid gap-1">
+      <header className="grid gap-1 max-lg:sr-only">
         <h1 className="text-2xl font-semibold lg:text-3xl">{filters.lang === 'python' ? 'זירת ה-Python' : filters.lang === 'git' ? 'זירת ה-Git' : 'זירת ה-SQL'}</h1>
         <p className="max-w-prose text-t2">
           {filters.lang === 'python'

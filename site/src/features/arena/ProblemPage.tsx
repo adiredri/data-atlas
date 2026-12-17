@@ -315,7 +315,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
       </div>
     ) : runner.phase === 'failed' ? (
       <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-bad bg-bad-s p-2.5 text-sm text-bad-ink">
-        <span>{isPy ? 'המנוע של Python לא נטען.' : 'המנוע או הטבלאות לא נטענו.'} {runner.error}</span>
+        <span className="min-w-0 [overflow-wrap:anywhere]" title={runner.error ?? undefined}>{isPy ? 'המנוע של Python לא נטען.' : 'המנוע או הטבלאות לא נטענו.'} בדוק את החיבור לאינטרנט ונסה שוב.</span>
         <Button size="sm" variant="secondary" onClick={runner.retry}>
           נסה שוב
         </Button>
