@@ -74,6 +74,16 @@
   --dom-serving: #047857;
   --dom-cross: #be185d;
 
+  /* the logo and the dark brand panel of the launch page: fixed colours in both themes (a brand mark does not invert) */
+  --logo-a: #3559c7;
+  --logo-b: #0c1a45;
+  --logo-ink: #ffffff;
+  --logo-hi: #9fd2ff;
+  --hero-base: #07112b;
+  --hero-glow-a: #2a4db3;
+  --hero-glow-b: #0e3a6b;
+  --hero-ink: #ffffff;
+
   /* code panel: always dark, even in light mode, like a real editor */
   --code-bg: light-dark(#0d1117, #0d0d0d);
   --code-t: #e6e9f2;
@@ -180,6 +190,12 @@
   --color-dom-processing: var(--dom-processing);
   --color-dom-serving: var(--dom-serving);
   --color-dom-cross: var(--dom-cross);
+  --color-logo-a: var(--logo-a);
+  --color-logo-b: var(--logo-b);
+  --color-logo-ink: var(--logo-ink);
+  --color-logo-hi: var(--logo-hi);
+  --color-hero-base: var(--hero-base);
+  --color-hero-ink: var(--hero-ink);
   --color-code-bg: var(--code-bg);
   --color-code-t: var(--code-t);
   --color-code-mut: var(--code-mut);
@@ -303,6 +319,7 @@
   --animate-pop: pop-in 160ms var(--ease);
   --animate-toast: toast-in 320ms var(--ease);
   --animate-shake: shake 300ms var(--ease);
+  --animate-float: float 6s ease-in-out infinite;
   --animate-reveal: reveal 480ms var(--ease) both;
   --animate-fade-in: fade-in 200ms var(--ease);
   --animate-fade-out: fade-out 200ms var(--ease) forwards;
@@ -332,6 +349,11 @@
     from {
       opacity: 0;
       transform: translateY(10px) scale(0.98);
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-0.625rem);
     }
   }
   @keyframes shake {

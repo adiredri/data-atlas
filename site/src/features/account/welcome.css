@@ -1,0 +1,24 @@
+/* Launch page brand side (I-04, D-06): the navy field with a dot grid. It stays dark in both themes (--hero-* tokens). */
+.welcome-brand {
+  color: var(--hero-ink);
+  background:
+    radial-gradient(80% 70% at 70% 20%, var(--hero-glow-a) 0%, transparent 60%),
+    radial-gradient(70% 60% at 20% 90%, var(--hero-glow-b) 0%, transparent 60%),
+    var(--hero-base);
+}
+.welcome-brand :is(h1, p, li, b, span) {
+  color: inherit;
+}
+.welcome-brand :is(p, li > span) {
+  opacity: 0.8;
+}
+.welcome-brand li {
+  background: color-mix(in srgb, var(--hero-ink) 10%, transparent);
+}
+.welcome-brand .welcome-mark {
+  color: var(--hero-ink);
+}
+.welcome-dots {
+  background: radial-gradient(color-mix(in srgb, var(--hero-ink) 12%, transparent) 0.0625rem, transparent 0.075rem) 0 0 / 1.75rem 1.75rem;
+  mask-image: radial-gradient(70% 70% at 50% 50%, var(--hero-ink), transparent);
+}

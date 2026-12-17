@@ -53,11 +53,11 @@ test.beforeEach(async ({ page }) => {
 test('signup shows the recovery code once, and the code can be copied', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await mockBackend(page);
-  await page.goto('/signup');
+  await page.goto('/signup?invite=abcd-efgh-jkmn');
   await ready(page);
-  await page.getByLabel('קוד הזמנה').fill('abcd efgh jkmn');
+  await expect(page).toHaveURL(/\/signup$/); // the code leaves the address bar
   await page.getByLabel('שם משתמש').fill('dana');
-  await page.getByLabel('סיסמה', { exact: true }).fill('correct horse 1');
+  await page.getByLabel(/^סיסמה\*?$/).fill('correct horse 1');
   await page.getByRole('button', { name: 'יצירת חשבון' }).click();
   await expect(page.getByRole('heading', { name: 'החשבון נוצר' })).toBeVisible();
   await expect(page.getByLabel('קוד שחזור')).toContainText(CODE);
@@ -73,11 +73,10 @@ test('signup shows the recovery code once, and the code can be copied', async ({
 
 test('signup explains a bad invite code in Hebrew and keeps the form', async ({ page }) => {
   await mockBackend(page);
-  await page.goto('/signup');
+  await page.goto('/signup?invite=AAAA-BBBB-CCCC');
   await ready(page);
-  await page.getByLabel('קוד הזמנה').fill('AAAA-BBBB-CCCC');
   await page.getByLabel('שם משתמש').fill('dana');
-  await page.getByLabel('סיסמה', { exact: true }).fill('correct horse 1');
+  await page.getByLabel(/^סיסמה\*?$/).fill('correct horse 1');
   await page.getByRole('button', { name: 'יצירת חשבון' }).click();
   await expect(page.getByText('קוד ההזמנה אינו תקף.')).toBeVisible();
   await expect(page.getByLabel('שם משתמש')).toHaveValue('dana');
@@ -85,10 +84,10 @@ test('signup explains a bad invite code in Hebrew and keeps the form', async ({ 
 
 test('signup validates on the device before calling the server', async ({ page }) => {
   await mockBackend(page);
-  await page.goto('/signup');
+  await page.goto('/signup?invite=ABCD-EFGH-JKMN');
   await ready(page);
   await page.getByLabel('שם משתמש').fill('A');
-  await page.getByLabel('סיסמה', { exact: true }).fill('123');
+  await page.getByLabel(/^סיסמה\*?$/).fill('123');
   await page.getByRole('button', { name: 'יצירת חשבון' }).click();
   await expect(page.getByText('שם משתמש: 3 עד 20 תווים', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('סיסמה: לפחות 8 תווים.')).toBeVisible();
@@ -107,10 +106,10 @@ test('login, then progress made before login is merged into the account', async 
   await page.goto('/login');
   await ready(page);
   await page.getByLabel('שם משתמש').fill('dana');
-  await page.getByLabel('סיסמה', { exact: true }).fill('wrong password');
+  await page.getByLabel(/^סיסמה\*?$/).fill('wrong password');
   await page.locator('#main-content').getByRole('button', { name: 'התחברות', exact: true }).click();
   await expect(page.getByText('שם משתמש או סיסמה שגויים.')).toBeVisible();
-  await page.getByLabel('סיסמה', { exact: true }).fill('correct horse 1');
+  await page.getByLabel(/^סיסמה\*?$/).fill('correct horse 1');
   await page.locator('#main-content').getByRole('button', { name: 'התחברות', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect.poll(() => calls.events.flat().length).toBe(1);
@@ -123,7 +122,7 @@ test('the profile page shows privacy choices and logging out returns to a visito
   await page.goto('/login');
   await ready(page);
   await page.getByLabel('שם משתמש').fill('dana');
-  await page.getByLabel('סיסמה', { exact: true }).fill('correct horse 1');
+  await page.getByLabel(/^סיסמה\*?$/).fill('correct horse 1');
   await page.locator('#main-content').getByRole('button', { name: 'התחברות', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await page.goto('/me');
