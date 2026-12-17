@@ -74,7 +74,15 @@ export const IconButton = forwardRef<HTMLButtonElement, Omit<ButtonProps, 'child
     const device = useDevice();
     const box = device === 'phone' ? 'size-touch' : size === 'sm' ? 'size-ctl-sm' : 'size-ctl';
     return (
-      <Button ref={ref} variant={variant} size={size} aria-label={label} title={label} className={cn(box, '!px-0 [&_svg]:size-5', className)} {...rest}>
+      <Button
+        ref={ref}
+        variant={variant}
+        size={size}
+        aria-label={label}
+        title={label}
+        className={cn(box, '!px-0 [&_svg]:size-5', variant === 'quiet' && 'bg-fill text-t1 hover:bg-pri-s hover-pop', className)}
+        {...rest}
+      >
         {children}
       </Button>
     );
