@@ -13,7 +13,8 @@ aliases:
 - כושר פירעון
 short: משטר הון אירופי שקובע כמה הון חברת ביטוח חייבת להחזיק יחסית לסיכוניה. בישראל נקבע משטר הון על בסיס אותו רעיון.
 long: null
-lessons: []
+lessons:
+- m19-l6
 see:
 - ifrs-17
 - capital-market-authority

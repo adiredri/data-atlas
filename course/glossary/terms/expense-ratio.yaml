@@ -11,7 +11,8 @@ aliases:
 - expense_ratio
 short: הוצאות התפעול, השיווק והעמלות חלקי הפרמיות. עמלות סוכנים הן חלק גדול ממנו.
 long: null
-lessons: []
+lessons:
+- m19-l5
 see:
 - loss-ratio
 - combined-ratio

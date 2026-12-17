@@ -13,7 +13,8 @@ aliases:
 - תקן חוזי ביטוח
 short: תקן חשבונאי בינלאומי להצגת חוזי ביטוח בדוחות כספיים. דורש חישוב מפורט של רווחיות ושל התחייבויות, ולכן הרבה נתונים וחישובים.
 long: null
-lessons: []
+lessons:
+- m19-l6
 see:
 - technical-reserves
 - solvency-ii

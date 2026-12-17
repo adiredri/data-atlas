@@ -11,7 +11,8 @@ aliases:
 - claims triangle
 short: טבלה שבה כל שורה היא שנת אירוע וכל עמודה היא זמן שעבר, ובתאים התביעות המצטברות. בסיס להערכת IBNR.
 long: null
-lessons: []
+lessons:
+- m19-l4
 see:
 - ibnr
 - technical-reserves

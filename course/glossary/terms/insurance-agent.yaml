@@ -12,7 +12,8 @@ aliases:
 - סוכן מכירות
 short: איש מכירות שמוכר פוליסות ומקבל עמלה. סוכן קשור לחברה אחת או יותר, בניגוד למתווך שעובד מול הלקוח.
 long: null
-lessons: []
+lessons:
+- m19-l3
 see:
 - insurance-broker
 - commission

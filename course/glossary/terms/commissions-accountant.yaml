@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: מבצע את תשלומי העמלות ומוודא שהסכום ששולם תואם למה שחושב.
 long: null
-lessons: []
+lessons:
+- m19-l3
 see: []
 in_project: false
 used_by_site: false

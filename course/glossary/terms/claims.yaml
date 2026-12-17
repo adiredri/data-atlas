@@ -12,7 +12,8 @@ aliases:
 - תביעות ביטוח
 short: בקשה של מבוטח לפיצוי על אירוע מכוסה. תהליך התביעות הוא בין הגדולים בחברת ביטוח, וגם מקור מרכזי לנתונים.
 long: library/claims.md
-lessons: []
+lessons:
+- m19-l4
 see:
 - policy
 - underwriting
