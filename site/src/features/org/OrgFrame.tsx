@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Network } from 'lucide-react';
-import { AppLink, EmptyState, IsoNode, SkeletonBlock, cn } from '@/ui';
+import { AppLink, EmptyState, IsoNode, LargeTitle, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
 import { useOrg, type Loaded } from './data';
 import type { OrgData } from './types';
 
@@ -41,21 +41,23 @@ export function SubNav() {
 }
 
 /** Title, one-line lead and sub-navigation, then the page. `children` runs once the org data has arrived. */
-export function OrgPage({ title, lead, children, wide = false }: { title: ReactNode; lead?: string; children: (data: OrgData) => ReactNode; wide?: boolean }) {
+export function OrgPage({ title, lead, children, wide = false, back }: { title: ReactNode; lead?: string; children: (data: OrgData) => ReactNode; wide?: boolean; /** detail pages: where the phone back button goes */ back?: string }) {
   const org = useOrg();
   return (
-    <Frame title={title} lead={lead} state={org} wide={wide}>
+    <Frame title={title} lead={lead} state={org} wide={wide} {...(back ? { back } : {})}>
       {children}
     </Frame>
   );
 }
 
 /** The same frame for pages whose data is not the org area (templates, English). */
-export function Frame<T>({ title, lead, state, children, wide = false }: { title: ReactNode; lead?: string; state: Loaded<T>; children: (data: T) => ReactNode; wide?: boolean }) {
+export function Frame<T>({ title, lead, state, children, wide = false, back }: { title: ReactNode; lead?: string; state: Loaded<T>; children: (data: T) => ReactNode; wide?: boolean; back?: string }) {
+  const barTitle = typeof title === 'string' ? title : '';
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
+      {back ? <PhoneNavBar title={barTitle} to={back} /> : <LargeTitle title={barTitle} />}
       <header className="grid gap-2">
-        <h1 className="text-2xl font-semibold leading-tight lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
+        <h1 className="hidden text-2xl font-semibold leading-tight lg:block lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
         {lead && <p className="max-w-prose text-md text-t2"><IsoNode>{lead}</IsoNode></p>}
       </header>
       <SubNav />

@@ -27,7 +27,7 @@ export function MeetingsPage() {
 
 export function MeetingPage({ params }: { params: Params }) {
   return (
-    <OrgPage title="פגישה">
+    <OrgPage title="פגישה" back="/org/meetings">
       {(org) => {
         const m = org.meetings.find((x) => x.slug === params.id);
         if (!m) return <NotFound what="את הפגישה" />;

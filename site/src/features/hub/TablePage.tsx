@@ -208,7 +208,7 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
 
 export default function TablePage({ params }: { params: { id?: string } }) {
   return (
-    <HubPage title={<>טבלה <Ltr mono className="text-xl [overflow-wrap:anywhere] lg:text-3xl">{params.id ?? ''}</Ltr></>}>
+    <HubPage title={<>טבלה <Ltr mono className="text-xl [overflow-wrap:anywhere] lg:text-3xl">{params.id ?? ''}</Ltr></>} phoneTitle={`טבלה ${params.id ?? ''}`} back="/hub/tables">
       {(d) => {
         const t = d.tables.find((x) => x.id === params.id);
         if (!t) {

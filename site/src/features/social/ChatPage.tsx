@@ -16,7 +16,7 @@ export default function ChatPage({ params }: { params: Params }) {
   const username = params.username?.toLowerCase();
   const friend = username ? [...f.people.values()].find((p) => p.username === username && f.lists.friends.includes(p.id)) : undefined;
   return (
-    <SocialPage title="צ׳אט" lead="שיחה אחד על אחד עם חבר, בזמן אמת. טקסט בלבד, עם קישורים לשיעורים ולשאלות שנפתחים ככרטיס. בלי קבצים ובלי קבוצות.">
+    <SocialPage title="צ׳אט" {...(username ? { back: '/friends/chat' } : {})} lead="שיחה אחד על אחד עם חבר, בזמן אמת. טקסט בלבד, עם קישורים לשיעורים ולשאלות שנפתחים ככרטיס. בלי קבצים ובלי קבוצות.">
       {f.status === 'loading' ? <SkeletonBlock lines={5} /> : !username ? <List f={f} /> : friend ? <Conversation f={f} friendId={friend.id} /> : <EmptyState icon={<MessageCircle />} title="אפשר לדבר רק עם חבר" hint="החבר הזה לא ברשימה שלך." action={<AppLink to="/friends/chat" className="text-sm font-semibold">לשיחות</AppLink>} />}
     </SocialPage>
   );
@@ -84,7 +84,7 @@ function Conversation({ f, friendId }: { f: Friends; friendId: string }) {
   return (
     <div className="grid min-w-0 gap-3">
       <header className="relative flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-s1 px-3 py-2 shadow-1">
-        <AppLink to="/friends/chat" aria-label="כל השיחות" className="absolute inset-y-0 start-2 my-auto grid size-10 place-items-center rounded-full bg-fill text-t1 no-underline">
+        <AppLink to="/friends/chat" aria-label="כל השיחות" className="absolute inset-y-0 start-2 my-auto hidden size-10 lg:grid place-items-center rounded-full bg-fill text-t1 no-underline">
           <IconBack className="size-5" />
         </AppLink>
         <Avatar person={friend} size="md" />
