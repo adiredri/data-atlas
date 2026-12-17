@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Check, MessageCircle, Search, Swords, UserMinus, UserPlus, Users, X } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, EmptyState, SkeletonBlock, useToast } from '@/ui';
+import { AppLink, Badge, Button, Chip, EmptyState, IconButton, SkeletonBlock, useToast } from '@/ui';
 import { acceptFriend, deleteFriendship, errorText, requestFriend, searchPeople } from './api';
 import { Field } from '@/features/account/fields';
 import { PersonLine, Panel, Section, SocialPage } from './Frame';
@@ -69,32 +69,26 @@ function Body({ f }: { f: Friends }) {
               const tier = f.visibility.get(id) ?? 'none';
               const row = byFriend(id);
               return (
-                <li key={id}>
-                  <Panel>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <PersonLine person={person} />
-                      <Chip tone={tier === 'all' ? 'ok' : tier === 'summary' ? 'level' : 'neutral'}>{TIER_HE[tier]}</Chip>
-                    </div>
+                <li key={id} className="flex items-center gap-2 rounded-2xl bg-s1 p-3 shadow-1">
+                  <PersonLine person={person} />
+                  <span className="ms-auto flex shrink-0 items-center gap-1.5">
+                    <Chip tone={tier === 'all' ? 'ok' : tier === 'summary' ? 'level' : 'neutral'}>{TIER_HE[tier]}</Chip>
                     {person && (
-                      <div className="flex flex-wrap gap-2">
-                        <AppLink to={`/friends/compare/${person.username}`} className="no-underline">
-                          <Button size="sm" variant="secondary" tabIndex={-1} icon={<Swords className="size-4" aria-hidden="true" />}>
-                            ראש בראש
-                          </Button>
+                      <>
+                        <AppLink to={`/friends/compare/${person.username}`} aria-label={`ראש בראש עם ${person.display_name}`} className="grid size-10 place-items-center rounded-full bg-fill text-t1 no-underline">
+                          <Swords className="size-5" aria-hidden="true" />
                         </AppLink>
-                        <AppLink to={`/friends/chat/${person.username}`} className="no-underline">
-                          <Button size="sm" variant="secondary" tabIndex={-1} icon={<MessageCircle className="size-4" aria-hidden="true" />}>
-                            צ׳אט
-                          </Button>
+                        <AppLink to={`/friends/chat/${person.username}`} aria-label={`צ׳אט עם ${person.display_name}`} className="grid size-10 place-items-center rounded-full bg-pri text-on-pri no-underline">
+                          <MessageCircle className="size-5" aria-hidden="true" />
                         </AppLink>
                         {row && (
-                          <Button size="sm" variant="quiet" icon={<UserMinus className="size-4" aria-hidden="true" />} loading={busy === row.id} onClick={() => void act(row.id, () => deleteFriendship(row.id), 'החבר הוסר')}>
-                            הסרה
-                          </Button>
+                          <IconButton label={`הסרת ${person.display_name} מהחברים`} loading={busy === row.id} onClick={() => void act(row.id, () => deleteFriendship(row.id), 'החבר הוסר')}>
+                            <UserMinus className="size-5" aria-hidden="true" />
+                          </IconButton>
                         )}
-                      </div>
+                      </>
                     )}
-                  </Panel>
+                  </span>
                 </li>
               );
             })}

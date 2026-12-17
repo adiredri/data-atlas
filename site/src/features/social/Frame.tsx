@@ -54,12 +54,12 @@ const TONES = ['bg-pri-s text-pri-ink', 'bg-ok-s text-ok-ink', 'bg-warn-s text-w
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 /** A round initial. Decorative: the name always sits next to it. */
-export function Avatar({ person, size = 'md' }: { person: Pick<Person, 'id' | 'display_name' | 'username'> | undefined; size?: 'sm' | 'md' | 'lg' }) {
+export function Avatar({ person, size = 'md', presence }: { person: Pick<Person, 'id' | 'display_name' | 'username'> | undefined; size?: 'sm' | 'md' | 'lg'; /** a small dot on the picture; omitted when the backend gives no presence */ presence?: 'online' | 'offline' }) {
   const name = displayName(person);
   const letter = [...name.trim()][0]?.toUpperCase() ?? '?';
   return (
+    <span aria-hidden="true" className="relative inline-grid shrink-0">
     <span
-      aria-hidden="true"
       className={cn(
         'inline-grid shrink-0 place-items-center rounded-full font-bold',
         size === 'sm' ? 'size-7 text-xs' : size === 'lg' ? 'size-12 text-lg' : 'size-9 text-sm',
@@ -67,6 +67,8 @@ export function Avatar({ person, size = 'md' }: { person: Pick<Person, 'id' | 'd
       )}
     >
       {letter}
+    </span>
+    {presence && <span className={cn('absolute bottom-0 end-0 size-3 rounded-full ring-2 ring-s1', presence === 'online' ? 'bg-sys-green' : 'bg-t3')} />}
     </span>
   );
 }
