@@ -1,35 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { SearchX, Swords, TriangleAlert } from 'lucide-react';
-import { Button, EmptyState, ProblemCard, ProgressBar, SegmentedControl, SkeletonBlock, AppLink } from '@/ui';
-import { cn } from '@/ui/cn';
+import { Database, Search, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
+import { AppLink, Button, EmptyState, IconExpand, Ltr, ProgressRing, SegmentedControl, SkeletonBlock } from '@/ui';
+import { FilterSheet } from './FilterSheet';
+import { ProblemRow } from './ProblemRow';
 import { loadArenaProblems, loadTermNames } from './content';
 import { prefetchPython } from './pythonHost';
 import { useAsync } from './useAsync';
 import { prefetchEngine } from './engineHost';
 import { applyFilters, DEFAULT_FILTERS, filtersFromParams, filtersToParams, topicCounts, type Filters } from './filters';
-import { DIFFICULTY_LABEL, LANG_LABEL } from './problem';
+import { DIFFICULTY_LABEL } from './problem';
 import { useProgress } from './progress';
 
-function FilterChip({ pressed, onClick, children }: { pressed: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={cn(
-        'min-h-touch shrink-0 rounded-full border px-3 text-sm font-semibold lg:min-h-ctl-sm',
-        'motion-state transition-colors',
-        pressed ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
-      )}
-    >
-      {children}
-    </button>
-  );
-}
+const filterButton =
+  'motion-spring hover-lift flex h-touch min-w-0 items-center gap-2 rounded-full border-0 bg-fill px-4 text-sm font-semibold text-t1 lg:h-ctl';
 
 export default function ArenaPage() {
   const [tick, setTick] = useState(0);
+  const [sheet, setSheet] = useState(false);
   const load = useAsync(`list:${tick}`, loadArenaProblems);
   const [names, setNames] = useState<Record<string, string>>({});
   const [params, setParams] = useSearchParams();
@@ -64,97 +52,80 @@ export default function ArenaPage() {
   const label = (t: string) => names[t] ?? t.replace(/-/g, ' ');
   const dirty = JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
 
+  const diffLabel = filters.difficulty === 'all' ? 'הכול' : DIFFICULTY_LABEL[filters.difficulty];
+  const langLabel = filters.lang === 'python' ? 'Python' : filters.lang === 'git' ? 'Git' : 'SQL';
+  const reset = () => setParams(new URLSearchParams(filters.lang === 'sql' ? {} : { l: filters.lang === 'python' ? 'py' : 'git' }), { replace: true });
+  const percent = problems.length ? Math.round((solvedCount / problems.length) * 100) : 0;
+
   return (
     <div className="grid gap-4 pb-6">
-      <header className="grid gap-2">
+      <header className="grid gap-1">
         <h1 className="text-2xl font-semibold lg:text-3xl">{filters.lang === 'python' ? 'זירת ה-Python' : filters.lang === 'git' ? 'זירת ה-Git' : 'זירת ה-SQL'}</h1>
         <p className="max-w-prose text-t2">
           {filters.lang === 'python'
-            ? 'שאלות Python בסגנון ראיון, על נתוני פרויקט העמלות: שפה, pandas וקוד הנדסי. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'
+            ? 'שאלות Python בסגנון ראיון, על נתוני פרויקט העמלות. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'
             : filters.lang === 'git'
-              ? 'תרגילי Git על טרמינל מדומה בדפדפן: מקבלים ריפו במצב התחלתי ומשימה, מקלידים פקודות, והבדיקה בוחנת את מצב הריפו שנוצר (ענפים, היסטוריה, קבצים). אפשר לטעות ולהתחיל מחדש בלי נזק.'
+              ? 'תרגילי Git על טרמינל מדומה בדפדפן. מקבלים ריפו במצב התחלתי ומשימה, מקלידים פקודות, והבדיקה בוחנת את הריפו שנוצר. אפשר לטעות ולהתחיל מחדש.'
               : 'שאלות בסגנון ראיון, על הטבלאות של פרויקט העמלות. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'}
         </p>
-        <SegmentedControl
-          label="שפה"
-          value={filters.lang}
-          onValueChange={(v) => set({ lang: v as Filters['lang'], topic: 'all', module: 'all' })}
-          items={[
-            { value: 'sql', label: 'SQL' },
-            { value: 'python', label: 'Python' },
-            { value: 'git', label: 'Git' },
-          ]}
-        />
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <span className="font-semibold">
-            נפתרו {solvedCount} מתוך {problems.length}
-          </span>
-          <ProgressBar value={problems.length ? Math.round((solvedCount / problems.length) * 100) : 0} label="התקדמות בזירה" className="w-40" />
-          {nextOpen && (
-            <AppLink to={`/arena/${nextOpen.id}`} className="font-semibold">
-              {solvedCount === 0 ? 'התחילו משאלה 1' : `המשיכו משאלה ${nextOpen.number}`}
-            </AppLink>
-          )}
-        </div>
       </header>
 
-      <section aria-label="סינון" className="grid gap-3 rounded-lg border border-bd bg-s1 p-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <SegmentedControl
-            label="רמת קושי"
-            value={filters.difficulty}
-            onValueChange={(v) => set({ difficulty: v as Filters['difficulty'] })}
-            items={[
-              { value: 'all', label: 'הכל' },
-              { value: 'easy', label: DIFFICULTY_LABEL.easy },
-              { value: 'medium', label: DIFFICULTY_LABEL.medium },
-              { value: 'hard', label: DIFFICULTY_LABEL.hard },
-            ]}
-          />
-          <SegmentedControl
-            label="סטטוס"
-            value={filters.status}
-            onValueChange={(v) => set({ status: v as Filters['status'] })}
-            items={[
-              { value: 'all', label: 'הכל' },
-              { value: 'open', label: 'לא נפתרו' },
-              { value: 'done', label: 'נפתרו' },
-            ]}
-          />
-          <FilterChip pressed={filters.interview} onClick={() => set({ interview: !filters.interview })}>
-            שאלות ראיון
-          </FilterChip>
-          <label className="ms-auto flex min-w-48 flex-1 items-center sm:max-w-72">
-            <span className="sr-only">חיפוש שאלה</span>
-            <input
-              type="search"
-              value={filters.q}
-              onChange={(e) => set({ q: e.target.value })}
-              placeholder="חיפוש לפי שם או נושא"
-              className="h-touch w-full rounded-md border border-bd bg-s1 px-3 text-base text-t1 lg:h-ctl"
-            />
-          </label>
-        </div>
-        <div role="group" aria-label="נושאים" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-          <FilterChip pressed={filters.topic === 'all'} onClick={() => set({ topic: 'all' })}>
-            כל הנושאים
-          </FilterChip>
-          {topics.map(([t, n]) => (
-            <FilterChip key={t} pressed={filters.topic === t} onClick={() => set({ topic: filters.topic === t ? 'all' : t })}>
-              {label(t)} ({n})
-            </FilterChip>
-          ))}
-        </div>
-      </section>
+      <label className="flex h-touch items-center gap-2 rounded-full bg-fill px-4 lg:h-ctl">
+        <Search className="size-5 shrink-0 text-t3" aria-hidden="true" />
+        <span className="sr-only">חיפוש שאלה</span>
+        <input
+          type="search"
+          value={filters.q}
+          onChange={(e) => set({ q: e.target.value })}
+          placeholder="חיפוש תרגיל"
+          className="min-w-0 flex-1 border-0 bg-transparent text-base text-t1 outline-none placeholder:text-t3"
+        />
+      </label>
 
-      <p role="status" className="text-sm text-t2">
-        {visible.length === problems.length ? `${problems.length} שאלות` : `${visible.length} מתוך ${problems.length} שאלות`}
-      </p>
+      <SegmentedControl
+        label="סטטוס"
+        value={filters.status}
+        onValueChange={(v) => set({ status: v as Filters['status'] })}
+        className="sm:w-full"
+        items={[
+          { value: 'all', label: 'הכול' },
+          { value: 'open', label: 'לפתור' },
+          { value: 'done', label: 'נפתרו' },
+        ]}
+      />
+
+      <div className="grid grid-cols-2 gap-3">
+        <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={filterButton}>
+          <SlidersHorizontal className="size-4.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">קושי: {diffLabel}</span>
+          <IconExpand open={false} className="ms-auto size-4 text-t3" />
+        </button>
+        <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={filterButton}>
+          <Database className="size-4.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            נושא: <Ltr>{langLabel}</Ltr>
+            {filters.topic !== 'all' && ` · ${label(filters.topic)}`}
+          </span>
+          <IconExpand open={false} className="ms-auto size-4 text-t3" />
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-t2">
+        <ProgressRing small value={percent} label="התקדמות בזירה" />
+        <span role="status" className="font-semibold text-t1">
+          {visible.length === problems.length ? `${problems.length} תרגילים · נפתרו ${solvedCount}` : `${visible.length} מתוך ${problems.length} תרגילים`}
+        </span>
+        {nextOpen && (
+          <AppLink to={`/arena/${nextOpen.id}`} className="ms-auto font-semibold">
+            {solvedCount === 0 ? 'התחילו מתרגיל 1' : `המשיכו מתרגיל ${nextOpen.number}`}
+          </AppLink>
+        )}
+      </div>
 
       {visible.length === 0 ? (
         <EmptyState
           icon={<SearchX />}
-          title="אין שאלות שמתאימות לסינון"
+          title="אין תרגילים שמתאימים לסינון"
           hint="נסו להרחיב את הסינון."
           action={dirty ? <Button onClick={() => setParams({}, { replace: true })}>נקה סינון</Button> : undefined}
         />
@@ -162,20 +133,30 @@ export default function ArenaPage() {
         <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
           {visible.map((p) => (
             <li key={p.id} className="flex">
-              <ProblemCard
+              <ProblemRow
                 className="w-full"
-                title={`${p.number}. ${p.title}`}
+                to={`/arena/${p.id}`}
+                number={p.number}
+                title={p.title}
                 difficulty={p.difficulty}
-                lang={LANG_LABEL[p.lang]}
-                topic={label(p.topics[0] ?? '')}
                 interview={p.interview}
                 solved={Boolean(progress[p.id]?.passed)}
-                to={`/arena/${p.id}`}
               />
             </li>
           ))}
         </ul>
       )}
+
+      <FilterSheet
+        open={sheet}
+        onOpenChange={setSheet}
+        filters={filters}
+        set={set}
+        reset={reset}
+        count={visible.length}
+        topics={topics}
+        topicLabel={label}
+      />
     </div>
   );
 }

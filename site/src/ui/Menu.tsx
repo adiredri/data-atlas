@@ -86,7 +86,7 @@ export function Menu({
         <span onClick={() => setSheet(true)} className="inline-flex">
           {trigger}
         </span>
-        <Sheet open={sheet} onOpenChange={setSheet} title={label} hideTitle hideClose detents={['auto']}>
+        <Sheet open={sheet} onOpenChange={setSheet} title={label} hideTitle hideClose fit>
           {header}
           <ul className="m-0 grid list-none gap-0.5 p-0" role="menu" aria-label={label}>
             {entries.map((e, i) =>

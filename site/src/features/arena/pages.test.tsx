@@ -182,32 +182,42 @@ describe('ArenaPage', () => {
 
   it('lists the problems with a solved counter', async () => {
     await openList();
-    expect(screen.getByText('נפתרו 0 מתוך 2')).toBeInTheDocument();
+    expect(screen.getByText('2 תרגילים · נפתרו 0')).toBeInTheDocument();
     const cards = screen.getAllByRole('listitem').filter((li) => li.querySelector('a[href^="/arena/"]'));
     expect(cards).toHaveLength(2);
-    expect(screen.getByRole('link', { name: 'התחילו משאלה 1' })).toHaveAttribute('href', '/arena/sql-017');
+    expect(screen.getByRole('link', { name: 'התחילו מתרגיל 1' })).toHaveAttribute('href', '/arena/sql-017');
   });
 
   it('filters by difficulty and shows an empty state with a way back', async () => {
     await openList('/arena?d=hard');
-    expect(screen.getByText('אין שאלות שמתאימות לסינון')).toBeInTheDocument();
+    expect(screen.getByText('אין תרגילים שמתאימים לסינון')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'נקה סינון' }));
-    expect(await screen.findByText('2 שאלות')).toBeInTheDocument();
+    expect(await screen.findByText('2 תרגילים · נפתרו 0')).toBeInTheDocument();
   });
 
   it('filters by topic chip', async () => {
     await openList();
-    const group = screen.getByRole('group', { name: 'נושאים' });
+    fireEvent.click(screen.getAllByRole('button', { name: /נושא:/ })[0]!);
+    const group = await screen.findByRole('group', { name: 'תת-נושא' });
     fireEvent.click(within(group).getByRole('button', { name: /צירוף טבלאות/ }));
-    expect(screen.getByText('1 מתוך 2 שאלות')).toBeInTheDocument();
+    expect(screen.getByText('1 מתוך 2 תרגילים')).toBeInTheDocument();
+  });
+
+  it('opens the filter sheet, counts what will show, and resets', async () => {
+    await openList('/arena?d=hard');
+    fireEvent.click(screen.getByRole('button', { name: /קושי:/ }));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByRole('button', { name: 'הצגת 0 תרגילים' })).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'איפוס' }));
+    expect(await within(dialog).findByRole('button', { name: 'הצגת 2 תרגילים' })).toBeInTheDocument();
   });
 
   it('marks solved problems and can show only the open ones', async () => {
     const { recordAttempt } = await import('./progress');
     recordAttempt('sql-017', { difficulty: 'medium' }, true, 1000, false);
     await openList('/arena?s=open');
-    expect(screen.getByText('1 מתוך 2 שאלות')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'המשיכו משאלה 18' })).toBeInTheDocument();
+    expect(screen.getByText('1 מתוך 2 תרגילים')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'המשיכו מתרגיל 18' })).toBeInTheDocument();
   });
 
   it('shows a retry when the content does not load', async () => {
