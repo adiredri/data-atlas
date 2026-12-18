@@ -17,6 +17,7 @@ It teaches with a **real platform**: every lesson that talks about code links to
 | Git sandbox and Git module, spaced repetition for terms, 147 SQL problems (38 modules, 223 lessons, 330 problems, 1,088 terms) | done | 0.2.0 |
 | UI/UX audit: fixed 16px root and page widths by kind (ADR 0026), list/split/reading pages resized, view transitions, route prefetch, bundle budget and knip in CI | done | 0.3.0 |
 | Content gaps: 7 new modules (Head of Data, insurance domain, databases and distributed systems, dbt, analytics and statistics, second cloud, streaming in depth), 7 extra lessons, deeper core lessons, 250 interview questions, 20 modeling problems (45 modules, 270 lessons, 350 problems, 1,352 terms) | done | 0.4.0 |
+| Wide fluid layout after voice review round 1: pages use the whole desktop width, card grids add columns, library and glossary entry sheet, split problem page, rings with the percentage inside, animated sign-in background | done | 0.5.0 |
 
 The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
 
