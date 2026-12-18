@@ -1,65 +1,26 @@
 import { useRef, useState } from 'react';
-import { Camera, Trash2 } from 'lucide-react';
-import { Button, cn, useToast } from '@/ui';
-import { AVATAR_PRESETS, removePhoto, shrinkPhoto, uploadPhoto } from '@/platform/profile';
-import { refreshProfile } from '@/platform/auth/store';
+import { Camera } from 'lucide-react';
+import { Button, cn } from '@/ui';
+import { AVATAR_PRESETS } from '@/platform/profile';
+import { AvatarSheet } from './AvatarCropper';
 import { ProfileAvatar } from './ProfileAvatar';
 
-/** Photo upload plus the 24 preset glyphs. Photo changes save at once; the preset is saved with the profile form. */
+/** The photo, a button that opens the upload-and-crop sheet, and the 24 preset glyphs. Photo changes save at once; the preset is saved with the profile form. */
 export function PhotoPicker({ userId, preset, path, onPreset }: { userId: string; preset: string; path: string | null | undefined; onPreset: (id: string) => void }) {
-  const input = useRef<HTMLInputElement>(null);
-  const toast = useToast();
-  const [busy, setBusy] = useState(false);
-
-  async function pick(file: File | undefined) {
-    if (!file) return;
-    setBusy(true);
-    try {
-      const blob = await shrinkPhoto(file);
-      await uploadPhoto(userId, blob, path);
-      await refreshProfile();
-      toast.show({ title: 'התמונה עודכנה' });
-    } catch (e) {
-      const code = e instanceof Error ? e.message : '';
-      toast.show({ title: code === 'type' ? 'אפשר להעלות רק PNG, JPEG או WebP.' : 'העלאת התמונה נכשלה. נסה תמונה אחרת.' });
-    } finally {
-      setBusy(false);
-      if (input.current) input.current.value = '';
-    }
-  }
-
-  async function clear() {
-    if (!path) return;
-    setBusy(true);
-    try {
-      await removePhoto(userId, path);
-      await refreshProfile();
-      toast.show({ title: 'התמונה הוסרה' });
-    } catch {
-      toast.show({ title: 'ההסרה נכשלה. נסה שוב.' });
-    } finally {
-      setBusy(false);
-    }
-  }
+  const [sheet, setSheet] = useState(false);
+  const presets = useRef<HTMLDivElement>(null);
 
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-4">
         <ProfileAvatar preset={preset} path={path} size="lg" />
-        <div className="flex flex-wrap gap-2">
-          <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" tabIndex={-1} aria-label="בחירת תמונה" onChange={(e) => void pick(e.target.files?.[0])} />
-          <Button type="button" variant="secondary" loading={busy} icon={<Camera className="size-4" />} onClick={() => input.current?.click()}>
-            {path ? 'החלפת תמונה' : 'העלאת תמונה'}
-          </Button>
-          {path && (
-            <Button type="button" variant="quiet" disabled={busy} icon={<Trash2 className="size-4" />} onClick={() => void clear()}>
-              הסרה
-            </Button>
-          )}
-        </div>
+        <Button type="button" variant="secondary" icon={<Camera className="size-4" />} onClick={() => setSheet(true)}>
+          {path ? 'החלפת תמונה' : 'העלאת תמונה'}
+        </Button>
       </div>
-      <p className="m-0 text-xs text-t2">התמונה מוקטנת בדפדפן ל-256 פיקסלים לפני ההעלאה. בלי תמונה מוצג הסמל שבחרת כאן.</p>
-      <div role="radiogroup" aria-label="סמל במקום תמונה" className="grid grid-cols-6 gap-2 sm:grid-cols-8 lg:grid-cols-12">
+      <AvatarSheet open={sheet} onOpenChange={setSheet} userId={userId} path={path} onPickPreset={() => presets.current?.querySelector<HTMLElement>('[role=radio]')?.focus()} />
+      <p className="m-0 text-xs text-t2">בלי תמונה מוצג הסמל שבחרת כאן. התמונה נחתכת ומוקטנת בדפדפן לפני ההעלאה.</p>
+      <div ref={presets} role="radiogroup" aria-label="סמל במקום תמונה" className="grid grid-cols-6 gap-2 sm:grid-cols-8 lg:grid-cols-12">
         {AVATAR_PRESETS.map((id, i) => (
           <button
             key={id}

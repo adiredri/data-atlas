@@ -34,8 +34,9 @@ weekly_goal_minutes, weekly_goal_lessons, privacy, study_day, study_time, timezo
   Public URL: `supabase.storage.from('avatars').getPublicUrl(path)`.
 - `profile_details` gains `first_name`, `last_name` (≤ 40), `years_experience` (0..60), `company` (≤ 80), `links` (`{linkedin?, github?}`, https URLs
   only, enforced by a trigger). Friend-visible by the usual `privacy` tiers; the owner updates them.
-- `profile_private(user_id, birth_year 1920..2030, city ≤ 60)`: **owner only**, never visible to friends or admins' clients. Upsert with
-  `from('profile_private').upsert({user_id, birth_year, city})`. Compute the age in the browser from `birth_year`.
+- `profile_private(user_id, birth_year 1920..2030, birth_date, city ≤ 60, country)`: **owner only**, never visible to friends or admins' clients. Upsert with
+  `from('profile_private').upsert({user_id, birth_year, birth_date, city, country})`. `country` is an ISO alpha-2 code (`IL`); the browser names it in Hebrew.
+  The profile form writes `birth_date` and keeps `birth_year` in step (migration 20261218000100). Compute the age in the browser.
 - Storage `avatars`: public read by URL, 512 KB limit, `image/webp|jpeg|png`. A member writes, lists and deletes only inside their own
   `<user id>/` folder. The browser shrinks the photo to 256x256 webp before upload; use a new file name per upload and delete the old file.
 - Password change: Edge Function `change-password` (below). Remember-me is client-only (session storage choice), no backend part.

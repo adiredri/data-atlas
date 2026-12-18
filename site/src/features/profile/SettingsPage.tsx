@@ -133,7 +133,7 @@ export default function SettingsPage() {
     if (!userId) return;
     const [d, p, s, e] = await Promise.all([
       supabase.from('profile_details').select('*').eq('user_id', userId).maybeSingle(),
-      supabase.from('profile_private').select('birth_year, city').eq('user_id', userId).maybeSingle(),
+      supabase.from('profile_private').select('*').eq('user_id', userId).maybeSingle(),
       supabase.from('progress_summary').select('*').eq('user_id', userId).maybeSingle(),
       supabase.from('progress_events').select('*').eq('user_id', userId).order('occurred_at', { ascending: true }).limit(5000),
     ]);
@@ -166,7 +166,7 @@ export default function SettingsPage() {
             <PasswordForm username={auth.profile?.username ?? ''} />
           </Panel>
 
-          <Panel id="privacy" icon={ShieldCheck} title="פרטיות" hint="שנת הלידה והעיר אף פעם לא מוצגות לאחרים.">
+          <Panel id="privacy" icon={ShieldCheck} title="פרטיות" hint="תאריך הלידה, המדינה והעיר אף פעם לא מוצגים לאחרים.">
             {!privacy ? (
               <Skeleton className="h-40" />
             ) : (

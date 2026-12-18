@@ -4,6 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Changing the profile photo (UX2 round 2, Y4): the button opens a dialog on desktop and a bottom sheet on phone. Step one asks where the picture comes from (device, camera on a phone, a preset symbol, remove); step two shows the picture under a circle that can be moved (drag, arrow keys), zoomed (wheel, pinch, slider, plus and minus) before saving the 256px WebP. New files: `AvatarCropper.tsx`, `FormRows.tsx`, `platform/countries.ts`. Migration 20261218000100 adds the owner-only `birth_date` and `country` columns to `profile_private` (applied to the hosted project; additive, nothing dropped).
+
+### Changed
+- The profile form is a list (Y4): label on the start side, control on the end side, every row the same height with hairlines between rows, hints and errors under the control. Birth year became a date picker (the age is computed from the date, `birth_year` stays in step for older rows) and a country list (Hebrew names from the browser) was added. The old `parseBirthYear` helper was removed. No other files renamed or removed.
+
 ## [0.5.0] - 2026-12-18
 
 ### Changed
