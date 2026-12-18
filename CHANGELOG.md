@@ -4,6 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Fixed
+- Library and entry sheet (UX2 round 2, Y2): the library and its entry sheet are now one page that stays mounted (`stableKey` on both routes, one shared component), so opening an entry no longer rebuilds the page behind it (no skeleton flash, no breadcrumb row pushing the page down, no jump to the top), and closing the sheet returns to the entry you picked, with the same filters and the same list scroll, instead of the first entry. A link inside the sheet swaps the entry in place, so one close leaves the sheets. Picking another entry in the list starts it at its top instead of at the scroll position of the previous one (this is why some entries seemed not to open).
+
+### Changed
+- Entry sheet on a desktop is wide (72rem) and no taller than the window, the close button floats in the corner and the entry scrolls inside it under a header (name, tags, aliases) that stays; the side column is narrower so the text column gets more width. On a wide screen the library title row puts the search first and the filters centered after it. On a phone the entry cards use less inner padding and the "see also" chips are centered, and the back bar has a background so the title no longer overlaps the text. New files: `site/src/features/library/LibraryRoute.tsx`, `memory.ts`; `TermPage.tsx` no longer has a default export (`TermView` and `BackToLibrary` remain). No platform files renamed or removed.
+
 ## [0.5.0] - 2026-12-18
 
 ### Changed

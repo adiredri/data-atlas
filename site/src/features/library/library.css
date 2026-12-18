@@ -142,16 +142,48 @@
   }
 }
 
-/* The term sheet over the library: never taller than the window, scrolls inside. */
+/*
+  The term sheet over the library: wide and no taller than the window. The close button floats in the corner, the entry scrolls
+  inside, and its header stays put while it does, so you always know which entry you are reading.
+*/
 .term-sheet {
-  max-height: calc(100dvh - 2rem);
+  --entry-bg: var(--s1);
+  width: min(72rem, calc(100vw - 2rem));
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+}
+.term-sheet > div:first-child {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 30;
+  margin: 0;
+}
+.term-scroll {
+  max-height: calc(100dvh - 3rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* the padding is on the entry, not on the scroller: a sticky header sticks inside a scroller's padding, and content would show above it */
+.term-scroll > article {
+  padding: 0 1.5rem 1.5rem;
+}
+.entry-pane {
+  --entry-bg: var(--bg);
 }
 
-/* One entry: from 48rem of its own width, a text column and a column of links. */
+/* One entry: from 48rem of its own width, a text column and a column of links, and a header that stays while the entry scrolls. */
 @container (min-width: 48rem) {
   .entry-cols {
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+  }
+  .entry-head {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    padding-block: 1.25rem 0.75rem;
+    background: var(--entry-bg, var(--bg));
+    border-block-end: var(--bw) solid var(--bd);
   }
 }
-

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { BookOpen, Briefcase, Layers, SearchX, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
 import { loadRoles } from '@/features/progress/lib/content';
@@ -22,6 +22,7 @@ import './library.css';
 import { loadDomains, loadGlossary } from './data';
 import { EntryRow } from './EntryRow';
 import { useIcons } from './icons';
+import { libraryMemory } from './memory';
 import {
   applyFilters,
   DEFAULT_FILTERS,
@@ -109,8 +110,12 @@ export default function LibraryPage() {
   return <LibraryView />;
 }
 
-/** The library. `selectedId` is for the term sheet, which floats over the library and shows that entry in the pane behind it. */
-export function LibraryView({ selectedId }: { selectedId?: string }) {
+/**
+ * The library. `sheetId` is set while an entry sheet floats over it: the list then stays exactly as it was (the filters and the
+ * pick come from `libraryMemory`, not from the address of the sheet), and the pane shows the pick, or the sheet's entry when
+ * the library was never open before.
+ */
+export function LibraryView({ sheetId }: { sheetId?: string }) {
   const [tick, setTick] = useState(0);
   // the loads run side by side; roles only matter once a role filter is picked, so the list never waits for them
   const glossary = useAsync(`glossary:${tick}`, async () => {
@@ -121,13 +126,22 @@ export function LibraryView({ selectedId }: { selectedId?: string }) {
   const icons = useIcons(glossary.status !== 'loading');
   const device = useDevice();
   const split = device !== 'phone';
-  const [params, setParams] = useSearchParams();
+  const [live, setParams] = useSearchParams();
+  const behindSheet = sheetId !== undefined;
+  const liveKey = live.toString();
+  const params = useMemo(() => (behindSheet ? new URLSearchParams(libraryMemory.search) : live), [behindSheet, liveKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const filters = useMemo(() => filtersFromParams(params), [params]);
   const [shown, setShown] = useState({ key: '', n: PAGE });
   const [sheet, setSheet] = useState<'domain' | 'role' | 'more' | null>(null);
-  const [pick, setPick] = useState<{ key: string; id: string } | null>(null);
+  const [pick, setPick] = useState<{ key: string; id: string } | null>(libraryMemory.pick);
   const [width, setWidth] = useState(readWidth);
   const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!behindSheet) libraryMemory.search = liveKey;
+  }, [behindSheet, liveKey]);
+  useEffect(() => {
+    libraryMemory.pick = pick;
+  }, [pick]);
   const items = useMemo(() => (glossary.status === 'ready' ? prepare(glossary.value.terms) : []), [glossary]);
 
   const set = (patch: Partial<Filters>) => {
@@ -169,7 +183,7 @@ export function LibraryView({ selectedId }: { selectedId?: string }) {
   const tools = page.filter(hasLogo);
   const concepts = page.filter((t) => !hasLogo(t));
   // a pick belongs to the filters it was made under: changing them goes back to the first entry
-  const selected = selectedId ?? (pick?.key === key ? pick.id : null) ?? tools[0]?.id ?? concepts[0]?.id ?? null;
+  const selected = (pick?.key === key ? pick.id : null) ?? sheetId ?? tools[0]?.id ?? concepts[0]?.id ?? null;
   const setSel = (id: string) => setPick({ key, id });
   const domLabel = (id: string) => domains.find((d) => d.id === id)?.he ?? id;
   const moreCount = (filters.tier !== 'all' ? 1 : 0) + (filters.inProject ? 1 : 0) + (filters.letter ? 1 : 0) + (filters.sort !== 'popular' ? 1 : 0);
@@ -292,15 +306,16 @@ export function LibraryView({ selectedId }: { selectedId?: string }) {
                 {count}
               </p>
             </div>
-            <div className="ms-auto flex min-w-0 flex-wrap items-center gap-2">
-              {controls}
+            {/* the tools sit in the middle of what the title leaves: the search first (the end of the row in RTL, the right), then the filters */}
+            <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2">
               <SearchField
                 value={filters.q}
                 onChange={(q) => set({ q })}
                 label="חיפוש במילון"
                 placeholder="חיפוש מושג או כלי"
-                className="min-w-56 flex-1"
+                className="min-w-56 max-w-80 flex-1"
               />
+              {controls}
             </div>
           </header>
           {chips}
@@ -325,8 +340,9 @@ export function LibraryView({ selectedId }: { selectedId?: string }) {
         <div ref={wrap} className="grid min-h-0 gap-0" style={{ gridTemplateColumns: `${width}px 1rem minmax(0,1fr)` }}>
           <div className="min-h-0 overflow-y-auto p-1 [scrollbar-gutter:stable]">{list}</div>
           <Divider width={width} onChange={saveWidth} wrap={wrap} />
-          <aside aria-label="פרטי הערך" className="cq min-h-0 min-w-0 overflow-y-auto p-1 [scrollbar-gutter:stable]">
-            {selected ? <TermView key={selected} id={selected} /> : null}
+          {/* keyed by the entry, so a new entry starts at its top instead of at the scroll position of the last one */}
+          <aside key={selected ?? ''} aria-label="פרטי הערך" className="cq entry-pane min-h-0 min-w-0 overflow-y-auto p-1 [scrollbar-gutter:stable]">
+            {selected ? <TermView id={selected} /> : null}
           </aside>
         </div>
       ) : (
