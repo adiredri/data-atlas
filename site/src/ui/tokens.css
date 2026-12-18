@@ -299,10 +299,10 @@
   --container-*: initial;
   --container-prose: 72ch;
   /* page widths by kind of page (ADR 0026); the shell's main is page-wide, a split page widens it */
-  --container-page: 80rem;
-  --container-split: 90rem;
+  --container-page: 112rem; /* 1792px: list pages fill a 27" screen; grids add columns, cards keep their size (ADR 0027) */
+  --container-split: 130rem; /* 2080px: library, org, friends, hub use the whole main area */
   --container-read: 45rem;
-  --container-lesson: 61.25rem; /* lesson: 720px text + 240px outline + gap */
+  --container-lesson: 80rem; /* lesson: 720px text + outline + side panel + gap */
   --container-form: 40rem;
   --container-find: 30rem;
   --container-aside: 24rem;
@@ -611,4 +611,16 @@ html[data-vt='fade'] {
   html[data-vt]::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* Cards that grow in number, not in size: as many columns as fit, each at least --card-min wide (ADR 0027). Use it for card lists on list/split pages. */
+@utility grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 17rem)), 1fr));
+  gap: calc(var(--spacing) * 4);
+  align-items: start;
+}
+/* Same, but columns follow the container's width, not the window's: a card list inside a narrow pane stays tidy. */
+@utility cq {
+  container-type: inline-size;
 }
