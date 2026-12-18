@@ -106,6 +106,11 @@ function Group({
 }
 
 export default function LibraryPage() {
+  return <LibraryView />;
+}
+
+/** The library. `selectedId` is for the term sheet, which floats over the library and shows that entry in the pane behind it. */
+export function LibraryView({ selectedId }: { selectedId?: string }) {
   const [tick, setTick] = useState(0);
   // the loads run side by side; roles only matter once a role filter is picked, so the list never waits for them
   const glossary = useAsync(`glossary:${tick}`, async () => {
@@ -164,7 +169,7 @@ export default function LibraryPage() {
   const tools = page.filter(hasLogo);
   const concepts = page.filter((t) => !hasLogo(t));
   // a pick belongs to the filters it was made under: changing them goes back to the first entry
-  const selected = (pick?.key === key ? pick.id : null) ?? tools[0]?.id ?? concepts[0]?.id ?? null;
+  const selected = selectedId ?? (pick?.key === key ? pick.id : null) ?? tools[0]?.id ?? concepts[0]?.id ?? null;
   const setSel = (id: string) => setPick({ key, id });
   const domLabel = (id: string) => domains.find((d) => d.id === id)?.he ?? id;
   const moreCount = (filters.tier !== 'all' ? 1 : 0) + (filters.inProject ? 1 : 0) + (filters.letter ? 1 : 0) + (filters.sort !== 'popular' ? 1 : 0);
@@ -211,91 +216,117 @@ export default function LibraryPage() {
   );
 
   const count = visible.length === terms.length ? `${terms.length} ערכים` : `${visible.length} מתוך ${terms.length} ערכים`;
-  return (
-    <Page kind="split" className="pb-6">
-      <PageHeader
-        hideTitleOnPhone
-        title="מילון וספרייה"
-        lead={`${terms.length} מונחים, כלים, שפות ופורמטים, בעברית ובאנגלית.`}
-        actions={<SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="חיפוש מושג או כלי" />}
+  const controls = (
+    <>
+      <SegmentedControl
+        label="סוג ערך"
+        value={filters.group}
+        onValueChange={(v) => set({ group: v as Filters['group'] })}
+        className="max-sm:w-full"
+        items={[
+          { value: 'all', label: 'הכול' },
+          { value: 'tools', label: 'כלים' },
+          { value: 'concepts', label: 'מושגים' },
+        ]}
       />
-
-      <ListToolbar count={split ? count : undefined}>
-        <SegmentedControl
-          label="סוג ערך"
-          value={filters.group}
-          onValueChange={(v) => set({ group: v as Filters['group'] })}
-          className="max-sm:w-full"
-          items={[
-            { value: 'all', label: 'הכול' },
-            { value: 'tools', label: 'כלים' },
-            { value: 'concepts', label: 'מושגים' },
-          ]}
-        />
-        <button type="button" aria-haspopup="dialog" onClick={() => setSheet('domain')} className={triggerCls}>
-          <Layers className="size-4.5 shrink-0" aria-hidden="true" />
-          <span className="truncate">
-            תחום
-            {filters.domains.length > 0 ? ` · ${filters.domains.length}` : ''}
-          </span>
-          <IconExpand open={false} className="ms-auto size-4 text-t3" />
-        </button>
-        <button type="button" aria-haspopup="dialog" onClick={() => setSheet('role')} className={triggerCls}>
-          <Briefcase className="size-4.5 shrink-0" aria-hidden="true" />
-          <span className="truncate">תפקיד{filters.role !== 'all' ? ' · 1' : ''}</span>
-          <IconExpand open={false} className="ms-auto size-4 text-t3" />
-        </button>
-        <IconButton
-          label={moreCount > 0 ? `עוד סינון (${moreCount})` : 'עוד סינון'}
-          aria-haspopup="dialog"
-          variant="quiet"
-          onClick={() => setSheet('more')}
-          className="shrink-0 bg-fill"
+      <button type="button" aria-haspopup="dialog" onClick={() => setSheet('domain')} className={triggerCls}>
+        <Layers className="size-4.5 shrink-0" aria-hidden="true" />
+        <span className="truncate">
+          תחום
+          {filters.domains.length > 0 ? ` · ${filters.domains.length}` : ''}
+        </span>
+        <IconExpand open={false} className="ms-auto size-4 text-t3" />
+      </button>
+      <button type="button" aria-haspopup="dialog" onClick={() => setSheet('role')} className={triggerCls}>
+        <Briefcase className="size-4.5 shrink-0" aria-hidden="true" />
+        <span className="truncate">תפקיד{filters.role !== 'all' ? ' · 1' : ''}</span>
+        <IconExpand open={false} className="ms-auto size-4 text-t3" />
+      </button>
+      <IconButton
+        label={moreCount > 0 ? `עוד סינון (${moreCount})` : 'עוד סינון'}
+        aria-haspopup="dialog"
+        variant="quiet"
+        onClick={() => setSheet('more')}
+        className="shrink-0 bg-fill"
+      >
+        <SlidersHorizontal />
+      </IconButton>
+    </>
+  );
+  const chips = (roleDef || filters.domains.length > 0) && (
+    <div className="flex flex-wrap items-center gap-2">
+      {roleDef && (
+        <button
+          type="button"
+          aria-label={`הסר את התפקיד ${roleDef.he}`}
+          onClick={() => set({ role: 'all' })}
+          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
         >
-          <SlidersHorizontal />
-        </IconButton>
-      </ListToolbar>
-
-      {!split && (
-        <p role="status" className="text-sm text-t2 tabular-nums">
-          {count}
-        </p>
+          {roleDef.he}
+          <X className="size-3.5" aria-hidden="true" />
+        </button>
       )}
-
-      {(roleDef || filters.domains.length > 0) && (
-        <div className="flex flex-wrap items-center gap-2">
-          {roleDef && (
-            <button
-              type="button"
-              aria-label={`הסר את התפקיד ${roleDef.he}`}
-              onClick={() => set({ role: 'all' })}
-              className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
-            >
-              {roleDef.he}
-              <X className="size-3.5" aria-hidden="true" />
-            </button>
-          )}
-          {filters.domains.map((d) => (
-            <button
-              key={d}
-              type="button"
-              aria-label={`הסר את התחום ${domLabel(d)}`}
-              onClick={() => set({ domains: filters.domains.filter((x) => x !== d) })}
-              className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
-            >
-              {domLabel(d)}
-              <X className="size-3.5" aria-hidden="true" />
-            </button>
-          ))}
+      {filters.domains.map((d) => (
+        <button
+          key={d}
+          type="button"
+          aria-label={`הסר את התחום ${domLabel(d)}`}
+          onClick={() => set({ domains: filters.domains.filter((x) => x !== d) })}
+          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
+        >
+          {domLabel(d)}
+          <X className="size-3.5" aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+  );
+  return (
+    // on a desktop the page is exactly the window tall: the title and filters stay put, the list and the entry scroll on their own (board S4)
+    <Page kind="split" className={cn('pb-6', split && 'library-split lg:pb-0')}>
+      {split ? (
+        <div className="grid gap-3">
+          <header className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="grid min-w-0 gap-0.5">
+              <h1 className="text-3xl font-semibold text-balance">מילון וספרייה</h1>
+              <p role="status" className="text-sm text-t2 tabular-nums">
+                {count}
+              </p>
+            </div>
+            <div className="ms-auto flex min-w-0 flex-wrap items-center gap-2">
+              {controls}
+              <SearchField
+                value={filters.q}
+                onChange={(q) => set({ q })}
+                label="חיפוש במילון"
+                placeholder="חיפוש מושג או כלי"
+                className="min-w-56 flex-1"
+              />
+            </div>
+          </header>
+          {chips}
         </div>
+      ) : (
+        <>
+          <PageHeader
+            hideTitleOnPhone
+            title="מילון וספרייה"
+            lead={`${terms.length} מונחים, כלים, שפות ופורמטים, בעברית ובאנגלית.`}
+            actions={<SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="חיפוש מושג או כלי" />}
+          />
+          <ListToolbar>{controls}</ListToolbar>
+          <p role="status" className="text-sm text-t2 tabular-nums">
+            {count}
+          </p>
+          {chips}
+        </>
       )}
 
       {split ? (
-        <div ref={wrap} className="grid items-start gap-0" style={{ gridTemplateColumns: `${width}px 1rem minmax(0,1fr)` }}>
-          {list}
+        <div ref={wrap} className="grid min-h-0 gap-0" style={{ gridTemplateColumns: `${width}px 1rem minmax(0,1fr)` }}>
+          <div className="min-h-0 overflow-y-auto p-1 [scrollbar-gutter:stable]">{list}</div>
           <Divider width={width} onChange={saveWidth} wrap={wrap} />
-          <aside aria-label="פרטי הערך" className="sticky top-4 split-panel min-w-0 overflow-y-auto rounded-xl border border-bd bg-fill-2 p-4">
-            <div className="mx-auto max-w-read">{selected ? <TermView key={selected} id={selected} /> : null}</div>
+          <aside aria-label="פרטי הערך" className="cq min-h-0 min-w-0 overflow-y-auto p-1 [scrollbar-gutter:stable]">
+            {selected ? <TermView key={selected} id={selected} /> : null}
           </aside>
         </div>
       ) : (

@@ -302,6 +302,8 @@
   --container-page: 112rem; /* 1792px: list pages fill a 27" screen; grids add columns, cards keep their size (ADR 0027) */
   --container-split: 130rem; /* 2080px: library, org, friends, hub use the whole main area */
   --container-read: 45rem;
+  --container-3xl: 48rem; /* the @3xl container-query step: a pane or page wide enough for two columns */
+  --container-entry: 68rem; /* one glossary entry as a page or sheet: text column + a side column of links */
   --container-lesson: 80rem; /* lesson: 720px text + outline + side panel + gap */
   --container-form: 40rem;
   --container-find: 30rem;
