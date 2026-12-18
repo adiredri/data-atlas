@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Faster first screens on slow phones (measured on an emulated Pixel 5, 4x slower CPU, 1.6 Mbps): home 3.9 s to 3.0 s, arena 4.9 s to 3.2 s, glossary 5.3 s to 4.4 s (largest paint). The content manifest is preloaded with the HTML; a new `problems-index` content area (one small record per problem, 71 KB instead of the full problems) feeds the arena, academies, home and palette; home shows its greeting without waiting for the lesson index; the glossary loads roles, logos and the arena its topic names only after the list is on screen; glossary search text and collators are built on first use; off-screen list rows skip layout (`content-visibility`).
+
 ## [0.4.0] - 2026-12-18
 
 ### Fixed

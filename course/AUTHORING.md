@@ -247,7 +247,7 @@ The build adds the areas `org` (items `person:<id>`, `role:<id>`, `meeting:<id>`
 
 Validates first, then writes chunked JSON (every file at most 100 KB) to
 `site/public/content/` (git-ignored). `manifest.json` lists, per area (`modules`, `path`,
-`glossary`, `library`, `problems`, `datasets`, `hub`, `org`, `templates`, `english`, `search`, and since WS-K `interview`, `interview-meta`, `roles`, `progress-index`), the chunk files with size and hash, plus an
+`glossary`, `library`, `problems`, `datasets`, `hub`, `org`, `templates`, `english`, `search`, and since WS-K `interview`, `interview-meta`, `roles`, `progress-index`, and `problems-index` for problem lists), the chunk files with size and hash, plus an
 `id -> file` lookup, the commit SHA and the glossary domains. The site fetches by relative path.
 Lessons come out with the 10 sections as sanitised HTML, the quiz, and code refs resolved to
 `https://github.com/adiredri/atlas-platform/blob/<sha>/<path>#L<n>`. The search

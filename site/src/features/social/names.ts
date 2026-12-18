@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { loadIndex } from '@/features/progress/lib/content';
-import { loadArenaProblems } from '@/features/arena/content';
+import { loadArenaList } from '@/features/arena/content';
 import type { ProblemLite } from './lib/weekly';
 import { useQuery } from './hooks';
 
@@ -21,6 +21,6 @@ export interface ProblemInfo extends ProblemLite {
 }
 /** The arena's problems with the fields the social pages need, loaded once. */
 export function useProblems(): { problems: ProblemInfo[]; ready: boolean } {
-  const q = useQuery('names:problems', async () => (await loadArenaProblems()).map((p) => ({ id: p.id, lang: p.lang, difficulty: p.difficulty, topics: p.topics, title: p.title, number: p.number }) as ProblemInfo));
+  const q = useQuery('names:problems', async () => (await loadArenaList()).map((p) => ({ id: p.id, lang: p.lang, difficulty: p.difficulty, topics: p.topics, title: p.title, number: p.number }) as ProblemInfo));
   return useMemo(() => ({ problems: q.status === 'ready' ? q.value : [], ready: q.status !== 'loading' }), [q]);
 }

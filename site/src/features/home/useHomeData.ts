@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 import { queue, useLocalProgress } from '@/platform/progress/store';
-import { loadArenaProblems } from '@/features/arena/content';
+import { loadArenaList } from '@/features/arena/content';
 import { useAsync } from '@/features/arena/useAsync';
 import { useProgress as useArenaProgress } from '@/features/arena/progress';
 import { loadGlossary } from '@/features/library/data';
 import type { GlossaryTerm } from '@/features/library/types';
-import type { ArenaProblem } from '@/features/arena/problem';
+import type { ArenaSummary } from '@/features/arena/problem';
 
 /** The greeting for the local time. Friday afternoon and Saturday say "שבת שלום"; Saturday night opens the new week. */
 export function greeting(d: Date): string {
@@ -55,11 +55,11 @@ export function useWeek(now: Date): WeekBar[] {
 
 /** The challenge and the concept of the day, picked by the date, and the solved counts per language. */
 export function useDaily(now: Date) {
-  const problems = useAsync('home-problems', loadArenaProblems);
+  const problems = useAsync('home-problems', loadArenaList);
   const terms = useAsync('home-terms', loadGlossary);
   const arena = useArenaProgress();
   return useMemo(() => {
-    const list: ArenaProblem[] = problems.status === 'ready' ? problems.value : [];
+    const list: ArenaSummary[] = problems.status === 'ready' ? problems.value : [];
     const open = list.filter((p) => !arena[p.id]?.passed);
     const pool = open.length ? open : list;
     const challenge = pool.length ? pool[dayNumber(now) % pool.length] : undefined;

@@ -6,7 +6,7 @@ import { useProgress as useLessonProgress } from '../lesson/progress';
 import { loadModules, loadSqlProblems, type ModuleDoc } from '../arena/content';
 import { useAsync } from '../arena/useAsync';
 import { useProgress } from '../arena/progress';
-import type { ArenaProblem } from '../arena/problem';
+import type { ArenaSummary } from '../arena/problem';
 
 /** The six SQL levels are modules m20 to m25 of the content. */
 export const SQL_MODULE = /^m2[0-5]$/;
@@ -18,7 +18,7 @@ export interface AcademyConfig {
   intro: string;
   /** which modules belong to the academy */
   modules: RegExp;
-  loadProblems: () => Promise<ArenaProblem[]>;
+  loadProblems: () => Promise<ArenaSummary[]>;
   /** the arena's language switch value for the "all problems" link */
   arenaQuery: string;
   /** what a module is called: רמה (level) or חלק (part) */
@@ -43,8 +43,8 @@ export function shortTitle(t: string): string {
   return i > 0 && i < t.length - 1 ? t.slice(i + 1).trim() : t;
 }
 
-async function loadAcademy(cfg: AcademyConfig): Promise<{ modules: ModuleDoc[]; problems: ArenaProblem[] }> {
-  const [modules, problems] = await Promise.all([loadModules(), cfg.loadProblems().catch(() => [] as ArenaProblem[])]);
+async function loadAcademy(cfg: AcademyConfig): Promise<{ modules: ModuleDoc[]; problems: ArenaSummary[] }> {
+  const [modules, problems] = await Promise.all([loadModules(), cfg.loadProblems().catch(() => [] as ArenaSummary[])]);
   return {
     modules: modules.filter((m) => cfg.modules.test(m.id)).sort((a, b) => a.order - b.order),
     problems,

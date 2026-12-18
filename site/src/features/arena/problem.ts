@@ -49,6 +49,9 @@ export interface RawProblem {
 
 export type ArenaLang = 'sql' | 'python' | 'git';
 
+/** What a problem list shows (see `loadArenaList`). */
+export type ArenaSummary = Pick<ArenaProblem, 'id' | 'lang' | 'number' | 'title' | 'difficulty' | 'topics' | 'interview' | 'lessons'>;
+
 export interface ArenaProblem {
   id: string;
   lang: ArenaLang;

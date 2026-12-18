@@ -138,8 +138,6 @@ export default function HomePage() {
     { id: 'library', to: '/library', label: 'מילון', tone: 'pink', icon: <BookOpen />, sub: (c) => (c.glossary ? `${c.glossary.toLocaleString('he-IL')} מושגים` : null), percent: null },
   ];
 
-  if (index.status === 'loading') return <HomeSkeleton />;
-
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:gap-7">
       <header className="grid grid-cols-[minmax(0,1fr)] gap-1 lg:pt-2">
@@ -156,6 +154,11 @@ export default function HomePage() {
         </p>
         {auth.status === 'anon' && <SignInNotice />}
       </header>
+
+      {index.status === 'loading' ? (
+        <HomeSkeleton />
+      ) : (
+        <>
 
       <Reveal>
         <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-2 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.75fr)]">
@@ -302,19 +305,20 @@ export default function HomePage() {
           </section>
         </Reveal>
       )}
+        </>
+      )}
     </div>
   );
 }
 
 
-/** The home screen while the lesson index loads (board S-05): the same blocks, grey and shimmering, so nothing jumps. */
+/**
+ * The home blocks while the lesson index loads (board S-05): the same blocks, grey and shimmering, so nothing jumps.
+ * The greeting above them does not wait for the index, so the first screen paints as soon as the app code runs.
+ */
 function HomeSkeleton() {
   return (
     <div role="status" aria-label="טוען" className="grid grid-cols-[minmax(0,1fr)] gap-6">
-      <div className="grid gap-2">
-        <Skeleton className="h-6 w-2/5" />
-        <Skeleton className="h-3.5 w-3/5" />
-      </div>
       <Skeleton className="h-40 w-full rounded-xl" />
       <div className="grid grid-cols-2 gap-3">
         <Skeleton className="h-28 rounded-xl" />

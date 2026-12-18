@@ -11,15 +11,19 @@ export function loadIcons(): Promise<IconMap> {
   return pending;
 }
 
-/** Empty until the chunk arrives; cards show a monogram meanwhile. */
-export function useIcons(): IconMap {
+/**
+ * Empty until the chunk arrives; cards show a monogram meanwhile. With `start` false the chunk waits, so a page can let its
+ * own data use the connection first (the library starts it once the glossary is in).
+ */
+export function useIcons(start = true): IconMap {
   const [icons, setIcons] = useState<IconMap>({});
   useEffect(() => {
+    if (!start) return;
     let live = true;
     void loadIcons().then((m) => live && setIcons(m));
     return () => {
       live = false;
     };
-  }, []);
+  }, [start]);
   return icons;
 }

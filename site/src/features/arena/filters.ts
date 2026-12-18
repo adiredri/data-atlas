@@ -1,4 +1,4 @@
-import type { ArenaLang, ArenaProblem, Difficulty } from './problem';
+import type { ArenaLang, ArenaSummary, Difficulty } from './problem';
 import type { ProgressMap } from './progress';
 
 export interface Filters {
@@ -42,7 +42,7 @@ export function filtersToParams(f: Filters): URLSearchParams {
   return p;
 }
 
-export function applyFilters(problems: ArenaProblem[], f: Filters, progress: ProgressMap, names: Record<string, string>): ArenaProblem[] {
+export function applyFilters<T extends ArenaSummary>(problems: T[], f: Filters, progress: ProgressMap, names: Record<string, string>): T[] {
   const q = f.q.trim().toLowerCase();
   return problems.filter((p) => {
     if (p.lang !== f.lang) return false;
@@ -62,7 +62,7 @@ export function applyFilters(problems: ArenaProblem[], f: Filters, progress: Pro
 }
 
 /** Topics ordered by how many problems use them. */
-export function topicCounts(problems: ArenaProblem[]): Array<[string, number]> {
+export function topicCounts(problems: ArenaSummary[]): Array<[string, number]> {
   const m = new Map<string, number>();
   for (const p of problems) for (const t of p.topics) m.set(t, (m.get(t) ?? 0) + 1);
   return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));

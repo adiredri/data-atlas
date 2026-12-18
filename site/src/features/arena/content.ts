@@ -1,5 +1,5 @@
 import { loadDataset, type DatasetSpec } from '@/engines';
-import { normalizeProblem, type ArenaProblem, type RawProblem } from './problem';
+import { normalizeProblem, problemNumber, type ArenaProblem, type ArenaSummary, type RawProblem } from './problem';
 
 /**
  * Reads the compiled content (`/content/*.json`, written by `python -m tools.course_ci build`).
@@ -76,9 +76,36 @@ export async function loadArenaProblems(): Promise<ArenaProblem[]> {
   return loadedAll;
 }
 
-export const loadSqlProblems = async (): Promise<ArenaProblem[]> => (await loadArenaProblems()).filter((p) => p.lang === 'sql');
-export const loadGitProblems = async (): Promise<ArenaProblem[]> => (await loadArenaProblems()).filter((p) => p.lang === 'git');
-export const loadPythonProblems = async (): Promise<ArenaProblem[]> => (await loadArenaProblems()).filter((p) => p.lang === 'python');
+/**
+ * The arena list without prompts, solutions and checks (`problems-index`, about 1/12 of `problems`), for pages that only
+ * list problems: the arena, the academies, home and the command palette. A build without the index falls back to the full area.
+ */
+let listP: Promise<ArenaSummary[]> | null = null;
+let loadedList: ArenaSummary[] | null = null;
+type RawSummary = Pick<RawProblem, 'id' | 'lang' | 'title_he' | 'difficulty' | 'topics' | 'interview' | 'lessons'>;
+
+export function loadArenaList(): Promise<ArenaSummary[]> {
+  listP ??= (async () => {
+    const m = await loadManifest();
+    if (!m.areas['problems-index']) return loadArenaProblems();
+    const raw = await loadAreaItems<RawSummary>('problems-index');
+    const list: ArenaSummary[] = raw
+      .filter((p): p is RawSummary & { lang: ArenaSummary['lang'] } => p.lang === 'sql' || p.lang === 'python' || p.lang === 'git')
+      .map((p) => ({ id: p.id, lang: p.lang, number: problemNumber(p.id), title: p.title_he, difficulty: p.difficulty, topics: p.topics, interview: p.interview, lessons: p.lessons ?? [] }))
+      .sort((a, b) => (a.lang === b.lang ? a.number - b.number : LANG_ORDER[a.lang] - LANG_ORDER[b.lang]));
+    loadedList = list;
+    return list;
+  })();
+  listP.catch(() => (listP = null));
+  return listP;
+}
+
+/** Synchronous view of the list if it is already loaded (the palette must not wait for the network). */
+export const peekArenaList = (): ArenaSummary[] | null => loadedList ?? loadedAll;
+
+export const loadSqlProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'sql');
+export const loadGitProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'git');
+export const loadPythonProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'python');
 
 /** Synchronous view of the problems if they are already loaded (the palette must not wait for the network). */
 export function peekArenaProblems(): ArenaProblem[] | null {
