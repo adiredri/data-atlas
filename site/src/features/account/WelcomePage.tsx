@@ -116,8 +116,13 @@ export function WelcomeView({
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex items-center justify-center px-5 py-8 safe-pb outline-none lg:px-10"
+        className="relative isolate flex items-center justify-center overflow-hidden px-5 py-8 safe-pb outline-none lg:px-10"
       >
+        <div aria-hidden="true" className="welcome-aurora">
+          <i />
+          <i />
+          <i />
+        </div>
         <div className="grid w-full max-w-md gap-6">
           <header className="grid justify-items-center gap-1.5 text-center lg:hidden">
             <BrandMark className="animate-float size-16" />

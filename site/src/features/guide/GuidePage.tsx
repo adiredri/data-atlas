@@ -1,5 +1,5 @@
 import { CircleHelp, Users } from 'lucide-react';
-import { AppLink, Display, PhoneNavBar } from '@/ui';
+import { AppLink, Page, PageHeader, PhoneNavBar } from '@/ui';
 import { SectionTitle, Surface, Tile, type TileTone } from '@/ui/kit';
 import { AREA_BY_ID } from '@/app/areas';
 import { GUIDE, GUIDE_BY_ID } from './data';
@@ -16,17 +16,13 @@ function look(id: string): { icon: React.ReactNode; tone: TileTone } {
 
 export default function GuidePage() {
   return (
-    <div className="grid min-w-0 gap-8 pb-8">
-      <PhoneNavBar title="מדריך לאתר" heading to="/" />
-      <header className="hidden gap-2 lg:grid">
-        <Display>מדריך לאתר</Display>
-        <p className="max-w-prose text-md text-t2">מה יש בכל אזור, מתי להיכנס אליו, ואיפה ללחוץ ראשון.</p>
-      </header>
-      <p className="m-0 text-md text-t2 lg:hidden">מה יש בכל אזור, מתי להיכנס אליו, ואיפה ללחוץ ראשון.</p>
+    <Page kind="list" className="gap-8 pb-8">
+      <PhoneNavBar title="מדריך לאתר" to="/" />
+      <PageHeader title="מדריך לאתר" hideTitleOnPhone lead="מה יש בכל אזור, מתי להיכנס אליו, ואיפה ללחוץ ראשון." />
 
       <section aria-labelledby="first-steps" className="grid gap-3">
         <SectionTitle id="first-steps">ארבעה צעדים ראשונים</SectionTitle>
-        <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-4">
+        <ol className="grid-auto cq m-0 list-none p-0 [--card-min:var(--card-w-s)]">
           {FIRST_STEPS.map((id, i) => {
             const g = GUIDE_BY_ID.get(id);
             if (!g) return null;
@@ -47,7 +43,7 @@ export default function GuidePage() {
         </ol>
       </section>
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid-auto cq [--card-min:var(--card-w-l)]">
         {GUIDE.map((g) => {
           const { icon, tone } = look(g.id);
           return (
@@ -84,6 +80,6 @@ export default function GuidePage() {
           );
         })}
       </div>
-    </div>
+    </Page>
   );
 }

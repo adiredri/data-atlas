@@ -15,7 +15,7 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 
 ## Type
 - System font stack (`--font-sans`, `--font-display`, `--font-mono` in tokens.css): SF on Apple, Segoe UI / Inter / Heebo elsewhere. No web fonts and no font host (CSP); the `@fontsource` packages are gone. Code is always LTR monospace.
-- The root font is 16px, and 17px from 2200px wide (ADR 0027, amends 0026): never scale `html` continuously with the viewport. Pages are wide and fluid (list 1792px, split 2080px): lists of cards use `grid-auto` (more columns, never wider cards), `cq` for pane-relative grids, card height follows content. ProgressRing always has the percentage inside. Body text 16px, lesson prose 18px from 1024px, h1 clamps up to 40px.
+- The root font is 16px, and 17px from 2200px wide (ADR 0027, amends 0026): never scale `html` continuously with the viewport. Pages are wide and fluid (list 1792px, split 2080px): lists of cards use `grid-auto` (more columns, never wider cards), `cq` for pane-relative grids, card height follows content. ProgressRing always has the percentage inside. Inside a `cq` pane use the `cq-wide` (56rem) and `cq-xwide` (70rem) variants, not `@md:` names (the theme's container sizes are cleared); the `2xl` breakpoint is 1536px. Body text 16px, lesson prose 18px from 1024px, h1 clamps up to 40px.
 - Scale is the `text-*` tokens (they follow the reader's text-size choice). `<Eyebrow>` for the small label above a title, `<Rule>` instead of a box border.
 
 ## Shape and space

@@ -22,3 +22,58 @@
   background: radial-gradient(color-mix(in srgb, var(--hero-ink) 12%, transparent) 0.0625rem, transparent 0.075rem) 0 0 / 1.75rem 1.75rem;
   mask-image: radial-gradient(70% 70% at 50% 50%, var(--hero-ink), transparent);
 }
+
+/* Signup and login background (X4 / voice review S11): three soft colour fields drift behind the form. CSS only, no images, no
+   blur filter (a radial gradient is cheap to paint). Colours come from tokens and stay faint, so text on top keeps its contrast. */
+.welcome-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+.welcome-aurora > i {
+  position: absolute;
+  inline-size: 36rem;
+  block-size: 36rem;
+  max-inline-size: 120vw;
+  border-radius: 50%;
+  will-change: transform;
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+.welcome-aurora > i:nth-child(1) {
+  inset-block-start: -10rem;
+  inset-inline-start: -8rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--pri) 34%, transparent) 0%, transparent 65%);
+}
+.welcome-aurora > i:nth-child(2) {
+  inset-block-end: -12rem;
+  inset-inline-end: -10rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hero-glow-a) 36%, transparent) 0%, transparent 65%);
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+.welcome-aurora > i:nth-child(3) {
+  inset-block-start: 38%;
+  inset-inline-start: 30%;
+  inline-size: 24rem;
+  block-size: 24rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hero-glow-b) 30%, transparent) 0%, transparent 65%);
+  animation-duration: 34s;
+}
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4rem, 3rem, 0) scale(1.15);
+  }
+  to {
+    transform: translate3d(-3rem, 6rem, 0) scale(0.95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-aurora > i {
+    animation: none;
+  }
+}
