@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Path and module screen rebuilt (UX2 round 2, Y5): one header card holds the title, the progress line and ring, the stage stepper and, centred under the stepper, the role picker. The cross-cutting topics are no longer a section at the bottom: the screen has a side menu (sticky on desktop) with the chapters of the chosen stage followed by the cross-cutting topics, and the open chapter, or topic, fills the main pane; choosing a stage in the stepper changes the menu without leaving a cross-cutting topic. On the phone the topics are the last group of the stage timeline (they were missing there). Text on the path is one step larger (stage names, chapter and lesson titles, secondary lines), lesson titles wrap to two lines instead of being cut. The open chapter's label now says its own stage, or "cross-cutting topic", instead of the stage selected in the stepper. New token `--container-sidemenu`. No files renamed or removed.
+
 ## [0.5.0] - 2026-12-18
 
 ### Changed

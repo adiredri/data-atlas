@@ -61,6 +61,9 @@ for (const size of VIEWPORTS) {
         await expect(page.getByRole('heading', { level: 1, name: 'מפת הלמידה' })).toBeVisible();
         await expect(page.getByRole('button', { name: /^המסלול:/ })).toBeVisible();
         await expect(page.getByRole('list', { name: /שלבי המסלול/ }).first()).toBeVisible();
+        // the cross-cutting topics are part of the side menu (desktop) or the last group of the timeline (phone), never a section at the bottom
+        if (size.width >= 1024) await expect(page.getByRole('navigation', { name: 'תפריט הפרקים' }).getByRole('heading', { name: 'נושאים חוצים' })).toBeVisible();
+        else await expect(page.getByRole('button', { name: /נושאים חוצים/ })).toBeVisible();
         expect(await hasHorizontalScroll(page)).toBe(false);
         expect(await seriousViolations(page)).toEqual([]);
       });
@@ -105,5 +108,24 @@ test.describe('lesson interactions', () => {
     await ready(page);
     await expect(page.locator('#main-content')).toContainText(/לא נכתב|לא נמצא/);
     expect(problems).toEqual([]);
+  });
+});
+
+test.describe('path side menu (desktop)', () => {
+  test.use({ viewport: { width: 1280, height: 900 } });
+
+  test('a cross-cutting topic opens in the main pane while the side menu keeps the stage chapters', async ({ page }) => {
+    await page.goto('/path/m10');
+    await ready(page);
+    const menu = page.getByRole('navigation', { name: 'תפריט הפרקים' });
+    await expect(menu.locator('a[aria-current="page"]')).toContainText('ממשל');
+    await expect(menu.getByRole('heading', { name: /^שלב \d/ })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'הפרק הפתוח' })).toContainText('נושא חוצה');
+    // the role picker sits under the stage stepper, inside the one header
+    await expect(page.getByRole('button', { name: /^המסלול:/ })).toBeVisible();
+    // choosing a stage lists its chapters in the menu without leaving the cross-cutting topic
+    await page.getByRole('button', { name: /שלב 3/ }).click();
+    await expect(menu.getByRole('heading', { name: /^שלב 3/ })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'הפרק הפתוח' })).toContainText('נושא חוצה');
   });
 });
