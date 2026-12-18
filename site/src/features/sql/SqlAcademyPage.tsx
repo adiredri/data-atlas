@@ -131,7 +131,7 @@ export function Academy({ config }: { config: AcademyConfig }) {
         <h2 id="levels" className="px-2 text-sm font-semibold text-t2">
           {config.unit === 'רמה' ? 'פרקים' : 'חלקים'}
         </h2>
-        <ol className="grid-auto m-0 list-none gap-3 p-0 card-min-xl">
+        <ol className="grid-auto m-0 list-none gap-3 p-0 card-xl">
           {modules.map((m, i) => {
             const mine = problems.filter((p) => p.lessons.some((l) => l.startsWith(`${m.id}-`)));
             const total = m.lesson_index.length;

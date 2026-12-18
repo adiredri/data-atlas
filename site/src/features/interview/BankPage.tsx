@@ -58,7 +58,7 @@ export default function BankPage() {
           {list.length === 0 ? (
             <p className="text-sm text-t2">אין שאלות שמתאימות לסינון. נסו להסיר מסנן.</p>
           ) : (
-            <ul className="grid-auto m-0 list-none gap-3 p-0 card-min-lg">
+            <ul className="grid-auto m-0 list-none gap-3 p-0 card-xl">
               {list.map((x) => (
                 <li key={x.id}>
                   <AppLink to={`/interview/q/${x.id}`} className="motion-state grid h-full gap-1.5 rounded-lg border border-bd bg-s1 p-3.5 text-t1 no-underline hover:shadow-1">
@@ -77,7 +77,7 @@ export default function BankPage() {
         </Section>
         {lessonQs.length > 0 && (
           <Section id="lessons" title={`שאלות מתוך השיעורים (${lessonQs.length})`} hint="בסוף כל שיעור יש שאלה בסגנון ראיון, עם תשובה ומחוון. כל השיעורים שסיימתם נכנסים גם לחזרות.">
-            <ul className="grid-auto m-0 list-none gap-3 p-0 card-min-lg">
+            <ul className="grid-auto m-0 list-none gap-3 p-0 card-xl">
               {lessonQs.slice(0, 40).map((l) => (
                 <li key={l.id}>
                   <AppLink to={`/lesson/${l.id}`} className="grid h-full gap-1 rounded-lg border border-bd bg-s1 p-3 text-t1 no-underline hover:shadow-1">

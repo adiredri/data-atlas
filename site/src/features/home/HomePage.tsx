@@ -73,25 +73,22 @@ function StreakCard({ streak, best, bars }: { streak: number; best: number; bars
       </section>
     );
   }
+  // one layout on every screen: the number, its label under it, the week's dots (the old wide layout swapped the order and the number overlapped the label)
   return (
-    <section
-      aria-label="רצף ימים"
-      className="flex flex-col items-center justify-center gap-2.5 rounded-xl bg-linear-to-br from-sys-orange to-sys-pink p-4 text-center text-on-sys shadow-1 xl:bg-none xl:bg-s1 xl:p-5 xl:text-t1"
-    >
-      <span aria-hidden="true" className="hidden size-12 place-items-center rounded-md bg-sys-orange text-on-sys xl:grid">
+    <section aria-label="רצף ימים" className="flex flex-col items-center justify-center gap-2 rounded-xl bg-s1 p-4 text-center shadow-1 lg:p-5">
+      <span aria-hidden="true" className="grid size-11 place-items-center rounded-md bg-sys-orange text-on-sys">
         <Flame className="size-6" />
       </span>
-      <p className="flex items-baseline justify-center gap-1.5 xl:flex-col xl:gap-0">
+      <p className="grid justify-items-center gap-0.5">
         <b className="text-3xl leading-none font-extrabold tabular-nums">{streak}</b>
-        <Flame aria-hidden="true" className="size-5 self-center xl:hidden" />
         <span className="text-sm font-semibold whitespace-nowrap">ימים ברצף</span>
       </p>
       <div className="flex gap-1.5" aria-hidden="true">
         {bars.map((b, i) => (
-          <i key={i} className={cn('size-2 rounded-full', b.count > 0 ? 'bg-white xl:bg-sys-orange' : 'bg-white/35 xl:bg-fill')} />
+          <i key={i} className={cn('size-2 rounded-full', b.count > 0 ? 'bg-sys-orange' : 'bg-fill')} />
         ))}
       </div>
-      {best > streak && <span className="text-xs opacity-80 xl:text-t2 xl:opacity-100">השיא שלך: {best}</span>}
+      {best > streak && <span className="text-xs text-t2">השיא שלך: {best}</span>}
     </section>
   );
 }
@@ -139,7 +136,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:gap-7">
+    <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-6 lg:gap-7">
       <header className="grid grid-cols-[minmax(0,1fr)] gap-1 lg:pt-2">
         <h1 className="text-sm font-medium text-t2 lg:text-2xl lg:font-bold lg:tracking-tight lg:text-t1">
           {greeting(now)}
@@ -161,17 +158,17 @@ export default function HomePage() {
         <>
 
       <Reveal>
-        <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-2 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.75fr)]">
-          <ContinueCard className="max-xl:col-span-2 xl:col-span-1" />
+        <div className="cq"><section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-2 gap-4 @q-md:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_minmax(0,0.8fr)]">
+          <ContinueCard className="col-span-2 @q-md:col-span-1" />
           <WeekCard now={now} />
           <StreakCard streak={data.streak} best={data.streakBest} bars={bars} />
-        </section>
+        </section></div>
       </Reveal>
 
       <Reveal>
         <section aria-labelledby="today-title" className="grid gap-3">
           <SectionTitle id="today-title">היום</SectionTitle>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid-auto card-lg">
             {daily.challenge && (
               <ChevronRow to={`/arena/${daily.challenge.id}`}>
                 <Tile icon={<Target />} tone="orange" />
@@ -202,7 +199,7 @@ export default function HomePage() {
                 </div>
               </ChevronRow>
             )}
-            <ChevronRow to="/hub" className="md:max-xl:col-span-2">
+            <ChevronRow to="/hub">
               <Tile icon={<CircleCheck />} tone="green" />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-t2">הפרויקט</p>
@@ -217,20 +214,22 @@ export default function HomePage() {
       <Reveal>
         <section aria-labelledby="areas-title" className="grid gap-3">
           <SectionTitle id="areas-title">התחומים שלך</SectionTitle>
-          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="m-0 grid-auto list-none p-0 card-tile max-sm:grid-cols-2">
             {areas.map((a) => {
               const sub = a.sub(counts);
               return (
                 <li key={a.id}>
-                  <AppLink to={a.to} className="flex h-full items-center gap-3 rounded-xl bg-s1 px-4 py-3.5 text-t1 no-underline shadow-1 motion-spring hover-lift">
-                    <Tile icon={a.icon} tone={a.tone} />
-                    <span className="min-w-0 flex-1">
+                  <AppLink to={a.to} className="relative grid h-full content-start gap-2.5 rounded-xl bg-s1 p-4 text-t1 no-underline shadow-1 motion-spring hover-lift">
+                    <span className="flex items-start justify-between gap-2">
+                      <Tile icon={a.icon} tone={a.tone} />
+                      {a.percent != null && a.percent > 0 && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} />}
+                    </span>
+                    <span className="min-w-0">
                       <b className="block truncate">
                         <IsoNode>{a.label}</IsoNode>
                       </b>
                       {sub && <span className="block truncate text-xs text-t2">{sub}</span>}
                     </span>
-                    {a.percent != null && a.percent > 0 && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} />}
                   </AppLink>
                 </li>
               );
@@ -242,7 +241,7 @@ export default function HomePage() {
       <Reveal>
         <section aria-labelledby="foryou-title" className="grid gap-3">
           <SectionTitle id="foryou-title">בשבילך</SectionTitle>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid-auto card-xl">
             <Surface className="flex flex-col gap-3">
               <div className="flex items-center gap-3.5">
                 <Tile icon={<Repeat />} tone="pink" />
@@ -287,7 +286,7 @@ export default function HomePage() {
         <Reveal>
           <section aria-labelledby="activity-title" className="grid gap-3">
             <SectionTitle id="activity-title">הפעילות שלך</SectionTitle>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid-auto card-sm">
               {[
                 { tone: 'indigo' as const, icon: <Clock />, value: data.minutes >= 60 ? (data.minutes / 60).toFixed(1) : String(data.minutes), label: data.minutes >= 60 ? 'שעות למידה' : 'דקות למידה' },
                 { tone: 'green' as const, icon: <CircleCheck />, value: String(data.lessons), label: 'שיעורים הושלמו' },

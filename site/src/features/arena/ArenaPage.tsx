@@ -136,7 +136,7 @@ export default function ArenaPage() {
         />
       ) : (
         <>
-          <ul className="grid-auto m-0 list-none gap-3 p-0 card-min-md">
+          <ul className="grid-auto m-0 list-none gap-3 p-0 card-lg">
             {visible.slice(0, limit).map((p) => (
               <li key={p.id} className="flex">
                 <ProblemRow

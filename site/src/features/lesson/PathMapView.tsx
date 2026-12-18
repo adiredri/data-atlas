@@ -108,12 +108,12 @@ export function ModuleCard({ s, selected }: { s: Station; selected: boolean }) {
 /** The lessons of a module as one card: a round state mark, the title, the length. The lesson to do next carries a play mark. */
 export function LessonList({ module: m, p, nextLessonId }: { module: PathModule; p: ProgressState; nextLessonId: string | null }) {
   return (
-    <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] divide-y divide-bd rounded-xl bg-s1 p-0 shadow-1">
+    <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-px overflow-hidden rounded-xl bg-bd p-0 shadow-1 @q-sm:grid-cols-2">
       {m.lessons.map((l, i) => {
         const st = statusOf(p.lessons[l.id]);
         const isNext = l.id === nextLessonId;
         return (
-          <li key={l.id}>
+          <li key={l.id} className="bg-s1 @q-sm:last:odd:col-span-2">
             <AppLink to={`/lesson/${l.id}`} className="flex min-h-touch items-center gap-3.5 px-4 py-2.5 text-t1 no-underline hover:bg-fill-2">
               <LessonMark state={st} next={isNext} index={i + 1} />
               <span className="min-w-0 flex-1">
