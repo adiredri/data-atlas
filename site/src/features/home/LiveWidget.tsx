@@ -261,7 +261,7 @@ export function LiveWidget({
         <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="הווידג'ט הקודם" className="grid size-7 place-items-center rounded-full border-0 bg-transparent text-t2 enabled:hover:bg-fill-2 disabled:opacity-30">
           <ChevronRight className="size-4" aria-hidden="true" />
         </button>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center">
           {slides.map((s, i) => (
             <button
               key={s.id}
@@ -269,7 +269,7 @@ export function LiveWidget({
               onClick={() => go(i)}
               aria-label={s.label}
               aria-current={i === index ? 'true' : undefined}
-              className="grid size-4 place-items-center border-0 bg-transparent p-0"
+              className="grid size-6 place-items-center border-0 bg-transparent p-0"
             >
               <i className={cn('block rounded-full motion-state transition-[width,background-color]', i === index ? 'h-1.5 w-4 bg-pri' : 'size-1.5 bg-fill-2')} />
             </button>
