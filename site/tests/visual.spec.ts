@@ -11,6 +11,8 @@ for (const vp of VIEWPORTS) {
       test('home page (shell)', async ({ page }) => {
         const problems = watchViolations(page);
         await useLocalFonts(page);
+        // home picks its greeting, challenge and term of the day from the date: pin it, or the baseline changes every day
+        await page.clock.setFixedTime(new Date('2026-12-16T10:00:00'));
         await page.goto('/');
         await ready(page);
         await freezeSticky(page);
