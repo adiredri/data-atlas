@@ -36,9 +36,10 @@ const TERMS: GlossaryTerm[] = [
   { ...base, id: 'delta-lake', en: 'Delta Lake', he: 'פורמט טבלאות', kind: 'tool', domains: ['storage'], tier: 1, short: 'שכבת טבלאות מעל Parquet' },
 ];
 
-function Wrap({ children, path = '/library', device = 'phone' }: { children: ReactNode; path?: string; device?: 'phone' | 'desktop' }) {
+function Wrap({ children, path = '/library', device = 'phone', inApp = false }: { children: ReactNode; path?: string; device?: 'phone' | 'desktop'; inApp?: boolean }) {
+  // a router entry without a key is the first page of the visit (a direct link); one with a key was reached by a click inside the app
   return (
-    <MemoryRouter initialEntries={[path]}>
+    <MemoryRouter initialEntries={[inApp ? { pathname: path, key: 'clicked' } : path]}>
       <LinkProvider render={({ to, ...rest }) => <a href={to} {...rest} />}>
         <DeviceProvider device={device}>{children}</DeviceProvider>
       </LinkProvider>
@@ -150,5 +151,18 @@ describe('TermPage', () => {
   it('shows a friendly message for an entry that does not exist', async () => {
     render(<Wrap path="/term/nope"><TermPage params={{ id: 'nope' }} /></Wrap>);
     expect(await screen.findByText('הערך הזה לא נמצא במילון')).toBeInTheDocument();
+  });
+
+  it('on a desktop, an entry reached from inside the app floats as a sheet over the library; a direct link is a page', async () => {
+    const { unmount } = render(<Wrap path="/term/scd2" device="desktop" inApp><TermPage params={{ id: 'scd2' }} /></Wrap>);
+    const dialog = await screen.findByRole('dialog');
+    expect(await within(dialog).findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
+    expect(await screen.findByRole('searchbox', { name: 'חיפוש במילון', hidden: true })).toBeInTheDocument();
+    unmount();
+
+    render(<Wrap path="/term/scd2" device="desktop"><TermPage params={{ id: 'scd2' }} /></Wrap>);
+    expect(await screen.findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByRole('link', { name: 'חזרה למילון' })).toBeInTheDocument();
   });
 });
