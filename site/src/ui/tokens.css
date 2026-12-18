@@ -302,10 +302,17 @@
   --container-page: 112rem; /* 1792px: list pages fill a 27" screen; grids add columns, cards keep their size (ADR 0027) */
   --container-split: 130rem; /* 2080px: library, org, friends, hub use the whole main area */
   --container-read: 45rem;
+  --container-3xl: 48rem; /* the @3xl container-query step: a pane or page wide enough for two columns */
+  --container-entry: 68rem; /* one glossary entry as a page or sheet: text column + a side column of links */
   --container-lesson: 96rem; /* lesson: text + outline + details panel + gaps (ADR 0027) */
   --container-lesson-text: 52rem; /* the lesson's text column, 832px */
   --container-form: 40rem;
   --container-find: 30rem;
+  /* widths that container queries switch at (@q-sm:, @q-md:, @q-lg:); the default Tailwind names (2xl, 3xl) stay unset on purpose */
+  --container-q-sm: 40rem;
+  --container-q-md: 48rem;
+  --container-q-lg: 56rem;
+  --container-card: 17rem; /* the narrowest column a card list gives its cards */
   --container-aside: 24rem;
   --container-dialog: 40rem;
   --container-menu: 15rem;
@@ -623,6 +630,25 @@ html[data-vt='fade'] {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 17rem)), 1fr));
   gap: calc(var(--spacing) * 4);
   align-items: start;
+}
+/* Minimum card widths for grid-auto (one per kind of card; ADR 0027). */
+@utility card-tile {
+  --card-min: 10rem; /* a small area tile: icon, name, count; nine fit one row of a 1600px main */
+}
+@utility card-sm {
+  --card-min: 14rem;
+}
+@utility card-md {
+  --card-min: 16rem;
+}
+@utility card-lg {
+  --card-min: 20rem;
+}
+@utility card-xl {
+  --card-min: 22rem;
+}
+@utility card-2xl {
+  --card-min: 26rem;
 }
 /* Same, but columns follow the container's width, not the window's: a card list inside a narrow pane stays tidy. */
 @utility cq {

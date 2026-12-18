@@ -126,14 +126,24 @@ export default function PathPage({ params }: { params: { module?: string } }) {
   }
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-bold tracking-tight lg:text-2xl">
-          <IsoNode>מפת הלמידה</IsoNode>
-        </h1>
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
+      <Surface as="section" className="flex flex-wrap items-center gap-x-6 gap-y-3 !py-3.5">
+        <div className="min-w-0 flex-1 basis-80">
+          <h1 className="text-xl font-bold tracking-tight lg:text-2xl">
+            <IsoNode>מפת הלמידה</IsoNode>
+          </h1>
+          <p className="text-sm text-t2">
+            {modulesBuilt} פרקים · {totalDone} מתוך {seq.length} שיעורים הושלמו
+            {next && (
+              <>
+                {' · '}השיעור הבא: <IsoNode>{next.lesson.title_he}</IsoNode>
+              </>
+            )}
+          </p>
+        </div>
         <RoleMenu track={track} onChange={(id) => progress.setTrack(id)} />
-      </header>
-      {summary}
+        <ProgressRing small value={pct} label={`התקדמות במסלול: ${pct}%`} />
+      </Surface>
       <StageStepper columns={map.columns} current={nextModuleId} selected={column?.stage.id ?? ''} onSelect={(id) => setStageSel(id)} />
 
       {column && (
@@ -141,7 +151,7 @@ export default function PathPage({ params }: { params: { module?: string } }) {
           <h2 id="stage-title" className="text-base font-semibold">
             שלב {column.index} · {column.stage.he}
           </h2>
-          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]">
+          <div className="grid items-start gap-4 lg:grid-cols-[minmax(var(--container-card),1fr)_minmax(0,2.6fr)]">
             <ul className="m-0 grid list-none gap-3 p-0" aria-label="פרקי השלב">
               {column.stations.map((s) => (
                 <li key={s.module.id}>
@@ -149,7 +159,7 @@ export default function PathPage({ params }: { params: { module?: string } }) {
                 </li>
               ))}
             </ul>
-            <div className="grid gap-4" id="module">
+            <div className="cq grid gap-4" id="module">
               <Surface as="section" className="grid gap-4">
                 <div className="flex items-center gap-4">
                   <Tile icon={v.icon} tone={v.tone} size="xl" />
@@ -192,7 +202,7 @@ export default function PathPage({ params }: { params: { module?: string } }) {
           <h2 id="cross-title" className="text-base font-semibold">
             נושאים חוצים
           </h2>
-          <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="m-0 grid-auto list-none p-0 card-md">
             {map.cross.map((s) => (
               <li key={s.module.id}>
                 <ModuleCard s={s} selected={s.module.id === selId} />

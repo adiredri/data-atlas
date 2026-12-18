@@ -1,12 +1,14 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { BookOpen, Layers, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, EmptyState, IconBack, IconEnter, IsoNode, Ltr, PhoneNavBar, SkeletonBlock, useDevice } from '@/ui';
+import { AppLink, Button, EmptyState, IconBack, IconEnter, IsoNode, Ltr, Modal, PhoneNavBar, SkeletonBlock, useDevice } from '@/ui';
 import { cn } from '@/ui/cn';
 import '@/features/lesson/prose.css';
 import './library.css';
 import { loadDomains, loadEntry, loadGlossary, loadLessonTitles, loadTerm } from './data';
 import { EntryMark } from './EntryMark';
 import { useIcons } from './icons';
+import { LibraryView } from './LibraryPage';
 import { hasLogo, KIND_LABEL, sameName, TIER_LABEL } from './model';
 import { useAsync } from './useAsync';
 import { LinkedHtml, LinkedText, useBacklinks } from './linked';
@@ -41,12 +43,28 @@ function Tag({ children, to, navy }: { children: React.ReactNode; to?: string; n
   );
 }
 
-/** One glossary entry on its own page. */
+/**
+ * One glossary entry. On a phone, and on a direct link, it is its own page. On a desktop, reached from inside the app (a
+ * lesson, a "see also" chip, the palette), it floats as a thin sheet over the library instead (board S5); closing it
+ * leaves the library behind it.
+ */
 export default function TermPage({ params }: { params: Record<string, string | undefined> }) {
   const id = params.id ?? '';
   const device = useDevice();
+  const { key } = useLocation();
+  const navigate = useNavigate();
+  if (device === 'desktop' && key !== 'default') {
+    return (
+      <>
+        <LibraryView selectedId={id} />
+        <Modal open onOpenChange={(o) => !o && navigate('/library')} title="ערך במילון" hideTitle className="term-sheet">
+          <TermView id={id} />
+        </Modal>
+      </>
+    );
+  }
   return (
-    <div className="mx-auto grid max-w-prose gap-4 pb-8">
+    <div className="mx-auto grid max-w-entry gap-4 pb-8">
       {device === 'phone' ? (
         <PhoneNavBar title="ערך במילון" to="/library" backLabel="חזרה למילון" />
       ) : (
@@ -86,49 +104,58 @@ export function TermView({ id }: { id: string }) {
   const doms = t.domains.map((d) => domains.find((x) => x.id === d)).filter((d) => d !== undefined);
   const logo = hasLogo(t);
   return (
-    <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
-      <header className="grid justify-items-center gap-2 text-center">
-        <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="lg" solid />
-        <div className="grid gap-0.5">
-          <h1 className="font-display text-2xl leading-tight font-bold lg:text-3xl">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
-          {!sameName(t) && (logo ? <div className="text-md text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-mono text-sm text-t2">{t.en}</Ltr>)}
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-1.5">
-          <Tag>{KIND_LABEL[t.kind]}</Tag>
-          {doms.map((d) => (
-            <Tag key={d.id} navy to={`/library?d=${d.id}`}>
-              {d.he}
-            </Tag>
-          ))}
-          <Tag>{TIER_LABEL[t.tier]}</Tag>
-          {t.in_project && <Tag navy>בפרויקט</Tag>}
-          {t.used_by_site && <Tag>באתר</Tag>}
-        </div>
-        {t.aliases.length > 0 && (
-          <p className="text-sm text-t2">
-            נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>
-          </p>
-        )}
-      </header>
+    // a container: from 48rem wide (the library pane, or the page) the entry is a text column plus a column of links
+    <article className="cq min-w-0">
+      <div className="entry-cols mx-auto grid min-w-0 max-w-entry grid-cols-[minmax(0,1fr)] gap-4 @3xl:items-start @3xl:gap-x-6">
+        <header className="grid justify-items-center gap-2 text-center @3xl:col-span-2 @3xl:flex @3xl:items-center @3xl:gap-5 @3xl:text-start">
+          <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="lg" solid />
+          <div className="grid min-w-0 justify-items-center gap-2 @3xl:justify-items-start">
+            <div className="grid gap-0.5">
+              <h1 className="font-display text-2xl leading-tight font-bold lg:text-3xl">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
+              {!sameName(t) && (logo ? <div className="text-md text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-mono text-sm text-t2">{t.en}</Ltr>)}
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-1.5 @3xl:justify-start">
+              <Tag>{KIND_LABEL[t.kind]}</Tag>
+              {doms.map((d) => (
+                <Tag key={d.id} navy to={`/library?d=${d.id}`}>
+                  {d.he}
+                </Tag>
+              ))}
+              <Tag>{TIER_LABEL[t.tier]}</Tag>
+              {t.in_project && <Tag navy>בפרויקט</Tag>}
+              {t.used_by_site && <Tag>באתר</Tag>}
+            </div>
+            {t.aliases.length > 0 && (
+              <p className="text-sm text-t2">
+                נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>
+              </p>
+            )}
+          </div>
+        </header>
 
-      <Block label="במשפט אחד">
-        <p className="text-lg leading-relaxed">
-          <LinkedText text={t.short} selfId={t.id} />
-        </p>
-      </Block>
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
+          <Block label="במשפט אחד">
+            <p className="text-lg leading-relaxed">
+              <LinkedText text={t.short} selfId={t.id} />
+            </p>
+          </Block>
 
-      <div className="flex justify-center">
-        <AppLink to={`/progress/review?add=${encodeURIComponent(t.id)}`} className="no-underline">
-          <Button tabIndex={-1} variant="secondary" icon={<Layers className="size-4" aria-hidden="true" />}>
-            הוסף לחזרות מרווחות
-          </Button>
-        </AppLink>
+          <div className="flex justify-center @3xl:justify-start">
+            <AppLink to={`/progress/review?add=${encodeURIComponent(t.id)}`} className="no-underline">
+              <Button tabIndex={-1} variant="secondary" icon={<Layers className="size-4" aria-hidden="true" />}>
+                הוסף לחזרות מרווחות
+              </Button>
+            </AppLink>
+          </div>
+
+          {(t.has_long || t.long) && <Extended id={t.id} />}
+        </div>
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 empty:hidden">
+          <Related term={t} />
+          <Lessons term={t} />
+          <AlsoIn id={t.id} />
+        </div>
       </div>
-
-      {(t.has_long || t.long) && <Extended id={t.id} />}
-      <Related term={t} />
-      <Lessons term={t} />
-      <AlsoIn id={t.id} />
     </article>
   );
 }
