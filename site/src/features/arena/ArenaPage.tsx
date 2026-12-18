@@ -86,10 +86,10 @@ export default function ArenaPage() {
               ? 'תרגילי Git על טרמינל מדומה בדפדפן: מקבלים ריפו ומשימה, מקלידים פקודות, והבדיקה בוחנת את התוצאה.'
               : 'שאלות בסגנון ראיון, על הטבלאות של פרויקט העמלות, עם בדיקה אוטומטית שמסבירה מה לא תואם.'
         }
-        actions={<SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש שאלה" placeholder="חיפוש תרגיל" />}
       />
 
-      <ListToolbar>
+      <ListToolbar className="gap-x-3 gap-y-2.5">
+        <SearchField className="sm:w-72" value={filters.q} onChange={(q) => set({ q })} label="חיפוש שאלה" placeholder="חיפוש תרגיל" />
         <SegmentedControl
           label="סטטוס"
           value={filters.status}
@@ -114,19 +114,18 @@ export default function ArenaPage() {
           </span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-t2 ms-auto">
+          <ProgressRing small value={percent} label="התקדמות בזירה" />
+          <span role="status" className="font-semibold text-t1">
+            {count}
+          </span>
+          {nextOpen && (
+            <AppLink to={`/arena/${nextOpen.id}`} className="font-semibold">
+              {solvedCount === 0 ? 'התחילו מתרגיל 1' : `המשיכו מתרגיל ${nextOpen.number}`}
+            </AppLink>
+          )}
+        </div>
       </ListToolbar>
-
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-t2">
-        <ProgressRing small value={percent} label="התקדמות בזירה" />
-        <span role="status" className="font-semibold text-t1">
-          {count}
-        </span>
-        {nextOpen && (
-          <AppLink to={`/arena/${nextOpen.id}`} className="ms-auto font-semibold">
-            {solvedCount === 0 ? 'התחילו מתרגיל 1' : `המשיכו מתרגיל ${nextOpen.number}`}
-          </AppLink>
-        )}
-      </div>
 
       {visible.length === 0 ? (
         <EmptyState
@@ -137,11 +136,13 @@ export default function ArenaPage() {
         />
       ) : (
         <>
-          <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid-auto m-0 list-none gap-3 p-0 card-lg">
             {visible.slice(0, limit).map((p) => (
               <li key={p.id} className="flex">
                 <ProblemRow
                   className="w-full"
+                  topic={p.topics[0]}
+                  topicLabel={p.topics[0] ? label(p.topics[0]) : undefined}
                   to={`/arena/${p.id}`}
                   number={p.number}
                   title={p.title}

@@ -58,10 +58,10 @@ export default function BankPage() {
           {list.length === 0 ? (
             <p className="text-sm text-t2">אין שאלות שמתאימות לסינון. נסו להסיר מסנן.</p>
           ) : (
-            <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-2 p-0">
+            <ul className="grid-auto m-0 list-none gap-3 p-0 card-xl">
               {list.map((x) => (
                 <li key={x.id}>
-                  <AppLink to={`/interview/q/${x.id}`} className="grid gap-1.5 rounded-lg border border-bd bg-s1 p-3.5 text-t1 no-underline hover:shadow-1">
+                  <AppLink to={`/interview/q/${x.id}`} className="motion-state grid h-full gap-1.5 rounded-lg border border-bd bg-s1 p-3.5 text-t1 no-underline hover:shadow-1">
                     <span className="flex flex-wrap items-center gap-1.5">
                       <Chip>{rounds.find((r) => r.id === x.round)?.he ?? x.round}</Chip>
                       <Chip tone="level">{LEVEL_LABEL[x.level]}</Chip>
@@ -77,7 +77,7 @@ export default function BankPage() {
         </Section>
         {lessonQs.length > 0 && (
           <Section id="lessons" title={`שאלות מתוך השיעורים (${lessonQs.length})`} hint="בסוף כל שיעור יש שאלה בסגנון ראיון, עם תשובה ומחוון. כל השיעורים שסיימתם נכנסים גם לחזרות.">
-            <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-2 p-0 lg:grid-cols-2">
+            <ul className="grid-auto m-0 list-none gap-3 p-0 card-xl">
               {lessonQs.slice(0, 40).map((l) => (
                 <li key={l.id}>
                   <AppLink to={`/lesson/${l.id}`} className="grid h-full gap-1 rounded-lg border border-bd bg-s1 p-3 text-t1 no-underline hover:shadow-1">
@@ -98,39 +98,42 @@ export default function BankPage() {
 
   return (
     <AreaPage title="בנק שאלות" lead="סננו לפי סבב, רמה ותפקיד, פתחו שאלה וענו לפני שאתם מציצים בתשובה." nav={INTERVIEW_NAV} navLabel="דפי חדר הראיונות">
-      <Panel>
-        {roles.status === 'ready' && <RolePicker variant="menu" roles={roles.data.roles} value={roleId} onChange={setRoleId} />}
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-4">
-          <label className="grid gap-1 text-sm font-semibold">
-            סבב
-            <select value={round} onChange={(e) => set('round', e.target.value)} className="h-touch rounded-md border border-bd bg-s2 px-2 text-base font-normal lg:h-ctl">
-              <option value="">כל הסבבים</option>
-              {rounds.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.he}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="grid gap-1 text-sm font-semibold">
-            רמה
-            <select value={level || ''} onChange={(e) => set('level', e.target.value)} className="h-touch rounded-md border border-bd bg-s2 px-2 text-base font-normal lg:h-ctl">
-              <option value="">כל הרמות</option>
-              {[1, 2, 3, 4, 5].map((n) => (
-                <option key={n} value={n}>
-                  {LEVEL_LABEL[n]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="grid gap-1 text-sm font-semibold lg:col-span-2">
-            חיפוש
-            <input value={text} onChange={(e) => setText(e.target.value)} className="h-touch rounded-md border border-bd bg-s2 px-3 text-base font-normal lg:h-ctl" placeholder="מילה מהשאלה או מהתשובה" />
-          </label>
-        </div>
-        <label className="flex min-h-touch items-center gap-2 text-sm lg:min-h-0">
+      <Panel className="lg:flex lg:flex-wrap lg:items-end lg:gap-x-4 lg:gap-y-3">
+        {roles.status === 'ready' && (
+          <div className="grid gap-1 text-sm font-semibold">
+            <span className="max-lg:hidden">תפקיד</span>
+            <RolePicker variant="menu" roles={roles.data.roles} value={roleId} onChange={setRoleId} />
+          </div>
+        )}
+        <label className="grid gap-1 text-sm font-semibold lg:w-52">
+          סבב
+          <select value={round} onChange={(e) => set('round', e.target.value)} className="h-touch rounded-md border border-bd bg-s2 px-2 text-base font-normal lg:h-ctl">
+            <option value="">כל הסבבים</option>
+            {rounds.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.he}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1 text-sm font-semibold lg:w-44">
+          רמה
+          <select value={level || ''} onChange={(e) => set('level', e.target.value)} className="h-touch rounded-md border border-bd bg-s2 px-2 text-base font-normal lg:h-ctl">
+            <option value="">כל הרמות</option>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>
+                {LEVEL_LABEL[n]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1 text-sm font-semibold lg:min-w-56 lg:max-w-find lg:flex-1">
+          חיפוש
+          <input value={text} onChange={(e) => setText(e.target.value)} className="h-touch rounded-md border border-bd bg-s2 px-3 text-base font-normal lg:h-ctl" placeholder="מילה מהשאלה או מהתשובה" />
+        </label>
+        <label className="flex min-h-touch items-center gap-2 text-sm lg:min-h-ctl">
           <input type="checkbox" className="size-4" checked={mine} onChange={(e) => set('mine', e.target.checked ? '' : '0')} />
-          רק סבבים ושאלות שרלוונטיים לתפקיד שבחרתי
+          רק מה שרלוונטי לתפקיד שבחרתי
         </label>
       </Panel>
       {body}

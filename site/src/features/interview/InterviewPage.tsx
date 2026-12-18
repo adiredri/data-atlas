@@ -57,7 +57,7 @@ export default function InterviewPage() {
           </Panel>
         </section>
         <Section id="rounds" title={`${rounds.length} סבבים שמראיינים ל${role.he} שואלים`} hint={`${total} שאלות בבנק, כולן עם תשובה לדוגמה ומחוון.`}>
-          <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-2 p-0 lg:grid-cols-2">
+          <ul className="grid-auto m-0 list-none gap-3 p-0 card-xl">
             {rounds.map((r) => (
               <li key={r.id} className="grid gap-1.5 rounded-lg border border-bd bg-s1 p-3.5">
                 <div className="flex flex-wrap items-center gap-2">

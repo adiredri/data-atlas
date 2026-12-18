@@ -77,7 +77,7 @@ export function CodePanel({
       <div
         // a scrollable region needs a keyboard stop when it holds nothing focusable (a read-only listing)
         {...(readOnly || !onChange ? { tabIndex: 0, role: 'group', 'aria-labelledby': labelId } : {})}
-        className="flex max-h-sheet-half overflow-auto font-mono text-sm leading-[1.6]"
+        className="flex max-h-sheet-half overflow-auto font-mono text-sm lg:text-code leading-[1.6]"
       >
         <ol aria-hidden="true" className="m-0 shrink-0 list-none select-none py-3 ps-3 pe-2 text-end text-code-mut">
           {lines.map((_, i) => (
@@ -162,7 +162,7 @@ export function ResultPanel({ columns, rows, errorHe, raw, check, totalRows, loa
       {!errorHe && columns && rows && rows.length === 0 && <p className="text-t2">השאילתה רצה ולא החזירה שורות.</p>}
       {!errorHe && columns && rows && rows.length > 0 && (
         <div className="overflow-x-auto" dir="ltr">
-          <table className="w-full border-collapse font-mono text-xs">
+          <table className="w-full border-collapse font-mono text-xs lg:text-sm">
             <thead>
               <tr>
                 {columns.map((c) => (
