@@ -81,16 +81,20 @@ export default function ProgressPage() {
     return (
       <>
         {auth.status === 'anon' && <SignInNotice />}
-        <ProgressRings
-          items={[
-            { id: 'role', label: 'מסלול', value: readiness.percent, tone: 'navy' },
-            { id: 'week', label: 'יעד שבועי', value: Math.min(100, Math.round((goal.minutes / WEEK_GOAL_MINUTES) * 100)), tone: 'green' },
-            { id: 'skills', label: 'תרגול', value: Math.round((mastery / 4) * 100), tone: 'orange' },
-          ]}
-        />
-        <ContinueCard />
+        <div className="cq">
+<div className="grid gap-4 @q-lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <ProgressRings
+            items={[
+              { id: 'role', label: 'מסלול', value: readiness.percent, tone: 'navy' },
+              { id: 'week', label: 'יעד שבועי', value: Math.min(100, Math.round((goal.minutes / WEEK_GOAL_MINUTES) * 100)), tone: 'green' },
+              { id: 'skills', label: 'תרגול', value: Math.round((mastery / 4) * 100), tone: 'orange' },
+            ]}
+          />
+          <ContinueCard />
+        </div>
+</div>
 
-        <section aria-label="המדדים שלי" className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3">
+        <section aria-label="המדדים שלי" className="grid-auto card-lg">
           <Meter
             title="קריאוּת הפרויקט"
             value={readable.percent}
@@ -113,7 +117,7 @@ export default function ProgressPage() {
 
         <Section id="role" title="התפקיד שאני מכוון אליו" hint={role.summary}>
           <RolePicker roles={roleList} value={role.id} onChange={setRoleId} />
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">
+          <div className="grid-auto card-2xl">
             <Panel>
               <h3 className="text-md font-semibold">המיומנויות שהתפקיד דורש</h3>
               <SkillBars readiness={readiness} limit={8} />
@@ -134,7 +138,7 @@ export default function ProgressPage() {
         </Section>
 
         <Section id="rhythm" title="קצב לימוד">
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">
+          <div className="grid-auto card-2xl">
             <Panel>
               <StreakBadge days={data.streak} best={Math.max(data.streakBest, data.streak)} />
               <GoalLine minutes={goal.minutes} lessons={goal.lessons} problems={goal.problems} goal={WEEK_GOAL_MINUTES} />
@@ -143,7 +147,7 @@ export default function ProgressPage() {
               <WeeklyChart weeks={weeks} goalMinutes={WEEK_GOAL_MINUTES} />
             </Panel>
           </div>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid-auto card-sm">
             <StatTile value={data.lessons} label="שיעורים שהושלמו" />
             <StatTile value={data.problems} label="בעיות שנפתרו" />
             <StatTile value={Math.round(data.minutes / 60)} label="שעות לימוד" />
