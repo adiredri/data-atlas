@@ -146,7 +146,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-6 pb-24 pt-2 lg:pb-12 lg:pt-6">
+    <div className="mx-auto grid max-w-page gap-6 pb-24 pt-2 lg:pb-12 lg:pt-6">
       <PhoneNavBar title="הגדרות" heading to="/me" />
       <header className="grid gap-1">
         <h1 className="m-0 hidden text-3xl lg:block font-bold text-t1">הגדרות</h1>
@@ -157,7 +157,8 @@ export default function SettingsPage() {
 
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
         <SettingsNav items={NAV} />
-        <div className="grid min-w-0 gap-5">
+        <div className="cq min-w-0">
+        <div className="grid items-start gap-5 cq-wide:grid-cols-2">
           <Panel id="account" icon={KeyRound} title="חשבון וסיסמה" hint="שם המשתמש קבוע. אם שכחת סיסמה, יש קוד שחזור שקיבלת בהרשמה.">
             <p className="m-0 text-sm text-t2">
               שם משתמש: <Ltr mono>@{auth.profile?.username}</Ltr>
@@ -205,6 +206,7 @@ export default function SettingsPage() {
               </Button>
             </div>
           </Panel>
+        </div>
         </div>
       </div>
     </div>

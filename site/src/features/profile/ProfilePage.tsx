@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Briefcase, Cloud, CloudOff, Link2, Lock, Settings, Target, UserRound } from 'lucide-react';
-import { AppLink, Button, Callout, Display, PhoneNavBar, EmptyState, Ltr, Rule, Skeleton, StatTile, UserText, useToast } from '@/ui';
+import { AppLink, Button, Callout, Display, Page, PhoneNavBar, EmptyState, Ltr, Rule, Skeleton, StatTile, UserText, useToast } from '@/ui';
 import { refreshProfile, useAuth } from '@/platform/auth/store';
 import { supabase } from '@/platform/client';
 import { useLocalProgress, usePendingCount } from '@/platform/progress/store';
@@ -151,9 +151,11 @@ export default function ProfilePage() {
   const fullName = draft ? [draft.details.first_name, draft.details.last_name].filter(Boolean).join(' ') : '';
 
   return (
-    <div className="mx-auto grid w-full max-w-form gap-8 pb-24 pt-2 lg:pb-12 lg:pt-6">
+    <Page kind="list" className="gap-8 pb-24 pt-2 lg:pb-12 lg:pt-6">
       <PhoneNavBar title="הפרופיל שלי" heading to="/" end={<AppLink to="/me/settings" className="text-sm font-semibold">הגדרות</AppLink>} />
       <h1 className="hidden lg:sr-only lg:block">הפרופיל שלי</h1>
+      <div className="cq">
+      <div className="grid items-center gap-6 cq-xwide:grid-cols-[minmax(0,1fr)_var(--container-form)]">
       <header className="grid justify-items-center gap-4 text-center sm:grid-cols-[auto_1fr] sm:items-center sm:justify-items-stretch sm:text-start">
         <ProfileAvatar preset={draft?.avatar ?? profile?.avatar ?? 'a01'} path={profile?.avatar_path} size="xl" />
         <div className="grid gap-2">
@@ -201,17 +203,21 @@ export default function ProfilePage() {
         </div>
       </header>
 
-      <section aria-label="סיכום התקדמות" className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <section aria-label="סיכום התקדמות" className="grid grid-cols-2 gap-4 sm:grid-cols-4 cq-xwide:grid-cols-2">
         <StatTile value={summary?.lessons_completed ?? 0} label="שיעורים" />
         <StatTile value={summary?.problems_solved ?? 0} label="תרגילים נפתרו" />
         <StatTile value={summary?.streak_current ?? 0} label="ימים ברצף" hint={summary ? `שיא: ${summary.streak_best}` : undefined} />
         <StatTile value={summary?.points_total ?? 0} label="נקודות" />
       </section>
+      </div>
+      </div>
 
       {!draft ? (
         <Skeleton className="h-96" />
       ) : (
-        <form onSubmit={save} className="grid gap-5" noValidate>
+        <form onSubmit={save} className="cq grid gap-5" noValidate>
+          <div className="grid items-start gap-5 cq-wide:grid-cols-2">
+          <div className="grid gap-5">
           <Panel id="identity" icon={UserRound} title="תמונה ושם" hint="כך אחרים רואים אותך ברשימת החברים, בלוח ובצ׳אט.">
             <PhotoPicker userId={userId} preset={draft.avatar ?? profile?.avatar ?? 'a01'} path={profile?.avatar_path} onPreset={(id) => patch({ avatar: id })} />
             <div className="grid gap-4 sm:grid-cols-2">
@@ -231,6 +237,8 @@ export default function ProfilePage() {
             </div>
           </Panel>
 
+          </div>
+          <div className="grid gap-5">
           <Panel
             id="private"
             icon={Lock}
@@ -268,6 +276,8 @@ export default function ProfilePage() {
               <Field label="שיעורים בשבוע" latin inputMode="numeric" value={String(draft.details.weekly_goal_lessons)} onChange={(e) => setDetail('weekly_goal_lessons', clampInt(e.target.value, 0, 100))} />
             </div>
           </Panel>
+          </div>
+          </div>
 
           <Rule />
           <div className="grid gap-3 sm:flex sm:items-center sm:justify-between">
@@ -278,6 +288,6 @@ export default function ProfilePage() {
           </div>
         </form>
       )}
-    </div>
+    </Page>
   );
 }

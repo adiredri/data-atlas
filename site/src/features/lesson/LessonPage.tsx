@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookX, Check, Undo2, X } from 'lucide-react';
+import { BookX, Check, Undo2 } from 'lucide-react';
 import { AppLink, Button, Chip, EmptyState, IconBack, IconEnter, IconForward, IsoNode, Ltr, PhoneNavBar, SegmentedControl, SkeletonBlock, cn } from '@/ui';
 import { DoneCheck, Surface } from '@/ui/kit';
 import { ArchitectQuestion } from './Architect';
@@ -152,12 +152,11 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   };
 
   return (
-    <article className="me-auto grid w-full min-w-0 max-w-lesson grid-cols-[minmax(0,1fr)] gap-4">
+    <article className="mx-auto grid w-full min-w-0 max-w-lesson grid-cols-[minmax(0,1fr)] gap-4">
       <PhoneNavBar
-        close
         heading
         to={`/path/${lesson.module}`}
-        backLabel="סגירה וחזרה לפרק"
+        backLabel="חזרה לפרק"
         title={<IsoNode>{shortTitle(lesson.title_he)}</IsoNode>}
         end={
           <span className="text-sm font-semibold tabular-nums text-t2" aria-hidden="true">
@@ -174,17 +173,14 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
           <span className="text-sm font-semibold tabular-nums text-t2" aria-hidden="true">
             {part}/{labels.length}
           </span>
-          <AppLink to={`/path/${lesson.module}`} aria-label="סגירה וחזרה לפרק" className="grid size-9 place-items-center rounded-full bg-fill text-t1 no-underline motion-spring">
-            <X className="size-4.5" aria-hidden="true" />
-          </AppLink>
         </div>
         <PartBar labels={labels} part={part} onGo={setPart} />
       </header>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,var(--container-read))_var(--container-menu)]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,var(--container-lesson-text))_var(--container-menu)] lg:justify-center 2xl:grid-cols-[minmax(0,var(--container-lesson-text))_var(--container-menu)_var(--container-menu)]">
         <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-4 lg:text-md">
           {part === 1 && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 2xl:hidden">
               <p className="me-auto text-sm text-t2" dir="ltr" lang="en">
                 {lesson.title_en}
               </p>
@@ -288,6 +284,47 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
               })}
             </ol>
           </Surface>
+        </aside>
+
+        <aside aria-label="פרטי השיעור" className="hidden gap-3 2xl:sticky 2xl:top-[calc(var(--spacing-topbar)+var(--spacing-12))] 2xl:grid">
+          <Surface className="grid gap-3">
+            <p className="m-0 text-sm text-t2" dir="ltr" lang="en">
+              {lesson.title_en}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Chip tone="level">רמה {lesson.level}</Chip>
+              <Chip>{lesson.minutes} דק׳</Chip>
+              {lesson.status === 'draft' && <Chip tone="warn">טיוטה</Chip>}
+              {st?.completed && (
+                <Chip tone="ok" dot>
+                  הושלם
+                </Chip>
+              )}
+            </div>
+          </Surface>
+          {(prev || next) && (
+            <Surface className="!p-0">
+              <p className="px-4 pt-3 text-xs font-semibold text-t2">במסלול</p>
+              <div className="grid gap-0.5 p-2">
+                {prev && (
+                  <AppLink to={`/lesson/${prev.id}`} className="grid gap-0.5 rounded-sm px-3 py-2 text-t1 no-underline hover:bg-fill-2">
+                    <span className="text-xs text-t2">הקודם</span>
+                    <span className="text-sm font-semibold">
+                      <IsoNode>{prev.title_he}</IsoNode>
+                    </span>
+                  </AppLink>
+                )}
+                {next && (
+                  <AppLink to={`/lesson/${next.id}`} className="grid gap-0.5 rounded-sm px-3 py-2 text-t1 no-underline hover:bg-fill-2">
+                    <span className="text-xs text-t2">הבא</span>
+                    <span className="text-sm font-semibold">
+                      <IsoNode>{next.title_he}</IsoNode>
+                    </span>
+                  </AppLink>
+                )}
+              </div>
+            </Surface>
+          )}
         </aside>
       </div>
     </article>
