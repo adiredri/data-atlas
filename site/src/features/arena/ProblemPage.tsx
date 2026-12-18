@@ -15,6 +15,7 @@ import {
   ProgressBar,
   ResultPanel,
   SegmentedControl,
+  Page,
   PhoneNavBar,
   Sheet,
   SkeletonBlock,
@@ -185,7 +186,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   const topicLabel = (t: string) => names[t] ?? t.replace(/-/g, ' ');
 
   const header = (
-    <header className="grid justify-items-center gap-3 rounded-xl border border-bd bg-s1 p-4 text-center shadow-1">
+    <header className="grid justify-items-center gap-3 rounded-xl border border-bd bg-s1 p-4 text-center shadow-1 @pane:grid-flow-col @pane:items-center @pane:justify-between @pane:text-start">
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         <DifficultyPill difficulty={problem.difficulty} />
         {problem.topics.map((t) => (
@@ -198,7 +199,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
           </Chip>
         )}
       </div>
-      <h1 className="text-xl font-semibold leading-snug lg:text-2xl">
+      <h1 className="text-xl font-semibold leading-snug @pane:order-first lg:text-2xl">
         <IsoNode>{problem.title}</IsoNode>
       </h1>
     </header>
@@ -206,7 +207,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
 
   const questionBody = (
     <>
-      <RichText text={problem.prompt} className="text-base leading-relaxed" />
+      <RichText text={problem.prompt} className="text-base leading-relaxed @ultra:text-md" />
       {isGit ? (
         <Callout kind="tip" title="איך זה עובד">
           מתחילים מריפו במצב שמתואר בשאלה. מקלידים פקודות Git בטרמינל (אפשר גם <code>echo "טקסט" &gt; קובץ</code> כדי לערוך קבצים), ואז לוחצים "בדוק תשובה". הבדיקה בוחנת את הריפו שיצא, לא את הפקודות שכתבתם, אז כל דרך נכונה מתקבלת. אפשר לטעות ולהתחיל מחדש בלי נזק.
@@ -374,7 +375,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   );
 
   return (
-    <div className="grid gap-4 pb-6">
+    <Page kind="split" className="cq pb-6">
       {device === 'phone' ? (
         <PhoneNavBar
           title={<span className="[direction:ltr]">{LANG_LABEL[problem.lang]} · {String(problem.number).padStart(3, '0')}</span>}
@@ -485,12 +486,16 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
           {gitView === 'question' ? statement : editorSection}
         </>
       ) : (
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div className="min-w-0 overflow-hidden">{statement}</div>
+        // LeetCode-style split (ADR 0027): the statement on the start side keeps its own scroll while the editor and the
+        // result take the wider side. The columns follow the page's width, not the window's, so a dragged window adapts.
+        <div className="grid items-start gap-5 @pane:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div className="min-w-0 @pane:sticky @pane:top-sticky @pane:max-h-pane-h @pane:overflow-y-auto @pane:pe-2">
+            {statement}
+          </div>
           {editorSection}
         </div>
       )}
       <ProblemDiscussion problemId={problem.id} />
-    </div>
+    </Page>
   );
 }

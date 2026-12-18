@@ -252,6 +252,7 @@
   --text-2xl--line-height: 1.15;
   --text-3xl: calc(2.125rem * var(--fs-scale, 1));
   --text-3xl--line-height: 1.1;
+  --text-code: calc(0.9375rem * var(--fs-scale, 1)); /* editor and results on a desktop screen */
   --text-display: clamp(3rem, 2.2rem + 3.4vw, 4rem);
   --text-display--line-height: 1.02;
 
@@ -286,6 +287,8 @@
   --spacing-sidebar: 15rem;
   --spacing-tabbar: 3.5rem;
   --spacing-topbar: 3.5rem;
+  --spacing-sticky: calc(var(--spacing-topbar) + 0.75rem); /* where a sticky pane stops under the top bar */
+  --spacing-pane-h: calc(100dvh - var(--spacing-topbar) - 1.5rem); /* the tallest a sticky pane can be and still fit on screen */
   --spacing-sheet-half: 55dvh;
   --spacing-sheet-full: 92dvh;
   --spacing-logo: 2.5rem;
@@ -305,6 +308,8 @@
   --container-lesson: 80rem; /* lesson: 720px text + outline + side panel + gap */
   --container-form: 40rem;
   --container-find: 30rem;
+  --container-pane: 60rem; /* container-query step: a page this wide splits into statement + editor (@pane:) */
+  --container-ultra: 90rem; /* a page this wide gets the roomy text size (@ultra:) */
   --container-aside: 24rem;
   --container-dialog: 40rem;
   --container-menu: 15rem;
@@ -619,6 +624,16 @@ html[data-vt='fade'] {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 17rem)), 1fr));
   gap: calc(var(--spacing) * 4);
   align-items: start;
+}
+/* The smallest card a grid-auto list uses (default 17rem): wider cards for text-heavy lists. */
+@utility card-min-md {
+  --card-min: 20rem;
+}
+@utility card-min-lg {
+  --card-min: 22rem;
+}
+@utility card-min-xl {
+  --card-min: 24rem;
 }
 /* Same, but columns follow the container's width, not the window's: a card list inside a narrow pane stays tidy. */
 @utility cq {

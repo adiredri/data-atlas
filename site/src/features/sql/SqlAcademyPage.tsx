@@ -86,7 +86,7 @@ export function Academy({ config }: { config: AcademyConfig }) {
 
   return (
     <Page kind="list" className="gap-5 pb-6">
-      <header className="grid gap-3 rounded-xl border border-bd bg-s1 p-4 shadow-1">
+      <header className="grid gap-3 rounded-xl border border-bd bg-s1 p-4 shadow-1 lg:grid-cols-[minmax(0,var(--container-aside))_minmax(0,1fr)_auto] lg:items-center lg:gap-x-8 lg:px-6">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-lg bg-sys-indigo text-on-sys">
             <Icon className="size-7" />
@@ -99,16 +99,18 @@ export function Academy({ config }: { config: AcademyConfig }) {
           </div>
           <ProgressRing value={percent} label={`התקדמות ב${config.title}`} />
         </div>
-        <p className="max-w-prose text-sm text-t2">{config.intro}</p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="text-sm text-t2">
-            נפתרו {totalSolved} מתוך {problems.length} תרגילים
-          </span>
-          <AppLink to={`/arena${config.arenaQuery}`} className="text-sm font-semibold">
-            לכל הזירה
-          </AppLink>
+        <p className="max-w-prose text-sm text-t2 lg:text-base">{config.intro}</p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 lg:flex-nowrap lg:gap-x-5">
+          <div className="grid gap-1">
+            <span className="text-sm text-t2">
+              נפתרו {totalSolved} מתוך {problems.length} תרגילים
+            </span>
+            <AppLink to={`/arena${config.arenaQuery}`} className="text-sm font-semibold">
+              לכל הזירה
+            </AppLink>
+          </div>
           {nextLesson && (
-            <AppLink to={`/lesson/${nextLesson.id}`} className="ms-auto no-underline">
+            <AppLink to={`/lesson/${nextLesson.id}`} className="ms-auto no-underline lg:ms-0">
               <Button
                 variant="secondary"
                 tabIndex={-1}
@@ -129,7 +131,7 @@ export function Academy({ config }: { config: AcademyConfig }) {
         <h2 id="levels" className="px-2 text-sm font-semibold text-t2">
           {config.unit === 'רמה' ? 'פרקים' : 'חלקים'}
         </h2>
-        <ol className="m-0 grid list-none gap-2 p-0">
+        <ol className="grid-auto m-0 list-none gap-3 p-0 card-min-xl">
           {modules.map((m, i) => {
             const mine = problems.filter((p) => p.lessons.some((l) => l.startsWith(`${m.id}-`)));
             const total = m.lesson_index.length;
