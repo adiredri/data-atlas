@@ -43,6 +43,7 @@ import type { GlossaryTerm } from './types';
 import { useAsync } from './useAsync';
 
 const PAGE = 80;
+const NO_ROLES = { id: 'roles' as const, skills: [], roles: [] };
 const SPLIT_KEY = 'atlas:gloss-w';
 const SPLIT_MIN = 300;
 const SPLIT_MAX = 480;
@@ -106,16 +107,13 @@ function Group({
 
 export default function LibraryPage() {
   const [tick, setTick] = useState(0);
-  const glossary = useAsync(`glossary:${tick}`, async () => ({
-    terms: await loadGlossary(),
-    domains: await loadDomains(),
-    roles: await loadRoles().catch(() => ({
-      id: 'roles' as const,
-      skills: [],
-      roles: [],
-    })),
-  }));
-  const icons = useIcons();
+  // the loads run side by side; roles only matter once a role filter is picked, so the list never waits for them
+  const glossary = useAsync(`glossary:${tick}`, async () => {
+    const [terms, domains] = await Promise.all([loadGlossary(), loadDomains()]);
+    return { terms, domains };
+  });
+  const rolesRes = useAsync(`roles:${tick}`, () => loadRoles().catch(() => NO_ROLES));
+  const icons = useIcons(glossary.status !== 'loading');
   const device = useDevice();
   const split = device !== 'phone';
   const [params, setParams] = useSearchParams();
@@ -152,7 +150,8 @@ export default function LibraryPage() {
       />
     );
 
-  const { terms, domains, roles } = glossary.value;
+  const { terms, domains } = glossary.value;
+  const roles = rolesRes.status === 'ready' ? rolesRes.value : NO_ROLES;
   const roleDef = roles.roles.find((r) => r.id === filters.role);
   const roleMods = filters.role === 'all' ? undefined : roleModules(roleDef, roles.skills);
   if (terms.length === 0) return <EmptyState icon={<BookOpen />} title="המילון עדיין ריק" hint="המונחים מתווספים עם כל שיעור." />;

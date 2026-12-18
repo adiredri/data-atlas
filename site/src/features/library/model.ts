@@ -140,7 +140,13 @@ export function popularityRank(t: GlossaryTerm): number {
 }
 
 const heSort = (t: GlossaryTerm) => t.he.replace(NIQQUD, '');
-const collator = (loc: string) => new Intl.Collator(loc, { sensitivity: 'base', numeric: true });
+const collators = new Map<string, Intl.Collator>();
+/** made once per locale: building a collator costs more than sorting the whole list with it */
+const collator = (loc: string) => {
+  let c = collators.get(loc);
+  if (!c) collators.set(loc, (c = new Intl.Collator(loc, { sensitivity: 'base', numeric: true })));
+  return c;
+};
 
 export function compareBy(sort: SortKey): (a: GlossaryTerm, b: GlossaryTerm) => number {
   const he = collator('he');
@@ -155,7 +161,17 @@ export interface Prepared {
   h: ReturnType<typeof haystack>;
 }
 
-export const prepare = (terms: GlossaryTerm[]): Prepared[] => terms.map((term) => ({ term, h: haystack(term) }));
+/** The search text is built the first time a query needs it, not for all 1,000+ entries before the list can show. */
+export const prepare = (terms: GlossaryTerm[]): Prepared[] =>
+  terms.map((term) => {
+    let h: ReturnType<typeof haystack> | undefined;
+    return {
+      term,
+      get h() {
+        return (h ??= haystack(term));
+      },
+    };
+  });
 
 export function matchesLetter(t: GlossaryTerm, script: Script, letter: string): boolean {
   if (!letter) return true;
@@ -191,7 +207,9 @@ export const inRoleModules = (t: Pick<GlossaryTerm, 'lessons'>, mods: ReadonlySe
 
 export function applyFilters(items: Prepared[], f: Filters, roleMods?: ReadonlySet<string>): GlossaryTerm[] {
   const out: Array<{ t: GlossaryTerm; score: number }> = [];
-  for (const { term: t, h } of items) {
+  const query = f.q.trim();
+  for (const item of items) {
+    const t = item.term;
     if (f.group === 'tools' && !hasLogo(t)) continue;
     if (f.group === 'concepts' && hasLogo(t)) continue;
     if (f.kind !== 'all' && t.kind !== f.kind) continue;
@@ -200,7 +218,7 @@ export function applyFilters(items: Prepared[], f: Filters, roleMods?: ReadonlyS
     if (f.tier !== 'all' && t.tier !== f.tier) continue;
     if (f.inProject && !t.in_project) continue;
     if (!matchesLetter(t, f.script, f.letter)) continue;
-    const score = matchScore(h, f.q);
+    const score = query ? matchScore(item.h, f.q) : 1;
     if (score === 0) continue;
     out.push({ t, score });
   }

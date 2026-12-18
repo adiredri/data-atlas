@@ -7,6 +7,7 @@ Output (site/public/content/), every file <= 100 KB so the site can fetch() it b
   glossary-N.json          terms (all fields) ; glossary domains are in manifest.json["domains"]
   library-N.json           extended entries as HTML (terms with `long`)
   problems-N.json          arena problems (inline datasets moved out, `dataset: <name>` instead)
+  problems-index-N.json    one small record per problem (id, lang, title, difficulty, topics, interview, lessons) for lists
   datasets/<name>.json     SQL datasets in the engines' DatasetSpec shape, one file each
   hub-N.json               project hub table cards
   org-N.json               org map: divisions, roles, people, meetings, document types, the request journey
@@ -401,6 +402,14 @@ def write_datasets(c: Content, out: Path) -> tuple[dict, list[dict]]:
     return {"count": len(specs), "files": files, "lookup": lookup}, problems
 
 
+INDEX_FIELDS = ("id", "lang", "title_he", "difficulty", "topics", "interview", "lessons")
+
+
+def build_problems_index(problems: list[dict]) -> list[dict]:
+    """The fields a problem list shows, so the arena and home do not download prompts and solutions (about 1/12 of the size)."""
+    return [{k: p[k] for k in INDEX_FIELDS if k in p} for p in problems]
+
+
 def build(c: Content, out: Path, sha: str | None = None) -> dict:
     sha = sha or git_sha(c.repo)
     out.mkdir(parents=True, exist_ok=True)
@@ -416,6 +425,7 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
         "glossary": write_area(out, "glossary", terms),
         "library": write_area(out, "library", library),
         "problems": write_area(out, "problems", problems),
+        "problems-index": write_area(out, "problems-index", build_problems_index(problems)),
         "datasets": datasets_entry,
         "hub": write_area(out, "hub", [d.data for _, d in sorted(c.tables.items())]),
         "org": write_area(out, "org", build_org(c, sha)),

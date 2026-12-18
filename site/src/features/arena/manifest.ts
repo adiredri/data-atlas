@@ -2,7 +2,7 @@ import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import type { SearchResult } from '@/ui';
 import { rank } from '@/ui';
-import { loadArenaProblems, peekArenaProblems } from './content';
+import { loadArenaList, peekArenaList } from './content';
 
 const problemSearch = {
   id: 'arena-problems',
@@ -11,9 +11,9 @@ const problemSearch = {
   search(query: string): SearchResult[] {
     if (!query.trim()) return [];
     // never make the palette wait for the network: use what is loaded, and start loading for the next keystroke
-    const problems = peekArenaProblems();
+    const problems = peekArenaList();
     if (!problems) {
-      void loadArenaProblems().catch(() => undefined);
+      void loadArenaList().catch(() => undefined);
       return [];
     }
     const items = problems.map((p) => ({

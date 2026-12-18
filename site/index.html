@@ -9,6 +9,8 @@
     <!-- No preconnect hints here: Chrome checks them against connect-src, and the CSP (vercel.json) rightly does not allow connecting to the font hosts. -->
     <!-- The web fonts are added by /theme-init.js after first paint (a stylesheet in <head> would block rendering on the font host). -->
     <script src="/theme-init.js"></script>
+    <!-- Every page reads the content manifest first; start it with the HTML instead of after the app code (src/content/client.ts). -->
+    <link rel="preload" href="/content/manifest.json" as="fetch" crossorigin="anonymous" />
   </head>
   <body>
     <div id="root"></div>

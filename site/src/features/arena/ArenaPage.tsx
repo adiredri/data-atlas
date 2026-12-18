@@ -4,7 +4,7 @@ import { Code2, Database, GitBranch, SearchX, SlidersHorizontal, Swords, Triangl
 import { AppLink, Button, EmptyState, IconExpand, ListToolbar, Ltr, Page, PageHeader, ProgressRing, SearchField, SegmentedControl, SkeletonBlock } from '@/ui';
 import { FilterSheet } from './FilterSheet';
 import { ProblemRow } from './ProblemRow';
-import { loadArenaProblems, loadTermNames } from './content';
+import { loadArenaList, loadTermNames } from './content';
 import { prefetchPython } from './pythonHost';
 import { useAsync } from './useAsync';
 import { prefetchEngine } from './engineHost';
@@ -22,13 +22,16 @@ export default function ArenaPage() {
   const [tick, setTick] = useState(0);
   const [sheet, setSheet] = useState(false);
   const [more, setMore] = useState({ key: '', n: PAGE });
-  const load = useAsync(`list:${tick}`, loadArenaProblems);
+  const load = useAsync(`list:${tick}`, loadArenaList);
   const [names, setNames] = useState<Record<string, string>>({});
   const [params, setParams] = useSearchParams();
   const progress = useProgress();
   const filters = useMemo(() => filtersFromParams(params), [params]);
 
+  const listed = load.status === 'ready';
   useEffect(() => {
+    // the topic names (the whole glossary) and the engine wait until the list is on screen, so they do not slow it down
+    if (!listed) return;
     let live = true;
     void loadTermNames().then((n) => live && setNames(n));
     if (filters.lang === 'python') prefetchPython();
@@ -36,7 +39,7 @@ export default function ArenaPage() {
     return () => {
       live = false;
     };
-  }, [filters.lang]);
+  }, [filters.lang, listed]);
 
   const set = (patch: Partial<Filters>) => setParams(filtersToParams({ ...filters, ...patch }), { replace: true });
 

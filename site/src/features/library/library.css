@@ -62,6 +62,11 @@
 .piano-list {
   --piano-x: 0.375rem;
 }
+/* rows below the fold skip layout and paint until they scroll near the screen (a phone lays out about 10 of the 80 at first) */
+.piano-list > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3.75rem;
+}
 .piano-row {
   border-radius: var(--radius-md);
   transition:
