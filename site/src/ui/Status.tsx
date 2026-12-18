@@ -26,8 +26,8 @@ const RING_C = 2 * Math.PI * RING_R;
 
 /**
  * Progress as a ring (the default progress shape; a bar stays only inside a lesson and in comparisons).
- * Large (default): the percentage sits inside. `small` (under 50px): no text inside, the percentage is written beside the ring as "64%",
- * and 100% becomes a green check with "הושלם". The number is always available as text and to assistive tech.
+ * The percentage always sits inside the ring (Adir, 12-18: never beside it). `small` is 44px; at 100% it becomes a green check.
+ * The number is always available as text and to assistive tech.
  */
 export function ProgressRing({ value, label, className, small = false }: { value: number; label?: string; className?: string; small?: boolean }) {
   const v = Math.max(0, Math.min(100, Math.round(value)));
@@ -39,41 +39,33 @@ export function ProgressRing({ value, label, className, small = false }: { value
       aria-valuemax={100}
       aria-valuenow={v}
       aria-label={label ?? 'התקדמות במודול'}
-      className={cn('relative shrink-0', small ? 'size-8' : 'size-ring', className)}
+      className={cn('relative shrink-0', small ? 'size-11' : 'size-ring', className)}
     >
       <svg viewBox="0 0 64 64" className="size-full -rotate-90" aria-hidden="true">
-        <circle cx="32" cy="32" r={RING_R} fill="none" stroke="var(--fill)" strokeWidth={small ? 8 : 5.5} />
+        <circle cx="32" cy="32" r={RING_R} fill="none" stroke="var(--fill)" strokeWidth={small ? 6 : 5.5} />
         <circle
           cx="32"
           cy="32"
           r={RING_R}
           fill="none"
           stroke={done ? 'var(--ok)' : 'var(--pri)'}
-          strokeWidth={small ? 8 : 5.5}
+          strokeWidth={small ? 6 : 5.5}
           strokeLinecap="round"
           strokeDasharray={RING_C}
           strokeDashoffset={RING_C * (1 - v / 100)}
           className="motion-layer transition-[stroke-dashoffset]"
         />
       </svg>
-      {small ? (
-        done ? (
-          <span className="absolute inset-0 grid place-items-center text-ok">
-            <Check aria-hidden="true" className="size-3.5" strokeWidth={3.4} />
-          </span>
-        ) : null
+      {done && small ? (
+        <span className="absolute inset-0 grid place-items-center text-ok">
+          <Check aria-hidden="true" className="size-4" strokeWidth={3.4} />
+        </span>
       ) : (
-        <b className="absolute inset-0 grid place-items-center text-xs font-semibold [direction:ltr]">{v}%</b>
+        <b className={cn('absolute inset-0 grid place-items-center font-semibold tabular-nums [direction:ltr]', 'text-xs')}>{v}%</b>
       )}
     </div>
   );
-  if (!small) return ring;
-  return (
-    <span className="inline-flex items-center gap-2">
-      {ring}
-      <span className={cn('text-xs font-semibold tabular-nums [direction:ltr]', done ? 'text-ok-ink [direction:rtl]' : 'text-pri-ink')}>{done ? 'הושלם' : `${v}%`}</span>
-    </span>
-  );
+  return ring;
 }
 
 /** A loading placeholder in the shape of the content that will arrive. */

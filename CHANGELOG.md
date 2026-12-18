@@ -5,6 +5,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
+- Wide fluid layout foundation after Adir's voice review round 1 (ADR 0027): list pages up to 1792px and split pages up to 2080px, a `grid-auto` / `cq` helper for card grids that add columns instead of growing, the root font grows to 17px from 2200px, and the progress ring always shows its percentage inside (small ring is 44px). Page-by-page fixes follow in separate PRs.
 - Faster first screens on slow phones (measured on an emulated Pixel 5, 4x slower CPU, 1.6 Mbps): home 3.9 s to 3.0 s, arena 4.9 s to 3.2 s, glossary 5.3 s to 4.4 s (largest paint). The content manifest is preloaded with the HTML; a new `problems-index` content area (one small record per problem, 71 KB instead of the full problems) feeds the arena, academies, home and palette; home shows its greeting without waiting for the lesson index; the glossary loads roles, logos and the arena its topic names only after the list is on screen; glossary search text and collators are built on first use; off-screen list rows skip layout (`content-visibility`).
 - The home visual test pins the date, so the greeting, challenge and term of the day no longer change the baseline every day.
 

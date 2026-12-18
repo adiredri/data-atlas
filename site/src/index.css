@@ -15,7 +15,13 @@
     scroll-padding-block-start: calc(var(--spacing-topbar) + var(--safe-top) + calc(var(--spacing) * 4));
     color-scheme: light dark;
   }
-  /* the root stays 16px on every screen (ADR 0026): a bigger screen gets more room, not bigger letters; people who want bigger text use the browser zoom or the text-size setting */
+  /* the root stays 16px up to 2200px and grows once, to 17px, above it (ADR 0027): a 27-inch screen gets more room first, then a little more text */
+  @media (min-width: 137.5rem) {
+    html {
+      font-size: 106.25%;
+    }
+  }
+  /* (ADR 0026, amended) the root stays 16px on most screens: a bigger screen gets more room, not bigger letters; people who want bigger text use the browser zoom or the text-size setting */
   html[data-theme='light'] {
     color-scheme: light;
   }
