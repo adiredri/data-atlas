@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Bigger, more uniform desktop text and calmer cards (voice review round 2, workstream Y1, ADR 0027 amended): the root font is 17px from 1280px wide and 18px from 2200px; section headings (today, your areas, ...) are one step larger; the home streak and week cards are replaced by one live widget you swipe or drag left and right (streak, week, weekly goal, today's challenge, term of the day; arrows, dots and keyboard also work); today / for you / activity cards follow their content in `row-flow` rows (same height per row, width by content, the "no pending reviews" and "interview question" cards are one line each with no extra button); card content is centred (area tiles, widget slides). The sidebar icon tiles are 36px again, the Atlas mark is 48px with a bigger name, and the sidebar is a little wider by default. New utility: `row-flow`. No files renamed or removed.
+
 ## [0.5.0] - 2026-12-18
 
 ### Changed
