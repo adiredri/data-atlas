@@ -308,7 +308,7 @@
   --container-3xl: 48rem; /* the @3xl container-query step: a pane or page wide enough for two columns */
   --container-entry: 68rem; /* one glossary entry as a page or sheet: text column + a side column of links */
   --container-lesson: 96rem; /* lesson: text + outline + details panel + gaps (ADR 0027) */
-  --container-lesson-text: 52rem; /* the lesson's text column, 832px */
+  --container-lesson-text: 62rem; /* the lesson's text column, 992px: the outline sits at the start (right) edge, the text takes the rest (round 2) */
   --container-form: 40rem;
   --container-find: 30rem;
   --container-pane: 60rem; /* container-query step: a page this wide splits into statement + editor (@pane:) */

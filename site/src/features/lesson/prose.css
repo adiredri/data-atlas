@@ -1,19 +1,19 @@
 /* Styles for the HTML that tools/course_ci writes (sanitised Markdown). Tokens only, logical properties only. */
 .atlas-prose {
   font-size: var(--text-md);
-  line-height: var(--text-md--line-height);
+  line-height: 1.8;
   color: var(--t1);
   overflow-wrap: anywhere;
   /* as a grid item it must be allowed to shrink below its widest table or code block, which scroll on their own */
   min-inline-size: 0;
 }
 .atlas-prose > * + * {
-  margin-block-start: calc(var(--spacing) * 3.5);
+  margin-block-start: calc(var(--spacing) * 5);
 }
 .atlas-prose h3 {
   font-size: var(--text-lg);
   font-weight: 600;
-  margin-block-start: calc(var(--spacing) * 6);
+  margin-block-start: calc(var(--spacing) * 9);
 }
 .atlas-prose ul,
 .atlas-prose ol {
@@ -26,7 +26,7 @@
   list-style: decimal;
 }
 .atlas-prose li + li {
-  margin-block-start: calc(var(--spacing) * 1.5);
+  margin-block-start: calc(var(--spacing) * 2.5);
 }
 .atlas-prose strong {
   font-weight: 600;

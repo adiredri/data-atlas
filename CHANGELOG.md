@@ -4,6 +4,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Arena problem page (voice review round 2, Y3): the title card and the interview card are one card (title in the middle, chips under it, the interview offer under those); "challenge a friend" moved to the discussion at the bottom of the page and the banner shows only when a challenge is already running on the problem; on a desktop the bar between the statement and the editor drags to resize (the statement's share is remembered), and the bar between the editor and the result drags to set the editor height so a large result table can grow (arrow keys and double click work too). New `Splitter` and `useStoredSize` in `src/ui`. The phone layout is unchanged. No files renamed or removed.
+- Lesson page: the outline and the details panel are one column at the start (right) side and the text sits at the end (left) side, in a 992px column with more spacing between lines, paragraphs and sections; one type scale (body 18px, cards 16px, labels 14px). No files renamed or removed.
+
 ## [0.5.0] - 2026-12-18
 
 ### Changed

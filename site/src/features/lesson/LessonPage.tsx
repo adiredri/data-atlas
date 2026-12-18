@@ -177,8 +177,73 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
         <PartBar labels={labels} part={part} onGo={setPart} />
       </header>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,var(--container-lesson-text))_var(--container-menu)] lg:justify-center 2xl:grid-cols-[minmax(0,var(--container-lesson-text))_var(--container-menu)_var(--container-menu)]">
-        <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-4 lg:text-md">
+      <div className="grid items-start gap-6 lg:grid-cols-[var(--container-menu)_minmax(0,var(--container-lesson-text))] lg:justify-center lg:gap-8">
+        <aside aria-label="תוכן השיעור" className="grid content-start gap-4 lg:sticky lg:top-sticky max-lg:hidden">
+          <Surface className="!p-0">
+            <p className="px-4 pt-3 text-sm font-semibold text-t2">בשיעור הזה</p>
+            <ol className="m-0 grid list-none gap-0.5 p-2">
+              {lesson.sections.map((s, i) => {
+                const n = i + 1;
+                return (
+                  <li key={s.id}>
+                    <button
+                      type="button"
+                      onClick={() => setPart(n)}
+                      aria-current={n === part ? 'step' : undefined}
+                      className={cn('flex min-h-ctl w-full items-center gap-2 rounded-sm px-3 text-start text-sm', n === part ? 'bg-pri-s font-semibold text-pri-ink' : 'hover:bg-fill-2')}
+                    >
+                      <span className="min-w-0 flex-1 truncate">
+                        <IsoNode>{s.heading}</IsoNode>
+                      </span>
+                      {n < part || (st?.reached ?? 0) > n ? <DoneCheck className="size-4.5" /> : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </Surface>
+        <section aria-label="פרטי השיעור" className="hidden gap-4 2xl:grid">
+          <Surface className="grid gap-3">
+            <p className="m-0 text-sm text-t2" dir="ltr" lang="en">
+              {lesson.title_en}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Chip tone="level">רמה {lesson.level}</Chip>
+              <Chip>{lesson.minutes} דק׳</Chip>
+              {lesson.status === 'draft' && <Chip tone="warn">טיוטה</Chip>}
+              {st?.completed && (
+                <Chip tone="ok" dot>
+                  הושלם
+                </Chip>
+              )}
+            </div>
+          </Surface>
+          {(prev || next) && (
+            <Surface className="!p-0">
+              <p className="px-4 pt-3 text-sm font-semibold text-t2">במסלול</p>
+              <div className="grid gap-0.5 p-2">
+                {prev && (
+                  <AppLink to={`/lesson/${prev.id}`} className="grid gap-0.5 rounded-sm px-3 py-2 text-t1 no-underline hover:bg-fill-2">
+                    <span className="text-sm text-t2">הקודם</span>
+                    <span className="text-sm font-semibold">
+                      <IsoNode>{prev.title_he}</IsoNode>
+                    </span>
+                  </AppLink>
+                )}
+                {next && (
+                  <AppLink to={`/lesson/${next.id}`} className="grid gap-0.5 rounded-sm px-3 py-2 text-t1 no-underline hover:bg-fill-2">
+                    <span className="text-sm text-t2">הבא</span>
+                    <span className="text-sm font-semibold">
+                      <IsoNode>{next.title_he}</IsoNode>
+                    </span>
+                  </AppLink>
+                )}
+              </div>
+            </Surface>
+          )}
+        </section>
+        </aside>
+        <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-6 text-base lg:gap-8">
           {part === 1 && (
             <div className="flex flex-wrap items-center gap-2 2xl:hidden">
               <p className="me-auto text-sm text-t2" dir="ltr" lang="en">
@@ -209,7 +274,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
           {part === 1 && <BeforeYouStart ids={lesson.prereq_terms} beginner={beginner} />}
 
           <SectionShell key={section.id} id={section.id} n={part} title={section.heading}>
-            <Surface className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">{body(section)}</Surface>
+            <Surface className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 lg:p-7">{body(section)}</Surface>
           </SectionShell>
 
           <nav aria-label="ניווט בין חלקי השיעור" className="sticky bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] z-10 -mx-1 flex items-center justify-between gap-3 bg-bg/90 px-1 py-2.5 backdrop-blur-glass lg:bottom-0">
@@ -243,7 +308,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
               {next && (
                 <AppLink to={`/lesson/${next.id}`} className="flex items-center gap-3.5 rounded-xl bg-s1 p-4 text-t1 no-underline shadow-1 motion-spring hover-lift">
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs text-t2">השיעור הבא במסלול</span>
+                    <span className="block text-sm text-t2">השיעור הבא במסלול</span>
                     <b className="block truncate text-base">
                       <IsoNode>{next.title_he}</IsoNode>
                     </b>
@@ -259,73 +324,6 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             </footer>
           )}
         </div>
-
-        <aside aria-label="בשיעור הזה" className="grid gap-3 lg:sticky lg:top-[calc(var(--spacing-topbar)+var(--spacing-12))] max-lg:hidden">
-          <Surface className="!p-0">
-            <p className="px-4 pt-3 text-xs font-semibold text-t2">בשיעור הזה</p>
-            <ol className="m-0 grid list-none gap-0.5 p-2">
-              {lesson.sections.map((s, i) => {
-                const n = i + 1;
-                return (
-                  <li key={s.id}>
-                    <button
-                      type="button"
-                      onClick={() => setPart(n)}
-                      aria-current={n === part ? 'step' : undefined}
-                      className={cn('flex min-h-ctl w-full items-center gap-2 rounded-sm px-3 text-start text-sm', n === part ? 'bg-pri-s font-semibold text-pri-ink' : 'hover:bg-fill-2')}
-                    >
-                      <span className="min-w-0 flex-1 truncate">
-                        <IsoNode>{s.heading}</IsoNode>
-                      </span>
-                      {n < part || (st?.reached ?? 0) > n ? <DoneCheck className="size-4.5" /> : null}
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </Surface>
-        </aside>
-
-        <aside aria-label="פרטי השיעור" className="hidden gap-3 2xl:sticky 2xl:top-[calc(var(--spacing-topbar)+var(--spacing-12))] 2xl:grid">
-          <Surface className="grid gap-3">
-            <p className="m-0 text-sm text-t2" dir="ltr" lang="en">
-              {lesson.title_en}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Chip tone="level">רמה {lesson.level}</Chip>
-              <Chip>{lesson.minutes} דק׳</Chip>
-              {lesson.status === 'draft' && <Chip tone="warn">טיוטה</Chip>}
-              {st?.completed && (
-                <Chip tone="ok" dot>
-                  הושלם
-                </Chip>
-              )}
-            </div>
-          </Surface>
-          {(prev || next) && (
-            <Surface className="!p-0">
-              <p className="px-4 pt-3 text-xs font-semibold text-t2">במסלול</p>
-              <div className="grid gap-0.5 p-2">
-                {prev && (
-                  <AppLink to={`/lesson/${prev.id}`} className="grid gap-0.5 rounded-sm px-3 py-2 text-t1 no-underline hover:bg-fill-2">
-                    <span className="text-xs text-t2">הקודם</span>
-                    <span className="text-sm font-semibold">
-                      <IsoNode>{prev.title_he}</IsoNode>
-                    </span>
-                  </AppLink>
-                )}
-                {next && (
-                  <AppLink to={`/lesson/${next.id}`} className="grid gap-0.5 rounded-sm px-3 py-2 text-t1 no-underline hover:bg-fill-2">
-                    <span className="text-xs text-t2">הבא</span>
-                    <span className="text-sm font-semibold">
-                      <IsoNode>{next.title_he}</IsoNode>
-                    </span>
-                  </AppLink>
-                )}
-              </div>
-            </Surface>
-          )}
-        </aside>
       </div>
     </article>
   );

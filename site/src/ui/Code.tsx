@@ -1,4 +1,4 @@
-import { useId, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { Check, Play, X } from 'lucide-react';
 import { cn } from './cn';
 import { Button } from './Button';
@@ -24,6 +24,8 @@ export function CodePanel({
   runLabel = 'Run',
   actions,
   renderEditor,
+  bodyRef,
+  bodyHeight,
   children,
   className,
 }: {
@@ -37,6 +39,10 @@ export function CodePanel({
   runLabel?: string;
   actions?: ReactNode;
   renderEditor?: (props: { value: string; onChange: (v: string) => void; lang: CodeLang }) => ReactNode;
+  /** the scrolling editor area, so a page can measure it (for a draggable splitter) */
+  bodyRef?: Ref<HTMLDivElement>;
+  /** a fixed editor height in rem (a splitter set it); without it the editor grows with its text up to half a sheet */
+  bodyHeight?: number | null;
   /** the result area, usually a <ResultPanel> */
   children?: ReactNode;
   className?: string;
@@ -75,9 +81,11 @@ export function CodePanel({
         </span>
       </header>
       <div
+        ref={bodyRef}
+        style={bodyHeight != null ? { height: `${bodyHeight}rem`, maxHeight: 'none' } : undefined}
         // a scrollable region needs a keyboard stop when it holds nothing focusable (a read-only listing)
         {...(readOnly || !onChange ? { tabIndex: 0, role: 'group', 'aria-labelledby': labelId } : {})}
-        className="flex max-h-sheet-half overflow-auto font-mono text-sm lg:text-code leading-[1.6]"
+        className="flex max-h-sheet-half shrink-0 overflow-auto font-mono text-sm lg:text-code leading-[1.6]"
       >
         <ol aria-hidden="true" className="m-0 shrink-0 list-none select-none py-3 ps-3 pe-2 text-end text-code-mut">
           {lines.map((_, i) => (

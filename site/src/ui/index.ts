@@ -23,6 +23,7 @@ export { Switch } from './Switch';
 export { IconBack, IconForward, IconEnter, IconExpand } from './icons';
 export { Display, Eyebrow, Rule } from './Typography';
 export { Page, PageHeader, SearchField, ListToolbar, type PageKind } from './Page';
+export { Splitter, useStoredSize } from './Splitter';
 export { ScrollTabs, type ScrollTabItem } from './ScrollTabs';
 export { AppShell } from './shell/AppShell';
 export { PhoneNavBar, LargeTitle, BarButton, GLASS_ROUND } from './shell/PhoneBars';

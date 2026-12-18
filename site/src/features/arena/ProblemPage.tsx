@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { CheckCheck, Lightbulb, Play, RotateCcw, TriangleAlert } from 'lucide-react';
 import {
   AppLink,
@@ -15,6 +15,8 @@ import {
   ProgressBar,
   ResultPanel,
   SegmentedControl,
+  Splitter,
+  useStoredSize,
   Page,
   PhoneNavBar,
   Sheet,
@@ -41,6 +43,14 @@ import { SqlEditor } from './SqlEditor';
 import { GitPractice } from '@/features/git/GitPractice';
 import { useSqlRunner, verdict, type RunOutput } from './useSqlRunner';
 import type { CheckOutcome } from '@/engines';
+
+/** the statement pane's share of the page, in percent: where it starts, and how far a drag may take it */
+const STMT_DEFAULT = 40;
+const STMT_MIN = 24;
+const STMT_MAX = 66;
+/** the editor's height in rem when someone drags it */
+const EDITOR_MIN = 3;
+const EDITOR_MAX = 60;
 
 const roundBtn =
   'motion-spring hover-lift grid size-9 place-items-center rounded-full bg-fill text-t1 no-underline shadow-1 lg:size-ctl';
@@ -105,6 +115,11 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   const [revealed, setRevealed] = useState(false);
   const [names, setNames] = useState<Record<string, string>>({});
   const editor = useRef<HTMLTextAreaElement | null>(null);
+  // desktop: the statement's share of the page (%) and the editor's height (rem) are the user's to drag, and are remembered
+  const splitBox = useRef<HTMLDivElement | null>(null);
+  const editorBody = useRef<HTMLDivElement | null>(null);
+  const [stmtPct, setStmtPct] = useStoredSize('atlas.arena.split.statement', STMT_MIN, STMT_MAX);
+  const [editorRem, setEditorRem] = useStoredSize('atlas.arena.split.editor', EDITOR_MIN, EDITOR_MAX);
   const openedAt = useRef<number | null>(null);
 
   // interview mode
@@ -185,8 +200,14 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   const locked = interviewing;
   const topicLabel = (t: string) => names[t] ?? t.replace(/-/g, ' ');
 
+  // One card for the problem: its title in the middle, the chips under it, and the offer to take it as an interview under
+  // those (round 2: the title card and the interview card used to be two boxes with a button squeezed to the side).
+  const showIntro = mode === 'off' && !solved;
   const header = (
-    <header className="grid justify-items-center gap-3 rounded-xl border border-bd bg-s1 p-4 text-center shadow-1 @pane:grid-flow-col @pane:items-center @pane:justify-between @pane:text-start">
+    <header className="grid justify-items-center gap-3 rounded-xl border border-bd bg-s1 p-4 text-center shadow-1 lg:p-5">
+      <h1 className="text-balance text-xl font-semibold leading-snug lg:text-2xl">
+        <IsoNode>{problem.title}</IsoNode>
+      </h1>
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         <DifficultyPill difficulty={problem.difficulty} />
         {problem.topics.map((t) => (
@@ -199,9 +220,11 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
           </Chip>
         )}
       </div>
-      <h1 className="text-xl font-semibold leading-snug @pane:order-first lg:text-2xl">
-        <IsoNode>{problem.title}</IsoNode>
-      </h1>
+      {showIntro && (
+        <div className="w-full">
+          <InterviewIntro embedded minutes={INTERVIEW_MINUTES[problem.difficulty]} onStart={startInterview} />
+        </div>
+      )}
     </header>
   );
 
@@ -323,10 +346,13 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
       </div>
     ) : null;
 
+  // the draggable splitters are for a desktop page; the phone keeps its stacked layout
+  const resizable = device !== 'phone' && !isGit;
+  const rootPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const editorSection = isGit ? (
     <GitPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
   ) : (
-    <section aria-label="עורך ותוצאה" className="grid min-w-0 content-start gap-3">
+    <section aria-label="עורך ותוצאה" className="flex min-w-0 flex-col gap-3 @pane:sticky @pane:top-sticky @pane:h-pane-h">
       {loadingLine}
       <SqlEditor
         filename={isPy ? 'solution.py' : 'query.sql'}
@@ -338,30 +364,48 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
         editorRef={editor}
         symbols={device === 'phone'}
         onFocusChange={onEditorFocus}
+        bodyRef={editorBody}
+        bodyHeight={resizable ? editorRem : null}
+        className="flex flex-col @pane:min-h-0 @pane:flex-1"
       >
-        <ResultPanel
-          {...(lastRun
-            ? {
-                columns: lastRun.columns,
-                rows: lastRun.rows,
-                totalRows: lastRun.rowCount,
-                ...(lastRun.error_he ? { errorHe: lastRun.error_he } : {}),
-                ...(lastRun.error_raw ? { raw: lastRun.error_raw } : {}),
-              }
-            : {})}
-          {...(outcome ? { check: { ok: outcome.ok, messageHe: outcome.message_he } } : {})}
-          loading={runner.running}
-        />
-        {lastRun?.stdout && (
-          <pre dir="ltr" aria-label="פלט ההדפסות" className="m-0 max-h-48 overflow-auto whitespace-pre-wrap border-t border-code-line bg-code-bg p-3 text-sm text-code-t" tabIndex={0}>
-            {lastRun.stdout}
-          </pre>
+        {resizable && (
+          <Splitter
+            orientation="rows"
+            label="שינוי גובה העורך והתוצאה"
+            min={EDITOR_MIN}
+            max={EDITOR_MAX}
+            value={editorRem}
+            getBase={() => (editorBody.current ? editorBody.current.getBoundingClientRect().height / rootPx() : EDITOR_MIN * 2)}
+            onChange={setEditorRem}
+            onReset={() => setEditorRem(null)}
+            className="bg-code-bg"
+          />
         )}
-        {!lastRun && !runner.running && (
-          <p className="border-t border-code-line bg-s1 p-3 text-sm text-t2" dir="rtl">
-            {isPy ? 'כתבו קוד והריצו (Ctrl+Enter), ואז לחצו "בדוק תשובה".' : 'כתבו שאילתה והריצו (Ctrl+Enter), ואז לחצו "בדוק תשובה".'}
-          </p>
-        )}
+        <div className="bg-s1 @pane:min-h-0 @pane:flex-1 @pane:overflow-auto">
+          <ResultPanel
+            {...(lastRun
+              ? {
+                  columns: lastRun.columns,
+                  rows: lastRun.rows,
+                  totalRows: lastRun.rowCount,
+                  ...(lastRun.error_he ? { errorHe: lastRun.error_he } : {}),
+                  ...(lastRun.error_raw ? { raw: lastRun.error_raw } : {}),
+                }
+              : {})}
+            {...(outcome ? { check: { ok: outcome.ok, messageHe: outcome.message_he } } : {})}
+            loading={runner.running}
+          />
+          {lastRun?.stdout && (
+            <pre dir="ltr" aria-label="פלט ההדפסות" className="m-0 max-h-48 overflow-auto whitespace-pre-wrap border-t border-code-line bg-code-bg p-3 text-sm text-code-t" tabIndex={0}>
+              {lastRun.stdout}
+            </pre>
+          )}
+          {!lastRun && !runner.running && (
+            <p className="border-t border-code-line bg-s1 p-3 text-sm text-t2" dir="rtl">
+              {isPy ? 'כתבו קוד והריצו (Ctrl+Enter), ואז לחצו "בדוק תשובה".' : 'כתבו שאילתה והריצו (Ctrl+Enter), ואז לחצו "בדוק תשובה".'}
+            </p>
+          )}
+        </div>
       </SqlEditor>
       <div className="flex items-center gap-2">
         <Button className="flex-1" onClick={() => void submit()} loading={runner.running} disabled={runner.phase !== 'ready'} icon={<CheckCheck className="size-4" aria-hidden="true" />}>
@@ -416,7 +460,6 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
       {header}
       <ProblemBanner problemId={problem.id} />
 
-      {mode === 'off' && !solved && <InterviewIntro minutes={INTERVIEW_MINUTES[problem.difficulty]} onStart={startInterview} />}
       {interviewing && <InterviewBar left={left} total={total} onGiveUp={() => finishInterview('gave_up', false)} />}
       {mode === 'done' && result && <InterviewSummary result={result} minutes={INTERVIEW_MINUTES[problem.difficulty]} onClose={() => setMode('off')} />}
       {solved && mode !== 'running' && (
@@ -487,10 +530,26 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
         </>
       ) : (
         // LeetCode-style split (ADR 0027): the statement on the start side keeps its own scroll while the editor and the
-        // result take the wider side. The columns follow the page's width, not the window's, so a dragged window adapts.
-        <div className="grid items-start gap-5 @pane:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div className="min-w-0 @pane:sticky @pane:top-sticky @pane:max-h-pane-h @pane:overflow-y-auto @pane:pe-2">
-            {statement}
+        // result take the wider side. The columns follow the page's width, not the window's, so a dragged window adapts,
+        // and the bar between them is the user's to drag (the share is kept in the browser).
+        <div
+          ref={splitBox}
+          style={{ '--stmt': `${stmtPct ?? STMT_DEFAULT}%` } as CSSProperties}
+          className="grid items-start gap-y-5 @pane:grid-cols-[var(--stmt)_auto_minmax(0,1fr)]"
+        >
+          <div className="min-w-0 @pane:sticky @pane:top-sticky @pane:max-h-pane-h @pane:overflow-y-auto @pane:pe-1">{statement}</div>
+          <div className="hidden @pane:sticky @pane:top-sticky @pane:flex @pane:h-pane-h">
+            <Splitter
+              orientation="columns"
+              label="שינוי הרוחב בין השאלה לעורך"
+              min={STMT_MIN}
+              max={STMT_MAX}
+              basis={splitBox}
+              value={stmtPct ?? STMT_DEFAULT}
+              getBase={() => stmtPct ?? STMT_DEFAULT}
+              onChange={setStmtPct}
+              onReset={() => setStmtPct(null)}
+            />
           </div>
           {editorSection}
         </div>

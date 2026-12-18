@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from 'react';
 import { CodePanel } from '@/ui';
 import { highlight, TOKEN_CLASS, type CodeLang } from '@/ui/highlight';
 import { cn } from '@/ui/cn';
@@ -197,6 +197,9 @@ export interface SqlEditorProps {
   /** tells the page whether the editor has focus (the phone folds the statement away while you type) */
   onFocusChange?: (focused: boolean) => void;
   editorRef?: RefObject<HTMLTextAreaElement | null>;
+  /** the scrolling editor area and a fixed height (rem) for it: what a draggable splitter measures and sets */
+  bodyRef?: Ref<HTMLDivElement>;
+  bodyHeight?: number | null;
   className?: string;
 }
 
@@ -204,7 +207,7 @@ export interface SqlEditorProps {
  * The SQL editor used by the arena and by lesson playgrounds: CodePanel's chrome, our textarea, and on phone a
  * symbol row that rides above the keyboard.
  */
-export function SqlEditor({ filename, value, onChange, onRun, running, actions, children, symbols = true, language = 'sql', editorRef, onFocusChange, className }: SqlEditorProps) {
+export function SqlEditor({ filename, value, onChange, onRun, running, actions, children, symbols = true, language = 'sql', editorRef, onFocusChange, bodyRef, bodyHeight, className }: SqlEditorProps) {
   const symbolList = language === 'python' ? PYTHON_SYMBOLS : SQL_SYMBOL_ROW;
   const own = useRef<HTMLTextAreaElement | null>(null);
   const ref = editorRef ?? own;
@@ -226,6 +229,8 @@ export function SqlEditor({ filename, value, onChange, onRun, running, actions, 
         runLabel="הרץ"
         actions={actions}
         className={className}
+        bodyRef={bodyRef}
+        bodyHeight={bodyHeight}
         renderEditor={({ value: v, onChange: oc }) => (
           <SqlTextArea value={v} onChange={oc} onRun={onRun} editorRef={ref} onFocusChange={setFocused} language={language} label={language === 'python' ? 'עורך Python' : 'עורך SQL'} />
         )}
