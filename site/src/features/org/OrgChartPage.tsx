@@ -197,7 +197,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
                 })}
               </ul>
             </FilterGroup>
-            <FilterGroup title="תצוגה" icon={<SlidersHorizontal />} defaultOpen>
+            <FilterGroup title="תצוגה" icon={<SlidersHorizontal />}>
               <SegmentedControl
                 label="תצוגה"
                 value={view}
