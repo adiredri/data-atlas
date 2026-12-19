@@ -77,7 +77,7 @@ function Body({ job, d }: { job: Job; d: HubData }) {
       tone: t.kind === 'condition' ? 'warn' : t.kind === 'for_each' || t.kind === 'run_job' ? 'pri' : 'plain',
       render: (
         <>
-          <Ltr mono className="truncate text-xs font-semibold">{t.key}</Ltr>
+          <span title={t.key} className="min-w-0"><Ltr mono className="block truncate text-xs font-semibold">{t.key}</Ltr></span>
           <span className="truncate text-xs text-t2">{KIND_LABEL[t.kind]}</span>
         </>
       ),
@@ -97,7 +97,7 @@ function Body({ job, d }: { job: Job; d: HubData }) {
 
       {job.tasks.length > 0 ? (
         <Section id="graph" title="גרף המשימות" hint="כל חץ אומר: המשימה בקצהו מחכה לזו שבתחילתו. לחץ על משימה כדי לראות את הפרטים. בטלפון הגרף נגלל הצידה.">
-          <Dag nodes={nodes} edges={edges} nodeW={188} nodeH={48} gapX={44} gapY={10} label={`גרף המשימות של ${job.name}`} onSelect={setPick} />
+          <Dag nodes={nodes} edges={edges} nodeW={228} nodeH={52} gapX={44} gapY={10} label={`גרף המשימות של ${job.name}`} onSelect={setPick} />
           {sel && <TaskPanel t={sel} d={d} />}
         </Section>
       ) : (

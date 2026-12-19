@@ -152,7 +152,7 @@ function Related({ term }: { term: GlossaryTerm }) {
   const items = see.map((s) => byId.get(s)).filter((x) => x !== undefined);
   return (
     <Block label="ראו גם">
-      <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0">
+      <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0 @3xl:justify-start">
         {items.map((x) => (
           <li key={x.id}>
             <AppLink to={`/term/${x.id}`} className={pill}>
@@ -197,7 +197,7 @@ function AlsoIn({ id }: { id: string }) {
   if (!items || items.length === 0) return null;
   return (
     <Block label="מופיע גם ב">
-      <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0">
+      <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0 @3xl:justify-start">
         {items.slice(0, 40).map((x) => (
           <li key={x.id}>
             <AppLink to={`/term/${x.id}`} className={pill}>

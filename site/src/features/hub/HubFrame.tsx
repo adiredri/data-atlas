@@ -56,12 +56,25 @@ export function Section({ id, title, hint, children, className }: { id?: string;
   );
 }
 
+/**
+ * A wide card body in two parts: the text on the start side (kept to a reading width) and its links, tables and tags in
+ * a quiet side column, so a card does not leave half its width empty. One column on a phone; the order stays the same.
+ */
+export function MainAside({ children, aside, className }: { children: ReactNode; aside?: ReactNode; className?: string }) {
+  return (
+    <div className={cn('grid min-w-0 gap-x-8 gap-y-2 lg:grid-cols-[minmax(0,1fr)_var(--container-aside)]', className)}>
+      <div className="grid min-w-0 content-start gap-2">{children}</div>
+      {aside && <div className="grid min-w-0 content-start justify-items-start gap-2 lg:border-s lg:border-bd lg:ps-5">{aside}</div>}
+    </div>
+  );
+}
+
 /** A link to a file in the repository, opened on GitHub. */
 export function CodeLink({ to, label }: { to: Pick<CodeRef, 'path'> & { line?: number; symbol?: string }; label?: string }) {
   const text = label ?? ('symbol' in to && to.symbol ? codeLabel(to as CodeRef) : to.path.split('/').slice(-1)[0] ?? to.path);
   return (
     <a href={codeUrl(to)} target="_blank" rel="noreferrer" className="inline-flex min-w-0 max-w-full items-center gap-1 text-pri-ink">
-      <Ltr mono className="break-all text-sm">{text}</Ltr>
+      {label && /[\u0590-\u05ff]/.test(label) ? <span className="text-sm"><IsoNode>{label}</IsoNode></span> : <Ltr mono className="text-sm [overflow-wrap:anywhere]">{text.split(/(?<=[/_])/).flatMap((part, i) => (i === 0 ? [part] : [<wbr key={i} />, part]))}</Ltr>}
       <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
       <span className="sr-only">(נפתח ב־GitHub)</span>
     </a>

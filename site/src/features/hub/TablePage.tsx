@@ -1,6 +1,6 @@
 import { Fragment, useState, type ReactNode } from 'react';
 import { SearchX } from 'lucide-react';
-import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr, SegmentedControl, useDevice } from '@/ui';
+import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr, SegmentedControl, cn, useDevice } from '@/ui';
 import { CodeLink, HubPage, LayerBadge, Section, TableChipLink } from './HubFrame';
 import { tableIndex } from './lib';
 import type { Column, HubData, TableCard } from './types';
@@ -20,10 +20,13 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+/** One grid for the header and every row, so name, type and description line up down the list. */
+const COLS = 'lg:grid-cols-[minmax(0,5fr)_minmax(0,2fr)_minmax(0,9fr)] lg:items-baseline lg:gap-5';
+
 function ColumnRow({ c, t, masked }: { c: Column; t: TableCard; masked: boolean }) {
   const isKey = t.keys.primary.includes(c.name);
   return (
-    <li className="grid gap-1 py-2.5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)_minmax(0,6fr)] lg:gap-4">
+    <li className={cn('grid gap-1 py-2.5', COLS)}>
       <div className="flex min-w-0 flex-wrap items-center gap-1.5">
         <Ltr mono className="break-all text-sm font-semibold">{c.name}</Ltr>
         {isKey && <Badge tone="level">מפתח</Badge>}
@@ -31,7 +34,7 @@ function ColumnRow({ c, t, masked }: { c: Column; t: TableCard; masked: boolean 
         {masked && <Badge tone="ok">מוסתר בהגשה</Badge>}
         {c.nullable === false && <Badge>NOT NULL</Badge>}
       </div>
-      <Ltr mono className="text-xs text-t2">{c.type}</Ltr>
+      <Ltr mono className="text-sm text-t2">{c.type}</Ltr>
       <p className="text-sm text-t1">{c.description ? <IsoNode>{c.description}</IsoNode> : <span className="text-t2">עמודת שושלת שהצינור מוסיף</span>}</p>
     </li>
   );
@@ -146,6 +149,11 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
       {shown === 'columns' && (
         <>
       <Section id="columns" title="עמודות" hint="מידע אישי מסומן, ומוסתר בתצוגת ההגשה.">
+        <div aria-hidden="true" className={cn('hidden px-3.5 text-sm font-semibold text-t2 lg:grid', COLS)}>
+          <span>עמודה</span>
+          <span dir="ltr" className="text-start">type</span>
+          <span>תיאור</span>
+        </div>
         <ul className="m-0 list-none divide-y divide-bd rounded-lg border border-bd bg-s1 px-3.5 p-0">
           {own.map((c) => <ColumnRow key={c.name} c={c} t={t} masked={masked.has(c.name)} />)}
         </ul>

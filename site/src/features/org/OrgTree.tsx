@@ -92,7 +92,7 @@ export function OrgTree(props: OrgTreeProps) {
             onClick={() => onSelect(p.id)}
             className={cn(
               'org-card motion-spring hover-lift relative flex cursor-pointer rounded-2xl border bg-s1 text-start shadow-1',
-              props.layout === 'chart' ? 'w-36 flex-col items-center gap-1.5 p-2.5 text-center' : 'w-full items-center gap-3 p-3',
+              props.layout === 'chart' ? 'w-28 flex-col items-center gap-1.5 p-2 text-center' : 'w-full items-center gap-3 p-3',
               props.selectedId === p.id ? 'border-pri bg-pri-s' : 'border-transparent',
               dim && 'opacity-60',
             )}
@@ -103,8 +103,8 @@ export function OrgTree(props: OrgTreeProps) {
                 <IsoNode>{p.name_he}</IsoNode>
                 {p.learner && <span className="ms-1.5 text-xs font-normal text-pri-ink">(זה אתה)</span>}
               </span>
-              <span id={`${labelId}-role`} className="text-xs text-t2"><IsoNode>{role?.he ?? p.role}</IsoNode></span>
-              {props.layout === 'list' && division && <span id={`${labelId}-div`} className="text-xs text-t2"><IsoNode>{division.he}</IsoNode></span>}
+              <span id={`${labelId}-role`} className="text-sm text-t2"><IsoNode>{role?.he ?? p.role}</IsoNode></span>
+              {props.layout === 'list' && division && <span id={`${labelId}-div`} className="text-sm text-t2"><IsoNode>{division.he}</IsoNode></span>}
             </span>
             {kids.length > 0 && (
               <span
