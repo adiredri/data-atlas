@@ -185,6 +185,12 @@ export function StageMap({
                   {st === 'current' ? `${done} מתוך ${c.stations.length} · עכשיו` : st === 'done' ? 'הושלם' : `${c.stations.length} פרקים`}
                 </span>
               </span>
+              <span
+                aria-hidden="true"
+                className={cn('mt-1 shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums', st === 'done' ? 'bg-ok text-on-sys' : st === 'current' ? 'bg-pri text-on-pri' : 'bg-fill text-t2')}
+              >
+                {done}/{c.stations.length}
+              </span>
             </button>
           </li>
         );

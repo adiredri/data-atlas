@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookX, Check, ChevronLeft, ChevronRight, Info, ListOrdered, Undo2 } from 'lucide-react';
+import { BookX, Check, ChevronLeft, ChevronRight, Undo2 } from 'lucide-react';
 import {
   AppLink,
   Button,
@@ -19,7 +19,7 @@ import {
 } from '@/ui';
 import { Surface } from '@/ui/kit';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
-import { Panel, WindowPane } from '@/ui/Panel';
+import { WindowPane } from '@/ui/Panel';
 import { ArchitectQuestion } from './Architect';
 import { BugHunt } from './BugHunt';
 import { content } from './content';
@@ -284,18 +284,11 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
 
   if (desktop) {
     const chapter = chapterDoc ? { title_he: chapterDoc.title_he, lessons: chapterDoc.lesson_index } : undefined;
-    const items: SideItem[] = [
-      {
-        id: 'parts',
-        label: 'בשיעור הזה',
-        icon: <ListOrdered />,
-        children: lesson.sections.map((s, i) => ({
-          id: `p${i + 1}`,
-          label: s.heading,
-          badge: i + 1 < part || (st?.reached ?? 0) > i + 1 ? <Check aria-label="הושלם" className="size-3.5 text-ok" strokeWidth={3} /> : i + 1,
-        })),
-      },
-    ];
+    const items: SideItem[] = lesson.sections.map((sec, i) => ({
+      id: `p${i + 1}`,
+      label: sec.heading,
+      badge: i + 1 < part || (st?.reached ?? 0) > i + 1 ? <Check aria-label="הושלם" className="size-3.5 text-ok" strokeWidth={3} /> : i + 1,
+    }));
     return (
       <>
         <h1 className="sr-only">{lesson.title_he}</h1>
@@ -306,19 +299,18 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
           menu={
             <InnerSideMenu
               id="lesson"
-              label={chapter ? chapter.title_he : 'השיעור'}
+              label="בשיעור הזה"
               items={items}
               activeId={`p${part}`}
               onSelect={(id) => /^p\d+$/.test(id) && setPart(Number(id.slice(1)))}
               width="19rem"
             >
               <div className="grid gap-3 border-t border-bd p-2">
-                <Panel title="פרטי השיעור" icon={<Info />} className="!shadow-none">
-                  {meta}
-                </Panel>
                 {chapter && (
                   <nav aria-label="שיעורי הפרק" className="grid gap-0.5">
-                    <p className="px-2.5 pb-1 text-xs font-semibold text-t2">בפרק הזה</p>
+                    <p className="px-2.5 pb-1 text-sm font-semibold text-t2">
+                      <IsoNode>{chapter.title_he.includes(':') ? chapter.title_he.slice(chapter.title_he.indexOf(':') + 1).trim() : chapter.title_he}</IsoNode>
+                    </p>
                     {chapter.lessons.map((l) => (
                       <AppLink
                         key={l.id}
@@ -349,6 +341,19 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
               {levelSwitch}
               <span className="text-sm font-semibold tabular-nums text-t2" aria-hidden="true">
                 {part}/{labels.length}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Chip tone="level">רמה {lesson.level}</Chip>
+              <Chip>{lesson.minutes} דק׳</Chip>
+              {lesson.status === 'draft' && <Chip tone="warn">טיוטה</Chip>}
+              {st?.completed && (
+                <Chip tone="ok" dot>
+                  הושלם
+                </Chip>
+              )}
+              <span className="ms-auto text-sm text-t2" dir="ltr" lang="en">
+                {lesson.title_en}
               </span>
             </div>
             <PartBar labels={labels} part={part} onGo={setPart} />
