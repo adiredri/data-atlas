@@ -1,0 +1,21 @@
+id: build-artifact
+en: Build artifact
+he: תוצר בנייה (artifact)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- artifact
+short: החבילה, התמונה או התיקייה שנבנתה פעם אחת ומקודמת בין סביבות, כדי שמה שנבדק הוא מה שנפרס.
+long: null
+lessons:
+- m50-l13
+see:
+- ci-cd
+- github-actions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-19'

@@ -18,6 +18,7 @@ lessons:
 - m50-l10
 - m50-l11
 - m50-l12
+- m50-l13
 roles:
   analyst: 1
   analytics_engineer: 2
