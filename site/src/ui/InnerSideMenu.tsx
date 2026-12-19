@@ -240,7 +240,7 @@ export function InnerSideMenu({
         </ul>
       )}
       <div className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]', collapsed && 'lg:hidden')}>
-        {filters && <div className="mx-2 mb-1 grid gap-0.5 rounded-lg bg-fill-2 p-1.5">{filters}</div>}
+        {filters && <div className="mx-2 mb-2 grid gap-0.5 rounded-lg bg-s1 p-1.5 shadow-1 ring-1 ring-bd">{filters}</div>}
         {items.length > 0 && (
           <ul className="m-0 grid list-none gap-0.5 px-2 pb-3">
             {items.map((it) => {
