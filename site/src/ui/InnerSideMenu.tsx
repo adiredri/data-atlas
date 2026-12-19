@@ -147,8 +147,8 @@ export function InnerSideMenu({
   const collapsed = mem.collapsed;
   const rowCls = (on: boolean) =>
     cn(
-      'motion-state flex min-h-10 w-full min-w-0 items-center gap-2.5 rounded-md border-0 px-1.5 text-start text-sm no-underline transition-colors',
-      on ? 'bg-pri-s font-semibold text-pri-ink' : 'bg-transparent font-medium text-t1 hover:bg-fill-2',
+      'motion-state flex min-h-10 w-full min-w-0 items-center gap-2.5 rounded-lg border-0 px-1.5 text-start text-sm no-underline transition-[background-color,box-shadow,transform] duration-150 active:scale-98',
+      on ? 'bg-s1 font-semibold text-pri-ink shadow-1 ring-1 ring-bd' : 'bg-transparent font-medium text-t1 hover:bg-fill-2',
     );
 
   const toneOf = (it: { id: string; tone?: Tone }) => it.tone ?? TONES[Math.max(0, items.findIndex((x) => x.id === it.id)) % TONES.length];
@@ -163,7 +163,7 @@ export function InnerSideMenu({
         )}
         {opts.child && <span aria-hidden="true" className={cn('size-1.5 shrink-0 rounded-full transition-colors', on ? 'bg-pri' : 'bg-bd')} />}
         <span className="min-w-0 flex-1 truncate">{it.label}</span>
-        {it.badge != null && <span className="shrink-0 text-xs text-t2 tabular-nums">{it.badge}</span>}
+        {it.badge != null && <span className="shrink-0 rounded-full bg-fill-2 px-2 py-0.5 text-xs font-semibold text-t2 tabular-nums">{it.badge}</span>}
         {opts.expandable && <ChevronDown aria-hidden="true" className={cn('size-4 shrink-0 text-t3 transition-transform', opts.open && 'rotate-180')} />}
       </>
     );
@@ -211,7 +211,7 @@ export function InnerSideMenu({
       data-collapsed={collapsed || undefined}
       style={{ '--ism-w': width } as React.CSSProperties}
       className={cn(
-        'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--ism-w) lg:rounded-none lg:border-0 lg:border-e lg:shadow-none',
+        'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--ism-w) lg:rounded-none lg:border-0 lg:border-e lg:bg-fill-2 lg:shadow-none',
         collapsed && 'lg:w-16',
         className,
       )}
@@ -251,11 +251,13 @@ export function InnerSideMenu({
                 <li key={it.id} className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
                   {row(it, { expandable, open, controls: expandable ? panel : undefined })}
                   {expandable && (
-                    <ul id={panel} hidden={!open} className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-0.5 ps-5">
+                    <div className="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
+                    <ul id={panel} className="m-0 ms-5 grid min-h-0 list-none grid-cols-[minmax(0,1fr)] gap-0.5 overflow-hidden border-s-2 border-bd ps-2">
                       {it.children!.map((c) => (
                         <li key={c.id}>{row(c, { child: true })}</li>
                       ))}
                     </ul>
+                    </div>
                   )}
                 </li>
               );
@@ -306,8 +308,8 @@ export function FilterGroup({
         {count > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-pri px-1.5 text-xs font-semibold text-on-pri tabular-nums">{count}</span>}
         <ChevronDown aria-hidden="true" className={cn('size-4 shrink-0 text-t3 transition-transform', open && 'rotate-180')} />
       </button>
-      <div id={panelId} hidden={!open} className="grid gap-2 px-2.5 pt-1 pb-3">
-        {open && children}
+      <div className="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
+        <div id={panelId} className="grid min-h-0 gap-2 overflow-hidden px-2.5 pt-1 pb-3">{children}</div>
       </div>
     </section>
   );

@@ -232,7 +232,7 @@ export function TopBar({
         </AppLink>
       )}
       {title && (
-        <div data-topbar-title className="flex min-w-0 shrink-0 items-center gap-2.5 max-lg:hidden">
+        <div data-topbar-title className="flex min-w-0 shrink-0 items-center gap-2.5 max-lg:hidden lg:flex-1 lg:basis-0">
           {title.icon && <NavTile tone={title.tone} className="size-8 [&_svg]:size-4.5">{title.icon}</NavTile>}
           {title.crumbs?.length ? (
             <nav aria-label="מיקום" className="flex min-w-0 items-center gap-1 text-sm text-t2">
@@ -251,12 +251,12 @@ export function TopBar({
         type="button"
         onClick={onSearch}
         aria-keyshortcuts="Control+K /"
-        className="flex h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-full border-0 bg-fill px-3.5 text-start text-base text-t2 motion-state transition-colors hover:bg-pri-s lg:h-ctl"
+        className="flex h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-full border-0 bg-fill px-3.5 text-start text-base text-t2 motion-state transition-colors hover:bg-pri-s lg:h-ctl lg:max-w-none lg:flex-[0_1_34rem]"
       >
         <Search className="size-4.5 shrink-0" aria-hidden="true" />
         <span className="flex-1 truncate">חיפוש מונח, כלי או שיעור</span>
       </button>
-      <div className="ms-auto flex items-center gap-2">{actions}</div>
+      <div className="ms-auto flex items-center justify-end gap-2 lg:ms-0 lg:flex-1 lg:basis-0">{actions}</div>
     </header>
   );
 }
