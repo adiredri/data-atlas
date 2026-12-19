@@ -27,7 +27,7 @@ async function mockBackend(page: Page) {
 }
 
 async function signIn(page: Page, remember: boolean) {
-  await page.getByLabel('שם משתמש', { exact: true }).fill('dana');
+  await page.getByLabel(/^שם משתמש\*?$/).fill('dana');
   await page.getByLabel(/^סיסמה\*?$/).fill('correct horse 1');
   await expect(page.getByRole('radio', { name: /המכשיר שלי/ })).toBeChecked(); // remembered by default
   if (!remember) await page.getByRole('radio', { name: /מכשיר משותף/ }).click();
