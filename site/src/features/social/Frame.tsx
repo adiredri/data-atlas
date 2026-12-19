@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
-import { UserRound } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, PhoneNavBar, SkeletonBlock, cn } from '@/ui';
+import { useLocation } from 'react-router';
+import { Flag, Goal, MessageCircle, Newspaper, Swords, Trophy, UserRound, Users } from 'lucide-react';
+import { AppLink, Button, EmptyState, IsoNode, Page, PhoneNavBar, SkeletonBlock, cn, useDevice } from '@/ui';
+import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
+import { WindowPane } from '@/ui/Panel';
 import { useAuth } from '@/platform/auth/store';
 import { AreaPage, Panel, Section, type NavLinkDef } from '@/features/progress/Frame';
 import type { Person } from './types';
@@ -20,35 +23,89 @@ export const SOCIAL_NAV: NavLinkDef[] = [
   { to: '/friends/goals', label: 'יעדים משותפים' },
 ];
 
-/** The shared frame of the social pages: title, the row of links between them, and the sign-in gate. */
-export function SocialPage({ title, lead, children, needsAccount = true, back, narrow = false }: { title: string; lead?: string; children: ReactNode; needsAccount?: boolean; /** detail screens: where the phone back button goes */ back?: string; narrow?: boolean }) {
+const SOCIAL_ICONS = [<Users key="f" />, <Newspaper key="n" />, <Trophy key="t" />, <Swords key="s" />, <Flag key="c" />, <MessageCircle key="m" />, <Goal key="g" />];
+
+/**
+ * The shared frame of the social pages. From 1024px (round 4, W7) it is one window: the second menu holds the places
+ * (friends, feed, board, head to head, challenges, chat, goals) and, for friends and chat, the list below them; the content
+ * container holds the page. The title lives in the top bar. A phone keeps the title, the row of links and the stacked page.
+ */
+export function SocialPage({
+  title,
+  lead,
+  children,
+  needsAccount = true,
+  back,
+  narrow = false,
+  side,
+  sideFilters,
+  bare = false,
+}: {
+  title: string;
+  lead?: string;
+  children: ReactNode;
+  needsAccount?: boolean;
+  /** detail screens: where the phone back button goes */
+  back?: string;
+  narrow?: boolean;
+  /** a list under the places in the side menu (friends, conversations) */
+  side?: ReactNode;
+  sideFilters?: ReactNode;
+  /** the content brings its own cards */
+  bare?: boolean;
+}) {
   const auth = useAuth();
+  const device = useDevice();
+  const { pathname } = useLocation();
+  const gate =
+    needsAccount && auth.status === 'loading' ? (
+      <SkeletonBlock lines={4} />
+    ) : needsAccount && auth.status === 'anon' ? (
+      <EmptyState
+        icon={<UserRound />}
+        title="צריך חשבון כדי ללמוד עם חברים"
+        hint="חברים הם אופציה: האתר עובד מצוין גם לבד. אם תרצו להשוות קצב, לשלוח אתגרים ולדבר על שיעור, התחברו או פתחו חשבון: שם משתמש וסיסמה וזהו."
+        action={
+          <div className="flex flex-wrap justify-center gap-2">
+            <AppLink to="/login" className="no-underline">
+              <Button tabIndex={-1}>התחברות</Button>
+            </AppLink>
+            <AppLink to="/signup" className="no-underline">
+              <Button variant="secondary" tabIndex={-1}>
+                הרשמה
+              </Button>
+            </AppLink>
+          </div>
+        }
+      />
+    ) : (
+      children
+    );
+  if (device === 'phone')
+    return (
+      <AreaPage title={title} {...(lead ? { lead } : {})} nav={SOCIAL_NAV} navLabel="חברים ולמידה משותפת" narrow={narrow} phoneBar={<PhoneNavBar title={title} to={back ?? '/me'} heading {...(back ? {} : { backLabel: 'חזרה לחשבון' })} />}>
+        {gate}
+      </AreaPage>
+    );
+  const here = (to: string, i: number) => (i === 0 ? pathname === to : pathname === to || pathname.startsWith(`${to}/`));
+  const items: SideItem[] = SOCIAL_NAV.map((n, i) => ({ id: n.to, label: n.label, icon: SOCIAL_ICONS[i], to: n.to }));
+  const activeId = SOCIAL_NAV.find((n, i) => here(n.to, i) && (i > 0 || pathname === n.to))?.to ?? SOCIAL_NAV.slice(1).find((n) => here(n.to, 1))?.to ?? '/friends';
   return (
-    <AreaPage title={title} {...(lead ? { lead } : {})} nav={SOCIAL_NAV} navLabel="חברים ולמידה משותפת" narrow={narrow} phoneBar={<PhoneNavBar title={title} to={back ?? '/me'} heading {...(back ? {} : { backLabel: 'חזרה לחשבון' })} />}>
-      {needsAccount && auth.status === 'loading' ? (
-        <SkeletonBlock lines={4} />
-      ) : needsAccount && auth.status === 'anon' ? (
-        <EmptyState
-          icon={<UserRound />}
-          title="צריך חשבון כדי ללמוד עם חברים"
-          hint="חברים הם אופציה: האתר עובד מצוין גם לבד. אם תרצו להשוות קצב, לשלוח אתגרים ולדבר על שיעור, התחברו או פתחו חשבון: שם משתמש וסיסמה וזהו."
-          action={
-            <div className="flex flex-wrap justify-center gap-2">
-              <AppLink to="/login" className="no-underline">
-                <Button tabIndex={-1}>התחברות</Button>
-              </AppLink>
-              <AppLink to="/signup" className="no-underline">
-                <Button variant="secondary" tabIndex={-1}>
-                  הרשמה
-                </Button>
-              </AppLink>
-            </div>
-          }
-        />
-      ) : (
-        children
-      )}
-    </AreaPage>
+    <Page kind="split" className="pb-6 lg:pb-0">
+      <h1 className="sr-only">{title}</h1>
+      <WindowPane
+        bare={bare}
+        contentLabel={title}
+        contentClassName={bare ? 'p-1 [scrollbar-gutter:stable]' : undefined}
+        menu={
+          <InnerSideMenu id="social" label="חברים" width="20rem" items={items} activeId={activeId} {...(sideFilters ? { filters: sideFilters } : {})}>
+            {side}
+          </InnerSideMenu>
+        }
+      >
+        {gate}
+      </WindowPane>
+    </Page>
   );
 }
 
