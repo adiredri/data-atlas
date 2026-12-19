@@ -1,6 +1,7 @@
 import { BookOpen } from 'lucide-react';
 import { AppLink, EmptyState, IsoNode, SkeletonBlock } from '@/ui';
-import { AreaPage, INTERVIEW_NAV, Panel, Section } from '@/features/progress/Frame';
+import { Panel, Section } from '@/features/progress/Frame';
+import { InterviewShell } from './InterviewShell';
 import { useInterviewMeta } from '@/features/progress/hooks';
 
 const PARTS = [
@@ -84,8 +85,8 @@ export default function StoriesPage() {
     );
   }
   return (
-    <AreaPage title="הפרויקט כסיפור" lead="איך לספר את הפרויקט בראיון: פיץ׳, סיפורי STAR והמגבלות." nav={INTERVIEW_NAV} navLabel="דפי חדר הראיונות">
+    <InterviewShell title="הפרויקט כסיפור" lead="איך לספר את הפרויקט בראיון: פיץ׳, סיפורי STAR והמגבלות." active="stories">
       {body}
-    </AreaPage>
+    </InterviewShell>
   );
 }

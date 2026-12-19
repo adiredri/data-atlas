@@ -11,16 +11,15 @@ import { content } from '@/features/lesson/content';
     /interview/mock     a 45-minute mock interview in three stages
     /interview/stories  the project as a story: pitch, STAR stories, limits
 */
-const crumbs = (label?: string) => () => [{ label: 'ראיונות', to: '/interview' }, ...(label ? [{ label }] : [])];
 
 const manifest: FeatureManifest = {
   id: 'interview',
   routes: [
     { path: '/interview', area: 'interview', title: 'חדר ראיונות', component: lazyRoute(() => import('./InterviewPage')) },
-    { path: '/interview/bank', area: 'interview', title: 'בנק שאלות', crumbs: crumbs('בנק שאלות'), component: lazyRoute(() => import('./BankPage')) },
-    { path: '/interview/q/:id', area: 'interview', title: 'תרגול שאלה', crumbs: crumbs('תרגול שאלה'), component: lazyRoute(() => import('./QuestionPage')) },
-    { path: '/interview/mock', area: 'interview', title: 'ראיון מדומה', crumbs: crumbs('ראיון מדומה'), component: lazyRoute(() => import('./MockPage')) },
-    { path: '/interview/stories', area: 'interview', title: 'הפרויקט כסיפור', crumbs: crumbs('הפרויקט כסיפור'), component: lazyRoute(() => import('./StoriesPage')) },
+    { path: '/interview/bank', area: 'interview', title: 'בנק שאלות', component: lazyRoute(() => import('./BankPage')) },
+    { path: '/interview/q/:id', area: 'interview', title: 'תרגול שאלה', component: lazyRoute(() => import('./QuestionPage')) },
+    { path: '/interview/mock', area: 'interview', title: 'ראיון מדומה', component: lazyRoute(() => import('./MockPage')) },
+    { path: '/interview/stories', area: 'interview', title: 'הפרויקט כסיפור', component: lazyRoute(() => import('./StoriesPage')) },
   ],
   search: [
     {
