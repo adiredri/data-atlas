@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Code2, Database, GitBranch, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, EmptyState, IconExpand, ListToolbar, Ltr, Page, PageHeader, ProgressRing, SearchField, SegmentedControl, SkeletonBlock } from '@/ui';
+import { AppLink, Button, cn, EmptyState, IconExpand, ListToolbar, Ltr, Page, PageHeader, ProgressRing, SearchField, SegmentedControl, SkeletonBlock } from '@/ui';
 import { FilterSheet } from './FilterSheet';
 import { ProblemRow } from './ProblemRow';
 import { loadArenaList, loadTermNames } from './content';
 import { prefetchPython } from './pythonHost';
 import { useAsync } from './useAsync';
 import { prefetchEngine } from './engineHost';
-import { applyFilters, DEFAULT_FILTERS, filtersFromParams, filtersToParams, topicCounts, type Filters } from './filters';
+import { applyFilters, filtersFromParams, filtersToParams, topicCounts, type Filters } from './filters';
 import { DIFFICULTY_LABEL } from './problem';
 import { useProgress } from './progress';
 
@@ -16,7 +16,10 @@ const PAGE = 30;
 const LANG_ICON = { sql: Database, python: Code2, git: GitBranch } as const;
 
 const filterButton =
-  'motion-spring hover-lift flex h-touch min-w-0 items-center gap-2 rounded-full border-0 bg-fill px-4 text-sm font-semibold text-t1 lg:h-ctl';
+  'motion-spring hover-lift flex h-touch min-w-0 items-center gap-2 rounded-full border-0 px-4 text-sm font-semibold lg:h-ctl';
+// a filter that is set gets a navy ring and tint (round 3), so "which filters are on" does not rest on reading each label
+const filterOff = 'bg-fill text-t1';
+const filterOn = 'bg-pri-s text-pri-ink ring-2 ring-inset ring-pri';
 
 export default function ArenaPage() {
   const [tick, setTick] = useState(0);
@@ -62,7 +65,7 @@ export default function ArenaPage() {
   const topics = topicCounts(problems);
   const nextOpen = problems.find((p) => !progress[p.id]?.passed);
   const label = (t: string) => names[t] ?? t.replace(/-/g, ' ');
-  const dirty = JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
+  const filtered = filters.q.trim() !== '' || filters.status !== 'all' || filters.difficulty !== 'all' || filters.topic !== 'all' || filters.interview || filters.module !== 'all';
 
   const diffLabel = filters.difficulty === 'all' ? 'הכול' : DIFFICULTY_LABEL[filters.difficulty];
   const langLabel = filters.lang === 'python' ? 'Python' : filters.lang === 'git' ? 'Git' : 'SQL';
@@ -101,12 +104,17 @@ export default function ArenaPage() {
             { value: 'done', label: 'נפתרו' },
           ]}
         />
-        <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={filterButton}>
+        <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={cn(filterButton, filters.difficulty !== 'all' ? filterOn : filterOff)}>
           <SlidersHorizontal className="size-4.5 shrink-0" aria-hidden="true" />
           <span className="truncate">קושי: {diffLabel}</span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
-        <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={filterButton}>
+        <button
+          type="button"
+          onClick={() => setSheet(true)}
+          aria-haspopup="dialog"
+          className={cn(filterButton, filters.topic !== 'all' || filters.module !== 'all' ? filterOn : filterOff)}
+        >
           <LangIcon className="size-4.5 shrink-0" aria-hidden="true" />
           <span className="truncate">
             נושא: <Ltr>{langLabel}</Ltr>
@@ -114,6 +122,11 @@ export default function ArenaPage() {
           </span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
+        {filtered && visible.length > 0 && (
+          <Button variant="quiet" size="sm" onClick={reset}>
+            נקה סינון
+          </Button>
+        )}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-t2 ms-auto">
           <ProgressRing small value={percent} label="התקדמות בזירה" />
           <span role="status" className="font-semibold text-t1">
@@ -132,15 +145,15 @@ export default function ArenaPage() {
           icon={<SearchX />}
           title="אין תרגילים שמתאימים לסינון"
           hint="נסו להרחיב את הסינון."
-          action={dirty ? <Button onClick={() => setParams({}, { replace: true })}>נקה סינון</Button> : undefined}
+          action={filtered ? <Button onClick={reset}>נקה סינון</Button> : undefined}
         />
       ) : (
         <>
-          <ul className="grid-auto m-0 list-none gap-3 p-0 card-lg">
+          <ul className="grid-auto m-0 list-none items-stretch gap-3.5 p-0 card-lg">
             {visible.slice(0, limit).map((p) => (
               <li key={p.id} className="flex">
                 <ProblemRow
-                  className="w-full"
+                  className="h-full w-full"
                   topic={p.topics[0]}
                   topicLabel={p.topics[0] ? label(p.topics[0]) : undefined}
                   to={`/arena/${p.id}`}
