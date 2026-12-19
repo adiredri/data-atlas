@@ -753,3 +753,16 @@ html[data-vt='fade'] {
   gap: calc(var(--spacing) * 4);
   align-items: stretch;
 }
+
+/*
+  Round 4 (W0). window-pane: from 1024px the pane is exactly the window tall (top bar 3.5rem, 1.5rem above, 1.5rem below) so the page
+  itself does not scroll and the side menu and the content scroll on their own (C2). The main area keeps 4rem of bottom padding for
+  ordinary pages, so the pane pulls 2.5rem of it back.
+*/
+@utility window-pane {
+  @media (min-width: 64rem) {
+    height: calc(100dvh - 6.5rem - var(--bw));
+    margin-block-end: -2.5rem;
+    min-height: 24rem;
+  }
+}
