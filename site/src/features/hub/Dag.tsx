@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, type ReactNode } from 'react';
 import { cn } from '@/ui';
 import { layoutGraph, type GEdge, type GNode } from './lib';
 
@@ -50,13 +50,33 @@ export function Dag({
 }) {
   const layout = useMemo(() => layoutGraph(nodes, edges, { nodeW, nodeH, gapX, gapY, pad: 8, rtl: true }), [nodes, edges, nodeW, nodeH, gapX, gapY]);
   const byId = new Map(nodes.map((n) => [n.id, n]));
+  const mark = useId();
+  const box = useRef<HTMLDivElement>(null);
+  const selectedId = nodes.find((n) => n.selected)?.id;
+  // a graph wider than its box opens centred on the chosen box, so both what feeds it and what it feeds are in view
+  useEffect(() => {
+    const el = box.current;
+    const chosen = selectedId ? el?.querySelector<HTMLElement>('[aria-pressed="true"]') : null;
+    if (!el || !chosen || el.scrollWidth <= el.clientWidth) return;
+    const b = el.getBoundingClientRect();
+    const c = chosen.getBoundingClientRect();
+    el.scrollBy({ left: c.left + c.width / 2 - (b.left + b.width / 2), behavior: 'auto' });
+  }, [selectedId, layout.width]);
   return (
-    <div role="group" aria-label={label} tabIndex={0} className="max-w-full overflow-x-auto rounded-lg border border-bd bg-s1 p-2 [scrollbar-width:thin]">
+    <div ref={box} role="group" aria-label={label} tabIndex={0} className="max-w-full overflow-x-auto rounded-lg border border-bd bg-s1 p-2 [scrollbar-width:thin]">
       <div dir="ltr" className="relative" style={{ width: layout.width, height: layout.height }}>
         <svg aria-hidden="true" width={layout.width} height={layout.height} className="pointer-events-none absolute inset-0 overflow-visible">
+          <defs>
+            {/* the arrowhead sits where the data arrives, so the direction of flow reads without colour */}
+            {(['strong', 'weak'] as const).map((k) => (
+              <marker key={k} id={`${mark}-${k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" className={k === 'strong' ? 'fill-pri' : 'fill-bd'} />
+              </marker>
+            ))}
+          </defs>
           {layout.edges.map((e) => {
             const strong = !highlight || (highlight.has(e.from) && highlight.has(e.to));
-            return <path key={`${e.from}>${e.to}`} d={e.d} fill="none" className={cn(strong ? 'stroke-pri' : 'stroke-bd')} strokeWidth={strong ? 1.75 : 1.25} />;
+            return <path key={`${e.from}>${e.to}`} d={e.d} fill="none" markerEnd={`url(#${mark}-${strong ? 'strong' : 'weak'})`} className={cn(strong ? 'stroke-pri' : 'stroke-bd')} strokeWidth={strong ? 1.75 : 1.25} />;
           })}
         </svg>
         {layout.nodes.map((p) => {
