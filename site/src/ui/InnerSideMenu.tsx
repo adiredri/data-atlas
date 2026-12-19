@@ -2,6 +2,10 @@ import { useCallback, useEffect, useId, useState, type ReactNode, type RefObject
 import { ChevronDown, PanelRight } from 'lucide-react';
 import { cn } from './cn';
 import { AppLink } from './link';
+import { NavTile, type Tone } from './shell/Nav';
+
+/** Section tiles take the colours of the main sidebar, in this order, unless an item names its own tone. */
+const TONES: Tone[] = ['blue', 'indigo', 'teal', 'orange', 'purple', 'green', 'pink', 'red'];
 
 /** One row of an inner side menu. A row with `children` is an accordion section; the children are plain rows. */
 export interface SideItem {
@@ -9,6 +13,8 @@ export interface SideItem {
   id: string;
   label: string;
   icon?: ReactNode;
+  /** the colour of the icon tile (defaults to the sidebar colours in turn) */
+  tone?: Tone;
   /** a small count or chip at the end of the row */
   badge?: ReactNode;
   /** a row that goes to another page instead of scrolling or selecting */
@@ -141,19 +147,21 @@ export function InnerSideMenu({
   const collapsed = mem.collapsed;
   const rowCls = (on: boolean) =>
     cn(
-      'motion-state flex min-h-ctl w-full min-w-0 items-center gap-2 rounded-md border-0 px-2.5 text-start text-sm no-underline transition-colors',
-      on ? 'bg-pri-s font-semibold text-pri-ink sel-mark' : 'bg-transparent text-t1 hover:bg-fill-2',
+      'motion-state flex min-h-10 w-full min-w-0 items-center gap-2.5 rounded-md border-0 px-1.5 text-start text-sm no-underline transition-colors',
+      on ? 'bg-pri-s font-semibold text-pri-ink' : 'bg-transparent font-medium text-t1 hover:bg-fill-2',
     );
 
-  const row = (it: Omit<SideItem, 'children'> & { icon?: ReactNode }, opts: { expandable?: boolean; open?: boolean; controls?: string } = {}) => {
+  const toneOf = (it: { id: string; tone?: Tone }) => it.tone ?? TONES[Math.max(0, items.findIndex((x) => x.id === it.id)) % TONES.length];
+  const row = (it: Omit<SideItem, 'children'> & { icon?: ReactNode }, opts: { expandable?: boolean; open?: boolean; controls?: string; child?: boolean } = {}) => {
     const on = current === it.id;
     const inner = (
       <>
-        {it.icon && (
-          <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">
+        {it.icon && !opts.child && (
+          <NavTile tone={toneOf(it)} className="size-7 rounded-sm [&_svg]:size-4">
             {it.icon}
-          </span>
+          </NavTile>
         )}
+        {opts.child && <span aria-hidden="true" className={cn('size-1.5 shrink-0 rounded-full transition-colors', on ? 'bg-pri' : 'bg-bd')} />}
         <span className="min-w-0 flex-1 truncate">{it.label}</span>
         {it.badge != null && <span className="shrink-0 text-xs text-t2 tabular-nums">{it.badge}</span>}
         {opts.expandable && <ChevronDown aria-hidden="true" className={cn('size-4 shrink-0 text-t3 transition-transform', opts.open && 'rotate-180')} />}
@@ -203,13 +211,13 @@ export function InnerSideMenu({
       data-collapsed={collapsed || undefined}
       style={{ '--ism-w': width } as React.CSSProperties}
       className={cn(
-        'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--ism-w)',
-        collapsed && 'lg:w-14',
+        'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--ism-w) lg:rounded-none lg:border-0 lg:border-e lg:shadow-none',
+        collapsed && 'lg:w-16',
         className,
       )}
     >
-      <div className={cn('flex min-h-12 items-center gap-2 border-b border-bd px-3', collapsed && 'lg:justify-center lg:px-0')}>
-        <h2 className={cn('m-0 min-w-0 flex-1 truncate text-base font-semibold text-t1', collapsed && 'lg:hidden')}>{label}</h2>
+      <div className={cn('flex min-h-14 items-center gap-2 px-4 lg:pt-2', collapsed && 'lg:justify-center lg:px-0')}>
+        <h2 className={cn('m-0 min-w-0 flex-1 truncate text-lg font-bold text-t1', collapsed && 'lg:hidden')}>{label}</h2>
         <span className="max-lg:hidden">{collapseBtn}</span>
       </div>
       {collapsed && (
@@ -222,9 +230,9 @@ export function InnerSideMenu({
                   title={it.label}
                   aria-label={it.label}
                   onClick={() => save({ ...mem, collapsed: false })}
-                  className="motion-state grid size-9 place-items-center rounded-md border-0 bg-transparent text-t2 transition-colors hover:bg-fill-2 hover:text-t1 [&_svg]:size-5"
+                  className="motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-fill-2"
                 >
-                  {it.icon}
+                  <NavTile tone={toneOf(it)} className="size-8 rounded-sm [&_svg]:size-4.5">{it.icon}</NavTile>
                 </button>
               </li>
             ) : null,
@@ -232,9 +240,9 @@ export function InnerSideMenu({
         </ul>
       )}
       <div className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]', collapsed && 'lg:hidden')}>
-        {filters && <div className="grid gap-0.5 border-b border-bd p-2">{filters}</div>}
+        {filters && <div className="mx-2 mb-1 grid gap-0.5 rounded-lg bg-fill-2 p-1.5">{filters}</div>}
         {items.length > 0 && (
-          <ul className="m-0 grid list-none gap-0.5 p-2">
+          <ul className="m-0 grid list-none gap-0.5 px-2 pb-3">
             {items.map((it) => {
               const expandable = Boolean(it.children?.length);
               const open = expandable && isOpen(it.id);
@@ -245,7 +253,7 @@ export function InnerSideMenu({
                   {expandable && (
                     <ul id={panel} hidden={!open} className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-0.5 ps-5">
                       {it.children!.map((c) => (
-                        <li key={c.id}>{row(c)}</li>
+                        <li key={c.id}>{row(c, { child: true })}</li>
                       ))}
                     </ul>
                   )}

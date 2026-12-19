@@ -80,7 +80,7 @@ export function WindowPane({
   contentLabel?: string;
 }) {
   return (
-    <div className={cn('window-pane grid min-w-0 gap-4 lg:grid-cols-[auto_minmax(0,1fr)]', className)}>
+    <div className={cn('window-pane grid min-w-0 gap-4 lg:-ms-8 lg:-mt-6 lg:gap-6 lg:grid-cols-[auto_minmax(0,1fr)]', className)}>
       {menu}
       <div
         ref={contentRef}
@@ -88,7 +88,7 @@ export function WindowPane({
         aria-label={contentLabel}
         // a scroll container that holds focusable content needs no tabindex; one that holds none must be reachable
         className={cn(
-          'min-h-0 min-w-0 lg:overflow-y-auto lg:overscroll-contain',
+          'min-h-0 min-w-0 lg:my-6 lg:overflow-y-auto lg:overscroll-contain',
           !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
           contentClassName,
         )}

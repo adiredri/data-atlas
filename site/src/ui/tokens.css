@@ -764,8 +764,8 @@ html[data-vt='fade'] {
 */
 @utility window-pane {
   @media (min-width: 64rem) {
-    height: calc(100dvh - 6.5rem - var(--bw));
-    margin-block-end: -2.5rem;
+    height: calc(100dvh - 3.5rem - var(--bw));
+    margin-block-end: -4rem;
     min-height: 24rem;
   }
 }
