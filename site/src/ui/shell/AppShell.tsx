@@ -61,7 +61,7 @@ export function AppShell({
   scrolled?: boolean;
   embedded?: boolean;
   /** shown in the desktop top bar next to the search (round 4) */
-  pageTitle?: { label: string; icon?: ReactNode; tone?: Tone };
+  pageTitle?: { label: string; icon?: ReactNode; tone?: Tone; crumbs?: Array<{ label: string; to?: string }> };
   children: ReactNode;
   className?: string;
 }) {

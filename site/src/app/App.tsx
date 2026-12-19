@@ -6,7 +6,6 @@ import { LogIn } from 'lucide-react';
 import {
   AppShell,
   BrandMark,
-  Breadcrumbs,
   DeviceProvider,
   IconButton,
   LinkProvider,
@@ -210,9 +209,8 @@ function Shell() {
         sidebarFooter={SidebarProfile ? <SidebarProfile /> : undefined}
         collapsedFooter={SidebarProfile ? <SidebarProfile collapsed /> : undefined}
         scrolled={scrolled}
-        pageTitle={{ label: barTitle, icon: activeAreaDef?.icon, tone: activeAreaDef?.tone }}
+        pageTitle={{ label: barTitle, icon: activeAreaDef?.icon, tone: activeAreaDef?.tone, crumbs: crumbs?.slice(0, -1).filter((c) => c.to) }}
       >
-        {crumbs && <Breadcrumbs items={crumbs} className="mb-3 max-lg:hidden" />}
         <PageErrorBoundary key={matched?.def.stableKey ?? pathname}>
           <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
         </PageErrorBoundary>

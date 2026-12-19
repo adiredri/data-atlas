@@ -203,7 +203,7 @@ export function TopBar({
   className,
 }: {
   /** the page title on desktop (round 4, R1): the area icon tile and the name, before the search */
-  title?: { label: string; icon?: ReactNode; tone?: Tone };
+  title?: { label: string; icon?: ReactNode; tone?: Tone; /** the way back up ("הפרויקט ›"), shown before the title instead of a breadcrumb row on the page */ crumbs?: Array<{ label: string; to?: string }> };
   /** a control before the search field (the sidebar button while the sidebar is collapsed) */
   leading?: ReactNode;
   onSearch: () => void;
@@ -234,7 +234,17 @@ export function TopBar({
       {title && (
         <div data-topbar-title className="flex min-w-0 shrink-0 items-center gap-2.5 max-lg:hidden">
           {title.icon && <NavTile tone={title.tone} className="size-8 [&_svg]:size-4.5">{title.icon}</NavTile>}
-          <p className="m-0 max-w-64 truncate text-lg font-semibold text-t1">{title.label}</p>
+          {title.crumbs?.length ? (
+            <nav aria-label="מיקום" className="flex min-w-0 items-center gap-1 text-sm text-t2">
+              {title.crumbs.map((c) => (
+                <span key={c.label} className="flex items-center gap-1">
+                  <AppLink to={c.to!} className="max-w-40 truncate text-t2 no-underline hover:text-t1"><IsoNode>{c.label}</IsoNode></AppLink>
+                  <ChevronLeft aria-hidden="true" className="size-3.5 shrink-0 text-t3" />
+                </span>
+              ))}
+            </nav>
+          ) : null}
+          <p className="m-0 max-w-80 truncate text-lg font-semibold text-t1"><IsoNode>{title.label}</IsoNode></p>
         </div>
       )}
       <button
