@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Monitor, Moon, Sun, Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, NotebookPen, Settings, UserPlus, UserRound, Users } from 'lucide-react';
+import { Monitor, Moon, Sun, Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, NotebookPen, UserPlus, UserRound, Users } from 'lucide-react';
 import { Avatar, IconButton, Menu, cn, useDevice, type MenuEntry } from '@/ui';
 import { avatarUrl, loadRoleTarget } from '@/platform/profile';
 import { logout, useAuth } from '@/platform/auth/store';
@@ -66,10 +66,9 @@ export default function AccountMenu() {
 
   const entries: MenuEntry[] = authed
     ? [
-        { type: 'item', label: 'הפרופיל שלי', icon: <UserRound className="size-4" />, onSelect: () => navigate('/me') },
+        { type: 'item', label: 'פרופיל והגדרות', icon: <UserRound className="size-4" />, onSelect: () => navigate('/me') },
         { type: 'item', label: 'ההתקדמות שלי', icon: <ChartNoAxesColumn className="size-4" />, onSelect: () => navigate('/progress') },
         { type: 'item', label: 'חברים', icon: <Users className="size-4" />, onSelect: () => navigate('/friends') },
-        { type: 'item', label: 'הגדרות', icon: <Settings className="size-4" />, onSelect: () => navigate('/me/settings') },
         ...(pending ? [{ type: 'item' as const, label: `${pending} פעולות ממתינות לסנכרון`, onSelect: () => navigate('/me') }] : []),
         { type: 'separator' },
         ...display,

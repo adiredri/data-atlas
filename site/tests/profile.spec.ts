@@ -56,11 +56,11 @@ for (const w of [360, 768, 1280, 2560]) {
       await page.setViewportSize({ width: w, height: 900 });
       await page.emulateMedia({ colorScheme: scheme });
       await signedIn(page);
-      for (const path of ['/me', '/me/settings']) {
+      for (const path of ['/me', '/me/settings']) {  // /me/settings redirects to the account half of /me
         await page.goto(path);
         await ready(page);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-        await expect(page.getByRole('heading', { name: /חשבון וסיסמה|תמונה ושם/ })).toBeVisible();
+        await expect(page.getByRole('heading', { name: /חשבון וסיסמה|תמונה ושם/ }).first()).toBeVisible();
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow, `${path} scrolls sideways`).toBeLessThanOrEqual(0);
         if (process.env.ATLAS_SHOTS) await page.screenshot({ path: `${process.env.ATLAS_SHOTS}/${path.replace(/\W+/g, '_')}-${w}-${scheme}.png`, fullPage: true });
@@ -76,12 +76,12 @@ test('saving the profile writes names, private details and links', async ({ page
   await ready(page);
   await expect(page.getByLabel('שם פרטי')).toHaveValue('דנה');
   await expect(page.getByText('גיל 34')).toBeVisible();
-  await page.getByLabel('תאריך לידה').fill('1800-01-01');
+  await page.getByLabel('תאריך לידה', { exact: true }).fill('1800-01-01');
   await page.getByRole('textbox', { name: 'LinkedIn' }).fill('http://linkedin.com/in/x');
   await page.getByRole('button', { name: 'שמירת הפרופיל' }).click();
   await expect(page.getByText('תאריך לידה בין 1920')).toBeVisible();
   await expect(page.getByText('הקישור חייב להתחיל ב-https')).toBeVisible();
-  await page.getByLabel('תאריך לידה').fill('1990-05-17');
+  await page.getByLabel('תאריך לידה', { exact: true }).fill('1990-05-17');
   await page.getByLabel('מדינה').selectOption('US');
   await page.getByRole('textbox', { name: 'LinkedIn' }).fill('https://www.linkedin.com/in/dana');
   await page.getByLabel('עיר').fill('חיפה');

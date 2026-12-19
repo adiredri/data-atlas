@@ -21,14 +21,14 @@ interface Remembered {
   open: string[];
 }
 
-const read = (key: string): Remembered => {
+const read = (key: string, defaultOpen: string[] = []): Remembered => {
   try {
     const v = JSON.parse(localStorage.getItem(key) ?? 'null') as Partial<Remembered> | null;
-    if (v) return { collapsed: Boolean(v.collapsed), open: Array.isArray(v.open) ? v.open.filter((x) => typeof x === 'string') : [] };
+    if (v) return { collapsed: Boolean(v.collapsed), open: Array.isArray(v.open) ? v.open.filter((x) => typeof x === 'string') : defaultOpen };
   } catch {
     /* private window: nothing remembered */
   }
-  return { collapsed: false, open: [] };
+  return { collapsed: false, open: defaultOpen };
 };
 
 /** Finds the section the reader is in: the last one whose top has passed the top edge of the scroller (plus a little room). */
@@ -72,6 +72,7 @@ export function InnerSideMenu({
   children,
   className,
   width = '17rem',
+  defaultOpen,
 }: {
   /** remembers the collapsed state and open sections under this id */
   id: string;
@@ -86,10 +87,12 @@ export function InnerSideMenu({
   className?: string;
   /** the open width from 1024px */
   width?: string;
+  /** sections that start open until the reader opens or closes one (a short menu can start fully open) */
+  defaultOpen?: string[];
 }) {
   const key = `atlas:ism:${id}`;
   const uid = useId();
-  const [mem, setMem] = useState<Remembered>(() => read(key));
+  const [mem, setMem] = useState<Remembered>(() => read(key, defaultOpen));
   const [spy, setSpy] = useState<string | undefined>(items[0]?.id);
   const save = useCallback(
     (next: Remembered) => {
