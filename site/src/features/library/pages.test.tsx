@@ -155,7 +155,7 @@ describe('TermPage', () => {
     expect(await screen.findByText('הערך הזה לא נמצא במילון')).toBeInTheDocument();
   });
 
-  it('on a desktop, an entry reached from inside the app floats as a sheet over the library; a direct link is a page', async () => {
+  it('on a desktop, an entry reached from inside the app floats as a sheet over the library; a direct link opens it in the library', async () => {
     const { unmount } = render(<Wrap path="/term/scd2" device="desktop" inApp><LibraryRoute params={{ id: 'scd2' }} /></Wrap>);
     const dialog = await screen.findByRole('dialog');
     expect(await within(dialog).findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
@@ -165,7 +165,7 @@ describe('TermPage', () => {
     render(<Wrap path="/term/scd2" device="desktop"><LibraryRoute params={{ id: 'scd2' }} /></Wrap>);
     expect(await screen.findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getByRole('link', { name: 'חזרה למילון' })).toBeInTheDocument();
+    expect(await within(screen.getByRole('region', { name: 'פרטי הערך' })).findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
   });
 
   it('keeps the library as it was under the sheet, and closing the sheet returns to the entry that was picked', async () => {
@@ -203,7 +203,7 @@ describe('TermPage', () => {
     const dialog = await screen.findByRole('dialog');
     expect(await within(dialog).findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
     // behind the sheet: the same filters, the same list, the same pick (not the sheet's entry, and not the first one)
-    expect(screen.getByText('2 מתוך 3 ערכים', { selector: 'p' })).toBeInTheDocument();
+    expect(screen.getByText('2 מתוך 3 ערכים', { selector: '[role=status]' })).toBeInTheDocument();
     expect(within(screen.getByRole('region', { name: 'פרטי הערך', hidden: true })).getByRole('heading', { level: 1, name: /Delta Lake/, hidden: true })).toBeInTheDocument();
 
     fireEvent.keyDown(dialog, { key: 'Escape' });
