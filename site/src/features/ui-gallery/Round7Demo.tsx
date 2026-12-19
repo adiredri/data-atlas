@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { BookOpen, Calendar, FileText, Layers, ListTree, MessagesSquare, Route, Target, Trophy, Users } from 'lucide-react';
+import { BarChart3, BookOpen, Building2, Calendar, Code2, Database, RefreshCw, FileText, Layers, ListTree, MessagesSquare, Route, Target, Trophy, Users } from 'lucide-react';
 import { Block } from './Block';
 import { InnerSideMenu } from '@/ui/InnerSideMenu';
 import { ListRail, RailPane } from '@/ui/ListRail';
@@ -8,7 +8,11 @@ import { CardRow, IconCard, SectionHead, StatCard } from '@/ui/IconCard';
 import { Panel } from '@/ui/Panel';
 import { Button } from '@/ui/Button';
 import { Chip } from '@/ui/Chip';
+import { EntryHeader } from '@/ui/EntryHeader';
+import { TopTabs } from '@/ui/TopTabs';
+import { ChipBar } from '@/ui/ChipBar';
 
+const TABS = ['overview', 'review', 'weak'] as const;
 const LEVELS = ['קל', 'בינוני', 'קשה'] as const;
 
 /** The round 7 shared pieces, live: a menu without a title, a third rail, the filter bar on top of the content, centred cards. */
@@ -17,6 +21,8 @@ export function Round7Demo() {
   const [pick, setPick] = useState('m1');
   const [lang, setLang] = useState<string[]>([]);
   const [level, setLevel] = useState<string[]>([]);
+  const [tab, setTab] = useState<string>('overview');
+  const [dept, setDept] = useState('all');
   const flip = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const count = lang.length + level.length;
   return (
@@ -113,6 +119,43 @@ export function Round7Demo() {
             </Panel>
           </div>
         </RailPane>
+      </div>
+      <div className="mt-4 grid gap-3">
+        <TopTabs
+          label="לשוניות לדוגמה"
+          value={tab}
+          onChange={setTab}
+          sticky={false}
+          items={[
+            { id: TABS[0], label: 'סקירה', icon: <BarChart3 /> },
+            { id: TABS[1], label: 'חזרה יומית', icon: <RefreshCw /> },
+            { id: TABS[2], label: 'נקודות חולשה', icon: <Target /> },
+          ]}
+          end={<span className="text-sm text-t2">30 הימים האחרונים</span>}
+        />
+        <ChipBar
+          label="מחלקות לדוגמה"
+          value={dept}
+          onChange={setDept}
+          sticky={false}
+          items={[
+            { id: 'all', label: 'הכול', icon: <Building2 />, tone: 'navy' },
+            { id: 'data', label: 'דאטה', icon: <Database />, tone: 'blue' },
+            { id: 'dev', label: 'פיתוח', icon: <Code2 />, tone: 'indigo' },
+          ]}
+        />
+        <EntryHeader
+          icon={<Database />}
+          tone="teal"
+          title="Delta Lake"
+          subtitle="שכבת טבלאות אמינה מעל קבצי Parquet"
+          tags={
+            <>
+              <Chip>אחסון ופורמטים</Chip>
+              <Chip tone="level">בינוני</Chip>
+            </>
+          }
+        />
       </div>
     </Block>
   );
