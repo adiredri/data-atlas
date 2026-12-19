@@ -251,7 +251,7 @@ export function TopBar({
         type="button"
         onClick={onSearch}
         aria-keyshortcuts="Control+K /"
-        className="flex h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-full border-0 bg-fill px-3.5 text-start text-base text-t2 motion-state transition-colors hover:bg-pri-s lg:h-ctl lg:max-w-none lg:grow-0 lg:basis-topbar-search"
+        className="flex h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-full border-0 bg-fill px-3.5 text-start text-base text-t2 motion-state transition-colors hover:bg-pri-s lg:h-ctl lg:max-w-xl lg:flex-initial"
       >
         <Search className="size-4.5 shrink-0" aria-hidden="true" />
         <span className="flex-1 truncate">חיפוש מונח, כלי או שיעור</span>

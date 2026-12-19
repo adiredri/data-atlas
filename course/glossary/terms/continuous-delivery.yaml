@@ -1,0 +1,21 @@
+id: continuous-delivery
+en: Continuous delivery
+he: אספקה רציפה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- continuous delivery
+short: כל שינוי תקין מוכן תמיד לפריסה, והפריסה עצמה נעשית בלחיצה או באישור אדם.
+long: null
+lessons:
+- m50-l13
+see:
+- ci-cd
+- github-actions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-19'

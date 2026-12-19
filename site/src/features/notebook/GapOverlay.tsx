@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { NotebookPen, TextQuote } from 'lucide-react';
 import { cn, useDevice } from '@/ui';
 import { registerShortcuts } from '@/features/prefs/shortcuts';
 import { captureContext, type GapContext } from './context';
 import { openGapEvent, type OpenGapDetail } from './events';
-import { GapComposer } from './GapComposer';
 import { MAX_QUOTE } from './model';
 
 interface Pill {
@@ -12,6 +11,9 @@ interface Pill {
   /** distance from the inline-start edge (the right edge in Hebrew) */
   start: number;
 }
+
+// the composer (form, dialog) loads on first open, not with the shell (initial JS budget)
+const GapComposer = lazy(() => import('./GapComposer').then((m) => ({ default: m.GapComposer })));
 
 const SELECTION_ROOT = '#main-content';
 
@@ -26,6 +28,9 @@ export default function GapOverlay() {
   // a phone has no floating button (it covered cards and the tab bar): the avatar sheet has "חסר לי כאן"
   const hideFab = device === 'phone';
   const [open, setOpen] = useState(false);
+  // stays true after the first open, so closing keeps the composer mounted for its exit animation
+  const [opened, setOpened] = useState(false);
+  if (open && !opened) setOpened(true);
   const [context, setContext] = useState<GapContext>(() => captureContext(null));
   const [initial, setInitial] = useState<OpenGapDetail>({});
   const [pill, setPill] = useState<Pill | null>(null);
@@ -115,7 +120,11 @@ export default function GapOverlay() {
         </button>
       )}
 
-      <GapComposer open={open} onOpenChange={setOpen} context={context} initial={initial} />
+      {(open || opened) && (
+        <Suspense fallback={null}>
+          <GapComposer open={open} onOpenChange={setOpen} context={context} initial={initial} />
+        </Suspense>
+      )}
     </>
   );
 }

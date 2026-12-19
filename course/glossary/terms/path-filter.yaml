@@ -1,0 +1,21 @@
+id: path-filter
+en: Path filter
+he: סינון נתיבים
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- paths filter
+short: הגבלה בטריגר של workflow שמריצה אותו רק כשקבצים מסוימים השתנו, כדי לחסוך זמן ודקות.
+long: null
+lessons:
+- m50-l13
+see:
+- ci-cd
+- github-actions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-19'
