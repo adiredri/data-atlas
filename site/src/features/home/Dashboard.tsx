@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { AlertTriangle, CircleCheck, Gauge, Repeat, Sparkles, TrendingUp, Workflow } from 'lucide-react';
 import { AppLink, Ltr } from '@/ui';
 import { cn } from '@/ui/cn';
-import { Panel } from '@/ui/Panel';
+import { FlowGrid, Panel } from '@/ui/Panel';
 import { Tile, type TileTone } from '@/ui/kit';
 import type { WeekBar } from './useHomeData';
 
@@ -21,8 +21,11 @@ export interface Bar {
   tone: string;
 }
 
-/** The home dashboard (round 5): four equal stat widgets, then two equal chart widgets (the week, progress by area). */
-export function Dashboard({ stats, week, bars }: { stats: Stat[]; week: WeekBar[]; bars: Bar[] }) {
+/**
+ * The home dashboard (round 8): the stat tiles, then widgets that flow into as many columns as fit, each only as tall as its own
+ * content (G3, G4): the week chart and progress by area (both compact) and `extra` (weak spots, next review, last lessons, calendar).
+ */
+export function Dashboard({ stats, week, bars, extra }: { stats: Stat[]; week: WeekBar[]; bars: Bar[]; extra?: ReactNode }) {
   const max = Math.max(1, ...week.map((b) => b.count));
   return (
     <section aria-label="הלוח שלך" className="grid gap-4">
@@ -39,9 +42,9 @@ export function Dashboard({ stats, week, bars }: { stats: Stat[]; week: WeekBar[
           return <li key={k.label}>{k.to ? <AppLink to={k.to} className={cn(cls, 'motion-spring hover-lift')}>{body}</AppLink> : <div className={cls}>{body}</div>}</li>;
         })}
       </ul>
-      <div className="grid gap-4 @q-md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <Panel title="הפעילות השבוע" icon={<TrendingUp />} className="h-full" info="מספר הפעולות בכל יום: שיעורים, תרגילים וחזרות שנעשו במכשיר הזה.">
-          <div role="img" aria-label={`פעילות לפי ימים: ${week.map((b) => `${b.letter} ${b.count}`).join(', ')}`} className="flex h-36 items-end justify-between gap-3">
+      <FlowGrid min="19rem">
+        <Panel title="הפעילות השבוע" icon={<TrendingUp />} info="מספר הפעולות בכל יום: שיעורים, תרגילים וחזרות שנעשו במכשיר הזה.">
+          <div role="img" aria-label={`פעילות לפי ימים: ${week.map((b) => `${b.letter} ${b.count}`).join(', ')}`} className="flex h-20 items-end justify-between gap-3">
             {week.map((b, i) => (
               <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
                 <i className={cn('w-full max-w-9 rounded-t-md', b.count > 0 ? 'bg-pri' : 'bg-fill', b.today && 'ring-2 ring-pri-s')} style={{ height: `${Math.max(6, (b.count / max) * 100)}%` }} />
@@ -50,8 +53,8 @@ export function Dashboard({ stats, week, bars }: { stats: Stat[]; week: WeekBar[
             ))}
           </div>
         </Panel>
-        <Panel title="התקדמות לפי תחום" icon={<CircleCheck />} className="h-full" info="כמה מהתרגילים והשיעורים של כל תחום כבר נפתרו.">
-          <ul className="m-0 grid list-none gap-3.5 p-0">
+        <Panel title="התקדמות לפי תחום" icon={<CircleCheck />} info="כמה מהתרגילים והשיעורים של כל תחום כבר נפתרו.">
+          <ul className="m-0 grid list-none gap-2.5 p-0">
             {bars.map((b) => (
               <li key={b.label} className="grid gap-1">
                 <div className="flex items-baseline justify-between text-sm">
@@ -65,7 +68,8 @@ export function Dashboard({ stats, week, bars }: { stats: Stat[]; week: WeekBar[
             ))}
           </ul>
         </Panel>
-      </div>
+        {extra}
+      </FlowGrid>
     </section>
   );
 }
