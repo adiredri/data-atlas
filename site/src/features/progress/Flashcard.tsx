@@ -13,7 +13,7 @@ export function Flashcard({ card, position, total, onGrade }: { card: ReviewCard
   const [shown, setShown] = useState(false);
   const [ticked, setTicked] = useState<number[]>([]);
   return (
-    <Panel>
+    <Panel className="mx-auto w-full max-w-2xl">
       <div className="flex items-center gap-3">
         <Segs total={total} done={position - 1} />
         <p className="shrink-0 text-sm text-t2" aria-live="polite">
@@ -29,7 +29,7 @@ export function Flashcard({ card, position, total, onGrade }: { card: ReviewCard
         </p>
       )}
       {!shown ? (
-        <Button variant="secondary" onClick={() => setShown(true)} icon={<Eye className="size-4" aria-hidden="true" />}>
+        <Button variant="secondary" className="justify-self-center" onClick={() => setShown(true)} icon={<Eye className="size-4" aria-hidden="true" />}>
           הצג תשובה
         </Button>
       ) : (
@@ -62,7 +62,7 @@ export function Flashcard({ card, position, total, onGrade }: { card: ReviewCard
               </AppLink>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <Button variant="secondary" onClick={() => onGrade(false, ticked.length)} icon={<RotateCcw className="size-4" aria-hidden="true" />}>
               לא ידעתי
             </Button>

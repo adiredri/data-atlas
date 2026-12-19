@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, MoreVertical } from 'lucide-react';
 import { AppLink, Badge, Button, IconButton, Menu, EmptyState, IconBack, IconEnter, IsoNode, SkeletonBlock, cn, useDevice } from '@/ui';
+import { ListRail, type RailItem } from '@/ui/ListRail';
 import type { Params } from '@/app/router';
 import { loadDirectSummaries, loadMessages, markRead, openDirectThread, sendMessage } from './api';
 import { Avatar, SocialPage } from './Frame';
@@ -97,31 +98,22 @@ function ChatWindow({ f, friendId, username }: { f: Friends; friendId: string | 
   const [tick, setTick] = useState(0);
   useRealtime('messages', () => setTick((n) => n + 1), undefined, f.signedIn);
   const { byFriend, order } = useDirects(f, tick);
-  const side = (
-    <ul className="m-0 grid list-none divide-y divide-bd p-2" aria-label="שיחות">
-      {order.map((id) => {
-        const p = f.people.get(id);
-        const d = byFriend.get(id);
-        const on = p?.username === username;
-        return (
-          <li key={id}>
-            <AppLink to={`/friends/chat/${p?.username ?? ''}`} aria-current={on ? 'page' : undefined} className={cn('motion-state flex items-center gap-3 rounded-md px-2.5 py-2 text-t1 no-underline transition-colors', on ? 'bg-pri-s sel-mark' : 'hover:bg-fill-2')}>
-              <Avatar person={p} size="lg" />
-              <span className="grid min-w-0 flex-1 gap-0.5">
-                <span className="flex items-center justify-between gap-2">
-                  <b className="truncate text-sm"><IsoNode>{displayName(p)}</IsoNode></b>
-                  {d && d.unread > 0 && <Badge tone="brand">{d.unread}</Badge>}
-                </span>
-                {d?.last ? <span className="truncate text-xs text-t2">{d.last.sender_id === f.me ? 'אני: ' : ''}{d.last.body}</span> : <span className="text-xs text-t2">עוד לא כתבתם</span>}
-              </span>
-            </AppLink>
-          </li>
-        );
-      })}
-    </ul>
-  );
+  const items: RailItem[] = order.map((id) => {
+    const p = f.people.get(id);
+    const d = byFriend.get(id);
+    return {
+      id,
+      label: displayName(p),
+      sub: d?.last ? `${d.last.sender_id === f.me ? 'אני: ' : ''}${d.last.body}` : 'עוד לא כתבתם',
+      icon: <Avatar person={p} size="md" />,
+      bareIcon: true,
+      ...(d && d.unread > 0 ? { badge: <Badge tone="brand">{d.unread}</Badge> } : {}),
+      to: `/friends/chat/${p?.username ?? ''}`,
+    };
+  });
+  const rail = <ListRail id="chat-conversations" label="שיחות" searchable items={items} {...(friendId ? { activeId: friendId } : {})} empty="אין שיחות להצגה" />;
   return (
-    <SocialPage title="צ׳אט" bare side={side} sideWidth="16rem">
+    <SocialPage title="צ׳אט" bare rail={rail}>
       {f.status === 'loading' ? (
         <SkeletonBlock lines={5} />
       ) : friendId ? (
@@ -164,7 +156,7 @@ function Conversation({ f, friendId, window: win = false }: { f: Friends; friend
   };
   const now = new Date();
   return (
-    <div className={cn('grid min-w-0 overflow-hidden rounded-2xl bg-s1 shadow-1', win ? 'h-full grid-rows-[auto_minmax(0,1fr)_auto]' : 'grid-rows-[auto_auto_auto]')}>
+    <div className={cn('grid min-w-0 overflow-hidden bg-s1 shadow-1', win ? 'h-full grid-rows-[auto_minmax(0,1fr)_auto] rounded-lg border border-bd' : 'grid-rows-[auto_auto_auto] rounded-2xl')}>
       <header className="relative flex min-h-14 items-center justify-center gap-3 border-b border-bd px-3 py-2">
         <AppLink to="/friends/chat" aria-label="כל השיחות" className={cn('absolute inset-y-0 start-2 my-auto hidden size-10 place-items-center rounded-full bg-fill text-t1 no-underline', !win && 'lg:grid')}>
           <IconBack className="size-5" />
@@ -198,7 +190,12 @@ function Conversation({ f, friendId, window: win = false }: { f: Friends; friend
           return (
             <div key={m.id} className="grid gap-2">
               {(!prev || dayLabel(prev.created_at, now) !== day) && <p className="m-0 text-center text-xs text-t2">{day}</p>}
-              <Bubble chat m={m} mine={m.sender_id === me} author={m.sender_id === me ? undefined : friend} onDeleted={() => setTick((n) => n + 1)} />
+              <div className={cn('flex items-end gap-2', m.sender_id === me && 'flex-row-reverse')}>
+                <Avatar person={m.sender_id === me ? f.people.get(me) : friend} size="sm" />
+                <div className="grid min-w-0 flex-1">
+                  <Bubble chat m={m} mine={m.sender_id === me} author={m.sender_id === me ? undefined : friend} onDeleted={() => setTick((n) => n + 1)} />
+                </div>
+              </div>
             </div>
           );
         })}

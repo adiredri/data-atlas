@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
-import { Lightbulb, MessageCircle, Swords } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, SkeletonBlock } from '@/ui';
+import { ChartNoAxesColumn, Lightbulb, MessageCircle, Radar as RadarIcon, Swords, TrendingUp } from 'lucide-react';
+import { AppLink, Button, EmptyState, IsoNode, SkeletonBlock, useDevice } from '@/ui';
+import { Panel as Card } from '@/ui/Panel';
+import { ListRail, type RailItem } from '@/ui/ListRail';
 import type { Params } from '@/app/router';
 import { useIndex, useRoleChoice, useRoles } from '@/features/progress/hooks';
 import { loadTermNames } from '@/features/arena/content';
@@ -18,8 +20,13 @@ export default function ComparePage({ params }: { params: Params }) {
   const f = useFriends();
   const username = params.username?.toLowerCase();
   const friend = username ? [...f.people.values()].find((p) => p.username === username && f.lists.friends.includes(p.id)) : undefined;
+  const items: RailItem[] = f.lists.friends.map((id) => {
+    const p = f.people.get(id);
+    return { id, label: displayName(p), sub: p ? `@${p.username}` : '', icon: <Avatar person={p} size="md" />, bareIcon: true, to: `/friends/compare/${p?.username ?? ''}` };
+  });
+  const rail = <ListRail id="compare-people" label="חברים להשוואה" searchable items={items} {...(friend ? { activeId: friend.id } : {})} empty="אין חברים להשוואה" />;
   return (
-    <SocialPage title="ראש בראש" {...(username ? { back: '/friends/compare' } : {})} lead="שני פרופילים זה לצד זה: קריאות הפרויקט, מוכנות לתפקיד, רצף ודקות, מפת מיומנויות ושמונה שבועות של קצב. הכול מחושב מהנתונים, בלי AI.">
+    <SocialPage title="השוואה" rail={rail} {...(username ? { back: '/friends/compare' } : {})} lead="שני פרופילים זה לצד זה: קריאות הפרויקט, מוכנות לתפקיד, רצף ודקות, מפת מיומנויות ושמונה שבועות של קצב. הכול מחושב מהנתונים, בלי AI.">
       {f.status === 'loading' ? (
         <SkeletonBlock lines={6} />
       ) : !username ? (
@@ -34,7 +41,10 @@ export default function ComparePage({ params }: { params: Params }) {
 }
 
 function Picker({ f }: { f: ReturnType<typeof useFriends> }) {
+  const device = useDevice();
   if (f.lists.friends.length === 0) return <EmptyState icon={<Swords />} title="ההשוואה דורשת חבר" hint="הוסיפו חבר, ואחרי שיאשר תוכלו לראות את הקצב שלכם זה לצד זה." action={<AppLink to="/friends" className="text-sm font-semibold">להוספת חבר</AppLink>} />;
+  // from 1024px the friends are the list rail; a phone has no rail, so the choice is in the page
+  if (device !== 'phone') return <EmptyState icon={<Swords />} title="מול מי משווים?" hint="בחרו חבר מהרשימה, ותראו את הקצב שלכם זה לצד זה." />;
   return (
     <Section id="pick" title="מול מי משווים?">
       <ul className="m-0 grid list-none gap-2 p-0">
@@ -103,8 +113,8 @@ function Duel({ friendId }: { friendId: string }) {
   ];
 
   return (
-    <>
-      <Panel className="grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center !rounded-2xl !border-0 shadow-1">
+    <div className="grid min-w-0 content-start gap-4">
+      <Card bodyClassName="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
         <span className="flex min-w-0 items-center justify-center gap-2">
           <Avatar person={undefined} />
           <b>אני</b>
@@ -116,7 +126,7 @@ function Duel({ friendId }: { friendId: string }) {
             <IsoNode>{theirs.name}</IsoNode>
           </b>
         </span>
-      </Panel>
+      </Card>
       {tier === 'summary' && (
         <Panel role="note">
           <b>סיכום בלבד</b>
@@ -124,7 +134,7 @@ function Duel({ friendId }: { friendId: string }) {
         </Panel>
       )}
 
-      <Section id="numbers" title="במספרים">
+      <Card title="במספרים" icon={<ChartNoAxesColumn />}>
         <ul className="m-0 grid list-none gap-2 p-0" aria-label={`השוואת מדדים בין אני לבין ${theirs.name}`}>
           {rows.map((r) => {
             const lead = r.a !== null && r.b !== null && r.a !== r.b ? (r.a > r.b ? 'a' : 'b') : null;
@@ -155,9 +165,9 @@ function Duel({ friendId }: { friendId: string }) {
             );
           })}
         </ul>
-      </Section>
+      </Card>
 
-      <Section id="insights" title="מה אפשר להבין מזה" hint="משפטים שנכתבים אוטומטית מהמספרים למעלה.">
+      <Card title="מה אפשר להבין מזה" icon={<Lightbulb />} info="משפטים שנכתבים אוטומטית מהמספרים למעלה." infoLabel="איך נכתבים המשפטים">
         <ul className="m-0 grid list-none gap-2 p-0">
           {insights.map((i) => (
             <li key={i.id}>
@@ -170,18 +180,18 @@ function Duel({ friendId }: { friendId: string }) {
             </li>
           ))}
         </ul>
-      </Section>
+      </Card>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
-        <Section id="radar" title="מפת מיומנויות">
+      <div className="grid items-start gap-4 @q-sm:grid-cols-2">
+        <Card title="מפת מיומנויות" icon={<RadarIcon />}>
           <Radar axes={axes} me={mine} them={theirs} />
-        </Section>
-        <Section id="pace" title="שמונה שבועות" hint="דקות לימוד בכל שבוע, והקו המקווקו הוא יעד הדקות השבועי שלך.">
+        </Card>
+        <Card title="שמונה שבועות" icon={<TrendingUp />} info="דקות לימוד בכל שבוע, והקו המקווקו הוא יעד הדקות השבועי שלך." infoLabel="על הגרף">
           <PaceChart me={mine} them={theirs} goalMinutes={q.value.goal} />
-        </Section>
+        </Card>
       </div>
 
-      <Section id="h2h" title="אותה שאלה בזירה" hint="שאלות ששניכם ניסיתם: מי פתר, בכמה ניסיונות ובכמה זמן.">
+      <Card title="אותה שאלה בזירה" icon={<Swords />} info="שאלות ששניכם ניסיתם: מי פתר, בכמה ניסיונות ובכמה זמן." infoLabel="על ההשוואה בזירה">
         {h2h === null ? (
           <p className="text-sm text-t2">פירוט השאלות מוצג רק כשהחבר משתף הכול.</p>
         ) : h2h.length === 0 ? (
@@ -203,7 +213,7 @@ function Duel({ friendId }: { friendId: string }) {
             ))}
           </ul>
         )}
-      </Section>
+      </Card>
 
       <div className="flex flex-wrap gap-2">
         <AppLink to={`/friends/challenges?to=${friend?.username ?? ''}`} className="no-underline">
@@ -217,7 +227,7 @@ function Duel({ friendId }: { friendId: string }) {
           </Button>
         </AppLink>
       </div>
-    </>
+    </div>
   );
 }
 
