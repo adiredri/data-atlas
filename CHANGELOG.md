@@ -4,6 +4,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-19
+
 ### Added
 - Shared text, contrast and focus foundations (UX round 3, Z0): `StatusMark` and `<Chip mark>` show a status as a check, triangle or cross instead of a coloured dot (colour is no longer the only cue); `sel-mark` utility gives a pressed, selected or current control a 2px inset brand ring; `hit-area` utility grows a small icon button's click area to 24px (44px on touch) without changing its look (used on the search clear button); `focus-ring-within` utility draws the focus ring on a field's container when the borderless control inside has focus (search box, code editors, chat composer). The `/ui` gallery shows them. No files renamed or removed.
 - Changing the profile photo (UX2 round 2, Y4): the button opens a dialog on desktop and a bottom sheet on phone. Step one asks where the picture comes from (device, camera on a phone, a preset symbol, remove); step two shows the picture under a circle that can be moved (drag, arrow keys), zoomed (wheel, pinch, slider, plus and minus) before saving the 256px WebP. New files: `AvatarCropper.tsx`, `FormRows.tsx`, `platform/countries.ts`. Migration 20261218000100 adds the owner-only `birth_date` and `country` columns to `profile_private` (applied to the hosted project; additive, nothing dropped).
