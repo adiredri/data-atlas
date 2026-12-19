@@ -1,8 +1,11 @@
 import { useState } from 'react';
-import { Check, ChevronDown, Copy, Download } from 'lucide-react';
-import { Button, IsoNode } from '@/ui';
+import { useLocation } from 'react-router';
+import { Check, ChevronDown, ClipboardList, Copy, Download, Eye } from 'lucide-react';
+import { Button, IsoNode, useDevice } from '@/ui';
+import { Panel } from '@/ui/Panel';
 import { LessonHtml } from '@/content/LessonHtml';
 import { Frame, Section } from './OrgFrame';
+import { DetailHead, ShellData, SideList, SideRow } from './OrgWindow';
 import { useTemplates } from './data';
 import { downloadName } from './lib';
 import type { Template } from './types';
@@ -53,6 +56,8 @@ function TemplateCard({ t }: { t: Template }) {
 
 export default function TemplatesPage() {
   const state = useTemplates();
+  const device = useDevice();
+  if (device !== 'phone') return <TemplatesWindow state={state} />;
   return (
     <Frame title="תבניות למסמכים" lead="תבניות מוכנות בעברית: אפיון מוצר דאטה, מסמך תכנון, ADR, runbook, תחקיר ועוד. מורידים, ממלאים ומתאימים." state={state}>
       {(templates) => (
@@ -65,5 +70,67 @@ export default function TemplatesPage() {
         </Section>
       )}
     </Frame>
+  );
+}
+
+/** From 1024px (round 4, W5): the templates are a list in the side menu; the picked one is shown whole beside it. */
+function TemplatesWindow({ state }: { state: ReturnType<typeof useTemplates> }) {
+  const { hash } = useLocation();
+  const [pick, setPick] = useState<string | null>(hash.slice(1) || null);
+  const [copied, setCopied] = useState(false);
+  return (
+    <ShellData
+      state={state}
+      section="templates"
+      title="תבניות למסמכים"
+      lead="תבניות מוכנות בעברית: אפיון מוצר דאטה, מסמך תכנון, ADR, runbook, תחקיר ועוד. מורידים, ממלאים ומתאימים. הקבצים נשמרים כ־Markdown, כך שאפשר להדביק אותם בכל מסמך או בריפו."
+      contentLabel="התבנית"
+    >
+      {(templates) => {
+        const idx = Math.max(0, templates.findIndex((x) => x.id === pick));
+        const t = templates[idx];
+        const copy = async () => {
+          if (!t) return;
+          try {
+            await navigator.clipboard.writeText(t.md);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+          } catch {
+            setCopied(false);
+          }
+        };
+        return {
+          list: (
+            <SideList label="תבניות" count={`${templates.length} תבניות`}>
+              {templates.map((x, i) => (
+                <li key={x.id}>
+                  <SideRow on={i === idx} onClick={() => setPick(x.id)} icon={<ClipboardList />} tone={i} title={x.title_he} />
+                </li>
+              ))}
+            </SideList>
+          ),
+          content: t ? (
+            <article key={t.id} id={t.id} className="grid min-w-0 gap-4 pe-1">
+              <DetailHead
+                icon={<ClipboardList />}
+                tone={idx}
+                title={t.title_he}
+                actions={
+                  <>
+                    <Button size="sm" variant="secondary" icon={<Download />} onClick={() => download(t)}>הורדה כ־Markdown</Button>
+                    <Button size="sm" variant="quiet" icon={copied ? <Check /> : <Copy />} onClick={copy}>{copied ? 'הועתק' : 'העתקה'}</Button>
+                  </>
+                }
+              >
+                <p className="m-0 max-w-prose text-md text-t2"><IsoNode>{t.purpose}</IsoNode></p>
+              </DetailHead>
+              <Panel title="תצוגה מקדימה" icon={<Eye />}>
+                <LessonHtml html={t.html} />
+              </Panel>
+            </article>
+          ) : null,
+        };
+      }}
+    </ShellData>
   );
 }
