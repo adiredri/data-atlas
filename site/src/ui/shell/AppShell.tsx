@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKe
 import { cn } from '../cn';
 import { useDevice } from '../device';
 import { OfflineBar } from '../OfflineBar';
-import { Sidebar, SidebarToggle, SkipLink, TabBar, TopBar, type NavItem } from './Nav';
+import { Sidebar, SidebarToggle, SkipLink, TabBar, TopBar, type NavItem, type Tone } from './Nav';
 
 const KEY = 'atlas:sidebar';
 const MIN = 224;
@@ -45,6 +45,7 @@ export function AppShell({
   collapsedFooter,
   scrolled,
   embedded,
+  pageTitle,
   children,
   className,
 }: {
@@ -59,6 +60,8 @@ export function AppShell({
   collapsedFooter?: ReactNode;
   scrolled?: boolean;
   embedded?: boolean;
+  /** shown in the desktop top bar next to the search (round 4) */
+  pageTitle?: { label: string; icon?: ReactNode; tone?: Tone; crumbs?: Array<{ label: string; to?: string }> };
   children: ReactNode;
   className?: string;
 }) {
@@ -197,7 +200,7 @@ export function AppShell({
       )}
       {overlay && <div aria-hidden="true" onClick={() => setPeek(false)} className="fixed inset-0 z-50 bg-scrim animate-fade-in" />}
       <div className={cn('flex min-w-0 flex-col', embedded && 'h-full min-h-0 overflow-y-auto')}>
-        <TopBar leading={desktop && rail ? <SidebarToggle collapsed onToggle={toggle} /> : undefined} onSearch={onSearch} actions={topActions} scrolled={scrolled} brandOnPhone={!desktop} />
+        <TopBar leading={desktop && rail ? <SidebarToggle collapsed onToggle={toggle} /> : undefined} onSearch={onSearch} actions={topActions} scrolled={scrolled} title={pageTitle} brandOnPhone={!desktop} />
         {!embedded && <OfflineBar />}
         {/* the embedded preview is not a page: no landmark and no skip target, so a page never has two */}
         {embedded ? (

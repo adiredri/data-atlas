@@ -1,8 +1,11 @@
-import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
-import { Badge, Button, Callout, IsoNode, Ltr, QuizOption, SegmentedControl, TabPanel, Tabs, type QuizState } from '@/ui';
+import { useRef, useState } from 'react';
+import { Check, ClipboardCheck, Copy, Headphones, MessagesSquare, TriangleAlert } from 'lucide-react';
+import { Badge, Button, Callout, IsoNode, Ltr, QuizOption, SegmentedControl, TabPanel, Tabs, useDevice, type QuizState } from '@/ui';
+import { Panel } from '@/ui/Panel';
+import type { SideItem } from '@/ui/InnerSideMenu';
 import { buildRoleplayPrompt, LEVEL_LABEL, type RoleplayLevel } from '@/platform/tutor/scenarios/roleplay';
 import { Frame, Section } from './OrgFrame';
+import { ShellData } from './OrgWindow';
 import { useEnglish } from './data';
 import { levelForScore } from './lib';
 import { SpeakButton } from './speech';
@@ -23,6 +26,8 @@ function savedLevel(): RoleplayLevel | undefined {
 export default function EnglishPage() {
   const [tab, setTab] = useState('level');
   const check = useEnglish<EnglishLevelCheck>('level-check');
+  const device = useDevice();
+  if (device !== 'phone') return <EnglishWindow check={check} />;
   return (
     <Frame title="אנגלית עסקית" lead="אנגלית לפגישות ולעבודה: מבחן רמה קצר, הגייה של מונחים מקצועיים, חברים מטעים ותרגול שיחה. הביטויים של כל פגישה נמצאים בדף הפגישה." state={check}>
       {(lc) => (
@@ -47,7 +52,8 @@ export default function EnglishPage() {
   );
 }
 
-function LevelCheck({ lc }: { lc: EnglishLevelCheck }) {
+function LevelCheck({ lc, stepper = false }: { lc: EnglishLevelCheck; stepper?: boolean }) {
+  const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [level, setLevel] = useState<RoleplayLevel | undefined>(savedLevel);
   const closed = lc.questions.filter((q) => q.options && q.skill !== 'writing');
@@ -73,12 +79,35 @@ function LevelCheck({ lc }: { lc: EnglishLevelCheck }) {
           <IsoNode>{`${lc.levels[level]} תשובות נכונות. תרחישי התרגול ייפתחו ברמה הזו.`}</IsoNode>
         </Callout>
       )}
+      {stepper ? (
+        at < closed.length ? (
+          <div className="grid min-w-0 gap-3">
+            <p className="m-0 text-sm font-semibold text-t2 tabular-nums">{`שאלה ${at + 1} מתוך ${closed.length}`}</p>
+            <div className="h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true"><div className="h-full rounded-full bg-pri" style={{ width: `${((at + 1) / (closed.length + 1)) * 100}%` }} /></div>
+            <div className="max-w-prose rounded-lg border border-bd bg-s1 p-4 shadow-1">
+              {closed[at] && <Question key={closed[at].id} q={closed[at]} n={at + 1} chosen={answers[closed[at].id]} onPick={(k) => setAnswers((a) => ({ ...a, [closed[at]!.id]: k }))} />}
+            </div>
+          </div>
+        ) : (
+          <div className="grid min-w-0 gap-3">
+            <p className="m-0 text-sm font-semibold text-t2">השלב האחרון: כתיבה</p>
+            <div className="h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true"><div className="h-full w-full rounded-full bg-pri" /></div>
+            <div className="grid min-w-0 gap-3 lg:grid-cols-2 lg:items-start">
+              {writing.map((q) => (
+                <WritingTask key={q.id} q={q} />
+              ))}
+            </div>
+          </div>
+        )
+      ) : (
+        <>
       {/* two columns from 1024px: a question never stretches into a 1000px stripe, and the answer states stay inside their own card */}
       <div className="grid min-w-0 gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-start">
         {closed.map((q, i) => (
           <Question key={q.id} q={q} n={i + 1} chosen={answers[q.id]} onPick={(k) => setAnswers((a) => ({ ...a, [q.id]: k }))} />
         ))}
       </div>
+      <div data-spy="lv-writing" className="scroll-mt-4">
       <Section id="writing" title="כתיבה" hint="שתי משימות כתיבה. הן לא נספרות בציון, ואפשר לבדוק את עצמכם מול המחוון.">
         <div className="grid min-w-0 gap-3 lg:grid-cols-2 lg:items-start">
           {writing.map((q) => (
@@ -86,6 +115,15 @@ function LevelCheck({ lc }: { lc: EnglishLevelCheck }) {
           ))}
         </div>
       </Section>
+      </div>
+        </>
+      )}
+      {stepper && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="secondary" disabled={at === 0} onClick={() => setAt((n) => n - 1)}>הקודמת</Button>
+          {at < closed.length && <Button variant="secondary" disabled={answers[closed[at]?.id ?? ''] === undefined} onClick={() => setAt((n) => n + 1)}>{at === closed.length - 1 ? 'לשלב הכתיבה' : 'הבאה'}</Button>}
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-3">
         <Button disabled={!done} onClick={finish}>חשב את הרמה שלי</Button>
         <p role="status" className="text-sm text-t2">{done ? `${right} מתוך ${closed.length} נכונות` : `נותרו ${closed.filter((q) => answers[q.id] === undefined).length} שאלות`}</p>
@@ -101,7 +139,7 @@ function Question({ q, n, chosen, onPick }: { q: LevelQuestion; n: number; chose
     return i === chosen ? (right ? 'correct' : 'wrong') : right ? 'correct' : 'idle';
   };
   return (
-    <fieldset className="m-0 grid min-w-0 content-start gap-2 border-0 p-0">
+    <fieldset data-spy={`lv-${q.id}`} className="m-0 grid min-w-0 content-start gap-2 border-0 p-0 scroll-mt-4">
       <legend className="mb-1 text-md font-semibold [overflow-wrap:anywhere]"><span className="text-t2">{n}. </span><IsoNode>{q.q}</IsoNode></legend>
       {q.passage && <blockquote className="m-0 rounded-md border border-bd bg-s2 p-3 text-sm" dir="ltr"><Ltr>{q.passage}</Ltr></blockquote>}
       {q.say && (
@@ -245,4 +283,43 @@ function Frameless<T>({ state, children }: { state: ReturnType<typeof useEnglish
   if (state.status === 'loading') return <p className="text-sm text-t2" role="status">טוענים…</p>;
   if (state.status === 'error') return <p className="text-sm text-bad-ink">לא הצלחנו לטעון את התוכן. רעננו את הדף.</p>;
   return <>{children(state.data)}</>;
+}
+
+
+/** From 1024px (round 4, W5): one scrolling content of cards; the side menu lists the parts and their questions and follows the scroll. */
+function EnglishWindow({ check }: { check: ReturnType<typeof useEnglish<EnglishLevelCheck>> }) {
+  const root = useRef<HTMLDivElement>(null);
+  return (
+    <ShellData
+      state={check}
+      section="english"
+      title="אנגלית עסקית"
+      lead="אנגלית לפגישות ולעבודה: מבחן רמה קצר, הגייה של מונחים מקצועיים, חברים מטעים ותרגול שיחה. הביטויים של כל פגישה נמצאים בדף הפגישה."
+      contentRef={root}
+      contentLabel="אנגלית עסקית"
+      scrollSpy={root}
+      spyItems={() => {
+        const items: SideItem[] = [
+          { id: 'en-level', label: 'מבחן רמה', icon: <ClipboardCheck />, },
+          { id: 'en-pron', label: 'הגייה', icon: <Headphones /> },
+          { id: 'en-friends', label: 'חברים מטעים', icon: <TriangleAlert /> },
+          { id: 'en-scen', label: 'תרגול שיחה', icon: <MessagesSquare /> },
+        ];
+        return items;
+      }}
+    >
+      {(lc) => ({
+        content: (
+          <div className="grid min-w-0 gap-4 pe-1">
+            <Panel title="מבחן רמה" icon={<ClipboardCheck />} className="scroll-mt-4">
+              <div data-spy="en-level"><LevelCheck lc={lc} stepper /></div>
+            </Panel>
+            <Panel title="הגייה" icon={<Headphones />} className="scroll-mt-4"><div data-spy="en-pron"><Pronunciation /></div></Panel>
+            <Panel title="חברים מטעים" icon={<TriangleAlert />}><div data-spy="en-friends"><FalseFriends /></div></Panel>
+            <Panel title="תרגול שיחה" icon={<MessagesSquare />}><div data-spy="en-scen"><Scenarios /></div></Panel>
+          </div>
+        ),
+      })}
+    </ShellData>
+  );
 }

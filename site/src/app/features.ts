@@ -25,8 +25,6 @@ export interface ShellSlots {
   notifications: ComponentType;
   /** the profile block at the bottom of the desktop sidebar */
   sidebarProfile: ComponentType<{ collapsed?: boolean }>;
-  /** superseded by the avatar menu (D1): the shell no longer renders it; kept so existing manifests still type-check */
-  appearance: ComponentType;
 }
 
 export interface Registry {

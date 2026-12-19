@@ -35,7 +35,6 @@ const manifest: FeatureManifest = {
       path: '/arena/:id',
       area: 'arena',
       title: (p) => `שאלה ${p.id ?? ''}`,
-      crumbs: (p) => [{ label: 'זירה', to: '/arena' }, { label: p.id ?? '' }],
       component: lazyRoute(() => import('./ProblemPage')),
     },
   ],

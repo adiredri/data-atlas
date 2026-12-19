@@ -160,7 +160,7 @@ async function signedInBackend(page: Page, opts: { admin?: boolean } = {}) {
 async function login(page: Page) {
   await page.goto('/login');
   await ready(page);
-  await page.getByLabel('שם משתמש').fill('dana');
+  await page.getByLabel(/^שם משתמש\*?$/).fill('dana');
   await page.getByLabel(/^סיסמה\*?$/).fill('correct horse 1');
   await page.locator('#main-content').getByRole('button', { name: 'התחברות', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);

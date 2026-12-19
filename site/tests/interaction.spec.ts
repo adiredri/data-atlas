@@ -24,16 +24,16 @@ test('a deep link loads directly (SPA rewrite) and unknown paths show not-found'
 test.describe('desktop', () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
-  test('sidebar shows 11 areas and navigates without a full reload', async ({ page }) => {
+  test('sidebar shows 12 areas and navigates without a full reload', async ({ page }) => {
     await page.goto('/');
     await ready(page);
     const nav = page.getByRole('navigation', { name: 'אזורי האתר' });
-    await expect(nav.getByRole('link')).toHaveCount(11);
+    await expect(nav.getByRole('link')).toHaveCount(12);
     await page.evaluate(() => ((window as unknown as { __marker: number }).__marker = 1));
     await nav.getByRole('link', { name: 'SQL' }).click();
-    await expect(page).toHaveURL(/\/sql$/);
-    // with the content bundle built the academy shows; without it the page shows its load-error state
-    await expect(page.getByRole('heading', { name: 'אקדמיית SQL', exact: true }).or(page.getByText('לא הצלחנו לטעון את האקדמיה'))).toBeVisible();
+    // the SQL academy is now a filter of the path map (round 4): /sql opens /path?t=sql
+    await expect(page).toHaveURL(/\/path\?t=sql$/);
+    await expect(page.getByRole('heading', { level: 1, name: /מפת הלמידה/ })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'SQL' })).toHaveAttribute('aria-current', 'page');
     expect(await page.evaluate(() => (window as unknown as { __marker?: number }).__marker)).toBe(1);
   });
@@ -63,14 +63,17 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test('the theme is chosen in the accessibility panel, not in the avatar menu', async ({ page }) => {
+  test('day / night is the last row of the avatar menu, and the accessibility panel has it too', async ({ page }) => {
     await page.goto('/');
     await ready(page);
     await page.getByRole('button', { name: 'התחברות והגדרות' }).click();
-    await expect(page.getByRole('button', { name: 'לילה' })).toHaveCount(0);
-    await page.getByRole('menuitem', { name: /נראות ונגישות/ }).click();
-    await page.getByRole('radio', { name: 'לילה' }).click();
+    await page.getByRole('button', { name: 'לילה' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'התחברות והגדרות' }).click();
+    await page.getByRole('menuitem', { name: /נראות ונגישות/ }).click();
+    await page.getByRole('radio', { name: 'יום' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
   test('tabs: in RTL the left arrow moves forward', async ({ page }) => {
@@ -133,7 +136,7 @@ test.describe('phone', () => {
   test('every tap target in the bars is at least 44px', async ({ page }) => {
     await page.goto('/');
     await ready(page);
-    const boxes = await page.locator('nav[aria-label="ניווט ראשי"] a, header button').evaluateAll((els) =>
+    const boxes = await page.locator('nav[aria-label="ניווט ראשי"] a, header:not(main header) button').evaluateAll((els) =>
       els.map((e) => {
         const r = e.getBoundingClientRect();
         return { w: Math.round(r.width), h: Math.round(r.height) };

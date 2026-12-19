@@ -1,5 +1,24 @@
 import { useState, type ReactNode } from 'react';
-import { Briefcase, ChartNoAxesColumn, Check, ChevronDown, Cloud, Compass, Download, Factory, GitBranch, Layers, Lock, Play, Shield, ShieldCheck, Zap, Rocket, Timer, Activity } from 'lucide-react';
+import {
+  Briefcase,
+  ChartNoAxesColumn,
+  Check,
+  ChevronDown,
+  Cloud,
+  Compass,
+  Download,
+  Factory,
+  GitBranch,
+  Layers,
+  Lock,
+  Play,
+  Shield,
+  ShieldCheck,
+  Zap,
+  Rocket,
+  Timer,
+  Activity,
+} from 'lucide-react';
 import { AppLink, Button, IconEnter, IconExpand, IsoNode, Menu, ProgressRing, cn, type MenuEntry } from '@/ui';
 import { DoneCheck, Tile, type TileTone } from '@/ui/kit';
 import { ROLE_TRACKS } from './curriculum';
@@ -67,7 +86,19 @@ export function ModuleProgress({ s }: { s: Station }) {
 }
 
 /** The stages as a stepper: a node per stage on one line, the current one navy with a halo, finished ones green. */
-export function StageStepper({ columns, current, selected, onSelect, bare = false }: { columns: MapColumn[]; current: string | null; selected: string; onSelect: (stageId: string) => void; bare?: boolean }) {
+export function StageStepper({
+  columns,
+  current,
+  selected,
+  onSelect,
+  bare = false,
+}: {
+  columns: MapColumn[];
+  current: string | null;
+  selected: string;
+  onSelect: (stageId: string) => void;
+  bare?: boolean;
+}) {
   return (
     <ol className={cn('m-0 flex list-none', !bare && 'rounded-xl bg-s1 p-4 shadow-1 lg:p-5')} aria-label="שלבי המסלול">
       {columns.map((c, i) => {
@@ -76,19 +107,113 @@ export function StageStepper({ columns, current, selected, onSelect, bare = fals
         const isSel = c.stage.id === selected;
         return (
           <li key={c.stage.id} className="relative flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-            {i < columns.length - 1 && <span aria-hidden="true" className={cn('absolute start-1/2 top-4 h-1 w-full -translate-y-1/2 rounded-full', st === 'done' ? 'bg-ok' : 'bg-fill')} />}
-            <button type="button" onClick={() => onSelect(c.stage.id)} aria-current={isSel ? 'step' : undefined} className="relative z-10 grid justify-items-center gap-2 motion-spring">
+            {i < columns.length - 1 && (
+              <span
+                aria-hidden="true"
+                className={cn('absolute start-1/2 top-4 h-1 w-full -translate-y-1/2 rounded-full', st === 'done' ? 'bg-ok' : 'bg-fill')}
+              />
+            )}
+            <button
+              type="button"
+              onClick={() => onSelect(c.stage.id)}
+              aria-current={isSel ? 'step' : undefined}
+              className="relative z-10 grid justify-items-center gap-2 motion-spring"
+            >
               <StageNode state={st} selected={isSel} />
               <span className={cn('text-md leading-tight', isSel || st === 'current' ? 'font-bold text-t1' : 'font-semibold text-t2')}>
                 שלב {c.index} · {c.stage.he}
               </span>
-              <span className="text-sm text-t2">
-                {st === 'current' ? `${done} מתוך ${c.stations.length} · עכשיו` : `${c.stations.length} פרקים`}
+              <span className="text-sm text-t2">{st === 'current' ? `${done} מתוך ${c.stations.length} · עכשיו` : `${c.stations.length} פרקים`}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/**
+ * The learning map as a vertical line (round 4, W2): a node per stage, top to bottom, the cross-cutting topics last. It sits on the
+ * start side of the path dashboard, so you always see where you are. A stage button picks the stage whose chapters the next container lists.
+ */
+export function StageMap({
+  columns,
+  current,
+  selected,
+  onSelect,
+  crossCount,
+  crossSelected,
+  onSelectCross,
+}: {
+  columns: MapColumn[];
+  current: string | null;
+  selected: string;
+  onSelect: (stageId: string) => void;
+  crossCount: number;
+  crossSelected: boolean;
+  onSelectCross: () => void;
+}) {
+  return (
+    <ol className="m-0 grid list-none gap-0 p-3" aria-label="מפת הלמידה">
+      {columns.map((c, i) => {
+        const st = stageState(c, current);
+        const done = c.stations.filter((s) => s.state === 'done').length;
+        const isSel = !crossSelected && c.stage.id === selected;
+        return (
+          <li key={c.stage.id} className="relative">
+            {i < columns.length - 1 && (
+              <span
+                aria-hidden="true"
+                className={cn('absolute start-6 top-10 bottom-0 w-1 -translate-x-1/2 rounded-full rtl:translate-x-1/2', st === 'done' ? 'bg-ok' : 'bg-fill')}
+              />
+            )}
+            <button
+              type="button"
+              onClick={() => onSelect(c.stage.id)}
+              aria-current={isSel ? 'step' : undefined}
+              className={cn(
+                'relative z-10 flex min-h-16 w-full items-start gap-3 rounded-md border-0 px-2 py-2 text-start motion-spring',
+                isSel ? 'bg-pri-s sel-mark' : 'bg-transparent hover:bg-fill-2',
+              )}
+            >
+              <StageNode state={st} selected={isSel} />
+              <span className="grid min-w-0 flex-1 gap-0.5 pt-0.5">
+                <span className={cn('text-base leading-tight', isSel || st === 'current' ? 'font-bold text-t1' : 'font-semibold text-t2')}>
+                  שלב {c.index} · {c.stage.he}
+                </span>
+                <span className="text-sm text-t2">
+                  {st === 'current' ? `${done} מתוך ${c.stations.length} · עכשיו` : st === 'done' ? 'הושלם' : `${c.stations.length} פרקים`}
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                className={cn('mt-1 shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums', st === 'done' ? 'bg-ok text-on-sys' : st === 'current' ? 'bg-pri text-on-pri' : 'bg-fill text-t2')}
+              >
+                {done}/{c.stations.length}
               </span>
             </button>
           </li>
         );
       })}
+      {crossCount > 0 && (
+        <li className="relative mt-1 border-t border-bd pt-2">
+          <button
+            type="button"
+            onClick={onSelectCross}
+            aria-current={crossSelected ? 'step' : undefined}
+            className={cn(
+              'flex min-h-14 w-full items-center gap-3 rounded-md border-0 px-2 py-2 text-start motion-spring',
+              crossSelected ? 'bg-pri-s sel-mark' : 'bg-transparent hover:bg-fill-2',
+            )}
+          >
+            <Tile icon={STAGE_VIS.cross!.icon} tone="gray" size="s" className="rounded-full" />
+            <span className="grid min-w-0 flex-1">
+              <span className="text-base font-semibold">נושאים חוצים</span>
+              <span className="text-sm text-t2">{crossCount} פרקים בכל השלבים</span>
+            </span>
+          </button>
+        </li>
+      )}
     </ol>
   );
 }
@@ -116,13 +241,15 @@ function ModuleMenuRow({ s, selected }: { s: Station; selected: boolean }) {
 
 function MenuGroup({ id, title, hint, stations, selId }: { id: string; title: string; hint?: string; stations: Station[]; selId: string }) {
   return (
-    <section aria-labelledby={id} className="grid content-start gap-1">
-      <div className="px-3 pt-1">
-        <h2 id={id} className="text-base font-bold">
-          {title}
-        </h2>
-        {hint && <p className="text-sm text-t2">{hint}</p>}
-      </div>
+    <section aria-labelledby={title ? id : undefined} className="grid content-start gap-1">
+      {title && (
+        <div className="px-3 pt-1">
+          <h2 id={id} className="text-base font-bold">
+            {title}
+          </h2>
+          {hint && <p className="text-sm text-t2">{hint}</p>}
+        </div>
+      )}
       <ul className="m-0 grid list-none gap-0.5 p-0">
         {stations.map((s) => (
           <li key={s.module.id}>
@@ -138,9 +265,12 @@ function MenuGroup({ id, title, hint, stations, selId }: { id: string; title: st
  * The side menu of the path screen (desktop): the chapters of the stage chosen in the stepper, then the cross-cutting topics,
  * always in reach and never a section at the bottom of the page. It stays on screen while the chapter's lessons scroll.
  */
-export function ModuleSideMenu({ column, cross, selId }: { column: MapColumn | undefined; cross: Station[]; selId: string }) {
+export function ModuleSideMenu({ column, cross, selId, bare = false }: { column: MapColumn | undefined; cross: Station[]; selId: string; bare?: boolean }) {
   return (
-    <nav aria-label="תפריט הפרקים" className="grid content-start gap-3 rounded-xl bg-s1 p-2 shadow-1 lg:sticky lg:top-sticky lg:max-h-pane-h lg:overflow-y-auto">
+    <nav
+      aria-label="תפריט הפרקים"
+      className={cn('grid content-start gap-3 p-2', !bare && 'rounded-xl bg-s1 shadow-1 lg:sticky lg:top-sticky lg:max-h-pane-h lg:overflow-y-auto')}
+    >
       {column && <MenuGroup id="menu-stage" title={`שלב ${column.index} · ${column.stage.he}`} stations={column.stations} selId={selId} />}
       {column && cross.length > 0 && <hr className="mx-3 border-0 border-t border-bd" />}
       {cross.length > 0 && <MenuGroup id="menu-cross" title="נושאים חוצים" hint="עוברים דרך כל השלבים" stations={cross} selId={selId} />}
@@ -178,7 +308,8 @@ export function LessonList({ module: m, p, nextLessonId }: { module: PathModule;
 
 function LessonMark({ state, next, index }: { state: 'new' | 'inprogress' | 'done'; next: boolean; index: number }) {
   if (state === 'done') return <DoneCheck className="size-7 bg-pri" />;
-  if (next) return (
+  if (next)
+    return (
       <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-pri text-on-pri">
         <Play className="size-3.5 fill-current" />
       </span>
@@ -191,12 +322,30 @@ function LessonMark({ state, next, index }: { state: 'new' | 'inprogress' | 'don
 }
 
 /** Phone: a module as an accordion card (K-15). */
-export function ModuleAccordion({ s, p, nextLessonId, open, onToggle }: { s: Station; p: ProgressState; nextLessonId: string | null; open: boolean; onToggle: () => void }) {
+export function ModuleAccordion({
+  s,
+  p,
+  nextLessonId,
+  open,
+  onToggle,
+}: {
+  s: Station;
+  p: ProgressState;
+  nextLessonId: string | null;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const v = visOf(s.module);
   const panel = `mod-${s.module.id}`;
   return (
     <div className="min-w-0 overflow-hidden rounded-xl bg-s1 shadow-1">
-      <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={panel} className="flex min-h-touch w-full items-center gap-3 px-4 py-3 text-start">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={panel}
+        className="flex min-h-touch w-full items-center gap-3 px-4 py-3 text-start"
+      >
         <Tile icon={v.icon} tone={v.tone} />
         <span className="min-w-0 flex-1">
           <b className="line-clamp-2 leading-snug">
@@ -232,7 +381,21 @@ export function ModuleAccordion({ s, p, nextLessonId, open, onToggle }: { s: Sta
 }
 
 /** Phone: one stage on the vertical line. Finished stages fold to a header; the current one is open. */
-export function StageTimeline({ columns, cross, current, p, nextLessonId, selectedModule }: { columns: MapColumn[]; cross: Station[]; current: string | null; p: ProgressState; nextLessonId: string | null; selectedModule: string }) {
+export function StageTimeline({
+  columns,
+  cross,
+  current,
+  p,
+  nextLessonId,
+  selectedModule,
+}: {
+  columns: MapColumn[];
+  cross: Station[];
+  current: string | null;
+  p: ProgressState;
+  nextLessonId: string | null;
+  selectedModule: string;
+}) {
   const [openStage, setOpenStage] = useState<Record<string, boolean>>({});
   const [openMod, setOpenMod] = useState<string | null>(selectedModule);
   const [openCross, setOpenCross] = useState(() => cross.some((s) => s.module.id === selectedModule));
@@ -244,22 +407,32 @@ export function StageTimeline({ columns, cross, current, p, nextLessonId, select
         const done = c.stations.filter((s) => s.state === 'done').length;
         return (
           <li key={c.stage.id} className="relative grid gap-3 ps-0">
-            <button type="button" aria-expanded={open} onClick={() => setOpenStage((o) => ({ ...o, [c.stage.id]: !open }))} className="flex min-h-touch items-center gap-3 text-start">
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setOpenStage((o) => ({ ...o, [c.stage.id]: !open }))}
+              className="flex min-h-touch items-center gap-3 text-start"
+            >
               <StageNode state={st} />
               <span className="min-w-0 flex-1">
                 <b className={cn('text-md', st === 'upcoming' && 'text-t2')}>
                   שלב {c.index} · {c.stage.he}
                 </b>
-                <span className="block text-sm text-t2">
-                  {st === 'current' ? `${done} מתוך ${c.stations.length} · עכשיו` : `${c.stations.length} פרקים`}
-                </span>
+                <span className="block text-sm text-t2">{st === 'current' ? `${done} מתוך ${c.stations.length} · עכשיו` : `${c.stations.length} פרקים`}</span>
               </span>
               <ChevronDown aria-hidden="true" className={cn('size-5 text-t3 transition-transform duration-300 ease-spring', open ? 'rotate-0' : 'rotate-90')} />
             </button>
             {open && (
               <div className="grid gap-3">
                 {c.stations.map((s) => (
-                  <ModuleAccordion key={s.module.id} s={s} p={p} nextLessonId={nextLessonId} open={openMod === s.module.id} onToggle={() => setOpenMod(openMod === s.module.id ? null : s.module.id)} />
+                  <ModuleAccordion
+                    key={s.module.id}
+                    s={s}
+                    p={p}
+                    nextLessonId={nextLessonId}
+                    open={openMod === s.module.id}
+                    onToggle={() => setOpenMod(openMod === s.module.id ? null : s.module.id)}
+                  />
                 ))}
               </div>
             )}
@@ -268,23 +441,28 @@ export function StageTimeline({ columns, cross, current, p, nextLessonId, select
       })}
       {cross.length > 0 && (
         <li className="relative grid gap-3">
-          <button
-            type="button"
-            aria-expanded={openCross}
-            onClick={() => setOpenCross(!openCross)}
-            className="flex min-h-touch items-center gap-3 text-start"
-          >
+          <button type="button" aria-expanded={openCross} onClick={() => setOpenCross(!openCross)} className="flex min-h-touch items-center gap-3 text-start">
             <Tile icon={STAGE_VIS.cross!.icon} tone="gray" size="s" className="rounded-full" />
             <span className="min-w-0 flex-1">
               <b className="text-md">נושאים חוצים</b>
               <span className="block text-sm text-t2">{cross.length} פרקים שעוברים דרך כל השלבים</span>
             </span>
-            <ChevronDown aria-hidden="true" className={cn('size-5 text-t3 transition-transform duration-300 ease-spring', openCross ? 'rotate-0' : 'rotate-90')} />
+            <ChevronDown
+              aria-hidden="true"
+              className={cn('size-5 text-t3 transition-transform duration-300 ease-spring', openCross ? 'rotate-0' : 'rotate-90')}
+            />
           </button>
           {openCross && (
             <div className="grid gap-3">
               {cross.map((s) => (
-                <ModuleAccordion key={s.module.id} s={s} p={p} nextLessonId={nextLessonId} open={openMod === s.module.id} onToggle={() => setOpenMod(openMod === s.module.id ? null : s.module.id)} />
+                <ModuleAccordion
+                  key={s.module.id}
+                  s={s}
+                  p={p}
+                  nextLessonId={nextLessonId}
+                  open={openMod === s.module.id}
+                  onToggle={() => setOpenMod(openMod === s.module.id ? null : s.module.id)}
+                />
               ))}
             </div>
           )}

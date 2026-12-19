@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BookOpen, Layers, TriangleAlert } from 'lucide-react';
+import { BookOpen, Clock3, Code2, Gauge, Layers, Lightbulb, MapPin, Shuffle, TriangleAlert } from 'lucide-react';
+import { Tile, type TileTone } from '@/ui/kit';
 import { AppLink, Button, EmptyState, IconBack, IconEnter, IsoNode, Ltr, SkeletonBlock } from '@/ui';
 import { cn } from '@/ui/cn';
 import '@/features/lesson/prose.css';
@@ -25,9 +26,9 @@ export function BackToLibrary() {
 /** A soft card with a small grey label above its content (board P-18). */
 function Block({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
   return (
-    <section aria-label={label} className={cn('grid gap-1.5 rounded-lg border border-bd bg-s1 p-3 shadow-1 sm:p-4', className)}>
-      <h2 className="text-sm font-semibold text-t2">{label}</h2>
-      {children}
+    <section aria-label={label} className={cn('overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
+      <h2 className="m-0 flex min-h-10 items-center border-b border-bd bg-fill-2 px-4 py-1.5 text-sm font-semibold text-t2">{label}</h2>
+      <div className="grid gap-1.5 p-4">{children}</div>
     </section>
   );
 }
@@ -78,7 +79,7 @@ export function TermView({ id }: { id: string }) {
       <div className="entry-cols mx-auto grid min-w-0 max-w-entry grid-cols-[minmax(0,1fr)] gap-4 @3xl:items-start @3xl:gap-x-6">
         <header className="entry-head grid justify-items-center gap-2 text-center @3xl:col-span-2 @3xl:flex @3xl:items-center @3xl:gap-5 @3xl:text-start">
           <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="lg" solid />
-          <div className="grid min-w-0 justify-items-center gap-2 @3xl:justify-items-start">
+          <div className="grid min-w-0 justify-items-center gap-2 @3xl:flex-1 @3xl:justify-items-start">
             <div className="grid gap-0.5">
               <h1 className="font-display text-2xl leading-tight font-bold lg:text-3xl">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
               {!sameName(t) && (logo ? <div className="text-md text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-mono text-sm text-t2">{t.en}</Ltr>)}
@@ -111,14 +112,6 @@ export function TermView({ id }: { id: string }) {
             </p>
           </Block>
 
-          <div className="flex justify-center @3xl:justify-start">
-            <AppLink to={`/progress/review?add=${encodeURIComponent(t.id)}`} className="no-underline">
-              <Button tabIndex={-1} variant="secondary" icon={<Layers className="size-4" aria-hidden="true" />}>
-                הוסף לחזרות מרווחות
-              </Button>
-            </AppLink>
-          </div>
-
           {(t.has_long || t.long) && <Extended id={t.id} />}
         </div>
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 empty:hidden">
@@ -126,9 +119,37 @@ export function TermView({ id }: { id: string }) {
           <Lessons term={t} />
           <AlsoIn id={t.id} />
         </div>
+        <div className="flex justify-center border-t border-bd pt-4 @3xl:col-span-2">
+          <AppLink to={`/progress/review?add=${encodeURIComponent(t.id)}`} className="no-underline">
+            <Button tabIndex={-1} variant="secondary" icon={<Layers className="size-4" aria-hidden="true" />}>
+              הוסף לחזרות מרווחות
+            </Button>
+          </AppLink>
+        </div>
       </div>
     </article>
   );
+}
+
+/** The icon and colour of each fixed section of an extended entry, so "what is it / when to use / example" read as separate cards. */
+const SECTION: Record<string, { icon: React.ReactNode; tone: TileTone }> = {
+  'מה זה': { icon: <Lightbulb />, tone: 'blue' },
+  'מתי משתמשים': { icon: <Clock3 />, tone: 'green' },
+  'דוגמה': { icon: <Code2 />, tone: 'orange' },
+  'חלופות': { icon: <Shuffle />, tone: 'purple' },
+  'עלות ומורכבות': { icon: <Gauge />, tone: 'red' },
+  'איפה זה בפרויקט': { icon: <MapPin />, tone: 'teal' },
+};
+
+/** Splits the entry's html at its H2 headings: [{ title, html }]. Text before the first heading gets no title. */
+function sections(html: string): Array<{ title: string; html: string }> {
+  return html
+    .split(/(?=<h2[\s>])/)
+    .map((part) => {
+      const m = /^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(part);
+      return m ? { title: m[1]!.replace(/<[^>]+>/g, '').trim(), html: part.slice(m[0].length) } : { title: '', html: part };
+    })
+    .filter((x) => x.html.trim() !== '' || x.title !== '');
 }
 
 function Extended({ id }: { id: string }) {
@@ -136,9 +157,24 @@ function Extended({ id }: { id: string }) {
   if (entry.status === 'loading') return <SkeletonBlock lines={5} />;
   if (entry.status === 'failed' || !entry.value) return <p className="text-t2">לא הצלחנו לטעון את הערך המורחב.</p>;
   return (
-    <section aria-label="הערך המורחב" className="rounded-lg border border-bd bg-s1 p-3 shadow-1 sm:p-4">
-      <LinkedHtml html={entry.value.html} selfId={id} className="atlas-prose library-entry" />
-    </section>
+    <>
+      {sections(entry.value.html).map((sec, i) => {
+        const look = SECTION[sec.title];
+        return (
+          <section key={i} aria-label={sec.title || 'הערך המורחב'} className="overflow-hidden rounded-lg border border-bd bg-s1 shadow-1">
+            {sec.title && (
+              <header className="flex min-h-12 items-center gap-3 border-b border-bd bg-fill-2 px-4 py-2">
+                <Tile icon={look?.icon ?? <BookOpen />} tone={look?.tone ?? 'gray'} size="s" />
+                <h2 className="m-0 text-base font-semibold leading-snug text-t1">{sec.title}</h2>
+              </header>
+            )}
+            <div className="p-4">
+              <LinkedHtml html={sec.html} selfId={id} className="atlas-prose library-entry" />
+            </div>
+          </section>
+        );
+      })}
+    </>
   );
 }
 

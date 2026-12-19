@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useLocation } from 'react-router';
 import { CheckCheck, Lightbulb, Play, RotateCcw, TriangleAlert } from 'lucide-react';
 import {
   AppLink,
@@ -17,6 +18,7 @@ import {
   SegmentedControl,
   Page,
   PhoneNavBar,
+  cn,
   Sheet,
   SkeletonBlock,
   TabPanel,
@@ -37,6 +39,7 @@ import { loadDraft, recordAttempt, recordHint, recordInterview, saveDraft, usePr
 import { RichText } from './RichText';
 import { emitSubmit } from '@/features/social/challenge';
 import { ProblemBanner, ProblemDiscussion } from '@/features/social/ProblemSocial';
+import { ArenaWindow } from './ArenaWindow';
 import { SchemaPanel } from './SchemaPanel';
 import { SqlEditor } from './SqlEditor';
 import { GitPractice } from '@/features/git/GitPractice';
@@ -55,6 +58,20 @@ const roundBtn =
   'motion-spring hover-lift grid size-9 place-items-center rounded-full bg-fill text-t1 no-underline shadow-1 lg:size-ctl';
 
 export default function ProblemPage({ params }: { params: Params }) {
+  const device = useDevice();
+  const body = <ProblemLoader params={params} embedded={device !== 'phone'} />;
+  // from 1024px an exercise opens inside the arena window (round 4, W3): the filters and the list stay in the side menu
+  if (device === 'phone') return body;
+  return (
+    <Page kind="split" className="pb-6 lg:pb-0">
+      <ArenaWindow current={params.id ?? ''} bare>
+        {body}
+      </ArenaWindow>
+    </Page>
+  );
+}
+
+function ProblemLoader({ params, embedded }: { params: Params; embedded: boolean }) {
   const id = params.id ?? '';
   const [tick, setTick] = useState(0);
   const data = useAsync(`${id}:${tick}`, loadArenaProblems);
@@ -77,11 +94,12 @@ export default function ProblemPage({ params }: { params: Params }) {
         }
       />
     );
-  return <ProblemView key={problem.id} problem={problem} list={data.value} />;
+  return <ProblemView key={problem.id} problem={problem} list={data.value} embedded={embedded} />;
 }
 
-function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProblem[] }) {
+function ProblemView({ problem, list, embedded = false }: { problem: ArenaProblem; list: ArenaProblem[]; embedded?: boolean }) {
   const device = useDevice();
+  const { search } = useLocation();
   const records = useProgress();
   const rec = records[problem.id];
   const meta = useMemo(() => ({ difficulty: problem.difficulty, ...(problem.topics[0] ? { topic: problem.topics[0] } : {}) }), [problem]);
@@ -351,7 +369,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   const editorSection = isGit ? (
     <GitPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
   ) : (
-    <section aria-label="עורך ותוצאה" className="flex min-w-0 flex-col gap-3 @pane:sticky @pane:top-sticky @pane:h-pane-h">
+    <section aria-label="עורך ותוצאה" className={cn('flex min-w-0 flex-col gap-3', embedded ? '@q-sm:h-full @q-sm:min-h-0' : '@pane:sticky @pane:top-sticky @pane:h-pane-h')}>
       {loadingLine}
       <SqlEditor
         filename={isPy ? 'solution.py' : 'query.sql'}
@@ -365,8 +383,8 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
         onFocusChange={onEditorFocus}
         bodyRef={editorBody}
         bodyHeight={resizable ? editorRem : null}
-        {...(resizable && editorRem === null ? { bodyClassName: '@pane:min-h-editor' } : {})}
-        className="flex flex-col @pane:min-h-0 @pane:flex-1"
+        {...(resizable && editorRem === null ? { bodyClassName: embedded ? '@q-sm:min-h-24 @q-sm:grow-[3] @q-sm:basis-0' : '@pane:min-h-editor' } : {})}
+        className={cn('flex flex-col', embedded ? '@q-sm:min-h-0 @q-sm:flex-1' : '@pane:min-h-0 @pane:flex-1')}
       >
         {resizable && (
           <Splitter
@@ -381,7 +399,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
             className="bg-code-bg"
           />
         )}
-        <div className="bg-s1 @pane:min-h-0 @pane:flex-1 @pane:overflow-auto">
+        <div className={cn('bg-s1', embedded ? '@q-sm:min-h-0 @q-sm:flex-[2] @q-sm:overflow-auto' : '@pane:min-h-0 @pane:flex-1 @pane:overflow-auto')}>
           <ResultPanel
             {...(lastRun
               ? {
@@ -417,6 +435,85 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
       </div>
     </section>
   );
+
+  if (embedded) {
+    // the exercise inside the arena window: a compact top row, the question column and the editor column each scroll on their own
+    const crumb = `${LANG_LABEL[problem.lang]} · ${String(problem.number).padStart(3, '0')}`;
+    return (
+      <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:overflow-y-auto">
+        <div className="cq flex min-h-0 min-w-0 flex-1 flex-col gap-3 p-3 lg:h-full">
+          <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h1 className="m-0 min-w-0 text-balance text-lg font-semibold leading-snug">
+              <IsoNode>{problem.title}</IsoNode>
+            </h1>
+            <span className="flex flex-wrap items-center gap-1.5">
+              <DifficultyPill difficulty={problem.difficulty} />
+              {problem.topics.slice(0, 3).map((t) => (
+                <Chip key={t}>{topicLabel(t)}</Chip>
+              ))}
+              {problem.interview && <Badge tone="vio">שאלת ראיון</Badge>}
+              {solved && (
+                <Chip tone="ok" dot>
+                  {rec?.assisted ? 'נפתר עם עזרה' : 'נפתר'}
+                </Chip>
+              )}
+            </span>
+            <nav aria-label="בין שאלות" className="ms-auto flex items-center gap-2">
+              <span className="text-sm font-semibold text-t2 [direction:ltr]">{crumb}</span>
+              {prev ? (
+                <AppLink to={`/arena/${prev.id}${search}`} aria-label={`שאלה ${prev.number}`} className={roundBtn}>
+                  <IconBack className="size-5" />
+                </AppLink>
+              ) : null}
+              {next ? (
+                <AppLink to={`/arena/${next.id}${search}`} aria-label={`שאלה ${next.number}`} className={roundBtn}>
+                  <IconForward className="size-5" />
+                </AppLink>
+              ) : null}
+            </nav>
+          </header>
+          {interviewing && <InterviewBar left={left} total={total} onGiveUp={() => finishInterview('gave_up', false)} />}
+          <div
+            ref={splitBox}
+            style={{ '--stmt': `${stmtPct ?? STMT_DEFAULT}%` } as CSSProperties}
+            className="grid min-h-0 flex-1 gap-3 @q-sm:grid-cols-[var(--stmt)_auto_minmax(0,1fr)]"
+          >
+            <div className="grid min-w-0 content-start gap-4 @q-sm:min-h-0 @q-sm:overflow-y-auto @q-sm:pe-2">
+              <ProblemBanner problemId={problem.id} />
+              {mode === 'done' && result && <InterviewSummary result={result} minutes={INTERVIEW_MINUTES[problem.difficulty]} onClose={() => setMode('off')} />}
+              {solved && mode !== 'running' && (
+                <SolvedBanner
+                  assisted={Boolean(rec?.assisted)}
+                  nextTo={next ? `/arena/${next.id}${search}` : null}
+                  onExplain={() => {
+                    setTab('solution');
+                    setHelpOpen(true);
+                  }}
+                />
+              )}
+              {showIntro && <InterviewIntro embedded minutes={INTERVIEW_MINUTES[problem.difficulty]} onStart={startInterview} />}
+              {statement}
+              <ProblemDiscussion problemId={problem.id} />
+            </div>
+            <div className="hidden @q-sm:flex @q-sm:min-h-0">
+              <Splitter
+                orientation="columns"
+                label="שינוי הרוחב בין השאלה לעורך"
+                min={STMT_MIN}
+                max={STMT_MAX}
+                basis={splitBox}
+                value={stmtPct ?? STMT_DEFAULT}
+                getBase={() => stmtPct ?? STMT_DEFAULT}
+                onChange={setStmtPct}
+                onReset={() => setStmtPct(null)}
+              />
+            </div>
+            <div className="flex min-h-0 min-w-0 flex-col">{editorSection}</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <Page kind="split" className="cq pb-6">

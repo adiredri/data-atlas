@@ -1,12 +1,11 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Direction } from 'radix-ui';
-import { BrowserRouter, Link, Navigate, useLocation, useNavigate } from 'react-router';
+import { BrowserRouter, HashRouter, Link, Navigate, useLocation, useNavigate } from 'react-router';
 import type { MouseEvent } from 'react';
 import { LogIn } from 'lucide-react';
 import {
   AppShell,
   BrandMark,
-  Breadcrumbs,
   DeviceProvider,
   IconButton,
   LinkProvider,
@@ -18,12 +17,12 @@ import {
 } from '@/ui';
 import { useAuth } from '@/platform/auth/store';
 import { isGateOpen, welcomeUrl } from '@/platform/auth/gate';
-import { AREA_BY_PATH, RESERVED_PAGES, SIDEBAR_ITEMS, TAB_ITEMS } from './areas';
+import { AREA_BY_ID, AREA_BY_PATH, RESERVED_PAGES, SIDEBAR_ITEMS, TAB_ITEMS } from './areas';
 import { registry } from './features';
 import { navProvider } from './navSearch';
 import { AreaPlaceholder, NotFound } from './pages/Placeholders';
 import { PageErrorBoundary } from './PageErrorBoundary';
-import { matchRoute, normalizePath, resolveTitle } from './router';
+import { matchRoute, normalizePath, resolveBarTitle, resolveTitle } from './router';
 import { transitionKind, withTransition } from './transition';
 
 const SITE = 'אטלס הדאטה';
@@ -132,6 +131,8 @@ function Shell() {
   }, []);
 
   const title = matched ? resolveTitle(matched) : (area?.label ?? reserved?.label ?? 'הדף לא נמצא');
+  const barTitle = matched ? resolveBarTitle(matched) : title;
+  const activeAreaDef = AREA_BY_ID.get(matched ? (matched.def.area ?? '') : (area?.id ?? reserved?.area ?? ''));
   const stableKey = matched?.def.stableKey;
   const lastStable = useRef<string | undefined>(undefined);
   useEffect(() => {
@@ -149,7 +150,9 @@ function Shell() {
     document.getElementById('main-content')?.focus({ preventScroll: true });
   }, [path, title, stableKey]);
 
-  const activeArea = matched ? matched.def.area : (area?.id ?? reserved?.area ?? null);
+  // /sql, /python and /git open the path map with a topic filter (/path?t=sql): the sidebar keeps that academy as the current item
+  const topic = path === '/path' ? new URLSearchParams(search).get('t') : null;
+  const activeArea = topic === 'sql' || topic === 'python' || topic === 'git' ? topic : matched ? matched.def.area : (area?.id ?? reserved?.area ?? null);
   const crumbs = matched?.def.crumbs?.(matched.params);
   const onSelect = useCallback((r: SearchResult) => navigate(isInternalPath(r.to) ? r.to : '/'), [navigate]);
 
@@ -208,8 +211,8 @@ function Shell() {
         sidebarFooter={SidebarProfile ? <SidebarProfile /> : undefined}
         collapsedFooter={SidebarProfile ? <SidebarProfile collapsed /> : undefined}
         scrolled={scrolled}
+        pageTitle={{ label: barTitle, icon: activeAreaDef?.icon, tone: activeAreaDef?.tone, crumbs: crumbs?.slice(0, -1).filter((c) => c.to) }}
       >
-        {crumbs && <Breadcrumbs items={crumbs} className="mb-3 max-lg:hidden" />}
         <PageErrorBoundary key={matched?.def.stableKey ?? pathname}>
           <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
         </PageErrorBoundary>
@@ -227,9 +230,12 @@ function Shell() {
 }
 
 
+// the design review board serves a static copy with no server behind it, so it routes by #hash
+const Router = import.meta.env.VITE_PROTO ? HashRouter : BrowserRouter;
+
 export function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <LinkProvider render={renderLink}>
         <Direction.Provider dir="rtl">
           <DeviceProvider>
@@ -239,6 +245,6 @@ export function App() {
           </DeviceProvider>
         </Direction.Provider>
       </LinkProvider>
-    </BrowserRouter>
+    </Router>
   );
 }

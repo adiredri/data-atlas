@@ -1,6 +1,7 @@
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { Eye, EyeOff, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { cn } from '@/ui';
+import { FieldRow } from '@/ui/FieldRow';
 
 export const INPUT =
   'h-touch w-full rounded-md border-0 bg-s1 ps-3.5 pe-3.5 text-base text-t1 shadow-[inset_0_0_0_1px_var(--bd)] placeholder:text-t3 lg:h-ctl ' +
@@ -15,6 +16,7 @@ export function Field({
   icon: Icon,
   end,
   required,
+  row = false,
   className,
   ...rest
 }: {
@@ -27,9 +29,48 @@ export function Field({
   /** a control at the end of the field (the password eye) */
   end?: ReactNode;
   required?: boolean;
+  /** a form row (round 4, F1/F2): the label beside the field in a wide container, the hint in an (i) */
+  row?: boolean;
 } & InputHTMLAttributes<HTMLInputElement>) {
   const id = useId();
   const describedBy = [hint ? `${id}-hint` : '', error ? `${id}-err` : ''].filter(Boolean).join(' ') || undefined;
+  if (row) {
+    return (
+      <FieldRow
+        htmlFor={id}
+        label={
+          <>
+            {label}
+            {required && (
+              <span aria-hidden="true" className="ms-0.5 text-bad">
+                *
+              </span>
+            )}
+          </>
+        }
+        hintLabel={`עוד על ${label}`}
+        {...(hint ? { hint } : {})}
+        {...(error ? { error } : {})}
+      >
+        <div className="relative">
+        {Icon && <Icon aria-hidden="true" className="pointer-events-none absolute inset-s-3.5 top-1/2 size-4.5 -translate-y-1/2 text-t2" />}
+        <input
+          id={id}
+          dir={latin ? 'ltr' : undefined}
+          autoCapitalize={latin ? 'none' : undefined}
+          autoCorrect={latin ? 'off' : undefined}
+          spellCheck={latin ? false : undefined}
+          aria-invalid={error ? true : undefined}
+          aria-required={required || undefined}
+          
+          className={cn(INPUT, Icon && 'ps-10', end && 'pe-11', latin && 'text-start', error && 'shadow-[inset_0_0_0_2px_var(--bad),0_0_0_4px_var(--bad-s)]', className)}
+          {...rest}
+        />
+        {end && <div className="absolute inset-e-1.5 top-1/2 -translate-y-1/2">{end}</div>}
+      </div>
+      </FieldRow>
+    );
+  }
   return (
     <div className="grid gap-1.5">
       <label htmlFor={id} className="px-1 text-sm font-semibold text-t2">
@@ -126,7 +167,7 @@ export function StrengthMeter({ password }: { password: string }) {
 /** The centred card used by login, signup and recovery. */
 export function AuthCard({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
   return (
-    <div className="mx-auto grid w-full max-w-md gap-5 py-6">
+    <div className="mx-auto grid w-full max-w-xl gap-5 py-6">
       <header className="grid gap-1.5 text-center">
         <h1 className="m-0 text-2xl font-bold text-t1">{title}</h1>
         {lead && <p className="m-0 text-t2">{lead}</p>}

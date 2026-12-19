@@ -24,6 +24,9 @@ for (const vp of VIEWPORTS) {
       test('#ui gallery blocks', async ({ page }) => {
         const problems = watchViolations(page);
         await useLocalFonts(page);
+        // some gallery blocks are taller than an 800px window; Playwright then cannot settle the element scroll
+        // ("waiting for element to be stable"), so the gallery is shot in a window tall enough for each block
+        await page.setViewportSize({ width: vp.width, height: Math.max(vp.height, 1600) });
         await page.goto('/ui');
         await ready(page);
         await freezeSticky(page, { hideFixed: true });

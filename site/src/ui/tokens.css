@@ -325,15 +325,18 @@
   --container-q-lg: 56rem;
   --container-card: 17rem; /* the narrowest column a card list gives its cards */
   --container-aside: 24rem;
+  --container-field: 30rem; /* a form row puts its label beside the field in a container this wide (round 4) */
   --container-dialog: 40rem;
   --container-menu: 17rem;
+  --container-map: 17rem; /* the vertical learning map on the path dashboard (round 4, W2) */
+  --container-tip: 20rem; /* the narrow summary card beside a chapter's lessons in an academy */
   --container-sidemenu: 22rem; /* the chapter menu beside the open chapter on the path screen */
   --card-w-s: 16rem; /* narrow card column (--card-min for grid-auto) */
   --card-w-l: 26rem; /* wide card column */
   --container-phone: 24.375rem;
   --container-toast: 28rem;
   --container-search: 22.5rem;
-  --container-auth: 30rem;
+  --container-auth: 40rem;
   --container-palette: 35rem;
 
   --breakpoint-*: initial;
@@ -752,4 +755,25 @@ html[data-vt='fade'] {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min, 17rem)), 1fr));
   gap: calc(var(--spacing) * 4);
   align-items: stretch;
+}
+
+/*
+  Round 4 (W0). window-pane: from 1024px the pane is exactly the window tall (top bar 3.5rem, 1.5rem above, 1.5rem below) so the page
+  itself does not scroll and the side menu and the content scroll on their own (C2). The main area keeps 4rem of bottom padding for
+  ordinary pages, so the pane pulls 2.5rem of it back.
+*/
+@utility window-pane {
+  @media (min-width: 64rem) {
+    height: calc(100dvh - 3.5rem - var(--bw));
+    margin-block-end: -4rem;
+    min-height: 24rem;
+  }
+}
+/* field-row: label beside the field once the row's own container (`@container`) is as wide as --container-field */
+@utility field-row {
+  @container (min-width: 30rem) {
+    grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+  }
 }

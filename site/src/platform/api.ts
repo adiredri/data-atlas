@@ -24,6 +24,7 @@ export interface CallOptions {
 }
 
 export async function callFunction<T>(name: string, body: unknown, opts: CallOptions = {}): Promise<T> {
+  if (import.meta.env.VITE_PROTO) return (await import('./demo/fakeClient').then((m) => m.demoFunction(name))) as T;
   const doFetch = opts.fetchImpl ?? fetch;
   let res: Response;
   try {

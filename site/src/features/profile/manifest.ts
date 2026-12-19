@@ -2,15 +2,15 @@ import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { matchScore } from '@/ui';
 
-// /me (the profile page) stays registered by the account feature, which re-exports ProfilePage from here.
+// /me (profile and settings as one page) stays registered by the account feature, which re-exports AccountPage from here.
 const ENTRIES = [
-  { id: 'profile-page', title: 'הפרופיל שלי', subtitle: 'תמונה, שם, תפקיד, יעדים', to: '/me', keywords: ['פרופיל', 'תמונה', 'שם', 'תפקיד', 'profile', 'avatar'] },
-  { id: 'profile-settings', title: 'הגדרות', subtitle: 'סיסמה, פרטיות, ייצוא נתונים', to: '/me/settings', keywords: ['סיסמה', 'פרטיות', 'ייצוא', 'התנתקות', 'settings', 'password'] },
+  { id: 'profile-page', title: 'פרופיל והגדרות', subtitle: 'תמונה, שם, תפקיד, יעדים', to: '/me', keywords: ['פרופיל', 'תמונה', 'שם', 'תפקיד', 'profile', 'avatar'] },
+  { id: 'profile-settings', title: 'הגדרות חשבון', subtitle: 'סיסמה, פרטיות, ייצוא נתונים', to: '/me#account', keywords: ['סיסמה', 'פרטיות', 'ייצוא', 'התנתקות', 'settings', 'password'] },
 ];
 
 const manifest: FeatureManifest = {
   id: 'profile',
-  routes: [{ path: '/me/settings', area: 'me', title: 'הגדרות', component: lazyRoute(() => import('./SettingsPage')) }],
+  routes: [{ path: '/me/settings', area: 'me', title: 'הגדרות', component: lazyRoute(() => import('./Redirects').then((m) => ({ default: m.ToAccount }))) }],
   search: [
     {
       id: 'profile',

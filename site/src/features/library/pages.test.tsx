@@ -124,19 +124,14 @@ describe('LibraryPage', () => {
     expect(await screen.findByText('3 ערכים')).toBeInTheDocument();
   });
 
-  it('on a wide screen shows the entry beside the list and a divider that resizes it', async () => {
+  it('on a wide screen shows the entry beside the list in the inner side menu layout', async () => {
     localStorage.clear();
     render(<Wrap device="desktop"><LibraryPage /></Wrap>);
     await screen.findByText('3 ערכים');
-    const panel = await screen.findByRole('complementary', { name: 'פרטי הערך' });
+    const panel = await screen.findByRole('region', { name: 'פרטי הערך' });
     expect(await within(panel).findByRole('heading', { level: 1 })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Delta Lake/ }));
     expect(await within(panel).findByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
-    const sep = screen.getByRole('separator', { name: 'רוחב הרשימה' });
-    fireEvent.keyDown(sep, { key: 'ArrowLeft' });
-    expect(sep).toHaveAttribute('aria-valuenow', '376');
-    fireEvent.doubleClick(sep);
-    expect(sep).toHaveAttribute('aria-valuenow', '360');
   });
 });
 
@@ -160,7 +155,7 @@ describe('TermPage', () => {
     expect(await screen.findByText('הערך הזה לא נמצא במילון')).toBeInTheDocument();
   });
 
-  it('on a desktop, an entry reached from inside the app floats as a sheet over the library; a direct link is a page', async () => {
+  it('on a desktop, an entry reached from inside the app floats as a sheet over the library; a direct link opens it inside the library', async () => {
     const { unmount } = render(<Wrap path="/term/scd2" device="desktop" inApp><LibraryRoute params={{ id: 'scd2' }} /></Wrap>);
     const dialog = await screen.findByRole('dialog');
     expect(await within(dialog).findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
@@ -170,7 +165,7 @@ describe('TermPage', () => {
     render(<Wrap path="/term/scd2" device="desktop"><LibraryRoute params={{ id: 'scd2' }} /></Wrap>);
     expect(await screen.findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getByRole('link', { name: 'חזרה למילון' })).toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'חיפוש במילון' })).toBeInTheDocument();
   });
 
   it('keeps the library as it was under the sheet, and closing the sheet returns to the entry that was picked', async () => {
@@ -200,7 +195,7 @@ describe('TermPage', () => {
       </MemoryRouter>,
     );
     await screen.findByText('2 מתוך 3 ערכים');
-    const panel = await screen.findByRole('complementary', { name: 'פרטי הערך' });
+    const panel = await screen.findByRole('region', { name: 'פרטי הערך' });
     fireEvent.click(screen.getByRole('button', { name: /Delta Lake/ }));
     expect(await within(panel).findByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
 
@@ -208,12 +203,12 @@ describe('TermPage', () => {
     const dialog = await screen.findByRole('dialog');
     expect(await within(dialog).findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
     // behind the sheet: the same filters, the same list, the same pick (not the sheet's entry, and not the first one)
-    expect(screen.getByText('2 מתוך 3 ערכים', { selector: 'p' })).toBeInTheDocument();
-    expect(within(screen.getByRole('complementary', { name: 'פרטי הערך', hidden: true })).getByRole('heading', { level: 1, name: /Delta Lake/, hidden: true })).toBeInTheDocument();
+    expect(screen.getByText('2 מתוך 3 ערכים')).toBeInTheDocument();
+    expect(within(screen.getByRole('region', { name: 'פרטי הערך', hidden: true })).getByRole('heading', { level: 1, name: /Delta Lake/, hidden: true })).toBeInTheDocument();
 
     fireEvent.keyDown(dialog, { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(within(screen.getByRole('complementary', { name: 'פרטי הערך' })).getByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
+    expect(within(screen.getByRole('region', { name: 'פרטי הערך' })).getByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
     expect(screen.getByText('2 מתוך 3 ערכים')).toBeInTheDocument();
   });
 });

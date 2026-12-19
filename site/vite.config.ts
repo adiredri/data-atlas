@@ -18,8 +18,12 @@ const previewHeaders = Object.fromEntries(
 
 // The site is served from the root of its own Vercel domain and uses path routes (/lesson/m05-l3),
 // so assets must be absolute from "/" or a deep link would look for them under /lesson/.
+// PROTO=1 builds a self-contained copy for the design review board (relative assets, hash routes, no server).
+const proto = process.env.PROTO === '1';
+
 export default defineConfig({
-  base: '/',
+  base: proto ? './' : '/',
+  define: { 'import.meta.env.VITE_PROTO': JSON.stringify(proto ? '1' : '') },
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   // course/guide/areas.yaml (the site guide) lives next to the rest of the course content, one level above site/

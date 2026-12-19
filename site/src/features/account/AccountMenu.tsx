@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, NotebookPen, Settings, UserPlus, UserRound, Users } from 'lucide-react';
+import { Monitor, Moon, Sun, Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, NotebookPen, UserPlus, UserRound, Users } from 'lucide-react';
 import { Avatar, IconButton, Menu, cn, useDevice, type MenuEntry } from '@/ui';
 import { avatarUrl, loadRoleTarget } from '@/platform/profile';
 import { logout, useAuth } from '@/platform/auth/store';
 import { usePendingCount } from '@/platform/progress/store';
 import { Dialog } from '@/features/prefs/Dialog';
 import { openPrefs, openPrefsEvent, openShortcuts } from '@/features/prefs/events';
-import { PrefsForm } from '@/features/prefs/PrefsForm';
+import { setPref, usePrefs } from '@/features/prefs/store';
 import { openGap } from '@/features/notebook/events';
+
+// the appearance panel opens on a click, so its form is fetched then and stays out of the first download
+const PrefsForm = lazy(() => import('@/features/prefs/PrefsForm').then((m) => ({ default: m.PrefsForm })));
 
 /**
  * The top-bar account slot: one round avatar that opens a menu with the profile, settings and the display choices
@@ -20,7 +23,11 @@ export default function AccountMenu() {
   const device = useDevice();
   const auth = useAuth();
   const pending = usePendingCount();
+  const { theme } = usePrefs();
   const [panel, setPanel] = useState(false);
+  // once opened, the form stays mounted (closed) so the dialog keeps its content during the exit animation
+  const [panelSeen, setPanelSeen] = useState(false);
+  if (panel && !panelSeen) setPanelSeen(true);
   const [target, setTarget] = useState<string | null>(null);
 
   useEffect(() => {
@@ -49,23 +56,39 @@ export default function AccountMenu() {
     { type: 'item', label: 'קיצורי מקלדת', icon: <Keyboard className="size-4" />, shortcut: device === 'desktop' ? '?' : undefined, onSelect: openShortcuts },
   ];
 
+  // day / night at the bottom of the menu (round 4, R5)
+  const themeChoice: MenuEntry = {
+    type: 'choice',
+    label: 'מצב תצוגה',
+    value: theme,
+    onChange: (v) => setPref('theme', v as typeof theme),
+    options: [
+      { value: 'light', label: 'יום', icon: <Sun /> },
+      { value: 'dark', label: 'לילה', icon: <Moon /> },
+      { value: 'system', label: 'לפי המכשיר', icon: <Monitor /> },
+    ],
+  };
+
   const entries: MenuEntry[] = authed
     ? [
-        { type: 'item', label: 'הפרופיל שלי', icon: <UserRound className="size-4" />, onSelect: () => navigate('/me') },
+        { type: 'item', label: 'פרופיל והגדרות', icon: <UserRound className="size-4" />, onSelect: () => navigate('/me') },
         { type: 'item', label: 'ההתקדמות שלי', icon: <ChartNoAxesColumn className="size-4" />, onSelect: () => navigate('/progress') },
         { type: 'item', label: 'חברים', icon: <Users className="size-4" />, onSelect: () => navigate('/friends') },
-        { type: 'item', label: 'הגדרות', icon: <Settings className="size-4" />, onSelect: () => navigate('/me/settings') },
         ...(pending ? [{ type: 'item' as const, label: `${pending} פעולות ממתינות לסנכרון`, onSelect: () => navigate('/me') }] : []),
         { type: 'separator' },
         ...display,
         { type: 'separator' },
         { type: 'item', label: 'התנתקות', danger: true, icon: <LogOut className="size-4" />, onSelect: () => void logout().then(() => navigate('/')) },
+        { type: 'separator' },
+        themeChoice,
       ]
     : [
         { type: 'item', label: 'התחברות', icon: <LogIn className="size-4" />, onSelect: () => navigate('/login') },
         { type: 'item', label: 'הרשמה', icon: <UserPlus className="size-4" />, onSelect: () => navigate('/signup') },
         { type: 'separator' },
         ...display,
+        { type: 'separator' },
+        themeChoice,
       ];
 
   const header = authed ? (
@@ -97,7 +120,11 @@ export default function AccountMenu() {
         }
       />
       <Dialog open={panel} onOpenChange={setPanel} title="נראות ונגישות" description="התאם את האתר לעיניים ולמכשיר שלך">
-        <PrefsForm onNavigate={() => setPanel(false)} />
+        {(panel || panelSeen) && (
+          <Suspense fallback={null}>
+            <PrefsForm onNavigate={() => setPanel(false)} />
+          </Suspense>
+        )}
       </Dialog>
     </>
   );

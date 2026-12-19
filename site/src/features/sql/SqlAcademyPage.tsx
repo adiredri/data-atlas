@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Code2, Database, FileCode2, Play, TriangleAlert } from 'lucide-react';
 import { AppLink, Button, EmptyState, IconEnter, IconExpand, IsoNode, Page, ProgressRing, SkeletonBlock, useMediaQuery } from '@/ui';
+import { Navigate } from 'react-router';
 import { cn } from '@/ui/cn';
 import { useProgress as useLessonProgress } from '../lesson/progress';
 import { loadModules, loadSqlProblems, type ModuleDoc } from '../arena/content';
@@ -8,8 +9,8 @@ import { useAsync } from '../arena/useAsync';
 import { useProgress } from '../arena/progress';
 import type { ArenaSummary } from '../arena/problem';
 
-/** Chapters sit in a column beside one wide details panel from this width (below it each chapter opens in place). */
-const MASTER_DETAIL = '(min-width: 80rem)';
+/** From 1024px the academy is a window-tall side menu (chapters, lessons) beside the chapter's containers; below it each chapter opens in place. */
+const MASTER_DETAIL = '(min-width: 64rem)';
 
 /** The six SQL levels are modules m20 to m25 of the content. */
 export const SQL_MODULE = /^m2[0-5]$/;
@@ -101,9 +102,13 @@ export function Academy({ config }: { config: AcademyConfig }) {
       mine: problems.filter((p) => p.lessons.some((l) => l.startsWith(`${m.id}-`))),
     };
   });
-  const lessonRows = { problems, progress, lessons: lessons.lessons } satisfies RowData;
-  /** beside the details panel one chapter is always selected: the one the next lesson is in */
-  const selectedId = open ?? chapters.find((c) => c.m.lesson_index.some((l) => l.id === nextLesson?.id))?.m.id ?? chapters[0]!.m.id;
+  const lessonRows = {
+    problems,
+    progress,
+    lessons: lessons.lessons,
+  } satisfies RowData;
+  // from 1024px the academies live inside the path (round 5, W2): the same topic, in the path's filter bar
+  if (wide) return <Navigate to={`/path?t=${config.id}`} replace />;
 
   return (
     <Page kind="list" className="gap-5 pb-6">
@@ -152,59 +157,23 @@ export function Academy({ config }: { config: AcademyConfig }) {
         <h2 id="levels" className="px-2 text-sm font-semibold text-t2">
           {config.unit === 'רמה' ? 'פרקים' : 'חלקים'}
         </h2>
-        {wide ? (
-          <div className="grid grid-cols-[minmax(0,var(--container-aside))_minmax(0,1fr)] items-start gap-4">
-            <ol className="m-0 grid list-none gap-2 p-0">
-              {chapters.map((c) => (
-                <li key={c.m.id} className="overflow-hidden rounded-lg border border-bd bg-s1">
-                  <ChapterButton c={c} Icon={Icon} config={config} pressed={c.m.id === selectedId} controls="lvl-panel" onClick={() => setOpen(c.m.id)} />
-                </li>
-              ))}
-            </ol>
-            {chapters
-              .filter((c) => c.m.id === selectedId)
-              .map((c) => (
-                <section
-                  key={c.m.id}
-                  id="lvl-panel"
-                  aria-labelledby={`lvl-title-${c.m.id}`}
-                  className="cq grid gap-3 rounded-lg border border-bd bg-s1 p-5 sticky top-sticky"
-                >
-                  <header className="grid gap-1">
-                    <p className="text-sm font-semibold text-t2">
-                      {config.unit} {c.index + 1} · {c.done} מתוך {c.total} שיעורים
-                    </p>
-                    <h3 id={`lvl-title-${c.m.id}`} className="text-xl font-semibold leading-snug">
-                      <IsoNode>{shortTitle(c.m.title_he)}</IsoNode>
-                    </h3>
-                    <p className="max-w-prose text-base text-t2">
-                      <IsoNode>{c.m.summary}</IsoNode>
-                    </p>
-                  </header>
+        <ol className="m-0 grid list-none gap-3 p-0">
+          {chapters.map((c) => {
+            const isOpen = open === c.m.id;
+            return (
+              <li key={c.m.id} className="overflow-hidden rounded-lg border border-bd bg-s1">
+                <ChapterButton c={c} Icon={Icon} config={config} expanded={isOpen} controls={`lvl-${c.m.id}`} onClick={() => setOpen(isOpen ? null : c.m.id)} />
+                <div id={`lvl-${c.m.id}`} hidden={!isOpen} className="grid gap-1 border-t border-bd bg-fill-2 p-3">
+                  <p className="px-2 text-sm text-t2">
+                    <IsoNode>{c.m.summary}</IsoNode>
+                  </p>
                   <LessonRows c={c} data={lessonRows} />
-                  <ArenaLink c={c} config={config} />
-                </section>
-              ))}
-          </div>
-        ) : (
-          <ol className="m-0 grid list-none gap-3 p-0">
-            {chapters.map((c) => {
-              const isOpen = open === c.m.id;
-              return (
-                <li key={c.m.id} className="overflow-hidden rounded-lg border border-bd bg-s1">
-                  <ChapterButton c={c} Icon={Icon} config={config} expanded={isOpen} controls={`lvl-${c.m.id}`} onClick={() => setOpen(isOpen ? null : c.m.id)} />
-                  <div id={`lvl-${c.m.id}`} hidden={!isOpen} className="grid gap-1 border-t border-bd bg-fill-2 p-3">
-                    <p className="px-2 text-sm text-t2">
-                      <IsoNode>{c.m.summary}</IsoNode>
-                    </p>
-                    <LessonRows c={c} data={lessonRows} />
-                    <ArenaLink c={c} config={config} className="px-2 pt-1" />
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        )}
+                  <ArenaLink c={c} config={config} className="px-2 pt-1" />
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </section>
     </Page>
   );
@@ -252,10 +221,7 @@ function ChapterButton({
       aria-pressed={pressed}
       aria-controls={controls}
       onClick={onClick}
-      className={cn(
-        'sel-mark flex min-h-touch w-full items-center gap-3 border-0 p-3 text-start text-t1',
-        pressed ? 'bg-pri-s' : 'bg-transparent',
-      )}
+      className={cn('sel-mark flex min-h-touch w-full items-center gap-3 border-0 p-3 text-start text-t1', pressed ? 'bg-pri-s' : 'bg-transparent')}
     >
       <span aria-hidden="true" className={cn('grid size-11 shrink-0 place-items-center rounded-md text-on-sys', c.finished ? 'bg-sys-green' : 'bg-sys-indigo')}>
         {c.finished ? <Check className="size-6" strokeWidth={3} /> : <Icon className="size-5.5" />}

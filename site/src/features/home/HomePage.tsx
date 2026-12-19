@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { BookOpen, Building2, CircleCheck, Clock, Database, FileCode2, GitBranch, Mic, Repeat, Target, Workflow, Mic as MicIcon, TrendingUp } from 'lucide-react';
+import { BookOpen, Building2, CircleCheck, Database, FileCode2, GitBranch, Mic, Repeat, Target, Workflow, Mic as MicIcon } from 'lucide-react';
 import { AppLink, IconEnter, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
 import { cn } from '@/ui/cn';
 import { SectionTitle, Surface, Tag, Tile, type TileTone } from '@/ui/kit';
@@ -10,8 +10,10 @@ import { useIndex } from '@/features/progress/hooks';
 import { ContinueCard } from '@/features/progress/ContinueCard';
 import { useProgressData } from '@/features/progress/lib/data';
 import { dueCards } from '@/features/progress/lib/srs';
+import { topWeakSpots } from '@/features/progress/lib/weak';
 import { SignInNotice } from '@/features/progress/parts';
 import { LiveWidget } from './LiveWidget';
+import { Dashboard, STAT_ICONS } from './Dashboard';
 import { Reveal } from './Reveal';
 import { greeting, useDaily, useWeek } from './useHomeData';
 
@@ -29,7 +31,7 @@ function useAreaCounts(): Record<string, number> {
 
 function ChevronRow({ children, to, className, chevron = true }: { children: ReactNode; to: string; className?: string; chevron?: boolean }) {
   return (
-    <AppLink to={to} className={cn('flex items-center gap-3.5 rounded-xl bg-s1 p-4 text-t1 no-underline shadow-1 motion-spring hover-lift lg:p-5', className)}>
+    <AppLink to={to} className={cn('flex items-center gap-3.5 rounded-xl bg-s1 p-4 text-t1 no-underline shadow-1 motion-spring hover-lift lg:p-4', className)}>
       {children}
       {chevron && <IconEnter className="size-5 shrink-0 text-t3" />}
     </AppLink>
@@ -58,6 +60,7 @@ export default function HomePage() {
 
   const totalLessons = index.status === 'ready' ? index.data.lessons.length : 0;
   const due = dueCards(data.srs, now).length;
+  const weakCount = topWeakSpots(data.weak, 999).length;
   const first = auth.status === 'authed' ? (auth.profile?.display_name || auth.profile?.username || '').split(' ')[0] : '';
   const sqlPct = daily.total('sql') ? Math.round((daily.solved('sql') / daily.total('sql')) * 100) : 0;
   const pyPct = daily.total('python') ? Math.round((daily.solved('python') / daily.total('python')) * 100) : 0;
@@ -80,8 +83,8 @@ export default function HomePage() {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-6 lg:gap-7">
-      <header className="grid grid-cols-[minmax(0,1fr)] gap-1 lg:pt-2">
-        <h1 className="text-sm font-medium text-t2 lg:text-2xl lg:font-bold lg:tracking-tight lg:text-t1">
+      <header className="grid grid-cols-[minmax(0,1fr)] gap-1 rounded-lg border border-bd bg-s1 px-5 py-4 shadow-1">
+        <h1 className="text-sm font-medium text-t2 lg:text-xl lg:font-bold lg:tracking-tight lg:text-t1">
           {greeting(now)}
           {first && (
             <>
@@ -110,9 +113,31 @@ export default function HomePage() {
       </Reveal>
 
       <Reveal>
+        <div className="cq">
+          <Dashboard
+            week={bars}
+            stats={[
+              { tone: 'green', icon: STAT_ICONS.lessons, value: String(data.lessons), label: 'שיעורים הושלמו', to: '/path' },
+              { tone: 'blue', icon: STAT_ICONS.problems, value: String(data.problems), label: 'תרגילים נפתרו', to: '/arena' },
+              { tone: 'pink', icon: STAT_ICONS.due, value: String(due), label: 'חזרות ממתינות', to: '/progress/review' },
+              { tone: 'orange', icon: STAT_ICONS.weak, value: String(weakCount), label: 'נקודות חולשה', to: '/progress/weak' },
+              { tone: 'purple', icon: STAT_ICONS.points, value: data.points.toLocaleString('he-IL'), label: 'נקודות' },
+              { tone: 'indigo', icon: STAT_ICONS.path, value: `${pathPct}%`, label: 'התקדמות במסלול', to: '/path' },
+            ]}
+            bars={[
+              { label: 'מסלול', percent: pathPct, tone: 'bg-sys-blue' },
+              { label: 'SQL', percent: sqlPct, tone: 'bg-sys-indigo' },
+              { label: 'Python', percent: pyPct, tone: 'bg-sys-green' },
+              { label: 'Git', percent: gitPct, tone: 'bg-sys-red' },
+            ]}
+          />
+        </div>
+      </Reveal>
+
+      <Reveal>
         <section aria-labelledby="today-title" className="grid gap-4">
           <SectionTitle id="today-title">היום</SectionTitle>
-          <div className="grid-fit card-md">
+          <div className="grid-fit card-md !items-start">
             {daily.challenge && (
               <ChevronRow to={`/arena/${daily.challenge.id}`}>
                 <Tile icon={<Target />} tone="orange" />
@@ -185,7 +210,7 @@ export default function HomePage() {
       <Reveal>
         <section aria-labelledby="foryou-title" className="grid gap-3">
           <SectionTitle id="foryou-title">בשבילך</SectionTitle>
-          <div className="grid-fit card-xl">
+          <div className="grid-fit card-xl !items-start">
             {(() => {
               const title = auth.status !== 'authed' ? 'חזרות מרווחות' : due > 0 ? (due === 1 ? 'מושג אחד לחזרה' : `${due} מושגים לחזרה`) : 'אין חזרות ממתינות';
               const sub = auth.status !== 'authed' ? 'חזרות נשמרות בחשבון' : due > 0 ? 'חזרה קצרה שומרת אותם בזיכרון' : 'שיעור שתסיימו יוסיף קלפים';
@@ -218,28 +243,6 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      {(data.lessons > 0 || data.problems > 0 || data.minutes > 0) && (
-        <Reveal>
-          <section aria-labelledby="activity-title" className="grid gap-3">
-            <SectionTitle id="activity-title">הפעילות שלך</SectionTitle>
-            <div className="grid-fit card-sm">
-              {[
-                { tone: 'indigo' as const, icon: <Clock />, value: data.minutes >= 60 ? (data.minutes / 60).toFixed(1) : String(data.minutes), label: data.minutes >= 60 ? 'שעות למידה' : 'דקות למידה' },
-                { tone: 'green' as const, icon: <CircleCheck />, value: String(data.lessons), label: 'שיעורים הושלמו' },
-                { tone: 'blue' as const, icon: <TrendingUp />, value: String(data.problems), label: 'תרגילים נפתרו' },
-              ].map((k) => (
-                <Surface key={k.label} className="flex items-center gap-3.5 !py-4">
-                  <Tile icon={k.icon} tone={k.tone} size="m" />
-                  <div className="leading-tight">
-                    <Ltr className="block text-xl font-extrabold tabular-nums">{k.value}</Ltr>
-                    <span className="text-sm text-t2">{k.label}</span>
-                  </div>
-                </Surface>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-      )}
         </>
       )}
     </div>

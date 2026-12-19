@@ -107,7 +107,7 @@ test.describe('interview room', () => {
   test('overview lists the rounds of a role and the bank filters by round', async ({ page }) => {
     await page.goto('/interview');
     await ready(page);
-    await expect(page.getByRole('heading', { level: 2, name: /סבבים שמראיינים/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: /\d+ סבבים/ })).toBeVisible();
     await page.getByRole('link', { name: /שאלות לתרגול/ }).first().click();
     await ready(page);
     await expect(page.getByRole('heading', { level: 2, name: /\d+ שאלות/ })).toBeVisible();

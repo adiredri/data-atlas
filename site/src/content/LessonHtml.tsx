@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent } from 'react';
+import { useMemo, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router';
 
 /**
@@ -8,15 +8,9 @@ import { useNavigate } from 'react-router';
  */
 export function LessonHtml({ html, className }: { html: string; className?: string }) {
   const navigate = useNavigate();
-  const box = useRef<HTMLDivElement>(null);
-  // a code block that scrolls sideways must be reachable by keyboard (WCAG 2.1.1)
-  useEffect(() => {
-    box.current?.querySelectorAll('pre').forEach((pre) => {
-      pre.tabIndex = 0;
-      pre.setAttribute('role', 'region');
-      pre.setAttribute('aria-label', 'קטע קוד');
-    });
-  }, [html]);
+  // a code block that scrolls sideways must be reachable by keyboard (WCAG 2.1.1). Written into the HTML itself, so a
+  // re-render that resets the inner HTML cannot drop it (setting it on the DOM after the fact was lost on the library page)
+  const withCode = useMemo(() => html.replace(/<pre(?=[\s>])/g, '<pre tabindex="0" role="region" aria-label="קטע קוד"'), [html]);
   function onClick(e: MouseEvent<HTMLDivElement>) {
     const a = (e.target as HTMLElement).closest('a');
     const href = a?.getAttribute('href');
@@ -29,5 +23,5 @@ export function LessonHtml({ html, className }: { html: string; className?: stri
       window.open(href, '_blank', 'noopener,noreferrer');
     }
   }
-  return <div ref={box} className={className} dir="rtl" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className={className} dir="rtl" onClick={onClick} dangerouslySetInnerHTML={{ __html: withCode }} />;
 }

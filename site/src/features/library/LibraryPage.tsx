@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { BookOpen, Briefcase, Layers, SearchX, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
 import { loadRoles } from '@/features/progress/lib/content';
@@ -14,10 +14,12 @@ import {
   SearchField,
   SegmentedControl,
   SkeletonBlock,
-  Switch,
   useDevice,
 } from '@/ui';
 import { cn } from '@/ui/cn';
+import { InnerSideMenu } from '@/ui/InnerSideMenu';
+import { WindowPane } from '@/ui/Panel';
+import { SwitchRow } from '@/ui/SwitchRow';
 import './library.css';
 import { loadDomains, loadGlossary } from './data';
 import { EntryRow } from './EntryRow';
@@ -45,20 +47,6 @@ import { useAsync } from './useAsync';
 
 const PAGE = 80;
 const NO_ROLES = { id: 'roles' as const, skills: [], roles: [] };
-const SPLIT_KEY = 'atlas:gloss-w';
-const SPLIT_MIN = 300;
-const SPLIT_MAX = 480;
-const SPLIT_DEFAULT = 360;
-
-const readWidth = () => {
-  try {
-    const n = Number(localStorage.getItem(SPLIT_KEY));
-    return n >= SPLIT_MIN && n <= SPLIT_MAX ? n : SPLIT_DEFAULT;
-  } catch {
-    return SPLIT_DEFAULT;
-  }
-};
-
 function Pill({ pressed, onClick, children, disabled }: { pressed: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
   return (
     <button
@@ -134,29 +122,23 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const [shown, setShown] = useState({ key: '', n: PAGE });
   const [sheet, setSheet] = useState<'domain' | 'role' | 'more' | null>(null);
   const [pick, setPick] = useState<{ key: string; id: string } | null>(libraryMemory.pick);
-  const [width, setWidth] = useState(readWidth);
-  const wrap = useRef<HTMLDivElement>(null);
+  const entryPane = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!behindSheet) libraryMemory.search = liveKey;
   }, [behindSheet, liveKey]);
   useEffect(() => {
     libraryMemory.pick = pick;
   }, [pick]);
+  const shownId = pick?.id;
+  // a new entry starts at its top instead of at the scroll position of the last one
+  useEffect(() => {
+    if (entryPane.current) entryPane.current.scrollTop = 0;
+  }, [shownId, sheetId]);
   const items = useMemo(() => (glossary.status === 'ready' ? prepare(glossary.value.terms) : []), [glossary]);
 
   const set = (patch: Partial<Filters>) => {
     setParams(filtersToParams({ ...filters, ...patch }), { replace: true });
   };
-
-  const saveWidth = useCallback((w: number) => {
-    const next = Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, Math.round(w)));
-    setWidth(next);
-    try {
-      localStorage.setItem(SPLIT_KEY, String(next));
-    } catch {
-      /* private mode: the width just is not remembered */
-    }
-  }, []);
 
   if (glossary.status === 'loading') return <SkeletonBlock lines={8} className="py-6" onRetry={() => setTick((n) => n + 1)} />;
   if (glossary.status === 'failed')
@@ -295,31 +277,40 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
     </div>
   );
   return (
-    // on a desktop the page is exactly the window tall: the title and filters stay put, the list and the entry scroll on their own (board S4)
-    <Page kind="split" className={cn('pb-6', split && 'library-split lg:pb-0')}>
+    // from 1024px (round 4): the title is in the top bar; the filters and the list are the inner side menu, the entry is the content, and the page is exactly the window tall
+    <Page kind="split" className={cn('pb-6', split && 'lg:pb-0')}>
       {split ? (
-        <div className="grid gap-3">
-          <header className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <div className="grid min-w-0 gap-0.5">
-              <h1 className="text-3xl font-semibold text-balance">מילון וספרייה</h1>
-              <p role="status" className="text-sm text-t2 tabular-nums">
-                {count}
-              </p>
-            </div>
-            {/* the tools sit in the middle of what the title leaves: the search first (the end of the row in RTL, the right), then the filters */}
-            <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2">
-              <SearchField
-                value={filters.q}
-                onChange={(q) => set({ q })}
-                label="חיפוש במילון"
-                placeholder="חיפוש מושג או כלי"
-                className="min-w-56 max-w-80 flex-1"
-              />
+        <>
+          <h1 className="sr-only">מילון וספרייה</h1>
+          <div className="window-pane grid min-w-0 gap-4 lg:-mt-6 lg:grid-rows-[auto_minmax(0,1fr)] lg:pt-4 lg:pb-4">
+            <div role="search" aria-label="סינון המילון" className="flex min-w-0 flex-wrap items-center gap-3 rounded-lg border border-bd bg-s1 px-4 py-3 shadow-1">
+              <SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="חיפוש מושג או כלי" className="w-72 max-w-full" />
               {controls}
+              {chips}
+              {dirty && (
+                <button type="button" onClick={() => setParams({}, { replace: true })} className="min-h-ctl-sm rounded-full border-0 bg-transparent px-2 text-sm font-semibold text-pri-ink hover:bg-fill-2">
+                  נקה סינון
+                </button>
+              )}
+              <span role="status" className="ms-auto text-sm text-t2 tabular-nums">
+                {count}
+              </span>
             </div>
-          </header>
-          {chips}
-        </div>
+            <WindowPane
+              contentRef={entryPane}
+              contentLabel="פרטי הערך"
+              className="lg:!m-0 lg:!h-auto lg:!min-h-0 lg:!gap-4 lg:grid-rows-[minmax(0,1fr)]"
+              contentClassName="cq entry-pane lg:!my-0"
+              menu={
+                <InnerSideMenu id="library" label="רשימת ערכים" width="25rem">
+                  <div className="p-2">{list}</div>
+                </InnerSideMenu>
+              }
+            >
+              {selected ? <TermView id={selected} /> : null}
+            </WindowPane>
+          </div>
+        </>
       ) : (
         <>
           <PageHeader
@@ -333,20 +324,8 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
             {count}
           </p>
           {chips}
+          {list}
         </>
-      )}
-
-      {split ? (
-        <div ref={wrap} className="grid min-h-0 gap-0" style={{ gridTemplateColumns: `${width}px 1rem minmax(0,1fr)` }}>
-          <div className="min-h-0 overflow-y-auto p-1 [scrollbar-gutter:stable]">{list}</div>
-          <Divider width={width} onChange={saveWidth} wrap={wrap} />
-          {/* keyed by the entry, so a new entry starts at its top instead of at the scroll position of the last one */}
-          <aside key={selected ?? ''} aria-label="פרטי הערך" className="cq entry-pane min-h-0 min-w-0 overflow-y-auto p-1 [scrollbar-gutter:stable]">
-            {selected ? <TermView id={selected} /> : null}
-          </aside>
-        </div>
-      ) : (
-        list
       )}
 
       <Modal open={sheet === 'domain'} onOpenChange={(o) => !o && setSheet(null)} title="תחום" hideClose fit>
@@ -386,42 +365,6 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   );
 }
 
-/** The draggable bar between the list and the entry. Arrow keys move it 16px; a double click puts it back. */
-function Divider({ width, onChange, wrap }: { width: number; onChange: (w: number) => void; wrap: React.RefObject<HTMLDivElement | null> }) {
-  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!e.currentTarget.hasPointerCapture(e.pointerId) || !wrap.current) return;
-    // the list is on the right (RTL): its width is the distance from the container's right edge
-    onChange(wrap.current.getBoundingClientRect().right - e.clientX - 8);
-  };
-  return (
-    <div
-      role="separator"
-      aria-orientation="vertical"
-      aria-label="רוחב הרשימה"
-      aria-valuemin={SPLIT_MIN}
-      aria-valuemax={SPLIT_MAX}
-      aria-valuenow={width}
-      tabIndex={0}
-      onPointerDown={onDown}
-      onPointerMove={onMove}
-      onDoubleClick={() => onChange(SPLIT_DEFAULT)}
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') onChange(width + 16);
-        else if (e.key === 'ArrowRight') onChange(width - 16);
-        else if (e.key === 'Home') onChange(SPLIT_DEFAULT);
-        else return;
-        e.preventDefault();
-      }}
-      className="split-handle group grid h-full min-h-24 place-items-center self-stretch"
-    >
-      <span aria-hidden="true" className="h-12 w-1 rounded-full bg-fill transition-colors group-hover:bg-pri-m group-focus-visible:bg-pri" />
-    </div>
-  );
-}
-
 function SheetTop({ onReset, label }: { onReset: () => void; label?: string }) {
   return (
     <div className="flex justify-end">
@@ -455,12 +398,15 @@ function DomainPicker({
   counts,
   count,
   onDone,
+  embedded,
 }: {
   filters: Filters;
   set: (p: Partial<Filters>) => void;
   counts: ReturnType<typeof domainCounts>;
   count: number;
   onDone: () => void;
+  /** inside the desktop side menu: no reset row and no done button */
+  embedded?: boolean;
 }) {
   const toggle = (id: string) =>
     set({
@@ -468,7 +414,7 @@ function DomainPicker({
     });
   return (
     <div className="grid gap-4 pb-1">
-      <SheetTop onReset={() => set({ domains: [] })} />
+      {!embedded && <SheetTop onReset={() => set({ domains: [] })} />}
       <div role="group" aria-label="תחומים" className="flex max-h-72 flex-wrap gap-2 overflow-y-auto">
         {counts.map(([d, n]) => (
           <Pill key={d.id} pressed={filters.domains.includes(d.id)} disabled={n === 0 && !filters.domains.includes(d.id)} onClick={() => toggle(d.id)}>
@@ -476,7 +422,7 @@ function DomainPicker({
           </Pill>
         ))}
       </div>
-      <DoneButton count={count} onDone={onDone} />
+      {!embedded && <DoneButton count={count} onDone={onDone} />}
     </div>
   );
 }
@@ -488,6 +434,7 @@ function MorePicker({
   count,
   onDone,
   reset,
+  embedded,
 }: {
   filters: Filters;
   set: (p: Partial<Filters>) => void;
@@ -495,11 +442,12 @@ function MorePicker({
   count: number;
   onDone: () => void;
   reset: () => void;
+  embedded?: boolean;
 }) {
   const list: string[] = filters.script === 'he' ? HE_LETTERS : EN_LETTERS;
   return (
     <div className="grid gap-5 pb-1">
-      <SheetTop onReset={reset} />
+      {!embedded && <SheetTop onReset={reset} />}
       <section className="grid gap-2">
         <h3 className="px-1 text-sm font-semibold text-t2">מיון</h3>
         <SegmentedControl
@@ -523,9 +471,8 @@ function MorePicker({
           ))}
         </div>
       </section>
-      <div className="flex min-h-touch items-center justify-between gap-3 rounded-lg bg-fill-2 px-3 text-base font-semibold lg:min-h-ctl">
-        <span id="lib-in-project">רק מה שהפרויקט שלנו משתמש בו</span>
-        <Switch checked={filters.inProject} onCheckedChange={(v) => set({ inProject: v })} aria-labelledby="lib-in-project" />
+      <div className="rounded-lg bg-fill-2 px-3 font-semibold">
+        <SwitchRow id="lib-in-project" label="רק מה שהפרויקט שלנו משתמש בו" checked={filters.inProject} onCheckedChange={(v) => set({ inProject: v })} />
       </div>
       <section className="grid gap-2">
         <h3 className="px-1 text-sm font-semibold text-t2">אות</h3>
@@ -563,7 +510,7 @@ function MorePicker({
           })}
         </div>
       </section>
-      <DoneButton count={count} onDone={onDone} />
+      {!embedded && <DoneButton count={count} onDone={onDone} />}
     </div>
   );
 }

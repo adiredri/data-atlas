@@ -91,7 +91,7 @@ export class ContentClient {
   private chunks = new Map<string, Promise<{ items: unknown[] }>>();
 
   constructor(
-    private readonly base = '/content',
+    private readonly base = `${import.meta.env.BASE_URL}content`,
     private readonly doFetch: Fetch = (u) => fetch(u),
   ) {}
 

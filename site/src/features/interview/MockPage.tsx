@@ -4,7 +4,8 @@ import { AppLink, Button, EmptyState, IsoNode, Ltr, SkeletonBlock } from '@/ui';
 import { supabase } from '@/platform/client';
 import { track } from '@/platform/progress/store';
 import { askTutor, tutorEnabled, TutorError } from '@/platform/tutor';
-import { AreaPage, INTERVIEW_NAV, Panel } from '@/features/progress/Frame';
+import { Panel } from '@/features/progress/Frame';
+import { InterviewShell } from './InterviewShell';
 import { useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
 import { useProgressData } from '@/features/progress/lib/data';
 import { bumpMockCount, flatten, formatClock, loadRun, planMock, saveRun, stageRemainingMs, summarizeMock, type MockRun } from '@/features/progress/lib/mock';
@@ -237,9 +238,9 @@ export default function MockPage() {
     );
   }
   return (
-    <AreaPage title="ראיון מדומה" lead="שלושה שלבים, שעון לכל שלב, בדיקה עצמית מול המחוון, ובסוף רשימת נושאים לחזרה." nav={INTERVIEW_NAV} navLabel="דפי חדר הראיונות">
+    <InterviewShell title="ראיון מדומה" lead="שלושה שלבים, שעון לכל שלב, בדיקה עצמית מול המחוון, ובסוף רשימת נושאים לחזרה." active="mock">
       {/* Z6: one reading column (the width QuestionView uses) for setup, timer, question and summary, so they line up. */}
-      <div className="grid w-full max-w-prose gap-4">{body}</div>
-    </AreaPage>
+      <div className="mx-auto grid w-full max-w-prose gap-4">{body}</div>
+    </InterviewShell>
   );
 }

@@ -23,7 +23,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 }
 
 /** All appearance and accessibility choices. Every change applies immediately and is saved on the device and the account. */
-export function PrefsForm({ onNavigate }: { onNavigate?: () => void }) {
+export function PrefsForm({ onNavigate, inPage = false }: { onNavigate?: () => void; /** on the profile and settings page itself the link to that page is left out */ inPage?: boolean }) {
   const p = usePrefs();
   return (
     <div className="grid gap-5">
@@ -58,7 +58,11 @@ export function PrefsForm({ onNavigate }: { onNavigate?: () => void }) {
         </Button>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           <AppLink to="/accessibility" className="underline" onClick={onNavigate}>הצהרת נגישות</AppLink>
-          <AppLink to="/me/appearance" className="underline" onClick={onNavigate}>עמוד הגדרות</AppLink>
+          {!inPage && (
+            <AppLink to="/me#appearance" className="underline" onClick={onNavigate}>
+              עמוד הגדרות
+            </AppLink>
+          )}
         </div>
       </div>
       <p className="m-0 text-xs text-t2">ההגדרות נשמרות במכשיר, ואם אתה מחובר גם בחשבון, כדי שיופיעו בכל מכשיר.</p>

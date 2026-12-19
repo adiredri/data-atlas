@@ -7,10 +7,11 @@ import "./welcome.css";
 import { RecoveryCodeScreen } from "./RecoveryCodeScreen";
 
 const AREAS = ["מסלול לימוד", "זירת תרגול", "הפרויקט", "ראיון", "ארגון ועסקים"];
+// rounded down on purpose, so the launch page stays true as content grows (0.7.0: 271 lessons, 1,359 terms, 350 problems)
 const STATS = [
-  ["223", "שיעורים"],
-  ["1,088", "מושגים"],
-  ["297", "תרגילים"],
+  ["270+", "שיעורים"],
+  ["1,350+", "מושגים"],
+  ["350", "תרגילים"],
 ] as const;
 
 /** Where to go after signing in: the page the visitor asked for (`?next=`), never another site and never this page. */
@@ -123,7 +124,7 @@ export function WelcomeView({
           <i />
           <i />
         </div>
-        <div className="grid w-full max-w-md gap-6">
+        <div className="grid w-full max-w-xl gap-6">
           <header className="grid justify-items-center gap-1.5 text-center lg:hidden">
             <BrandMark className="animate-float size-16" />
             <p className="m-0 mt-2 text-base text-t2">ברוכים הבאים</p>

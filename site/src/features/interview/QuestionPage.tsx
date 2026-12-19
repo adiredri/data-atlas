@@ -1,14 +1,18 @@
 import { useMemo, useState } from 'react';
 import { CircleHelp } from 'lucide-react';
-import { AppLink, Button, EmptyState, SkeletonBlock } from '@/ui';
+import { useLocation } from 'react-router';
+import { AppLink, Button, EmptyState, SkeletonBlock, useDevice } from '@/ui';
 import { track } from '@/platform/progress/store';
-import { AreaPage, INTERVIEW_NAV, Panel } from '@/features/progress/Frame';
+import { Panel } from '@/features/progress/Frame';
+import { InterviewShell } from './InterviewShell';
 import { useInterviewMeta, useQuestions } from '@/features/progress/hooks';
 import { QuestionView } from './QuestionView';
 
 /** One question to practise. Finishing records a spaced-repetition review: the question comes back after a day if it went badly. */
 export default function QuestionPage({ params }: { params: { id?: string } }) {
   const bank = useQuestions();
+  const device = useDevice();
+  const { search } = useLocation();
   const meta = useInterviewMeta();
   const [saved, setSaved] = useState<number | null>(null);
   const siblings = useMemo(() => (bank.status === 'ready' ? bank.data.filter((x) => x.round === bank.data.find((y) => y.id === params.id)?.round) : []), [bank, params.id]);
@@ -40,6 +44,7 @@ export default function QuestionPage({ params }: { params: { id?: string } }) {
           key={q.id}
           q={q}
           round={meta.status === 'ready' ? meta.data.rounds.find((r) => r.id === q.round) : undefined}
+          desktop={device !== 'phone'}
           doneLabel="שמור את התוצאה"
           onDone={({ percent }) => {
             track('srs_review', q.id, { correct: percent >= 60, ...(q.skills[0] ? { skill: q.skills[0] } : {}), ...(q.terms?.[0] ? { term: q.terms[0] } : {}) });
@@ -52,7 +57,7 @@ export default function QuestionPage({ params }: { params: { id?: string } }) {
             <p className="text-sm text-t2">{saved >= 60 ? 'השאלה תחזור לחזרה מרווחת בעוד כמה ימים.' : 'השאלה תחזור מחר, והנושא ייכנס לנקודות החולשה אם יש לו מושג מקושר.'}</p>
             <div className="flex flex-wrap gap-2">
               {next && (
-                <AppLink to={`/interview/q/${next.id}`} className="no-underline">
+                <AppLink to={`/interview/q/${next.id}${search}`} className="no-underline">
                   <Button tabIndex={-1}>לשאלה הבאה בסבב</Button>
                 </AppLink>
               )}
@@ -67,8 +72,8 @@ export default function QuestionPage({ params }: { params: { id?: string } }) {
       </>
     );
   return (
-    <AreaPage title="תרגול שאלה" nav={INTERVIEW_NAV} navLabel="דפי חדר הראיונות">
+    <InterviewShell title="תרגול שאלה" active="question" bare={false}>
       {body}
-    </AreaPage>
+    </InterviewShell>
   );
 }

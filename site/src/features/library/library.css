@@ -132,16 +132,6 @@
   touch-action: none;
 }
 
-/* Desktop library: the page is exactly the window tall (top bar 3.5rem, 1.5rem above, 1.5rem below), so the filter row stays and the list and the entry scroll on their own (board S4). */
-@media (min-width: 64rem) {
-  .library-split {
-    height: calc(100dvh - 6.5rem - var(--bw));
-    margin-block-end: -2.5rem;
-    grid-template-rows: auto minmax(0, 1fr);
-    align-content: stretch;
-  }
-}
-
 /*
   The term sheet over the library: wide and no taller than the window. The close button floats in the corner, the entry scrolls
   inside, and its header stays put while it does, so you always know which entry you are reading.
@@ -182,7 +172,8 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 10;
-    padding-block: 1.25rem 0.75rem;
+    padding-block: 1rem;
+    padding-inline: 0.25rem;
     background: var(--entry-bg, var(--bg));
     border-block-end: var(--bw) solid var(--bd);
   }
