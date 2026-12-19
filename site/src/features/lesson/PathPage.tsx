@@ -82,7 +82,7 @@ export default function PathPage({ params }: { params: { module?: string } }) {
           {modulesBuilt} פרקים · {totalDone} מתוך {seq.length} שיעורים הושלמו
         </p>
         {next && (
-          <p className="mt-1 truncate text-sm">
+          <p className="mt-1 line-clamp-2 text-sm">
             השיעור הבא: <IsoNode>{next.lesson.title_he}</IsoNode>
           </p>
         )}
@@ -162,7 +162,7 @@ export default function PathPage({ params }: { params: { module?: string } }) {
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(var(--container-card),var(--container-sidemenu))_minmax(0,1fr)]">
         <ModuleSideMenu column={column} cross={map.cross} selId={selId} />
-        <section aria-label="הפרק הפתוח" className="cq grid gap-4" id="module">
+        <section aria-label="הפרק הפתוח" className="cq grid grid-cols-[minmax(0,1fr)] gap-4" id="module">
           <Surface as="section" className="grid gap-4">
             <div className="flex items-center gap-4">
               <Tile icon={v.icon} tone={v.tone} size="xl" />
