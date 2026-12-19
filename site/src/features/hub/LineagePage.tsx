@@ -42,8 +42,10 @@ function Graph({ d, sel, onPick }: { d: HubData; sel: string; onPick: (k: string
   }, [byKey, sel]);
   return (
     <>
-      <Dag nodes={nodes} edges={edges} nodeW={228} nodeH={nodeH} gapX={40} gapY={12} label={`גרף שושלת של ${sel}`} onSelect={onPick} />
-      <p className="text-sm text-t2">החיצים מראים לאן הנתונים זורמים: מהמקורות (מימין) אל הטבלה שנבנית מהם (משמאל). הגרף זז הצידה כשהוא רחב. לחיצה על טבלה בגרף בוחרת אותה במקום הטבלה הנוכחית. {up.length} טבלאות במעלה הזרם, {down.length} במורד.</p>
+      <section aria-label="גרף השושלת" className="grid min-w-0 gap-3 rounded-lg border border-bd bg-s1 p-4 shadow-1">
+        <Dag nodes={nodes} edges={edges} nodeW={228} nodeH={nodeH} gapX={40} gapY={12} label={`גרף שושלת של ${sel}`} onSelect={onPick} />
+        <p className="m-0 text-sm text-t2 [text-wrap:pretty]">החיצים מראים לאן הנתונים זורמים: מהמקורות (מימין) אל הטבלה שנבנית מהם (משמאל). הגרף זז הצידה כשהוא רחב. לחיצה על טבלה בגרף בוחרת אותה במקום הטבלה הנוכחית. {up.length} טבלאות במעלה הזרם, {down.length} במורד.</p>
+      </section>
       <div className="grid gap-4 lg:grid-cols-2">
         <Section id="upstream" title="במעלה הזרם: ממה היא נבנית">
           <div className="flex flex-wrap gap-1.5">{up.length ? up.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />) : <span className="text-sm text-t2">אין. זה מקור.</span>}</div>
@@ -68,8 +70,8 @@ export default function LineagePage() {
         const pick = (k: string) => setParams({ t: k }, { replace: true });
         return (
           <>
-            <div className="flex min-w-0 flex-wrap items-center gap-3">
-              <label className="flex min-w-0 max-w-full flex-1 items-center gap-3 text-sm font-semibold lg:max-w-xl">
+            <section aria-label="הטבלה הנבחרת" className="grid min-w-0 gap-3 rounded-lg border border-bd bg-s1 p-4 shadow-1">
+              <label className="flex min-w-0 max-w-full items-center gap-3 text-sm font-semibold lg:max-w-xl">
                 <span className="shrink-0">טבלה</span>
                 <select value={sel} onChange={(e) => pick(e.target.value)} className="min-h-touch min-w-0 flex-1 rounded-md border border-bd bg-s1 px-3 font-mono text-sm text-t1 lg:min-h-ctl" dir="ltr">
                   {LAYERS.filter((l) => l.id !== 'serving').map((l) => (
@@ -80,17 +82,15 @@ export default function LineagePage() {
                 </select>
               </label>
               {t && (
-                <AppLink to={tableHref(t.id)} className="no-underline">
-                  <Button variant="secondary" size="sm" tabIndex={-1}>לדף הטבלה</Button>
-                </AppLink>
+                <div className="flex flex-wrap items-center gap-2">
+                  <LayerBadge layer={t.layer} />
+                  <p className="m-0 min-w-0 flex-1 text-sm"><IsoNode>{t.summary}</IsoNode></p>
+                  <AppLink to={tableHref(t.id)} className="ms-auto no-underline">
+                    <Button variant="outline" size="sm" tabIndex={-1}>לדף הטבלה</Button>
+                  </AppLink>
+                </div>
               )}
-            </div>
-            {t && (
-              <div className="flex flex-wrap items-center gap-2">
-                <LayerBadge layer={t.layer} />
-                <p className="text-sm"><IsoNode>{t.summary}</IsoNode></p>
-              </div>
-            )}
+            </section>
             <Graph d={d} sel={sel} onPick={pick} />
             <Callout kind="tip" title="איך זה נבנה">
               החיצים נובעים מניתוח הקוד (איזה קובץ קורא איזו טבלה ואיזה קובץ כותב אותה), ולא נכתבו ביד, ולכן הם לא יכולים להתיישן.

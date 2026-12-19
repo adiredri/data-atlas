@@ -17,6 +17,7 @@ import {
   useDevice,
 } from '@/ui';
 import { cn } from '@/ui/cn';
+import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
 import { InnerSideMenu } from '@/ui/InnerSideMenu';
 import { WindowPane } from '@/ui/Panel';
 import { SwitchRow } from '@/ui/SwitchRow';
@@ -55,7 +56,7 @@ function Pill({ pressed, onClick, children, disabled }: { pressed: boolean; onCl
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'min-h-touch shrink-0 rounded-full border px-3 text-sm font-semibold lg:min-h-ctl-sm',
+        'min-h-touch shrink-0 rounded-sm border px-3 text-sm font-semibold lg:min-h-ctl-sm',
         'motion-spring transition-colors disabled:opacity-40',
         pressed ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
       )}
@@ -66,7 +67,7 @@ function Pill({ pressed, onClick, children, disabled }: { pressed: boolean; onCl
 }
 
 const triggerCls =
-  'motion-spring hover-lift flex h-touch min-w-0 flex-1 items-center gap-2 rounded-full border-0 bg-fill px-4 text-sm font-semibold text-t1 lg:h-ctl lg:max-w-48';
+  'motion-spring hover-lift flex h-touch min-w-0 flex-1 items-center gap-2 rounded-sm border-0 bg-fill px-4 text-sm font-semibold text-t1 lg:h-ctl lg:max-w-48';
 
 /** A list of entries as one inset group, with the keys-of-a-piano hover on its rows. */
 function Group({
@@ -249,6 +250,8 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
       </IconButton>
     </>
   );
+  const activeCount = (filters.q ? 1 : 0) + (filters.group !== 'all' ? 1 : 0) + filters.domains.length + (roleDef ? 1 : 0) + moreCount;
+  const summary = [filters.q && `"${filters.q}"`, roleDef?.he, ...filters.domains.map(domLabel)].filter(Boolean).join(' · ') || undefined;
   const chips = (roleDef || filters.domains.length > 0) && (
     <div className="flex flex-wrap items-center gap-2">
       {roleDef && (
@@ -256,7 +259,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
           type="button"
           aria-label={`הסר את התפקיד ${roleDef.he}`}
           onClick={() => set({ role: 'all' })}
-          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
+          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-sm border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
         >
           {roleDef.he}
           <X className="size-3.5" aria-hidden="true" />
@@ -268,7 +271,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
           type="button"
           aria-label={`הסר את התחום ${domLabel(d)}`}
           onClick={() => set({ domains: filters.domains.filter((x) => x !== d) })}
-          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
+          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-sm border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
         >
           {domLabel(d)}
           <X className="size-3.5" aria-hidden="true" />
@@ -282,34 +285,51 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
       {split ? (
         <>
           <h1 className="sr-only">מילון וספרייה</h1>
-          <div className="window-pane grid min-w-0 gap-4 lg:-mt-6 lg:grid-rows-[auto_minmax(0,1fr)] lg:pt-4 lg:pb-4">
-            <div role="search" aria-label="סינון המילון" className="flex min-w-0 flex-wrap items-center gap-3 rounded-lg border border-bd bg-s1 px-4 py-3 shadow-1">
-              <SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="חיפוש מושג או כלי" className="w-72 max-w-full" />
-              {controls}
-              {chips}
-              {dirty && (
-                <button type="button" onClick={() => setParams({}, { replace: true })} className="min-h-ctl-sm rounded-full border-0 bg-transparent px-2 text-sm font-semibold text-pri-ink hover:bg-fill-2">
-                  נקה סינון
-                </button>
-              )}
-              <span role="status" className="ms-auto text-sm text-t2 tabular-nums">
-                {count}
-              </span>
-            </div>
-            <WindowPane
-              contentRef={entryPane}
-              contentLabel="פרטי הערך"
-              className="lg:!m-0 lg:!h-auto lg:!min-h-0 lg:!gap-4 lg:grid-rows-[minmax(0,1fr)]"
-              contentClassName="cq entry-pane lg:!my-0"
-              menu={
-                <InnerSideMenu id="library" label="רשימת ערכים" width="25rem">
-                  <div className="p-2">{list}</div>
-                </InnerSideMenu>
-              }
-            >
-              {selected ? <TermView id={selected} /> : null}
-            </WindowPane>
-          </div>
+          <WindowPane
+            contentRef={entryPane}
+            contentLabel="פרטי הערך"
+            filters={
+              <FilterBar
+                id="library"
+                label="סינון המילון"
+                count={activeCount}
+                summary={summary}
+                {...(dirty ? { onClear: () => setParams({}, { replace: true }) } : {})}
+                end={
+                  <span role="status" className="px-1 text-sm text-t2 tabular-nums">
+                    {count}
+                  </span>
+                }
+              >
+                <SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="חיפוש מושג או כלי" className="w-64 max-w-full" />
+                <FilterField label="סוג">
+                  {(['all', 'tools', 'concepts'] as const).map((g) => (
+                    <ToggleChip key={g} pressed={filters.group === g} onPressedChange={() => set({ group: g })}>
+                      {g === 'all' ? 'הכול' : g === 'tools' ? 'כלים' : 'מושגים'}
+                    </ToggleChip>
+                  ))}
+                </FilterField>
+                <Button variant="outline" size="sm" icon={<Layers className="size-4" aria-hidden="true" />} aria-haspopup="dialog" onClick={() => setSheet('domain')}>
+                  תחום{filters.domains.length > 0 ? ` · ${filters.domains.length}` : ''}
+                </Button>
+                <Button variant="outline" size="sm" icon={<Briefcase className="size-4" aria-hidden="true" />} aria-haspopup="dialog" onClick={() => setSheet('role')}>
+                  תפקיד{filters.role !== 'all' ? ' · 1' : ''}
+                </Button>
+                <Button variant="outline" size="sm" icon={<SlidersHorizontal className="size-4" aria-hidden="true" />} aria-haspopup="dialog" onClick={() => setSheet('more')}>
+                  {moreCount > 0 ? `עוד סינון (${moreCount})` : 'עוד סינון'}
+                </Button>
+              </FilterBar>
+            }
+            className="lg:!m-0"
+            contentClassName="cq entry-pane"
+            menu={
+              <InnerSideMenu id="library" label="ערכי המילון" width="25rem">
+                <div className="grid w-full p-2">{list}</div>
+              </InnerSideMenu>
+            }
+          >
+            {selected ? <TermView id={selected} /> : null}
+          </WindowPane>
         </>
       ) : (
         <>
@@ -371,7 +391,7 @@ function SheetTop({ onReset, label }: { onReset: () => void; label?: string }) {
       <button
         type="button"
         onClick={onReset}
-        className="min-h-touch rounded-full border-0 bg-transparent px-2 text-base font-semibold text-pri-ink lg:min-h-ctl"
+        className="min-h-touch rounded-sm border-0 bg-transparent px-2 text-base font-semibold text-pri-ink lg:min-h-ctl"
       >
         {label ?? 'איפוס'}
       </button>
@@ -384,7 +404,7 @@ function DoneButton({ count, onDone }: { count: number; onDone: () => void }) {
     <button
       type="button"
       onClick={onDone}
-      className="motion-spring hover-lift h-touch w-full rounded-full border-0 bg-pri text-base font-semibold text-on-pri shadow-brand hover:bg-pri-2"
+      className="motion-spring hover-lift h-touch w-full rounded-sm border-0 bg-pri text-base font-semibold text-on-pri shadow-brand hover:bg-pri-2"
     >
       הצגת {count} ערכים
     </button>

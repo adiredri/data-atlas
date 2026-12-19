@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { BookOpen, Clock, Database, ExternalLink, GitBranch, History, LayoutDashboard, ListChecks, Network, Route } from 'lucide-react';
 import { AppLink, Badge, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn, useDevice } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
+import { SectionHead } from '@/ui/IconCard';
 import { Panel, WindowPane } from '@/ui/Panel';
 import { useHub } from './data';
 import { LAYERS, LAYER_BY_ID, codeLabel, codeUrl, tableHref } from './lib';
@@ -92,7 +93,7 @@ function activeRow(pathname: string, hash: string, search: string, d: HubData | 
 }
 
 /** Title, one-line lead and sub-navigation, then the page once the data has arrived. */
-export function HubPage({ title, lead, children, wide = false, back, phoneTitle, dashboard = false }: { title: ReactNode; lead?: string; children: (data: HubData) => ReactNode; wide?: boolean; /** detail pages: where the phone back button goes */ back?: string; /** plain-text title for the phone bar when `title` is not a string */ phoneTitle?: string; /** the content brings its own cards (the hub home), so it is not wrapped in one */ dashboard?: boolean }) {
+export function HubPage({ title, lead, children, wide = false, back, phoneTitle, dashboard = false, filters }: { title: ReactNode; lead?: string; children: (data: HubData) => ReactNode; wide?: boolean; /** detail pages: where the phone back button goes */ back?: string; /** plain-text title for the phone bar when `title` is not a string */ phoneTitle?: string; /** the content brings its own cards (the hub home), so it is not wrapped in one */ dashboard?: boolean; /** a `FilterBar` on top of the content (round 7, G2) */ filters?: ReactNode }) {
   const hub = useHub();
   const device = useDevice();
   const { pathname, hash, search } = useLocation();
@@ -117,10 +118,11 @@ export function HubPage({ title, lead, children, wide = false, back, phoneTitle,
           bare
           contentLabel="תוכן הפרויקט"
           contentClassName="pe-1"
+          {...(filters ? { filters } : {})}
           menu={
             <InnerSideMenu
               id="hub"
-              label="הפרויקט"
+              label="חלקי הפרויקט"
               width="18rem"
               items={menu.items}
               activeId={activeRow(pathname, hash, search, data)}
@@ -155,11 +157,9 @@ export function HubPage({ title, lead, children, wide = false, back, phoneTitle,
 
 export function Section({ id, title, hint, children, className }: { id?: string; title: string; hint?: string; children: ReactNode; className?: string }) {
   return (
-    <section aria-labelledby={id} className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3', className)}>
-      <div className="grid gap-0.5">
-        <h2 id={id} className="text-lg font-semibold"><IsoNode>{title}</IsoNode></h2>
-        {hint && <p className="max-w-prose text-sm text-t2"><IsoNode>{hint}</IsoNode></p>}
-      </div>
+    <section aria-labelledby={id} className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-bd bg-s1 p-4 shadow-1', className)}>
+      <SectionHead as="h2" id={id} title={<IsoNode>{title}</IsoNode>} />
+      {hint && <p className="m-0 text-sm text-t2 [text-wrap:pretty]"><IsoNode>{hint}</IsoNode></p>}
       {children}
     </section>
   );
@@ -202,7 +202,7 @@ export function TableChipLink({ k, byKey, className }: { k: string; byKey: Map<s
   const body = <Ltr mono className="break-all text-sm">{k}</Ltr>;
   if (!t) return <span className={className}>{body}</span>;
   return (
-    <AppLink to={tableHref(t.id)} className={cn('inline-flex max-w-full items-center rounded-full border border-bd bg-s1 px-2.5 py-0.5 text-t1 no-underline hover:bg-s2', className)}>
+    <AppLink to={tableHref(t.id)} className={cn('inline-flex max-w-full items-center rounded-sm border border-bd bg-s1 px-2 py-0.5 text-t1 no-underline hover:bg-s2', className)}>
       {body}
     </AppLink>
   );

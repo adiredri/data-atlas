@@ -229,9 +229,29 @@ export function LiveWidget({
     if (suppress.current) e.preventDefault();
   };
 
+  // every 5 s the next widget slides in (round 7); it waits while the pointer or the keyboard focus is on the widget, while it is being dragged,
+  // and never moves with reduced motion. After the last one it goes back to the first.
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (reduce || held || dragging) return;
+    const t = window.setInterval(() => {
+      if (document.hidden) return;
+      go(index >= slides.length - 1 ? 0 : index + 1);
+    }, 5000);
+    return () => window.clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduce, held, dragging, index, slides.length]);
+
   const last = slides.length - 1;
   return (
-    <section aria-roledescription="קרוסלה" aria-label="ווידג'טים" className={cn('relative flex min-h-56 flex-col lg:min-h-44 overflow-hidden rounded-xl bg-s1 shadow-1', className)}>
+    <section
+      aria-roledescription="קרוסלה"
+      aria-label="ווידג'טים"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={() => setHeld(false)}
+      className={cn('relative flex min-h-56 flex-col lg:min-h-44 overflow-hidden rounded-xl bg-s1 shadow-1', className)}>
       <div
         ref={track}
         tabIndex={0}

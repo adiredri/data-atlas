@@ -86,14 +86,16 @@ function Body({ job, d }: { job: Job; d: HubData }) {
   }, [job, sel?.key]);
   return (
     <>
+      <section aria-label="על ה־job" className="grid min-w-0 gap-3 rounded-lg border border-bd bg-s1 p-4 shadow-1">
       <div className="flex flex-wrap items-center gap-2">
         <Chip tone={job.kind === 'pipeline' ? 'level' : 'neutral'}>{job.kind === 'pipeline' ? 'pipeline' : 'job'}</Chip>
         {job.schedule?.time ? <Chip tone="ok" dot>כל יום ב־<Ltr>{job.schedule.time}</Ltr> · <Ltr>{job.schedule.timezone}</Ltr></Chip> : <Chip>מופעל ידנית</Chip>}
         {job.max_concurrent_runs ? <Chip>עד {job.max_concurrent_runs} הרצות במקביל</Chip> : null}
       </div>
-      <p className="max-w-prose text-md"><IsoNode>{job.summary ?? job.description}</IsoNode></p>
+      <p className="m-0 text-md [text-wrap:pretty]"><IsoNode>{job.summary ?? job.description}</IsoNode></p>
       {job.why && <Callout kind="tip" title="למה זה בנוי כך">{job.why}</Callout>}
-      <p className="text-sm text-t2">הגדרה: <CodeLink to={job.code} label={job.code.path} /></p>
+      <p className="m-0 text-sm text-t2">הגדרה: <CodeLink to={job.code} label={job.code.path} /></p>
+      </section>
 
       {job.tasks.length > 0 ? (
         <Section id="graph" title="גרף המשימות" hint="כל חץ אומר: המשימה בקצהו מחכה לזו שבתחילתו. לחץ על משימה כדי לראות את הפרטים. בטלפון הגרף נגלל הצידה.">

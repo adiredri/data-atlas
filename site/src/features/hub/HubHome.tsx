@@ -1,6 +1,6 @@
 import { BookOpen, ChevronDown, Eye, Clock, Database, GitBranch, History, ListChecks, Network, Route, type LucideIcon } from 'lucide-react';
 import { AppLink, Chip, IsoNode, Ltr } from '@/ui';
-import { FlowGrid, Panel } from '@/ui/Panel';
+import { Panel } from '@/ui/Panel';
 import { HubPage, LayerBadge } from './HubFrame';
 import { LAYERS } from './lib';
 import type { HubData } from './types';
@@ -44,82 +44,83 @@ function Dashboard({ d }: { d: HubData }) {
         <Big value={d.adrs.length} label="החלטות מתועדות" Icon={BookOpen} tone="bg-sys-pink" tint="bg-bad-s" />
       </div>
 
-      <FlowGrid min="19rem">
-        <Panel title="הצינור בקצרה" icon={<Network />} info="הנתונים עוברים משכבה לשכבה, וכל שכבה מבטיחה משהו אחר. האורך של הפס הוא מספר הטבלאות בשכבה." actions={<AppLink to="/hub/architecture" className="text-sm font-semibold no-underline">לתרשים</AppLink>}>
-          <ol className="m-0 grid list-none gap-3 p-0">
-            {perLayer.map((l, i) => (
-              <li key={l.id} className="grid gap-1.5">
-                <AppLink to={`/hub/tables?layer=${l.id}`} className="grid gap-1.5 text-t1 no-underline">
-                  <span className="flex items-center gap-2">
-                    <LayerBadge layer={l.id} />
-                    <span className="min-w-0 flex-1 truncate text-sm text-t2"><IsoNode>{l.blurb}</IsoNode></span>
-                    <b className="text-sm tabular-nums">{l.n}</b>
-                  </span>
-                  <span aria-hidden="true" className="block h-2 rounded-full bg-fill-2">
-                    <span className={`block h-full rounded-full ${BAR[l.id]}`} style={{ width: `${Math.max(6, (l.n / max) * 100)}%` }} />
-                  </span>
-                </AppLink>
-                {i < perLayer.length - 1 && <ChevronDown aria-hidden="true" className="size-4 justify-self-center text-t3" />}
-              </li>
-            ))}
-          </ol>
-        </Panel>
-
-        <Panel title="לוח הזמנים היומי" icon={<Clock />} info="השעות לפי אזור הזמן של ישראל. ה־jobs מופעלים לפי לוח זמנים, והצינור מתחיל רק אחרי שהמקורות נחתו." actions={<AppLink to="/hub/day" className="text-sm font-semibold no-underline">יום בחיי הצינור</AppLink>}>
-          <ol className="m-0 grid list-none gap-2.5 p-0">
-            {scheduled.map((j) => (
-              <li key={j.id}>
-                <AppLink to={`/hub/job/${j.id}`} className="flex items-center gap-3 rounded-md bg-fill px-3 py-2 text-t1 no-underline hover:bg-fill-2">
-                  <b className="w-12 text-md tabular-nums [direction:ltr]">{j.schedule?.time}</b>
-                  <span className="grid min-w-0 flex-1">
-                    <Ltr mono className="truncate text-sm font-semibold">{j.name}</Ltr>
-                    <span className="truncate text-xs text-t2"><IsoNode>{j.summary ?? j.description}</IsoNode></span>
-                  </span>
-                  <Chip tone="ok" dot>{j.tasks.length === 1 ? 'משימה אחת' : `${j.tasks.length} משימות`}</Chip>
-                </AppLink>
-              </li>
-            ))}
-          </ol>
-        </Panel>
-
-        <Panel title="התקדמות הפרויקט" icon={<History />} info="כל שלב נסגר ב־PR. כאן השלבים שהושלמו והשינויים האחרונים." actions={<AppLink to="/hub/history" className="text-sm font-semibold no-underline">היסטוריה</AppLink>}>
-          <div className="grid gap-3">
-            <div className="flex items-center gap-2">
-              <b className="text-md tabular-nums">{done}/{d.phases.length}</b>
-              <span className="text-sm text-t2">שלבים הושלמו</span>
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
+        <div className="grid min-w-0 gap-4">
+          <Panel title="איפה להתחיל" icon={<Route />} info="מסלולי קריאה לפי מי שאתה היום. כל שלב הוא קישור.">
+            <div className="grid gap-4">
+              {d.guides.map((g) => (
+                <section key={g.id} className="grid gap-1.5">
+                  <h3 className="text-base font-semibold"><IsoNode>{g.title}</IsoNode></h3>
+                  <p className="text-sm text-t2"><IsoNode>{g.audience}</IsoNode></p>
+                  <ol className="m-0 grid list-decimal gap-1 ps-5 text-sm">
+                    {g.steps.map((s) => (
+                      <li key={s.to}><AppLink to={s.to} className="text-pri-ink"><IsoNode>{s.label}</IsoNode></AppLink></li>
+                    ))}
+                  </ol>
+                </section>
+              ))}
             </div>
-            <div role="img" aria-label={`${done} מתוך ${d.phases.length} שלבים הושלמו`} className="flex gap-1">
-              {d.phases.map((p) => <span key={p.id} title={p.title} className={`h-2 flex-1 rounded-full ${p.status === 'done' ? 'bg-ok' : 'bg-fill-2'}`} />)}
+          </Panel>
+          <Panel title="התקדמות הפרויקט" icon={<History />} info="כל שלב נסגר ב־PR. כאן השלבים שהושלמו והשינויים האחרונים." actions={<AppLink to="/hub/history" className="text-sm font-semibold no-underline">היסטוריה</AppLink>}>
+            <div className="grid gap-3">
+              <div className="flex items-center gap-2">
+                <b className="text-md tabular-nums">{done}/{d.phases.length}</b>
+                <span className="text-sm text-t2">שלבים הושלמו</span>
+              </div>
+              <div role="img" aria-label={`${done} מתוך ${d.phases.length} שלבים הושלמו`} className="flex gap-1">
+                {d.phases.map((p) => <span key={p.id} title={p.title} className={`h-2 flex-1 rounded-full ${p.status === 'done' ? 'bg-ok' : 'bg-fill-2'}`} />)}
+              </div>
+              <ul className="m-0 grid list-none gap-2 p-0">
+                {latest.map((h) => (
+                  <li key={h.pr} className="grid gap-0.5 border-t border-bd pt-2">
+                    <span className="text-sm font-semibold"><IsoNode>{h.title}</IsoNode></span>
+                    <span className="text-xs text-t2"><Ltr>PR #{h.pr}</Ltr> · <span dir="ltr">{h.date}</span></span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="m-0 grid list-none gap-2 p-0">
-              {latest.map((h) => (
-                <li key={h.pr} className="grid gap-0.5 border-t border-bd pt-2">
-                  <span className="text-sm font-semibold"><IsoNode>{h.title}</IsoNode></span>
-                  <span className="text-xs text-t2"><Ltr>PR #{h.pr}</Ltr> · <span dir="ltr">{h.date}</span></span>
+          </Panel>
+        </div>
+        <div className="grid min-w-0 gap-4">
+          <Panel title="הצינור בקצרה" icon={<Network />} info="הנתונים עוברים משכבה לשכבה, וכל שכבה מבטיחה משהו אחר. האורך של הפס הוא מספר הטבלאות בשכבה." actions={<AppLink to="/hub/architecture" className="text-sm font-semibold no-underline">לתרשים</AppLink>}>
+            <ol className="m-0 grid list-none gap-3 p-0">
+              {perLayer.map((l, i) => (
+                <li key={l.id} className="grid gap-1.5">
+                  <AppLink to={`/hub/tables?layer=${l.id}`} className="grid gap-1.5 text-t1 no-underline">
+                    <span className="flex items-center gap-2">
+                      <LayerBadge layer={l.id} />
+                      <span className="min-w-0 flex-1 truncate text-sm text-t2"><IsoNode>{l.blurb}</IsoNode></span>
+                      <b className="text-sm tabular-nums">{l.n}</b>
+                    </span>
+                    <span aria-hidden="true" className="block h-2 rounded-full bg-fill-2">
+                      <span className={`block h-full rounded-full ${BAR[l.id]}`} style={{ width: `${Math.max(6, (l.n / max) * 100)}%` }} />
+                    </span>
+                  </AppLink>
+                  {i < perLayer.length - 1 && <ChevronDown aria-hidden="true" className="size-4 justify-self-center text-t3" />}
                 </li>
               ))}
-            </ul>
-          </div>
-        </Panel>
-
-        <Panel title="איפה להתחיל" icon={<Route />} info="מסלולי קריאה לפי מי שאתה היום. כל שלב הוא קישור.">
-          <div className="grid gap-4">
-            {d.guides.map((g) => (
-              <section key={g.id} className="grid gap-1.5">
-                <h3 className="text-base font-semibold"><IsoNode>{g.title}</IsoNode></h3>
-                <p className="text-sm text-t2"><IsoNode>{g.audience}</IsoNode></p>
-                <ol className="m-0 grid list-decimal gap-1 ps-5 text-sm">
-                  {g.steps.map((s) => (
-                    <li key={s.to}><AppLink to={s.to} className="text-pri-ink"><IsoNode>{s.label}</IsoNode></AppLink></li>
-                  ))}
-                </ol>
-              </section>
-            ))}
-          </div>
-        </Panel>
-
+            </ol>
+          </Panel>
+          <Panel title="לוח הזמנים היומי" icon={<Clock />} info="השעות לפי אזור הזמן של ישראל. ה־jobs מופעלים לפי לוח זמנים, והצינור מתחיל רק אחרי שהמקורות נחתו." actions={<AppLink to="/hub/day" className="text-sm font-semibold no-underline">יום בחיי הצינור</AppLink>}>
+            <ol className="m-0 grid list-none gap-2.5 p-0">
+              {scheduled.map((j) => (
+                <li key={j.id}>
+                  <AppLink to={`/hub/job/${j.id}`} className="flex items-center gap-3 rounded-md bg-fill px-3 py-2 text-t1 no-underline hover:bg-fill-2">
+                    <b className="w-12 text-md tabular-nums [direction:ltr]">{j.schedule?.time}</b>
+                    <span className="grid min-w-0 flex-1">
+                      <Ltr mono className="truncate text-sm font-semibold">{j.name}</Ltr>
+                      <span className="truncate text-xs text-t2"><IsoNode>{j.summary ?? j.description}</IsoNode></span>
+                    </span>
+                    <Chip tone="ok" dot>{j.tasks.length === 1 ? 'משימה אחת' : `${j.tasks.length} משימות`}</Chip>
+                  </AppLink>
+                </li>
+              ))}
+            </ol>
+          </Panel>
+        </div>
+      </div>
         <Panel title="מה יש כאן" info={`הקטלוג נבנה על ידי python -m tools.course_ci.hub: הוא קורא את קוד ה־Python, את הגדרות ה־jobs ואת ה־ADRs, ומשלים סכמות ושורות לדוגמה מהרצה אמיתית של הצינור. רק הסיפור וההסברים בעברית נכתבו ביד. כרגע ${columns} עמודות בקטלוג.`} infoLabel="איך זה נוצר">
-          <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
+          <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 lg:grid-cols-4">
             {PARTS.map(({ to, title, Icon, tone }) => (
               <li key={to}>
                 <AppLink to={to} className="flex min-h-ctl items-center gap-2 rounded-md bg-fill px-2.5 py-2 text-sm font-semibold text-t1 no-underline hover:bg-fill-2">
@@ -130,7 +131,6 @@ function Dashboard({ d }: { d: HubData }) {
             ))}
           </ul>
         </Panel>
-      </FlowGrid>
     </>
   );
 }

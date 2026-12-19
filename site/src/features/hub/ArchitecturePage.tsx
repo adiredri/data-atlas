@@ -5,19 +5,20 @@ import { iconFor } from './icons';
 import { tableIndex } from './lib';
 import type { ArchNode, HubData } from './types';
 
-function NodeButton({ n, on, onPick }: { n: ArchNode; on: boolean; onPick: (id: string) => void }) {
+function NodeButton({ n, on, onPick, centered }: { n: ArchNode; on: boolean; onPick: (id: string) => void; centered?: boolean }) {
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={() => onPick(n.id)}
       className={cn(
-        'motion-state flex min-h-touch w-full min-w-0 items-center gap-2.5 rounded-lg border bg-s1 p-2.5 text-start text-t1 transition-[box-shadow,border-color] hover:shadow-1',
+        'motion-state flex min-h-touch w-full min-w-0 gap-2.5 rounded-lg border bg-s1 p-2.5 text-t1 transition-[box-shadow,border-color] hover:shadow-1',
+        centered ? 'h-full flex-col items-center gap-1.5 p-3 text-center' : 'items-center text-start',
         on ? 'border-pri shadow-2 ring-2 ring-pri' : 'border-bd',
       )}
     >
       <ToolLogo name={n.title} icon={iconFor(n.icon)} className="size-9" />
-      <span className="grid min-w-0 gap-0.5">
+      <span className={cn('grid min-w-0 gap-0.5', centered && 'justify-items-center')}>
         <b className="text-sm font-semibold"><IsoNode>{n.title}</IsoNode></b>
         <span className="text-sm text-t2"><IsoNode>{n.sub}</IsoNode></span>
       </span>
@@ -79,7 +80,7 @@ function Detail({ n, d }: { n: ArchNode; d: HubData }) {
           ) : null
         }
       >
-        <p className="max-w-prose text-md"><IsoNode>{n.text}</IsoNode></p>
+        <p className="text-md [text-wrap:pretty]"><IsoNode>{n.text}</IsoNode></p>
       </MainAside>
     </section>
   );
@@ -97,7 +98,7 @@ export default function ArchitecturePage() {
             <Section id="flow" title="הדרך של הנתונים" hint="הנתונים זורמים מימין לשמאל: ממקורות הנתונים, דרך השכבות, ועד ההגשה. המספרים מראים את הסדר.">
               <div className="grid gap-4 lg:grid-cols-5">
                 {d.architecture.columns.map((c, i) => (
-                  <div key={c.id} className="grid content-start gap-2 rounded-lg bg-s2 p-2.5">
+                  <div key={c.id} className="grid content-start gap-2 rounded-lg border border-bd bg-s2 p-2.5">
                     <div className="grid gap-0.5 px-1">
                       <h3 className="text-sm font-semibold"><span aria-hidden="true" className="me-1.5 text-t2">{i + 1}.</span><IsoNode>{c.title}</IsoNode></h3>
                       <p className="text-sm text-t2"><IsoNode>{c.note}</IsoNode></p>
@@ -110,8 +111,8 @@ export default function ArchitecturePage() {
               </div>
             </Section>
             <Section id="rails" title="מה מלווה את כל הדרך" hint="תזמון, פריסה ותשתית: הם לא מעבדים נתונים, אבל בלעדיהם שום דבר לא רץ.">
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                {d.architecture.rails.map((n) => <NodeButton key={n.id} n={n} on={sel?.id === n.id} onPick={setPick} />)}
+              <div className="grid auto-rows-fr gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {d.architecture.rails.map((n) => <NodeButton key={n.id} n={n} on={sel?.id === n.id} onPick={setPick} centered />)}
               </div>
             </Section>
             {sel && <Detail n={sel} d={d} />}

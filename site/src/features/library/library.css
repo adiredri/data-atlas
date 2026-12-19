@@ -126,9 +126,6 @@
 .term-scroll > article {
   padding: 0 1.5rem 1.5rem;
 }
-.entry-pane {
-  --entry-bg: var(--bg);
-}
 
 /* One entry: from 48rem of its own width, a text column and a column of links, and a header that stays while the entry scrolls. */
 @container (min-width: 48rem) {
@@ -139,10 +136,8 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 10;
-    padding-block: 1rem;
-    padding-inline: 0.25rem;
-    background: var(--entry-bg, var(--bg));
-    border-block-end: var(--bw) solid var(--bd);
+    padding-block-end: 0.5rem;
+    background: var(--entry-bg, var(--s1));
   }
 }
 

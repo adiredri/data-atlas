@@ -1,4 +1,6 @@
-import { AppLink, Callout, IsoNode, Ltr, StatTile } from '@/ui';
+import { AppLink, Callout, Chip, IsoNode, Ltr } from '@/ui';
+import { CardRow, StatCard } from '@/ui/IconCard';
+import { Panel } from '@/ui/Panel';
 import { CodeLink, HubPage, MainAside, Section, TableChipLink } from './HubFrame';
 import { tableIndex } from './lib';
 
@@ -10,14 +12,16 @@ export default function StoryPage() {
         const adrById = new Map(d.adrs.map((a) => [a.id, a]));
         return (
           <>
-            <p className="max-w-prose text-md"><IsoNode>{d.story.intro}</IsoNode></p>
+            <Panel bodyClassName="p-4">
+              <p className="m-0 text-md [text-wrap:pretty]"><IsoNode>{d.story.intro}</IsoNode></p>
+            </Panel>
 
             <Section id="rules" title="ארבעה כללים עסקיים" hint="הכללים האלה חיים במקום אחד בקוד, ומשם כל הצינור קורא אותם.">
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <CardRow min="9rem">
                 {d.story.rules.map((r) => (
-                  <StatTile key={r.label} value={r.value} label={r.label} hint={r.text} />
+                  <StatCard key={r.label} value={r.value} label={r.label} hint={r.text} />
                 ))}
-              </div>
+              </CardRow>
               {d.story.code && (
                 <p className="text-sm text-t2">
                   הקוד: <CodeLink to={d.story.code} />
@@ -39,9 +43,11 @@ export default function StoryPage() {
                           <div className="flex flex-wrap items-center gap-1.5">
                             {s.tables?.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />)}
                             {s.adrs?.map((a) => (
-                              <AppLink key={a} to={`/hub/adrs#adr-${a}`} className="inline-flex items-center gap-1 rounded-full border border-bd bg-s2 px-2.5 py-0.5 text-sm text-t1 no-underline">
-                                החלטה <Ltr>{a}</Ltr>
-                                <span className="sr-only">: {adrById.get(a)?.title}</span>
+                              <AppLink key={a} to={`/hub/adrs#adr-${a}`} className="no-underline">
+                                <Chip>
+                                  החלטה <Ltr>{a}</Ltr>
+                                  <span className="sr-only">: {adrById.get(a)?.title}</span>
+                                </Chip>
                               </AppLink>
                             ))}
                           </div>
@@ -49,7 +55,7 @@ export default function StoryPage() {
                       }
                     >
                       <h3 className="text-md font-semibold"><IsoNode>{s.title}</IsoNode></h3>
-                      <p className="max-w-prose text-sm text-t1"><IsoNode>{s.body}</IsoNode></p>
+                      <p className="text-sm text-t1 [text-wrap:pretty]"><IsoNode>{s.body}</IsoNode></p>
                     </MainAside>
                   </li>
                 ))}
