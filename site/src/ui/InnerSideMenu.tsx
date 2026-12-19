@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode, type RefObject } from 'react';
+import { useCallback, useEffect, useId, useState, type ReactNode, type RefObject } from 'react';
 import { ChevronDown, PanelRight } from 'lucide-react';
 import { cn } from './cn';
 import { AppLink } from './link';
@@ -88,6 +88,7 @@ export function InnerSideMenu({
   width?: string;
 }) {
   const key = `atlas:ism:${id}`;
+  const uid = useId();
   const [mem, setMem] = useState<Remembered>(() => read(key));
   const [spy, setSpy] = useState<string | undefined>(items[0]?.id);
   const save = useCallback(
@@ -234,12 +235,12 @@ export function InnerSideMenu({
             {items.map((it) => {
               const expandable = Boolean(it.children?.length);
               const open = expandable && isOpen(it.id);
-              const panel = `${key}-${it.id}`;
+              const panel = `${uid}-${it.id}`;
               return (
                 <li key={it.id} className="grid gap-0.5">
                   {row(it, { expandable, open, controls: expandable ? panel : undefined })}
-                  {expandable && open && (
-                    <ul id={panel} className="m-0 grid list-none gap-0.5 ps-5">
+                  {expandable && (
+                    <ul id={panel} hidden={!open} className="m-0 grid list-none gap-0.5 ps-5">
                       {it.children!.map((c) => (
                         <li key={c.id}>{row(c)}</li>
                       ))}
@@ -275,7 +276,7 @@ export function FilterGroup({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen || count > 0);
-  const panelId = `fg-${title}`;
+  const panelId = useId();
   return (
     <section className="grid">
       <button
@@ -294,11 +295,9 @@ export function FilterGroup({
         {count > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-pri px-1.5 text-xs font-semibold text-on-pri tabular-nums">{count}</span>}
         <ChevronDown aria-hidden="true" className={cn('size-4 shrink-0 text-t3 transition-transform', open && 'rotate-180')} />
       </button>
-      {open && (
-        <div id={panelId} className="grid gap-2 px-2.5 pt-1 pb-3">
-          {children}
-        </div>
-      )}
+      <div id={panelId} hidden={!open} className="grid gap-2 px-2.5 pt-1 pb-3">
+        {open && children}
+      </div>
     </section>
   );
 }
