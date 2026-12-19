@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { chainUp, childMap, defaultExpanded, expandToShow, filterPeople, initials, visibleOrder } from './lib';
-import type { Person } from './types';
+import { chainUp, childMap, defaultExpanded, expandToShow, filterPeople, initials, rolesByDivision, visibleOrder } from './lib';
+import type { Person, RoleCard } from './types';
 
 const p = (id: string, reports_to: string | null, role = id, order = 0): Person => ({ id, slug: id, kind: 'person', name_he: id, role, reports_to, bio_he: '', order });
 const people = [p('ceo', null, 'ceo', 0), p('cfo', 'ceo', 'cfo', 1), p('cto', 'ceo', 'cto', 2), p('fpa', 'cfo', 'fpa', 3), p('dev', 'cto', 'dev', 4)];
@@ -44,5 +44,14 @@ describe('levelForScore', () => {
   it('maps the score bands of the level check', async () => {
     const { levelForScore } = await import('./lib');
     expect([0, 5, 6, 8, 9, 10].map(levelForScore)).toEqual(['simple', 'simple', 'normal', 'normal', 'advanced', 'advanced']);
+  });
+});
+
+describe('roles list', () => {
+  it('groups the roles by division order, keeping the written order inside a division', () => {
+    const role = (slug: string, division: string) => ({ slug, division }) as RoleCard;
+    const roles = new Map([role('dev', 'rnd'), role('ceo', 'exec'), role('qa', 'rnd'), role('cfo', 'exec'), role('x', 'unknown')].map((r) => [r.slug, r]));
+    const divisions = [{ slug: 'exec' }, { slug: 'rnd' }] as never;
+    expect(rolesByDivision({ divisions, roles }).map((r) => r.slug)).toEqual(['ceo', 'cfo', 'dev', 'qa', 'x']);
   });
 });
