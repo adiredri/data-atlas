@@ -1,22 +1,24 @@
-import { useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { BookOpen, Clock, Database, ExternalLink, GitBranch, History, LayoutDashboard, ListChecks, Network, Route } from 'lucide-react';
+import { BarChart3, BookOpen, Clock, Database, ExternalLink, GitBranch, History, LayoutDashboard, ListChecks, Network, Route, Layers, Star } from 'lucide-react';
 import { AppLink, Badge, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn, useDevice } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
-import { Panel, WindowPane } from '@/ui/Panel';
+import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
+import { Box } from '@/features/library/LibraryParts';
+import type { TileTone } from '@/ui/kit';
 import { useHub } from './data';
 import { LAYERS, LAYER_BY_ID, codeLabel, codeUrl, tableHref } from './lib';
 import type { CodeRef, HubData, Layer, TableCard } from './types';
 
 const NAV = [
   { to: '/hub', label: 'סקירה' },
-  { to: '/hub/story', label: 'מסלול של שקל עמלה' },
+  { to: '/hub/story', label: 'הסיפור' },
+  { to: '/hub/lineage', label: 'שושלת נתונים' },
+  { to: '/hub/tables', label: 'טבלאות' },
+  { to: '/hub/jobs', label: 'משימות מתוזמנות' },
+  { to: '/hub/adrs', label: 'החלטות (ADR)' },
   { to: '/hub/architecture', label: 'ארכיטקטורה' },
   { to: '/hub/day', label: 'יום בחיי הצינור' },
-  { to: '/hub/tables', label: 'טבלאות' },
-  { to: '/hub/lineage', label: 'שושלת' },
-  { to: '/hub/jobs', label: 'משימות' },
-  { to: '/hub/adrs', label: 'החלטות' },
   { to: '/hub/history', label: 'היסטוריה' },
 ];
 
@@ -39,9 +41,8 @@ function hubMenu(d: HubData | undefined): { items: SideItem[]; href: Map<string,
   ];
   const items: SideItem[] = [
     add({ id: 'home', label: 'סקירה', icon: <LayoutDashboard /> }, '/hub'),
-    add({ id: 'story', label: 'מסלול של שקל עמלה', icon: <Route /> }, '/hub/story'),
-    add({ id: 'architecture', label: 'ארכיטקטורה', icon: <Network /> }, '/hub/architecture'),
-    add({ id: 'day', label: 'יום בחיי הצינור', icon: <Clock /> }, '/hub/day'),
+    add({ id: 'story', label: 'הסיפור', icon: <Route /> }, '/hub/story'),
+    add({ id: 'lineage', label: 'שושלת נתונים', icon: <GitBranch /> }, '/hub/lineage'),
     {
       id: 'tables',
       label: 'טבלאות',
@@ -49,21 +50,22 @@ function hubMenu(d: HubData | undefined): { items: SideItem[]; href: Map<string,
       ...(d ? { badge: d.tables.length } : {}),
       children: kids('tables', 'כל הטבלאות', '/hub/tables', LAYERS.map((l) => ({ id: `layer-${l.id}`, label: l.label, to: `/hub/tables?layer=${l.id}`, badge: LAYER_COUNT(d, l.id) }))),
     },
-    add({ id: 'lineage', label: 'שושלת הנתונים', icon: <GitBranch /> }, '/hub/lineage'),
     {
       id: 'jobs',
-      label: 'משימות',
+      label: 'משימות מתוזמנות',
       icon: <ListChecks />,
       ...(d ? { badge: d.jobs.length } : {}),
       children: kids('jobs', 'כל המשימות', '/hub/jobs', (d?.jobs ?? []).map((j) => ({ id: `job-${j.id}`, label: j.name, to: `/hub/job/${j.id}` }))),
     },
     {
       id: 'adrs',
-      label: 'החלטות',
+      label: 'החלטות (ADR)',
       icon: <BookOpen />,
       ...(d ? { badge: d.adrs.length } : {}),
       children: kids('adrs', 'כל ההחלטות', '/hub/adrs', (d?.adrs ?? []).map((a) => ({ id: `adr-${a.key}`, label: `${a.id} · ${a.title}`, to: `/hub/adrs#adr-${a.key}` }))),
     },
+    add({ id: 'architecture', label: 'ארכיטקטורה', icon: <Network /> }, '/hub/architecture'),
+    add({ id: 'day', label: 'יום בחיי הצינור', icon: <Clock /> }, '/hub/day'),
     add({ id: 'history', label: 'היסטוריה', icon: <History /> }, '/hub/history'),
   ];
   return { items, href };
@@ -91,8 +93,52 @@ function activeRow(pathname: string, hash: string, search: string, d: HubData | 
   return 'home';
 }
 
-/** Title, one-line lead and sub-navigation, then the page once the data has arrived. */
-export function HubPage({ title, lead, children, wide = false, back, phoneTitle, dashboard = false }: { title: ReactNode; lead?: string; children: (data: HubData) => ReactNode; wide?: boolean; /** detail pages: where the phone back button goes */ back?: string; /** plain-text title for the phone bar when `title` is not a string */ phoneTitle?: string; /** the content brings its own cards (the hub home), so it is not wrapped in one */ dashboard?: boolean }) {
+const SEEN_KEY = 'atlas:hub:seen';
+const readSeen = (): string[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]') as unknown;
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+
+/** The hub pages this reader opened (paths, kept in this browser): the overview's "ההתקדמות שלך בפרויקט". */
+export const seenHubPages = () => readSeen();
+
+/**
+ * The frame of every hub page (round 8): the hub menu as the second rail (no title; the title is in the top bar), an optional third
+ * rail (the table list), an optional filter bar, and one white pane that scrolls on its own and holds the page's boxes. On a phone it
+ * is the page with a row of links. `lead` is read by screen readers; the screen itself has no caption.
+ */
+export function HubPage({
+  title,
+  lead,
+  children,
+  wide = false,
+  back,
+  phoneTitle,
+  filters,
+  rail,
+  bare,
+}: {
+  title: ReactNode;
+  lead?: string;
+  children: (data: HubData) => ReactNode;
+  wide?: boolean;
+  /** detail pages: where the phone back button goes */
+  back?: string;
+  /** plain-text title for the phone bar when `title` is not a string */
+  phoneTitle?: string;
+  /** a `FilterBar` on top of the pane (desktop) */
+  filters?: ReactNode | ((data: HubData) => ReactNode);
+  /** a third rail between the hub menu and the pane (desktop) */
+  rail?: (data: HubData) => ReactNode;
+  /** the pane brings its own scroll areas and no card surface */
+  bare?: boolean;
+  /** kept for the pages that passed it before round 8: every page is now boxes in a pane */
+  dashboard?: boolean;
+}) {
   const hub = useHub();
   const device = useDevice();
   const { pathname, hash, search } = useLocation();
@@ -100,28 +146,39 @@ export function HubPage({ title, lead, children, wide = false, back, phoneTitle,
   const data = hub.status === 'ready' ? hub.data : undefined;
   const menu = useMemo(() => hubMenu(data), [data]);
   const barTitle = phoneTitle ?? (typeof title === 'string' ? title : '');
+  useEffect(() => {
+    const seen = readSeen();
+    if (seen.includes(pathname)) return;
+    try {
+      localStorage.setItem(SEEN_KEY, JSON.stringify([...seen, pathname].slice(-200)));
+    } catch {
+      /* private window */
+    }
+  }, [pathname]);
   const body = (
     <>
       {hub.status === 'loading' && <SkeletonBlock lines={5} className="py-4" onRetry={() => window.location.reload()} />}
       {hub.status === 'error' && <EmptyState icon={<ExternalLink />} title="לא הצלחנו לטעון את נתוני הפרויקט" hint="רענן את הדף. אם זה חוזר, הנתונים נוצרים ב־python -m tools.course_ci.hub." />}
-      {hub.status === 'ready' && <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">{children(hub.data)}</div>}
+      {hub.status === 'ready' && <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">{children(hub.data)}</div>}
     </>
   );
 
-  // from 1024px: the menu of the hub on the start side, the page in a container beside it; both scroll on their own (round 4, W4)
+  // from 1024px: the hub menu, then the pane; the pane scrolls on its own (round 8)
   if (device !== 'phone') {
     return (
       <Page kind="split" className="pb-6 lg:pb-0">
         <h1 className="sr-only">{barTitle || (typeof title === 'string' ? title : 'הפרויקט')}</h1>
-        <WindowPane
-          bare
+        {lead && <p className="sr-only">{lead}</p>}
+        <RailPane
+          bare={bare}
           contentLabel="תוכן הפרויקט"
-          contentClassName="pe-1"
+          filters={typeof filters === 'function' ? (data ? filters(data) : undefined) : filters}
+          rail={data && rail ? rail(data) : undefined}
           menu={
             <InnerSideMenu
               id="hub"
               label="הפרויקט"
-              width="18rem"
+              width="16.5rem"
               items={menu.items}
               activeId={activeRow(pathname, hash, search, data)}
               onSelect={(id) => {
@@ -131,12 +188,8 @@ export function HubPage({ title, lead, children, wide = false, back, phoneTitle,
             />
           }
         >
-          {dashboard ? body : (
-            <Panel title={typeof title === 'string' ? title : (phoneTitle ?? 'הפרויקט')} info={lead} infoLabel="על המסך הזה" bodyClassName="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 p-5">
-              {body}
-            </Panel>
-          )}
-        </WindowPane>
+          {body}
+        </RailPane>
       </Page>
     );
   }
@@ -144,7 +197,6 @@ export function HubPage({ title, lead, children, wide = false, back, phoneTitle,
     <Page kind={wide ? 'split' : 'list'} className="gap-5">
       <PhoneNavBar title={barTitle} to={back ?? '/'} heading />
       <header className="grid gap-2">
-        <h1 className="hidden text-2xl font-semibold leading-tight lg:block lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
         {lead && <p className="max-w-prose text-md text-t2 max-lg:hidden"><IsoNode>{lead}</IsoNode></p>}
       </header>
       <SubNav />
@@ -153,15 +205,13 @@ export function HubPage({ title, lead, children, wide = false, back, phoneTitle,
   );
 }
 
-export function Section({ id, title, hint, children, className }: { id?: string; title: string; hint?: string; children: ReactNode; className?: string }) {
+export function Section({ id, title, hint, icon, tone, children, className }: { id?: string; title: string; hint?: string; icon?: ReactNode; tone?: TileTone; children: ReactNode; className?: string }) {
   return (
-    <section aria-labelledby={id} className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3', className)}>
-      <div className="grid gap-0.5">
-        <h2 id={id} className="text-lg font-semibold"><IsoNode>{title}</IsoNode></h2>
-        {hint && <p className="max-w-prose text-sm text-t2"><IsoNode>{hint}</IsoNode></p>}
-      </div>
+    <Box title={title} icon={icon ?? <Layers />} tone={tone ?? 'navy'} className={className} bodyClassName="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 p-4">
+      <span id={id} className="sr-only" />
+      {hint && <p className="m-0 max-w-prose text-sm text-t2"><IsoNode>{hint}</IsoNode></p>}
       {children}
-    </section>
+    </Box>
   );
 }
 
@@ -206,4 +256,28 @@ export function TableChipLink({ k, byKey, className }: { k: string; byKey: Map<s
       {body}
     </AppLink>
   );
+}
+export { Box };
+
+const LAYER_MARK: Record<Layer, { icon: ReactNode; tone: 'orange' | 'gray' | 'yellow' | 'blue' }> = {
+  bronze: { icon: <Layers />, tone: 'orange' },
+  silver: { icon: <Layers />, tone: 'gray' },
+  gold: { icon: <Star />, tone: 'yellow' },
+  serving: { icon: <BarChart3 />, tone: 'blue' },
+};
+export const layerMark = (l: Layer) => LAYER_MARK[l];
+
+/** The third rail of the table pages (round 8): every table as a piano row, with a search box on top. */
+export function TablesRail({ d, activeId, onSelect }: { d: HubData; activeId?: string | undefined; onSelect: (id: string) => void }) {
+  const items: RailItem[] = d.tables.map((t) => {
+    const m = LAYER_MARK[t.layer];
+    return {
+      id: t.id,
+      label: t.key,
+      sub: LAYER_BY_ID.get(t.layer)?.label ?? t.layer,
+      icon: m.icon,
+      tone: m.tone === 'gray' ? 'indigo' : m.tone,
+    };
+  });
+  return <ListRail id="hub-tables" label="רשימת הטבלאות" searchable width="16rem" items={items} {...(activeId ? { activeId } : {})} onSelect={onSelect} />;
 }

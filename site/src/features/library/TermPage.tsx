@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import { BookOpen, Clock3, Code2, Gauge, Layers, Lightbulb, MapPin, Shuffle, TriangleAlert } from 'lucide-react';
-import { Tile, type TileTone } from '@/ui/kit';
-import { AppLink, Button, EmptyState, IconBack, IconEnter, IsoNode, Ltr, SkeletonBlock } from '@/ui';
+import { BookOpen, Bookmark, Clock3, Code2, Gauge, Layers, Lightbulb, MapPin, Quote, Shuffle, TriangleAlert } from 'lucide-react';
+import { type TileTone } from '@/ui/kit';
+import { AppLink, Button, Chip, EmptyState, IconBack, IconEnter, IsoNode, Ltr, SkeletonBlock } from '@/ui';
 import { cn } from '@/ui/cn';
+import { EntryHeader } from '@/ui/EntryHeader';
 import '@/features/lesson/prose.css';
 import './library.css';
 import { loadDomains, loadEntry, loadGlossary, loadLessonTitles, loadTerm } from './data';
 import { EntryMark } from './EntryMark';
+import { Box } from './LibraryParts';
+import { toggleSaved, useSaved } from './saved';
 import { useIcons } from './icons';
 import { libraryHref } from './memory';
 import { hasLogo, KIND_LABEL, sameName, TIER_LABEL } from './model';
@@ -23,31 +26,43 @@ export function BackToLibrary() {
   );
 }
 
-/** A soft card with a small grey label above its content (board P-18). */
-function Block({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
-  return (
-    <section aria-label={label} className={cn('overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
-      <h2 className="m-0 flex min-h-10 items-center border-b border-bd bg-fill-2 px-4 py-1.5 text-sm font-semibold text-t2">{label}</h2>
-      <div className="grid gap-1.5 p-4">{children}</div>
-    </section>
+/** A tag in the header: grey for the kind, navy tint for the domain. */
+function Tag({ children, to, navy }: { children: React.ReactNode; to?: string; navy?: boolean }) {
+  const chip = <Chip tone={navy ? 'level' : 'neutral'}>{children}</Chip>;
+  return to ? (
+    <AppLink to={to} className="no-underline">
+      {chip}
+    </AppLink>
+  ) : (
+    chip
   );
 }
 
-/** A tag in the header: grey for the kind, navy tint for the domain. */
-function Tag({ children, to, navy }: { children: React.ReactNode; to?: string; navy?: boolean }) {
-  const cls = cn('inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold no-underline', navy ? 'bg-pri-s text-pri-ink' : 'bg-fill text-t2');
-  return to ? (
-    <AppLink to={to} className={cls}>
-      {children}
-    </AppLink>
-  ) : (
-    <span className={cls}>{children}</span>
+/** The bookmark of an entry: saved ids live in this browser (see saved.ts). */
+export function SaveButton({ id, className }: { id: string; className?: string }) {
+  const saved = useSaved().includes(id);
+  return (
+    <button
+      type="button"
+      aria-pressed={saved}
+      aria-label={saved ? 'הסרה מהשמורים' : 'שמירה'}
+      title={saved ? 'הסרה מהשמורים' : 'שמירה'}
+      onClick={() => toggleSaved(id)}
+      className={cn(
+        'motion-state grid size-8 shrink-0 place-items-center rounded-sm border-0 transition-colors',
+        saved ? 'bg-pri-s text-pri-ink' : 'bg-transparent text-t2 hover:bg-fill-2 hover:text-t1',
+        className,
+      )}
+    >
+      <Bookmark aria-hidden="true" className={cn('size-4.5', saved && 'fill-current')} />
+    </button>
   );
 }
 
 /**
- * The entry itself, used by the term page and by the split view of the library. A large mark in the middle, the name, tags,
- * then cards: one sentence, the extended entry, see also, the lessons that teach it, and where else it appears.
+ * The entry itself, used by the term page, the sheet and the library pane (round 8). A header container (mark, names, tags, the
+ * bookmark), then boxes in two columns from 48rem of its own width: the text on the start side, the links on the other. Every box
+ * is only as tall as its content.
  */
 export function TermView({ id }: { id: string }) {
   const [tick, setTick] = useState(0);
@@ -74,54 +89,46 @@ export function TermView({ id }: { id: string }) {
   const doms = t.domains.map((d) => domains.find((x) => x.id === d)).filter((d) => d !== undefined);
   const logo = hasLogo(t);
   return (
-    // a container: from 48rem wide (the library pane, or the page) the entry is a text column plus a column of links
+    // a container: from 48rem wide (the library pane, or the page) the boxes are a wide column plus a narrow one
     <article className="cq min-w-0">
-      <div className="entry-cols mx-auto grid min-w-0 max-w-entry grid-cols-[minmax(0,1fr)] gap-4 @3xl:items-start @3xl:gap-x-6">
-        <header className="entry-head grid justify-items-center gap-2 text-center @3xl:col-span-2 @3xl:flex @3xl:items-center @3xl:gap-5 @3xl:text-start">
-          <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="lg" solid />
-          <div className="grid min-w-0 justify-items-center gap-2 @3xl:flex-1 @3xl:justify-items-start">
-            <div className="grid gap-0.5">
-              <h1 className="font-display text-2xl leading-tight font-bold lg:text-3xl">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
-              {!sameName(t) && (logo ? <div className="text-md text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-mono text-sm text-t2">{t.en}</Ltr>)}
-            </div>
-            <div className="grid justify-items-center gap-2 @3xl:flex @3xl:flex-wrap @3xl:items-center @3xl:justify-start @3xl:gap-x-3 @3xl:gap-y-1">
-              <div className="flex flex-wrap items-center justify-center gap-1.5 @3xl:justify-start">
-                <Tag>{KIND_LABEL[t.kind]}</Tag>
+      <div className="entry-cols mx-auto grid min-w-0 max-w-entry grid-cols-[minmax(0,1fr)] gap-3">
+        <div className="entry-head min-w-0">
+          <EntryHeader
+            logo={<EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="md" solid />}
+            title={logo ? <Ltr>{t.en}</Ltr> : t.he}
+            subtitle={
+              <>
+                {!sameName(t) && (logo ? <span className="block"><IsoNode>{t.he}</IsoNode></span> : <Ltr as="span" className="block font-mono">{t.en}</Ltr>)}
+                {t.aliases.length > 0 && (
+                  <span className="block">
+                    נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>
+                  </span>
+                )}
+              </>
+            }
+            tags={
+              <>
                 {doms.map((d) => (
                   <Tag key={d.id} navy to={`/library?d=${d.id}`}>
                     {d.he}
                   </Tag>
                 ))}
                 <Tag>{TIER_LABEL[t.tier]}</Tag>
+                <Tag>{KIND_LABEL[t.kind]}</Tag>
                 {t.in_project && <Tag navy>בפרויקט</Tag>}
                 {t.used_by_site && <Tag>באתר</Tag>}
-              </div>
-              {t.aliases.length > 0 && (
-                <p className="text-sm text-t2">
-                  נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>
-                </p>
-              )}
-            </div>
-          </div>
-        </header>
-
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
-          <Block label="במשפט אחד">
-            <p className="text-lg leading-relaxed">
-              <LinkedText text={t.short} selfId={t.id} />
-            </p>
-          </Block>
-
-          {(t.has_long || t.long) && <Extended id={t.id} />}
+              </>
+            }
+            actions={<SaveButton id={t.id} />}
+          />
         </div>
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 empty:hidden">
-          <Related term={t} />
-          <Lessons term={t} />
-          <AlsoIn id={t.id} />
+
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 @2xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <Extended id={t.id} term={t} />
         </div>
-        <div className="flex justify-center border-t border-bd pt-4 @3xl:col-span-2">
+        <div className="flex justify-center pt-1 pb-2">
           <AppLink to={`/progress/review?add=${encodeURIComponent(t.id)}`} className="no-underline">
-            <Button tabIndex={-1} variant="secondary" icon={<Layers className="size-4" aria-hidden="true" />}>
+            <Button tabIndex={-1} variant="outline" icon={<Layers className="size-4" aria-hidden="true" />}>
               הוסף לחזרות מרווחות
             </Button>
           </AppLink>
@@ -152,33 +159,45 @@ function sections(html: string): Array<{ title: string; html: string }> {
     .filter((x) => x.html.trim() !== '' || x.title !== '');
 }
 
-function Extended({ id }: { id: string }) {
-  const entry = useAsync(`entry:${id}`, () => loadEntry(id));
-  if (entry.status === 'loading') return <SkeletonBlock lines={5} />;
-  if (entry.status === 'failed' || !entry.value) return <p className="text-t2">לא הצלחנו לטעון את הערך המורחב.</p>;
+/** Sections that read as the main text; the rest of the extended entry goes to the narrow column. */
+const MAIN = new Set(['', 'מה זה', 'דוגמה', 'איפה זה בפרויקט']);
+
+/** The boxes of an entry, in two columns: the sentence and the long sections on one side, the rest and the links on the other. */
+function Extended({ id, term }: { id: string; term: GlossaryTerm }) {
+  const wantsLong = Boolean(term.has_long || term.long);
+  const entry = useAsync(`entry:${id}`, () => (wantsLong ? loadEntry(id) : Promise.resolve(undefined)));
+  const secs = entry.status === 'ready' && entry.value ? sections(entry.value.html) : [];
+  const box = (sec: { title: string; html: string }, i: number) => {
+    const look = SECTION[sec.title];
+    return (
+      <Box key={i} title={sec.title || 'הערך המורחב'} icon={look?.icon ?? <BookOpen />} tone={look?.tone ?? 'gray'}>
+        <LinkedHtml html={sec.html} selfId={id} className="atlas-prose library-entry" />
+      </Box>
+    );
+  };
   return (
     <>
-      {sections(entry.value.html).map((sec, i) => {
-        const look = SECTION[sec.title];
-        return (
-          <section key={i} aria-label={sec.title || 'הערך המורחב'} className="overflow-hidden rounded-lg border border-bd bg-s1 shadow-1">
-            {sec.title && (
-              <header className="flex min-h-12 items-center gap-3 border-b border-bd bg-fill-2 px-4 py-2">
-                <Tile icon={look?.icon ?? <BookOpen />} tone={look?.tone ?? 'gray'} size="s" />
-                <h2 className="m-0 text-base font-semibold leading-snug text-t1">{sec.title}</h2>
-              </header>
-            )}
-            <div className="p-4">
-              <LinkedHtml html={sec.html} selfId={id} className="atlas-prose library-entry" />
-            </div>
-          </section>
-        );
-      })}
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
+        <Box title="במשפט אחד" icon={<Quote />} tone="navy">
+          <p className="m-0 text-md leading-relaxed">
+            <LinkedText text={term.short} selfId={id} />
+          </p>
+        </Box>
+        {wantsLong && entry.status === 'loading' && <SkeletonBlock lines={5} />}
+        {wantsLong && entry.status === 'failed' && <p className="m-0 text-t2">לא הצלחנו לטעון את הערך המורחב.</p>}
+        {secs.map((sec, i) => (MAIN.has(sec.title) ? box(sec, i) : null))}
+      </div>
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
+        {secs.map((sec, i) => (MAIN.has(sec.title) ? null : box(sec, i)))}
+        <Related term={term} />
+        <Lessons term={term} />
+        <AlsoIn id={id} />
+      </div>
     </>
   );
 }
 
-const pill = 'inline-flex min-h-touch items-center rounded-full bg-fill px-3 text-sm font-semibold text-t1 no-underline lg:min-h-ctl-sm';
+const pill = 'inline-flex min-h-touch items-center rounded-sm border border-bd bg-s1 px-2.5 text-sm font-medium text-t1 no-underline transition-colors hover:bg-fill-2 lg:min-h-ctl-sm';
 
 function Related({ term }: { term: GlossaryTerm }) {
   const all = useAsync('glossary', loadGlossary);
@@ -187,8 +206,8 @@ function Related({ term }: { term: GlossaryTerm }) {
   const byId = new Map(all.value.map((x) => [x.id, x] as const));
   const items = see.map((s) => byId.get(s)).filter((x) => x !== undefined);
   return (
-    <Block label="ראו גם">
-      <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0 @3xl:justify-start">
+    <Box title="מונחים קשורים" icon={<Layers />} tone="purple">
+      <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
         {items.map((x) => (
           <li key={x.id}>
             <AppLink to={`/term/${x.id}`} className={pill}>
@@ -197,7 +216,7 @@ function Related({ term }: { term: GlossaryTerm }) {
           </li>
         ))}
       </ul>
-    </Block>
+    </Box>
   );
 }
 
@@ -206,24 +225,20 @@ function Lessons({ term }: { term: GlossaryTerm }) {
   const ids = term.lessons ?? [];
   if (ids.length === 0) return null;
   return (
-    <section aria-label="מופיע בשיעורים" className="grid gap-1.5">
-      <h2 className="px-2 text-sm font-semibold text-t2">מופיע בשיעורים</h2>
-      <ul className="m-0 grid list-none overflow-hidden rounded-lg border border-bd bg-s1 p-0 shadow-1">
+    <Box title="מופיע בשיעורים" icon={<BookOpen />} tone="orange" bodyClassName="grid gap-1.5 p-3">
+      <ul className="m-0 grid list-none gap-1.5 p-0">
         {ids.map((l) => (
-          <li key={l} className="border-b border-bd last:border-b-0">
-            <AppLink to={`/lesson/${l}`} className="flex min-h-touch items-center gap-3 px-3 py-2 font-semibold text-t1 no-underline hover:bg-fill-2 lg:min-h-ctl">
-              <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-sm bg-sys-teal text-on-sys">
-                <BookOpen className="size-5" />
-              </span>
+          <li key={l}>
+            <AppLink to={`/lesson/${l}`} className="flex min-h-touch items-center gap-3 rounded-md border border-bd bg-s1 px-3 py-1.5 text-sm font-semibold text-t1 no-underline transition-colors hover:bg-fill-2 lg:min-h-ctl">
               <span className="min-w-0 flex-1">
                 <IsoNode>{(titles.status === 'ready' && titles.value.get(l)) || l}</IsoNode>
               </span>
-              <IconEnter className="size-5 shrink-0 text-t3" />
+              <IconEnter className="size-4 shrink-0 text-t3" />
             </AppLink>
           </li>
         ))}
       </ul>
-    </section>
+    </Box>
   );
 }
 
@@ -232,8 +247,8 @@ function AlsoIn({ id }: { id: string }) {
   const items = useBacklinks(id);
   if (!items || items.length === 0) return null;
   return (
-    <Block label="מופיע גם ב">
-      <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0 @3xl:justify-start">
+    <Box title="מופיע גם ב" icon={<Shuffle />} tone="indigo">
+      <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
         {items.slice(0, 40).map((x) => (
           <li key={x.id}>
             <AppLink to={`/term/${x.id}`} className={pill}>
@@ -242,6 +257,6 @@ function AlsoIn({ id }: { id: string }) {
           </li>
         ))}
       </ul>
-    </Block>
+    </Box>
   );
 }
