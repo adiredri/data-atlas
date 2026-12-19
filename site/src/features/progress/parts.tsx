@@ -156,7 +156,9 @@ export function MissingList({ role, readiness }: { role: RoleDef; readiness: Rea
             <span className="min-w-0">
               <IsoNode>{s.skill.he}</IsoNode>: מ{LEVEL_HE[s.from]} ל{LEVEL_HE[s.to]}
             </span>
-            <Badge tone="brand">+{s.gain}%</Badge>
+            <Badge tone="brand">
+              <Ltr>+{s.gain}%</Ltr>
+            </Badge>
           </li>
         ))}
       </ol>

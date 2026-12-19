@@ -20,7 +20,7 @@ export function SchemaPanel({ dataset }: { dataset: DatasetSpec | null }) {
               {t.columns.length} עמודות, {t.rows.length} שורות
             </span>
           </summary>
-          <div className="overflow-x-auto px-3 pb-3" dir="ltr" tabIndex={0} role="group" aria-label={`נתוני הדוגמה של ${name}`}>
+          <div className="scroll-x mx-3 mb-3 pb-1.5" dir="ltr" tabIndex={0} role="group" aria-label={`נתוני הדוגמה של ${name}`}>
             <table className="w-full border-collapse font-mono text-xs">
               <thead>
                 <tr>

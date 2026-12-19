@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Search } from 'lucide-react';
-import { AppLink, Chip, EmptyState, IsoNode, SkeletonBlock, normalize } from '@/ui';
+import { AppLink, Button, Chip, EmptyState, IsoNode, SkeletonBlock, normalize } from '@/ui';
 import { AreaPage, INTERVIEW_NAV, Panel, Section } from '@/features/progress/Frame';
 import { useIndex, useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
 import { RolePicker } from '@/features/progress/parts';
@@ -42,6 +42,12 @@ export default function BankPage() {
   }, [bank, meta, roleId, round, level, mine, text]);
 
   const rounds = meta.status === 'ready' ? meta.data.rounds : [];
+  // "only my role" is on by default, so it is not an active filter by itself; the rest are
+  const filtered = round !== '' || level !== 0 || text.trim() !== '' || !mine;
+  const clear = () => {
+    setText('');
+    setParams(new URLSearchParams(), { replace: true });
+  };
   const lessonQs = useMemo(() => {
     if (index.status !== 'ready') return [];
     const q = normalize(text);
@@ -56,17 +62,24 @@ export default function BankPage() {
       <>
         <Section id="bank" title={`${list.length} שאלות`}>
           {list.length === 0 ? (
-            <p className="text-sm text-t2">אין שאלות שמתאימות לסינון. נסו להסיר מסנן.</p>
+            <div className="grid justify-items-start gap-3">
+              <p className="text-sm text-t2">אין שאלות שמתאימות לסינון. נסו להסיר מסנן.</p>
+              {filtered && (
+                <Button variant="secondary" onClick={clear}>
+                  נקה סינון
+                </Button>
+              )}
+            </div>
           ) : (
             <ul className="grid-auto m-0 list-none gap-3 p-0 card-xl">
               {list.map((x) => (
                 <li key={x.id}>
-                  <AppLink to={`/interview/q/${x.id}`} className="motion-state grid h-full gap-1.5 rounded-lg border border-bd bg-s1 p-3.5 text-t1 no-underline hover:shadow-1">
-                    <span className="flex flex-wrap items-center gap-1.5">
+                  <AppLink to={`/interview/q/${x.id}`} className="motion-state grid h-full content-start gap-2.5 rounded-lg border border-bd bg-s1 p-4 text-t1 no-underline hover:shadow-1">
+                    <span className="flex flex-wrap items-center gap-2">
                       <Chip>{rounds.find((r) => r.id === x.round)?.he ?? x.round}</Chip>
                       <Chip tone="level">{LEVEL_LABEL[x.level]}</Chip>
                     </span>
-                    <span className="text-base font-semibold leading-snug">
+                    <span className="text-md font-semibold leading-snug">
                       <IsoNode>{x.q}</IsoNode>
                     </span>
                   </AppLink>
@@ -135,6 +148,11 @@ export default function BankPage() {
           <input type="checkbox" className="size-4" checked={mine} onChange={(e) => set('mine', e.target.checked ? '' : '0')} />
           רק מה שרלוונטי לתפקיד שבחרתי
         </label>
+        {filtered && list.length > 0 && (
+          <Button variant="quiet" size="sm" onClick={clear}>
+            נקה סינון
+          </Button>
+        )}
       </Panel>
       {body}
     </AreaPage>
