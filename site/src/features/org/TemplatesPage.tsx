@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useLocation } from 'react-router';
 import { Check, ChevronDown, ClipboardList, Copy, Download, Eye } from 'lucide-react';
 import { Button, IsoNode, useDevice } from '@/ui';
-import { Panel } from '@/ui/Panel';
+import { ListRail } from '@/ui/ListRail';
 import { LessonHtml } from '@/content/LessonHtml';
 import { Frame, Section } from './OrgFrame';
-import { DetailHead, ShellData, SideList, SideRow } from './OrgWindow';
+import { Box, EntryHeader, ShellData, toneAt } from './OrgWindow';
 import { useTemplates } from './data';
 import { downloadName } from './lib';
 import type { Template } from './types';
@@ -73,19 +73,13 @@ export default function TemplatesPage() {
   );
 }
 
-/** From 1024px (round 4, W5): the templates are a list in the side menu; the picked one is shown whole beside it. */
+/** From 1024px (round 8, T5): the templates are a list in rail 3; the picked one is shown whole beside it. */
 function TemplatesWindow({ state }: { state: ReturnType<typeof useTemplates> }) {
   const { hash } = useLocation();
   const [pick, setPick] = useState<string | null>(hash.slice(1) || null);
   const [copied, setCopied] = useState(false);
   return (
-    <ShellData
-      state={state}
-      section="templates"
-      title="תבניות למסמכים"
-      lead="תבניות מוכנות בעברית: אפיון מוצר דאטה, מסמך תכנון, ADR, runbook, תחקיר ועוד. מורידים, ממלאים ומתאימים. הקבצים נשמרים כ־Markdown, כך שאפשר להדביק אותם בכל מסמך או בריפו."
-      contentLabel="התבנית"
-    >
+    <ShellData state={state} section="templates" title="תבניות" contentLabel="התבנית">
       {(templates) => {
         const idx = Math.max(0, templates.findIndex((x) => x.id === pick));
         const t = templates[idx];
@@ -100,33 +94,34 @@ function TemplatesWindow({ state }: { state: ReturnType<typeof useTemplates> }) 
           }
         };
         return {
-          list: (
-            <SideList label="תבניות" count={`${templates.length} תבניות`}>
-              {templates.map((x, i) => (
-                <li key={x.id}>
-                  <SideRow on={i === idx} onClick={() => setPick(x.id)} icon={<ClipboardList />} tone={i} title={x.title_he} />
-                </li>
-              ))}
-            </SideList>
+          rail: (
+            <ListRail
+              id="org-templates"
+              label="תבניות"
+              searchable
+              width="17rem"
+              activeId={t?.id}
+              onSelect={setPick}
+              items={templates.map((x, i) => ({ id: x.id, label: x.title_he, sub: x.title_en, icon: <ClipboardList />, tone: toneAt(i) }))}
+            />
           ),
           content: t ? (
-            <article key={t.id} id={t.id} className="grid min-w-0 gap-4 pe-1">
-              <DetailHead
+            <article key={t.id} id={t.id} className="grid min-w-0 content-start gap-3">
+              <EntryHeader
                 icon={<ClipboardList />}
-                tone={idx}
+                tone={toneAt(idx)}
                 title={t.title_he}
-                actions={
+                subtitle={<IsoNode>{t.purpose}</IsoNode>}
+                tags={
                   <>
-                    <Button size="sm" variant="secondary" icon={<Download />} onClick={() => download(t)}>הורדה כ־Markdown</Button>
-                    <Button size="sm" variant="quiet" icon={copied ? <Check /> : <Copy />} onClick={copy}>{copied ? 'הועתק' : 'העתקה'}</Button>
+                    <Button size="sm" variant="secondary" icon={copied ? <Check /> : <Copy />} onClick={copy}>{copied ? 'הועתק' : 'להעתיק'}</Button>
+                    <Button size="sm" variant="outline" icon={<Download />} onClick={() => download(t)}>להוריד</Button>
                   </>
                 }
-              >
-                <p className="m-0 max-w-prose text-md text-t2"><IsoNode>{t.purpose}</IsoNode></p>
-              </DetailHead>
-              <Panel title="תצוגה מקדימה" icon={<Eye />}>
+              />
+              <Box title="התבנית" icon={<Eye />} tone="navy">
                 <LessonHtml html={t.html} />
-              </Panel>
+              </Box>
             </article>
           ) : null,
         };
