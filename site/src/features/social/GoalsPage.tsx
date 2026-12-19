@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Check, Plus, Target, Trash2 } from 'lucide-react';
+import { Check, Flag, Plus, Target, Trash2 } from 'lucide-react';
 import { AppLink, Badge, Button, EmptyState, ProgressBar, SkeletonBlock, useToast } from '@/ui';
+import { Panel as Card } from '@/ui/Panel';
 import { Field } from '@/features/account/fields';
 import { useIndex } from '@/features/progress/hooks';
 import { acceptGoal, createGoal, deleteGoal, errorText, finishGoal, listGoals, loadPersonData, loadSolvedIds } from './api';
-import { Panel, PersonLine, Section, SocialPage } from './Frame';
+import { PersonLine, SocialPage } from './Frame';
 import { useFriends, useQuery, useRealtime, type Friends } from './hooks';
 import { dueLabel, goalProgress } from './lib/goals';
 import { displayName } from './lib/friends';
@@ -18,16 +19,16 @@ export default function GoalsPage() {
   useRealtime('notifications', () => setTick((n) => n + 1), undefined, f.signedIn);
   const q = useQuery(`goals:${f.me ?? ''}`, listGoals, tick);
   return (
-    <SocialPage title="יעדים משותפים" lead="אתה וחבר מתחייבים יחד, למשל ״מודול 6 עד יום חמישי״, ורואים את ההתקדמות של שניכם.">
+    <SocialPage title="יעדים" lead="אתה וחבר מתחייבים יחד, למשל ״מודול 6 עד יום חמישי״, ורואים את ההתקדמות של שניכם.">
       {f.status === 'loading' || q.status === 'loading' ? (
         <SkeletonBlock lines={4} />
       ) : q.status === 'failed' ? (
         <EmptyState icon={<Target />} title="לא הצלחנו לטעון את היעדים" action={<Button onClick={q.reload}>נסה שוב</Button>} />
       ) : (
-        <>
-          <Create f={f} onCreated={q.reload} />
+        <div className="grid min-w-0 content-start gap-4">
           <GoalList f={f} goals={q.value} reload={q.reload} />
-        </>
+          <Create f={f} onCreated={q.reload} />
+        </div>
       )}
     </SocialPage>
   );
@@ -61,8 +62,8 @@ function Create({ f, onCreated }: { f: Friends; onCreated: () => void }) {
   };
   const select = 'h-touch w-full rounded-md border border-bd bg-s2 px-3 text-base text-t1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pri lg:h-ctl';
   return (
-    <Section id="new" title="יעד חדש">
-      <Panel>
+    <Card title="יעד חדש" icon={<Plus />} bodyClassName="grid gap-3">
+      <div className="grid-auto card-sm">
         <label className="grid gap-1.5 text-sm font-semibold">
           עם מי
           <select className={select} value={friend} onChange={(e) => setPartner(e.target.value)}>
@@ -86,13 +87,13 @@ function Create({ f, onCreated }: { f: Friends; onCreated: () => void }) {
           </select>
         </label>
         <Field label="עד תאריך (אופציונלי)" type="date" value={due} onChange={(e) => setDue(e.target.value)} />
-        <div>
-          <Button disabled={title.trim().length === 0 || !friend} loading={busy} icon={<Plus className="size-4" aria-hidden="true" />} onClick={() => void submit()}>
-            הצעת יעד
-          </Button>
-        </div>
-      </Panel>
-    </Section>
+      </div>
+      <div>
+        <Button disabled={title.trim().length === 0 || !friend} loading={busy} icon={<Plus className="size-4" aria-hidden="true" />} onClick={() => void submit()}>
+          הצעת יעד
+        </Button>
+      </div>
+    </Card>
   );
 }
 
@@ -101,15 +102,15 @@ function GoalList({ f, goals, reload }: { f: Friends; goals: GoalRow[]; reload: 
   const order = { pending: 0, active: 1, done: 2 } as const;
   const sorted = [...goals].sort((a, b) => order[a.status] - order[b.status] || Date.parse(b.created_at) - Date.parse(a.created_at));
   return (
-    <Section id="goals" title="היעדים שלי">
-      <ul className="m-0 grid list-none gap-2 p-0">
+    <Card title="היעדים שלי" icon={<Flag />}>
+      <ul className="m-0 grid-auto list-none p-0 card-lg">
         {sorted.map((g) => (
           <li key={g.id}>
             <GoalCard g={g} f={f} reload={reload} />
           </li>
         ))}
       </ul>
-    </Section>
+    </Card>
   );
 }
 
@@ -145,7 +146,7 @@ function GoalCard({ g, f, reload }: { g: GoalRow; f: Friends; reload: () => void
   };
   const due = dueLabel(g.due_on);
   return (
-    <Panel>
+    <div className="grid min-w-0 gap-3 rounded-lg border border-bd bg-s1 p-4 shadow-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <b className="min-w-0 text-base">{g.title}</b>
         <Badge tone={g.status === 'done' ? 'ok' : g.status === 'active' ? 'level' : 'neutral'}>{STATUS_HE[g.status]}</Badge>
@@ -177,6 +178,6 @@ function GoalCard({ g, f, reload }: { g: GoalRow; f: Friends; reload: () => void
           מחיקה
         </Button>
       </div>
-    </Panel>
+    </div>
   );
 }

@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 import { Briefcase, Check, ChevronDown, Flame, Lock, Target, Trophy } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, IsoNode, Ltr, ProgressBar, ProgressRing, cn, Menu, type MenuEntry } from '@/ui';
+import { AppLink, Badge, Button, Chip, IsoNode, Ltr, NavTile, ProgressBar, cn, Menu, type MenuEntry, type NavTone } from '@/ui';
 import type { RoleDef, SkillDef, WeakRow, WeeklyRow } from './lib/types';
 import { LEVEL_HE, levelProgress, missingToTarget, type Readiness } from './lib/readiness';
 import { weakReasonHe } from './lib/weak';
 import type { AchievementState } from './lib/achievements';
-import { Panel } from './Frame';
 
 export const WEEK_GOAL_MINUTES = 90;
 
@@ -70,25 +69,6 @@ export function RolePicker({
         </button>
       ))}
     </div>
-  );
-}
-
-export function Meter({ title, value, caption, children, label }: { title: string; value: number; caption: string; children?: ReactNode; label: string }) {
-  return (
-    <Panel>
-      <div className="flex items-center gap-3">
-        <ProgressRing value={value} label={label} />
-        <div className="grid min-w-0 gap-0.5">
-          <h3 className="text-md font-semibold">
-            <IsoNode>{title}</IsoNode>
-          </h3>
-          <p className="text-sm text-t2">
-            <IsoNode>{caption}</IsoNode>
-          </p>
-        </div>
-      </div>
-      {children}
-    </Panel>
   );
 }
 
@@ -183,7 +163,7 @@ export function WeeklyChart({ weeks, goalMinutes }: { weeks: WeeklyRow[]; goalMi
     );
   return (
     <div className="grid gap-2">
-      <ul className="m-0 grid h-28 list-none grid-flow-col auto-cols-fr items-end gap-1.5 p-0" aria-label="דקות לימוד בשמונה השבועות האחרונים">
+      <ul className="m-0 grid h-28 list-none grid-flow-col auto-cols-fr items-end gap-1.5 p-0" aria-label={`דקות לימוד ב-${weeks.length} השבועות האחרונים`}>
         {weeks.map((w, i) => (
           <li key={w.week_start} className="grid h-full min-w-0 items-end gap-1" title={`${w.minutes} דקות`}>
             <span className="sr-only">
@@ -197,7 +177,7 @@ export function WeeklyChart({ weeks, goalMinutes }: { weeks: WeeklyRow[]; goalMi
           </li>
         ))}
       </ul>
-      <p className="text-xs text-t2">השבוע האחרון מסומן בצבע מלא. יעד שבועי: {goalMinutes} דקות.</p>
+      <p className="text-xs text-t2">{weeks.length} שבועות. השבוע האחרון מסומן בצבע מלא. יעד שבועי: {goalMinutes} דקות.</p>
     </div>
   );
 }
@@ -214,28 +194,6 @@ export function StreakBadge({ days, best }: { days: number; best: number }) {
         </b>
         <span className="text-sm text-t2">השיא שלכם: {best}</span>
       </div>
-    </div>
-  );
-}
-
-export function WeakList({ spots, names, action }: { spots: WeakRow[]; names: Map<string, { he: string }>; action?: ReactNode }) {
-  if (spots.length === 0)
-    return <p className="text-sm text-t2">אין נקודות חולשה פתוחות. טעות בחידון או בחזרה תופיע כאן, ונסגרת אחרי 3 תשובות נכונות בימים שונים.</p>;
-  return (
-    <div className="grid gap-2">
-      <ol className="m-0 grid list-none gap-2 p-0">
-        {spots.map((w) => (
-          <li key={`${w.skill}/${w.term}`} className="grid gap-0.5 rounded-md border border-bd bg-s1 px-3 py-2.5">
-            <b className="text-sm">
-              <IsoNode>{w.term ? (names.get(w.term)?.he ?? w.term) : w.skill}</IsoNode>
-            </b>
-            <span className="text-sm text-t2">
-              <IsoNode>{weakReasonHe(w)}</IsoNode>
-            </span>
-          </li>
-        ))}
-      </ol>
-      {action}
     </div>
   );
 }
@@ -302,3 +260,64 @@ export function PillRow({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap gap-2">{children}</div>;
 }
 export { Chip };
+
+/** A number card of the overview row (round 8): a colour tile on top, the number, the label. The cards of a row are the same size. */
+export function StatBox({ icon, tone, value, label }: { icon: ReactNode; tone: NavTone; value: ReactNode; label: string }) {
+  return (
+    <div className="flex min-w-0 flex-col items-center gap-1.5 rounded-lg border border-bd bg-s1 px-3 py-4 text-center shadow-1">
+      <NavTile tone={tone} className="size-10 rounded-md [&_svg]:size-5">
+        {icon}
+      </NavTile>
+      <b dir="ltr" className="text-2xl leading-none font-semibold tabular-nums">
+        {value}
+      </b>
+      <span className="text-sm text-t2">{label}</span>
+    </div>
+  );
+}
+
+/** A label, a thin bar and a number on one row: the compact way to show a few percentages. */
+export function BarRow({ label, value, ariaLabel, caption }: { label: ReactNode; value: number; ariaLabel: string; caption?: string }) {
+  return (
+    <div className="grid gap-1">
+      <div className="flex items-center gap-3 text-sm">
+        <span className="w-36 shrink-0 truncate font-semibold">{label}</span>
+        <ProgressBar value={value} label={ariaLabel} className="min-w-0 flex-1" />
+        <b dir="ltr" className="w-12 shrink-0 text-end tabular-nums text-t2">
+          {Math.round(value)}%
+        </b>
+      </div>
+      {caption && <p className="m-0 text-xs text-t2">{caption}</p>}
+    </div>
+  );
+}
+
+/** Weak spots as small cards in a row that wraps (round 8): the name, why, and a way to practise. */
+export function WeakCards({ spots, names, to = '/progress/weak', empty }: { spots: WeakRow[]; names: Map<string, { he: string }>; to?: string; empty?: string }) {
+  if (spots.length === 0)
+    return <p className="m-0 text-sm text-t2">{empty ?? 'אין נקודות חולשה פתוחות. טעות בחידון או בחזרה תופיע כאן, ונסגרת אחרי 3 תשובות נכונות בימים שונים.'}</p>;
+  return (
+    <ul className="m-0 grid-auto list-none p-0 card-md">
+      {spots.map((w) => (
+        <li key={`${w.skill}/${w.term}`} className="grid gap-1.5 rounded-lg border border-bd bg-s1 px-3 py-2.5">
+          <div className="flex items-start justify-between gap-2">
+            <b className="min-w-0 text-sm">
+              <IsoNode>{w.term ? (names.get(w.term)?.he ?? w.term) : w.skill}</IsoNode>
+            </b>
+            {w.term && (
+              <Badge>
+                <IsoNode>{w.skill}</IsoNode>
+              </Badge>
+            )}
+          </div>
+          <span className="text-xs text-t2">
+            <IsoNode>{weakReasonHe(w)}</IsoNode>
+          </span>
+          <AppLink to={to} className="text-sm font-semibold text-pri-ink no-underline">
+            לתרגל
+          </AppLink>
+        </li>
+      ))}
+    </ul>
+  );
+}

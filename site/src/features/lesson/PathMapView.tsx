@@ -85,199 +85,6 @@ export function ModuleProgress({ s }: { s: Station }) {
   return <ProgressRing small value={pctOf(s)} label={`התקדמות ב${s.module.title_he}: ${pctOf(s)}%`} />;
 }
 
-/** The stages as a stepper: a node per stage on one line, the current one navy with a halo, finished ones green. */
-export function StageStepper({
-  columns,
-  current,
-  selected,
-  onSelect,
-  bare = false,
-}: {
-  columns: MapColumn[];
-  current: string | null;
-  selected: string;
-  onSelect: (stageId: string) => void;
-  bare?: boolean;
-}) {
-  return (
-    <ol className={cn('m-0 flex list-none', !bare && 'rounded-xl bg-s1 p-4 shadow-1 lg:p-5')} aria-label="שלבי המסלול">
-      {columns.map((c, i) => {
-        const st = stageState(c, current);
-        const done = c.stations.filter((s) => s.state === 'done').length;
-        const isSel = c.stage.id === selected;
-        return (
-          <li key={c.stage.id} className="relative flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-            {i < columns.length - 1 && (
-              <span
-                aria-hidden="true"
-                className={cn('absolute start-1/2 top-4 h-1 w-full -translate-y-1/2 rounded-full', st === 'done' ? 'bg-ok' : 'bg-fill')}
-              />
-            )}
-            <button
-              type="button"
-              onClick={() => onSelect(c.stage.id)}
-              aria-current={isSel ? 'step' : undefined}
-              className="relative z-10 grid justify-items-center gap-2 motion-spring"
-            >
-              <StageNode state={st} selected={isSel} />
-              <span className={cn('text-md leading-tight', isSel || st === 'current' ? 'font-bold text-t1' : 'font-semibold text-t2')}>
-                שלב {c.index} · {c.stage.he}
-              </span>
-              <span className="text-sm text-t2">{st === 'current' ? `${done} מתוך ${c.stations.length} · עכשיו` : `${c.stations.length} פרקים`}</span>
-            </button>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-/**
- * The learning map as a vertical line (round 4, W2): a node per stage, top to bottom, the cross-cutting topics last. It sits on the
- * start side of the path dashboard, so you always see where you are. A stage button picks the stage whose chapters the next container lists.
- */
-export function StageMap({
-  columns,
-  current,
-  selected,
-  onSelect,
-  crossCount,
-  crossSelected,
-  onSelectCross,
-}: {
-  columns: MapColumn[];
-  current: string | null;
-  selected: string;
-  onSelect: (stageId: string) => void;
-  crossCount: number;
-  crossSelected: boolean;
-  onSelectCross: () => void;
-}) {
-  return (
-    <ol className="m-0 grid list-none gap-0 p-3" aria-label="מפת הלמידה">
-      {columns.map((c, i) => {
-        const st = stageState(c, current);
-        const done = c.stations.filter((s) => s.state === 'done').length;
-        const isSel = !crossSelected && c.stage.id === selected;
-        return (
-          <li key={c.stage.id} className="relative">
-            {i < columns.length - 1 && (
-              <span
-                aria-hidden="true"
-                className={cn('absolute start-6 top-10 bottom-0 w-1 -translate-x-1/2 rounded-full rtl:translate-x-1/2', st === 'done' ? 'bg-ok' : 'bg-fill')}
-              />
-            )}
-            <button
-              type="button"
-              onClick={() => onSelect(c.stage.id)}
-              aria-current={isSel ? 'step' : undefined}
-              className={cn(
-                'relative z-10 flex min-h-16 w-full items-start gap-3 rounded-md border-0 px-2 py-2 text-start motion-spring',
-                isSel ? 'bg-pri-s sel-mark' : 'bg-transparent hover:bg-fill-2',
-              )}
-            >
-              <StageNode state={st} selected={isSel} />
-              <span className="grid min-w-0 flex-1 gap-0.5 pt-0.5">
-                <span className={cn('text-base leading-tight', isSel || st === 'current' ? 'font-bold text-t1' : 'font-semibold text-t2')}>
-                  שלב {c.index} · {c.stage.he}
-                </span>
-                <span className="text-sm text-t2">
-                  {st === 'current' ? `${done} מתוך ${c.stations.length} · עכשיו` : st === 'done' ? 'הושלם' : `${c.stations.length} פרקים`}
-                </span>
-              </span>
-              <span
-                aria-hidden="true"
-                className={cn('mt-1 shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums', st === 'done' ? 'bg-ok text-on-sys' : st === 'current' ? 'bg-pri text-on-pri' : 'bg-fill text-t2')}
-              >
-                {done}/{c.stations.length}
-              </span>
-            </button>
-          </li>
-        );
-      })}
-      {crossCount > 0 && (
-        <li className="relative mt-1 border-t border-bd pt-2">
-          <button
-            type="button"
-            onClick={onSelectCross}
-            aria-current={crossSelected ? 'step' : undefined}
-            className={cn(
-              'flex min-h-14 w-full items-center gap-3 rounded-md border-0 px-2 py-2 text-start motion-spring',
-              crossSelected ? 'bg-pri-s sel-mark' : 'bg-transparent hover:bg-fill-2',
-            )}
-          >
-            <Tile icon={STAGE_VIS.cross!.icon} tone="gray" size="s" className="rounded-full" />
-            <span className="grid min-w-0 flex-1">
-              <span className="text-base font-semibold">נושאים חוצים</span>
-              <span className="text-sm text-t2">{crossCount} פרקים בכל השלבים</span>
-            </span>
-          </button>
-        </li>
-      )}
-    </ol>
-  );
-}
-
-/** One module in the side menu: icon, title, lesson count and the progress ring. The open module is tinted. */
-function ModuleMenuRow({ s, selected }: { s: Station; selected: boolean }) {
-  const v = visOf(s.module);
-  return (
-    <AppLink
-      to={`/path/${s.module.id}`}
-      aria-current={selected ? 'page' : undefined}
-      className={cn('flex items-center gap-3 rounded-lg px-3 py-2.5 text-t1 no-underline motion-spring', selected ? 'bg-pri-s' : 'hover:bg-fill-2')}
-    >
-      <Tile icon={v.icon} tone={v.tone} size="m" />
-      <span className="min-w-0 flex-1">
-        <b className="line-clamp-2 text-base leading-snug">
-          <IsoNode>{s.module.title_he}</IsoNode>
-        </b>
-        <span className="block text-sm text-t2">{s.module.built && s.total ? `${s.total} שיעורים` : 'בקרוב'}</span>
-      </span>
-      <ModuleProgress s={s} />
-    </AppLink>
-  );
-}
-
-function MenuGroup({ id, title, hint, stations, selId }: { id: string; title: string; hint?: string; stations: Station[]; selId: string }) {
-  return (
-    <section aria-labelledby={title ? id : undefined} className="grid content-start gap-1">
-      {title && (
-        <div className="px-3 pt-1">
-          <h2 id={id} className="text-base font-bold">
-            {title}
-          </h2>
-          {hint && <p className="text-sm text-t2">{hint}</p>}
-        </div>
-      )}
-      <ul className="m-0 grid list-none gap-0.5 p-0">
-        {stations.map((s) => (
-          <li key={s.module.id}>
-            <ModuleMenuRow s={s} selected={s.module.id === selId} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/**
- * The side menu of the path screen (desktop): the chapters of the stage chosen in the stepper, then the cross-cutting topics,
- * always in reach and never a section at the bottom of the page. It stays on screen while the chapter's lessons scroll.
- */
-export function ModuleSideMenu({ column, cross, selId, bare = false }: { column: MapColumn | undefined; cross: Station[]; selId: string; bare?: boolean }) {
-  return (
-    <nav
-      aria-label="תפריט הפרקים"
-      className={cn('grid content-start gap-3 p-2', !bare && 'rounded-xl bg-s1 shadow-1 lg:sticky lg:top-sticky lg:max-h-pane-h lg:overflow-y-auto')}
-    >
-      {column && <MenuGroup id="menu-stage" title={`שלב ${column.index} · ${column.stage.he}`} stations={column.stations} selId={selId} />}
-      {column && cross.length > 0 && <hr className="mx-3 border-0 border-t border-bd" />}
-      {cross.length > 0 && <MenuGroup id="menu-cross" title="נושאים חוצים" hint="עוברים דרך כל השלבים" stations={cross} selId={selId} />}
-    </nav>
-  );
-}
-
 /** The lessons of a module as one card: a round state mark, the title, the length. The lesson to do next carries a play mark. */
 export function LessonList({ module: m, p, nextLessonId }: { module: PathModule; p: ProgressState; nextLessonId: string | null }) {
   return (
@@ -472,8 +279,8 @@ export function StageTimeline({
   );
 }
 
-/** The role picker: "המסלול: Data Engineer" as one grey pill button with a menu. */
-export function RoleMenu({ track, onChange }: { track: string; onChange: (id: (typeof ROLE_TRACKS)[number]['id']) => void }) {
+/** The role picker: "המסלול: Data Engineer" as one pill button with a menu. `compact` is the square dropdown of a filter bar (the field already says "תפקיד"). */
+export function RoleMenu({ track, onChange, compact = false }: { track: string; onChange: (id: (typeof ROLE_TRACKS)[number]['id']) => void; compact?: boolean }) {
   const current = ROLE_TRACKS.find((t) => t.id === track) ?? ROLE_TRACKS[0]!;
   const entries: MenuEntry[] = ROLE_TRACKS.map((t) => ({
     type: 'item',
@@ -489,11 +296,15 @@ export function RoleMenu({ track, onChange }: { track: string; onChange: (id: (t
         <button
           type="button"
           aria-label={`המסלול: ${current.label}`}
-          className="inline-flex h-ctl items-center gap-2 rounded-full bg-fill px-4 text-base font-semibold motion-spring lg:h-ctl"
+          className={cn(
+            'inline-flex items-center gap-2 text-base font-semibold motion-spring lg:h-ctl',
+            compact ? 'h-ctl-sm rounded-md border border-bd bg-s1 px-3 text-sm shadow-1 hover:bg-fill-2' : 'h-ctl rounded-full bg-fill px-4',
+          )}
         >
-          <Briefcase className="size-4 text-t2" aria-hidden="true" />
+          {!compact && <Briefcase className="size-4 text-t2" aria-hidden="true" />}
           <span>
-            המסלול: <IsoNode>{current.label}</IsoNode>
+            {compact ? '' : 'המסלול: '}
+            <IsoNode>{current.label}</IsoNode>
           </span>
           <ChevronDown className="size-4 text-t2" aria-hidden="true" />
         </button>
