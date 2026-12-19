@@ -16,7 +16,8 @@ for (const vp of VIEWPORTS) {
         await page.goto('/');
         await ready(page);
         await freezeSticky(page);
-        await expect(page).toHaveScreenshot(`home-${vp.name}-${scheme}.png`, { fullPage: true });
+        // the home dashboard is tall at 1280px and a full-page shot is slow on the CI runner: give it time to settle
+        await expect(page).toHaveScreenshot(`home-${vp.name}-${scheme}.png`, { fullPage: true, timeout: 20_000 });
         if (vp.width === 360) expect(await hasHorizontalScroll(page)).toBe(false);
         expect(problems).toEqual([]);
       });
