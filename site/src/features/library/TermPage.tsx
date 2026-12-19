@@ -3,6 +3,7 @@ import { BookOpen, Bookmark, Clock3, Code2, Gauge, Layers, Lightbulb, MapPin, Qu
 import { type TileTone } from '@/ui/kit';
 import { AppLink, Button, Chip, EmptyState, IconBack, IconEnter, IsoNode, Ltr, SkeletonBlock } from '@/ui';
 import { cn } from '@/ui/cn';
+import { EntryHeader } from '@/ui/EntryHeader';
 import '@/features/lesson/prose.css';
 import './library.css';
 import { loadDomains, loadEntry, loadGlossary, loadLessonTitles, loadTerm } from './data';
@@ -91,32 +92,36 @@ export function TermView({ id }: { id: string }) {
     // a container: from 48rem wide (the library pane, or the page) the boxes are a wide column plus a narrow one
     <article className="cq min-w-0">
       <div className="entry-cols mx-auto grid min-w-0 max-w-entry grid-cols-[minmax(0,1fr)] gap-3">
-        <header className="entry-head min-w-0 rounded-lg border border-bd bg-s1 shadow-1">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 p-3 @3xl:p-4">
-            <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="md" solid />
-            <div className="grid min-w-0 flex-1 gap-0.5 basis-48">
-              <h1 className="m-0 font-display text-2xl leading-tight font-bold">{logo ? <Ltr>{t.en}</Ltr> : <IsoNode>{t.he}</IsoNode>}</h1>
-              {!sameName(t) && (logo ? <div className="text-md text-t2"><IsoNode>{t.he}</IsoNode></div> : <Ltr as="div" className="block font-mono text-sm text-t2">{t.en}</Ltr>)}
-              {t.aliases.length > 0 && (
-                <p className="m-0 text-sm text-t2">
-                  נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>
-                </p>
-              )}
-            </div>
-            <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
-              {doms.map((d) => (
-                <Tag key={d.id} navy to={`/library?d=${d.id}`}>
-                  {d.he}
-                </Tag>
-              ))}
-              <Tag>{TIER_LABEL[t.tier]}</Tag>
-              <Tag>{KIND_LABEL[t.kind]}</Tag>
-              {t.in_project && <Tag navy>בפרויקט</Tag>}
-              {t.used_by_site && <Tag>באתר</Tag>}
-              <SaveButton id={t.id} />
-            </div>
-          </div>
-        </header>
+        <div className="entry-head min-w-0">
+          <EntryHeader
+            logo={<EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="md" solid />}
+            title={logo ? <Ltr>{t.en}</Ltr> : t.he}
+            subtitle={
+              <>
+                {!sameName(t) && (logo ? <span className="block"><IsoNode>{t.he}</IsoNode></span> : <Ltr as="span" className="block font-mono">{t.en}</Ltr>)}
+                {t.aliases.length > 0 && (
+                  <span className="block">
+                    נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>
+                  </span>
+                )}
+              </>
+            }
+            tags={
+              <>
+                {doms.map((d) => (
+                  <Tag key={d.id} navy to={`/library?d=${d.id}`}>
+                    {d.he}
+                  </Tag>
+                ))}
+                <Tag>{TIER_LABEL[t.tier]}</Tag>
+                <Tag>{KIND_LABEL[t.kind]}</Tag>
+                {t.in_project && <Tag navy>בפרויקט</Tag>}
+                {t.used_by_site && <Tag>באתר</Tag>}
+              </>
+            }
+            actions={<SaveButton id={t.id} />}
+          />
+        </div>
 
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 @2xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <Extended id={t.id} term={t} />

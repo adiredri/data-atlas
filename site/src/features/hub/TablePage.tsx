@@ -1,7 +1,7 @@
 import { Fragment, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { SearchX } from 'lucide-react';
-import { Tile } from '@/ui/kit';
+import { EntryHeader } from '@/ui/EntryHeader';
 import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr, SegmentedControl, cn, useDevice } from '@/ui';
 import { CodeLink, HubPage, LayerBadge, Section, TableChipLink, TablesRail, layerMark } from './HubFrame';
 import { tableIndex } from './lib';
@@ -90,20 +90,23 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
   const rows = t.sample.length ? Object.keys(t.sample[0] ?? {}) : [];
   const [view, setView] = useState<'data' | 'columns' | 'source'>('columns');
   const shown = view === 'data' && rows.length === 0 ? 'columns' : view;
+  const mark = layerMark(t.layer);
   return (
     <>
-      <header className="flex flex-wrap items-center gap-3 rounded-lg border border-bd bg-s1 p-3.5 shadow-1">
-        <Tile icon={layerMark(t.layer).icon} tone={layerMark(t.layer).tone} size="l" />
-        <div className="grid min-w-0 flex-1 basis-56 gap-0.5">
-          <h2 className="m-0 text-xl font-semibold leading-tight"><Ltr mono className="[overflow-wrap:anywhere]">{t.key}</Ltr></h2>
-          <p className="m-0 text-sm text-t2"><IsoNode>{t.summary}</IsoNode></p>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Chip>{own.length} עמודות</Chip>
-          {t.mode && <Chip tone="level">{t.mode}</Chip>}
-          <LayerBadge layer={t.layer} />
-        </div>
-      </header>
+      <EntryHeader
+        as="h2"
+        icon={mark.icon}
+        tone={mark.tone === 'gray' ? 'indigo' : mark.tone}
+        title={<Ltr mono className="[overflow-wrap:anywhere]">{t.key}</Ltr>}
+        subtitle={<IsoNode>{t.summary}</IsoNode>}
+        tags={
+          <>
+            <Chip>{own.length} עמודות</Chip>
+            {t.mode && <Chip tone="level">{t.mode}</Chip>}
+            <LayerBadge layer={t.layer} />
+          </>
+        }
+      />
 
       <dl className="m-0 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         <Fact label="גרעין (grain)"><IsoNode>{t.grain}</IsoNode></Fact>
