@@ -1,21 +1,8 @@
 /** Shapes of the JSON that `python -m tools.course_ci build` writes to /content (see course/AUTHORING.md section 11). */
 
-export type RoleKey =
-  | "analyst"
-  | "analytics_engineer"
-  | "engineer"
-  | "platform"
-  | "architect"
-  | "head";
+export type RoleKey = 'analyst' | 'analytics_engineer' | 'engineer' | 'platform' | 'architect' | 'head';
 export type RoleWeights = Record<RoleKey, number>;
-export type Stage =
-  | "entry"
-  | "source"
-  | "ingestion"
-  | "storage"
-  | "processing"
-  | "serving"
-  | "career";
+export type Stage = 'entry' | 'source' | 'ingestion' | 'storage' | 'processing' | 'serving' | 'career';
 
 export interface ManifestFile {
   name: string;
@@ -41,13 +28,13 @@ export interface LessonIndexEntry {
   title_en: string;
   minutes: number;
   level: 1 | 2 | 3 | 4 | 5;
-  status: "draft" | "ready";
+  status: 'draft' | 'ready';
 }
 export interface ModuleData {
   id: string;
   order: number;
   stage: Stage;
-  coverage: "full" | "part" | "theory";
+  coverage: 'full' | 'part' | 'theory';
   title_he: string;
   title_en: string;
   summary: string;
@@ -58,17 +45,7 @@ export interface ModuleData {
 }
 
 export interface LessonSection {
-  id:
-    | "field"
-    | "concept"
-    | "terms"
-    | "code"
-    | "play"
-    | "why"
-    | "quiz"
-    | "bug"
-    | "architect"
-    | "exercise";
+  id: 'field' | 'concept' | 'terms' | 'code' | 'play' | 'why' | 'quiz' | 'bug' | 'architect' | 'exercise';
   heading: string;
   html: string;
 }
@@ -100,17 +77,11 @@ export interface Lesson {
   prereq_terms: string[];
   adr?: string[];
   roles: RoleWeights;
-  exercise: { kind: "repo" | "sql" | "python"; run: string; check: string };
+  exercise: { kind: 'repo' | 'sql' | 'python'; run: string; check: string };
   interview: { q: string; model_answer: string; rubric: string[] };
-  bug_hunt: {
-    language: "python" | "sql" | "yaml";
-    code: string;
-    culprit_lines: number[];
-    explanation: string;
-    real_fix?: string;
-  };
+  bug_hunt: { language: 'python' | 'sql' | 'yaml'; code: string; culprit_lines: number[]; explanation: string; real_fix?: string };
   verified: string;
-  status: "draft" | "ready";
+  status: 'draft' | 'ready';
   widget: string | null;
   path_index: number;
   code_refs: CodeRefLink[];
