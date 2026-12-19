@@ -82,38 +82,40 @@ export default function ProgressPage() {
       <>
         {auth.status === 'anon' && <SignInNotice />}
         <div className="cq">
-<div className="grid gap-4 @q-lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+<div className="grid gap-4 @q-lg:grid-cols-2">
           <ProgressRings
             items={[
-              { id: 'role', label: 'מסלול', value: readiness.percent, tone: 'navy' },
-              { id: 'week', label: 'יעד שבועי', value: Math.min(100, Math.round((goal.minutes / WEEK_GOAL_MINUTES) * 100)), tone: 'green' },
-              { id: 'skills', label: 'תרגול', value: Math.round((mastery / 4) * 100), tone: 'orange' },
+              { id: 'role', label: 'מסלול', hint: `מוכנות לתפקיד ${role.he}`, value: readiness.percent, tone: 'navy' },
+              { id: 'week', label: 'יעד שבועי', hint: `דקות למידה השבוע מתוך ${WEEK_GOAL_MINUTES}`, value: Math.min(100, Math.round((goal.minutes / WEEK_GOAL_MINUTES) * 100)), tone: 'green' },
+              { id: 'skills', label: 'תרגול', hint: 'שליטה ממוצעת במיומנויות שהתחלתם', value: Math.round((mastery / 4) * 100), tone: 'orange' },
             ]}
           />
           <ContinueCard />
         </div>
 </div>
 
-        <section aria-label="המדדים שלי" className="grid-auto card-lg">
-          <Meter
-            title="קריאוּת הפרויקט"
-            value={readable.percent}
-            label={`קריאות הפרויקט: ${readable.percent}%`}
-            caption={`${readable.filesDone} מתוך ${readable.filesTotal} קבצים. קובץ נספר כשסיימתם שיעור שקושר אליו וענית נכון על רוב החידון.`}
-          />
-          <Meter
-            title="שליטה במיומנויות"
-            value={Math.round((mastery / 4) * 100)}
-            label={`שליטה ממוצעת: ${Math.round((mastery / 4) * 100)}%`}
-            caption="ממוצע הרמות במיומנויות שהתחלתם, מ-נחשפתי עד מלמד."
-          />
-          <Meter
-            title={`מוכנות: ${role.he}`}
-            value={readiness.percent}
-            label={`מוכנות לתפקיד ${role.he}: ${readiness.percent}%`}
-            caption={`היעד הוא ${role.target ?? 80}%. לפי חשיבות המודולים לתפקיד.`}
-          />
-        </section>
+        <Section id="metrics" title="המדדים שלי" hint="שלושה מדדים באחוזים. מתחת לכל אחד כתוב מה נספר בו.">
+          <div className="grid-auto card-lg">
+            <Meter
+              title="קריאוּת הפרויקט"
+              value={readable.percent}
+              label={`קריאות הפרויקט: ${readable.percent}%`}
+              caption={`${readable.filesDone} מתוך ${readable.filesTotal} קבצים. קובץ נספר כשסיימתם שיעור שקושר אליו וענית נכון על רוב החידון.`}
+            />
+            <Meter
+              title="שליטה במיומנויות"
+              value={Math.round((mastery / 4) * 100)}
+              label={`שליטה ממוצעת: ${Math.round((mastery / 4) * 100)}%`}
+              caption="ממוצע הרמות במיומנויות שהתחלתם, מ-נחשפתי עד מלמד."
+            />
+            <Meter
+              title={`מוכנות: ${role.he}`}
+              value={readiness.percent}
+              label={`מוכנות לתפקיד ${role.he}: ${readiness.percent}%`}
+              caption={`היעד הוא ${role.target ?? 80}%. לפי חשיבות המודולים לתפקיד.`}
+            />
+          </div>
+        </Section>
 
         <Section id="role" title="התפקיד שאני מכוון אליו" hint={role.summary}>
           <RolePicker roles={roleList} value={role.id} onChange={setRoleId} />

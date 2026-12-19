@@ -85,7 +85,11 @@ export default function NotesPage() {
   } else if (n.status === 'loading') body = <SkeletonBlock lines={5} />;
   else if (n.status === 'error') body = <EmptyState icon={<BookmarkX />} title="לא הצלחנו לטעון" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={n.refresh}>נסה שוב</Button>} />;
   else if (n.bookmarks.length === 0 && n.notes.length === 0)
-    body = <EmptyState icon={<BookmarkX />} title="עוד אין סימניות או הערות" hint="בתחתית כל שיעור יש כפתור לסימנייה ותיבה להערה פרטית." />;
+    body = <EmptyState icon={<BookmarkX />} title="עוד אין סימניות או הערות" hint="בתחתית כל שיעור יש כפתור לסימנייה ותיבה להערה פרטית." action={
+          <AppLink to="/path" className="no-underline">
+            <Button tabIndex={-1}>חזרה ללמידה</Button>
+          </AppLink>
+        } />;
   else
     body = (
       <>
