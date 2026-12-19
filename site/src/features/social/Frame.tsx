@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Flag, Goal, MessageCircle, Newspaper, Swords, Trophy, UserRound, Users } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, Page, PhoneNavBar, SkeletonBlock, cn, useDevice } from '@/ui';
+import { AppLink, Button, EmptyState, IsoNode, Page, PhoneNavBar, SkeletonBlock, cn, useDevice, type NavTone as Tone } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
-import { WindowPane } from '@/ui/Panel';
+import { RailPane } from '@/ui/ListRail';
 import { useAuth } from '@/platform/auth/store';
 import { AreaPage, Panel, Section, type NavLinkDef } from '@/features/progress/Frame';
 import type { Person } from './types';
@@ -15,20 +15,22 @@ export { Panel };
 
 export const SOCIAL_NAV: NavLinkDef[] = [
   { to: '/friends', label: 'חברים' },
-  { to: '/friends/feed', label: 'פיד וכל הכבוד' },
-  { to: '/friends/board', label: 'דירוג שבועי' },
-  { to: '/friends/compare', label: 'ראש בראש' },
-  { to: '/friends/challenges', label: 'אתגרים' },
   { to: '/friends/chat', label: 'צ׳אט' },
-  { to: '/friends/goals', label: 'יעדים משותפים' },
+  { to: '/friends/feed', label: 'פיד' },
+  { to: '/friends/board', label: 'לוח מובילים' },
+  { to: '/friends/compare', label: 'השוואה' },
+  { to: '/friends/goals', label: 'יעדים' },
+  { to: '/friends/challenges', label: 'אתגרים' },
 ];
 
-const SOCIAL_ICONS = [<Users key="f" />, <Newspaper key="n" />, <Trophy key="t" />, <Swords key="s" />, <Flag key="c" />, <MessageCircle key="m" />, <Goal key="g" />];
+const SOCIAL_ICONS = [<Users key="f" />, <MessageCircle key="m" />, <Newspaper key="n" />, <Trophy key="t" />, <Swords key="s" />, <Goal key="g" />, <Flag key="c" />];
+const SOCIAL_TONES: Tone[] = ['green', 'blue', 'indigo', 'yellow', 'purple', 'teal', 'red'];
 
 /**
- * The shared frame of the social pages. From 1024px (round 4, W7) it is one window: the second menu holds the places
- * (friends, feed, board, head to head, challenges, chat, goals) and, for friends and chat, the list below them; the content
- * container holds the page. The title lives in the top bar. A phone keeps the title, the row of links and the stacked page.
+ * The shared frame of the social pages (round 8, T6). From 1024px it is the same window as the other areas: the area menu (friends,
+ * chat, feed, board, head to head, goals, challenges) with no title, then a list rail when the page has one (people, conversations,
+ * challenges), then the content: an optional filter bar on top and one pane that scrolls on its own. The title lives in the top bar.
+ * A phone keeps the title, the row of links and the stacked page.
  */
 export function SocialPage({
   title,
@@ -37,9 +39,8 @@ export function SocialPage({
   needsAccount = true,
   back,
   narrow = false,
-  side,
-  sideFilters,
-  sideWidth = '20rem',
+  rail,
+  filters,
   bare = false,
 }: {
   title: string;
@@ -49,11 +50,11 @@ export function SocialPage({
   /** detail screens: where the phone back button goes */
   back?: string;
   narrow?: boolean;
-  /** a list under the places in the side menu (friends, conversations) */
-  side?: ReactNode;
-  sideFilters?: ReactNode;
-  sideWidth?: string;
-  /** the content brings its own cards */
+  /** the third rail: a `ListRail` of people, conversations or challenges */
+  rail?: ReactNode;
+  /** a `FilterBar` on top of the content */
+  filters?: ReactNode;
+  /** the content brings its own surface (the chat) */
   bare?: boolean;
 }) {
   const auth = useAuth();
@@ -89,24 +90,21 @@ export function SocialPage({
         {gate}
       </AreaPage>
     );
-  const here = (to: string, i: number) => (i === 0 ? pathname === to : pathname === to || pathname.startsWith(`${to}/`));
-  const items: SideItem[] = SOCIAL_NAV.map((n, i) => ({ id: n.to, label: n.label, icon: SOCIAL_ICONS[i], to: n.to }));
-  const activeId = SOCIAL_NAV.find((n, i) => here(n.to, i) && (i > 0 || pathname === n.to))?.to ?? SOCIAL_NAV.slice(1).find((n) => here(n.to, 1))?.to ?? '/friends';
+  const items: SideItem[] = SOCIAL_NAV.map((n, i) => ({ id: n.to, label: n.label, icon: SOCIAL_ICONS[i], tone: SOCIAL_TONES[i]!, to: n.to }));
+  const activeId = SOCIAL_NAV.slice(1).find((n) => pathname === n.to || pathname.startsWith(`${n.to}/`))?.to ?? '/friends';
   return (
     <Page kind="split" className="pb-6 lg:pb-0">
       <h1 className="sr-only">{title}</h1>
-      <WindowPane
+      <RailPane
         bare={bare}
         contentLabel={title}
-        contentClassName={bare ? 'p-1 [scrollbar-gutter:stable]' : undefined}
-        menu={
-          <InnerSideMenu id="social" label="חברים" width={sideWidth} items={items} activeId={activeId} {...(sideFilters ? { filters: sideFilters } : {})}>
-            {side}
-          </InnerSideMenu>
-        }
+        contentClassName={cn('cq', bare ? 'p-0' : '[scrollbar-gutter:stable]')}
+        menu={<InnerSideMenu id="social" label="חברים" width="13rem" items={items} activeId={activeId} />}
+        rail={rail}
+        filters={filters}
       >
         {gate}
-      </WindowPane>
+      </RailPane>
     </Page>
   );
 }

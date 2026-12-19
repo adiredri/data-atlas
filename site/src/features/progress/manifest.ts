@@ -24,10 +24,10 @@ const manifest: FeatureManifest = {
   id: 'progress',
   routes: [
     { path: '/progress', area: 'progress', title: 'ההתקדמות שלי', component: lazyRoute(() => import('./ProgressPage')) },
-    { path: '/progress/review', area: 'progress', title: 'חזרות מרווחות', crumbs: crumbs('חזרות'), component: lazyRoute(() => import('./ReviewPage')) },
+    { path: '/progress/review', area: 'progress', title: 'חזרה יומית', crumbs: crumbs('חזרה יומית'), component: lazyRoute(() => import('./ReviewPage')) },
     { path: '/progress/weak', area: 'progress', title: 'נקודות חולשה', crumbs: crumbs('נקודות חולשה'), component: lazyRoute(() => import('./WeakPage')) },
-    { path: '/progress/journal', area: 'progress', title: 'יומן טעויות', crumbs: crumbs('יומן טעויות'), component: lazyRoute(() => import('./JournalPage')) },
-    { path: '/progress/notes', area: 'progress', title: 'סימניות והערות', crumbs: crumbs('סימניות והערות'), component: lazyRoute(() => import('./NotesPage')) },
+    { path: '/progress/journal', area: 'progress', title: 'יומן למידה', crumbs: crumbs('יומן למידה'), component: lazyRoute(() => import('./JournalPage')) },
+    { path: '/progress/notes', area: 'progress', title: 'הערות שלי', crumbs: crumbs('הערות שלי'), component: lazyRoute(() => import('./NotesPage')) },
   ],
 };
 export default manifest;
