@@ -19,6 +19,16 @@ let real: SupabaseClient | null = null;
 let loading: Promise<SupabaseClient> | null = null;
 
 export function loadSupabase(): Promise<SupabaseClient> {
+  // PROTO builds (design review prototype) run on an in-memory demo learner; the branch is removed from real builds
+  if (import.meta.env.VITE_PROTO) {
+    loading ??= import('./demo/fakeClient').then(({ createDemoClient }) => {
+      const client = createDemoClient();
+      client.auth.onAuthStateChange((event, session) => listeners.forEach((l) => l(event, session)));
+      real = client;
+      return client;
+    });
+    return loading;
+  }
   loading ??= import('@supabase/supabase-js').then(({ createClient }) => {
     const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: { persistSession: true, storage: sessionStorageAdapter, autoRefreshToken: true, detectSessionInUrl: false, storageKey: STORAGE_KEY },
@@ -34,6 +44,7 @@ export function loadSupabase(): Promise<SupabaseClient> {
 
 /** True when a session may be stored on this device, so the client must be loaded to read or refresh it. */
 function mayHaveSession(): boolean {
+  if (import.meta.env.VITE_PROTO) return true;
   return hasStoredSession(STORAGE_KEY);
 }
 
