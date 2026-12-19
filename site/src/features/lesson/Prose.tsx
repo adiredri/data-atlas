@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { X } from 'lucide-react';
-import { AppLink, IsoNode, highlight, type CodeLang } from '@/ui';
+import { highlight, type CodeLang } from '@/ui';
 import { TOKEN_CLASS } from '@/ui/highlight';
 import { autolinkHtml, useTermLinks } from '@/features/library/linked';
-import { content } from './content';
-import type { Term } from './types';
+import { TermPopoverBody } from '@/features/library/TermPopover';
 import './prose.css';
 
 const LANGS: Record<string, CodeLang> = { sql: 'sql', python: 'python', py: 'python' };
@@ -58,18 +56,9 @@ interface Open {
   width: number;
 }
 
-/** A small definition card for a term, opened by tapping or hovering a term link in the text. */
+/** The definition card of a term link in the text (round 8, "termpop"): its body is the library's `TermPopoverBody`. */
 function TermPopup({ open, onClose }: { open: Open; onClose: () => void }) {
-  const [loaded, setLoaded] = useState<{ id: string; term: Term | null } | null>(null);
-  const term = loaded && loaded.id === open.id ? loaded.term : undefined;
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let live = true;
-    content.term(open.id).then((t) => live && setLoaded({ id: open.id, term: t }), () => live && setLoaded({ id: open.id, term: null }));
-    return () => {
-      live = false;
-    };
-  }, [open.id]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     const away = (e: PointerEvent) => {
@@ -86,35 +75,18 @@ function TermPopup({ open, onClose }: { open: Open; onClose: () => void }) {
       window.removeEventListener('scroll', scroll);
     };
   }, [onClose]);
+  // wider than the bare placement (300px) so the card has room for its lessons and buttons; kept inside the window
+  const width = Math.min(420, window.innerWidth - 24);
+  const start = Math.max(12, Math.min(open.start, window.innerWidth - width - 12));
   return (
     <div
       ref={ref}
       role="dialog"
-      aria-label={term ? `הגדרה: ${term.en}` : 'הגדרה'}
-      className="fixed z-30 animate-pop rounded-lg border border-bd bg-s1 p-3.5 text-sm shadow-2"
-      style={{ top: open.top, insetInlineStart: open.start, width: open.width }}
+      aria-label="הגדרת מונח"
+      className="fixed z-30 animate-pop overflow-hidden rounded-xl border border-bd bg-s1 text-sm shadow-2"
+      style={{ top: open.top, insetInlineStart: start, width }}
     >
-      <button type="button" onClick={onClose} aria-label="סגור" className="absolute end-1.5 top-1.5 grid size-7 place-items-center rounded-sm text-t2 hover:bg-s2">
-        <X className="size-4" aria-hidden="true" />
-      </button>
-      {term === undefined && <p className="text-t2">טוען הגדרה…</p>}
-      {term === null && <p className="text-t2">ההגדרה עדיין לא נכתבה.</p>}
-      {term && (
-        <div className="grid gap-1.5 pe-6">
-          <b className="text-base">
-            <IsoNode>{term.he}</IsoNode>{' '}
-            <bdi className="font-latin font-normal text-t2" dir="ltr">
-              {term.en}
-            </bdi>
-          </b>
-          <p>
-            <IsoNode>{term.short}</IsoNode>
-          </p>
-          <AppLink to={`/term/${term.id}`} className="font-semibold text-pri-ink">
-            פתח במילון
-          </AppLink>
-        </div>
-      )}
+      <TermPopoverBody id={open.id} onClose={onClose} />
     </div>
   );
 }

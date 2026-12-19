@@ -1,7 +1,9 @@
 import { Fragment, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router';
 import { SearchX } from 'lucide-react';
+import { Tile } from '@/ui/kit';
 import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr, SegmentedControl, cn, useDevice } from '@/ui';
-import { CodeLink, HubPage, LayerBadge, Section, TableChipLink } from './HubFrame';
+import { CodeLink, HubPage, LayerBadge, Section, TableChipLink, TablesRail, layerMark } from './HubFrame';
 import { tableIndex } from './lib';
 import type { Column, HubData, TableCard } from './types';
 
@@ -90,12 +92,18 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
   const shown = view === 'data' && rows.length === 0 ? 'columns' : view;
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
-        <LayerBadge layer={t.layer} />
-        <Ltr mono className="text-md font-semibold">{t.key}</Ltr>
-        <Chip>{own.length} עמודות</Chip>
-      </div>
-      <p className="max-w-prose text-md"><IsoNode>{t.summary}</IsoNode></p>
+      <header className="flex flex-wrap items-center gap-3 rounded-lg border border-bd bg-s1 p-3.5 shadow-1">
+        <Tile icon={layerMark(t.layer).icon} tone={layerMark(t.layer).tone} size="l" />
+        <div className="grid min-w-0 flex-1 basis-56 gap-0.5">
+          <h2 className="m-0 text-xl font-semibold leading-tight"><Ltr mono className="[overflow-wrap:anywhere]">{t.key}</Ltr></h2>
+          <p className="m-0 text-sm text-t2"><IsoNode>{t.summary}</IsoNode></p>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Chip>{own.length} עמודות</Chip>
+          {t.mode && <Chip tone="level">{t.mode}</Chip>}
+          <LayerBadge layer={t.layer} />
+        </div>
+      </header>
 
       <dl className="m-0 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         <Fact label="גרעין (grain)"><IsoNode>{t.grain}</IsoNode></Fact>
@@ -235,8 +243,14 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
 }
 
 export default function TablePage({ params }: { params: { id?: string } }) {
+  const navigate = useNavigate();
   return (
-    <HubPage title={<>טבלה <Ltr mono className="text-base [overflow-wrap:anywhere]">{params.id ?? ''}</Ltr></>} phoneTitle={`טבלה ${params.id ?? ''}`} back="/hub/tables">
+    <HubPage
+      title={<>טבלה <Ltr mono className="text-base [overflow-wrap:anywhere]">{params.id ?? ''}</Ltr></>}
+      phoneTitle={`טבלה ${params.id ?? ''}`}
+      back="/hub/tables"
+      rail={(d) => <TablesRail d={d} activeId={params.id} onSelect={(id) => navigate(`/hub/table/${id}`)} />}
+    >
       {(d) => {
         const t = d.tables.find((x) => x.id === params.id);
         if (!t) {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Boxes, Layers, Server } from 'lucide-react';
 import { AppLink, IsoNode, Ltr, ToolLogo, cn } from '@/ui';
-import { CodeLink, HubPage, MainAside, Section, TableChipLink } from './HubFrame';
+import { Box, CodeLink, HubPage, MainAside, Section, TableChipLink } from './HubFrame';
 import { iconFor } from './icons';
 import { tableIndex } from './lib';
 import type { ArchNode, HubData } from './types';
@@ -30,14 +31,13 @@ function Detail({ n, d }: { n: ArchNode; d: HubData }) {
   const adrs = new Map(d.adrs.map((a) => [a.id, a]));
   const hasAside = Boolean(n.tables?.length || n.code?.length || n.adrs?.length);
   return (
-    <section aria-label={`פרטים: ${n.title}`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-pri bg-s1 p-4 lg:p-5">
-      <div className="flex items-center gap-3">
-        <ToolLogo name={n.title} icon={iconFor(n.icon)} />
-        <div className="grid">
-          <h3 className="text-lg font-semibold"><IsoNode>{n.title}</IsoNode></h3>
-          <span className="text-sm text-t2"><IsoNode>{n.sub}</IsoNode></span>
-        </div>
-      </div>
+    <Box
+      title={<span className="grid"><span><IsoNode>{n.title}</IsoNode></span><span className="text-sm font-normal text-t2"><IsoNode>{n.sub}</IsoNode></span></span>}
+      icon={<Boxes />}
+      tone="indigo"
+      className="border-pri"
+      bodyClassName="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 p-4"
+    >
       <MainAside
         aside={
           hasAside ? (
@@ -81,7 +81,7 @@ function Detail({ n, d }: { n: ArchNode; d: HubData }) {
       >
         <p className="max-w-prose text-md"><IsoNode>{n.text}</IsoNode></p>
       </MainAside>
-    </section>
+    </Box>
   );
 }
 
@@ -94,10 +94,10 @@ export default function ArchitecturePage() {
         const sel = all.find((n) => n.id === pick) ?? d.architecture.nodes[0];
         return (
           <>
-            <Section id="flow" title="הדרך של הנתונים" hint="הנתונים זורמים מימין לשמאל: ממקורות הנתונים, דרך השכבות, ועד ההגשה. המספרים מראים את הסדר.">
-              <div className="grid gap-4 lg:grid-cols-5">
+            <Section id="flow" title="מערכת הפוליסות מקצה לקצה" icon={<Layers />} tone="indigo" hint="הנתונים זורמים מימין לשמאל: ממקורות הנתונים, דרך השכבות, ועד ההגשה. המספרים מראים את הסדר.">
+              <div className="grid grid-cols-2 gap-4 2xl:grid-cols-3">
                 {d.architecture.columns.map((c, i) => (
-                  <div key={c.id} className="grid content-start gap-2 rounded-lg bg-s2 p-2.5">
+                  <div key={c.id} className="grid content-start gap-2 rounded-lg border border-bd bg-s2 p-2.5">
                     <div className="grid gap-0.5 px-1">
                       <h3 className="text-sm font-semibold"><span aria-hidden="true" className="me-1.5 text-t2">{i + 1}.</span><IsoNode>{c.title}</IsoNode></h3>
                       <p className="text-sm text-t2"><IsoNode>{c.note}</IsoNode></p>
@@ -109,7 +109,7 @@ export default function ArchitecturePage() {
                 ))}
               </div>
             </Section>
-            <Section id="rails" title="מה מלווה את כל הדרך" hint="תזמון, פריסה ותשתית: הם לא מעבדים נתונים, אבל בלעדיהם שום דבר לא רץ.">
+            <Section id="rails" title="מה מלווה את כל הדרך" icon={<Server />} tone="gray" hint="תזמון, פריסה ותשתית: הם לא מעבדים נתונים, אבל בלעדיהם שום דבר לא רץ.">
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                 {d.architecture.rails.map((n) => <NodeButton key={n.id} n={n} on={sel?.id === n.id} onPick={setPick} />)}
               </div>
