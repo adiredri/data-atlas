@@ -1,4 +1,4 @@
-import type { Lesson, Manifest, ModuleData, SearchRecord, Term } from './types';
+import type { Lesson, Manifest, ModuleData, SearchRecord, Term } from "./types";
 
 /*
   Loads the compiled course content (site/public/content, built by tools/course_ci). Every file is
@@ -19,18 +19,22 @@ export class ContentStore {
   private files = new Map<string, Promise<unknown[]>>();
   constructor(
     private readonly fetcher: Fetcher = defaultFetch,
-    private readonly base = '/content/',
+    private readonly base = "/content/",
   ) {}
 
   manifest(): Promise<Manifest> {
-    this.manifestP ??= this.fetcher(`${this.base}manifest.json`) as Promise<Manifest>;
+    this.manifestP ??= this.fetcher(
+      `${this.base}manifest.json`,
+    ) as Promise<Manifest>;
     return this.manifestP;
   }
 
   private chunk(name: string, hash: string): Promise<unknown[]> {
     let p = this.files.get(name);
     if (!p) {
-      p = this.fetcher(`${this.base}${name}?v=${hash}`).then((j) => (j as { items: unknown[] }).items);
+      p = this.fetcher(`${this.base}${name}?v=${hash}`).then(
+        (j) => (j as { items: unknown[] }).items,
+      );
       this.files.set(name, p);
     }
     return p;
@@ -41,12 +45,17 @@ export class ContentStore {
     const m = await this.manifest();
     const a = m.areas[area];
     if (!a) return [];
-    const parts = await Promise.all(a.files.map((f) => this.chunk(f.name, f.hash)));
+    const parts = await Promise.all(
+      a.files.map((f) => this.chunk(f.name, f.hash)),
+    );
     return parts.flat() as T[];
   }
 
   /** One item by id, fetching only the chunk that holds it. Resolves to null when the id is unknown. */
-  async one<T extends { id: string }>(area: string, id: string): Promise<T | null> {
+  async one<T extends { id: string }>(
+    area: string,
+    id: string,
+  ): Promise<T | null> {
     const m = await this.manifest();
     const a = m.areas[area];
     const name = a?.lookup[id];
@@ -58,16 +67,16 @@ export class ContentStore {
   }
 
   lesson(id: string) {
-    return this.one<Lesson>('path', id);
+    return this.one<Lesson>("path", id);
   }
   term(id: string) {
-    return this.one<Term>('glossary', id);
+    return this.one<Term>("glossary", id);
   }
   modules() {
-    return this.all<ModuleData>('modules');
+    return this.all<ModuleData>("modules");
   }
   search() {
-    return this.all<SearchRecord>('search');
+    return this.all<SearchRecord>("search");
   }
 }
 

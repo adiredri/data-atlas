@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-export type Async<T> = { status: 'loading' } | { status: 'error' } | { status: 'ready'; data: T };
+export type Async<T> =
+  | { status: "loading" }
+  | { status: "error" }
+  | { status: "ready"; data: T };
 
 /**
  * Runs a promise-returning function when `key` changes and reports loading, error or data.
@@ -11,13 +14,13 @@ export function useAsync<T>(fn: () => Promise<T>, key: string): Async<T> {
   useEffect(() => {
     let live = true;
     fn().then(
-      (data) => live && setRes({ key, value: { status: 'ready', data } }),
-      () => live && setRes({ key, value: { status: 'error' } }),
+      (data) => live && setRes({ key, value: { status: "ready", data } }),
+      () => live && setRes({ key, value: { status: "error" } }),
     );
     return () => {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  return res && res.key === key ? res.value : { status: 'loading' };
+  return res && res.key === key ? res.value : { status: "loading" };
 }

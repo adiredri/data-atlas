@@ -1,7 +1,7 @@
-import { lazyRoute } from '@/app/lazyRoute';
-import type { FeatureManifest } from '@/app/features';
-import { normalize } from '@/ui';
-import { content } from './content';
+import { lazyRoute } from "@/app/lazyRoute";
+import type { FeatureManifest } from "@/app/features";
+import { normalize } from "@/ui";
+import { content } from "./content";
 
 /**
  * The learning path and the lesson renderer.
@@ -10,36 +10,47 @@ import { content } from './content';
  *  /lesson/:id      a lesson (the fixed 10-part anatomy)
  */
 const manifest: FeatureManifest = {
-  id: 'lesson',
+  id: "lesson",
   routes: [
-    { path: '/path', area: 'path', title: 'מסלול', component: lazyRoute(() => import('./PathPage')) },
     {
-      path: '/path/:module',
-      area: 'path',
-      title: 'מסלול',
-      crumbs: () => [{ label: 'מסלול', to: '/path' }, { label: 'מודול' }],
-      component: lazyRoute(() => import('./PathPage')),
+      path: "/path",
+      area: "path",
+      title: "מסלול",
+      component: lazyRoute(() => import("./PathPage")),
     },
     {
-      path: '/lesson/:id',
-      area: 'path',
-      title: (p) => `שיעור ${p.id ?? ''}`,
-      component: lazyRoute(() => import('./LessonPage')),
+      path: "/path/:module",
+      area: "path",
+      title: "מסלול",
+      crumbs: () => [{ label: "מסלול", to: "/path" }, { label: "מודול" }],
+      component: lazyRoute(() => import("./PathPage")),
+    },
+    {
+      path: "/lesson/:id",
+      area: "path",
+      title: (p) => `שיעור ${p.id ?? ""}`,
+      component: lazyRoute(() => import("./LessonPage")),
     },
   ],
   search: [
     {
-      id: 'lessons',
-      group: 'שיעורים',
+      id: "lessons",
+      group: "שיעורים",
       order: 10,
       async search(query) {
         try {
           const all = await content.search();
           const q = normalize(query);
           return all
-            .filter((r) => r.k === 'lesson' && (!q || r.n.includes(q)))
+            .filter((r) => r.k === "lesson" && (!q || r.n.includes(q)))
             .slice(0, 8)
-            .map((r) => ({ id: r.id, title: r.t, subtitle: r.e, to: `/lesson/${r.id}`, keywords: [r.e] }));
+            .map((r) => ({
+              id: r.id,
+              title: r.t,
+              subtitle: r.e,
+              to: `/lesson/${r.id}`,
+              keywords: [r.e],
+            }));
         } catch {
           return [];
         }

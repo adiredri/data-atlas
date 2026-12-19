@@ -121,25 +121,25 @@
   margin-block-end: calc(var(--spacing) * 1);
 }
 .atlas-prose aside.callout-tip::before {
-  content: 'טיפ';
+  content: "טיפ";
 }
 .atlas-prose aside.callout-trap {
   background: var(--warn-s);
 }
 .atlas-prose aside.callout-trap::before {
-  content: 'מלכודת נפוצה';
+  content: "מלכודת נפוצה";
 }
 .atlas-prose aside.callout-interview {
   background: var(--fill-2);
 }
 .atlas-prose aside.callout-interview::before {
-  content: 'בראיון';
+  content: "בראיון";
 }
 .atlas-prose aside.callout-repo {
   background: var(--pri-s);
 }
 .atlas-prose aside.callout-repo::before {
-  content: 'בפרויקט שלנו';
+  content: "בפרויקט שלנו";
 }
 .atlas-prose aside.callout > p + p {
   margin-block-start: calc(var(--spacing) * 2);

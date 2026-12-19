@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 
 /*
   Lesson progress, kept in localStorage so it works for anonymous visitors. The accounts workstream
@@ -7,7 +7,12 @@ import { useSyncExternalStore } from 'react';
   listen without importing this file.
 */
 
-export type ProgressEventType = 'lesson_completed' | 'quiz_answer' | 'section_seen' | 'bug_hunt' | 'architect_revealed';
+export type ProgressEventType =
+  | "lesson_completed"
+  | "quiz_answer"
+  | "section_seen"
+  | "bug_hunt"
+  | "architect_revealed";
 
 export interface ProgressEventDetail {
   type: ProgressEventType;
@@ -38,7 +43,7 @@ export interface ProgressState {
   lessons: Record<string, LessonState>;
 }
 
-const KEY = 'atlas.lessons.v1';
+const KEY = "atlas.lessons.v1";
 const empty = (): ProgressState => ({ v: 1, beginner: false, lessons: {} });
 
 let state: ProgressState = load();
@@ -46,10 +51,13 @@ const listeners = new Set<() => void>();
 
 function load(): ProgressState {
   try {
-    const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY);
+    const raw =
+      typeof localStorage === "undefined" ? null : localStorage.getItem(KEY);
     if (!raw) return empty();
     const p = JSON.parse(raw) as ProgressState;
-    return p && p.v === 1 && typeof p.lessons === 'object' ? { ...empty(), ...p } : empty();
+    return p && p.v === 1 && typeof p.lessons === "object"
+      ? { ...empty(), ...p }
+      : empty();
   } catch {
     return empty();
   }
@@ -65,10 +73,19 @@ function commit(next: ProgressState) {
   listeners.forEach((l) => l());
 }
 
-function announce(type: ProgressEventType, lesson: string, data?: Record<string, unknown>) {
-  if (typeof window === 'undefined') return;
-  const detail: ProgressEventDetail = { type, lesson, at: new Date().toISOString(), data };
-  window.dispatchEvent(new CustomEvent('atlas:progress', { detail }));
+function announce(
+  type: ProgressEventType,
+  lesson: string,
+  data?: Record<string, unknown>,
+) {
+  if (typeof window === "undefined") return;
+  const detail: ProgressEventDetail = {
+    type,
+    lesson,
+    at: new Date().toISOString(),
+    data,
+  };
+  window.dispatchEvent(new CustomEvent("atlas:progress", { detail }));
 }
 
 export const progress = {
@@ -81,7 +98,10 @@ export const progress = {
     return state.lessons[id] ?? { reached: 0 };
   },
   patch(id: string, p: Partial<LessonState>) {
-    commit({ ...state, lessons: { ...state.lessons, [id]: { ...this.lesson(id), ...p } } });
+    commit({
+      ...state,
+      lessons: { ...state.lessons, [id]: { ...this.lesson(id), ...p } },
+    });
   },
   setBeginner(beginner: boolean) {
     commit({ ...state, beginner });
@@ -93,19 +113,19 @@ export const progress = {
     const cur = this.lesson(id);
     if (section > cur.reached) {
       this.patch(id, { reached: section });
-      announce('section_seen', id, { section });
+      announce("section_seen", id, { section });
     }
   },
   answer(id: string, questionId: string, option: number, correct: boolean) {
     const cur = this.lesson(id);
     if (cur.quiz && questionId in cur.quiz) return; // first answer counts
     this.patch(id, { quiz: { ...cur.quiz, [questionId]: option } });
-    announce('quiz_answer', id, { question: questionId, option, correct });
+    announce("quiz_answer", id, { question: questionId, option, correct });
   },
   complete(id: string) {
     if (this.lesson(id).completed) return;
     this.patch(id, { completed: new Date().toISOString() });
-    announce('lesson_completed', id);
+    announce("lesson_completed", id);
   },
   uncomplete(id: string) {
     const rest = { ...this.lesson(id) };
@@ -114,12 +134,12 @@ export const progress = {
   },
   bug(id: string, picked: number[], solved: boolean) {
     this.patch(id, { bug: { picked, solved } });
-    announce('bug_hunt', id, { solved });
+    announce("bug_hunt", id, { solved });
   },
   reveal(id: string) {
     if (this.lesson(id).revealed) return;
     this.patch(id, { revealed: true });
-    announce('architect_revealed', id);
+    announce("architect_revealed", id);
   },
   /** test helper */
   reset() {
@@ -131,9 +151,10 @@ export function useProgress(): ProgressState {
   return useSyncExternalStore(progress.subscribe, progress.get, progress.get);
 }
 
-export type CardStatus = 'new' | 'inprogress' | 'done';
+export type CardStatus = "new" | "inprogress" | "done";
 export function statusOf(s: LessonState | undefined): CardStatus {
-  if (s?.completed) return 'done';
-  return s && s.reached > 0 ? 'inprogress' : 'new';
+  if (s?.completed) return "done";
+  return s && s.reached > 0 ? "inprogress" : "new";
 }
-export const percentOf = (s: LessonState | undefined) => (s?.completed ? 100 : Math.round(((s?.reached ?? 0) / 10) * 100));
+export const percentOf = (s: LessonState | undefined) =>
+  s?.completed ? 100 : Math.round(((s?.reached ?? 0) / 10) * 100);
