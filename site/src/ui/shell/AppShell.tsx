@@ -5,9 +5,9 @@ import { OfflineBar } from '../OfflineBar';
 import { Sidebar, SidebarToggle, SkipLink, TabBar, TopBar, type NavItem } from './Nav';
 
 const KEY = 'atlas:sidebar';
-const MIN = 208;
-const MAX = 360;
-const DEFAULT = 256;
+const MIN = 224;
+const MAX = 380;
+const DEFAULT = 272;
 /** dragging narrower than this collapses the sidebar */
 const SNAP = 150;
 /** below this window width the sidebar starts collapsed (it opens on top of the page when asked) */

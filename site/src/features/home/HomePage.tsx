@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
-import { BookOpen, Building2, CircleCheck, Clock, Database, FileCode2, Flame, GitBranch, Mic, Repeat, Target, Workflow, Mic as MicIcon, TrendingUp } from 'lucide-react';
-import { AppLink, Button, IconEnter, IconForward, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
+import { BookOpen, Building2, CircleCheck, Clock, Database, FileCode2, GitBranch, Mic, Repeat, Target, Workflow, Mic as MicIcon, TrendingUp } from 'lucide-react';
+import { AppLink, IconEnter, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
 import { cn } from '@/ui/cn';
 import { SectionTitle, Surface, Tag, Tile, type TileTone } from '@/ui/kit';
 import { useAuth } from '@/platform/auth/store';
@@ -11,6 +11,7 @@ import { ContinueCard } from '@/features/progress/ContinueCard';
 import { useProgressData } from '@/features/progress/lib/data';
 import { dueCards } from '@/features/progress/lib/srs';
 import { SignInNotice } from '@/features/progress/parts';
+import { LiveWidget } from './LiveWidget';
 import { Reveal } from './Reveal';
 import { greeting, useDaily, useWeek } from './useHomeData';
 
@@ -26,70 +27,12 @@ function useAreaCounts(): Record<string, number> {
   }, [res]);
 }
 
-function ChevronRow({ children, to, className }: { children: ReactNode; to: string; className?: string }) {
+function ChevronRow({ children, to, className, chevron = true }: { children: ReactNode; to: string; className?: string; chevron?: boolean }) {
   return (
     <AppLink to={to} className={cn('flex items-center gap-3.5 rounded-xl bg-s1 p-4 text-t1 no-underline shadow-1 motion-spring hover-lift lg:p-5', className)}>
       {children}
-      <IconEnter className="size-5 shrink-0 text-t3" />
+      {chevron && <IconEnter className="size-5 shrink-0 text-t3" />}
     </AppLink>
-  );
-}
-
-function WeekCard({ now }: { now: Date }) {
-  const bars = useWeek(now);
-  const active = bars.filter((b) => b.count > 0).length;
-  const max = Math.max(1, ...bars.map((b) => b.count));
-  return (
-    <Surface className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold">השבוע שלך</h2>
-        <span className="text-xs font-bold text-pri-ink">{active} מתוך 7</span>
-      </div>
-      <div className="flex min-h-16 flex-1 items-end gap-1" role="img" aria-label={`פעילות ב-${active} ימים מתוך 7 השבוע`}>
-        {bars.map((b, i) => (
-          <i key={i} className={cn('block min-h-1.5 flex-1 rounded-sm', b.count > 0 ? 'bg-pri' : b.future ? 'bg-fill-2' : 'bg-fill')} style={{ height: `${Math.max(12, (b.count / max) * 100)}%` }} />
-        ))}
-      </div>
-      <div className="flex justify-between text-xs text-t2" aria-hidden="true">
-        {bars.map((b, i) => (
-          <span key={i} className={cn('flex-1 text-center', b.today && 'font-bold text-t1')}>
-            {b.letter}
-          </span>
-        ))}
-      </div>
-    </Surface>
-  );
-}
-
-function StreakCard({ streak, best, bars }: { streak: number; best: number; bars: ReturnType<typeof useWeek> }) {
-  if (streak === 0) {
-    // no streak yet: an invitation in a normal card, not a loud orange block
-    return (
-      <section aria-label="רצף ימים" className="flex flex-col justify-center gap-2 rounded-xl bg-s1 p-4 shadow-1 lg:p-5">
-        <Tile icon={<Flame />} tone="orange" />
-        <b>עוד לא התחיל רצף</b>
-        <p className="text-xs text-t2">שיעור או תרגיל אחד היום פותחים אותו.</p>
-        {best > 0 && <span className="text-xs text-t2">השיא שלך: {best}</span>}
-      </section>
-    );
-  }
-  // one layout on every screen: the number, its label under it, the week's dots (the old wide layout swapped the order and the number overlapped the label)
-  return (
-    <section aria-label="רצף ימים" className="flex flex-col items-center justify-center gap-2 rounded-xl bg-s1 p-4 text-center shadow-1 lg:p-5">
-      <span aria-hidden="true" className="grid size-11 place-items-center rounded-md bg-sys-orange text-on-sys">
-        <Flame className="size-6" />
-      </span>
-      <p className="grid justify-items-center gap-0.5">
-        <b className="text-3xl leading-none font-extrabold tabular-nums">{streak}</b>
-        <span className="text-sm font-semibold whitespace-nowrap">ימים ברצף</span>
-      </p>
-      <div className="flex gap-1.5" aria-hidden="true">
-        {bars.map((b, i) => (
-          <i key={i} className={cn('size-2 rounded-full', b.count > 0 ? 'bg-sys-orange' : 'bg-fill')} />
-        ))}
-      </div>
-      {best > streak && <span className="text-xs text-t2">השיא שלך: {best}</span>}
-    </section>
   );
 }
 
@@ -158,22 +101,23 @@ export default function HomePage() {
         <>
 
       <Reveal>
-        <div className="cq"><section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-2 gap-4 @q-md:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_minmax(0,0.8fr)]">
-          <ContinueCard className="col-span-2 @q-md:col-span-1" />
-          <WeekCard now={now} />
-          <StreakCard streak={data.streak} best={data.streakBest} bars={bars} />
-        </section></div>
+        <div className="cq">
+          <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-4 @q-md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+            <ContinueCard className="flex flex-col justify-center" />
+            <LiveWidget streak={data.streak} best={data.streakBest} bars={bars} challenge={daily.challenge} term={daily.term} />
+          </section>
+        </div>
       </Reveal>
 
       <Reveal>
-        <section aria-labelledby="today-title" className="grid gap-3">
+        <section aria-labelledby="today-title" className="grid gap-4">
           <SectionTitle id="today-title">היום</SectionTitle>
-          <div className="grid-auto card-lg">
+          <div className="row-flow">
             {daily.challenge && (
               <ChevronRow to={`/arena/${daily.challenge.id}`}>
                 <Tile icon={<Target />} tone="orange" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-t2">אתגר היום</p>
+                  <p className="text-sm font-semibold text-t2">אתגר היום</p>
                   <p className="line-clamp-2 font-bold">
                     <Ltr>{String(daily.challenge.number).padStart(3, '0')}</Ltr> · <IsoNode>{daily.challenge.title}</IsoNode>
                   </p>
@@ -189,11 +133,11 @@ export default function HomePage() {
               <ChevronRow to={`/term/${daily.term.id}`}>
                 <Tile icon={<BookOpen />} tone="pink" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-t2">מושג היום</p>
+                  <p className="text-sm font-semibold text-t2">מושג היום</p>
                   <p className="line-clamp-2 font-bold">
                     <IsoNode>{daily.term.en}</IsoNode>
                   </p>
-                  <p className="line-clamp-2 text-xs text-t2">
+                  <p className="line-clamp-2 max-w-find text-sm text-t2">
                     <IsoNode>{daily.term.short}</IsoNode>
                   </p>
                 </div>
@@ -202,9 +146,9 @@ export default function HomePage() {
             <ChevronRow to="/hub">
               <Tile icon={<CircleCheck />} tone="green" />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-t2">הפרויקט</p>
+                <p className="text-sm font-semibold text-t2">הפרויקט</p>
                 <p className="line-clamp-2 font-bold">מה רץ אצלנו בלילה</p>
-                <p className="line-clamp-2 text-xs text-t2">הטבלאות, הריצות וההחלטות של פרויקט העמלות</p>
+                <p className="line-clamp-2 max-w-find text-sm text-t2">הטבלאות, הריצות וההחלטות של פרויקט העמלות</p>
               </div>
             </ChevronRow>
           </div>
@@ -219,16 +163,14 @@ export default function HomePage() {
               const sub = a.sub(counts);
               return (
                 <li key={a.id}>
-                  <AppLink to={a.to} className="relative grid h-full content-start gap-2.5 rounded-xl bg-s1 p-4 text-t1 no-underline shadow-1 motion-spring hover-lift">
-                    <span className="flex items-start justify-between gap-2">
-                      <Tile icon={a.icon} tone={a.tone} />
-                      {a.percent != null && a.percent > 0 && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} />}
-                    </span>
-                    <span className="min-w-0">
+                  <AppLink to={a.to} className="relative grid h-full content-center justify-items-center gap-2.5 rounded-xl bg-s1 p-4 text-center text-t1 no-underline shadow-1 motion-spring hover-lift">
+                    <Tile icon={a.icon} tone={a.tone} />
+                    {a.percent != null && a.percent > 0 && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} className="absolute end-3 top-3" />}
+                    <span className="min-w-0 max-w-full">
                       <b className="block truncate">
                         <IsoNode>{a.label}</IsoNode>
                       </b>
-                      {sub && <span className="block truncate text-xs text-t2">{sub}</span>}
+                      {sub && <span className="block truncate text-sm text-t2">{sub}</span>}
                     </span>
                   </AppLink>
                 </li>
@@ -241,43 +183,35 @@ export default function HomePage() {
       <Reveal>
         <section aria-labelledby="foryou-title" className="grid gap-3">
           <SectionTitle id="foryou-title">בשבילך</SectionTitle>
-          <div className="grid-auto card-xl">
-            <Surface className="flex flex-col gap-3">
-              <div className="flex items-center gap-3.5">
-                <Tile icon={<Repeat />} tone="pink" />
-                <div className="min-w-0 flex-1">
-                  <b>{auth.status !== 'authed' ? 'חזרות מרווחות' : due > 0 ? (due === 1 ? 'מושג אחד לחזרה' : `${due} מושגים לחזרה`) : 'אין חזרות ממתינות'}</b>
-                  <p className="text-xs text-t2">
-                    {auth.status !== 'authed' ? 'חזרות נשמרות בחשבון: מושגים ושאלות שחוזרים בדיוק כשצריך.' : due > 0 ? 'חזרה קצרה שומרת אותם בזיכרון.' : 'שיעור שתסיימו יוסיף קלפים.'}
-                  </p>
-                </div>
+          <div className="row-flow">
+            {(() => {
+              const title = auth.status !== 'authed' ? 'חזרות מרווחות' : due > 0 ? (due === 1 ? 'מושג אחד לחזרה' : `${due} מושגים לחזרה`) : 'אין חזרות ממתינות';
+              const sub = auth.status !== 'authed' ? 'חזרות נשמרות בחשבון' : due > 0 ? 'חזרה קצרה שומרת אותם בזיכרון' : 'שיעור שתסיימו יוסיף קלפים';
+              const body = (
+                <>
+                  <Tile icon={<Repeat />} tone="pink" />
+                  <div className="min-w-0 flex-1">
+                    <b className="block">{title}</b>
+                    <p className="max-w-find text-sm text-t2">{sub}</p>
+                  </div>
+                  {auth.status === 'authed' && due > 0 && <IconEnter className="size-5 shrink-0 text-t3" />}
+                </>
+              );
+              return auth.status === 'authed' && due > 0 ? (
+                <ChevronRow to="/progress/review" chevron={false}>
+                  {body}
+                </ChevronRow>
+              ) : (
+                <Surface className="flex items-center gap-3.5">{body}</Surface>
+              );
+            })()}
+            <ChevronRow to="/interview">
+              <Tile icon={<MicIcon />} tone="red" />
+              <div className="min-w-0 flex-1">
+                <b className="block">שאלת ראיון</b>
+                <p className="max-w-find text-sm text-t2">תרגול קצר של שאלות מראיונות אמיתיים</p>
               </div>
-              {auth.status === 'authed' && due > 0 && (
-                <div className="flex justify-end">
-                  <AppLink to="/progress/review" className="no-underline">
-                    <Button variant="secondary" size="sm" tabIndex={-1} icon={<IconForward className="size-4" />}>
-                      לחזור עכשיו
-                    </Button>
-                  </AppLink>
-                </div>
-              )}
-            </Surface>
-            <Surface className="flex flex-col gap-3">
-              <div className="flex items-center gap-3.5">
-                <Tile icon={<MicIcon />} tone="red" />
-                <div className="min-w-0 flex-1">
-                  <b>שאלת ראיון</b>
-                  <p className="text-xs text-t2">תרגול קצר של שאלות מראיונות אמיתיים, עם תשובה לדוגמה.</p>
-                </div>
-              </div>
-              <div className="flex justify-end">
-                <AppLink to="/interview" className="no-underline">
-                  <Button variant="secondary" size="sm" tabIndex={-1} icon={<IconForward className="size-4" />}>
-                    לענות
-                  </Button>
-                </AppLink>
-              </div>
-            </Surface>
+            </ChevronRow>
           </div>
         </section>
       </Reveal>
@@ -286,7 +220,7 @@ export default function HomePage() {
         <Reveal>
           <section aria-labelledby="activity-title" className="grid gap-3">
             <SectionTitle id="activity-title">הפעילות שלך</SectionTitle>
-            <div className="grid-auto card-sm">
+            <div className="row-flow">
               {[
                 { tone: 'indigo' as const, icon: <Clock />, value: data.minutes >= 60 ? (data.minutes / 60).toFixed(1) : String(data.minutes), label: data.minutes >= 60 ? 'שעות למידה' : 'דקות למידה' },
                 { tone: 'green' as const, icon: <CircleCheck />, value: String(data.lessons), label: 'שיעורים הושלמו' },
@@ -296,7 +230,7 @@ export default function HomePage() {
                   <Tile icon={k.icon} tone={k.tone} size="m" />
                   <div className="leading-tight">
                     <Ltr className="block text-xl font-extrabold tabular-nums">{k.value}</Ltr>
-                    <span className="text-xs text-t2">{k.label}</span>
+                    <span className="text-sm text-t2">{k.label}</span>
                   </div>
                 </Surface>
               ))}
