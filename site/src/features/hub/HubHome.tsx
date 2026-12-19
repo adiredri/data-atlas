@@ -1,4 +1,4 @@
-import { BookOpen, ChevronDown, Clock, Database, GitBranch, History, ListChecks, Network, Route, type LucideIcon } from 'lucide-react';
+import { BookOpen, ChevronDown, Eye, Clock, Database, GitBranch, History, ListChecks, Network, Route, type LucideIcon } from 'lucide-react';
 import { AppLink, Chip, IsoNode, Ltr } from '@/ui';
 import { FlowGrid, Panel } from '@/ui/Panel';
 import { HubPage, LayerBadge } from './HubFrame';
@@ -18,11 +18,12 @@ const PARTS: Array<{ to: string; title: string; Icon: LucideIcon; tone: string }
 
 const BAR: Record<string, string> = { bronze: 'bg-sys-orange', silver: 'bg-t3', gold: 'bg-sys-yellow', serving: 'bg-sys-green' };
 
-function Big({ value, label }: { value: number; label: string }) {
+function Big({ value, label, Icon, tone, tint }: { value: number; label: string; Icon: LucideIcon; tone: string; tint: string }) {
   return (
-    <div className="grid min-w-0 content-start gap-0.5 px-1 py-0.5">
-      <b className="text-2xl font-semibold leading-none tabular-nums [direction:ltr] [text-align:start] rtl:text-end">{value}</b>
-      <span className="text-sm text-t2">{label}</span>
+    <div className={`grid min-w-0 justify-items-center gap-1.5 rounded-lg border border-bd px-3 py-4 text-center shadow-1 ${tint}`}>
+      <span aria-hidden="true" className={`grid size-10 place-items-center rounded-xl text-on-sys ${tone}`}><Icon className="size-5" /></span>
+      <b className="text-3xl font-semibold leading-none tabular-nums [direction:ltr]">{value}</b>
+      <span className="text-sm font-semibold text-t2">{label}</span>
     </div>
   );
 }
@@ -37,10 +38,10 @@ function Dashboard({ d }: { d: HubData }) {
   return (
     <>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Panel bodyClassName="p-3"><Big value={d.tables.filter((t) => t.layer !== 'serving').length} label="טבלאות בצינור" /></Panel>
-        <Panel bodyClassName="p-3"><Big value={d.tables.filter((t) => t.layer === 'serving').length} label="תצוגות הגשה" /></Panel>
-        <Panel bodyClassName="p-3"><Big value={d.jobs.length} label="jobs ו־pipelines" /></Panel>
-        <Panel bodyClassName="p-3"><Big value={d.adrs.length} label="החלטות מתועדות" /></Panel>
+        <Big value={d.tables.filter((t) => t.layer !== 'serving').length} label="טבלאות בצינור" Icon={Database} tone="bg-sys-teal" tint="bg-pri-s" />
+        <Big value={d.tables.filter((t) => t.layer === 'serving').length} label="תצוגות הגשה" Icon={Eye} tone="bg-sys-green" tint="bg-ok-s" />
+        <Big value={d.jobs.length} label="jobs ו־pipelines" Icon={ListChecks} tone="bg-sys-orange" tint="bg-warn-s" />
+        <Big value={d.adrs.length} label="החלטות מתועדות" Icon={BookOpen} tone="bg-sys-pink" tint="bg-bad-s" />
       </div>
 
       <FlowGrid min="19rem">
