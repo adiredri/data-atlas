@@ -42,7 +42,7 @@ export default function StoriesPage() {
           </Panel>
         </Section>
         <Section id="star" title="ארבעה סיפורי STAR" hint="כל סיפור מבוסס על בעיה אמיתית שקרתה בפרויקט.">
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
+          <div className="grid-auto card-xl gap-3">
             {s.stories.map((st) => (
               <Panel key={st.id}>
                 <h3 className="text-md font-semibold">

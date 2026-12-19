@@ -1,17 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Sparkles, Timer } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, Ltr, SkeletonBlock } from '@/ui';
+import { Clock, Code2, Flame, Server, Sparkles, Timer } from 'lucide-react';
+import { AppLink, Button, EmptyState, IsoNode, Ltr, SkeletonBlock, useDevice } from '@/ui';
+import { Panel as UiPanel } from '@/ui/Panel';
+import { CardRow, IconCard } from '@/ui/IconCard';
 import { supabase } from '@/platform/client';
 import { track } from '@/platform/progress/store';
 import { askTutor, tutorEnabled, TutorError } from '@/platform/tutor';
+import { cn } from '@/ui/cn';
 import { Panel } from '@/features/progress/Frame';
 import { InterviewShell } from './InterviewShell';
 import { useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
 import { useProgressData } from '@/features/progress/lib/data';
-import { bumpMockCount, flatten, formatClock, loadRun, planMock, saveRun, stageRemainingMs, summarizeMock, type MockRun } from '@/features/progress/lib/mock';
+import { bumpMockCount, flatten, formatClock, loadRun, planMock, saveRun, stageRemainingMs, summarizeMock, useMockCount, type MockRun } from '@/features/progress/lib/mock';
 import { topWeakSpots } from '@/features/progress/lib/weak';
 import { RolePicker } from '@/features/progress/parts';
 import type { BankQuestion } from '@/features/progress/lib/types';
+import { Interviewer } from './Interviewer';
 import { QuestionView } from './QuestionView';
 
 const getToken = async () => (await supabase.auth.getSession()).data.session?.access_token ?? null;
@@ -91,6 +95,8 @@ export default function MockPage() {
   const [run, setRun] = useState<MockRun | null>(() => loadRun());
   const [finished, setFinished] = useState<MockRun | null>(null);
   const now = useNow(Boolean(run));
+  const phone = useDevice() === 'phone';
+  const mocks = useMockCount();
 
   const ready = roles.status === 'ready' && meta.status === 'ready' && bank.status === 'ready';
   const weakSkills = useMemo(() => [...new Set(topWeakSpots(data.weak, 5).map((s) => s.skill))], [data.weak]);
@@ -207,6 +213,40 @@ export default function MockPage() {
         </>
       );
     }
+  } else if (!phone) {
+    // the setup on a desktop (round 8, T3): the interviewer, the three stages as equal cards, and the past interviews
+    const startRun = () => update({ roleId, seed: Date.now() % 1_000_000, weak: weakSkills, startedAt: new Date().toISOString(), i: 0, scores: {} });
+    const STAGE_ICONS = [<Flame key="f" />, <Code2 key="c" />, <Server key="s" />];
+    const stageTones = ['orange', 'blue', 'indigo'] as const;
+    body = (
+      <>
+        <header className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-bd bg-fill-2 p-4">
+          <Interviewer size={64} />
+          <div className="grid min-w-0 flex-1 gap-1">
+            <h2 className="m-0 text-lg font-semibold">ראיון מדומה של 45 דקות עם אבי, ראש צוות דאטה</h2>
+            <p className="m-0 text-sm text-t2">שלושה שלבים, שעון לכל שלב, בלי רמזים. בסוף מקבלים רשימת נושאים לחזרה.</p>
+          </div>
+          {preview && preview.minutes === 0 ? null : <Button onClick={startRun} icon={<Timer className="size-4" aria-hidden="true" />}>התחל ראיון</Button>}
+        </header>
+        {preview && preview.minutes === 0 ? (
+          <p className="m-0 text-sm text-t2">אין עדיין מספיק שאלות לתפקיד הזה. נסו תפקיד אחר.</p>
+        ) : (
+          preview && (
+            <CardRow cols={Math.min(Math.max(preview.stages.length, 1), 4)} label="שלבי הראיון">
+              {preview.stages.map((st, i) => (
+                <IconCard key={st.id} icon={STAGE_ICONS[i % 3]} tone={stageTones[i % 3]!} title={`${st.title} · ${st.minutes} דק׳`}>
+                  {st.questions.length} שאלות
+                </IconCard>
+              ))}
+            </CardRow>
+          )
+        )}
+        {weakSkills.length > 0 && <p className="m-0 text-sm text-t2">בשלב הליבה יופיעו קודם שאלות מהנושאים שבהם אתם חלשים.</p>}
+        <UiPanel title="ראיונות קודמים" icon={<Clock />}>
+          <span className="text-sm text-t2">{mocks > 0 ? `סיימתם ${mocks} ראיונות מדומים עד עכשיו.` : 'עוד לא עשיתם ראיון מדומה. הראשון לוקח 45 דקות.'}</span>
+        </UiPanel>
+      </>
+    );
   } else {
     body = (
       <>
@@ -240,7 +280,7 @@ export default function MockPage() {
   return (
     <InterviewShell title="ראיון מדומה" lead="שלושה שלבים, שעון לכל שלב, בדיקה עצמית מול המחוון, ובסוף רשימת נושאים לחזרה." active="mock">
       {/* Z6: one reading column (the width QuestionView uses) for setup, timer, question and summary, so they line up. */}
-      <div className="mx-auto grid w-full max-w-prose gap-4">{body}</div>
+      <div className={cn('grid w-full gap-4', phone || run || finished ? 'mx-auto max-w-prose' : 'content-start')}>{body}</div>
     </InterviewShell>
   );
 }

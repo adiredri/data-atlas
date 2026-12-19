@@ -1,44 +1,24 @@
 import { useMemo, type ReactNode } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
-import { Briefcase, Layers, LayoutDashboard, Mic, Notebook, SignalHigh, Timer } from 'lucide-react';
-import { AppLink, IsoNode, Page, SearchField, normalize, useDevice } from '@/ui';
+import { Code2, UserRound } from 'lucide-react';
+import { AppLink, Page, normalize, useDevice } from '@/ui';
 import { cn } from '@/ui/cn';
-import { FilterGroup, InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
-import { WindowPane } from '@/ui/Panel';
-import { SwitchRow } from '@/ui/SwitchRow';
+import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
+import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
+import { FilterSelect } from '@/features/arena/FilterSelect';
 import { AreaPage, INTERVIEW_NAV } from '@/features/progress/Frame';
 import { useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
-import { RolePicker } from '@/features/progress/parts';
 import { LEVEL_LABEL } from './QuestionView';
 
 export type InterviewPart = 'overview' | 'mock' | 'stories' | 'bank' | 'question';
 
-const pill = (on: boolean) =>
-  cn(
-    'motion-spring min-h-ctl-sm shrink-0 rounded-full border px-3 text-sm font-semibold transition-colors',
-    on ? 'border-transparent bg-pri-s text-pri-ink ring-2 ring-inset ring-pri' : 'border-bd bg-s1 text-t2 hover:text-t1',
-  );
-
 /**
- * The interview room (round 4, W3): from 1024px the question bank, the mock interview and the project story are ONE window.
- * The side menu has the three places on top, then the filters (role, round, level, search, "only my role"), then the question
- * list; the content container holds whatever is chosen: the overview, a question to answer with an interviewer, the mock
- * interview or the story. The filters live in the address, which the question links keep. A phone keeps the old stacked pages.
+ * The interview room (round 8, T3): from 1024px the overview, the question bank, the mock interview and the project story are ONE
+ * window. The questions are the list rail (with its own search), the filters (role, round, level, "only my role") are a thin bar
+ * above the content, and the four places are a segmented row on top of the content, which is one white pane. A question opens
+ * as a chat with the interviewer. The filters live in the address, which the question links keep. A phone keeps the stacked pages.
  */
-export function InterviewShell({
-  title,
-  lead,
-  active,
-  bare = true,
-  children,
-}: {
-  title: string;
-  lead?: string;
-  active: InterviewPart;
-  /** the content brings its own cards (overview, mock, story); a question sits on the content's own surface */
-  bare?: boolean;
-  children: ReactNode;
-}) {
+export function InterviewShell({ title, lead, active, children }: { title: string; lead?: string; active: InterviewPart; children: ReactNode }) {
   const device = useDevice();
   if (device === 'phone')
     return (
@@ -49,14 +29,43 @@ export function InterviewShell({
   return (
     <Page kind="split" className="pb-6 lg:pb-0">
       <h1 className="sr-only">{title}</h1>
-      <Window active={active} bare={bare}>
-        {children}
-      </Window>
+      <Window active={active}>{children}</Window>
     </Page>
   );
 }
 
-function Window({ active, bare, children }: { active: InterviewPart; bare: boolean; children: ReactNode }) {
+/** the rounds that are about people and stories, not about a tool: their questions get the person icon */
+const PEOPLE_ROUNDS = new Set(['behavioral', 'management', 'stakeholders', 'head-of-data']);
+
+const TABS: Array<{ id: InterviewPart; label: string; to: string }> = [
+  { id: 'overview', label: 'סקירה', to: '/interview' },
+  { id: 'bank', label: 'בנק שאלות', to: '/interview/bank' },
+  { id: 'mock', label: 'ראיון מדומה', to: '/interview/mock' },
+  { id: 'stories', label: 'הפרויקט כסיפור', to: '/interview/stories' },
+];
+
+/** the four places of the interview room as one segmented row on top of the content (round 8, T3) */
+function InterviewTabs({ active }: { active: InterviewPart }) {
+  return (
+    <nav aria-label="חלקי חדר הראיונות" className="mb-4 inline-flex gap-0.5 rounded-md bg-fill p-0.75">
+      {TABS.map((t) => (
+        <AppLink
+          key={t.id}
+          to={t.to}
+          aria-current={t.id === active ? 'page' : undefined}
+          className={cn(
+            'motion-state grid h-7 place-items-center rounded-sm px-3 text-sm whitespace-nowrap no-underline transition-colors',
+            t.id === active ? 'bg-s1 font-semibold text-t1 shadow-2' : 'font-medium text-t2 hover:text-t1',
+          )}
+        >
+          {t.label}
+        </AppLink>
+      ))}
+    </nav>
+  );
+}
+
+function Window({ active, children }: { active: InterviewPart; children: ReactNode }) {
   const bank = useQuestions();
   const meta = useInterviewMeta();
   const roles = useRoles();
@@ -90,101 +99,96 @@ function Window({ active, bare, children }: { active: InterviewPart; bare: boole
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bank, meta, roleId, round, level, mine, q]);
   const keep = params.toString() ? `?${params.toString()}` : '';
-  const dirty = round !== '' || level !== 0 || text.trim() !== '' || !mine;
+  const set1 = (round !== '' ? 1 : 0) + (level !== 0 ? 1 : 0) + (text.trim() !== '' ? 1 : 0) + (!mine ? 1 : 0);
   const clear = () => {
     setParams(new URLSearchParams(), { replace: true });
   };
   const currentQuestion = pathname.startsWith('/interview/q/') ? pathname.slice('/interview/q/'.length) : '';
+  const count = bank.status === 'ready' ? `${list.length} שאלות` : 'טוען שאלות';
 
-  const items: SideItem[] = [
-    { id: 'overview', label: 'סקירה והכנה', icon: <LayoutDashboard />, to: '/interview' },
-    { id: 'mock', label: 'ראיון מדומה של 45 דקות', icon: <Timer />, to: '/interview/mock' },
-    { id: 'stories', label: 'הפרויקט כסיפור', icon: <Notebook />, to: '/interview/stories' },
-  ];
-  const activeId = active === 'overview' || active === 'mock' || active === 'stories' ? active : '';
-
-  return (
-    <WindowPane
-      bare={bare}
-      contentLabel="תוכן חדר הראיונות"
-      contentClassName={bare ? 'p-1 [scrollbar-gutter:stable]' : undefined}
-      menu={
-        <InnerSideMenu
-          id="interview"
-          label="חדר ראיונות"
-          width="24rem"
-          items={items}
-          activeId={activeId}
-          filters={
-            <>
-              <div className="p-1">
-                <SearchField value={text} onChange={(v) => set('q', v)} label="חיפוש שאלה" placeholder="מילה מהשאלה או מהתשובה" className="max-w-none" />
-              </div>
-              {roles.status === 'ready' && (
-                <FilterGroup title="תפקיד" icon={<Briefcase />} defaultOpen>
-                  <RolePicker variant="menu" roles={roles.data.roles} value={roleId} onChange={setRoleId} />
-                  <SwitchRow id="iv-mine" label="רק מה שרלוונטי לתפקיד" checked={mine} onCheckedChange={(v) => set('mine', v ? '' : '0')} />
-                </FilterGroup>
-              )}
-              <FilterGroup title="סבב" icon={<Layers />} count={round ? 1 : 0}>
-                <div role="group" aria-label="סבב" className="flex flex-wrap gap-1.5">
-                  {rounds.map((r) => (
-                    <button key={r.id} type="button" aria-pressed={round === r.id} onClick={() => set('round', round === r.id ? '' : r.id)} className={pill(round === r.id)}>
-                      {r.he}
-                    </button>
-                  ))}
-                </div>
-              </FilterGroup>
-              <FilterGroup title="רמה" icon={<SignalHigh />} count={level ? 1 : 0}>
-                <div role="group" aria-label="רמה" className="flex flex-wrap gap-1.5">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <button key={n} type="button" aria-pressed={level === n} onClick={() => set('level', level === n ? '' : String(n))} className={pill(level === n)}>
-                      {LEVEL_LABEL[n]}
-                    </button>
-                  ))}
-                </div>
-              </FilterGroup>
-              {dirty && (
-                <button type="button" onClick={clear} className="mx-2.5 min-h-ctl-sm justify-self-start rounded-full border-0 bg-transparent px-2 text-sm font-semibold text-pri-ink hover:bg-fill-2">
-                  נקה סינון
-                </button>
-              )}
-            </>
-          }
-        >
-          <p role="status" className="m-0 flex items-center gap-2 border-y border-bd px-4 py-2 text-sm text-t2 tabular-nums">
-            <Mic aria-hidden="true" className="size-4" />
-            {bank.status === 'ready' ? `${list.length} שאלות` : 'טוען שאלות'}
-          </p>
-          {bank.status === 'ready' && list.length === 0 ? (
-            <p className="m-0 p-3 text-sm text-t2">אין שאלות שמתאימות לסינון. נסו להסיר מסנן.</p>
-          ) : (
-            <ul className="m-0 grid list-none gap-0.5 p-2">
-              {list.map((x) => (
-                <li key={x.id} className="min-w-0">
-                  <AppLink
-                    to={`/interview/q/${x.id}${keep}`}
-                    aria-current={x.id === currentQuestion ? 'page' : undefined}
-                    className={cn(
-                      'motion-state grid min-h-ctl gap-0.5 rounded-md px-2.5 py-2 text-start text-sm no-underline transition-colors',
-                      x.id === currentQuestion ? 'bg-pri-s font-semibold text-pri-ink sel-mark' : 'text-t1 hover:bg-fill-2',
-                    )}
-                  >
-                    <span className="line-clamp-2 leading-snug">
-                      <IsoNode>{x.q}</IsoNode>
-                    </span>
-                    <span className="truncate text-xs text-t2">
-                      {rounds.find((r) => r.id === x.round)?.he ?? x.round} · {LEVEL_LABEL[x.level]}
-                    </span>
-                  </AppLink>
-                </li>
-              ))}
-            </ul>
-          )}
-        </InnerSideMenu>
+  const bar = (
+    <FilterBar
+      id="interview"
+      label="סינון שאלות"
+      count={set1}
+      onClear={clear}
+      summary={count}
+      end={
+        <span role="status" className="px-1 text-sm text-t2 tabular-nums">
+          {count}
+        </span>
       }
     >
+      {roles.status === 'ready' && (
+        <FilterField label="תפקיד">
+          <FilterSelect
+            label="תפקיד"
+            value={roleId}
+            onChange={setRoleId}
+            options={roles.data.roles.map((r) => ({
+              value: r.id,
+              label: r.he,
+            }))}
+          />
+        </FilterField>
+      )}
+      <FilterField label="סבב">
+        <FilterSelect
+          label="סבב"
+          value={round}
+          active={round !== ''}
+          onChange={(v) => set('round', v)}
+          options={[{ value: '', label: 'כל הסבבים' }, ...rounds.map((r) => ({ value: r.id, label: r.he }))]}
+        />
+      </FilterField>
+      <FilterField label="רמה">
+        <FilterSelect
+          label="רמה"
+          value={String(level)}
+          active={level !== 0}
+          onChange={(v) => set('level', v === '0' ? '' : v)}
+          options={[{ value: '0', label: 'כל הרמות' }, ...[1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: LEVEL_LABEL[n] ?? '' }))]}
+        />
+      </FilterField>
+      <ToggleChip pressed={mine} onPressedChange={(v) => set('mine', v ? '' : '0')}>
+        רק מה שרלוונטי לתפקיד
+      </ToggleChip>
+    </FilterBar>
+  );
+
+  const items: RailItem[] = list.map((x) => {
+    const people = PEOPLE_ROUNDS.has(x.round);
+    return {
+      id: x.id,
+      label: x.q,
+      sub: `${rounds.find((r) => r.id === x.round)?.he ?? x.round} · ${LEVEL_LABEL[x.level]}`,
+      icon: people ? <UserRound /> : <Code2 />,
+      tone: people ? 'pink' : 'indigo',
+      to: `/interview/q/${x.id}${keep}`,
+    };
+  });
+
+  const isQuestion = active === 'question';
+  return (
+    <RailPane
+      contentLabel="תוכן חדר הראיונות"
+      contentClassName={isQuestion ? 'flex flex-col overflow-hidden p-0 lg:overflow-hidden' : undefined}
+      filters={bar}
+      rail={
+        <ListRail
+          id="interview"
+          label="שאלות ראיון"
+          items={items}
+          {...(currentQuestion ? { activeId: currentQuestion } : {})}
+          searchable
+          wrapLabels
+          empty={bank.status === 'ready' ? 'אין שאלות שמתאימות לסינון. נסו להסיר מסנן.' : 'טוען שאלות'}
+          width="18rem"
+        />
+      }
+    >
+      {!isQuestion && <InterviewTabs active={active} />}
       {children}
-    </WindowPane>
+    </RailPane>
   );
 }

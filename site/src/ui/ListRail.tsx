@@ -50,6 +50,7 @@ export function ListRail({
   empty = 'אין פריטים',
   footer,
   width = '17rem',
+  wrapLabels,
   className,
 }: {
   id: string;
@@ -63,6 +64,8 @@ export function ListRail({
   /** an action under the list ("שיחה חדשה") */
   footer?: ReactNode;
   width?: string;
+  /** long labels (a question, a sentence) run over up to two lines instead of one cut line */
+  wrapLabels?: boolean;
   className?: string;
 }) {
   const key = `atlas:rail:${id}`;
@@ -180,7 +183,7 @@ export function ListRail({
                   <>
                     {mark(it, i, 'row')}
                     <span className="grid min-w-0 flex-1">
-                      <span className={cn('truncate text-sm leading-snug', on ? 'font-bold text-pri-ink' : 'font-semibold')}>
+                      <span className={cn(wrapLabels ? 'line-clamp-2' : 'truncate', 'text-sm leading-snug', on ? 'font-bold text-pri-ink' : 'font-semibold')}>
                         <IsoNode>{it.label}</IsoNode>
                       </span>
                       {it.sub && (

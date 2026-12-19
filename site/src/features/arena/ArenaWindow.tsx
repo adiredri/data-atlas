@@ -1,20 +1,29 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
-import { BarChart3, Check, Code2, Database, GitBranch, Gauge, ListFilter, Target, Tags } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, SearchField, SegmentedControl, SkeletonBlock } from '@/ui';
+import { BarChart3, Check, Code2, Database, GitBranch, Gauge } from 'lucide-react';
+import { AppLink, Button, Chip, SegmentedControl, SkeletonBlock } from '@/ui';
+import { Panel } from '@/ui/Panel';
 import { cn } from '@/ui/cn';
-import { FilterGroup, InnerSideMenu } from '@/ui/InnerSideMenu';
-import { WindowPane } from '@/ui/Panel';
-import { SwitchRow } from '@/ui/SwitchRow';
+import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
+import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import { loadArenaList, loadTermNames } from './content';
 import { applyFilters, filtersFromParams, filtersToParams, topicCounts, type Filters } from './filters';
+import { FilterSelect } from './FilterSelect';
 import { DifficultyPill } from './ProblemRow';
-import { DIFFICULTY_LABEL, type ArenaLang, type ArenaSummary, type Difficulty } from './problem';
+import { DIFFICULTY_LABEL, type ArenaLang, type Difficulty } from './problem';
 import { useProgress } from './progress';
 import { useAsync } from './useAsync';
 
-export const LANG_ICON = { sql: Database, python: Code2, git: GitBranch } as const;
-const LANG_TITLE: Record<ArenaLang, string> = { sql: 'SQL', python: 'Python', git: 'Git' };
+export const LANG_ICON = {
+  sql: Database,
+  python: Code2,
+  git: GitBranch,
+} as const;
+const LANG_TITLE: Record<ArenaLang, string> = {
+  sql: 'SQL',
+  python: 'Python',
+  git: 'Git',
+};
 
 /** the filters the menu shows: from the address, and on a problem's address (which has none) the problem's own language */
 export function useArenaFilters(defaultLang?: ArenaLang): [Filters, (patch: Partial<Filters>) => void] {
@@ -25,60 +34,28 @@ export function useArenaFilters(defaultLang?: ArenaLang): [Filters, (patch: Part
   return [filters, set];
 }
 
-/** one exercise in the side menu: number, title, difficulty dots, and a check once solved */
-function MenuRow({ p, to, current, solved, label }: { p: ArenaSummary; to: string; current: boolean; solved: boolean; label: (t: string) => string }) {
-  const ref = useRef<HTMLLIElement>(null);
-  useEffect(() => {
-    if (current) ref.current?.scrollIntoView({ block: 'nearest' });
-  }, [current]);
-  const Icon = LANG_ICON[p.lang];
+const DIFF_STEPS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
+
+/** the exercise's number in a square, or a green check once it is solved: the mark at the start of a list row */
+function NumberMark({ n, solved }: { n: number; solved: boolean }) {
   return (
-    <li ref={ref} className="min-w-0">
-    <AppLink
-      to={to}
-      aria-current={current ? 'page' : undefined}
-      className={cn(
-        'motion-state grid min-h-ctl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 rounded-md px-2.5 py-1.5 text-start text-sm no-underline transition-colors',
-        current ? 'bg-pri-s font-semibold text-pri-ink sel-mark' : 'text-t1 hover:bg-fill-2',
-      )}
-    >
-      <span aria-hidden="true" className={cn('grid size-6 place-items-center rounded-full', solved ? 'bg-sys-green text-on-sys' : 'bg-fill text-t2')}>
-        {solved ? <Check className="size-3.5" strokeWidth={3} /> : <Icon className="size-3.5" />}
-      </span>
-      <span className="min-w-0">
-        <span className="block truncate leading-snug">
-          <span className="text-t2 tabular-nums">{p.number}. </span>
-          <IsoNode>{p.title}</IsoNode>
-        </span>
-        {p.topics[0] && <span className="block truncate text-xs text-t2">{label(p.topics[0])}</span>}
-      </span>
-      <span className="sr-only">
-        {DIFFICULTY_LABEL[p.difficulty]}
-        {solved ? ', נפתר' : ''}
-      </span>
-      <span aria-hidden="true" data-difficulty-dots className="flex gap-0.5">
-        {[1, 2, 3].map((n) => (
-          <i key={n} className={cn('size-1.5 rounded-full border border-current', n <= DIFF_STEPS[p.difficulty] ? 'bg-current' : '', DIFF_TEXT[p.difficulty])} />
-        ))}
-      </span>
-    </AppLink>
-    </li>
+    <span aria-hidden="true" className={cn('grid size-8 place-items-center rounded-sm text-xs font-bold tabular-nums', solved ? 'bg-sys-green text-on-sys' : 'bg-fill text-t2')}>
+      {solved ? <Check className="size-4" strokeWidth={3} /> : n}
+    </span>
   );
 }
-const DIFF_STEPS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
-const DIFF_TEXT: Record<Difficulty, string> = { easy: 'text-ok-ink', medium: 'text-warn', hard: 'text-bad-ink' };
 
 /**
- * The arena from 1024px (round 4, W3, ONE arena for SQL, Python and Git): the filters sit at the top of the inner side menu,
- * the exercises are its list, and the content container holds the chosen exercise (or the overview when none is chosen).
- * The page does not scroll; the menu and the content scroll on their own. The filters live in the address, which the
- * exercise links keep, so opening an exercise never loses the filter.
+ * The arena (round 8, T3): ONE window for SQL, Python and Git, laid out as the round-7 mockups say. The exercises are the list rail
+ * (library "piano" style, with its own search), the filters sit in a thin bar above the content, and the content holds the chosen
+ * exercise (or the overview when none is chosen). The page does not scroll; the rail and the content scroll on their own. The
+ * filters live in the address, which the exercise links keep, so opening an exercise never loses the filter.
  */
 export function ArenaWindow({ current, defaultLang, children, contentClassName, bare }: { current?: string; defaultLang?: ArenaLang; children: ReactNode; contentClassName?: string; bare?: boolean }) {
   const [tick, setTick] = useState(0);
   const load = useAsync(`list:${tick}`, loadArenaList);
   const all = useMemo(() => (load.status === 'ready' ? load.value : []), [load]);
-  // an exercise's own address has no filters: the menu then shows the exercise's language
+  // an exercise's own address has no filters: the bar then shows the exercise's language
   const [filters, set] = useArenaFilters(defaultLang ?? all.find((p) => p.id === current)?.lang);
   const progress = useProgress();
   const [names, setNames] = useState<Record<string, string>>({});
@@ -98,135 +75,164 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
   const label = (t: string) => names[t] ?? t.replace(/-/g, ' ');
   const search = filtersToParams(filters).toString();
   const keep = search ? `?${search}` : '';
-  const dirty = filters.q.trim() !== '' || filters.status !== 'all' || filters.difficulty !== 'all' || filters.topic !== 'all' || filters.interview || filters.module !== 'all';
-  const reset = () => set({ q: '', status: 'all', difficulty: 'all', topic: 'all', interview: false, module: 'all' });
+  const active =
+    (filters.status !== 'all' ? 1 : 0) +
+    (filters.difficulty !== 'all' ? 1 : 0) +
+    (filters.topic !== 'all' ? 1 : 0) +
+    (filters.interview ? 1 : 0) +
+    (filters.module !== 'all' ? 1 : 0) +
+    (filters.q.trim() !== '' ? 1 : 0);
+  const reset = () =>
+    set({
+      q: '',
+      status: 'all',
+      difficulty: 'all',
+      topic: 'all',
+      interview: false,
+      module: 'all',
+    });
 
   const solvedCount = problems.filter((p) => progress[p.id]?.passed).length;
   const count = visible.length === problems.length ? `${problems.length} תרגילים · נפתרו ${solvedCount}` : `${visible.length} מתוך ${problems.length} תרגילים`;
+  const short = visible.length === problems.length ? `${problems.length} תרגילים` : `${visible.length} מתוך ${problems.length}`;
 
-  const filterSlot = (
-    <>
-      <div className="p-1">
-        <SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש שאלה" placeholder="חיפוש תרגיל" className="max-w-none" />
-      </div>
-      <FilterGroup title="שפה" icon={<Code2 />} defaultOpen>
+  const bar = (
+    <FilterBar
+      id="arena"
+      label="סינון תרגילים"
+      count={active}
+      onClear={reset}
+      summary={`${LANG_TITLE[filters.lang]} · ${count}`}
+      end={
+        <span role="status" aria-label={count} className="px-1 text-sm whitespace-nowrap text-t2 tabular-nums">
+          {short}
+        </span>
+      }
+    >
+      <FilterField label="שפה">
         <SegmentedControl
           label="שפה"
           value={filters.lang}
           onValueChange={(v) => set({ lang: v as ArenaLang, topic: 'all', module: 'all' })}
-          className="w-full sm:w-full [&_[role=radio]]:px-1.5"
+          className="sm:w-auto [&_[role=radio]]:px-2.5"
           items={[
             { value: 'sql', label: 'SQL' },
             { value: 'python', label: 'Python' },
             { value: 'git', label: 'Git' },
           ]}
         />
-      </FilterGroup>
-      <FilterGroup title="סטטוס וקושי" icon={<Gauge />} count={(filters.status !== 'all' ? 1 : 0) + (filters.difficulty !== 'all' ? 1 : 0)}>
-        <SegmentedControl
-          label="סטטוס"
-          value={filters.status}
-          onValueChange={(v) => set({ status: v as Filters['status'] })}
-          className="w-full sm:w-full [&_[role=radio]]:px-1.5"
-          items={[
-            { value: 'all', label: 'הכול' },
-            { value: 'open', label: 'לפתור' },
-            { value: 'done', label: 'נפתרו' },
-          ]}
-        />
-        <SegmentedControl
+      </FilterField>
+      <FilterField label="קושי">
+        <FilterSelect
           label="רמת קושי"
           value={filters.difficulty}
-          onValueChange={(v) => set({ difficulty: v as Difficulty | 'all' })}
-          className="w-full sm:w-full [&_[role=radio]]:px-1.5"
-          items={[
+          active={filters.difficulty !== 'all'}
+          onChange={(v) => set({ difficulty: v as Difficulty | 'all' })}
+          options={[
             { value: 'all', label: 'הכול' },
             { value: 'easy', label: DIFFICULTY_LABEL.easy },
             { value: 'medium', label: DIFFICULTY_LABEL.medium },
             { value: 'hard', label: DIFFICULTY_LABEL.hard },
           ]}
         />
-      </FilterGroup>
+      </FilterField>
+      <FilterField label="סטטוס">
+        <FilterSelect
+          label="סטטוס"
+          value={filters.status}
+          active={filters.status !== 'all'}
+          onChange={(v) => set({ status: v as Filters['status'] })}
+          options={[
+            { value: 'all', label: 'הכול' },
+            { value: 'open', label: 'לפתור' },
+            { value: 'done', label: 'נפתרו' },
+          ]}
+        />
+      </FilterField>
       {topics.length > 0 && (
-        <FilterGroup title="נושא" icon={<Tags />} count={filters.topic !== 'all' ? 1 : 0}>
-          <div role="group" aria-label="תת-נושא" className="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto">
-            {topics.map(([t, n]) => (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={filters.topic === t}
-                onClick={() => set({ topic: filters.topic === t ? 'all' : t })}
-                className={cn(
-                  'motion-spring min-h-ctl-sm shrink-0 rounded-full border px-3 text-sm font-semibold transition-colors',
-                  filters.topic === t ? 'border-transparent bg-pri-s text-pri-ink ring-2 ring-inset ring-pri' : 'border-bd bg-s1 text-t2 hover:text-t1',
-                )}
-              >
-                {label(t)} ({n})
-              </button>
-            ))}
-          </div>
-        </FilterGroup>
+        <FilterField label="נושא">
+          <FilterSelect
+            label="נושא"
+            value={filters.topic}
+            active={filters.topic !== 'all'}
+            onChange={(v) => set({ topic: v })}
+            options={[
+              { value: 'all', label: 'כל הנושאים' },
+              ...topics.map(([t, n]) => ({
+                value: t,
+                label: `${label(t)} (${n})`,
+              })),
+            ]}
+          />
+        </FilterField>
       )}
-      <div className="px-2.5 pb-1">
-        <SwitchRow id="arena-interview-only" label="שאלות ראיון בלבד" checked={filters.interview} onCheckedChange={(v) => set({ interview: v })} />
-      </div>
-      {dirty && (
-        <button type="button" onClick={reset} className="mx-2.5 min-h-ctl-sm justify-self-start rounded-full border-0 bg-transparent px-2 text-sm font-semibold text-pri-ink hover:bg-fill-2">
-          נקה סינון
-        </button>
-      )}
-    </>
+      <ToggleChip pressed={filters.interview} onPressedChange={(v) => set({ interview: v })}>
+        שאלות ראיון בלבד
+      </ToggleChip>
+    </FilterBar>
   );
 
-  let list: ReactNode;
-  if (load.status === 'loading') list = <div className="p-3"><SkeletonBlock lines={6} /></div>;
+  const items: RailItem[] = visible.map((p) => ({
+    id: p.id,
+    label: p.title,
+    ...(p.topics[0] ? { sub: label(p.topics[0]) } : {}),
+    icon: <NumberMark n={p.number} solved={Boolean(progress[p.id]?.passed)} />,
+    bareIcon: true,
+    to: `/arena/${p.id}${keep}`,
+    badge: (
+      <>
+        <span aria-hidden="true" data-difficulty-dots={DIFF_STEPS[p.difficulty]}>
+          <Chip tone={p.difficulty === 'easy' ? 'ok' : p.difficulty === 'medium' ? 'warn' : 'bad'} className="px-1.5 py-0 text-xs">
+            {DIFFICULTY_LABEL[p.difficulty]}
+          </Chip>
+        </span>
+        <span className="sr-only">
+          {DIFFICULTY_LABEL[p.difficulty]}
+          {progress[p.id]?.passed ? ', נפתר' : ''}
+        </span>
+      </>
+    ),
+  }));
+
+  let empty: ReactNode = 'אין תרגילים שמתאימים לסינון.';
+  if (load.status === 'loading') empty = 'טוענים תרגילים...';
   else if (load.status === 'failed')
-    list = (
-      <div className="p-3">
-        <EmptyState icon={<Target />} title="לא הצלחנו לטעון את השאלות" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>} />
-      </div>
+    empty = (
+      <span className="grid justify-items-center gap-2">
+        לא הצלחנו לטעון את השאלות. בדקו את החיבור ונסו שוב.
+        <Button size="sm" onClick={() => setTick((n) => n + 1)}>
+          נסה שוב
+        </Button>
+      </span>
     );
-  else if (visible.length === 0)
-    list = (
-      <div className="grid justify-items-start gap-2 p-3 text-sm text-t2">
-        <p className="m-0">אין תרגילים שמתאימים לסינון.</p>
-        {dirty && (
-          <Button variant="secondary" size="sm" onClick={reset}>
-            נקה סינון
-          </Button>
-        )}
-      </div>
-    );
-  else
-    list = (
-      <ul className="m-0 grid list-none gap-0.5 p-2">
-        {visible.map((p) => (
-          <MenuRow key={p.id} p={p} to={`/arena/${p.id}${keep}`} current={p.id === current} solved={Boolean(progress[p.id]?.passed)} label={label} />
-        ))}
-      </ul>
+  else if (active > 0)
+    empty = (
+      <span className="grid justify-items-center gap-2">
+        אין תרגילים שמתאימים לסינון.
+        <Button variant="secondary" size="sm" onClick={reset}>
+          נקה סינון
+        </Button>
+      </span>
     );
 
   return (
-    <WindowPane
+    <RailPane
       bare={bare}
       contentLabel="התרגיל"
       contentClassName={contentClassName}
-      menu={
-        <InnerSideMenu id="arena" label="סינון ורשימת תרגילים" width="18rem" filters={filterSlot}>
-          <p role="status" className="m-0 flex items-center gap-2 border-y border-bd px-4 py-2 text-sm text-t2 tabular-nums">
-            <ListFilter aria-hidden="true" className="size-4" />
-            {count}
-          </p>
-          {list}
-        </InnerSideMenu>
-      }
+      filters={bar}
+      rail={<ListRail id="arena" label="רשימת תרגילים" items={items} {...(current ? { activeId: current } : {})} searchable wrapLabels empty={empty} width="17rem" />}
     >
       {children}
-    </WindowPane>
+    </RailPane>
   );
 }
 
-/** what the content container shows before an exercise is picked: progress, where to continue, and progress per topic */
+/**
+ * What the content shows before an exercise is picked (round 8, T3): a header container with the way to continue, then "by
+ * difficulty" (three equal cards in one row) and "by topic" (a dense grid) as containers of their own. Every container is only
+ * as tall as its content: a half-empty pane is fine, a stretched box is not.
+ */
 export function ArenaOverview({ lang }: { lang: ArenaLang }) {
   const load = useAsync('list:overview', loadArenaList);
   const progress = useProgress();
@@ -242,19 +248,20 @@ export function ArenaOverview({ lang }: { lang: ArenaLang }) {
   const problems = load.value.filter((p) => p.lang === lang);
   const solved = problems.filter((p) => progress[p.id]?.passed);
   const next = problems.find((p) => !progress[p.id]?.passed);
-  const percent = problems.length ? Math.round((solved.length / problems.length) * 100) : 0;
-  const byTopic = topicCounts(problems).slice(0, 8).map(([t, n]) => [t, n, problems.filter((p) => p.topics.includes(t) && progress[p.id]?.passed).length] as const);
+  const byTopic = topicCounts(problems)
+    .slice(0, 12)
+    .map(([t, n]) => [t, n, problems.filter((p) => p.topics.includes(t) && progress[p.id]?.passed).length] as const);
   const Icon = LANG_ICON[lang];
   return (
-    <div className="grid content-start gap-4 p-1">
-      <div className="flex flex-wrap items-center gap-4 rounded-lg bg-fill-2 p-4">
-        <span aria-hidden="true" className="grid size-12 place-items-center rounded-md bg-pri text-on-pri">
+    <div className="grid content-start gap-4">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-bd bg-fill-2 p-4">
+        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-md bg-sys-orange text-on-sys shadow-1">
           <Icon className="size-6" />
         </span>
         <div className="grid min-w-0 flex-1 gap-0.5">
-          <h2 className="m-0 text-lg font-semibold">זירת ה-{LANG_TITLE[lang]}</h2>
+          <h2 className="m-0 text-lg font-semibold">זירת {LANG_TITLE[lang]}</h2>
           <p className="m-0 text-sm text-t2 tabular-nums">
-            נפתרו {solved.length} מתוך {problems.length} ({percent}%)
+            נפתרו {solved.length} מתוך {problems.length} · {solved.length === 0 ? 'התחילו מתרגיל 1 או בחרו מהרשימה' : 'בחרו תרגיל מהרשימה או המשיכו מהמקום שעצרתם'}
           </p>
         </div>
         {next && (
@@ -262,43 +269,38 @@ export function ArenaOverview({ lang }: { lang: ArenaLang }) {
             <Button tabIndex={-1}>{solved.length === 0 ? 'להתחיל מתרגיל 1' : `להמשיך מתרגיל ${next.number}`}</Button>
           </AppLink>
         )}
-      </div>
-      <section aria-label="התקדמות לפי קושי" className="grid gap-2">
-        <h3 className="m-0 flex items-center gap-2 text-base font-semibold">
-          <Gauge aria-hidden="true" className="size-4.5 text-t2" />
-          התקדמות לפי קושי
-        </h3>
-        <ul className="grid-auto m-0 list-none gap-2 p-0 card-lg">
+      </header>
+      <Panel title="התקדמות לפי קושי" icon={<Gauge />}>
+        <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 max-sm:grid-cols-1">
           {(['easy', 'medium', 'hard'] as const).map((d) => {
             const all = problems.filter((p) => p.difficulty === d);
             const done = all.filter((p) => progress[p.id]?.passed).length;
             return (
-              <li key={d} className="grid gap-1.5 rounded-md border border-bd p-3">
-                <span className="flex items-center justify-between gap-2 text-sm">
-                  <DifficultyPill difficulty={d} />
-                  <span className="text-t2 tabular-nums">
-                    {done}/{all.length}
-                  </span>
+              <li key={d} className="flex min-w-0 items-center gap-3 rounded-md border border-bd bg-s1 p-3 shadow-1">
+                <DifficultyPill difficulty={d} />
+                <span className="text-lg font-semibold text-t1 tabular-nums [direction:ltr]">
+                  {done}/{all.length}
                 </span>
-                <span aria-hidden="true" className="block h-1.5 overflow-hidden rounded-full bg-fill">
-                  <i className="block h-full rounded-[inherit] bg-pri" style={{ width: `${all.length ? Math.round((done / all.length) * 100) : 0}%` }} />
+                <span aria-hidden="true" className="block h-1.5 min-w-8 flex-1 overflow-hidden rounded-full bg-fill">
+                  <i
+                    className="block h-full rounded-[inherit] bg-pri"
+                    style={{
+                      width: `${all.length ? Math.round((done / all.length) * 100) : 0}%`,
+                    }}
+                  />
                 </span>
               </li>
             );
           })}
         </ul>
-      </section>
-      <section aria-label="התקדמות לפי נושא" className="grid gap-2">
-        <h3 className="m-0 flex items-center gap-2 text-base font-semibold">
-          <BarChart3 aria-hidden="true" className="size-4.5 text-t2" />
-          התקדמות לפי נושא
-        </h3>
-        <ul className="grid-auto m-0 list-none gap-2 p-0 card-lg">
+      </Panel>
+      <Panel title="התקדמות לפי נושא" icon={<BarChart3 />}>
+        <ul className="m-0 grid-auto card-tile list-none gap-2 p-0">
           {byTopic.map(([t, n, done]) => (
-            <li key={t} className="grid gap-1.5 rounded-md border border-bd p-3">
+            <li key={t} className="grid gap-1.5 rounded-md border border-bd bg-s1 p-2.5">
               <span className="flex items-center justify-between gap-2 text-sm">
                 <span className="min-w-0 truncate font-semibold">{names[t] ?? t.replace(/-/g, ' ')}</span>
-                <span className="shrink-0 text-t2 tabular-nums">
+                <span className="shrink-0 text-t2 tabular-nums [direction:ltr]">
                   {done}/{n}
                 </span>
               </span>
@@ -308,8 +310,7 @@ export function ArenaOverview({ lang }: { lang: ArenaLang }) {
             </li>
           ))}
         </ul>
-      </section>
-      <p className="m-0 text-sm text-t2">בחרו תרגיל מהרשימה בצד. הסינון נשאר כשעוברים בין תרגילים.</p>
+      </Panel>
     </div>
   );
 }

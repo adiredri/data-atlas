@@ -1,34 +1,58 @@
-import type { ReactNode, Ref, RefObject } from 'react';
-import { BarChart3, CalendarRange, ClipboardList, FileText, Handshake, Landmark, Languages, ListChecks, MessagesSquare, Network, PencilRuler, Presentation, RotateCcw, Rocket, Route, Scale, SearchCheck, Sunrise, UserSearch, Users } from 'lucide-react';
-import { EmptyState, IsoNode, Ltr, Page, SkeletonBlock, cn } from '@/ui';
-import { InfoTip } from '@/ui/InfoTip';
+import type { CSSProperties, ReactNode, Ref, RefObject } from 'react';
+import { BarChart3, Briefcase, CalendarRange, ClipboardList, Code2, Database, FileText, Handshake, Landmark, Languages, Lightbulb, ListChecks, MessagesSquare, Network, PencilRuler, Presentation, RotateCcw, Rocket, Route, Scale, SearchCheck, Server, Star, Sunrise, UserRound, UserSearch, Workflow, CircleDollarSign, KanbanSquare } from 'lucide-react';
+import { EmptyState, IsoNode, NavTile, Page, SkeletonBlock, cn, type NavTone } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
-import { WindowPane } from '@/ui/Panel';
-import { AppLink } from '@/ui/link';
+import { EntryHeader as SharedEntryHeader } from '@/ui/EntryHeader';
+import { RailPane } from '@/ui/ListRail';
 import type { Loaded } from './data';
 
-/** The six parts of the org world, as the first rows of its inner side menu (round 4, W5). */
-export const ORG_NAV: Array<SideItem & { to: string }> = [
-  { id: 'chart', to: '/org', label: 'תרשים הארגון', icon: <Network /> },
-  { id: 'journey', to: '/org/journey', label: 'מסע של בקשה', icon: <Route /> },
-  { id: 'meetings', to: '/org/meetings', label: 'פגישות', icon: <Users /> },
-  { id: 'documents', to: '/org/documents', label: 'מסמכים', icon: <FileText /> },
-  { id: 'templates', to: '/org/templates', label: 'תבניות', icon: <ClipboardList /> },
-  { id: 'english', to: '/org/english', label: 'אנגלית עסקית', icon: <Languages /> },
-];
-export type OrgSection = (typeof ORG_NAV)[number]['id'];
+/** The eight parts of the org world, as the rows of the second menu (round 8, T5). English has its four parts as children. */
+export type OrgSection = 'chart' | 'roles' | 'meetings' | 'documents' | 'templates' | 'journey' | 'jobs' | 'english';
 
-/** Soft colour per row: a tint of the domain colours, so lists are not a grey wall. Full class names so Tailwind sees them. */
-export const TONES = [
-  { tile: 'bg-dom-foundations/15', bar: 'border-dom-foundations' },
-  { tile: 'bg-dom-ingestion/15', bar: 'border-dom-ingestion' },
-  { tile: 'bg-dom-storage/15', bar: 'border-dom-storage' },
-  { tile: 'bg-dom-processing/15', bar: 'border-dom-processing' },
-  { tile: 'bg-dom-serving/15', bar: 'border-dom-serving' },
-  { tile: 'bg-dom-generation/15', bar: 'border-dom-generation' },
-  { tile: 'bg-dom-cross/15', bar: 'border-dom-cross' },
+export const ENGLISH_PARTS = [
+  { id: 'en-level', label: 'מבחן רמה' },
+  { id: 'en-pron', label: 'הגייה' },
+  { id: 'en-friends', label: 'חברים מטעים' },
+  { id: 'en-scen', label: 'תרגול שיחה' },
 ] as const;
-export const toneAt = (i: number) => TONES[i % TONES.length]!;
+
+/** `onEnglish`: on the English page the children scroll to their section; elsewhere they are links into it. */
+function orgItems(onEnglish: boolean): SideItem[] {
+  return [
+    { id: 'chart', to: '/org', label: 'מבנה ארגוני', icon: <Network />, tone: 'purple' },
+    { id: 'roles', to: '/org/roles', label: 'תפקידים', icon: <UserRound />, tone: 'blue' },
+    { id: 'meetings', to: '/org/meetings', label: 'ישיבות', icon: <CalendarRange />, tone: 'green' },
+    { id: 'documents', to: '/org/documents', label: 'מסמכים', icon: <FileText />, tone: 'navy' },
+    { id: 'templates', to: '/org/templates', label: 'תבניות', icon: <ClipboardList />, tone: 'orange' },
+    { id: 'journey', to: '/org/journey', label: 'מסע של בקשה', icon: <Route />, tone: 'teal' },
+    { id: 'jobs', to: '/hub/jobs', label: 'משרות', icon: <Briefcase />, tone: 'indigo' },
+    {
+      id: 'english',
+      label: 'אנגלית עסקית',
+      icon: <Languages />,
+      tone: 'pink',
+      children: ENGLISH_PARTS.map((p) => ({ id: p.id, label: p.label, ...(onEnglish ? {} : { to: `/org/english#${p.id}` }) })),
+    },
+  ];
+}
+
+/** One look per division, shared by the department bar, the role list and the role pages: an icon and a colour. */
+export const DIVISION_UI: Record<string, { icon: ReactNode; tone: NavTone }> = {
+  exec: { icon: <Star />, tone: 'yellow' },
+  product: { icon: <Lightbulb />, tone: 'orange' },
+  rnd: { icon: <Code2 />, tone: 'indigo' },
+  data: { icon: <Database />, tone: 'blue' },
+  delivery: { icon: <KanbanSquare />, tone: 'teal' },
+  business: { icon: <Handshake />, tone: 'pink' },
+  finance: { icon: <CircleDollarSign />, tone: 'green' },
+  legal: { icon: <Scale />, tone: 'purple' },
+  it: { icon: <Server />, tone: 'navy' },
+};
+export const divisionUi = (id: string) => DIVISION_UI[id] ?? { icon: <Workflow />, tone: 'navy' as NavTone };
+
+/** Rows of the lists cycle through the sidebar colours. */
+const CYCLE: NavTone[] = ['blue', 'indigo', 'teal', 'orange', 'purple', 'green', 'pink', 'red', 'yellow', 'navy'];
+export const toneAt = (i: number): NavTone => CYCLE[i % CYCLE.length]!;
 
 export const MEETING_ICON: Record<string, ReactNode> = {
   'daily-standup': <Sunrise />,
@@ -48,131 +72,119 @@ export const MEETING_ICON: Record<string, ReactNode> = {
 };
 
 /**
- * The frame of every org screen from 1024px: the title is in the top bar (sr-only h1 here), the second menu holds the parts of
- * the org world, then the page's own filters or list, and the content container beside it. Window tall (C2).
+ * The frame of every org screen from 1024px (round 8, T5): the main sidebar, then rail 2 (the parts of the org world, no
+ * title), rail 3 (the page's own list, with search), and the content column: an optional filter bar on top and one pane that
+ * is the only thing that scrolls. The page title lives in the top bar; the h1 here is for screen readers.
  */
-export function OrgShell({
+export function OrgLayout({
   section,
   title,
-  lead,
+  rail,
   filters,
-  list,
   children,
   contentRef,
   contentLabel,
-  bare = true,
+  bare = false,
   contentClassName,
   scrollSpy,
-  spyItems,
 }: {
   section: OrgSection;
   title: string;
-  lead?: string;
-  /** grouped filters at the top of the menu (`FilterGroup`s) */
+  /** rail 3: a `ListRail` */
+  rail?: ReactNode;
+  /** a `FilterBar` */
   filters?: ReactNode;
-  /** the page's list, under the section links */
-  list?: ReactNode;
   children: ReactNode;
   contentRef?: Ref<HTMLDivElement>;
   contentLabel?: string;
+  /** no white pane: the content brings its own containers */
   bare?: boolean;
   contentClassName?: string;
-  /** a page with sections that scroll: the content container, and the rows that follow it (under the section links) */
+  /** a page with sections that scroll: the content container; the menu follows the scroll */
   scrollSpy?: RefObject<HTMLElement | null>;
-  spyItems?: SideItem[];
 }) {
   return (
     <Page kind="split" className="pb-6 lg:pb-0">
       <h1 className="sr-only">{title}</h1>
-      <WindowPane
+      <RailPane
         bare={bare}
         {...(contentRef ? { contentRef } : {})}
         {...(contentLabel ? { contentLabel } : {})}
         {...(contentClassName ? { contentClassName } : {})}
-        menu={
-          <InnerSideMenu id="org" label="עולם הארגון" width="17rem" items={spyItems ? [...ORG_NAV, ...spyItems] : ORG_NAV} {...(spyItems ? { scrollRoot: scrollSpy } : { activeId: section })} {...(filters ? { filters } : {})}>
-            {lead && (
-              <div className="flex items-center gap-1.5 border-t border-bd px-4 py-1.5 text-sm text-t2">
-                <span className="min-w-0 flex-1 truncate">{title}</span>
-                <InfoTip label={`עוד על ${title}`}>{lead}</InfoTip>
-              </div>
-            )}
-            {list}
-          </InnerSideMenu>
-        }
+        {...(filters ? { filters } : {})}
+        {...(rail ? { rail } : {})}
+        menu={<InnerSideMenu id="org" label="עולם הארגון" width="14rem" items={orgItems(Boolean(scrollSpy))} {...(scrollSpy ? { scrollRoot: scrollSpy } : { activeId: section })} />}
       >
         {children}
-      </WindowPane>
+      </RailPane>
     </Page>
   );
 }
 
-/** The data gate for the shell: while loading or failed, the menu of sections is still there. */
-export function ShellData<T>({ state, children, spyItems, ...shell }: { state: Loaded<T>; children: (data: T) => { list?: ReactNode; filters?: ReactNode; content: ReactNode }; spyItems?: (data: T) => SideItem[] } & Omit<Parameters<typeof OrgShell>[0], 'children' | 'list' | 'filters' | 'spyItems'>) {
+/** The data gate for the layout: while loading or failed, the menu of sections is still there. */
+export function ShellData<T>({ state, children, ...shell }: { state: Loaded<T>; children: (data: T) => { rail?: ReactNode; filters?: ReactNode; content: ReactNode } } & Omit<Parameters<typeof OrgLayout>[0], 'children' | 'rail' | 'filters'>) {
   if (state.status === 'ready') {
-    const { list, filters, content } = children(state.data);
+    const { rail, filters, content } = children(state.data);
     return (
-      <OrgShell {...shell} {...(spyItems ? { spyItems: spyItems(state.data) } : {})} {...(list ? { list } : {})} {...(filters ? { filters } : {})}>
+      <OrgLayout {...shell} {...(rail ? { rail } : {})} {...(filters ? { filters } : {})}>
         {content}
-      </OrgShell>
+      </OrgLayout>
     );
   }
   return (
-    <OrgShell {...shell}>
+    <OrgLayout {...shell}>
       {state.status === 'loading' ? (
         <SkeletonBlock lines={5} className="p-4" onRetry={() => window.location.reload()} />
       ) : (
         <EmptyState icon={<Network />} title="לא הצלחנו לטעון את התוכן" hint="רענן את הדף. התוכן נבנה בפקודה python -m tools.course_ci build." />
       )}
-    </OrgShell>
+    </OrgLayout>
   );
 }
 
-/** One row of a list in the side menu: a coloured icon tile, a title, a line of small text. */
-export function SideRow({ to, onClick, on, icon, tone, title, sub }: { to?: string; onClick?: () => void; on: boolean; icon: ReactNode; tone: number; title: string; sub?: ReactNode }) {
-  const body = (
-    <>
-      <span aria-hidden="true" className={cn('grid size-9 shrink-0 place-items-center rounded-md text-t1 [&_svg]:size-4.5', toneAt(tone).tile)}>
-        {icon}
-      </span>
-      <span className="grid min-w-0 flex-1 gap-0">
-        <span className="truncate text-sm font-semibold"><IsoNode>{title}</IsoNode></span>
-        {sub && <span className="truncate text-xs text-t2">{sub}</span>}
-      </span>
-    </>
-  );
-  const cls = cn(
-    'motion-state flex min-h-12 w-full min-w-0 items-center gap-2.5 rounded-md border-0 px-2 text-start no-underline transition-colors',
-    on ? 'bg-pri-s text-pri-ink sel-mark' : 'bg-transparent text-t1 hover:bg-fill-2',
-  );
-  return to ? (
-    <AppLink to={to} aria-current={on ? 'true' : undefined} className={cls}>{body}</AppLink>
-  ) : (
-    <button type="button" aria-current={on ? 'true' : undefined} onClick={onClick} className={cls}>{body}</button>
-  );
+/** The top container of an entry: the shared `EntryHeader` with an h2 (the page's h1 is for screen readers, the title is in the top bar). */
+export function EntryHeader(props: Omit<Parameters<typeof SharedEntryHeader>[0], 'as'>) {
+  return <SharedEntryHeader as="h2" {...props} />;
 }
 
-export function SideList({ label, count, children }: { label: string; count?: string; children: ReactNode }) {
+/** A box of an entry: a grey band with a small colour tile and the title, then the body. Only as tall as its content (G3). */
+export function Box({ title, icon, tone = 'navy', children, className, bodyClassName, spy }: { title: string; icon: ReactNode; tone?: NavTone; children: ReactNode; className?: string; bodyClassName?: string; /** the id a scroll-spy menu follows */ spy?: string }) {
   return (
-    <div className="border-t border-bd">
-      {count && <p role="status" className="m-0 px-4 py-2 text-sm text-t2 tabular-nums">{count}</p>}
-      <ul aria-label={label} className="m-0 grid list-none gap-0.5 p-2">
-        {children}
-      </ul>
+    <section aria-label={title} data-spy={spy} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
+      <header className="flex min-h-10 items-center gap-2 border-b border-bd bg-fill-2 px-3 py-1.5">
+        <NavTile tone={tone} className="size-6 rounded-sm [&_svg]:size-3.5">{icon}</NavTile>
+        <h3 className="m-0 min-w-0 flex-1 truncate text-base font-semibold">{title}</h3>
+      </header>
+      <div className={cn('p-3', bodyClassName)}>{children}</div>
+    </section>
+  );
+}
+
+/** Boxes in as many columns as fit; each box keeps its own height (items start at the top, nothing is stretched). */
+export function BoxGrid({ min = '19rem', children, className }: { min?: string; children: ReactNode; className?: string }) {
+  const style: CSSProperties = { gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}), 1fr))` };
+  return (
+    <div style={style} className={cn('grid min-w-0 items-start gap-3', className)}>
+      {children}
     </div>
   );
 }
+/** A box that takes the whole row of a `BoxGrid`. */
+export const FULL_ROW: CSSProperties = { gridColumn: '1 / -1' };
 
-/** The top card of a detail: a big coloured icon, the Hebrew and English names, a line of facts. */
-export function DetailHead({ icon, tone, title, en, children, actions }: { icon: ReactNode; tone: number; title: string; en?: string; children?: ReactNode; actions?: ReactNode }) {
+/** Calm body text of a box. */
+export const Calm = ({ children }: { children: ReactNode }) => <p className="m-0 text-md leading-relaxed text-t1"><IsoNode>{children}</IsoNode></p>;
+
+/** The rows of a box: one quiet row per line. `numbered` counts them. */
+export function Lines({ items, numbered = false }: { items: string[]; numbered?: boolean }) {
   return (
-    <header className={cn('flex flex-wrap items-center gap-4 rounded-lg border border-bd border-s-4 bg-s1 p-4 shadow-1', toneAt(tone).bar)}>
-      <span aria-hidden="true" className={cn('grid size-14 shrink-0 place-items-center rounded-lg text-t1 [&_svg]:size-7', toneAt(tone).tile)}>{icon}</span>
-      <div className="grid min-w-0 flex-1 gap-1">
-        <h2 className="m-0 text-xl font-semibold leading-snug"><IsoNode>{title}</IsoNode>{en && <> <span className="text-t3">·</span> <Ltr className="font-medium text-t2">{en}</Ltr></>}</h2>
-        {children}
-      </div>
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
-    </header>
+    <ul className="m-0 grid list-none gap-1.5 p-0">
+      {items.map((t, i) => (
+        <li key={t} className="rounded-md border border-bd bg-s1 px-3 py-1.5 text-sm leading-snug">
+          {numbered && <span className="text-t2 tabular-nums">{i + 1}. </span>}
+          <IsoNode>{t}</IsoNode>
+        </li>
+      ))}
+    </ul>
   );
 }
