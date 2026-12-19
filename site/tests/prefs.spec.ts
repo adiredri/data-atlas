@@ -128,7 +128,8 @@ test('the accessibility statement and the settings page exist and are linked fro
   await expect(page).toHaveURL(/\/accessibility$/);
   await expect(page.getByRole('heading', { name: 'הצהרת נגישות', level: 1 })).toBeVisible();
   await page.goto('/me/appearance');
-  await expect(page.getByRole('heading', { name: 'נראות ונגישות', level: 1 })).toBeVisible();
+  await expect(page).toHaveURL(/\/me#appearance$/);
+  await expect(page.getByRole('heading', { name: 'נראות ונגישות', level: 2 })).toBeVisible();
 });
 
 test('reading mode hides the bars on lesson pages only', async ({ page }) => {
@@ -182,7 +183,7 @@ for (const vp of [{ w: 360, h: 800 }, { w: 1280, h: 900 }]) {
           }, style: { '--fs-scale': full.textScale === 100 ? null : String(full.textScale / 100) } } }));
         }, s.prefs);
         // the internal /ui gallery has a few small <summary> toggles that only fail WCAG 2.2 target size at 150% text: not a user page
-        const pages = ['/', '/me/appearance', '/accessibility', '/me/notebook', ...(s.prefs.textScale === 150 ? [] : ['/ui'])];
+        const pages = ['/', '/me', '/accessibility', '/me/notebook', ...(s.prefs.textScale === 150 ? [] : ['/ui'])];
         for (const path of pages) {
           await page.goto(path);
           await ready(page);

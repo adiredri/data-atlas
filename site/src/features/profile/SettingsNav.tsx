@@ -1,30 +1,10 @@
-import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { cn } from '@/ui';
 
 type NavItem = { id: string; label: string; icon: ComponentType<{ className?: string }> };
 
-/** One group of settings in a rounded panel (board D-09): an icon tile, a title, a short explanation, then the controls. */
-export function Panel({ id, icon: Icon, title, hint, children }: { id: string; icon: NavItem['icon']; title: string; hint?: ReactNode; children: ReactNode }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 grid gap-4 rounded-xl bg-s1 p-5 shadow-1 sm:p-6">
-      <div className="flex items-start gap-3.5">
-        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-md bg-pri text-on-pri">
-          <Icon className="size-5" />
-        </span>
-        <div className="grid min-w-0 gap-0.5">
-          <h2 id={`${id}-title`} className="m-0 text-xl font-bold text-t1">
-            {title}
-          </h2>
-          {hint && <p className="m-0 text-sm text-t2">{hint}</p>}
-        </div>
-      </div>
-      {children}
-    </section>
-  );
-}
-
 /**
- * The inner navigation of the settings page: a sticky list of categories on desktop, a row of chips that stays under the top bar on
+ * The inner navigation of the settings page: a row of chips that stays under the top bar on
  * phone. The current group follows the scroll. Links are plain anchors, so they work without scripting.
  */
 export function SettingsNav({ items }: { items: NavItem[] }) {

@@ -15,7 +15,7 @@ const manifest: FeatureManifest = {
     { path: '/login', area: 'me', title: 'התחברות', component: lazyRoute(() => import('./LoginPage')) },
     { path: '/signup', area: 'me', title: 'הרשמה', component: lazyRoute(() => import('./SignupPage')) },
     { path: '/recover', area: 'me', title: 'שחזור סיסמה', component: lazyRoute(() => import('./RecoverPage')) },
-    { path: '/me', area: 'me', title: 'אני', component: lazyRoute(() => import('./MePage')) },
+    { path: '/me', area: 'me', title: 'פרופיל והגדרות', component: lazyRoute(() => import('./MePage')) },
   ],
   slots: {
     accountMenu: AccountMenu,

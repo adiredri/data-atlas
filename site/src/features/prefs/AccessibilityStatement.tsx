@@ -74,7 +74,7 @@ export default function AccessibilityStatement() {
       </Block>
 
       <p className="m-0">
-        <AppLink to="/me/appearance" className="underline">לוח הנגישות</AppLink>
+        <AppLink to="/me#appearance" className="underline">לוח הנגישות</AppLink>
       </p>
     </article>
   );

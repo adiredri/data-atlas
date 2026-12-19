@@ -1,2 +1,2 @@
-// The profile page moved to features/profile (redesign D3b). The route stays /me.
-export { default } from '../profile/ProfilePage';
+// The profile and the settings are one page (round 4, W6), in features/profile. The route stays /me.
+export { default } from '../profile/AccountPage';
