@@ -61,7 +61,7 @@ export function CodePanel({
   };
 
   return (
-    <section dir="ltr" aria-label={`עורך קוד: ${filename}`} className={cn('overflow-hidden rounded-lg border border-bd bg-code-bg text-code-t text-start', className)}>
+    <section dir="ltr" aria-label={`עורך קוד: ${filename}`} className={cn('overflow-hidden rounded-lg border border-bd bg-code-bg text-code-t text-start focus-ring-within', className)}>
       <header className="flex items-center gap-2 border-b border-code-line px-2.5 py-2 text-xs">
         <span aria-hidden="true" className="flex gap-1.25">
           <i className="size-2.5 rounded-full bg-code-dot" />

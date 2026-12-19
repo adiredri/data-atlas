@@ -86,7 +86,7 @@ export function SearchField({
     else timer.current = setTimeout(() => onChange(v), wait);
   };
   return (
-    <label className={cn('flex h-touch w-full max-w-find items-center gap-2 rounded-full bg-fill px-4 lg:h-ctl', className)}>
+    <label className={cn('flex h-touch w-full max-w-find items-center gap-2 rounded-full bg-fill px-4 focus-ring-within lg:h-ctl', className)}>
       <Search className="size-4.5 shrink-0 text-t3" aria-hidden="true" />
       <span className="sr-only">{label}</span>
       <input
@@ -94,10 +94,10 @@ export function SearchField({
         value={text}
         onChange={(e) => change(e.target.value)}
         placeholder={placeholder}
-        className="min-w-0 flex-1 border-0 bg-transparent text-base text-t1 outline-none placeholder:text-t3 [&::-webkit-search-cancel-button]:hidden"
+        className="min-w-0 flex-1 border-0 bg-transparent text-base text-t1 focus-visible:outline-none placeholder:text-t3 [&::-webkit-search-cancel-button]:hidden"
       />
       {text && (
-        <button type="button" onClick={() => change('', 0)} aria-label="ניקוי החיפוש" className="-me-1.5 grid size-7 shrink-0 place-items-center rounded-full text-t3 hover:bg-s2 hover:text-t1">
+        <button type="button" onClick={() => change('', 0)} aria-label="ניקוי החיפוש" className="hit-area -me-1.5 grid size-7 shrink-0 place-items-center rounded-full text-t3 hover:bg-s2 hover:text-t1">
           <X className="size-4" aria-hidden="true" />
         </button>
       )}

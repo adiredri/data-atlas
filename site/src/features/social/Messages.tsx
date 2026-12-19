@@ -168,7 +168,7 @@ export function Composer({ onSend, placeholder, allowSpoiler = false, allowQuote
   if (compact) {
     return (
       <form onSubmit={(e) => void submit(e)} className="grid gap-1.5">
-        <div className="flex items-end gap-2 rounded-3xl bg-s1 p-1.5 ps-4 shadow-1">
+        <div className="flex items-end gap-2 rounded-3xl bg-s1 p-1.5 ps-4 shadow-1 focus-ring-within">
           <label className="sr-only" htmlFor="composer-text">
             הודעה
           </label>

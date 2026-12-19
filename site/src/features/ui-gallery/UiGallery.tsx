@@ -233,7 +233,7 @@ export default function UiGallery() {
             id="buttons"
             n={3}
             title="כפתורים ותגים"
-            names="Button · Chip · Badge · StatusDot"
+            names="Button · Chip (dot, mark) · Badge · StatusDot · StatusMark · sel-mark"
             spec={[
               ['סוגים', 'ראשי (פעולה אחת בכל מסך), משני, שקט, מסוכן, ומותג (רק להישג ולסיום מודול).'],
               ['גדלים', '36 במחשב, 44 בטלפון. קטן: 32, רק בתוך רשימות צפופות במחשב.'],
@@ -268,6 +268,14 @@ export default function UiGallery() {
               <Badge tone="brand">חדש</Badge>
               <Badge tone="vio">שאלת ראיון</Badge>
               <span className="inline-flex items-center gap-1.5 text-sm"><StatusDot tone="ok" />פעיל</span>
+            </Row>
+            <Row>
+              <Chip tone="ok" mark>הושלם</Chip>
+              <Chip tone="warn" mark>דורש תשומת לב</Chip>
+              <Chip tone="bad" mark>נכשל</Chip>
+              <Chip tone="level" mark>רמה 3</Chip>
+              <button type="button" aria-pressed="true" className="sel-mark h-ctl rounded-full bg-fill px-4 text-sm font-semibold text-t1">נבחר</button>
+              <button type="button" aria-pressed="false" className="sel-mark h-ctl rounded-full bg-fill px-4 text-sm font-semibold text-t1">לא נבחר</button>
             </Row>
           </Block>
 
