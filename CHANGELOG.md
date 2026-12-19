@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Social and account polish (round 6, T2): the chat is one window (header, messages, composer) with a three-dots menu for a background theme (six token-colour presets, kept in localStorage), a narrower conversation list with divider lines; bigger avatars in the friends list and on the selected friend card; the visible "הפרופיל שלי" heading is gone from `/me` (kept for screen readers and the side menu); login and signup cards are wide enough that each label sits beside its field; signup no longer asks for a display name (it defaults to the username, editable in the profile). No files renamed or removed.
+
 ## [0.6.0] - 2026-12-19
 
 ### Added

@@ -109,7 +109,7 @@ function FriendsWindow({ f }: { f: Friends }) {
                 aria-current={on ? 'page' : undefined}
                 className={cn('motion-state flex min-h-ctl min-w-0 items-center rounded-md px-2.5 py-2 no-underline transition-colors', on ? 'bg-pri-s sel-mark' : 'hover:bg-fill-2')}
               >
-                <PersonLine person={p} {...(a ? { presence: presenceOf(a.updatedAt, nowMs), ...(total ? { percent: percentDone(a.lessons, total) } : {}) } : {})} />
+                <PersonLine avatarSize="lg" person={p} {...(a ? { presence: presenceOf(a.updatedAt, nowMs), ...(total ? { percent: percentDone(a.lessons, total) } : {}) } : {})} />
               </AppLink>
             </li>
           );
@@ -135,7 +135,7 @@ function FriendsWindow({ f }: { f: Friends }) {
               infoLabel="עוד על פרטיות"
             >
               <div className="flex flex-wrap items-center gap-4">
-                <Avatar person={person} size="lg" {...(selected && info(selected) ? { presence: online(selected) ? 'online' : 'offline' } : {})} />
+                <Avatar person={person} size="xl" {...(selected && info(selected) ? { presence: online(selected) ? 'online' : 'offline' } : {})} />
                 <div className="grid min-w-0 gap-1">
                   <b className="truncate text-xl">{displayName(person)}</b>
                   <span dir="ltr" className="text-start text-sm text-t2">@{person.username}</span>

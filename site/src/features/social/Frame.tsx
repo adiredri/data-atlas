@@ -39,6 +39,7 @@ export function SocialPage({
   narrow = false,
   side,
   sideFilters,
+  sideWidth = '20rem',
   bare = false,
 }: {
   title: string;
@@ -51,6 +52,7 @@ export function SocialPage({
   /** a list under the places in the side menu (friends, conversations) */
   side?: ReactNode;
   sideFilters?: ReactNode;
+  sideWidth?: string;
   /** the content brings its own cards */
   bare?: boolean;
 }) {
@@ -98,7 +100,7 @@ export function SocialPage({
         contentLabel={title}
         contentClassName={bare ? 'p-1 [scrollbar-gutter:stable]' : undefined}
         menu={
-          <InnerSideMenu id="social" label="חברים" width="20rem" items={items} activeId={activeId} {...(sideFilters ? { filters: sideFilters } : {})}>
+          <InnerSideMenu id="social" label="חברים" width={sideWidth} items={items} activeId={activeId} {...(sideFilters ? { filters: sideFilters } : {})}>
             {side}
           </InnerSideMenu>
         }
@@ -113,7 +115,7 @@ const TONES = ['bg-pri-s text-pri-ink', 'bg-ok-s text-ok-ink', 'bg-warn-s text-w
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 /** A round initial. Decorative: the name always sits next to it. */
-export function Avatar({ person, size = 'md', presence }: { person: Pick<Person, 'id' | 'display_name' | 'username'> | undefined; size?: 'sm' | 'md' | 'lg'; /** a small dot on the picture; omitted when the backend gives no presence */ presence?: 'online' | 'offline' }) {
+export function Avatar({ person, size = 'md', presence }: { person: Pick<Person, 'id' | 'display_name' | 'username'> | undefined; size?: 'sm' | 'md' | 'lg' | 'xl'; /** a small dot on the picture; omitted when the backend gives no presence */ presence?: 'online' | 'offline' }) {
   const name = displayName(person);
   const letter = [...name.trim()][0]?.toUpperCase() ?? '?';
   return (
@@ -121,7 +123,7 @@ export function Avatar({ person, size = 'md', presence }: { person: Pick<Person,
     <span
       className={cn(
         'inline-grid shrink-0 place-items-center rounded-full font-bold',
-        size === 'sm' ? 'size-7 text-xs' : size === 'lg' ? 'size-12 text-lg' : 'size-9 text-sm',
+        size === 'sm' ? 'size-7 text-xs' : size === 'xl' ? 'size-16 text-2xl' : size === 'lg' ? 'size-12 text-lg' : 'size-9 text-sm',
         TONES[hash(person?.id ?? name) % TONES.length],
       )}
     >
@@ -133,10 +135,10 @@ export function Avatar({ person, size = 'md', presence }: { person: Pick<Person,
 }
 
 /** Avatar, display name and @username on one line. */
-export function PersonLine({ person, trailing, presence, percent }: { person: Person | undefined; trailing?: ReactNode; presence?: 'online' | 'offline'; percent?: number }) {
+export function PersonLine({ person, trailing, presence, percent, avatarSize = 'md' }: { person: Person | undefined; avatarSize?: 'sm' | 'md' | 'lg'; trailing?: ReactNode; presence?: 'online' | 'offline'; percent?: number }) {
   return (
     <span className="flex min-w-0 items-center gap-2.5">
-      <Avatar person={person} {...(presence ? { presence } : {})} />
+      <Avatar person={person} size={avatarSize} {...(presence ? { presence } : {})} />
       <span className="grid min-w-0">
         <b className="truncate text-base text-t1">
           <IsoNode>{displayName(person)}</IsoNode>
