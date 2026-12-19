@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookOpen, Mic, Search } from 'lucide-react';
+import { BookOpen, Layers, ListChecks, Search, Target } from 'lucide-react';
 import { AppLink, Button, Chip, EmptyState, IsoNode, SkeletonBlock, normalize, useDevice } from '@/ui';
-import { FlowGrid, Panel as UiPanel } from '@/ui/Panel';
+import { Panel as UiPanel } from '@/ui/Panel';
+import { CardRow, StatCard } from '@/ui/IconCard';
 import { InterviewShell } from './InterviewShell';
 import { AreaPage, INTERVIEW_NAV, Panel, Section } from '@/features/progress/Frame';
 import { useIndex, useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
@@ -25,22 +26,46 @@ export default function BankPage() {
 function BankLanding() {
   const [params] = useSearchParams();
   const index = useIndex();
+  const bank = useQuestions();
+  const meta = useInterviewMeta();
   const q = normalize(params.get('q') ?? '');
   const lessonQs = useMemo(() => {
     if (index.status !== 'ready') return [];
     return index.data.lessons.filter((l) => l.interview_q && (!q || normalize(`${l.interview_q} ${l.title_he}`).includes(q)));
   }, [index, q]);
+  const byRound = useMemo(() => {
+    const m = new Map<string, number>();
+    if (bank.status === 'ready') for (const x of bank.data) m.set(x.round, (m.get(x.round) ?? 0) + 1);
+    return m;
+  }, [bank]);
+  const rounds = meta.status === 'ready' ? meta.data.rounds.filter((r) => (byRound.get(r.id) ?? 0) > 0) : [];
   return (
-    <FlowGrid min="24rem">
-      <UiPanel title="בנק השאלות" icon={<Mic />} info="סננו בצד לפי תפקיד, סבב ורמה, פתחו שאלה, ענו בכתיבה או בהקלטה ורק אחר כך הציצו בתשובה לדוגמה ובמחוון." infoLabel="איך עובד הבנק">
-        <div className="grid gap-2 text-sm text-t2">
-          <p className="m-0">בחרו שאלה מהרשימה בצד. המראיין שואל, אתם עונים, ואז בודקים את עצמכם מול המחוון.</p>
-          <p className="m-0">הסינון נשאר כשעוברים בין שאלות.</p>
-        </div>
-      </UiPanel>
+    <div className="grid content-start gap-4">
+      <CardRow cols={4} label="הבנק במספרים">
+        <StatCard icon={<ListChecks />} value={bank.status === 'ready' ? bank.data.length : '·'} label="שאלות בבנק" />
+        <StatCard icon={<Layers />} value={rounds.length || '·'} label="סבבים" />
+        <StatCard icon={<BookOpen />} value={index.status === 'ready' ? lessonQs.length : '·'} label="שאלות מהשיעורים" />
+        <StatCard icon={<Target />} value="5" label="רמות קושי" />
+      </CardRow>
+      {rounds.length > 0 && (
+        <UiPanel title="שאלות לפי סבב" icon={<Layers />} info="בחרו שאלה מהרשימה בצד, או היכנסו לסבב כדי לראות רק את שאלותיו. הסינון נשאר כשעוברים בין שאלות." infoLabel="איך עובד הבנק">
+          <ul className="m-0 grid-auto card-md list-none gap-2 p-0">
+            {rounds.map((r) => (
+              <li key={r.id}>
+                <AppLink to={`/interview/bank?round=${r.id}`} className="flex items-center gap-2 rounded-md border border-bd bg-s1 px-3 py-2 text-sm text-t1 no-underline transition-colors hover:bg-fill-2">
+                  <b className="min-w-0 flex-1 truncate font-semibold">
+                    <IsoNode>{r.he}</IsoNode>
+                  </b>
+                  <span className="shrink-0 text-xs text-t2 tabular-nums">{byRound.get(r.id)}</span>
+                </AppLink>
+              </li>
+            ))}
+          </ul>
+        </UiPanel>
+      )}
       {lessonQs.length > 0 && (
         <UiPanel title={`שאלות מתוך השיעורים (${lessonQs.length})`} icon={<BookOpen />} info="בסוף כל שיעור יש שאלה בסגנון ראיון, עם תשובה ומחוון. כל השיעורים שסיימתם נכנסים גם לחזרות." infoLabel="על שאלות השיעורים">
-          <ul className="m-0 grid list-none gap-1 p-0">
+          <ul className="m-0 grid-auto card-xl list-none gap-1 p-0">
             {lessonQs.slice(0, 40).map((l) => (
               <li key={l.id}>
                 <AppLink to={`/lesson/${l.id}`} className="grid gap-0.5 rounded-md p-2 text-t1 no-underline hover:bg-fill-2">
@@ -56,7 +81,7 @@ function BankLanding() {
           </ul>
         </UiPanel>
       )}
-    </FlowGrid>
+    </div>
   );
 }
 

@@ -60,10 +60,11 @@ test('phone: the symbol row types into the editor and nothing scrolls sideways',
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('desktop: filters and the list are in the side menu, and an exercise opens in the content next to it', async ({ page }) => {
+test('desktop: the list is in the rail, the filters are in the bar above, and an exercise opens in the content next to it', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/arena');
-  const menu = page.getByRole('navigation', { name: 'סינון ורשימת תרגילים' });
+  const menu = page.getByRole('navigation', { name: 'רשימת תרגילים' });
+  await expect(page.getByRole('search', { name: 'סינון תרגילים' })).toBeVisible({ timeout: 20_000 });
   await expect(menu.getByText('רשימת הסוכנים')).toBeVisible({ timeout: 20_000 });
   await menu.getByRole('link', { name: /רשימת הסוכנים/ }).click();
   await expect(page).toHaveURL(/\/arena\/sql-/);
