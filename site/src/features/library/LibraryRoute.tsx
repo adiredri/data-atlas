@@ -17,10 +17,12 @@ export default function LibraryRoute({ params }: { params: Record<string, string
   const { key } = useLocation();
   const asSheet = id !== undefined && device === 'desktop' && key !== 'default';
   // two fixed slots, so the library is the same element whether or not a sheet is open over it
+  // a direct link on a desktop is the library with that entry open (no page of its own)
+  const inLibrary = id !== undefined && device === 'desktop' && key === 'default';
   return (
     <>
-      {id === undefined || asSheet ? <LibraryView {...(id !== undefined ? { sheetId: id } : {})} /> : null}
-      {id === undefined ? null : asSheet ? <TermSheet id={id} /> : <TermPageBody id={id} device={device} />}
+      {id === undefined || asSheet || inLibrary ? <LibraryView {...(id !== undefined ? { sheetId: id } : {})} /> : null}
+      {id === undefined || inLibrary ? null : asSheet ? <TermSheet id={id} /> : <TermPageBody id={id} device={device} />}
     </>
   );
 }

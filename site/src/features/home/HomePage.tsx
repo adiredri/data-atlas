@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { BookOpen, Building2, CircleCheck, Clock, Database, FileCode2, GitBranch, Mic, Repeat, Target, Workflow, Mic as MicIcon, TrendingUp } from 'lucide-react';
+import { BookOpen, Building2, CircleCheck, Database, FileCode2, GitBranch, Mic, Repeat, Target, Workflow, Mic as MicIcon } from 'lucide-react';
 import { AppLink, IconEnter, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
 import { cn } from '@/ui/cn';
 import { SectionTitle, Surface, Tag, Tile, type TileTone } from '@/ui/kit';
@@ -12,6 +12,7 @@ import { useProgressData } from '@/features/progress/lib/data';
 import { dueCards } from '@/features/progress/lib/srs';
 import { SignInNotice } from '@/features/progress/parts';
 import { LiveWidget } from './LiveWidget';
+import { Dashboard, STAT_ICONS } from './Dashboard';
 import { Reveal } from './Reveal';
 import { greeting, useDaily, useWeek } from './useHomeData';
 
@@ -106,6 +107,26 @@ export default function HomePage() {
             <ContinueCard />
             <LiveWidget streak={data.streak} best={data.streakBest} bars={bars} challenge={daily.challenge} term={daily.term} />
           </section>
+        </div>
+      </Reveal>
+
+      <Reveal>
+        <div className="cq">
+          <Dashboard
+            week={bars}
+            stats={[
+              { tone: 'orange', icon: STAT_ICONS.streak, value: String(data.streak), label: 'ימים ברצף' },
+              { tone: 'indigo', icon: STAT_ICONS.minutes, value: data.minutes >= 60 ? (data.minutes / 60).toFixed(1) : String(data.minutes), label: data.minutes >= 60 ? 'שעות למידה' : 'דקות למידה' },
+              { tone: 'green', icon: STAT_ICONS.lessons, value: String(data.lessons), label: 'שיעורים הושלמו' },
+              { tone: 'blue', icon: STAT_ICONS.problems, value: String(data.problems), label: 'תרגילים נפתרו' },
+            ]}
+            bars={[
+              { label: 'מסלול', percent: pathPct, tone: 'bg-sys-blue' },
+              { label: 'SQL', percent: sqlPct, tone: 'bg-sys-indigo' },
+              { label: 'Python', percent: pyPct, tone: 'bg-sys-green' },
+              { label: 'Git', percent: gitPct, tone: 'bg-sys-red' },
+            ]}
+          />
         </div>
       </Reveal>
 
@@ -218,28 +239,6 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      {(data.lessons > 0 || data.problems > 0 || data.minutes > 0) && (
-        <Reveal>
-          <section aria-labelledby="activity-title" className="grid gap-3">
-            <SectionTitle id="activity-title">הפעילות שלך</SectionTitle>
-            <div className="grid-fit card-sm !items-start">
-              {[
-                { tone: 'indigo' as const, icon: <Clock />, value: data.minutes >= 60 ? (data.minutes / 60).toFixed(1) : String(data.minutes), label: data.minutes >= 60 ? 'שעות למידה' : 'דקות למידה' },
-                { tone: 'green' as const, icon: <CircleCheck />, value: String(data.lessons), label: 'שיעורים הושלמו' },
-                { tone: 'blue' as const, icon: <TrendingUp />, value: String(data.problems), label: 'תרגילים נפתרו' },
-              ].map((k) => (
-                <Surface key={k.label} className="flex items-center gap-3.5 !py-4">
-                  <Tile icon={k.icon} tone={k.tone} size="m" />
-                  <div className="leading-tight">
-                    <Ltr className="block text-xl font-extrabold tabular-nums">{k.value}</Ltr>
-                    <span className="text-sm text-t2">{k.label}</span>
-                  </div>
-                </Surface>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-      )}
         </>
       )}
     </div>
