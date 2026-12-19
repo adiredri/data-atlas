@@ -21,6 +21,17 @@ export const TIER_LABEL: Record<1 | 2 | 3, string> = { 1: 'ליבה', 2: 'נפו
 export const HE_LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת'.split('');
 export const EN_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
+/** The letter strip of the filter bar (round 7): four Latin ranges and "all Hebrew"; a range is a `letter` value like a single letter is. */
+export const LETTER_RANGES: ReadonlyArray<{ id: string; label: string; script: Script }> = [
+  { id: 'A-F', label: 'A-F', script: 'en' },
+  { id: 'G-M', label: 'G-M', script: 'en' },
+  { id: 'N-S', label: 'N-S', script: 'en' },
+  { id: 'T-Z', label: 'T-Z', script: 'en' },
+  { id: 'א-ת', label: 'א-ת', script: 'he' },
+];
+const RANGE_IDS = new Set(LETTER_RANGES.map((r) => r.id));
+const inRange = (c: string, range: string) => c !== '' && c >= range.charAt(0) && c <= range.charAt(2);
+
 const NIQQUD = /[֑-ׇ]/g;
 const FINAL: Record<string, string> = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
 
@@ -58,11 +69,13 @@ export interface Filters {
   script: Script;
   letter: string;
   inProject: boolean;
+  /** only the entries the reader saved with the bookmark (kept in this browser) */
+  saved: boolean;
   sort: SortKey;
   view: ViewMode;
 }
 
-export const DEFAULT_FILTERS: Filters = { q: '', group: 'all', kind: 'all', role: 'all', domains: [], tier: 'all', script: 'he', letter: '', inProject: false, sort: 'popular', view: 'cards' };
+export const DEFAULT_FILTERS: Filters = { q: '', group: 'all', kind: 'all', role: 'all', domains: [], tier: 'all', script: 'he', letter: '', inProject: false, saved: false, sort: 'popular', view: 'cards' };
 
 export function filtersFromParams(p: URLSearchParams): Filters {
   const kind = p.get('k');
@@ -78,8 +91,9 @@ export function filtersFromParams(p: URLSearchParams): Filters {
     domains: (p.get('d') ?? '').split(',').filter(Boolean),
     tier: tier === '1' || tier === '2' || tier === '3' ? (Number(tier) as 1 | 2 | 3) : 'all',
     script,
-    letter: (script === 'he' ? HE_LETTERS : EN_LETTERS).includes(letter) ? letter : '',
+    letter: RANGE_IDS.has(letter) || (script === 'he' ? HE_LETTERS : EN_LETTERS).includes(letter) ? letter : '',
     inProject: p.get('p') === '1',
+    saved: p.get('sv') === '1',
     sort: sort === 'he' || sort === 'en' ? sort : 'popular',
     view: p.get('v') === 'list' ? 'list' : 'cards',
   };
@@ -98,6 +112,7 @@ export function filtersToParams(f: Filters): URLSearchParams {
     p.set('l', f.letter);
   } else if (f.script === 'en') p.set('s', 'en');
   if (f.inProject) p.set('p', '1');
+  if (f.saved) p.set('sv', '1');
   if (f.sort !== 'popular') p.set('o', f.sort);
   if (f.view !== 'cards') p.set('v', f.view);
   return p;
@@ -175,7 +190,8 @@ export const prepare = (terms: GlossaryTerm[]): Prepared[] =>
 
 export function matchesLetter(t: GlossaryTerm, script: Script, letter: string): boolean {
   if (!letter) return true;
-  return (script === 'he' ? hebrewInitial(t.he) : englishInitial(t.en)) === letter;
+  const c = script === 'he' ? hebrewInitial(t.he) : englishInitial(t.en);
+  return RANGE_IDS.has(letter) ? (letter === 'א-ת' ? c !== '' : inRange(c, letter)) : c === letter;
 }
 
 /** The module of a lesson id: "m05-l3" is "m05", "m-1-l2" is "m-1". */
@@ -205,7 +221,7 @@ export function roleModules(role: RoleLike | undefined, skills: SkillLike[]): Se
 /** An entry belongs to a role when one of the lessons that teach it is in one of the role's modules. */
 export const inRoleModules = (t: Pick<GlossaryTerm, 'lessons'>, mods: ReadonlySet<string>): boolean => (t.lessons ?? []).some((l) => mods.has(moduleOfLesson(l)));
 
-export function applyFilters(items: Prepared[], f: Filters, roleMods?: ReadonlySet<string>): GlossaryTerm[] {
+export function applyFilters(items: Prepared[], f: Filters, roleMods?: ReadonlySet<string>, saved?: ReadonlySet<string>): GlossaryTerm[] {
   const out: Array<{ t: GlossaryTerm; score: number }> = [];
   const query = f.q.trim();
   for (const item of items) {
@@ -217,6 +233,7 @@ export function applyFilters(items: Prepared[], f: Filters, roleMods?: ReadonlyS
     if (roleMods && !inRoleModules(t, roleMods)) continue;
     if (f.tier !== 'all' && t.tier !== f.tier) continue;
     if (f.inProject && !t.in_project) continue;
+    if (f.saved && !saved?.has(t.id)) continue;
     if (!matchesLetter(t, f.script, f.letter)) continue;
     const score = query ? matchScore(item.h, f.q) : 1;
     if (score === 0) continue;
@@ -240,9 +257,9 @@ export function letterCounts(items: Prepared[], f: Filters, script: Script, role
 }
 
 /** Domains ordered as domains.yaml lists them, with how many entries each holds (under the other filters). */
-export function domainCounts(items: Prepared[], f: Filters, domains: GlossaryDomain[], roleMods?: ReadonlySet<string>): Array<[GlossaryDomain, number]> {
+export function domainCounts(items: Prepared[], f: Filters, domains: GlossaryDomain[], roleMods?: ReadonlySet<string>, saved?: ReadonlySet<string>): Array<[GlossaryDomain, number]> {
   const counts = new Map<string, number>();
-  for (const t of applyFilters(items, { ...f, domains: [] }, roleMods)) for (const d of t.domains) counts.set(d, (counts.get(d) ?? 0) + 1);
+  for (const t of applyFilters(items, { ...f, domains: [] }, roleMods, saved)) for (const d of t.domains) counts.set(d, (counts.get(d) ?? 0) + 1);
   return domains.map((d) => [d, counts.get(d.id) ?? 0] as [GlossaryDomain, number]);
 }
 

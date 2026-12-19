@@ -1,7 +1,9 @@
 import { Fragment, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router';
 import { SearchX } from 'lucide-react';
+import { EntryHeader } from '@/ui/EntryHeader';
 import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr, SegmentedControl, cn, useDevice } from '@/ui';
-import { CodeLink, HubPage, LayerBadge, Section, TableChipLink } from './HubFrame';
+import { CodeLink, HubPage, LayerBadge, Section, TableChipLink, TablesRail, layerMark } from './HubFrame';
 import { tableIndex } from './lib';
 import type { Column, HubData, TableCard } from './types';
 
@@ -88,14 +90,23 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
   const rows = t.sample.length ? Object.keys(t.sample[0] ?? {}) : [];
   const [view, setView] = useState<'data' | 'columns' | 'source'>('columns');
   const shown = view === 'data' && rows.length === 0 ? 'columns' : view;
+  const mark = layerMark(t.layer);
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
-        <LayerBadge layer={t.layer} />
-        <Ltr mono className="text-md font-semibold">{t.key}</Ltr>
-        <Chip>{own.length} עמודות</Chip>
-      </div>
-      <p className="max-w-prose text-md"><IsoNode>{t.summary}</IsoNode></p>
+      <EntryHeader
+        as="h2"
+        icon={mark.icon}
+        tone={mark.tone === 'gray' ? 'indigo' : mark.tone}
+        title={<Ltr mono className="[overflow-wrap:anywhere]">{t.key}</Ltr>}
+        subtitle={<IsoNode>{t.summary}</IsoNode>}
+        tags={
+          <>
+            <Chip>{own.length} עמודות</Chip>
+            {t.mode && <Chip tone="level">{t.mode}</Chip>}
+            <LayerBadge layer={t.layer} />
+          </>
+        }
+      />
 
       <dl className="m-0 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         <Fact label="גרעין (grain)"><IsoNode>{t.grain}</IsoNode></Fact>
@@ -235,8 +246,14 @@ function Body({ t, d }: { t: TableCard; d: HubData }) {
 }
 
 export default function TablePage({ params }: { params: { id?: string } }) {
+  const navigate = useNavigate();
   return (
-    <HubPage title={<>טבלה <Ltr mono className="text-base [overflow-wrap:anywhere]">{params.id ?? ''}</Ltr></>} phoneTitle={`טבלה ${params.id ?? ''}`} back="/hub/tables">
+    <HubPage
+      title={<>טבלה <Ltr mono className="text-base [overflow-wrap:anywhere]">{params.id ?? ''}</Ltr></>}
+      phoneTitle={`טבלה ${params.id ?? ''}`}
+      back="/hub/tables"
+      rail={(d) => <TablesRail d={d} activeId={params.id} onSelect={(id) => navigate(`/hub/table/${id}`)} />}
+    >
       {(d) => {
         const t = d.tables.find((x) => x.id === params.id);
         if (!t) {

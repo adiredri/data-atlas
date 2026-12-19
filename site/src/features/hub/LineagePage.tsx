@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
-import { AppLink, Button, Callout, IsoNode, Ltr } from '@/ui';
+import { GitBranch, Lightbulb } from 'lucide-react';
+import { AppLink, Button, IsoNode, Ltr } from '@/ui';
+import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { Dag, type DagNode } from './Dag';
-import { HubPage, LayerBadge, Section, TableChipLink } from './HubFrame';
+import { Box, HubPage, LayerBadge, Section, TableChipLink } from './HubFrame';
 import { LAYERS, closure, depths, tableHref, tableIndex } from './lib';
 import type { HubData } from './types';
 
@@ -58,43 +60,47 @@ function Graph({ d, sel, onPick }: { d: HubData; sel: string; onPick: (k: string
 
 export default function LineagePage() {
   const [params, setParams] = useSearchParams();
+  const asked = params.get('t') ?? DEFAULT;
+  const pick = (k: string) => setParams({ t: k }, { replace: true });
   return (
-    <HubPage title="שושלת הנתונים" lead="בחר טבלה וראה את כל הדרך שלה: מאיזה מקורות היא נבנית, ומי נשען עליה. שינוי בטבלה כאן משפיע על כל מה שבמורד הזרם.">
-      {(d) => {
+    <HubPage
+      title="שושלת נתונים"
+      phoneTitle="שושלת הנתונים"
+      lead="בחר טבלה וראה את כל הדרך שלה: מאיזה מקורות היא נבנית, ומי נשען עליה. שינוי בטבלה כאן משפיע על כל מה שבמורד הזרם."
+      filters={(d) => {
         const keys = d.tables.filter((t) => t.layer !== 'serving');
-        const asked = params.get('t') ?? DEFAULT;
         const sel = keys.some((t) => t.key === asked) ? asked : DEFAULT;
         const t = keys.find((x) => x.key === sel);
-        const pick = (k: string) => setParams({ t: k }, { replace: true });
+        return (
+          <FilterBar id="hub-lineage" label="בחירת טבלה" count={0} summary={sel} end={t && <AppLink to={tableHref(t.id)} className="no-underline"><Button variant="outline" size="sm" tabIndex={-1}>לדף הטבלה</Button></AppLink>}>
+            <FilterField label="טבלה">
+              <select aria-label="טבלה" value={sel} onChange={(e) => pick(e.target.value)} className="h-7 min-w-0 max-w-full rounded-sm border border-bd bg-s1 ps-2 pe-6 font-mono text-sm text-t1" dir="ltr">
+                {LAYERS.filter((l) => l.id !== 'serving').map((l) => (
+                  <optgroup key={l.id} label={l.label}>
+                    {keys.filter((x) => x.layer === l.id).map((x) => <option key={x.key} value={x.key}>{x.key}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+            </FilterField>
+          </FilterBar>
+        );
+      }}
+    >
+      {(d) => {
+        const keys = d.tables.filter((t) => t.layer !== 'serving');
+        const sel = keys.some((t) => t.key === asked) ? asked : DEFAULT;
+        const t = keys.find((x) => x.key === sel);
         return (
           <>
-            <div className="flex min-w-0 flex-wrap items-center gap-3">
-              <label className="flex min-w-0 max-w-full flex-1 items-center gap-3 text-sm font-semibold lg:max-w-xl">
-                <span className="shrink-0">טבלה</span>
-                <select value={sel} onChange={(e) => pick(e.target.value)} className="min-h-touch min-w-0 flex-1 rounded-md border border-bd bg-s1 px-3 font-mono text-sm text-t1 lg:min-h-ctl" dir="ltr">
-                  {LAYERS.filter((l) => l.id !== 'serving').map((l) => (
-                    <optgroup key={l.id} label={l.label}>
-                      {keys.filter((x) => x.layer === l.id).map((x) => <option key={x.key} value={x.key}>{x.key}</option>)}
-                    </optgroup>
-                  ))}
-                </select>
-              </label>
-              {t && (
-                <AppLink to={tableHref(t.id)} className="no-underline">
-                  <Button variant="secondary" size="sm" tabIndex={-1}>לדף הטבלה</Button>
-                </AppLink>
-              )}
-            </div>
             {t && (
-              <div className="flex flex-wrap items-center gap-2">
-                <LayerBadge layer={t.layer} />
-                <p className="text-sm"><IsoNode>{t.summary}</IsoNode></p>
-              </div>
+              <Box title={<Ltr mono className="text-base">{t.key}</Ltr>} icon={<GitBranch />} tone="indigo" actions={<LayerBadge layer={t.layer} />}>
+                <p className="m-0 text-sm"><IsoNode>{t.summary}</IsoNode></p>
+              </Box>
             )}
             <Graph d={d} sel={sel} onPick={pick} />
-            <Callout kind="tip" title="איך זה נבנה">
-              החיצים נובעים מניתוח הקוד (איזה קובץ קורא איזו טבלה ואיזה קובץ כותב אותה), ולא נכתבו ביד, ולכן הם לא יכולים להתיישן.
-            </Callout>
+            <Box title="איך זה נבנה" icon={<Lightbulb />} tone="yellow">
+              <p className="m-0 max-w-prose text-sm">החיצים נובעים מניתוח הקוד (איזה קובץ קורא איזו טבלה ואיזה קובץ כותב אותה), ולא נכתבו ביד, ולכן הם לא יכולים להתיישן.</p>
+            </Box>
           </>
         );
       }}
