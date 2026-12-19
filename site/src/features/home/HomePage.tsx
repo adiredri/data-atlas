@@ -112,7 +112,7 @@ export default function HomePage() {
       <Reveal>
         <section aria-labelledby="today-title" className="grid gap-4">
           <SectionTitle id="today-title">היום</SectionTitle>
-          <div className="row-flow">
+          <div className="grid-fit card-md">
             {daily.challenge && (
               <ChevronRow to={`/arena/${daily.challenge.id}`}>
                 <Tile icon={<Target />} tone="orange" />
@@ -137,7 +137,7 @@ export default function HomePage() {
                   <p className="line-clamp-2 font-bold">
                     <IsoNode>{daily.term.en}</IsoNode>
                   </p>
-                  <p className="line-clamp-2 max-w-find text-sm text-t2">
+                  <p className="line-clamp-3 max-w-find text-sm text-t2">
                     <IsoNode>{daily.term.short}</IsoNode>
                   </p>
                 </div>
@@ -158,32 +158,34 @@ export default function HomePage() {
       <Reveal>
         <section aria-labelledby="areas-title" className="grid gap-3">
           <SectionTitle id="areas-title">התחומים שלך</SectionTitle>
-          <ul className="m-0 grid-auto list-none p-0 card-tile max-sm:grid-cols-2">
+          <div className="cq">
+          <ul className="m-0 grid-auto list-none items-stretch p-0 card-tile max-sm:grid-cols-2 sm:grid-cols-3 cq-ultra:grid-cols-9">
             {areas.map((a) => {
               const sub = a.sub(counts);
               return (
-                <li key={a.id}>
+                <li key={a.id} className="max-sm:last:col-span-2">
                   <AppLink to={a.to} className="relative grid h-full content-center justify-items-center gap-2.5 rounded-xl bg-s1 p-4 text-center text-t1 no-underline shadow-1 motion-spring hover-lift">
                     <Tile icon={a.icon} tone={a.tone} />
                     {a.percent != null && a.percent > 0 && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} className="absolute end-3 top-3" />}
                     <span className="min-w-0 max-w-full">
-                      <b className="block truncate">
+                      <b className="line-clamp-2 block break-words">
                         <IsoNode>{a.label}</IsoNode>
                       </b>
-                      {sub && <span className="block truncate text-sm text-t2">{sub}</span>}
+                      {sub && <span className="line-clamp-2 block break-words text-sm text-t2">{sub}</span>}
                     </span>
                   </AppLink>
                 </li>
               );
             })}
           </ul>
+          </div>
         </section>
       </Reveal>
 
       <Reveal>
         <section aria-labelledby="foryou-title" className="grid gap-3">
           <SectionTitle id="foryou-title">בשבילך</SectionTitle>
-          <div className="row-flow">
+          <div className="grid-fit card-xl">
             {(() => {
               const title = auth.status !== 'authed' ? 'חזרות מרווחות' : due > 0 ? (due === 1 ? 'מושג אחד לחזרה' : `${due} מושגים לחזרה`) : 'אין חזרות ממתינות';
               const sub = auth.status !== 'authed' ? 'חזרות נשמרות בחשבון' : due > 0 ? 'חזרה קצרה שומרת אותם בזיכרון' : 'שיעור שתסיימו יוסיף קלפים';
@@ -220,7 +222,7 @@ export default function HomePage() {
         <Reveal>
           <section aria-labelledby="activity-title" className="grid gap-3">
             <SectionTitle id="activity-title">הפעילות שלך</SectionTitle>
-            <div className="row-flow">
+            <div className="grid-fit card-sm">
               {[
                 { tone: 'indigo' as const, icon: <Clock />, value: data.minutes >= 60 ? (data.minutes / 60).toFixed(1) : String(data.minutes), label: data.minutes >= 60 ? 'שעות למידה' : 'דקות למידה' },
                 { tone: 'green' as const, icon: <CircleCheck />, value: String(data.lessons), label: 'שיעורים הושלמו' },

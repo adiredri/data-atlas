@@ -719,3 +719,15 @@ html[data-vt='fade'] {
 /* Width steps of a `cq` container (the theme's container sizes are cleared, so Tailwind's @md/@4xl names do not exist): two columns from 56rem, a side-by-side header from 70rem. */
 @custom-variant cq-wide (@container (min-width: 56rem));
 @custom-variant cq-xwide (@container (min-width: 70rem));
+/* Wide enough for nine small area tiles in one row (9 x 10rem + gaps); below it the home tiles use three columns so the last row is never a short one. */
+@custom-variant cq-ultra (@container (min-width: 98rem));
+/*
+  Equal-width columns that fill the row (auto-fit): two cards share the row, three cards take thirds, and no empty column is left over like in grid-auto.
+  Use it for a short row of cards that should look balanced (today, for you).
+*/
+@utility grid-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min, 17rem)), 1fr));
+  gap: calc(var(--spacing) * 4);
+  align-items: stretch;
+}

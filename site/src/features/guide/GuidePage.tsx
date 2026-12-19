@@ -22,7 +22,8 @@ export default function GuidePage() {
 
       <section aria-labelledby="first-steps" className="grid gap-3">
         <SectionTitle id="first-steps">ארבעה צעדים ראשונים</SectionTitle>
-        <ol className="grid-auto cq m-0 list-none p-0 [--card-min:var(--card-w-s)]">
+        <div className="cq">
+        <ol className="m-0 grid list-none grid-cols-1 items-stretch gap-4 p-0 @q-sm:grid-cols-2 @q-lg:grid-cols-4">
           {FIRST_STEPS.map((id, i) => {
             const g = GUIDE_BY_ID.get(id);
             if (!g) return null;
@@ -41,13 +42,15 @@ export default function GuidePage() {
             );
           })}
         </ol>
+        </div>
       </section>
 
-      <div className="grid-auto cq [--card-min:var(--card-w-l)]">
+      <div className="cq">
+      <div className="grid-auto items-stretch [--card-min:var(--card-w-l)]">
         {GUIDE.map((g) => {
           const { icon, tone } = look(g.id);
           return (
-            <Surface as="section" key={g.id} aria-labelledby={`h-${g.id}`} className="grid content-start gap-4">
+            <Surface as="section" key={g.id} aria-labelledby={`h-${g.id}`} className="flex flex-col gap-4">
               <div className="flex items-start gap-3">
                 <Tile icon={icon} tone={tone} size="l" />
                 <div className="grid min-w-0 gap-1">
@@ -73,12 +76,13 @@ export default function GuidePage() {
                   ))}
                 </ul>
               )}
-              <AppLink to={g.start.to} className="w-fit text-sm font-semibold">
+              <AppLink to={g.start.to} className="mt-auto w-fit pt-1 text-sm font-semibold">
                 {g.start.label}
               </AppLink>
             </Surface>
           );
         })}
+      </div>
       </div>
     </Page>
   );
