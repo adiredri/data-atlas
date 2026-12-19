@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Eye } from 'lucide-react';
-import { AppLink, Button, Chip, IsoNode, Ltr } from '@/ui';
+import { AppLink, Avatar, Button, Chip, IsoNode, Ltr } from '@/ui';
+import { cn } from '@/ui/cn';
+import { AnswerRecorder } from './AnswerRecorder';
 import { Panel } from '@/features/progress/Frame';
 import type { BankQuestion, Round } from '@/features/progress/lib/types';
 import { scoreAnswer } from '@/features/progress/lib/mock';
@@ -36,6 +38,7 @@ export function QuestionView({
   doneLabel,
   onDone,
   extra,
+  desktop = false,
 }: {
   q: BankQuestion;
   round?: Round;
@@ -43,23 +46,46 @@ export function QuestionView({
   onDone: (result: { percent: number; ticked: number }) => void;
   /** rendered after the rubric, given the answer text (the mock interview adds the tutor here) */
   extra?: (answer: string) => React.ReactNode;
+  /** inside the interview window (round 4): no card of its own, the interviewer asks, and the answer can be spoken */
+  desktop?: boolean;
 }) {
   const [text, setText] = useState(() => readDraft(q.id));
   const [shown, setShown] = useState(false);
   const [ticked, setTicked] = useState<number[]>([]);
   useEffect(() => writeDraft(q.id, text), [q.id, text]);
   const percent = scoreAnswer(ticked.length, q.rubric.length);
+  const Wrap = desktop ? 'div' : Panel;
   return (
     // a reading-width column (72ch) in the middle of the card, and three clearly separate zones once the answer is open:
     // my answer, the self-check (model answer and checklist), and the save (round 3, Z3)
-    <Panel className="mx-auto w-full max-w-prose gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        {round && <Chip>{round.he}</Chip>}
-        <Chip tone="level">{LEVEL_LABEL[q.level]}</Chip>
-      </div>
-      <h2 className="text-lg font-semibold leading-snug">
-        <IsoNode>{q.q}</IsoNode>
-      </h2>
+    <Wrap className={cn('mx-auto grid w-full max-w-prose gap-4', desktop && 'content-start p-1')}>
+      {desktop ? (
+        <div className="flex items-start gap-3">
+          <Avatar name="מראיין" size="lg" />
+          <div className="grid min-w-0 flex-1 gap-1.5">
+            <span className="text-sm text-t2">המראיין שואל</span>
+            <div className="grid gap-2 rounded-xl rounded-ss-sm bg-fill-2 p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                {round && <Chip>{round.he}</Chip>}
+                <Chip tone="level">{LEVEL_LABEL[q.level]}</Chip>
+              </div>
+              <h2 className="m-0 text-lg font-semibold leading-snug">
+                <IsoNode>{q.q}</IsoNode>
+              </h2>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-center gap-2">
+            {round && <Chip>{round.he}</Chip>}
+            <Chip tone="level">{LEVEL_LABEL[q.level]}</Chip>
+          </div>
+          <h2 className="text-lg font-semibold leading-snug">
+            <IsoNode>{q.q}</IsoNode>
+          </h2>
+        </>
+      )}
       <div className="grid gap-1.5">
         <label htmlFor={`ans-${q.id}`} className="text-sm font-semibold">
           התשובה שלי
@@ -73,6 +99,7 @@ export function QuestionView({
           placeholder="כתבו את התשובה כמו שהייתם עונים בראיון, או ענו בקול ופתחו את התשובה לדוגמה."
           className="min-h-32 w-full rounded-md border border-bd bg-s2 p-3 text-base leading-relaxed text-t1 placeholder:text-t3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pri"
         />
+        {desktop && <AnswerRecorder key={q.id} />}
       </div>
       {!shown ? (
         <div>
@@ -136,6 +163,6 @@ export function QuestionView({
           </section>
         </>
       )}
-    </Panel>
+    </Wrap>
   );
 }

@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { Search } from 'lucide-react';
-import { AppLink, Button, Chip, EmptyState, IsoNode, SkeletonBlock, normalize } from '@/ui';
+import { BookOpen, Mic, Search } from 'lucide-react';
+import { AppLink, Button, Chip, EmptyState, IsoNode, SkeletonBlock, normalize, useDevice } from '@/ui';
+import { FlowGrid, Panel as UiPanel } from '@/ui/Panel';
+import { InterviewShell } from './InterviewShell';
 import { AreaPage, INTERVIEW_NAV, Panel, Section } from '@/features/progress/Frame';
 import { useIndex, useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
 import { RolePicker } from '@/features/progress/parts';
@@ -9,6 +11,56 @@ import { LEVEL_LABEL } from './QuestionView';
 
 /** The question bank with filters: round, level, "only my role", and a text search. Lesson interview questions follow below. */
 export default function BankPage() {
+  const device = useDevice();
+  return device === 'phone' ? (
+    <BankPhone />
+  ) : (
+    <InterviewShell title="בנק שאלות" lead="סננו לפי סבב, רמה ותפקיד, פתחו שאלה וענו לפני שאתם מציצים בתשובה." active="bank">
+      <BankLanding />
+    </InterviewShell>
+  );
+}
+
+/** the content before a question is picked: how it works, and the interview question that ends each lesson (round 4, W3) */
+function BankLanding() {
+  const [params] = useSearchParams();
+  const index = useIndex();
+  const q = normalize(params.get('q') ?? '');
+  const lessonQs = useMemo(() => {
+    if (index.status !== 'ready') return [];
+    return index.data.lessons.filter((l) => l.interview_q && (!q || normalize(`${l.interview_q} ${l.title_he}`).includes(q)));
+  }, [index, q]);
+  return (
+    <FlowGrid min="24rem">
+      <UiPanel title="בנק השאלות" icon={<Mic />} info="סננו בצד לפי תפקיד, סבב ורמה, פתחו שאלה, ענו בכתיבה או בהקלטה ורק אחר כך הציצו בתשובה לדוגמה ובמחוון." infoLabel="איך עובד הבנק">
+        <div className="grid gap-2 text-sm text-t2">
+          <p className="m-0">בחרו שאלה מהרשימה בצד. המראיין שואל, אתם עונים, ואז בודקים את עצמכם מול המחוון.</p>
+          <p className="m-0">הסינון נשאר כשעוברים בין שאלות.</p>
+        </div>
+      </UiPanel>
+      {lessonQs.length > 0 && (
+        <UiPanel title={`שאלות מתוך השיעורים (${lessonQs.length})`} icon={<BookOpen />} info="בסוף כל שיעור יש שאלה בסגנון ראיון, עם תשובה ומחוון. כל השיעורים שסיימתם נכנסים גם לחזרות." infoLabel="על שאלות השיעורים">
+          <ul className="m-0 grid list-none gap-1 p-0">
+            {lessonQs.slice(0, 40).map((l) => (
+              <li key={l.id}>
+                <AppLink to={`/lesson/${l.id}`} className="grid gap-0.5 rounded-md p-2 text-t1 no-underline hover:bg-fill-2">
+                  <span className="text-xs text-t2">
+                    <IsoNode>{l.title_he}</IsoNode>
+                  </span>
+                  <span className="text-sm font-semibold">
+                    <IsoNode>{l.interview_q}</IsoNode>
+                  </span>
+                </AppLink>
+              </li>
+            ))}
+          </ul>
+        </UiPanel>
+      )}
+    </FlowGrid>
+  );
+}
+
+function BankPhone() {
   const [params, setParams] = useSearchParams();
   const bank = useQuestions();
   const meta = useInterviewMeta();

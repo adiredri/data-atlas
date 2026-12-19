@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Code2, Database, GitBranch, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, cn, EmptyState, IconExpand, ListToolbar, Ltr, Page, PageHeader, ProgressRing, SearchField, SegmentedControl, SkeletonBlock } from '@/ui';
+import { AppLink, Button, cn, EmptyState, IconExpand, ListToolbar, Ltr, Page, PageHeader, ProgressRing, SearchField, SegmentedControl, SkeletonBlock, useDevice } from '@/ui';
+import { ArenaOverview, ArenaWindow, useArenaFilters } from './ArenaWindow';
 import { FilterSheet } from './FilterSheet';
 import { ProblemRow } from './ProblemRow';
 import { loadArenaList, loadTermNames } from './content';
@@ -21,7 +22,25 @@ const filterButton =
 const filterOff = 'bg-fill text-t1';
 const filterOn = 'bg-pri-s text-pri-ink ring-2 ring-inset ring-pri';
 
+/** From 1024px the arena is one window (round 4, W3): filters + list in the inner side menu, the chosen exercise in the content. A phone keeps the card grid. */
 export default function ArenaPage() {
+  const device = useDevice();
+  return device === 'phone' ? <ArenaPhone /> : <ArenaDesktop />;
+}
+
+function ArenaDesktop() {
+  const [filters] = useArenaFilters();
+  return (
+    <Page kind="split" className="pb-6 lg:pb-0">
+      <h1 className="sr-only">זירת התרגול</h1>
+      <ArenaWindow>
+        <ArenaOverview lang={filters.lang} />
+      </ArenaWindow>
+    </Page>
+  );
+}
+
+function ArenaPhone() {
   const [tick, setTick] = useState(0);
   const [sheet, setSheet] = useState(false);
   const [more, setMore] = useState({ key: '', n: PAGE });
