@@ -238,7 +238,8 @@ export default function MockPage() {
   }
   return (
     <AreaPage title="ראיון מדומה" lead="שלושה שלבים, שעון לכל שלב, בדיקה עצמית מול המחוון, ובסוף רשימת נושאים לחזרה." nav={INTERVIEW_NAV} navLabel="דפי חדר הראיונות">
-      {body}
+      {/* Z6: one reading column (the width QuestionView uses) for setup, timer, question and summary, so they line up. */}
+      <div className="grid w-full max-w-prose gap-4">{body}</div>
     </AreaPage>
   );
 }

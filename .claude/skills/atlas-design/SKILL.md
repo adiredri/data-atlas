@@ -20,7 +20,7 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 
 ## Contrast, focus, status (round 3, Z0)
 - Text and icon colours `--t2`/`--t3` both pass 4.5:1 on `--s1`, `--bg`, `--s2`, `--fill`. Do not fade text with `opacity-*`; pick the token.
-- Focus is a real outline in `index.css` (`:focus-visible`), so shadow utilities cannot hide it. A control that sets `outline-none` (borderless input, editor) must have a container with `focus-ring-within` or its own visible focus cue.
+- Focus is a real outline in `index.css` (`:focus-visible`), so shadow utilities cannot hide it; its width is `--bw-focus` (2px, 3px in high contrast). A control that sets `outline-none` (borderless input, editor) must have a container with `focus-ring-within` or its own visible focus cue.
 - Status is never colour alone: use `<Chip mark tone="ok|warn|bad">` / `StatusMark` (check, triangle, cross) plus a word. A selected or current button gets `sel-mark` (inset ring) on top of any colour change.
 - A box that scrolls sideways (a wide table, a result grid) gets `scroll-x` (thin scrollbar that stays visible) and, when it holds no focusable child, `tabIndex={0}` with a label. Difficulty is a word plus one to three dots (`DifficultyPill`), a set filter button gets the navy ring (`ring-2 ring-inset ring-pri`), never a tint alone.
 - Icon buttons smaller than 24px (44px on touch) get `hit-area`.

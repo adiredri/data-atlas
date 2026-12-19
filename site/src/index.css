@@ -102,7 +102,7 @@
   /* Z0: a real outline, not a box-shadow. A shadow utility (cards, buttons with hover-lift) replaces box-shadow, which made the ring
      vanish on about one focus stop in six. Solid brand colour: at least 3:1 on every surface in both themes, and it shows in forced-colors mode. */
   :focus-visible {
-    outline: var(--bw-strong) solid var(--pri);
+    outline: var(--bw-focus) solid var(--pri);
     outline-offset: var(--lift);
   }
   ::selection {

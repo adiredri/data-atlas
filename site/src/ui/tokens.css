@@ -119,6 +119,8 @@
   /* layout constants that components share */
   --bw: 1px;
   --bw-strong: 1.5px;
+  /* Z6: keyboard focus ring, 2px (WCAG 2.2 focus appearance); high-contrast mode raises it with --bw-strong. */
+  --bw-focus: max(2px, var(--bw-strong));
   --lift: 2px;
   --press-scale: 0.97;
   --hover-lift: -1px;
@@ -481,7 +483,7 @@
 /* focus-ring-within: the field container shows the focus ring when the (borderless, outline-less) control inside it has keyboard focus. */
 @utility focus-ring-within {
   &:has(:focus-visible) {
-    outline: var(--bw-strong) solid var(--pri);
+    outline: var(--bw-focus) solid var(--pri);
     outline-offset: var(--lift);
   }
 }
