@@ -1,5 +1,5 @@
 import { AppLink, Callout, IsoNode, Ltr, StatTile } from '@/ui';
-import { CodeLink, HubPage, Section, TableChipLink } from './HubFrame';
+import { CodeLink, HubPage, MainAside, Section, TableChipLink } from './HubFrame';
 import { tableIndex } from './lib';
 
 export default function StoryPage() {
@@ -33,21 +33,24 @@ export default function StoryPage() {
                       <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-pri-s text-sm font-semibold text-pri-ink">{i + 1}</span>
                       {i < d.story.steps.length - 1 && <span aria-hidden="true" className="mt-1 w-px flex-1 bg-bd" />}
                     </div>
-                    <div className="grid min-w-0 content-start gap-2">
+                    <MainAside
+                      aside={
+                        Boolean(s.tables?.length || s.adrs?.length) && (
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {s.tables?.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />)}
+                            {s.adrs?.map((a) => (
+                              <AppLink key={a} to={`/hub/adrs#adr-${a}`} className="inline-flex items-center gap-1 rounded-full border border-bd bg-s2 px-2.5 py-0.5 text-sm text-t1 no-underline">
+                                החלטה <Ltr>{a}</Ltr>
+                                <span className="sr-only">: {adrById.get(a)?.title}</span>
+                              </AppLink>
+                            ))}
+                          </div>
+                        )
+                      }
+                    >
                       <h3 className="text-md font-semibold"><IsoNode>{s.title}</IsoNode></h3>
                       <p className="max-w-prose text-sm text-t1"><IsoNode>{s.body}</IsoNode></p>
-                      {(s.tables?.length || s.adrs?.length) && (
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {s.tables?.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />)}
-                          {s.adrs?.map((a) => (
-                            <AppLink key={a} to={`/hub/adrs#adr-${a}`} className="inline-flex items-center gap-1 rounded-full border border-bd bg-s2 px-2.5 py-0.5 text-sm text-t1 no-underline">
-                              החלטה <Ltr>{a}</Ltr>
-                              <span className="sr-only">: {adrById.get(a)?.title}</span>
-                            </AppLink>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                    </MainAside>
                   </li>
                 ))}
               </ol>

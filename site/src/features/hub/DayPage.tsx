@@ -1,5 +1,5 @@
 import { AppLink, Callout, Chip, IsoNode, Ltr } from '@/ui';
-import { HubPage, Section } from './HubFrame';
+import { HubPage, MainAside, Section } from './HubFrame';
 
 export default function DayPage() {
   return (
@@ -15,15 +15,16 @@ export default function DayPage() {
                     <span className="mt-1.5 size-dot rounded-full bg-pri" />
                     {i < d.day.length - 1 && <span className="mt-1 w-px flex-1 bg-bd" />}
                   </div>
-                  <div className="grid min-w-0 content-start gap-1.5">
-                    <h3 className="text-md font-semibold"><IsoNode>{s.title}</IsoNode></h3>
-                    <p className="max-w-prose text-sm"><IsoNode>{s.body}</IsoNode></p>
-                    <div>
-                      <AppLink to={`/hub/job/${s.job}`} className="inline-flex max-w-full items-center rounded-full border border-bd bg-s2 px-2.5 py-0.5 text-xs font-semibold text-t2 no-underline [overflow-wrap:anywhere]">
+                  <MainAside
+                    aside={
+                      <AppLink to={`/hub/job/${s.job}`} className="inline-flex max-w-full items-center rounded-full border border-bd bg-s2 px-2.5 py-0.5 text-sm font-semibold text-t2 no-underline [overflow-wrap:anywhere]">
                         <Ltr mono>{s.job}</Ltr>&nbsp;·&nbsp;<Ltr mono>{s.task}</Ltr>
                       </AppLink>
-                    </div>
-                  </div>
+                    }
+                  >
+                    <h3 className="text-md font-semibold"><IsoNode>{s.title}</IsoNode></h3>
+                    <p className="max-w-prose text-sm"><IsoNode>{s.body}</IsoNode></p>
+                  </MainAside>
                 </li>
               ))}
             </ol>

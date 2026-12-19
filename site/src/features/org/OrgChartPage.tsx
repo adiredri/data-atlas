@@ -10,7 +10,7 @@ import type { OrgData } from './types';
 
 type View = 'chart' | 'list' | 'table';
 
-const MIN_FIT = 0.62;
+const MIN_FIT = 0.8;
 
 export default function OrgChartPage() {
   return (
@@ -199,7 +199,7 @@ function Chart({ org }: { org: OrgData }) {
           )}
         </div>
         {device === 'desktop' && person && (
-          <aside aria-label="פרטי האדם" className="sticky top-4 hidden max-h-sheet-full overflow-y-auto rounded-lg border border-bd bg-s1 p-4 lg:block">
+          <aside aria-label="פרטי האדם" tabIndex={0} className="sticky top-4 hidden max-h-sheet-full overflow-y-auto rounded-lg border border-bd bg-s1 p-4 lg:block">
             <div className="mb-2 flex justify-end">
               <IconButton label="סגירת הפרטים" size="sm" onClick={() => setSelected(null)}><X /></IconButton>
             </div>
