@@ -132,7 +132,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const shownId = pick?.id;
   // a new entry starts at its top instead of at the scroll position of the last one
   useEffect(() => {
-    entryPane.current?.scrollTo({ top: 0 });
+    if (entryPane.current) entryPane.current.scrollTop = 0;
   }, [shownId, sheetId]);
   const items = useMemo(() => (glossary.status === 'ready' ? prepare(glossary.value.terms) : []), [glossary]);
 
