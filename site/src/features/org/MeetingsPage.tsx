@@ -132,7 +132,8 @@ function MeetingsWindow({ slug }: { slug?: string | undefined }) {
       contentLabel="פרטי הפגישה"
     >
       {(org) => {
-        const idx = Math.max(0, org.meetings.findIndex((x) => x.slug === slug));
+        // no slug opens the first one; an unknown slug (an old link) says so instead of silently showing another entry
+        const idx = slug === undefined ? 0 : org.meetings.findIndex((x) => x.slug === slug);
         const m = org.meetings[idx];
         return {
           list: (

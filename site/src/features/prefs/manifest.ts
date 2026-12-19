@@ -1,7 +1,6 @@
 import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { matchScore } from '@/ui';
-import AppearanceMenu from './AppearanceMenu';
 import PrefsHost from './PrefsHost';
 import { initPrefs, startPrefsSync } from './store';
 import './prefs.css';
@@ -29,7 +28,6 @@ const manifest: FeatureManifest = {
       search: (q) => ENTRIES.filter((e) => matchScore(q, e.title, e.subtitle, ...e.keywords) > 0).slice(0, 3),
     },
   ],
-  slots: { appearance: AppearanceMenu },
   overlay: PrefsHost,
 };
 export default manifest;
