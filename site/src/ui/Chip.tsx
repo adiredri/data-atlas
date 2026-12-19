@@ -63,14 +63,14 @@ export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
   icon?: ReactNode;
 }
 
-/** A pill-shaped label (12.5px). Status always carries a dot and a word. */
+/** A tag (round 7, G10: square-cornered, not a round pill). Status always carries a dot or mark and a word. */
 export function Chip({ tone = 'neutral', dot, mark, domain, icon, className, children, ...rest }: ChipProps) {
   return (
     <span
       data-chip=""
       data-tone={tone}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-xs font-semibold whitespace-nowrap',
         domain ? 'border-transparent bg-fill text-t1' : TONE[tone],
         className,
       )}
@@ -92,7 +92,7 @@ export function Badge({ tone = 'neutral', className, children, ...rest }: HTMLAt
         ? 'bg-s2 text-vio border-transparent'
         : TONE[tone];
   return (
-    <span className={cn('inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold', t, className)} {...rest}>
+    <span className={cn('inline-flex items-center rounded-sm border px-2 py-0.5 text-xs font-semibold', t, className)} {...rest}>
       <IsoNode>{children}</IsoNode>
     </span>
   );

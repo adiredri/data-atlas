@@ -4,7 +4,7 @@ import { useDevice } from './device';
 import { Spinner } from './Spinner';
 import { IsoNode } from './bidi';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger' | 'brand';
+export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger' | 'brand' | 'outline';
 export type ButtonSize = 'md' | 'sm';
 
 const VARIANT: Record<ButtonVariant, string> = {
@@ -13,6 +13,8 @@ const VARIANT: Record<ButtonVariant, string> = {
   quiet: 'bg-transparent text-pri-ink hover:bg-pri-s',
   danger: 'bg-bad-s text-bad-ink hover:brightness-95',
   brand: 'bg-pri text-on-brand shadow-brand hover:bg-pri-2',
+  /** round 7 (G10): the quiet bordered button for secondary actions in a container ("ענו בקול", "לכל החברים") instead of a tinted pill */
+  outline: 'border-bd bg-s1 text-t1 shadow-1 hover:bg-fill-2',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

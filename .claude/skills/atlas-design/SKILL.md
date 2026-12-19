@@ -47,6 +47,14 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 - A list or a long page gets an `InnerSideMenu` inside a `WindowPane` (filters on top as `FilterGroup`s, accordion rows, `scrollRoot` for scroll-spy sections marked `data-spy`). The page does not scroll, the menu and the content do. Import these from their own files (`@/ui/InnerSideMenu`, `@/ui/Panel`, ...), not from `@/ui`, to keep the first download small.
 - Cards use `Panel` in a `FlowGrid`; a card is as tall as its content. Forms use `FieldRow` (label beside the field, hints in an (i)) and `SwitchRow`.
 
+## Round 7 rules (R0, plan /mnt/project-files/course/ux7/plan.md)
+- No title inside a side menu or rail (G1): the title lives only in the top bar. `InnerSideMenu` and `ListRail` take `label` as the accessible name only.
+- Filters go in a `FilterBar` above the content (G2), never in the side menu: `WindowPane filters={...}` or `RailPane filters={...}`; controls are `FilterField` + `ToggleChip` (or a `SegmentedControl`). The side menu then holds only the list.
+- A list inside an area (conversations, friends, meeting types, journey steps, chapters, stages) is a `ListRail` (G4); `RailPane` puts menu, rail, filters and content side by side, the window tall.
+- Side menus resize by their edge, fold smoothly and use `DisclosureChevron` (closed points to the start, open points down) (G3). Scroll boxes use the global thin scrollbar; add `scroll-start` to put a vertical bar on the right in RTL, and pad the child, not the box (its own direction flips).
+- Alike cards: `IconCard` (icon centred on top, title, text) in a `CardRow` (equal size; `cols={3}` for קל/בינוני/קשה); numbers: `StatCard` (centred). A section title inside a container: `SectionHead` (G9, G11).
+- Tags are square-cornered `Chip`s; secondary actions in a container use `Button variant="outline"`; no hand-made round pills (G10).
+
 ## Components
 Reuse `site/src/ui` (Button, Cards, Chip, Menu, Modal, Sheet, Tabs, Status, Typography) and the `/ui` gallery. Add a new primitive there with a gallery entry, not inline in a feature.
 
