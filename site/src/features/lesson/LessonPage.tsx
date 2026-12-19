@@ -190,9 +190,12 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
                       type="button"
                       onClick={() => setPart(n)}
                       aria-current={n === part ? 'step' : undefined}
-                      className={cn('flex min-h-ctl w-full items-center gap-2 rounded-sm px-3 text-start text-sm', n === part ? 'bg-pri-s font-semibold text-pri-ink' : 'hover:bg-fill-2')}
+                      className={cn('flex min-h-ctl w-full items-center gap-2.5 rounded-sm px-3 py-1.5 text-start text-base leading-snug', n === part ? 'bg-pri-s font-semibold text-pri-ink' : 'hover:bg-fill-2')}
                     >
-                      <span className="min-w-0 flex-1 truncate">
+                      <span aria-hidden="true" className={cn('grid size-6 shrink-0 place-items-center rounded-full text-sm tabular-nums', n === part ? 'bg-pri text-on-pri' : 'border border-t3 text-t2')}>
+                        {n}
+                      </span>
+                      <span className="line-clamp-2 min-w-0 flex-1">
                         <IsoNode>{s.heading}</IsoNode>
                       </span>
                       {n < part || (st?.reached ?? 0) > n ? <DoneCheck className="size-4.5" /> : null}
