@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Direction } from 'radix-ui';
-import { BrowserRouter, Link, Navigate, useLocation, useNavigate } from 'react-router';
+import { BrowserRouter, HashRouter, Link, Navigate, useLocation, useNavigate } from 'react-router';
 import type { MouseEvent } from 'react';
 import { LogIn } from 'lucide-react';
 import {
@@ -227,9 +227,12 @@ function Shell() {
 }
 
 
+// the design review board serves a static copy with no server behind it, so it routes by #hash
+const Router = import.meta.env.VITE_PROTO ? HashRouter : BrowserRouter;
+
 export function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <LinkProvider render={renderLink}>
         <Direction.Provider dir="rtl">
           <DeviceProvider>
@@ -239,6 +242,6 @@ export function App() {
           </DeviceProvider>
         </Direction.Provider>
       </LinkProvider>
-    </BrowserRouter>
+    </Router>
   );
 }

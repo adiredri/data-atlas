@@ -13,7 +13,7 @@ export function Avatar({ person, division, size = 'md', className }: { person: P
   return (
     <span className={cn('relative inline-grid shrink-0 place-items-center rounded-full', SIZE[size], className)}>
       {person.portrait ? (
-        <img src={`/org/portraits/${person.portrait}`} alt="" width={160} height={160} loading="lazy" decoding="async" className="size-full rounded-full border border-bd bg-s2 object-cover" />
+        <img src={`${import.meta.env.BASE_URL}org/portraits/${person.portrait}`} alt="" width={160} height={160} loading="lazy" decoding="async" className="size-full rounded-full border border-bd bg-s2 object-cover" />
       ) : (
         <span aria-hidden="true" className="grid size-full place-items-center rounded-full border border-bd bg-s2 font-semibold text-t1">
           {initials(person.name_he)}
