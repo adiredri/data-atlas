@@ -1,12 +1,13 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Briefcase, Cloud, CloudOff, Link2, Lock, Settings, Target, UserRound } from 'lucide-react';
 import { AppLink, Button, Callout, Display, Page, PhoneNavBar, EmptyState, Ltr, Rule, Skeleton, StatTile, UserText, useToast } from '@/ui';
 import { refreshProfile, useAuth } from '@/platform/auth/store';
 import { supabase } from '@/platform/client';
 import { useLocalProgress, usePendingCount } from '@/platform/progress/store';
-import { ageFromBirthYear, clampInt, linkError, loadPrivate, parseBirthYear, savePrivate } from '@/platform/profile';
+import { ageFromBirthDate, ageFromBirthYear, clampInt, isoDate, linkError, loadPrivate, parseBirthDate, savePrivate } from '@/platform/profile';
+import { countryOptions } from '@/platform/countries';
 import type { ProfileDetails, ProgressSummary } from '@/platform/types';
-import { Field } from '../account/fields';
+import { FormList, FormRow, ROW_INPUT, SelectRow, TextRow } from './FormRows';
 import { PhotoPicker } from './PhotoPicker';
 import { ProfileAvatar } from './ProfileAvatar';
 import { Panel } from './SettingsNav';
@@ -45,12 +46,27 @@ function Anonymous() {
   );
 }
 
+/** The birth date row: a date picker (the browser's own calendar), the age under it, and the old birth year when no full date was saved yet. */
+function BirthRow({ value, error, age, legacyYear, onChange }: { value: string; error?: string; age: number | null; legacyYear: number | null; onChange: (v: string) => void }) {
+  const id = useId();
+  const hint = age != null ? `גיל: ${age}` : legacyYear ? `נשמרה רק שנת לידה (${legacyYear}). בחר תאריך מלא כדי לעדכן.` : 'הגיל מחושב בדפדפן מתאריך הלידה.';
+  return (
+    <FormRow label="תאריך לידה" htmlFor={id} hint={hint} error={error}>
+      <input id={id} type="date" dir="ltr" min="1920-01-01" max={isoDate(new Date())} value={value} aria-invalid={error ? true : undefined} aria-describedby={`${id}-hint`} onChange={(e) => onChange(e.target.value)} className={ROW_INPUT} />
+    </FormRow>
+  );
+}
+
 interface Draft {
   /** null means untouched: the profile row is shown and saved as it is */
   display_name: string | null;
   avatar: string | null;
   details: ProfileDetails;
-  birth_year: string;
+  /** `YYYY-MM-DD` from the date picker */
+  birth_date: string;
+  /** a year saved before the date picker existed; kept until a full date replaces it */
+  legacy_year: number | null;
+  country: string;
   city: string;
   linkedin: string;
   github: string;
@@ -88,7 +104,9 @@ export default function ProfilePage() {
         display_name: null,
         avatar: null,
         details,
-        birth_year: priv.birth_year ? String(priv.birth_year) : '',
+        birth_date: priv.birth_date ?? '',
+        legacy_year: priv.birth_date ? null : priv.birth_year,
+        country: priv.country ?? '',
         city: priv.city ?? '',
         linkedin: details.links?.linkedin ?? '',
         github: details.links?.github ?? '',
@@ -109,7 +127,7 @@ export default function ProfilePage() {
   async function save(e: FormEvent) {
     e.preventDefault();
     if (!draft || !userId) return;
-    const birth = parseBirthYear(draft.birth_year);
+    const birth = parseBirthDate(draft.birth_date);
     const next = { birth: birth.error ?? undefined, linkedin: linkError(draft.linkedin, 'linkedin.com') ?? undefined, github: linkError(draft.github, 'github.com') ?? undefined };
     setErrors(next);
     if (next.birth || next.linkedin || next.github) return setError('יש שדות שצריך לתקן.');
@@ -137,7 +155,7 @@ export default function ProfilePage() {
           weekly_goal_lessons: d.weekly_goal_lessons,
         })
         .eq('user_id', userId),
-      savePrivate(userId, { birth_year: birth.value, city: textOrNull(draft.city) }),
+      savePrivate(userId, { birth_year: birth.year ?? (draft.birth_date ? null : draft.legacy_year), birth_date: birth.value, city: textOrNull(draft.city), country: textOrNull(draft.country) }),
     ]);
     setBusy(false);
     if (p.error || det.error || priv.error) return setError('השמירה נכשלה. בדוק את הערכים ונסה שוב.');
@@ -147,7 +165,7 @@ export default function ProfilePage() {
     setTimeout(() => setSaved(false), 2000);
   }
 
-  const age = draft ? ageFromBirthYear(parseBirthYear(draft.birth_year).value) : null;
+  const age = draft ? (ageFromBirthDate(draft.birth_date) ?? ageFromBirthYear(draft.legacy_year)) : null;
   const fullName = draft ? [draft.details.first_name, draft.details.last_name].filter(Boolean).join(' ') : '';
 
   return (
@@ -220,21 +238,21 @@ export default function ProfilePage() {
           <div className="grid gap-5">
           <Panel id="identity" icon={UserRound} title="תמונה ושם" hint="כך אחרים רואים אותך ברשימת החברים, בלוח ובצ׳אט.">
             <PhotoPicker userId={userId} preset={draft.avatar ?? profile?.avatar ?? 'a01'} path={profile?.avatar_path} onPreset={(id) => patch({ avatar: id })} />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="שם פרטי" maxLength={40} value={draft.details.first_name ?? ''} onChange={(e) => setDetail('first_name', e.target.value)} />
-              <Field label="שם משפחה" maxLength={40} value={draft.details.last_name ?? ''} onChange={(e) => setDetail('last_name', e.target.value)} />
-            </div>
-            <Field label="שם לתצוגה" hint="זה השם שמופיע ליד התמונה." maxLength={40} value={draft.display_name ?? profile?.display_name ?? ''} onChange={(e) => patch({ display_name: e.target.value })} />
-            <Field label="קצת עליי (לא חובה)" maxLength={280} value={draft.details.bio} onChange={(e) => setDetail('bio', e.target.value)} />
+            <FormList>
+              <TextRow label="שם פרטי" maxLength={40} value={draft.details.first_name ?? ''} onChange={(e) => setDetail('first_name', e.target.value)} />
+              <TextRow label="שם משפחה" maxLength={40} value={draft.details.last_name ?? ''} onChange={(e) => setDetail('last_name', e.target.value)} />
+              <TextRow label="שם לתצוגה" hint="זה השם שמופיע ליד התמונה." maxLength={40} value={draft.display_name ?? profile?.display_name ?? ''} onChange={(e) => patch({ display_name: e.target.value })} />
+              <TextRow label="קצת עליי" hint="לא חובה, עד 280 תווים." maxLength={280} value={draft.details.bio} onChange={(e) => setDetail('bio', e.target.value)} />
+            </FormList>
           </Panel>
 
           <Panel id="work" icon={Briefcase} title="איפה אני ולאן אני הולך">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <FormList>
               <RoleSelect label="התפקיד היום" value={draft.details.role_current ?? ''} onChange={(v) => setDetail('role_current', v)} />
               <RoleSelect label="שואף להיות" value={draft.details.role_target ?? ''} onChange={(v) => setDetail('role_target', v)} />
-              <Field label="חברה" maxLength={80} value={draft.details.company ?? ''} onChange={(e) => setDetail('company', e.target.value)} />
+              <TextRow label="חברה" maxLength={80} value={draft.details.company ?? ''} onChange={(e) => setDetail('company', e.target.value)} />
               <ExperienceSelect value={draft.experience} onChange={(v) => patch({ experience: v })} />
-            </div>
+            </FormList>
           </Panel>
 
           </div>
@@ -250,31 +268,32 @@ export default function ProfilePage() {
               </span>
             }
           >
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field
-                label="שנת לידה"
-                latin
-                inputMode="numeric"
-                maxLength={4}
-                value={draft.birth_year}
-                error={errors.birth}
-                hint={age != null ? `גיל: ${age}` : 'הגיל מחושב בדפדפן משנת הלידה.'}
-                onChange={(e) => patch({ birth_year: e.target.value.replace(/\D/g, '') })}
-              />
-              <Field label="עיר" maxLength={60} value={draft.city} onChange={(e) => patch({ city: e.target.value })} />
-            </div>
+            <FormList>
+              <BirthRow value={draft.birth_date} error={errors.birth} age={age} legacyYear={draft.legacy_year} onChange={(v) => patch({ birth_date: v })} />
+              <SelectRow label="מדינה" value={draft.country} onChange={(v) => patch({ country: v })}>
+                <option value="">לא נבחרה</option>
+                {countryOptions(draft.country).map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.name}
+                  </option>
+                ))}
+              </SelectRow>
+              <TextRow label="עיר" maxLength={60} value={draft.city} onChange={(e) => patch({ city: e.target.value })} />
+            </FormList>
           </Panel>
 
           <Panel id="links" icon={Link2} title="קישורים מקצועיים" hint="רק כתובות https. מוצגים לפי הפרטיות שבהגדרות.">
-            <Field label="LinkedIn" latin type="url" placeholder="https://www.linkedin.com/in/…" value={draft.linkedin} error={errors.linkedin} onChange={(e) => patch({ linkedin: e.target.value })} />
-            <Field label="GitHub" latin type="url" placeholder="https://github.com/…" value={draft.github} error={errors.github} onChange={(e) => patch({ github: e.target.value })} />
+            <FormList>
+              <TextRow label="LinkedIn" latin type="url" placeholder="https://www.linkedin.com/in/…" value={draft.linkedin} error={errors.linkedin} onChange={(e) => patch({ linkedin: e.target.value })} />
+              <TextRow label="GitHub" latin type="url" placeholder="https://github.com/…" value={draft.github} error={errors.github} onChange={(e) => patch({ github: e.target.value })} />
+            </FormList>
           </Panel>
 
           <Panel id="goals" icon={Target} title="יעדים שבועיים">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="דקות בשבוע" latin inputMode="numeric" value={String(draft.details.weekly_goal_minutes)} onChange={(e) => setDetail('weekly_goal_minutes', clampInt(e.target.value, 0, 3000))} />
-              <Field label="שיעורים בשבוע" latin inputMode="numeric" value={String(draft.details.weekly_goal_lessons)} onChange={(e) => setDetail('weekly_goal_lessons', clampInt(e.target.value, 0, 100))} />
-            </div>
+            <FormList>
+              <TextRow label="דקות בשבוע" latin inputMode="numeric" value={String(draft.details.weekly_goal_minutes)} onChange={(e) => setDetail('weekly_goal_minutes', clampInt(e.target.value, 0, 3000))} />
+              <TextRow label="שיעורים בשבוע" latin inputMode="numeric" value={String(draft.details.weekly_goal_lessons)} onChange={(e) => setDetail('weekly_goal_lessons', clampInt(e.target.value, 0, 100))} />
+            </FormList>
           </Panel>
           </div>
           </div>

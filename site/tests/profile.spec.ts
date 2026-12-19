@@ -34,7 +34,7 @@ async function signedIn(page: Page, saved: { details?: Record<string, unknown>; 
       saved.private = r.request().postDataJSON();
       return r.fulfill({ status: 201, body: '' });
     }
-    return r.fulfill({ json: { birth_year: 1992, city: 'תל אביב' } });
+    return r.fulfill({ json: { birth_year: 1992, birth_date: '1992-03-10', city: 'תל אביב', country: 'IL' } });
   });
   await page.route('**/functions/v1/change-password', async (r) => {
     saved.password = r.request().postDataJSON();
@@ -76,17 +76,18 @@ test('saving the profile writes names, private details and links', async ({ page
   await ready(page);
   await expect(page.getByLabel('שם פרטי')).toHaveValue('דנה');
   await expect(page.getByText('גיל 34')).toBeVisible();
-  await page.getByLabel('שנת לידה').fill('1800');
+  await page.getByLabel('תאריך לידה').fill('1800-01-01');
   await page.getByRole('textbox', { name: 'LinkedIn' }).fill('http://linkedin.com/in/x');
   await page.getByRole('button', { name: 'שמירת הפרופיל' }).click();
-  await expect(page.getByText('שנת לידה בין 1920')).toBeVisible();
+  await expect(page.getByText('תאריך לידה בין 1920')).toBeVisible();
   await expect(page.getByText('הקישור חייב להתחיל ב-https')).toBeVisible();
-  await page.getByLabel('שנת לידה').fill('1990');
+  await page.getByLabel('תאריך לידה').fill('1990-05-17');
+  await page.getByLabel('מדינה').selectOption('US');
   await page.getByRole('textbox', { name: 'LinkedIn' }).fill('https://www.linkedin.com/in/dana');
   await page.getByLabel('עיר').fill('חיפה');
   await page.getByRole('button', { name: 'שמירת הפרופיל' }).click();
   await expect(page.getByText('הפרופיל נשמר', { exact: true })).toBeVisible();
-  expect(saved.private).toMatchObject({ user_id: USER_ID, birth_year: 1990, city: 'חיפה' });
+  expect(saved.private).toMatchObject({ user_id: USER_ID, birth_year: 1990, birth_date: '1990-05-17', city: 'חיפה', country: 'US' });
   expect(saved.details).toMatchObject({ first_name: 'דנה', years_experience: 4, links: { github: 'https://github.com/dana', linkedin: 'https://www.linkedin.com/in/dana' } });
 });
 
@@ -106,4 +107,99 @@ test('changing the password checks the new one on the device, then calls the fun
   await page.getByRole('button', { name: 'החלפת סיסמה' }).click();
   await expect(page.getByText('הסיסמה הוחלפה. מכשירים אחרים נותקו.', { exact: true })).toBeVisible();
   expect(saved.password).toEqual({ current_password: 'old password 1', new_password: 'a much longer one 2' });
+});
+
+test('the form is a list: every label sits at the start and every row is the same height', async ({ page }) => {
+  await signedIn(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/me');
+  await ready(page);
+  const rows = await page.evaluate(() => {
+    const out: { label: number; control: number; h: number }[] = [];
+    for (const name of ['שם פרטי', 'שם משפחה', 'תאריך לידה', 'מדינה', 'עיר']) {
+      const label = [...document.querySelectorAll('label')].find((l) => l.textContent?.trim() === name)!;
+      const control = document.getElementById(label.htmlFor)!;
+      out.push({ label: Math.round(label.getBoundingClientRect().right), control: Math.round(control.getBoundingClientRect().left), h: Math.round(control.getBoundingClientRect().height) });
+    }
+    return out;
+  });
+  expect(new Set(rows.map((r) => r.h)).size, 'all controls share one height').toBe(1);
+  expect(new Set(rows.slice(0, 2).map((r) => r.label)).size, 'labels share one edge').toBe(1);
+  for (const r of rows) expect(r.label, 'label is on the right of its control').toBeGreaterThan(r.control);
+});
+
+test('changing the photo: pick a file, move and zoom it under the circle, save a 256px square', async ({ page }) => {
+  const uploads: { size: number; webp: boolean }[] = [];
+  await signedIn(page);
+  await page.route('**/storage/v1/object/avatars/**', (r) => {
+    uploads.push({ size: r.request().postDataBuffer()?.length ?? 0, webp: (r.request().postData() ?? '').includes('image/webp') });
+    return r.fulfill({ json: { Key: 'avatars/x' } });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/me');
+  await ready(page);
+  await page.getByRole('button', { name: 'העלאת תמונה' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText('מאיפה לקחת את התמונה?')).toBeVisible();
+  // a 600x300 PNG made in the page
+  const png = await page.evaluate(() => {
+    const c = document.createElement('canvas');
+    c.width = 600;
+    c.height = 300;
+    const g = c.getContext('2d')!;
+    g.fillStyle = '#c33';
+    g.fillRect(0, 0, 300, 300);
+    g.fillStyle = '#36c';
+    g.fillRect(300, 0, 300, 300);
+    return c.toDataURL('image/png').split(',')[1]!;
+  });
+  await dialog.getByLabel('בחירת תמונה מהמכשיר').setInputFiles({ name: 'me.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+  const crop = dialog.getByTestId('avatar-crop');
+  await expect(crop).toBeVisible();
+  if (process.env.ATLAS_SHOTS) await page.screenshot({ path: `${process.env.ATLAS_SHOTS}/crop-1440.png` });
+  const img = crop.locator('img');
+  const before = await img.boundingBox();
+  await dialog.getByLabel('הגדלה').click();
+  await expect(dialog.getByRole('slider', { name: 'זום' })).toHaveValue('1.25');
+  await dialog.getByLabel('הגדלה').click();
+  await expect(dialog.getByRole('slider', { name: 'זום' })).toHaveValue('1.5');
+  await expect.poll(async () => (await img.boundingBox())!.width).toBeGreaterThan(before!.width * 1.4);
+  const zoomed = (await img.boundingBox())!;
+  const box = (await crop.boundingBox())!;
+  await page.mouse.move(box.x + 140, box.y + 140);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 60, box.y + 140, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(async () => (await img.boundingBox())!.x).toBeLessThan(zoomed.x - 40);
+  await dialog.getByRole('button', { name: 'שמירת התמונה' }).click();
+  await expect(page.getByText('התמונה עודכנה', { exact: true })).toBeVisible();
+  expect(uploads).toHaveLength(1);
+  expect(uploads[0]!.webp).toBe(true);
+  expect(uploads[0]!.size).toBeLessThan(512 * 1024);
+});
+
+test('on a phone the photo sheet offers the camera and crops inside a bottom sheet', async ({ page }) => {
+  await signedIn(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/me');
+  await ready(page);
+  await page.getByRole('button', { name: 'העלאת תמונה' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('button', { name: 'צילום תמונה עכשיו' })).toBeVisible();
+  if (process.env.ATLAS_SHOTS) await page.screenshot({ path: `${process.env.ATLAS_SHOTS}/source-390.png` });
+  const png = await page.evaluate(() => {
+    const c = document.createElement('canvas');
+    c.width = 300;
+    c.height = 500;
+    const g = c.getContext('2d')!;
+    g.fillStyle = '#396';
+    g.fillRect(0, 0, 300, 500);
+    return c.toDataURL('image/png').split(',')[1]!;
+  });
+  await dialog.getByLabel('בחירת תמונה מהמכשיר').setInputFiles({ name: 'me.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+  await expect(dialog.getByTestId('avatar-crop')).toBeVisible();
+  const box = (await dialog.getByTestId('avatar-crop').boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+  if (process.env.ATLAS_SHOTS) await page.screenshot({ path: `${process.env.ATLAS_SHOTS}/crop-390.png` });
 });
