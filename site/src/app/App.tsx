@@ -150,7 +150,9 @@ function Shell() {
     document.getElementById('main-content')?.focus({ preventScroll: true });
   }, [path, title, stableKey]);
 
-  const activeArea = matched ? matched.def.area : (area?.id ?? reserved?.area ?? null);
+  // /sql, /python and /git open the path map with a topic filter (/path?t=sql): the sidebar keeps that academy as the current item
+  const topic = path === '/path' ? new URLSearchParams(search).get('t') : null;
+  const activeArea = topic === 'sql' || topic === 'python' || topic === 'git' ? topic : matched ? matched.def.area : (area?.id ?? reserved?.area ?? null);
   const crumbs = matched?.def.crumbs?.(matched.params);
   const onSelect = useCallback((r: SearchResult) => navigate(isInternalPath(r.to) ? r.to : '/'), [navigate]);
 
