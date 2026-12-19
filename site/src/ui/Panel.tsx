@@ -95,7 +95,7 @@ export function WindowPane({
       aria-label={contentLabel}
       // a scroll container that holds focusable content needs no tabindex; one that holds none must be reachable
       className={cn(
-        'min-h-0 min-w-0 lg:overflow-y-auto lg:overscroll-contain',
+        'relative min-h-0 min-w-0 lg:overflow-y-auto lg:overscroll-contain',
         !filters && 'lg:my-6',
         filters && 'flex-1',
         !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
@@ -116,6 +116,27 @@ export function WindowPane({
       ) : (
         content
       )}
+    </div>
+  );
+}
+
+/**
+ * One pane exactly the window tall, with no side menu (round 8, G2): for pages such as home that hold boxes only. From 1024px
+ * the page does not scroll; the pane scrolls on its own and is the card the boxes sit in. Below 1024px it is the plain page.
+ */
+export function PagePane({ children, label, className, contentClassName }: { children: ReactNode; label?: string; className?: string; contentClassName?: string }) {
+  return (
+    <div className={cn('window-pane grid min-w-0 lg:-mt-6 lg:grid-rows-[minmax(0,1fr)]', className)}>
+      <div
+        role={label ? 'region' : undefined}
+        aria-label={label}
+        className={cn(
+          'relative min-h-0 min-w-0 lg:my-6 lg:overflow-y-auto lg:overscroll-contain lg:rounded-lg lg:border lg:border-bd lg:bg-s1 lg:p-6 lg:shadow-1 lg:[--entry-bg:var(--s1)]',
+          contentClassName,
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }
