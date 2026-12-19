@@ -328,6 +328,8 @@
   --container-field: 30rem; /* a form row puts its label beside the field in a container this wide (round 4) */
   --container-dialog: 40rem;
   --container-menu: 17rem;
+  --container-map: 17rem; /* the vertical learning map on the path dashboard (round 4, W2) */
+  --container-tip: 20rem; /* the narrow summary card beside a chapter's lessons in an academy */
   --container-sidemenu: 22rem; /* the chapter menu beside the open chapter on the path screen */
   --card-w-s: 16rem; /* narrow card column (--card-min for grid-auto) */
   --card-w-l: 26rem; /* wide card column */
