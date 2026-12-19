@@ -17,6 +17,8 @@ export function Panel({
   className,
   bodyClassName,
   as: Tag = 'section',
+  id,
+  spy,
 }: {
   title?: ReactNode;
   icon?: ReactNode;
@@ -27,10 +29,13 @@ export function Panel({
   className?: string;
   bodyClassName?: string;
   as?: 'section' | 'div' | 'article' | 'aside';
+  id?: string;
+  /** the `data-spy` value a scroll-spy side menu scrolls to */
+  spy?: string;
 }) {
   const named = typeof title === 'string' ? title : undefined;
   return (
-    <Tag aria-label={named} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
+    <Tag id={id} data-spy={spy} aria-label={named} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
       {(title || actions) && (
         <header className="flex min-h-11 items-center gap-2 border-b border-bd bg-fill-2 px-4 py-2">
           {icon && <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">{icon}</span>}

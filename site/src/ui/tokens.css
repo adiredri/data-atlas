@@ -539,6 +539,34 @@
     background-color: var(--t3);
   }
 }
+/* Round 8 (G9): a box with data-scrollbar="auto" shows its thumb only while it scrolls (useScrollingFlag sets data-scrolling). */
+@layer base {
+  [data-scrollbar='auto']:not([data-scrolling]) {
+    scrollbar-color: transparent transparent;
+  }
+  [data-scrollbar='auto']:not([data-scrolling])::-webkit-scrollbar-thumb {
+    background-color: transparent;
+  }
+}
+/* Round 8 (G9): the main sidebar breathes on a tall window and tightens on a short one, so the last areas stay in reach. */
+@utility sb-rows {
+  --sb-row: 3.25rem;
+  --sb-gap: 0.375rem;
+  --sb-nrow: 2.5rem;
+  --sb-head: 0.875rem;
+  @media (max-height: 56rem) {
+    --sb-row: 2.875rem;
+    --sb-gap: 0.125rem;
+    --sb-nrow: 2.375rem;
+    --sb-head: 0.5rem;
+  }
+  @media (max-height: 50rem) {
+    --sb-row: 2.375rem;
+    --sb-gap: 0;
+    --sb-nrow: 2rem;
+    --sb-head: 0.25rem;
+  }
+}
 @utility scroll-start {
   &:dir(rtl) {
     direction: ltr;

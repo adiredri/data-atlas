@@ -110,7 +110,10 @@ export function ContinueCard({ className }: { className?: string }) {
     <Surface className={className}>
       <div className="grid gap-3.5">
         <div className="flex items-center justify-between gap-3 text-xs text-t2">
-          <span className="font-semibold">{LABEL[target.kind]}</span>
+          <span className="font-semibold">
+            {LABEL[target.kind]}
+            {n > 0 && ` · שיעור ${idx + 1} מתוך ${n}`}
+          </span>
           {minutes ? (
             <span className="inline-flex items-center gap-1">
               <Clock className="size-3.5" aria-hidden="true" />
@@ -133,13 +136,7 @@ export function ContinueCard({ className }: { className?: string }) {
           </div>
           <ProgressRing value={target.percent} label={`התקדמות בשיעור: ${target.percent}%`} className="ms-3" />
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          {n > 0 && (
-            <span className="text-xs text-t2">
-              שיעור {idx + 1} מתוך {n}
-            </span>
-          )}
-          <span className="flex-1" />
+        <div className="flex flex-wrap items-center justify-center gap-3">
           {pointer.problem && (
             <AppLink to={`/arena/${pointer.problem}`} className="no-underline">
               <Button variant="quiet" tabIndex={-1} icon={<Play className="size-4" aria-hidden="true" />}>
