@@ -50,7 +50,7 @@ export default function TablesPage() {
             {shown.length === 0 ? (
               <EmptyState icon={<SearchX />} title="לא נמצאה טבלה" hint="נסה שם עמודה אחר, או הסר את סינון השכבה." />
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
                 {shown.map((t) => (
                   <Card
                     key={t.id}

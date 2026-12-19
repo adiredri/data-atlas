@@ -5,7 +5,7 @@ export default function JobsPage() {
   return (
     <HubPage title="משימות ו־jobs" lead="מה רץ, מתי, ובאיזה סדר. כל job הוא גרף של משימות, ולכל משימה יש תלויות, ניסיונות חוזרים וגבול זמן.">
       {(d) => (
-        <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+        <div className="grid gap-3 lg:grid-cols-2">
           {d.jobs.map((j) => (
             <CardShell key={j.id} to={`/hub/job/${j.id}`} className="gap-2.5">
               <div className="flex flex-wrap items-center gap-2">

@@ -237,10 +237,10 @@ export function InnerSideMenu({
               const open = expandable && isOpen(it.id);
               const panel = `${uid}-${it.id}`;
               return (
-                <li key={it.id} className="grid gap-0.5">
+                <li key={it.id} className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
                   {row(it, { expandable, open, controls: expandable ? panel : undefined })}
                   {expandable && (
-                    <ul id={panel} hidden={!open} className="m-0 grid list-none gap-0.5 ps-5">
+                    <ul id={panel} hidden={!open} className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-0.5 ps-5">
                       {it.children!.map((c) => (
                         <li key={c.id}>{row(c)}</li>
                       ))}
