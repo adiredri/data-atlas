@@ -187,3 +187,13 @@
     border-block-end: var(--bw) solid var(--bd);
   }
 }
+
+/* Code and tables in an entry scroll sideways on their own. Make that visible: a thin bar that has contrast on the dark code panel. */
+.library-entry pre,
+.library-entry .table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--code-mut) var(--code-line);
+}
+.library-entry .table-wrap {
+  scrollbar-color: var(--t3) var(--fill);
+}

@@ -1,5 +1,5 @@
 import { AppLink, Callout, CardShell, IsoNode } from '@/ui';
-import { OrgPage } from './OrgFrame';
+import { LINK_PILL, LINK_PILL_BRAND, OrgPage } from './OrgFrame';
 
 export default function JourneyPage() {
   return (
@@ -16,28 +16,33 @@ export default function JourneyPage() {
                 const doc = s.document ? org.documents.find((d) => d.slug === s.document) : undefined;
                 return (
                   <li key={s.title}>
-                    <CardShell className="gap-3">
-                      <h2 className="flex items-center gap-2 text-md font-semibold">
-                        <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-pri-s text-sm text-pri-ink">{i + 1}</span>
+                    <CardShell className="gap-3 lg:gap-4">
+                      <h2 className="flex items-center gap-3 text-lg font-semibold">
+                        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-pri-s text-md text-pri-ink">{i + 1}</span>
                         <IsoNode>{s.title}</IsoNode>
                       </h2>
-                      <p className="text-sm"><IsoNode>{s.text}</IsoNode></p>
-                      <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="תפקידים בשלב">
-                        {s.roles.map((r) => (
-                          <li key={r}>
-                            <AppLink to={`/org/role/${r}`} className="inline-flex min-h-ctl-sm items-center rounded-full border border-bd bg-s1 px-3 text-sm text-t1 no-underline hover:bg-s2">
-                              <IsoNode>{org.roles.get(r)?.he ?? r}</IsoNode>
-                            </AppLink>
-                          </li>
-                        ))}
-                      </ul>
-                      {(meeting || doc) && (
-                        <p className="flex flex-wrap gap-3 text-sm">
-                          {meeting && <AppLink to={`/org/meeting/${meeting.slug}`} className="text-pri-ink">פגישה: <IsoNode>{meeting.he}</IsoNode></AppLink>}
-                          {doc && <AppLink to={`/org/document/${doc.slug}`} className="text-pri-ink">מסמך: <IsoNode>{doc.he}</IsoNode></AppLink>}
-                        </p>
-                      )}
-                      {s.stuck && <Callout kind="trap" title="איפה נתקעים"><IsoNode>{s.stuck}</IsoNode></Callout>}
+                      {/* from 1024px the step text and its roles sit beside the "where it gets stuck" note, so the card is not one long stripe */}
+                      <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-6">
+                        <div className="grid min-w-0 content-start gap-3">
+                          <p className="max-w-prose text-md"><IsoNode>{s.text}</IsoNode></p>
+                          <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="תפקידים בשלב">
+                            {s.roles.map((r) => (
+                              <li key={r}>
+                                <AppLink to={`/org/role/${r}`} className={LINK_PILL}>
+                                  <IsoNode>{org.roles.get(r)?.he ?? r}</IsoNode>
+                                </AppLink>
+                              </li>
+                            ))}
+                          </ul>
+                          {(meeting || doc) && (
+                            <p className="flex flex-wrap items-center gap-2 text-sm">
+                              {meeting && <AppLink to={`/org/meeting/${meeting.slug}`} className={LINK_PILL_BRAND}>פגישה: <IsoNode>{meeting.he}</IsoNode></AppLink>}
+                              {doc && <AppLink to={`/org/document/${doc.slug}`} className={LINK_PILL_BRAND}>מסמך: <IsoNode>{doc.he}</IsoNode></AppLink>}
+                            </p>
+                          )}
+                        </div>
+                        {s.stuck && <Callout kind="trap" title="איפה נתקעים"><IsoNode>{s.stuck}</IsoNode></Callout>}
+                      </div>
                     </CardShell>
                   </li>
                 );
