@@ -16,6 +16,8 @@ export interface RouteDef {
   /** the nav area that should look active on this page (null for none) */
   area: string | null;
   title: string | ((params: Params) => string);
+  /** the title in the desktop top bar (round 4, R1) when it should differ from the page title: a page that is one entry of a list shows the list's name. Defaults to `title`. */
+  barTitle?: string | ((params: Params) => string);
   crumbs?: (params: Params) => Crumb[];
   /**
    * Routes that share a stable key stay one mounted page when you move between them (the library and its entry sheet), so the
@@ -48,4 +50,10 @@ export function matchRoute(pathname: string, defs: RouteDef[]): Matched | null {
 
 export function resolveTitle(m: Matched): string {
   return typeof m.def.title === 'function' ? m.def.title(m.params) : m.def.title;
+}
+
+/** The title shown in the desktop top bar: the route's `barTitle`, else its page title. */
+export function resolveBarTitle(m: Matched): string {
+  const t = m.def.barTitle ?? m.def.title;
+  return typeof t === 'function' ? t(m.params) : t;
 }

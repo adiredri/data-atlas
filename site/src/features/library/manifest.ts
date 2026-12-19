@@ -43,7 +43,7 @@ const manifest: FeatureManifest = {
   id: 'library',
   routes: [
     { path: '/library', area: 'library', title: 'מילון וספרייה', stableKey: 'library', component: LibraryRoute },
-    { path: '/term/:id', area: 'library', title: (p) => `ערך: ${p.id ?? ''}`, stableKey: 'library', component: LibraryRoute },
+    { path: '/term/:id', area: 'library', title: (p) => `ערך: ${p.id ?? ''}`, barTitle: 'מילון וספרייה', stableKey: 'library', component: LibraryRoute },
   ],
   search: [{ id: 'library-terms', group: 'מילון', order: 25, search: termSearch }],
 };

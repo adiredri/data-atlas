@@ -48,6 +48,7 @@ import { CommandPalette } from '@/ui/CommandPalette';
 import { SIDEBAR_ITEMS, TAB_ITEMS } from '@/app/areas';
 import { Block, Label, Row } from './Block';
 import { Frame } from './Frame';
+import { Round4Demo } from './Round4Demo';
 
 const SEARCH: SearchProvider = {
   id: 'demo',
@@ -485,6 +486,7 @@ export default function UiGallery() {
               <Avatar name="Adir" size="lg" />
             </Row>
           </Block>
+          <Round4Demo />
         </div>
       </Frame>
     </div>

@@ -24,11 +24,11 @@ test('a deep link loads directly (SPA rewrite) and unknown paths show not-found'
 test.describe('desktop', () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
-  test('sidebar shows 11 areas and navigates without a full reload', async ({ page }) => {
+  test('sidebar shows 12 areas and navigates without a full reload', async ({ page }) => {
     await page.goto('/');
     await ready(page);
     const nav = page.getByRole('navigation', { name: 'אזורי האתר' });
-    await expect(nav.getByRole('link')).toHaveCount(11);
+    await expect(nav.getByRole('link')).toHaveCount(12);
     await page.evaluate(() => ((window as unknown as { __marker: number }).__marker = 1));
     await nav.getByRole('link', { name: 'SQL' }).click();
     await expect(page).toHaveURL(/\/sql$/);
@@ -63,14 +63,17 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test('the theme is chosen in the accessibility panel, not in the avatar menu', async ({ page }) => {
+  test('day / night is the last row of the avatar menu, and the accessibility panel has it too', async ({ page }) => {
     await page.goto('/');
     await ready(page);
     await page.getByRole('button', { name: 'התחברות והגדרות' }).click();
-    await expect(page.getByRole('button', { name: 'לילה' })).toHaveCount(0);
-    await page.getByRole('menuitem', { name: /נראות ונגישות/ }).click();
-    await page.getByRole('radio', { name: 'לילה' }).click();
+    await page.getByRole('button', { name: 'לילה' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'התחברות והגדרות' }).click();
+    await page.getByRole('menuitem', { name: /נראות ונגישות/ }).click();
+    await page.getByRole('radio', { name: 'יום' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
   test('tabs: in RTL the left arrow moves forward', async ({ page }) => {

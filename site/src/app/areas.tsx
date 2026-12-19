@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { BookOpen, Boxes, CircleHelp, ChartNoAxesColumn, Database, FileCode2, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound } from 'lucide-react';
+import { BookOpen, Boxes, CircleHelp, ChartNoAxesColumn, Database, FileCode2, GitBranch, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound } from 'lucide-react';
 import type { Domain, NavItem } from '@/ui';
 import type { Tone } from '@/ui/shell/Nav';
 
-/** The 11 areas of the site. 10 are in the desktop sidebar, in four groups, 5 in the phone tab bar. */
+/** The 12 areas of the site. 11 are in the desktop sidebar, in four groups, 5 in the phone tab bar. */
 export interface Area {
   id: string;
   /** the site path of the area's landing page */
@@ -16,7 +16,7 @@ export interface Area {
   tone: Tone;
   sidebar: boolean;
   /** the sidebar heading; areas without one sit at the top */
-  group?: 'למידה' | 'הפרויקט והעסק' | 'ספרייה' | 'אישי';
+  group?: 'מסלול' | 'הפרויקט והעסק' | 'ספרייה' | 'אישי';
   /** a different, shorter label in the phone tab bar */
   tab?: { label: string; order: number };
 }
@@ -24,11 +24,12 @@ export interface Area {
 export const AREAS: Area[] = [
   { id: 'home', tone: 'blue', path: '/', label: 'בית', icon: <House />, blurb: 'ממשיכים מאיפה שעצרת', domain: 'foundations', sidebar: true, tab: { label: 'בית', order: 1 } },
   { id: 'guide', tone: 'teal', path: '/guide', label: 'מדריך לאתר', icon: <CircleHelp />, blurb: 'מה יש בכל אזור ומאיפה מתחילים', domain: 'foundations', sidebar: true },
-  { id: 'path', tone: 'indigo', group: 'למידה', path: '/path', label: 'מסלול', icon: <MapIcon />, blurb: 'יותר מ-35 מודולים, מ-BI אל הנדסת נתונים ועד ארכיטקטורה', domain: 'foundations', sidebar: true, tab: { label: 'מסלול', order: 2 } },
-  { id: 'sql', tone: 'orange', group: 'למידה', path: '/sql', label: 'SQL', icon: <Database />, blurb: 'שש רמות, מ-SELECT ועד חלונות ו-MERGE', domain: 'serving', sidebar: true },
-  { id: 'python', tone: 'green', group: 'למידה', path: '/python', label: 'Python', icon: <FileCode2 />, blurb: 'שפה, ספריות נתונים ותרגול הנדסי', domain: 'processing', sidebar: true },
-  { id: 'arena', tone: 'red', group: 'למידה', path: '/arena', label: 'זירה', icon: <Target />, blurb: 'מאות בעיות עם הרצה בדפדפן', domain: 'ingestion', sidebar: true, tab: { label: 'זירה', order: 3 } },
-  { id: 'interview', tone: 'pink', group: 'למידה', path: '/interview', label: 'ראיונות', icon: <Mic />, blurb: 'שאלות, תשובות לדוגמה וראיון מדומה', domain: 'generation', sidebar: true },
+  { id: 'path', tone: 'indigo', group: 'מסלול', path: '/path', label: 'מסלול', icon: <MapIcon />, blurb: 'יותר מ-35 מודולים, מ-BI אל הנדסת נתונים ועד ארכיטקטורה', domain: 'foundations', sidebar: true, tab: { label: 'מסלול', order: 2 } },
+  { id: 'sql', tone: 'orange', group: 'מסלול', path: '/sql', label: 'SQL', icon: <Database />, blurb: 'שש רמות, מ-SELECT ועד חלונות ו-MERGE', domain: 'serving', sidebar: true },
+  { id: 'python', tone: 'green', group: 'מסלול', path: '/python', label: 'Python', icon: <FileCode2 />, blurb: 'שפה, ספריות נתונים ותרגול הנדסי', domain: 'processing', sidebar: true },
+  { id: 'git', tone: 'navy', group: 'מסלול', path: '/git', label: 'Git', icon: <GitBranch />, blurb: 'ענפים, מיזוגים ועבודה בצוות, עם סימולטור בדפדפן', domain: 'ingestion', sidebar: true },
+  { id: 'arena', tone: 'red', group: 'מסלול', path: '/arena', label: 'זירה', icon: <Target />, blurb: 'מאות בעיות עם הרצה בדפדפן', domain: 'ingestion', sidebar: true, tab: { label: 'זירה', order: 3 } },
+  { id: 'interview', tone: 'pink', group: 'מסלול', path: '/interview', label: 'ראיונות', icon: <Mic />, blurb: 'שאלות, תשובות לדוגמה וראיון מדומה', domain: 'generation', sidebar: true },
   { id: 'hub', tone: 'teal', group: 'הפרויקט והעסק', path: '/hub', label: 'הפרויקט', icon: <Boxes />, blurb: 'הטבלאות, המשימות וההחלטות של פרויקט העמלות', domain: 'storage', sidebar: true },
   { id: 'org', tone: 'purple', group: 'הפרויקט והעסק', path: '/org', label: 'ארגון ועסקים', icon: <Network />, blurb: 'מי עושה מה בחברה, פגישות, מסמכים ואנגלית עסקית', domain: 'cross', sidebar: true },
   { id: 'library', tone: 'orange', group: 'ספרייה', path: '/library', label: 'מילון וספרייה', icon: <BookOpen />, blurb: 'יותר מ-1,000 מונחים וכלים, בעברית ובאנגלית', domain: 'cross', sidebar: true, tab: { label: 'מילון', order: 4 } },
