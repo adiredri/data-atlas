@@ -325,6 +325,7 @@
   --container-q-lg: 56rem;
   --container-card: 17rem; /* the narrowest column a card list gives its cards */
   --container-aside: 24rem;
+  --container-field: 30rem; /* a form row puts its label beside the field in a container this wide (round 4) */
   --container-dialog: 40rem;
   --container-menu: 17rem;
   --container-sidemenu: 22rem; /* the chapter menu beside the open chapter on the path screen */
@@ -764,5 +765,13 @@ html[data-vt='fade'] {
     height: calc(100dvh - 6.5rem - var(--bw));
     margin-block-end: -2.5rem;
     min-height: 24rem;
+  }
+}
+/* field-row: label beside the field once the row's own container (`@container`) is as wide as --container-field */
+@utility field-row {
+  @container (min-width: 30rem) {
+    grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
   }
 }

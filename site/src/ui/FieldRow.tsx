@@ -33,7 +33,7 @@ export function FieldRow({
     <div className="@container min-w-0">
       <div
         role={group ? 'group' : undefined}
-        className={cn('grid min-w-0 gap-1.5 @min-[30rem]:grid-cols-[minmax(7rem,11rem)_minmax(0,1fr)] @min-[30rem]:items-center @min-[30rem]:gap-x-4', className)}
+        className={cn('field-row grid min-w-0 gap-1.5', className)}
       >
         <span className="flex min-w-0 items-center gap-1">
           <Label {...(group ? {} : { htmlFor })} className="text-sm font-semibold text-t1">
@@ -43,7 +43,7 @@ export function FieldRow({
         </span>
         <div className="min-w-0">{children}</div>
         {error && (
-          <p role="alert" className="m-0 text-sm text-bad-ink @min-[30rem]:col-start-2">
+          <p role="alert" className="m-0 text-sm text-bad-ink @field:col-start-2">
             {error}
           </p>
         )}

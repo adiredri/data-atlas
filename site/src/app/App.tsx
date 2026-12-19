@@ -18,12 +18,12 @@ import {
 } from '@/ui';
 import { useAuth } from '@/platform/auth/store';
 import { isGateOpen, welcomeUrl } from '@/platform/auth/gate';
-import { AREA_BY_PATH, RESERVED_PAGES, SIDEBAR_ITEMS, TAB_ITEMS } from './areas';
+import { AREA_BY_ID, AREA_BY_PATH, RESERVED_PAGES, SIDEBAR_ITEMS, TAB_ITEMS } from './areas';
 import { registry } from './features';
 import { navProvider } from './navSearch';
 import { AreaPlaceholder, NotFound } from './pages/Placeholders';
 import { PageErrorBoundary } from './PageErrorBoundary';
-import { matchRoute, normalizePath, resolveTitle } from './router';
+import { matchRoute, normalizePath, resolveBarTitle, resolveTitle } from './router';
 import { transitionKind, withTransition } from './transition';
 
 const SITE = 'אטלס הדאטה';
@@ -132,6 +132,8 @@ function Shell() {
   }, []);
 
   const title = matched ? resolveTitle(matched) : (area?.label ?? reserved?.label ?? 'הדף לא נמצא');
+  const barTitle = matched ? resolveBarTitle(matched) : title;
+  const activeAreaDef = AREA_BY_ID.get(matched ? (matched.def.area ?? '') : (area?.id ?? reserved?.area ?? ''));
   const stableKey = matched?.def.stableKey;
   const lastStable = useRef<string | undefined>(undefined);
   useEffect(() => {
@@ -208,6 +210,7 @@ function Shell() {
         sidebarFooter={SidebarProfile ? <SidebarProfile /> : undefined}
         collapsedFooter={SidebarProfile ? <SidebarProfile collapsed /> : undefined}
         scrolled={scrolled}
+        pageTitle={{ label: barTitle, icon: activeAreaDef?.icon, tone: activeAreaDef?.tone }}
       >
         {crumbs && <Breadcrumbs items={crumbs} className="mb-3 max-lg:hidden" />}
         <PageErrorBoundary key={matched?.def.stableKey ?? pathname}>

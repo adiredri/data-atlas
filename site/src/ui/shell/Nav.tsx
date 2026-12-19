@@ -199,8 +199,11 @@ export function TopBar({
   actions,
   scrolled,
   brandOnPhone,
+  title,
   className,
 }: {
+  /** the page title on desktop (round 4, R1): the area icon tile and the name, before the search */
+  title?: { label: string; icon?: ReactNode; tone?: Tone };
   /** a control before the search field (the sidebar button while the sidebar is collapsed) */
   leading?: ReactNode;
   onSearch: () => void;
@@ -227,6 +230,12 @@ export function TopBar({
         <AppLink to="/" aria-label="אטלס הדאטה, לדף הבית" className="shrink-0 no-underline">
           <BrandMark />
         </AppLink>
+      )}
+      {title && (
+        <div data-topbar-title className="flex min-w-0 shrink-0 items-center gap-2.5 max-lg:hidden">
+          {title.icon && <NavTile tone={title.tone} className="size-8 [&_svg]:size-4.5">{title.icon}</NavTile>}
+          <p className="m-0 max-w-64 truncate text-lg font-semibold text-t1">{title.label}</p>
+        </div>
       )}
       <button
         type="button"
