@@ -38,8 +38,8 @@ export function Frame<T>({ title, lead, state, children, wide = false, back }: {
     <Page kind={wide ? 'split' : 'list'} className="gap-5">
       <PhoneNavBar title={barTitle} to={back ?? '/'} heading />
       <header className="grid gap-2">
-        <h1 className="hidden text-2xl font-semibold leading-tight lg:block lg:text-3xl [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
-        {lead && <p className="max-w-prose text-md text-t2 max-lg:hidden"><IsoNode>{lead}</IsoNode></p>}
+        <h1 className="text-2xl font-semibold leading-tight max-lg:hidden lg:sr-only [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
+        {lead && <p className="max-w-prose text-md text-t2 max-lg:hidden lg:sr-only"><IsoNode>{lead}</IsoNode></p>}
       </header>
       <SubNav />
       {state.status === 'loading' && <SkeletonBlock lines={5} className="py-4" onRetry={() => window.location.reload()} />}
