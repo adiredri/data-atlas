@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { CircleCheck, Clock, Flame, TrendingUp } from 'lucide-react';
-import { Ltr } from '@/ui';
+import { AlertTriangle, CircleCheck, Gauge, Repeat, Sparkles, TrendingUp, Workflow } from 'lucide-react';
+import { AppLink, Ltr } from '@/ui';
 import { cn } from '@/ui/cn';
 import { Panel } from '@/ui/Panel';
 import { Tile, type TileTone } from '@/ui/kit';
@@ -11,6 +11,8 @@ export interface Stat {
   icon: ReactNode;
   value: string;
   label: string;
+  /** a tile that leads somewhere is a link */
+  to?: string;
 }
 
 export interface Bar {
@@ -24,18 +26,20 @@ export function Dashboard({ stats, week, bars }: { stats: Stat[]; week: WeekBar[
   const max = Math.max(1, ...week.map((b) => b.count));
   return (
     <section aria-label="הלוח שלך" className="grid gap-4">
-      <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 @q-lg:grid-cols-4">
-        {stats.map((k) => (
-          <li key={k.label} className="flex items-center gap-3.5 rounded-lg border border-bd bg-s1 p-4 shadow-1">
-            <Tile icon={k.icon} tone={k.tone} size="m" />
-            <div className="leading-tight">
-              <Ltr className="block text-xl font-extrabold tabular-nums">{k.value}</Ltr>
-              <span className="text-sm text-t2">{k.label}</span>
-            </div>
-          </li>
-        ))}
+      <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 @q-md:grid-cols-3 @q-lg:grid-cols-6">
+        {stats.map((k) => {
+          const body = (
+            <>
+              <Tile icon={k.icon} tone={k.tone} size="m" />
+              <Ltr className="block text-2xl font-extrabold leading-none tabular-nums">{k.value}</Ltr>
+              <span className="text-sm leading-snug text-t2">{k.label}</span>
+            </>
+          );
+          const cls = 'grid h-full content-center justify-items-center gap-2 rounded-lg border border-bd bg-s1 p-4 text-center text-t1 no-underline shadow-1';
+          return <li key={k.label}>{k.to ? <AppLink to={k.to} className={cn(cls, 'motion-spring hover-lift')}>{body}</AppLink> : <div className={cls}>{body}</div>}</li>;
+        })}
       </ul>
-      <div className="grid gap-4 @q-md:grid-cols-2">
+      <div className="grid gap-4 @q-md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <Panel title="הפעילות השבוע" icon={<TrendingUp />} className="h-full" info="מספר הפעולות בכל יום: שיעורים, תרגילים וחזרות שנעשו במכשיר הזה.">
           <div role="img" aria-label={`פעילות לפי ימים: ${week.map((b) => `${b.letter} ${b.count}`).join(', ')}`} className="flex h-36 items-end justify-between gap-3">
             {week.map((b, i) => (
@@ -66,4 +70,4 @@ export function Dashboard({ stats, week, bars }: { stats: Stat[]; week: WeekBar[
   );
 }
 
-export const STAT_ICONS = { streak: <Flame />, minutes: <Clock />, lessons: <CircleCheck />, problems: <TrendingUp /> };
+export const STAT_ICONS = { lessons: <CircleCheck />, problems: <TrendingUp />, due: <Repeat />, weak: <AlertTriangle />, points: <Sparkles />, path: <Workflow />, gauge: <Gauge /> };

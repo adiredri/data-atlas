@@ -114,7 +114,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
           label="שפה"
           value={filters.lang}
           onValueChange={(v) => set({ lang: v as ArenaLang, topic: 'all', module: 'all' })}
-          className="w-full"
+          className="w-full sm:w-full [&_[role=radio]]:px-1.5"
           items={[
             { value: 'sql', label: 'SQL' },
             { value: 'python', label: 'Python' },
@@ -127,7 +127,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
           label="סטטוס"
           value={filters.status}
           onValueChange={(v) => set({ status: v as Filters['status'] })}
-          className="w-full"
+          className="w-full sm:w-full [&_[role=radio]]:px-1.5"
           items={[
             { value: 'all', label: 'הכול' },
             { value: 'open', label: 'לפתור' },
@@ -138,7 +138,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
           label="רמת קושי"
           value={filters.difficulty}
           onValueChange={(v) => set({ difficulty: v as Difficulty | 'all' })}
-          className="w-full"
+          className="w-full sm:w-full [&_[role=radio]]:px-1.5"
           items={[
             { value: 'all', label: 'הכול' },
             { value: 'easy', label: DIFFICULTY_LABEL.easy },
