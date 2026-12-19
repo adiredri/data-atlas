@@ -55,10 +55,10 @@ const TILE_BG: Record<Tone, string> = {
   navy: 'bg-pri',
 };
 
-/** The rounded square an area icon sits on (28px in the sidebar). */
+/** The rounded square an area icon sits on (36px in the sidebar, icon 20px). */
 export function NavTile({ tone = 'navy', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
-    <span aria-hidden="true" className={cn('grid size-7 shrink-0 place-items-center rounded-sm text-on-sys shadow-1 [&_svg]:size-4', TILE_BG[tone], className)}>
+    <span aria-hidden="true" className={cn('grid size-9 shrink-0 place-items-center rounded-md text-on-sys shadow-1 [&_svg]:size-5', TILE_BG[tone], className)}>
       {children}
     </span>
   );
@@ -116,9 +116,9 @@ export function Sidebar({
   return (
     <aside data-chrome="sidebar" data-collapsed={collapsed || undefined} className={cn('relative flex flex-col overflow-hidden bg-glass px-3 pt-3.5', className)}>
       <div className={cn('flex gap-2', collapsed ? 'flex-col items-center pb-2' : 'items-center pb-3')}>
-        <AppLink to="/" aria-label={brand} className="flex min-w-0 items-center gap-2.5 rounded-sm px-1.5 text-t1 no-underline">
-          <BrandMark className="size-7" />
-          {!collapsed && <span className="truncate text-md font-bold">{brand}</span>}
+        <AppLink to="/" aria-label={brand} className="flex min-w-0 items-center gap-3 rounded-sm px-1 text-t1 no-underline">
+          <BrandMark className={collapsed ? 'size-11' : 'size-12'} />
+          {!collapsed && <span className="truncate text-xl font-extrabold tracking-tight">{brand}</span>}
         </AppLink>
       </div>
       <nav aria-label="אזורי האתר" className="flex min-h-0 flex-1 flex-col gap-1 overflow-x-hidden overflow-y-auto pb-3 [scrollbar-width:none]">
@@ -141,7 +141,7 @@ export function Sidebar({
                   aria-label={collapsed ? it.label : undefined}
                   aria-current={current ? 'page' : undefined}
                   className={cn(
-                    'motion-state flex h-10 items-center gap-3 rounded-sm px-1.5 text-base whitespace-nowrap no-underline transition-colors',
+                    'motion-state flex h-12 items-center gap-3 rounded-md px-1.5 text-base whitespace-nowrap no-underline transition-colors',
                     collapsed && 'justify-center',
                     current ? 'bg-pri-s font-semibold text-pri-ink' : 'text-t1 hover:bg-fill-2',
                   )}

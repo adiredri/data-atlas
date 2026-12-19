@@ -14,3 +14,11 @@ Adir reviewed the live site on a 27-inch monitor with the voice review board (ro
 
 ## Consequences
 Pages that hard-code one column per row must move to `grid-auto`. Visual baselines at 1440px and above change. Reversal: lower the two container tokens and the root media query.
+
+## Amendment 2026-12-18 (voice review round 2, workstream Y1)
+Adir found the text too small on a desktop after the pages were widened. Changes, all still reversible in `index.css` and `tokens.css`:
+- The root font is 16px on a phone and a small window, **17px from 1280px** wide and **18px from 2200px** (replaces "16px, 17px from 2200px"). Everything is rem, so the whole site follows.
+- Section headings are one step bigger (`text-lg`, `text-xl` from 1024px, bold). The type scale is the `text-*` tokens: xs caption, sm secondary text, base body, md lead, lg card title and section title, xl and up for page titles.
+- `row-flow` (tokens.css) is the second card layout: cards wrap onto the next row, share the extra room and have the same height in a row, so a card's width follows its content. Use `grid-auto` for alike cards and `row-flow` for cards that say different amounts.
+- The sidebar icon tiles are 36px again (icon 20px), the Atlas mark is 48px (44px in the icon rail) with a bigger name, and the sidebar defaults to 272px (224 to 380).
+- The home streak and week cards became one swipeable live widget (`features/home/LiveWidget.tsx`): streak, week, weekly goal, today's challenge, term of the day.
