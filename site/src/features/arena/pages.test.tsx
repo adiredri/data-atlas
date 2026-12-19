@@ -213,10 +213,10 @@ describe('ProblemPage on a phone', () => {
   });
 });
 
-describe('ArenaPage', () => {
+describe('ArenaPage on a phone', () => {
   async function openList(path = '/arena') {
     render(
-      <Wrap path={path}>
+      <Wrap path={path} device="phone">
         <ArenaPage />
       </Wrap>,
     );
@@ -266,12 +266,36 @@ describe('ArenaPage', () => {
   it('shows a retry when the content does not load', async () => {
     vi.mocked(content.loadArenaList).mockRejectedValueOnce(new Error('x'));
     render(
-      <Wrap>
+      <Wrap device="phone">
         <ArenaPage />
       </Wrap>,
     );
     expect(await screen.findByText('לא הצלחנו לטעון את השאלות')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'נסה שוב' }));
     expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
+  });
+});
+
+describe('ArenaPage on a desktop', () => {
+  it('has the filters and the list in the side menu, and the overview in the content', async () => {
+    render(
+      <Wrap>
+        <ArenaPage />
+      </Wrap>,
+    );
+    const menu = await screen.findByRole('navigation', { name: 'סינון ורשימת תרגילים' });
+    expect(await within(menu).findByText('2 תרגילים · נפתרו 0')).toBeInTheDocument();
+    expect(within(menu).getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/arena/'))).toHaveLength(2);
+    expect(await screen.findByRole('link', { name: 'להתחיל מתרגיל 1' })).toBeInTheDocument();
+  });
+
+  it('keeps the filter in the links and says when nothing matches', async () => {
+    render(
+      <Wrap path="/arena?d=hard">
+        <ArenaPage />
+      </Wrap>,
+    );
+    const menu = await screen.findByRole('navigation', { name: 'סינון ורשימת תרגילים' });
+    expect(await within(menu).findByText('אין תרגילים שמתאימים לסינון.')).toBeInTheDocument();
   });
 });
