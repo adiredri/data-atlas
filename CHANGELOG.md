@@ -6,6 +6,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 - Social and account polish (round 6, T2): the chat is one window (header, messages, composer) with a three-dots menu for a background theme (six token-colour presets, kept in localStorage), a narrower conversation list with divider lines; bigger avatars in the friends list and on the selected friend card; the visible "הפרופיל שלי" heading is gone from `/me` (kept for screen readers and the side menu); login and signup cards are wide enough that each label sits beside its field; signup no longer asks for a display name (it defaults to the username, editable in the profile). No files renamed or removed.
+- The "חסר לי כאן" composer loads on first open instead of with the shell, so initial JS drops from 186.3 KB to 184.1 KB (budget 186).
+
+### Added
+- Git module lesson m50-l13, "From commit to production: a CI/CD pipeline around Git" (stages from pull request to release, required checks, path filters, reusable workflows, build once and promote, OIDC), a quiz, and seven glossary terms (continuous-integration, continuous-delivery, continuous-deployment, path-filter, reusable-workflow, build-artifact, oidc-federation). The coverage gate now also links ADR 0028 from m41-l5. No files renamed or removed.
 
 ## [0.6.0] - 2026-12-19
 

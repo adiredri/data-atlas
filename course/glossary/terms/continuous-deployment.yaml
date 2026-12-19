@@ -1,0 +1,21 @@
+id: continuous-deployment
+en: Continuous deployment
+he: פריסה רציפה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- CD פריסה אוטומטית
+short: כל שינוי שעבר את הבדיקות נפרס אוטומטית לייצור, בלי שלב אישור ידני.
+long: null
+lessons:
+- m50-l13
+see:
+- ci-cd
+- github-actions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-19'
