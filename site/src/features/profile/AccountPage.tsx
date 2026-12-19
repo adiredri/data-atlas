@@ -1,9 +1,11 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { Briefcase, Cloud, CloudOff, Database, Download, IdCard, KeyRound, Keyboard, Link2, Lock, LogOut, Palette, Settings, ShieldCheck, Target, UserRound, type LucideIcon } from 'lucide-react';
+import { Briefcase, Cloud, CloudOff, Database, Download, IdCard, KeyRound, Keyboard, Link2, Lock, LogOut, Palette, Pencil, Settings, ShieldCheck, Target, Trophy, UserRound, type LucideIcon } from 'lucide-react';
 import { AppLink, Button, Callout, EmptyState, Ltr, Page, PhoneNavBar, Rule, Skeleton, StatTile, UserText, cn, useToast } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
-import { Panel, WindowPane } from '@/ui/Panel';
+import { FlowGrid, Panel, WindowPane } from '@/ui/Panel';
+import { CardRow, StatCard } from '@/ui/IconCard';
+import { Chip } from '@/ui/Chip';
 import { refreshProfile, logout, useAuth } from '@/platform/auth/store';
 import { supabase } from '@/platform/client';
 import { useLocalProgress, usePendingCount } from '@/platform/progress/store';
@@ -294,6 +296,14 @@ export default function AccountPage() {
   const fullName = draft ? [draft.details.first_name, draft.details.last_name].filter(Boolean).join(' ') : '';
   const preset = draft?.avatar ?? profile?.avatar ?? 'a01';
 
+  const badges: string[] = [];
+  if ((summary?.lessons_completed ?? 0) >= 1) badges.push('שיעור ראשון');
+  if ((summary?.lessons_completed ?? 0) >= 25) badges.push('25 שיעורים');
+  if ((summary?.problems_solved ?? 0) >= 10) badges.push('10 תרגילים');
+  if ((summary?.problems_solved ?? 0) >= 100) badges.push('100 תרגילים');
+  if ((summary?.streak_best ?? 0) >= 7) badges.push('שבוע ברצף');
+  if ((summary?.points_total ?? 0) >= 1000) badges.push('אלף נקודות');
+
   const overview = (
     <div id="overview" data-spy="overview" className="scroll-mt-4">
       <Panel bodyClassName="p-4">
@@ -337,14 +347,69 @@ export default function AccountPage() {
               )}
             </p>
           </div>
-          <section aria-label="סיכום התקדמות" className="flex flex-wrap gap-2 max-sm:justify-center">
-            <StatTile compact value={summary?.lessons_completed ?? 0} label="שיעורים" />
-            <StatTile compact value={summary?.problems_solved ?? 0} label="תרגילים נפתרו" />
-            <StatTile compact value={summary?.streak_current ?? 0} label="ימים ברצף" hint={summary ? `שיא: ${summary.streak_best}` : undefined} />
-            <StatTile compact value={summary?.points_total ?? 0} label="נקודות" />
-          </section>
+          <Button size="sm" variant="outline" icon={<Pencil className="size-4" aria-hidden="true" />} onClick={() => document.getElementById('identity')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            לערוך פרופיל
+          </Button>
         </div>
       </Panel>
+      <div className="cq mt-4 grid gap-4">
+        <CardRow cols={4} label="סיכום התקדמות" className="max-sm:!grid-cols-2">
+          <StatCard value={summary?.lessons_completed ?? 0} label="שיעורים" />
+          <StatCard value={summary?.problems_solved ?? 0} label="תרגילים נפתרו" />
+          <StatCard value={summary?.streak_current ?? 0} label="ימים ברצף" hint={summary ? `שיא: ${summary.streak_best}` : undefined} />
+          <StatCard value={(summary?.points_total ?? 0).toLocaleString('he-IL')} label="נקודות" />
+        </CardRow>
+        <FlowGrid min="17rem">
+          <Panel title="המטרה שלי" icon={<Target />}>
+            <p className="m-0 text-sm">
+              {draft?.details.role_target ? (
+                <>
+                  להיות <UserText>{draft.details.role_target}</UserText>
+                  {draft.details.role_current ? (
+                    <>
+                      , בהמשך לתפקיד <UserText>{draft.details.role_current}</UserText>
+                    </>
+                  ) : null}
+                  .
+                </>
+              ) : (
+                <span className="text-t2">עוד לא בחרת תפקיד שאתה שואף אליו. אפשר לעדכן למטה.</span>
+              )}
+            </p>
+          </Panel>
+          <Panel title="הישגים" icon={<Trophy />}>
+            {badges.length === 0 ? (
+              <p className="m-0 text-sm text-t2">הישג ראשון מחכה בשיעור הראשון.</p>
+            ) : (
+              <div className="flex flex-wrap gap-1.5">
+                {badges.map((b) => (
+                  <Chip key={b} tone="ok" mark>
+                    {b}
+                  </Chip>
+                ))}
+              </div>
+            )}
+          </Panel>
+          <Panel title="פרטים" icon={<UserRound />}>
+            <dl className="m-0 grid gap-1.5 text-sm">
+              {[
+                ['עיר', draft?.city],
+                ['מדינה', draft?.country],
+                ['חברה', draft?.details.company],
+              ]
+                .filter(([, v]) => v)
+                .map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-3">
+                    <dt className="text-t2">{k}</dt>
+                    <dd className="m-0 font-semibold">
+                      <UserText>{String(v)}</UserText>
+                    </dd>
+                  </div>
+                ))}
+            </dl>
+          </Panel>
+        </FlowGrid>
+      </div>
     </div>
   );
 

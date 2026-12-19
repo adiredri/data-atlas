@@ -46,6 +46,37 @@ export function weekBars(events: ReadonlyArray<{ kind: string; occurred_at: stri
   return counts.map((count, i) => ({ letter: LETTERS[i]!, count, today: i === now.getDay(), future: i > now.getDay() }));
 }
 
+export interface CalendarDay {
+  date: Date;
+  count: number;
+  today: boolean;
+  future: boolean;
+}
+
+/** The last `weeks` weeks (Sunday first, the current week last) with the number of events per day on this device. */
+export function calendarDays(events: ReadonlyArray<{ kind: string; occurred_at: string }>, now: Date, weeks = 5): CalendarDay[] {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() - (weeks - 1) * 7);
+  const counts = new Map<number, number>();
+  for (const e of events) {
+    if (!KINDS.has(e.kind)) continue;
+    const t = new Date(e.occurred_at);
+    const key = new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return Array.from({ length: weeks * 7 }, (_, i) => {
+    const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const key = date.getTime();
+    return { date, count: counts.get(key) ?? 0, today: key === today, future: key > today };
+  });
+}
+
+export function useCalendar(now: Date, weeks = 5): CalendarDay[] {
+  const local = useLocalProgress();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return useMemo(() => calendarDays(queue.all(), now, weeks), [local, now, weeks]);
+}
+
 export function useWeek(now: Date): WeekBar[] {
   const local = useLocalProgress();
   // `local` changes whenever the event queue does, so it is the dependency that refreshes the bars
