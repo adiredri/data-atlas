@@ -121,7 +121,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
           ]}
         />
       </FilterGroup>
-      <FilterGroup title="סטטוס וקושי" icon={<Gauge />} count={(filters.status !== 'all' ? 1 : 0) + (filters.difficulty !== 'all' ? 1 : 0)} defaultOpen>
+      <FilterGroup title="סטטוס וקושי" icon={<Gauge />} count={(filters.status !== 'all' ? 1 : 0) + (filters.difficulty !== 'all' ? 1 : 0)}>
         <SegmentedControl
           label="סטטוס"
           value={filters.status}
@@ -211,7 +211,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
       contentLabel="התרגיל"
       contentClassName={contentClassName}
       menu={
-        <InnerSideMenu id="arena" label="סינון ורשימת תרגילים" width="24rem" filters={filterSlot}>
+        <InnerSideMenu id="arena" label="סינון ורשימת תרגילים" width="19rem" filters={filterSlot}>
           <p role="status" className="m-0 flex items-center gap-2 border-y border-bd px-4 py-2 text-sm text-t2 tabular-nums">
             <ListFilter aria-hidden="true" className="size-4" />
             {count}
