@@ -277,15 +277,17 @@ describe('ArenaPage on a phone', () => {
 });
 
 describe('ArenaPage on a desktop', () => {
-  it('has the filters and the list in the side menu, and the overview in the content', async () => {
+  it('has the exercises in the list rail, the filters in a bar above the content, and the overview in the content', async () => {
     render(
       <Wrap>
         <ArenaPage />
       </Wrap>,
     );
-    const menu = await screen.findByRole('navigation', { name: 'סינון ורשימת תרגילים' });
-    expect(await within(menu).findByText('2 תרגילים · נפתרו 0')).toBeInTheDocument();
-    expect(within(menu).getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/arena/'))).toHaveLength(2);
+    const rail = await screen.findByRole('navigation', { name: 'רשימת תרגילים' });
+    expect(within(rail).getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/arena/'))).toHaveLength(2);
+    const bar = screen.getByRole('search', { name: 'סינון תרגילים' });
+    expect(await within(bar).findByRole('status', { name: '2 תרגילים · נפתרו 0' })).toBeInTheDocument();
+    expect(within(bar).getByRole('combobox', { name: 'רמת קושי' })).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: 'להתחיל מתרגיל 1' })).toBeInTheDocument();
   });
 
@@ -295,7 +297,7 @@ describe('ArenaPage on a desktop', () => {
         <ArenaPage />
       </Wrap>,
     );
-    const menu = await screen.findByRole('navigation', { name: 'סינון ורשימת תרגילים' });
-    expect(await within(menu).findByText('אין תרגילים שמתאימים לסינון.')).toBeInTheDocument();
+    const rail = await screen.findByRole('navigation', { name: 'רשימת תרגילים' });
+    expect(await within(rail).findByText('אין תרגילים שמתאימים לסינון.')).toBeInTheDocument();
   });
 });
