@@ -37,6 +37,8 @@ select lives_ok($$update public.profile_details set first_name = 'Alice', last_n
   'alice saves her friend-visible details');
 select lives_ok($$insert into public.profile_private (birth_year, city) values (1990, 'Haifa')$$, 'alice saves birth year and city (user_id defaults to her)');
 select lives_ok($$update public.profile_private set city = 'Tel Aviv'$$, 'alice updates her private fields');
+select lives_ok($$update public.profile_private set birth_date = date '1990-05-17', country = 'IL'$$, 'alice saves a birth date and a country');
+select throws_ok($$update public.profile_private set country = 'Israel'$$, '23514', null, 'a country must be a two-letter code');
 select lives_ok($$update public.profiles set avatar_path = 'a1111111-1111-1111-1111-111111111111/me.webp' where id = 'a1111111-1111-1111-1111-111111111111'$$, 'alice points her avatar at her own folder');
 select throws_ok($$update public.profiles set avatar_path = 'b2222222-2222-2222-2222-222222222222/me.webp' where id = 'a1111111-1111-1111-1111-111111111111'$$, '23514', null, 'an avatar path must be inside the owner folder');
 select throws_ok($$update public.profiles set avatar_path = '../x.webp' where id = 'a1111111-1111-1111-1111-111111111111'$$, '23514', null, 'a path with traversal is refused');

@@ -4,8 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Changing the profile photo (UX2 round 2, Y4): the button opens a dialog on desktop and a bottom sheet on phone. Step one asks where the picture comes from (device, camera on a phone, a preset symbol, remove); step two shows the picture under a circle that can be moved (drag, arrow keys), zoomed (wheel, pinch, slider, plus and minus) before saving the 256px WebP. New files: `AvatarCropper.tsx`, `FormRows.tsx`, `platform/countries.ts`. Migration 20261218000100 adds the owner-only `birth_date` and `country` columns to `profile_private` (applied to the hosted project; additive, nothing dropped).
+
 ### Changed
 - Bigger, more uniform desktop text and calmer cards (voice review round 2, workstream Y1, ADR 0027 amended): the root font is 17px from 1280px wide and 18px from 2200px; section headings (today, your areas, ...) are one step larger; the home streak and week cards are replaced by one live widget you swipe or drag left and right (streak, week, weekly goal, today's challenge, term of the day; arrows, dots and keyboard also work); today / for you / activity cards follow their content in `row-flow` rows (same height per row, width by content, the "no pending reviews" and "interview question" cards are one line each with no extra button); card content is centred (area tiles, widget slides). The sidebar icon tiles are 36px again, the Atlas mark is 48px with a bigger name, and the sidebar is a little wider by default. New utility: `row-flow`. No files renamed or removed.
+- The profile form is a list (Y4): label on the start side, control on the end side, every row the same height with hairlines between rows, hints and errors under the control. Birth year became a date picker (the age is computed from the date, `birth_year` stays in step for older rows) and a country list (Hebrew names from the browser) was added. The old `parseBirthYear` helper was removed. No other files renamed or removed.
 
 ## [0.5.0] - 2026-12-18
 
