@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Check, ClipboardCheck, Copy, Headphones, MessagesSquare, PenLine, TriangleAlert } from 'lucide-react';
+import { Check, ClipboardCheck, Copy, Headphones, MessagesSquare, TriangleAlert } from 'lucide-react';
 import { Badge, Button, Callout, IsoNode, Ltr, QuizOption, SegmentedControl, TabPanel, Tabs, useDevice, type QuizState } from '@/ui';
 import { Panel } from '@/ui/Panel';
 import type { SideItem } from '@/ui/InnerSideMenu';
@@ -52,7 +52,8 @@ export default function EnglishPage() {
   );
 }
 
-function LevelCheck({ lc }: { lc: EnglishLevelCheck }) {
+function LevelCheck({ lc, stepper = false }: { lc: EnglishLevelCheck; stepper?: boolean }) {
+  const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [level, setLevel] = useState<RoleplayLevel | undefined>(savedLevel);
   const closed = lc.questions.filter((q) => q.options && q.skill !== 'writing');
@@ -78,6 +79,28 @@ function LevelCheck({ lc }: { lc: EnglishLevelCheck }) {
           <IsoNode>{`${lc.levels[level]} תשובות נכונות. תרחישי התרגול ייפתחו ברמה הזו.`}</IsoNode>
         </Callout>
       )}
+      {stepper ? (
+        at < closed.length ? (
+          <div className="grid min-w-0 gap-3">
+            <p className="m-0 text-sm font-semibold text-t2 tabular-nums">{`שאלה ${at + 1} מתוך ${closed.length}`}</p>
+            <div className="h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true"><div className="h-full rounded-full bg-pri" style={{ width: `${((at + 1) / (closed.length + 1)) * 100}%` }} /></div>
+            <div className="max-w-prose rounded-lg border border-bd bg-s1 p-4 shadow-1">
+              {closed[at] && <Question key={closed[at].id} q={closed[at]} n={at + 1} chosen={answers[closed[at].id]} onPick={(k) => setAnswers((a) => ({ ...a, [closed[at]!.id]: k }))} />}
+            </div>
+          </div>
+        ) : (
+          <div className="grid min-w-0 gap-3">
+            <p className="m-0 text-sm font-semibold text-t2">השלב האחרון: כתיבה</p>
+            <div className="h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true"><div className="h-full w-full rounded-full bg-pri" /></div>
+            <div className="grid min-w-0 gap-3 lg:grid-cols-2 lg:items-start">
+              {writing.map((q) => (
+                <WritingTask key={q.id} q={q} />
+              ))}
+            </div>
+          </div>
+        )
+      ) : (
+        <>
       {/* two columns from 1024px: a question never stretches into a 1000px stripe, and the answer states stay inside their own card */}
       <div className="grid min-w-0 gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-start">
         {closed.map((q, i) => (
@@ -93,6 +116,14 @@ function LevelCheck({ lc }: { lc: EnglishLevelCheck }) {
         </div>
       </Section>
       </div>
+        </>
+      )}
+      {stepper && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="secondary" disabled={at === 0} onClick={() => setAt((n) => n - 1)}>הקודמת</Button>
+          {at < closed.length && <Button variant="secondary" disabled={answers[closed[at]?.id ?? ''] === undefined} onClick={() => setAt((n) => n + 1)}>{at === closed.length - 1 ? 'לשלב הכתיבה' : 'הבאה'}</Button>}
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-3">
         <Button disabled={!done} onClick={finish}>חשב את הרמה שלי</Button>
         <p role="status" className="text-sm text-t2">{done ? `${right} מתוך ${closed.length} נכונות` : `נותרו ${closed.filter((q) => answers[q.id] === undefined).length} שאלות`}</p>
@@ -254,7 +285,6 @@ function Frameless<T>({ state, children }: { state: ReturnType<typeof useEnglish
   return <>{children(state.data)}</>;
 }
 
-const short = (t: string) => (t.length > 34 ? `${t.slice(0, 34)}…` : t);
 
 /** From 1024px (round 4, W5): one scrolling content of cards; the side menu lists the parts and their questions and follows the scroll. */
 function EnglishWindow({ check }: { check: ReturnType<typeof useEnglish<EnglishLevelCheck>> }) {
@@ -268,11 +298,9 @@ function EnglishWindow({ check }: { check: ReturnType<typeof useEnglish<EnglishL
       contentRef={root}
       contentLabel="אנגלית עסקית"
       scrollSpy={root}
-      spyItems={(lc) => {
-        const closed = lc.questions.filter((q) => q.options && q.skill !== 'writing');
+      spyItems={() => {
         const items: SideItem[] = [
-          { id: 'en-level', label: 'מבחן רמה', icon: <ClipboardCheck />, children: closed.map((q, i) => ({ id: `lv-${q.id}`, label: `${i + 1}. ${short(q.q)}` })) },
-          { id: 'lv-writing', label: 'משימות כתיבה', icon: <PenLine /> },
+          { id: 'en-level', label: 'מבחן רמה', icon: <ClipboardCheck />, },
           { id: 'en-pron', label: 'הגייה', icon: <Headphones /> },
           { id: 'en-friends', label: 'חברים מטעים', icon: <TriangleAlert /> },
           { id: 'en-scen', label: 'תרגול שיחה', icon: <MessagesSquare /> },
@@ -284,7 +312,7 @@ function EnglishWindow({ check }: { check: ReturnType<typeof useEnglish<EnglishL
         content: (
           <div className="grid min-w-0 gap-4 pe-1">
             <Panel title="מבחן רמה" icon={<ClipboardCheck />} className="scroll-mt-4">
-              <div data-spy="en-level"><LevelCheck lc={lc} /></div>
+              <div data-spy="en-level"><LevelCheck lc={lc} stepper /></div>
             </Panel>
             <Panel title="הגייה" icon={<Headphones />} className="scroll-mt-4"><div data-spy="en-pron"><Pronunciation /></div></Panel>
             <Panel title="חברים מטעים" icon={<TriangleAlert />}><div data-spy="en-friends"><FalseFriends /></div></Panel>

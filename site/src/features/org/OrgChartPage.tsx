@@ -15,6 +15,8 @@ import type { OrgData } from './types';
 type View = 'chart' | 'list' | 'table';
 
 const MIN_FIT = 0.8;
+/** the desktop window keeps the whole chart in view down to this size; cards stay readable */
+const MIN_FIT_WIN = 0.6;
 
 const LEAD = 'חברת ביטוח מדומה עם 54 דמויות. לחצו על אדם כדי לראות מה התפקיד שלו עושה ואיפה הדאטה פוגש אותו. אתם המנכ״ל, רק לחוויה.';
 
@@ -88,7 +90,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
   const fitScale = size.w > 0 && size.box > 0 ? Math.min(1, size.box / size.w) : 1;
   const tooWide = fitScale < 0.995;
   // below this the cards turn into specks: the chart then keeps its real size and scrolls sideways
-  const canFit = tooWide && fitScale >= MIN_FIT;
+  const canFit = tooWide && fitScale >= (win ? MIN_FIT_WIN : MIN_FIT);
   // until the person chooses: shrink the chart to fit when that stays readable, else keep real size and scroll
   const zoom = choice ?? 'fit';
   const fitting = view === 'chart' && zoom === 'fit' && canFit;
@@ -228,7 +230,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
           </>
         }
       >
-        <div className={cn('grid min-w-0 items-start gap-4', device === 'desktop' && person && 'xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]')} data-org-layout>
+        <div className="relative min-w-0" style={device === 'desktop' && person ? { minHeight: 'calc(100dvh - 10rem)' } : undefined} data-org-layout>
           <Panel title={`${shown} מתוך ${org.people.length} אנשים`} icon={<Network />} bodyClassName="p-0">
             <div ref={scroller} className={cn('min-w-0 bg-s2 p-3', fitting ? 'overflow-hidden' : 'overflow-x-auto')}>{chartBody}</div>
           </Panel>
@@ -238,8 +240,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
               title={person.name_he}
               icon={<Search />}
               actions={<IconButton label="סגירת הפרטים" size="sm" onClick={() => setSelected(null)}><X /></IconButton>}
-              className="sticky top-0 max-xl:col-span-full"
-              bodyClassName="overflow-y-auto"
+              className="absolute end-0 top-0 z-10 w-96 max-w-full shadow-3"
             >
               <div style={{ maxHeight: 'calc(100dvh - 14rem)' }} className="overflow-y-auto"><PersonDetails person={person} org={org} onSelect={setSelected} /></div>
             </Panel>
