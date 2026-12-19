@@ -6,6 +6,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 - The "חסר לי כאן" composer loads on first open instead of with the shell, so initial JS drops from 186.3 KB to 184.1 KB (budget 186).
+- QA scan (round 6, T4): the appearance form in the avatar menu loads on first open, so initial JS is now 182.0 KB (budget 186). Removed the unused top-bar `appearance` slot and its component (`site/src/features/prefs/AppearanceMenu.tsx` deleted; not linked from lessons).
+
+### Fixed
+- An old link to a meeting or document type that no longer exists (`/org/meeting/<x>`, `/org/document/<x>`) now says it was not found on desktop, instead of silently opening the first one.
 
 ### Added
 - Git module lesson m50-l13, "From commit to production: a CI/CD pipeline around Git" (stages from pull request to release, required checks, path filters, reusable workflows, build once and promote, OIDC), a quiz, and seven glossary terms (continuous-integration, continuous-delivery, continuous-deployment, path-filter, reusable-workflow, build-artifact, oidc-federation). The coverage gate now also links ADR 0028 from m41-l5. No files renamed or removed.
