@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { Check, Code2, Database, FileCode2, Play, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, EmptyState, IconEnter, IconExpand, IsoNode, Page, ProgressRing, SkeletonBlock } from '@/ui';
+import { AppLink, Button, EmptyState, IconEnter, IconExpand, IsoNode, Page, ProgressRing, SkeletonBlock, useMediaQuery } from '@/ui';
 import { cn } from '@/ui/cn';
 import { useProgress as useLessonProgress } from '../lesson/progress';
 import { loadModules, loadSqlProblems, type ModuleDoc } from '../arena/content';
 import { useAsync } from '../arena/useAsync';
 import { useProgress } from '../arena/progress';
 import type { ArenaSummary } from '../arena/problem';
+
+/** Chapters sit in a column beside one wide details panel from this width (below it each chapter opens in place). */
+const MASTER_DETAIL = '(min-width: 80rem)';
 
 /** The six SQL levels are modules m20 to m25 of the content. */
 export const SQL_MODULE = /^m2[0-5]$/;
@@ -59,6 +62,7 @@ export default function SqlAcademyPage() {
 export function Academy({ config }: { config: AcademyConfig }) {
   const [tick, setTick] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
+  const wide = useMediaQuery(MASTER_DETAIL);
   const data = useAsync(`academy:${config.id}:${tick}`, () => loadAcademy(config));
   const progress = useProgress();
   const lessons = useLessonProgress();
@@ -84,9 +88,26 @@ export function Academy({ config }: { config: AcademyConfig }) {
   const percent = allLessons.length ? Math.round((doneLessons / allLessons.length) * 100) : 0;
   const nextLesson = allLessons.find((l) => !lessons.lessons[l.id]?.completed) ?? allLessons[0];
 
+  const chapters: Chapter[] = modules.map((m, index) => {
+    const total = m.lesson_index.length;
+    const done = m.lesson_index.filter((l) => lessons.lessons[l.id]?.completed).length;
+    return {
+      m,
+      index,
+      total,
+      done,
+      pct: total ? Math.round((done / total) * 100) : 0,
+      finished: total > 0 && done === total,
+      mine: problems.filter((p) => p.lessons.some((l) => l.startsWith(`${m.id}-`))),
+    };
+  });
+  const lessonRows = { problems, progress, lessons: lessons.lessons } satisfies RowData;
+  /** beside the details panel one chapter is always selected: the one the next lesson is in */
+  const selectedId = open ?? chapters.find((c) => c.m.lesson_index.some((l) => l.id === nextLesson?.id))?.m.id ?? chapters[0]!.m.id;
+
   return (
     <Page kind="list" className="gap-5 pb-6">
-      <header className="grid gap-3 rounded-xl border border-bd bg-s1 p-4 shadow-1 lg:grid-cols-[minmax(0,var(--container-aside))_minmax(0,1fr)_auto] lg:items-center lg:gap-x-8 lg:px-6">
+      <header className="grid gap-3 rounded-xl border border-bd bg-s1 p-4 shadow-1 lg:grid-cols-[minmax(0,var(--container-aside))_minmax(0,1fr)] lg:items-center lg:gap-x-8 lg:gap-y-4 lg:px-6">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-lg bg-sys-indigo text-on-sys">
             <Icon className="size-7" />
@@ -100,17 +121,17 @@ export function Academy({ config }: { config: AcademyConfig }) {
           <ProgressRing value={percent} label={`התקדמות ב${config.title}`} />
         </div>
         <p className="max-w-prose text-sm text-t2 lg:text-base">{config.intro}</p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 lg:flex-nowrap lg:gap-x-5">
-          <div className="grid gap-1">
-            <span className="text-sm text-t2">
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 lg:col-span-full lg:border-t lg:border-bd lg:pt-4">
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-t2">
+            <span>
               נפתרו {totalSolved} מתוך {problems.length} תרגילים
             </span>
-            <AppLink to={`/arena${config.arenaQuery}`} className="text-sm font-semibold">
+            <AppLink to={`/arena${config.arenaQuery}`} className="font-semibold">
               לכל הזירה
             </AppLink>
-          </div>
+          </p>
           {nextLesson && (
-            <AppLink to={`/lesson/${nextLesson.id}`} className="ms-auto no-underline lg:ms-0">
+            <AppLink to={`/lesson/${nextLesson.id}`} className="ms-auto no-underline">
               <Button
                 variant="secondary"
                 tabIndex={-1}
@@ -131,81 +152,166 @@ export function Academy({ config }: { config: AcademyConfig }) {
         <h2 id="levels" className="px-2 text-sm font-semibold text-t2">
           {config.unit === 'רמה' ? 'פרקים' : 'חלקים'}
         </h2>
-        <ol className="grid-auto m-0 list-none gap-3 p-0 card-xl">
-          {modules.map((m, i) => {
-            const mine = problems.filter((p) => p.lessons.some((l) => l.startsWith(`${m.id}-`)));
-            const total = m.lesson_index.length;
-            const done = m.lesson_index.filter((l) => lessons.lessons[l.id]?.completed).length;
-            const pct = total ? Math.round((done / total) * 100) : 0;
-            const finished = total > 0 && done === total;
-            const isOpen = open === m.id;
-            return (
-              <li key={m.id} className="overflow-hidden rounded-lg border border-bd bg-s1">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`lvl-${m.id}`}
-                  onClick={() => setOpen(isOpen ? null : m.id)}
-                  className="flex min-h-touch w-full items-center gap-3 border-0 bg-transparent p-3 text-start text-t1"
+        {wide ? (
+          <div className="grid grid-cols-[minmax(0,var(--container-aside))_minmax(0,1fr)] items-start gap-4">
+            <ol className="m-0 grid list-none gap-2 p-0">
+              {chapters.map((c) => (
+                <li key={c.m.id} className="overflow-hidden rounded-lg border border-bd bg-s1">
+                  <ChapterButton c={c} Icon={Icon} config={config} pressed={c.m.id === selectedId} controls="lvl-panel" onClick={() => setOpen(c.m.id)} />
+                </li>
+              ))}
+            </ol>
+            {chapters
+              .filter((c) => c.m.id === selectedId)
+              .map((c) => (
+                <section
+                  key={c.m.id}
+                  id="lvl-panel"
+                  aria-labelledby={`lvl-title-${c.m.id}`}
+                  className="cq grid gap-3 rounded-lg border border-bd bg-s1 p-5 sticky top-sticky"
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn('grid size-11 shrink-0 place-items-center rounded-md text-on-sys', finished ? 'bg-sys-green' : 'bg-sys-indigo')}
-                  >
-                    {finished ? <Check className="size-6" strokeWidth={3} /> : <Icon className="size-5.5" />}
-                  </span>
-                  <span className="grid min-w-0 flex-1">
-                    <span className="text-md font-semibold leading-snug">
-                      <IsoNode>{shortTitle(m.title_he)}</IsoNode>
-                    </span>
-                    <span className="text-sm text-t2">{finished ? 'הושלם' : done > 0 ? 'בתהליך' : 'עוד לא התחלת'}</span>
-                  </span>
-                  <ProgressRing small value={pct} label={`התקדמות ב${config.unit} ${i + 1}`} />
-                  <IconExpand open={isOpen} className="size-5 shrink-0 text-t3" />
-                </button>
-                <div id={`lvl-${m.id}`} hidden={!isOpen} className="grid gap-1 border-t border-bd bg-fill-2 p-3">
-                  <p className="px-2 text-sm text-t2">
-                    <IsoNode>{m.summary}</IsoNode>
-                  </p>
-                  <ol className="m-0 grid list-none gap-0.5 p-0">
-                    {m.lesson_index.map((l) => {
-                      const exercises = problems.filter((p) => p.lessons.includes(l.id));
-                      const solved = exercises.filter((p) => progress[p.id]?.passed).length;
-                      return (
-                        <li key={l.id}>
-                          <AppLink
-                            to={`/lesson/${l.id}`}
-                            className="flex min-h-touch items-center justify-between gap-3 rounded-md px-2 py-1.5 text-t1 no-underline hover:bg-fill lg:min-h-ctl"
-                          >
-                            <span className="min-w-0">
-                              <span className="me-2 text-t2">{l.order}.</span>
-                              <IsoNode>{l.title_he}</IsoNode>
-                            </span>
-                            <span className="flex shrink-0 items-center gap-2 text-xs text-t2">
-                              {l.minutes} דק׳
-                              {exercises.length > 0 ? ` · ${solved}/${exercises.length} תרגילים` : ''}
-                              <IconEnter className="size-4 text-t3" />
-                            </span>
-                          </AppLink>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                  {mine.length > 0 && (
-                    <div className="px-2 pt-1">
-                      <AppLink to={`/arena?${config.arenaQuery ? `${config.arenaQuery.slice(1)}&` : ''}m=${m.id}`} className="no-underline">
-                        <Button variant="secondary" size="sm" tabIndex={-1}>
-                          תרגלו את ה{config.unit} {i + 1} בזירה ({mine.length})
-                        </Button>
-                      </AppLink>
-                    </div>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                  <header className="grid gap-1">
+                    <p className="text-sm font-semibold text-t2">
+                      {config.unit} {c.index + 1} · {c.done} מתוך {c.total} שיעורים
+                    </p>
+                    <h3 id={`lvl-title-${c.m.id}`} className="text-xl font-semibold leading-snug">
+                      <IsoNode>{shortTitle(c.m.title_he)}</IsoNode>
+                    </h3>
+                    <p className="max-w-prose text-base text-t2">
+                      <IsoNode>{c.m.summary}</IsoNode>
+                    </p>
+                  </header>
+                  <LessonRows c={c} data={lessonRows} />
+                  <ArenaLink c={c} config={config} />
+                </section>
+              ))}
+          </div>
+        ) : (
+          <ol className="m-0 grid list-none gap-3 p-0">
+            {chapters.map((c) => {
+              const isOpen = open === c.m.id;
+              return (
+                <li key={c.m.id} className="overflow-hidden rounded-lg border border-bd bg-s1">
+                  <ChapterButton c={c} Icon={Icon} config={config} expanded={isOpen} controls={`lvl-${c.m.id}`} onClick={() => setOpen(isOpen ? null : c.m.id)} />
+                  <div id={`lvl-${c.m.id}`} hidden={!isOpen} className="grid gap-1 border-t border-bd bg-fill-2 p-3">
+                    <p className="px-2 text-sm text-t2">
+                      <IsoNode>{c.m.summary}</IsoNode>
+                    </p>
+                    <LessonRows c={c} data={lessonRows} />
+                    <ArenaLink c={c} config={config} className="px-2 pt-1" />
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </section>
     </Page>
+  );
+}
+
+interface Chapter {
+  m: ModuleDoc;
+  index: number;
+  total: number;
+  done: number;
+  pct: number;
+  finished: boolean;
+  /** the arena problems that belong to this chapter */
+  mine: ArenaSummary[];
+}
+
+interface RowData {
+  problems: ArenaSummary[];
+  progress: ReturnType<typeof useProgress>;
+  lessons: ReturnType<typeof useLessonProgress>['lessons'];
+}
+
+/** A chapter row: icon, title, status in words, ring. It expands in place (phone) or selects the details panel (wide). */
+function ChapterButton({
+  c,
+  Icon,
+  config,
+  expanded,
+  pressed,
+  controls,
+  onClick,
+}: {
+  c: Chapter;
+  Icon: typeof Database;
+  config: AcademyConfig;
+  expanded?: boolean;
+  pressed?: boolean;
+  controls: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={expanded}
+      aria-pressed={pressed}
+      aria-controls={controls}
+      onClick={onClick}
+      className={cn(
+        'sel-mark flex min-h-touch w-full items-center gap-3 border-0 p-3 text-start text-t1',
+        pressed ? 'bg-pri-s' : 'bg-transparent',
+      )}
+    >
+      <span aria-hidden="true" className={cn('grid size-11 shrink-0 place-items-center rounded-md text-on-sys', c.finished ? 'bg-sys-green' : 'bg-sys-indigo')}>
+        {c.finished ? <Check className="size-6" strokeWidth={3} /> : <Icon className="size-5.5" />}
+      </span>
+      <span className="grid min-w-0 flex-1">
+        <span className="text-md font-semibold leading-snug">
+          <IsoNode>{shortTitle(c.m.title_he)}</IsoNode>
+        </span>
+        <span className="text-sm text-t2">{c.finished ? 'הושלם' : c.done > 0 ? 'בתהליך' : 'עוד לא התחלת'}</span>
+      </span>
+      <ProgressRing small value={c.pct} label={`התקדמות ב${config.unit} ${c.index + 1}`} />
+      {expanded !== undefined && <IconExpand open={expanded} className="size-5 shrink-0 text-t3" />}
+    </button>
+  );
+}
+
+/** The lessons of one chapter, in order: title, minutes and solved exercises. */
+function LessonRows({ c, data }: { c: Chapter; data: RowData }) {
+  return (
+    <ol className="m-0 grid list-none gap-x-6 gap-y-0.5 p-0 cq-wide:grid-cols-2">
+      {c.m.lesson_index.map((l) => {
+        const exercises = data.problems.filter((p) => p.lessons.includes(l.id));
+        const solved = exercises.filter((p) => data.progress[p.id]?.passed).length;
+        return (
+          <li key={l.id}>
+            <AppLink
+              to={`/lesson/${l.id}`}
+              className="flex min-h-touch items-center justify-between gap-3 rounded-md px-2 py-1.5 text-t1 no-underline hover:bg-fill lg:min-h-ctl"
+            >
+              <span className="min-w-0">
+                <span className="me-2 text-t2">{l.order}.</span>
+                <IsoNode>{l.title_he}</IsoNode>
+              </span>
+              <span className="flex shrink-0 items-center gap-2 text-sm text-t2">
+                {l.minutes} דק׳
+                {exercises.length > 0 ? ` · ${solved}/${exercises.length} תרגילים` : ''}
+                {data.lessons[l.id]?.completed && <Check aria-label="הושלם" className="size-4 text-ok" strokeWidth={3} />}
+                <IconEnter className="size-4 text-t3" />
+              </span>
+            </AppLink>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function ArenaLink({ c, config, className }: { c: Chapter; config: AcademyConfig; className?: string }) {
+  if (c.mine.length === 0) return null;
+  return (
+    <div className={className}>
+      <AppLink to={`/arena?${config.arenaQuery ? `${config.arenaQuery.slice(1)}&` : ''}m=${c.m.id}`} className="no-underline">
+        <Button variant="secondary" size="sm" tabIndex={-1}>
+          תרגלו את ה{config.unit} {c.index + 1} בזירה ({c.mine.length})
+        </Button>
+      </AppLink>
+    </div>
   );
 }

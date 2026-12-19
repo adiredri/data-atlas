@@ -34,6 +34,23 @@ const CROSS_VIS: Record<string, { icon: ReactNode; tone: TileTone }> = {
 export const visOf = (m: PathModule) => (m.cross ? (CROSS_VIS[m.id] ?? STAGE_VIS.cross!) : (STAGE_VIS[m.stage] ?? STAGE_VIS.entry!));
 
 export type StageState = 'done' | 'current' | 'upcoming';
+
+/** The node of a stage on the line. The shape tells the state without colour: a check (done), a filled dot with a halo (current), an empty ring (upcoming). */
+function StageNode({ state, selected }: { state: StageState; selected?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'grid size-8 shrink-0 place-items-center rounded-full border-2',
+        state === 'done' ? 'border-ok bg-ok text-on-sys' : state === 'current' ? 'border-pri bg-pri ring-4 ring-pri-m' : 'border-t3 bg-s1',
+        selected && state !== 'current' && 'ring-4 ring-pri-m',
+      )}
+    >
+      {state === 'done' && <Check className="size-4.5" strokeWidth={3.4} />}
+      {state === 'current' && <span className="size-2.5 rounded-full bg-on-pri" />}
+    </span>
+  );
+}
 export function stageState(c: MapColumn, currentModuleId: string | null): StageState {
   const built = c.stations.filter((s) => s.state !== 'soon');
   if (built.length > 0 && built.every((s) => s.state === 'done')) return 'done';
@@ -59,18 +76,10 @@ export function StageStepper({ columns, current, selected, onSelect, bare = fals
         const isSel = c.stage.id === selected;
         return (
           <li key={c.stage.id} className="relative flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-            {i < columns.length - 1 && <span aria-hidden="true" className={cn('absolute start-1/2 top-3 h-0.5 w-full rounded-full', st === 'done' ? 'bg-ok' : 'bg-fill')} />}
+            {i < columns.length - 1 && <span aria-hidden="true" className={cn('absolute start-1/2 top-4 h-1 w-full -translate-y-1/2 rounded-full', st === 'done' ? 'bg-ok' : 'bg-fill')} />}
             <button type="button" onClick={() => onSelect(c.stage.id)} aria-current={isSel ? 'step' : undefined} className="relative z-10 grid justify-items-center gap-2 motion-spring">
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'grid size-6 place-items-center rounded-full border-2',
-                  st === 'done' ? 'border-ok bg-ok text-on-sys' : st === 'current' ? 'border-pri bg-pri ring-4 ring-pri-m' : 'border-t3 bg-s1',
-                )}
-              >
-                {st === 'done' && <Check className="size-3.5" strokeWidth={3.4} />}
-              </span>
-              <span className={cn('text-base leading-tight', isSel || st === 'current' ? 'font-bold text-t1' : 'font-semibold text-t2')}>
+              <StageNode state={st} selected={isSel} />
+              <span className={cn('text-md leading-tight', isSel || st === 'current' ? 'font-bold text-t1' : 'font-semibold text-t2')}>
                 שלב {c.index} · {c.stage.he}
               </span>
               <span className="text-sm text-t2">
@@ -168,14 +177,14 @@ export function LessonList({ module: m, p, nextLessonId }: { module: PathModule;
 }
 
 function LessonMark({ state, next, index }: { state: 'new' | 'inprogress' | 'done'; next: boolean; index: number }) {
-  if (state === 'done') return <DoneCheck className="size-6 bg-pri" />;
+  if (state === 'done') return <DoneCheck className="size-7 bg-pri" />;
   if (next) return (
-      <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-pri text-on-pri">
-        <Play className="size-3 fill-current" />
+      <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-pri text-on-pri">
+        <Play className="size-3.5 fill-current" />
       </span>
     );
   return (
-    <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full border-2 border-t3 text-xs font-semibold text-t2">
+    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-t3 text-sm font-semibold text-t2">
       {index}
     </span>
   );
@@ -193,7 +202,7 @@ export function ModuleAccordion({ s, p, nextLessonId, open, onToggle }: { s: Sta
           <b className="line-clamp-2 leading-snug">
             <IsoNode>{s.module.title_he}</IsoNode>
           </b>
-          <span className="block text-xs text-t2">{s.module.built && s.total ? `${s.total} שיעורים` : 'בקרוב'}</span>
+          <span className="block text-sm text-t2">{s.module.built && s.total ? `${s.total} שיעורים` : 'בקרוב'}</span>
         </span>
         <ModuleProgress s={s} />
         <IconExpand open={open} className="size-5 shrink-0 text-t3" />
@@ -206,10 +215,10 @@ export function ModuleAccordion({ s, p, nextLessonId, open, onToggle }: { s: Sta
                 <AppLink to={`/lesson/${l.id}`} className="flex min-h-touch items-center gap-3.5 px-4 py-2 text-t1 no-underline">
                   <LessonMark state={statusOf(p.lessons[l.id])} next={l.id === nextLessonId} index={i + 1} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">
+                    <span className="line-clamp-2 block font-medium leading-snug">
                       <IsoNode>{l.title_he}</IsoNode>
                     </span>
-                    {l.id === nextLessonId && <span className="block text-xs text-t2">אתה כאן</span>}
+                    {l.id === nextLessonId && <span className="block text-sm text-t2">אתה כאן</span>}
                   </span>
                   <IconEnter className="size-5 shrink-0 text-t3" />
                 </AppLink>
@@ -236,17 +245,12 @@ export function StageTimeline({ columns, cross, current, p, nextLessonId, select
         return (
           <li key={c.stage.id} className="relative grid gap-3 ps-0">
             <button type="button" aria-expanded={open} onClick={() => setOpenStage((o) => ({ ...o, [c.stage.id]: !open }))} className="flex min-h-touch items-center gap-3 text-start">
-              <span
-                aria-hidden="true"
-                className={cn('grid size-6 shrink-0 place-items-center rounded-full border-2', st === 'done' ? 'border-ok bg-ok text-on-sys' : st === 'current' ? 'border-pri bg-pri ring-4 ring-pri-m' : 'border-t3 bg-s1')}
-              >
-                {st === 'done' && <Check className="size-3.5" strokeWidth={3.4} />}
-              </span>
+              <StageNode state={st} />
               <span className="min-w-0 flex-1">
                 <b className={cn('text-md', st === 'upcoming' && 'text-t2')}>
                   שלב {c.index} · {c.stage.he}
                 </b>
-                <span className="block text-xs text-t2">
+                <span className="block text-sm text-t2">
                   {st === 'current' ? `${done} מתוך ${c.stations.length} · עכשיו` : `${c.stations.length} פרקים`}
                 </span>
               </span>
@@ -273,7 +277,7 @@ export function StageTimeline({ columns, cross, current, p, nextLessonId, select
             <Tile icon={STAGE_VIS.cross!.icon} tone="gray" size="s" className="rounded-full" />
             <span className="min-w-0 flex-1">
               <b className="text-md">נושאים חוצים</b>
-              <span className="block text-xs text-t2">{cross.length} פרקים שעוברים דרך כל השלבים</span>
+              <span className="block text-sm text-t2">{cross.length} פרקים שעוברים דרך כל השלבים</span>
             </span>
             <ChevronDown aria-hidden="true" className={cn('size-5 text-t3 transition-transform duration-300 ease-spring', openCross ? 'rotate-0' : 'rotate-90')} />
           </button>
