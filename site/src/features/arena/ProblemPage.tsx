@@ -15,8 +15,6 @@ import {
   ProgressBar,
   ResultPanel,
   SegmentedControl,
-  Splitter,
-  useStoredSize,
   Page,
   PhoneNavBar,
   Sheet,
@@ -25,6 +23,7 @@ import {
   Tabs,
   useDevice,
 } from '@/ui';
+import { Splitter, useStoredSize } from '@/ui/Splitter';
 import type { Params } from '@/app/router';
 import { loadArenaProblems, loadProblemDataset, loadTermNames } from './content';
 import { pythonProgressLabel } from './pythonHost';
