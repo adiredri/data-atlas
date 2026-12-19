@@ -291,6 +291,7 @@
   --spacing-tabbar: 3.5rem;
   --spacing-topbar: 3.5rem;
   --spacing-sticky: calc(var(--spacing-topbar) + 0.75rem); /* where a sticky pane stops under the top bar */
+  --spacing-editor: 15rem; /* the editor's default body height on a wide problem page (about 8 lines), so it is not a 4-line strip over an empty result */
   --spacing-pane-h: calc(100dvh - var(--spacing-topbar) - 1.5rem); /* the tallest a sticky pane can be and still fit on screen */
   --spacing-sheet-half: 55dvh;
   --spacing-sheet-full: 92dvh;
@@ -482,6 +483,25 @@
   &:has(:focus-visible) {
     outline: var(--bw-strong) solid var(--pri);
     outline-offset: var(--lift);
+  }
+}
+/* scroll-x: a sideways-scrolling box whose scrollbar stays visible (overlay bars hide on macOS and phones), thin and in a muted ink,
+   so a wide table says that it scrolls. Use it with `overflow-x-auto` content: tables, result grids, code. */
+@utility scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--t3) var(--fill);
+  &::-webkit-scrollbar {
+    height: 0.625rem;
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--fill);
+    border-radius: 999px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--t3);
+    border-radius: 999px;
+    border: 2px solid var(--fill);
   }
 }
 @utility sel-mark {

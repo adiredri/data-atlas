@@ -8,9 +8,14 @@ import type { HubData } from './types';
 
 const DEFAULT = 'gold.agent_commission_summary';
 
+/** Where a long table name may wrap: after a dot or an underscore, so the full name stays readable. */
+const breakable = (k: string) => k.split(/(?<=[._])/).flatMap((part, i) => (i === 0 ? [part] : [<wbr key={i} />, part]));
+/** Characters of a table name that fit on one line of a box. */
+const LINE = 20;
+
 function Graph({ d, sel, onPick }: { d: HubData; sel: string; onPick: (k: string) => void }) {
   const { byKey } = tableIndex(d);
-  const { nodes, edges, up, down } = useMemo(() => {
+  const { nodes, edges, up, down, nodeH } = useMemo(() => {
     const up = closure(byKey, sel, 'upstream');
     const down = closure(byKey, sel, 'downstream');
     const keep = new Set([sel, ...up, ...down]);
@@ -26,18 +31,19 @@ function Graph({ d, sel, onPick }: { d: HubData; sel: string; onPick: (k: string
         tone: k === sel ? 'pri' : t?.layer === 'gold' ? 'warn' : 'plain',
         render: (
           <>
-            <Ltr mono className="truncate text-xs font-semibold">{k}</Ltr>
-            <span className="text-xs text-t2">{t?.layer ? LAYERS.find((l) => l.id === t.layer)?.label : ''}</span>
+            <Ltr mono className="text-sm font-semibold leading-tight [overflow-wrap:anywhere]">{breakable(k)}</Ltr>
+            <span className="text-sm text-t2">{t?.layer ? LAYERS.find((l) => l.id === t.layer)?.label : ''}</span>
           </>
         ),
       };
     });
-    return { nodes, edges, up, down };
+    const lines = Math.max(1, ...[...keep].map((k) => Math.ceil(k.length / LINE)));
+    return { nodes, edges, up, down, nodeH: 18 + lines * 19 + 22 };
   }, [byKey, sel]);
   return (
     <>
-      <Dag nodes={nodes} edges={edges} nodeW={272} nodeH={50} gapX={48} gapY={10} label={`גרף שושלת של ${sel}`} onSelect={onPick} />
-      <p className="text-sm text-t2">הגרף זז הצידה כשהוא רחב. לחיצה על טבלה בגרף בוחרת אותה במקום הטבלה הנוכחית. {up.length} טבלאות במעלה הזרם, {down.length} במורד.</p>
+      <Dag nodes={nodes} edges={edges} nodeW={228} nodeH={nodeH} gapX={40} gapY={12} label={`גרף שושלת של ${sel}`} onSelect={onPick} />
+      <p className="text-sm text-t2">החיצים מראים לאן הנתונים זורמים: מהמקורות (מימין) אל הטבלה שנבנית מהם (משמאל). הגרף זז הצידה כשהוא רחב. לחיצה על טבלה בגרף בוחרת אותה במקום הטבלה הנוכחית. {up.length} טבלאות במעלה הזרם, {down.length} במורד.</p>
       <div className="grid gap-4 lg:grid-cols-2">
         <Section id="upstream" title="במעלה הזרם: ממה היא נבנית">
           <div className="flex flex-wrap gap-1.5">{up.length ? up.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />) : <span className="text-sm text-t2">אין. זה מקור.</span>}</div>

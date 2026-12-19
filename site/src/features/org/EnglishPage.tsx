@@ -67,19 +67,24 @@ function LevelCheck({ lc }: { lc: EnglishLevelCheck }) {
 
   return (
     <div className="grid min-w-0 max-w-page gap-5">
-      <p className="text-md"><IsoNode>{lc.intro_he}</IsoNode></p>
+      <p className="max-w-prose text-md"><IsoNode>{lc.intro_he}</IsoNode></p>
       {level && (
         <Callout kind="tip" title={`הרמה שלך: ${LEVEL_LABEL[level]}`}>
           <IsoNode>{`${lc.levels[level]} תשובות נכונות. תרחישי התרגול ייפתחו ברמה הזו.`}</IsoNode>
         </Callout>
       )}
-      {closed.map((q, i) => (
-        <Question key={q.id} q={q} n={i + 1} chosen={answers[q.id]} onPick={(k) => setAnswers((a) => ({ ...a, [q.id]: k }))} />
-      ))}
-      <Section id="writing" title="כתיבה" hint="שתי משימות כתיבה. הן לא נספרות בציון, ואפשר לבדוק את עצמכם מול המחוון.">
-        {writing.map((q) => (
-          <WritingTask key={q.id} q={q} />
+      {/* two columns from 1024px: a question never stretches into a 1000px stripe, and the answer states stay inside their own card */}
+      <div className="grid min-w-0 gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-start">
+        {closed.map((q, i) => (
+          <Question key={q.id} q={q} n={i + 1} chosen={answers[q.id]} onPick={(k) => setAnswers((a) => ({ ...a, [q.id]: k }))} />
         ))}
+      </div>
+      <Section id="writing" title="כתיבה" hint="שתי משימות כתיבה. הן לא נספרות בציון, ואפשר לבדוק את עצמכם מול המחוון.">
+        <div className="grid min-w-0 gap-3 lg:grid-cols-2 lg:items-start">
+          {writing.map((q) => (
+            <WritingTask key={q.id} q={q} />
+          ))}
+        </div>
       </Section>
       <div className="flex flex-wrap items-center gap-3">
         <Button disabled={!done} onClick={finish}>חשב את הרמה שלי</Button>
@@ -96,7 +101,7 @@ function Question({ q, n, chosen, onPick }: { q: LevelQuestion; n: number; chose
     return i === chosen ? (right ? 'correct' : 'wrong') : right ? 'correct' : 'idle';
   };
   return (
-    <fieldset className="grid gap-2 border-0 p-0">
+    <fieldset className="m-0 grid min-w-0 content-start gap-2 border-0 p-0">
       <legend className="mb-1 text-md font-semibold [overflow-wrap:anywhere]"><span className="text-t2">{n}. </span><IsoNode>{q.q}</IsoNode></legend>
       {q.passage && <blockquote className="m-0 rounded-md border border-bd bg-s2 p-3 text-sm" dir="ltr"><Ltr>{q.passage}</Ltr></blockquote>}
       {q.say && (
@@ -124,7 +129,7 @@ function WritingTask({ q }: { q: LevelQuestion }) {
       <p className="font-semibold"><IsoNode>{q.q}</IsoNode></p>
       <label className="grid gap-1 text-sm">
         <span className="sr-only">התשובה שלך באנגלית</span>
-        <textarea dir="ltr" value={text} onChange={(e) => setText(e.target.value)} rows={4} className="w-full rounded-md border border-bd bg-s1 p-2 text-sm text-t1" />
+        <textarea dir="ltr" value={text} onChange={(e) => setText(e.target.value)} rows={5} className="w-full rounded-md border border-t3 bg-s1 p-2.5 text-md text-t1" />
       </label>
       <details>
         <summary className="cursor-pointer text-sm font-semibold">מחוון לבדיקה עצמית</summary>
@@ -145,7 +150,7 @@ function Pronunciation() {
       {(p) => (
         <div className="grid min-w-0 max-w-page gap-3">
           <p className="text-md"><IsoNode>{p.intro_he}</IsoNode></p>
-          <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
+          <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {p.items.map((it) => (
               <li key={it.id} className="flex items-start justify-between gap-2 rounded-md border border-bd bg-s1 p-2.5">
                 <span className="grid gap-0.5 text-sm">
@@ -170,7 +175,7 @@ function FalseFriends() {
       {(f) => (
         <div className="grid min-w-0 max-w-page gap-3">
           <p className="text-md"><IsoNode>{f.intro_he}</IsoNode></p>
-          <ul className="m-0 grid list-none gap-2 p-0">
+          <ul className="m-0 grid list-none gap-2 p-0 lg:grid-cols-2 lg:items-start">
             {f.items.map((it) => (
               <li key={it.id} className="grid gap-1 rounded-md border border-bd bg-s1 p-3 text-sm">
                 <p className="flex flex-wrap items-center gap-2"><Ltr className="text-md font-semibold">{it.en}</Ltr><Badge tone="warn">{`לא: ${it.trap}`}</Badge><SpeakButton text={it.en} /></p>
@@ -209,7 +214,7 @@ function Scenarios() {
             onValueChange={(v) => setLevel(v as RoleplayLevel)}
             items={(['simple', 'normal', 'advanced'] as const).map((l) => ({ value: l, label: LEVEL_LABEL[l] }))}
           />
-          <ul className="m-0 grid list-none gap-3 p-0">
+          <ul className="m-0 grid list-none gap-3 p-0 lg:grid-cols-2 lg:items-start">
             {s.items.map((sc) => (
               <li key={sc.id} className="grid gap-2 rounded-lg border border-bd bg-s1 p-4 text-sm">
                 <h3 className="text-md font-semibold"><IsoNode>{sc.title_he}</IsoNode></h3>

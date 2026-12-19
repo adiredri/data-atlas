@@ -6,12 +6,14 @@ import type { Division, OrgData, Person, RoleCard } from './types';
 
 const H = ({ children }: { children: string }) => <h3 className="text-md font-semibold"><IsoNode>{children}</IsoNode></h3>;
 
-/** What a role does: the card that is the same on the org chart panel and on the role page. */
-export function RoleBody({ role, org, className }: { role: RoleCard; org: OrgData; className?: string }) {
-  return (
-    <div className={cn('grid min-w-0 gap-4', className)}>
+/**
+ * What a role does: the card that is the same on the org chart panel and on the role page.
+ * `split` (the role page on a wide screen) puts the story on the start side and the quick facts beside it.
+ */
+export function RoleBody({ role, org, className, split = false }: { role: RoleCard; org: OrgData; className?: string; split?: boolean }) {
+  const storyA = (
+    <>
       <p className="text-md"><IsoNode>{role.summary}</IsoNode></p>
-
       <section className="grid gap-1.5" aria-label="יום בחיי התפקיד">
         <H>יום בחיי התפקיד</H>
         {role.day_hours && role.day_hours.length === role.day.length ? (
@@ -36,35 +38,10 @@ export function RoleBody({ role, org, className }: { role: RoleCard; org: OrgDat
         )}
       </section>
 
-      <section className="grid gap-1.5" aria-label="כלים">
-        <H>כלים</H>
-        <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-          {role.tools.map((t) => (
-            <li key={t}><Badge><IsoNode>{t}</IsoNode></Badge></li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="grid gap-1.5" aria-label="עובד עם">
-        <H>עובד עם</H>
-        <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-          {role.works_with.map((w) => {
-            const other = org.roles.get(w);
-            return (
-              <li key={w}>
-                <AppLink to={`/org/role/${w}`} className="inline-flex min-h-ctl-sm items-center rounded-full bg-fill px-3.5 text-sm text-t1 no-underline hover:bg-pri-s">
-                  <IsoNode>{other?.he ?? w}</IsoNode>
-                </AppLink>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <Callout kind="tip" title="איפה הדאטה פוגש אותם">
-        <IsoNode>{role.data_meets}</IsoNode>
-      </Callout>
-
+    </>
+  );
+  const storyB = (
+    <>
       <section className="grid gap-1.5" aria-label="נקודות חיכוך">
         <H>נקודות חיכוך נפוצות</H>
         <ul className="m-0 grid list-disc gap-1 ps-5 text-sm">
@@ -95,6 +72,43 @@ export function RoleBody({ role, org, className }: { role: RoleCard; org: OrgDat
         </ul>
       </section>
 
+    </>
+  );
+  const factsA = (
+    <>
+      <section className="grid gap-1.5" aria-label="כלים">
+        <H>כלים</H>
+        <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+          {role.tools.map((t) => (
+            <li key={t}><Badge><IsoNode>{t}</IsoNode></Badge></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="grid gap-1.5" aria-label="עובד עם">
+        <H>עובד עם</H>
+        <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+          {role.works_with.map((w) => {
+            const other = org.roles.get(w);
+            return (
+              <li key={w}>
+                <AppLink to={`/org/role/${w}`} className="inline-flex min-h-ctl-sm items-center rounded-full bg-fill px-3.5 text-sm text-t1 no-underline hover:bg-pri-s">
+                  <IsoNode>{other?.he ?? w}</IsoNode>
+                </AppLink>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <Callout kind="tip" title="איפה הדאטה פוגש אותם">
+        <IsoNode>{role.data_meets}</IsoNode>
+      </Callout>
+
+    </>
+  );
+  const links = (
+    <>
       <div className="flex flex-wrap gap-3 text-sm">
         {role.term && (
           <AppLink to={`/term/${role.term}`} className="inline-flex items-center gap-1 text-pri-ink">
@@ -107,6 +121,28 @@ export function RoleBody({ role, org, className }: { role: RoleCard; org: OrgDat
           </span>
         )}
       </div>
+    </>
+  );
+  if (split) {
+    return (
+      <div className={cn('grid min-w-0 gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1fr)_var(--container-aside)] lg:items-start', className)}>
+        <div className="grid min-w-0 gap-4">
+          {storyA}
+          {storyB}
+        </div>
+        <div className="grid min-w-0 gap-4 lg:border-s lg:border-bd lg:ps-6">
+          {factsA}
+          {links}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className={cn('grid min-w-0 gap-4', className)}>
+      {storyA}
+      {factsA}
+      {storyB}
+      {links}
     </div>
   );
 }
@@ -128,7 +164,7 @@ export function PersonDetails({ person, org, onSelect }: { person: Person; org: 
             <IsoNode>{role?.he ?? person.role}</IsoNode>
             {role && <> · <Ltr>{role.en}</Ltr></>}
           </p>
-          {division && <Chip domain={divisionDomain(division.slug)}>{division.he}</Chip>}
+          {division && <Chip domain={divisionDomain(division.slug)} className="w-fit">{division.he}</Chip>}
         </div>
       </div>
       <p className="text-sm"><IsoNode>{person.bio_he}</IsoNode></p>

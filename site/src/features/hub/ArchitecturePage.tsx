@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AppLink, IsoNode, Ltr, ToolLogo, cn } from '@/ui';
-import { CodeLink, HubPage, Section, TableChipLink } from './HubFrame';
+import { CodeLink, HubPage, MainAside, Section, TableChipLink } from './HubFrame';
 import { iconFor } from './icons';
 import { tableIndex } from './lib';
 import type { ArchNode, HubData } from './types';
@@ -19,7 +19,7 @@ function NodeButton({ n, on, onPick }: { n: ArchNode; on: boolean; onPick: (id: 
       <ToolLogo name={n.title} icon={iconFor(n.icon)} className="size-9" />
       <span className="grid min-w-0 gap-0.5">
         <b className="text-sm font-semibold"><IsoNode>{n.title}</IsoNode></b>
-        <span className="text-xs text-t2"><IsoNode>{n.sub}</IsoNode></span>
+        <span className="text-sm text-t2"><IsoNode>{n.sub}</IsoNode></span>
       </span>
     </button>
   );
@@ -28,6 +28,7 @@ function NodeButton({ n, on, onPick }: { n: ArchNode; on: boolean; onPick: (id: 
 function Detail({ n, d }: { n: ArchNode; d: HubData }) {
   const { byKey } = tableIndex(d);
   const adrs = new Map(d.adrs.map((a) => [a.id, a]));
+  const hasAside = Boolean(n.tables?.length || n.code?.length || n.adrs?.length);
   return (
     <section aria-label={`פרטים: ${n.title}`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-pri bg-s1 p-4 lg:p-5">
       <div className="flex items-center gap-3">
@@ -37,40 +38,49 @@ function Detail({ n, d }: { n: ArchNode; d: HubData }) {
           <span className="text-sm text-t2"><IsoNode>{n.sub}</IsoNode></span>
         </div>
       </div>
-      <p className="max-w-prose text-md"><IsoNode>{n.text}</IsoNode></p>
-      {!!n.tables?.length && (
-        <div className="grid gap-1.5">
-          <b className="text-sm">טבלאות</b>
-          <div className="flex flex-wrap gap-1.5">{n.tables.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />)}</div>
-        </div>
-      )}
-      {!!n.code?.length && (
-        <div className="grid gap-1.5">
-          <b className="text-sm">הקוד</b>
-          <ul className="m-0 grid list-none gap-1 p-0 text-sm">
-            {n.code.map((c) => (
-              <li key={c.path} className="flex flex-wrap items-center gap-2">
-                <span className="text-t2"><IsoNode>{c.label}</IsoNode></span>
-                <CodeLink to={{ path: c.path }} label={c.path} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {!!n.adrs?.length && (
-        <div className="grid gap-1.5">
-          <b className="text-sm">החלטות</b>
-          <ul className="m-0 grid list-none gap-1 p-0 text-sm">
-            {n.adrs.map((a) => (
-              <li key={a}>
-                <AppLink to={`/hub/adrs#adr-${a}`} className="text-pri-ink">
-                  <Ltr>{a}</Ltr> · <IsoNode>{adrs.get(a)?.title ?? ''}</IsoNode>
-                </AppLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <MainAside
+        aside={
+          hasAside ? (
+            <>
+              {!!n.tables?.length && (
+                <div className="grid gap-1.5">
+                  <b className="text-sm">טבלאות</b>
+                  <div className="flex flex-wrap gap-1.5">{n.tables.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />)}</div>
+                </div>
+              )}
+              {!!n.code?.length && (
+                <div className="grid gap-1.5">
+                  <b className="text-sm">הקוד</b>
+                  <ul className="m-0 grid list-none gap-1 p-0 text-sm">
+                    {n.code.map((c) => (
+                      <li key={c.path} className="flex flex-wrap items-center gap-2">
+                        <span className="text-t2"><IsoNode>{c.label}</IsoNode></span>
+                        <CodeLink to={{ path: c.path }} label={c.path} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {!!n.adrs?.length && (
+                <div className="grid gap-1.5">
+                  <b className="text-sm">החלטות</b>
+                  <ul className="m-0 grid list-none gap-1 p-0 text-sm">
+                    {n.adrs.map((a) => (
+                      <li key={a}>
+                        <AppLink to={`/hub/adrs#adr-${a}`} className="text-pri-ink">
+                          <Ltr>{a}</Ltr> · <IsoNode>{adrs.get(a)?.title ?? ''}</IsoNode>
+                        </AppLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
+          ) : null
+        }
+      >
+        <p className="max-w-prose text-md"><IsoNode>{n.text}</IsoNode></p>
+      </MainAside>
     </section>
   );
 }
@@ -84,13 +94,13 @@ export default function ArchitecturePage() {
         const sel = all.find((n) => n.id === pick) ?? d.architecture.nodes[0];
         return (
           <>
-            <Section id="flow" title="הדרך של הנתונים">
+            <Section id="flow" title="הדרך של הנתונים" hint="הנתונים זורמים מימין לשמאל: ממקורות הנתונים, דרך השכבות, ועד ההגשה. המספרים מראים את הסדר.">
               <div className="grid gap-4 lg:grid-cols-5">
-                {d.architecture.columns.map((c) => (
+                {d.architecture.columns.map((c, i) => (
                   <div key={c.id} className="grid content-start gap-2 rounded-lg bg-s2 p-2.5">
                     <div className="grid gap-0.5 px-1">
-                      <h3 className="text-sm font-semibold"><IsoNode>{c.title}</IsoNode></h3>
-                      <p className="text-xs text-t2"><IsoNode>{c.note}</IsoNode></p>
+                      <h3 className="text-sm font-semibold"><span aria-hidden="true" className="me-1.5 text-t2">{i + 1}.</span><IsoNode>{c.title}</IsoNode></h3>
+                      <p className="text-sm text-t2"><IsoNode>{c.note}</IsoNode></p>
                     </div>
                     {d.architecture.nodes.filter((n) => n.column === c.id).map((n) => (
                       <NodeButton key={n.id} n={n} on={sel?.id === n.id} onPick={setPick} />

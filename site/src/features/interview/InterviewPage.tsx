@@ -40,14 +40,14 @@ export default function InterviewPage() {
           <RolePicker variant="menu" roles={list} value={role.id} onChange={setRoleId} />
         </Section>
         <section aria-label="מוכנות" className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">
-          <Panel>
+          <Panel className="content-start">
             <b className="text-xl [direction:ltr] [text-align:start] rtl:text-end">{readiness.percent}%</b>
             <span className="text-sm text-t2">
               מוכנות ל{role.he}, מתוך יעד של {role.target ?? 80}%. היא מחושבת מרמות השליטה שלכם במיומנויות שהתפקיד דורש.
             </span>
             <MissingList role={role} readiness={readiness} />
           </Panel>
-          <Panel>
+          <Panel className="content-start">
             <h3 className="text-md font-semibold">ראיון מדומה של 45 דקות</h3>
             <p className="text-sm text-t2">שלושה שלבים: חימום, שאלות ליבה, תכנון ואנשים. השאלות נבחרות לפי התפקיד ונקודות החולשה שלכם.</p>
             <p className="text-sm text-t2">ראיונות שסיימתם: {mocks}</p>
@@ -59,7 +59,7 @@ export default function InterviewPage() {
         <Section id="rounds" title={`${rounds.length} סבבים שמראיינים ל${role.he} שואלים`} hint={`${total} שאלות בבנק, כולן עם תשובה לדוגמה ומחוון.`}>
           <ul className="grid-auto m-0 list-none gap-3 p-0 card-xl">
             {rounds.map((r) => (
-              <li key={r.id} className="grid gap-1.5 rounded-lg border border-bd bg-s1 p-3.5">
+              <li key={r.id} className="grid content-start gap-2 rounded-lg border border-bd bg-s1 p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-md font-semibold">
                     <IsoNode>{r.he}</IsoNode>

@@ -1,6 +1,6 @@
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { AppLink, Callout, CardShell, IsoNode, Ltr } from '@/ui';
-import { NotFound, OrgPage, Section } from './OrgFrame';
+import { LINK_PILL_BRAND, NotFound, OrgPage, Section } from './OrgFrame';
 import type { Params } from '@/app/router';
 
 export function DocumentsPage() {
@@ -30,25 +30,27 @@ export function DocumentPage({ params }: { params: Params }) {
         const d = org.documents.find((x) => x.slug === params.id);
         if (!d) return <NotFound what="את המסמך" />;
         const List = ({ items }: { items: string[] }) => (
-          <ul className="m-0 grid list-disc gap-1 ps-5 text-sm">
+          <ul className="m-0 grid list-disc gap-1.5 ps-5 text-md">
             {items.map((i) => (
               <li key={i}><IsoNode>{i}</IsoNode></li>
             ))}
           </ul>
         );
         return (
-          <article className="grid min-w-0 gap-5">
-            <div className="grid gap-1">
+          <article className="grid min-w-0 gap-6">
+            <div className="grid max-w-prose gap-1.5">
               <h2 className="text-xl font-semibold"><IsoNode>{d.he}</IsoNode> · <Ltr>{d.en}</Ltr></h2>
               <p className="text-md"><IsoNode>{d.what}</IsoNode></p>
               <p className="text-sm text-t2"><IsoNode>{`כותב: ${d.author}. מתי: ${d.when}.`}</IsoNode></p>
             </div>
-            <Section id="contents" title="מה בתוכו"><List items={d.contents} /></Section>
-            <Callout kind="trap" title="טעויות נפוצות"><List items={d.mistakes} /></Callout>
-            <div className="flex flex-wrap gap-3 text-sm">
-              {d.template && <AppLink to={`/org/templates#${d.template}`} className="text-pri-ink">לתבנית להורדה</AppLink>}
+            <div className="grid min-w-0 gap-6 lg:grid-cols-2 lg:items-start lg:gap-8">
+              <Section id="contents" title="מה בתוכו"><List items={d.contents} /></Section>
+              <Callout kind="trap" title="טעויות נפוצות"><List items={d.mistakes} /></Callout>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              {d.template && <AppLink to={`/org/templates#${d.template}`} className={LINK_PILL_BRAND}>לתבנית להורדה</AppLink>}
               {d.repo && (
-                <a href={d.repo.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-pri-ink">
+                <a href={d.repo.url} target="_blank" rel="noreferrer" className={LINK_PILL_BRAND}>
                   דוגמה בריפו: <Ltr mono className="text-sm">{d.repo.path}</Ltr> <ExternalLink aria-hidden="true" className="size-3.5" />
                   <span className="sr-only">(נפתח ב־GitHub)</span>
                 </a>

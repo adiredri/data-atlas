@@ -1,5 +1,5 @@
 import { AppLink, Chip, IsoNode, Ltr } from '@/ui';
-import { HubPage, TableChipLink } from './HubFrame';
+import { HubPage, MainAside, TableChipLink } from './HubFrame';
 import { GITHUB, tableIndex } from './lib';
 
 export default function HistoryPage() {
@@ -24,23 +24,32 @@ export default function HistoryPage() {
                     </div>
                     <p className="max-w-prose text-sm"><IsoNode>{p.summary}</IsoNode></p>
                     {prs.map((h) => (
-                      <div key={h.pr} className="grid gap-1.5 rounded-lg border border-bd bg-s1 p-3">
-                        <div className="flex flex-wrap items-center gap-2 text-sm">
-                          <a href={`${GITHUB}/pull/${h.pr}`} target="_blank" rel="noreferrer" className="font-semibold text-pri-ink">
-                            <Ltr>PR #{h.pr}</Ltr><span className="sr-only"> (נפתח ב־GitHub)</span>
-                          </a>
-                          <span className="text-xs text-t2" dir="ltr">{h.date}</span>
-                        </div>
-                        <b className="text-sm"><IsoNode>{h.title}</IsoNode></b>
-                        <p className="max-w-prose text-sm text-t2"><IsoNode>{h.summary}</IsoNode></p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {h.adrs?.map((a) => (
-                            <AppLink key={a} to={`/hub/adrs#adr-${a}`} className="inline-flex items-center rounded-full border border-bd bg-s2 px-2.5 py-0.5 text-sm text-t1 no-underline">
-                              החלטה <Ltr>{a}</Ltr>
-                            </AppLink>
-                          ))}
-                          {h.tables?.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />)}
-                        </div>
+                      <div key={h.pr} className="rounded-lg border border-bd bg-s1 p-3.5">
+                        <MainAside
+                          aside={
+                            <>
+                              <div className="flex flex-wrap items-center gap-2 text-sm">
+                                <a href={`${GITHUB}/pull/${h.pr}`} target="_blank" rel="noreferrer" className="font-semibold text-pri-ink">
+                                  <Ltr>PR #{h.pr}</Ltr><span className="sr-only"> (נפתח ב־GitHub)</span>
+                                </a>
+                                <span className="text-sm text-t2" dir="ltr">{h.date}</span>
+                              </div>
+                              {Boolean(h.adrs?.length || h.tables?.length) && (
+                                <div className="flex flex-wrap gap-1.5">
+                                  {h.adrs?.map((a) => (
+                                    <AppLink key={a} to={`/hub/adrs#adr-${a}`} className="inline-flex items-center gap-1 rounded-full border border-bd bg-s2 px-2.5 py-0.5 text-sm text-t1 no-underline">
+                                      החלטה <Ltr>{a}</Ltr>
+                                    </AppLink>
+                                  ))}
+                                  {h.tables?.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />)}
+                                </div>
+                              )}
+                            </>
+                          }
+                        >
+                          <b className="text-sm"><IsoNode>{h.title}</IsoNode></b>
+                          <p className="max-w-prose text-sm text-t2"><IsoNode>{h.summary}</IsoNode></p>
+                        </MainAside>
                       </div>
                     ))}
                   </div>
