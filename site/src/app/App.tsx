@@ -132,16 +132,22 @@ function Shell() {
   }, []);
 
   const title = matched ? resolveTitle(matched) : (area?.label ?? reserved?.label ?? 'הדף לא נמצא');
+  const stableKey = matched?.def.stableKey;
+  const lastStable = useRef<string | undefined>(undefined);
   useEffect(() => {
     document.title = path === '/' ? SITE : `${title} · ${SITE}`;
+    // moving between routes of one stable page (the library and its entry sheet) is not a page change: stay where you are
+    const sameStable = stableKey !== undefined && lastStable.current === stableKey;
+    lastStable.current = stableKey;
     // after a route change, start at the top and let keyboard and screen-reader users land on the page
     if (first.current) {
       first.current = false;
       return;
     }
+    if (sameStable) return;
     window.scrollTo(0, 0);
     document.getElementById('main-content')?.focus({ preventScroll: true });
-  }, [path, title]);
+  }, [path, title, stableKey]);
 
   const activeArea = matched ? matched.def.area : (area?.id ?? reserved?.area ?? null);
   const crumbs = matched?.def.crumbs?.(matched.params);
@@ -204,7 +210,7 @@ function Shell() {
         scrolled={scrolled}
       >
         {crumbs && <Breadcrumbs items={crumbs} className="mb-3 max-lg:hidden" />}
-        <PageErrorBoundary key={pathname}>
+        <PageErrorBoundary key={matched?.def.stableKey ?? pathname}>
           <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
         </PageErrorBoundary>
       </AppShell>

@@ -17,6 +17,11 @@ export interface RouteDef {
   area: string | null;
   title: string | ((params: Params) => string);
   crumbs?: (params: Params) => Crumb[];
+  /**
+   * Routes that share a stable key stay one mounted page when you move between them (the library and its entry sheet), so the
+   * list keeps its scroll and state instead of being rebuilt. They must also share one `component`.
+   */
+  stableKey?: string;
   component: PreloadableRoute<{ params: Params }>;
 }
 

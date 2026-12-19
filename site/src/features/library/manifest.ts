@@ -36,17 +36,14 @@ function termSearch(query: string): SearchResult[] {
   }));
 }
 
+// one component and one stable key for both routes: the library stays mounted under an entry sheet (see LibraryRoute)
+const LibraryRoute = lazyRoute(() => import('./LibraryRoute'));
+
 const manifest: FeatureManifest = {
   id: 'library',
   routes: [
-    { path: '/library', area: 'library', title: 'מילון וספרייה', component: lazyRoute(() => import('./LibraryPage')) },
-    {
-      path: '/term/:id',
-      area: 'library',
-      title: (p) => `ערך: ${p.id ?? ''}`,
-      crumbs: (p) => [{ label: 'מילון וספרייה', to: '/library' }, { label: p.id ?? '' }],
-      component: lazyRoute(() => import('./TermPage')),
-    },
+    { path: '/library', area: 'library', title: 'מילון וספרייה', stableKey: 'library', component: LibraryRoute },
+    { path: '/term/:id', area: 'library', title: (p) => `ערך: ${p.id ?? ''}`, stableKey: 'library', component: LibraryRoute },
   ],
   search: [{ id: 'library-terms', group: 'מילון', order: 25, search: termSearch }],
 };

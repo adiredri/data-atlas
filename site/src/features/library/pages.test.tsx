@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes, useNavigate, useParams } from 'react-router';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DeviceProvider, LinkProvider } from '@/ui';
@@ -22,7 +22,8 @@ vi.mock('./icons', () => ({ useIcons: () => ({}), loadIcons: async () => ({}) })
 
 import * as data from './data';
 import LibraryPage from './LibraryPage';
-import TermPage from './TermPage';
+import LibraryRoute from './LibraryRoute';
+import { libraryMemory } from './memory';
 import type { GlossaryDomain, GlossaryTerm } from './types';
 
 const DOMAINS: GlossaryDomain[] = [
@@ -48,6 +49,7 @@ function Wrap({ children, path = '/library', device = 'phone', inApp = false }: 
 }
 
 beforeEach(() => {
+  window.scrollTo = vi.fn();
   vi.mocked(data.loadGlossary).mockResolvedValue(TERMS);
   vi.mocked(data.loadDomains).mockResolvedValue(DOMAINS);
   vi.mocked(data.loadLessonTitles).mockResolvedValue(new Map([['m05-l3', 'איך דימנשן זוכר את העבר']]));
@@ -139,8 +141,13 @@ describe('LibraryPage', () => {
 });
 
 describe('TermPage', () => {
+  beforeEach(() => {
+    libraryMemory.search = '';
+    libraryMemory.pick = null;
+  });
+
   it('shows the definition, the extended entry, related entries and the lessons that teach it', async () => {
-    render(<Wrap path="/term/scd2"><TermPage params={{ id: 'scd2' }} /></Wrap>);
+    render(<Wrap path="/term/scd2"><LibraryRoute params={{ id: 'scd2' }} /></Wrap>);
     expect(await screen.findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
     // the entry is re-rendered with term links once the glossary has loaded, so wait for the final DOM
     await waitFor(() => expect(screen.getByText('הסבר מורחב')).toBeInTheDocument());
@@ -149,20 +156,64 @@ describe('TermPage', () => {
   });
 
   it('shows a friendly message for an entry that does not exist', async () => {
-    render(<Wrap path="/term/nope"><TermPage params={{ id: 'nope' }} /></Wrap>);
+    render(<Wrap path="/term/nope"><LibraryRoute params={{ id: 'nope' }} /></Wrap>);
     expect(await screen.findByText('הערך הזה לא נמצא במילון')).toBeInTheDocument();
   });
 
   it('on a desktop, an entry reached from inside the app floats as a sheet over the library; a direct link is a page', async () => {
-    const { unmount } = render(<Wrap path="/term/scd2" device="desktop" inApp><TermPage params={{ id: 'scd2' }} /></Wrap>);
+    const { unmount } = render(<Wrap path="/term/scd2" device="desktop" inApp><LibraryRoute params={{ id: 'scd2' }} /></Wrap>);
     const dialog = await screen.findByRole('dialog');
     expect(await within(dialog).findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
     expect(await screen.findByRole('searchbox', { name: 'חיפוש במילון', hidden: true })).toBeInTheDocument();
     unmount();
 
-    render(<Wrap path="/term/scd2" device="desktop"><TermPage params={{ id: 'scd2' }} /></Wrap>);
+    render(<Wrap path="/term/scd2" device="desktop"><LibraryRoute params={{ id: 'scd2' }} /></Wrap>);
     expect(await screen.findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByRole('link', { name: 'חזרה למילון' })).toBeInTheDocument();
+  });
+
+  it('keeps the library as it was under the sheet, and closing the sheet returns to the entry that was picked', async () => {
+    function Page() {
+      const params = useParams();
+      const navigate = useNavigate();
+      return (
+        <>
+          <button type="button" onClick={() => navigate('/term/scd2')}>
+            open sheet
+          </button>
+          <LibraryRoute params={params} />
+        </>
+      );
+    }
+    localStorage.clear();
+    render(
+      <MemoryRouter initialEntries={['/library?d=storage']}>
+        <LinkProvider render={({ to, ...rest }) => <a href={to} {...rest} />}>
+          <DeviceProvider device="desktop">
+            <Routes>
+              <Route path="/library" element={<Page />} />
+              <Route path="/term/:id" element={<Page />} />
+            </Routes>
+          </DeviceProvider>
+        </LinkProvider>
+      </MemoryRouter>,
+    );
+    await screen.findByText('2 מתוך 3 ערכים');
+    const panel = await screen.findByRole('complementary', { name: 'פרטי הערך' });
+    fireEvent.click(screen.getByRole('button', { name: /Delta Lake/ }));
+    expect(await within(panel).findByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'open sheet' }));
+    const dialog = await screen.findByRole('dialog');
+    expect(await within(dialog).findByRole('heading', { level: 1, name: /ממד משתנה לאט/ })).toBeInTheDocument();
+    // behind the sheet: the same filters, the same list, the same pick (not the sheet's entry, and not the first one)
+    expect(screen.getByText('2 מתוך 3 ערכים', { selector: 'p' })).toBeInTheDocument();
+    expect(within(screen.getByRole('complementary', { name: 'פרטי הערך', hidden: true })).getByRole('heading', { level: 1, name: /Delta Lake/, hidden: true })).toBeInTheDocument();
+
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(within(screen.getByRole('complementary', { name: 'פרטי הערך' })).getByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
+    expect(screen.getByText('2 מתוך 3 ערכים')).toBeInTheDocument();
   });
 });
