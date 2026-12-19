@@ -95,26 +95,26 @@ export default function ProgressPage() {
 </div>
 
         <Section id="metrics" title="המדדים שלי" hint="שלושה מדדים באחוזים. מתחת לכל אחד כתוב מה נספר בו.">
-        <div className="grid-auto card-lg">
-          <Meter
-            title="קריאוּת הפרויקט"
-            value={readable.percent}
-            label={`קריאות הפרויקט: ${readable.percent}%`}
-            caption={`${readable.filesDone} מתוך ${readable.filesTotal} קבצים. קובץ נספר כשסיימתם שיעור שקושר אליו וענית נכון על רוב החידון.`}
-          />
-          <Meter
-            title="שליטה במיומנויות"
-            value={Math.round((mastery / 4) * 100)}
-            label={`שליטה ממוצעת: ${Math.round((mastery / 4) * 100)}%`}
-            caption="ממוצע הרמות במיומנויות שהתחלתם, מ-נחשפתי עד מלמד."
-          />
-          <Meter
-            title={`מוכנות: ${role.he}`}
-            value={readiness.percent}
-            label={`מוכנות לתפקיד ${role.he}: ${readiness.percent}%`}
-            caption={`היעד הוא ${role.target ?? 80}%. לפי חשיבות המודולים לתפקיד.`}
-          />
-        </div>
+          <div className="grid-auto card-lg">
+            <Meter
+              title="קריאוּת הפרויקט"
+              value={readable.percent}
+              label={`קריאות הפרויקט: ${readable.percent}%`}
+              caption={`${readable.filesDone} מתוך ${readable.filesTotal} קבצים. קובץ נספר כשסיימתם שיעור שקושר אליו וענית נכון על רוב החידון.`}
+            />
+            <Meter
+              title="שליטה במיומנויות"
+              value={Math.round((mastery / 4) * 100)}
+              label={`שליטה ממוצעת: ${Math.round((mastery / 4) * 100)}%`}
+              caption="ממוצע הרמות במיומנויות שהתחלתם, מ-נחשפתי עד מלמד."
+            />
+            <Meter
+              title={`מוכנות: ${role.he}`}
+              value={readiness.percent}
+              label={`מוכנות לתפקיד ${role.he}: ${readiness.percent}%`}
+              caption={`היעד הוא ${role.target ?? 80}%. לפי חשיבות המודולים לתפקיד.`}
+            />
+          </div>
         </Section>
 
         <Section id="role" title="התפקיד שאני מכוון אליו" hint={role.summary}>

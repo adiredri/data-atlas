@@ -159,25 +159,25 @@ export default function HomePage() {
         <section aria-labelledby="areas-title" className="grid gap-3">
           <SectionTitle id="areas-title">התחומים שלך</SectionTitle>
           <div className="cq">
-          <ul className="m-0 grid-auto list-none items-stretch p-0 card-tile max-sm:grid-cols-2 sm:grid-cols-3 cq-ultra:grid-cols-9">
-            {areas.map((a) => {
-              const sub = a.sub(counts);
-              return (
-                <li key={a.id} className="max-sm:last:col-span-2">
-                  <AppLink to={a.to} className="relative grid h-full content-center justify-items-center gap-2.5 rounded-xl bg-s1 p-4 text-center text-t1 no-underline shadow-1 motion-spring hover-lift">
-                    <Tile icon={a.icon} tone={a.tone} />
-                    {a.percent != null && a.percent > 0 && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} className="absolute end-3 top-3" />}
-                    <span className="min-w-0 max-w-full">
-                      <b className="line-clamp-2 block break-words">
-                        <IsoNode>{a.label}</IsoNode>
-                      </b>
-                      {sub && <span className="line-clamp-2 block break-words text-sm text-t2">{sub}</span>}
-                    </span>
-                  </AppLink>
-                </li>
-              );
-            })}
-          </ul>
+            <ul className="m-0 grid-auto list-none items-stretch p-0 card-tile max-sm:grid-cols-2 sm:grid-cols-3 cq-ultra:grid-cols-9">
+              {areas.map((a) => {
+                const sub = a.sub(counts);
+                return (
+                  <li key={a.id} className="max-sm:last:col-span-2">
+                    <AppLink to={a.to} className="relative grid h-full content-center justify-items-center gap-2.5 rounded-xl bg-s1 p-4 text-center text-t1 no-underline shadow-1 motion-spring hover-lift">
+                      <Tile icon={a.icon} tone={a.tone} />
+                      {a.percent != null && a.percent > 0 && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} className="absolute end-3 top-3" />}
+                      <span className="min-w-0 max-w-full">
+                        <b className="line-clamp-2 block break-words">
+                          <IsoNode>{a.label}</IsoNode>
+                        </b>
+                        {sub && <span className="line-clamp-2 block break-words text-sm text-t2">{sub}</span>}
+                      </span>
+                    </AppLink>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       </Reveal>
