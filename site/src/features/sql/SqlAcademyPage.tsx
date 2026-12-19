@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Check, Code2, Database, FileCode2, Play, TriangleAlert } from 'lucide-react';
 import { AppLink, Button, EmptyState, IconEnter, IconExpand, IsoNode, Page, ProgressRing, SkeletonBlock, useMediaQuery } from '@/ui';
-import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
-import { Panel, WindowPane } from '@/ui/Panel';
+import { Navigate } from 'react-router';
 import { cn } from '@/ui/cn';
 import { useProgress as useLessonProgress } from '../lesson/progress';
 import { loadModules, loadSqlProblems, type ModuleDoc } from '../arena/content';
@@ -108,91 +107,8 @@ export function Academy({ config }: { config: AcademyConfig }) {
     progress,
     lessons: lessons.lessons,
   } satisfies RowData;
-  /** beside the details panel one chapter is always selected: the one the next lesson is in */
-  const selectedId = open ?? chapters.find((c) => c.m.lesson_index.some((l) => l.id === nextLesson?.id))?.m.id ?? chapters[0]!.m.id;
-
-  if (wide) {
-    const sel = chapters.find((c) => c.m.id === selectedId)!;
-    const items: SideItem[] = chapters.map((c) => ({
-      id: c.m.id,
-      label: shortTitle(c.m.title_he),
-      icon: c.finished ? <Check strokeWidth={3} /> : <Icon />,
-      badge: `${c.done}/${c.total}`,
-      children: c.m.lesson_index.map((l) => ({
-        id: l.id,
-        label: l.title_he,
-        to: `/lesson/${l.id}`,
-        badge: lessons.lessons[l.id]?.completed ? <Check aria-label="הושלם" className="size-3.5 text-ok" strokeWidth={3} /> : undefined,
-      })),
-    }));
-    return (
-      <>
-        <h1 className="sr-only">{config.title}</h1>
-        <WindowPane
-          bare
-          contentClassName="cq"
-          contentLabel={`פרטי ${config.unit}`}
-          menu={
-            <InnerSideMenu
-              id={`academy-${config.id}`}
-              label={config.title}
-              items={items}
-              activeId={selectedId}
-              onSelect={(id) => chapters.some((c) => c.m.id === id) && setOpen(id)}
-            />
-          }
-        >
-          <div className="grid items-start gap-4 pb-1 grid-cols-[minmax(0,1fr)] cq-wide:grid-cols-[minmax(0,1fr)_var(--container-tip)]">
-            <Panel
-              title={<IsoNode>{shortTitle(sel.m.title_he)}</IsoNode>}
-              icon={<Icon />}
-              info={<IsoNode>{sel.m.summary}</IsoNode>}
-              actions={<ProgressRing small value={sel.pct} label={`התקדמות ב${config.unit} ${sel.index + 1}`} />}
-              className="cq-wide:col-start-1"
-            >
-              <p className="mb-3 text-sm font-semibold text-t2">
-                {config.unit} {sel.index + 1} · {sel.done} מתוך {sel.total} שיעורים
-              </p>
-              <p className="mb-3 max-w-prose text-base text-t2">
-                <IsoNode>{sel.m.summary}</IsoNode>
-              </p>
-              <LessonRows c={sel} data={lessonRows} />
-              <ArenaLink c={sel} config={config} className="pt-3" />
-            </Panel>
-            <Panel
-              title={config.title}
-              icon={<Icon />}
-              info={config.intro}
-              infoLabel={`עוד על ${config.title}`}
-              className="cq-wide:col-start-2 cq-wide:row-start-1"
-            >
-              <div className="flex items-center gap-3">
-                <ProgressRing value={percent} label={`התקדמות ב${config.title}`} />
-                <p className="min-w-0 flex-1 text-sm text-t2">
-                  {modules.length} {config.unit === 'רמה' ? 'פרקים' : 'חלקים'} · {doneLessons} מתוך {allLessons.length} שיעורים
-                </p>
-              </div>
-              <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-t2">
-                <span>
-                  נפתרו {totalSolved} מתוך {problems.length} תרגילים
-                </span>
-                <AppLink to={`/arena${config.arenaQuery}`} className="font-semibold">
-                  לכל הזירה
-                </AppLink>
-              </p>
-              {nextLesson && (
-                <AppLink to={`/lesson/${nextLesson.id}`} className="mt-3 inline-block no-underline">
-                  <Button variant="secondary" tabIndex={-1} icon={<Play className="size-3.5 fill-current" aria-hidden="true" />}>
-                    להמשיך לתרגל
-                  </Button>
-                </AppLink>
-              )}
-            </Panel>
-          </div>
-        </WindowPane>
-      </>
-    );
-  }
+  // from 1024px the academies live inside the path (round 5, W2): the same topic, in the path's filter bar
+  if (wide) return <Navigate to={`/path?t=${config.id}`} replace />;
 
   return (
     <Page kind="list" className="gap-5 pb-6">
