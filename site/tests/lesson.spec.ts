@@ -45,9 +45,11 @@ for (const size of VIEWPORTS) {
         await page.goto('/lesson/m05-l3');
         await ready(page);
         await expect(page.getByRole('heading', { level: 1 })).toContainText('איך דימנשן זוכר את העבר');
-        const first = await page.getByRole('heading', { level: 2 }).first().textContent();
+        // the outline in the side menu ("בשיעור הזה") is an h2 too; the part's own heading is the first other one
+        const partHeading = () => page.getByRole('heading', { level: 2 }).filter({ hasNotText: 'בשיעור הזה' }).first();
+        const first = await partHeading().textContent();
         await page.getByRole('button', { name: 'הבא', exact: true }).click();
-        await expect(page.getByRole('heading', { level: 2 }).first()).not.toHaveText(first ?? '');
+        await expect(partHeading()).not.toHaveText(first ?? '');
         await expect(page.getByRole('navigation', { name: 'ניווט בין חלקי השיעור' })).toBeVisible();
         expect(await hasHorizontalScroll(page)).toBe(false);
         expect(await seriousViolations(page)).toEqual([]);
@@ -60,7 +62,7 @@ for (const size of VIEWPORTS) {
         await ready(page);
         await expect(page.getByRole('heading', { level: 1, name: 'מפת הלמידה' })).toBeVisible();
         await expect(page.getByRole('button', { name: /^המסלול:/ })).toBeVisible();
-        await expect(page.getByRole('list', { name: /שלבי המסלול/ }).first()).toBeVisible();
+        await expect(page.getByRole('list', { name: /שלבי המסלול|מפת הלמידה/ }).first()).toBeVisible();
         // the cross-cutting topics are part of the side menu (desktop) or the last group of the timeline (phone), never a section at the bottom
         if (size.width >= 1024) await expect(page.getByRole('navigation', { name: 'תפריט הפרקים' }).getByRole('heading', { name: 'נושאים חוצים' })).toBeVisible();
         else await expect(page.getByRole('button', { name: /נושאים חוצים/ })).toBeVisible();
@@ -114,12 +116,12 @@ test.describe('lesson interactions', () => {
 test.describe('path side menu (desktop)', () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
-  test('a cross-cutting topic opens in the main pane while the side menu keeps the stage chapters', async ({ page }) => {
+  test('a cross-cutting topic opens in the main pane and the side menu lists the cross-cutting chapters', async ({ page }) => {
     await page.goto('/path/m10');
     await ready(page);
     const menu = page.getByRole('navigation', { name: 'תפריט הפרקים' });
     await expect(menu.locator('a[aria-current="page"]')).toContainText('ממשל');
-    await expect(menu.getByRole('heading', { name: /^שלב \d/ })).toBeVisible();
+    await expect(menu.getByRole('heading', { name: 'נושאים חוצים' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'הפרק הפתוח' })).toContainText('נושא חוצה');
     // the role picker sits under the stage stepper, inside the one header
     await expect(page.getByRole('button', { name: /^המסלול:/ })).toBeVisible();

@@ -31,9 +31,9 @@ test.describe('desktop', () => {
     await expect(nav.getByRole('link')).toHaveCount(12);
     await page.evaluate(() => ((window as unknown as { __marker: number }).__marker = 1));
     await nav.getByRole('link', { name: 'SQL' }).click();
-    await expect(page).toHaveURL(/\/sql$/);
-    // with the content bundle built the academy shows; without it the page shows its load-error state
-    await expect(page.getByRole('heading', { name: 'אקדמיית SQL', exact: true }).or(page.getByText('לא הצלחנו לטעון את האקדמיה'))).toBeVisible();
+    // the SQL academy is now a filter of the path map (round 4): /sql opens /path?t=sql
+    await expect(page).toHaveURL(/\/path\?t=sql$/);
+    await expect(page.getByRole('heading', { level: 1, name: /מפת הלמידה/ })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'SQL' })).toHaveAttribute('aria-current', 'page');
     expect(await page.evaluate(() => (window as unknown as { __marker?: number }).__marker)).toBe(1);
   });
@@ -136,7 +136,7 @@ test.describe('phone', () => {
   test('every tap target in the bars is at least 44px', async ({ page }) => {
     await page.goto('/');
     await ready(page);
-    const boxes = await page.locator('nav[aria-label="ניווט ראשי"] a, header button').evaluateAll((els) =>
+    const boxes = await page.locator('nav[aria-label="ניווט ראשי"] a, header:not(main header) button').evaluateAll((els) =>
       els.map((e) => {
         const r = e.getBoundingClientRect();
         return { w: Math.round(r.width), h: Math.round(r.height) };
