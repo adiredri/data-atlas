@@ -19,6 +19,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - QA scan (round 6, T4): the appearance form in the avatar menu loads on first open, so initial JS is now 182.0 KB (budget 186). Removed the unused top-bar `appearance` slot and its component (`site/src/features/prefs/AppearanceMenu.tsx` deleted; not linked from lessons).
 
 ### Fixed
+- The launch page counts were from 0.2.0 (223 lessons, 1,088 terms, 297 problems); they now read 270+, 1,350+ and 350.
 - Arena filters no longer overflow the inner side menu: the filter card, its groups and the language/status/difficulty controls now take the menu width (`InnerSideMenu` and `FilterGroup` use a `minmax(0,1fr)` column), and a closed filter group no longer leaves a strip of its padding showing. Same menu on the SQL, Python and Git problem pages.
 - An old link to a meeting or document type that no longer exists (`/org/meeting/<x>`, `/org/document/<x>`) now says it was not found on desktop, instead of silently opening the first one.
 - On `/path?t=sql` (and Python, Git) the sidebar marks that academy as the current item, not nothing.
