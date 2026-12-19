@@ -123,7 +123,7 @@ export function WelcomeView({
           <i />
           <i />
         </div>
-        <div className="grid w-full max-w-md gap-6">
+        <div className="grid w-full max-w-xl gap-6">
           <header className="grid justify-items-center gap-1.5 text-center lg:hidden">
             <BrandMark className="animate-float size-16" />
             <p className="m-0 mt-2 text-base text-t2">ברוכים הבאים</p>

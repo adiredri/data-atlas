@@ -129,7 +129,8 @@ export default function JournalPage() {
       </div>
     );
   return (
-    <AreaPage title="יומן טעויות" lead="הטעויות הן החומר הכי יעיל ללמידה. כאן הן מסודרות לפי יום, עם התשובה הנכונה והסיבה." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות">
+    <AreaPage title="יומן טעויות" lead="הטעויות הן החומר הכי יעיל ללמידה. כאן הן מסודרות לפי יום, עם התשובה הנכונה והסיבה." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות"
+      windowed>
       <Panel className="text-sm text-t2">היומן מראה עד 100 טעויות אחרונות.</Panel>
       {body}
     </AreaPage>

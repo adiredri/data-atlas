@@ -126,7 +126,9 @@ export default function NotesPage() {
       </>
     );
   return (
-    <AreaPage title="סימניות והערות" lead="הדברים ששמרתם והערות פרטיות, בכל מכשיר." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות">
+    <AreaPage title="סימניות והערות" lead="הדברים ששמרתם והערות פרטיות, בכל מכשיר." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות"
+      windowed
+      sections={[{ id: 'bm', label: 'סימניות' }, { id: 'notes', label: 'הערות' }]}>
       <Panel className="text-sm text-t2">סימנייה והערה מוסיפים בתחתית כל שיעור.</Panel>
       {body}
     </AreaPage>

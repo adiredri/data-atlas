@@ -142,7 +142,9 @@ export default function WeakPage() {
   }
 
   return (
-    <AreaPage title="נקודות חולשה" lead="מה כדאי לתרגל עכשיו, ותרגול קצר שמותאם בדיוק אליו." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות">
+    <AreaPage title="נקודות חולשה" lead="מה כדאי לתרגל עכשיו, ותרגול קצר שמותאם בדיוק אליו." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות"
+      windowed
+      sections={[{ id: 'spots', label: 'חמש הנקודות החלשות' }]}>
       {body}
     </AreaPage>
   );

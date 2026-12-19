@@ -73,8 +73,8 @@ function LoginForm({ onDone }: { onDone: () => void }) {
 
   return (
     <form onSubmit={submit} className="grid gap-4" noValidate aria-label="התחברות">
-      <Field label="שם משתמש" latin icon={User} autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
-      <PasswordField label="סיסמה" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <Field row label="שם משתמש" latin icon={User} autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
+      <PasswordField row label="סיסמה" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
       <RememberMe checked={remember} onChange={setRemember} />
       {error && (
         <Callout kind="trap" title="לא הצלחנו להתחבר">
@@ -126,6 +126,7 @@ function SignupForm({ onCode, onPending }: { onCode: (code: string) => void; onP
   return (
     <form onSubmit={submit} className="grid gap-4" noValidate aria-label="הרשמה">
       <Field
+        row
         label="שם משתמש"
         latin
         required
@@ -136,8 +137,8 @@ function SignupForm({ onCode, onPending }: { onCode: (code: string) => void; onP
         error={errors.username}
         hint="3 עד 20 תווים: אותיות קטנות באנגלית, ספרות וקו תחתון. לא ניתן לשנות אחר כך."
       />
-      <Field label="שם לתצוגה" icon={UserRound} autoComplete="nickname" maxLength={40} value={form.display_name} onChange={set('display_name')} />
-      <PasswordField label="סיסמה" required autoComplete="new-password" value={form.password} onChange={set('password')} error={errors.password} />
+      <Field row label="שם לתצוגה" icon={UserRound} autoComplete="nickname" maxLength={40} value={form.display_name} onChange={set('display_name')} />
+      <PasswordField row label="סיסמה" required hint="לפחות 8 תווים." autoComplete="new-password" value={form.password} onChange={set('password')} error={errors.password} />
       <StrengthMeter password={form.password} />
       <RememberMe checked={remember} onChange={setRemember} />
       {error && (

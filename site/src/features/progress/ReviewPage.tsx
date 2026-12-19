@@ -234,6 +234,7 @@ export default function ReviewPage() {
       lead="שיטת ליטנר: חמש קופסאות, ומה שקשה חוזר בתדירות גבוהה יותר."
       nav={PROGRESS_NAV}
       navLabel="דפי ההתקדמות"
+      windowed
     >
       {body}
     </AreaPage>

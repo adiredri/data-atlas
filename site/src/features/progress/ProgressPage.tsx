@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { ChartNoAxesColumn, RefreshCw } from 'lucide-react';
+import { Target } from 'lucide-react';
 import { AppLink, Button, EmptyState, IsoNode, SkeletonBlock, StatTile } from '@/ui';
+import { FilterGroup } from '@/ui/InnerSideMenu';
 import { useAuth } from '@/platform/auth/store';
 import { AreaPage, PROGRESS_NAV, Panel, Section } from './Frame';
 import { ContinueCard } from './ContinueCard';
@@ -28,6 +30,16 @@ import {
   WeeklyChart,
   WEEK_GOAL_MINUTES,
 } from './parts';
+
+const SECTIONS = [
+  { id: 'metrics', label: 'המדדים שלי' },
+  { id: 'role', label: 'התפקיד שאני מכוון אליו' },
+  { id: 'mastery', label: 'רמת השליטה' },
+  { id: 'rhythm', label: 'קצב לימוד' },
+  { id: 'review', label: 'חזרות מרווחות' },
+  { id: 'weak', label: 'נקודות חולשה' },
+  { id: 'ach', label: 'הישגים' },
+];
 
 export default function ProgressPage() {
   const auth = useAuth();
@@ -216,7 +228,21 @@ export default function ProgressPage() {
   })();
 
   return (
-    <AreaPage title="ההתקדמות שלי" lead="איפה אתם עומדים בפרויקט, במיומנויות ובדרך לתפקיד שבחרתם." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות">
+    <AreaPage
+      title="ההתקדמות שלי"
+      lead="איפה אתם עומדים בפרויקט, במיומנויות ובדרך לתפקיד שבחרתם."
+      nav={PROGRESS_NAV}
+      navLabel="דפי ההתקדמות"
+      windowed
+      sections={SECTIONS}
+      filters={
+        roles.status === 'ready' ? (
+          <FilterGroup title="תפקיד יעד" icon={<Target />}>
+            <RolePicker roles={roles.data.roles} value={roleId} onChange={setRoleId} label="תפקיד יעד" />
+          </FilterGroup>
+        ) : undefined
+      }
+    >
       {body}
     </AreaPage>
   );
