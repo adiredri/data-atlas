@@ -365,6 +365,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
         onFocusChange={onEditorFocus}
         bodyRef={editorBody}
         bodyHeight={resizable ? editorRem : null}
+        {...(resizable && editorRem === null ? { bodyClassName: '@pane:min-h-editor' } : {})}
         className="flex flex-col @pane:min-h-0 @pane:flex-1"
       >
         {resizable && (
