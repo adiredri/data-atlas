@@ -26,6 +26,7 @@ export function CodePanel({
   renderEditor,
   bodyRef,
   bodyHeight,
+  bodyClassName,
   children,
   className,
 }: {
@@ -43,6 +44,8 @@ export function CodePanel({
   bodyRef?: Ref<HTMLDivElement>;
   /** a fixed editor height in rem (a splitter set it); without it the editor grows with its text up to half a sheet */
   bodyHeight?: number | null;
+  /** extra classes for the editor area (a page sets a minimum height here) */
+  bodyClassName?: string;
   /** the result area, usually a <ResultPanel> */
   children?: ReactNode;
   className?: string;
@@ -85,7 +88,7 @@ export function CodePanel({
         style={bodyHeight != null ? { height: `${bodyHeight}rem`, maxHeight: 'none' } : undefined}
         // a scrollable region needs a keyboard stop when it holds nothing focusable (a read-only listing)
         {...(readOnly || !onChange ? { tabIndex: 0, role: 'group', 'aria-labelledby': labelId } : {})}
-        className="flex max-h-sheet-half shrink-0 overflow-auto font-mono text-sm lg:text-code leading-[1.6]"
+        className={cn('flex max-h-sheet-half shrink-0 overflow-auto font-mono text-sm lg:text-code leading-[1.6]', bodyClassName)}
       >
         <ol aria-hidden="true" className="m-0 shrink-0 list-none select-none py-3 ps-3 pe-2 text-end text-code-mut">
           {lines.map((_, i) => (
@@ -169,7 +172,7 @@ export function ResultPanel({ columns, rows, errorHe, raw, check, totalRows, loa
       )}
       {!errorHe && columns && rows && rows.length === 0 && <p className="text-t2">השאילתה רצה ולא החזירה שורות.</p>}
       {!errorHe && columns && rows && rows.length > 0 && (
-        <div className="overflow-x-auto" dir="ltr">
+        <div className="scroll-x pb-1" dir="ltr" tabIndex={0} role="group" aria-label="תוצאת השאילתה, אפשר לגלול הצידה">
           <table className="w-full border-collapse font-mono text-xs lg:text-sm">
             <thead>
               <tr>
