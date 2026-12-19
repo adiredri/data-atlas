@@ -8,6 +8,7 @@ import { WindowPane } from '@/ui/Panel';
 import { SwitchRow } from '@/ui/SwitchRow';
 import { loadArenaList, loadTermNames } from './content';
 import { applyFilters, filtersFromParams, filtersToParams, topicCounts, type Filters } from './filters';
+import { DifficultyPill } from './ProblemRow';
 import { DIFFICULTY_LABEL, type ArenaLang, type ArenaSummary, type Difficulty } from './problem';
 import { useProgress } from './progress';
 import { useAsync } from './useAsync';
@@ -211,7 +212,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
       contentLabel="התרגיל"
       contentClassName={contentClassName}
       menu={
-        <InnerSideMenu id="arena" label="סינון ורשימת תרגילים" width="19rem" filters={filterSlot}>
+        <InnerSideMenu id="arena" label="סינון ורשימת תרגילים" width="18rem" filters={filterSlot}>
           <p role="status" className="m-0 flex items-center gap-2 border-y border-bd px-4 py-2 text-sm text-t2 tabular-nums">
             <ListFilter aria-hidden="true" className="size-4" />
             {count}
@@ -262,6 +263,31 @@ export function ArenaOverview({ lang }: { lang: ArenaLang }) {
           </AppLink>
         )}
       </div>
+      <section aria-label="התקדמות לפי קושי" className="grid gap-2">
+        <h3 className="m-0 flex items-center gap-2 text-base font-semibold">
+          <Gauge aria-hidden="true" className="size-4.5 text-t2" />
+          התקדמות לפי קושי
+        </h3>
+        <ul className="grid-auto m-0 list-none gap-2 p-0 card-lg">
+          {(['easy', 'medium', 'hard'] as const).map((d) => {
+            const all = problems.filter((p) => p.difficulty === d);
+            const done = all.filter((p) => progress[p.id]?.passed).length;
+            return (
+              <li key={d} className="grid gap-1.5 rounded-md border border-bd p-3">
+                <span className="flex items-center justify-between gap-2 text-sm">
+                  <DifficultyPill difficulty={d} />
+                  <span className="text-t2 tabular-nums">
+                    {done}/{all.length}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="block h-1.5 overflow-hidden rounded-full bg-fill">
+                  <i className="block h-full rounded-[inherit] bg-pri" style={{ width: `${all.length ? Math.round((done / all.length) * 100) : 0}%` }} />
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
       <section aria-label="התקדמות לפי נושא" className="grid gap-2">
         <h3 className="m-0 flex items-center gap-2 text-base font-semibold">
           <BarChart3 aria-hidden="true" className="size-4.5 text-t2" />

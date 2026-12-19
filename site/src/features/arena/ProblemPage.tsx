@@ -383,7 +383,7 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
         onFocusChange={onEditorFocus}
         bodyRef={editorBody}
         bodyHeight={resizable ? editorRem : null}
-        {...(resizable && editorRem === null && !embedded ? { bodyClassName: '@pane:min-h-editor' } : {})}
+        {...(resizable && editorRem === null ? { bodyClassName: embedded ? '@q-sm:min-h-24 @q-sm:grow-[3] @q-sm:basis-0' : '@pane:min-h-editor' } : {})}
         className={cn('flex flex-col', embedded ? '@q-sm:min-h-0 @q-sm:flex-1' : '@pane:min-h-0 @pane:flex-1')}
       >
         {resizable && (
@@ -399,7 +399,7 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
             className="bg-code-bg"
           />
         )}
-        <div className={cn('bg-s1', embedded ? '@q-sm:min-h-0 @q-sm:flex-1 @q-sm:overflow-auto' : '@pane:min-h-0 @pane:flex-1 @pane:overflow-auto')}>
+        <div className={cn('bg-s1', embedded ? '@q-sm:min-h-0 @q-sm:flex-[2] @q-sm:overflow-auto' : '@pane:min-h-0 @pane:flex-1 @pane:overflow-auto')}>
           <ResultPanel
             {...(lastRun
               ? {
