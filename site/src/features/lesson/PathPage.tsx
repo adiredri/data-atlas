@@ -7,7 +7,7 @@ import { content } from './content';
 import { useAsync } from './hooks';
 import { lessonSequence, mergeModules, orderForTrack, weightFor, type PathModule } from './order';
 import { buildColumns } from './pathMap';
-import { LessonList, ModuleCard, ModuleProgress, RoleMenu, StageStepper, StageTimeline, visOf } from './PathMapView';
+import { LessonList, ModuleProgress, ModuleSideMenu, RoleMenu, StageStepper, StageTimeline, visOf } from './PathMapView';
 import { progress, useProgress, type ProgressState } from './progress';
 
 export function moduleDone(m: PathModule, p: ProgressState): { done: number; total: number } {
@@ -29,7 +29,8 @@ export default function PathPage({ params }: { params: { module?: string } }) {
   const p = useProgress();
   const device = useDevice();
   const track = p.track ?? 'bi_de';
-  const [stageSel, setStageSel] = useState<string | null>(null);
+  // the stage the learner picked in the stepper, and the chapter that was open then: it stays in force for a cross-cutting topic, which has no stage of its own
+  const [stagePick, setStagePick] = useState<{ stage: string; module: string } | null>(null);
 
   const built = useMemo(() => new Map((res.status === 'ready' ? res.data : []).map((m) => [m.id, m])), [res]);
   const modules = useMemo(() => mergeModules(res.status === 'ready' ? res.data : []), [res]);
@@ -63,7 +64,10 @@ export default function PathPage({ params }: { params: { module?: string } }) {
   const allStations = [...map.columns.flatMap((c) => c.stations), ...map.cross];
   const selStation = allStations.find((s) => s.module.id === selId);
   const selColumn = map.columns.find((c) => c.stations.some((s) => s.module.id === selId));
-  const column = (stageSel ? map.columns.find((c) => c.stage.id === stageSel) : undefined) ?? selColumn ?? map.columns[0];
+  const pickValid = stagePick && (stagePick.module === selId || sel.cross);
+  const nextColumn = map.columns.find((c) => c.stations.some((s) => s.module.id === nextModuleId));
+  // the stage whose chapters the side menu lists: the learner's pick, else the open chapter's stage, else (a cross-cutting topic) the stage they are working in
+  const column = (pickValid ? map.columns.find((c) => c.stage.id === stagePick.stage) : undefined) ?? selColumn ?? nextColumn ?? map.columns[0];
   const modulesBuilt = modules.filter((m) => m.built).length;
   const nextLessonId = next?.lesson.id ?? null;
   const v = visOf(sel);
@@ -118,99 +122,83 @@ export default function PathPage({ params }: { params: { module?: string } }) {
     return (
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
         <h1 className="sr-only">מפת הלמידה</h1>
-        <RoleMenu track={track} onChange={(id) => progress.setTrack(id)} />
+        <div className="flex justify-center">
+          <RoleMenu track={track} onChange={(id) => progress.setTrack(id)} />
+        </div>
         {summary}
-        <StageTimeline columns={map.columns} current={nextModuleId} p={p} nextLessonId={nextLessonId} selectedModule={selId} />
+        <StageTimeline columns={map.columns} cross={map.cross} current={nextModuleId} p={p} nextLessonId={nextLessonId} selectedModule={selId} />
       </div>
     );
   }
 
+  const stageLabel = selColumn ? `שלב ${selColumn.index}` : 'נושא חוצה';
+  const chapterNo = sel.id === 'm-1' ? 'פרק' : `פרק ${Number(sel.id.slice(1))}`;
+
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-      <Surface as="section" className="flex flex-wrap items-center gap-x-6 gap-y-3 !py-3.5">
-        <div className="min-w-0 flex-1 basis-80">
-          <h1 className="text-xl font-bold tracking-tight lg:text-2xl">
-            <IsoNode>מפת הלמידה</IsoNode>
-          </h1>
-          <p className="text-sm text-t2">
-            {modulesBuilt} פרקים · {totalDone} מתוך {seq.length} שיעורים הושלמו
-            {next && (
-              <>
-                {' · '}השיעור הבא: <IsoNode>{next.lesson.title_he}</IsoNode>
-              </>
-            )}
-          </p>
-        </div>
-        <RoleMenu track={track} onChange={(id) => progress.setTrack(id)} />
-        <ProgressRing small value={pct} label={`התקדמות במסלול: ${pct}%`} />
-      </Surface>
-      <StageStepper columns={map.columns} current={nextModuleId} selected={column?.stage.id ?? ''} onSelect={(id) => setStageSel(id)} />
-
-      {column && (
-        <section aria-labelledby="stage-title" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-          <h2 id="stage-title" className="text-base font-semibold">
-            שלב {column.index} · {column.stage.he}
-          </h2>
-          <div className="grid items-start gap-4 lg:grid-cols-[minmax(var(--container-card),1fr)_minmax(0,2.6fr)]">
-            <ul className="m-0 grid list-none gap-3 p-0" aria-label="פרקי השלב">
-              {column.stations.map((s) => (
-                <li key={s.module.id}>
-                  <ModuleCard s={s} selected={s.module.id === selId} />
-                </li>
-              ))}
-            </ul>
-            <div className="cq grid gap-4" id="module">
-              <Surface as="section" className="grid gap-4">
-                <div className="flex items-center gap-4">
-                  <Tile icon={v.icon} tone={v.tone} size="xl" />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold text-t2">{sel.id === 'm-1' ? 'פרק' : `פרק ${Number(sel.id.slice(1))}`} · שלב {column.index}</p>
-                    <h2 className="text-xl font-bold">
-                      <IsoNode>{sel.title_he}</IsoNode>
-                    </h2>
-                    <p className="text-sm text-t2">
-                      <IsoNode>{sel.summary}</IsoNode>
-                    </p>
-                  </div>
-                  {selStation && <ModuleProgress s={selStation} />}
-                </div>
-                {sel.built && next && selId === nextModuleId && (
-                  <div className="flex items-center gap-3 border-t border-bd pt-4">
-                    <AppLink to={`/lesson/${next.lesson.id}`} className="no-underline">
-                      <Button variant="secondary" tabIndex={-1} icon={<IconForward className="size-4" />}>
-                        {p.lessons[next.lesson.id]?.reached ? 'המשך שיעור' : 'התחל שיעור'}
-                      </Button>
-                    </AppLink>
-                    <span className="min-w-0 truncate text-sm text-t2">
-                      הבא בתור: <IsoNode>{next.lesson.title_he}</IsoNode> · {next.lesson.minutes} דק׳
-                    </span>
-                  </div>
-                )}
-              </Surface>
-              {sel.built ? (
-                <LessonList module={sel} p={p} nextLessonId={nextLessonId} />
-              ) : (
-                <EmptyState icon={<Clock />} title="המודול הזה עוד בכתיבה" hint="השיעורים שלו מתווספים בהדרגה. אפשר להמשיך במודולים האחרים." />
+      {/* one header: the title and progress, the stages as the filter, the role picker centred under it */}
+      <Surface as="section" className="grid gap-5">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="min-w-0 flex-1 basis-80">
+            <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">
+              <IsoNode>מפת הלמידה</IsoNode>
+            </h1>
+            <p className="mt-1 text-base text-t2">
+              {modulesBuilt} פרקים · {totalDone} מתוך {seq.length} שיעורים הושלמו
+              {next && (
+                <>
+                  {' · '}השיעור הבא: <IsoNode>{next.lesson.title_he}</IsoNode>
+                </>
               )}
-            </div>
+            </p>
           </div>
-        </section>
-      )}
+          <ProgressRing small value={pct} label={`התקדמות במסלול: ${pct}%`} />
+        </div>
+        <StageStepper bare columns={map.columns} current={nextModuleId} selected={column?.stage.id ?? ''} onSelect={(id) => setStagePick({ stage: id, module: selId })} />
+        <div className="flex justify-center">
+          <RoleMenu track={track} onChange={(id) => progress.setTrack(id)} />
+        </div>
+      </Surface>
 
-      {map.cross.length > 0 && (
-        <section aria-labelledby="cross-title" className="grid gap-3">
-          <h2 id="cross-title" className="text-base font-semibold">
-            נושאים חוצים
-          </h2>
-          <ul className="m-0 grid-auto list-none p-0 card-md">
-            {map.cross.map((s) => (
-              <li key={s.module.id}>
-                <ModuleCard s={s} selected={s.module.id === selId} />
-              </li>
-            ))}
-          </ul>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(var(--container-card),var(--container-sidemenu))_minmax(0,1fr)]">
+        <ModuleSideMenu column={column} cross={map.cross} selId={selId} />
+        <section aria-label="הפרק הפתוח" className="cq grid gap-4" id="module">
+          <Surface as="section" className="grid gap-4">
+            <div className="flex items-center gap-4">
+              <Tile icon={v.icon} tone={v.tone} size="xl" />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-t2">
+                  {chapterNo} · {stageLabel}
+                </p>
+                <h2 className="text-xl font-bold lg:text-2xl">
+                  <IsoNode>{sel.title_he}</IsoNode>
+                </h2>
+                <p className="text-base text-t2">
+                  <IsoNode>{sel.summary}</IsoNode>
+                </p>
+              </div>
+              {selStation && <ModuleProgress s={selStation} />}
+            </div>
+            {sel.built && next && selId === nextModuleId && (
+              <div className="flex items-center gap-3 border-t border-bd pt-4">
+                <AppLink to={`/lesson/${next.lesson.id}`} className="no-underline">
+                  <Button variant="secondary" tabIndex={-1} icon={<IconForward className="size-4" />}>
+                    {p.lessons[next.lesson.id]?.reached ? 'המשך שיעור' : 'התחל שיעור'}
+                  </Button>
+                </AppLink>
+                <span className="min-w-0 truncate text-base text-t2">
+                  הבא בתור: <IsoNode>{next.lesson.title_he}</IsoNode> · {next.lesson.minutes} דק׳
+                </span>
+              </div>
+            )}
+          </Surface>
+          {sel.built ? (
+            <LessonList module={sel} p={p} nextLessonId={nextLessonId} />
+          ) : (
+            <EmptyState icon={<Clock />} title="המודול הזה עוד בכתיבה" hint="השיעורים שלו מתווספים בהדרגה. אפשר להמשיך במודולים האחרים." />
+          )}
         </section>
-      )}
+      </div>
     </div>
   );
 }
