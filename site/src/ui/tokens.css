@@ -321,6 +321,7 @@
   --container-aside: 24rem;
   --container-dialog: 40rem;
   --container-menu: 15rem;
+  --container-sidemenu: 22rem; /* the chapter menu beside the open chapter on the path screen */
   --card-w-s: 16rem; /* narrow card column (--card-min for grid-auto) */
   --card-w-l: 26rem; /* wide card column */
   --container-phone: 24.375rem;
