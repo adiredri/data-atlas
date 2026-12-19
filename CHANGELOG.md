@@ -4,6 +4,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-19
+
 ### Added
 - Demo learner for the review prototype (UX round 4, W7): PROTO builds only (`PROTO=1`, `VITE_PROTO`) sign in as a demo learner with ten friends, feed, chat, challenges, goals, notifications, progress, spaced repetition, weak spots, notes and gaps notebook, served by an in-memory stand-in for the Supabase client. New files `site/src/platform/demo/seed.ts` and `fakeClient.ts` (loaded by dynamic import behind `import.meta.env.VITE_PROTO`, so they are not in the production bundle). No files renamed or removed.
 - Desktop redesign foundations (UX round 4, W0; on the `claude/ux4-desktop` branch, not released): the page title sits in the desktop top bar with the area icon (`barTitle` on a route overrides the page title), and `PageHeader` keeps its h1 only for screen readers from 1024px with the lead in an (i). New in `src/ui`: `InnerSideMenu` and `FilterGroup` (second side menu: accordion, filters on top, scroll-spy, collapse button, remembered), `WindowPane` / `Panel` / `FlowGrid` (window-tall panes that scroll inside, cards that size to their content), `FieldRow` (label beside the field in a wide container), `InfoTip`, `SwitchRow` and a slimmer `Switch` with no icon. The avatar menu ends with a day / night / automatic choice. The sidebar group is now "מסלול" and holds path, SQL, Python, Git (opens the Git module for now) and the arena. The library is not yet moved to the new pattern. New files: `src/ui/{InnerSideMenu,Panel,FieldRow,InfoTip}.tsx`, `features/git/{manifest.ts,GitEntry.tsx}`. No files renamed or removed.
