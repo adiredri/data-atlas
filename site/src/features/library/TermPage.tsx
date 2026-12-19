@@ -77,7 +77,7 @@ export function TermView({ id }: { id: string }) {
     // a container: from 48rem wide (the library pane, or the page) the entry is a text column plus a column of links
     <article className="cq min-w-0">
       <div className="entry-cols mx-auto grid min-w-0 max-w-entry grid-cols-[minmax(0,1fr)] gap-4 @3xl:items-start @3xl:gap-x-6">
-        <header className="entry-head relative grid justify-items-center gap-2 text-center @3xl:col-span-2 @3xl:flex @3xl:items-center @3xl:gap-5 @3xl:text-start">
+        <header className="entry-head grid justify-items-center gap-2 text-center @3xl:col-span-2 @3xl:flex @3xl:items-center @3xl:gap-5 @3xl:text-start">
           <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="lg" solid />
           <div className="grid min-w-0 justify-items-center gap-2 @3xl:flex-1 @3xl:justify-items-start">
             <div className="grid gap-0.5">
@@ -103,11 +103,6 @@ export function TermView({ id }: { id: string }) {
               )}
             </div>
           </div>
-          <AppLink to={`/progress/review?add=${encodeURIComponent(t.id)}`} className="absolute end-0 top-0 no-underline @3xl:static @3xl:ms-auto @3xl:self-start">
-            <Button tabIndex={-1} variant="secondary" icon={<Layers className="size-4" aria-hidden="true" />}>
-              הוסף לחזרות
-            </Button>
-          </AppLink>
         </header>
 
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
@@ -123,6 +118,13 @@ export function TermView({ id }: { id: string }) {
           <Related term={t} />
           <Lessons term={t} />
           <AlsoIn id={t.id} />
+        </div>
+        <div className="flex justify-center border-t border-bd pt-4 @3xl:col-span-2">
+          <AppLink to={`/progress/review?add=${encodeURIComponent(t.id)}`} className="no-underline">
+            <Button tabIndex={-1} variant="secondary" icon={<Layers className="size-4" aria-hidden="true" />}>
+              הוסף לחזרות מרווחות
+            </Button>
+          </AppLink>
         </div>
       </div>
     </article>

@@ -17,7 +17,7 @@ import {
   useDevice,
 } from '@/ui';
 import { cn } from '@/ui/cn';
-import { FilterGroup, InnerSideMenu } from '@/ui/InnerSideMenu';
+import { InnerSideMenu } from '@/ui/InnerSideMenu';
 import { WindowPane } from '@/ui/Panel';
 import { SwitchRow } from '@/ui/SwitchRow';
 import './library.css';
@@ -282,72 +282,34 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
       {split ? (
         <>
           <h1 className="sr-only">מילון וספרייה</h1>
-          <WindowPane
-            contentRef={entryPane}
-            contentLabel="פרטי הערך"
-            contentClassName="cq entry-pane"
-            menu={
-              <InnerSideMenu
-                id="library"
-                label="סינון ורשימה"
-                width="25rem"
-                filters={
-                  <>
-                    <div className="p-1">
-                      <SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="חיפוש מושג או כלי" className="max-w-none" />
-                    </div>
-                    <FilterGroup title="סוג ערך" icon={<BookOpen />} count={filters.group !== 'all' ? 1 : 0} defaultOpen>
-                      <SegmentedControl
-                        label="סוג ערך"
-                        value={filters.group}
-                        onValueChange={(v) => set({ group: v as Filters['group'] })}
-                        items={[
-                          { value: 'all', label: 'הכול' },
-                          { value: 'tools', label: 'כלים' },
-                          { value: 'concepts', label: 'מושגים' },
-                        ]}
-                      />
-                    </FilterGroup>
-                    <FilterGroup title="תחום" icon={<Layers />} count={filters.domains.length}>
-                      <DomainPicker filters={filters} set={set} counts={domainCounts(items, filters, domains, roleMods)} count={visible.length} onDone={() => undefined} embedded />
-                    </FilterGroup>
-                    <FilterGroup title="תפקיד" icon={<Briefcase />} count={filters.role !== 'all' ? 1 : 0}>
-                      <div role="group" aria-label="תפקידים" className="flex flex-wrap gap-2">
-                        {roles.roles.map((r) => (
-                          <Pill key={r.id} pressed={filters.role === r.id} onClick={() => set({ role: filters.role === r.id ? 'all' : r.id })}>
-                            {r.he}
-                          </Pill>
-                        ))}
-                      </div>
-                    </FilterGroup>
-                    <FilterGroup title="רמה, מיון ואותיות" icon={<SlidersHorizontal />} count={moreCount}>
-                      <MorePicker
-                        filters={filters}
-                        set={set}
-                        letters={letterCounts(items, filters, filters.script, roleMods)}
-                        count={visible.length}
-                        onDone={() => undefined}
-                        reset={() => setParams({}, { replace: true })}
-                        embedded
-                      />
-                    </FilterGroup>
-                    {dirty && (
-                      <button type="button" onClick={() => setParams({}, { replace: true })} className="mx-2.5 mt-1 min-h-ctl-sm justify-self-start rounded-full border-0 bg-transparent px-2 text-sm font-semibold text-pri-ink hover:bg-fill-2">
-                        נקה סינון
-                      </button>
-                    )}
-                  </>
-                }
-              >
-                <p role="status" className="m-0 border-b border-bd px-4 py-2 text-sm text-t2 tabular-nums">
-                  {count}
-                </p>
-                <div className="p-2">{list}</div>
-              </InnerSideMenu>
-            }
-          >
-            {selected ? <TermView id={selected} /> : null}
-          </WindowPane>
+          <div className="window-pane grid min-w-0 gap-4 lg:-mt-6 lg:grid-rows-[auto_minmax(0,1fr)] lg:pt-4 lg:pb-4">
+            <div role="search" aria-label="סינון המילון" className="flex min-w-0 flex-wrap items-center gap-3 rounded-lg border border-bd bg-s1 px-4 py-3 shadow-1">
+              <SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="חיפוש מושג או כלי" className="w-72 max-w-full" />
+              {controls}
+              {chips}
+              {dirty && (
+                <button type="button" onClick={() => setParams({}, { replace: true })} className="min-h-ctl-sm rounded-full border-0 bg-transparent px-2 text-sm font-semibold text-pri-ink hover:bg-fill-2">
+                  נקה סינון
+                </button>
+              )}
+              <span role="status" className="ms-auto text-sm text-t2 tabular-nums">
+                {count}
+              </span>
+            </div>
+            <WindowPane
+              contentRef={entryPane}
+              contentLabel="פרטי הערך"
+              className="lg:!m-0 lg:!h-auto lg:!min-h-0 lg:!gap-4 lg:grid-rows-[minmax(0,1fr)]"
+              contentClassName="cq entry-pane lg:!my-0"
+              menu={
+                <InnerSideMenu id="library" label="רשימת ערכים" width="25rem">
+                  <div className="p-2">{list}</div>
+                </InnerSideMenu>
+              }
+            >
+              {selected ? <TermView id={selected} /> : null}
+            </WindowPane>
+          </div>
         </>
       ) : (
         <>
