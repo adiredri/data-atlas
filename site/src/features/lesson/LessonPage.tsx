@@ -1,3 +1,4 @@
+import { useBarTitle } from '@/app/barTitle';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import { BookText, BookX, Bug, Check, ChevronLeft, ChevronRight, Code2, DraftingCompass, Flag, Gamepad2, Hammer, Lightbulb, ListChecks, Scale, Undo2 } from 'lucide-react';
@@ -153,6 +154,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   useEffect(() => {
     document.title = `${lesson.title_he} · אטלס הדאטה`;
   }, [lesson.title_he]);
+  useBarTitle(shortTitle(lesson.title_he));
 
   const body = (s: Lesson['sections'][number]) => {
     switch (s.id) {

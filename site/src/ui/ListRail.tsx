@@ -248,7 +248,7 @@ export function RailPane({
     <div
       className={cn(
         'window-pane grid min-w-0 gap-4 lg:-ms-8 lg:-mt-6 lg:gap-0',
-        menu && rail ? 'lg:grid-cols-[auto_auto_minmax(0,1fr)]' : 'lg:grid-cols-[auto_minmax(0,1fr)]',
+        menu && rail ? 'lg:grid-cols-[auto_auto_minmax(0,1fr)]' : menu || rail ? 'lg:grid-cols-[auto_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)]',
         className,
       )}
     >
