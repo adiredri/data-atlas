@@ -1,8 +1,9 @@
-import { useId, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { ChevronLeft, PanelRight, Search } from 'lucide-react';
 import { cn } from '../cn';
 import { AppLink } from '../link';
 import { IsoNode } from '../bidi';
+import { DisclosureChevron } from '../Disclosure';
 
 export interface NavItem {
   /** the area id */
@@ -15,7 +16,19 @@ export interface NavItem {
   group?: string;
   /** the colour of the icon tile in the sidebar */
   tone?: Tone;
+  /** round 7 (G5): the id of the item this one nests under (SQL, Python and Git under "מסלול"); the parent gets a chevron */
+  parent?: string;
 }
+
+const OPEN_KEY = 'atlas:sidebar-open';
+const readOpen = (): string[] | null => {
+  try {
+    const v = JSON.parse(localStorage.getItem(OPEN_KEY) ?? 'null') as unknown;
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : null;
+  } catch {
+    return null;
+  }
+};
 
 /** The mark: a globe (an atlas) with three connected dots, like tables joined by a pipeline, on a navy rounded square. A brand mark keeps its colours in both themes. */
 export function BrandMark({ className }: { className?: string }) {
@@ -107,8 +120,22 @@ export function Sidebar({
   /** the resize handle */
   children?: ReactNode;
 }) {
+  const kids = new Map<string, NavItem[]>();
+  for (const it of items) if (it.parent) kids.set(it.parent, [...(kids.get(it.parent) ?? []), it]);
+  // a parent starts open; the reader's choice is remembered
+  const [openIds, setOpenIds] = useState<string[]>(() => readOpen() ?? [...kids.keys()]);
+  const toggleOpen = (id: string) => {
+    const next = openIds.includes(id) ? openIds.filter((x) => x !== id) : [...openIds, id];
+    setOpenIds(next);
+    try {
+      localStorage.setItem(OPEN_KEY, JSON.stringify(next));
+    } catch {
+      /* lasts until the page closes */
+    }
+  };
   const groups: Array<{ name?: string; items: NavItem[] }> = [];
   for (const it of items) {
+    if (it.parent && !collapsed && items.some((p) => p.id === it.parent)) continue;
     const last = groups[groups.length - 1];
     if (last && last.name === it.group) last.items.push(it);
     else groups.push({ name: it.group, items: [it] });
@@ -121,7 +148,8 @@ export function Sidebar({
           {!collapsed && <span className="truncate text-xl font-extrabold tracking-tight">{brand}</span>}
         </AppLink>
       </div>
-      <nav aria-label="אזורי האתר" className="flex min-h-0 flex-1 flex-col gap-1 overflow-x-hidden overflow-y-auto pb-3 [scrollbar-width:none]">
+      <nav aria-label="אזורי האתר" className="scroll-start min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-3">
+        <div className="flex flex-col gap-1">
         {groups.map((g, gi) => (
           <div key={g.name ?? gi} role="group" aria-label={g.name} className="flex flex-col gap-0.5">
             {g.name &&
@@ -132,27 +160,59 @@ export function Sidebar({
               ))}
             {g.items.map((it) => {
               const current = it.id === activeId;
+              const children = collapsed ? undefined : kids.get(it.id);
+              const childCurrent = Boolean(children?.some((c) => c.id === activeId));
+              const open = Boolean(children) && (openIds.includes(it.id) || childCurrent);
+              const link = (c: NavItem, nested: boolean) => {
+                const on = c.id === activeId;
+                return (
+                  <AppLink
+                    key={c.id}
+                    to={c.to}
+                    onClick={onItemClick}
+                    title={collapsed ? c.label : undefined}
+                    aria-label={collapsed ? c.label : undefined}
+                    aria-current={on ? 'page' : undefined}
+                    className={cn(
+                      'motion-state flex min-w-0 flex-1 items-center gap-3 rounded-md px-1.5 text-base whitespace-nowrap no-underline transition-colors',
+                      nested ? 'h-10' : 'h-12',
+                      collapsed && 'justify-center',
+                      on ? 'bg-pri-s font-semibold text-pri-ink' : 'text-t1 hover:bg-fill-2',
+                    )}
+                  >
+                    <NavTile tone={c.tone} className={nested ? 'size-7 rounded-sm [&_svg]:size-4' : undefined}>{c.icon}</NavTile>
+                    {!collapsed && <span className="truncate">{c.label}</span>}
+                  </AppLink>
+                );
+              };
+              if (!children) return link(it, false);
+              const panel = `sb-${it.id}`;
               return (
-                <AppLink
-                  key={it.id}
-                  to={it.to}
-                  onClick={onItemClick}
-                  title={collapsed ? it.label : undefined}
-                  aria-label={collapsed ? it.label : undefined}
-                  aria-current={current ? 'page' : undefined}
-                  className={cn(
-                    'motion-state flex h-12 items-center gap-3 rounded-md px-1.5 text-base whitespace-nowrap no-underline transition-colors',
-                    collapsed && 'justify-center',
-                    current ? 'bg-pri-s font-semibold text-pri-ink' : 'text-t1 hover:bg-fill-2',
-                  )}
-                >
-                  <NavTile tone={it.tone}>{it.icon}</NavTile>
-                  {!collapsed && <span className="truncate">{it.label}</span>}
-                </AppLink>
+                <div key={it.id} className="grid grid-cols-[minmax(0,1fr)]">
+                  <div className={cn('flex items-center gap-0.5 rounded-md', current && 'bg-pri-s')}>
+                    {link(it, false)}
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={panel}
+                      aria-label={open ? `סגירת ${it.label}` : `פתיחת ${it.label}`}
+                      onClick={() => toggleOpen(it.id)}
+                      className="motion-state hit-area me-1 grid size-8 shrink-0 place-items-center rounded-sm border-0 bg-transparent transition-colors hover:bg-fill-2"
+                    >
+                      <DisclosureChevron open={open} />
+                    </button>
+                  </div>
+                  <div className="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
+                    <div id={panel} role="group" aria-label={it.label} className="ms-5 grid min-h-0 grid-cols-[minmax(0,1fr)] gap-0.5 overflow-hidden border-s-2 border-bd ps-2 pt-0.5">
+                      {children.map((c) => link(c, true))}
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </div>
         ))}
+        </div>
       </nav>
       {(footer || onToggle) && (
         <div className={cn('flex items-center gap-1 border-t border-bd py-3', collapsed && 'justify-center')}>

@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useId, useState, type ReactNode, type RefObject } from 'react';
-import { ChevronDown, PanelRight } from 'lucide-react';
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { PanelRight } from 'lucide-react';
 import { cn } from './cn';
+import { DisclosureChevron } from './Disclosure';
+import { ResizeHandle, useRememberedWidth } from './ResizeHandle';
 import { AppLink } from './link';
 import { NavTile, type Tone } from './shell/Nav';
 
@@ -64,7 +66,12 @@ const allIds = (items: SideItem[]) => items.flatMap((i) => [i.id, ...(i.children
  *  - `scrollRoot`: the content container (give it to `WindowPane` as `contentRef`). The row of the section you are reading is current
  *    (scroll-spy; sections carry `data-spy="<id>"`), and a click scrolls to the section. Without it, `activeId` and `onSelect` drive the menu.
  *  - `filters`: when the screen has filters they sit at the top, grouped (use `FilterGroup`), above the rows and `children` (a list).
- *  - a collapse button in the same style as the main sidebar's folds the menu to a rail of its icons; the choice is remembered per `id`.
+ *  - a collapse button in the same style as the main sidebar's (at the bottom, like the sidebar's) folds the menu to a rail of its
+ *    icons with a smooth width change; the choice is remembered per `id`.
+ *  - round 7: no title inside the menu (G1, the page title is in the top bar; `label` is only the accessible name); the inline-end
+ *    edge drags to resize, like an Excel column (G3, remembered per `id`, double click resets); chevrons point to the start when
+ *    closed and down when open; the scrollbar sits on the start side (G6). Filters belong in a `FilterBar` above the content (G2):
+ *    `filters` is kept for screens that have not moved yet.
  * Inside a `WindowPane` it is the window tall and its body scrolls on its own.
  */
 export function InnerSideMenu({
@@ -78,11 +85,12 @@ export function InnerSideMenu({
   children,
   className,
   width = '17rem',
+  resizable = true,
   defaultOpen,
 }: {
   /** remembers the collapsed state and open sections under this id */
   id: string;
-  /** the accessible name, also the title at the top */
+  /** the accessible name of the menu (never drawn: the page title lives in the top bar) */
   label: string;
   items?: SideItem[];
   activeId?: string;
@@ -91,8 +99,10 @@ export function InnerSideMenu({
   filters?: ReactNode;
   children?: ReactNode;
   className?: string;
-  /** the open width from 1024px */
+  /** the default open width from 1024px, in rem (`'17rem'`); the reader can drag it wider or narrower */
   width?: string;
+  /** false turns off the drag edge */
+  resizable?: boolean;
   /** sections that start open until the reader opens or closes one (a short menu can start fully open) */
   defaultOpen?: string[];
 }) {
@@ -100,6 +110,9 @@ export function InnerSideMenu({
   const uid = useId();
   const [mem, setMem] = useState<Remembered>(() => read(key, defaultOpen));
   const [spy, setSpy] = useState<string | undefined>(items[0]?.id);
+  const navRef = useRef<HTMLElement>(null);
+  const initialW = parseFloat(width) || 17;
+  const w = useRememberedWidth(`atlas:ism-w:${id}`, initialW, Math.min(initialW, 12), Math.max(initialW, 34));
   const save = useCallback(
     (next: Remembered) => {
       setMem(next);
@@ -148,7 +161,7 @@ export function InnerSideMenu({
   const rowCls = (on: boolean) =>
     cn(
       'motion-state flex min-h-10 w-full min-w-0 items-center gap-2.5 rounded-lg border-0 px-1.5 text-start text-sm no-underline transition-[background-color,box-shadow,transform] duration-150 active:scale-98',
-      on ? 'bg-s1 font-semibold text-pri-ink shadow-1 ring-1 ring-bd' : 'bg-transparent font-medium text-t1 hover:bg-fill-2',
+      on ? 'bg-s1 font-semibold text-pri-ink shadow-1 ring-1 ring-inset ring-bd' : 'bg-transparent font-medium text-t1 hover:bg-fill-2',
     );
 
   const toneOf = (it: { id: string; tone?: Tone }) => it.tone ?? TONES[Math.max(0, items.findIndex((x) => x.id === it.id)) % TONES.length];
@@ -164,7 +177,7 @@ export function InnerSideMenu({
         {opts.child && <span aria-hidden="true" className={cn('size-1.5 shrink-0 rounded-full transition-colors', on ? 'bg-pri' : 'bg-bd')} />}
         <span className="min-w-0 flex-1 truncate">{it.label}</span>
         {it.badge != null && <span className="shrink-0 rounded-full bg-fill-2 px-2 py-0.5 text-xs font-semibold text-t2 tabular-nums">{it.badge}</span>}
-        {opts.expandable && <ChevronDown aria-hidden="true" className={cn('size-4 shrink-0 text-t3 transition-transform', opts.open && 'rotate-180')} />}
+        {opts.expandable && <DisclosureChevron open={Boolean(opts.open)} />}
       </>
     );
     if (it.to && !opts.expandable) {
@@ -206,22 +219,20 @@ export function InnerSideMenu({
 
   return (
     <nav
+      ref={navRef}
       aria-label={label}
       data-chrome="inner-menu"
       data-collapsed={collapsed || undefined}
-      style={{ '--ism-w': width } as React.CSSProperties}
+      style={{ '--ism-w': `${w.width}rem` } as React.CSSProperties}
       className={cn(
-        'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--ism-w) lg:rounded-none lg:border-0 lg:border-e lg:bg-fill-2 lg:shadow-none',
+        'relative flex min-h-0 min-w-0 flex-col rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--ism-w) lg:rounded-none lg:border-0 lg:border-e lg:bg-fill-2 lg:shadow-none',
+        'motion-layer transition-[width] duration-300 ease-out motion-reduce:transition-none',
         collapsed && 'lg:w-16',
         className,
       )}
     >
-      <div className={cn('flex min-h-14 items-center gap-2 px-4 lg:pt-2', collapsed && 'lg:justify-center lg:px-0')}>
-        <h2 className={cn('m-0 min-w-0 flex-1 truncate text-lg font-bold text-t1', collapsed && 'lg:hidden')}>{label}</h2>
-        <span className="max-lg:hidden">{collapseBtn}</span>
-      </div>
       {collapsed && (
-        <ul className="m-0 grid list-none justify-items-center gap-1 p-2 max-lg:hidden">
+        <ul className="ism-fade m-0 grid min-h-0 flex-1 list-none content-start justify-items-center gap-1 overflow-y-auto p-2 pt-3 max-lg:hidden">
           {items.map((it) =>
             it.icon ? (
               <li key={it.id}>
@@ -230,7 +241,7 @@ export function InnerSideMenu({
                   title={it.label}
                   aria-label={it.label}
                   onClick={() => save({ ...mem, collapsed: false })}
-                  className="motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-fill-2"
+                  className="motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-s1"
                 >
                   <NavTile tone={toneOf(it)} className="size-8 rounded-sm [&_svg]:size-4.5">{it.icon}</NavTile>
                 </button>
@@ -239,33 +250,39 @@ export function InnerSideMenu({
           )}
         </ul>
       )}
-      <div className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]', collapsed && 'lg:hidden')}>
-        {filters && <div className="mx-2 mb-2 grid grid-cols-[minmax(0,1fr)] gap-0.5 rounded-lg bg-s1 p-1.5 shadow-1 ring-1 ring-bd">{filters}</div>}
-        {items.length > 0 && (
-          <ul className="m-0 grid list-none gap-0.5 px-2 pb-3">
-            {items.map((it) => {
-              const expandable = Boolean(it.children?.length);
-              const open = expandable && isOpen(it.id);
-              const panel = `${uid}-${it.id}`;
-              return (
-                <li key={it.id} className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
-                  {row(it, { expandable, open, controls: expandable ? panel : undefined })}
-                  {expandable && (
-                    <div className="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
-                    <ul id={panel} className="m-0 ms-5 grid min-h-0 list-none grid-cols-[minmax(0,1fr)] gap-0.5 overflow-hidden border-s-2 border-bd ps-2">
-                      {it.children!.map((c) => (
-                        <li key={c.id}>{row(c, { child: true })}</li>
-                      ))}
-                    </ul>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {children}
+      <div className={cn('scroll-start min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain', collapsed && 'lg:hidden')}>
+        <div className="ism-fade grid min-w-0 grid-cols-[minmax(0,1fr)] content-start pt-2">
+          {filters && <div className="mx-2 mb-2 grid grid-cols-[minmax(0,1fr)] gap-0.5 rounded-lg bg-s1 p-1.5 shadow-1 ring-1 ring-inset ring-bd">{filters}</div>}
+          {items.length > 0 && (
+            <ul className="m-0 grid list-none gap-0.5 px-2 pb-3">
+              {items.map((it) => {
+                const expandable = Boolean(it.children?.length);
+                const open = expandable && isOpen(it.id);
+                const panel = `${uid}-${it.id}`;
+                return (
+                  <li key={it.id} className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
+                    {row(it, { expandable, open, controls: expandable ? panel : undefined })}
+                    {expandable && (
+                      <div className="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
+                        <ul id={panel} className="m-0 ms-5 grid min-h-0 list-none grid-cols-[minmax(0,1fr)] gap-0.5 overflow-hidden border-s-2 border-bd ps-2">
+                          {it.children!.map((c) => (
+                            <li key={c.id}>{row(c, { child: true })}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {children}
+        </div>
       </div>
+      <div className={cn('flex shrink-0 items-center border-t border-bd px-3 py-2 max-lg:hidden', collapsed ? 'justify-center px-0' : 'justify-end')}>{collapseBtn}</div>
+      {resizable && !collapsed && (
+        <ResizeHandle target={navRef} width={w.width} min={w.min} max={w.max} onWidth={w.setWidth} onReset={w.reset} label={`שינוי רוחב ${label}`} />
+      )}
     </nav>
   );
 }
@@ -306,7 +323,7 @@ export function FilterGroup({
         )}
         <span className="min-w-0 flex-1 truncate">{title}</span>
         {count > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-pri px-1.5 text-xs font-semibold text-on-pri tabular-nums">{count}</span>}
-        <ChevronDown aria-hidden="true" className={cn('size-4 shrink-0 text-t3 transition-transform', open && 'rotate-180')} />
+        <DisclosureChevron open={open} />
       </button>
       <div className="grid grid-cols-[minmax(0,1fr)] transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
         <div id={panelId} className="min-h-0 overflow-hidden"><div className="grid grid-cols-[minmax(0,1fr)] gap-2 px-2.5 pt-1 pb-3">{children}</div></div>

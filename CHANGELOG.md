@@ -4,6 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Round 7 shared pieces (R0): `FilterBar` / `FilterField` / `ToggleChip` (filters on top of the content, sticky, fold to one line or hide, remembered), `ListRail` (a third rail in the library-list style with the piano hover, search, fold and resize) and `RailPane` (menu + rail + filters + content, the window tall), `IconCard` / `StatCard` / `CardRow` / `SectionHead` (centred cards of equal size, one section title row), `ResizeHandle`, `DisclosureChevron`, a `filters` slot on `WindowPane`, an `outline` button variant, and gallery block 21 in `/ui`. A "חברים" area in the sidebar (group "אישי"; friends routes now mark it current) with a guide entry. New files: `src/ui/{FilterBar,ListRail,IconCard,ResizeHandle,Disclosure}.tsx`, `features/ui-gallery/Round7Demo.tsx`. No files renamed or removed.
+
+### Changed
+- Side menus (round 7, G1/G3/G6): `InnerSideMenu` no longer draws a title (the page title is only in the top bar; `label` stays the accessible name), its inline-end edge drags to resize like a column (width remembered per menu, double click resets), it folds and opens with a smooth width change, the collapse button sits at the bottom like the main sidebar's, closed chevrons point to the start side and open ones down, and the selected row's ring is inset so it is never clipped. One thin scrollbar style for every scroll box, on the start side in side menus and the main sidebar (`scroll-start`). Main sidebar: SQL, Python and Git nest under "מסלול" behind a chevron (open state remembered). Chips and badges are square-cornered tags instead of round pills. The piano-row styles moved from `features/library/library.css` to `src/ui/tokens.css`.
+
 ## [0.7.0] - 2026-12-19
 
 ### Added

@@ -61,9 +61,12 @@ export function FlowGrid({ min = '20rem', children, className }: { min?: string;
  * content container scroll on their own. From 1024px; below that the menu sits above the content and the page scrolls as usual.
  * `menu` is an `InnerSideMenu` (its width follows its own collapsed state). Give `contentRef` to a scroll-spy menu.
  * `bare` drops the content's card surface when the content brings its own containers.
+ * `filters` (round 7, G2): a `FilterBar` on top of the content, outside its scroll, so it always shows. For a third rail use
+ * `RailPane` from `@/ui/ListRail`.
  */
 export function WindowPane({
   menu,
+  filters,
   children,
   contentRef,
   bare,
@@ -72,6 +75,7 @@ export function WindowPane({
   contentLabel,
 }: {
   menu: ReactNode;
+  filters?: ReactNode;
   children: ReactNode;
   contentRef?: Ref<HTMLDivElement>;
   bare?: boolean;
@@ -79,22 +83,34 @@ export function WindowPane({
   contentClassName?: string;
   contentLabel?: string;
 }) {
+  const content = (
+    <div
+      ref={contentRef}
+      role={contentLabel ? 'region' : undefined}
+      aria-label={contentLabel}
+      // a scroll container that holds focusable content needs no tabindex; one that holds none must be reachable
+      className={cn(
+        'min-h-0 min-w-0 lg:overflow-y-auto lg:overscroll-contain',
+        !filters && 'lg:my-6',
+        filters && 'flex-1',
+        !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
+        contentClassName,
+      )}
+    >
+      {children}
+    </div>
+  );
   return (
     <div className={cn('window-pane grid min-w-0 gap-4 lg:-ms-8 lg:-mt-6 lg:gap-6 lg:grid-cols-[auto_minmax(0,1fr)]', className)}>
       {menu}
-      <div
-        ref={contentRef}
-        role={contentLabel ? 'region' : undefined}
-        aria-label={contentLabel}
-        // a scroll container that holds focusable content needs no tabindex; one that holds none must be reachable
-        className={cn(
-          'min-h-0 min-w-0 lg:my-6 lg:overflow-y-auto lg:overscroll-contain',
-          !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
-          contentClassName,
-        )}
-      >
-        {children}
-      </div>
+      {filters ? (
+        <div className="flex min-h-0 min-w-0 flex-col gap-3 lg:py-6">
+          {filters}
+          {content}
+        </div>
+      ) : (
+        content
+      )}
     </div>
   );
 }

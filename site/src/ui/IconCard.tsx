@@ -1,0 +1,97 @@
+import type { ReactNode } from 'react';
+import { cn } from './cn';
+import { AppLink } from './link';
+import { IsoNode } from './bidi';
+import { NavTile, type Tone } from './shell/Nav';
+
+/**
+ * A card in a row of alike cards (round 7, G9): the icon centred at the top, the title right under it, the text on the next
+ * line, all centred. Put several in a `CardRow` so they are the same size. With `to` the whole card is a link.
+ */
+export function IconCard({
+  icon,
+  tone = 'navy',
+  title,
+  children,
+  footer,
+  to,
+  className,
+}: {
+  icon?: ReactNode;
+  tone?: Tone;
+  title: ReactNode;
+  children?: ReactNode;
+  /** a value, a button or a chip at the bottom of the card */
+  footer?: ReactNode;
+  to?: string;
+  className?: string;
+}) {
+  const body = (
+    <>
+      {icon && <NavTile tone={tone} className="size-10 rounded-md [&_svg]:size-5">{icon}</NavTile>}
+      <span className="text-base font-semibold leading-snug text-t1">
+        <IsoNode>{title}</IsoNode>
+      </span>
+      {children && <span className="text-sm leading-snug text-t2">{children}</span>}
+      {footer && <span className="mt-auto flex flex-wrap justify-center gap-1.5 pt-1">{footer}</span>}
+    </>
+  );
+  const cls = cn(
+    'flex h-full min-w-0 flex-col items-center gap-1.5 rounded-lg border border-bd bg-s1 p-4 text-center shadow-1 no-underline',
+    to && 'motion-state hover-lift transition-[background-color,box-shadow] hover:bg-fill-2',
+    className,
+  );
+  return to ? (
+    <AppLink to={to} className={cls}>
+      {body}
+    </AppLink>
+  ) : (
+    <div className={cls}>{body}</div>
+  );
+}
+
+/**
+ * A small number card (round 7, G9): the value and its label centred, for rows of overview numbers ("90 יום", "50%").
+ */
+export function StatCard({ value, label, hint, icon, className }: { value: ReactNode; label: string; hint?: string; icon?: ReactNode; className?: string }) {
+  return (
+    <div title={hint} className={cn('flex h-full min-w-0 flex-col items-center justify-center gap-1 rounded-lg border border-bd bg-s1 px-3 py-3 text-center shadow-1', className)}>
+      {icon && <span aria-hidden="true" className="text-t2 [&_svg]:size-5">{icon}</span>}
+      <b dir="ltr" className="text-2xl leading-none font-semibold text-t1 tabular-nums">{value}</b>
+      <span className="text-sm leading-tight text-t2">{label}</span>
+    </div>
+  );
+}
+
+/**
+ * Cards of one kind in rows of equal cards (round 7, G9). `cols` fixes the count (3 for קל / בינוני / קשה in one row);
+ * without it as many as fit at `min` wide. Every card in a row is the same height.
+ */
+export function CardRow({ cols, min = '11rem', children, className, label }: { cols?: number; min?: string; children: ReactNode; className?: string; label?: string }) {
+  return (
+    <div
+      role={label ? 'group' : undefined}
+      aria-label={label}
+      style={cols ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : { gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}), 1fr))` }}
+      className={cn('grid auto-rows-fr gap-3', className)}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * The title row of a section inside a container (round 7, G11): the same look everywhere ("מתי משתמשים", "מופיע בשיעורים"),
+ * an optional icon, the title, and actions at the end. Use it as the first child of a section.
+ */
+export function SectionHead({ title, icon, actions, as: Tag = 'h3', id, className }: { title: ReactNode; icon?: ReactNode; actions?: ReactNode; as?: 'h2' | 'h3' | 'h4'; id?: string; className?: string }) {
+  return (
+    <div className={cn('flex min-h-9 items-center gap-2 border-b border-bd pb-2', className)}>
+      {icon && <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">{icon}</span>}
+      <Tag id={id} className="m-0 min-w-0 flex-1 text-base font-semibold leading-snug text-t1">
+        {title}
+      </Tag>
+      {actions && <div className="flex shrink-0 items-center gap-1.5">{actions}</div>}
+    </div>
+  );
+}
