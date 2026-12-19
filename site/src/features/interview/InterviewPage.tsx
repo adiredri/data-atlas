@@ -39,7 +39,7 @@ export default function InterviewPage() {
     const target = role.target ?? 80;
     const missing = readiness.percent >= target ? null : missingToTarget(role, readiness, target);
     body = (
-      <div className="grid content-start gap-4">
+      <div className="grid min-w-0 grid-cols-1 content-start gap-4">
         {!phone && (
           <div className="grid-auto card-xl items-stretch">
             <UiPanel title={`המוכנות שלך ל${role.he}`} icon={<Gauge />} info={<>המוכנות מחושבת מרמות השליטה שלכם במיומנויות שהתפקיד דורש, ביחס ליעד של {target}%. {role.summary}</>} infoLabel="איך מחושבת המוכנות">
