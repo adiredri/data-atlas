@@ -10,6 +10,7 @@ import { useIndex } from '@/features/progress/hooks';
 import { ContinueCard } from '@/features/progress/ContinueCard';
 import { useProgressData } from '@/features/progress/lib/data';
 import { dueCards } from '@/features/progress/lib/srs';
+import { topWeakSpots } from '@/features/progress/lib/weak';
 import { SignInNotice } from '@/features/progress/parts';
 import { LiveWidget } from './LiveWidget';
 import { Dashboard, STAT_ICONS } from './Dashboard';
@@ -59,6 +60,7 @@ export default function HomePage() {
 
   const totalLessons = index.status === 'ready' ? index.data.lessons.length : 0;
   const due = dueCards(data.srs, now).length;
+  const weakCount = topWeakSpots(data.weak, 999).length;
   const first = auth.status === 'authed' ? (auth.profile?.display_name || auth.profile?.username || '').split(' ')[0] : '';
   const sqlPct = daily.total('sql') ? Math.round((daily.solved('sql') / daily.total('sql')) * 100) : 0;
   const pyPct = daily.total('python') ? Math.round((daily.solved('python') / daily.total('python')) * 100) : 0;
@@ -81,7 +83,7 @@ export default function HomePage() {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-6 lg:gap-7">
-      <header className="grid grid-cols-[minmax(0,1fr)] gap-1 lg:pt-2">
+      <header className="grid grid-cols-[minmax(0,1fr)] gap-1 rounded-lg border border-bd bg-s1 px-5 py-4 shadow-1">
         <h1 className="text-sm font-medium text-t2 lg:text-xl lg:font-bold lg:tracking-tight lg:text-t1">
           {greeting(now)}
           {first && (
@@ -103,8 +105,8 @@ export default function HomePage() {
 
       <Reveal>
         <div className="cq">
-          <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @q-md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-            <ContinueCard />
+          <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-4 @q-md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+            <ContinueCard className="flex flex-col justify-center" />
             <LiveWidget streak={data.streak} best={data.streakBest} bars={bars} challenge={daily.challenge} term={daily.term} />
           </section>
         </div>
@@ -115,10 +117,12 @@ export default function HomePage() {
           <Dashboard
             week={bars}
             stats={[
-              { tone: 'orange', icon: STAT_ICONS.streak, value: String(data.streak), label: 'ימים ברצף' },
-              { tone: 'indigo', icon: STAT_ICONS.minutes, value: data.minutes >= 60 ? (data.minutes / 60).toFixed(1) : String(data.minutes), label: data.minutes >= 60 ? 'שעות למידה' : 'דקות למידה' },
-              { tone: 'green', icon: STAT_ICONS.lessons, value: String(data.lessons), label: 'שיעורים הושלמו' },
-              { tone: 'blue', icon: STAT_ICONS.problems, value: String(data.problems), label: 'תרגילים נפתרו' },
+              { tone: 'green', icon: STAT_ICONS.lessons, value: String(data.lessons), label: 'שיעורים הושלמו', to: '/path' },
+              { tone: 'blue', icon: STAT_ICONS.problems, value: String(data.problems), label: 'תרגילים נפתרו', to: '/arena' },
+              { tone: 'pink', icon: STAT_ICONS.due, value: String(due), label: 'חזרות ממתינות', to: '/progress/review' },
+              { tone: 'orange', icon: STAT_ICONS.weak, value: String(weakCount), label: 'נקודות חולשה', to: '/progress/weak' },
+              { tone: 'purple', icon: STAT_ICONS.points, value: data.points.toLocaleString('he-IL'), label: 'נקודות' },
+              { tone: 'indigo', icon: STAT_ICONS.path, value: `${pathPct}%`, label: 'התקדמות במסלול', to: '/path' },
             ]}
             bars={[
               { label: 'מסלול', percent: pathPct, tone: 'bg-sys-blue' },
