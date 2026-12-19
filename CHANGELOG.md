@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Git module lesson m50-l13, "From commit to production: a CI/CD pipeline around Git" (stages from pull request to release, required checks, path filters, reusable workflows, build once and promote, OIDC), a quiz, and seven glossary terms (continuous-integration, continuous-delivery, continuous-deployment, path-filter, reusable-workflow, build-artifact, oidc-federation). The coverage gate now also links ADR 0028 from m41-l5. No files renamed or removed.
+
 ## [0.6.0] - 2026-12-19
 
 ### Added
