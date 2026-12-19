@@ -17,10 +17,10 @@ async function seriousViolations(page: Page) {
 const PAGES: Array<[string, RegExp]> = [
   ['/', /(בוקר|צהריים|ערב|לילה) טוב|שבת שלום|שבוע טוב/],
   ['/progress', /ההתקדמות שלי/],
-  ['/progress/review', /חזרות מרווחות/],
+  ['/progress/review', /חזרה יומית/],
   ['/progress/weak', /נקודות חולשה/],
-  ['/progress/journal', /יומן טעויות/],
-  ['/progress/notes', /סימניות והערות/],
+  ['/progress/journal', /יומן למידה/],
+  ['/progress/notes', /הערות שלי/],
   ['/interview', /חדר ראיונות/],
   ['/interview/bank', /בנק שאלות/],
   ['/interview/mock', /ראיון מדומה/],

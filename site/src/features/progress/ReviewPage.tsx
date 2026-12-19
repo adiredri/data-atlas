@@ -1,12 +1,14 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
-import { Layers, Plus } from "lucide-react";
+import { Layers, Plus, RefreshCw, Sparkles } from "lucide-react";
 import { loadDomains, loadGlossary } from "@/features/library/data";
 import { useAsync } from "@/features/library/useAsync";
 import { AppLink, Button, EmptyState, SkeletonBlock } from "@/ui";
+import { Panel as Card } from "@/ui/Panel";
 import { track } from "@/platform/progress/store";
 import { useAuth } from "@/platform/auth/store";
-import { AreaPage, PROGRESS_NAV, Panel } from "./Frame";
+import { Panel } from "./Frame";
+import { ProgressFrame } from "./ProgressFrame";
 import { Flashcard } from "./Flashcard";
 import { useIndex, useQuestions, useRoles, useTermsState } from "./hooks";
 import { useProgressData } from "./lib/data";
@@ -100,10 +102,9 @@ export default function ReviewPage() {
         ? glossary.value.find((t) => t.id === addId)
         : undefined;
     body = (
-      <>
+      <div className="grid items-start gap-4 @q-sm:grid-cols-2">
         {addTerm && (
-          <Panel>
-            <b className="text-md">הוספת מונח לחזרות: {addTerm.he}</b>
+          <Card title={`הוספת מונח לחזרות: ${addTerm.he}`} icon={<Plus />} className="@q-sm:col-span-2" bodyClassName="grid gap-3">
             <p className="text-sm text-t2">
               {known.has(termCard(addTerm.id))
                 ? "המונח הזה כבר בחזרות, והוא יחזור כשיגיע זמנו."
@@ -119,9 +120,9 @@ export default function ReviewPage() {
                 הוסף ותרגל
               </Button>
             )}
-          </Panel>
+          </Card>
         )}
-        <Panel>
+        <Card title="חזרה להיום" icon={<RefreshCw />} bodyClassName="grid gap-3">
           <b className="text-md">
             {due.length === 0
               ? "אין חזרות ממתינות עכשיו"
@@ -143,9 +144,8 @@ export default function ReviewPage() {
               </Button>
             </AppLink>
           )}
-        </Panel>
-        <Panel>
-          <b className="text-md">מונחים חדשים מהמילון</b>
+        </Card>
+        <Card title="מונחים חדשים מהמילון" icon={<Sparkles />} bodyClassName="grid gap-3">
           <p className="text-sm text-t2">
             כל מונח שתתרגלו פעם אחת נכנס לחזרות המרווחות ומסונכרן בחשבון. קודם
             מגיעים מונחי הליבה, ובראשם אלה משיעורים שסיימתם.
@@ -168,6 +168,7 @@ export default function ReviewPage() {
           </label>
           <Button
             variant="secondary"
+            className="justify-self-start"
             disabled={fresh.length === 0}
             onClick={() => setSession({ ids: fresh, i: 0, right: 0 })}
           >
@@ -177,12 +178,12 @@ export default function ReviewPage() {
                 : "אין מונחים חדשים בתחום הזה"
               : `תרגלו ${fresh.length} מונחים חדשים`}
           </Button>
-        </Panel>
-      </>
+        </Card>
+      </div>
     );
   } else if (session.i >= cards.length) {
     body = (
-      <Panel>
+      <Panel className="mx-auto w-full max-w-xl">
         <h2 className="text-lg font-semibold">סיימתם את החזרה</h2>
         <p className="text-md">
           ידעתם {session.right} מתוך {cards.length}. הקלפים שלא ידעתם חוזרים
@@ -229,14 +230,8 @@ export default function ReviewPage() {
   }
 
   return (
-    <AreaPage
-      title="חזרות מרווחות"
-      lead="שיטת ליטנר: חמש קופסאות, ומה שקשה חוזר בתדירות גבוהה יותר."
-      nav={PROGRESS_NAV}
-      navLabel="דפי ההתקדמות"
-      windowed
-    >
+    <ProgressFrame title="חזרה יומית" lead="שיטת ליטנר: חמש קופסאות, ומה שקשה חוזר בתדירות גבוהה יותר.">
       {body}
-    </AreaPage>
+    </ProgressFrame>
   );
 }
