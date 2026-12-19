@@ -4,6 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Home dashboard rebuilt (UX round 6, T1): the greeting sits in its own card, the stat tiles are six equal centred cards (lessons done, problems solved, reviews due, weak spots, points, path progress; the streak and hours cards are gone because the live widget already shows them) and most of them link to their page, the week chart and progress by area sit in a 7/5 row, and the continue card matches the widget's height. No files renamed or removed.
+
+### Fixed
+- Arena filters no longer overflow the inner side menu: the filter card, its groups and the language/status/difficulty controls now take the menu width (`InnerSideMenu` and `FilterGroup` use a `minmax(0,1fr)` column), and a closed filter group no longer leaves a strip of its padding showing. Same menu on the SQL, Python and Git problem pages.
+
 ## [0.6.0] - 2026-12-19
 
 ### Added

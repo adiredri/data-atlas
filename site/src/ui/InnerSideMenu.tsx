@@ -240,7 +240,7 @@ export function InnerSideMenu({
         </ul>
       )}
       <div className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]', collapsed && 'lg:hidden')}>
-        {filters && <div className="mx-2 mb-2 grid gap-0.5 rounded-lg bg-s1 p-1.5 shadow-1 ring-1 ring-bd">{filters}</div>}
+        {filters && <div className="mx-2 mb-2 grid grid-cols-[minmax(0,1fr)] gap-0.5 rounded-lg bg-s1 p-1.5 shadow-1 ring-1 ring-bd">{filters}</div>}
         {items.length > 0 && (
           <ul className="m-0 grid list-none gap-0.5 px-2 pb-3">
             {items.map((it) => {
@@ -291,7 +291,7 @@ export function FilterGroup({
   const [open, setOpen] = useState(defaultOpen || count > 0);
   const panelId = useId();
   return (
-    <section className="grid">
+    <section className="grid grid-cols-[minmax(0,1fr)]">
       <button
         type="button"
         aria-expanded={open}
@@ -308,8 +308,8 @@ export function FilterGroup({
         {count > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-pri px-1.5 text-xs font-semibold text-on-pri tabular-nums">{count}</span>}
         <ChevronDown aria-hidden="true" className={cn('size-4 shrink-0 text-t3 transition-transform', open && 'rotate-180')} />
       </button>
-      <div className="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
-        <div id={panelId} className="grid min-h-0 gap-2 overflow-hidden px-2.5 pt-1 pb-3">{children}</div>
+      <div className="grid grid-cols-[minmax(0,1fr)] transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
+        <div id={panelId} className="min-h-0 overflow-hidden"><div className="grid grid-cols-[minmax(0,1fr)] gap-2 px-2.5 pt-1 pb-3">{children}</div></div>
       </div>
     </section>
   );
