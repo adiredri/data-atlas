@@ -17,7 +17,8 @@
   --bd: light-dark(rgb(60 60 67 / 0.18), rgb(84 84 88 / 0.55));
   --t1: light-dark(#0a0a0a, #ffffff);
   --t2: light-dark(rgb(60 60 67 / 0.84), rgb(235 235 245 / 0.7));
-  --t3: light-dark(rgb(60 60 67 / 0.5), rgb(235 235 245 / 0.42));
+  /* t3 is the quietest text colour (placeholders, chevrons). Z0: raised to 4.5:1 on --s1, --bg, --s2 and --fill in both themes (was 2.6:1 light, 3.2:1 dark) */
+  --t3: light-dark(rgb(60 60 67 / 0.74), rgb(235 235 245 / 0.6));
   /* neutral fills for segmented controls, tracks, switches and quiet buttons (iOS "fill" greys) */
   --fill: light-dark(rgb(120 120 128 / 0.12), rgb(120 120 128 / 0.26));
   --fill-2: light-dark(rgb(120 120 128 / 0.08), rgb(120 120 128 / 0.16));
@@ -103,7 +104,9 @@
   --sh2: 0 6px 24px light-dark(rgb(15 23 42 / 0.08), rgb(0 0 0 / 0.4)), 0 1px 3px light-dark(rgb(15 23 42 / 0.06), transparent), 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.06));
   --sh3: 0 24px 60px light-dark(rgb(15 23 42 / 0.18), rgb(0 0 0 / 0.6)), 0 4px 12px light-dark(rgb(15 23 42 / 0.08), transparent), 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.08));
   --sh-brand: 0 4px 14px light-dark(rgb(29 58 138 / 0.24), rgb(125 155 255 / 0.2));
-  --ring: 0 0 0 3px light-dark(rgb(29 58 138 / 0.35), rgb(125 155 255 / 0.5));
+  /* focus ring for places that must draw it as a shadow (org chart cards): a gap, then a solid brand ring (3:1 or better in both themes).
+     The global :focus-visible rule in index.css uses a real outline, which a shadow utility cannot override. */
+  --ring: 0 0 0 2px var(--s1), 0 0 0 4px var(--pri);
 
   /* motion */
   --d-press: 120ms;
@@ -233,12 +236,12 @@
   --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Hebrew', 'Segoe UI', 'Inter', 'Heebo', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
-  /* type scale 13/14/16/18/20/24/30/34, and display 48-64 (home page and module openers only).
+  /* type scale 14/15/16/18/20/24/30/34 (Z0: caption and secondary text were 13/14; nothing renders below 14px at the default text size), and display 48-64 (home page and module openers only).
      Every size except display follows the reader's text-size choice: --fs-scale is 1 unless the accessibility panel sets it. */
   --text-*: initial;
-  --text-xs: calc(0.8125rem * var(--fs-scale, 1));
+  --text-xs: calc(0.875rem * var(--fs-scale, 1));
   --text-xs--line-height: 1.4;
-  --text-sm: calc(0.875rem * var(--fs-scale, 1));
+  --text-sm: calc(0.9375rem * var(--fs-scale, 1));
   --text-sm--line-height: 1.45;
   --text-base: calc(1rem * var(--fs-scale, 1));
   --text-base--line-height: 1.55;
@@ -449,6 +452,44 @@
   }
   &[data-fade-left='true'][data-fade-right='true'] {
     mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-size), #000 calc(100% - var(--fade-size)), transparent 100%);
+  }
+}
+
+/*
+  Z0 helpers for small controls.
+  hit-area: grows the clickable area of an icon button to 24px (mouse) or 44px (touch) without changing how it looks; the
+  invisible layer is centred on the control. Put it on the button itself (it needs `position: relative`, which the utility sets).
+  sel-mark: a selected state that does not rely on hue: a 2px inset ring in the brand colour, which also survives high-contrast and
+  colour-blind modes. Works on any button or link that sets aria-pressed, aria-selected or aria-current.
+*/
+@utility hit-area {
+  --hit-min: 1.5rem;
+  position: relative;
+  @media (pointer: coarse) {
+    --hit-min: 2.75rem;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: max(100%, var(--hit-min));
+    height: max(100%, var(--hit-min));
+  }
+}
+/* focus-ring-within: the field container shows the focus ring when the (borderless, outline-less) control inside it has keyboard focus. */
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    outline: var(--bw-strong) solid var(--pri);
+    outline-offset: var(--lift);
+  }
+}
+@utility sel-mark {
+  &[aria-pressed='true'],
+  &[aria-selected='true'],
+  &[aria-current='true'],
+  &[aria-current='page'] {
+    box-shadow: inset 0 0 0 var(--bw-strong) var(--pri);
   }
 }
 

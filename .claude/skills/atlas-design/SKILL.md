@@ -16,7 +16,13 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 ## Type
 - System font stack (`--font-sans`, `--font-display`, `--font-mono` in tokens.css): SF on Apple, Segoe UI / Inter / Heebo elsewhere. No web fonts and no font host (CSP); the `@fontsource` packages are gone. Code is always LTR monospace.
 - The root font is 16px, 17px from 1280px wide and 18px from 2200px (ADR 0027 amended, amends 0026): never scale `html` continuously with the viewport. `row-flow` is for cards that say different amounts (same height per row, width by content); `grid-auto` for alike cards. Pages are wide and fluid (list 1792px, split 2080px): lists of cards use `grid-auto` (more columns, never wider cards), `cq` for pane-relative grids, card height follows content. ProgressRing always has the percentage inside. Inside a `cq` pane use the `cq-wide` (56rem) and `cq-xwide` (70rem) variants, not `@md:` names (the theme's container sizes are cleared); the `2xl` breakpoint is 1536px. Body text 16px, lesson prose 18px from 1024px, h1 clamps up to 40px.
-- Type roles (one size per role, everywhere): caption `text-xs`, secondary `text-sm`, body `text-base`, lead `text-md`, card and section title `text-lg` (section titles bold, `text-xl` from 1024px), page title `text-2xl`/`text-3xl`. Scale is the `text-*` tokens (they follow the reader's text-size choice). `<Eyebrow>` for the small label above a title, `<Rule>` instead of a box border.
+- Type roles (one size per role, everywhere; Z0: caption `text-xs` is 14px and secondary `text-sm` 15px at the default size, never write a smaller size): caption `text-xs`, secondary `text-sm`, body `text-base`, lead `text-md`, card and section title `text-lg` (section titles bold, `text-xl` from 1024px), page title `text-2xl`/`text-3xl`. Scale is the `text-*` tokens (they follow the reader's text-size choice). `<Eyebrow>` for the small label above a title, `<Rule>` instead of a box border.
+
+## Contrast, focus, status (round 3, Z0)
+- Text and icon colours `--t2`/`--t3` both pass 4.5:1 on `--s1`, `--bg`, `--s2`, `--fill`. Do not fade text with `opacity-*`; pick the token.
+- Focus is a real outline in `index.css` (`:focus-visible`), so shadow utilities cannot hide it. A control that sets `outline-none` (borderless input, editor) must have a container with `focus-ring-within` or its own visible focus cue.
+- Status is never colour alone: use `<Chip mark tone="ok|warn|bad">` / `StatusMark` (check, triangle, cross) plus a word. A selected or current button gets `sel-mark` (inset ring) on top of any colour change.
+- Icon buttons smaller than 24px (44px on touch) get `hit-area`.
 
 ## Shape and space
 - Three radius tiers: control (`rounded-sm`), card (`rounded-md`/`lg`), sheet (`rounded-xl`). 4-px spacing grid.

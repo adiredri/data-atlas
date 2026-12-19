@@ -15,7 +15,7 @@ export function ProblemPicker({ problems, value, onChange }: { problems: Problem
     return rank(problems, text, (p) => [p.title, p.id, String(p.number), ...p.topics]).slice(0, 8);
   }, [problems, q]);
   return (
-    <div className="grid gap-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
       <label htmlFor={id} className="text-sm font-semibold text-t1">
         השאלה מהזירה
       </label>
@@ -27,7 +27,7 @@ export function ProblemPicker({ problems, value, onChange }: { problems: Problem
         autoComplete="off"
         className="h-touch w-full rounded-md border border-bd bg-s2 px-3 text-base text-t1 placeholder:text-t3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pri lg:h-ctl"
       />
-      <ul aria-label="שאלות" className="m-0 grid list-none gap-1 p-0">
+      <ul aria-label="שאלות" className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-1 p-0">
         {hits.map((p) => (
           <li key={p.id}>
             <button

@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { Check, CircleX, TriangleAlert } from 'lucide-react';
 import { cn } from './cn';
 import { IsoNode } from './bidi';
 
@@ -39,17 +40,31 @@ export function StatusDot({ className, tone }: { className?: string; tone?: Tone
   return <span aria-hidden="true" data-status-dot="" data-tone={tone} className={cn('inline-block size-dot shrink-0 rounded-full', color, className)} />;
 }
 
+/**
+ * A status cue that does not depend on colour: a check (ok), a triangle (warn) or a cross (bad), each a different shape.
+ * Neutral and level tones fall back to the dot, since they carry no good/bad meaning. Pair it with a word, like the dot.
+ */
+export function StatusMark({ tone, className }: { tone?: Tone; className?: string }) {
+  const cls = cn('size-3.5 shrink-0', className);
+  if (tone === 'ok') return <Check aria-hidden="true" data-status-mark="ok" strokeWidth={3} className={cls} />;
+  if (tone === 'warn') return <TriangleAlert aria-hidden="true" data-status-mark="warn" strokeWidth={2.5} className={cls} />;
+  if (tone === 'bad') return <CircleX aria-hidden="true" data-status-mark="bad" strokeWidth={2.5} className={cls} />;
+  return <StatusDot tone={tone} className={className} />;
+}
+
 export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: Tone;
   /** a status chip: shows a dot and, by convention, a word */
   dot?: boolean;
+  /** a status chip that stays readable without colour: a check, triangle or cross instead of the dot (see StatusMark) */
+  mark?: boolean;
   /** a domain chip: soft tint with the domain colour as the dot, so text keeps AA contrast on every domain */
   domain?: Domain;
   icon?: ReactNode;
 }
 
 /** A pill-shaped label (12.5px). Status always carries a dot and a word. */
-export function Chip({ tone = 'neutral', dot, domain, icon, className, children, ...rest }: ChipProps) {
+export function Chip({ tone = 'neutral', dot, mark, domain, icon, className, children, ...rest }: ChipProps) {
   return (
     <span
       data-chip=""
@@ -61,7 +76,7 @@ export function Chip({ tone = 'neutral', dot, domain, icon, className, children,
       )}
       {...rest}
     >
-      {domain ? <span aria-hidden="true" className={cn('inline-block size-dot rounded-full', DOMAIN_BG[domain])} /> : dot ? <StatusDot tone={tone} /> : null}
+      {domain ? <span aria-hidden="true" className={cn('inline-block size-dot rounded-full', DOMAIN_BG[domain])} /> : mark ? <StatusMark tone={tone} /> : dot ? <StatusDot tone={tone} /> : null}
       {icon}
       <IsoNode>{children}</IsoNode>
     </span>
