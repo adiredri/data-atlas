@@ -1,0 +1,100 @@
+import { type ReactNode, type Ref } from 'react';
+import { cn } from './cn';
+import { InfoTip } from './InfoTip';
+
+/**
+ * A card (round 4, C1): a soft surface with an optional grey header band. The header's content is padded away from the band's
+ * edges (the title never touches or cuts it) and the body is only as tall as its content. `info` puts the long explanation in
+ * an (i) next to the title; `actions` sit at the end of the band.
+ */
+export function Panel({
+  title,
+  icon,
+  info,
+  infoLabel,
+  actions,
+  children,
+  className,
+  bodyClassName,
+  as: Tag = 'section',
+}: {
+  title?: ReactNode;
+  icon?: ReactNode;
+  info?: ReactNode;
+  infoLabel?: string;
+  actions?: ReactNode;
+  children?: ReactNode;
+  className?: string;
+  bodyClassName?: string;
+  as?: 'section' | 'div' | 'article' | 'aside';
+}) {
+  const named = typeof title === 'string' ? title : undefined;
+  return (
+    <Tag aria-label={named} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
+      {(title || actions) && (
+        <header className="flex min-h-11 items-center gap-2 border-b border-bd bg-fill-2 px-4 py-2">
+          {icon && <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">{icon}</span>}
+          {title && <h2 className="m-0 min-w-0 flex-1 truncate text-base font-semibold leading-snug text-t1">{title}</h2>}
+          {info && <InfoTip label={infoLabel ?? `עוד על ${named ?? 'הכרטיס'}`}>{info}</InfoTip>}
+          {actions && <div className="ms-auto flex shrink-0 items-center gap-1.5">{actions}</div>}
+        </header>
+      )}
+      <div className={cn('p-4', bodyClassName)}>{children}</div>
+    </Tag>
+  );
+}
+
+/**
+ * The puzzle (round 4, C1): cards flow into as many columns as fit (`min` is the narrowest column), and each card is only as
+ * tall as its own content, so a card never grows because its neighbour did. Order runs down the first column, then the next.
+ */
+export function FlowGrid({ min = '20rem', children, className }: { min?: string; children: ReactNode; className?: string }) {
+  return (
+    <div style={{ columnWidth: min }} className={cn('gap-4 [&>*]:mb-4 [&>*]:break-inside-avoid', className)}>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Side menu + content that are exactly the window tall (round 4, C2, LeetCode style): the page does not scroll; the menu and the
+ * content container scroll on their own. From 1024px; below that the menu sits above the content and the page scrolls as usual.
+ * `menu` is an `InnerSideMenu` (its width follows its own collapsed state). Give `contentRef` to a scroll-spy menu.
+ * `bare` drops the content's card surface when the content brings its own containers.
+ */
+export function WindowPane({
+  menu,
+  children,
+  contentRef,
+  bare,
+  className,
+  contentClassName,
+  contentLabel,
+}: {
+  menu: ReactNode;
+  children: ReactNode;
+  contentRef?: Ref<HTMLDivElement>;
+  bare?: boolean;
+  className?: string;
+  contentClassName?: string;
+  contentLabel?: string;
+}) {
+  return (
+    <div className={cn('window-pane grid min-w-0 gap-4 lg:grid-cols-[auto_minmax(0,1fr)]', className)}>
+      {menu}
+      <div
+        ref={contentRef}
+        role={contentLabel ? 'region' : undefined}
+        aria-label={contentLabel}
+        // a scroll container that holds focusable content needs no tabindex; one that holds none must be reachable
+        className={cn(
+          'min-h-0 min-w-0 lg:overflow-y-auto lg:overscroll-contain',
+          !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
+          contentClassName,
+        )}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}

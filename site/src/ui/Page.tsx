@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Search, X } from 'lucide-react';
 import { cn } from './cn';
+import { InfoTip } from './InfoTip';
 
 /**
  * Page widths by kind of page (ADR 0026). The root font is 16px on every screen, so a wider screen gets more room,
@@ -46,11 +47,17 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn('flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-6', className)}>
-      <div className={cn('grid min-w-0 gap-1', hideTitleOnPhone && 'max-lg:sr-only')}>
+    <header className={cn('flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-end lg:gap-6', className)}>
+      {/* from 1024px the title lives in the top bar (round 4, R1): the h1 stays for screen readers and the lead moves into an (i) */}
+      <div className={cn('grid min-w-0 gap-1 lg:sr-only', hideTitleOnPhone && 'max-lg:sr-only')}>
         <h1 className="text-2xl font-semibold text-balance lg:text-3xl">{title}</h1>
         {lead && <p className="max-w-prose text-t2 text-pretty">{lead}</p>}
       </div>
+      {lead && typeof title === 'string' && (
+        <span className="max-lg:hidden">
+          <InfoTip label={`עוד על ${title}`}>{lead}</InfoTip>
+        </span>
+      )}
       {actions && <div className="flex shrink-0 items-center gap-2 lg:w-find">{actions}</div>}
     </header>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, NotebookPen, Settings, UserPlus, UserRound, Users } from 'lucide-react';
+import { Monitor, Moon, Sun, Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, NotebookPen, Settings, UserPlus, UserRound, Users } from 'lucide-react';
 import { Avatar, IconButton, Menu, cn, useDevice, type MenuEntry } from '@/ui';
 import { avatarUrl, loadRoleTarget } from '@/platform/profile';
 import { logout, useAuth } from '@/platform/auth/store';
@@ -8,6 +8,7 @@ import { usePendingCount } from '@/platform/progress/store';
 import { Dialog } from '@/features/prefs/Dialog';
 import { openPrefs, openPrefsEvent, openShortcuts } from '@/features/prefs/events';
 import { PrefsForm } from '@/features/prefs/PrefsForm';
+import { setPref, usePrefs } from '@/features/prefs/store';
 import { openGap } from '@/features/notebook/events';
 
 /**
@@ -20,6 +21,7 @@ export default function AccountMenu() {
   const device = useDevice();
   const auth = useAuth();
   const pending = usePendingCount();
+  const { theme } = usePrefs();
   const [panel, setPanel] = useState(false);
   const [target, setTarget] = useState<string | null>(null);
 
@@ -49,6 +51,19 @@ export default function AccountMenu() {
     { type: 'item', label: 'קיצורי מקלדת', icon: <Keyboard className="size-4" />, shortcut: device === 'desktop' ? '?' : undefined, onSelect: openShortcuts },
   ];
 
+  // day / night at the bottom of the menu (round 4, R5)
+  const themeChoice: MenuEntry = {
+    type: 'choice',
+    label: 'מצב תצוגה',
+    value: theme,
+    onChange: (v) => setPref('theme', v as typeof theme),
+    options: [
+      { value: 'light', label: 'יום', icon: <Sun /> },
+      { value: 'dark', label: 'לילה', icon: <Moon /> },
+      { value: 'system', label: 'לפי המכשיר', icon: <Monitor /> },
+    ],
+  };
+
   const entries: MenuEntry[] = authed
     ? [
         { type: 'item', label: 'הפרופיל שלי', icon: <UserRound className="size-4" />, onSelect: () => navigate('/me') },
@@ -60,12 +75,16 @@ export default function AccountMenu() {
         ...display,
         { type: 'separator' },
         { type: 'item', label: 'התנתקות', danger: true, icon: <LogOut className="size-4" />, onSelect: () => void logout().then(() => navigate('/')) },
+        { type: 'separator' },
+        themeChoice,
       ]
     : [
         { type: 'item', label: 'התחברות', icon: <LogIn className="size-4" />, onSelect: () => navigate('/login') },
         { type: 'item', label: 'הרשמה', icon: <UserPlus className="size-4" />, onSelect: () => navigate('/signup') },
         { type: 'separator' },
         ...display,
+        { type: 'separator' },
+        themeChoice,
       ];
 
   const header = authed ? (

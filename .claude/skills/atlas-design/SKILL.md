@@ -42,6 +42,11 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 - Anything opened on demand (the command palette, dialogs, the Supabase client, engines) is lazy. Initial JavaScript is capped by `npm run check:bundle` (CI); `npm run knip` fails on unused files and dependencies, so delete dead code instead of leaving it.
 - Searching while typing waits 120 ms for the next letter (the palette does; use the same for list filters that scan a big list).
 
+## Desktop redesign (round 4, ADR 0028)
+- From 1024px the page title is in the top bar (`pageTitle` of `AppShell`, `barTitle` on a route); do not draw a big h1 or lead on the page, keep an sr-only h1 and put long text in `InfoTip`.
+- A list or a long page gets an `InnerSideMenu` inside a `WindowPane` (filters on top as `FilterGroup`s, accordion rows, `scrollRoot` for scroll-spy sections marked `data-spy`). The page does not scroll, the menu and the content do. Import these from their own files (`@/ui/InnerSideMenu`, `@/ui/Panel`, ...), not from `@/ui`, to keep the first download small.
+- Cards use `Panel` in a `FlowGrid`; a card is as tall as its content. Forms use `FieldRow` (label beside the field, hints in an (i)) and `SwitchRow`.
+
 ## Components
 Reuse `site/src/ui` (Button, Cards, Chip, Menu, Modal, Sheet, Tabs, Status, Typography) and the `/ui` gallery. Add a new primitive there with a gallery entry, not inline in a feature.
 
