@@ -1,0 +1,21 @@
+id: reusable-workflow
+en: Reusable workflow
+he: workflow לשימוש חוזר
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- workflow_call
+short: workflow שמוגדר פעם אחת עם workflow_call ונקרא מ-workflows אחרים, במקום להעתיק את אותם שלבים.
+long: null
+lessons:
+- m50-l13
+see:
+- ci-cd
+- github-actions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-19'

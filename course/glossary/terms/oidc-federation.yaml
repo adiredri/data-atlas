@@ -1,0 +1,21 @@
+id: oidc-federation
+en: OIDC federation
+he: הזדהות OIDC
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- OIDC
+short: הענן סומך על זהות קצרת מועד ש-GitHub מנפיק לכל ריצה, כך שאין סוד קבוע לשמור או לדלוף.
+long: null
+lessons:
+- m50-l13
+see:
+- ci-cd
+- github-actions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-19'
