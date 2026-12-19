@@ -29,7 +29,7 @@ function useAreaCounts(): Record<string, number> {
 
 function ChevronRow({ children, to, className, chevron = true }: { children: ReactNode; to: string; className?: string; chevron?: boolean }) {
   return (
-    <AppLink to={to} className={cn('flex items-center gap-3.5 rounded-xl bg-s1 p-4 text-t1 no-underline shadow-1 motion-spring hover-lift lg:p-5', className)}>
+    <AppLink to={to} className={cn('flex items-center gap-3.5 rounded-xl bg-s1 p-4 text-t1 no-underline shadow-1 motion-spring hover-lift lg:p-4', className)}>
       {children}
       {chevron && <IconEnter className="size-5 shrink-0 text-t3" />}
     </AppLink>
@@ -81,7 +81,7 @@ export default function HomePage() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-6 lg:gap-7">
       <header className="grid grid-cols-[minmax(0,1fr)] gap-1 lg:pt-2">
-        <h1 className="text-sm font-medium text-t2 lg:text-2xl lg:font-bold lg:tracking-tight lg:text-t1">
+        <h1 className="text-sm font-medium text-t2 lg:text-xl lg:font-bold lg:tracking-tight lg:text-t1">
           {greeting(now)}
           {first && (
             <>
@@ -102,8 +102,8 @@ export default function HomePage() {
 
       <Reveal>
         <div className="cq">
-          <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-4 @q-md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-            <ContinueCard className="flex flex-col justify-center" />
+          <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 @q-md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+            <ContinueCard />
             <LiveWidget streak={data.streak} best={data.streakBest} bars={bars} challenge={daily.challenge} term={daily.term} />
           </section>
         </div>
@@ -112,7 +112,7 @@ export default function HomePage() {
       <Reveal>
         <section aria-labelledby="today-title" className="grid gap-4">
           <SectionTitle id="today-title">היום</SectionTitle>
-          <div className="grid-fit card-md">
+          <div className="grid-fit card-md !items-start">
             {daily.challenge && (
               <ChevronRow to={`/arena/${daily.challenge.id}`}>
                 <Tile icon={<Target />} tone="orange" />
@@ -185,7 +185,7 @@ export default function HomePage() {
       <Reveal>
         <section aria-labelledby="foryou-title" className="grid gap-3">
           <SectionTitle id="foryou-title">בשבילך</SectionTitle>
-          <div className="grid-fit card-xl">
+          <div className="grid-fit card-xl !items-start">
             {(() => {
               const title = auth.status !== 'authed' ? 'חזרות מרווחות' : due > 0 ? (due === 1 ? 'מושג אחד לחזרה' : `${due} מושגים לחזרה`) : 'אין חזרות ממתינות';
               const sub = auth.status !== 'authed' ? 'חזרות נשמרות בחשבון' : due > 0 ? 'חזרה קצרה שומרת אותם בזיכרון' : 'שיעור שתסיימו יוסיף קלפים';
@@ -222,7 +222,7 @@ export default function HomePage() {
         <Reveal>
           <section aria-labelledby="activity-title" className="grid gap-3">
             <SectionTitle id="activity-title">הפעילות שלך</SectionTitle>
-            <div className="grid-fit card-sm">
+            <div className="grid-fit card-sm !items-start">
               {[
                 { tone: 'indigo' as const, icon: <Clock />, value: data.minutes >= 60 ? (data.minutes / 60).toFixed(1) : String(data.minutes), label: data.minutes >= 60 ? 'שעות למידה' : 'דקות למידה' },
                 { tone: 'green' as const, icon: <CircleCheck />, value: String(data.lessons), label: 'שיעורים הושלמו' },

@@ -17,7 +17,7 @@ interface Slide {
 }
 
 function Frame({ children, to, label }: { children: ReactNode; to?: string; label: string }) {
-  const cls = 'flex h-full flex-col items-center justify-center gap-2.5 p-5 text-center text-t1 no-underline';
+  const cls = 'flex h-full flex-col items-center justify-center gap-2.5 p-5 text-center lg:gap-2 lg:p-4 text-t1 no-underline';
   return to ? (
     <AppLink to={to} aria-label={label} draggable={false} className={cls}>
       {children}
@@ -231,7 +231,7 @@ export function LiveWidget({
 
   const last = slides.length - 1;
   return (
-    <section aria-roledescription="קרוסלה" aria-label="ווידג'טים" className={cn('relative flex min-h-56 flex-col overflow-hidden rounded-xl bg-s1 shadow-1', className)}>
+    <section aria-roledescription="קרוסלה" aria-label="ווידג'טים" className={cn('relative flex min-h-56 flex-col lg:min-h-44 overflow-hidden rounded-xl bg-s1 shadow-1', className)}>
       <div
         ref={track}
         tabIndex={0}

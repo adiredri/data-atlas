@@ -172,7 +172,8 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 10;
-    padding-block: 1.25rem 0.75rem;
+    padding-block: 1rem;
+    padding-inline: 0.25rem;
     background: var(--entry-bg, var(--bg));
     border-block-end: var(--bw) solid var(--bd);
   }
