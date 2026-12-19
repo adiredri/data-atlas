@@ -167,7 +167,7 @@ export function StrengthMeter({ password }: { password: string }) {
 /** The centred card used by login, signup and recovery. */
 export function AuthCard({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
   return (
-    <div className="mx-auto grid w-full max-w-md gap-5 py-6">
+    <div className="mx-auto grid w-full max-w-xl gap-5 py-6">
       <header className="grid gap-1.5 text-center">
         <h1 className="m-0 text-2xl font-bold text-t1">{title}</h1>
         {lead && <p className="m-0 text-t2">{lead}</p>}

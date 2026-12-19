@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Monitor, Smartphone, User, UserRound } from 'lucide-react';
+import { Monitor, Smartphone, User } from 'lucide-react';
 import { AppLink, Button, Callout, SegmentedControl, cn } from '@/ui';
 import { ApiError } from '@/platform/api';
 import { login, signup } from '@/platform/auth/store';
@@ -93,7 +93,7 @@ function LoginForm({ onDone }: { onDone: () => void }) {
 
 function SignupForm({ onCode, onPending }: { onCode: (code: string) => void; onPending: (pending: boolean) => void }) {
   const invite = useInviteCode();
-  const [form, setForm] = useState({ username: '', display_name: '', password: '' });
+  const [form, setForm] = useState({ username: '', password: '' });
   const [remember, setRemember] = useState(getRemember);
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -114,7 +114,7 @@ function SignupForm({ onCode, onPending }: { onCode: (code: string) => void; onP
     setError(null);
     onPending(true); // the session exists before the recovery code is shown: keep the page until it has been seen
     try {
-      onCode(await signup({ username, password: form.password, ...(invite ? { invite_code: invite } : {}), display_name: form.display_name.trim() || undefined }, remember));
+      onCode(await signup({ username, password: form.password, ...(invite ? { invite_code: invite } : {}) }, remember));
     } catch (err) {
       onPending(false);
       setError(messageOf(err));
@@ -135,9 +135,8 @@ function SignupForm({ onCode, onPending }: { onCode: (code: string) => void; onP
         value={form.username}
         onChange={set('username')}
         error={errors.username}
-        hint="3 עד 20 תווים: אותיות קטנות באנגלית, ספרות וקו תחתון. לא ניתן לשנות אחר כך."
+        hint="3 עד 20 תווים: אותיות קטנות באנגלית, ספרות וקו תחתון. לא ניתן לשנות אחר כך. השם שמוצג לחברים יהיה שם המשתמש, ואפשר לשנות אותו בפרופיל."
       />
-      <Field row label="שם לתצוגה" icon={UserRound} autoComplete="nickname" maxLength={40} value={form.display_name} onChange={set('display_name')} />
       <PasswordField row label="סיסמה" required hint="לפחות 8 תווים." autoComplete="new-password" value={form.password} onChange={set('password')} error={errors.password} />
       <StrengthMeter password={form.password} />
       <RememberMe checked={remember} onChange={setRemember} />

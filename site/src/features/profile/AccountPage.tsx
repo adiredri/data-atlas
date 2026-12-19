@@ -61,9 +61,9 @@ function Section({ id, title, icon: Icon, info, children }: { id: string; title:
 }
 
 /** A small caption that starts a group of sections ("הפרופיל שלי", "חשבון והגדרות"). */
-function GroupLabel({ id, children }: { id: string; children: string }) {
+function GroupLabel({ id, children, hidden = false }: { id: string; children: string; hidden?: boolean }) {
   return (
-    <h2 id={id} data-spy={id} className="m-0 scroll-mt-4 px-1 pt-2 text-sm font-semibold text-t2">
+    <h2 id={id} data-spy={id} className={cn('m-0 scroll-mt-4 px-1 pt-2 text-sm font-semibold text-t2', hidden && 'sr-only')}>
       {children}
     </h2>
   );
@@ -468,7 +468,7 @@ export default function AccountPage() {
   const content = (
     <div className="grid max-w-4xl gap-4 pb-6">
       {overview}
-      <GroupLabel id="g-profile">הפרופיל שלי</GroupLabel>
+      <GroupLabel id="g-profile" hidden>הפרופיל שלי</GroupLabel>
       {profileForm}
       <Rule />
       <GroupLabel id="g-account">חשבון והגדרות</GroupLabel>

@@ -5,6 +5,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
+- Social and account polish (round 6, T2): the chat is one window (header, messages, composer) with a three-dots menu for a background theme (six token-colour presets, kept in localStorage), a narrower conversation list with divider lines; bigger avatars in the friends list and on the selected friend card; the visible "הפרופיל שלי" heading is gone from `/me` (kept for screen readers and the side menu); login and signup cards are wide enough that each label sits beside its field; signup no longer asks for a display name (it defaults to the username, editable in the profile). No files renamed or removed.
 - Home dashboard rebuilt (UX round 6, T1): the greeting sits in its own card, the stat tiles are six equal centred cards (lessons done, problems solved, reviews due, weak spots, points, path progress; the streak and hours cards are gone because the live widget already shows them) and most of them link to their page, the week chart and progress by area sit in a 7/5 row, and the continue card matches the widget's height. No files renamed or removed.
 
 ### Fixed
