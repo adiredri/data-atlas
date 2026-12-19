@@ -99,10 +99,10 @@ export function DoneCheck({ className }: { className?: string }) {
   );
 }
 
-/** Section heading of the home page and the lists: 17px semibold, quiet. */
+/** Section heading of the home page and the lists: one step above body text, bold (the "section title" of the type scale, ADR 0027, amended). */
 export function SectionTitle({ children, id, className }: { children: ReactNode; id?: string; className?: string }) {
   return (
-    <h2 id={id} className={cn('text-base font-semibold', className)}>
+    <h2 id={id} className={cn('text-lg font-bold lg:text-xl', className)}>
       {children}
     </h2>
   );
