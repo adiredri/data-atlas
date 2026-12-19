@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import { Check, Target } from 'lucide-react';
-import { AppLink, IconEnter, IsoNode } from '@/ui';
+import { AppLink, Chip, IconEnter, IsoNode } from '@/ui';
 import { cn } from '@/ui/cn';
 import { DIFFICULTY_LABEL, type Difficulty } from './problem';
 import { topicStyle } from './topicStyle';
@@ -11,9 +11,21 @@ const DIFF_TONE: Record<Difficulty, string> = {
   hard: 'bg-bad-s text-bad-ink',
 };
 
-/** A small coloured pill with the difficulty. Always a word, never colour alone. */
+const DIFF_STEPS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
+
+/** A small coloured pill with the difficulty: the word, plus one, two or three filled dots, so it reads without colour (round 3). */
 export function DifficultyPill({ difficulty }: { difficulty: Difficulty }) {
-  return <span className={cn('rounded-full px-2.5 py-0.5 text-xs font-semibold', DIFF_TONE[difficulty])}>{DIFFICULTY_LABEL[difficulty]}</span>;
+  const steps = DIFF_STEPS[difficulty];
+  return (
+    <span className={cn('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold', DIFF_TONE[difficulty])}>
+      <span aria-hidden="true" data-difficulty-dots={steps} className="flex gap-0.5">
+        {[1, 2, 3].map((n) => (
+          <i key={n} className={cn('size-1.5 rounded-full border border-current', n <= steps && 'bg-current')} />
+        ))}
+      </span>
+      {DIFFICULTY_LABEL[difficulty]}
+    </span>
+  );
 }
 
 interface Props {
@@ -44,7 +56,7 @@ export function ProblemRow({ to, number, title, difficulty, interview, solved, i
     <AppLink
       to={to}
       className={cn(
-        'motion-state flex min-h-touch items-center gap-3 rounded-lg border border-bd bg-s1 p-3 text-t1 no-underline',
+        'motion-state flex min-h-touch items-center gap-3 rounded-lg border border-bd bg-s1 p-3.5 text-t1 no-underline',
         'transition-[transform,box-shadow] hover:-translate-y-(--lift) hover:shadow-1',
         className,
       )}
@@ -56,13 +68,19 @@ export function ProblemRow({ to, number, title, difficulty, interview, solved, i
         <span className="text-md font-semibold leading-snug">
           <IsoNode>{title}</IsoNode>
         </span>
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-t2">
+        <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm text-t2">
           <DifficultyPill difficulty={difficulty} />
           <span className="[direction:ltr]">#{String(number).padStart(3, '0')}</span>
-          {topicLabel && <span className="min-w-0 truncate">{topicLabel}</span>}
           {interview && <span className="font-semibold text-pri-ink">שאלת ראיון</span>}
-          <span className="sr-only">{solved ? 'נפתר' : 'עוד לא נפתר'}</span>
+          {solved ? (
+            <Chip tone="ok" mark>
+              נפתר
+            </Chip>
+          ) : (
+            <span className="sr-only">עוד לא נפתר</span>
+          )}
         </span>
+        {topicLabel && <span className="min-w-0 truncate text-sm text-t2">{topicLabel}</span>}
       </span>
       <IconEnter className="size-5 shrink-0 text-t3" />
     </AppLink>

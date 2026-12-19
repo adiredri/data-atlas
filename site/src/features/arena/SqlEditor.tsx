@@ -200,6 +200,8 @@ export interface SqlEditorProps {
   /** the scrolling editor area and a fixed height (rem) for it: what a draggable splitter measures and sets */
   bodyRef?: Ref<HTMLDivElement>;
   bodyHeight?: number | null;
+  /** extra classes for the editor area (a minimum height on the wide problem page) */
+  bodyClassName?: string;
   className?: string;
 }
 
@@ -207,7 +209,7 @@ export interface SqlEditorProps {
  * The SQL editor used by the arena and by lesson playgrounds: CodePanel's chrome, our textarea, and on phone a
  * symbol row that rides above the keyboard.
  */
-export function SqlEditor({ filename, value, onChange, onRun, running, actions, children, symbols = true, language = 'sql', editorRef, onFocusChange, bodyRef, bodyHeight, className }: SqlEditorProps) {
+export function SqlEditor({ filename, value, onChange, onRun, running, actions, children, symbols = true, language = 'sql', editorRef, onFocusChange, bodyRef, bodyHeight, bodyClassName, className }: SqlEditorProps) {
   const symbolList = language === 'python' ? PYTHON_SYMBOLS : SQL_SYMBOL_ROW;
   const own = useRef<HTMLTextAreaElement | null>(null);
   const ref = editorRef ?? own;
@@ -231,6 +233,7 @@ export function SqlEditor({ filename, value, onChange, onRun, running, actions, 
         className={className}
         bodyRef={bodyRef}
         bodyHeight={bodyHeight}
+        {...(bodyClassName ? { bodyClassName } : {})}
         renderEditor={({ value: v, onChange: oc }) => (
           <SqlTextArea value={v} onChange={oc} onRun={onRun} editorRef={ref} onFocusChange={setFocused} language={language} label={language === 'python' ? 'עורך Python' : 'עורך SQL'} />
         )}
