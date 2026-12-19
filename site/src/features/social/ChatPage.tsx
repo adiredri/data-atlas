@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import { AppLink, Badge, Button, EmptyState, IconBack, IconEnter, IsoNode, SkeletonBlock } from '@/ui';
+import { AppLink, Badge, Button, EmptyState, IconBack, IconEnter, IsoNode, SkeletonBlock, cn, useDevice } from '@/ui';
 import type { Params } from '@/app/router';
 import { loadDirectSummaries, loadMessages, markRead, openDirectThread, sendMessage } from './api';
 import { Avatar, SocialPage } from './Frame';
@@ -10,11 +10,13 @@ import { dayLabel } from './lib/chat';
 import { displayName } from './lib/friends';
 import type { MessageRow } from './types';
 
-/** `/friends/chat`: my conversations. `/friends/chat/:username`: one conversation, in real time. */
+/** `/friends/chat`: my conversations. `/friends/chat/:username`: one conversation, in real time. From 1024px: chats in the side menu, the conversation beside them (WhatsApp Web style). */
 export default function ChatPage({ params }: { params: Params }) {
   const f = useFriends();
+  const device = useDevice();
   const username = params.username?.toLowerCase();
   const friend = username ? [...f.people.values()].find((p) => p.username === username && f.lists.friends.includes(p.id)) : undefined;
+  if (device !== 'phone') return <ChatWindow f={f} friendId={friend?.id} username={username} />;
   return (
     <SocialPage narrow title="צ׳אט" {...(username ? { back: '/friends/chat' } : {})} lead="שיחה אחד על אחד עם חבר, בזמן אמת. טקסט בלבד, עם קישורים לשיעורים ולשאלות שנפתחים ככרטיס. בלי קבצים ובלי קבוצות.">
       {f.status === 'loading' ? <SkeletonBlock lines={5} /> : !username ? <List f={f} /> : friend ? <Conversation f={f} friendId={friend.id} /> : <EmptyState icon={<MessageCircle />} title="אפשר לדבר רק עם חבר" hint="החבר הזה לא ברשימה שלך." action={<AppLink to="/friends/chat" className="text-sm font-semibold">לשיחות</AppLink>} />}
@@ -54,7 +56,56 @@ function List({ f }: { f: Friends }) {
   );
 }
 
-function Conversation({ f, friendId }: { f: Friends; friendId: string }) {
+function useDirects(f: Friends, tick: number) {
+  const q = useQuery(`directs:${f.me ?? ''}`, () => loadDirectSummaries(f.me ?? ''), tick);
+  const byFriend = new Map((q.status === 'ready' ? q.value : []).map((d) => [d.friendId, d]));
+  const order = [...f.lists.friends].sort((a, b) => Date.parse(byFriend.get(b)?.last?.created_at ?? '') - Date.parse(byFriend.get(a)?.last?.created_at ?? '') || 0);
+  return { byFriend, order };
+}
+
+function ChatWindow({ f, friendId, username }: { f: Friends; friendId: string | undefined; username: string | undefined }) {
+  const [tick, setTick] = useState(0);
+  useRealtime('messages', () => setTick((n) => n + 1), undefined, f.signedIn);
+  const { byFriend, order } = useDirects(f, tick);
+  const side = (
+    <ul className="m-0 grid list-none gap-0.5 p-2" aria-label="שיחות">
+      {order.map((id) => {
+        const p = f.people.get(id);
+        const d = byFriend.get(id);
+        const on = p?.username === username;
+        return (
+          <li key={id}>
+            <AppLink to={`/friends/chat/${p?.username ?? ''}`} aria-current={on ? 'page' : undefined} className={cn('motion-state flex items-center gap-3 rounded-md px-2.5 py-2 text-t1 no-underline transition-colors', on ? 'bg-pri-s sel-mark' : 'hover:bg-fill-2')}>
+              <Avatar person={p} size="lg" />
+              <span className="grid min-w-0 flex-1 gap-0.5">
+                <span className="flex items-center justify-between gap-2">
+                  <b className="truncate text-sm"><IsoNode>{displayName(p)}</IsoNode></b>
+                  {d && d.unread > 0 && <Badge tone="brand">{d.unread}</Badge>}
+                </span>
+                {d?.last ? <span className="truncate text-xs text-t2">{d.last.sender_id === f.me ? 'אני: ' : ''}{d.last.body}</span> : <span className="text-xs text-t2">עוד לא כתבתם</span>}
+              </span>
+            </AppLink>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  return (
+    <SocialPage title="צ׳אט" bare side={side}>
+      {f.status === 'loading' ? (
+        <SkeletonBlock lines={5} />
+      ) : friendId ? (
+        <Conversation f={f} friendId={friendId} window />
+      ) : username ? (
+        <EmptyState icon={<MessageCircle />} title="אפשר לדבר רק עם חבר" hint="החבר צריך לאשר את הבקשה קודם." />
+      ) : (
+        <EmptyState icon={<MessageCircle />} title="בחרו שיחה" hint="בחרו חבר מהרשימה כדי לפתוח שיחה. טקסט בלבד, עם קישורים לשיעורים ולשאלות." />
+      )}
+    </SocialPage>
+  );
+}
+
+function Conversation({ f, friendId, window: win = false }: { f: Friends; friendId: string; window?: boolean }) {
   const me = f.me ?? '';
   const friend = f.people.get(friendId);
   const [tick, setTick] = useState(0);
@@ -82,9 +133,9 @@ function Conversation({ f, friendId }: { f: Friends; friendId: string }) {
   };
   const now = new Date();
   return (
-    <div className="grid min-w-0 gap-3">
+    <div className={cn('grid min-w-0 gap-3', win && 'h-full grid-rows-[auto_minmax(0,1fr)_auto]')}>
       <header className="relative flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-s1 px-3 py-2 shadow-1">
-        <AppLink to="/friends/chat" aria-label="כל השיחות" className="absolute inset-y-0 start-2 my-auto hidden size-10 lg:grid place-items-center rounded-full bg-fill text-t1 no-underline">
+        <AppLink to="/friends/chat" aria-label="כל השיחות" className={cn('absolute inset-y-0 start-2 my-auto hidden size-10 place-items-center rounded-full bg-fill text-t1 no-underline', !win && 'lg:grid')}>
           <IconBack className="size-5" />
         </AppLink>
         <Avatar person={friend} size="md" />
@@ -93,7 +144,7 @@ function Conversation({ f, friendId }: { f: Friends; friendId: string }) {
           {friend && <span dir="ltr" className="text-xs text-t2">@{friend.username}</span>}
         </span>
       </header>
-      <div role="log" aria-live="polite" aria-label={`השיחה עם ${displayName(friend)}`} className="grid max-h-[60vh] min-h-40 content-start gap-2 overflow-y-auto rounded-2xl bg-s2 p-3" tabIndex={0}>
+      <div role="log" aria-live="polite" aria-label={`השיחה עם ${displayName(friend)}`} className={cn('grid content-start gap-2 overflow-y-auto rounded-2xl bg-s2 p-3', win ? 'min-h-0' : 'max-h-[60vh] min-h-40')} tabIndex={0}>
         {messages.length === 0 && <p className="m-0 p-2 text-sm text-t2">עוד לא כתבתם. כתבו הודעה ראשונה. אפשר להדביק קישור לשיעור או לשאלה (למשל /lesson/m05-l3), והוא יופיע ככרטיס.</p>}
         {messages.map((m, i) => {
           const day = dayLabel(m.created_at, now);
