@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { MessagesSquare } from 'lucide-react';
 import { AppLink, Button, SkeletonBlock } from '@/ui';
 import { useAuth } from '@/platform/auth/store';
@@ -12,15 +12,18 @@ import type { MessageRow } from './types';
  * The friends-only thread under a lesson or a problem. Closed by default and loaded only when opened, so a page costs no request
  * until someone asks for the discussion. You see your own messages and your friends' messages, and nobody else's (RLS).
  */
-export default function Discussion({ refKind, refId }: { refKind: 'lesson' | 'problem'; refId: string }) {
+export default function Discussion({ refKind, refId, actions }: { refKind: 'lesson' | 'problem'; refId: string; actions?: ReactNode }) {
   const auth = useAuth();
   const [open, setOpen] = useState(false);
   const regionId = `discussion-${refKind}-${refId}`;
   return (
     <section aria-label="דיון עם חברים" className="grid gap-3">
-      <Button variant="secondary" aria-expanded={open} aria-controls={regionId} icon={<MessagesSquare className="size-4" aria-hidden="true" />} onClick={() => setOpen((v) => !v)} className="justify-self-start">
-        {open ? 'סגירת הדיון' : 'דיון עם חברים'}
-      </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variant="secondary" aria-expanded={open} aria-controls={regionId} icon={<MessagesSquare className="size-4" aria-hidden="true" />} onClick={() => setOpen((v) => !v)}>
+          {open ? 'סגירת הדיון' : 'דיון עם חברים'}
+        </Button>
+        {actions}
+      </div>
       <div id={regionId} hidden={!open}>
         {open &&
           (auth.status === 'authed' ? (

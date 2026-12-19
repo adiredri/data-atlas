@@ -59,7 +59,7 @@ export function ConceptSection({ lessonId, title, html, beginner }: { lessonId: 
   };
 
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-5">
       <Prose html={before} />
       {simpler && (
         <div className="grid gap-2">
@@ -241,7 +241,7 @@ export function CodeRefs({ refs }: { refs: Lesson['code_refs'] }) {
 
 export function SectionShell({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
   return (
-    <section id={`sec-${id}`} data-section={n} aria-labelledby={`h-${id}`} className="scroll-mt-24 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3.5">
+    <section id={`sec-${id}`} data-section={n} aria-labelledby={`h-${id}`} className="scroll-mt-24 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
       <h2 id={`h-${id}`} className="text-xl font-bold tracking-tight">
         <span className="sr-only">חלק {n}: </span>
         <IsoNode>{title}</IsoNode>

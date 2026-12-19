@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Lightbulb, Lock, Timer } from 'lucide-react';
-import { AppLink, Button, Callout, CodePanel, Chip, IsoNode } from '@/ui';
+import { AppLink, Button, Callout, CodePanel, Chip, IsoNode, cn } from '@/ui';
 import { RichText } from './RichText';
 
 /* ───────────── hints ───────────── */
@@ -183,14 +183,18 @@ export function useCountdown(seconds: number, startedAt: number | null, onExpire
   return Math.min(seconds, Math.max(0, seconds - (Math.max(now, startedAt) - startedAt) / 1000));
 }
 
-export function InterviewIntro({ minutes, onStart }: { minutes: number; onStart: () => void }) {
+/** The offer to take the problem as an interview. `embedded` drops its own box so it can sit inside the problem's header card. */
+export function InterviewIntro({ minutes, onStart, embedded = false }: { minutes: number; onStart: () => void; embedded?: boolean }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-bd bg-s1 p-3">
-      <div className="min-w-0 text-sm">
-        <b className="block text-base font-semibold">מצב ראיון</b>
-        <span className="text-t2">
-          {minutes} דקות, בלי רמזים ובלי פתרון, ציון בסוף. כמו ראיון אמיתי, רק בלי מישהו שמסתכל לכם על המסך.
-        </span>
+    <div
+      className={cn(
+        'flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-center',
+        embedded ? 'border-t border-bd pt-3.5' : 'rounded-lg border border-bd bg-s1 p-3',
+      )}
+    >
+      <div className="min-w-0 max-w-read text-sm">
+        <b className="me-1.5 text-base font-semibold">מצב ראיון</b>
+        <span className="text-t2">{minutes} דקות, בלי רמזים ובלי פתרון, ציון בסוף. כמו ראיון אמיתי, רק בלי מישהו שמסתכל לכם על המסך.</span>
       </div>
       <Button variant="secondary" onClick={onStart} icon={<Timer className="size-4" aria-hidden="true" />}>
         התחל ראיון
