@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Lightbulb, Lock, Timer } from 'lucide-react';
+import { Check, Copy, Lightbulb, Lock, Mic, Timer } from 'lucide-react';
+import { Panel } from '@/ui/Panel';
 import { AppLink, Button, Callout, CodePanel, Chip, IsoNode, cn } from '@/ui';
 import { RichText } from './RichText';
 
@@ -184,14 +185,18 @@ export function useCountdown(seconds: number, startedAt: number | null, onExpire
 }
 
 /** The offer to take the problem as an interview. `embedded` drops its own box so it can sit inside the problem's header card. */
-export function InterviewIntro({ minutes, onStart, embedded = false }: { minutes: number; onStart: () => void; embedded?: boolean }) {
+export function InterviewIntro({ minutes, onStart, embedded = false, className }: { minutes: number; onStart: () => void; embedded?: boolean; className?: string }) {
+  if (embedded)
+    return (
+      <Panel title="מצב ראיון" icon={<Mic />} className={className} bodyClassName="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+        <span className="min-w-0 flex-1 text-sm text-t2">{minutes} דקות, שעון רץ, בלי רמזים ובלי פתרון. ציון בסוף.</span>
+        <Button variant="secondary" size="sm" onClick={onStart} icon={<Timer className="size-4" aria-hidden="true" />}>
+          התחל ראיון
+        </Button>
+      </Panel>
+    );
   return (
-    <div
-      className={cn(
-        'flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-center',
-        embedded ? 'border-t border-bd pt-3.5' : 'rounded-lg border border-bd bg-s1 p-3',
-      )}
-    >
+    <div className={cn('flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 rounded-lg border border-bd bg-s1 p-3 text-center', className)}>
       <div className="min-w-0 max-w-read text-sm">
         <b className="me-1.5 text-base font-semibold">מצב ראיון</b>
         <span className="text-t2">{minutes} דקות, בלי רמזים ובלי פתרון, ציון בסוף. כמו ראיון אמיתי, רק בלי מישהו שמסתכל לכם על המסך.</span>
