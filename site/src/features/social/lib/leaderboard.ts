@@ -27,3 +27,13 @@ export function buildBoard(rows: readonly WeekRow[], ids: readonly string[], me:
   });
   return out;
 }
+
+/** Several weekly rows of the same person added into one (the board for a month or for all time). */
+export function sumWeeks(rows: readonly WeekRow[]): WeekRow[] {
+  const out = new Map<string, WeekRow>();
+  for (const r of rows) {
+    const cur = out.get(r.user_id) ?? { user_id: r.user_id, minutes: 0, lessons: 0, problems: 0, points: 0 };
+    out.set(r.user_id, { user_id: r.user_id, minutes: cur.minutes + r.minutes, lessons: cur.lessons + r.lessons, problems: cur.problems + r.problems, points: cur.points + r.points });
+  }
+  return [...out.values()];
+}

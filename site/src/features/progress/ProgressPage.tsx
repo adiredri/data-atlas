@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
-import { ChartNoAxesColumn, RefreshCw } from 'lucide-react';
-import { Target } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, SkeletonBlock, StatTile } from '@/ui';
-import { FilterGroup } from '@/ui/InnerSideMenu';
+import { Award, BookOpen, ChartNoAxesColumn, Clock, Flame, Gauge, Medal, RefreshCw, Star, Target, UserRound } from 'lucide-react';
+import { AppLink, Button, EmptyState, IsoNode, SkeletonBlock } from '@/ui';
+import { Panel as Card } from '@/ui/Panel';
+import { CardRow } from '@/ui/IconCard';
 import { useAuth } from '@/platform/auth/store';
-import { AreaPage, PROGRESS_NAV, Panel, Section } from './Frame';
+import { Panel } from './Frame';
 import { ContinueCard } from './ContinueCard';
-import { ProgressRings } from './ProgressRings';
+import { ProgressFrame } from './ProgressFrame';
 import { useIndex, useRoleChoice, useRoles, useTerms } from './hooks';
 import { useProgressData } from './lib/data';
 import { projectReadability, modulesDone } from './lib/readability';
@@ -16,30 +16,22 @@ import { evaluateAchievements } from './lib/achievements';
 import { lastWeeks, isSummaryTime, weekGoal } from './lib/summary';
 import { topWeakSpots } from './lib/weak';
 import { useMockCount } from './lib/mock';
+import { useRange } from './lib/range';
 import {
   AchievementGrid,
+  BarRow,
   GoalLine,
   MasteryList,
-  Meter,
   MissingList,
   RolePicker,
   SignInNotice,
   SkillBars,
+  StatBox,
   StreakBadge,
-  WeakList,
+  WeakCards,
   WeeklyChart,
   WEEK_GOAL_MINUTES,
 } from './parts';
-
-const SECTIONS = [
-  { id: 'metrics', label: 'המדדים שלי' },
-  { id: 'role', label: 'התפקיד שאני מכוון אליו' },
-  { id: 'mastery', label: 'רמת השליטה' },
-  { id: 'rhythm', label: 'קצב לימוד' },
-  { id: 'review', label: 'חזרות מרווחות' },
-  { id: 'weak', label: 'נקודות חולשה' },
-  { id: 'ach', label: 'הישגים' },
-];
 
 export default function ProgressPage() {
   const auth = useAuth();
@@ -48,6 +40,7 @@ export default function ProgressPage() {
   const index = useIndex();
   const mocks = useMockCount();
   const [roleId, setRoleId] = useRoleChoice();
+  const [range] = useRange();
   const now = useMemo(() => new Date(), []);
   const spots = useMemo(() => topWeakSpots(data.weak, 5), [data.weak]);
   const names = useTerms(spots.map((s) => s.term).filter(Boolean));
@@ -73,7 +66,7 @@ export default function ProgressPage() {
     const due = dueCards(data.srs, now);
     const boxes = boxCounts(data.srs);
     const goal = weekGoal(data.weekly, WEEK_GOAL_MINUTES, now);
-    const weeks = lastWeeks(data.weekly, now, 8);
+    const weeks = lastWeeks(data.weekly, now, range);
     const done = modulesDone(index.data.lessons, data.results);
     const ach = evaluateAchievements({
       lessons: data.lessons,
@@ -89,85 +82,19 @@ export default function ProgressPage() {
       mockDone: mocks,
     });
     const mastery = averageLevel(data.levels, skills.filter((s) => (data.xp[s.id] ?? 0) > 0));
+    const masteryPercent = Math.round((mastery / 4) * 100);
 
     return (
       <>
         {auth.status === 'anon' && <SignInNotice />}
-        <div className="cq">
-<div className="grid gap-4 @q-lg:grid-cols-2">
-          <ProgressRings
-            items={[
-              { id: 'role', label: 'מסלול', hint: `מוכנות לתפקיד ${role.he}`, value: readiness.percent, tone: 'navy' },
-              { id: 'week', label: 'יעד שבועי', hint: `דקות למידה השבוע מתוך ${WEEK_GOAL_MINUTES}`, value: Math.min(100, Math.round((goal.minutes / WEEK_GOAL_MINUTES) * 100)), tone: 'green' },
-              { id: 'skills', label: 'תרגול', hint: 'שליטה ממוצעת במיומנויות שהתחלתם', value: Math.round((mastery / 4) * 100), tone: 'orange' },
-            ]}
-          />
-          <ContinueCard />
-        </div>
-</div>
 
-        <Section id="metrics" title="המדדים שלי" hint="שלושה מדדים באחוזים. מתחת לכל אחד כתוב מה נספר בו.">
-          <div className="grid-auto card-lg">
-            <Meter
-              title="קריאוּת הפרויקט"
-              value={readable.percent}
-              label={`קריאות הפרויקט: ${readable.percent}%`}
-              caption={`${readable.filesDone} מתוך ${readable.filesTotal} קבצים. קובץ נספר כשסיימתם שיעור שקושר אליו וענית נכון על רוב החידון.`}
-            />
-            <Meter
-              title="שליטה במיומנויות"
-              value={Math.round((mastery / 4) * 100)}
-              label={`שליטה ממוצעת: ${Math.round((mastery / 4) * 100)}%`}
-              caption="ממוצע הרמות במיומנויות שהתחלתם, מ-נחשפתי עד מלמד."
-            />
-            <Meter
-              title={`מוכנות: ${role.he}`}
-              value={readiness.percent}
-              label={`מוכנות לתפקיד ${role.he}: ${readiness.percent}%`}
-              caption={`היעד הוא ${role.target ?? 80}%. לפי חשיבות המודולים לתפקיד.`}
-            />
-          </div>
-        </Section>
-
-        <Section id="role" title="התפקיד שאני מכוון אליו" hint={role.summary}>
-          <RolePicker roles={roleList} value={role.id} onChange={setRoleId} />
-          <div className="grid-auto card-2xl">
-            <Panel>
-              <h3 className="text-md font-semibold">המיומנויות שהתפקיד דורש</h3>
-              <SkillBars readiness={readiness} limit={8} />
-            </Panel>
-            <Panel>
-              <MissingList role={role} readiness={readiness} />
-              <AppLink to="/interview" className="text-sm font-semibold text-pri-ink">
-                לחדר הראיונות של התפקיד
-              </AppLink>
-            </Panel>
-          </div>
-        </Section>
-
-        <Section id="mastery" title="רמת השליטה לפי מיומנות">
-          <Panel>
-            <MasteryList skills={skills} xp={data.xp} levels={data.levels} />
-          </Panel>
-        </Section>
-
-        <Section id="rhythm" title="קצב לימוד">
-          <div className="grid-auto card-2xl">
-            <Panel>
-              <StreakBadge days={data.streak} best={Math.max(data.streakBest, data.streak)} />
-              <GoalLine minutes={goal.minutes} lessons={goal.lessons} problems={goal.problems} goal={WEEK_GOAL_MINUTES} />
-            </Panel>
-            <Panel>
-              <WeeklyChart weeks={weeks} goalMinutes={WEEK_GOAL_MINUTES} />
-            </Panel>
-          </div>
-          <div className="grid-auto card-sm">
-            <StatTile value={data.lessons} label="שיעורים שהושלמו" />
-            <StatTile value={data.problems} label="בעיות שנפתרו" />
-            <StatTile value={Math.round(data.minutes / 60)} label="שעות לימוד" />
-            <StatTile value={data.points} label="נקודות" />
-          </div>
-        </Section>
+        <CardRow min="7.5rem" label="המספרים שלי">
+          <StatBox icon={<BookOpen />} tone="blue" value={data.lessons} label="שיעורים" />
+          <StatBox icon={<Target />} tone="red" value={data.problems} label="תרגילים" />
+          <StatBox icon={<Flame />} tone="orange" value={data.streak} label="ימי רצף" />
+          <StatBox icon={<Clock />} tone="teal" value={Math.round(data.minutes / 60)} label="שעות" />
+          <StatBox icon={<Star />} tone="yellow" value={data.points.toLocaleString('en-US')} label="נקודות" />
+        </CardRow>
 
         {isSummaryTime(now) && (
           <Panel className="border-pri bg-pri-s">
@@ -181,69 +108,100 @@ export default function ProgressPage() {
           </Panel>
         )}
 
-        <Section id="review" title="חזרות מרווחות" hint="כל קלף חוזר אחרי יום, יומיים, 4, 8 ו-16 ימים. טעות מחזירה אותו לתחילת הדרך.">
-          {data.source === 'local' ? (
-            <p className="text-sm text-t2">חזרות מרווחות נשמרות בחשבון. התחברו כדי להתחיל.</p>
-          ) : (
-            <Panel>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <b className="text-md">{due.length === 0 ? 'אין חזרות ממתינות עכשיו' : `${due.length} חזרות ממתינות`}</b>
-                <AppLink to="/progress/review" className="no-underline">
-                  <Button tabIndex={-1} disabled={due.length === 0 && data.srs.length === 0}>
-                    {due.length === 0 ? 'לדף החזרות' : 'התחל חזרה'}
-                  </Button>
-                </AppLink>
-              </div>
-              <ul className="m-0 grid list-none grid-cols-5 gap-1.5 p-0 text-center text-xs text-t2" aria-label="קלפים בכל קופסה">
-                {boxes.map((n, i) => (
-                  <li key={BOX_NAMES_HE[i]} className="grid gap-0.5 rounded-md bg-s2 px-1 py-2">
-                    <b className="text-md text-t1">{n}</b>
-                    <span>קופסה {i + 1}</span>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-          )}
-        </Section>
+        <div className="grid items-start gap-4 @q-sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <Card
+            title="המדדים שלי"
+            icon={<Gauge />}
+            info="קריאות הפרויקט: קובץ נספר כשסיימתם שיעור שקושר אליו וענית נכון על רוב החידון. שליטה: ממוצע הרמות במיומנויות שהתחלתם, מ-נחשפתי עד מלמד. מוכנות: לפי חשיבות המודולים לתפקיד שבחרתם."
+            infoLabel="מה נספר בכל מדד"
+            bodyClassName="grid gap-3"
+          >
+            <BarRow label="קריאוּת הפרויקט" value={readable.percent} ariaLabel={`קריאות הפרויקט: ${readable.percent}%`} caption={`${readable.filesDone} מתוך ${readable.filesTotal} קבצים`} />
+            <BarRow label="שליטה במיומנויות" value={masteryPercent} ariaLabel={`שליטה ממוצעת: ${masteryPercent}%`} />
+            <BarRow label={`מוכנות: ${role.he}`} value={readiness.percent} ariaLabel={`מוכנות לתפקיד ${role.he}: ${readiness.percent}%`} caption={`היעד הוא ${role.target ?? 80}%`} />
+          </Card>
 
-        <Section id="weak" title="נקודות חולשה" hint="עד חמש הנקודות שהכי כדאי לתרגל עכשיו. כל אחת נסגרת אחרי 3 תשובות נכונות בימים שונים.">
-          <WeakList
-            spots={spots}
-            names={names}
-            action={
-              spots.length > 0 && (
-                <AppLink to="/progress/weak" className="no-underline">
-                  <Button tabIndex={-1}>תרגול של 10 שאלות</Button>
-                </AppLink>
-              )
-            }
-          />
-        </Section>
+          <div className="grid gap-4">
+            <ContinueCard />
+            <Card title="חזרה להיום" icon={<RefreshCw />} bodyClassName="grid gap-3">
+              {data.source === 'local' ? (
+                <p className="m-0 text-sm text-t2">חזרות מרווחות נשמרות בחשבון. התחברו כדי להתחיל.</p>
+              ) : (
+                <>
+                  <div className="flex items-baseline gap-2">
+                    <b className="text-2xl tabular-nums">{due.length}</b>
+                    <span className="text-sm text-t2">{due.length === 0 ? 'אין חזרות ממתינות עכשיו' : `חזרות ממתינות, בערך ${Math.max(1, Math.round(due.length * 0.75))} דקות`}</span>
+                  </div>
+                  <ul className="m-0 grid list-none grid-cols-5 gap-1.5 p-0 text-center text-xs text-t2" aria-label="קלפים בכל קופסה">
+                    {boxes.map((n, i) => (
+                      <li key={BOX_NAMES_HE[i]} className="grid gap-0.5 rounded-md bg-s2 px-1 py-1.5">
+                        <b className="text-base text-t1">{n}</b>
+                        <span>קופסה {i + 1}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div>
+                    <AppLink to="/progress/review" className="no-underline">
+                      <Button tabIndex={-1} size="sm" disabled={due.length === 0 && data.srs.length === 0}>
+                        {due.length === 0 ? 'לדף החזרות' : 'להתחיל חזרה'}
+                      </Button>
+                    </AppLink>
+                  </div>
+                </>
+              )}
+            </Card>
+          </div>
+        </div>
 
-        <Section id="ach" title="הישגים">
-          <AchievementGrid items={ach} />
-        </Section>
+        <Card
+          title="נקודות חולשה"
+          icon={<Target />}
+          info="עד חמש הנקודות שהכי כדאי לתרגל עכשיו. כל אחת נסגרת אחרי 3 תשובות נכונות בימים שונים."
+          infoLabel="איך נסגרת נקודת חולשה"
+          actions={
+            spots.length > 0 && (
+              <AppLink to="/progress/weak" className="text-sm font-semibold text-pri-ink no-underline">
+                לכולן ולתרגול
+              </AppLink>
+            )
+          }
+        >
+          <WeakCards spots={spots.slice(0, 3)} names={names} />
+        </Card>
+
+        <div className="grid items-start gap-4 @q-sm:grid-cols-2">
+          <Card title="קצב לימוד" icon={<Flame />} bodyClassName="grid gap-4">
+            <StreakBadge days={data.streak} best={Math.max(data.streakBest, data.streak)} />
+            <GoalLine minutes={goal.minutes} lessons={goal.lessons} problems={goal.problems} goal={WEEK_GOAL_MINUTES} />
+            <WeeklyChart weeks={weeks} goalMinutes={WEEK_GOAL_MINUTES} />
+          </Card>
+
+          <Card title="התפקיד שאני מכוון אליו" icon={<UserRound />} info={role.summary} infoLabel="על התפקיד" bodyClassName="grid gap-3">
+            <RolePicker roles={roleList} value={role.id} onChange={setRoleId} />
+            <h3 className="m-0 text-sm font-semibold">המיומנויות שהתפקיד דורש</h3>
+            <SkillBars readiness={readiness} limit={5} />
+            <MissingList role={role} readiness={readiness} />
+            <AppLink to="/interview" className="text-sm font-semibold text-pri-ink">
+              לחדר הראיונות של התפקיד
+            </AppLink>
+          </Card>
+        </div>
+
+        <div className="grid items-start gap-4 @q-sm:grid-cols-2">
+          <Card title="רמת השליטה לפי מיומנות" icon={<Medal />}>
+            <MasteryList skills={skills} xp={data.xp} levels={data.levels} />
+          </Card>
+          <Card title="הישגים" icon={<Award />}>
+            <AchievementGrid items={ach} />
+          </Card>
+        </div>
       </>
     );
   })();
 
   return (
-    <AreaPage
-      title="ההתקדמות שלי"
-      lead="איפה אתם עומדים בפרויקט, במיומנויות ובדרך לתפקיד שבחרתם."
-      nav={PROGRESS_NAV}
-      navLabel="דפי ההתקדמות"
-      windowed
-      sections={SECTIONS}
-      filters={
-        roles.status === 'ready' ? (
-          <FilterGroup title="תפקיד יעד" icon={<Target />}>
-            <RolePicker roles={roles.data.roles} value={roleId} onChange={setRoleId} label="תפקיד יעד" />
-          </FilterGroup>
-        ) : undefined
-      }
-    >
+    <ProgressFrame title="ההתקדמות שלי" lead="איפה אתם עומדים בפרויקט, במיומנויות ובדרך לתפקיד שבחרתם." range>
       {body}
-    </AreaPage>
+    </ProgressFrame>
   );
 }

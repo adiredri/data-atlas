@@ -4,8 +4,8 @@ import { AppLink, Badge, Button, CodePanel, EmptyState, IsoNode, SkeletonBlock, 
 import type { Params } from '@/app/router';
 import { answerChallenge, errorText, finishEntry, loadChallenge, loadSolutions, markReady, measureServerOffset } from './api';
 import { problemLink } from './challenge';
-import { KIND_HE } from './ChallengesPage';
-import { Panel, PersonLine, Section, SocialPage } from './Frame';
+import { ChallengesFrame, KIND_HE, useChallengeData } from './ChallengesFrame';
+import { Panel, PersonLine, Section } from './Frame';
 import { useFriends, usePeople, useQuery, useRealtime } from './hooks';
 import { clock, entryOf, outcome, OUTCOME_HE, raceClock, type Outcome } from './lib/race';
 import { useProblems } from './names';
@@ -20,8 +20,9 @@ export default function ChallengePage({ params }: { params: Params }) {
   const ids = q.status === 'ready' ? q.value.entries.map((e) => e.user_id) : [];
   const people = usePeople(ids);
   const { problems } = useProblems();
+  const list = useChallengeData(f);
   return (
-    <SocialPage title="אתגר" back="/friends/challenges" lead="התוצאות מחושבות מהנתונים שנשמרים בשרת, כך ששני הצדדים רואים אותו דבר.">
+    <ChallengesFrame f={f} data={list.status === 'ready' ? list.value : undefined} activeId={id} title="אתגר" back="/friends/challenges" lead="התוצאות מחושבות מהנתונים שנשמרים בשרת, כך ששני הצדדים רואים אותו דבר.">
       {f.status === 'loading' || q.status === 'loading' ? (
         <SkeletonBlock lines={5} />
       ) : q.status === 'failed' ? (
@@ -31,7 +32,7 @@ export default function ChallengePage({ params }: { params: Params }) {
       ) : (
         <View ch={q.value.challenge} entries={q.value.entries} me={f.me} people={people} problem={problems.find((p) => p.id === q.value.challenge!.problem_id)} reload={q.reload} />
       )}
-    </SocialPage>
+    </ChallengesFrame>
   );
 }
 

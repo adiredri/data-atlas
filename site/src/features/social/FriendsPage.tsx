@@ -1,7 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { Check, MessageCircle, Search, Swords, UserMinus, UserPlus, Users, X } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, EmptyState, IconButton, SearchField, SkeletonBlock, cn, normalize, useDevice, useToast } from '@/ui';
+import { AppLink, Badge, Button, Chip, EmptyState, IconButton, SkeletonBlock, useDevice, useToast } from '@/ui';
+import { CardRow, StatCard } from '@/ui/IconCard';
+import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
+import { ListRail, type RailItem } from '@/ui/ListRail';
 import { Panel as Card } from '@/ui/Panel';
 import { acceptFriend, deleteFriendship, errorText, loadFriendActivity, requestFriend, searchPeople } from './api';
 import { useIndex } from '@/features/progress/hooks';
@@ -30,13 +33,14 @@ const FILTERS = [
   { id: 'online', label: 'פעילים עכשיו' },
   { id: 'requests', label: 'בקשות' },
 ] as const;
+type FilterId = (typeof FILTERS)[number]['id'];
 
-/** Desktop: a filter row on top, the friends as the list in the side menu, and the chosen friend's card in the content container. */
+/** Desktop: a filter bar on top, the friends as the list rail, and the chosen friend's card in the content container. */
 function FriendsWindow({ f }: { f: Friends }) {
   const { show: toast } = useToast();
   const [params] = useSearchParams();
-  const [text, setText] = useState('');
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]['id']>('all');
+  const navigate = useNavigate();
+  const [filter, setFilter] = useState<FilterId>('all');
   const [busy, setBusy] = useState<string | null>(null);
   const [nowMs] = useState(() => Date.now());
   const activity = useQuery(`friend-activity:${f.lists.friends.join(',')}`, () => loadFriendActivity(f.lists.friends));
@@ -59,11 +63,10 @@ function FriendsWindow({ f }: { f: Friends }) {
     const a = info(id);
     return a ? presenceOf(a.updatedAt, nowMs) === 'online' : false;
   };
-  const q = normalize(text);
   const shown = useMemo(
-    () => f.lists.friends.filter((id) => (!q || normalize(displayName(f.people.get(id)) + ' ' + (f.people.get(id)?.username ?? '')).includes(q)) && (filter !== 'online' || online(id))),
+    () => f.lists.friends.filter((id) => filter !== 'online' || online(id)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [f.lists.friends, f.people, q, filter, activity],
+    [f.lists.friends, f.people, filter, activity],
   );
   const selectedName = params.get('f');
   const selected = shown.find((id) => f.people.get(id)?.username === selectedName) ?? (filter === 'requests' ? undefined : shown[0]);
@@ -71,69 +74,56 @@ function FriendsWindow({ f }: { f: Friends }) {
   const byFriend = (id: string): FriendshipRow | undefined => f.rows.find((r) => r.status === 'accepted' && otherSide(r, f.me ?? '') === id);
   const showRequests = filter === 'requests' || !person;
 
-  const filters = (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2 p-1">
-      <SearchField value={text} onChange={setText} label="חיפוש חבר" placeholder="שם או שם משתמש" className="max-w-none" />
-      <div role="group" aria-label="סינון חברים" className="flex flex-wrap gap-1.5">
+  const bar = (
+    <FilterBar
+      id="friends"
+      label="סינון חברים"
+      count={filter === 'all' ? 0 : 1}
+      summary={FILTERS.find((x) => x.id === filter)?.label}
+      onClear={() => setFilter('all')}
+      end={<span role="status" className="px-2 text-sm text-t2 tabular-nums">{shown.length} חברים</span>}
+    >
+      <FilterField label="הצגה">
         {FILTERS.map((x) => (
-          <button
-            key={x.id}
-            type="button"
-            aria-pressed={filter === x.id}
-            onClick={() => setFilter(x.id)}
-            className={cn(
-              'motion-spring min-h-ctl-sm shrink-0 rounded-full border px-3 text-sm font-semibold transition-colors',
-              filter === x.id ? 'border-transparent bg-pri-s text-pri-ink ring-2 ring-inset ring-pri' : 'border-bd bg-s1 text-t2 hover:text-t1',
-            )}
-          >
+          <ToggleChip key={x.id} pressed={filter === x.id} onPressedChange={() => setFilter(x.id)} {...(x.id === 'requests' && f.lists.incoming.length > 0 ? { count: f.lists.incoming.length } : {})}>
             {x.label}
-            {x.id === 'requests' && f.lists.incoming.length > 0 ? ` (${f.lists.incoming.length})` : ''}
-          </button>
+          </ToggleChip>
         ))}
-      </div>
-    </div>
+      </FilterField>
+    </FilterBar>
   );
-  const side = (
-    <>
-      <p role="status" className="m-0 flex items-center gap-2 border-y border-bd px-4 py-2 text-sm text-t2 tabular-nums">{shown.length} חברים</p>
-      <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-2" aria-label="החברים שלי">
-        {shown.map((id) => {
-          const p = f.people.get(id);
-          const a = info(id);
-          const on = id === selected && filter !== 'requests';
-          return (
-            <li key={id}>
-              <AppLink
-                to={`/friends?f=${p?.username ?? ''}`}
-                onClick={() => filter === 'requests' && setFilter('all')}
-                aria-current={on ? 'page' : undefined}
-                className={cn('motion-state flex min-h-ctl min-w-0 items-center rounded-md px-2.5 py-2 no-underline transition-colors', on ? 'bg-pri-s sel-mark' : 'hover:bg-fill-2')}
-              >
-                <PersonLine avatarSize="lg" person={p} {...(a ? { presence: presenceOf(a.updatedAt, nowMs), ...(total ? { percent: percentDone(a.lessons, total) } : {}) } : {})} />
-              </AppLink>
-            </li>
-          );
-        })}
-      </ul>
-    </>
+  const items: RailItem[] = shown.map((id) => {
+    const p = f.people.get(id);
+    const a = info(id);
+    const status = a ? (presenceOf(a.updatedAt, nowMs) === 'online' ? 'פעיל עכשיו' : 'לא פעיל') : '';
+    const pct = a && total ? `${percentDone(a.lessons, total)}% מהמסלול` : '';
+    return { id, label: displayName(p), sub: [pct, status].filter(Boolean).join(' · '), icon: <Avatar person={p} size="md" {...(a ? { presence: presenceOf(a.updatedAt, nowMs) } : {})} />, bareIcon: true };
+  });
+  const rail = (
+    <ListRail
+      id="friends-people"
+      label="החברים שלי"
+      searchable
+      items={items}
+      {...(filter !== 'requests' && selected ? { activeId: selected } : {})}
+      empty="אין חברים להצגה"
+      onSelect={(id) => {
+        setFilter((cur) => (cur === 'requests' ? 'all' : cur));
+        navigate(`/friends?f=${f.people.get(id)?.username ?? ''}`);
+      }}
+    />
   );
 
   return (
-    <SocialPage title="חברים" bare side={side} sideFilters={filters}>
+    <SocialPage title="חברים" rail={rail} filters={bar}>
       {f.status === 'loading' ? (
         <SkeletonBlock lines={5} />
       ) : f.status === 'failed' ? (
         <EmptyState icon={<Users />} title="לא הצלחנו לטעון את החברים" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={f.reload}>נסו שוב</Button>} />
       ) : (
-        <div className="grid items-start gap-4 p-1 xl:grid-cols-2">
+        <div className="grid items-start gap-4 @q-sm:grid-cols-2">
           {person && filter !== 'requests' && (
-            <Card
-              className="xl:col-span-2"
-              title={displayName(person)}
-              icon={<Users />}
-              info="הפרטיות של כל חבר נקבעת אצלו: פרטי, סיכום בלבד, או הכול. ההגנה נאכפת במסד הנתונים עצמו."
-              infoLabel="עוד על פרטיות"
-            >
+            <Card className="@q-sm:col-span-2">
               <div className="flex flex-wrap items-center gap-4">
                 <Avatar person={person} size="xl" {...(selected && info(selected) ? { presence: online(selected) ? 'online' : 'offline' } : {})} />
                 <div className="grid min-w-0 gap-1">
@@ -152,23 +142,16 @@ function FriendsWindow({ f }: { f: Friends }) {
                 </div>
               </div>
               {info(selected!) && (
-                <dl className="m-0 mt-4 grid grid-cols-3 gap-3 text-center">
-                  {[
-                    ['שיעורים', info(selected!)!.lessons],
-                    ['מהמסלול', total ? `${percentDone(info(selected!)!.lessons, total)}%` : '–'],
-                    ['סטטוס', online(selected!) ? 'פעיל עכשיו' : 'לא פעיל'],
-                  ].map(([k, v]) => (
-                    <div key={String(k)} className="grid gap-0.5 rounded-lg bg-fill-2 p-3">
-                      <dd className="m-0 text-lg font-bold tabular-nums">{v}</dd>
-                      <dt className="text-xs text-t2">{k}</dt>
-                    </div>
-                  ))}
-                </dl>
+                <CardRow cols={3} label="המספרים של החבר" className="mt-4">
+                  <StatCard value={info(selected!)!.lessons} label="שיעורים" />
+                  <StatCard value={total ? `${percentDone(info(selected!)!.lessons, total)}%` : '–'} label="מהמסלול" />
+                  <StatCard value={online(selected!) ? 'פעיל' : 'לא פעיל'} label="סטטוס" />
+                </CardRow>
               )}
             </Card>
           )}
           {(showRequests || f.lists.incoming.length > 0) && (
-            <Card title="בקשות חברות" icon={<UserPlus />} className={cn(showRequests && f.lists.incoming.length === 0 && 'xl:col-span-1')}>
+            <Card title="בקשות חברות" icon={<UserPlus />}>
               {f.lists.incoming.length === 0 && f.lists.outgoing.length === 0 ? (
                 <p className="m-0 text-sm text-t2">אין בקשות שממתינות.</p>
               ) : (

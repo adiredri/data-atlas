@@ -19,10 +19,10 @@ export function SubNav({ items, label }: { items: NavLinkDef[]; label: string })
 
 export const PROGRESS_NAV: NavLinkDef[] = [
   { to: '/progress', label: 'סקירה' },
-  { to: '/progress/review', label: 'חזרות' },
+  { to: '/progress/review', label: 'חזרה יומית' },
   { to: '/progress/weak', label: 'נקודות חולשה' },
-  { to: '/progress/journal', label: 'יומן טעויות' },
-  { to: '/progress/notes', label: 'סימניות והערות' },
+  { to: '/progress/journal', label: 'יומן למידה' },
+  { to: '/progress/notes', label: 'הערות שלי' },
 ];
 export const INTERVIEW_NAV: NavLinkDef[] = [
   { to: '/interview', label: 'סקירה' },

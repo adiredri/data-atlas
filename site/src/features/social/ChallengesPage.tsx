@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { CalendarDays, Flag, Send, Swords, Timer } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, EmptyState, SegmentedControl, SkeletonBlock, useToast } from '@/ui';
+import { AppLink, Badge, Button, Chip, EmptyState, SegmentedControl, SkeletonBlock, useDevice, useToast } from '@/ui';
 import { DIFFICULTY_LABEL } from '@/features/arena/problem';
-import { createChallenge, ensureWeekly, errorText, joinWeekly, loadChallenges, loadSolvedIds, loadWeakOf } from './api';
+import { createChallenge, ensureWeekly, errorText, joinWeekly, loadSolvedIds, loadWeakOf } from './api';
+import { Panel as Card } from '@/ui/Panel';
 import { problemLink } from './challenge';
-import { Panel, PersonLine, Section, SocialPage } from './Frame';
-import { useFriends, useQuery, useRealtime, type Friends } from './hooks';
+import { ChallengesFrame, KIND_HE, titleOf, useChallengeData } from './ChallengesFrame';
+import { Panel, PersonLine, Section } from './Frame';
+import { useFriends, type Friends } from './hooks';
 import { displayName } from './lib/friends';
 import { outcome, RACE_LIMIT_S } from './lib/race';
 import { pickWeeklyProblem, sundayOf } from './lib/weekly';
@@ -14,34 +16,26 @@ import { useProblems, type ProblemInfo } from './names';
 import { ProblemPicker } from './ProblemPicker';
 import type { ChallengeRow, EntryRow } from './types';
 
-export const KIND_HE = { send: 'אתגר לחבר', race: 'מרוץ', weekly: 'אתגר השבוע' } as const;
-
 export default function ChallengesPage() {
   const f = useFriends();
   const { problems } = useProblems();
-  const [tick, setTick] = useState(0);
-  useRealtime('challenge_entries', () => setTick((n) => n + 1), undefined, f.signedIn);
-  const q = useQuery(`challenges:${f.me ?? ''}`, loadChallenges, tick);
+  const q = useChallengeData(f);
+  const device = useDevice();
   return (
-    <SocialPage title="אתגרים" lead="לשלוח שאלה מהזירה לחבר, להתחרות עליה בזמן אמת, ולפתור יחד את אתגר השבוע.">
+    <ChallengesFrame f={f} data={q.status === 'ready' ? q.value : undefined} title="אתגרים" lead="לשלוח שאלה מהזירה לחבר, להתחרות עליה בזמן אמת, ולפתור יחד את אתגר השבוע.">
       {f.status === 'loading' || q.status === 'loading' ? (
         <SkeletonBlock lines={6} />
       ) : q.status === 'failed' ? (
         <EmptyState icon={<Swords />} title="לא הצלחנו לטעון את האתגרים" action={<Button onClick={q.reload}>נסה שוב</Button>} />
       ) : (
-        <>
+        <div className="grid items-start gap-4 @q-sm:grid-cols-2">
           <Weekly f={f} problems={problems} data={q.value} onChanged={q.reload} />
           <Compose f={f} problems={problems} />
-          <Lists f={f} problems={problems} data={q.value} />
-        </>
+          {device === 'phone' && <Lists f={f} problems={problems} data={q.value} />}
+        </div>
       )}
-    </SocialPage>
+    </ChallengesFrame>
   );
-}
-
-function titleOf(problems: ProblemInfo[], id: string) {
-  const p = problems.find((x) => x.id === id);
-  return p ? `${p.number}. ${p.title}` : id;
 }
 
 /* ───────── the weekly challenge ───────── */
@@ -86,8 +80,8 @@ function Weekly({ f, problems, data, onChanged }: { f: Friends; problems: Proble
     }
   };
   return (
-    <Section id="weekly" title="אתגר השבוע" hint="כל יום ראשון נפתחת שאלה אחת לכולם, מהנושא שבו לרוב הקבוצה יש חולשה. התוצאות בסוף השבוע.">
-      <Panel>
+    <Card title="אתגר השבוע" icon={<CalendarDays />} info="כל יום ראשון נפתחת שאלה אחת לכולם, מהנושא שבו לרוב הקבוצה יש חולשה. התוצאות בסוף השבוע." infoLabel="על אתגר השבוע" bodyClassName="grid gap-3">
+      <div className="grid gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="flex items-center gap-2 text-base font-semibold">
             <CalendarDays className="size-5 text-pri-ink" aria-hidden="true" />
@@ -119,8 +113,8 @@ function Weekly({ f, problems, data, onChanged }: { f: Friends; problems: Proble
             פתיחת אתגר השבוע
           </Button>
         )}
-      </Panel>
-    </Section>
+      </div>
+    </Card>
   );
 }
 
@@ -141,9 +135,9 @@ function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
 
   if (f.lists.friends.length === 0) {
     return (
-      <Section id="send" title="שליחת אתגר">
+      <Card title="שליחת אתגר" icon={<Send />}>
         <EmptyState icon={<Send />} title="צריך חבר כדי לשלוח אתגר" action={<AppLink to="/friends" className="text-sm font-semibold">להוספת חבר</AppLink>} />
-      </Section>
+      </Card>
     );
   }
   const submit = async () => {
@@ -160,8 +154,8 @@ function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
     }
   };
   return (
-    <Section id="send" title="שליחת אתגר" hint="אתגר לחבר: כל אחד פותר לבד, ואחרי ששניכם סיימתם נפתחים הפתרונות זה לצד זה. מרוץ: אותה שאלה לשניכם ברגע אחד, עם שעון, ומי שעובר ראשון את כל הבדיקות מנצח.">
-      <Panel>
+    <Card title="שליחת אתגר" icon={<Send />} info="אתגר לחבר: כל אחד פותר לבד, ואחרי ששניכם סיימתם נפתחים הפתרונות זה לצד זה. מרוץ: אותה שאלה לשניכם ברגע אחד, עם שעון, ומי שעובר ראשון את כל הבדיקות מנצח." infoLabel="סוגי האתגרים" bodyClassName="grid gap-3">
+      <div className="grid gap-3">
         <label className="grid gap-1.5 text-sm font-semibold">
           החבר
           <select
@@ -198,12 +192,12 @@ function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
             שליחה
           </Button>
         </div>
-      </Panel>
-    </Section>
+      </div>
+    </Card>
   );
 }
 
-/* ───────── lists ───────── */
+/* ───────── lists (a phone has no rail, so the list sits in the page) ───────── */
 
 function Lists({ f, problems, data }: { f: Friends; problems: ProblemInfo[]; data: { challenges: ChallengeRow[]; entries: EntryRow[] } }) {
   const [now] = useState(() => Date.now());
