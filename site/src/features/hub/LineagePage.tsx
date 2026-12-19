@@ -68,10 +68,10 @@ export default function LineagePage() {
         const pick = (k: string) => setParams({ t: k }, { replace: true });
         return (
           <>
-            <div className="flex min-w-0 flex-wrap items-end gap-3">
-              <label className="grid min-w-0 max-w-full gap-1 text-sm font-semibold">
-                טבלה
-                <select value={sel} onChange={(e) => pick(e.target.value)} className="min-h-touch w-full max-w-full rounded-md border border-bd bg-s1 px-3 font-mono text-sm text-t1 lg:min-h-ctl" dir="ltr">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
+              <label className="flex min-w-0 max-w-full flex-1 items-center gap-3 text-sm font-semibold lg:max-w-xl">
+                <span className="shrink-0">טבלה</span>
+                <select value={sel} onChange={(e) => pick(e.target.value)} className="min-h-touch min-w-0 flex-1 rounded-md border border-bd bg-s1 px-3 font-mono text-sm text-t1 lg:min-h-ctl" dir="ltr">
                   {LAYERS.filter((l) => l.id !== 'serving').map((l) => (
                     <optgroup key={l.id} label={l.label}>
                       {keys.filter((x) => x.layer === l.id).map((x) => <option key={x.key} value={x.key}>{x.key}</option>)}

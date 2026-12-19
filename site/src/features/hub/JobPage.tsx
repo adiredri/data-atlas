@@ -118,7 +118,7 @@ function Body({ job, d }: { job: Job; d: HubData }) {
 
 export default function JobPage({ params }: { params: { id?: string } }) {
   return (
-    <HubPage title={<Ltr mono className="text-xl [overflow-wrap:anywhere] lg:text-3xl">{params.id ?? ''}</Ltr>} phoneTitle={params.id ?? 'job'} back="/hub/jobs">
+    <HubPage title={<Ltr mono className="text-base [overflow-wrap:anywhere]">{params.id ?? ''}</Ltr>} phoneTitle={params.id ?? 'job'} back="/hub/jobs">
       {(d) => {
         const job = d.jobs.find((j) => j.id === params.id);
         if (!job) return <EmptyState icon={<SearchX />} title="אין job כזה" hint="ברשימת ה־jobs כל מה שקיים." />;

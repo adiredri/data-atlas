@@ -1,99 +1,143 @@
-import { BookOpen, Clock, Database, GitBranch, History, ListChecks, Network, Route, type LucideIcon } from 'lucide-react';
-import { AppLink, Callout, CardShell, Chip, IconEnter, IsoNode, StatTile } from '@/ui';
-import { HubPage, Section } from './HubFrame';
+import { BookOpen, ChevronDown, Clock, Database, GitBranch, History, ListChecks, Network, Route, type LucideIcon } from 'lucide-react';
+import { AppLink, Chip, IsoNode, Ltr } from '@/ui';
+import { FlowGrid, Panel } from '@/ui/Panel';
+import { HubPage, LayerBadge } from './HubFrame';
 import { LAYERS } from './lib';
+import type { HubData } from './types';
 
-const ICONS: Record<string, [LucideIcon, string]> = {
-  '/hub/story': [Route, 'bg-sys-blue'],
-  '/hub/architecture': [Network, 'bg-sys-indigo'],
-  '/hub/day': [Clock, 'bg-sys-orange'],
-  '/hub/tables': [Database, 'bg-sys-teal'],
-  '/hub/lineage': [GitBranch, 'bg-sys-purple'],
-  '/hub/jobs': [ListChecks, 'bg-sys-green'],
-  '/hub/adrs': [BookOpen, 'bg-sys-pink'],
-  '/hub/history': [History, 'bg-sys-red'],
-};
-
-const PARTS = [
-  { to: '/hub/story', title: 'מסלול של שקל עמלה', text: 'הסיפור העסקי: איך עסקת ביטוח הופכת לשקל שמגיע לסוכן, ומה יכול להשתבש בדרך.' },
-  { to: '/hub/architecture', title: 'ארכיטקטורה', text: 'תרשים חי של כל החלקים. לחץ על חלק כדי לראות מה הוא עושה, באיזה קוד, ולמה בחרנו בו.' },
-  { to: '/hub/day', title: 'יום בחיי הצינור', text: 'ציר זמן של ערב אחד, מ־19:30 ועד שער האיכות, ומה קורה כשמשהו נופל.' },
-  { to: '/hub/tables', title: 'קטלוג הטבלאות', text: 'כל טבלה עם הגרעין שלה, המפתח, העמודות, בדיקות האיכות ושורות לדוגמה.' },
-  { to: '/hub/lineage', title: 'שושלת הנתונים', text: 'בחר טבלה וראה מאיפה כל עמודה בה הגיעה, ומי תלוי בה.' },
-  { to: '/hub/jobs', title: 'משימות ו־jobs', text: 'גרף התלויות של כל job, עם ניסיונות חוזרים, תנאים ופיזור.' },
-  { to: '/hub/adrs', title: 'החלטות ארכיטקטוניות', text: 'כל ה־ADRs בעברית: מה הוחלט, מה נדחה ולמה.' },
-  { to: '/hub/history', title: 'היסטוריית הפרויקט', text: 'מפרויקט פתוח בשלב 0 ועד מערכת מרובת מקורות: PR אחרי PR.' },
+const PARTS: Array<{ to: string; title: string; Icon: LucideIcon; tone: string }> = [
+  { to: '/hub/story', title: 'מסלול של שקל עמלה', Icon: Route, tone: 'bg-sys-blue' },
+  { to: '/hub/architecture', title: 'ארכיטקטורה', Icon: Network, tone: 'bg-sys-indigo' },
+  { to: '/hub/day', title: 'יום בחיי הצינור', Icon: Clock, tone: 'bg-sys-orange' },
+  { to: '/hub/tables', title: 'קטלוג הטבלאות', Icon: Database, tone: 'bg-sys-teal' },
+  { to: '/hub/lineage', title: 'שושלת הנתונים', Icon: GitBranch, tone: 'bg-sys-purple' },
+  { to: '/hub/jobs', title: 'משימות ו־jobs', Icon: ListChecks, tone: 'bg-sys-green' },
+  { to: '/hub/adrs', title: 'החלטות', Icon: BookOpen, tone: 'bg-sys-pink' },
+  { to: '/hub/history', title: 'היסטוריה', Icon: History, tone: 'bg-sys-red' },
 ];
+
+const BAR: Record<string, string> = { bronze: 'bg-sys-orange', silver: 'bg-t3', gold: 'bg-sys-yellow', serving: 'bg-sys-green' };
+
+function Big({ value, label }: { value: number; label: string }) {
+  return (
+    <div className="grid min-w-0 content-start gap-0.5 px-1 py-0.5">
+      <b className="text-2xl font-semibold leading-none tabular-nums [direction:ltr] [text-align:start] rtl:text-end">{value}</b>
+      <span className="text-sm text-t2">{label}</span>
+    </div>
+  );
+}
+
+function Dashboard({ d }: { d: HubData }) {
+  const perLayer = LAYERS.map((l) => ({ ...l, n: d.tables.filter((t) => t.layer === l.id).length }));
+  const max = Math.max(1, ...perLayer.map((l) => l.n));
+  const scheduled = d.jobs.filter((j) => j.schedule?.time).sort((a, b) => (a.schedule?.time ?? '').localeCompare(b.schedule?.time ?? ''));
+  const done = d.phases.filter((p) => p.status === 'done').length;
+  const latest = [...d.history].sort((a, b) => b.date.localeCompare(a.date) || b.pr - a.pr).slice(0, 3);
+  const columns = d.tables.reduce((n, t) => n + t.columns.filter((c) => !c.lineage).length, 0);
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Panel bodyClassName="p-3"><Big value={d.tables.filter((t) => t.layer !== 'serving').length} label="טבלאות בצינור" /></Panel>
+        <Panel bodyClassName="p-3"><Big value={d.tables.filter((t) => t.layer === 'serving').length} label="תצוגות הגשה" /></Panel>
+        <Panel bodyClassName="p-3"><Big value={d.jobs.length} label="jobs ו־pipelines" /></Panel>
+        <Panel bodyClassName="p-3"><Big value={d.adrs.length} label="החלטות מתועדות" /></Panel>
+      </div>
+
+      <FlowGrid min="19rem">
+        <Panel title="הצינור בקצרה" icon={<Network />} info="הנתונים עוברים משכבה לשכבה, וכל שכבה מבטיחה משהו אחר. האורך של הפס הוא מספר הטבלאות בשכבה." actions={<AppLink to="/hub/architecture" className="text-sm font-semibold no-underline">לתרשים</AppLink>}>
+          <ol className="m-0 grid list-none gap-3 p-0">
+            {perLayer.map((l, i) => (
+              <li key={l.id} className="grid gap-1.5">
+                <AppLink to={`/hub/tables?layer=${l.id}`} className="grid gap-1.5 text-t1 no-underline">
+                  <span className="flex items-center gap-2">
+                    <LayerBadge layer={l.id} />
+                    <span className="min-w-0 flex-1 truncate text-sm text-t2"><IsoNode>{l.blurb}</IsoNode></span>
+                    <b className="text-sm tabular-nums">{l.n}</b>
+                  </span>
+                  <span aria-hidden="true" className="block h-2 rounded-full bg-fill-2">
+                    <span className={`block h-full rounded-full ${BAR[l.id]}`} style={{ width: `${Math.max(6, (l.n / max) * 100)}%` }} />
+                  </span>
+                </AppLink>
+                {i < perLayer.length - 1 && <ChevronDown aria-hidden="true" className="size-4 justify-self-center text-t3" />}
+              </li>
+            ))}
+          </ol>
+        </Panel>
+
+        <Panel title="לוח הזמנים היומי" icon={<Clock />} info="השעות לפי אזור הזמן של ישראל. ה־jobs מופעלים לפי לוח זמנים, והצינור מתחיל רק אחרי שהמקורות נחתו." actions={<AppLink to="/hub/day" className="text-sm font-semibold no-underline">יום בחיי הצינור</AppLink>}>
+          <ol className="m-0 grid list-none gap-2.5 p-0">
+            {scheduled.map((j) => (
+              <li key={j.id}>
+                <AppLink to={`/hub/job/${j.id}`} className="flex items-center gap-3 rounded-md bg-fill px-3 py-2 text-t1 no-underline hover:bg-fill-2">
+                  <b className="w-12 text-md tabular-nums [direction:ltr]">{j.schedule?.time}</b>
+                  <span className="grid min-w-0 flex-1">
+                    <Ltr mono className="truncate text-sm font-semibold">{j.name}</Ltr>
+                    <span className="truncate text-xs text-t2"><IsoNode>{j.summary ?? j.description}</IsoNode></span>
+                  </span>
+                  <Chip tone="ok" dot>{j.tasks.length === 1 ? 'משימה אחת' : `${j.tasks.length} משימות`}</Chip>
+                </AppLink>
+              </li>
+            ))}
+          </ol>
+        </Panel>
+
+        <Panel title="התקדמות הפרויקט" icon={<History />} info="כל שלב נסגר ב־PR. כאן השלבים שהושלמו והשינויים האחרונים." actions={<AppLink to="/hub/history" className="text-sm font-semibold no-underline">היסטוריה</AppLink>}>
+          <div className="grid gap-3">
+            <div className="flex items-center gap-2">
+              <b className="text-md tabular-nums">{done}/{d.phases.length}</b>
+              <span className="text-sm text-t2">שלבים הושלמו</span>
+            </div>
+            <div role="img" aria-label={`${done} מתוך ${d.phases.length} שלבים הושלמו`} className="flex gap-1">
+              {d.phases.map((p) => <span key={p.id} title={p.title} className={`h-2 flex-1 rounded-full ${p.status === 'done' ? 'bg-ok' : 'bg-fill-2'}`} />)}
+            </div>
+            <ul className="m-0 grid list-none gap-2 p-0">
+              {latest.map((h) => (
+                <li key={h.pr} className="grid gap-0.5 border-t border-bd pt-2">
+                  <span className="text-sm font-semibold"><IsoNode>{h.title}</IsoNode></span>
+                  <span className="text-xs text-t2"><Ltr>PR #{h.pr}</Ltr> · <span dir="ltr">{h.date}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Panel>
+
+        <Panel title="איפה להתחיל" icon={<Route />} info="מסלולי קריאה לפי מי שאתה היום. כל שלב הוא קישור.">
+          <div className="grid gap-4">
+            {d.guides.map((g) => (
+              <section key={g.id} className="grid gap-1.5">
+                <h3 className="text-base font-semibold"><IsoNode>{g.title}</IsoNode></h3>
+                <p className="text-sm text-t2"><IsoNode>{g.audience}</IsoNode></p>
+                <ol className="m-0 grid list-decimal gap-1 ps-5 text-sm">
+                  {g.steps.map((s) => (
+                    <li key={s.to}><AppLink to={s.to} className="text-pri-ink"><IsoNode>{s.label}</IsoNode></AppLink></li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
+        </Panel>
+
+        <Panel title="מה יש כאן" info={`הקטלוג נבנה על ידי python -m tools.course_ci.hub: הוא קורא את קוד ה־Python, את הגדרות ה־jobs ואת ה־ADRs, ומשלים סכמות ושורות לדוגמה מהרצה אמיתית של הצינור. רק הסיפור וההסברים בעברית נכתבו ביד. כרגע ${columns} עמודות בקטלוג.`} infoLabel="איך זה נוצר">
+          <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
+            {PARTS.map(({ to, title, Icon, tone }) => (
+              <li key={to}>
+                <AppLink to={to} className="flex min-h-ctl items-center gap-2 rounded-md bg-fill px-2.5 py-2 text-sm font-semibold text-t1 no-underline hover:bg-fill-2">
+                  <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-md text-on-sys ${tone}`}><Icon className="size-4" /></span>
+                  <span className="min-w-0"><IsoNode>{title}</IsoNode></span>
+                </AppLink>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </FlowGrid>
+    </>
+  );
+}
 
 export default function HubHome() {
   return (
-    <HubPage title="הפרויקט: צינור עמלות סוכני ביטוח" lead="כל מה שבנינו, מוסבר מהקוד עצמו. הדפים כאן נוצרים אוטומטית מהמאגר, כך שהם תמיד מתארים את מה שבאמת רץ.">
-      {(d) => (
-        <>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatTile compact value={d.tables.filter((t) => t.layer !== 'serving').length} label="טבלאות בצינור" hint="Bronze, Silver, Gold" />
-            <StatTile compact value={d.tables.filter((t) => t.layer === 'serving').length} label="תצוגות הגשה" hint="חשופות לאנליסטים" />
-            <StatTile compact value={d.jobs.length} label="jobs ו־pipelines" />
-            <StatTile compact value={d.adrs.length} label="החלטות מתועדות" />
-          </div>
-
-          <Section id="guides" title="איפה להתחיל" hint="מסלולי קריאה לפי מי שאתה היום. כל שלב הוא קישור.">
-            <div className="grid gap-3 lg:grid-cols-3">
-              {d.guides.map((g) => (
-                <CardShell key={g.id} className="gap-3">
-                  <h3 className="text-md font-semibold"><IsoNode>{g.title}</IsoNode></h3>
-                  <p className="text-sm text-t2"><IsoNode>{g.audience}</IsoNode></p>
-                  <ol className="m-0 grid list-decimal gap-1.5 ps-5 text-sm">
-                    {g.steps.map((s) => (
-                      <li key={s.to}>
-                        <AppLink to={s.to} className="text-pri-ink"><IsoNode>{s.label}</IsoNode></AppLink>
-                      </li>
-                    ))}
-                  </ol>
-                </CardShell>
-              ))}
-            </div>
-          </Section>
-
-          <Section id="layers" title="ארבע שכבות" hint="הנתונים עוברים משכבה לשכבה, וכל שכבה מבטיחה משהו אחר.">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {LAYERS.map((l) => (
-                <CardShell key={l.id} to={`/hub/tables?layer=${l.id}`} strip={l.domain}>
-                  <div className="flex items-center justify-between gap-2">
-                    <b className="font-latin text-md" dir="ltr">{l.label}</b>
-                    <Chip>{d.tables.filter((t) => t.layer === l.id).length} טבלאות</Chip>
-                  </div>
-                  <p className="text-sm text-t2"><IsoNode>{l.blurb}</IsoNode></p>
-                </CardShell>
-              ))}
-            </div>
-          </Section>
-
-          <Section id="parts" title="מה יש כאן">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {PARTS.map((p) => {
-                const [Icon, tone] = ICONS[p.to] ?? [Route, 'bg-sys-blue'];
-                return (
-                  <CardShell key={p.to} to={p.to} className="flex-row items-center gap-3 !rounded-2xl">
-                    <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-xl text-on-sys ${tone}`}>
-                      <Icon className="size-6" />
-                    </span>
-                    <span className="grid min-w-0 flex-1 gap-0.5">
-                      <h3 className="text-md font-semibold"><IsoNode>{p.title}</IsoNode></h3>
-                      <p className="text-sm text-t2"><IsoNode>{p.text}</IsoNode></p>
-                    </span>
-                    <IconEnter className="size-5 shrink-0 text-t3" />
-                  </CardShell>
-                );
-              })}
-            </div>
-          </Section>
-
-          <Callout kind="repo" title="הכול נוצר מהקוד">
-            הקטלוג נבנה על ידי python -m tools.course_ci.hub: הוא קורא את קוד ה־Python, את הגדרות ה־jobs ואת ה־ADRs, ומשלים סכמות ושורות לדוגמה מהרצה אמיתית של הצינור על נתונים קטנים. רק הסיפור וההסברים בעברית נכתבו ביד.
-          </Callout>
-        </>
-      )}
+    <HubPage dashboard title="הפרויקט: צינור עמלות סוכני ביטוח" phoneTitle="הפרויקט">
+      {(d) => <Dashboard d={d} />}
     </HubPage>
   );
 }
