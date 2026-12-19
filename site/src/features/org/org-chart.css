@@ -92,3 +92,9 @@
 .org-list li {
   padding-block: calc(var(--spacing) * 1);
 }
+
+/* the dotted board behind the chart on desktop */
+.org-dots {
+  background-image: radial-gradient(var(--color-bd) calc(var(--spacing) / 4), transparent calc(var(--spacing) / 4));
+  background-size: calc(var(--spacing) * 4.5) calc(var(--spacing) * 4.5);
+}

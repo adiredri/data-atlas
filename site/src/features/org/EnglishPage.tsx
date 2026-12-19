@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
 import { Check, ClipboardCheck, Copy, Headphones, MessagesSquare, TriangleAlert } from 'lucide-react';
-import { Badge, Button, Callout, IsoNode, Ltr, QuizOption, SegmentedControl, TabPanel, Tabs, useDevice, type QuizState } from '@/ui';
-import { Panel } from '@/ui/Panel';
-import type { SideItem } from '@/ui/InnerSideMenu';
+import { Badge, Button, Callout, IsoNode, Ltr, QuizOption, SegmentedControl, TabPanel, Tabs, cn, useDevice, type QuizState } from '@/ui';
+import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { buildRoleplayPrompt, LEVEL_LABEL, type RoleplayLevel } from '@/platform/tutor/scenarios/roleplay';
 import { Frame, Section } from './OrgFrame';
-import { ShellData } from './OrgWindow';
+import { Box, ShellData } from './OrgWindow';
 import { useEnglish } from './data';
 import { levelForScore } from './lib';
 import { SpeakButton } from './speech';
@@ -52,7 +52,7 @@ export default function EnglishPage() {
   );
 }
 
-function LevelCheck({ lc, stepper = false }: { lc: EnglishLevelCheck; stepper?: boolean }) {
+function LevelCheck({ lc, stepper = false, onLevel }: { lc: EnglishLevelCheck; stepper?: boolean; onLevel?: (l: RoleplayLevel) => void }) {
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [level, setLevel] = useState<RoleplayLevel | undefined>(savedLevel);
@@ -64,6 +64,7 @@ function LevelCheck({ lc, stepper = false }: { lc: EnglishLevelCheck; stepper?: 
   const finish = () => {
     const l = levelForScore(right);
     setLevel(l);
+    onLevel?.(l);
     try {
       localStorage.setItem(LEVEL_KEY, l);
     } catch {
@@ -181,18 +182,18 @@ function WritingTask({ q }: { q: LevelQuestion }) {
   );
 }
 
-function Pronunciation() {
+function Pronunciation({ rows = false }: { rows?: boolean }) {
   const state = useEnglish<PronunciationFile>('pronunciation');
   return (
     <Frameless state={state}>
       {(p) => (
         <div className="grid min-w-0 max-w-page gap-3">
-          <p className="text-md"><IsoNode>{p.intro_he}</IsoNode></p>
-          <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="m-0 text-md"><IsoNode>{p.intro_he}</IsoNode></p>
+          <ul className={cn('m-0 grid list-none gap-2 p-0', !rows && 'sm:grid-cols-2 lg:grid-cols-3')}>
             {p.items.map((it) => (
-              <li key={it.id} className="flex items-start justify-between gap-2 rounded-md border border-bd bg-s1 p-2.5">
-                <span className="grid gap-0.5 text-sm">
-                  <Ltr className="font-semibold">{it.word}</Ltr>
+              <li key={it.id} className={cn('flex justify-between gap-3 rounded-md border border-bd bg-s1', rows ? 'items-center px-3 py-2' : 'items-start p-2.5')}>
+                <span className="grid min-w-0 gap-0.5 text-sm">
+                  <Ltr className={cn('justify-self-start font-semibold', rows && 'text-md')}>{it.word}</Ltr>
                   <span><IsoNode>{it.say_he}</IsoNode></span>
                   <span className="text-t2"><IsoNode>{it.note}</IsoNode></span>
                 </span>
@@ -206,19 +207,22 @@ function Pronunciation() {
   );
 }
 
-function FalseFriends() {
+function FalseFriends({ rows = false }: { rows?: boolean }) {
   const state = useEnglish<FalseFriendsFile>('false-friends');
   return (
     <Frameless state={state}>
       {(f) => (
         <div className="grid min-w-0 max-w-page gap-3">
           <p className="text-md"><IsoNode>{f.intro_he}</IsoNode></p>
-          <ul className="m-0 grid list-none gap-2 p-0 lg:grid-cols-2 lg:items-start">
+          <ul className={cn('m-0 grid list-none gap-2 p-0', !rows && 'lg:grid-cols-2 lg:items-start')}>
             {f.items.map((it) => (
-              <li key={it.id} className="grid gap-1 rounded-md border border-bd bg-s1 p-3 text-sm">
-                <p className="flex flex-wrap items-center gap-2"><Ltr className="text-md font-semibold">{it.en}</Ltr><Badge tone="warn">{`לא: ${it.trap}`}</Badge><SpeakButton text={it.en} /></p>
-                <p><IsoNode>{`משמעות: ${it.meaning}`}</IsoNode></p>
-                <p className="flex items-center gap-2 text-t2"><Ltr>{it.example}</Ltr><SpeakButton text={it.example} label="השמעת המשפט" /></p>
+              <li key={it.id} className={cn('rounded-md border border-bd bg-s1 text-sm', rows ? 'flex items-center justify-between gap-3 px-3 py-2' : 'grid gap-1 p-3')}>
+                <div className="grid min-w-0 gap-1">
+                  <p className="m-0 flex flex-wrap items-center gap-2"><Ltr className="text-md font-semibold">{it.en}</Ltr><Badge tone="warn">{`לא: ${it.trap}`}</Badge>{!rows && <SpeakButton text={it.en} />}</p>
+                  <p className="m-0"><IsoNode>{`משמעות: ${it.meaning}`}</IsoNode></p>
+                  <p className="m-0 flex items-center gap-2 text-t2"><Ltr>{it.example}</Ltr>{!rows && <SpeakButton text={it.example} label="השמעת המשפט" />}</p>
+                </div>
+                {rows && <SpeakButton text={it.en} />}
               </li>
             ))}
           </ul>
@@ -228,9 +232,12 @@ function FalseFriends() {
   );
 }
 
-function Scenarios() {
+function Scenarios({ level: given, onLevel }: { level?: RoleplayLevel; onLevel?: (l: RoleplayLevel) => void } = {}) {
   const state = useEnglish<ScenariosFile>('scenarios');
-  const [level, setLevel] = useState<RoleplayLevel>(savedLevel() ?? 'normal');
+  const [own, setOwn] = useState<RoleplayLevel>(savedLevel() ?? 'normal');
+  // with `level` the filter bar owns the choice and no selector is drawn here
+  const level = given ?? own;
+  const setLevel = (l: RoleplayLevel) => (onLevel ? onLevel(l) : setOwn(l));
   const [copied, setCopied] = useState<string | null>(null);
   const copy = async (id: string, text: string) => {
     try {
@@ -246,12 +253,14 @@ function Scenarios() {
       {(s) => (
         <div className="grid min-w-0 max-w-page gap-4">
           <p className="text-md"><IsoNode>{s.intro_he}</IsoNode></p>
-          <SegmentedControl
-            label="רמת קושי"
-            value={level}
-            onValueChange={(v) => setLevel(v as RoleplayLevel)}
-            items={(['simple', 'normal', 'advanced'] as const).map((l) => ({ value: l, label: LEVEL_LABEL[l] }))}
-          />
+          {given === undefined && (
+            <SegmentedControl
+              label="רמת קושי"
+              value={level}
+              onValueChange={(v) => setLevel(v as RoleplayLevel)}
+              items={(['simple', 'normal', 'advanced'] as const).map((l) => ({ value: l, label: LEVEL_LABEL[l] }))}
+            />
+          )}
           <ul className="m-0 grid list-none gap-3 p-0 lg:grid-cols-2 lg:items-start">
             {s.items.map((sc) => (
               <li key={sc.id} className="grid gap-2 rounded-lg border border-bd bg-s1 p-4 text-sm">
@@ -286,37 +295,59 @@ function Frameless<T>({ state, children }: { state: ReturnType<typeof useEnglish
 }
 
 
-/** From 1024px (round 4, W5): one scrolling content of cards; the side menu lists the parts and their questions and follows the scroll. */
+/** From 1024px (round 8, T5): one pane of boxes; rail 2 lists the four parts under "אנגלית עסקית" and follows the scroll. The level is a filter. */
 function EnglishWindow({ check }: { check: ReturnType<typeof useEnglish<EnglishLevelCheck>> }) {
   const root = useRef<HTMLDivElement>(null);
+  const { hash } = useLocation();
+  const [level, setLevel] = useState<RoleplayLevel>(savedLevel() ?? 'normal');
+  const ready = check.status === 'ready';
+  // a link such as /org/english#en-pron from another org page: wait for the boxes (the word lists load after the page), keep the part
+  // at the top while they grow, and stop as soon as the reader scrolls on their own or after two seconds
+  useEffect(() => {
+    const box = root.current;
+    if (!ready || !hash || !box) return;
+    const target = () => box.querySelector<HTMLElement>(`[data-spy="${CSS.escape(hash.slice(1))}"]`);
+    const place = () => target()?.scrollIntoView({ block: 'start' });
+    place();
+    const ro = new ResizeObserver(place);
+    for (const child of Array.from(box.children)) ro.observe(child);
+    const stop = () => ro.disconnect();
+    const timer = window.setTimeout(stop, 2000);
+    box.addEventListener('wheel', stop, { once: true, passive: true });
+    box.addEventListener('touchstart', stop, { once: true, passive: true });
+    box.addEventListener('keydown', stop, { once: true });
+    return () => {
+      stop();
+      window.clearTimeout(timer);
+      box.removeEventListener('wheel', stop);
+      box.removeEventListener('touchstart', stop);
+      box.removeEventListener('keydown', stop);
+    };
+  }, [ready, hash]);
+  const filters = (
+    <FilterBar id="english" label="רמת תרגול" count={level === 'normal' ? 0 : 1} summary={LEVEL_LABEL[level]} onClear={() => setLevel('normal')}>
+      <div className="flex min-w-0 flex-1 items-center justify-center gap-3">
+        <FilterField label="רמה">
+          <SegmentedControl
+            label="רמת תרגול"
+            value={level}
+            onValueChange={(v) => setLevel(v as RoleplayLevel)}
+            items={(['simple', 'normal', 'advanced'] as const).map((l) => ({ value: l, label: LEVEL_LABEL[l] }))}
+          />
+        </FilterField>
+      </div>
+    </FilterBar>
+  );
   return (
-    <ShellData
-      state={check}
-      section="english"
-      title="אנגלית עסקית"
-      lead="אנגלית לפגישות ולעבודה: מבחן רמה קצר, הגייה של מונחים מקצועיים, חברים מטעים ותרגול שיחה. הביטויים של כל פגישה נמצאים בדף הפגישה."
-      contentRef={root}
-      contentLabel="אנגלית עסקית"
-      scrollSpy={root}
-      spyItems={() => {
-        const items: SideItem[] = [
-          { id: 'en-level', label: 'מבחן רמה', icon: <ClipboardCheck />, },
-          { id: 'en-pron', label: 'הגייה', icon: <Headphones /> },
-          { id: 'en-friends', label: 'חברים מטעים', icon: <TriangleAlert /> },
-          { id: 'en-scen', label: 'תרגול שיחה', icon: <MessagesSquare /> },
-        ];
-        return items;
-      }}
-    >
+    <ShellData state={check} section="english" title="אנגלית עסקית" contentRef={root} contentLabel="אנגלית עסקית" scrollSpy={root}>
       {(lc) => ({
+        filters,
         content: (
-          <div className="grid min-w-0 gap-4 pe-1">
-            <Panel title="מבחן רמה" icon={<ClipboardCheck />} className="scroll-mt-4">
-              <div data-spy="en-level"><LevelCheck lc={lc} stepper /></div>
-            </Panel>
-            <Panel title="הגייה" icon={<Headphones />} className="scroll-mt-4"><div data-spy="en-pron"><Pronunciation /></div></Panel>
-            <Panel title="חברים מטעים" icon={<TriangleAlert />}><div data-spy="en-friends"><FalseFriends /></div></Panel>
-            <Panel title="תרגול שיחה" icon={<MessagesSquare />}><div data-spy="en-scen"><Scenarios /></div></Panel>
+          <div className="grid min-w-0 content-start gap-3">
+            <Box title="מבחן רמה" icon={<ClipboardCheck />} tone="blue" spy="en-level"><LevelCheck lc={lc} stepper onLevel={setLevel} /></Box>
+            <Box title="הגייה" icon={<Headphones />} tone="teal" spy="en-pron"><Pronunciation rows /></Box>
+            <Box title="חברים מטעים" icon={<TriangleAlert />} tone="orange" spy="en-friends"><FalseFriends rows /></Box>
+            <Box title="תרגול שיחה" icon={<MessagesSquare />} tone="pink" spy="en-scen"><Scenarios level={level} onLevel={setLevel} /></Box>
           </div>
         ),
       })}
