@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode, Ref, RefObject } from 'react';
 import { BarChart3, Briefcase, CalendarRange, ClipboardList, Code2, Database, FileText, Handshake, Landmark, Languages, Lightbulb, ListChecks, MessagesSquare, Network, PencilRuler, Presentation, RotateCcw, Rocket, Route, Scale, SearchCheck, Server, Star, Sunrise, UserRound, UserSearch, Workflow, CircleDollarSign, KanbanSquare } from 'lucide-react';
 import { EmptyState, IsoNode, NavTile, Page, SkeletonBlock, cn, type NavTone } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
+import { EntryHeader as SharedEntryHeader } from '@/ui/EntryHeader';
 import { RailPane } from '@/ui/ListRail';
 import type { Loaded } from './data';
 
@@ -141,21 +142,9 @@ export function ShellData<T>({ state, children, ...shell }: { state: Loaded<T>; 
   );
 }
 
-/**
- * The top container of an entry (the round 7 mockup's `termHead`): a big icon tile at the start, the title and one quiet line,
- * and the tags or actions at the end. Only as tall as its content.
- */
-export function EntryHeader({ icon, tone = 'navy', title, subtitle, tags, className }: { icon: ReactNode; tone?: NavTone; title: ReactNode; subtitle?: ReactNode; tags?: ReactNode; className?: string }) {
-  return (
-    <header className={cn('flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-bd bg-s1 px-4 py-3 shadow-1', className)}>
-      <NavTile tone={tone} className="size-12 shrink-0 rounded-lg [&_svg]:size-6">{icon}</NavTile>
-      <div className="grid min-w-0 flex-1 basis-60 gap-0.5">
-        <h2 className="m-0 text-xl leading-snug font-semibold [text-wrap:balance]">{title}</h2>
-        {subtitle && <p className="m-0 max-w-prose text-sm leading-snug text-t2">{subtitle}</p>}
-      </div>
-      {tags && <div className="flex shrink-0 flex-wrap items-center gap-1.5">{tags}</div>}
-    </header>
-  );
+/** The top container of an entry: the shared `EntryHeader` with an h2 (the page's h1 is for screen readers, the title is in the top bar). */
+export function EntryHeader(props: Omit<Parameters<typeof SharedEntryHeader>[0], 'as'>) {
+  return <SharedEntryHeader as="h2" {...props} />;
 }
 
 /** A box of an entry: a grey band with a small colour tile and the title, then the body. Only as tall as its content (G3). */

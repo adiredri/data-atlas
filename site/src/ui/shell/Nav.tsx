@@ -1,5 +1,5 @@
-import { useId, useState, type ReactNode } from 'react';
-import { ChevronLeft, PanelRight, Search } from 'lucide-react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { ChevronLeft, PanelRightClose, PanelRightOpen, Search } from 'lucide-react';
 import { cn } from '../cn';
 import { AppLink } from '../link';
 import { IsoNode } from '../bidi';
@@ -77,19 +77,45 @@ export function NavTile({ tone = 'navy', children, className }: { tone?: Tone; c
   );
 }
 
-/** The sidebar button: collapses the sidebar to icons, or (in the top bar) opens it again. */
+/** The sidebar button (round 8, G9): a round button with a panel icon and a chevron; collapses the sidebar to icons, or (in the top bar) opens it again. */
 export function SidebarToggle({ collapsed, onToggle, className }: { collapsed: boolean; onToggle: () => void; className?: string }) {
+  const Icon = collapsed ? PanelRightOpen : PanelRightClose;
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-label={collapsed ? 'פתיחת סרגל הצד' : 'כיווץ סרגל הצד'}
       title={collapsed ? 'פתיחת סרגל הצד' : 'כיווץ סרגל הצד'}
-      className={cn('grid size-8 shrink-0 place-items-center rounded-sm border-0 bg-transparent text-t2 motion-state transition-colors hover:bg-fill-2 hover:text-t1', className)}
+      className={cn(
+        'hit-area grid size-9 shrink-0 place-items-center rounded-full border border-bd bg-s1 text-t2 shadow-1 motion-state transition-[background-color,color,box-shadow] hover:bg-fill-2 hover:text-t1',
+        className,
+      )}
     >
-      <PanelRight aria-hidden="true" className="size-5" />
+      <Icon aria-hidden="true" className="size-5" />
     </button>
   );
+}
+
+/**
+ * A scroll box whose thumb shows only while it scrolls (round 8, G9): `data-scrolling` is set on scroll and cleared after a
+ * moment; tokens.css hides the thumb otherwise. Keyboard and touch scrolling count too.
+ */
+export function useScrollingFlag<T extends HTMLElement>(ref: React.RefObject<T | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const on = () => {
+      el.setAttribute('data-scrolling', '');
+      clearTimeout(t);
+      t = setTimeout(() => el.removeAttribute('data-scrolling'), 900);
+    };
+    el.addEventListener('scroll', on, { passive: true });
+    return () => {
+      el.removeEventListener('scroll', on);
+      clearTimeout(t);
+    };
+  }, [ref]);
 }
 
 /**
@@ -133,6 +159,12 @@ export function Sidebar({
       /* lasts until the page closes */
     }
   };
+  const navRef = useRef<HTMLElement>(null);
+  useScrollingFlag(navRef);
+  // round 8, G9: opening a page keeps "בית" at the top of the list
+  useEffect(() => {
+    navRef.current?.scrollTo({ top: 0 });
+  }, [activeId]);
   const groups: Array<{ name?: string; items: NavItem[] }> = [];
   for (const it of items) {
     if (it.parent && !collapsed && items.some((p) => p.id === it.parent)) continue;
@@ -141,22 +173,22 @@ export function Sidebar({
     else groups.push({ name: it.group, items: [it] });
   }
   return (
-    <aside data-chrome="sidebar" data-collapsed={collapsed || undefined} className={cn('relative flex flex-col overflow-hidden bg-glass px-3 pt-3.5', className)}>
+    <aside data-chrome="sidebar" data-collapsed={collapsed || undefined} className={cn('sb-rows relative flex flex-col overflow-hidden bg-glass px-3 pt-3.5', className)}>
       <div className={cn('flex gap-2', collapsed ? 'flex-col items-center pb-2' : 'items-center pb-3')}>
         <AppLink to="/" aria-label={brand} className="flex min-w-0 items-center gap-3 rounded-sm px-1 text-t1 no-underline">
           <BrandMark className={collapsed ? 'size-11' : 'size-12'} />
           {!collapsed && <span className="truncate text-xl font-extrabold tracking-tight">{brand}</span>}
         </AppLink>
       </div>
-      <nav aria-label="אזורי האתר" className="scroll-start min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-3">
-        <div className="flex flex-col gap-1">
+      <nav ref={navRef} data-scrollbar="auto" aria-label="אזורי האתר" className="scroll-start min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-3">
+        <div className="flex flex-col gap-(--sb-gap)">
         {groups.map((g, gi) => (
-          <div key={g.name ?? gi} role="group" aria-label={g.name} className="flex flex-col gap-0.5">
+          <div key={g.name ?? gi} role="group" aria-label={g.name} className="flex flex-col gap-(--sb-gap)">
             {g.name &&
               (collapsed ? (
                 <span aria-hidden="true" className="mx-3 my-2 h-px bg-bd" />
               ) : (
-                <p className="m-0 px-2.5 pt-3.5 pb-1.5 text-xs font-semibold whitespace-nowrap text-t2">{g.name}</p>
+                <p className="m-0 px-2.5 pt-(--sb-head) pb-1 text-xs font-semibold whitespace-nowrap text-t2">{g.name}</p>
               ))}
             {g.items.map((it) => {
               const current = it.id === activeId;
@@ -175,7 +207,7 @@ export function Sidebar({
                     aria-current={on ? 'page' : undefined}
                     className={cn(
                       'motion-state flex min-w-0 flex-1 items-center gap-3 rounded-md px-1.5 text-base whitespace-nowrap no-underline transition-colors',
-                      nested ? 'h-10' : 'h-12',
+                      nested ? 'h-10 lg:h-(--sb-nrow)' : 'h-12 lg:h-(--sb-row)',
                       collapsed && 'justify-center',
                       on ? 'bg-pri-s font-semibold text-pri-ink' : 'text-t1 hover:bg-fill-2',
                     )}
@@ -203,7 +235,7 @@ export function Sidebar({
                     </button>
                   </div>
                   <div className="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
-                    <div id={panel} role="group" aria-label={it.label} className="ms-5 grid min-h-0 grid-cols-[minmax(0,1fr)] gap-0.5 overflow-hidden border-s-2 border-bd ps-2 pt-0.5">
+                    <div id={panel} role="group" aria-label={it.label} className="ms-5 grid min-h-0 grid-cols-[minmax(0,1fr)] gap-1 overflow-hidden border-s-2 border-bd ps-2 pt-0.5">
                       {children.map((c) => link(c, true))}
                     </div>
                   </div>
@@ -311,7 +343,7 @@ export function TopBar({
         type="button"
         onClick={onSearch}
         aria-keyshortcuts="Control+K /"
-        className="flex h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-full border-0 bg-fill px-3.5 text-start text-base text-t2 motion-state transition-colors hover:bg-pri-s lg:h-ctl lg:max-w-xl lg:flex-initial"
+        className="flex h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-full border-0 bg-fill px-3.5 text-start text-base text-t2 motion-state transition-colors hover:bg-pri-s lg:h-ctl lg:max-w-2xl lg:flex-[2_1_0]"
       >
         <Search className="size-4.5 shrink-0" aria-hidden="true" />
         <span className="flex-1 truncate">חיפוש מונח, כלי או שיעור</span>
