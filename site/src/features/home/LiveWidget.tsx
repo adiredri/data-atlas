@@ -229,9 +229,18 @@ export function LiveWidget({
     if (suppress.current) e.preventDefault();
   };
 
+  // the widget turns to the next card every 5 seconds; a pointer over it, focus inside it, a drag or reduced motion hold it
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (reduce || hold || dragging) return;
+    const t = setInterval(() => go(index >= slides.length - 1 ? 0 : index + 1), 5000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduce, hold, dragging, index, slides.length]);
+
   const last = slides.length - 1;
   return (
-    <section aria-roledescription="קרוסלה" aria-label="ווידג'טים" className={cn('relative flex min-h-56 flex-col lg:min-h-44 overflow-hidden rounded-xl bg-s1 shadow-1', className)}>
+    <section aria-roledescription="קרוסלה" aria-label="ווידג'טים" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} className={cn('relative flex min-h-56 flex-col lg:min-h-44 overflow-hidden rounded-xl bg-s1 shadow-1', className)}>
       <div
         ref={track}
         tabIndex={0}
