@@ -26,7 +26,7 @@ export function ProgressRings({ items }: { items: RingItem[] }) {
           );
         })}
       </svg>
-      <ul className="m-0 grid min-w-[15rem] flex-1 list-none gap-3 p-0">
+      <ul className="m-0 grid min-w-60 flex-1 list-none gap-3 p-0">
         {items.map((it, n) => (
           <li key={it.id} className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-2.5">
             <span aria-hidden="true" className={`size-2.5 self-center rounded-full ${DOT[it.tone]}`} />
