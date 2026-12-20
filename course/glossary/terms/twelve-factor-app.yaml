@@ -13,7 +13,8 @@ aliases:
 - twelve factor
 short: אוסף עקרונות לבניית אפליקציות שירות שקל לפרוס ולהריץ בענן, למשל הגדרות במשתני סביבה, יומנים כזרם, תהליכים חסרי מצב ופרוס זהה בכל סביבה. מקורו בצוות של פלטפורמת Heroku.
 long: null
-lessons: []
+lessons:
+- m52-l2
 see:
 - ci-cd
 - microservices

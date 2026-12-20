@@ -11,7 +11,8 @@ aliases:
 - platform team
 short: בניית פלטפורמה פנימית שמעניקה לצוותי הפיתוח דרכים מוכנות לפרוס, לנטר ולהגדיר, כדי שיעבדו מהר בלי להיות מומחי תשתית. הפלטפורמה היא מוצר ללקוחות פנימיים.
 long: library/platform-engineering.md
-lessons: []
+lessons:
+- m52-l6
 see:
 - internal-developer-platform
 - infrastructure-as-code

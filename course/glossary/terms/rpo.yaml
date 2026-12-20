@@ -12,7 +12,8 @@ aliases:
 - recovery_point_objective
 short: 'כמה נתונים מותר לאבד אחרי תקלה גדולה, נמדד בזמן. אם RPO הוא שעה, מותר לאבד את העבודה של השעה האחרונה, והגיבויים או השכפול חייבים להיות תדירים לפחות כך.'
 long: null
-lessons: []
+lessons:
+- m52-l7
 see:
 - rto
 - disaster-recovery

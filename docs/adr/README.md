@@ -10,7 +10,7 @@ ADRs 0001-0014 (the data platform) are in [atlas-platform](https://github.com/ad
 | # | Decision | Status |
 |---|---|---|
 | [0015](0015-course-runtime.md) | Course runtime: in-browser SQL and Python, and the tutor function | Accepted |
-| [0016](0016-accounts-and-backend.md) | Accounts and backend for the Data Atlas site: Supabase, username-only auth, RLS, event-log progress | Accepted |
+| [0016](0016-accounts-and-backend.md) | Accounts and backend for the Data Atlas site: Supabase, username-only auth, RLS, event-log progress | Accepted, invite-only signup superseded by 0025 |
 | [0016](0016-site-shell-and-design-system.md) | Site shell: React SPA, path routes, token-driven design system, Vercel | Accepted |
 | [0017](0017-lesson-renderer-and-learning-path.md) | Lesson renderer, path map and Phase A content | Accepted |
 | [0018](0018-sql-academy-and-arena.md) | SQL academy and arena: datasets, widgets, progress events | Accepted |
@@ -20,7 +20,10 @@ ADRs 0001-0014 (the data platform) are in [atlas-platform](https://github.com/ad
 | [0022](0022-two-repositories.md) | Two repositories: the platform and Data Atlas, joined by a pinned commit | Accepted |
 | [0025](0025-open-signup.md) | Open signup: username and password, no invite | Accepted |
 | [0026](0026-fixed-root-size-and-page-widths.md) | Fixed 16px root and page widths by kind of page | Accepted |
+| [0027](0027-wide-fluid-pages-and-rings-with-inside-percent.md) | Wide fluid pages, grids that add columns, rings with the percentage inside | Accepted (amends 0026) |
+| [0028](0028-desktop-redesign-building-blocks.md) | Desktop redesign: title in the top bar, inner side menu, containers and form rows | Accepted (amends 0026, 0027) |
+| [0029](0029-desktop-scale-and-flowing-containers.md) | Desktop scale and flowing containers | Accepted (amends 0027, 0028) |
 
-Note: two ADRs carry the number 0016 because two threads picked the free number at the same time (see lesson m45-l4). Both stay as they are, since ADRs are never renumbered; the next free number is 0023.
+Note: two ADRs carry the number 0016 because two threads picked the free number at the same time (see lesson m45-l4). Both stay as they are, since ADRs are never renumbered and lessons link to both files. Numbering is shared with atlas-platform; the next free number is in `CLAUDE.md`.
 
 Template: [`template.md`](template.md).

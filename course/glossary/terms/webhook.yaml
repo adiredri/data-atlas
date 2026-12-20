@@ -11,7 +11,8 @@ aliases:
 - callback url
 short: כתובת באתר שלנו שמערכת חיצונית קוראת לה כשקורה אירוע. דרך נפוצה לקבל נתונים בלי לשאול שוב ושוב.
 long: null
-lessons: []
+lessons:
+- m52-l3
 see:
 - api
 - push-vs-pull

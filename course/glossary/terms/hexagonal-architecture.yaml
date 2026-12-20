@@ -12,7 +12,8 @@ aliases:
 - clean architecture
 short: ארכיטקטורה שבה הלוגיקה העסקית במרכז ואינה תלויה בטכנולוגיות. היא מדברת עם העולם דרך פורטים (ממשקים) ומתאמים (מימושים של מסד נתונים, API, תור), ולכן קל להחליף ולבדוק.
 long: null
-lessons: []
+lessons:
+- m52-l1
 see:
 - domain-driven-design
 - modular-monolith

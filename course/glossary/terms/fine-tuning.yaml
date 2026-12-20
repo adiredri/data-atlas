@@ -12,7 +12,8 @@ aliases:
 - peft
 short: המשך אימון של מודל קיים על נתונים ספציפיים, כדי לשנות סגנון או משימה. לרוב לא דרוש כשפרומפט ו-RAG מספיקים.
 long: null
-lessons: []
+lessons:
+- m52-l5
 see:
 - llm
 - rag

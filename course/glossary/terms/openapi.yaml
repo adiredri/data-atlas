@@ -12,7 +12,8 @@ aliases:
 - oas
 short: 'תקן פתוח לתיאור API של HTTP בקובץ YAML או JSON: כתובות, פרמטרים, תגובות ושגיאות. מהקובץ אפשר לייצר תיעוד, לקוחות ובדיקות. הוא היה בעבר Swagger ומנוהל כיום על ידי OpenAPI Initiative.'
 long: null
-lessons: []
+lessons:
+- m52-l3
 see:
 - rest-api
 - api-versioning

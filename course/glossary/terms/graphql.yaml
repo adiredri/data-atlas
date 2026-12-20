@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: שפת שאילתות ל-API שבה הלקוח מבקש בדיוק את השדות שהוא צריך בבקשה אחת. נוח ללקוחות, אבל קשה לחלץ ממנו נתונים מלאים במנות.
 long: null
-lessons: []
+lessons:
+- m52-l3
 see:
 - rest-api
 - grpc

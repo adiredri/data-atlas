@@ -10,7 +10,8 @@ aliases:
 - command query responsibility segregation
 short: מודל אחד לכתיבה ומודל נפרד לקריאה, כל אחד מותאם לשימוש שלו. נפוץ יחד עם event sourcing.
 long: null
-lessons: []
+lessons:
+- m52-l4
 see:
 - event-sourcing
 - olap-cube

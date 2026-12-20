@@ -11,7 +11,8 @@ aliases:
 - row count check
 short: ספירה וסכום שמגיעים עם הקובץ מהמקור ומושווים למה שנקלט. הדרך הזולה ביותר לגלות שורות שאבדו.
 long: null
-lessons: []
+lessons:
+- m52-l6
 see:
 - reconciliation
 - file-manifest

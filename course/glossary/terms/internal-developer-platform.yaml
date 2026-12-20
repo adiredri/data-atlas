@@ -12,7 +12,8 @@ aliases:
 - golden path
 short: 'מה שהצוות הפלטפורמה מספק בפועל: פורטל וכלים שמאפשרים למפתח לפתוח שירות חדש, לקבל סביבה ולראות את מצבו בלחיצות אחדות, דרך מסלולי עבודה מוסכמים.'
 long: null
-lessons: []
+lessons:
+- m52-l6
 see:
 - platform-engineering
 - ci-cd

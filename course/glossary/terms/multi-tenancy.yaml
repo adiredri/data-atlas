@@ -13,7 +13,8 @@ aliases:
 short: מערכת אחת ששרתת כמה לקוחות או סוכנויות כשכל אחד רואה רק את הנתונים שלו. נפתר בהפרדה לוגית (שורות)
   או פיזית (סכמות).
 long: null
-lessons: []
+lessons:
+- m52-l2
 see:
 - row-level-security
 in_project: false
