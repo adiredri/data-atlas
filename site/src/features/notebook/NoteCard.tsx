@@ -74,7 +74,12 @@ export function NoteCard({ note }: { note: GapNote }) {
               <UserText>{note.text}</UserText>
             </p>
             <p className="m-0 flex flex-wrap items-center gap-x-1.5 text-sm text-t2">
-              <span>{meta.join(' · ')}</span>
+              {meta.map((m, i) => (
+                <span key={i} className="inline-flex items-center gap-1.5">
+                  {i > 0 && <span aria-hidden="true">·</span>}
+                  <span>{m}</span>
+                </span>
+              ))}
               {note.page_ref && (
                 <>
                   <span aria-hidden="true">·</span>
