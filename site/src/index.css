@@ -15,15 +15,16 @@
     scroll-padding-block-start: calc(var(--spacing-topbar) + var(--safe-top) + calc(var(--spacing) * 4));
     color-scheme: light dark;
   }
-  /* desktop text is one step bigger (ADR 0027, amended): the root is 16px on a phone and a small window, 17px from 1280px wide and 18px from 2200px; every size in the site is rem, so the whole site follows */
-  @media (min-width: 80rem) {
+  /* desktop scale (round 9, ADR 0029): the approved round-7 mockups are drawn at 14px body text, so from 1024px the root is 14px and every rem
+     size follows (body 14, small 13, title 17.5, stat 26). A phone and a small window keep 16px. From 2200px the root goes back to 16px. */
+  @media (min-width: 64rem) {
     html {
-      font-size: 106.25%;
+      font-size: 87.5%;
     }
   }
   @media (min-width: 137.5rem) {
     html {
-      font-size: 112.5%;
+      font-size: 100%;
     }
   }
   html[data-theme='light'] {

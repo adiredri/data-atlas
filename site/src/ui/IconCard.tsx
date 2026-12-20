@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from './cn';
+import { flowColumns } from './BoxGrid';
 import { AppLink } from './link';
 import { IsoNode } from './bidi';
 import { NavTile, type Tone } from './shell/Nav';
@@ -64,16 +65,17 @@ export function StatCard({ value, label, hint, icon, className }: { value: React
 }
 
 /**
- * Cards of one kind in rows of equal cards (round 7, G9). `cols` fixes the count (3 for קל / בינוני / קשה in one row);
- * without it as many as fit at `min` wide. Every card in a row is the same height.
+ * Cards of one kind in rows of equal cards (round 7, G9; round 9 G2). `cols` is the most cards in a row (3 for קל / בינוני / קשה);
+ * the cards always share the whole row (auto-fit) and drop to fewer columns when a card would get narrower than `min`.
+ * Every card in a row is the same height.
  */
 export function CardRow({ cols, min = '11rem', children, className, label }: { cols?: number; min?: string; children: ReactNode; className?: string; label?: string }) {
   return (
     <div
       role={label ? 'group' : undefined}
       aria-label={label}
-      style={cols ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : { gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}), 1fr))` }}
-      className={cn('grid auto-rows-fr gap-3', className)}
+      style={flowColumns(min, cols)}
+      className={cn('grid auto-rows-fr', className)}
     >
       {children}
     </div>

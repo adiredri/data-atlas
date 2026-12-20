@@ -7,7 +7,7 @@ import { Sidebar, SidebarToggle, SkipLink, TabBar, TopBar, type NavItem, type To
 const KEY = 'atlas:sidebar';
 const MIN = 224;
 const MAX = 380;
-const DEFAULT = 272;
+const DEFAULT = 284; // 17.75rem: 248px at the 14px desktop root, as in the round-7 mockups
 /** dragging narrower than this collapses the sidebar */
 const SNAP = 150;
 /** below this window width the sidebar starts collapsed (it opens on top of the page when asked) */

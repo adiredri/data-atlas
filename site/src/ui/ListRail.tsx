@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
-import { PanelRight, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, PanelRight, Search } from 'lucide-react';
 import { cn } from './cn';
 import { AppLink } from './link';
 import { IsoNode } from './bidi';
@@ -49,7 +49,7 @@ export function ListRail({
   searchable,
   empty = 'אין פריטים',
   footer,
-  width = '17rem',
+  width = '18rem',
   wrapLabels,
   className,
 }: {
@@ -126,7 +126,7 @@ export function ListRail({
       data-collapsed={collapsed || undefined}
       style={{ '--rail-w': `${w.width}rem` } as React.CSSProperties}
       className={cn(
-        'relative flex min-h-0 min-w-0 flex-col rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--rail-w) lg:rounded-none lg:border-0 lg:border-e lg:shadow-none',
+        'relative flex min-h-0 min-w-0 flex-col rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--rail-w)',
         'motion-layer transition-[width] duration-300 ease-out motion-reduce:transition-none',
         collapsed && 'lg:w-16',
         className,
@@ -177,7 +177,7 @@ export function ListRail({
                 const on = it.id === activeId;
                 const cls = cn(
                   'piano-row flex min-h-touch w-full min-w-0 items-center gap-2.5 border-0 px-2 py-1.5 text-start text-t1 no-underline lg:min-h-ctl',
-                  on ? 'bg-s1 shadow-1 ring-1 ring-inset ring-bd' : 'bg-transparent',
+                  on ? 'bg-s1 shadow-2 ring-1 ring-inset ring-pri/35' : 'bg-transparent',
                 );
                 const body = (
                   <>
@@ -214,9 +214,28 @@ export function ListRail({
           {footer}
         </div>
       </div>
-      <div className={cn('flex shrink-0 items-center border-t border-bd px-3 py-2 max-lg:hidden', collapsed ? 'justify-center px-0' : 'justify-end')}>{toggle}</div>
+      <RailFoot collapsed={collapsed}>{toggle}</RailFoot>
       {!collapsed && <ResizeHandle target={ref} width={w.width} min={w.min} max={w.max} onWidth={w.setWidth} onReset={w.reset} label={`שינוי רוחב ${label}`} />}
     </nav>
+  );
+}
+
+/**
+ * The quiet bottom row of a rail (round 9, mockup `.rf`): the fold button at the start and, while open, a hint that the edge
+ * drags. Shared by `ListRail` and `InnerSideMenu`.
+ */
+export function RailFoot({ collapsed, children }: { collapsed?: boolean; children: ReactNode }) {
+  return (
+    <div className={cn('flex shrink-0 items-center gap-2 border-t border-bd px-2 py-1.5 text-xs text-t3 max-lg:hidden', collapsed ? 'justify-center' : 'justify-between')}>
+      {children}
+      {!collapsed && (
+        <span aria-hidden="true" className="flex items-center gap-1 whitespace-nowrap">
+          <ChevronRight className="size-3" />
+          גרירה לשינוי רוחב
+          <ChevronLeft className="size-3" />
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -250,21 +269,21 @@ export function RailPane({
   return (
     <div
       className={cn(
-        'window-pane grid min-w-0 gap-4 lg:-ms-8 lg:-mt-6 lg:gap-0',
+        'window-pane grid min-w-0 max-lg:gap-4',
         menu && rail ? 'lg:grid-cols-[auto_auto_minmax(0,1fr)]' : menu || rail ? 'lg:grid-cols-[auto_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)]',
         className,
       )}
     >
       {menu}
       {rail}
-      <div className="flex min-h-0 min-w-0 flex-col gap-3 lg:px-6 lg:py-6">
+      <div className="flex min-h-0 min-w-0 flex-col gap-3">
         {filters}
         <div
           ref={contentRef}
           role={contentLabel ? 'region' : undefined}
           aria-label={contentLabel}
           className={cn(
-            'relative min-h-0 min-w-0 flex-1 lg:overflow-y-auto lg:overscroll-contain',
+            'relative min-h-0 min-w-0 flex-1 lg:scroll-start lg:overflow-y-auto lg:overscroll-contain',
             !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
             contentClassName,
           )}

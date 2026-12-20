@@ -133,7 +133,7 @@ function Shell() {
 
   const title = matched ? resolveTitle(matched) : (area?.label ?? reserved?.label ?? 'הדף לא נמצא');
   const titleOverride = useBarTitleOverride(path);
-  const barTitle = titleOverride ?? (matched ? resolveBarTitle(matched) : title);
+  const barTitle = titleOverride?.label ?? (matched ? resolveBarTitle(matched) : title);
   const activeAreaDef = AREA_BY_ID.get(matched ? (matched.def.area ?? '') : (area?.id ?? reserved?.area ?? ''));
   const stableKey = matched?.def.stableKey;
   const lastStable = useRef<string | undefined>(undefined);
@@ -156,6 +156,14 @@ function Shell() {
   const topic = path === '/path' ? new URLSearchParams(search).get('t') : null;
   const activeArea = topic === 'sql' || topic === 'python' || topic === 'git' ? topic : matched ? matched.def.area : (area?.id ?? reserved?.area ?? null);
   const crumbs = matched?.def.crumbs?.(matched.params);
+  // round 9 (G6): the top bar reads "area › sub-area › item". The page's own crumbs win; else the route's (without the last, the
+  // title itself); a page below an area's landing page always starts with the area, so the way up is never missing.
+  const barCrumbs = useMemo(() => {
+    const own = titleOverride?.crumbs ?? (crumbs?.slice(0, -1).filter((c): c is { label: string; to: string } => Boolean(c.to)) ?? []);
+    const areaCrumb = activeAreaDef && path !== activeAreaDef.path && path !== '/' ? { label: activeAreaDef.label, to: activeAreaDef.path } : undefined;
+    const list = areaCrumb && !own.some((c) => c.to === areaCrumb.to) ? [areaCrumb, ...own] : own;
+    return list.filter((c) => c.label !== barTitle).slice(-2);
+  }, [titleOverride, crumbs, activeAreaDef, path, barTitle]);
   const onSelect = useCallback((r: SearchResult) => navigate(isInternalPath(r.to) ? r.to : '/'), [navigate]);
 
   let page;
@@ -213,7 +221,7 @@ function Shell() {
         sidebarFooter={SidebarProfile ? <SidebarProfile /> : undefined}
         collapsedFooter={SidebarProfile ? <SidebarProfile collapsed /> : undefined}
         scrolled={scrolled}
-        pageTitle={{ label: barTitle, icon: activeAreaDef?.icon, tone: activeAreaDef?.tone, crumbs: crumbs?.slice(0, -1).filter((c) => c.to) }}
+        pageTitle={{ label: barTitle, icon: activeAreaDef?.icon, tone: activeAreaDef?.tone, crumbs: barCrumbs }}
       >
         <PageErrorBoundary key={matched?.def.stableKey ?? pathname}>
           <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
