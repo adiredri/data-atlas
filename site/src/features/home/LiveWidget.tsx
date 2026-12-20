@@ -278,7 +278,7 @@ export function LiveWidget({
               onClick={() => go(i)}
               aria-label={s.label}
               aria-current={i === index ? 'true' : undefined}
-              className="grid size-6 place-items-center border-0 bg-transparent p-0"
+              className="grid size-7 place-items-center border-0 bg-transparent p-0"
             >
               <i className={cn('block rounded-full motion-state transition-[width,background-color]', i === index ? 'h-1.5 w-4 bg-pri' : 'size-1.5 bg-fill-2')} />
             </button>

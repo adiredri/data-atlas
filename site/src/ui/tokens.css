@@ -469,7 +469,7 @@
   colour-blind modes. Works on any button or link that sets aria-pressed, aria-selected or aria-current.
 */
 @utility hit-area {
-  --hit-min: 1.5rem;
+  --hit-min: max(24px, 1.5rem); /* WCAG 2.2 target size is 24 CSS px, also at the 14px desktop root */
   position: relative;
   @media (pointer: coarse) {
     --hit-min: 2.75rem;
