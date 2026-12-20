@@ -259,12 +259,24 @@ export async function loadSolvedIds(me: string): Promise<Set<string>> {
 
 export interface FriendActivity {
   lessons: number;
+  problems: number;
+  points: number;
+  /** the current streak as the database stores it; `effectiveStreak` turns it into what is true today */
+  streak: number;
+  lastActive: string | null;
   updatedAt: string | null;
 }
 
-/** Lessons completed and last activity of my friends. RLS decides who is visible: a friend with privacy `none` simply has no row. */
+/** Lessons, questions, points, streak and last activity of my friends. RLS decides who is visible: a friend with privacy `none` simply has no row. */
 export async function loadFriendActivity(ids: readonly string[]): Promise<Map<string, FriendActivity>> {
   if (ids.length === 0) return new Map();
-  const rows = await ok<Array<{ user_id: string; lessons_completed: number; updated_at: string | null }>>(supabase.from('progress_summary').select('user_id, lessons_completed, updated_at').in('user_id', [...ids]));
-  return new Map((rows ?? []).map((r) => [r.user_id, { lessons: r.lessons_completed, updatedAt: r.updated_at }]));
+  const rows = await ok<Array<{ user_id: string; lessons_completed: number; problems_solved: number | null; points_total: number | null; streak_current: number | null; last_active_date: string | null; updated_at: string | null }>>(
+    supabase.from('progress_summary').select('user_id, lessons_completed, problems_solved, points_total, streak_current, last_active_date, updated_at').in('user_id', [...ids]),
+  );
+  return new Map(
+    (rows ?? []).map((r) => [
+      r.user_id,
+      { lessons: r.lessons_completed, problems: r.problems_solved ?? 0, points: r.points_total ?? 0, streak: r.streak_current ?? 0, lastActive: r.last_active_date, updatedAt: r.updated_at },
+    ]),
+  );
 }

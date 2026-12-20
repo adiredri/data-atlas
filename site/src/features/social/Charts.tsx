@@ -1,73 +1,62 @@
 import { useId } from 'react';
-import type { SkillDef } from '@/features/progress/lib/types';
-import { LEVEL_HE } from '@/features/progress/lib/readiness';
-import { paceSeries, radarPoint, radarPolygon, type PersonView } from './lib/compare';
+import { paceSeries, type PersonView } from './lib/compare';
 
 /*
-  Two small SVG charts for "ראש בראש". Colours come from tokens through `currentColor`; the two people are also told apart by
+  Charts for "ראש בראש": the butterfly bars and a small SVG line chart. Colours come from tokens through `currentColor`; the two people are also told apart by
   shape (solid line and circles for me, dashed line and squares for the friend), so the chart does not rely on colour. A text
   table with the same numbers sits next to each chart for screen readers.
 */
 
-const SIZE = 240;
-const C = SIZE / 2;
-const R = 84;
+const BUTTERFLY_COLUMNS = { gridTemplateColumns: '3rem minmax(0, 1fr) minmax(5rem, 9rem) minmax(0, 1fr) 3rem' };
 
-export function Radar({ axes, me, them }: { axes: SkillDef[]; me: PersonView; them: PersonView }) {
-  const titleId = useId();
-  if (axes.length < 3) return <p className="text-sm text-t2">כשיש לשניכם לפחות שלוש מיומנויות שהתחלתם, תופיע כאן מפת מיומנויות.</p>;
+export interface ButterflyRow {
+  id: string;
+  label: string;
+  a: number | null;
+  b: number | null;
+  /** the value that fills a whole side (a level 4, the larger of the two numbers) */
+  max: number;
+  /** what is written at the outer end of a side (a number, a level name, a percent) */
+  aText: string;
+  bText: string;
+}
+
+/**
+ * "Area against area" (round 9, F7, mockup `compare`): one row per skill or metric, the label in the middle and a bar on each
+ * side growing outward from it, me on the start side (navy) and the friend on the other (purple). The bars are decorative: each
+ * row also carries its numbers as text, so the chart never relies on colour or length alone.
+ */
+export function Butterfly({ rows, meName, themName, label }: { rows: ButterflyRow[]; meName: string; themName: string; label: string }) {
+  const lead = (r: ButterflyRow) => (r.a !== null && r.b !== null && r.a !== r.b ? (r.a > r.b ? 'a' : 'b') : null);
   return (
-    <figure className="m-0 grid gap-2">
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-labelledby={titleId} className="mx-auto h-auto w-full max-w-sm overflow-visible">
-        <title id={titleId}>מפת מיומנויות: אני מול {them.name}, רמות 0 עד 4</title>
-        {[0.25, 0.5, 0.75, 1].map((k) => (
-          <polygon key={k} points={axes.map((_, i) => radarPoint(i, axes.length, k, C, C, R).join(',')).join(' ')} className="fill-none stroke-bd" strokeWidth="1" />
+    <figure className="m-0 grid gap-3">
+      <ul aria-label={label} className="m-0 grid list-none gap-2.5 p-0">
+        {rows.map((r) => (
+          <li key={r.id} style={BUTTERFLY_COLUMNS} className="grid items-center gap-2">
+            <b className={`text-sm tabular-nums ${lead(r) === 'a' ? 'text-ok-ink' : 'text-t1'}`}>{r.aText}</b>
+            <span aria-hidden="true" className="flex h-2 justify-end overflow-hidden rounded-full bg-fill-2">
+              <i className="block h-full rounded-full bg-pri" style={{ width: `${Math.round(((r.a ?? 0) / Math.max(r.max, 1)) * 100)}%` }} />
+            </span>
+            <span className="truncate text-center text-sm font-semibold text-t1">{r.label}</span>
+            <span aria-hidden="true" className="flex h-2 justify-start overflow-hidden rounded-full bg-fill-2">
+              <i className="block h-full rounded-full bg-sys-purple" style={{ width: `${Math.round(((r.b ?? 0) / Math.max(r.max, 1)) * 100)}%` }} />
+            </span>
+            <b className={`text-sm tabular-nums ${lead(r) === 'b' ? 'text-ok-ink' : 'text-t1'}`}>{r.bText}</b>
+            <span className="sr-only">
+              {r.label}: {meName} {r.aText}, {themName} {r.bText}
+              {lead(r) === 'a' ? `, ${meName} מוביל` : lead(r) === 'b' ? `, ${themName} מוביל` : ''}
+            </span>
+          </li>
         ))}
-        {axes.map((_, i) => {
-          const [x, y] = radarPoint(i, axes.length, 1, C, C, R);
-          return <line key={i} x1={C} y1={C} x2={x} y2={y} className="stroke-bd" strokeWidth="1" />;
-        })}
-        <polygon points={radarPolygon(them.levels, axes, C, C, R)} className="fill-vio/15 stroke-vio" strokeWidth="2" strokeDasharray="5 3" />
-        <polygon points={radarPolygon(me.levels, axes, C, C, R)} className="fill-pri/20 stroke-pri" strokeWidth="2" />
-        {axes.map((s, i) => {
-          const [x, y] = radarPoint(i, axes.length, 1.2, C, C, R);
-          return (
-            <text key={s.id} x={x} y={y} textAnchor={x < C - 4 ? 'end' : x > C + 4 ? 'start' : 'middle'} dominantBaseline="middle" className="fill-t1" fontSize="10">
-              {s.he}
-            </text>
-          );
-        })}
-      </svg>
+      </ul>
       <figcaption className="flex flex-wrap justify-center gap-4 text-xs text-t2">
         <span className="inline-flex items-center gap-1.5">
-          <i aria-hidden="true" className="inline-block h-0.5 w-5 bg-pri" /> אני
+          <i aria-hidden="true" className="inline-block size-2 rounded-full bg-pri" /> {meName}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <i aria-hidden="true" className="inline-block h-0 w-5 border-t-2 border-dashed border-vio" /> {them.name}
+          <i aria-hidden="true" className="inline-block size-2 rounded-full bg-sys-purple" /> {themName}
         </span>
       </figcaption>
-      <details className="text-sm">
-        <summary className="cursor-pointer text-pri-ink">הנתונים כטבלה</summary>
-        <table className="mt-2 w-full border-collapse text-start text-sm">
-          <caption className="sr-only">רמת כל מיומנות, שלי ושל {them.name}</caption>
-          <thead>
-            <tr className="text-t2">
-              <th scope="col" className="p-1.5 text-start font-semibold">מיומנות</th>
-              <th scope="col" className="p-1.5 text-start font-semibold">אני</th>
-              <th scope="col" className="p-1.5 text-start font-semibold">{them.name}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {axes.map((s) => (
-              <tr key={s.id} className="border-t border-bd">
-                <th scope="row" className="p-1.5 text-start font-normal">{s.he}</th>
-                <td className="p-1.5">{LEVEL_HE[me.levels[s.id] ?? 0]}</td>
-                <td className="p-1.5">{LEVEL_HE[them.levels[s.id] ?? 0]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
     </figure>
   );
 }
