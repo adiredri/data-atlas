@@ -5,7 +5,7 @@ import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { NavTile } from '@/ui/shell/Nav';
 import { HubPage, LayerBadge, TablesRail, layerMark } from './HubFrame';
 import { TableBody } from './TablePage';
-import { LAYERS, tableHref } from './lib';
+import { LAYERS, searchTables, tableHref } from './lib';
 import type { HubData, Layer, TableCard } from './types';
 
 const IDS = ['all', ...LAYERS.map((l) => l.id)];
@@ -38,7 +38,7 @@ function TablesFrame({ id }: { id?: string }) {
       back={id ? '/hub/tables' : '/hub'}
       lead="כל הטבלאות בצינור ובשכבת ההגשה. בחר טבלה כדי לראות את העמודות, הקוד והשושלת שלה."
       filters={(d) => {
-        const n = d.tables.filter((t) => layer === 'all' || t.layer === layer).length;
+        const n = searchTables(d.tables, '', layer).length;
         return (
           <FilterBar
             id="hub-tables"

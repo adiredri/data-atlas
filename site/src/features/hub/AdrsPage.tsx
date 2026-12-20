@@ -6,7 +6,8 @@ import { BoxGrid } from '@/ui/BoxGrid';
 import { EntryHeader } from '@/ui/EntryHeader';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { ListRail, type RailItem } from '@/ui/ListRail';
-import { kindItem, kindStyle } from '@/ui/kindTile';
+import { CheckCircle2, Scale, Sparkles, XCircle } from 'lucide-react';
+import type { Tone } from '@/ui/shell/Nav';
 import { Box, CodeLink, HubPage, TableChipLink } from './HubFrame';
 import { tableIndex } from './lib';
 import type { Adr, HubData } from './types';
@@ -17,14 +18,21 @@ const SCOPES = [
   { value: 'course', label: 'האתר' },
 ];
 
-const adrKind = (a: Adr) => (a.status === 'Accepted' ? 'accepted' : a.status.toLowerCase());
+/** The tile of an ADR by its state (the same marks as `KINDS.adr` in kindTile, which is too heavy to load for one page). */
+const ADR_LOOK: Record<string, { icon: typeof CheckCircle2; tone: Tone }> = {
+  accepted: { icon: CheckCircle2, tone: 'green' },
+  proposed: { icon: Sparkles, tone: 'yellow' },
+  superseded: { icon: Scale, tone: 'purple' },
+  deprecated: { icon: XCircle, tone: 'red' },
+};
+const adrLook = (a: Adr) => ADR_LOOK[a.status.toLowerCase()] ?? ADR_LOOK['accepted']!;
 
 /** The decision the address names (`#adr-0012`), else the first of those shown. */
 const pickAdr = (shown: Adr[], hash: string): Adr | undefined => shown.find((a) => hash === `#adr-${a.key}`) ?? shown[0];
 
 function Detail({ a, d }: { a: Adr; d: HubData }) {
   const { byKey } = tableIndex(d);
-  const k = kindStyle('adr', adrKind(a));
+  const k = adrLook(a);
   const Icon = k.icon;
   return (
     <>
@@ -86,7 +94,7 @@ export default function AdrsPage() {
       )}
       rail={(d) => {
         const shown = inScope(d);
-        const items: RailItem[] = shown.map((a) => ({ id: a.key, label: `ADR ${a.id}`, sub: a.title, ...kindItem('adr', adrKind(a)) }));
+        const items: RailItem[] = shown.map((a) => ({ id: a.key, label: `ADR ${a.id}`, sub: a.title, icon: (() => { const I = adrLook(a).icon; return <I />; })(), tone: adrLook(a).tone }));
         return <ListRail id="hub-adrs" label="רשימת ההחלטות" searchable width="18.5rem" items={items} {...(pickAdr(shown, hash) ? { activeId: pickAdr(shown, hash)!.key } : {})} onSelect={(key) => navigate(`/hub/adrs#adr-${key}`, { replace: true })} />;
       }}
     >
