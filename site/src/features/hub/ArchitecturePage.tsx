@@ -1,26 +1,30 @@
 import { useState } from 'react';
 import { Boxes, Layers, Server } from 'lucide-react';
 import { AppLink, IsoNode, Ltr, ToolLogo, cn } from '@/ui';
+import { BoxGrid } from '@/ui/BoxGrid';
 import { Box, CodeLink, HubPage, MainAside, Section, TableChipLink } from './HubFrame';
 import { iconFor } from './icons';
 import { tableIndex } from './lib';
 import type { ArchNode, HubData } from './types';
 
-function NodeButton({ n, on, onPick }: { n: ArchNode; on: boolean; onPick: (id: string) => void }) {
+function NodeButton({ n, on, onPick, card }: { n: ArchNode; on: boolean; onPick: (id: string) => void; card?: boolean }) {
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={() => onPick(n.id)}
       className={cn(
-        'motion-state flex min-h-touch w-full min-w-0 items-center gap-2.5 rounded-lg border bg-s1 p-2.5 text-start text-t1 transition-[box-shadow,border-color] hover:shadow-1',
+        'motion-state flex w-full min-w-0 text-t1 transition-[box-shadow,border-color] hover:shadow-1',
+        card
+          ? 'h-full flex-col items-center justify-start gap-1.5 rounded-lg border bg-s1 p-3 text-center'
+          : 'min-h-touch items-center gap-2.5 rounded-lg border bg-s1 p-2 text-start',
         on ? 'border-pri shadow-2 ring-2 ring-pri' : 'border-bd',
       )}
     >
-      <ToolLogo name={n.title} icon={iconFor(n.icon)} className="size-9" />
-      <span className="grid min-w-0 gap-0.5">
+      <ToolLogo name={n.title} icon={iconFor(n.icon)} className={card ? 'size-10' : 'size-8'} />
+      <span className={cn('grid min-w-0 gap-0.5', card && 'justify-items-center')}>
         <b className="text-sm font-semibold"><IsoNode>{n.title}</IsoNode></b>
-        <span className="text-sm text-t2"><IsoNode>{n.sub}</IsoNode></span>
+        <span className="text-xs text-t2"><IsoNode>{n.sub}</IsoNode></span>
       </span>
     </button>
   );
@@ -95,24 +99,24 @@ export default function ArchitecturePage() {
         return (
           <>
             <Section id="flow" title="מערכת הפוליסות מקצה לקצה" icon={<Layers />} tone="indigo" hint="הנתונים זורמים מימין לשמאל: ממקורות הנתונים, דרך השכבות, ועד ההגשה. המספרים מראים את הסדר.">
-              <div className="grid grid-cols-2 gap-4 2xl:grid-cols-3">
+              <BoxGrid cols={5} min="11rem" equal label="חמש תחנות של הנתונים">
                 {d.architecture.columns.map((c, i) => (
                   <div key={c.id} className="grid content-start gap-2 rounded-lg border border-bd bg-s2 p-2.5">
                     <div className="grid gap-0.5 px-1">
-                      <h3 className="text-sm font-semibold"><span aria-hidden="true" className="me-1.5 text-t2">{i + 1}.</span><IsoNode>{c.title}</IsoNode></h3>
-                      <p className="text-sm text-t2"><IsoNode>{c.note}</IsoNode></p>
+                      <h3 className="m-0 text-sm font-semibold"><span aria-hidden="true" className="me-1.5 text-t2">{i + 1}.</span><IsoNode>{c.title}</IsoNode></h3>
+                      <p className="m-0 text-xs text-t2"><IsoNode>{c.note}</IsoNode></p>
                     </div>
                     {d.architecture.nodes.filter((n) => n.column === c.id).map((n) => (
                       <NodeButton key={n.id} n={n} on={sel?.id === n.id} onPick={setPick} />
                     ))}
                   </div>
                 ))}
-              </div>
+              </BoxGrid>
             </Section>
             <Section id="rails" title="מה מלווה את כל הדרך" icon={<Server />} tone="gray" hint="תזמון, פריסה ותשתית: הם לא מעבדים נתונים, אבל בלעדיהם שום דבר לא רץ.">
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                {d.architecture.rails.map((n) => <NodeButton key={n.id} n={n} on={sel?.id === n.id} onPick={setPick} />)}
-              </div>
+              <BoxGrid cols={4} min="11rem" equal label="מה שמלווה את הצינור">
+                {d.architecture.rails.map((n) => <NodeButton key={n.id} n={n} on={sel?.id === n.id} onPick={setPick} card />)}
+              </BoxGrid>
             </Section>
             {sel && <Detail n={sel} d={d} />}
           </>

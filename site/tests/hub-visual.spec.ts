@@ -79,20 +79,24 @@ test.describe('hub behaviour', () => {
     await useLocalFonts(page);
     await page.goto('/hub/lineage');
     await ready(page);
-    await page.getByRole('combobox').selectOption('silver.dim_agent');
+    // the table list is the third rail (round 9); a row picks the table
+    const rail = page.getByRole('navigation', { name: 'רשימת הטבלאות' });
+    await rail.getByRole('searchbox').fill('silver.dim_agent');
+    await rail.getByRole('button').first().click();
     await expect(page).toHaveURL(/t=silver\.dim_agent/);
     await expect(page.getByRole('group', { name: /גרף שושלת של silver\.dim_agent/ })).toBeVisible();
   });
 
-  test('table search narrows the catalog and keeps the query in the address', async ({ page }) => {
+  test('the table rail narrows by search and a row opens the table', async ({ page }) => {
     await useLocalFonts(page);
     await page.goto('/hub/tables');
     await ready(page);
-    await page.getByRole('searchbox', { name: 'חיפוש טבלה או עמודה' }).fill('chargeback');
-    await expect(page).toHaveURL(/q=chargeback/);
     await expect(page.getByRole('status').filter({ hasText: 'מתוך' })).toContainText('טבלאות');
-    await page.getByRole('link', { name: /silver\.fact_chargebacks/ }).first().click();
+    const rail = page.getByRole('navigation', { name: 'רשימת הטבלאות' });
+    await rail.getByRole('searchbox').fill('fact_chargebacks');
+    await rail.getByRole('button').first().click();
     await expect(page).toHaveURL(/\/hub\/table\/fact-chargebacks/);
+    await expect(page.getByRole('heading', { name: 'silver.fact_chargebacks' })).toBeVisible();
   });
 
   test('choosing a task in the job graph shows its details', async ({ page }) => {
@@ -107,7 +111,8 @@ test.describe('hub behaviour', () => {
     await useLocalFonts(page);
     await page.goto('/hub/adrs#adr-0012');
     await ready(page);
-    await expect(page.locator('#adr-0012')).toBeInViewport();
+    // the decision list is the third rail; the address picks the decision shown in the pane
+    await expect(page.getByRole('heading', { name: /ADR 0012/ })).toBeVisible();
   });
 
   test('an unknown table shows a way back', async ({ page }) => {

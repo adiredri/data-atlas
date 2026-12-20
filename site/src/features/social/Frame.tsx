@@ -1,10 +1,12 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Flag, Goal, MessageCircle, Newspaper, Swords, Trophy, UserRound, Users } from 'lucide-react';
 import { AppLink, Button, EmptyState, IsoNode, Page, PhoneNavBar, SkeletonBlock, cn, useDevice, type NavTone as Tone } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { RailPane } from '@/ui/ListRail';
 import { useAuth } from '@/platform/auth/store';
+import { loadChallenges, loadDirectSummaries } from './api';
+import { useQuery, useRealtime } from './hooks';
 import { AreaPage, Panel, Section, type NavLinkDef } from '@/features/progress/Frame';
 import type { Person } from './types';
 import { displayName } from './lib/friends';
@@ -25,6 +27,24 @@ export const SOCIAL_NAV: NavLinkDef[] = [
 
 const SOCIAL_ICONS = [<Users key="f" />, <MessageCircle key="m" />, <Newspaper key="n" />, <Trophy key="t" />, <Swords key="s" />, <Goal key="g" />, <Flag key="c" />];
 const SOCIAL_TONES: Tone[] = ['green', 'blue', 'indigo', 'yellow', 'purple', 'teal', 'red'];
+
+/**
+ * Counts for the area menu (round 9, mockup): unread chat messages on "צ׳אט" and challenges waiting for my answer on "אתגרים".
+ * They are read again when the page changes and when a message or an entry arrives, and stay silent (no badge) while loading.
+ */
+function useMenuBadges(enabled: boolean, pathname: string): { chat: number; challenges: number } {
+  const auth = useAuth();
+  const me = enabled && auth.status === 'authed' ? auth.userId : null;
+  const [tick, setTick] = useState(0);
+  useRealtime('messages', () => setTick((n) => n + 1), undefined, Boolean(me));
+  useRealtime('challenge_entries', () => setTick((n) => n + 1), undefined, Boolean(me));
+  const directs = useQuery(`menu-directs:${me ?? ''}`, () => (me ? loadDirectSummaries(me) : Promise.resolve([])), tick + pathname.length);
+  const challenges = useQuery(`menu-challenges:${me ?? ''}`, () => (me ? loadChallenges() : Promise.resolve({ challenges: [], entries: [] })), tick + pathname.length);
+  return {
+    chat: directs.status === 'ready' ? directs.value.reduce((n, d) => n + d.unread, 0) : 0,
+    challenges: challenges.status === 'ready' ? challenges.value.entries.filter((e) => e.user_id === me && e.status === 'invited').length : 0,
+  };
+}
 
 /**
  * The shared frame of the social pages (round 8, T6). From 1024px it is the same window as the other areas: the area menu (friends,
@@ -60,6 +80,7 @@ export function SocialPage({
   const auth = useAuth();
   const device = useDevice();
   const { pathname } = useLocation();
+  const badges = useMenuBadges(device !== 'phone', pathname);
   const gate =
     needsAccount && auth.status === 'loading' ? (
       <SkeletonBlock lines={4} />
@@ -90,7 +111,8 @@ export function SocialPage({
         {gate}
       </AreaPage>
     );
-  const items: SideItem[] = SOCIAL_NAV.map((n, i) => ({ id: n.to, label: n.label, icon: SOCIAL_ICONS[i], tone: SOCIAL_TONES[i]!, to: n.to }));
+  const count = (to: string) => (to === '/friends/chat' ? badges.chat : to === '/friends/challenges' ? badges.challenges : 0);
+  const items: SideItem[] = SOCIAL_NAV.map((n, i) => ({ id: n.to, label: n.label, icon: SOCIAL_ICONS[i], tone: SOCIAL_TONES[i]!, to: n.to, ...(count(n.to) > 0 ? { badge: count(n.to) } : {}) }));
   const activeId = SOCIAL_NAV.slice(1).find((n) => pathname === n.to || pathname.startsWith(`${n.to}/`))?.to ?? '/friends';
   return (
     <Page kind="split" className="pb-6 lg:pb-0">
@@ -109,7 +131,8 @@ export function SocialPage({
   );
 }
 
-const TONES = ['bg-pri-s text-pri-ink', 'bg-ok-s text-ok-ink', 'bg-warn-s text-warn', 'bg-bad-s text-bad-ink'] as const;
+/** Solid colours like the mockups' avatars: white initial on purple, teal, indigo, pink, blue or orange (the same fills as the menu tiles). */
+const TONES = ['bg-sys-purple', 'bg-sys-teal', 'bg-sys-indigo', 'bg-sys-pink', 'bg-sys-blue', 'bg-sys-orange'] as const;
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 /** A round initial. Decorative: the name always sits next to it. */
@@ -120,7 +143,7 @@ export function Avatar({ person, size = 'md', presence }: { person: Pick<Person,
     <span aria-hidden="true" className="relative inline-grid shrink-0">
     <span
       className={cn(
-        'inline-grid shrink-0 place-items-center rounded-full font-bold',
+        'inline-grid shrink-0 place-items-center rounded-full font-bold text-on-sys',
         size === 'sm' ? 'size-7 text-xs' : size === 'xl' ? 'size-16 text-2xl' : size === 'lg' ? 'size-12 text-lg' : 'size-9 text-sm',
         TONES[hash(person?.id ?? name) % TONES.length],
       )}

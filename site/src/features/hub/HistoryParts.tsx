@@ -1,6 +1,6 @@
-import { CircleCheck, Flag, GitPullRequest } from 'lucide-react';
+import { ChevronLeft, CircleCheck, Flag, GitPullRequest } from 'lucide-react';
 import { AppLink, Chip, IsoNode, Ltr } from '@/ui';
-import { Tile } from '@/ui/kit';
+import { NavTile } from '@/ui/shell/Nav';
 import { Box, TableChipLink } from './HubFrame';
 import type { HubData } from './types';
 import { GITHUB, tableIndex } from './lib';
@@ -11,7 +11,10 @@ export const HISTORY_STATUS = [
   { value: 'open', label: 'עוד לא' },
 ];
 
-/** The project's phases and their PRs (part of the hub's story page). `status` filters the phases. */
+/**
+ * The project's phases and their PRs (part of the hub's story page). `status` filters the phases. Each change is one compact row
+ * (date, tile, title, PR); a click opens its summary and links under it.
+ */
 export function HistoryBody({ d, status }: { d: HubData; status: string }) {
   const { byKey } = tableIndex(d);
   return (
@@ -33,20 +36,24 @@ export function HistoryBody({ d, status }: { d: HubData; status: string }) {
                 </Chip>
               }
             >
-              <div className="grid gap-2">
+              <div className="grid gap-1.5">
                 <p className="m-0 max-w-prose text-sm text-t2">
                   <IsoNode>{p.summary}</IsoNode>
                 </p>
                 {prs.map((h) => (
-                  <div key={h.pr} className="grid gap-1 rounded-md border border-bd p-3 lg:grid-cols-[6rem_auto_minmax(0,1fr)] lg:items-start lg:gap-x-3">
-                    <span className="text-sm text-t2 tabular-nums" dir="ltr">
-                      {h.date}
-                    </span>
-                    <Tile icon={<GitPullRequest />} tone="blue" size="s" className="max-lg:hidden" />
-                    <div className="grid min-w-0 gap-1">
-                      <b className="text-sm">
+                  <details key={h.pr} className="group rounded-md border border-bd bg-s1 open:bg-fill-2/40">
+                    <summary className="flex min-h-ctl cursor-pointer list-none items-center gap-3 px-3 py-1.5 [&::-webkit-details-marker]:hidden">
+                      <span className="w-24 shrink-0 whitespace-nowrap text-sm text-t2 tabular-nums" dir="ltr">
+                        {h.date}
+                      </span>
+                      <NavTile tone="blue" className="size-7 rounded-sm [&_svg]:size-4"><GitPullRequest /></NavTile>
+                      <b className="min-w-0 flex-1 text-sm">
                         <IsoNode>{h.title}</IsoNode>
                       </b>
+                      <Chip><Ltr>PR #{h.pr}</Ltr></Chip>
+                      <ChevronLeft aria-hidden="true" className="size-4 shrink-0 text-t3 transition-transform group-open:-rotate-90" />
+                    </summary>
+                    <div className="grid gap-2 border-t border-bd px-3 py-2.5">
                       <p className="m-0 max-w-prose text-sm text-t2">
                         <IsoNode>{h.summary}</IsoNode>
                       </p>
@@ -69,7 +76,7 @@ export function HistoryBody({ d, status }: { d: HubData; status: string }) {
                         ))}
                       </div>
                     </div>
-                  </div>
+                  </details>
                 ))}
               </div>
             </Box>

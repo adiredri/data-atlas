@@ -10,7 +10,7 @@ initPrefs();
 startPrefsSync();
 
 const ENTRIES = [
-  { id: 'prefs-appearance', title: 'נראות ונגישות', subtitle: 'ערכת נושא, גודל טקסט, ניגודיות ועוד', to: '/me#appearance', keywords: ['נגישות', 'ערכת נושא', 'כהה', 'בהיר', 'גודל טקסט', 'ניגודיות', 'accessibility', 'dark mode', 'theme'] },
+  { id: 'prefs-appearance', title: 'נראות ונגישות', subtitle: 'ערכת נושא, גודל טקסט, ניגודיות ועוד', to: '/me/settings#appearance', keywords: ['נגישות', 'ערכת נושא', 'כהה', 'בהיר', 'גודל טקסט', 'ניגודיות', 'accessibility', 'dark mode', 'theme'] },
   { id: 'prefs-statement', title: 'הצהרת נגישות', subtitle: 'מה קיים, איך בודקים ואיך מדווחים על מחסום', to: '/accessibility', keywords: ['נגישות', 'הצהרה', 'WCAG', 'accessibility statement'] },
 ];
 

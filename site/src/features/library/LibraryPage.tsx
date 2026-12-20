@@ -19,8 +19,8 @@ import {
   useDevice,
 } from '@/ui';
 import { cn } from '@/ui/cn';
-import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
-import { CardRow, IconCard, StatCard } from '@/ui/IconCard';
+import { FilterBar, ToggleChip } from '@/ui/FilterBar';
+import { CardRow } from '@/ui/IconCard';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import { SwitchRow } from '@/ui/SwitchRow';
 import './library.css';
@@ -28,7 +28,7 @@ import { loadDomains, loadGlossary } from './data';
 import { DOMAIN_GLYPH, EntryMark } from './EntryMark';
 import { EntryRow } from './EntryRow';
 import { useIcons } from './icons';
-import { Box, LibraryRail, NOTEBOOK_ROW, type CategoryRow } from './LibraryParts';
+import { Box, DomainCard, LibraryRail, NOTEBOOK_ROW, StatTile, type CategoryRow } from './LibraryParts';
 import { useSaved } from './saved';
 import { libraryMemory } from './memory';
 import {
@@ -186,8 +186,19 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const dcounts = new Map<string, number>();
   for (const t of base) for (const d of t.domains) dcounts.set(d, (dcounts.get(d) ?? 0) + 1);
   const categories: CategoryRow[] = [
-    { id: 'all', label: 'כל המונחים', count: base.length, icon: <LayoutGrid />, tone: 'navy' },
-    ...domains.map((d) => ({ id: d.id, label: d.he, count: dcounts.get(d.id) ?? 0, glyph: d.id })),
+    {
+      id: 'all',
+      label: 'כל המונחים',
+      count: base.length,
+      icon: <LayoutGrid />,
+      tone: 'navy',
+    },
+    ...domains.map((d) => ({
+      id: d.id,
+      label: d.he,
+      count: dcounts.get(d.id) ?? 0,
+      glyph: d.id,
+    })),
   ];
   const pickCategory = (id: string) => {
     setBrowse(id === 'all' ? false : true);
@@ -341,8 +352,8 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
                 onClear={() => (setBrowse(false), setParams(filters.q ? filtersToParams({ ...DEFAULT_FILTERS, q: filters.q }) : {}, { replace: true }))}
                 end={<span role="status" className="px-1 text-sm text-t2 tabular-nums">{count}</span>}
               >
-                <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
-                  <div role="group" aria-label="אות">
+                <>
+                  <div role="group" aria-label="אות" className="shrink-0">
                     <SegmentedControl
                       label="אות"
                       value={filters.letter || 'all'}
@@ -350,16 +361,36 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
                         const r = LETTER_RANGES.find((x) => x.id === v);
                         set(r ? { script: r.script, letter: r.id } : { letter: '' });
                       }}
-                      items={[{ value: 'all', label: 'הכול' }, ...LETTER_RANGES.map((r) => ({ value: r.id, label: r.label }))]}
+                      items={[
+                        { value: 'all', label: 'הכול' },
+                        ...LETTER_RANGES.map((r) => ({
+                          value: r.id,
+                          label: r.label,
+                        })),
+                      ]}
                     />
                   </div>
-                  <FilterField label="רמה">
-                    <MiniSelect label="רמה" value={String(filters.tier)} onChange={(v) => set({ tier: v === 'all' ? 'all' : (Number(v) as 1 | 2 | 3) })} options={[['all', 'הכול'], ...([1, 2, 3] as const).map((n) => [String(n), TIER_LABEL[n]] as [string, string])]} />
-                  </FilterField>
+                  <MiniSelect
+                    label="רמה"
+                    className="w-24"
+                    value={String(filters.tier)}
+                    onChange={(v) =>
+                      set({
+                        tier: v === 'all' ? 'all' : (Number(v) as 1 | 2 | 3),
+                      })
+                    }
+                    options={[['all', 'כל הרמות'], ...([1, 2, 3] as const).map((n) => [String(n), TIER_LABEL[n]] as [string, string])]}
+                  />
                   {roles.roles.length > 0 && (
-                    <MiniSelect label="תפקיד" value={filters.role} onChange={(v) => set({ role: v })} options={[['all', 'כל התפקידים'], ...roles.roles.map((r) => [r.id, r.he] as [string, string])]} />
+                    <MiniSelect
+                      label="תפקיד"
+                      className="w-28"
+                      value={filters.role}
+                      onChange={(v) => set({ role: v })}
+                      options={[['all', 'כל התפקידים'], ...roles.roles.map((r) => [r.id, r.he] as [string, string])]}
+                    />
                   )}
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <ToggleChip pressed={filters.saved} onPressedChange={(v) => set({ saved: v })} icon={<Bookmark />}>
                       שמורים
                     </ToggleChip>
@@ -370,7 +401,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
                       עם לוגו
                     </ToggleChip>
                   </div>
-                </div>
+                </>
               </FilterBar>
             }
           >
@@ -381,8 +412,9 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
                 <ListRail
                   id="library-terms"
                   label="רשימת ערכים"
-                  width="15.5rem"
-                  className="lg:rounded-lg lg:border lg:border-bd lg:shadow-1"
+                  width="17.5rem"
+                  wrapLabels
+                  className="lib-terms"
                   items={railItems}
                   activeId={selected ?? undefined}
                   onSelect={setSel}
@@ -400,8 +432,17 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
                     ) : undefined
                   }
                 />
-                <div ref={entryPane} role="region" aria-label="פרטי הערך" className="cq entry-pane min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain rounded-lg border border-bd bg-s1 p-3 shadow-1 [--entry-bg:var(--s1)]">
-                  {selected ? <TermView id={selected} /> : <EmptyState icon={<SearchX />} title="לא נמצא ערך שמתאים" hint="נסו מילה אחרת, או הסירו חלק מהסינון." />}
+                <div
+                  ref={entryPane}
+                  role="region"
+                  aria-label="פרטי הערך"
+                  className="cq entry-pane scroll-start min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain rounded-lg border border-bd bg-s1 p-3 shadow-1 [--entry-bg:var(--s1)]"
+                >
+                  {selected ? (
+                    <TermView id={selected} />
+                  ) : (
+                    <EmptyState icon={<SearchX />} title="לא נמצא ערך שמתאים" hint="נסו מילה אחרת, או הסירו חלק מהסינון." />
+                  )}
                 </div>
               </div>
             )}
@@ -612,13 +653,28 @@ function MorePicker({
 }
 
 /** A small native select for the filter bar: one short control, the same height as the chips beside it. */
-function MiniSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<[string, string]> }) {
+function MiniSelect({
+  label,
+  value,
+  onChange,
+  options,
+  className,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  options: Array<[string, string]>;
+  className?: string;
+}) {
   return (
     <select
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="motion-state h-7 min-w-0 max-w-40 rounded-sm border border-bd bg-s1 ps-2 pe-6 text-sm font-medium text-t1 transition-colors hover:bg-fill-2"
+      className={cn(
+        'motion-state h-7 shrink-0 rounded-sm border border-bd bg-s1 ps-2 pe-6 text-sm font-medium text-t1 transition-colors hover:bg-fill-2',
+        className,
+      )}
     >
       {options.map(([v, l]) => (
         <option key={v} value={v}>
@@ -640,24 +696,38 @@ function LibraryHome({ terms, domains, savedCount, onBrowse }: { terms: Glossary
     return (dated.length >= 8 ? dated : [...terms].reverse()).slice(0, 14);
   }, [terms]);
   return (
-    <div className="mx-auto grid max-w-entry min-w-0 content-start gap-4">
+    <div className="grid min-w-0 content-start gap-3">
       <CardRow min="9rem" label="המילון במספרים">
-        <StatCard value={terms.length.toLocaleString('en-US')} label="מונחים" icon={<LayoutGrid />} />
-        <StatCard value={terms.filter(hasLogo).length} label="עם לוגו" icon={<Star />} />
-        <StatCard value={terms.filter((t) => t.in_project).length} label="בפרויקט שלנו" icon={<Layers />} />
-        <StatCard value={savedCount} label="שמרתי" icon={<Bookmark />} />
+        <StatTile value={terms.length.toLocaleString('en-US')} label="מונחים" icon={<LayoutGrid />} tone="gray" />
+        <StatTile value={terms.filter(hasLogo).length} label="עם לוגו" icon={<Star />} tone="yellow" />
+        <StatTile value={terms.filter((t) => t.in_project).length} label="בפרויקט שלנו" icon={<Layers />} tone="teal" />
+        <StatTile value={savedCount} label="שמרתי" icon={<Bookmark />} tone="blue" />
       </CardRow>
-      <Box title="לפי תחום" icon={<LayoutGrid />} tone="indigo" actions={<Button size="sm" variant="outline" onClick={onBrowse}>לכל המונחים</Button>}>
-        <CardRow min="10rem">
+      <Box
+        title="לפי תחום"
+        icon={<LayoutGrid />}
+        tone="indigo"
+        actions={
+          <Button size="sm" variant="outline" onClick={onBrowse}>
+            לכל המונחים
+          </Button>
+        }
+      >
+        <div className="flex flex-wrap gap-3">
           {domains.map((d, i) => {
             const Glyph = DOMAIN_GLYPH[d.id];
             return (
-              <IconCard key={d.id} to={`/library?d=${d.id}`} tone={HOME_TONES[i % HOME_TONES.length] ?? 'orange'} icon={Glyph ? <Glyph /> : <BookOpen />} title={d.he}>
-                {counts.get(d.id) ?? 0} מונחים
-              </IconCard>
+              <DomainCard
+                key={d.id}
+                to={`/library?d=${d.id}`}
+                tone={HOME_TONES[i % HOME_TONES.length] ?? 'orange'}
+                icon={Glyph ? <Glyph /> : <BookOpen />}
+                title={d.he}
+                count={counts.get(d.id) ?? 0}
+              />
             );
           })}
-        </CardRow>
+        </div>
       </Box>
       <Box title="נוספו לאחרונה" icon={<Sparkles />} tone="pink">
         <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">

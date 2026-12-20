@@ -40,7 +40,7 @@ export function Round7Demo() {
     >
       <div className="h-120 overflow-hidden rounded-lg border border-bd">
         <RailPane
-          className="h-full! min-h-0! mb-0! ms-0! mt-0!"
+          className="h-full! min-h-0! m-0!"
           contentRef={content}
           bare
           menu={

@@ -23,6 +23,16 @@ export const LAYERS: Array<{ id: Layer; label: string; blurb: string; domain: Do
 export const LAYER_BY_ID = new Map(LAYERS.map((l) => [l.id, l]));
 export const LAYER_RANK: Record<Layer, number> = { bronze: 0, silver: 1, gold: 2, serving: 3 };
 
+/** The plain Hebrew name of each job (the file names are English, the readers are not). */
+export const JOB_TITLE: Record<string, string> = {
+  seed_landing_data: 'טעינה ראשונית של נתוני דמה',
+  source_systems_daily: 'מסירת המקורות היומית',
+  commissions_pipeline: 'צינור הערב',
+  commissions_backfill: 'השלמת היסטוריה',
+  commissions_ldp: 'צינור דקלרטיבי',
+};
+export const jobTitle = (id: string, name: string) => JOB_TITLE[id] ?? name;
+
 export const tableHref = (id: string) => `/hub/table/${id}`;
 
 export function tableIndex(data: HubData): { byId: Map<string, TableCard>; byKey: Map<string, TableCard> } {

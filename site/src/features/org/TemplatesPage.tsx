@@ -1,14 +1,19 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router';
-import { Check, ChevronDown, ClipboardList, Copy, Download, Eye } from 'lucide-react';
+import { Check, ChevronDown, ClipboardList, Copy, Download, Eye, Lightbulb, ListChecks } from 'lucide-react';
 import { Button, IsoNode, useDevice } from '@/ui';
 import { ListRail } from '@/ui/ListRail';
 import { LessonHtml } from '@/content/LessonHtml';
 import { Frame, Section } from './OrgFrame';
-import { Box, EntryHeader, ShellData, toneAt } from './OrgWindow';
+import { PaneHeader } from '@/ui/PaneHeader';
+import { Box, Lines, ShellData, toneAt } from './OrgWindow';
 import { useTemplates } from './data';
 import { downloadName } from './lib';
 import type { Template } from './types';
+
+/** What every template asks of the person who fills it (the templates carry no tips of their own). */
+const TIPS = ['להתחיל במה שהוא כבר ברור', 'חסם? לכתוב אותו בשורה אחת ולבקש עזרה ברורה', 'לשמור את המסמך בריפו, ליד הקוד שהוא מתאר'];
+const STEPS = ['להעתיק או להוריד את הקובץ', 'למלא כל סעיף, גם בשורה אחת', 'לשמור אותו כ־Markdown ולשתף עם הצוות'];
 
 function download(t: Template): void {
   const url = URL.createObjectURL(new Blob([t.md], { type: 'text/markdown;charset=utf-8' }));
@@ -94,6 +99,7 @@ function TemplatesWindow({ state }: { state: ReturnType<typeof useTemplates> }) 
           }
         };
         return {
+          bar: t ? { label: t.title_he, crumbs: [{ label: 'תבניות', to: '/org/templates' }] } : undefined,
           rail: (
             <ListRail
               id="org-templates"
@@ -107,21 +113,29 @@ function TemplatesWindow({ state }: { state: ReturnType<typeof useTemplates> }) 
           ),
           content: t ? (
             <article key={t.id} id={t.id} className="grid min-w-0 content-start gap-3">
-              <EntryHeader
+              <PaneHeader
+                as="h2"
                 icon={<ClipboardList />}
                 tone={toneAt(idx)}
                 title={t.title_he}
-                subtitle={<IsoNode>{t.purpose}</IsoNode>}
-                tags={
+                sub={<IsoNode>{t.purpose}</IsoNode>}
+                action={
                   <>
                     <Button size="sm" variant="secondary" icon={copied ? <Check /> : <Copy />} onClick={copy}>{copied ? 'הועתק' : 'להעתיק'}</Button>
                     <Button size="sm" variant="outline" icon={<Download />} onClick={() => download(t)}>להוריד</Button>
                   </>
                 }
               />
-              <Box title="התבנית" icon={<Eye />} tone="navy">
-                <LessonHtml html={t.html} />
-              </Box>
+              {/* two columns (round 9): the template on its own paper beside why and how to use it */}
+              <div className="grid min-w-0 items-start gap-3 @container lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+                <Box title="התבנית" icon={<Eye />} tone="navy" className="min-w-0">
+                  <LessonHtml html={t.html} />
+                </Box>
+                <div className="grid min-w-0 gap-3">
+                  <Box title="איך משתמשים" icon={<ListChecks />} tone="green"><Lines items={STEPS} numbered /></Box>
+                  <Box title="טיפים" icon={<Lightbulb />} tone="yellow"><Lines items={TIPS} /></Box>
+                </div>
+              </div>
             </article>
           ) : null,
         };

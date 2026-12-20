@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
-import { BookOpen, ChevronLeft, ChevronRight, Flame, Target } from 'lucide-react';
+import { BookOpen, CalendarDays, ChevronLeft, ChevronRight, Flame, Target, Trophy } from 'lucide-react';
 import { AppLink, IsoNode, Ltr, ProgressRing } from '@/ui';
 import { cn } from '@/ui/cn';
+import { Panel } from '@/ui/Panel';
+import type { Tone } from '@/ui/shell/Nav';
 import { Tag, Tile } from '@/ui/kit';
 import type { GlossaryTerm } from '@/features/library/types';
 import type { ArenaSummary } from '@/features/arena/problem';
@@ -13,11 +15,13 @@ const WEEK_GOAL = 5;
 interface Slide {
   id: string;
   label: string;
+  icon: ReactNode;
+  tone: Tone;
   body: ReactNode;
 }
 
 function Frame({ children, to, label }: { children: ReactNode; to?: string; label: string }) {
-  const cls = 'flex h-full flex-col items-center justify-center gap-2.5 p-5 text-center lg:gap-2 lg:p-4 text-t1 no-underline';
+  const cls = 'flex h-full min-h-20 items-center gap-3.5 px-4 py-3 text-start text-t1 no-underline';
   return to ? (
     <AppLink to={to} aria-label={label} draggable={false} className={cls}>
       {children}
@@ -31,23 +35,21 @@ function StreakSlide({ streak, best, bars }: { streak: number; best: number; bar
   return (
     <Frame label="רצף ימים">
       <Tile icon={<Flame />} tone="orange" size="l" />
-      {streak > 0 ? (
-        <p className="grid justify-items-center gap-0.5">
-          <b className="text-3xl leading-none font-extrabold tabular-nums">{streak}</b>
-          <span className="text-base font-semibold whitespace-nowrap">ימים ברצף</span>
-        </p>
-      ) : (
-        <p className="grid justify-items-center gap-0.5">
-          <b className="text-lg">עוד לא התחיל רצף</b>
-          <span className="text-sm text-t2">שיעור או תרגיל אחד היום פותחים אותו</span>
-        </p>
-      )}
-      <div className="flex gap-1.5" aria-hidden="true">
-        {bars.map((b, i) => (
-          <i key={i} className={cn('size-2.5 rounded-full', b.count > 0 ? 'bg-sys-orange' : 'bg-fill')} />
-        ))}
+      <div className="grid min-w-0 flex-1 gap-1">
+        {streak > 0 ? (
+          <b className="text-lg leading-tight">
+            <span className="tabular-nums">{streak}</span> ימים ברצף
+          </b>
+        ) : (
+          <b className="text-base leading-tight">עוד לא התחיל רצף</b>
+        )}
+        <span className="text-sm text-t2">{streak > 0 ? (best > 0 && best >= streak ? `השיא שלך: ${best}` : `השיא שלך: ${best}`) : 'שיעור או תרגיל אחד היום פותחים אותו'}</span>
+        <div className="flex gap-1.5" aria-hidden="true">
+          {bars.map((b, i) => (
+            <i key={i} className={cn('size-2.5 rounded-full', b.count > 0 ? 'bg-sys-orange' : 'bg-fill-2')} />
+          ))}
+        </div>
       </div>
-      {best > 0 && best >= streak && <span className="text-sm text-t2">השיא שלך: {best}</span>}
     </Frame>
   );
 }
@@ -57,21 +59,20 @@ function WeekSlide({ bars }: { bars: WeekBar[] }) {
   const max = Math.max(1, ...bars.map((b) => b.count));
   return (
     <Frame label="השבוע שלך">
-      <div className="flex w-full items-center justify-between">
-        <b className="text-base">השבוע שלך</b>
-        <span className="text-sm font-bold text-pri-ink">{active} מתוך 7</span>
-      </div>
-      <div className="flex min-h-16 w-full flex-1 items-end gap-1.5" role="img" aria-label={`פעילות ב-${active} ימים מתוך 7 השבוע`}>
-        {bars.map((b, i) => (
-          <i key={i} className={cn('block min-h-1.5 flex-1 rounded-sm', b.count > 0 ? 'bg-pri' : b.future ? 'bg-fill-2' : 'bg-fill')} style={{ height: `${Math.max(12, (b.count / max) * 100)}%` }} />
-        ))}
-      </div>
-      <div className="flex w-full justify-between text-sm text-t2" aria-hidden="true">
-        {bars.map((b, i) => (
-          <span key={i} className={cn('flex-1 text-center', b.today && 'font-bold text-t1')}>
-            {b.letter}
-          </span>
-        ))}
+      <div className="grid min-w-0 flex-1 gap-1.5">
+        <span className="text-sm font-bold text-pri-ink">{active} מתוך 7 ימים פעילים</span>
+        <div className="flex h-9 w-full items-end gap-1.5" role="img" aria-label={`פעילות ב-${active} ימים מתוך 7 השבוע`}>
+          {bars.map((b, i) => (
+            <i key={i} className={cn('block min-h-1.5 flex-1 rounded-sm', b.count > 0 ? 'bg-pri' : b.future ? 'bg-fill-2' : 'bg-fill')} style={{ height: `${Math.max(16, (b.count / max) * 100)}%` }} />
+          ))}
+        </div>
+        <div className="flex w-full justify-between text-xs text-t2" aria-hidden="true">
+          {bars.map((b, i) => (
+            <span key={i} className={cn('flex-1 text-center', b.today && 'font-bold text-t1')}>
+              {b.letter}
+            </span>
+          ))}
+        </div>
       </div>
     </Frame>
   );
@@ -82,11 +83,11 @@ function GoalSlide({ bars }: { bars: WeekBar[] }) {
   const pct = Math.min(100, Math.round((active / WEEK_GOAL) * 100));
   return (
     <Frame label="יעד שבועי">
-      <b className="text-base">היעד השבועי</b>
-      <ProgressRing value={pct} label={`יעד שבועי: ${active} מתוך ${WEEK_GOAL} ימי למידה`} />
-      <span className="text-sm text-t2">
-        {active >= WEEK_GOAL ? 'היעד הושג, כל הכבוד' : `${active} מתוך ${WEEK_GOAL} ימי למידה`}
-      </span>
+      <ProgressRing small value={pct} label={`יעד שבועי: ${active} מתוך ${WEEK_GOAL} ימי למידה`} />
+      <div className="grid min-w-0 flex-1 gap-0.5">
+        <b className="text-lg leading-tight">{active >= WEEK_GOAL ? 'היעד הושג, כל הכבוד' : `${active} מתוך ${WEEK_GOAL} ימי למידה`}</b>
+        <span className="text-sm text-t2">היעד השבועי שלך</span>
+      </div>
     </Frame>
   );
 }
@@ -96,7 +97,6 @@ function ChallengeSlide({ challenge }: { challenge?: ArenaSummary }) {
     return (
       <Frame label="אתגר היום">
         <Tile icon={<Target />} tone="orange" size="l" />
-        <b className="text-base">אתגר היום</b>
         <span className="text-sm text-t2">נטען…</span>
       </Frame>
     );
@@ -106,11 +106,14 @@ function ChallengeSlide({ challenge }: { challenge?: ArenaSummary }) {
   return (
     <Frame to={`/arena/${challenge.id}`} label="אתגר היום">
       <Tile icon={<Target />} tone="orange" size="l" />
-      <span className="text-sm font-semibold text-t2">אתגר היום</span>
-      <b className="line-clamp-2 text-base leading-snug">
-        <Ltr>{String(challenge.number).padStart(3, '0')}</Ltr> · <IsoNode>{challenge.title}</IsoNode>
-      </b>
-      <Tag tone={tone}>{name}</Tag>
+      <div className="grid min-w-0 flex-1 gap-1">
+        <b className="line-clamp-1 text-base leading-snug">
+          <Ltr>{String(challenge.number).padStart(3, '0')}</Ltr> · <IsoNode>{challenge.title}</IsoNode>
+        </b>
+        <span>
+          <Tag tone={tone}>{name}</Tag>
+        </span>
+      </div>
     </Frame>
   );
 }
@@ -120,7 +123,6 @@ function TermSlide({ term }: { term?: GlossaryTerm }) {
     return (
       <Frame label="מושג היום">
         <Tile icon={<BookOpen />} tone="pink" size="l" />
-        <b className="text-base">מושג היום</b>
         <span className="text-sm text-t2">נטען…</span>
       </Frame>
     );
@@ -128,13 +130,14 @@ function TermSlide({ term }: { term?: GlossaryTerm }) {
   return (
     <Frame to={`/term/${term.id}`} label="מושג היום">
       <Tile icon={<BookOpen />} tone="pink" size="l" />
-      <span className="text-sm font-semibold text-t2">מושג היום</span>
-      <b className="line-clamp-1 text-base">
-        <IsoNode>{term.en}</IsoNode>
-      </b>
-      <span className="line-clamp-2 text-sm text-t2">
-        <IsoNode>{term.short}</IsoNode>
-      </span>
+      <div className="grid min-w-0 flex-1 gap-0.5">
+        <b className="line-clamp-1 text-base">
+          <IsoNode>{term.en}</IsoNode>
+        </b>
+        <span className="line-clamp-2 text-sm text-t2">
+          <IsoNode>{term.short}</IsoNode>
+        </span>
+      </div>
     </Frame>
   );
 }
@@ -160,11 +163,11 @@ export function LiveWidget({
   className?: string;
 }) {
   const slides: Slide[] = [
-    { id: 'streak', label: 'רצף ימים', body: <StreakSlide streak={streak} best={best} bars={bars} /> },
-    { id: 'week', label: 'השבוע שלך', body: <WeekSlide bars={bars} /> },
-    { id: 'goal', label: 'יעד שבועי', body: <GoalSlide bars={bars} /> },
-    { id: 'challenge', label: 'אתגר היום', body: <ChallengeSlide challenge={challenge} /> },
-    { id: 'term', label: 'מושג היום', body: <TermSlide term={term} /> },
+    { id: 'streak', label: 'רצף ימים', icon: <Flame />, tone: 'orange', body: <StreakSlide streak={streak} best={best} bars={bars} /> },
+    { id: 'week', label: 'השבוע שלך', icon: <CalendarDays />, tone: 'indigo', body: <WeekSlide bars={bars} /> },
+    { id: 'goal', label: 'יעד שבועי', icon: <Trophy />, tone: 'green', body: <GoalSlide bars={bars} /> },
+    { id: 'challenge', label: 'אתגר היום', icon: <Target />, tone: 'red', body: <ChallengeSlide challenge={challenge} /> },
+    { id: 'term', label: 'מושג היום', icon: <BookOpen />, tone: 'pink', body: <TermSlide term={term} /> },
   ];
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -239,55 +242,54 @@ export function LiveWidget({
   }, [reduce, hold, dragging, index, slides.length]);
 
   const last = slides.length - 1;
-  return (
-    <section aria-roledescription="קרוסלה" aria-label="ווידג'טים" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} className={cn('relative flex min-h-56 flex-col lg:min-h-44 overflow-hidden rounded-xl bg-s1 shadow-1', className)}>
-      <div
-        ref={track}
-        tabIndex={0}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        onClickCapture={onClickCapture}
-        onKeyDown={(e) => {
-          // physical arrows: the one on the left moves to the slide on the left, which is the next one in RTL
-          const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
-          if (e.key === 'ArrowLeft') go(index + (rtl ? 1 : -1));
-          else if (e.key === 'ArrowRight') go(index + (rtl ? -1 : 1));
-        }}
-        className={cn(
-          'flex flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
-          dragging ? 'cursor-grabbing select-none' : 'cursor-grab snap-x snap-mandatory',
-        )}
-      >
-        {slides.map((s, i) => (
-          <div key={s.id} role="group" aria-roledescription="שקופית" aria-label={`${s.label}, ${i + 1} מתוך ${slides.length}`} className="w-full shrink-0 snap-center">
-            {s.body}
-          </div>
-        ))}
-      </div>
-      <div className="flex items-center justify-center gap-2 pb-3">
-        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="הווידג'ט הקודם" className="grid size-7 place-items-center rounded-full border-0 bg-transparent text-t2 enabled:hover:bg-fill-2 disabled:opacity-30">
-          <ChevronRight className="size-4" aria-hidden="true" />
+  const current = slides[index] ?? slides[0]!;
+  const controls = (
+    <div className="flex items-center">
+      <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="הווידג'ט הקודם" className="grid size-7 place-items-center rounded-full border-0 bg-transparent text-t2 enabled:hover:bg-fill disabled:opacity-30">
+        <ChevronRight className="size-4" aria-hidden="true" />
+      </button>
+      {slides.map((s, i) => (
+        <button key={s.id} type="button" onClick={() => go(i)} aria-label={s.label} aria-current={i === index ? 'true' : undefined} className="grid size-7 place-items-center border-0 bg-transparent p-0">
+          <i className={cn('block rounded-full motion-state transition-[width,background-color]', i === index ? 'h-1.5 w-4 bg-pri' : 'size-1.5 bg-fill')} />
         </button>
-        <div className="flex items-center">
+      ))}
+      <button type="button" onClick={() => go(index + 1)} disabled={index === last} aria-label="הווידג'ט הבא" className="grid size-7 place-items-center rounded-full border-0 bg-transparent text-t2 enabled:hover:bg-fill disabled:opacity-30">
+        <ChevronLeft className="size-4" aria-hidden="true" />
+      </button>
+    </div>
+  );
+  return (
+    <div onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} className={cn('grid', className)}>
+      <Panel title={current.label} icon={current.icon} tone={current.tone} actions={controls} bodyClassName="flex p-0" className="flex flex-col [&>div]:flex-1">
+        <div
+          ref={track}
+          tabIndex={0}
+          role="region"
+          aria-roledescription="קרוסלה"
+          aria-label="ווידג'טים"
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+          onClickCapture={onClickCapture}
+          onKeyDown={(e) => {
+            // physical arrows: the one on the left moves to the slide on the left, which is the next one in RTL
+            const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+            if (e.key === 'ArrowLeft') go(index + (rtl ? 1 : -1));
+            else if (e.key === 'ArrowRight') go(index + (rtl ? -1 : 1));
+          }}
+          className={cn(
+            'flex min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+            dragging ? 'cursor-grabbing select-none' : 'cursor-grab snap-x snap-mandatory',
+          )}
+        >
           {slides.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => go(i)}
-              aria-label={s.label}
-              aria-current={i === index ? 'true' : undefined}
-              className="grid size-6 place-items-center border-0 bg-transparent p-0"
-            >
-              <i className={cn('block rounded-full motion-state transition-[width,background-color]', i === index ? 'h-1.5 w-4 bg-pri' : 'size-1.5 bg-fill-2')} />
-            </button>
+            <div key={s.id} role="group" aria-roledescription="שקופית" aria-label={`${s.label}, ${i + 1} מתוך ${slides.length}`} className="w-full shrink-0 snap-center">
+              {s.body}
+            </div>
           ))}
         </div>
-        <button type="button" onClick={() => go(index + 1)} disabled={index === last} aria-label="הווידג'ט הבא" className="grid size-7 place-items-center rounded-full border-0 bg-transparent text-t2 enabled:hover:bg-fill-2 disabled:opacity-30">
-          <ChevronLeft className="size-4" aria-hidden="true" />
-        </button>
-      </div>
-    </section>
+      </Panel>
+    </div>
   );
 }

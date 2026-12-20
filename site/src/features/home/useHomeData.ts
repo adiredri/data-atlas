@@ -84,6 +84,19 @@ export function useWeek(now: Date): WeekBar[] {
   return useMemo(() => weekBars(queue.all(), now), [local, now]);
 }
 
+/** Solved and total arena problems per language (sql, python, git), for the progress-by-area bars on home and in the progress overview. */
+export function useArenaCounts() {
+  const problems = useAsync('home-problems', loadArenaList);
+  const arena = useArenaProgress();
+  return useMemo(() => {
+    const list: ArenaSummary[] = problems.status === 'ready' ? problems.value : [];
+    const solved = (lang: string) => list.filter((p) => p.lang === lang && arena[p.id]?.passed).length;
+    const total = (lang: string) => list.filter((p) => p.lang === lang).length;
+    const percent = (lang: string) => (total(lang) ? Math.round((solved(lang) / total(lang)) * 100) : 0);
+    return { solved, total, percent };
+  }, [problems, arena]);
+}
+
 /** The challenge and the concept of the day, picked by the date, and the solved counts per language. */
 export function useDaily(now: Date) {
   const problems = useAsync('home-problems', loadArenaList);

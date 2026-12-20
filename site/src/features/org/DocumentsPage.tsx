@@ -1,8 +1,10 @@
-import { ArrowRight, CalendarClock, ExternalLink, FileText, Link2, ListChecks, TriangleAlert } from 'lucide-react';
-import { AppLink, Badge, Callout, CardShell, IsoNode, Ltr, useDevice } from '@/ui';
+import type { ReactNode } from 'react';
+import { ArrowRight, BarChart3, BookOpen, BookOpenCheck, Briefcase, CalendarClock, Clock, ExternalLink, FileText, Flag, FlaskConical, Grid3x3, Layers, LayoutDashboard, Link2, ListChecks, Lock, Package, Scale, ShieldCheck, Target, TriangleAlert } from 'lucide-react';
+import { AppLink, Badge, Callout, CardShell, IsoNode, Ltr, useDevice, type NavTone } from '@/ui';
 import { ListRail } from '@/ui/ListRail';
 import { LINK_PILL_BRAND, NotFound, OrgPage, Section } from './OrgFrame';
-import { Box, BoxGrid, Calm, EntryHeader, Lines, ShellData, toneAt } from './OrgWindow';
+import { PaneHeader } from '@/ui/PaneHeader';
+import { Box, BoxGrid, Calm, Lines, ShellData, toneAt } from './OrgWindow';
 import { useOrg } from './data';
 import type { Params } from '@/app/router';
 
@@ -73,6 +75,27 @@ export function DocumentPage({ params }: { params: Params }) {
   );
 }
 
+/** One icon and colour per kind of document (round 9: a list of different documents is never one repeated icon). */
+const DOC_TILE: Record<string, { icon: ReactNode; tone: NavTone }> = {
+  adr: { icon: <Scale />, tone: 'red' },
+  brd: { icon: <Briefcase />, tone: 'navy' },
+  prd: { icon: <Target />, tone: 'blue' },
+  runbook: { icon: <BookOpenCheck />, tone: 'orange' },
+  postmortem: { icon: <Flag />, tone: 'red' },
+  raci: { icon: <Grid3x3 />, tone: 'teal' },
+  'data-contract': { icon: <ShieldCheck />, tone: 'purple' },
+  'data-dictionary': { icon: <BookOpen />, tone: 'green' },
+  'data-product-canvas': { icon: <LayoutDashboard />, tone: 'yellow' },
+  'data-product-spec': { icon: <Package />, tone: 'green' },
+  'design-doc': { icon: <Layers />, tone: 'indigo' },
+  dpia: { icon: <Lock />, tone: 'purple' },
+  'functional-spec': { icon: <ListChecks />, tone: 'teal' },
+  'sla-doc': { icon: <Clock />, tone: 'orange' },
+  'status-report': { icon: <BarChart3 />, tone: 'pink' },
+  'test-plan': { icon: <FlaskConical />, tone: 'green' },
+};
+const docTile = (slug: string, i: number): { icon: ReactNode; tone: NavTone } => DOC_TILE[slug] ?? { icon: <FileText />, tone: toneAt(i) };
+
 /** From 1024px (round 8, T5): the documents are a list in rail 3 and the picked one fills the pane as boxes. */
 function DocumentsWindow({ slug }: { slug?: string | undefined }) {
   const state = useOrg();
@@ -83,6 +106,7 @@ function DocumentsWindow({ slug }: { slug?: string | undefined }) {
         const idx = slug === undefined ? 0 : org.documents.findIndex((x) => x.slug === slug);
         const d = org.documents[idx];
         return {
+          bar: d ? { label: d.he, crumbs: [{ label: 'מסמכים', to: '/org/documents' }] } : undefined,
           rail: (
             <ListRail
               id="org-documents"
@@ -90,26 +114,26 @@ function DocumentsWindow({ slug }: { slug?: string | undefined }) {
               searchable
               width="17rem"
               activeId={d?.slug}
-              items={org.documents.map((x, i) => ({ id: x.slug, label: x.he, sub: x.en, icon: <FileText />, tone: toneAt(i), to: `/org/document/${x.slug}` }))}
+              items={org.documents.map((x, i) => ({ id: x.slug, label: x.he, sub: x.en, ...docTile(x.slug, i), to: `/org/document/${x.slug}` }))}
             />
           ),
           content: !d ? (
             <NotFound what="את המסמך" />
           ) : (
             <article key={d.slug} className="grid min-w-0 content-start gap-3">
-              <EntryHeader
-                icon={<FileText />}
-                tone={toneAt(idx)}
+              <PaneHeader
+                as="h2"
+                {...docTile(d.slug, idx)}
                 title={d.he}
-                subtitle={<IsoNode>{d.what}</IsoNode>}
-                tags={
+                sub={<IsoNode>{d.what}</IsoNode>}
+                meta={
                   <>
                     <Badge><IsoNode>{`כותב: ${d.author}`}</IsoNode></Badge>
                     <Badge><Ltr>{d.en}</Ltr></Badge>
                   </>
                 }
               />
-              <BoxGrid>
+              <BoxGrid cols={2} min="17rem">
                 <Box title="מתי כותבים" icon={<CalendarClock />} tone="green"><Calm>{d.when}</Calm></Box>
                 <Box title="מה בתוכו" icon={<ListChecks />} tone="blue"><Lines items={d.contents} numbered /></Box>
                 <Box title="טעויות נפוצות" icon={<TriangleAlert />} tone="red"><Lines items={d.mistakes} /></Box>

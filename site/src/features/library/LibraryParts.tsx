@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { PanelRight, PenLine, Search } from 'lucide-react';
 import { AppLink, IsoNode, cn } from '@/ui';
+import { RailFoot } from '@/ui/ListRail';
 import { ResizeHandle, useRememberedWidth } from '@/ui/ResizeHandle';
 import { NavTile, type Tone } from '@/ui/shell/Nav';
 import { Tile, type TileTone } from '@/ui/kit';
@@ -74,7 +75,14 @@ export function LibraryRail({
   categories: CategoryRow[];
   activeId: string;
   onPick: (id: string) => void;
-  extra?: Array<{ id: string; label: string; to: string; count?: number; icon: ReactNode; tone: Tone }>;
+  extra?: Array<{
+    id: string;
+    label: string;
+    to: string;
+    count?: number;
+    icon: ReactNode;
+    tone: Tone;
+  }>;
   /** the `extra` row of the page that is open */
   activeExtra?: string;
   /** Enter in the search box (the notebook page sends it to the library) */
@@ -98,12 +106,12 @@ export function LibraryRail({
       /* lasts until the page closes */
     }
   };
-  const w = useRememberedWidth('atlas:rail-w:library-cats', 14.5, 12, 26);
+  const w = useRememberedWidth('atlas:rail-w:library-cats', 16, 12, 26);
   const tile = (c: CategoryRow, i: number) => {
     const Glyph = c.glyph ? DOMAIN_GLYPH[c.glyph] : undefined;
     return (
       <span data-mark className="grid shrink-0 place-items-center">
-        <NavTile tone={c.tone ?? TONES[i % TONES.length] ?? 'orange'} className="size-8 rounded-sm [&_svg]:size-4.5">
+        <NavTile tone={c.tone ?? TONES[i % TONES.length] ?? 'orange'} className="size-7 rounded-sm [&_svg]:size-4">
           {c.icon ?? (Glyph ? <Glyph /> : null)}
         </NavTile>
       </span>
@@ -120,7 +128,7 @@ export function LibraryRail({
       data-collapsed={collapsed || undefined}
       style={{ '--rail-w': `${w.width}rem` } as React.CSSProperties}
       className={cn(
-        'relative flex min-h-0 min-w-0 flex-col rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--rail-w) lg:rounded-none lg:border-0 lg:border-e lg:shadow-none',
+        'relative flex min-h-0 min-w-0 flex-col rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--rail-w)',
         'motion-layer transition-[width] duration-300 ease-out motion-reduce:transition-none',
         collapsed && 'lg:w-16',
       )}
@@ -166,7 +174,7 @@ export function LibraryRail({
                 <li key={c.id} className="min-w-0">
                   <button type="button" aria-current={on ? 'true' : undefined} onClick={() => onPick(c.id)} className={rowCls(on)}>
                     {tile(c, i)}
-                    <span className={cn('min-w-0 flex-1 truncate text-sm', on ? 'font-bold text-pri-ink' : 'font-semibold')}>
+                    <span className={cn('line-clamp-2 min-w-0 flex-1 text-sm leading-snug', on ? 'font-bold text-pri-ink' : 'font-semibold')}>
                       <IsoNode>{c.label}</IsoNode>
                     </span>
                     <span className="shrink-0 text-xs font-semibold text-t2 tabular-nums">{c.count}</span>
@@ -175,27 +183,43 @@ export function LibraryRail({
               );
             })}
           </ul>
-          {extra && extra.length > 0 && (
-            <>
-              <h2 className="m-0 mt-2 px-2 text-xs font-semibold text-t2">ספרייה</h2>
-              <ul className="piano-list m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0">
-                {extra.map((x) => (
-                  <li key={x.id} className="min-w-0">
-                    <AppLink to={x.to} aria-current={x.id === activeExtra ? 'page' : undefined} className={rowCls(x.id === activeExtra)}>
-                      <span data-mark className="grid shrink-0 place-items-center">
-                        <NavTile tone={x.tone} className="size-8 rounded-sm [&_svg]:size-4.5">{x.icon}</NavTile>
-                      </span>
-                      <span className="min-w-0 flex-1 truncate text-sm font-semibold">{x.label}</span>
-                      {x.count != null && <span className="shrink-0 text-xs font-semibold text-t2 tabular-nums">{x.count}</span>}
-                    </AppLink>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
         </div>
       </div>
-      <div className={cn('flex shrink-0 items-center border-t border-bd px-3 py-2 max-lg:hidden', collapsed ? 'justify-center px-0' : 'justify-end')}>
+      {extra && extra.length > 0 && (
+        <div className={cn('shrink-0 border-t border-bd p-2', collapsed && 'lg:grid lg:justify-items-center lg:p-2')}>
+          {!collapsed && <h2 className="m-0 mb-1 px-2 text-xs font-semibold text-t2">ספרייה</h2>}
+          <ul className={cn('piano-list m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0', collapsed && 'max-lg:hidden')}>
+            {extra.map((x) => (
+              <li key={x.id} className="min-w-0">
+                {collapsed ? (
+                  <AppLink
+                    to={x.to}
+                    title={x.label}
+                    aria-label={x.label}
+                    aria-current={x.id === activeExtra ? 'page' : undefined}
+                    className="motion-state grid size-10 place-items-center rounded-md hover:bg-fill-2"
+                  >
+                    <NavTile tone={x.tone} className="size-7 rounded-sm [&_svg]:size-4">
+                      {x.icon}
+                    </NavTile>
+                  </AppLink>
+                ) : (
+                  <AppLink to={x.to} aria-current={x.id === activeExtra ? 'page' : undefined} className={rowCls(x.id === activeExtra)}>
+                    <span data-mark className="grid shrink-0 place-items-center">
+                      <NavTile tone={x.tone} className="size-7 rounded-sm [&_svg]:size-4">
+                        {x.icon}
+                      </NavTile>
+                    </span>
+                    <span className="line-clamp-2 min-w-0 flex-1 text-sm leading-snug font-semibold">{x.label}</span>
+                    {x.count != null && <span className="shrink-0 text-xs font-semibold text-t2 tabular-nums">{x.count}</span>}
+                  </AppLink>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <RailFoot collapsed={collapsed}>
         <button
           type="button"
           onClick={() => setCollapsed(!collapsed)}
@@ -206,10 +230,48 @@ export function LibraryRail({
         >
           <PanelRight aria-hidden="true" className="size-5" />
         </button>
-      </div>
+      </RailFoot>
       {!collapsed && <ResizeHandle target={ref} width={w.width} min={w.min} max={w.max} onWidth={w.setWidth} onReset={w.reset} label={`שינוי רוחב ${label}`} />}
     </nav>
   );
 }
 
-export const NOTEBOOK_ROW = { id: 'notebook', label: 'פנקס מונחים חסרים', to: '/me/notebook', icon: <PenLine />, tone: 'red' as Tone };
+export const NOTEBOOK_ROW = {
+  id: 'notebook',
+  label: 'פנקס מונחים חסרים',
+  to: '/me/notebook',
+  icon: <PenLine />,
+  tone: 'red' as Tone,
+};
+
+/** A number card of the library home (mockup `.st`): a colour tile, the number, its label. Cards in a `CardRow` share the row. */
+export function StatTile({ value, label, icon, tone }: { value: ReactNode; label: string; icon: ReactNode; tone: TileTone }) {
+  return (
+    <div className="flex h-full min-w-0 flex-col items-center justify-center gap-1 rounded-lg border border-bd bg-s1 px-3 py-3 text-center shadow-1">
+      <Tile icon={icon} tone={tone} size="m" />
+      <b dir="ltr" className="text-2xl leading-none font-semibold text-t1 tabular-nums">
+        {value}
+      </b>
+      <span className="text-sm leading-tight text-t2">{label}</span>
+    </div>
+  );
+}
+
+/** A domain of the library home, half the height of the old centred card: the tile at the start, the name and the count beside it. */
+export function DomainCard({ to, icon, tone, title, count }: { to: string; icon: ReactNode; tone: TileTone; title: string; count: number }) {
+  return (
+    <AppLink
+      to={to}
+      style={{ flex: '1 1 max(12rem, calc((100% - 2.25rem) / 4))' }}
+      className="motion-state hover-lift flex min-w-0 items-center gap-3 rounded-lg border border-bd bg-s1 px-3 py-2.5 text-start no-underline shadow-1 transition-[background-color,box-shadow] hover:bg-fill-2"
+    >
+      <Tile icon={icon} tone={tone} size="m" />
+      <span className="grid min-w-0 flex-1">
+        <span className="truncate text-base leading-snug font-semibold text-t1">
+          <IsoNode>{title}</IsoNode>
+        </span>
+        <span className="text-sm text-t2">{count} מונחים</span>
+      </span>
+    </AppLink>
+  );
+}

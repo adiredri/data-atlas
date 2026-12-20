@@ -91,7 +91,7 @@ export function FilterBar({
       aria-label={label}
       data-filterbar={mode}
       className={cn(
-        'z-20 flex min-w-0 items-start gap-2 rounded-lg border border-bd bg-s1/95 px-2.5 py-1.5 shadow-1 backdrop-blur-glass',
+        'z-20 flex min-h-11 min-w-0 shrink-0 items-center gap-2 rounded-lg border border-bd bg-s1/95 px-2.5 py-1 shadow-1 backdrop-blur-glass',
         sticky && 'sticky top-0',
         className,
       )}
@@ -108,7 +108,8 @@ export function FilterBar({
         <span className={cn(open && 'sr-only')}>{label}</span>
         {badge}
       </button>
-      <div id={panel} className="flex min-h-8 min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1.5">
+      {/* round 9: one line, always (mockup `.fb`); a row longer than the bar scrolls sideways instead of growing a second line */}
+      <div id={panel} className="flex min-h-8 min-w-0 flex-1 flex-nowrap items-center gap-x-3.5 overflow-x-auto p-0.5 [scrollbar-width:none]">
         {open ? children : <span className="min-w-0 truncate text-sm text-t2">{summary ?? (count ? `${count} מסננים פעילים` : 'הכול מוצג')}</span>}
       </div>
       <div className="flex h-8 shrink-0 items-center gap-1">
@@ -137,12 +138,12 @@ export function FilterBar({
 /** One filter in a `FilterBar`: a short label right beside its control, on one line. */
 export function FilterField({ label, icon, children, className }: { label: string; icon?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <div role="group" aria-label={label} className={cn('flex min-w-0 items-center gap-1.5', className)}>
-      <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1 text-sm text-t2 [&_svg]:size-4">
+    <div role="group" aria-label={label} className={cn('flex shrink-0 items-center gap-1.5 whitespace-nowrap', className)}>
+      <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1 text-sm text-t3 [&_svg]:size-4">
         {icon}
         {label}
       </span>
-      <div className="flex min-w-0 flex-wrap items-center gap-1">{children}</div>
+      <div className="flex flex-nowrap items-center gap-1">{children}</div>
     </div>
   );
 }

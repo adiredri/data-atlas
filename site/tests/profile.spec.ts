@@ -56,11 +56,11 @@ for (const w of [360, 768, 1280, 2560]) {
       await page.setViewportSize({ width: w, height: 900 });
       await page.emulateMedia({ colorScheme: scheme });
       await signedIn(page);
-      for (const path of ['/me', '/me/settings']) {  // /me/settings redirects to the account half of /me
+      for (const path of ['/me', '/me/settings']) {  // /me is the profile overview, /me/settings the forms
         await page.goto(path);
         await ready(page);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-        await expect(page.getByRole('heading', { name: /חשבון וסיסמה|תמונה ושם/ }).first()).toBeVisible();
+        await expect(page.getByRole('heading', { name: path === '/me' ? 'דנה כהן' : /חשבון וסיסמה|תמונה ושם/ }).first()).toBeVisible();
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow, `${path} scrolls sideways`).toBeLessThanOrEqual(0);
         if (process.env.ATLAS_SHOTS) await page.screenshot({ path: `${process.env.ATLAS_SHOTS}/${path.replace(/\W+/g, '_')}-${w}-${scheme}.png`, fullPage: true });
@@ -72,7 +72,7 @@ for (const w of [360, 768, 1280, 2560]) {
 test('saving the profile writes names, private details and links', async ({ page }) => {
   const saved: { details?: Record<string, unknown>; private?: Record<string, unknown> } = {};
   await signedIn(page, saved);
-  await page.goto('/me');
+  await page.goto('/me/settings');
   await ready(page);
   await expect(page.getByLabel('שם פרטי')).toHaveValue('דנה');
   await expect(page.getByText('גיל 34')).toBeVisible();
@@ -112,7 +112,7 @@ test('changing the password checks the new one on the device, then calls the fun
 test('the form is a list: every label sits at the start and every row is the same height', async ({ page }) => {
   await signedIn(page);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/me');
+  await page.goto('/me/settings');
   await ready(page);
   const rows = await page.evaluate(() => {
     const out: { label: number; control: number; h: number }[] = [];

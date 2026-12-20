@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Clock } from 'lucide-react';
+import { Clock, Target } from 'lucide-react';
 import { AppLink, Button, EmptyState, IconForward, IsoNode, cn } from '@/ui';
 import { DisclosureChevron } from '@/ui/Disclosure';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
@@ -7,7 +7,7 @@ import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import { Tile, type TileTone } from '@/ui/kit';
 import type { Tone } from '@/ui/shell/Nav';
 import { ROLE_TRACKS } from './curriculum';
-import { ChapterHeader, LessonsBox } from './LessonParts';
+import { ActionsBar, ChapterHeader, ChapterLine, LessonsBox, TopicCards } from './LessonParts';
 import { MapRail, type MapStop } from './MapRail';
 import type { PathModule } from './order';
 import type { MapColumn, Station } from './pathMap';
@@ -17,16 +17,20 @@ import { TopicField, type Topic } from './TopicPath';
 
 export const railTone = (t: TileTone): Tone => (t === 'gray' ? 'navy' : t);
 
+/** Neighbouring chapters take different colours in turn, so a list of chapters is not one repeated tile. */
+const CHAPTER_TONES: Tone[] = ['blue', 'teal', 'navy', 'green', 'orange', 'red', 'purple', 'indigo', 'pink', 'yellow'];
+const chapterTone = (i: number): Tone => CHAPTER_TONES[i % CHAPTER_TONES.length]!;
+
 /** Rail items for the chapters of one stage (or the cross-cutting topics): icon tile, title, lesson count, done/total at the end. */
 export function chapterItems(stations: Station[]): RailItem[] {
-  return stations.map((s) => {
+  return stations.map((s, i) => {
     const v = visOf(s.module);
     return {
       id: s.module.id,
       label: s.module.title_he,
       sub: s.module.built && s.total ? `${s.total} שיעורים` : 'בקרוב',
       icon: v.icon,
-      tone: railTone(v.tone),
+      tone: chapterTone(i),
       badge: s.module.built && s.total ? `${s.done}/${s.total}` : undefined,
       to: `/path/${s.module.id}`,
     };
@@ -47,6 +51,8 @@ interface Props {
   column?: MapColumn;
   crossPicked: boolean;
   nextModuleId: string | null;
+  /** the page is the map itself (`/path`), not one chapter's own address */
+  entry: boolean;
   next: { module: PathModule; lesson: { id: string; title_he: string; minutes: number } } | null;
   p: ProgressState;
   pct: number;
@@ -61,7 +67,7 @@ interface Props {
  * piano list with search) and the content: a filter bar on top (topic, role) and one white pane that is the only thing that scrolls.
  */
 export function PathDesktop(props: Props) {
-  const { topic, onTopic, track, columns, cross, sel, selId, selStation, selColumn, column, crossPicked, nextModuleId, next, p, pct, totalDone, totalLessons } = props;
+  const { topic, onTopic, entry, track, columns, cross, sel, selId, selStation, selColumn, column, crossPicked, nextModuleId, next, p, pct, totalDone, totalLessons } = props;
   const v = visOf(sel);
   const role = ROLE_TRACKS.find((t) => t.id === track)?.label ?? 'המסלול שלי';
   const stages: MapStop[] = useMemo(
@@ -75,7 +81,7 @@ export function PathDesktop(props: Props) {
   );
   const railStations = crossPicked ? cross : (column?.stations ?? []);
   const stageLabel = selColumn ? `שלב ${selColumn.index} · ${selColumn.stage.he}` : 'נושא חוצה';
-  const showNext = sel.built && next && selId === nextModuleId;
+  const chapterNext = sel.built ? sel.lessons.find((l) => !p.lessons[l.id]?.completed) : undefined;
   const nextLessonId = next?.lesson.id ?? null;
 
   return (
@@ -85,7 +91,7 @@ export function PathDesktop(props: Props) {
           id="path-map"
           label="מפת הלמידה"
           heading="מפת הלמידה"
-          width="14.5rem"
+          width="16.5rem"
           percent={pct}
           stops={stages}
           activeId={crossPicked ? undefined : column?.stage.id}
@@ -98,7 +104,7 @@ export function PathDesktop(props: Props) {
                 aria-label="נושאים חוצים"
                 aria-current={crossPicked ? 'step' : undefined}
                 onClick={props.onPickCross}
-                className={cn('motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-s1', crossPicked && 'bg-s1 ring-2 ring-inset ring-pri')}
+                className={cn('motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-fill-2', crossPicked && 'bg-pri-s ring-2 ring-inset ring-pri')}
               >
                 <Tile icon={STAGE_VIS.cross!.icon} tone="gray" size="s" className="rounded-full" />
               </button>
@@ -112,7 +118,7 @@ export function PathDesktop(props: Props) {
               aria-current={crossPicked ? 'step' : undefined}
               className={cn(
                 'motion-state mt-1 flex min-h-12 w-full min-w-0 items-center gap-2.5 rounded-lg border-0 px-1.5 py-1.5 text-start transition-[background-color,box-shadow]',
-                crossPicked ? 'bg-s1 shadow-1 ring-1 ring-inset ring-bd' : 'bg-transparent hover:bg-s1/70',
+                crossPicked ? 'bg-pri-s ring-1 ring-inset ring-pri/35' : 'bg-transparent hover:bg-fill-2',
               )}
             >
               <Tile icon={STAGE_VIS.cross!.icon} tone="gray" size="s" className="rounded-full" />
@@ -128,8 +134,9 @@ export function PathDesktop(props: Props) {
       rail={
         <ListRail
           id="path-chapters"
+          wrapLabels
           label="תפריט הפרקים"
-          width="14.75rem"
+          width="17rem"
           searchable
           activeId={selId}
           items={chapterItems(railStations)}
@@ -162,36 +169,37 @@ export function PathDesktop(props: Props) {
           count={`${totalDone} מתוך ${totalLessons}`}
           countLabel="שיעורים במסלול"
         />
-        <section aria-label={sel.title_he} className="grid min-w-0 gap-4 rounded-lg border border-bd bg-fill-2/50 p-4">
-          <div className="flex flex-wrap items-center gap-4">
-            <Tile icon={v.icon} tone={v.tone} size="xl" />
-            <div className="min-w-0 flex-1 basis-60">
-              <h3 className="m-0 text-lg leading-snug font-bold">
-                <IsoNode>{sel.title_he}</IsoNode>
-              </h3>
-              <p className="m-0 text-sm text-t2 lg:text-base">
-                <IsoNode>{sel.summary}</IsoNode>
-              </p>
-              {selStation && sel.built && <p className="m-0 mt-1 text-sm text-t2">{selStation.total} שיעורים · {selStation.done} הושלמו</p>}
-            </div>
-            {showNext && (
-              <AppLink to={`/lesson/${next.lesson.id}`} className="no-underline">
-                <Button tabIndex={-1} icon={<IconForward className="size-4" />}>
-                  {p.lessons[next.lesson.id]?.reached ? 'המשך שיעור' : 'התחל שיעור'}
-                </Button>
-              </AppLink>
-            )}
-          </div>
-          {showNext && (
-            <p className="m-0 border-t border-bd pt-3 text-sm text-t2">
-              הבא בתור: <IsoNode>{next.lesson.title_he}</IsoNode> · {next.lesson.minutes} דק׳
-            </p>
-          )}
-        </section>
+        {entry && sel.built && sel.lessons.length >= 3 ? (
+          <TopicCards lessons={sel.lessons} />
+        ) : (
+          <ChapterLine
+            icon={v.icon}
+            tone={v.tone}
+            title={<IsoNode>{sel.title_he}</IsoNode>}
+            summary={<IsoNode>{sel.summary}</IsoNode>}
+            meta={selStation && sel.built ? `${selStation.total} שיעורים · ${selStation.done} הושלמו` : undefined}
+          />
+        )}
         {sel.built ? (
           <LessonsBox lessons={sel.lessons} p={p} nextLessonId={nextLessonId} />
         ) : (
           <EmptyState icon={<Clock />} title="המודול הזה עוד בכתיבה" hint="השיעורים שלו מתווספים בהדרגה. אפשר להמשיך במודולים האחרים." />
+        )}
+        {sel.built && (
+          <ActionsBar>
+            {chapterNext && (
+              <AppLink to={`/lesson/${chapterNext.id}`} className="no-underline">
+                <Button tabIndex={-1} icon={<IconForward className="size-4" />}>
+                  {p.lessons[chapterNext.id]?.reached ? 'להמשיך ללמוד' : 'להתחיל ללמוד'}
+                </Button>
+              </AppLink>
+            )}
+            <AppLink to="/arena" className="no-underline">
+              <Button variant="outline" tabIndex={-1} icon={<Target className="size-4" aria-hidden="true" />}>
+                לתרגילים בזירה
+              </Button>
+            </AppLink>
+          </ActionsBar>
         )}
       </div>
     </RailPane>

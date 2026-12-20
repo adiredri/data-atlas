@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { CalendarDays, Flag, Send, Swords, Timer } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, EmptyState, SegmentedControl, SkeletonBlock, useDevice, useToast } from '@/ui';
+import { AppLink, Button, Chip, EmptyState, SegmentedControl, SkeletonBlock, useDevice, useToast } from '@/ui';
+import { FilterSelect } from '@/features/arena/FilterSelect';
 import { DIFFICULTY_LABEL } from '@/features/arena/problem';
 import { createChallenge, ensureWeekly, errorText, joinWeekly, loadSolvedIds, loadWeakOf } from './api';
 import { Panel as Card } from '@/ui/Panel';
 import { problemLink } from './challenge';
+import { ChallengeSummary } from './ChallengeSummary';
 import { ChallengesFrame, KIND_HE, titleOf, useChallengeData } from './ChallengesFrame';
 import { Panel, PersonLine, Section } from './Frame';
-import { useFriends, type Friends } from './hooks';
+import { useFriends, usePeople, type Friends } from './hooks';
 import { displayName } from './lib/friends';
 import { outcome, RACE_LIMIT_S } from './lib/race';
 import { pickWeeklyProblem, sundayOf } from './lib/weekly';
@@ -28,7 +30,7 @@ export default function ChallengesPage() {
       ) : q.status === 'failed' ? (
         <EmptyState icon={<Swords />} title="לא הצלחנו לטעון את האתגרים" action={<Button onClick={q.reload}>נסה שוב</Button>} />
       ) : (
-        <div className="grid items-start gap-4 @q-sm:grid-cols-2">
+        <div className="grid min-w-0 content-start gap-3">
           <Weekly f={f} problems={problems} data={q.value} onChanged={q.reload} />
           <Compose f={f} problems={problems} />
           {device === 'phone' && <Lists f={f} problems={problems} data={q.value} />}
@@ -40,13 +42,16 @@ export default function ChallengesPage() {
 
 /* ───────── the weekly challenge ───────── */
 
+/** This week's challenge as the summary of the mockups (who leads, the exercise), or the button that opens it. */
 function Weekly({ f, problems, data, onChanged }: { f: Friends; problems: ProblemInfo[]; data: { challenges: ChallengeRow[]; entries: EntryRow[] }; onChanged: () => void }) {
   const { show } = useToast();
   const [busy, setBusy] = useState(false);
+  const [now] = useState(() => Date.now());
   const week = sundayOf(new Date());
   const current = data.challenges.find((c) => c.kind === 'weekly' && c.week_start === week);
-  const mine = current ? data.entries.find((e) => e.challenge_id === current.id && e.user_id === f.me) : undefined;
-  const others = current ? data.entries.filter((e) => e.challenge_id === current.id) : [];
+  const entries = current ? data.entries.filter((e) => e.challenge_id === current.id) : [];
+  const mine = entries.find((e) => e.user_id === f.me);
+  const people = usePeople(entries.map((e) => e.user_id));
   const open = async () => {
     if (!f.me) return;
     setBusy(true);
@@ -79,47 +84,55 @@ function Weekly({ f, problems, data, onChanged }: { f: Friends; problems: Proble
       setBusy(false);
     }
   };
+  if (!current)
+    return (
+      <Card title="אתגר השבוע" icon={<CalendarDays />} tone="orange" info="כל יום ראשון נפתחת שאלה אחת לכולם, מהנושא שבו לרוב הקבוצה יש חולשה. התוצאות בסוף השבוע." infoLabel="על אתגר השבוע" bodyClassName="flex flex-wrap items-center justify-between gap-3">
+        <span className="text-base text-t2">עוד לא נפתח השבוע.</span>
+        <Button size="sm" loading={busy} onClick={() => void open()} icon={<Flag className="size-4" aria-hidden="true" />}>
+          פתיחת אתגר השבוע
+        </Button>
+      </Card>
+    );
   return (
-    <Card title="אתגר השבוע" icon={<CalendarDays />} info="כל יום ראשון נפתחת שאלה אחת לכולם, מהנושא שבו לרוב הקבוצה יש חולשה. התוצאות בסוף השבוע." infoLabel="על אתגר השבוע" bodyClassName="grid gap-3">
-      <div className="grid gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="flex items-center gap-2 text-base font-semibold">
-            <CalendarDays className="size-5 text-pri-ink" aria-hidden="true" />
-            {current ? titleOf(problems, current.problem_id) : 'עוד לא נפתח השבוע'}
-          </span>
-          {current && mine?.status === 'finished' && <Badge tone={mine.passed ? 'ok' : 'neutral'}>{mine.passed ? 'פתרת' : 'סיימת'}</Badge>}
-        </div>
-        {current ? (
-          <div className="flex flex-wrap gap-2">
-            {mine ? (
-              <AppLink to={`/friends/challenges/${current.id}`} className="no-underline">
-                <Button tabIndex={-1}>לאתגר ולתוצאות ({others.length} משתתפים)</Button>
-              </AppLink>
-            ) : (
-              <Button loading={busy} onClick={() => void join()}>
-                מצטרפים
-              </Button>
-            )}
-            {mine && mine.status !== 'finished' && (
+    <ChallengeSummary
+      ch={current}
+      entries={entries}
+      me={f.me ?? ''}
+      people={people}
+      problem={problems.find((p) => p.id === current.problem_id)}
+      now={now}
+      hideOthers
+      action={
+        mine ? (
+          <>
+            {mine.status !== 'finished' && (
               <AppLink to={problemLink(current.problem_id, current.id)} className="no-underline">
-                <Button variant="secondary" tabIndex={-1}>
-                  לפתור בזירה
+                <Button size="sm" tabIndex={-1}>
+                  להמשיך
                 </Button>
               </AppLink>
             )}
-          </div>
+            <AppLink to={`/friends/challenges/${current.id}`} className="no-underline">
+              <Button size="sm" variant="secondary" tabIndex={-1}>
+                לתוצאות
+              </Button>
+            </AppLink>
+          </>
         ) : (
-          <Button loading={busy} onClick={() => void open()} icon={<Flag className="size-4" aria-hidden="true" />}>
-            פתיחת אתגר השבוע
+          <Button size="sm" loading={busy} onClick={() => void join()}>
+            מצטרפים
           </Button>
-        )}
-      </div>
-    </Card>
+        )
+      }
+    />
   );
 }
 
 /* ───────── send a challenge ───────── */
 
+const control = 'h-7 min-w-0 rounded-sm border border-bd bg-s1 px-2 text-sm text-t1';
+
+/** "שליחת אתגר": one row of compact controls (friend, kind) and the problem picker under it. */
 function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
   const { show } = useToast();
   const navigate = useNavigate();
@@ -135,7 +148,7 @@ function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
 
   if (f.lists.friends.length === 0) {
     return (
-      <Card title="שליחת אתגר" icon={<Send />}>
+      <Card title="שליחת אתגר" icon={<Send />} tone="blue">
         <EmptyState icon={<Send />} title="צריך חבר כדי לשלוח אתגר" action={<AppLink to="/friends" className="text-sm font-semibold">להוספת חבר</AppLink>} />
       </Card>
     );
@@ -154,22 +167,9 @@ function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
     }
   };
   return (
-    <Card title="שליחת אתגר" icon={<Send />} info="אתגר לחבר: כל אחד פותר לבד, ואחרי ששניכם סיימתם נפתחים הפתרונות זה לצד זה. מרוץ: אותה שאלה לשניכם ברגע אחד, עם שעון, ומי שעובר ראשון את כל הבדיקות מנצח." infoLabel="סוגי האתגרים" bodyClassName="grid gap-3">
-      <div className="grid gap-3">
-        <label className="grid gap-1.5 text-sm font-semibold">
-          החבר
-          <select
-            value={friendId}
-            onChange={(e) => setFriend(e.target.value)}
-            className="h-touch rounded-md border border-bd bg-s2 px-3 text-base font-normal text-t1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pri lg:h-ctl"
-          >
-            {f.lists.friends.map((id) => (
-              <option key={id} value={id}>
-                {displayName(f.people.get(id))}
-              </option>
-            ))}
-          </select>
-        </label>
+    <Card title="שליחת אתגר" icon={<Send />} tone="blue" info="אתגר לחבר: כל אחד פותר לבד, ואחרי ששניכם סיימתם נפתחים הפתרונות זה לצד זה. מרוץ: אותה שאלה לשניכם ברגע אחד, עם שעון, ומי שעובר ראשון את כל הבדיקות מנצח." infoLabel="סוגי האתגרים" bodyClassName="grid gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <FilterSelect label="החבר" value={friendId} onChange={setFriend} options={f.lists.friends.map((id) => ({ value: id, label: `ל${displayName(f.people.get(id))}` }))} className={control} />
         <SegmentedControl
           label="סוג האתגר"
           value={kind}
@@ -178,21 +178,18 @@ function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
             { value: 'send', label: 'אתגר לחבר' },
             { value: 'race', label: 'מרוץ' },
           ]}
-          className="w-full sm:w-auto"
         />
         {kind === 'race' && chosen && (
-          <p className="m-0 flex items-center gap-1.5 text-sm text-t2">
+          <span className="inline-flex items-center gap-1.5 text-sm text-t2">
             <Timer className="size-4" aria-hidden="true" />
-            הזמן במרוץ: {Math.round(RACE_LIMIT_S[chosen.difficulty] / 60)} דקות ({DIFFICULTY_LABEL[chosen.difficulty]}).
-          </p>
+            הזמן במרוץ: {Math.round(RACE_LIMIT_S[chosen.difficulty] / 60)} דקות ({DIFFICULTY_LABEL[chosen.difficulty]})
+          </span>
         )}
-        <ProblemPicker problems={problems} value={problem} onChange={setProblem} />
-        <div>
-          <Button disabled={!problem || !friendId} loading={busy} icon={<Send className="size-4" aria-hidden="true" />} onClick={() => void submit()}>
-            שליחה
-          </Button>
-        </div>
+        <Button className="ms-auto" size="sm" disabled={!problem || !friendId} loading={busy} icon={<Send className="size-4" aria-hidden="true" />} onClick={() => void submit()}>
+          שליחה
+        </Button>
       </div>
+      <ProblemPicker problems={problems} value={problem} onChange={setProblem} />
     </Card>
   );
 }

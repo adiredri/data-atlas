@@ -1,7 +1,7 @@
 import { useBarTitle } from '@/app/barTitle';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookText, BookX, Bug, Check, ChevronLeft, ChevronRight, Code2, DraftingCompass, Flag, Gamepad2, Hammer, Lightbulb, ListChecks, Scale, Undo2 } from 'lucide-react';
+import { BookText, BookX, Bug, Check, ChevronLeft, ChevronRight, Code2, DraftingCompass, Flag, Gamepad2, Hammer, Lightbulb, ListChecks, Mic, Scale, Undo2 } from 'lucide-react';
 import {
   AppLink,
   Button,
@@ -21,7 +21,10 @@ import {
 } from '@/ui';
 import { Surface } from '@/ui/kit';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
+import { BoxGrid } from '@/ui/BoxGrid';
+import { kindItem } from '@/ui/kindTile';
 import { Panel } from '@/ui/Panel';
+import type { Tone } from '@/ui/shell/Nav';
 import { ArchitectQuestion } from './Architect';
 import { BugHunt } from './BugHunt';
 import { content } from './content';
@@ -31,6 +34,7 @@ import { BeforeYouStart, CodeRefs, ConceptSection, ExerciseCard, RoleLens, Secti
 import { Prose } from './Prose';
 import { Quiz } from './Quiz';
 import { NumMark, splitTitle } from './LessonParts';
+import { TOPIC_MODULES } from './TopicPath';
 import { progress, statusOf, useProgress } from './progress';
 import { WIDGETS } from './widgets';
 import { NoteTools } from '@/features/progress/NoteTools';
@@ -80,6 +84,35 @@ const SECTION_ICON: Record<string, typeof Flag> = {
   architect: DraftingCompass,
   exercise: Hammer,
 };
+
+/** The colour of a part's box tile (round 9, G5): the same part has the same colour in every lesson. */
+const SECTION_TONE: Record<string, Tone> = {
+  field: 'blue',
+  concept: 'yellow',
+  terms: 'teal',
+  code: 'navy',
+  play: 'green',
+  why: 'purple',
+  quiz: 'orange',
+  bug: 'red',
+  architect: 'indigo',
+  exercise: 'pink',
+};
+
+/** Takes the "in the interview" callout out of a part's HTML, so it can be a box of its own next to "in the project's code". */
+function splitInterview(html: string): { rest: string; interview: string[] } {
+  const interview: string[] = [];
+  const rest = html.replace(/<aside class="callout callout-interview"[^>]*>([\s\S]*?)<\/aside>/g, (_m, inner: string) => {
+    interview.push(inner.trim());
+    return '';
+  });
+  return { rest, interview };
+}
+
+/** The academy a chapter belongs to, for the colour of its lessons and the way up in the top bar. */
+function academyOf(moduleId: string): 'sql' | 'python' | 'git' | null {
+  return (['sql', 'python', 'git'] as const).find((t) => TOPIC_MODULES[t].test(moduleId)) ?? null;
+}
 
 /** The number of a part in the outline: a check once passed, navy while it is the open part. */
 function PartMark({ n, done, current }: { n: number; done: boolean; current: boolean }) {
@@ -143,7 +176,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   const last = part === lesson.sections.length;
   const desktop = useDevice() === 'desktop';
   // the chapter's lessons are the second rail: it needs a wide window, below it only the outline of this lesson is a rail
-  const roomForChapter = useMediaQuery('(min-width: 87.5rem)');
+  const roomForChapter = useMediaQuery('(min-width: 80rem)');
   const pane = useRef<HTMLDivElement>(null);
   useEffect(() => {
     progress.reach(lesson.id, part);
@@ -154,7 +187,21 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   useEffect(() => {
     document.title = `${lesson.title_he} · אטלס הדאטה`;
   }, [lesson.title_he]);
-  useBarTitle(shortTitle(lesson.title_he));
+  const academy = academyOf(lesson.module);
+  useBarTitle(
+    shortTitle(lesson.title_he),
+    academy
+      ? [
+          { label: 'מסלול', to: '/path' },
+          { label: academy === 'sql' ? 'SQL' : academy === 'python' ? 'Python' : 'Git', to: `/path?t=${academy}` },
+        ]
+      : chapterDoc
+        ? [
+            { label: 'מסלול', to: '/path' },
+            { label: chapterDoc.title_he, to: `/path/${chapterDoc.id}` },
+          ]
+        : undefined,
+  );
 
   const body = (s: Lesson['sections'][number]) => {
     switch (s.id) {
@@ -323,9 +370,8 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
       return {
         id: l.id,
         label: head,
-        sub: tail,
-        icon: <NumMark state={statusOf(p.lessons[l.id])} next={l.id === lesson.id} n={i + 1} />,
-        bareIcon: true,
+        sub: tail ?? `שיעור ${i + 1}`,
+        ...(academy ? kindItem('academy', academy) : { icon: <NumMark state={statusOf(p.lessons[l.id])} next={l.id === lesson.id} n={i + 1} />, bareIcon: true }),
         badge: `${l.minutes} דק׳`,
         to: `/lesson/${l.id}`,
       };
@@ -336,19 +382,20 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
       return { id: `p${n}`, label: sec.heading, icon: <PartMark n={n} done={done} current={n === part} />, bareIcon: true };
     });
     const SectionIcon = SECTION_ICON[section.id] ?? Flag;
+    const fieldSplit = section.id === 'field' ? splitInterview(section.html) : { rest: section.html, interview: [] as string[] };
     return (
       <>
         <h1 className="sr-only">{lesson.title_he}</h1>
         <RailPane
           contentRef={pane}
           contentLabel="תוכן השיעור"
-          contentClassName="!p-0"
+          contentClassName="flex flex-col !p-0"
           menu={
             chapterItems.length > 0 && roomForChapter ? (
-              <ListRail id="lesson-chapter" label="שיעורי הפרק" width="14.5rem" searchable={chapterItems.length > 8} activeId={lesson.id} items={chapterItems} />
+              <ListRail id="lesson-chapter" wrapLabels label="שיעורי הפרק" width="17rem" searchable={chapterItems.length > 8} activeId={lesson.id} items={chapterItems} />
             ) : undefined
           }
-          rail={<ListRail id="lesson-outline" label="בשיעור הזה" width="13.5rem" activeId={`p${part}`} onSelect={(id) => /^p\d+$/.test(id) && setPart(Number(id.slice(1)))} items={outline} />}
+          rail={<ListRail id="lesson-outline" wrapLabels label="בשיעור הזה" width="14.5rem" activeId={`p${part}`} onSelect={(id) => /^p\d+$/.test(id) && setPart(Number(id.slice(1)))} items={outline} />}
         >
           <div className="sticky top-0 z-10 grid gap-2 border-b border-bd bg-s1/95 px-5 py-3 backdrop-blur-glass">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -377,11 +424,27 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             </div>
             <PartBar labels={labels} part={part} onGo={setPart} />
           </div>
-          <div className="mx-auto grid w-full max-w-(--container-lesson-text) content-start gap-4 p-5">
+          <div className="mx-auto grid w-full max-w-(--container-lesson-text) flex-1 content-start gap-4 p-5">
             {part === 1 && <BeforeYouStart ids={lesson.prereq_terms} beginner={beginner} />}
-            <Panel key={section.id} title={section.heading} icon={<SectionIcon />} as="section" className="scroll-mt-24" bodyClassName="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 !p-5">
-              {body(section)}
+            <Panel key={section.id} title={section.heading} icon={<SectionIcon />} tone={SECTION_TONE[section.id] ?? 'navy'} as="section" className="scroll-mt-24" bodyClassName="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 !p-5">
+              {body(section.id === 'field' ? { ...section, html: fieldSplit.rest } : section)}
             </Panel>
+            {section.id === 'field' && (fieldSplit.interview.length > 0 || lesson.code_refs.length > 0) && (
+              <BoxGrid cols={2} min="16rem" equal>
+                {fieldSplit.interview.length > 0 && (
+                  <Panel title="בראיון" icon={<Mic />} tone="pink" as="section" bodyClassName="!p-4">
+                    {fieldSplit.interview.map((h, i) => (
+                      <Prose key={i} html={h} />
+                    ))}
+                  </Panel>
+                )}
+                {lesson.code_refs.length > 0 && (
+                  <Panel title="בקוד של הפרויקט" icon={<Code2 />} tone="navy" as="section" bodyClassName="!p-4">
+                    <CodeRefs refs={lesson.code_refs} />
+                  </Panel>
+                )}
+              </BoxGrid>
+            )}
             {last && (
               <footer className="grid gap-4 pt-1">
                 <span className="text-sm text-t2">
