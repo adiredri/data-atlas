@@ -12,7 +12,8 @@ aliases:
 - mockup
 short: גרסה מוקדמת וזולה של מוצר, לפעמים רק מסכים שלוחצים עליהם, שנועדה לבדוק רעיון מול משתמשים לפני שבונים באמת. מותר לזרוק אותה.
 long: null
-lessons: []
+lessons:
+- m51-l3
 see:
 - wireframe
 - product-discovery

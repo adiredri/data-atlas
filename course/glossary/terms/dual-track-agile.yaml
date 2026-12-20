@@ -11,7 +11,8 @@ aliases:
 - dual_track_agile
 short: שיטת עבודה שבה במקביל לבנייה של מה שכבר הוחלט (מסלול אספקה) רצה עבודת גילוי על מה שיבוא אחר כך (מסלול גילוי). כך הצוות לא נתקע בלי בקלוג מבושל.
 long: null
-lessons: []
+lessons:
+- m51-l2
 see:
 - product-discovery
 - agile

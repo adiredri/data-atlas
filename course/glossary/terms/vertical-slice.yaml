@@ -13,7 +13,8 @@ aliases:
 - feature slice
 short: חלוקת עבודה לפי פיצ׳ר דק שחותך את כל השכבות (ממשק, לוגיקה, נתונים) ומספק ערך שאפשר להראות, ולא לפי שכבה טכנית אחת בכל פעם. כך מקבלים משוב מוקדם וכל חלק עומד בפני עצמו.
 long: library/vertical-slice.md
-lessons: []
+lessons:
+- m51-l5
 see:
 - walking-skeleton
 - user-story

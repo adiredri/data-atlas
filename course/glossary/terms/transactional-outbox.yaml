@@ -1,0 +1,24 @@
+id: transactional-outbox
+en: Transactional outbox
+he: תיבת יוצאים טרנזקציונית
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- transactional_outbox
+- outbox
+- תיבת יוצאים
+short: 'תבנית שפותרת את בעיית הכתיבה הכפולה: במקום לכתוב למסד נתונים ואחר כך לשלוח הודעה לברוקר, כותבים את השינוי ואת האירוע לאותה טרנזקציה בתוך טבלת outbox, ותהליך נפרד קורא אותה ומפרסם. הפרסום הוא "לפחות פעם אחת", ולכן הצרכנים חייבים לסבול כפילויות.'
+long: null
+lessons: []
+see:
+- saga
+- idempotency
+- cdc
+- exactly-once
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'
