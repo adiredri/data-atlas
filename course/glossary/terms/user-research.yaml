@@ -12,7 +12,8 @@ aliases:
 - usability testing
 short: 'שיטות ללמוד מה המשתמשים באמת צריכים ועושים: ראיונות, תצפיות, סקרים ומבחני שימושיות. מה שאומרים לא תמיד זהה למה שעושים, ולכן משלבים כמה שיטות.'
 long: null
-lessons: []
+lessons:
+- m51-l2
 see:
 - product-discovery
 - prd
