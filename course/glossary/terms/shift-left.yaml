@@ -1,0 +1,23 @@
+id: shift-left
+en: Shift left
+he: הקדמת בדיקות לשלב מוקדם
+kind: term
+domains:
+- devops
+- security
+tier: 2
+icon: null
+aliases:
+- shift_left
+- shifting left
+short: העיקרון שמעבירים בדיקות, איכות ואבטחה כמה שיותר מוקדם בתהליך, על ציר שבו השמאל הוא התכנון והקוד. תקלה שנתפסת ב-PR זולה בהרבה מתקלה שנתפסת בייצור.
+long: null
+lessons: []
+see:
+- tdd
+- devsecops
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

@@ -1,0 +1,23 @@
+id: circuit-breaker
+en: Circuit breaker
+he: מפסק זרם
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- circuit_breaker
+- מפסק
+short: 'תבנית עמידות: אחרי כמה כשלים רצופים בקריאה לשירות מסוים הקריאות נעצרות לזמן קצר ומחזירות תשובה מהירה במקום להמתין. זה מגן על השירות הכושל מעומס ועל הקורא מתקיעה. אחרי המתנה בודקים אם הוא התאושש.'
+long: null
+lessons: []
+see:
+- retry
+- idempotency
+- microservices
+- dq-gate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

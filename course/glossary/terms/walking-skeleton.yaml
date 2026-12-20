@@ -1,0 +1,23 @@
+id: walking-skeleton
+en: Walking skeleton
+he: שלד מהלך
+kind: term
+domains:
+- architecture
+- product-management
+tier: 2
+icon: null
+aliases:
+- walking_skeleton
+- tracer bullet
+short: מימוש הקטן ביותר של הפיצ׳ר שעובר דרך כל חלקי המערכת מקצה לקצה ועובד בפועל, כולל פריסה. אחריו מוסיפים בשר על השלד. הוא חושף בעיות חיבור מוקדם, כשעוד זול לתקן.
+long: null
+lessons: []
+see:
+- vertical-slice
+- spike
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

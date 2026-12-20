@@ -1,0 +1,23 @@
+id: prototype
+en: Prototype
+he: אב-טיפוס
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- prototyping
+- אבטיפוס
+- mockup
+short: גרסה מוקדמת וזולה של מוצר, לפעמים רק מסכים שלוחצים עליהם, שנועדה לבדוק רעיון מול משתמשים לפני שבונים באמת. מותר לזרוק אותה.
+long: null
+lessons: []
+see:
+- wireframe
+- product-discovery
+- spike
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

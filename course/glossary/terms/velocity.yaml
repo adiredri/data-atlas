@@ -1,0 +1,22 @@
+id: velocity
+en: Velocity
+he: מהירות צוות
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- team velocity
+- story points velocity
+short: כמות העבודה (למשל נקודות סיפור) שצוות משלים בספרינט בממוצע. היא מיועדת לתכנון של הצוות עצמו, ולא להשוואה בין צוותים או למדידת אנשים.
+long: null
+lessons: []
+see:
+- sprint-planning
+- sprint
+- dora-metrics
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

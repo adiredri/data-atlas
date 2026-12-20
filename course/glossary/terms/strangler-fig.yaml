@@ -1,0 +1,23 @@
+id: strangler-fig
+en: Strangler fig pattern
+he: תבנית התאנה החונקת
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- strangler
+- strangler_fig
+- strangler pattern
+short: 'דרך להחליף מערכת ישנה בהדרגה: שמים חזית שמנתבת בקשות, מעבירים פיצ׳ר אחר פיצ׳ר למערכת החדשה, ובסוף מכבים את הישנה. אין יום מעבר גדול ומסוכן. השם מגיע מצמח שמתפשט סביב עץ.'
+long: library/strangler-fig.md
+lessons: []
+see:
+- monolith
+- microservices
+- anti-corruption-layer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

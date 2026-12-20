@@ -1,0 +1,22 @@
+id: anti-corruption-layer
+en: Anti-corruption layer
+he: שכבת הגנה מפני זיהום מודל
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases:
+- acl
+- anti corruption layer
+short: שכבת תרגום בין מערכת חדשה למערכת ישנה או חיצונית, שמונעת מהמודל הבעייתי של האחרת לחלחל פנימה. נפוצה בהגירה הדרגתית.
+long: null
+lessons: []
+see:
+- bounded-context
+- strangler-fig
+- domain-driven-design
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

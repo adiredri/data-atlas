@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Foundations for the "how modern systems are built" modules (S0, content only): the module skeletons `m51` (build a system end to end, 9 lessons, path order 25), `m52` (architectures by system type, 7 lessons, order 26) and `m53` (analysing an existing system, 4 lessons, order 27), each lesson a short draft placeholder (`status: draft`) that the content threads replace one file at a time; a new skill `systems` in `course/roles/roles.yaml` (weight 3 for architect and head, 2 for engineer, platform and AI architect, 1 for BI, analyst and analytics engineer); 45 new glossary terms (SDLC, product discovery, walking skeleton, vertical slice, bounded context, modular monolith, strangler fig, API gateway, OpenAPI, STRIDE, threat modeling, GitOps, platform engineering, MTTR and more); and 8 extended library entries (SDLC, vertical slice, modular monolith, strangler fig, threat modeling, platform engineering, observability, C4 and ADR in practice). Existing terms gained aliases instead of duplicates (`rfc` on `design-doc`, `nfr`, `incident management`, `vibe-coding` on `agentic-coding`); the `circuit breaker` alias moved off `dq-gate` to the new `circuit-breaker` term. New files are under `course/modules/m51`, `m52`, `m53`, `course/glossary/terms` and `course/library`. No files renamed or removed.
+
 ## [0.9.0] - 2026-12-20
 
 ### Added

@@ -1,0 +1,24 @@
+id: service-mesh
+en: Service mesh
+he: רשת שירותים
+kind: term
+domains:
+- architecture
+- devops
+tier: 3
+icon: null
+aliases:
+- service_mesh
+- istio
+- sidecar proxy
+short: 'שכבת תשתית שמטפלת בתקשורת בין מיקרו-שירותים: הצפנה, ניסיונות חוזרים, ניתוב ומדידה, בלי לשנות את קוד השירותים. שימושית כשיש הרבה שירותים, ומוסיפה מורכבות תפעולית.'
+long: null
+lessons: []
+see:
+- microservices
+- api-gateway
+- zero-trust
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

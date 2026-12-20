@@ -1,0 +1,24 @@
+id: contract-testing
+en: Contract testing
+he: בדיקות חוזה
+kind: term
+domains:
+- devops
+- architecture
+tier: 3
+icon: null
+aliases:
+- consumer driven contract
+- pact
+- contract test
+short: בדיקה שקובעת מה צרכן מצפה לקבל מספק (שדות, סוגים, קודי שגיאה) ובודקת שהספק עומד בזה, בלי להרים את כל המערכת. תופסת שבירות בין שירותים כבר ב-CI.
+long: null
+lessons: []
+see:
+- openapi
+- api-versioning
+- test-pyramid
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

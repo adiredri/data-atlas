@@ -6,7 +6,9 @@ domains:
 - business
 tier: 1
 icon: null
-aliases: []
+aliases:
+- incident management
+- ניהול תקלות
 short: אירוע שפוגע בשירות או בנתונים ודורש טיפול מיידי. מסווגים לפי חומרה ותמיד מסתיימים בתחקיר.
 long: null
 lessons:

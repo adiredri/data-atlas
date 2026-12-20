@@ -1,0 +1,23 @@
+id: user-research
+en: User research
+he: מחקר משתמשים
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- ux research
+- user_research
+- usability testing
+short: 'שיטות ללמוד מה המשתמשים באמת צריכים ועושים: ראיונות, תצפיות, סקרים ומבחני שימושיות. מה שאומרים לא תמיד זהה למה שעושים, ולכן משלבים כמה שיטות.'
+long: null
+lessons: []
+see:
+- product-discovery
+- prd
+- wireframe
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

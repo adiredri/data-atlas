@@ -1,0 +1,23 @@
+id: api-versioning
+en: API versioning
+he: ניהול גרסאות של API
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- api_versioning
+- breaking change
+- גרסאות api
+short: 'דרך לשנות API בלי לשבור את מי שכבר משתמש בו: מוסיפים שדות בלבד כשאפשר, ואם חייבים שינוי שובר מפרסמים גרסה חדשה בכתובת או בכותרת ונותנים זמן מעבר.'
+long: null
+lessons: []
+see:
+- api-gateway
+- openapi
+- rest-api
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

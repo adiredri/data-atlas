@@ -1,0 +1,23 @@
+id: tdd
+en: TDD (test-driven development)
+he: פיתוח מונחה בדיקות
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- test driven development
+- test-driven development
+- red green refactor
+short: כותבים קודם בדיקה שנכשלת, אחר כך את הקוד המינימלי שגורם לה לעבור, ואז משפרים את המבנה. המחזור ידוע כאדום, ירוק, שיפור.
+long: null
+lessons: []
+see:
+- bdd
+- test-pyramid
+- unit-test
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

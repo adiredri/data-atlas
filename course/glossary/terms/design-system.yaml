@@ -1,0 +1,22 @@
+id: design-system
+en: Design system
+he: מערכת עיצוב
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- design tokens
+- ui kit
+- מערכת עיצוב
+short: 'אוסף משותף של כללים ורכיבים: צבעים, גדלי כתב, מרווחים ורכיבי ממשק מוכנים, שמבטיחים שכל המסכים נראים ומתנהגים באותו אופן. בקוד היא מופיעה כ-tokens ורכיבים.'
+long: null
+lessons: []
+see:
+- wireframe
+- prototype
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-20'

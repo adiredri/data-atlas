@@ -1,0 +1,22 @@
+id: internal-developer-platform
+en: Internal developer platform (IDP)
+he: פלטפורמת מפתחים פנימית
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- idp
+- developer portal
+- golden path
+short: 'מה שהצוות הפלטפורמה מספק בפועל: פורטל וכלים שמאפשרים למפתח לפתוח שירות חדש, לקבל סביבה ולראות את מצבו בלחיצות אחדות, דרך מסלולי עבודה מוסכמים.'
+long: null
+lessons: []
+see:
+- platform-engineering
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

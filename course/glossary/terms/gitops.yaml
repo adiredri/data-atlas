@@ -1,0 +1,22 @@
+id: gitops
+en: GitOps
+he: ניהול תשתית דרך Git
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- git ops
+- git_ops
+short: שיטה שבה המצב הרצוי של המערכת והתשתית כתוב ב-Git, ותהליך אוטומטי מתאים את המציאות אליו. שינוי נעשה דרך PR, ולכן יש ביקורת והיסטוריה, וחזרה אחורה היא מיזוג הפוך.
+long: null
+lessons: []
+see:
+- infrastructure-as-code
+- ci-cd
+- pull-request
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

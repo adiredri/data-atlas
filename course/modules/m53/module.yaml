@@ -1,0 +1,19 @@
+id: m53
+order: 27
+stage: career
+coverage: theory
+title_he: ניתוח מערכת קיימת
+title_en: Analysing an existing system
+summary: 'שיטת פירוק בשבע שאלות שמיישמים על כל מערכת: הקשר, מכולות ורכיבים, זרימת נתונים, דרישות לא פונקציונליות, החלטות, סיכונים ובריאות ההנדסה. כולל קריאת מאגר זר, שני מקרי בוחן אמיתיים ומעבדה של פירוק עצמאי והצגה להנהלה.'
+lessons:
+- m53-l1
+- m53-l2
+- m53-l3
+- m53-l4
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 3

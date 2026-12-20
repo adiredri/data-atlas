@@ -1,0 +1,23 @@
+id: architecture-fitness-function
+en: Architecture fitness function
+he: פונקציית כושר ארכיטקטונית
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases:
+- fitness function
+- fitness_function
+- evolutionary architecture
+short: בדיקה אוטומטית שמודדת שתכונה ארכיטקטונית נשמרת, למשל שמודול לא תלוי במודול אסור או שזמן תגובה לא חורג. כך עקרונות ארכיטקטורה נאכפים ב-CI ולא רק במסמכים.
+long: null
+lessons: []
+see:
+- adr
+- ci-cd
+- modular-monolith
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

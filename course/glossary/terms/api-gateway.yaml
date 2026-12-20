@@ -1,0 +1,23 @@
+id: api-gateway
+en: API gateway
+he: שער API
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- api_gateway
+- gateway
+- שער
+short: 'נקודת כניסה אחת לפני כמה שירותים, שמטפלת בנושאים משותפים: אימות, הגבלת קצב, ניתוב ורישום. הלקוח מדבר עם שער אחד ולא מכיר את כל השירותים שמאחוריו.'
+long: null
+lessons: []
+see:
+- rest-api
+- api-versioning
+- service-mesh
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'
