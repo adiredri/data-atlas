@@ -1,0 +1,25 @@
+id: uml
+en: UML (Unified Modeling Language)
+he: שפת מידול מאוחדת
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- Unified Modeling Language
+- UML diagram
+short: תקן של OMG לתרשימי תוכנה, עם ארבעה עשר סוגי תרשימים בגרסה 2.5. ביום יום משתמשים בעיקר בתרשים מחלקות, רצף, פעילות ומצבים.
+long: null
+lessons:
+- m51-l4
+see:
+- class-diagram
+- sequence-diagram
+- activity-diagram
+- state-diagram
+- c4-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

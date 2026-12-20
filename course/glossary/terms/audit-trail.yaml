@@ -12,7 +12,8 @@ aliases:
 - who did what
 short: תיעוד בלתי ניתן לשינוי של מי עשה מה ומתי. נדרש בגופים מפוקחים ושימושי בחקירת תקלות.
 long: null
-lessons: []
+lessons:
+- m52-l6
 see:
 - audit-log
 - compliance

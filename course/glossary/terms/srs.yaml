@@ -1,0 +1,27 @@
+id: srs
+en: SRS (Software Requirements Specification)
+he: מסמך דרישות תוכנה
+kind: term
+domains:
+- product-management
+- architecture
+tier: 2
+icon: null
+aliases:
+- Software Requirements Specification
+- software requirements specification
+- ISO/IEC/IEEE 29148
+- IEEE 830
+short: 'מסמך שמפרט מה המערכת תעשה: דרישות פונקציונליות ולא פונקציונליות, הנחות, אילוצים וממשקים. התקן שמתאר אותו היום הוא ISO/IEC/IEEE 29148, שהחליף את IEEE 830.'
+long: null
+lessons:
+- m51-l2
+see:
+- brd
+- functional-spec
+- non-functional-requirements
+- prd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

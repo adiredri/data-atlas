@@ -1,0 +1,23 @@
+id: state-diagram
+en: State diagram
+he: תרשים מצבים
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- state machine diagram
+- statechart
+- UML state diagram
+short: תרשים שמראה את המצבים שישות עוברת ואילו מעברים ביניהם מותרים, למשל עמלה שחושבה, אושרה, שולמה או בוטלה. חושף מעברים חסרים לפני שכותבים קוד.
+long: null
+lessons:
+- m51-l4
+see:
+- uml
+- class-diagram
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

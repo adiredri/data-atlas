@@ -1,0 +1,24 @@
+id: v-model
+en: V-model
+he: מודל V
+kind: term
+domains:
+- product-management
+- devops
+tier: 2
+icon: null
+aliases:
+- V model
+- V-Modell
+short: 'גרסה של מודל המפל שמצמידה לכל שלב תכנון שלב בדיקה מקביל: דרישות עסקיות מול בדיקות קבלה, אפיון מערכת מול בדיקות מערכת, עיצוב מפורט מול בדיקות יחידה.'
+long: null
+lessons:
+- m51-l1
+see:
+- waterfall
+- uat
+- sdlc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

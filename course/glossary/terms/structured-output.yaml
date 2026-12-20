@@ -11,7 +11,8 @@ aliases:
 - schema output
 short: הנחיית המודל להחזיר תשובה בפורמט קבוע, כמו JSON לפי סכמה, כדי שקוד יוכל לקרוא אותה בלי פענוח חופשי.
 long: null
-lessons: []
+lessons:
+- m52-l5
 see:
 - json
 - pydantic

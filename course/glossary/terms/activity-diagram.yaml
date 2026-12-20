@@ -1,0 +1,22 @@
+id: activity-diagram
+en: Activity diagram
+he: תרשים פעילות
+kind: term
+domains:
+- architecture
+- business
+tier: 2
+icon: null
+aliases:
+- UML activity diagram
+short: תרשים UML שמתאר תהליך כזרימה של צעדים, החלטות ומסלולים מקבילים. קרוב לתרשים זרימה ול-BPMN.
+long: null
+lessons:
+- m51-l4
+see:
+- uml
+- bpmn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

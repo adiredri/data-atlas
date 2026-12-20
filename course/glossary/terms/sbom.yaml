@@ -13,6 +13,7 @@ short: רשימה מסודרת של כל הספריות והרכיבים שמע�
 long: null
 lessons:
 - m51-l7
+- m52-l7
 see:
 - devsecops
 - threat-modeling

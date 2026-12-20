@@ -10,7 +10,8 @@ aliases:
 - batch scoring
 short: הרצת מודל על כמות גדולה של נתונים בבת אחת, בתזמון, בניגוד להסקה בזמן אמת. זולה ופשוטה כשאין צורך בתשובה מיידית.
 long: null
-lessons: []
+lessons:
+- m52-l5
 see:
 - inference
 - batch-processing

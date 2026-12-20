@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: מסגרת קריאות בין שירותים מעל HTTP/2 עם Protobuf, בינארית וטיפוסית. מהירה יותר מ-REST, וחלק ממערכות ה-streaming משתמשות בה.
 long: null
-lessons: []
+lessons:
+- m52-l3
 see:
 - protobuf
 - rest-api

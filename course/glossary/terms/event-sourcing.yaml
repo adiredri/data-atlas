@@ -11,7 +11,8 @@ aliases:
 - event store
 short: במקום לשמור את המצב הנוכחי, שומרים את כל האירועים שהובילו אליו. המצב נגזר מהשחזור שלהם, וההיסטוריה זמינה תמיד.
 long: null
-lessons: []
+lessons:
+- m52-l4
 see:
 - stream-processing
 - cdc

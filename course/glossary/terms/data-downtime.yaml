@@ -10,7 +10,8 @@ aliases:
 - data incident
 short: פרק זמן שבו הנתונים חסרים, שגויים או לא עדכניים, והעסק לא יכול לסמוך עליהם. המדד המרכזי של data observability.
 long: null
-lessons: []
+lessons:
+- m52-l6
 see:
 - data-observability
 - data-freshness

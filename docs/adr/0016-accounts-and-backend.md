@@ -1,6 +1,6 @@
 # 0016. Accounts and backend for the Data Atlas site: Supabase, username-only auth, RLS, event-log progress
 
-- **Status:** Accepted
+- **Status:** Accepted; the invite-only signup part is superseded by [ADR 0025](0025-open-signup.md) (signup is open, a code is optional)
 - **Date:** 2026-12-15
 
 ## Context
@@ -26,7 +26,7 @@ Schema changes ship only as migrations in `backend/supabase/migrations/`.
 stored in a private table and never shown. Deviation from the first plan, which derived the alias from the username: a guessable
 alias lets anyone call GoTrue directly and bypass the lockout, so the alias is random and the client logs in through the `login`
 function, which owns the lockout (10 failures per username, then 15 minutes; 30 per address).
-- Signup needs an **invite code**; codes are single or multi use, can expire, can be reserved for a username (Adir's admin code is
+- Signup needs an **invite code** (superseded by ADR 0025: signup is open and the code is optional); codes are single or multi use, can expire, can be reserved for a username (Adir's admin code is
   reserved for `adir` and grants admin). Signup is rate limited per address.
 - GoTrue's public `/signup` stays closed: a database trigger on `auth.users` rejects any user that lacks a valid **one-time signup
   ticket** (random, bound to the username, valid two minutes, minted only by `svc_issue_signup_ticket` for the service role and

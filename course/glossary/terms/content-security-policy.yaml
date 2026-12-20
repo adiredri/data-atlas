@@ -13,7 +13,6 @@ short: 'כותרת HTTP שאומרת לדפדפן מאילו מקורות מות
 long: null
 lessons:
 - m52-l7
-- m53-l4
 see:
 - stride
 - least-privilege

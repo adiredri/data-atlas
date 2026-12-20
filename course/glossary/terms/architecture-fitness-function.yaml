@@ -12,7 +12,8 @@ aliases:
 - evolutionary architecture
 short: בדיקה אוטומטית שמודדת שתכונה ארכיטקטונית נשמרת, למשל שמודול לא תלוי במודול אסור או שזמן תגובה לא חורג. כך עקרונות ארכיטקטורה נאכפים ב-CI ולא רק במסמכים.
 long: null
-lessons: []
+lessons:
+- m52-l1
 see:
 - adr
 - ci-cd

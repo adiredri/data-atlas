@@ -90,7 +90,7 @@ q5_decisions:
         - "docs/adr/0016-accounts-and-backend.md"
         - "docs/adr/0022-two-repositories.md"
         - "docs/adr/0025-open-signup.md"
-    - text: "ADR 0025 מחליף את חלק ההזמנות של ADR 0016, אבל 0016 עדיין מסומן Accepted בלי הפניה."
+    - text: "ADR 0025 מחליף את חלק ההזמנות של ADR 0016. עד גרסה 0.10.0 ה-0016 היה מסומן Accepted בלי הפניה; בעקבות הממצא הזה נוספה הפניה בשורת הסטטוס."
       level: observed
       evidence: ["docs/adr/0025-open-signup.md::supersedes the invite-only part", "docs/adr/0016-accounts-and-backend.md::- **Status:** Accepted"]
     - text: "ההחלטה לאפשר 'unsafe-inline' לסגנונות ב-CSP אינה מתועדת באף ADR."
@@ -158,10 +158,10 @@ risks:
     mitigation: "לכתוב ADR שמסביר למה, ולבדוק אם אפשר לארח את Pyodide בעצמנו."
     owner: "אדיר"
   - id: R7
-    text: "ADR 0016 עדיין אומר שההרשמה דורשת הזמנה. מי שקורא רק אותו יסיק מסקנה הפוכה מהקוד. בנוסף יש שני קבצי ADR שמספרם 0016."
+    text: "עד גרסה 0.10.0 ADR 0016 אמר שההרשמה דורשת הזמנה, בלי הפניה ל-0025. מי שקרא רק אותו הסיק מסקנה הפוכה מהקוד. בנוסף יש שני קבצי ADR שמספרם 0016."
     severity: low
     evidence: ["docs/adr/0016-accounts-and-backend.md::Signup needs an **invite code**", "docs/adr/0016-site-shell-and-design-system.md"]
-    mitigation: "לסמן 0016 כמוחלף חלקית, ולתת לקובץ השני מספר חדש."
+    mitigation: "לסמן 0016 כמוחלף חלקית (בוצע בגרסה 0.10.0). את המספר הכפול משאירים: ADR לא מקבל מספר חדש, וקישורים מהשיעורים היו נשברים. README של ה-ADRs מסביר את הכפילות."
     owner: "אדיר"
 
 checked_not_a_finding:

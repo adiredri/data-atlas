@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: ארכיטקטורה של הרבה שירותים קטנים ועצמאיים, כל אחד עם נתונים משלו. מקלה על קצב פיתוח, ומקשה על נתונים מבוזרים ועל עקביות.
 long: null
-lessons: []
+lessons:
+- m52-l1
 see:
 - saga
 - event-driven-architecture

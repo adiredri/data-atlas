@@ -11,7 +11,8 @@ aliases:
 - שפה אחידה
 short: אוצר מילים אחד שבו משתמשים אנשי העסק והמפתחים, ושמופיע גם בשמות בקוד. כשמישהו אומר פוליסה פעילה, כולם מבינים אותו דבר.
 long: null
-lessons: []
+lessons:
+- m52-l1
 see:
 - domain-driven-design
 - bounded-context
