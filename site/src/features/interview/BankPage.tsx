@@ -1,9 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { BookOpen, Layers, ListChecks, Search, Target } from 'lucide-react';
+import { cn } from '@/ui/cn';
 import { AppLink, Button, Chip, EmptyState, IsoNode, SkeletonBlock, normalize, useDevice } from '@/ui';
 import { Panel as UiPanel } from '@/ui/Panel';
-import { CardRow, StatCard } from '@/ui/IconCard';
+import { CardRow } from '@/ui/IconCard';
+import { BoxGrid } from '@/ui/BoxGrid';
+import { NavTile, type Tone } from '@/ui/shell/Nav';
 import { InterviewShell } from './InterviewShell';
 import { AreaPage, INTERVIEW_NAV, Panel, Section } from '@/features/progress/Frame';
 import { useIndex, useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
@@ -19,6 +22,23 @@ export default function BankPage() {
     <InterviewShell title="בנק שאלות" lead="סננו לפי סבב, רמה ותפקיד, פתחו שאלה וענו לפני שאתם מציצים בתשובה." active="bank">
       <BankLanding />
     </InterviewShell>
+  );
+}
+
+const ROUND_TONES: Tone[] = ['indigo', 'orange', 'green', 'pink', 'blue', 'purple', 'teal', 'red'];
+
+/** a number card with a colour tile (round 9, F3: the bank's four summary cards in the mockup) */
+function BankStat({ icon, tone, value, label }: { icon: ReactNode; tone: Tone; value: ReactNode; label: string }) {
+  return (
+    <div className="flex h-full min-w-0 flex-col items-center justify-center gap-1.5 rounded-lg border border-bd bg-s1 px-3 py-3.5 text-center shadow-1">
+      <NavTile tone={tone} className="size-9 rounded-full [&_svg]:size-4.5">
+        {icon}
+      </NavTile>
+      <b dir="ltr" className="text-2xl leading-none font-semibold text-t1 tabular-nums">
+        {value}
+      </b>
+      <span className="text-sm leading-tight text-t2">{label}</span>
+    </div>
   );
 }
 
@@ -40,45 +60,48 @@ function BankLanding() {
   }, [bank]);
   const rounds = meta.status === 'ready' ? meta.data.rounds.filter((r) => (byRound.get(r.id) ?? 0) > 0) : [];
   return (
-    <div className="grid content-start gap-4">
+    <div className="grid min-w-0 content-start gap-4">
       <CardRow cols={4} label="הבנק במספרים">
-        <StatCard icon={<ListChecks />} value={bank.status === 'ready' ? bank.data.length : '·'} label="שאלות בבנק" />
-        <StatCard icon={<Layers />} value={rounds.length || '·'} label="סבבים" />
-        <StatCard icon={<BookOpen />} value={index.status === 'ready' ? lessonQs.length : '·'} label="שאלות מהשיעורים" />
-        <StatCard icon={<Target />} value="5" label="רמות קושי" />
+        <BankStat icon={<ListChecks />} tone="pink" value={bank.status === 'ready' ? bank.data.length : '·'} label="שאלות בבנק" />
+        <BankStat icon={<Layers />} tone="indigo" value={rounds.length || '·'} label="סבבים" />
+        <BankStat icon={<BookOpen />} tone="green" value={index.status === 'ready' ? lessonQs.length : '·'} label="שאלות מהשיעורים" />
+        <BankStat icon={<Target />} tone="orange" value="5" label="רמות קושי" />
       </CardRow>
       {rounds.length > 0 && (
-        <UiPanel title="שאלות לפי סבב" icon={<Layers />} info="בחרו שאלה מהרשימה בצד, או היכנסו לסבב כדי לראות רק את שאלותיו. הסינון נשאר כשעוברים בין שאלות." infoLabel="איך עובד הבנק">
-          <ul className="m-0 grid-auto card-md list-none gap-2 p-0">
-            {rounds.map((r) => (
-              <li key={r.id}>
-                <AppLink to={`/interview/bank?round=${r.id}`} className="flex items-center gap-2 rounded-md border border-bd bg-s1 px-3 py-2 text-sm text-t1 no-underline transition-colors hover:bg-fill-2">
-                  <b className="min-w-0 flex-1 truncate font-semibold">
-                    <IsoNode>{r.he}</IsoNode>
-                  </b>
-                  <span className="shrink-0 text-xs text-t2 tabular-nums">{byRound.get(r.id)}</span>
-                </AppLink>
-              </li>
+        <UiPanel title="שאלות לפי סבב" icon={<Layers />} tone="indigo" info="בחרו שאלה מהרשימה בצד, או היכנסו לסבב כדי לראות רק את שאלותיו. הסינון נשאר כשעוברים בין שאלות." infoLabel="איך עובד הבנק">
+          <BoxGrid cols={3} min="13rem" equal className="gap-2.5">
+            {rounds.map((r, i) => (
+              <AppLink
+                key={r.id}
+                to={`/interview/bank?round=${r.id}`}
+                className="flex min-w-0 items-center gap-2.5 rounded-md border border-bd bg-s1 px-3 py-2.5 text-sm text-t1 no-underline transition-colors hover:bg-fill-2"
+              >
+                <NavTile tone={ROUND_TONES[i % ROUND_TONES.length] ?? 'indigo'} className="size-7 rounded-sm [&_svg]:size-4">
+                  <Layers />
+                </NavTile>
+                <b className="min-w-0 flex-1 truncate font-semibold">
+                  <IsoNode>{r.he}</IsoNode>
+                </b>
+                <span className="shrink-0 text-xs text-t2 tabular-nums">{byRound.get(r.id)}</span>
+              </AppLink>
             ))}
-          </ul>
+          </BoxGrid>
         </UiPanel>
       )}
       {lessonQs.length > 0 && (
-        <UiPanel title={`שאלות מתוך השיעורים (${lessonQs.length})`} icon={<BookOpen />} info="בסוף כל שיעור יש שאלה בסגנון ראיון, עם תשובה ומחוון. כל השיעורים שסיימתם נכנסים גם לחזרות." infoLabel="על שאלות השיעורים">
-          <ul className="m-0 grid-auto card-xl list-none gap-1 p-0">
+        <UiPanel title={`שאלות מתוך השיעורים (${lessonQs.length})`} icon={<BookOpen />} tone="green" info="בסוף כל שיעור יש שאלה בסגנון ראיון, עם תשובה ומחוון. כל השיעורים שסיימתם נכנסים גם לחזרות." infoLabel="על שאלות השיעורים">
+          <BoxGrid cols={2} min="20rem" className="gap-1">
             {lessonQs.slice(0, 40).map((l) => (
-              <li key={l.id}>
-                <AppLink to={`/lesson/${l.id}`} className="grid gap-0.5 rounded-md p-2 text-t1 no-underline hover:bg-fill-2">
-                  <span className="text-xs text-t2">
-                    <IsoNode>{l.title_he}</IsoNode>
-                  </span>
-                  <span className="text-sm font-semibold">
-                    <IsoNode>{l.interview_q}</IsoNode>
-                  </span>
-                </AppLink>
-              </li>
+              <AppLink key={l.id} to={`/lesson/${l.id}`} className={cn('grid gap-0.5 rounded-md p-2 text-t1 no-underline hover:bg-fill-2')}>
+                <span className="text-xs text-t2">
+                  <IsoNode>{l.title_he}</IsoNode>
+                </span>
+                <span className="text-sm font-semibold">
+                  <IsoNode>{l.interview_q}</IsoNode>
+                </span>
+              </AppLink>
             ))}
-          </ul>
+          </BoxGrid>
         </UiPanel>
       )}
     </div>

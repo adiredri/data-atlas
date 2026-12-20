@@ -1,21 +1,21 @@
 import { useMemo, useState } from 'react';
-import { Database, FileCode2, GitBranch, Target } from 'lucide-react';
+import { Target } from 'lucide-react';
 import { AppLink, Button, IconForward, IsoNode, SegmentedControl } from '@/ui';
 import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
-import { Tile } from '@/ui/kit';
 import type { ModuleData } from './types';
 import type { PathModule } from './order';
-import { ChapterHeader, LessonsBox, NumMark, splitTitle } from './LessonParts';
+import { ActionsBar, ChapterHeader, LessonsBox, splitTitle } from './LessonParts';
+import { useBarTitle } from '@/app/barTitle';
+import { kindItem } from '@/ui/kindTile';
 import { MapRail, type MapStop } from './MapRail';
-import { statusOf, type ProgressState } from './progress';
+import type { ProgressState } from './progress';
 
 /** The topics of the path's filter bar: the core path and the three academies (SQL m20-25, Python m30-35, Git m50). */
 export type Topic = 'all' | 'sql' | 'python' | 'git';
 export const TOPIC_MODULES: Record<Exclude<Topic, 'all'>, RegExp> = { sql: /^m2[0-5]$/, python: /^m3[0-5]$/, git: /^m50$/ };
 export const TOPIC_LABEL: Record<Topic, string> = { all: 'הכול', sql: 'SQL', python: 'Python', git: 'Git' };
 const ACADEMY_NAME: Record<Exclude<Topic, 'all'>, string> = { sql: 'אקדמיית SQL', python: 'אקדמיית Python', git: 'אקדמיית Git' };
-const ACADEMY_VIS = { sql: { icon: <Database />, tone: 'orange' }, python: { icon: <FileCode2 />, tone: 'green' }, git: { icon: <GitBranch />, tone: 'navy' } } as const;
 const ARENA_QUERY: Record<Exclude<Topic, 'all'>, string> = { sql: '', python: '?l=py', git: '?l=git' };
 
 /** The "תחום" field of the path's filter bar: one segmented switch between the core map and an academy. */
@@ -67,6 +67,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
     return { done, total: m.lessons.length, pct: m.lessons.length ? Math.round((done / m.lessons.length) * 100) : 0 };
   };
   const firstOpen = chapters.find((m) => stat(m).done < stat(m).total) ?? chapters[0];
+  useBarTitle(TOPIC_LABEL[topic], [{ label: 'מסלול', to: '/path' }]);
   const [pick, setPick] = useState<string | null>(null);
   const [levels, setLevels] = useState<Level[]>([]);
   const sel = chapters.find((m) => m.id === (pick ?? firstOpen?.id)) ?? chapters[0];
@@ -76,8 +77,6 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
   const doneAll = all.filter((l) => p.lessons[l.id]?.completed).length;
   const pctAll = all.length ? Math.round((doneAll / all.length) * 100) : 0;
   const nextLesson = all.find((l) => !p.lessons[l.id]?.completed);
-  const selStat = stat(sel);
-  const vis = ACADEMY_VIS[topic];
 
   const stops: MapStop[] = chapters.map((m, i) => {
     const s = stat(m);
@@ -92,8 +91,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
       id: l.id,
       label: head,
       sub: tail,
-      icon: <NumMark state={statusOf(p.lessons[l.id])} next={l.id === nextLesson?.id} n={sel.lessons.indexOf(l) + 1} />,
-      bareIcon: true,
+      ...kindItem('academy', topic),
       badge: `${l.minutes} דק׳`,
       to: `/lesson/${l.id}`,
     };
@@ -107,14 +105,14 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
           id={`path-map-${topic}`}
           label={`מפת ${TOPIC_LABEL[topic]}`}
           heading={`מפת ${TOPIC_LABEL[topic]}`}
-          width="14.5rem"
+          width="16.5rem"
           percent={pctAll}
           stops={stops}
           activeId={sel.id}
           onSelect={setPick}
         />
       }
-      rail={<ListRail id={`path-lessons-${topic}`} label={`שיעורי ${TOPIC_LABEL[topic]}`} width="14.75rem" searchable activeId={nextLesson?.id} items={items} empty="אין שיעורים ברמה הזאת" />}
+      rail={<ListRail id={`path-lessons-${topic}`} wrapLabels label={`שיעורי ${TOPIC_LABEL[topic]}`} width="17rem" searchable activeId={nextLesson?.id} items={items} empty="אין שיעורים ברמה הזאת" />}
       filters={
         <FilterBar
           id="path"
@@ -144,13 +142,12 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
           caption={ACADEMY_NAME[topic]}
           title={<IsoNode>{shortTitle(sel.title_he)}</IsoNode>}
           summary={<IsoNode>{sel.summary}</IsoNode>}
-          tile={<Tile icon={vis.icon} tone={vis.tone} size="xl" />}
-          percent={selStat.pct}
-          count={`${selStat.done} מתוך ${selStat.total}`}
+          percent={pctAll}
+          count={`${doneAll} מתוך ${all.length}`}
           countLabel="שיעורים"
         />
         <LessonsBox lessons={shown} p={p} nextLessonId={nextLesson?.id ?? null} empty="אין בפרק הזה שיעורים ברמה שבחרתם." />
-        <div className="flex flex-wrap items-center gap-2">
+        <ActionsBar>
           {nextLesson && (
             <AppLink to={`/lesson/${nextLesson.id}`} className="no-underline">
               <Button tabIndex={-1} icon={<IconForward className="size-4" />}>
@@ -163,7 +160,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
               לתרגילים בזירה
             </Button>
           </AppLink>
-        </div>
+        </ActionsBar>
       </div>
     </RailPane>
   );
