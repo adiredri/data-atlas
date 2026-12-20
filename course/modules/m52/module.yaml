@@ -1,0 +1,22 @@
+id: m52
+order: 26
+stage: career
+coverage: theory
+title_he: ארכיטקטורות לפי סוג מערכת
+title_en: Architectures by system type
+summary: 'שבעה סוגי מערכות ושאלות קבועות על כל אחד: מה הרכיבים, אילו החלטות קשות, איך זה נכשל ואיך בודקים שזה בריא. ממונוליט ומיקרו-שירותים, דרך SaaS, APIs ואירועים, ועד מערכות AI, פלטפורמת נתונים ואבטחה, עמידות ועלות.'
+lessons:
+- m52-l1
+- m52-l2
+- m52-l3
+- m52-l4
+- m52-l5
+- m52-l6
+- m52-l7
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 3

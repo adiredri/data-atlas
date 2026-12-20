@@ -1,0 +1,25 @@
+id: distributed-tracing
+en: Distributed tracing
+he: תיעוד מבוזר של בקשה
+kind: term
+domains:
+- devops
+- architecture
+tier: 3
+icon: null
+aliases:
+- distributed_tracing
+- opentelemetry
+- trace id
+- span
+short: 'מעקב אחרי בקשה אחת בדרכה בין כמה שירותים: כל שירות מוסיף קטע (span) עם זמן ומזהה משותף. כך רואים איפה הבקשה האטה או נכשלה. נפוץ יחד עם OpenTelemetry.'
+long: null
+lessons: []
+see:
+- observability-logs
+- tracing
+- microservices
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

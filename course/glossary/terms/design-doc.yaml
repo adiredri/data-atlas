@@ -10,6 +10,8 @@ icon: null
 aliases:
 - technical design
 - rfc
+- request for comments
+- בקשת הערות
 short: 'מסמך שמתאר פתרון טכני לפני שבונים: הבעיה, חלופות, ההחלטה והסיכונים. הבסיס לדיון בצוות ול-ADR.'
 long: null
 lessons:

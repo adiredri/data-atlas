@@ -1,0 +1,23 @@
+id: domain-driven-design
+en: Domain-driven design (DDD)
+he: תכנון מונחה תחום
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases:
+- ddd
+- domain driven design
+- תכנון מונחה דומיין
+short: 'גישה לבנות תוכנה סביב מושגי העסק עצמו: מדברים בשפה אחת עם אנשי התחום, מחלקים את המערכת לגבולות ברורים ומשקפים את התחום בקוד.'
+long: null
+lessons: []
+see:
+- bounded-context
+- ubiquitous-language
+- microservices
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

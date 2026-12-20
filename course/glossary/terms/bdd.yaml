@@ -1,0 +1,24 @@
+id: bdd
+en: BDD (behavior-driven development)
+he: פיתוח מונחה התנהגות
+kind: term
+domains:
+- devops
+- product-management
+tier: 3
+icon: null
+aliases:
+- behavior driven development
+- behaviour driven development
+- gherkin
+short: כותבים תיאורי התנהגות בשפה קרובה לשפה אנושית (בהינתן, כאשר, אז) שהם גם בדיקות אוטומטיות. כך אנשי עסק ומפתחים מסכימים על התנהגות לפני הקוד.
+long: null
+lessons: []
+see:
+- tdd
+- acceptance-criteria
+- user-story
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

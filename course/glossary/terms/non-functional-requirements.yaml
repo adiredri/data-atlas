@@ -8,6 +8,8 @@ tier: 1
 icon: null
 aliases:
 - non_functional_requirements
+- nfr
+- nfrs
 short: 'דרישות על איכות המערכת ולא על מה שהיא עושה: ביצועים, זמינות, אבטחה ועלות. הן שמכתיבות את רוב ההחלטות הארכיטקטוניות.'
 long: null
 lessons: []

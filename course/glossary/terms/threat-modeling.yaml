@@ -1,0 +1,24 @@
+id: threat-modeling
+en: Threat modeling
+he: מידול איומים
+kind: term
+domains:
+- security
+- architecture
+tier: 2
+icon: null
+aliases:
+- threat_modeling
+- threat model
+- מודל איומים
+short: 'תרגיל מובנה שנעשה בתכנון: משרטטים את זרימת הנתונים, שואלים איך מישהו יתקוף כל חלק, ומחליטים אילו בקרות להוסיף. עדיף לעשות אותו לפני הבנייה כי תיקון מאוחר יקר.'
+long: library/threat-modeling.md
+lessons: []
+see:
+- stride
+- zero-trust
+- devsecops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

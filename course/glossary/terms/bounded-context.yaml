@@ -1,0 +1,22 @@
+id: bounded-context
+en: Bounded context
+he: הקשר תחומי עם גבולות ברורים
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases:
+- bounded_context
+- הקשר תחום
+short: גבול שבתוכו למושג יש משמעות אחת ברורה. המילה לקוח אצל המכירות אינה בהכרח אותו דבר כמו לקוח בחיוב, ולכן כל הקשר מקבל מודל משלו. גבולות כאלה הם המקום הטוב לחתוך מערכת לשירותים.
+long: null
+lessons: []
+see:
+- domain-driven-design
+- microservices
+- anti-corruption-layer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

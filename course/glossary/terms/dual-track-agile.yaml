@@ -1,0 +1,21 @@
+id: dual-track-agile
+en: Dual-track agile
+he: אג׳ייל בשני מסלולים
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- dual track
+- dual_track_agile
+short: שיטת עבודה שבה במקביל לבנייה של מה שכבר הוחלט (מסלול אספקה) רצה עבודת גילוי על מה שיבוא אחר כך (מסלול גילוי). כך הצוות לא נתקע בלי בקלוג מבושל.
+long: null
+lessons: []
+see:
+- product-discovery
+- agile
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

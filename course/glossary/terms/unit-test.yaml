@@ -1,0 +1,23 @@
+id: unit-test
+en: Unit test
+he: בדיקת יחידה
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- unit tests
+- unit_test
+- בדיקות יחידה
+short: בדיקה קטנה ומהירה שבודקת פונקציה או מחלקה אחת בבידוד, בלי רשת ובלי מסד נתונים. היא הבסיס הרחב של פירמידת הבדיקות.
+long: null
+lessons: []
+see:
+- test-pyramid
+- tdd
+- integration-test
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

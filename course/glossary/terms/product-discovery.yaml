@@ -1,0 +1,23 @@
+id: product-discovery
+en: Product discovery
+he: גילוי מוצר
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- discovery
+- product_discovery
+- גילוי הזדמנות
+short: 'עבודה שנעשית לפני שבונים: מדברים עם משתמשים, מגדירים בעיה ובודקים השערות זולות, כדי להחליט אם הרעיון בכלל שווה בנייה. זה השלב שמונע לבנות נכון את הדבר הלא נכון.'
+long: null
+lessons: []
+see:
+- user-research
+- prd
+- prototype
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

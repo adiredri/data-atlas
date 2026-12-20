@@ -1,0 +1,21 @@
+id: sbom
+en: SBOM (software bill of materials)
+he: רשימת רכיבי תוכנה
+kind: term
+domains:
+- security
+tier: 3
+icon: null
+aliases:
+- software bill of materials
+- bill of materials
+short: רשימה מסודרת של כל הספריות והרכיבים שמערכת כוללת, עם גרסאות. כשמתגלה פגיעות בספרייה, אפשר לדעת מיד אילו מערכות מושפעות.
+long: null
+lessons: []
+see:
+- devsecops
+- threat-modeling
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

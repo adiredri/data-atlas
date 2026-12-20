@@ -9,7 +9,6 @@ icon: null
 aliases:
 - quality gate
 - failure ratio
-- circuit breaker
 - dq_gate
 short: 'נקודה ב-pipeline שעוצרת את ההמשך אם אחוז השורות הפסולות עולה על סף. בפרויקט: הגבלת כישלון שמונעת
   תשלום על נתונים פגומים.'

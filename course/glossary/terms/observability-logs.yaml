@@ -18,8 +18,9 @@ aliases:
 - three pillars
 - opentelemetry
 - tracing
+- יכולת תצפית
 short: 'שלושת עמודי התצפית: לוגים (מה קרה), מדדים (כמה ומתי) ו-traces (מסלול בקשה). בדאטה מוסיפים נפח, עדכניות ואיכות.'
-long: null
+long: library/observability.md
 lessons:
 - m32-l7
 - m45-l7

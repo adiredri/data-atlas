@@ -1,0 +1,23 @@
+id: openapi
+en: OpenAPI
+he: מפרט OpenAPI
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- swagger
+- open api
+- oas
+short: 'תקן פתוח לתיאור API של HTTP בקובץ YAML או JSON: כתובות, פרמטרים, תגובות ושגיאות. מהקובץ אפשר לייצר תיעוד, לקוחות ובדיקות. הוא היה בעבר Swagger ומנוהל כיום על ידי OpenAPI Initiative.'
+long: null
+lessons: []
+see:
+- rest-api
+- api-versioning
+- contract-testing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

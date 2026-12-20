@@ -1,0 +1,24 @@
+id: twelve-factor-app
+en: Twelve-factor app
+he: אפליקציה לפי שתים עשרה העקרונות
+kind: term
+domains:
+- architecture
+- devops
+tier: 3
+icon: null
+aliases:
+- 12 factor
+- 12-factor
+- twelve factor
+short: אוסף עקרונות לבניית אפליקציות שירות שקל לפרוס ולהריץ בענן, למשל הגדרות במשתני סביבה, יומנים כזרם, תהליכים חסרי מצב ופרוס זהה בכל סביבה. מקורו בצוות של פלטפורמת Heroku.
+long: null
+lessons: []
+see:
+- ci-cd
+- microservices
+- infrastructure-as-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

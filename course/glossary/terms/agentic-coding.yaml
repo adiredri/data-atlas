@@ -11,6 +11,8 @@ aliases:
 - vibe coding
 - ai coding
 - ai pair programming
+- vibe-coding
+- ai-pair-programming
 short: 'עבודה שבה סוכן קוד מבצע משימות פיתוח שלמות: קורא קוד, מריץ בדיקות ועורך. המפתח מגדיר מטרה וסוקר.'
 long: null
 lessons:

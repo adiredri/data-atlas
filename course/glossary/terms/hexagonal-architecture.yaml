@@ -1,0 +1,22 @@
+id: hexagonal-architecture
+en: Hexagonal architecture
+he: ארכיטקטורה משושה (פורטים ומתאמים)
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases:
+- ports and adapters
+- ports_and_adapters
+- clean architecture
+short: ארכיטקטורה שבה הלוגיקה העסקית במרכז ואינה תלויה בטכנולוגיות. היא מדברת עם העולם דרך פורטים (ממשקים) ומתאמים (מימושים של מסד נתונים, API, תור), ולכן קל להחליף ולבדוק.
+long: null
+lessons: []
+see:
+- domain-driven-design
+- modular-monolith
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

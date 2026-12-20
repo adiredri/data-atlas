@@ -1,0 +1,22 @@
+id: modular-monolith
+en: Modular monolith
+he: מונוליט מודולרי
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- modular_monolith
+- מודולית
+short: מערכת שנפרסת כיחידה אחת אבל בנויה ממודולים עם גבולות ברורים וממשקים מוגדרים, כך שאפשר להפריד חלק לשירות נפרד בעתיד. הרבה פעמים זו נקודת האיזון הנכונה לפני מיקרו-שירותים.
+long: library/modular-monolith.md
+lessons: []
+see:
+- monolith
+- microservices
+- bounded-context
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

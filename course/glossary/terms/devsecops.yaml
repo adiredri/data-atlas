@@ -1,0 +1,23 @@
+id: devsecops
+en: DevSecOps
+he: אבטחה כחלק מהצינור
+kind: term
+domains:
+- security
+- devops
+tier: 2
+icon: null
+aliases:
+- dev sec ops
+- secure sdlc
+short: 'שילוב בדיקות אבטחה בכל שלב של הפיתוח והפריסה, ולא בדיקה אחת בסוף: סריקת תלויות, סודות וקוד בכל PR. אחריות האבטחה משותפת לכל הצוות.'
+long: null
+lessons: []
+see:
+- shift-left
+- sbom
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

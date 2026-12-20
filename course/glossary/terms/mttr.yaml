@@ -1,0 +1,24 @@
+id: mttr
+en: MTTR (mean time to recover)
+he: זמן ממוצע להתאוששות
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- mean time to recover
+- mean time to restore
+- mean time to repair
+- failed deployment recovery time
+short: כמה זמן בממוצע לוקח להחזיר שירות לפעולה אחרי תקלה. המילה R מתפרשת בכמה דרכים (restore, recover, repair, respond), ולכן חשוב להגדיר מה נמדד. מדדי DORA עברו להשתמש במדד דומה בשם זמן התאוששות מפריסה כושלת.
+long: null
+lessons: []
+see:
+- dora-metrics
+- incident
+- postmortem
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

@@ -1,0 +1,24 @@
+id: vertical-slice
+en: Vertical slice
+he: פרוסה אנכית
+kind: term
+domains:
+- architecture
+- product-management
+tier: 2
+icon: null
+aliases:
+- vertical slicing
+- vertical_slice
+- feature slice
+short: חלוקת עבודה לפי פיצ׳ר דק שחותך את כל השכבות (ממשק, לוגיקה, נתונים) ומספק ערך שאפשר להראות, ולא לפי שכבה טכנית אחת בכל פעם. כך מקבלים משוב מוקדם וכל חלק עומד בפני עצמו.
+long: library/vertical-slice.md
+lessons: []
+see:
+- walking-skeleton
+- user-story
+- epic
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

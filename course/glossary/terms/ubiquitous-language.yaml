@@ -1,0 +1,21 @@
+id: ubiquitous-language
+en: Ubiquitous language
+he: שפה משותפת
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases:
+- shared language
+- שפה אחידה
+short: אוצר מילים אחד שבו משתמשים אנשי העסק והמפתחים, ושמופיע גם בשמות בקוד. כשמישהו אומר פוליסה פעילה, כולם מבינים אותו דבר.
+long: null
+lessons: []
+see:
+- domain-driven-design
+- bounded-context
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

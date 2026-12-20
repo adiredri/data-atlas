@@ -1,0 +1,22 @@
+id: monolith
+en: Monolith
+he: מונוליט
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- monolithic
+- מערכת מונוליטית
+short: מערכת שנפרסת כיחידה אחת, שבה כל הרכיבים רצים יחד. פשוטה לפיתוח, לבדיקה ולפריסה, ולכן ברירת מחדל טובה להתחלה, אבל גדלה לאט לאט לקושי כשמספר הצוותים והקוד עולה.
+long: null
+lessons: []
+see:
+- modular-monolith
+- microservices
+- strangler-fig
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

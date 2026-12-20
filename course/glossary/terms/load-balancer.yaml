@@ -1,0 +1,24 @@
+id: load-balancer
+en: Load balancer
+he: מאזן עומסים
+kind: term
+domains:
+- architecture
+- devops
+tier: 1
+icon: null
+aliases:
+- load_balancer
+- loadbalancer
+- מאזן עומס
+short: רכיב שמקבל בקשות ומפזר אותן בין כמה מופעים של שירות, ומוציא מופעים לא תקינים מהסבב. הוא מאפשר גם לגדול לרוחב וגם לעבור גרסה בלי השבתה.
+long: null
+lessons: []
+see:
+- rolling-deployment
+- api-gateway
+- microservices
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

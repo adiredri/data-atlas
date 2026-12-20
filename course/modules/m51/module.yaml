@@ -1,0 +1,24 @@
+id: m51
+order: 25
+stage: career
+coverage: theory
+title_he: מחזור בניית מערכת מקצה לקצה
+title_en: Building a system end to end
+summary: 'איך בונים מערכת היום, משלב הרעיון ועד ההפעלה: גילוי ודרישות, תפקידים, ארכיטקטורה והחלטות, פירוק עבודה, בנייה ואיכות, אספקה, הפעלה ועבודה עם סוכני AI. כל שלב עם התוצר שלו, מי מוביל אותו ולמה הוא שם.'
+lessons:
+- m51-l1
+- m51-l2
+- m51-l3
+- m51-l4
+- m51-l5
+- m51-l6
+- m51-l7
+- m51-l8
+- m51-l9
+roles:
+  analyst: 1
+  analytics_engineer: 1
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 3

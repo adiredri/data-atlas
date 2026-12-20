@@ -1,0 +1,22 @@
+id: platform-engineering
+en: Platform engineering
+he: הנדסת פלטפורמה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- platform_engineering
+- platform team
+short: בניית פלטפורמה פנימית שמעניקה לצוותי הפיתוח דרכים מוכנות לפרוס, לנטר ולהגדיר, כדי שיעבדו מהר בלי להיות מומחי תשתית. הפלטפורמה היא מוצר ללקוחות פנימיים.
+long: library/platform-engineering.md
+lessons: []
+see:
+- internal-developer-platform
+- infrastructure-as-code
+- gitops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

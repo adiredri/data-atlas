@@ -1,0 +1,22 @@
+id: epic
+en: Epic
+he: אפיק עבודה
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- epics
+- אפיק
+short: יעד גדול שאי אפשר לסיים בספרינט אחד ולכן מפרקים אותו לסיפורי משתמש. בדרך כלל הוא מתאר תוצאה לעסק, לדוגמה לאפשר ללקוח לשלם בכרטיס אשראי.
+long: null
+lessons: []
+see:
+- user-story
+- backlog
+- vertical-slice
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

@@ -1,0 +1,23 @@
+id: rolling-deployment
+en: Rolling deployment
+he: פריסה מתגלגלת
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- rolling update
+- rolling_deployment
+- rolling release
+short: מחליפים גרסה ישנה בחדשה בהדרגה, מופע אחרי מופע, כך שהשירות נשאר זמין. אם נתקלים בבעיה עוצרים באמצע. בניגוד ל-blue-green שבו עוברים בבת אחת, כאן המעבר הדרגתי, ובדומה ל-canary אפשר לעצור באמצע.
+long: null
+lessons: []
+see:
+- canary-release
+- blue-green-deployment
+- rollback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'
