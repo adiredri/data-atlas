@@ -12,6 +12,7 @@ aliases:
 short: מתג שמדליק או מכבה יכולת בלי פריסה חדשה. מאפשר לשחרר בהדרגה ולחזור במהירות.
 long: null
 lessons:
+- m51-l7
 - m41-l3
 see:
 - rollback

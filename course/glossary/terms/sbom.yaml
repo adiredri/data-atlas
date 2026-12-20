@@ -11,7 +11,8 @@ aliases:
 - bill of materials
 short: רשימה מסודרת של כל הספריות והרכיבים שמערכת כוללת, עם גרסאות. כשמתגלה פגיעות בספרייה, אפשר לדעת מיד אילו מערכות מושפעות.
 long: null
-lessons: []
+lessons:
+- m51-l7
 see:
 - devsecops
 - threat-modeling

@@ -12,7 +12,8 @@ aliases:
 - red green refactor
 short: כותבים קודם בדיקה שנכשלת, אחר כך את הקוד המינימלי שגורם לה לעבור, ואז משפרים את המבנה. המחזור ידוע כאדום, ירוק, שיפור.
 long: null
-lessons: []
+lessons:
+- m51-l6
 see:
 - bdd
 - test-pyramid

@@ -10,7 +10,8 @@ aliases:
 - regression
 short: בדיקה שמוודאת שתכונה שעבדה לא נשברה אחרי שינוי. כל באג שתוקן צריך להפוך לבדיקה כזו.
 long: null
-lessons: []
+lessons:
+- m51-l6
 see:
 - test-pyramid
 - ci-cd

@@ -12,6 +12,7 @@ aliases:
 short: ביטול שינוי שפרץ בייצור והחזרת המערכת לגרסה שעבדה. בנתונים עוזר time travel, כי אפשר לחזור לגרסת טבלה קודמת.
 long: null
 lessons:
+- m51-l7
 - m50-l11
 see:
 - time-travel

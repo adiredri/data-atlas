@@ -11,7 +11,8 @@ aliases:
 - git_ops
 short: שיטה שבה המצב הרצוי של המערכת והתשתית כתוב ב-Git, ותהליך אוטומטי מתאים את המציאות אליו. שינוי נעשה דרך PR, ולכן יש ביקורת והיסטוריה, וחזרה אחורה היא מיזוג הפוך.
 long: null
-lessons: []
+lessons:
+- m51-l7
 see:
 - infrastructure-as-code
 - ci-cd
