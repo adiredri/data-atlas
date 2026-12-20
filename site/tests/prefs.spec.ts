@@ -128,7 +128,7 @@ test('the accessibility statement and the settings page exist and are linked fro
   await expect(page).toHaveURL(/\/accessibility$/);
   await expect(page.getByRole('heading', { name: 'הצהרת נגישות', level: 1 })).toBeVisible();
   await page.goto('/me/appearance');
-  await expect(page).toHaveURL(/\/me#appearance$/);
+  await expect(page).toHaveURL(/\/me\/settings#appearance$/);
   await expect(page.getByRole('heading', { name: 'נראות ונגישות', level: 2 })).toBeVisible();
 });
 
