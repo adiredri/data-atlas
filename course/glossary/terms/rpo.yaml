@@ -1,0 +1,22 @@
+id: rpo
+en: Recovery point objective (RPO)
+he: יעד נקודת התאוששות
+kind: term
+domains:
+- devops
+- architecture
+tier: 2
+icon: null
+aliases:
+- RPO
+- recovery_point_objective
+short: 'כמה נתונים מותר לאבד אחרי תקלה גדולה, נמדד בזמן. אם RPO הוא שעה, מותר לאבד את העבודה של השעה האחרונה, והגיבויים או השכפול חייבים להיות תדירים לפחות כך.'
+long: null
+lessons: []
+see:
+- rto
+- disaster-recovery
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'
