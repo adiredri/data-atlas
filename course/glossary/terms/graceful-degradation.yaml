@@ -1,0 +1,22 @@
+id: graceful-degradation
+en: Graceful degradation
+he: ירידה מדורגת באיכות
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- graceful_degradation
+- ירידה הדרגתית
+short: 'תכנון שבו מערכת שאחד מרכיביה נפל ממשיכה לתת שירות חלקי במקום להיכשל כולה. לדוגמה אתר שמציג תוכן שמור כשהשרת האישי לא זמין. מחליטים מראש מה חיוני, ומה אפשר להשבית זמנית.'
+long: null
+lessons: []
+see:
+- circuit-breaker
+- failover
+- feature-flag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

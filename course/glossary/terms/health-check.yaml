@@ -1,0 +1,24 @@
+id: health-check
+en: Health check
+he: בדיקת בריאות
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- health_check
+- healthcheck
+- liveness
+- readiness
+short: 'נקודה שכלי ניטור או מאזן עומסים בודקים כדי לדעת אם רכיב חי ומוכן לקבל עבודה. הבדיקה הקלה (חי?) שונה מהמעמיקה (האם התלויות שלו זמינות ומחזירות תוצאה נכונה?), ולכל אחת תפקיד אחר.'
+long: null
+lessons: []
+see:
+- load-balancer
+- slo
+- observability-logs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'
