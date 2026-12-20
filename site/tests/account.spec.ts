@@ -127,7 +127,7 @@ test('the profile page shows privacy choices and logging out returns to a visito
   await expect(page).toHaveURL(/\/$/);
   await page.goto('/me');
   await expect(page.getByRole('heading', { name: 'דנה' })).toBeVisible();
-  await page.goto('/me#privacy');
+  await page.goto('/me/settings#privacy');
   await expect(page.getByRole('radio', { name: /חברים רואים סיכום/ })).toBeChecked();
   await page.getByRole('button', { name: 'התנתקות' }).last().click();
   await expect(page).toHaveURL(/\/$/);

@@ -130,6 +130,7 @@ export default function WeakPage() {
         <Card
           title={spots.length > 0 ? `${spots.length} נושאים שכדאי לחזק` : 'נקודות חולשה'}
           icon={<Target />}
+          tone="red"
           info="הציון מורכב מטעויות בחידונים, חזרות שנכשלו ורמזים שפתחתם. נקודה נסגרת אחרי 3 תשובות נכונות בימים שונים."
           infoLabel="איך נקבעות נקודות החולשה"
         >
@@ -137,12 +138,12 @@ export default function WeakPage() {
         </Card>
         {spots.length > 0 && (
           <div className="grid items-start gap-4 @q-sm:grid-cols-2">
-            <Card title="מאיפה זה מגיע" icon={<ChartPie />} bodyClassName="grid gap-3">
+            <Card title="מאיפה זה מגיע" icon={<ChartPie />} tone="blue" bodyClassName="grid gap-3">
               <BarRow label="טעויות בחידונים" value={share(sum('wrong_count'))} ariaLabel={`טעויות בחידונים: ${Math.round(share(sum('wrong_count')))}% מהסימונים`} />
               <BarRow label="חזרות שנכשלו" value={share(sum('lapse_count'))} ariaLabel={`חזרות שנכשלו: ${Math.round(share(sum('lapse_count')))}% מהסימונים`} />
               <BarRow label="רמזים שנפתחו" value={share(sum('hint_count'))} ariaLabel={`רמזים שנפתחו: ${Math.round(share(sum('hint_count')))}% מהסימונים`} />
             </Card>
-            <Card title="תרגול קצר" icon={<Dumbbell />} bodyClassName="grid gap-3">
+            <Card title="תרגול קצר" icon={<Dumbbell />} tone="green" bodyClassName="grid gap-3">
               <p className="m-0 text-sm text-t2">{SIZE} שאלות מהחידונים של השיעורים, שנבחרו לפי הנקודות האלה. תשובה נכונה בימים שונים סוגרת נקודה.</p>
               <div>
                 <Button onClick={() => void start()} loading={state === 'loading'}>

@@ -1,10 +1,15 @@
 import { useMemo, useState } from 'react';
 import { Bookmark, BookmarkX, NotebookPen } from 'lucide-react';
-import { AppLink, Badge, Button, EmptyState, IsoNode, SkeletonBlock } from '@/ui';
+import { AppLink, Button, EmptyState, IsoNode, SkeletonBlock } from '@/ui';
 import { Panel as Card } from '@/ui/Panel';
+import { flowColumns } from '@/ui/BoxGrid';
+import { KindTile } from '@/ui/kindTile';
 import { ProgressFrame } from './ProgressFrame';
 import { useIndex } from './hooks';
 import { KIND_HE, MAX_NOTE, hrefOf, noteProblem, useNotes, type Note } from './lib/notes';
+
+/** the colour tile of a note or bookmark by what it points at (round 9, G5) */
+const TILE: Record<Note['ref_kind'], string> = { lesson: 'read', problem: 'practice', term: 'quiz', paragraph: 'widget' };
 import { SignInNotice } from './parts';
 
 function NoteRow({ note, title, onSave, onDelete }: { note: Note; title: string; onSave: (id: number, body: string) => Promise<void>; onDelete: (id: number) => Promise<void> }) {
@@ -12,12 +17,15 @@ function NoteRow({ note, title, onSave, onDelete }: { note: Note; title: string;
   const [text, setText] = useState(note.body);
   const [error, setError] = useState<string | null>(null);
   return (
-    <li className="grid gap-2 rounded-md border border-bd bg-s1 px-3 py-2.5">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge tone="brand">{KIND_HE[note.ref_kind]}</Badge>
-        <AppLink to={hrefOf(note.ref_kind, note.ref_id)} className="min-w-0 flex-1 text-sm font-semibold text-pri-ink">
-          <IsoNode>{title}</IsoNode>
-        </AppLink>
+    <li className="grid content-start gap-2 rounded-lg border border-bd bg-s1 px-3 py-3 shadow-1">
+      <div className="flex items-center gap-2.5">
+        <KindTile group="lesson" kind={TILE[note.ref_kind]} />
+        <div className="grid min-w-0 flex-1">
+          <AppLink to={hrefOf(note.ref_kind, note.ref_id)} className="truncate text-sm font-semibold text-t1 no-underline hover:text-pri-ink">
+            <IsoNode>{title}</IsoNode>
+          </AppLink>
+          <span className="text-xs text-t2">{KIND_HE[note.ref_kind]}</span>
+        </div>
       </div>
       {editing ? (
         <div className="grid gap-2">
@@ -94,16 +102,17 @@ export default function NotesPage() {
   else
     body = (
       <>
-        <Card title="סימניות" icon={<Bookmark />} info="סימנייה מוסיפים בתחתית כל שיעור." infoLabel="איך מוסיפים סימנייה" bodyClassName="grid gap-2">
+        <Card title="סימניות" icon={<Bookmark />} tone="blue" info="סימנייה מוסיפים בתחתית כל שיעור." infoLabel="איך מוסיפים סימנייה" bodyClassName="grid gap-2">
           {n.bookmarks.length === 0 ? (
             <p className="m-0 text-sm text-t2">אין סימניות.</p>
           ) : (
-            <ul className="m-0 grid-auto list-none p-0 card-md">
+            <ul style={flowColumns('16rem', 3)} className="m-0 grid list-none p-0">
               {n.bookmarks.map((b) => (
-                <li key={b.id} className="flex flex-wrap items-center gap-2 rounded-md border border-bd bg-s1 px-3 py-2.5">
-                  <Badge tone="brand">{KIND_HE[b.ref_kind]}</Badge>
-                  <AppLink to={hrefOf(b.ref_kind, b.ref_id)} className="min-w-0 flex-1 text-sm font-semibold text-pri-ink">
-                    <IsoNode>{nameOf(b.ref_id)}</IsoNode>
+                <li key={b.id} className="flex items-center gap-2.5 rounded-lg border border-bd bg-s1 px-3 py-2.5 shadow-1">
+                  <KindTile group="lesson" kind={TILE[b.ref_kind]} />
+                  <AppLink to={hrefOf(b.ref_kind, b.ref_id)} className="grid min-w-0 flex-1 text-sm font-semibold text-t1 no-underline hover:text-pri-ink">
+                    <span className="truncate"><IsoNode>{nameOf(b.ref_id)}</IsoNode></span>
+                    <span className="text-xs font-normal text-t2">{KIND_HE[b.ref_kind]}</span>
                   </AppLink>
                   <Button size="sm" variant="quiet" onClick={() => void n.toggleBookmark(b.ref_kind, b.ref_id, b)}>
                     הסר
@@ -113,11 +122,11 @@ export default function NotesPage() {
             </ul>
           )}
         </Card>
-        <Card title="הערות" icon={<NotebookPen />} info="הערה פרטית מוסיפים בתחתית כל שיעור. רק אתם רואים אותן, בכל מכשיר." infoLabel="על ההערות">
+        <Card title="הערות" icon={<NotebookPen />} tone="purple" info="הערה פרטית מוסיפים בתחתית כל שיעור. רק אתם רואים אותן, בכל מכשיר." infoLabel="על ההערות">
           {n.notes.length === 0 ? (
             <p className="m-0 text-sm text-t2">אין הערות.</p>
           ) : (
-            <ul className="m-0 grid-auto list-none p-0 card-lg">
+            <ul style={flowColumns('17rem', 3)} className="m-0 grid list-none items-start p-0">
               {n.notes.map((x) => (
                 <NoteRow key={x.id} note={x} title={nameOf(x.ref_id)} onSave={n.editNote} onDelete={n.removeNote} />
               ))}
