@@ -8,6 +8,7 @@ import '@/features/lesson/prose.css';
 import './library.css';
 import { loadDomains, loadEntry, loadGlossary, loadLessonTitles, loadTerm } from './data';
 import { EntryMark } from './EntryMark';
+import { PronounceButtons } from './PronounceButtons';
 import { Box } from './LibraryParts';
 import { toggleSaved, useSaved } from './saved';
 import { useIcons } from './icons';
@@ -119,7 +120,12 @@ export function TermView({ id }: { id: string }) {
                 {t.used_by_site && <Tag>באתר</Tag>}
               </>
             }
-            actions={<SaveButton id={t.id} />}
+            actions={
+              <>
+                <PronounceButtons term={t} />
+                <SaveButton id={t.id} />
+              </>
+            }
           />
         </div>
 

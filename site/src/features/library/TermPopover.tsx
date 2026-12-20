@@ -2,6 +2,7 @@ import { BookOpen, ArrowLeft, X } from 'lucide-react';
 import { AppLink, Button, Chip, IsoNode, Ltr, IconEnter } from '@/ui';
 import { loadDomains, loadLessonTitles, loadTerm } from './data';
 import { EntryMark } from './EntryMark';
+import { PronounceButtons } from './PronounceButtons';
 import { useIcons } from './icons';
 import { Box } from './LibraryParts';
 import { hasLogo, sameName, TIER_LABEL } from './model';
@@ -50,6 +51,7 @@ export function TermPopoverBody({ id, onClose }: { id: string; onClose: () => vo
         {close}
       </header>
       <div className="grid gap-3 p-4">
+        <PronounceButtons term={t} className="-ms-2" />
         <p className="m-0 text-base leading-relaxed">
           <IsoNode>{t.short}</IsoNode>
         </p>
