@@ -4,19 +4,21 @@ import { Button, Chip, IconButton, IsoNode, ListToolbar, Ltr, NavTile, SearchFie
 import { FilterBar } from '@/ui/FilterBar';
 import { Avatar } from './Avatar';
 import { OrgPage } from './OrgFrame';
-import { OrgLayout, ShellData, divisionUi } from './OrgWindow';
+import { DIVISION_SHORT, OrgLayout, ShellData, divisionUi } from './OrgWindow';
 import { PersonPane } from './PersonPane';
 import { useOrg } from './data';
 import { OrgTree } from './OrgTree';
 import { PersonDetails } from './RoleCard';
-import { childMap, defaultExpanded, divisionDomain, expandToShow, filterPeople, visibleOrder } from './lib';
-import type { OrgData } from './types';
+import { chainUp, childMap, defaultExpanded, divisionDomain, expandToShow, filterPeople, visibleOrder } from './lib';
+import type { OrgData, Person } from './types';
 
 type View = 'chart' | 'list' | 'table';
 
 const MIN_FIT = 0.8;
 /** the desktop window keeps the whole chart in view down to this size; cards stay readable */
-const MIN_FIT_WIN = 0.5;
+const MIN_FIT_WIN = 0.6;
+/** a chart card plus its gap, in px (see OrgTree) */
+const CARD_SLOT = 172;
 
 const LEAD = 'חברת ביטוח מדומה עם 54 דמויות. לחצו על אדם כדי לראות מה התפקיד שלו עושה ואיפה הדאטה פוגש אותו. אתם המנכ״ל, רק לחוויה.';
 
@@ -43,10 +45,22 @@ export default function OrgChartPage() {
 function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
   const device = useDevice();
   const [view, setView] = useState<View>(device === 'phone' ? 'list' : 'chart');
-  const [divisions, setDivisions] = useState<Set<string>>(new Set());
+  // the desktop window opens on the data department (round 9: a 3-level tree, not 54 small cards); the phone shows everyone
+  const [divisions, setDivisions] = useState<Set<string>>(() => (device === 'phone' ? new Set() : new Set(['data'])));
   const [query, setQuery] = useState('');
-  const kids = useMemo(() => childMap(org.people), [org.people]);
-  const [open, setOpen] = useState<Set<string>>(() => defaultExpanded(kids));
+  // the window shows a department as its own tree: its head is the top, whoever they report to outside the chosen departments is left out
+  const scoped = useMemo<Person[]>(() => {
+    if (!win || divisions.size === 0) return org.people;
+    const inside = new Set(org.people.filter((p) => divisions.has(org.roles.get(p.role)?.division ?? '')).map((p) => p.id));
+    const tops = org.people.filter((p) => inside.has(p.id) && (!p.reports_to || !inside.has(p.reports_to)));
+    // one department: its head is the top; people embedded from elsewhere (analysts who sit in a product team) hang under the head
+    const head = divisions.size === 1 ? tops.reduce<Person | undefined>((best, p) => (!best || chainUp(org.personById, p.id).length < chainUp(org.personById, best.id).length ? p : best), undefined) : undefined;
+    return org.people
+      .filter((p) => inside.has(p.id))
+      .map((p) => (p.reports_to && !inside.has(p.reports_to) ? { ...p, reports_to: head && head.id !== p.id ? head.id : null } : p));
+  }, [win, divisions, org.people, org.roles, org.personById]);
+  const kids = useMemo(() => childMap(scoped), [scoped]);
+  const [open, setOpen] = useState<Set<string>>(() => defaultExpanded(kids, win ? 2 : 1));
   const [selected, setSelected] = useState<string | null>(null);
   const [focusId, setFocusId] = useState<string>(() => kids.get(null)?.[0]?.id ?? '');
 
@@ -56,10 +70,10 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
     return r ? `${r.he} ${r.en} ${org.divisionById.get(r.division)?.he ?? ''}` : role;
   };
   const filter = useMemo(
-    () => filterPeople(org.people, org.personById, (r) => org.roles.get(r)?.division, roleText, divisions, query),
+    () => filterPeople(org.people, org.personById, (r) => org.roles.get(r)?.division, roleText, win ? new Set() : divisions, query),
     // roleText only reads org
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [org, divisions, query],
+    [org, divisions, query, win],
   );
   const expanded = useMemo(() => {
     if (!filter) return open;
@@ -69,6 +83,18 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
   const person = selected ? org.personById.get(selected) : undefined;
   const scroller = useRef<HTMLDivElement>(null);
   const chipRow = useRef<HTMLDivElement>(null);
+  // the window opens on as many levels as stay readable: 3 when the third row fits the box, else 2
+  useEffect(() => {
+    if (!win) return;
+    const box = scroller.current?.clientWidth ?? 0;
+    // the chart's width in cards when `depth` levels are open: a node is as wide as its open children together
+    const cards = (id: string, left: number): number => {
+      const sub = left > 0 ? (kids.get(id) ?? []) : [];
+      return sub.length ? sub.reduce((n, k) => n + cards(k.id, left - 1), 0) : 1;
+    };
+    const widest = (levels: number) => (kids.get(null) ?? []).reduce((n, r) => n + cards(r.id, levels - 1), 0);
+    setOpen(defaultExpanded(kids, box > 0 && widest(3) * CARD_SLOT <= box * 1.15 ? 2 : 1));
+  }, [kids, win]);
   const inner = useRef<HTMLDivElement>(null);
   // "fit": scale the whole chart down to the width of its box; "full": real size, scrolling sideways when it is wider
   const [choice, setChoice] = useState<'fit' | 'full' | null>(null);
@@ -120,8 +146,8 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
       if (!next.delete(id)) next.add(id);
       return next;
     });
-  const hasKids = new Set(org.people.filter((p) => p.reports_to).map((p) => p.reports_to as string));
-  const shown = filter ? filter.match.size : org.people.length;
+  const hasKids = new Set(scoped.filter((p) => p.reports_to).map((p) => p.reports_to as string));
+  const shown = filter ? filter.match.size : scoped.length;
   const anyFilter = divisions.size > 0 || query.trim() !== '';
   const clear = () => {
     setDivisions(new Set());
@@ -203,7 +229,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
         <div role="group" aria-label="אגפים" ref={chipRow} className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {deptChip('all', divisions.size === 0, () => setDivisions(new Set()), 'הכול', <LayoutGrid />, 'navy')}
           {org.divisions.map((d) =>
-            deptChip(d.slug, divisions.has(d.slug), () => toggleDivision(d.slug), <DivisionName name={d.he} />, divisionUi(d.slug).icon, divisionUi(d.slug).tone),
+            deptChip(d.slug, divisions.has(d.slug), () => toggleDivision(d.slug), DIVISION_SHORT[d.slug] ?? <DivisionName name={d.he} />, divisionUi(d.slug).icon, divisionUi(d.slug).tone),
           )}
         </div>
       </FilterBar>
@@ -212,31 +238,6 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
       <OrgLayout section="chart" title="מבנה ארגוני" contentLabel="תרשים הארגון" filters={deptBar} bare contentClassName="lg:overflow-hidden">
         <div className="flex h-full min-h-0 min-w-0 gap-3 max-lg:flex-col" data-org-layout>
           <section aria-label="תרשים הארגון" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1">
-            <div className="flex flex-wrap items-center gap-2 border-b border-bd px-3 py-2">
-              <SearchField value={query} onChange={setQuery} placeholder="חיפוש לפי שם או תפקיד" label="חיפוש לפי שם או תפקיד" className="max-w-56 min-w-36 flex-1" />
-              <SegmentedControl
-                label="תצוגה"
-                value={view}
-                onValueChange={(v) => setView(v as View)}
-                items={[
-                  { value: 'chart', label: 'תרשים' },
-                  { value: 'list', label: 'רשימה' },
-                  { value: 'table', label: 'טבלה' },
-                ]}
-              />
-              <div className="ms-auto flex items-center gap-0.5">
-                {view !== 'table' && (
-                  <>
-                    <IconButton label="פתיחת כל הענפים" size="sm" onClick={() => setOpen(new Set(hasKids))}><ChevronsUpDown /></IconButton>
-                    <IconButton label="סגירת הענפים" size="sm" onClick={() => setOpen(defaultExpanded(kids))}><ChevronsDownUp /></IconButton>
-                  </>
-                )}
-                {view === 'chart' && (canFit || fitting) && (
-                  <IconButton label={fitting ? 'גודל מלא' : 'התאמה למסך'} size="sm" onClick={() => setChoice(fitting ? 'full' : 'fit')}>{fitting ? <Maximize2 /> : <Minimize2 />}</IconButton>
-                )}
-                {anyFilter && <IconButton label="נקה סינון" size="sm" onClick={clear}><X /></IconButton>}
-              </div>
-            </div>
             <div
               ref={scroller}
               className={cn(view === 'chart' && 'org-dots', 'scroll-start m-3 min-h-0 flex-1 rounded-md border border-bd bg-s2 p-3', fitting ? 'overflow-x-hidden overflow-y-auto' : 'overflow-auto')}
