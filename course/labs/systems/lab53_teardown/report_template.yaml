@@ -1,0 +1,64 @@
+# תבנית דוח פירוק (מעבדה 53). ממלאים כל שדה. מוחקים את ההערות לפני ההגשה.
+# כלל אחד: אין טענה בלי ראיה. ראיה היא נתיב לקובץ בריפו, ואפשר להוסיף "::" ואחריו טקסט שחייב להופיע בקובץ.
+#   evidence: ["docs/adr/0016-accounts-and-backend.md::Progress is an event log"]
+# רמת הטענה (סולם הראיות):
+#   claimed  = כתוב במסמך (README, ADR) ולא נבדק מול הקוד
+#   observed = נקרא בקוד או בהגדרות (קובץ ושורה)
+#   measured = הורץ או נמדד בפועל: חייב לכלול command ו-checked_on
+
+system: "שם המערכת"
+repo: "שם הריפו או כתובתו"
+date: "2026-12-20"          # התאריך שבו קראתם, במרכאות
+scope: "מה נבדק ומה לא נבדק, במשפט או שניים"
+
+facts:                       # הפלט של repo_facts.py, מקוצר לשדות שמשפיעים על המסקנות
+  tracked_files: 0
+  workflows: 0
+  adrs: 0
+  test_files: 0
+
+q1_context:                  # הקשר: מי משתמש, למה המערכת קיימת, מה מחוץ לגבולות
+  summary: ""
+  claims:
+    - {text: "", level: observed, evidence: []}
+q2_containers:               # מכולות ורכיבים: מה רץ, איפה, מה החלקים הפנימיים
+  summary: ""
+  claims: []
+q3_data_flow:                # זרימת נתונים: מאיפה נכנס, איפה נשמר, לאן יוצא
+  summary: ""
+  claims: []
+q4_nfr:                      # דרישות לא פונקציונליות: מהירות, זמינות, אבטחה, עלות. עם הוכחה
+  summary: ""
+  claims: []
+q5_decisions:                # החלטות: מה הוכרע, מה בכלל לא נכתב
+  summary: ""
+  claims: []
+q6_risks:                    # סיכונים: ראו רשימה נפרדת למטה
+  summary: ""
+  claims: []
+q7_health:                   # בריאות ההנדסה: בדיקות, CI, תיעוד, היסטוריה
+  summary: ""
+  claims: []
+
+risks:                       # לפחות חמישה. לכל סיכון חומרה, ראיה, מענה ובעלים
+  - id: R1
+    text: ""
+    severity: medium         # high | medium | low
+    evidence: []
+    mitigation: ""
+    owner: ""
+
+checked_not_a_finding:       # דברים שנראו כמו ממצא ואחרי בדיקה אינם ממצא, ולמה
+  - text: ""
+    why: ""
+    evidence: []
+
+unknowns:                    # לפחות שלושה דברים שלא ידוע, ואיך היה אפשר לברר
+  - what: ""
+    how_to_find_out: ""
+
+executive_summary:           # עד 180 מילים. מה נבדק, המסקנה, שלושה סיכונים, מה מבקשים
+  verdict: ""
+  top_risks: [R1]
+  asks:
+    - {decision: "", owner: "", by_when: ""}

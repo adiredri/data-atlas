@@ -11,7 +11,9 @@ aliases:
 - content_security_policy
 short: 'כותרת HTTP שאומרת לדפדפן מאילו מקורות מותר לטעון סקריפטים, תמונות וחיבורים. אם תוקף מצליח להזריק סקריפט, הדפדפן יסרב להריץ אותו או לשלוח ממנו נתונים החוצה, כי המקור לא ברשימה.'
 long: null
-lessons: []
+lessons:
+- m52-l7
+- m53-l4
 see:
 - stride
 - least-privilege

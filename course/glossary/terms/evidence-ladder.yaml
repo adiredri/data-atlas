@@ -1,0 +1,22 @@
+id: evidence-ladder
+en: Evidence ladder
+he: סולם ראיות
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- evidence ladder
+- claim vs evidence
+short: "דירוג של כמה אפשר לסמוך על טענה במערכת: נטען (כתוב במסמך), נקרא (נראה בקוד או בהגדרות) ונמדד (הורצה או נבדקה בפועל). בדוח פירוק כל טענה מסומנת בדרגה שלה."
+long: null
+lessons:
+- m53-l1
+see:
+- system-teardown
+- technical-debt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

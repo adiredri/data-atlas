@@ -1,0 +1,23 @@
+id: code-hotspot
+en: Code hotspot
+he: נקודה חמה בקוד
+kind: term
+domains:
+- architecture
+- devops
+tier: 3
+icon: null
+aliases:
+- hotspot
+- churn
+short: "קובץ שמשתנה לעתים קרובות במיוחד בהיסטוריית ה-git. שינוי תכוף בקובץ גדול הוא סימן לאזור שבו קשה להיות בטוח ושבו מתרכזים באגים."
+long: null
+lessons:
+- m53-l2
+see:
+- technical-debt
+- bus-factor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

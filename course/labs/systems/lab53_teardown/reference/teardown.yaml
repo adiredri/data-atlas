@@ -1,0 +1,185 @@
+# פתרון לדוגמה: פירוק של הריפו data-atlas (האתר והקורס). נקרא מול הקוד ב-20.12.2026.
+# כל נתיב ראיה קיים בריפו הזה, וכל טקסט אחרי "::" מופיע בקובץ.
+system: "Data Atlas: אתר הלימוד והקורס"
+repo: "adiredri/data-atlas"
+date: "2026-12-20"
+scope: "נקרא: הגדרות האתר והפריסה, הקוד של פונקציית המורה, צנרת התוכן, ה-workflows וה-ADRs. לא נבדק: האתר החי, נתוני שימוש, הגדרות בלוחות הבקרה של Vercel ו-Supabase."
+
+facts:                      # פלט repo_facts.py ב-20.12.2026, שיבוץ שטחי (בלי היסטוריה)
+  workflows: 8
+  adr_files: 16
+  duplicate_adr_numbers: ["0016"]
+  actions_pinned_to_a_commit: 0
+  history_available: false
+
+q1_context:
+  summary: "אתר לימוד בעברית שמלמד הנדסת נתונים על פרויקט אמיתי. הוא נבנה לאדיר ולכמה חברים, ומאז ADR 0025 כל מי שמגיע אליו יכול לפתוח חשבון בשם משתמש וסיסמה."
+  claims:
+    - text: "הקהל המקורי היה אדיר וכמה חברים, בלי אימות אימייל במכוון."
+      level: claimed
+      evidence: ["docs/adr/0016-accounts-and-backend.md::used by Adir and a few friends"]
+    - text: "ההרשמה פתוחה גם במסד: פונקציית הרישום לא דורשת קוד הזמנה."
+      level: observed
+      evidence:
+        - "backend/supabase/migrations/20261217000100_open_signup.sql::Open signup (ADR 0025)"
+        - "docs/adr/0025-open-signup.md::anyone who reaches the site can create an account"
+    - text: "האתר מציג את קוד הפלטפורמה כדוגמה דרך קומיט נעוץ, ואינו חלק מצינור הנתונים."
+      level: observed
+      evidence: ["platform.lock::sha=", "docs/adr/0022-two-repositories.md::joined by a pinned commit"]
+
+q2_containers:
+  summary: "ארבעה חלקים שרצים בנפרד: אפליקציית דפדפן סטטית, מסד ופונקציות ב-Supabase, פונקציית שרת אחת של המורה ב-Vercel, וצנרת תוכן בפייתון שרצה בזמן הבנייה."
+  claims:
+    - text: "האפליקציה היא React ו-Vite שמוגשת כקבצים סטטיים, עם הפניית כל נתיב ל-index.html."
+      level: observed
+      evidence: ["site/package.json::\"react\"", "site/vercel.json::\"framework\": \"vite\"", "site/vercel.json::\"destination\": \"/index.html\""]
+    - text: "ה-backend הוא Supabase: טבלאות עם RLS ופונקציות Edge להרשמה, כניסה ושחזור."
+      level: observed
+      evidence: ["backend/supabase/functions/login/index.ts", "backend/SCHEMA.md::RLS is on everywhere"]
+    - text: "פונקציית שרת אחת, המורה, מחזיקה את מפתח המודל כדי שלא ידלוף לדפדפן."
+      level: observed
+      evidence: ["site/api/tutor.ts", "docs/adr/0015-course-runtime.md::A Vercel function that holds the"]
+    - text: "מנועי SQL ופייתון רצים בתוך הדפדפן, ב-Web Worker."
+      level: observed
+      evidence: ["docs/adr/0015-course-runtime.md::Pyodide (CPython on wasm) in a Web Worker"]
+
+q3_data_flow:
+  summary: "שלוש זרימות: תוכן הקורס (קבצים אל JSON אל הדפדפן), התקדמות הלומד (אירועים אל טבלאות נגזרות) ושאלות למורה (דפדפן אל פונקציה אל מודל)."
+  claims:
+    - text: "תוכן הקורס נכתב כ-YAML ו-Markdown, מאומת ומקומפל ל-JSON בחתיכות קטנות, והאתר מושך אותו לפי manifest."
+      level: observed
+      evidence: ["course/AUTHORING.md::Validates first, then writes chunked JSON", "tools/course_ci/build_content.py"]
+    - text: "התקדמות נכתבת רק כאירועים, וטריגרים במסד גוזרים ממנה את הטבלאות. אפשר לבנות אותן מחדש בהרצה חוזרת."
+      level: observed
+      evidence: ["backend/SCHEMA.md::`progress_events` is append-only", "docs/adr/0016-accounts-and-backend.md::Progress is an event log"]
+    - text: "בקשת מורה נבדקת בסדר קבוע: מפתח קיים, התחברות, הגבלת קצב, גוף הבקשה, ורק אז המודל."
+      level: observed
+      evidence: ["site/src/platform/tutor/server.ts::Order of checks"]
+
+q4_nfr:
+  summary: "יש דרישות כתובות ומנגנונים שאוכפים אותן: תקציב משקל, כותרות אבטחה, כלל עלות ושמירה על חיות המסד. זמינות מעבר לכך לא מוגדרת."
+  claims:
+    - text: "תקציב ל-JavaScript הראשוני: 186KB דחוס, ו-CI נכשל אם עוברים אותו."
+      level: observed
+      evidence: ["site/scripts/check-bundle.mjs::?? 186", ".github/workflows/site.yml::npm run check:bundle"]
+    - text: "הדפדפן מקבל CSP, מניעת הטמעה בדף אחר וכותרות אבטחה נוספות."
+      level: observed
+      evidence: ["site/vercel.json::Content-Security-Policy", "site/vercel.json::frame-ancestors 'none'"]
+    - text: "כלל אפס עלות: תוכניות חינמיות בלבד, והמורה כבויה בלי מפתח."
+      level: claimed
+      evidence: ["CLAUDE.md::Zero cost"]
+    - text: "פריסות לפרודקשן מוגבלות בכוונה: בנייה רק לקומיט ב-main עם תג פריסה."
+      level: observed
+      evidence: ["site/scripts/vercel-ignore.sh::Deploys are metered"]
+    - text: "מסד חינמי נעצר אחרי שבוע בלי בקשות, ולכן workflow יומי שולח בקשה אחת."
+      level: observed
+      evidence: [".github/workflows/supabase-keepalive.yml::Free Supabase projects pause after 7 days without requests"]
+    - text: "בתאריך הבדיקה מאמת התוכן עבר בלי שגיאות."
+      level: measured
+      command: "python -m tools.course_ci validate --enforce-coverage"
+      checked_on: "2026-12-20"
+      evidence: ["tools/course_ci/cli.py", ".github/workflows/course.yml::--enforce-coverage"]
+
+q5_decisions:
+  summary: "החלטות גדולות מתועדות ב-ADR עם חלופות ומחיר. שני פערים: החלטת CSP שלא נכתבה, ו-ADR שהוחלף חלקית בלי סימון."
+  claims:
+    - text: "ארבע החלטות עיקריות מתועדות: מנועים בדפדפן, Supabase, שני מאגרים, הרשמה פתוחה."
+      level: observed
+      evidence:
+        - "docs/adr/0015-course-runtime.md"
+        - "docs/adr/0016-accounts-and-backend.md"
+        - "docs/adr/0022-two-repositories.md"
+        - "docs/adr/0025-open-signup.md"
+    - text: "ADR 0025 מחליף את חלק ההזמנות של ADR 0016, אבל 0016 עדיין מסומן Accepted בלי הפניה."
+      level: observed
+      evidence: ["docs/adr/0025-open-signup.md::supersedes the invite-only part", "docs/adr/0016-accounts-and-backend.md::- **Status:** Accepted"]
+    - text: "ההחלטה לאפשר 'unsafe-inline' לסגנונות ב-CSP אינה מתועדת באף ADR."
+      level: observed
+      evidence: ["site/vercel.json::style-src 'self' 'unsafe-inline'"]
+
+q6_risks:
+  summary: "אין סיכון חמור פתוח. החשובים הם הרשמה פתוחה, תלות במסד חינמי יחיד ומיגרציות שמוחלות ידנית."
+  claims:
+    - text: "הסיכונים מפורטים ברשימת risks למטה, וכל אחד מהם נקרא בקוד או במסמך שמוזכר בו."
+      level: observed
+      evidence: ["docs/adr/0025-open-signup.md::spam accounts are possible"]
+
+q7_health:
+  summary: "בריאות טובה לפרויקט קטן: שמונה workflows, בדיקות לכל שכבה (אתר, מסד, תוכן), שער כיסוי ושורת changelog חובה. החולשות הן תיעוד שמתיישן ומספר ADR כפול."
+  claims:
+    - text: "האתר נבדק בשרשרת: lint, טיפוסים, בדיקות יחידה, בנייה, תקציב משקל, Playwright ו-axe."
+      level: observed
+      evidence: [".github/workflows/site.yml::npm run check:bundle", "site/tests/a11y.spec.ts"]
+    - text: "כללי ההרשאה במסד נבדקים בבדיקות pgTAP שרצות ב-CI."
+      level: observed
+      evidence: ["backend/supabase/tests/database/rls.test.sql", ".github/workflows/backend.yml::supabase test db"]
+    - text: "שער כיסוי דורש שכל קובץ משמעותי בפלטפורמה יהיה מקושר משיעור."
+      level: observed
+      evidence: [".github/workflows/course.yml::--enforce-coverage"]
+    - text: "כל שינוי צריך שורת changelog, וה-CI בודק זאת."
+      level: observed
+      evidence: [".github/workflows/changelog.yml", "CLAUDE.md::Add a line under"]
+
+risks:
+  - id: R1
+    text: "הרשמה פתוחה מאפשרת חשבונות זבל. הגבלה לפי כתובת קיימת, ועלות החשבונות חסומה במכסות החינמיות, אבל אין ניקוי של חשבונות לא פעילים."
+    severity: medium
+    evidence: ["docs/adr/0025-open-signup.md::spam accounts are possible"]
+    mitigation: "לכתוב משימת ניקוי לחשבונות בלי פעילות, ולעקוב אחרי מספר ההרשמות החדשות."
+    owner: "אדיר"
+  - id: R2
+    text: "כל הנתונים של המשתמשים במסד Supabase אחד בתוכנית החינמית. אם הפרויקט נעצר, האתר מפסיק לשמור התקדמות. מנגנון שמירה על חיות קיים, אבל הוא workflow אחד."
+    severity: medium
+    evidence: [".github/workflows/supabase-keepalive.yml::Supabase did not answer"]
+    mitigation: "גיבוי תקופתי של הטבלאות החשובות, ובדיקה שהכשל ב-workflow מגיע אל מישהו."
+    owner: "אדיר"
+  - id: R3
+    text: "מיגרציות מוחלות ידנית על המסד המארח, ולכן אין הוכחה בריפו שהמסד החי זהה לקבצים."
+    severity: medium
+    evidence: ["docs/VERSIONING.md::applied by hand"]
+    mitigation: "בדיקת סכמה אחרי כל החלה, או רשימת מיגרציות שהוחלו שמתעדכנת מהמסד."
+    owner: "אדיר"
+  - id: R4
+    text: "מגבלת הקצב של המורה נשמרת בזיכרון של מופע אחד, ולכן היא רכה. כל עוד המפתח כבוי אין חשיפה, אבל הדלקה בלי מגבלה עמידה פותחת עלות."
+    severity: low
+    evidence: ["site/src/platform/tutor/server.ts::this is a soft limit"]
+    mitigation: "מגביל עמיד על Supabase לפני שמדליקים את המפתח, ותקרת הוצאה אצל ספק המודל."
+    owner: "אדיר"
+  - id: R5
+    text: "כל ה-actions ב-workflows מוגדרים לפי תג ולא לפי קומיט. תג אפשר להזיז, ולכן עדכון זדוני אצל מחבר ה-action היה נכנס לבנייה."
+    severity: low
+    evidence: [".github/workflows/site.yml::actions/checkout@v7"]
+    mitigation: "לנעוץ כל action לקומיט מלא עם תג בהערה, או לוודא שעדכוני תלויות מגיעים ב-PR לבדיקה."
+    owner: "אדיר"
+  - id: R6
+    text: "ה-CSP מתיר סגנונות inline וטעינת סקריפטים מ-CDN חיצוני עבור Pyodide. ההחלטה לא כתובה, ולכן קשה לדעת אם היא מכוונת."
+    severity: low
+    evidence: ["site/vercel.json::cdn.jsdelivr.net/pyodide/", "docs/adr/0015-course-runtime.md::Pyodide is pinned"]
+    mitigation: "לכתוב ADR שמסביר למה, ולבדוק אם אפשר לארח את Pyodide בעצמנו."
+    owner: "אדיר"
+  - id: R7
+    text: "ADR 0016 עדיין אומר שההרשמה דורשת הזמנה. מי שקורא רק אותו יסיק מסקנה הפוכה מהקוד. בנוסף יש שני קבצי ADR שמספרם 0016."
+    severity: low
+    evidence: ["docs/adr/0016-accounts-and-backend.md::Signup needs an **invite code**", "docs/adr/0016-site-shell-and-design-system.md"]
+    mitigation: "לסמן 0016 כמוחלף חלקית, ולתת לקובץ השני מספר חדש."
+    owner: "אדיר"
+
+checked_not_a_finding:
+  - text: "מפתח anon של Supabase כתוב בגלוי ב-workflow של שמירת החיות."
+    why: "המפתח הזה ציבורי בכוונה ומגיע לדפדפן בכל מקרה. ההגנה היא RLS שמסרב לכל גישה של anon, ובדיקות pgTAP מוכיחות זאת."
+    evidence: [".github/workflows/supabase-keepalive.yml::Both values are public by design", "docs/adr/0016-accounts-and-backend.md::the anon key ships in the browser bundle"]
+
+unknowns:
+  - what: "כמה אנשים משתמשים באתר ומה העלות בפועל."
+    how_to_find_out: "לקרוא את לוח הבקרה של Vercel ושל Supabase. אין לזה ראיה בריפו."
+  - what: "bus factor: כמה אנשים יכולים לתחזק את הריפו."
+    how_to_find_out: "להריץ git shortlog -sn על עותק מלא. בעותק שטחי אי אפשר למדוד."
+  - what: "האם המסד המארח זהה למיגרציות בריפו."
+    how_to_find_out: "להשוות את רשימת המיגרציות שהוחלו בלוח הבקרה לתיקיית backend/supabase/migrations."
+
+executive_summary:
+  verdict: "המערכת בנויה בסדר ומוגנת בשכבות: הרשאות במסד, כותרות אבטחה, תקציב משקל ושערי CI. אין ממצא חמור. שלושה דברים ראויים לטיפול בחודש הקרוב: חשבונות זבל אחרי ההרשמה הפתוחה, תלות במסד חינמי יחיד, ופער בין המיגרציות בריפו למסד החי."
+  top_risks: [R1, R2, R3]
+  asks:
+    - {decision: "לאשר יום עבודה אחד לגיבוי תקופתי ולבדיקת הסכמה", owner: "אדיר", by_when: "2027-01-31"}
+    - {decision: "להחליט אם נשארים בהרשמה פתוחה, ואם כן לאשר משימת ניקוי חשבונות", owner: "אדיר", by_when: "2027-01-31"}
