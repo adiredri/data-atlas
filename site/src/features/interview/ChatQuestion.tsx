@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Eye, Lightbulb, Send } from 'lucide-react';
+import { Eye, Lightbulb, Send, Timer } from 'lucide-react';
 import { AppLink, Avatar, Button, Chip, IsoNode, Ltr } from '@/ui';
 import { cn } from '@/ui/cn';
 import { useAuth } from '@/platform/auth/store';
@@ -18,7 +18,7 @@ function Me() {
 }
 
 /** one message in the chat: the interviewer's on the start side (right), mine on the other, WhatsApp-style tails */
-function Bubble({ from, children, className }: { from: 'them' | 'me'; children: ReactNode; className?: string }) {
+function Bubble({ from, at, children, className }: { from: 'them' | 'me'; at?: Date; children: ReactNode; className?: string }) {
   return (
     <div className={cn('flex items-end gap-2', from === 'me' && 'flex-row-reverse')}>
       {from === 'them' ? <Interviewer size={34} /> : <Me />}
@@ -30,10 +30,39 @@ function Bubble({ from, children, className }: { from: 'them' | 'me'; children: 
         )}
       >
         {children}
+        {at && (
+          <time dateTime={at.toISOString()} className="mt-1 block text-xs text-t3 tabular-nums [direction:ltr] text-end">
+            {clock(at)}
+          </time>
+        )}
       </div>
     </div>
   );
 }
+
+const clock = (d: Date) => d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+/** how long this question has been open, as 04:12; it writes to its own text node, so a tick does not re-render the chat */
+function Elapsed() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const t0 = Date.now();
+    const draw = () => {
+      const s = Math.floor((Date.now() - t0) / 1000);
+      if (ref.current) ref.current.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    };
+    draw();
+    const t = setInterval(draw, 1000);
+    return () => clearInterval(t);
+  }, []);
+  return <span ref={ref} className="tabular-nums [direction:ltr]">00:00</span>;
+}
+
+/** a soft dotted wallpaper behind the bubbles, like a chat app */
+const WALLPAPER = {
+  backgroundImage: 'radial-gradient(color-mix(in oklab, var(--t3) 22%, transparent) 0.07rem, transparent 0.1rem)',
+  backgroundSize: '1.25rem 1.25rem',
+} as const;
 
 /**
  * One interview question as a chat (round 8, T3), like WhatsApp Web: the interviewer's picture and name on top, the question
@@ -47,14 +76,20 @@ export function ChatQuestion({
   doneLabel,
   onDone,
   extra,
+  position,
 }: {
   q: BankQuestion;
   round?: Round | undefined;
   doneLabel: string;
   onDone: (result: { percent: number; ticked: number }) => void;
   extra?: ((answer: string) => ReactNode) | undefined;
+  position?: { n: number; of: number };
 }) {
   const [sent, setSent] = useState(() => readDraft(q.id));
+  // the time each message appeared, for the small clock under the bubble
+  const [opened] = useState(() => new Date());
+  const [sentAt, setSentAt] = useState(() => new Date());
+  const [shownAt, setShownAt] = useState<Date | null>(null);
   const [text, setText] = useState('');
   const [shown, setShown] = useState(false);
   const [ticked, setTicked] = useState<number[]>([]);
@@ -73,6 +108,7 @@ export function ChatQuestion({
     const t = text.trim();
     if (!t) return;
     setSent((prev) => (prev ? `${prev}\n${t}` : t));
+    setSentAt(new Date());
     setText('');
   };
   const topic = round?.he ?? 'צינורות נתונים';
@@ -89,6 +125,11 @@ export function ChatQuestion({
           {round && <Chip>{round.he}</Chip>}
           <Chip tone="level">{LEVEL_LABEL[q.level]}</Chip>
         </span>
+        <span className="flex shrink-0 items-center gap-1.5 border-s border-bd ps-3 text-sm text-t2">
+          <Timer className="size-4" aria-hidden="true" />
+          {position && <span className="whitespace-nowrap">{`שאלה ${position.n} מתוך ${position.of}`}</span>}
+          <Elapsed />
+        </span>
       </header>
 
       <div
@@ -96,16 +137,18 @@ export function ChatQuestion({
         role="log"
         aria-label="השיחה עם המראיין"
         tabIndex={0}
-        className="grid min-h-0 content-start gap-3 overflow-y-auto bg-fill-2 px-5 py-4"
+        style={WALLPAPER}
+        className="grid min-h-0 content-start gap-3 overflow-y-auto bg-fill-2 px-5 py-4 scroll-start"
       >
-        <Bubble from="them">נעים מאוד. בואו נדבר על {topic}.</Bubble>
-        <Bubble from="them">
+        <span className="justify-self-center rounded-md bg-s1 px-2.5 py-0.5 text-xs font-medium text-t2 shadow-1">היום</span>
+        <Bubble from="them" at={opened}>נעים מאוד. בואו נדבר על {topic}.</Bubble>
+        <Bubble from="them" at={opened}>
           <h2 className="m-0 text-base font-semibold leading-snug">
             <IsoNode>{q.q}</IsoNode>
           </h2>
         </Bubble>
         {sent && (
-          <Bubble from="me">
+          <Bubble from="me" at={sentAt}>
             <p className="m-0 whitespace-pre-line">
               <IsoNode>{sent}</IsoNode>
             </p>
@@ -113,7 +156,7 @@ export function ChatQuestion({
         )}
         {shown && (
           <>
-            <Bubble from="them">
+            <Bubble from="them" {...(shownAt ? { at: shownAt } : {})}>
               <section aria-label="תשובה לדוגמה" className="grid gap-1">
                 <h3 className="m-0 text-sm font-semibold text-t2">תשובה לדוגמה</h3>
                 <p className="m-0 whitespace-pre-line">
@@ -198,13 +241,16 @@ export function ChatQuestion({
         <Button
           variant="secondary"
           size="sm"
-          onClick={() => setShown(true)}
+          onClick={() => {
+            setShown(true);
+            setShownAt(new Date());
+          }}
           disabled={shown}
           icon={shown ? <Lightbulb className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
         >
           תשובה לדוגמה
         </Button>
-        <Button size="sm" onClick={send} disabled={!text.trim()} aria-label="שליחה" icon={<Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />} />
+        <Button size="sm" onClick={send} aria-label="שליחה" icon={<Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />} />
       </div>
     </div>
   );

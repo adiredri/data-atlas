@@ -1,10 +1,11 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Check, PanelRight } from 'lucide-react';
 import { ProgressRing, cn } from '@/ui';
+import { RailFoot } from '@/ui/ListRail';
 import { ResizeHandle, useRememberedWidth } from '@/ui/ResizeHandle';
 
 /** Below this window width the map starts folded (px). */
-const NARROW = 1400;
+const NARROW = 1280;
 
 /** The state of one stop on the learning map: a check (done), a filled dot with a halo (current), an empty ring (upcoming). */
 export type StopState = 'done' | 'current' | 'upcoming';
@@ -53,7 +54,7 @@ export function MapRail({
   onSelect,
   children,
   foldedChildren,
-  width = '14.75rem',
+  width = '16.5rem',
 }: {
   id: string;
   /** the accessible name of the rail */
@@ -89,7 +90,7 @@ export function MapRail({
     }
   };
   const ref = useRef<HTMLElement>(null);
-  const initialW = parseFloat(width) || 14.75;
+  const initialW = parseFloat(width) || 16.5;
   const w = useRememberedWidth(`atlas:rail-w:${id}`, initialW, Math.min(initialW, 12), Math.max(initialW, 28));
 
   return (
@@ -100,7 +101,7 @@ export function MapRail({
       data-collapsed={collapsed || undefined}
       style={{ '--map-w': `${w.width}rem` } as React.CSSProperties}
       className={cn(
-        'relative flex min-h-0 min-w-0 flex-col rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--map-w) lg:rounded-none lg:border-0 lg:border-e lg:bg-fill-2 lg:shadow-none',
+        'relative flex min-h-0 min-w-0 flex-col rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--map-w)',
         'motion-layer transition-[width] duration-300 ease-out motion-reduce:transition-none',
         collapsed && 'lg:w-16',
       )}
@@ -115,7 +116,7 @@ export function MapRail({
                 aria-label={s.label}
                 aria-current={s.id === activeId ? 'step' : undefined}
                 onClick={() => onSelect(s.id)}
-                className={cn('motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-s1', s.id === activeId && 'bg-s1 ring-2 ring-inset ring-pri')}
+                className={cn('motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-fill-2', s.id === activeId && 'bg-pri-s ring-2 ring-inset ring-pri')}
               >
                 <StopNode state={s.state} n={s.n} />
               </button>
@@ -147,7 +148,7 @@ export function MapRail({
                     aria-current={on ? 'step' : undefined}
                     className={cn(
                       'motion-state flex min-h-12 w-full min-w-0 items-center gap-2.5 rounded-lg border-0 px-1.5 py-1.5 text-start transition-[background-color,box-shadow]',
-                      on ? 'bg-s1 shadow-1 ring-1 ring-inset ring-bd' : 'bg-transparent hover:bg-s1/70',
+                      on ? 'bg-pri-s ring-1 ring-inset ring-pri/35' : 'bg-transparent hover:bg-fill-2',
                     )}
                   >
                     <StopNode state={s.state} n={s.n} selected={on} />
@@ -164,18 +165,18 @@ export function MapRail({
           {children}
         </div>
       </div>
-      <div className={cn('flex shrink-0 items-center border-t border-bd px-3 py-2 max-lg:hidden', collapsed ? 'justify-center px-0' : 'justify-end')}>
+      <RailFoot collapsed={collapsed}>
         <button
           type="button"
           onClick={() => setCollapsed(!collapsed)}
           aria-label={collapsed ? `פתיחת ${label}` : `כיווץ ${label}`}
           title={collapsed ? `פתיחת ${label}` : `כיווץ ${label}`}
           aria-expanded={!collapsed}
-          className="motion-state hit-area grid size-8 shrink-0 place-items-center rounded-sm border-0 bg-transparent text-t2 transition-colors hover:bg-s1 hover:text-t1"
+          className="motion-state hit-area grid size-8 shrink-0 place-items-center rounded-sm border-0 bg-transparent text-t2 transition-colors hover:bg-fill-2 hover:text-t1"
         >
           <PanelRight aria-hidden="true" className="size-5" />
         </button>
-      </div>
+      </RailFoot>
       {!collapsed && <ResizeHandle target={ref} width={w.width} min={w.min} max={w.max} onWidth={w.setWidth} onReset={w.reset} label={`שינוי רוחב ${label}`} />}
     </nav>
   );

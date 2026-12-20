@@ -45,6 +45,7 @@ export default function QuestionPage({ params }: { params: { id?: string } }) {
           q={q}
           round={meta.status === 'ready' ? meta.data.rounds.find((r) => r.id === q.round) : undefined}
           desktop={device !== 'phone'}
+          {...(i >= 0 ? { position: { n: i + 1, of: siblings.length } } : {})}
           doneLabel="שמור את התוצאה"
           onDone={({ percent }) => {
             track('srs_review', q.id, { correct: percent >= 60, ...(q.skills[0] ? { skill: q.skills[0] } : {}), ...(q.terms?.[0] ? { term: q.terms[0] } : {}) });
