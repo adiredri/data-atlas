@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Award, Medal, Trophy } from 'lucide-react';
-import { Badge, Button, EmptyState, SkeletonBlock, cn } from '@/ui';
+import { Award, Trophy } from 'lucide-react';
+import { Badge, Button, EmptyState, SegmentedControl, SkeletonBlock, cn } from '@/ui';
+import { CardRow } from '@/ui/IconCard';
 import { Panel as Card } from '@/ui/Panel';
-import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
+import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { mondayOf } from '@/features/progress/lib/summary';
 import { loadWeek, loadWeeks } from './api';
 import { Avatar, SocialPage } from './Frame';
@@ -28,30 +29,26 @@ function periodStart(period: PeriodId, now: Date): string | null {
   return mondayOf(d);
 }
 
-const MEDAL = ['size-5 text-warn', 'size-5 text-t2', 'size-5 text-bad-ink'] as const;
-
+/** The three leaders in three equal cards (round 9, mockup `board`): picture, name, points, place. The place is also written, never only a colour. */
 function Podium({ board, people }: { board: BoardEntry[]; people: Map<string, Person> }) {
   const top = board.slice(0, 3);
   if (top.length < 2) return null;
-  // second, first, third: the winner stands in the middle and the others are lower
-  const order = [top[1], top[0], top[2]].filter((x): x is BoardEntry => Boolean(x));
-  const lift = { 1: 'pb-8', 2: 'pb-5', 3: 'pb-3' } as Record<number, string>;
   return (
-    <ol className="m-0 grid list-none grid-cols-3 items-end gap-3 p-0" aria-label="שלושת המובילים">
-      {order.map((r) => {
+    <CardRow cols={3} min="12rem" label="שלושת המובילים">
+      {top.map((r) => {
         const person = people.get(r.user_id);
         return (
-          <li key={r.user_id} className={cn('flex min-w-0 flex-col items-center gap-1 rounded-lg border bg-s1 px-3 pt-4 text-center shadow-1', r.me ? 'border-pri ring-1 ring-pri' : 'border-bd', lift[Math.min(r.rank, 3)])}>
+          <div key={r.user_id} className={cn('flex h-full min-w-0 flex-col items-center gap-1 rounded-lg border bg-s1 px-3 py-4 text-center shadow-1', r.me ? 'border-pri ring-1 ring-pri' : 'border-bd')}>
             <Avatar person={person} size="lg" />
-            <b className="max-w-full truncate text-base">{r.me ? 'אני' : displayName(person)}</b>
+            <b className="max-w-full truncate text-base">{r.me ? `${displayName(person)} (אני)` : displayName(person)}</b>
             <span className="text-sm text-t2">
-              <b className="tabular-nums text-t1">{r.points}</b> נקודות
+              <b className="tabular-nums text-t1">{r.points.toLocaleString('en-US')}</b> נקודות
             </span>
             <Badge tone={r.rank === 1 ? 'warn' : 'neutral'}>מקום {r.rank}</Badge>
-          </li>
+          </div>
         );
       })}
-    </ol>
+    </CardRow>
   );
 }
 
@@ -71,11 +68,7 @@ export default function BoardPage() {
   const bar = (
     <FilterBar id="board" label="סינון הלוח" count={period === 'week' ? 0 : 1} summary={PERIODS.find((p) => p.id === period)?.label} onClear={() => setPeriod('week')} end={<span className="px-2 text-sm text-t2 tabular-nums">{ids.length} משתתפים</span>}>
       <FilterField label="תקופה">
-        {PERIODS.map((p) => (
-          <ToggleChip key={p.id} pressed={period === p.id} onPressedChange={() => setPeriod(p.id)}>
-            {p.label}
-          </ToggleChip>
-        ))}
+        <SegmentedControl label="תקופת הדירוג" value={period} onValueChange={(v) => setPeriod(v as PeriodId)} items={PERIODS.map((p) => ({ value: p.id, label: p.label }))} />
       </FilterField>
     </FilterBar>
   );
@@ -86,40 +79,36 @@ export default function BoardPage() {
       ) : q.status === 'failed' ? (
         <EmptyState icon={<Trophy />} title="לא הצלחנו לטעון את הדירוג" action={<Button onClick={q.reload}>נסה שוב</Button>} />
       ) : (
-        <div className="grid min-w-0 content-start gap-4">
+        <div className="grid min-w-0 content-start gap-3">
           <Podium board={board} people={f.people} />
           <Card
             title="הטבלה המלאה"
             icon={<Trophy />}
+            tone="yellow"
             info="נקודות: שיעור שהושלם 10, שאלה שנפתרה 5 / 10 / 20 לפי קושי, חזרה בזמן 2. שוויון בנקודות מתחלק לפי דקות לימוד."
             infoLabel="איך נספרות הנקודות"
             bodyClassName="grid gap-2"
           >
-            <ol className="m-0 grid list-none gap-2 p-0" aria-label={`דירוג: ${PERIODS.find((p) => p.id === period)?.label}`}>
+            <ol className="m-0 grid list-none gap-1.5 p-0" aria-label={`דירוג: ${PERIODS.find((p) => p.id === period)?.label}`}>
               {board.map((r) => {
                 const person = f.people.get(r.user_id);
                 return (
-                  <li key={r.user_id} className={cn('grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-md border px-3 py-2', r.me ? 'border-pri bg-pri-s' : 'border-bd bg-s1')}>
-                    <span className="grid size-8 place-items-center rounded-full bg-s2 text-sm font-bold">
-                      <span className="sr-only">מקום {r.rank}</span>
-                      <span aria-hidden="true" className="grid place-items-center">
-                        {r.rank <= 3 ? <Medal className={MEDAL[r.rank - 1]} /> : r.rank}
-                      </span>
-                    </span>
-                    <span className="grid min-w-0 gap-0.5">
-                      <span className="flex min-w-0 items-center gap-2">
-                        <Avatar person={person} size="sm" />
-                        <b className="truncate">{r.me ? 'אני' : displayName(person)}</b>
-                        {r.me && <Badge tone="brand">אני</Badge>}
-                      </span>
-                      <span className="text-xs text-t2">
+                  <li key={r.user_id} aria-current={r.me ? 'true' : undefined} className={cn('grid grid-cols-[2rem_auto_minmax(0,1fr)_auto] items-center gap-3 rounded-md border px-3 py-1.5', r.me ? 'border-pri bg-pri-s' : 'border-bd bg-s1')}>
+                    <b className="text-center text-base tabular-nums text-t2">
+                      <span className="sr-only">מקום </span>
+                      {r.rank}
+                    </b>
+                    <Avatar person={person} size="sm" />
+                    <span className="flex min-w-0 items-baseline gap-2">
+                      <b className="truncate">{r.me ? `${displayName(person)} (אני)` : displayName(person)}</b>
+                      <span className="hidden truncate text-xs text-t2 @q-md:inline">
                         {r.lessons} שיעורים · {r.problems} שאלות · {r.minutes} דקות
                       </span>
                     </span>
-                    <span className="text-end">
-                      <b className="text-lg tabular-nums">{r.points}</b>
-                      <span className="block text-xs text-t2">נקודות</span>
-                    </span>
+                    <b className="text-base tabular-nums">
+                      {r.points.toLocaleString('en-US')}
+                      <span className="ms-1 text-xs font-normal text-t2">נק׳</span>
+                    </b>
                   </li>
                 );
               })}

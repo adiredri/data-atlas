@@ -1,12 +1,18 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { Check, MessageCircle, Search, Swords, UserMinus, UserPlus, Users, X } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, EmptyState, IconButton, SkeletonBlock, useDevice, useToast } from '@/ui';
-import { CardRow, StatCard } from '@/ui/IconCard';
-import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
+import { BookOpen, ChartNoAxesColumn, Check, Flame, ListChecks, MessageCircle, Search, Star, Swords, Target, UserMinus, UserPlus, Users, X } from 'lucide-react';
+import { AppLink, Badge, Button, Chip, EmptyState, IconButton, IsoNode, Modal, SegmentedControl, SkeletonBlock, useDevice, useToast } from '@/ui';
+import { CardRow } from '@/ui/IconCard';
+import { BoxGrid, Wide } from '@/ui/BoxGrid';
+import { PaneHeader } from '@/ui/PaneHeader';
+import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { ListRail, type RailItem } from '@/ui/ListRail';
 import { Panel as Card } from '@/ui/Panel';
-import { acceptFriend, deleteFriendship, errorText, loadFriendActivity, requestFriend, searchPeople } from './api';
+import { acceptFriend, deleteFriendship, errorText, loadFeed, loadFriendActivity, requestFriend, searchPeople, type Feed } from './api';
+import { effectiveStreak } from '@/features/progress/lib/summary';
+import { feedText } from './FeedPage';
+import { useModuleNames } from './names';
+import { RowBox, StatBox } from './Parts';
 import { useIndex } from '@/features/progress/hooks';
 import { Field } from '@/features/account/fields';
 import { Avatar, PersonLine, Panel, Section, SocialPage } from './Frame';
@@ -28,20 +34,19 @@ export default function FriendsPage() {
 }
 
 
-const FILTERS = [
-  { id: 'all', label: 'כולם' },
-  { id: 'online', label: 'פעילים עכשיו' },
-  { id: 'requests', label: 'בקשות' },
-] as const;
-type FilterId = (typeof FILTERS)[number]['id'];
+type FilterId = 'all' | 'online' | 'requests';
 
-/** Desktop: a filter bar on top, the friends as the list rail, and the chosen friend's card in the content container. */
+/**
+ * Desktop (round 9, F7, mockup `friends`): a filter bar with a segmented control and "add a friend", the friends as the list rail,
+ * and for the chosen friend a header row with the actions, four number cards and two boxes (recent activity, friend requests).
+ */
 function FriendsWindow({ f }: { f: Friends }) {
   const { show: toast } = useToast();
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const [filter, setFilter] = useState<FilterId>('all');
   const [busy, setBusy] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
   const [nowMs] = useState(() => Date.now());
   const activity = useQuery(`friend-activity:${f.lists.friends.join(',')}`, () => loadFriendActivity(f.lists.friends));
   const index = useIndex();
@@ -73,31 +78,44 @@ function FriendsWindow({ f }: { f: Friends }) {
   const person = selected ? f.people.get(selected) : undefined;
   const byFriend = (id: string): FriendshipRow | undefined => f.rows.find((r) => r.status === 'accepted' && otherSide(r, f.me ?? '') === id);
   const showRequests = filter === 'requests' || !person;
+  const requestCount = f.lists.incoming.length;
 
   const bar = (
     <FilterBar
       id="friends"
       label="סינון חברים"
       count={filter === 'all' ? 0 : 1}
-      summary={FILTERS.find((x) => x.id === filter)?.label}
+      summary={filter === 'online' ? 'פעילים עכשיו' : filter === 'requests' ? 'בקשות' : undefined}
       onClear={() => setFilter('all')}
-      end={<span role="status" className="px-2 text-sm text-t2 tabular-nums">{shown.length} חברים</span>}
+      end={
+        <>
+          <span role="status" className="px-2 text-sm text-t2 tabular-nums">{shown.length} חברים</span>
+          <Button size="sm" icon={<UserPlus className="size-4" aria-hidden="true" />} onClick={() => setAdding(true)}>
+            הוספת חבר
+          </Button>
+        </>
+      }
     >
       <FilterField label="הצגה">
-        {FILTERS.map((x) => (
-          <ToggleChip key={x.id} pressed={filter === x.id} onPressedChange={() => setFilter(x.id)} {...(x.id === 'requests' && f.lists.incoming.length > 0 ? { count: f.lists.incoming.length } : {})}>
-            {x.label}
-          </ToggleChip>
-        ))}
+        <SegmentedControl
+          label="הצגת חברים"
+          value={filter}
+          onValueChange={(v) => setFilter(v as FilterId)}
+          items={[
+            { value: 'all', label: 'כולם' },
+            { value: 'online', label: 'פעילים עכשיו' },
+            { value: 'requests', label: requestCount > 0 ? `בקשות (${requestCount})` : 'בקשות' },
+          ]}
+        />
       </FilterField>
     </FilterBar>
   );
   const items: RailItem[] = shown.map((id) => {
     const p = f.people.get(id);
     const a = info(id);
-    const status = a ? (presenceOf(a.updatedAt, nowMs) === 'online' ? 'פעיל עכשיו' : 'לא פעיל') : '';
     const pct = a && total ? `${percentDone(a.lessons, total)}% מהמסלול` : '';
-    return { id, label: displayName(p), sub: [pct, status].filter(Boolean).join(' · '), icon: <Avatar person={p} size="md" {...(a ? { presence: presenceOf(a.updatedAt, nowMs) } : {})} />, bareIcon: true };
+    const streak = a ? effectiveStreak(a.streak, a.lastActive, new Date(nowMs)) : 0;
+    return { id, label: displayName(p), sub: [pct, streak > 0 ? `${streak} ימי רצף` : ''].filter(Boolean).join(' · '), icon: <Avatar person={p} size="md" {...(a ? { presence: presenceOf(a.updatedAt, nowMs) } : {})} />, bareIcon: true };
   });
   const rail = (
     <ListRail
@@ -113,6 +131,35 @@ function FriendsWindow({ f }: { f: Friends }) {
       }}
     />
   );
+  const a = selected ? info(selected) : undefined;
+  const tier = (selected && f.visibility.get(selected)) || 'none';
+  const row = selected ? byFriend(selected) : undefined;
+
+  const requests = (
+    <Card title="בקשות חברות" icon={<UserPlus />} tone="green" bodyClassName="grid gap-2">
+      {f.lists.incoming.length === 0 && f.lists.outgoing.length === 0 ? (
+        <p className="m-0 text-sm text-t2">אין בקשות שממתינות.</p>
+      ) : (
+        <>
+          {f.lists.incoming.map((r) => (
+            <RowBox key={r.id} className="flex-wrap justify-between">
+              <PersonLine person={f.people.get(r.requester)} />
+              <span className="flex gap-1.5">
+                <Button size="sm" icon={<Check className="size-4" aria-hidden="true" />} loading={busy === r.id} onClick={() => void act(r.id, () => acceptFriend(r.id), 'הבקשה אושרה')}>אישור</Button>
+                <Button size="sm" variant="quiet" icon={<X className="size-4" aria-hidden="true" />} onClick={() => void act(r.id, () => deleteFriendship(r.id))}>דחייה</Button>
+              </span>
+            </RowBox>
+          ))}
+          {f.lists.outgoing.map((r) => (
+            <RowBox key={r.id} className="flex-wrap justify-between">
+              <PersonLine person={f.people.get(r.addressee)} trailing={<Badge>ממתין לאישור</Badge>} />
+              <Button size="sm" variant="quiet" loading={busy === r.id} onClick={() => void act(r.id, () => deleteFriendship(r.id), 'הבקשה בוטלה')}>ביטול</Button>
+            </RowBox>
+          ))}
+        </>
+      )}
+    </Card>
+  );
 
   return (
     <SocialPage title="חברים" rail={rail} filters={bar}>
@@ -121,67 +168,73 @@ function FriendsWindow({ f }: { f: Friends }) {
       ) : f.status === 'failed' ? (
         <EmptyState icon={<Users />} title="לא הצלחנו לטעון את החברים" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={f.reload}>נסו שוב</Button>} />
       ) : (
-        <div className="grid items-start gap-4 @q-sm:grid-cols-2">
+        <div className="grid min-w-0 content-start gap-3">
           {person && filter !== 'requests' && (
-            <Card className="@q-sm:col-span-2">
-              <div className="flex flex-wrap items-center gap-4">
-                <Avatar person={person} size="xl" {...(selected && info(selected) ? { presence: online(selected) ? 'online' : 'offline' } : {})} />
-                <div className="grid min-w-0 gap-1">
-                  <b className="truncate text-xl">{displayName(person)}</b>
-                  <span dir="ltr" className="text-start text-sm text-t2">@{person.username}</span>
-                </div>
-                <Chip tone={(f.visibility.get(selected!) ?? 'none') === 'all' ? 'ok' : f.visibility.get(selected!) === 'summary' ? 'level' : 'neutral'}>{TIER_HE[f.visibility.get(selected!) ?? 'none']}</Chip>
-                <div className="ms-auto flex flex-wrap items-center gap-2">
-                  <AppLink to={`/friends/chat/${person.username}`} className="no-underline"><Button size="sm" icon={<MessageCircle className="size-4" aria-hidden="true" />} tabIndex={-1}>צ׳אט</Button></AppLink>
-                  <AppLink to={`/friends/compare/${person.username}`} className="no-underline"><Button size="sm" variant="secondary" icon={<Swords className="size-4" aria-hidden="true" />} tabIndex={-1}>ראש בראש</Button></AppLink>
-                  {byFriend(selected!) && (
-                    <IconButton label={`הסרת ${person.display_name} מהחברים`} loading={busy === byFriend(selected!)!.id} onClick={() => void act(byFriend(selected!)!.id, () => deleteFriendship(byFriend(selected!)!.id), 'החבר הוסר')}>
-                      <UserMinus className="size-5" aria-hidden="true" />
-                    </IconButton>
-                  )}
-                </div>
-              </div>
-              {info(selected!) && (
-                <CardRow cols={3} label="המספרים של החבר" className="mt-4">
-                  <StatCard value={info(selected!)!.lessons} label="שיעורים" />
-                  <StatCard value={total ? `${percentDone(info(selected!)!.lessons, total)}%` : '–'} label="מהמסלול" />
-                  <StatCard value={online(selected!) ? 'פעיל' : 'לא פעיל'} label="סטטוס" />
-                </CardRow>
-              )}
-            </Card>
+            <>
+              <PaneHeader
+                as="h2"
+                tile={<Avatar person={person} size="lg" {...(a ? { presence: online(selected!) ? 'online' : 'offline' } : {})} />}
+                title={displayName(person)}
+                sub={`@${person.username} · ${TIER_HE[tier]}`}
+                action={
+                  <>
+                    <AppLink to={`/friends/chat/${person.username}`} className="no-underline"><Button size="sm" icon={<MessageCircle className="size-4" aria-hidden="true" />} tabIndex={-1}>לשלוח הודעה</Button></AppLink>
+                    <AppLink to={`/friends/challenges?to=${person.username}`} className="no-underline"><Button size="sm" variant="secondary" icon={<Swords className="size-4" aria-hidden="true" />} tabIndex={-1}>לאתגר</Button></AppLink>
+                    <AppLink to={`/friends/compare/${person.username}`} className="no-underline"><Button size="sm" variant="secondary" icon={<ChartNoAxesColumn className="size-4" aria-hidden="true" />} tabIndex={-1}>להשוות</Button></AppLink>
+                    {row && (
+                      <IconButton label={`הסרת ${person.display_name} מהחברים`} loading={busy === row.id} onClick={() => void act(row.id, () => deleteFriendship(row.id), 'החבר הוסר')}>
+                        <UserMinus className="size-5" aria-hidden="true" />
+                      </IconButton>
+                    )}
+                  </>
+                }
+              />
+              <CardRow cols={4} min="9rem" label="המספרים של החבר">
+                <StatBox icon={<Flame />} tone="orange" value={a ? effectiveStreak(a.streak, a.lastActive, new Date(nowMs)) : '–'} label="ימי רצף" />
+                <StatBox icon={<BookOpen />} tone="blue" value={a ? a.lessons : '–'} label="שיעורים" />
+                <StatBox icon={<Target />} tone="red" value={a ? a.problems : '–'} label="תרגילים" />
+                <StatBox icon={<Star />} tone="yellow" value={a ? a.points.toLocaleString('en-US') : '–'} label="נקודות" />
+              </CardRow>
+            </>
           )}
-          {(showRequests || f.lists.incoming.length > 0) && (
-            <Card title="בקשות חברות" icon={<UserPlus />}>
-              {f.lists.incoming.length === 0 && f.lists.outgoing.length === 0 ? (
-                <p className="m-0 text-sm text-t2">אין בקשות שממתינות.</p>
-              ) : (
-                <ul className="m-0 grid list-none gap-2 p-0">
-                  {f.lists.incoming.map((r) => (
-                    <li key={r.id} className="flex flex-wrap items-center justify-between gap-2">
-                      <PersonLine person={f.people.get(r.requester)} />
-                      <span className="flex gap-2">
-                        <Button size="sm" icon={<Check className="size-4" aria-hidden="true" />} loading={busy === r.id} onClick={() => void act(r.id, () => acceptFriend(r.id), 'הבקשה אושרה')}>אישור</Button>
-                        <Button size="sm" variant="secondary" icon={<X className="size-4" aria-hidden="true" />} onClick={() => void act(r.id, () => deleteFriendship(r.id))}>דחייה</Button>
-                      </span>
-                    </li>
-                  ))}
-                  {f.lists.outgoing.map((r) => (
-                    <li key={r.id} className="flex flex-wrap items-center justify-between gap-2">
-                      <PersonLine person={f.people.get(r.addressee)} trailing={<Badge>ממתין לאישור</Badge>} />
-                      <Button size="sm" variant="quiet" loading={busy === r.id} onClick={() => void act(r.id, () => deleteFriendship(r.id), 'הבקשה בוטלה')}>ביטול</Button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Card>
-          )}
-          <Card title="הוספת חבר" icon={<UserPlus />} info="מקלידים את שם המשתמש (אותיות לועזיות, ספרות וקו תחתון). אין חיפוש לפי מייל, כי אין מיילים באתר." infoLabel="איך מחפשים חבר">
-            <AddFriend f={f} busy={busy} act={act} />
-          </Card>
-          {f.lists.friends.length === 0 && <EmptyState icon={<Users />} title="עוד אין חברים" hint="חפשו חבר לפי שם המשתמש שלו ושלחו לו בקשה." />}
+          <BoxGrid cols={2} min="20rem">
+            {person && filter !== 'requests' && <Activity friendId={selected!} f={f} tier={tier} />}
+            {(showRequests || requestCount > 0 || f.lists.outgoing.length > 0) && requests}
+            {f.lists.friends.length === 0 && (
+              <Wide>
+                <EmptyState icon={<Users />} title="עוד אין חברים" hint="חפשו חבר לפי שם המשתמש שלו ושלחו לו בקשה." action={<Button icon={<UserPlus className="size-4" aria-hidden="true" />} onClick={() => setAdding(true)}>הוספת חבר</Button>} />
+              </Wide>
+            )}
+          </BoxGrid>
         </div>
       )}
+      <Modal open={adding} onOpenChange={setAdding} title="הוספת חבר" description="מקלידים את שם המשתמש (אותיות לועזיות, ספרות וקו תחתון). אין חיפוש לפי מייל, כי אין מיילים באתר.">
+        <AddFriend f={f} busy={busy} act={act} />
+      </Modal>
     </SocialPage>
+  );
+}
+
+/** The chosen friend's last milestones (the same sentences as the feed). The database shows nothing for a friend whose privacy is private. */
+function Activity({ friendId, f, tier }: { friendId: string; f: Friends; tier: 'all' | 'summary' | 'none' }) {
+  const names = useModuleNames();
+  const q = useQuery(`friend-feed:${friendId}:${tier}`, () => (tier === 'none' ? Promise.resolve<Feed | null>(null) : loadFeed([friendId])));
+  const when = (iso: string) => new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'short' }).format(new Date(iso));
+  return (
+    <Card title="פעילות אחרונה" icon={<ListChecks />} tone="navy" bodyClassName="grid gap-2">
+      {q.status === 'loading' ? (
+        <SkeletonBlock lines={3} />
+      ) : q.status === 'failed' || !q.value || q.value.rows.length === 0 ? (
+        <p className="m-0 text-sm text-t2">{f.people.get(friendId)?.display_name ?? 'החבר'} עוד לא שיתף פעילות, או שבחר פרטיות ״פרטי״.</p>
+      ) : (
+        q.value.rows.slice(0, 6).map((r) => (
+          <RowBox key={r.id} className="justify-between">
+            <span className="min-w-0 truncate text-sm text-t1"><IsoNode>{feedText(r, names)}</IsoNode></span>
+            <time dateTime={r.created_at} className="shrink-0 text-xs text-t2">{when(r.created_at)}</time>
+          </RowBox>
+        ))
+      )}
+    </Card>
   );
 }
 

@@ -1,13 +1,15 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { ChartNoAxesColumn, Lightbulb, MessageCircle, Radar as RadarIcon, Swords, TrendingUp } from 'lucide-react';
 import { AppLink, Button, EmptyState, IsoNode, SkeletonBlock, useDevice } from '@/ui';
 import { Panel as Card } from '@/ui/Panel';
+import { BoxGrid } from '@/ui/BoxGrid';
 import { ListRail, type RailItem } from '@/ui/ListRail';
 import type { Params } from '@/app/router';
 import { useIndex, useRoleChoice, useRoles } from '@/features/progress/hooks';
 import { loadTermNames } from '@/features/arena/content';
 import { loadMyDetails, loadPersonData } from './api';
-import { Radar, PaceChart } from './Charts';
+import { Butterfly, PaceChart, type ButterflyRow } from './Charts';
+import { RowBox } from './Parts';
 import { Avatar, Panel, PersonLine, Section, SocialPage } from './Frame';
 import { useFriends, useQuery } from './hooks';
 import { buildInsights, headToHead, radarSkills, type PersonView } from './lib/compare';
@@ -112,21 +114,42 @@ function Duel({ friendId }: { friendId: string }) {
     { label: 'נקודות', a: mine.points, b: theirs.points },
   ];
 
+  const myName = displayName(f.people.get(me));
+  const skillRows: ButterflyRow[] = axes.map((sk) => ({
+    id: sk.id,
+    label: sk.he,
+    a: mine.levels[sk.id] ?? 0,
+    b: theirs.levels[sk.id] ?? 0,
+    max: 4,
+    aText: `${mine.levels[sk.id] ?? 0}/4`,
+    bText: `${theirs.levels[sk.id] ?? 0}/4`,
+  }));
+  const metricRows: ButterflyRow[] = rows.map((r) => {
+    const show = (n: number | null) => (r.fmt ? r.fmt(n) : n === null ? '—' : String(n));
+    return { id: r.label, label: r.label, a: r.a, b: r.b, max: Math.max(r.a ?? 0, r.b ?? 0, 1), aText: show(r.a), bText: show(r.b) };
+  });
+
   return (
-    <div className="grid min-w-0 content-start gap-4">
-      <Card bodyClassName="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
-        <span className="flex min-w-0 items-center justify-center gap-2">
-          <Avatar person={undefined} />
-          <b>אני</b>
-        </span>
-        <Swords className="size-5 text-t2" aria-label="מול" role="img" />
-        <span className="flex min-w-0 items-center justify-center gap-2">
-          <Avatar person={friend} />
-          <b className="truncate">
-            <IsoNode>{theirs.name}</IsoNode>
-          </b>
-        </span>
-      </Card>
+    <div className="grid min-w-0 content-start gap-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+        <DuelCard person={f.people.get(me)} name={myName} points={mine.points} me />
+        <span className="text-md font-semibold text-t2">מול</span>
+        <DuelCard
+          person={friend}
+          name={theirs.name}
+          points={theirs.points}
+          actions={
+            <>
+              <AppLink to={`/friends/challenges?to=${friend?.username ?? ''}`} aria-label={`אתגר ל${theirs.name}`} title="לאתגר" className="grid size-8 place-items-center rounded-full bg-fill text-t1 no-underline hover:bg-fill-2">
+                <Swords className="size-4" aria-hidden="true" />
+              </AppLink>
+              <AppLink to={`/friends/chat/${friend?.username ?? ''}`} aria-label={`צ׳אט עם ${theirs.name}`} title="צ׳אט" className="grid size-8 place-items-center rounded-full bg-pri text-on-pri no-underline">
+                <MessageCircle className="size-4" aria-hidden="true" />
+              </AppLink>
+            </>
+          }
+        />
+      </div>
       {tier === 'summary' && (
         <Panel role="note">
           <b>סיכום בלבד</b>
@@ -134,99 +157,66 @@ function Duel({ friendId }: { friendId: string }) {
         </Panel>
       )}
 
-      <Card title="במספרים" icon={<ChartNoAxesColumn />}>
-        <ul className="m-0 grid list-none gap-2 p-0" aria-label={`השוואת מדדים בין אני לבין ${theirs.name}`}>
-          {rows.map((r) => {
-            const lead = r.a !== null && r.b !== null && r.a !== r.b ? (r.a > r.b ? 'a' : 'b') : null;
-            const show = (n: number | null) => (r.fmt ? r.fmt(n) : n === null ? '—' : String(n));
-            const max = Math.max(r.a ?? 0, r.b ?? 0, 1);
-            const pct = (n: number | null) => Math.round(((n ?? 0) / max) * 100);
-            return (
-              <li key={r.label} className="grid gap-2 rounded-2xl bg-s1 p-3.5 shadow-1">
-                <span className="text-sm font-semibold text-t2">{r.label}</span>
-                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5">
-                  <b className={lead === 'a' ? 'text-ok-ink' : ''}>
-                    {show(r.a)}
-                    {lead === 'a' && <span className="sr-only"> מוביל</span>}
-                  </b>
-                  <span aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-fill-2">
-                    <i className="block h-full rounded-full bg-pri" style={{ width: `${pct(r.a)}%` }} />
-                  </span>
-                  <b className={lead === 'b' ? 'text-ok-ink' : ''}>
-                    {show(r.b)}
-                    {lead === 'b' && <span className="sr-only"> מוביל</span>}
-                  </b>
-                  <span aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-fill-2">
-                    <i className="block h-full rounded-full bg-sys-teal" style={{ width: `${pct(r.b)}%` }} />
-                  </span>
-                </div>
-                <span className="sr-only">אני: {show(r.a)}. {theirs.name}: {show(r.b)}.</span>
-              </li>
-            );
-          })}
-        </ul>
+      <Card title="תחום מול תחום" icon={<RadarIcon />} tone="indigo" info="רמה בכל מיומנות, מ-0 עד 4. מוצגות המיומנויות שלפחות אחד מכם התחיל." infoLabel="על ההשוואה לפי תחום">
+        {skillRows.length === 0 ? <p className="m-0 text-sm text-t2">עוד אין מיומנות שאחד מכם התחיל. אחרי שיעורים ותרגילים היא תופיע כאן.</p> : <Butterfly rows={skillRows} meName={myName} themName={theirs.name} label={`השוואת מיומנויות בין ${myName} לבין ${theirs.name}`} />}
       </Card>
 
-      <Card title="מה אפשר להבין מזה" icon={<Lightbulb />} info="משפטים שנכתבים אוטומטית מהמספרים למעלה." infoLabel="איך נכתבים המשפטים">
-        <ul className="m-0 grid list-none gap-2 p-0">
-          {insights.map((i) => (
-            <li key={i.id}>
-              <Panel className="grid-cols-[auto_minmax(0,1fr)] items-start">
-                <Lightbulb className={i.tone === 'warn' ? 'size-5 text-warn' : i.tone === 'ok' ? 'size-5 text-ok-ink' : 'size-5 text-t2'} aria-hidden="true" />
-                <span className="text-base">
-                  <IsoNode>{i.text}</IsoNode>
-                </span>
-              </Panel>
-            </li>
-          ))}
-        </ul>
-      </Card>
-
-      <div className="grid items-start gap-4 @q-sm:grid-cols-2">
-        <Card title="מפת מיומנויות" icon={<RadarIcon />}>
-          <Radar axes={axes} me={mine} them={theirs} />
+      <BoxGrid cols={2} min="22rem">
+        <Card title="במספרים" icon={<ChartNoAxesColumn />} tone="blue">
+          <Butterfly rows={metricRows} meName={myName} themName={theirs.name} label={`השוואת מדדים בין ${myName} לבין ${theirs.name}`} />
         </Card>
-        <Card title="שמונה שבועות" icon={<TrendingUp />} info="דקות לימוד בכל שבוע, והקו המקווקו הוא יעד הדקות השבועי שלך." infoLabel="על הגרף">
+        <Card title="שמונה שבועות" icon={<TrendingUp />} tone="green" info="דקות לימוד בכל שבוע, והקו המקווקו הוא יעד הדקות השבועי שלך." infoLabel="על הגרף">
           <PaceChart me={mine} them={theirs} goalMinutes={q.value.goal} />
         </Card>
-      </div>
+        <Card title="מה אפשר להבין מזה" icon={<Lightbulb />} tone="yellow" info="משפטים שנכתבים אוטומטית מהמספרים למעלה." infoLabel="איך נכתבים המשפטים" bodyClassName="grid gap-2">
+          {insights.map((i) => (
+            <RowBox key={i.id} className="items-start">
+              <Lightbulb className={i.tone === 'warn' ? 'mt-0.5 size-4 shrink-0 text-warn' : i.tone === 'ok' ? 'mt-0.5 size-4 shrink-0 text-ok-ink' : 'mt-0.5 size-4 shrink-0 text-t2'} aria-hidden="true" />
+              <span className="min-w-0 text-base">
+                <IsoNode>{i.text}</IsoNode>
+              </span>
+            </RowBox>
+          ))}
+        </Card>
+        <Card title="אותה שאלה בזירה" icon={<Swords />} tone="red" info="שאלות ששניכם ניסיתם: מי פתר, בכמה ניסיונות ובכמה זמן." infoLabel="על ההשוואה בזירה" bodyClassName="grid gap-2">
+          {h2h === null ? (
+            <p className="m-0 text-sm text-t2">פירוט השאלות מוצג רק כשהחבר משתף הכול.</p>
+          ) : h2h.length === 0 ? (
+            <p className="m-0 text-sm text-t2">עוד אין שאלה ששניכם ניסיתם. שלחו אתגר כדי להתחיל.</p>
+          ) : (
+            h2h.slice(0, 12).map((r) => (
+              <Panel key={r.problem}>
+                <AppLink to={`/arena/${r.problem}`} className="font-semibold">
+                  <IsoNode>{title(r.problem)}</IsoNode>
+                </AppLink>
+                <div className="grid grid-cols-2 gap-2 text-sm">
+                  <Attempt label="אני" a={r.me} win={r.winner === 'me'} />
+                  <Attempt label={theirs.name} a={r.them} win={r.winner === 'them'} />
+                </div>
+              </Panel>
+            ))
+          )}
+        </Card>
+      </BoxGrid>
+    </div>
+  );
+}
 
-      <Card title="אותה שאלה בזירה" icon={<Swords />} info="שאלות ששניכם ניסיתם: מי פתר, בכמה ניסיונות ובכמה זמן." infoLabel="על ההשוואה בזירה">
-        {h2h === null ? (
-          <p className="text-sm text-t2">פירוט השאלות מוצג רק כשהחבר משתף הכול.</p>
-        ) : h2h.length === 0 ? (
-          <p className="text-sm text-t2">עוד אין שאלה ששניכם ניסיתם. שלחו אתגר כדי להתחיל.</p>
-        ) : (
-          <ul className="m-0 grid list-none gap-2 p-0">
-            {h2h.slice(0, 12).map((r) => (
-              <li key={r.problem}>
-                <Panel>
-                  <AppLink to={`/arena/${r.problem}`} className="font-semibold">
-                    <IsoNode>{title(r.problem)}</IsoNode>
-                  </AppLink>
-                  <div className="grid grid-cols-2 gap-2 text-sm">
-                    <Attempt label="אני" a={r.me} win={r.winner === 'me'} />
-                    <Attempt label={theirs.name} a={r.them} win={r.winner === 'them'} />
-                  </div>
-                </Panel>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
-
-      <div className="flex flex-wrap gap-2">
-        <AppLink to={`/friends/challenges?to=${friend?.username ?? ''}`} className="no-underline">
-          <Button tabIndex={-1} icon={<Swords className="size-4" aria-hidden="true" />}>
-            שלחו לו אתגר
-          </Button>
-        </AppLink>
-        <AppLink to={`/friends/chat/${friend?.username ?? ''}`} className="no-underline">
-          <Button variant="secondary" tabIndex={-1} icon={<MessageCircle className="size-4" aria-hidden="true" />}>
-            צ׳אט
-          </Button>
-        </AppLink>
-      </div>
+/** One of the two people at the top of the duel: the picture, the name, the points (and, for the friend, the quick actions). */
+function DuelCard({ person, name, points, me, actions }: { person: Parameters<typeof Avatar>[0]['person']; name: string; points: number; me?: boolean; actions?: ReactNode }) {
+  return (
+    <div className={`flex min-w-0 flex-wrap items-center gap-3 rounded-lg border bg-s1 px-4 py-3 shadow-1 ${me ? 'border-pri' : 'border-bd'}`}>
+      <Avatar person={person} size="lg" />
+      <span className="grid min-w-0 flex-1 gap-0.5">
+        <b className="truncate text-md">
+          <IsoNode>{name}</IsoNode>
+          {me && <span className="ms-1.5 text-sm font-normal text-t2">(אני)</span>}
+        </b>
+        <span className="text-sm text-t2">
+          <b className="tabular-nums text-t1">{points.toLocaleString('en-US')}</b> נקודות
+        </span>
+      </span>
+      {actions && <span className="flex shrink-0 flex-wrap gap-1.5">{actions}</span>}
     </div>
   );
 }

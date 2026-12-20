@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { MessageCircle, MoreVertical } from 'lucide-react';
+import { MessageCircle, MoreVertical, Search, Swords } from 'lucide-react';
 import { AppLink, Badge, Button, IconButton, Menu, EmptyState, IconBack, IconEnter, IsoNode, SkeletonBlock, cn, useDevice } from '@/ui';
 import { ListRail, type RailItem } from '@/ui/ListRail';
 import type { Params } from '@/app/router';
-import { loadDirectSummaries, loadMessages, markRead, openDirectThread, sendMessage } from './api';
+import { loadDirectSummaries, loadFriendActivity, loadMessages, markRead, openDirectThread, sendMessage } from './api';
 import { Avatar, SocialPage } from './Frame';
 import { Bubble, Composer } from './Messages';
 import { useFriends, useQuery, useRealtime, type Friends } from './hooks';
 import { dayLabel } from './lib/chat';
-import { displayName } from './lib/friends';
+import { displayName, presenceOf } from './lib/friends';
 import type { MessageRow } from './types';
 
 const BG_KEY = 'atlas:chat-bg';
@@ -107,7 +107,7 @@ function ChatWindow({ f, friendId, username }: { f: Friends; friendId: string | 
       sub: d?.last ? `${d.last.sender_id === f.me ? 'אני: ' : ''}${d.last.body}` : 'עוד לא כתבתם',
       icon: <Avatar person={p} size="md" />,
       bareIcon: true,
-      ...(d && d.unread > 0 ? { badge: <Badge tone="brand">{d.unread}</Badge> } : {}),
+      ...(d && d.unread > 0 ? { badge: <span className="grid size-5 place-items-center rounded-full bg-pri text-xs font-semibold text-on-pri">{d.unread}<span className="sr-only"> הודעות חדשות</span></span> } : {}),
       to: `/friends/chat/${p?.username ?? ''}`,
     };
   });
@@ -139,6 +139,11 @@ function Conversation({ f, friendId, window: win = false }: { f: Friends; friend
   const last = messages[messages.length - 1];
   const end = useRef<HTMLDivElement>(null);
   const bg = useChatBg();
+  const [searching, setSearching] = useState(false);
+  const [term, setTerm] = useState('');
+  const [nowMs] = useState(() => Date.now());
+  const activity = useQuery(`chat-presence:${friendId}`, () => loadFriendActivity([friendId]));
+  const online = activity.status === 'ready' ? presenceOf(activity.value.get(friendId)?.updatedAt ?? null, nowMs) === 'online' : undefined;
 
   // the conversation is read as soon as it is on screen, and again when something new arrives while it is open
   useEffect(() => {
@@ -155,18 +160,36 @@ function Conversation({ f, friendId, window: win = false }: { f: Friends; friend
     setTick((n) => n + 1);
   };
   const now = new Date();
+  const text = term.trim();
+  const shownMessages = text ? messages.filter((m) => m.body.includes(text)) : messages;
   return (
     <div className={cn('grid min-w-0 overflow-hidden bg-s1 shadow-1', win ? 'h-full grid-rows-[auto_minmax(0,1fr)_auto] rounded-lg border border-bd' : 'grid-rows-[auto_auto_auto] rounded-2xl')}>
-      <header className="relative flex min-h-14 items-center justify-center gap-3 border-b border-bd px-3 py-2">
-        <AppLink to="/friends/chat" aria-label="כל השיחות" className={cn('absolute inset-y-0 start-2 my-auto hidden size-10 place-items-center rounded-full bg-fill text-t1 no-underline', !win && 'lg:grid')}>
-          <IconBack className="size-5" />
-        </AppLink>
-        <Avatar person={friend} size="md" />
-        <span className="grid text-center">
-          <b className="text-lg"><IsoNode>{displayName(friend)}</IsoNode></b>
-          {friend && <span dir="ltr" className="text-xs text-t2">@{friend.username}</span>}
+      <header className={cn('flex items-center gap-3 border-b border-bd px-3', win ? 'min-h-16 py-2' : 'relative min-h-14 justify-center py-2')}>
+        {!win && (
+          <AppLink to="/friends/chat" aria-label="כל השיחות" className="absolute inset-y-0 start-2 my-auto hidden size-10 place-items-center rounded-full bg-fill text-t1 no-underline lg:grid">
+            <IconBack className="size-5" />
+          </AppLink>
+        )}
+        <Avatar person={friend} size={win ? 'lg' : 'md'} {...(win && online !== undefined ? { presence: online ? 'online' : 'offline' } : {})} />
+        <span className={cn('grid min-w-0', win ? 'flex-1' : 'text-center')}>
+          <b className={win ? 'truncate text-md' : 'text-lg'}><IsoNode>{displayName(friend)}</IsoNode></b>
+          {win ? (
+            online !== undefined && <span className="text-sm text-t2">{online ? 'מחובר עכשיו' : 'לא מחובר'}</span>
+          ) : (
+            friend && <span dir="ltr" className="text-xs text-t2">@{friend.username}</span>
+          )}
         </span>
-        <div className="absolute inset-y-0 end-2 my-auto grid size-10 place-items-center">
+        <div className={cn('flex shrink-0 items-center gap-1.5', !win && 'absolute inset-y-0 end-2 my-auto')}>
+          {win && friend && (
+            <AppLink to={`/friends/challenges?to=${friend.username}`} className="no-underline">
+              <Button size="sm" variant="quiet" icon={<Swords className="size-4" aria-hidden="true" />} tabIndex={-1}>לאתגר</Button>
+            </AppLink>
+          )}
+          {win && (
+            <IconButton label="חיפוש בשיחה" onClick={() => setSearching((v) => !v)} aria-pressed={searching}>
+              <Search className="size-5" aria-hidden="true" />
+            </IconButton>
+          )}
           <Menu
             label="עיצוב הצ׳אט"
             align="end"
@@ -182,11 +205,19 @@ function Conversation({ f, friendId, window: win = false }: { f: Friends; friend
           />
         </div>
       </header>
+      {win && searching && (
+        <label className="focus-ring-within flex h-9 items-center gap-2 border-b border-bd bg-s1 px-3 text-sm text-t2">
+          <Search aria-hidden="true" className="size-4 shrink-0" />
+          <span className="sr-only">חיפוש בשיחה</span>
+          <input type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="חיפוש בהודעות" className="min-w-0 flex-1 border-0 bg-transparent text-sm text-t1 outline-none placeholder:text-t3" />
+        </label>
+      )}
       <div role="log" aria-live="polite" aria-label={`השיחה עם ${displayName(friend)}`} className={cn('grid content-start gap-2 overflow-y-auto p-3', bg.cls, win ? 'min-h-0' : 'max-h-[60vh] min-h-40')} tabIndex={0}>
+        {text && shownMessages.length === 0 && <p className="m-0 p-2 text-sm text-t2">לא נמצאה הודעה עם ״{text}״.</p>}
         {messages.length === 0 && <p className="m-0 p-2 text-sm text-t2">עוד לא כתבתם. כתבו הודעה ראשונה. אפשר להדביק קישור לשיעור או לשאלה (למשל /lesson/m05-l3), והוא יופיע ככרטיס.</p>}
-        {messages.map((m, i) => {
+        {shownMessages.map((m, i) => {
           const day = dayLabel(m.created_at, now);
-          const prev = messages[i - 1];
+          const prev = shownMessages[i - 1];
           return (
             <div key={m.id} className="grid gap-2">
               {(!prev || dayLabel(prev.created_at, now) !== day) && <p className="m-0 text-center text-xs text-t2">{day}</p>}
@@ -201,7 +232,7 @@ function Conversation({ f, friendId, window: win = false }: { f: Friends; friend
         })}
         <div ref={end} />
       </div>
-      <div className="border-t border-bd p-2"><Composer compact onSend={send} placeholder={`הודעה ל${displayName(friend)}`} /></div>
+      <div className={cn('border-t border-bd p-2', win && 'lg:ps-14')}><Composer compact onSend={send} placeholder={`הודעה ל${displayName(friend)}`} /></div>
     </div>
   );
 }
