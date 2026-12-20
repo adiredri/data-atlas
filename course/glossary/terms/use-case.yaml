@@ -1,0 +1,25 @@
+id: use-case
+en: Use case
+he: מקרה שימוש
+kind: term
+domains:
+- product-management
+- architecture
+tier: 2
+icon: null
+aliases:
+- use cases
+- use-case diagram
+- use case diagram
+short: 'תיאור אינטראקציה שלמה בין שחקן (אדם או מערכת) לבין המערכת כדי להשיג מטרה: תנאי פתיחה, תרחיש מרכזי, תרחישים חלופיים ומה קורה בשגיאה.'
+long: null
+lessons:
+- m51-l2
+see:
+- user-story
+- srs
+- uml
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

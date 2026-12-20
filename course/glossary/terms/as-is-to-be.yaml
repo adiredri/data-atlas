@@ -1,0 +1,25 @@
+id: as-is-to-be
+en: As-is and to-be
+he: מצב קיים ומצב רצוי
+kind: term
+domains:
+- business
+- product-management
+tier: 2
+icon: null
+aliases:
+- as-is
+- to-be
+- as-is to-be
+- current state and future state
+short: 'שני תיאורים של אותו תהליך: איך הוא עובד היום ואיך הוא אמור לעבוד אחרי השינוי. ההשוואה ביניהם מראה מה משתנה ולמי.'
+long: null
+lessons:
+- m51-l2
+see:
+- gap-analysis
+- bpmn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

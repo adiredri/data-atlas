@@ -1,0 +1,21 @@
+id: sequence-diagram
+en: Sequence diagram
+he: תרשים רצף
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- UML sequence diagram
+short: תרשים UML שמראה מי קורא למי ובאיזה סדר בתרחיש אחד, לאורך ציר זמן אנכי. הדרך הברורה להסביר זרימה של API, התחברות או תשלום.
+long: null
+lessons:
+- m51-l4
+see:
+- uml
+- api-gateway
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

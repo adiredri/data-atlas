@@ -1,0 +1,24 @@
+id: systems-analyst
+en: Systems analyst
+he: מנתח מערכות
+kind: term
+domains:
+- roles
+- product-management
+tier: 2
+icon: null
+aliases:
+- system analyst
+- IT systems analyst
+short: 'תפקיד שמתרגם צורך עסקי לאפיון שמפתחים יכולים לבנות: מסכים, כללים, ממשקים ונתונים. קרוב לאנליסט עסקי, אבל עמוק יותר בצד הטכני.'
+long: null
+lessons:
+- m51-l3
+see:
+- business-analyst
+- functional-spec
+- requirements-elicitation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

@@ -1,0 +1,25 @@
+id: traceability-matrix
+en: Requirements traceability matrix
+he: מטריצת עקיבות דרישות
+kind: term
+domains:
+- quality
+- product-management
+tier: 2
+icon: null
+aliases:
+- RTM
+- traceability matrix
+- requirements traceability
+short: טבלה שמחברת כל דרישה לעיצוב שמממש אותה, לבדיקות שמכסות אותה ולתוצאת בדיקת הקבלה. שורה בלי בדיקה היא דרישה שלא הוכחה.
+long: null
+lessons:
+- m51-l6
+see:
+- uat
+- acceptance-criteria
+- srs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

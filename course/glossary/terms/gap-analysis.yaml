@@ -1,0 +1,21 @@
+id: gap-analysis
+en: Gap analysis
+he: ניתוח פערים
+kind: term
+domains:
+- business
+- product-management
+tier: 2
+icon: null
+aliases: []
+short: 'רשימת מה שחסר כדי לעבור מהמצב הקיים למצב הרצוי: נתונים, תהליכים, מערכות, הרשאות ואנשים. כל פער הופך למשימה או לסיכון.'
+long: null
+lessons:
+- m51-l2
+see:
+- as-is-to-be
+- requirements-elicitation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

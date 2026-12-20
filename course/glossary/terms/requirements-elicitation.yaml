@@ -1,0 +1,23 @@
+id: requirements-elicitation
+en: Requirements elicitation
+he: איסוף דרישות
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- eliciting requirements
+- requirements gathering
+short: העבודה של להוציא מבעלי העניין מה הם צריכים באמת, בראיונות, סדנאות, תצפית על העבודה וקריאת מסמכים קיימים. מחפשים את הצורך שמאחורי הפתרון שהם מבקשים.
+long: null
+lessons:
+- m51-l2
+see:
+- requirements-engineering
+- user-research
+- stakeholder-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

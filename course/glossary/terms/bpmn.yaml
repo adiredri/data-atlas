@@ -1,0 +1,23 @@
+id: bpmn
+en: BPMN (Business Process Model and Notation)
+he: מודל וסימון לתהליכים עסקיים
+kind: term
+domains:
+- business
+- architecture
+tier: 2
+icon: null
+aliases:
+- Business Process Model and Notation
+- business process modeling
+short: 'תקן של OMG לשרטוט תהליך עסקי: משימות, החלטות, אירועים ונתיבים לפי מי שמבצע כל שלב. מתאים לתיעוד מצב קיים ומצב רצוי.'
+long: null
+lessons:
+- m51-l2
+see:
+- as-is-to-be
+- activity-diagram
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

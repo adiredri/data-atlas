@@ -1,0 +1,23 @@
+id: feasibility-study
+en: Feasibility study
+he: בדיקת היתכנות
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- feasibility analysis
+short: בדיקה בתחילת פרויקט אם הוא אפשרי טכנית, משתלם כלכלית, ניתן להפעלה בארגון, חוקי ובר ביצוע בזמן סביר. התוצר הוא המלצה ללכת, לא ללכת או לצמצם היקף.
+long: null
+lessons:
+- m51-l1
+see:
+- business-case
+- spike
+- sdlc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

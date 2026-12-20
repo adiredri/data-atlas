@@ -1,0 +1,23 @@
+id: class-diagram
+en: Class diagram
+he: תרשים מחלקות
+kind: term
+domains:
+- architecture
+- modeling
+tier: 2
+icon: null
+aliases:
+- UML class diagram
+- domain model diagram
+short: תרשים UML שמראה ישויות, השדות שלהן והקשרים ביניהן. קרוב ל-ERD של מסד נתונים, אבל מתאר גם התנהגות.
+long: null
+lessons:
+- m51-l4
+see:
+- uml
+- erd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

@@ -1,0 +1,21 @@
+id: context-diagram
+en: Context diagram
+he: תרשים הקשר
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- system context diagram
+short: 'התרשים הראשון בניתוח מערכת: המערכת כקופסה אחת במרכז, וסביבה האנשים והמערכות שמחליפים איתה נתונים, עם חץ לכל זרימה. זו רמה 1 של C4.'
+long: null
+lessons:
+- m51-l4
+see:
+- c4-model
+- data-flow-diagram
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'
