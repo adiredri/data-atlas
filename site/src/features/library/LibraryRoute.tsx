@@ -64,7 +64,7 @@ function TermSheet({ id }: { id: string }) {
   };
   return (
     <Modal open onOpenChange={(o) => !o && close()} title="ערך במילון" hideTitle className="term-sheet">
-      <div className="term-scroll" onClickCapture={swap}>
+      <div className="term-scroll scroll-start" onClickCapture={swap}>
         <TermView id={id} />
       </div>
     </Modal>

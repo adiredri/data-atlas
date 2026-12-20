@@ -21,6 +21,7 @@ It teaches with a **real platform**: every lesson that talks about code links to
 | Voice review round 2 and aesthetic tidy-up (round 3): bigger text, live home widget, library and problem page fixes, profile photo and details, path/module header, tidy screens across the site | done | 0.6.0 |
 | Desktop redesign (rounds 4-6): title and centred search in the top bar, inner side menu attached to the sidebar in every area, academies inside the path, merged arena, home dashboard, WhatsApp-style chat, settings and profile in one page, Git CI/CD lesson | done | 0.7.0 |
 | Round 7/8 desktop redesign from the approved mockups: filter bars on top, resizable side menus with no titles, third-rail lists, learning map rail, panes as the only scroll, home dashboard pane, WhatsApp-style interview practice, org chart with department chips and person pane, progress top tabs, friends with leaderboard periods, one hub story page | done | 0.8.0 |
+| Round 9: the live site matched to the approved round-7 mockups: 14px desktop text, rows of cards and boxes that always fill the width, side menus and rails as rounded boxes with a drag footer, scrollbars on the right, one-line filter bars, colour tiles by kind, pane header rows, full breadcrumbs in the top bar | done | 0.9.0 |
 
 The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
 
