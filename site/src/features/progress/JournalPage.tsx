@@ -2,58 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { BookX, CalendarDays, ListChecks } from 'lucide-react';
 import { AppLink, Badge, EmptyState, IsoNode, SkeletonBlock, cn } from '@/ui';
 import { Panel as Card } from '@/ui/Panel';
-import { supabase } from '@/platform/client';
-import { useAuth } from '@/platform/auth/store';
-import { queue, usePendingCount } from '@/platform/progress/store';
 import { content } from '@/features/lesson/content';
 import type { Lesson } from '@/features/lesson/types';
 import { ProgressFrame } from './ProgressFrame';
 import { useIndex } from './hooks';
-import { byDay, mistakesFrom, type Mistake } from './lib/journal';
+import { byDay, type Mistake } from './lib/journal';
+import { useLearningLog } from './lib/useLearningLog';
 import { activityByDay, heatmap, recentDays, type HeatCell } from './lib/activity';
 import { useRange } from './lib/range';
-
-type Row = Parameters<typeof mistakesFrom>[0][number];
-
-/** How far back the learning journal reads: the longest range (12 weeks) plus the days of the current week. */
-const LOOKBACK_DAYS = 12 * 7 + 7;
-
-/** The progress log of this learner (server rows when signed in, this device's queue otherwise): their wrong answers and a count of what they did each day. */
-function useLearningLog() {
-  const auth = useAuth();
-  const pending = usePendingCount();
-  const [rows, setRows] = useState<{ user: string; list: Row[] } | null>(null);
-  const [failed, setFailed] = useState<string | null>(null);
-  const userId = auth.status === 'authed' ? auth.userId : null;
-  useEffect(() => {
-    if (!userId) return;
-    let live = true;
-    const since = new Date(Date.now() - LOOKBACK_DAYS * 86_400_000).toISOString();
-    void Promise.resolve(
-      supabase
-        .from('progress_events')
-        .select('kind, ref_id, payload, occurred_at')
-        .eq('user_id', userId)
-        .gte('occurred_at', since)
-        .order('occurred_at', { ascending: false })
-        .limit(3000),
-    ).then((r) => {
-      if (!live) return;
-      if (r.error) setFailed(userId);
-      else setRows({ user: userId, list: (r.data ?? []) as unknown as Row[] });
-    });
-    return () => {
-      live = false;
-    };
-  }, [userId, pending]);
-  // signed out: the events of this device, read on every render of a change in the queue (no effect needed)
-  const local = useMemo(() => (userId || auth.status === 'loading' ? [] : [...queue.all()]), [userId, auth.status, pending]); // eslint-disable-line react-hooks/exhaustive-deps
-  const ready = userId ? rows?.user === userId : auth.status !== 'loading';
-  const status = userId && failed === userId ? ('error' as const) : ready ? ('ready' as const) : ('loading' as const);
-  const events = useMemo(() => (ready ? (userId ? (rows?.user === userId ? rows.list : []) : local) : []), [ready, userId, rows, local]);
-  const mistakes = useMemo(() => mistakesFrom(events), [events]);
-  return { status, mistakes, events };
-}
 
 /** The question behind a quiz mistake: its text and the right answer with the reason. Loaded only when the row is opened. */
 function QuizDetail({ lesson, question }: { lesson: string; question: string }) {
@@ -109,7 +65,7 @@ function MistakeRow({ m, title }: { m: Mistake; title: (id: string) => string })
   );
 }
 
-const CELL = ['bg-fill', 'bg-pri/20', 'bg-pri/45', 'bg-pri/70', 'bg-pri'] as const;
+const CELL = ['bg-fill-2', 'bg-pri/20', 'bg-pri/45', 'bg-pri/70', 'bg-pri'] as const;
 const LEVEL_WORD = ['אין פעילות', 'מעט פעילות', 'פעילות בינונית', 'הרבה פעילות', 'המון פעילות'] as const;
 
 /** The activity map: one square a day, a column a week (Sunday on top), the colour for how much happened. */
@@ -117,10 +73,10 @@ function Heat({ columns }: { columns: HeatCell[][] }) {
   const active = columns.flat().filter((c) => c.count > 0).length;
   return (
     <div className="grid gap-2">
-      <div role="img" aria-label={`ב-${active} ימים מתוך ${columns.length * 7} הייתה פעילות`} className="grid w-fit max-w-full grid-flow-col grid-rows-7 gap-1 justify-self-center overflow-x-auto" dir="ltr" style={{ gridTemplateColumns: `repeat(${columns.length}, auto)` }}>
+      <div role="img" aria-label={`ב-${active} ימים מתוך ${columns.length * 7} הייתה פעילות`} className="grid w-full grid-flow-col grid-rows-7 gap-1" dir="ltr" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
         {columns.flatMap((col) =>
           col.map((c) => (
-            <span key={c.day} title={c.future ? undefined : `${c.day}: ${LEVEL_WORD[c.level]}${c.count ? ` (${c.count})` : ''}`} className={cn('block size-5 rounded-sm', c.future ? 'bg-transparent' : CELL[c.level])} />
+            <span key={c.day} title={c.future ? undefined : `${c.day}: ${LEVEL_WORD[c.level]}${c.count ? ` (${c.count})` : ''}`} className={cn('block h-4 rounded-sm', c.future ? 'bg-transparent' : CELL[c.level])} />
           )),
         )}
       </div>
@@ -156,11 +112,11 @@ export default function JournalPage() {
   else
     body = (
       <>
-        <Card title={`פעילות ב-${range} השבועות האחרונים`} icon={<CalendarDays />}>
+        <Card title={`פעילות ב-${range} השבועות האחרונים`} icon={<CalendarDays />} tone="green">
           <Heat columns={columns} />
         </Card>
         <div className="grid items-start gap-4 @q-sm:grid-cols-2">
-          <Card title="השבוע" icon={<ListChecks />} bodyClassName="grid gap-2">
+          <Card title="השבוע" icon={<ListChecks />} tone="blue" bodyClassName="grid gap-2">
             {days.length === 0 ? (
               <p className="m-0 text-sm text-t2">עוד אין פעילות בשבוע האחרון. שיעור, תרגיל או חזרה יופיעו כאן.</p>
             ) : (
@@ -175,6 +131,7 @@ export default function JournalPage() {
           <Card
             title="טעויות אחרונות"
             icon={<BookX />}
+            tone="red"
             info="הטעויות הן החומר הכי יעיל ללמידה. כאן הן מסודרות לפי יום, עם התשובה הנכונה והסיבה. היומן מראה עד 100 טעויות אחרונות."
             infoLabel="על יומן הטעויות"
             bodyClassName="grid gap-4"

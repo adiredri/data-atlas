@@ -1,9 +1,8 @@
 import { useMemo, type ReactNode } from 'react';
 import { BookOpen, Building2, CircleCheck, Database, FileCode2, GitBranch, Mic, Target, Workflow, Mic as MicIcon } from 'lucide-react';
-import { AppLink, IconEnter, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
-import { cn } from '@/ui/cn';
+import { AppLink, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
 import { Chip } from '@/ui/Chip';
-import { PagePane } from '@/ui/Panel';
+import { Panel, PagePane } from '@/ui/Panel';
 import { SectionTitle, Tag, Tile, type TileTone } from '@/ui/kit';
 import { useAuth } from '@/platform/auth/store';
 import { content } from '@/features/lesson/content';
@@ -17,6 +16,7 @@ import { SignInNotice } from '@/features/progress/parts';
 import { LiveWidget } from './LiveWidget';
 import { Dashboard, STAT_ICONS } from './Dashboard';
 import { LastLessonsCard, NextReviewCard, StreakCalendar, WeakSpotsCard } from './HomeWidgets';
+import { areaBars } from './areaBars';
 import { Reveal } from './Reveal';
 import { greeting, useDaily, useWeek } from './useHomeData';
 
@@ -30,15 +30,6 @@ function useAreaCounts(): Record<string, number> {
     for (const [k, v] of Object.entries(a)) out[k] = v?.count ?? 0;
     return out;
   }, [res]);
-}
-
-function ChevronRow({ children, to, className, chevron = true }: { children: ReactNode; to: string; className?: string; chevron?: boolean }) {
-  return (
-    <AppLink to={to} className={cn('flex items-center gap-3.5 rounded-xl bg-s1 p-4 text-t1 no-underline shadow-1 motion-spring hover-lift lg:p-4', className)}>
-      {children}
-      {chevron && <IconEnter className="size-5 shrink-0 text-t3" />}
-    </AppLink>
-  );
 }
 
 interface AreaDef {
@@ -86,10 +77,10 @@ export default function HomePage() {
 
   return (
     <PagePane>
-    <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-6 lg:gap-7">
+    <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-4">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 max-lg:rounded-lg max-lg:border max-lg:border-bd max-lg:bg-s1 max-lg:px-5 max-lg:py-4 max-lg:shadow-1">
         <div className="grid min-w-0 flex-1 basis-80 gap-1">
-          <h1 className="text-sm font-medium text-t2 lg:text-xl lg:font-bold lg:tracking-tight lg:text-t1">
+          <h1 className="text-sm font-medium text-t2 lg:text-xl lg:font-semibold lg:tracking-tight lg:text-t1">
             {greeting(now)}
             {first && (
               <>
@@ -97,8 +88,10 @@ export default function HomePage() {
               </>
             )}
           </h1>
-          <p className="text-sm text-t2 max-lg:hidden">
-            <IsoNode>כל עולם הנתונים על גבי פרויקט אמיתי: עמלות סוכני ביטוח, מהקליטה ועד הדשבורד.</IsoNode>
+          <p className="text-sm max-lg:hidden">
+            <AppLink to={due > 0 ? '/progress/review' : '/path'} className="text-t2 no-underline hover:text-pri-ink hover:underline">
+              {auth.status === 'authed' ? `ממשיכים מאיפה שעצרת. היום: ${due > 0 ? `${due} חזרות ו` : ''}שיעור אחד במסלול.` : 'כל עולם הנתונים על גבי פרויקט אמיתי: עמלות סוכני ביטוח, מהקליטה ועד הדשבורד.'}
+            </AppLink>
           </p>
         </div>
         {auth.status === 'authed' && (
@@ -117,8 +110,8 @@ export default function HomePage() {
 
       <Reveal>
         <div className="cq">
-          <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-4 @q-md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-            <ContinueCard className="flex flex-col justify-center" />
+          <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-3 cq-wide:grid-cols-2">
+            <ContinueCard compact />
             <LiveWidget streak={data.streak} best={data.streakBest} bars={bars} challenge={daily.challenge} term={daily.term} />
           </section>
         </div>
@@ -141,67 +134,54 @@ export default function HomePage() {
                 <WeakSpotsCard />
                 <NextReviewCard />
                 <LastLessonsCard />
+                {daily.challenge && (
+                  <Panel title="אתגר היום" icon={<Target />} tone="red">
+                    <AppLink to={`/arena/${daily.challenge.id}`} className="grid gap-1.5 text-t1 no-underline">
+                      <b className="line-clamp-2">
+                        <Ltr>{String(daily.challenge.number).padStart(3, '0')}</Ltr> · <IsoNode>{daily.challenge.title}</IsoNode>
+                      </b>
+                      <span>
+                        <Tag tone={daily.challenge.difficulty === 'easy' ? 'green' : daily.challenge.difficulty === 'hard' ? 'red' : 'orange'}>
+                          {daily.challenge.difficulty === 'easy' ? 'קל' : daily.challenge.difficulty === 'hard' ? 'קשה' : 'בינוני'}
+                        </Tag>
+                      </span>
+                    </AppLink>
+                  </Panel>
+                )}
+                {daily.term && (
+                  <Panel title="מושג היום" icon={<BookOpen />} tone="pink">
+                    <AppLink to={`/term/${daily.term.id}`} className="grid gap-1 text-t1 no-underline">
+                      <b className="line-clamp-1">
+                        <IsoNode>{daily.term.en}</IsoNode>
+                      </b>
+                      <span className="line-clamp-3 text-sm text-t2">
+                        <IsoNode>{daily.term.short}</IsoNode>
+                      </span>
+                    </AppLink>
+                  </Panel>
+                )}
+                <Panel title="שאלת ראיון" icon={<MicIcon />} tone="orange">
+                  <AppLink to="/interview" className="grid gap-1 text-t1 no-underline">
+                    <b>תרגול שאלות ראיון</b>
+                    <span className="text-sm text-t2">שאלות קצרות מראיונות אמיתיים, עם תשובה לדוגמה.</span>
+                  </AppLink>
+                </Panel>
+                <Panel title="הפרויקט" icon={<CircleCheck />} tone="green">
+                  <AppLink to="/hub" className="grid gap-1 text-t1 no-underline">
+                    <b>מה רץ אצלנו בלילה</b>
+                    <span className="text-sm text-t2">הטבלאות, הריצות וההחלטות של פרויקט העמלות.</span>
+                  </AppLink>
+                </Panel>
                 <StreakCalendar />
               </>
             }
-            bars={[
-              { label: 'מסלול', percent: pathPct, tone: 'bg-sys-blue' },
-              { label: 'SQL', percent: sqlPct, tone: 'bg-sys-indigo' },
-              { label: 'Python', percent: pyPct, tone: 'bg-sys-green' },
-              { label: 'Git', percent: gitPct, tone: 'bg-sys-red' },
-            ]}
+            bars={areaBars(pathPct, sqlPct, pyPct, gitPct)}
           />
         </div>
       </Reveal>
 
       <Reveal>
-        <section aria-labelledby="today-title" className="grid gap-4">
-          <SectionTitle id="today-title">היום</SectionTitle>
-          <div className="grid-fit card-md !items-start">
-            {daily.challenge && (
-              <ChevronRow to={`/arena/${daily.challenge.id}`}>
-                <Tile icon={<Target />} tone="orange" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-t2">אתגר היום</p>
-                  <p className="line-clamp-2 font-bold">
-                    <Ltr>{String(daily.challenge.number).padStart(3, '0')}</Ltr> · <IsoNode>{daily.challenge.title}</IsoNode>
-                  </p>
-                  <div className="mt-1.5 flex gap-1.5">
-                    <Tag tone={daily.challenge.difficulty === 'easy' ? 'green' : daily.challenge.difficulty === 'hard' ? 'red' : 'orange'}>
-                      {daily.challenge.difficulty === 'easy' ? 'קל' : daily.challenge.difficulty === 'hard' ? 'קשה' : 'בינוני'}
-                    </Tag>
-                  </div>
-                </div>
-              </ChevronRow>
-            )}
-            {daily.term && (
-              <ChevronRow to={`/term/${daily.term.id}`}>
-                <Tile icon={<BookOpen />} tone="pink" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-t2">מושג היום</p>
-                  <p className="line-clamp-2 font-bold">
-                    <IsoNode>{daily.term.en}</IsoNode>
-                  </p>
-                  <p className="line-clamp-3 max-w-find text-sm text-t2">
-                    <IsoNode>{daily.term.short}</IsoNode>
-                  </p>
-                </div>
-              </ChevronRow>
-            )}
-            <ChevronRow to="/hub">
-              <Tile icon={<CircleCheck />} tone="green" />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-t2">הפרויקט</p>
-                <p className="line-clamp-2 font-bold">מה רץ אצלנו בלילה</p>
-                <p className="line-clamp-2 max-w-find text-sm text-t2">הטבלאות, הריצות וההחלטות של פרויקט העמלות</p>
-              </div>
-            </ChevronRow>
-          </div>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section aria-labelledby="areas-title" className="grid gap-3">
+        <section aria-labelledby="areas-title" className="grid gap-3 lg:hidden">
           <SectionTitle id="areas-title">התחומים שלך</SectionTitle>
           <div className="cq">
             <ul className="m-0 grid-auto list-none items-stretch p-0 card-tile max-sm:grid-cols-2 sm:grid-cols-3 cq-ultra:grid-cols-9">
@@ -223,21 +203,6 @@ export default function HomePage() {
                 );
               })}
             </ul>
-          </div>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section aria-labelledby="foryou-title" className="grid gap-3">
-          <SectionTitle id="foryou-title">בשבילך</SectionTitle>
-          <div className="grid-fit card-xl !items-start">
-            <ChevronRow to="/interview">
-              <Tile icon={<MicIcon />} tone="red" />
-              <div className="min-w-0 flex-1">
-                <b className="block">שאלת ראיון</b>
-                <p className="max-w-find text-sm text-t2">תרגול קצר של שאלות מראיונות אמיתיים</p>
-              </div>
-            </ChevronRow>
           </div>
         </section>
       </Reveal>

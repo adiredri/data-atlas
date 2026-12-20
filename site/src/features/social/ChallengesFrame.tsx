@@ -1,7 +1,8 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { CalendarDays, Send, Timer } from 'lucide-react';
-import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
+import { SegmentedControl } from '@/ui';
+import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { ListRail, type RailItem } from '@/ui/ListRail';
 import { loadChallenges } from './api';
 import { SocialPage } from './Frame';
@@ -85,7 +86,7 @@ export function ChallengesFrame({ f, data, title, lead, back, activeId, children
       tone: r.c.kind === 'weekly' ? 'orange' : r.c.kind === 'race' ? 'red' : 'blue',
       to: `/friends/challenges/${r.c.id}${state ? `?s=${state}` : ''}`,
     }));
-  const rail = <ListRail id="challenges-list" label="האתגרים שלי" searchable items={items} {...(activeId ? { activeId } : {})} empty={rows.length === 0 ? 'עוד אין אתגרים' : 'אין אתגרים במצב הזה'} />;
+  const rail = <ListRail id="challenges-list" label="האתגרים שלי" searchable wrapLabels items={items} {...(activeId ? { activeId } : {})} empty={rows.length === 0 ? 'עוד אין אתגרים' : 'אין אתגרים במצב הזה'} />;
   const setState = (next: StateId | null) =>
     setParams(
       (p) => {
@@ -99,11 +100,12 @@ export function ChallengesFrame({ f, data, title, lead, back, activeId, children
   const bar = (
     <FilterBar id="challenges" label="סינון אתגרים" count={state ? 1 : 0} summary={STATES.find((s) => s.id === state)?.label} onClear={() => setState(null)} end={<span role="status" className="px-2 text-sm text-t2 tabular-nums">{items.length} אתגרים</span>}>
       <FilterField label="מצב">
-        {STATES.map((s) => (
-          <ToggleChip key={s.id} pressed={state === s.id} onPressedChange={(on) => setState(on ? s.id : null)}>
-            {s.label}
-          </ToggleChip>
-        ))}
+        <SegmentedControl
+          label="מצב האתגרים"
+          value={state ?? 'all'}
+          onValueChange={(v) => setState(v === 'all' ? null : (v as StateId))}
+          items={[{ value: 'all', label: 'הכול' }, ...STATES.map((s) => ({ value: s.id, label: s.label }))]}
+        />
       </FilterField>
     </FilterBar>
   );

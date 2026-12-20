@@ -2,7 +2,8 @@ import { ArrowRight, Briefcase, Clock, ExternalLink, FileText, Lightbulb, ListOr
 import { AppLink, Badge, Callout, CardShell, IsoNode, Ltr, useDevice } from '@/ui';
 import { ListRail } from '@/ui/ListRail';
 import { LINK_PILL, NotFound, OrgPage, Section } from './OrgFrame';
-import { Box, BoxGrid, Calm, EntryHeader, Lines, MEETING_ICON, ShellData, toneAt } from './OrgWindow';
+import { PaneHeader } from '@/ui/PaneHeader';
+import { Box, BoxGrid, Calm, Lines, MEETING_ICON, ShellData, toneAt } from './OrgWindow';
 import { SpeakButton } from './speech';
 import { useOrg } from './data';
 import type { Params } from '@/app/router';
@@ -122,6 +123,7 @@ function MeetingsWindow({ slug }: { slug?: string | undefined }) {
         const idx = slug === undefined ? 0 : org.meetings.findIndex((x) => x.slug === slug);
         const m = org.meetings[idx];
         return {
+          bar: m ? { label: m.he, crumbs: [{ label: 'ישיבות', to: '/org/meetings' }] } : undefined,
           rail: (
             <ListRail
               id="org-meetings"
@@ -136,19 +138,20 @@ function MeetingsWindow({ slug }: { slug?: string | undefined }) {
             <NotFound what="את הפגישה" />
           ) : (
             <article key={m.slug} className="grid min-w-0 content-start gap-3">
-              <EntryHeader
+              <PaneHeader
+                as="h2"
                 icon={MEETING_ICON[m.slug] ?? <Users />}
                 tone={toneAt(idx)}
                 title={m.he}
-                subtitle={<IsoNode>{m.purpose}</IsoNode>}
-                tags={
+                sub={<IsoNode>{m.purpose}</IsoNode>}
+                meta={
                   <>
                     <Badge tone="ok"><span className="inline-flex items-center gap-1"><Clock aria-hidden="true" className="size-3.5" /><IsoNode>{m.minutes}</IsoNode></span></Badge>
                     <Badge><Ltr>{m.en}</Ltr></Badge>
                   </>
                 }
               />
-              <BoxGrid>
+              <BoxGrid cols={2} min="17rem">
                 <Box title="מי משתתף" icon={<Users />} tone="purple"><Calm>{m.participants}</Calm></Box>
                 <Box title="מה מביאים" icon={<Briefcase />} tone="blue"><Lines items={m.bring} /></Box>
                 <Box title="איך מנהלים" icon={<ListOrdered />} tone="teal"><Lines items={m.how_to_run} numbered /></Box>

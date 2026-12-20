@@ -1,16 +1,17 @@
-import type { CSSProperties, ReactNode, Ref, RefObject } from 'react';
-import { BarChart3, Briefcase, CalendarRange, ClipboardList, Code2, Database, FileText, Handshake, Landmark, Languages, Lightbulb, ListChecks, MessagesSquare, Network, PencilRuler, Presentation, RotateCcw, Rocket, Route, Scale, SearchCheck, Server, Star, Sunrise, UserRound, UserSearch, Workflow, CircleDollarSign, KanbanSquare } from 'lucide-react';
-import { EmptyState, IsoNode, NavTile, Page, SkeletonBlock, cn, type NavTone } from '@/ui';
+import type { ReactNode, Ref, RefObject } from 'react';
+import { ClipboardCheck, BarChart3, Briefcase, CalendarRange, ClipboardList, Code2, Database, FileText, Handshake, Landmark, Languages, Lightbulb, ListChecks, MessagesSquare, Network, PencilRuler, Presentation, RotateCcw, Rocket, Route, Scale, SearchCheck, Server, Star, Sunrise, UserRound, UserSearch, Workflow, CircleDollarSign, KanbanSquare } from 'lucide-react';
+import { EmptyState, IsoNode, Page, SkeletonBlock, cn, type NavTone } from '@/ui';
+import { Panel } from '@/ui/Panel';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { EntryHeader as SharedEntryHeader } from '@/ui/EntryHeader';
 import { RailPane } from '@/ui/ListRail';
+import { useBarTitle, type BarCrumb } from '@/app/barTitle';
 import type { Loaded } from './data';
 
 /** The eight parts of the org world, as the rows of the second menu (round 8, T5). English has its four parts as children. */
 export type OrgSection = 'chart' | 'roles' | 'meetings' | 'documents' | 'templates' | 'journey' | 'jobs' | 'english';
 
 export const ENGLISH_PARTS = [
-  { id: 'en-level', label: 'מבחן רמה' },
   { id: 'en-pron', label: 'הגייה' },
   { id: 'en-friends', label: 'חברים מטעים' },
   { id: 'en-scen', label: 'תרגול שיחה' },
@@ -33,6 +34,7 @@ function orgItems(onEnglish: boolean): SideItem[] {
       tone: 'pink',
       children: ENGLISH_PARTS.map((p) => ({ id: p.id, label: p.label, ...(onEnglish ? {} : { to: `/org/english#${p.id}` }) })),
     },
+    { id: 'en-level', label: 'מבחן רמה', icon: <ClipboardCheck />, tone: 'blue', ...(onEnglish ? {} : { to: '/org/english#en-level' }) },
   ];
 }
 
@@ -48,6 +50,8 @@ export const DIVISION_UI: Record<string, { icon: ReactNode; tone: NavTone }> = {
   legal: { icon: <Scale />, tone: 'purple' },
   it: { icon: <Server />, tone: 'navy' },
 };
+/** The short names of the department chips (the mockup bar: one row, every chip a word). */
+export const DIVISION_SHORT: Record<string, string> = { exec: 'הנהלה', product: 'מוצר', rnd: 'פיתוח', data: 'דאטה', delivery: 'מסירה', business: 'עסקים', finance: 'כספים', legal: 'ציות', it: 'IT' };
 export const divisionUi = (id: string) => DIVISION_UI[id] ?? { icon: <Workflow />, tone: 'navy' as NavTone };
 
 /** Rows of the lists cycle through the sidebar colours. */
@@ -87,6 +91,7 @@ export function OrgLayout({
   bare = false,
   contentClassName,
   scrollSpy,
+  bar,
 }: {
   section: OrgSection;
   title: string;
@@ -102,7 +107,10 @@ export function OrgLayout({
   contentClassName?: string;
   /** a page with sections that scroll: the content container; the menu follows the scroll */
   scrollSpy?: RefObject<HTMLElement | null>;
+  /** the top-bar title of an entry page (its name) and the list it belongs to */
+  bar?: { label: string; crumbs?: BarCrumb[] };
 }) {
+  useBarTitle(bar?.label, bar?.crumbs);
   return (
     <Page kind="split" className="pb-6 lg:pb-0">
       <h1 className="sr-only">{title}</h1>
@@ -113,7 +121,7 @@ export function OrgLayout({
         {...(contentClassName ? { contentClassName } : {})}
         {...(filters ? { filters } : {})}
         {...(rail ? { rail } : {})}
-        menu={<InnerSideMenu id="org" label="עולם הארגון" width="14rem" items={orgItems(Boolean(scrollSpy))} {...(scrollSpy ? { scrollRoot: scrollSpy } : { activeId: section })} />}
+        menu={<InnerSideMenu id="org" label="עולם הארגון" width="14rem" items={orgItems(Boolean(scrollSpy))} {...(scrollSpy ? { scrollRoot: scrollSpy, defaultOpen: ['english'] } : { activeId: section })} />}
       >
         {children}
       </RailPane>
@@ -122,11 +130,11 @@ export function OrgLayout({
 }
 
 /** The data gate for the layout: while loading or failed, the menu of sections is still there. */
-export function ShellData<T>({ state, children, ...shell }: { state: Loaded<T>; children: (data: T) => { rail?: ReactNode; filters?: ReactNode; content: ReactNode } } & Omit<Parameters<typeof OrgLayout>[0], 'children' | 'rail' | 'filters'>) {
+export function ShellData<T>({ state, children, ...shell }: { state: Loaded<T>; children: (data: T) => { rail?: ReactNode; filters?: ReactNode; content: ReactNode; bar?: { label: string; crumbs?: BarCrumb[] } } } & Omit<Parameters<typeof OrgLayout>[0], 'children' | 'rail' | 'filters'>) {
   if (state.status === 'ready') {
-    const { rail, filters, content } = children(state.data);
+    const { rail, filters, content, bar } = children(state.data);
     return (
-      <OrgLayout {...shell} {...(rail ? { rail } : {})} {...(filters ? { filters } : {})}>
+      <OrgLayout {...shell} {...(rail ? { rail } : {})} {...(filters ? { filters } : {})} {...(bar ? { bar } : {})}>
         {content}
       </OrgLayout>
     );
@@ -147,30 +155,17 @@ export function EntryHeader(props: Omit<Parameters<typeof SharedEntryHeader>[0],
   return <SharedEntryHeader as="h2" {...props} />;
 }
 
-/** A box of an entry: a grey band with a small colour tile and the title, then the body. Only as tall as its content (G3). */
+/** A box of an entry: the shared `Panel` (round 9, G9) with a colour tile in its header. Only as tall as its content. */
 export function Box({ title, icon, tone = 'navy', children, className, bodyClassName, spy }: { title: string; icon: ReactNode; tone?: NavTone; children: ReactNode; className?: string; bodyClassName?: string; /** the id a scroll-spy menu follows */ spy?: string }) {
   return (
-    <section aria-label={title} data-spy={spy} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
-      <header className="flex min-h-10 items-center gap-2 border-b border-bd bg-fill-2 px-3 py-1.5">
-        <NavTile tone={tone} className="size-6 rounded-sm [&_svg]:size-3.5">{icon}</NavTile>
-        <h3 className="m-0 min-w-0 flex-1 truncate text-base font-semibold">{title}</h3>
-      </header>
-      <div className={cn('p-3', bodyClassName)}>{children}</div>
-    </section>
+    <Panel title={title} icon={icon} tone={tone} className={className} bodyClassName={cn('p-3', bodyClassName)} {...(spy ? { spy } : {})}>
+      {children}
+    </Panel>
   );
 }
 
-/** Boxes in as many columns as fit; each box keeps its own height (items start at the top, nothing is stretched). */
-export function BoxGrid({ min = '19rem', children, className }: { min?: string; children: ReactNode; className?: string }) {
-  const style: CSSProperties = { gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}), 1fr))` };
-  return (
-    <div style={style} className={cn('grid min-w-0 items-start gap-3', className)}>
-      {children}
-    </div>
-  );
-}
-/** A box that takes the whole row of a `BoxGrid`. */
-export const FULL_ROW: CSSProperties = { gridColumn: '1 / -1' };
+/** Boxes side by side in as many columns as fit (the shared `BoxGrid`); `Wide` takes a whole row. */
+export { BoxGrid, Wide } from '@/ui/BoxGrid';
 
 /** Calm body text of a box. */
 export const Calm = ({ children }: { children: ReactNode }) => <p className="m-0 text-md leading-relaxed text-t1"><IsoNode>{children}</IsoNode></p>;

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Clock, Layers, Play } from 'lucide-react';
 import { AppLink, Button, IconForward, IsoNode, ProgressRing, SkeletonBlock } from '@/ui';
+import { Panel } from '@/ui/Panel';
 import { Segs, Surface, Tile } from '@/ui/kit';
 import { content } from '@/features/lesson/content';
 import { useAsync } from '@/features/lesson/hooks';
@@ -83,13 +84,25 @@ const LABEL = { resume: 'להמשיך מאיפה שעצרת', next: 'השיעו�
 const BUTTON = { resume: 'המשך לשיעור', next: 'התחל שיעור', start: 'התחל שיעור' } as const;
 
 /** The first-class "continue where I left off" card (kit K-13): tile, title, segments under the text, a big ring at the left end, a calm button. */
-export function ContinueCard({ className }: { className?: string }) {
+export function ContinueCard({ className, compact }: { className?: string; /** home (round 9): a Panel with a one-row body (tile, title, segments, one short button) about 110px tall */ compact?: boolean }) {
   const { status, target } = useContinue();
   const pointer = usePointer();
   const mods = useAsync(() => content.modules(), 'modules');
   const state = useProgress();
   if (status === 'loading') return <SkeletonBlock lines={3} />;
   if (!target) {
+    if (compact) {
+      return (
+        <Panel title="להמשיך מאיפה שעצרת" icon={<Play />} tone="navy" className={className}>
+          <p className="m-0 text-sm text-t2">
+            <IsoNode>עוד אין שיעור להמשיך. פתחו את המסלול ובחרו שיעור ראשון.</IsoNode>{' '}
+            <AppLink to="/path" className="font-semibold text-pri-ink">
+              למסלול
+            </AppLink>
+          </p>
+        </Panel>
+      );
+    }
     return (
       <Surface className={className}>
         <p className="text-base text-t2">
@@ -106,6 +119,33 @@ export function ContinueCard({ className }: { className?: string }) {
   const done = lessons.filter((l) => state.lessons[l.id]?.completed).length;
   const minutes = lessons[idx]?.minutes;
   const n = lessons.length;
+  if (compact) {
+    return (
+      <Panel title={LABEL[target.kind]} icon={<Play />} tone="navy" className={className} bodyClassName="grid gap-2.5">
+        <div className="flex items-center gap-3">
+          <Tile icon={<Layers />} tone="teal" size="l" />
+          <div className="grid min-w-0 flex-1 gap-1.5">
+            <div className="min-w-0">
+              <h3 className="m-0 truncate text-base font-semibold leading-snug">
+                <IsoNode>{target.title}</IsoNode>
+              </h3>
+              <p className="m-0 truncate text-sm text-t2">
+                <IsoNode>{target.moduleTitle}</IsoNode>
+                {n > 0 && ` · שיעור ${idx + 1} מתוך ${n}`}
+                {minutes ? ` · בערך ${minutes} דק׳` : ''}
+              </p>
+            </div>
+            {n > 0 && <Segs total={n} done={done} />}
+          </div>
+          <AppLink to={`/lesson/${target.lessonId}`} className="shrink-0 no-underline">
+            <Button variant="secondary" size="sm" tabIndex={-1} icon={<IconForward className="size-4" />}>
+              {BUTTON[target.kind]}
+            </Button>
+          </AppLink>
+        </div>
+      </Panel>
+    );
+  }
   return (
     <Surface className={className}>
       <div className="grid gap-3.5">

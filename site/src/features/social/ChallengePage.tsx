@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Flag, Play, Swords, Trophy, X } from 'lucide-react';
-import { AppLink, Badge, Button, CodePanel, EmptyState, IsoNode, SkeletonBlock, useToast } from '@/ui';
+import { AppLink, Button, CodePanel, EmptyState, SkeletonBlock, useToast } from '@/ui';
 import type { Params } from '@/app/router';
 import { answerChallenge, errorText, finishEntry, loadChallenge, loadSolutions, markReady, measureServerOffset } from './api';
 import { problemLink } from './challenge';
+import { ChallengeSummary } from './ChallengeSummary';
 import { ChallengesFrame, KIND_HE, useChallengeData } from './ChallengesFrame';
-import { Panel, PersonLine, Section } from './Frame';
+import { Panel, Section } from './Frame';
 import { useFriends, usePeople, useQuery, useRealtime } from './hooks';
 import { clock, entryOf, outcome, OUTCOME_HE, raceClock, type Outcome } from './lib/race';
-import { useProblems } from './names';
+import { useProblems, type ProblemInfo } from './names';
+import { useBarTitle } from '@/app/barTitle';
 import type { ChallengeRow, EntryRow, SolutionRow } from './types';
 
 export default function ChallengePage({ params }: { params: Params }) {
@@ -21,6 +23,8 @@ export default function ChallengePage({ params }: { params: Params }) {
   const people = usePeople(ids);
   const { problems } = useProblems();
   const list = useChallengeData(f);
+  const shown = q.status === 'ready' && q.value.challenge ? problems.find((p) => p.id === q.value.challenge!.problem_id) : undefined;
+  useBarTitle(shown && q.status === 'ready' && q.value.challenge ? (q.value.challenge.kind === 'weekly' ? `אתגר השבוע: ${shown.number}` : `${KIND_HE[q.value.challenge.kind]}: ${shown.number}`) : undefined, [{ label: 'אתגרים', to: '/friends/challenges' }]);
   return (
     <ChallengesFrame f={f} data={list.status === 'ready' ? list.value : undefined} activeId={id} title="אתגר" back="/friends/challenges" lead="התוצאות מחושבות מהנתונים שנשמרים בשרת, כך ששני הצדדים רואים אותו דבר.">
       {f.status === 'loading' || q.status === 'loading' ? (
@@ -46,7 +50,7 @@ function useNow(active: boolean, offset: number): number {
   return now + offset;
 }
 
-function View({ ch, entries, me, people, problem, reload }: { ch: ChallengeRow; entries: EntryRow[]; me: string; people: ReturnType<typeof usePeople>; problem: { number: number; title: string; difficulty: string } | undefined; reload: () => void }) {
+function View({ ch, entries, me, people, problem, reload }: { ch: ChallengeRow; entries: EntryRow[]; me: string; people: ReturnType<typeof usePeople>; problem: ProblemInfo | undefined; reload: () => void }) {
   const { show } = useToast();
   const mine = entryOf(entries, me);
   const [offset, setOffset] = useState(0);
@@ -89,25 +93,26 @@ function View({ ch, entries, me, people, problem, reload }: { ch: ChallengeRow; 
 
   return (
     <>
-      <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Badge tone="brand">{KIND_HE[ch.kind]}</Badge>
-          {ch.title && ch.kind !== 'weekly' && <span className="text-sm text-t2">{ch.title}</span>}
-        </div>
-        <h2 className="m-0 text-lg font-semibold">
-          <IsoNode>{label}</IsoNode>
-        </h2>
-        {ch.kind !== 'weekly' && (
-          <div className="grid gap-2">
-            {entries.map((e) => (
-              <div key={e.user_id} className="flex flex-wrap items-center justify-between gap-2">
-                <PersonLine person={people.get(e.user_id)} />
-                <EntryBadge e={e} />
-              </div>
-            ))}
-          </div>
-        )}
-      </Panel>
+      <ChallengeSummary
+        ch={ch}
+        entries={entries}
+        me={me}
+        people={people}
+        problem={problem}
+        now={now}
+        hideOthers={ch.kind === 'weekly'}
+        {...(mine?.status === 'accepted' && !racing
+          ? {
+              action: (
+                <AppLink to={problemLink(ch.problem_id, ch.id)} className="no-underline">
+                  <Button size="sm" tabIndex={-1} icon={<Play className="size-4" aria-hidden="true" />}>
+                    להמשיך
+                  </Button>
+                </AppLink>
+              ),
+            }
+          : {})}
+      />
 
       {mine?.status === 'invited' && (
         <Panel role="status">
@@ -141,17 +146,10 @@ function View({ ch, entries, me, people, problem, reload }: { ch: ChallengeRow; 
         </Panel>
       )}
 
-      {ch.kind === 'weekly' ? <WeeklyResults ch={ch} entries={entries} me={me} people={people} finished={finished} /> : out.decided && <Result out={out} me={me} people={people} />}
+      {ch.kind !== 'weekly' && out.decided && <Result out={out} me={me} people={people} />}
       {finished && (ch.kind === 'weekly' ? others.some((e) => e.status === 'finished') : out.decided) && <Solutions ch={ch} entries={entries} me={me} people={people} />}
     </>
   );
-}
-
-function EntryBadge({ e }: { e: EntryRow }) {
-  if (e.status === 'invited') return <Badge>ממתין לתשובה</Badge>;
-  if (e.status === 'declined') return <Badge tone="bad">דחה</Badge>;
-  if (e.status === 'accepted') return <Badge tone="level">{e.attempts > 0 ? `${e.attempts} ניסיונות` : 'בדרך'}</Badge>;
-  return <Badge tone={e.passed ? 'ok' : 'neutral'}>{e.passed ? `פתר · ${e.attempts} ניסיונות${e.solve_ms !== null ? ` · ${clock(e.solve_ms)}` : ''}` : 'לא פתר'}</Badge>;
 }
 
 function RacePanel({ ch, rc, mine, busy, onReady, label }: { ch: ChallengeRow; rc: NonNullable<ReturnType<typeof raceClock>>; mine: EntryRow; busy: boolean; onReady: () => void; label: string }) {
@@ -206,24 +204,6 @@ function Result({ out, me, people }: { out: Outcome; me: string; people: ReturnT
       </b>
       <span className="text-sm text-t2">{OUTCOME_HE[out.reason]}</span>
     </Panel>
-  );
-}
-
-function WeeklyResults({ entries, me, people, finished }: { ch: ChallengeRow; entries: EntryRow[]; me: string; people: ReturnType<typeof usePeople>; finished: boolean }) {
-  const rows = [...entries].sort((a, b) => Number(b.passed) - Number(a.passed) || (a.solve_ms ?? Infinity) - (b.solve_ms ?? Infinity));
-  return (
-    <Section id="weekly-results" title="המשתתפים" hint={finished ? undefined : 'התוצאות של כולם מוצגות אחרי שתסיימו את השאלה.'}>
-      <ul className="m-0 grid list-none gap-2 p-0">
-        {rows.map((e) => (
-          <li key={e.user_id}>
-            <Panel className="flex-wrap items-center justify-between sm:grid-cols-[minmax(0,1fr)_auto]">
-              <PersonLine person={people.get(e.user_id)} trailing={e.user_id === me ? <Badge tone="brand">אני</Badge> : undefined} />
-              {e.user_id === me || finished ? <EntryBadge e={e} /> : <Badge>בדרך</Badge>}
-            </Panel>
-          </li>
-        ))}
-      </ul>
-    </Section>
   );
 }
 

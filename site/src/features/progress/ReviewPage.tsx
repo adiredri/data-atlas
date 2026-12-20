@@ -34,6 +34,8 @@ export default function ReviewPage() {
   const [params] = useSearchParams();
   const addId = params.get("add");
   const [domain, setDomain] = useState("");
+  /** set once the learner left the cards: the start screen is then not skipped again */
+  const [left, setLeft] = useState(false);
   const glossary = useAsync("review-glossary", loadGlossary);
   const domains = useAsync("review-domains", loadDomains);
   const now = useMemo(() => new Date(), []);
@@ -60,15 +62,22 @@ export default function ReviewPage() {
         : null,
     [roles, index, bank, terms, termsReady],
   );
+  // the cards show at once (round 9): with cards due and nothing else asked for, the session starts by itself
+  const autoStart = auth.status !== "anon" && data.status !== "loading" && !!ctx && !session && !left && !addId && due.length > 0;
+  const live = useMemo(() => session ?? (autoStart ? { ids: due, i: 0, right: 0 } : null), [session, autoStart, due]);
+
   const cards = useMemo(
     () =>
-      ctx && session
-        ? session.ids
+      ctx && live
+        ? live.ids
             .map((id) => resolveCard(id, ctx))
             .filter((c): c is ReviewCard => !!c)
         : [],
-    [ctx, session],
+    [ctx, live],
   );
+
+  // due cards whose content is gone resolve to nothing: then the start screen shows instead of an empty session
+  const active = !session && cards.length === 0 ? null : live;
 
   let body;
   if (auth.status === "anon") {
@@ -84,7 +93,7 @@ export default function ReviewPage() {
     );
   } else if (data.status === "loading" || !ctx) {
     body = <SkeletonBlock lines={5} />;
-  } else if (!session) {
+  } else if (!active) {
     const known = new Set(data.srs.map((c) => c.card_id));
     const done = new Set(
       Object.entries(data.results)
@@ -122,7 +131,7 @@ export default function ReviewPage() {
             )}
           </Card>
         )}
-        <Card title="חזרה להיום" icon={<RefreshCw />} bodyClassName="grid gap-3">
+        <Card title="חזרה להיום" icon={<RefreshCw />} tone="teal" bodyClassName="grid gap-3">
           <b className="text-md">
             {due.length === 0
               ? "אין חזרות ממתינות עכשיו"
@@ -145,7 +154,7 @@ export default function ReviewPage() {
             </AppLink>
           )}
         </Card>
-        <Card title="מונחים חדשים מהמילון" icon={<Sparkles />} bodyClassName="grid gap-3">
+        <Card title="מונחים חדשים מהמילון" icon={<Sparkles />} tone="purple" bodyClassName="grid gap-3">
           <p className="text-sm text-t2">
             כל מונח שתתרגלו פעם אחת נכנס לחזרות המרווחות ומסונכרן בחשבון. קודם
             מגיעים מונחי הליבה, ובראשם אלה משיעורים שסיימתם.
@@ -181,18 +190,19 @@ export default function ReviewPage() {
         </Card>
       </div>
     );
-  } else if (session.i >= cards.length) {
+  } else if (active.i >= cards.length) {
     body = (
       <Panel className="mx-auto w-full max-w-xl">
         <h2 className="text-lg font-semibold">סיימתם את החזרה</h2>
         <p className="text-md">
-          ידעתם {session.right} מתוך {cards.length}. הקלפים שלא ידעתם חוזרים
+          ידעתם {active.right} מתוך {cards.length}. הקלפים שלא ידעתם חוזרים
           מחר.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button
             onClick={() => {
               data.refresh();
+              setLeft(true);
               setSession(null);
             }}
           >
@@ -208,12 +218,12 @@ export default function ReviewPage() {
     );
   } else {
     // cards whose content is gone are left out of `cards`, so they are skipped and nothing is recorded for them
-    const card = cards[session.i]!;
+    const card = cards[active.i]!;
     body = (
       <Flashcard
         key={card.id}
         card={card}
-        position={session.i + 1}
+        position={active.i + 1}
         total={cards.length}
         onGrade={(correct) => {
           track("srs_review", card.id, {
@@ -221,9 +231,7 @@ export default function ReviewPage() {
             ...(card.skill ? { skill: card.skill } : {}),
             ...(card.term ? { term: card.term } : {}),
           });
-          setSession((s) =>
-            s ? { ...s, i: s.i + 1, right: s.right + (correct ? 1 : 0) } : s,
-          );
+          setSession({ ...active, i: active.i + 1, right: active.right + (correct ? 1 : 0) });
         }}
       />
     );

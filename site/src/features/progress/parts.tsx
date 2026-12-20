@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Briefcase, Check, ChevronDown, Flame, Lock, Target, Trophy } from 'lucide-react';
 import { AppLink, Badge, Button, Chip, IsoNode, Ltr, NavTile, ProgressBar, cn, Menu, type MenuEntry, type NavTone } from '@/ui';
+import { flowColumns } from '@/ui/BoxGrid';
 import type { RoleDef, SkillDef, WeakRow, WeeklyRow } from './lib/types';
 import { LEVEL_HE, levelProgress, missingToTarget, type Readiness } from './lib/readiness';
 import { weakReasonHe } from './lib/weak';
@@ -281,7 +282,7 @@ export function BarRow({ label, value, ariaLabel, caption }: { label: ReactNode;
   return (
     <div className="grid gap-1">
       <div className="flex items-center gap-3 text-sm">
-        <span className="w-36 shrink-0 truncate font-semibold">{label}</span>
+        <span className="w-36 shrink-0 font-semibold leading-snug">{label}</span>
         <ProgressBar value={value} label={ariaLabel} className="min-w-0 flex-1" />
         <b dir="ltr" className="w-12 shrink-0 text-end tabular-nums text-t2">
           {Math.round(value)}%
@@ -296,28 +297,35 @@ export function BarRow({ label, value, ariaLabel, caption }: { label: ReactNode;
 export function WeakCards({ spots, names, to = '/progress/weak', empty }: { spots: WeakRow[]; names: Map<string, { he: string }>; to?: string; empty?: string }) {
   if (spots.length === 0)
     return <p className="m-0 text-sm text-t2">{empty ?? 'אין נקודות חולשה פתוחות. טעות בחידון או בחזרה תופיע כאן, ונסגרת אחרי 3 תשובות נכונות בימים שונים.'}</p>;
+  const top = Math.max(1, ...spots.map((w) => w.score));
   return (
-    <ul className="m-0 grid-auto list-none p-0 card-md">
-      {spots.map((w) => (
-        <li key={`${w.skill}/${w.term}`} className="grid gap-1.5 rounded-lg border border-bd bg-s1 px-3 py-2.5">
-          <div className="flex items-start justify-between gap-2">
-            <b className="min-w-0 text-sm">
-              <IsoNode>{w.term ? (names.get(w.term)?.he ?? w.term) : w.skill}</IsoNode>
-            </b>
-            {w.term && (
-              <Badge>
-                <IsoNode>{w.skill}</IsoNode>
-              </Badge>
-            )}
-          </div>
-          <span className="text-xs text-t2">
-            <IsoNode>{weakReasonHe(w)}</IsoNode>
-          </span>
-          <AppLink to={to} className="text-sm font-semibold text-pri-ink no-underline">
-            לתרגל
-          </AppLink>
-        </li>
-      ))}
+    <ul style={flowColumns('14rem', 3)} className="m-0 grid auto-rows-fr list-none p-0">
+      {spots.map((w) => {
+        const pct = Math.max(8, Math.round((w.score / top) * 100));
+        return (
+          <li key={`${w.skill}/${w.term}`} className="flex min-w-0 flex-col gap-2 rounded-lg border border-bd bg-s1 px-3 py-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <b className="min-w-0 text-sm">
+                <IsoNode>{w.term ? (names.get(w.term)?.he ?? w.term) : w.skill}</IsoNode>
+              </b>
+              {w.term && (
+                <Badge>
+                  <IsoNode>{w.skill}</IsoNode>
+                </Badge>
+              )}
+            </div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-fill" role="img" aria-label={`חולשה יחסית: ${pct}%`}>
+              <i className="block h-full rounded-full bg-sys-red" style={{ width: `${pct}%` }} />
+            </div>
+            <span className="text-xs text-t2">
+              <IsoNode>{weakReasonHe(w)}</IsoNode>
+            </span>
+            <AppLink to={to} className="mt-auto text-sm font-semibold text-pri-ink no-underline">
+              לתרגל
+            </AppLink>
+          </li>
+        );
+      })}
     </ul>
   );
 }

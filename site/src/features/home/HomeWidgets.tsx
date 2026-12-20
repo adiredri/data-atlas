@@ -20,7 +20,7 @@ export function WeakSpotsCard() {
   const spots = useMemo(() => topWeakSpots(data.weak, 3), [data.weak]);
   const names = useTerms(spots.map((s) => s.term).filter(Boolean));
   return (
-    <Panel title="נקודות חולשה" icon={<ScanSearch />} actions={spots.length ? <AppLink to="/progress/weak" className="text-sm font-semibold text-pri-ink no-underline">לתרגול</AppLink> : undefined}>
+    <Panel title="נקודות חולשה" icon={<ScanSearch />} tone="orange" actions={spots.length ? <AppLink to="/progress/weak" className="text-sm font-semibold text-pri-ink no-underline">לתרגול</AppLink> : undefined}>
       {spots.length === 0 ? (
         <p className="m-0 text-sm text-t2">אין נקודות חולשה פתוחות. טעויות ורמזים בתרגול יופיעו כאן.</p>
       ) : (
@@ -47,7 +47,7 @@ export function NextReviewCard() {
   const due = dueCards(data.srs, now).length;
   const authed = auth.status === 'authed';
   return (
-    <Panel title="חזרה מרווחת" icon={<Repeat />}>
+    <Panel title="חזרה מרווחת" icon={<Repeat />} tone="pink">
       <div className="grid justify-items-center gap-2 text-center">
         <p className="m-0 text-sm text-t2">
           {!authed ? 'חזרות נשמרות בחשבון' : due > 0 ? `${due} ${due === 1 ? 'מושג מחכה' : 'מושגים מחכים'} לחזרה קצרה` : 'אין חזרות ממתינות. שיעור שתסיימו יוסיף קלפים.'}
@@ -78,7 +78,7 @@ export function LastLessonsCard() {
       .map(([id]) => ({ id, title: titles.get(id) ?? id }));
   }, [state, index]);
   return (
-    <Panel title="שיעורים אחרונים" icon={<BookOpen />}>
+    <Panel title="שיעורים אחרונים" icon={<BookOpen />} tone="green">
       {rows.length === 0 ? (
         <p className="m-0 text-sm text-t2">שיעור שתסיימו יופיע כאן.</p>
       ) : (
@@ -104,7 +104,7 @@ export function StreakCalendar() {
   const days = useCalendar(now, 5);
   const active = days.filter((d) => d.count > 0).length;
   return (
-    <Panel title="חמישה שבועות אחרונים" icon={<CalendarDays />}>
+    <Panel title="חמישה שבועות אחרונים" icon={<CalendarDays />} tone="purple">
       <div role="img" aria-label={`פעילות ב-${active} ימים מתוך ${days.filter((d) => !d.future).length} בחמשת השבועות האחרונים`} className="grid justify-items-center gap-1.5">
         <div className="grid w-full max-w-60 grid-cols-7 gap-1.5 text-center text-xs text-t2" aria-hidden="true">
           {DAY_LETTERS.map((l) => (
