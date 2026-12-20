@@ -11,7 +11,8 @@ aliases:
 - canary
 short: מריצים שתי גרסאות במקביל ומעבירים תנועה מהישנה לחדשה בבת אחת, וחוזרים אם צריך. canary מעביר אחוז קטן בלבד קודם.
 long: null
-lessons: []
+lessons:
+- m51-l7
 see:
 - ci-cd
 - rollback

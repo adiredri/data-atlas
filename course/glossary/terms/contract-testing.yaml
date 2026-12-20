@@ -13,7 +13,8 @@ aliases:
 - contract test
 short: בדיקה שקובעת מה צרכן מצפה לקבל מספק (שדות, סוגים, קודי שגיאה) ובודקת שהספק עומד בזה, בלי להרים את כל המערכת. תופסת שבירות בין שירותים כבר ב-CI.
 long: null
-lessons: []
+lessons:
+- m51-l6
 see:
 - openapi
 - api-versioning

@@ -11,7 +11,8 @@ aliases:
 - static analysis
 short: ניתוח קוד בלי להריץ אותו כדי למצוא שגיאות נפוצות וחריגות מסגנון. הכלי בפרויקט הוא ruff.
 long: null
-lessons: []
+lessons:
+- m51-l6
 see:
 - ruff
 - type-checking

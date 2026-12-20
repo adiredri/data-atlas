@@ -13,7 +13,8 @@ aliases:
 - gherkin
 short: כותבים תיאורי התנהגות בשפה קרובה לשפה אנושית (בהינתן, כאשר, אז) שהם גם בדיקות אוטומטיות. כך אנשי עסק ומפתחים מסכימים על התנהגות לפני הקוד.
 long: null
-lessons: []
+lessons:
+- m51-l6
 see:
 - tdd
 - acceptance-criteria

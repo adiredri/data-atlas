@@ -12,7 +12,8 @@ aliases:
 - secure sdlc
 short: 'שילוב בדיקות אבטחה בכל שלב של הפיתוח והפריסה, ולא בדיקה אחת בסוף: סריקת תלויות, סודות וקוד בכל PR. אחריות האבטחה משותפת לכל הצוות.'
 long: null
-lessons: []
+lessons:
+- m51-l7
 see:
 - shift-left
 - sbom

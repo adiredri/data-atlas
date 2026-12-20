@@ -13,7 +13,8 @@ aliases:
 - failed deployment recovery time
 short: כמה זמן בממוצע לוקח להחזיר שירות לפעולה אחרי תקלה. המילה R מתפרשת בכמה דרכים (restore, recover, repair, respond), ולכן חשוב להגדיר מה נמדד. מדדי DORA עברו להשתמש במדד דומה בשם זמן התאוששות מפריסה כושלת.
 long: null
-lessons: []
+lessons:
+- m51-l8
 see:
 - dora-metrics
 - incident
