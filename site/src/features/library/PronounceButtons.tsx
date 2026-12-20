@@ -37,7 +37,8 @@ export function PronounceButtons({ term, className }: { term: Pick<GlossaryTerm,
           key={lang}
           type="button"
           lang="he"
-          aria-label={`${LABEL[lang]}: ${lang === 'en' ? term.en : term.he}`}
+          // the accessible name must contain the visible caption (WCAG 2.5.3, axe label-content-name-mismatch)
+          aria-label={`${CAPTION[lang]} ${LABEL[lang]}: ${lang === 'en' ? term.en : term.he}`}
           title={LABEL[lang]}
           aria-pressed={playing === lang}
           onClick={() => play(lang)}

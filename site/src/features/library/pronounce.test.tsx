@@ -40,9 +40,9 @@ describe('PronounceButtons', () => {
   it('reads the English name in en-US and the Hebrew name in he-IL', () => {
     voices = [voice('en-US'), voice('he-IL')];
     render(<PronounceButtons term={{ id: 'orchestration', en: 'Orchestration', he: 'תזמור' }} />);
-    fireEvent.click(screen.getByRole('button', { name: /באנגלית/ }));
+    fireEvent.click(screen.getByRole('button', { name: /EN הגייה באנגלית/ }));
     expect(speak.mock.calls[0]![0]).toMatchObject({ text: 'Orchestration', lang: 'en-US' });
-    fireEvent.click(screen.getByRole('button', { name: /בעברית/ }));
+    fireEvent.click(screen.getByRole('button', { name: /עב הגייה בעברית/ }));
     expect(speak.mock.calls[1]![0]).toMatchObject({ text: 'תזמור', lang: 'he-IL' });
     expect(screen.queryByRole('status')).toBeNull();
   });
@@ -50,7 +50,7 @@ describe('PronounceButtons', () => {
   it('still tries Hebrew without a Hebrew voice, and says so', () => {
     voices = [voice('en-US')];
     render(<PronounceButtons term={{ id: 'x', en: 'X', he: 'איקס' }} />);
-    fireEvent.click(screen.getByRole('button', { name: /בעברית/ }));
+    fireEvent.click(screen.getByRole('button', { name: /עב הגייה בעברית/ }));
     expect(speak).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('status')).toHaveTextContent('אין במכשיר קול בעברית');
   });
@@ -58,8 +58,8 @@ describe('PronounceButtons', () => {
   it('has no Hebrew button for a Latin-only Hebrew name, and nothing without speech support', () => {
     voices = [];
     const { unmount } = render(<PronounceButtons term={{ id: 'k', en: 'Kafka', he: 'Kafka' }} />);
-    expect(screen.queryByRole('button', { name: /בעברית/ })).toBeNull();
-    expect(screen.getByRole('button', { name: /באנגלית/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /עב הגייה בעברית/ })).toBeNull();
+    expect(screen.getByRole('button', { name: /EN הגייה באנגלית/ })).toBeInTheDocument();
     unmount();
     Reflect.deleteProperty(window, 'speechSynthesis');
     const { container } = render(<PronounceButtons term={{ id: 'k', en: 'Kafka', he: 'Kafka' }} />);
