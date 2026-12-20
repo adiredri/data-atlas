@@ -4,6 +4,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-20
+
 ### Added
 - Round 8 shared pieces (T1): `EntryHeader` (a big icon tile or logo, title and subtitle, tags and actions at the end, one container as tall as its content), `TopTabs` (a tab bar for pages without side rails: link or button tabs, a navy ring on the chosen one, an `end` slot for a range menu) and `ChipBar` (department chips with a small icon tile, one chosen, wrapping). Shown in gallery block 21. New files: `src/ui/{EntryHeader,TopTabs,ChipBar}.tsx`. No files renamed or removed.
 - Round 7 shared pieces (R0): `FilterBar` / `FilterField` / `ToggleChip` (filters on top of the content, sticky, fold to one line or hide, remembered), `ListRail` (a third rail in the library-list style with the piano hover, search, fold and resize) and `RailPane` (menu + rail + filters + content, the window tall), `IconCard` / `StatCard` / `CardRow` / `SectionHead` (centred cards of equal size, one section title row), `ResizeHandle`, `DisclosureChevron`, a `filters` slot on `WindowPane`, an `outline` button variant, and gallery block 21 in `/ui`. A "חברים" area in the sidebar (group "אישי"; friends routes now mark it current) with a guide entry. New files: `src/ui/{FilterBar,ListRail,IconCard,ResizeHandle,Disclosure}.tsx`, `features/ui-gallery/Round7Demo.tsx`. No files renamed or removed.
