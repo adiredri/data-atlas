@@ -10,6 +10,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 - Desktop scale and containers (round 9, F0): the desktop root font is 14px from 1024px (16px from 2200px) so body text matches the approved mockups; pages are no longer width-capped; `grid-auto` and `CardRow` use `auto-fit` (`cols` is now a maximum); the window frame keeps 12px around and between its containers; side menus and rails stay rounded boxes at every width with a "גרירה לשינוי רוחב" footer; pane scrollbars are on the right; `FilterBar` is a single line (41-49px instead of 81-117px); the top bar shows the area before the title on sub-pages.
+- Org and business screens match the round 7 mockups (round 9, F6): the org chart opens on the data department as its own tree (3 levels when the row fits, else 2), one department bar (short names, one line) and horizontal chart cards, no tab/search toolbar; a role is a header plus a 3-column box grid with the data team first in the list and an icon per family; meetings, documents, templates, journey and English use `PaneHeader` and the shared `Panel`/`BoxGrid` (journey 3 columns, meetings and documents 2, templates 2 with how-to and tips); entries put their name and list in the top-bar crumbs; each document type has its own icon; English word rows start with the play button, and the level test is its own row in the second menu. Local `Box`/`BoxGrid` in `OrgWindow.tsx` now wrap the shared ones. No files renamed or removed.
 
 ## [0.8.0] - 2026-12-20
 

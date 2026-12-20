@@ -92,13 +92,13 @@ export function OrgTree(props: OrgTreeProps) {
             onClick={() => onSelect(p.id)}
             className={cn(
               'org-card motion-spring hover-lift relative flex cursor-pointer rounded-2xl border bg-s1 text-start shadow-1',
-              props.layout === 'chart' ? 'w-28 flex-col items-center gap-1.5 p-2 text-center' : 'w-full items-center gap-3 p-3',
+              props.layout === 'chart' ? 'w-40 flex-wrap items-center gap-x-2 gap-y-1 p-2' : 'w-full items-center gap-3 p-3',
               props.selectedId === p.id ? 'border-pri bg-pri-s' : 'border-transparent',
               dim && 'opacity-60',
             )}
           >
-            <Avatar person={p} division={role?.division ?? 'exec'} size={props.layout === 'chart' ? 'md' : 'sm'} />
-            <span className="grid min-w-0 gap-0.5">
+            <Avatar person={p} division={role?.division ?? 'exec'} size="sm" />
+            <span className={cn('grid min-w-0 flex-1 gap-0.5', props.layout === 'chart' && 'basis-20')}>
               <span id={labelId} className="text-sm font-semibold leading-snug">
                 <IsoNode>{p.name_he}</IsoNode>
                 {p.learner && <span className="ms-1.5 text-xs font-normal text-pri-ink">(זה אתה)</span>}
@@ -113,7 +113,7 @@ export function OrgTree(props: OrgTreeProps) {
                   e.stopPropagation();
                   onToggle(p.id);
                 }}
-                className={cn('flex items-center gap-1 rounded-full bg-fill px-2.5 py-1 text-xs text-t2 hover:text-t1', props.layout === 'list' ? 'ms-auto' : 'mt-0.5')}
+                className={cn('flex items-center gap-1 rounded-full bg-fill px-2.5 py-1 text-xs text-t2 hover:text-t1', 'ms-auto')}
               >
                 <Badge className="border-0 bg-transparent px-0 py-0">{kids.length}</Badge>
                 <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} />

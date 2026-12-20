@@ -4,7 +4,9 @@ import { ListRail } from '@/ui/ListRail';
 import { NotFound, OrgPage } from './OrgFrame';
 import { RoleBody } from './RoleCard';
 import { Avatar } from './Avatar';
-import { Box, BoxGrid, Calm, EntryHeader, Lines, ShellData, divisionUi } from './OrgWindow';
+import { Box, BoxGrid, Calm, Lines, ShellData, divisionUi } from './OrgWindow';
+import { PaneHeader } from '@/ui/PaneHeader';
+import { kindItem } from '@/ui/kindTile';
 import { useOrg } from './data';
 import { divisionDomain, rolesByDivision } from './lib';
 import type { Params } from '@/app/router';
@@ -68,39 +70,47 @@ export default function RolePage({ params }: { params: Params }) {
   );
 }
 
-/** From 1024px (round 8, T5): the roles are rail 3 (by division, with search) and the picked role fills the pane as boxes. */
+/** The order of the roles in the list: the data team first (this is a data course), the executives last. */
+const RAIL_ORDER = ['data', 'product', 'rnd', 'delivery', 'business', 'finance', 'legal', 'it', 'exec'];
+/** The role family (colour tile) of a division, for the rows of the list. */
+const FAMILY: Record<string, string> = { exec: 'management', product: 'product', rnd: 'engineering', data: 'data', delivery: 'management', business: 'business', finance: 'business', legal: 'management', it: 'engineering' };
+
+/** From 1024px (round 8, T5; round 9, F6): the roles are rail 3 (data first, with search) and the picked role fills the pane: a header, then a 3x2 grid of boxes. */
 function RolesWindow({ id }: { id?: string | undefined }) {
   const state = useOrg();
   return (
     <ShellData state={state} section="roles" title="תפקידים" contentLabel="כרטיס תפקיד">
       {(org) => {
-        const roles = rolesByDivision(org);
+        const roles = [...rolesByDivision(org)].sort((a, b) => RAIL_ORDER.indexOf(a.division) - RAIL_ORDER.indexOf(b.division));
         const slug = id ?? (org.roles.has(DEFAULT_ROLE) ? DEFAULT_ROLE : roles[0]?.slug);
         const role = slug ? org.roles.get(slug) : undefined;
         const division = role ? org.divisionById.get(role.division) : undefined;
         const ui = divisionUi(role?.division ?? '');
         const holders = role ? org.people.filter((p) => p.role === role.slug) : [];
         return {
+          bar: role ? { label: role.en, crumbs: [{ label: 'תפקידים', to: '/org/roles' }] } : undefined,
           rail: (
             <ListRail
               id="org-roles"
               label="תפקידים"
               searchable
+              wrapLabels
               width="17rem"
               activeId={role?.slug}
-              items={roles.map((r) => ({ id: r.slug, label: r.en, sub: r.he, icon: divisionUi(r.division).icon, tone: divisionUi(r.division).tone, to: `/org/role/${r.slug}` }))}
+              items={roles.map((r) => ({ id: r.slug, label: r.en, sub: r.he, ...kindItem('role', FAMILY[r.division]), to: `/org/role/${r.slug}` }))}
             />
           ),
           content: !role ? (
             <NotFound what="את התפקיד" />
           ) : (
             <article key={role.slug} className="grid min-w-0 content-start gap-3">
-              <EntryHeader
+              <PaneHeader
+                as="h2"
                 icon={ui.icon}
                 tone={ui.tone}
                 title={<Ltr>{role.en}</Ltr>}
-                subtitle={<><IsoNode>{role.he}</IsoNode>. <IsoNode>{role.summary}</IsoNode></>}
-                tags={
+                sub={<><IsoNode>{role.he}</IsoNode>. <IsoNode>{role.summary}</IsoNode></>}
+                meta={
                   <>
                     {division && <Chip domain={divisionDomain(division.slug)}>{division.he}</Chip>}
                     {role.term && (
@@ -111,25 +121,13 @@ function RolesWindow({ id }: { id?: string | undefined }) {
                   </>
                 }
               />
-              <BoxGrid>
-                {holders.length > 0 && (
-                  <Box title="מי בתפקיד הזה" icon={<Users />} tone="purple">
-                    <ul className="m-0 grid list-none gap-2 p-0" aria-label="מי בתפקיד הזה">
-                      {holders.map((p) => (
-                        <li key={p.id} className="flex items-center gap-2 text-sm">
-                          <Avatar person={p} division={role.division} size="sm" />
-                          <span className="grid min-w-0"><b className="truncate"><IsoNode>{p.name_he}</IsoNode></b><span className="truncate text-xs text-t2"><IsoNode>{p.bio_he}</IsoNode></span></span>
-                        </li>
-                      ))}
-                    </ul>
-                  </Box>
-                )}
-                <Box title="יום בתפקיד" icon={<Clock />} tone="green">
+              <BoxGrid cols={3} min="14rem">
+                <Box title="מה עושים" icon={<Clock />} tone="blue">
                   {role.day_hours && role.day_hours.length === role.day.length ? (
                     <ul className="m-0 grid list-none gap-1.5 p-0 text-sm">
                       {role.day.map((d, i) => (
-                        <li key={d} className="flex items-baseline gap-3">
-                          <b dir="ltr" className="w-12 shrink-0 text-end tabular-nums">{role.day_hours?.[i]}</b>
+                        <li key={d} className="flex items-baseline gap-2 rounded-md border border-bd bg-s1 px-2.5 py-1.5 leading-snug">
+                          <b dir="ltr" className="shrink-0 text-t2 tabular-nums">{role.day_hours?.[i]}</b>
                           <span><IsoNode>{d}</IsoNode></span>
                         </li>
                       ))}
@@ -145,11 +143,11 @@ function RolesWindow({ id }: { id?: string | undefined }) {
                     ))}
                   </ul>
                 </Box>
-                <Box title="עובד/ת עם" icon={<Handshake />} tone="blue">
-                  <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                <Box title="עובד/ת עם" icon={<Handshake />} tone="purple">
+                  <ul className="m-0 grid list-none gap-1.5 p-0">
                     {role.works_with.map((w) => (
                       <li key={w}>
-                        <AppLink to={`/org/role/${w}`} className="inline-flex min-h-ctl-sm items-center rounded-sm border border-bd bg-s1 px-2.5 text-sm text-t1 no-underline hover:bg-fill-2">
+                        <AppLink to={`/org/role/${w}`} className="flex min-h-ctl-sm items-center rounded-md border border-bd bg-s1 px-2.5 text-sm text-t1 no-underline hover:bg-fill-2">
                           <IsoNode>{org.roles.get(w)?.he ?? w}</IsoNode>
                         </AppLink>
                       </li>
@@ -158,8 +156,7 @@ function RolesWindow({ id }: { id?: string | undefined }) {
                 </Box>
                 <Box title="איפה הדאטה פוגש אותם" icon={<Lightbulb />} tone="yellow"><Calm>{role.data_meets}</Calm></Box>
                 <Box title="נקודות חיכוך נפוצות" icon={<TriangleAlert />} tone="red"><Lines items={role.conflicts} /></Box>
-                {role.insurance && <Box title="בחברת ביטוח" icon={<ShieldAlert />} tone="teal"><Calm>{role.insurance}</Calm></Box>}
-                <Box title="שאלות שאפשר לקבל בראיון" icon={<MessageSquareQuote />} tone="pink" className="min-w-0">
+                <Box title="שאלות ראיון" icon={<MessageSquareQuote />} tone="pink" className="min-w-0">
                   <ul className="m-0 grid list-none gap-1.5 p-0">
                     {role.questions.map((q) => (
                       <li key={q.q}>
@@ -171,6 +168,19 @@ function RolesWindow({ id }: { id?: string | undefined }) {
                     ))}
                   </ul>
                 </Box>
+                {holders.length > 0 && (
+                  <Box title="מי בתפקיד הזה" icon={<Users />} tone="green">
+                    <ul className="m-0 grid list-none gap-2 p-0" aria-label="מי בתפקיד הזה">
+                      {holders.map((p) => (
+                        <li key={p.id} className="flex items-center gap-2 text-sm">
+                          <Avatar person={p} division={role.division} size="sm" />
+                          <span className="grid min-w-0"><b className="truncate"><IsoNode>{p.name_he}</IsoNode></b><span className="truncate text-xs text-t2"><IsoNode>{p.bio_he}</IsoNode></span></span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Box>
+                )}
+                {role.insurance && <Box title="בחברת ביטוח" icon={<ShieldAlert />} tone="teal"><Calm>{role.insurance}</Calm></Box>}
                 {role.repo_hint && (
                   <Box title="בריפו" icon={<Briefcase />} tone="indigo"><Ltr mono className="text-sm">{role.repo_hint}</Ltr></Box>
                 )}
