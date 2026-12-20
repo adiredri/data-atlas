@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Pronunciation of terms: two small play buttons (English name, Hebrew name) on a library entry, the term sheet and the in-lesson term popup. They use the browser's own speech engine (Web Speech API, `en-US` and `he-IL` voices): no server, no key, no cost. Without a Hebrew voice on the device the button still tries and shows a short note; without speech support nothing is drawn. New files: `site/src/features/library/{pronounce.ts,PronounceButtons.tsx,pronounce.test.tsx}`. No files renamed or removed.
+
 ## [0.8.0] - 2026-12-20
 
 ### Added
