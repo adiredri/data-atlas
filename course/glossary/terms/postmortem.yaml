@@ -16,6 +16,7 @@ aliases:
 short: 'מסמך שנכתב אחרי תקלה: מה קרה, למה, מה למדנו ומה משנים. ללא האשמה של אדם, כדי שאנשים ידווחו בכנות.'
 long: null
 lessons:
+- m51-l8
 - m41-l5
 see:
 - root-cause-analysis

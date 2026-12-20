@@ -1,0 +1,23 @@
+id: rto
+en: Recovery time objective (RTO)
+he: יעד זמן התאוששות
+kind: term
+domains:
+- devops
+- architecture
+tier: 2
+icon: null
+aliases:
+- RTO
+- recovery_time_objective
+short: 'כמה זמן מותר שהמערכת תהיה למטה אחרי תקלה גדולה, לפני שהנזק לעסק הופך ללא סביר. מספר שהעסק מחליט עליו מראש, והוא קובע כמה יקרה ומורכבת תוכנית ההתאוששות.'
+long: null
+lessons: []
+see:
+- rpo
+- disaster-recovery
+- failover
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

@@ -14,7 +14,8 @@ aliases:
 - span
 short: 'מעקב אחרי בקשה אחת בדרכה בין כמה שירותים: כל שירות מוסיף קטע (span) עם זמן ומזהה משותף. כך רואים איפה הבקשה האטה או נכשלה. נפוץ יחד עם OpenTelemetry.'
 long: null
-lessons: []
+lessons:
+- m51-l8
 see:
 - observability-logs
 - tracing

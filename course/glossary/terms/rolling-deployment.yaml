@@ -12,7 +12,8 @@ aliases:
 - rolling release
 short: מחליפים גרסה ישנה בחדשה בהדרגה, מופע אחרי מופע, כך שהשירות נשאר זמין. אם נתקלים בבעיה עוצרים באמצע. בניגוד ל-blue-green שבו עוברים בבת אחת, כאן המעבר הדרגתי, ובדומה ל-canary אפשר לעצור באמצע.
 long: null
-lessons: []
+lessons:
+- m51-l7
 see:
 - canary-release
 - blue-green-deployment

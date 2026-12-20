@@ -11,7 +11,8 @@ aliases:
 - git hooks
 short: סקריפט שרץ אוטומטית לפני commit ובודק פורמט, בדיקות או סודות שדלפו, כדי לתפוס בעיות לפני שהקוד נשלח.
 long: null
-lessons: []
+lessons:
+- m51-l6
 see:
 - ruff
 - git

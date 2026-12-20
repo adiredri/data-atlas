@@ -11,7 +11,8 @@ aliases:
 - error budgets
 short: כמות הכשלים שמותר לשירות לחוות ועדיין לעמוד ביעד. כשהתקציב נגמר, עוצרים פיצ'רים ומטפלים ביציבות.
 long: null
-lessons: []
+lessons:
+- m51-l8
 see:
 - sla-vs-slo
 - observability-logs

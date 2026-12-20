@@ -11,6 +11,7 @@ aliases:
 short: המדד האמיתי שנמדד, למשל שיעור הריצות שהסתיימו בזמן. ה-SLO הוא היעד שלו.
 long: null
 lessons:
+- m51-l8
 - m41-l3
 see:
 - slo

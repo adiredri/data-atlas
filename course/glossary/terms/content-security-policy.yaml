@@ -4,18 +4,20 @@ he: מדיניות אבטחת תוכן
 kind: term
 domains:
 - security
-tier: 3
+tier: 2
 icon: null
 aliases:
 - CSP
-- content security policy
-short: "כותרת HTTP שאומרת לדפדפן מאילו מקורות מותר לטעון סקריפטים, סגנונות, תמונות וחיבורים. היא מקטינה את הנזק של הזרקת קוד לדף."
+- content_security_policy
+short: 'כותרת HTTP שאומרת לדפדפן מאילו מקורות מותר לטעון סקריפטים, תמונות וחיבורים. אם תוקף מצליח להזריק סקריפט, הדפדפן יסרב להריץ אותו או לשלוח ממנו נתונים החוצה, כי המקור לא ברשימה.'
 long: null
 lessons:
+- m52-l7
 - m53-l4
 see:
-- trust-boundary
+- stride
 - least-privilege
+- threat-modeling
 in_project: false
 used_by_site: false
 status: ready
