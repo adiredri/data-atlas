@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { BarChart3, Check, Code2, Database, GitBranch, Gauge } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { AppLink, Button, Chip, SegmentedControl, SkeletonBlock } from '@/ui';
+import { BoxGrid } from '@/ui/BoxGrid';
+import { PaneHeader } from '@/ui/PaneHeader';
 import { Panel } from '@/ui/Panel';
 import { cn } from '@/ui/cn';
 import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
@@ -156,6 +159,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
             value={filters.topic}
             active={filters.topic !== 'all'}
             onChange={(v) => set({ topic: v })}
+            className="max-w-36"
             options={[
               { value: 'all', label: 'כל הנושאים' },
               ...topics.map(([t, n]) => ({
@@ -254,23 +258,24 @@ export function ArenaOverview({ lang }: { lang: ArenaLang }) {
   const Icon = LANG_ICON[lang];
   return (
     <div className="grid content-start gap-4">
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-bd bg-fill-2 p-4">
-        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-md bg-sys-orange text-on-sys shadow-1">
-          <Icon className="size-6" />
-        </span>
-        <div className="grid min-w-0 flex-1 gap-0.5">
-          <h2 className="m-0 text-lg font-semibold">זירת {LANG_TITLE[lang]}</h2>
-          <p className="m-0 text-sm text-t2 tabular-nums">
-            נפתרו {solved.length} מתוך {problems.length} · {solved.length === 0 ? 'התחילו מתרגיל 1 או בחרו מהרשימה' : 'בחרו תרגיל מהרשימה או המשיכו מהמקום שעצרתם'}
-          </p>
-        </div>
-        {next && (
-          <AppLink to={`/arena/${next.id}${lang === 'sql' ? '' : lang === 'python' ? '?l=py' : '?l=git'}`} className="no-underline">
-            <Button tabIndex={-1}>{solved.length === 0 ? 'להתחיל מתרגיל 1' : `להמשיך מתרגיל ${next.number}`}</Button>
-          </AppLink>
-        )}
-      </header>
-      <Panel title="התקדמות לפי קושי" icon={<Gauge />}>
+      <PaneHeader
+        as="h2"
+        icon={<Icon />}
+        tone="orange"
+        title={`זירת ${LANG_TITLE[lang]}`}
+        sub={`נפתרו ${solved.length} מתוך ${problems.length} · ${solved.length === 0 ? 'התחילו מתרגיל 1 או בחרו מהרשימה' : 'בחרו תרגיל מהרשימה או המשיכו מהמקום שעצרתם'}`}
+        action={
+          next && (
+            <AppLink to={`/arena/${next.id}${lang === 'sql' ? '' : lang === 'python' ? '?l=py' : '?l=git'}`} className="no-underline">
+              <Button tabIndex={-1}>
+                {solved.length === 0 ? 'להתחיל מתרגיל 1' : `להמשיך מתרגיל ${next.number}`}
+                <ArrowLeft aria-hidden="true" className="size-4" />
+              </Button>
+            </AppLink>
+          )
+        }
+      />
+      <Panel title="התקדמות לפי קושי" icon={<Gauge />} tone="blue">
         <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 max-sm:grid-cols-1">
           {(['easy', 'medium', 'hard'] as const).map((d) => {
             const all = problems.filter((p) => p.difficulty === d);
@@ -294,10 +299,10 @@ export function ArenaOverview({ lang }: { lang: ArenaLang }) {
           })}
         </ul>
       </Panel>
-      <Panel title="התקדמות לפי נושא" icon={<BarChart3 />}>
-        <ul className="m-0 grid-auto card-tile list-none gap-2 p-0">
+      <Panel title="התקדמות לפי נושא" icon={<BarChart3 />} tone="indigo">
+        <BoxGrid cols={4} min="11rem" equal className="gap-3">
           {byTopic.map(([t, n, done]) => (
-            <li key={t} className="grid gap-1.5 rounded-md border border-bd bg-s1 p-2.5">
+            <div key={t} className="grid content-start gap-1.5 rounded-md border border-bd bg-s1 p-2.5">
               <span className="flex items-center justify-between gap-2 text-sm">
                 <span className="min-w-0 truncate font-semibold">{names[t] ?? t.replace(/-/g, ' ')}</span>
                 <span className="shrink-0 text-t2 tabular-nums [direction:ltr]">
@@ -307,9 +312,9 @@ export function ArenaOverview({ lang }: { lang: ArenaLang }) {
               <span aria-hidden="true" className="block h-1.5 overflow-hidden rounded-full bg-fill">
                 <i className="block h-full rounded-[inherit] bg-pri" style={{ width: `${Math.round((done / n) * 100)}%` }} />
               </span>
-            </li>
+            </div>
           ))}
-        </ul>
+        </BoxGrid>
       </Panel>
     </div>
   );
