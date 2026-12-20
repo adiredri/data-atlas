@@ -3,7 +3,8 @@ import { CalendarRange, CheckCheck, Code2, Database, FileText, Layers, MessageCi
 import { AppLink, Badge, Callout, CardShell, IsoNode, NavTile, cn, useDevice, type NavTone } from '@/ui';
 import { ListRail } from '@/ui/ListRail';
 import { LINK_PILL, LINK_PILL_BRAND, OrgPage } from './OrgFrame';
-import { Box, BoxGrid, Calm, EntryHeader, ShellData } from './OrgWindow';
+import { PaneHeader } from '@/ui/PaneHeader';
+import { Box, BoxGrid, Calm, ShellData } from './OrgWindow';
 import { useOrg } from './data';
 
 function JourneyPhone() {
@@ -112,14 +113,15 @@ function JourneyWindow() {
                   ))}
                 </ol>
               </section>
-              <EntryHeader
+              <PaneHeader
+                as="h2"
                 icon={stepIcon(idx)}
                 tone={stepTone(idx)}
                 title={`שלב ${idx + 1} · ${s.title}`}
-                subtitle={<IsoNode>{s.text}</IsoNode>}
-                tags={<Badge>{`${idx + 1} מתוך ${j.steps.length}`}</Badge>}
+                sub={<IsoNode>{s.text}</IsoNode>}
+                meta={<Badge>{`${idx + 1} מתוך ${j.steps.length}`}</Badge>}
               />
-              <BoxGrid>
+              <BoxGrid cols={3} min="14rem">
                 <Box title="מי מחזיק את הכדור" icon={<Users />} tone="purple">
                   <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="תפקידים בשלב">
                     {s.roles.map((r) => (

@@ -191,13 +191,14 @@ function Pronunciation({ rows = false }: { rows?: boolean }) {
           <p className="m-0 text-md"><IsoNode>{p.intro_he}</IsoNode></p>
           <ul className={cn('m-0 grid list-none gap-2 p-0', !rows && 'sm:grid-cols-2 lg:grid-cols-3')}>
             {p.items.map((it) => (
-              <li key={it.id} className={cn('flex justify-between gap-3 rounded-md border border-bd bg-s1', rows ? 'items-center px-3 py-2' : 'items-start p-2.5')}>
-                <span className="grid min-w-0 gap-0.5 text-sm">
+              <li key={it.id} className={cn('flex gap-3 rounded-md border border-bd bg-s1', rows ? 'items-center px-3 py-2' : 'items-start justify-between p-2.5')}>
+                {rows && <SpeakButton text={it.word} />}
+                <span className="grid min-w-0 flex-1 gap-0.5 text-sm">
                   <Ltr className={cn('justify-self-start font-semibold', rows && 'text-md')}>{it.word}</Ltr>
                   <span><IsoNode>{it.say_he}</IsoNode></span>
                   <span className="text-t2"><IsoNode>{it.note}</IsoNode></span>
                 </span>
-                <SpeakButton text={it.word} />
+                {!rows && <SpeakButton text={it.word} />}
               </li>
             ))}
           </ul>
@@ -216,13 +217,13 @@ function FalseFriends({ rows = false }: { rows?: boolean }) {
           <p className="text-md"><IsoNode>{f.intro_he}</IsoNode></p>
           <ul className={cn('m-0 grid list-none gap-2 p-0', !rows && 'lg:grid-cols-2 lg:items-start')}>
             {f.items.map((it) => (
-              <li key={it.id} className={cn('rounded-md border border-bd bg-s1 text-sm', rows ? 'flex items-center justify-between gap-3 px-3 py-2' : 'grid gap-1 p-3')}>
-                <div className="grid min-w-0 gap-1">
+              <li key={it.id} className={cn('rounded-md border border-bd bg-s1 text-sm', rows ? 'flex items-center gap-3 px-3 py-2' : 'grid gap-1 p-3')}>
+                {rows && <SpeakButton text={it.en} />}
+                <div className="grid min-w-0 flex-1 gap-1">
                   <p className="m-0 flex flex-wrap items-center gap-2"><Ltr className="text-md font-semibold">{it.en}</Ltr><Badge tone="warn">{`לא: ${it.trap}`}</Badge>{!rows && <SpeakButton text={it.en} />}</p>
                   <p className="m-0"><IsoNode>{`משמעות: ${it.meaning}`}</IsoNode></p>
                   <p className="m-0 flex items-center gap-2 text-t2"><Ltr>{it.example}</Ltr>{!rows && <SpeakButton text={it.example} label="השמעת המשפט" />}</p>
                 </div>
-                {rows && <SpeakButton text={it.en} />}
               </li>
             ))}
           </ul>
@@ -324,6 +325,10 @@ function EnglishWindow({ check }: { check: ReturnType<typeof useEnglish<EnglishL
       box.removeEventListener('keydown', stop);
     };
   }, [ready, hash]);
+  // the side menu reads the scroll position; once the boxes exist it must read it once without a scroll, so the English row opens
+  useEffect(() => {
+    if (ready) root.current?.dispatchEvent(new Event('scroll'));
+  }, [ready]);
   const filters = (
     <FilterBar id="english" label="רמת תרגול" count={level === 'normal' ? 0 : 1} summary={LEVEL_LABEL[level]} onClear={() => setLevel('normal')}>
       <div className="flex min-w-0 flex-1 items-center justify-center gap-3">
@@ -344,10 +349,10 @@ function EnglishWindow({ check }: { check: ReturnType<typeof useEnglish<EnglishL
         filters,
         content: (
           <div className="grid min-w-0 content-start gap-3">
-            <Box title="מבחן רמה" icon={<ClipboardCheck />} tone="blue" spy="en-level"><LevelCheck lc={lc} stepper onLevel={setLevel} /></Box>
             <Box title="הגייה" icon={<Headphones />} tone="teal" spy="en-pron"><Pronunciation rows /></Box>
             <Box title="חברים מטעים" icon={<TriangleAlert />} tone="orange" spy="en-friends"><FalseFriends rows /></Box>
             <Box title="תרגול שיחה" icon={<MessagesSquare />} tone="pink" spy="en-scen"><Scenarios level={level} onLevel={setLevel} /></Box>
+            <Box title="מבחן רמה" icon={<ClipboardCheck />} tone="blue" spy="en-level"><LevelCheck lc={lc} stepper onLevel={setLevel} /></Box>
           </div>
         ),
       })}

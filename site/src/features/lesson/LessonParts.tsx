@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
-import { Check, ListChecks, Play } from 'lucide-react';
+import { Check, Database, FileText, Layers, ListChecks, Play } from 'lucide-react';
 import { AppLink, IconEnter, IsoNode, ProgressRing, cn } from '@/ui';
+import { CardRow, IconCard } from '@/ui/IconCard';
 import { Panel } from '@/ui/Panel';
+import { Tile, type TileTone } from '@/ui/kit';
+import type { Tone } from '@/ui/shell/Nav';
 import type { LessonIndexEntry } from './types';
 import { statusOf, type ProgressState } from './progress';
 
@@ -116,7 +119,7 @@ export function ChapterHeader({
       <div className="min-w-0 flex-1 basis-60">
         <p className="m-0 text-sm text-t2">{caption}</p>
         <h2 className="m-0 text-xl leading-tight font-bold text-t1">{title}</h2>
-        {summary && <p className="m-0 mt-0.5 text-sm text-t2 lg:text-base">{summary}</p>}
+        {summary && <p className="m-0 mt-0.5 line-clamp-2 text-sm text-t2 lg:text-base">{summary}</p>}
       </div>
       <div className="flex shrink-0 items-center gap-3">
         <ProgressRing small value={percent} label={`${countLabel}: ${percent}%`} />
@@ -127,4 +130,48 @@ export function ChapterHeader({
       </div>
     </header>
   );
+}
+
+const TOPIC_VIS: { icon: ReactNode; tone: Tone }[] = [
+  { icon: <Database />, tone: 'blue' },
+  { icon: <Layers />, tone: 'teal' },
+  { icon: <FileText />, tone: 'orange' },
+];
+
+/** The first lessons of a chapter as up to three equal cards that share the row (round 9, spec 3.2): tile, name, one line. */
+export function TopicCards({ lessons }: { lessons: LessonIndexEntry[] }) {
+  const top = lessons.slice(0, 3);
+  if (top.length === 0) return null;
+  return (
+    <CardRow cols={3} min="12rem" label="הנושאים הראשונים בפרק">
+      {top.map((l, i) => {
+        const { head, tail } = splitTitle(l.title_he);
+        const v = TOPIC_VIS[i % TOPIC_VIS.length]!;
+        return (
+          <IconCard key={l.id} to={`/lesson/${l.id}`} icon={v.icon} tone={v.tone} title={head}>
+            {tail ?? `${l.minutes} דק׳`}
+          </IconCard>
+        );
+      })}
+    </CardRow>
+  );
+}
+
+/** The chapter's own head, one flat row (tile, name, one summary) instead of a card of its own. */
+export function ChapterLine({ icon, tone, title, summary, meta }: { icon: ReactNode; tone: TileTone; title: ReactNode; summary?: ReactNode; meta?: ReactNode }) {
+  return (
+    <div className="flex min-w-0 items-start gap-3">
+      <Tile icon={icon} tone={tone} size="xl" />
+      <div className="min-w-0 flex-1">
+        <h3 className="m-0 text-lg leading-snug font-bold">{title}</h3>
+        {summary && <p className="m-0 text-sm text-t2">{summary}</p>}
+        {meta && <p className="m-0 mt-0.5 text-sm text-t2">{meta}</p>}
+      </div>
+    </div>
+  );
+}
+
+/** The row of actions under a chapter's lessons: stays at the bottom of the pane while the list scrolls. */
+export function ActionsBar({ children }: { children: ReactNode }) {
+  return <div className="sticky bottom-0 z-10 -mx-4 -mb-4 flex flex-wrap items-center gap-2 border-t border-bd bg-s1/95 px-4 py-3 backdrop-blur-glass">{children}</div>;
 }
