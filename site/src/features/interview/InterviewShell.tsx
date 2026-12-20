@@ -47,7 +47,8 @@ const TABS: Array<{ id: InterviewPart; label: string; to: string }> = [
 /** the four places of the interview room as one segmented row on top of the content (round 8, T3) */
 function InterviewTabs({ active }: { active: InterviewPart }) {
   return (
-    <nav aria-label="חלקי חדר הראיונות" className="mb-4 inline-flex gap-0.5 rounded-md bg-fill p-0.75">
+    <div className="mb-4 flex min-w-0 justify-center">
+    <nav aria-label="חלקי חדר הראיונות" className="scroll-x inline-flex max-w-full gap-0.5 overflow-x-auto rounded-md bg-fill p-0.75">
       {TABS.map((t) => (
         <AppLink
           key={t.id}
@@ -62,6 +63,7 @@ function InterviewTabs({ active }: { active: InterviewPart }) {
         </AppLink>
       ))}
     </nav>
+    </div>
   );
 }
 
@@ -124,6 +126,7 @@ function Window({ active, children }: { active: InterviewPart; children: ReactNo
           <FilterSelect
             label="תפקיד"
             value={roleId}
+            className="max-w-32"
             onChange={setRoleId}
             options={roles.data.roles.map((r) => ({
               value: r.id,
@@ -137,6 +140,7 @@ function Window({ active, children }: { active: InterviewPart; children: ReactNo
           label="סבב"
           value={round}
           active={round !== ''}
+          className="max-w-32"
           onChange={(v) => set('round', v)}
           options={[{ value: '', label: 'כל הסבבים' }, ...rounds.map((r) => ({ value: r.id, label: r.he }))]}
         />

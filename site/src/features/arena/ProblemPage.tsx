@@ -55,6 +55,8 @@ const STMT_MAX = 66;
 /** the editor's height in rem when someone drags it */
 const EDITOR_MIN = 3;
 const EDITOR_MAX = 60;
+/** what the editor measures before anyone drags it (the `--spacing-editor` floor), for the splitter's accessible value */
+const EDITOR_DEFAULT = 15;
 
 const roundBtn = 'motion-spring hover-lift grid size-9 place-items-center rounded-full bg-fill text-t1 no-underline shadow-1 lg:size-ctl';
 
@@ -99,8 +101,8 @@ function ProblemLoader({ params, embedded }: { params: Params; embedded: boolean
   const data = useAsync(`${id}:${tick}`, loadArenaProblems);
   const retry = () => setTick((n) => n + 1);
 
-  // the problem's name goes to the top bar once it is loaded (the route only knows its id)
-  useBarTitle(data.status === 'ready' ? data.value.find((p) => p.id === id)?.title : undefined);
+  // the problem's id goes to the top bar (round 9: "זירה › sql-007"); its name is the heading of the question column
+  useBarTitle(data.status === 'ready' && data.value.some((p) => p.id === id) ? id : undefined);
   if (data.status === 'loading') return <SkeletonBlock lines={5} className="py-6" onRetry={retry} />;
   if (data.status === 'failed') return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את השאלה" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={retry}>נסה שוב</Button>} />;
   const problem = data.value.find((p) => p.id === id);
@@ -432,14 +434,14 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
             label="שינוי גובה העורך והתוצאה"
             min={EDITOR_MIN}
             max={EDITOR_MAX}
-            value={editorRem}
+            value={editorRem ?? EDITOR_DEFAULT}
             getBase={() => (editorBody.current ? editorBody.current.getBoundingClientRect().height / rootPx() : EDITOR_MIN * 2)}
             onChange={setEditorRem}
             onReset={() => setEditorRem(null)}
             className="bg-code-bg"
           />
         )}
-        <div className={cn('bg-s1', embedded ? (lastRun || runner.running ? '@q-sm:min-h-0 @q-sm:flex-[2] @q-sm:overflow-auto' : '@q-sm:flex-none') : '@pane:min-h-0 @pane:flex-1 @pane:overflow-auto')}>
+        <div className={cn('bg-s1', embedded ? (lastRun || runner.running ? '@q-sm:min-h-0 @q-sm:flex-[2] @q-sm:overflow-auto scroll-start' : '@q-sm:flex-none') : '@pane:min-h-0 @pane:flex-1 @pane:overflow-auto')}>
           <ResultPanel
             {...(lastRun
               ? {
@@ -483,11 +485,11 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
     // the discussion and challenge boxes). Each column scrolls on its own, like a code site.
     const crumb = `${LANG_LABEL[problem.lang]} · ${String(problem.number).padStart(3, '0')}`;
     return (
-      <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:overflow-y-auto">
+      <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1 scroll-start lg:h-full lg:overflow-y-auto">
         <div className="cq flex min-h-0 min-w-0 flex-1 flex-col gap-3 p-3 lg:h-full">
           {interviewing && <InterviewBar left={left} total={total} onGiveUp={() => finishInterview('gave_up', false)} />}
           <div ref={splitBox} style={{ '--stmt': `${stmtPct ?? STMT_DEFAULT}%` } as CSSProperties} className="grid min-h-0 flex-1 gap-3 @q-sm:grid-cols-[var(--stmt)_auto_minmax(0,1fr)]">
-            <div className="flex min-w-0 flex-col gap-4 @q-sm:min-h-0 @q-sm:overflow-y-auto @q-sm:pe-2">
+            <div className="flex min-w-0 flex-col gap-4 @q-sm:min-h-0 @q-sm:overflow-y-auto @q-sm:pe-2 @q-sm:scroll-start">
               <header className="grid gap-2 border-b border-bd pb-3">
                 <div className="flex items-start justify-between gap-3">
                   <h1 className="m-0 min-w-0 text-balance text-xl font-semibold leading-snug">
@@ -534,7 +536,6 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
                 />
               )}
               {statement}
-              {showIntro && <InterviewIntro embedded className="mt-auto" minutes={INTERVIEW_MINUTES[problem.difficulty]} onStart={startInterview} />}
             </div>
             <div className="hidden @q-sm:flex @q-sm:min-h-0">
               <Splitter
@@ -549,10 +550,15 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
                 onReset={() => setStmtPct(null)}
               />
             </div>
-            <div className={cn('flex min-h-0 min-w-0 flex-col gap-3', isGit && '@q-sm:overflow-y-auto')}>
+            <div className={cn('flex min-h-0 min-w-0 flex-col gap-3', isGit && '@q-sm:overflow-y-auto scroll-start')}>
               {editorSection}
-              <ProblemBoxes problemId={problem.id} />
             </div>
+          </div>
+          <div className="max-h-1/2 shrink-0 overflow-y-auto scroll-start">
+            <ProblemBoxes
+              problemId={problem.id}
+              lead={showIntro ? <InterviewIntro embedded minutes={INTERVIEW_MINUTES[problem.difficulty]} onStart={startInterview} /> : undefined}
+            />
           </div>
         </div>
       </div>

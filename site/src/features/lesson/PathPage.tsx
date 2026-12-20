@@ -180,6 +180,7 @@ export default function PathPage({ params }: { params: { module?: string } }) {
           column={column}
           crossPicked={Boolean(crossPicked)}
           nextModuleId={nextModuleId}
+          entry={!params.module}
           next={next}
           p={p}
           pct={pct}

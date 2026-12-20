@@ -15,7 +15,7 @@ export { LEVEL_LABEL } from './questionShared';
  */
 export function QuestionView(props: QuestionViewProps) {
   // inside the interview window (round 8, T3) a question is a chat with the interviewer
-  if (props.desktop) return <ChatQuestion q={props.q} round={props.round} doneLabel={props.doneLabel} onDone={props.onDone} extra={props.extra} />;
+  if (props.desktop) return <ChatQuestion q={props.q} round={props.round} doneLabel={props.doneLabel} onDone={props.onDone} extra={props.extra} {...(props.position ? { position: props.position } : {})} />;
   return <ClassicQuestion {...props} />;
 }
 
@@ -28,6 +28,8 @@ interface QuestionViewProps {
   extra?: (answer: string) => React.ReactNode;
   /** inside the interview window (round 4): no card of its own, the interviewer asks, and the answer can be spoken */
   desktop?: boolean;
+  /** where the question stands in its round: "question 5 of 8" in the chat header */
+  position?: { n: number; of: number };
 }
 
 function ClassicQuestion({ q, round, doneLabel, onDone, extra }: QuestionViewProps) {

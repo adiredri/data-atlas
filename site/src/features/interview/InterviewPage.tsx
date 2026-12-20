@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Gauge, ListChecks, Layers, Mic, Notebook, Timer } from 'lucide-react';
 import { AppLink, Badge, Button, EmptyState, IsoNode, Ltr, ProgressBar, ProgressRing, SkeletonBlock, useDevice } from '@/ui';
+import { BoxGrid } from '@/ui/BoxGrid';
 import { FlowGrid, Panel as UiPanel } from '@/ui/Panel';
 import { InterviewShell } from './InterviewShell';
 import { useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
@@ -41,8 +42,8 @@ export default function InterviewPage() {
     body = (
       <div className="grid min-w-0 grid-cols-1 content-start gap-4">
         {!phone && (
-          <div className="grid-auto card-xl items-stretch">
-            <UiPanel title={`המוכנות שלך ל${role.he}`} icon={<Gauge />} info={<>המוכנות מחושבת מרמות השליטה שלכם במיומנויות שהתפקיד דורש, ביחס ליעד של {target}%. {role.summary}</>} infoLabel="איך מחושבת המוכנות">
+          <BoxGrid cols={2} min="22rem" equal>
+            <UiPanel title={`המוכנות שלך ל${role.he}`} icon={<Gauge />} tone="pink" info={<>המוכנות מחושבת מרמות השליטה שלכם במיומנויות שהתפקיד דורש, ביחס ליעד של {target}%. {role.summary}</>} infoLabel="איך מחושבת המוכנות">
               <div className="flex flex-wrap items-center gap-4">
                 <ProgressRing value={readiness.percent} label={`מוכנות ל${role.he}`} />
                 <div className="grid gap-0.5">
@@ -53,34 +54,35 @@ export default function InterviewPage() {
                 </div>
               </div>
             </UiPanel>
-            <UiPanel title="ראיון מדומה" icon={<Timer />} info="שלושה שלבים: חימום, שאלות ליבה, תכנון ואנשים. השאלות נבחרות לפי התפקיד ונקודות החולשה שלכם." infoLabel="על הראיון המדומה">
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
-                <p className="m-0 min-w-0 flex-1 text-sm text-t2">45 דקות, שלושה שלבים. ראיונות שסיימתם: {mocks}</p>
+            <UiPanel title="ראיון מדומה" icon={<Timer />} tone="indigo" info="שלושה שלבים: חימום, שאלות ליבה, תכנון ואנשים. השאלות נבחרות לפי התפקיד ונקודות החולשה שלכם." infoLabel="על הראיון המדומה">
+              <div className="grid gap-3">
+                <p className="m-0 text-sm text-t2">45 דקות, שלושה שלבים. ראיונות שסיימתם: {mocks}</p>
                 <AppLink to="/interview/mock" className="no-underline">
                   <Button tabIndex={-1} size="sm" icon={<Timer className="size-4" aria-hidden="true" />}>
-                    להתחיל ראיון
+                    התחלה
                   </Button>
                 </AppLink>
               </div>
             </UiPanel>
-          </div>
+          </BoxGrid>
         )}
         {!phone && missing && (
-          <UiPanel title={`מה חסר כדי להגיע ל-${target}%`} icon={<ListChecks />}>
-            <ol className="m-0 grid-auto card-md list-none gap-2 p-0">
+          <UiPanel title={`מה חסר כדי להגיע ל-${target}%`} icon={<ListChecks />} tone="blue">
+            <BoxGrid cols={2} min="18rem" equal className="gap-2.5">
               {missing.steps.slice(0, 6).map((st) => (
-                <li key={st.skill.id} className="flex items-center justify-between gap-2 rounded-md border border-bd bg-s1 px-3 py-2 text-sm">
+                <div key={st.skill.id} className="flex items-center justify-between gap-2 rounded-md border border-bd bg-s1 px-3 py-2 text-sm">
                   <span className="min-w-0">
                     <IsoNode>{st.skill.he}</IsoNode>: מ{LEVEL_HE[st.from]} ל{LEVEL_HE[st.to]}
                   </span>
                   <Badge tone="brand" className="shrink-0 whitespace-nowrap">
                     <Ltr>+{st.gain}%</Ltr>
                   </Badge>
-                </li>
+                </div>
               ))}
-            </ol>
+            </BoxGrid>
           </UiPanel>
         )}
+      {phone && (
       <FlowGrid min="22rem">
         {phone && <UiPanel title="המוכנות שלך" icon={<Gauge />} info={<>המוכנות מחושבת מרמות השליטה שלכם במיומנויות שהתפקיד דורש, ביחס ליעד של {role.target ?? 80}%. {role.summary}</>} infoLabel="איך מחושבת המוכנות">
           <div className="grid gap-3">
@@ -143,6 +145,7 @@ export default function InterviewPage() {
           </div>
         </UiPanel>
       </FlowGrid>
+      )}
       </div>
     );
   }
