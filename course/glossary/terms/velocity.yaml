@@ -11,7 +11,8 @@ aliases:
 - story points velocity
 short: כמות העבודה (למשל נקודות סיפור) שצוות משלים בספרינט בממוצע. היא מיועדת לתכנון של הצוות עצמו, ולא להשוואה בין צוותים או למדידת אנשים.
 long: null
-lessons: []
+lessons:
+- m51-l5
 see:
 - sprint-planning
 - sprint

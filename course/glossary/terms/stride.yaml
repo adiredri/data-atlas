@@ -11,7 +11,8 @@ aliases:
 - stride threat model
 short: 'שישה סוגי איומים שבודקים בכל רכיב: התחזות (Spoofing), שינוי נתונים (Tampering), הכחשה (Repudiation), דליפת מידע (Information disclosure), מניעת שירות (Denial of service) והעלאת הרשאות (Elevation of privilege). המודל פותח ב-Microsoft.'
 long: null
-lessons: []
+lessons:
+- m51-l4
 see:
 - threat-modeling
 - zero-trust
