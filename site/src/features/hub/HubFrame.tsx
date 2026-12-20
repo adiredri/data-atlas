@@ -6,8 +6,9 @@ import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import { Box } from '@/features/library/LibraryParts';
 import type { TileTone } from '@/ui/kit';
+import type { Tone } from '@/ui/shell/Nav';
 import { useHub } from './data';
-import { LAYERS, LAYER_BY_ID, codeLabel, codeUrl, tableHref } from './lib';
+import { LAYER_BY_ID, codeLabel, codeUrl, tableHref } from './lib';
 import type { CodeRef, HubData, Layer, TableCard } from './types';
 
 const NAV = [
@@ -29,71 +30,43 @@ export function SubNav() {
   return <ScrollTabs items={NAV} label="חלקי הפרויקט" isActive={here} />;
 }
 
-const LAYER_COUNT = (d: HubData | undefined, l: Layer) => d?.tables.filter((t) => t.layer === l).length;
-
-/** The inner side menu of the hub (round 4, W4): every part of the project, with the lists (layers, jobs, decisions) as sub-items. */
+/**
+ * The inner side menu of the hub (round 9, F5): one flat list of the parts of the project, each row with its own colour tile. The
+ * lists (tables, ADRs) are the third rail of their page, not sub-items here. The simple pages (story, day, history) are one row
+ * with a chevron (Adir's round 8 note), because they are one page.
+ */
 function hubMenu(d: HubData | undefined): { items: SideItem[]; href: Map<string, string> } {
   const href = new Map<string, string>();
   const add = <T extends SideItem>(it: T, to: string): T => (href.set(it.id, to), it);
-  const kids = (parent: string, label: string, to: string, rest: Array<{ id: string; label: string; to: string; badge?: ReactNode }>) => [
-    add({ id: `${parent}-all`, label }, to),
-    ...rest.map((r) => add({ id: r.id, label: r.label, ...(r.badge != null ? { badge: r.badge } : {}) }, r.to)),
-  ];
   const items: SideItem[] = [
-    add({ id: 'home', label: 'סקירה', icon: <LayoutDashboard /> }, '/hub'),
-    // round 8 (Adir's note on "day"): the simple pages are one page; the menu shows them as one row with a chevron
+    add({ id: 'home', label: 'סקירה', icon: <LayoutDashboard />, tone: 'blue' }, '/hub'),
     {
       id: 'story-group',
       label: 'הסיפור והיום',
       icon: <Route />,
+      tone: 'orange',
       children: [add({ id: 'story', label: 'הסיפור' }, '/hub/story'), add({ id: 'day', label: 'יום בחיי הצינור' }, '/hub/day'), add({ id: 'history', label: 'היסטוריה' }, '/hub/history')],
     },
-    add({ id: 'lineage', label: 'שושלת נתונים', icon: <GitBranch /> }, '/hub/lineage'),
-    {
-      id: 'tables',
-      label: 'טבלאות',
-      icon: <Database />,
-      ...(d ? { badge: d.tables.length } : {}),
-      children: kids('tables', 'כל הטבלאות', '/hub/tables', LAYERS.map((l) => ({ id: `layer-${l.id}`, label: l.label, to: `/hub/tables?layer=${l.id}`, badge: LAYER_COUNT(d, l.id) }))),
-    },
-    {
-      id: 'jobs',
-      label: 'משימות מתוזמנות',
-      icon: <ListChecks />,
-      ...(d ? { badge: d.jobs.length } : {}),
-      children: kids('jobs', 'כל המשימות', '/hub/jobs', (d?.jobs ?? []).map((j) => ({ id: `job-${j.id}`, label: j.name, to: `/hub/job/${j.id}` }))),
-    },
-    {
-      id: 'adrs',
-      label: 'החלטות (ADR)',
-      icon: <BookOpen />,
-      ...(d ? { badge: d.adrs.length } : {}),
-      children: kids('adrs', 'כל ההחלטות', '/hub/adrs', (d?.adrs ?? []).map((a) => ({ id: `adr-${a.key}`, label: `${a.id} · ${a.title}`, to: `/hub/adrs#adr-${a.key}` }))),
-    },
-    add({ id: 'architecture', label: 'ארכיטקטורה', icon: <Network /> }, '/hub/architecture'),
+    add({ id: 'lineage', label: 'שושלת נתונים', icon: <GitBranch />, tone: 'purple' }, '/hub/lineage'),
+    add({ id: 'tables', label: 'טבלאות', icon: <Database />, tone: 'blue', ...(d ? { badge: d.tables.length } : {}) }, '/hub/tables'),
+    add({ id: 'jobs', label: 'משימות מתוזמנות', icon: <ListChecks />, tone: 'green', ...(d ? { badge: d.jobs.length } : {}) }, '/hub/jobs'),
+    add({ id: 'adrs', label: 'החלטות (ADR)', icon: <BookOpen />, tone: 'red', ...(d ? { badge: d.adrs.length } : {}) }, '/hub/adrs'),
+    add({ id: 'architecture', label: 'ארכיטקטורה', icon: <Network />, tone: 'indigo' }, '/hub/architecture'),
   ];
   return { items, href };
 }
 
 /** The menu row that matches the address. */
-function activeRow(pathname: string, hash: string, search: string, d: HubData | undefined): string {
+function activeRow(pathname: string): string {
   if (pathname === '/hub') return 'home';
   if (pathname.startsWith('/hub/story')) return 'story';
-  if (pathname.startsWith('/hub/architecture')) return 'architecture';
   if (pathname.startsWith('/hub/day')) return 'day';
-  if (pathname.startsWith('/hub/lineage')) return 'lineage';
   if (pathname.startsWith('/hub/history')) return 'history';
-  if (pathname.startsWith('/hub/table/')) {
-    const t = d?.tables.find((x) => x.id === pathname.split('/')[3]);
-    return t ? `layer-${t.layer}` : 'tables-all';
-  }
-  if (pathname.startsWith('/hub/tables')) {
-    const l = new URLSearchParams(search).get('layer');
-    return l && LAYER_BY_ID.has(l as Layer) ? `layer-${l}` : 'tables-all';
-  }
-  if (pathname.startsWith('/hub/job/')) return `job-${pathname.split('/')[3] ?? ''}`;
-  if (pathname.startsWith('/hub/jobs')) return 'jobs-all';
-  if (pathname.startsWith('/hub/adrs')) return hash.startsWith('#adr-') ? `adr-${decodeURIComponent(hash.slice(5))}` : 'adrs-all';
+  if (pathname.startsWith('/hub/architecture')) return 'architecture';
+  if (pathname.startsWith('/hub/lineage')) return 'lineage';
+  if (pathname.startsWith('/hub/table')) return 'tables';
+  if (pathname.startsWith('/hub/job')) return 'jobs';
+  if (pathname.startsWith('/hub/adrs')) return 'adrs';
   return 'home';
 }
 
@@ -145,7 +118,7 @@ export function HubPage({
 }) {
   const hub = useHub();
   const device = useDevice();
-  const { pathname, hash, search } = useLocation();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const data = hub.status === 'ready' ? hub.data : undefined;
   const menu = useMemo(() => hubMenu(data), [data]);
@@ -184,7 +157,7 @@ export function HubPage({
               label="הפרויקט"
               width="16.5rem"
               items={menu.items}
-              activeId={activeRow(pathname, hash, search, data)}
+              activeId={activeRow(pathname)}
               onSelect={(id) => {
                 const to = menu.href.get(id);
                 if (to) navigate(to);
@@ -263,25 +236,35 @@ export function TableChipLink({ k, byKey, className }: { k: string; byKey: Map<s
 }
 export { Box };
 
-const LAYER_MARK: Record<Layer, { icon: ReactNode; tone: 'orange' | 'gray' | 'yellow' | 'blue' }> = {
+const LAYER_MARK: Record<Layer, { icon: ReactNode; tone: Tone }> = {
   bronze: { icon: <Layers />, tone: 'orange' },
-  silver: { icon: <Layers />, tone: 'gray' },
+  silver: { icon: <Layers />, tone: 'indigo' },
   gold: { icon: <Star />, tone: 'yellow' },
   serving: { icon: <BarChart3 />, tone: 'blue' },
 };
 export const layerMark = (l: Layer) => LAYER_MARK[l];
 
-/** The third rail of the table pages (round 8): every table as a piano row, with a search box on top. */
-export function TablesRail({ d, activeId, onSelect }: { d: HubData; activeId?: string | undefined; onSelect: (id: string) => void }) {
-  const items: RailItem[] = d.tables.map((t) => {
-    const m = LAYER_MARK[t.layer];
-    return {
-      id: t.id,
-      label: t.key,
-      sub: LAYER_BY_ID.get(t.layer)?.label ?? t.layer,
-      icon: m.icon,
-      tone: m.tone === 'gray' ? 'indigo' : m.tone,
-    };
-  });
-  return <ListRail id="hub-tables" label="רשימת הטבלאות" searchable width="16rem" items={items} {...(activeId ? { activeId } : {})} onSelect={onSelect} />;
+/** The third rail of the table and lineage pages: the tables as piano rows (a colour tile per layer), with a search box on top. */
+export function TablesRail({
+  d,
+  activeId,
+  onSelect,
+  layer = 'all',
+  id = 'hub-tables',
+  skipServing,
+}: {
+  d: HubData;
+  activeId?: string | undefined;
+  onSelect: (id: string) => void;
+  layer?: Layer | 'all';
+  id?: string;
+  skipServing?: boolean;
+}) {
+  const items: RailItem[] = d.tables
+    .filter((t) => (layer === 'all' || t.layer === layer) && !(skipServing && t.layer === 'serving'))
+    .map((t) => {
+      const m = LAYER_MARK[t.layer];
+      return { id: t.id, label: t.key, sub: LAYER_BY_ID.get(t.layer)?.label ?? t.layer, icon: m.icon, tone: m.tone };
+    });
+  return <ListRail id={id} label="רשימת הטבלאות" searchable width="18.5rem" items={items} {...(activeId ? { activeId } : {})} onSelect={onSelect} />;
 }

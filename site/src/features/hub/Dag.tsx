@@ -35,6 +35,7 @@ export function Dag({
   onSelect,
   renderLink,
   highlight,
+  bare,
 }: {
   nodes: DagNode[];
   edges: GEdge[];
@@ -47,6 +48,8 @@ export function Dag({
   renderLink?: (n: DagNode, className: string, children: ReactNode) => ReactNode;
   /** ids whose edges are drawn strong */
   highlight?: Set<string>;
+  /** no border or padding of its own: the graph sits in a box that has them */
+  bare?: boolean;
 }) {
   const layout = useMemo(() => layoutGraph(nodes, edges, { nodeW, nodeH, gapX, gapY, pad: 8, rtl: true }), [nodes, edges, nodeW, nodeH, gapX, gapY]);
   const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -63,7 +66,7 @@ export function Dag({
     el.scrollBy({ left: c.left + c.width / 2 - (b.left + b.width / 2), behavior: 'auto' });
   }, [selectedId, layout.width]);
   return (
-    <div ref={box} role="group" aria-label={label} tabIndex={0} className="max-w-full overflow-x-auto rounded-lg border border-bd bg-s1 p-2 [scrollbar-width:thin]">
+    <div ref={box} role="group" aria-label={label} tabIndex={0} className={cn('max-w-full overflow-x-auto [scrollbar-width:thin]', !bare && 'rounded-lg border border-bd bg-s1 p-2')}>
       <div dir="ltr" className="relative" style={{ width: layout.width, height: layout.height }}>
         <svg aria-hidden="true" width={layout.width} height={layout.height} className="pointer-events-none absolute inset-0 overflow-visible">
           <defs>

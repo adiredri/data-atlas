@@ -1,9 +1,14 @@
 import { useMemo, useState } from 'react';
-import { SearchX } from 'lucide-react';
-import { AppLink, Callout, Chip, EmptyState, IsoNode, Ltr } from '@/ui';
+import { Clock, Lightbulb, ListOrdered, SearchX, SlidersHorizontal, Workflow } from 'lucide-react';
+import { useBarTitle } from '@/app/barTitle';
+import { AppLink, Chip, EmptyState, IsoNode, Ltr, cn } from '@/ui';
+import { BoxGrid } from '@/ui/BoxGrid';
+import { EntryHeader } from '@/ui/EntryHeader';
+import { NavTile } from '@/ui/shell/Nav';
 import { Dag, type DagNode } from './Dag';
-import { CodeLink, HubPage, Section, TableChipLink } from './HubFrame';
-import { KIND_LABEL, RUN_IF_LABEL, depths, formatDuration, retryText, tableIndex } from './lib';
+import { Box, CodeLink, HubPage, Section, TableChipLink } from './HubFrame';
+import { jobLook } from './JobsPage';
+import { KIND_LABEL, RUN_IF_LABEL, depths, formatDuration, jobTitle, retryText, tableIndex } from './lib';
 import type { HubData, Job, Task } from './types';
 
 function TaskPanel({ t, d }: { t: Task; d: HubData }) {
@@ -63,9 +68,13 @@ function TaskPanel({ t, d }: { t: Task; d: HubData }) {
   );
 }
 
+/** What one job is, as the page of its own (round 9): a header, the steps in order, and what it does and when it runs. */
 function Body({ job, d }: { job: Job; d: HubData }) {
   const [pick, setPick] = useState('');
   const sel = job.tasks.find((t) => t.key === pick) ?? job.tasks[0];
+  const title = jobTitle(job.id, job.name);
+  const look = jobLook(job.id);
+  useBarTitle(title, [{ label: 'משימות מתוזמנות', to: '/hub/jobs' }]);
   const { nodes, edges } = useMemo(() => {
     const edges = job.tasks.flatMap((t) => t.depends_on.map((x) => ({ from: x.task, to: t.key, label: x.outcome })));
     const dep = depths(job.tasks.map((t) => t.key), edges);
@@ -86,30 +95,75 @@ function Body({ job, d }: { job: Job; d: HubData }) {
   }, [job, sel?.key]);
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
-        <Chip tone={job.kind === 'pipeline' ? 'level' : 'neutral'}>{job.kind === 'pipeline' ? 'pipeline' : 'job'}</Chip>
-        {job.schedule?.time ? <Chip tone="ok" dot>כל יום ב־<Ltr>{job.schedule.time}</Ltr> · <Ltr>{job.schedule.timezone}</Ltr></Chip> : <Chip>מופעל ידנית</Chip>}
-        {job.max_concurrent_runs ? <Chip>עד {job.max_concurrent_runs} הרצות במקביל</Chip> : null}
-      </div>
-      <p className="max-w-prose text-md"><IsoNode>{job.summary ?? job.description}</IsoNode></p>
-      {job.why && <Callout kind="tip" title="למה זה בנוי כך">{job.why}</Callout>}
-      <p className="text-sm text-t2">הגדרה: <CodeLink to={job.code} label={job.code.path} /></p>
+      <EntryHeader
+        as="h2"
+        icon={look.icon}
+        tone={look.tone}
+        title={title}
+        subtitle={<><Ltr mono>{job.name}</Ltr>{job.schedule?.time ? <> · כל יום ב־<Ltr>{job.schedule.time}</Ltr></> : null}</>}
+        tags={
+          <>
+            <Chip tone={job.kind === 'pipeline' ? 'level' : 'neutral'}>{job.kind === 'pipeline' ? 'pipeline' : 'job'}</Chip>
+            {job.tasks.length > 0 && <Chip>{job.tasks.length} משימות</Chip>}
+            {job.max_concurrent_runs ? <Chip>{job.max_concurrent_runs === 1 ? 'הרצה אחת בכל פעם' : `עד ${job.max_concurrent_runs} הרצות במקביל`}</Chip> : null}
+          </>
+        }
+      />
 
-      {job.tasks.length > 0 ? (
-        <Section id="graph" title="גרף המשימות" hint="כל חץ אומר: המשימה בקצהו מחכה לזו שבתחילתו. לחץ על משימה כדי לראות את הפרטים. בטלפון הגרף נגלל הצידה.">
+      <BoxGrid cols={2} min="22rem" label={`על ${title}`}>
+        {job.tasks.length > 0 ? (
+          <Box title="שלבי המשימה" icon={<ListOrdered />} tone="purple" bodyClassName="grid gap-1.5 p-3">
+            {job.tasks.map((t, i) => (
+              <button
+                key={t.key}
+                type="button"
+                aria-pressed={t.key === sel?.key}
+                aria-label={`שלב ${i + 1}: ${t.key}`}
+                onClick={() => setPick(t.key)}
+                className={cn(
+                  'motion-state flex min-h-ctl w-full min-w-0 items-center gap-3 rounded-md border bg-s1 px-2.5 py-1.5 text-start text-sm text-t1 transition-colors hover:bg-fill-2',
+                  t.key === sel?.key ? 'border-pri ring-1 ring-pri' : 'border-bd',
+                )}
+              >
+                <NavTile tone="navy" className="size-7 rounded-sm text-xs font-bold tabular-nums"><span aria-hidden="true">{i + 1}</span></NavTile>
+                <Ltr mono className="min-w-0 flex-1 truncate font-semibold">{t.key}</Ltr>
+                <span className="shrink-0 text-xs text-t2">{KIND_LABEL[t.kind]}</span>
+              </button>
+            ))}
+          </Box>
+        ) : (
+          <Box title="pipeline דקלרטיבי" icon={<Workflow />} tone="indigo">
+            <p className="m-0 text-sm">ב־Lakeflow Declarative Pipelines לא כותבים משימות ותלויות. מצהירים על הטבלאות, והמערכת מסיקה בעצמה את סדר ההרצה.</p>
+          </Box>
+        )}
+
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
+          <Box title="מה המשימה עושה" icon={<Lightbulb />} tone="yellow">
+            <p className="m-0 text-sm"><IsoNode>{job.summary ?? job.description}</IsoNode></p>
+            {job.why && <p className="m-0 mt-2 text-sm text-t2"><b className="text-t1">למה זה בנוי כך: </b><IsoNode>{job.why}</IsoNode></p>}
+            <p className="m-0 mt-2 text-sm text-t2">הגדרה: <CodeLink to={job.code} label={job.code.path} /></p>
+          </Box>
+          <Box title="לוח זמנים" icon={<Clock />} tone="green">
+            {job.schedule?.time ? (
+              <p className="m-0 text-sm"><b dir="ltr" className="tabular-nums">{job.schedule.time}</b> כל יום, <Ltr>{job.schedule.timezone}</Ltr></p>
+            ) : (
+              <p className="m-0 text-sm text-t2">מופעל ידנית, או על ידי job אחר.</p>
+            )}
+          </Box>
+          {job.parameters && job.parameters.length > 0 && (
+            <Box title="פרמטרים" icon={<SlidersHorizontal />} tone="teal">
+              <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                {job.parameters.map((p) => <li key={p.name}><Chip><Ltr mono>{p.name}</Ltr></Chip></li>)}
+              </ul>
+            </Box>
+          )}
+        </div>
+      </BoxGrid>
+
+      {job.tasks.length > 0 && (
+        <Section id="graph" title="גרף המשימות" icon={<Workflow />} tone="blue" hint="כל חץ אומר: המשימה בקצהו מחכה לזו שבתחילתו. לחץ על משימה כדי לראות את הפרטים. בטלפון הגרף נגלל הצידה.">
           <Dag nodes={nodes} edges={edges} nodeW={228} nodeH={52} gapX={44} gapY={10} label={`גרף המשימות של ${job.name}`} onSelect={setPick} />
           {sel && <TaskPanel t={sel} d={d} />}
-        </Section>
-      ) : (
-        <Callout kind="trap" title="pipeline דקלרטיבי">
-          ב־Lakeflow Declarative Pipelines לא כותבים משימות ותלויות. מצהירים על הטבלאות, והמערכת מסיקה בעצמה את סדר ההרצה.
-        </Callout>
-      )}
-      {job.parameters && job.parameters.length > 0 && (
-        <Section id="params" title="פרמטרים">
-          <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-            {job.parameters.map((p) => <li key={p.name}><Chip><Ltr mono>{p.name}</Ltr></Chip></li>)}
-          </ul>
         </Section>
       )}
     </>
