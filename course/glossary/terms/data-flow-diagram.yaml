@@ -1,0 +1,24 @@
+id: data-flow-diagram
+en: Data flow diagram (DFD)
+he: תרשים זרימת נתונים
+kind: term
+domains:
+- architecture
+- security
+tier: 2
+icon: null
+aliases:
+- DFD
+- data flow
+short: "תרשים שמראה מאילו מקורות נתונים נכנסים, אילו רכיבים מעבדים אותם, איפה הם נשמרים ולאן יוצאים. קווי גבול האמון בתרשים הם נקודת ההתחלה לניתוח איומים."
+long: null
+lessons:
+- m53-l1
+see:
+- trust-boundary
+- threat-modeling
+- c4-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

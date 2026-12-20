@@ -1,0 +1,22 @@
+id: executive-summary
+en: Executive summary
+he: תקציר מנהלים
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- exec summary
+- תקציר הנהלה
+short: "עמוד אחד בראש מסמך שאומר למקבל ההחלטות מה נבדק, מה המסקנה, מה הסיכונים המרכזיים ומה מבקשים ממנו. מי שקורא רק אותו צריך להבין מה לעשות."
+long: null
+lessons:
+- m53-l4
+see:
+- steering-committee
+- risk-register
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

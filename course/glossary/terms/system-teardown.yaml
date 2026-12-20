@@ -1,0 +1,24 @@
+id: system-teardown
+en: System teardown
+he: פירוק מערכת קיימת
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- teardown
+- system teardown
+- architecture review of existing system
+short: "שיטה לפענח מערכת שלא כתבתם: עוברים על שבע שאלות קבועות, ולכל תשובה מצמידים ראיה מהקוד או מההגדרות. התוצר הוא דוח קצר שאפשר להציג להנהלה."
+long: null
+lessons:
+- m53-l1
+see:
+- c4-model
+- evidence-ladder
+- executive-summary
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'

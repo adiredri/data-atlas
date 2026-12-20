@@ -1,0 +1,22 @@
+id: content-security-policy
+en: Content Security Policy (CSP)
+he: מדיניות אבטחת תוכן
+kind: term
+domains:
+- security
+tier: 3
+icon: null
+aliases:
+- CSP
+- content security policy
+short: "כותרת HTTP שאומרת לדפדפן מאילו מקורות מותר לטעון סקריפטים, סגנונות, תמונות וחיבורים. היא מקטינה את הנזק של הזרקת קוד לדף."
+long: null
+lessons:
+- m53-l4
+see:
+- trust-boundary
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-20'
