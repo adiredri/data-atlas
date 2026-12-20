@@ -22,6 +22,7 @@ It teaches with a **real platform**: every lesson that talks about code links to
 | Desktop redesign (rounds 4-6): title and centred search in the top bar, inner side menu attached to the sidebar in every area, academies inside the path, merged arena, home dashboard, WhatsApp-style chat, settings and profile in one page, Git CI/CD lesson | done | 0.7.0 |
 | Round 7/8 desktop redesign from the approved mockups: filter bars on top, resizable side menus with no titles, third-rail lists, learning map rail, panes as the only scroll, home dashboard pane, WhatsApp-style interview practice, org chart with department chips and person pane, progress top tabs, friends with leaderboard periods, one hub story page | done | 0.8.0 |
 | Round 9: the live site matched to the approved round-7 mockups: 14px desktop text, rows of cards and boxes that always fill the width, side menus and rails as rounded boxes with a drag footer, scrollbars on the right, one-line filter bars, colour tiles by kind, pane header rows, full breadcrumbs in the top bar | done | 0.9.0 |
+| Systems modules: how modern systems are built end to end (SDLC, discovery and requirements, classic systems analysis, roles, C4/UML/ADR, threat modeling, delivery, operations, AI agents), architectures by system type, and system teardowns with lab 53 (48 modules, 291 lessons, 360 problems, 1,433 terms, 280 interview questions) | done | 0.10.0 |
 
 The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
 
