@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { BookOpen, Bookmark, Clock3, Code2, Gauge, Layers, Lightbulb, MapPin, Quote, Shuffle, TriangleAlert } from 'lucide-react';
+import { BookOpen, Bookmark, Clock3, Code2, Gauge, Layers, Lightbulb, MapPin, Shuffle, TriangleAlert } from 'lucide-react';
 import { type TileTone } from '@/ui/kit';
 import { AppLink, Button, Chip, EmptyState, IconBack, IconEnter, IsoNode, Ltr, SkeletonBlock } from '@/ui';
 import { cn } from '@/ui/cn';
+import { flowColumns } from '@/ui/BoxGrid';
 import { EntryHeader } from '@/ui/EntryHeader';
 import '@/features/lesson/prose.css';
 import './library.css';
@@ -92,14 +93,26 @@ export function TermView({ id }: { id: string }) {
   return (
     // a container: from 48rem wide (the library pane, or the page) the boxes are a wide column plus a narrow one
     <article className="cq min-w-0">
-      <div className="entry-cols mx-auto grid min-w-0 max-w-entry grid-cols-[minmax(0,1fr)] gap-3">
+      <div className="entry-cols grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
         <div className="entry-head min-w-0">
           <EntryHeader
             logo={<EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="md" solid />}
             title={logo ? <Ltr>{t.en}</Ltr> : t.he}
             subtitle={
               <>
-                {!sameName(t) && (logo ? <span className="block"><IsoNode>{t.he}</IsoNode></span> : <Ltr as="span" className="block font-mono">{t.en}</Ltr>)}
+                <span className="block">
+                  <LinkedText text={t.short} selfId={t.id} />
+                </span>
+                {!sameName(t) &&
+                  (logo ? (
+                    <span className="block">
+                      <IsoNode>{t.he}</IsoNode>
+                    </span>
+                  ) : (
+                    <Ltr as="span" className="block font-mono">
+                      {t.en}
+                    </Ltr>
+                  ))}
                 {t.aliases.length > 0 && (
                   <span className="block">
                     נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>
@@ -129,7 +142,7 @@ export function TermView({ id }: { id: string }) {
           />
         </div>
 
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 @2xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <div className="entry-body">
           <Extended id={t.id} term={t} />
         </div>
         <div className="flex justify-center pt-1 pb-2">
@@ -160,7 +173,12 @@ function sections(html: string): Array<{ title: string; html: string }> {
     .split(/(?=<h2[\s>])/)
     .map((part) => {
       const m = /^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(part);
-      return m ? { title: m[1]!.replace(/<[^>]+>/g, '').trim(), html: part.slice(m[0].length) } : { title: '', html: part };
+      return m
+        ? {
+            title: m[1]!.replace(/<[^>]+>/g, '').trim(),
+            html: part.slice(m[0].length),
+          }
+        : { title: '', html: part };
     })
     .filter((x) => x.html.trim() !== '' || x.title !== '');
 }
@@ -181,14 +199,18 @@ function Extended({ id, term }: { id: string; term: GlossaryTerm }) {
       </Box>
     );
   };
+  // a short entry has no sections: its links share the whole row instead of leaving a column empty
+  if (!wantsLong)
+    return (
+      <div style={flowColumns('16rem', 2)} className="col-span-full grid min-w-0 content-start items-start">
+        <Related term={term} />
+        <Lessons term={term} />
+        <AlsoIn id={id} />
+      </div>
+    );
   return (
     <>
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
-        <Box title="במשפט אחד" icon={<Quote />} tone="navy">
-          <p className="m-0 text-md leading-relaxed">
-            <LinkedText text={term.short} selfId={id} />
-          </p>
-        </Box>
         {wantsLong && entry.status === 'loading' && <SkeletonBlock lines={5} />}
         {wantsLong && entry.status === 'failed' && <p className="m-0 text-t2">לא הצלחנו לטעון את הערך המורחב.</p>}
         {secs.map((sec, i) => (MAIN.has(sec.title) ? box(sec, i) : null))}

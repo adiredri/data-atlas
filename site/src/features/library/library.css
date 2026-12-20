@@ -149,3 +149,26 @@
 .library-entry .table-wrap {
   scrollbar-color: var(--t3) var(--fill);
 }
+
+/* The boxes of an entry: one column in a narrow pane, from 34rem of the container (mockup `term`) the wide column and the narrow one. Each column is as tall as its boxes. */
+.entry-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+}
+@container (min-width: 34rem) {
+  .entry-body {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+/* The terms list: the quiet line under a name may take two lines (the ListRail cuts it to one) */
+.lib-terms [data-mark] + span > span:nth-child(2) {
+  display: -webkit-box;
+  white-space: normal;
+  text-overflow: clip;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

@@ -253,12 +253,12 @@ export async function buildSeed(): Promise<Db> {
     ['lesson', lessons[8], 'שאלה לראיון: מה ההבדל בין partition ל-bucket?'],
   ].forEach(([ref_kind, ref_id, body], k) => add('notes', { id: `n${k}`, ref_kind, ref_id, anchor: null, body, updated_at: iso(now - k * 1.5 * DAY) }));
   [
-    ['term', 'חסר מונח על "watermark" בסטרימינג', 'sent', 'draft'],
+    ['term', 'חסר מונח על "watermark" בסטרימינג', 'sent', ''],
     ['unclear', 'ההסבר על SCD2 לא ברור לי, חסרה דוגמה עם תאריכים', 'draft', ''],
     ['idea', 'להוסיף מצב "מבחן" שמערבב שאלות מכל המודולים', 'in_progress', 'נבדק, נכנס לתכנון'],
     ['bug', 'הכפתור "הבא" בשיעור 14 לא מגיב בטלפון', 'added', 'תוקן בגרסה האחרונה'],
   ].forEach(([kind, text, status, admin_note], k) =>
-    add('gap_notes', { id: `00000000-0000-4000-8000-00000000000${k}`, user_id: ME, kind, text, page_ref: '/path', quote: null, priority: k === 2 ? 'high' : 'normal', status, admin_note: admin_note || null, resolved_ref: null, dup_of: null, created_at: iso(now - (k + 1) * DAY), sent_at: status === 'draft' ? null : iso(now - k * DAY) }),
+    add('gap_notes', { id: `00000000-0000-4000-8000-00000000000${k}`, user_id: ME, kind, text, page_ref: '/path', quote: null, priority: k === 2 ? 'high' : 'medium', status, admin_note: admin_note || null, resolved_ref: null, dup_of: null, created_at: iso(now - (k + 1) * DAY), sent_at: status === 'draft' ? null : iso(now - k * DAY) }),
   );
   add('resume_state', [
     { user_id: ME, ref_kind: 'lesson', ref_id: lessons[48] ?? lessons[0], state: {}, updated_at: iso(now - 3_600_000) },
