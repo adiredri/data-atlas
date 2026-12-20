@@ -4,7 +4,6 @@ import { useBarTitle } from '@/app/barTitle';
 import { AppLink, Chip, EmptyState, IsoNode, Ltr, cn } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { EntryHeader } from '@/ui/EntryHeader';
-import { NavTile } from '@/ui/shell/Nav';
 import { Dag, type DagNode } from './Dag';
 import { Box, CodeLink, HubPage, Section, TableChipLink } from './HubFrame';
 import { jobLook } from './JobsPage';
@@ -118,14 +117,13 @@ function Body({ job, d }: { job: Job; d: HubData }) {
                 key={t.key}
                 type="button"
                 aria-pressed={t.key === sel?.key}
-                aria-label={`שלב ${i + 1}: ${t.key}`}
                 onClick={() => setPick(t.key)}
                 className={cn(
                   'motion-state flex min-h-ctl w-full min-w-0 items-center gap-3 rounded-md border bg-s1 px-2.5 py-1.5 text-start text-sm text-t1 transition-colors hover:bg-fill-2',
                   t.key === sel?.key ? 'border-pri ring-1 ring-pri' : 'border-bd',
                 )}
               >
-                <NavTile tone="navy" className="size-7 rounded-sm text-xs font-bold tabular-nums"><span aria-hidden="true">{i + 1}</span></NavTile>
+                <span className="grid size-7 shrink-0 place-items-center rounded-sm bg-fill-2 text-xs font-bold tabular-nums text-t1">{i + 1}</span>
                 <Ltr mono className="min-w-0 flex-1 truncate font-semibold">{t.key}</Ltr>
                 <span className="shrink-0 text-xs text-t2">{KIND_LABEL[t.kind]}</span>
               </button>
