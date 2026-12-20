@@ -4,6 +4,7 @@ import { cn } from './cn';
 import { DisclosureChevron } from './Disclosure';
 import { ResizeHandle, useRememberedWidth } from './ResizeHandle';
 import { AppLink } from './link';
+import { RailFoot } from './ListRail';
 import { NavTile, type Tone } from './shell/Nav';
 
 /** Section tiles take the colours of the main sidebar, in this order, unless an item names its own tone. */
@@ -84,7 +85,7 @@ export function InnerSideMenu({
   filters,
   children,
   className,
-  width = '17rem',
+  width = '18rem',
   resizable = true,
   defaultOpen,
 }: {
@@ -160,8 +161,8 @@ export function InnerSideMenu({
   const collapsed = mem.collapsed;
   const rowCls = (on: boolean) =>
     cn(
-      'motion-state flex min-h-10 w-full min-w-0 items-center gap-2.5 rounded-lg border-0 px-1.5 text-start text-sm no-underline transition-[background-color,box-shadow,transform] duration-150 active:scale-98',
-      on ? 'bg-s1 font-semibold text-pri-ink shadow-1 ring-1 ring-inset ring-bd' : 'bg-transparent font-medium text-t1 hover:bg-fill-2',
+      'motion-state flex min-h-11 w-full min-w-0 items-center gap-2.5 rounded-lg border-0 px-2 text-start text-sm no-underline transition-[background-color,box-shadow,transform] duration-150 active:scale-98',
+      on ? 'bg-pri-s font-semibold text-pri-ink ring-2 ring-inset ring-pri/30' : 'bg-transparent font-medium text-t1 hover:bg-fill-2',
     );
 
   const toneOf = (it: { id: string; tone?: Tone }) => it.tone ?? TONES[Math.max(0, items.findIndex((x) => x.id === it.id)) % TONES.length];
@@ -225,7 +226,7 @@ export function InnerSideMenu({
       data-collapsed={collapsed || undefined}
       style={{ '--ism-w': `${w.width}rem` } as React.CSSProperties}
       className={cn(
-        'relative flex min-h-0 min-w-0 flex-col rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--ism-w) lg:rounded-none lg:border-0 lg:border-e lg:bg-fill-2 lg:shadow-none',
+        'relative flex min-h-0 min-w-0 flex-col rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:w-(--ism-w)',
         'motion-layer transition-[width] duration-300 ease-out motion-reduce:transition-none',
         collapsed && 'lg:w-16',
         className,
@@ -241,7 +242,7 @@ export function InnerSideMenu({
                   title={it.label}
                   aria-label={it.label}
                   onClick={() => save({ ...mem, collapsed: false })}
-                  className="motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-s1"
+                  className="motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-fill-2"
                 >
                   <NavTile tone={toneOf(it)} className="size-8 rounded-sm [&_svg]:size-4.5">{it.icon}</NavTile>
                 </button>
@@ -279,7 +280,7 @@ export function InnerSideMenu({
           {children}
         </div>
       </div>
-      <div className={cn('flex shrink-0 items-center border-t border-bd px-3 py-2 max-lg:hidden', collapsed ? 'justify-center px-0' : 'justify-end')}>{collapseBtn}</div>
+      <RailFoot collapsed={collapsed}>{collapseBtn}</RailFoot>
       {resizable && !collapsed && (
         <ResizeHandle target={navRef} width={w.width} min={w.min} max={w.max} onWidth={w.setWidth} onReset={w.reset} label={`שינוי רוחב ${label}`} />
       )}

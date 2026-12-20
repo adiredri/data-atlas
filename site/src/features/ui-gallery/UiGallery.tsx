@@ -50,6 +50,7 @@ import { Block, Label, Row } from './Block';
 import { Frame } from './Frame';
 import { Round4Demo } from './Round4Demo';
 import { Round7Demo } from './Round7Demo';
+import { Round9Demo } from './Round9Demo';
 
 const SEARCH: SearchProvider = {
   id: 'demo',
@@ -489,6 +490,7 @@ export default function UiGallery() {
           </Block>
           <Round4Demo />
           <Round7Demo />
+          <Round9Demo />
         </div>
       </Frame>
     </div>

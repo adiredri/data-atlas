@@ -5,7 +5,11 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Round 9 foundations (F0, ADR 0029): `BoxGrid` / `Wide` / `flowColumns` (boxes in 1-4 columns by the pane's width, rows always full), `PaneHeader` (a header row instead of a hero card), `kindTile` (`KINDS`, `KindTile`, `kindStyle`, `lessonKind`, `kindItem`: one colour tile per kind), `RailFoot` (the rail footer with the fold button and a drag hint), a `tone` prop on `Panel`, crumbs in `useBarTitle`, and gallery block 22. New files: `site/src/ui/{BoxGrid,PaneHeader,kindTile}.tsx`, `site/src/features/ui-gallery/Round9Demo.tsx`, `docs/adr/0029-desktop-scale-and-flowing-containers.md`. No files renamed or removed.
 - Pronunciation of terms: two small play buttons (English name, Hebrew name) on a library entry, the term sheet and the in-lesson term popup. They use the browser's own speech engine (Web Speech API, `en-US` and `he-IL` voices): no server, no key, no cost. Without a Hebrew voice on the device the button still tries and shows a short note; without speech support nothing is drawn. New files: `site/src/features/library/{pronounce.ts,PronounceButtons.tsx,pronounce.test.tsx}`. No files renamed or removed.
+
+### Changed
+- Desktop scale and containers (round 9, F0): the desktop root font is 14px from 1024px (16px from 2200px) so body text matches the approved mockups; pages are no longer width-capped; `grid-auto` and `CardRow` use `auto-fit` (`cols` is now a maximum); the window frame keeps 12px around and between its containers; side menus and rails stay rounded boxes at every width with a "גרירה לשינוי רוחב" footer; pane scrollbars are on the right; `FilterBar` is a single line (41-49px instead of 81-117px); the top bar shows the area before the title on sub-pages.
 
 ## [0.8.0] - 2026-12-20
 

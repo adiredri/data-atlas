@@ -1,6 +1,7 @@
 import { type ReactNode, type Ref } from 'react';
 import { cn } from './cn';
 import { InfoTip } from './InfoTip';
+import { NavTile, type Tone } from './shell/Nav';
 
 /**
  * A card (round 4, C1): a soft surface with an optional grey header band. The header's content is padded away from the band's
@@ -10,6 +11,7 @@ import { InfoTip } from './InfoTip';
 export function Panel({
   title,
   icon,
+  tone,
   info,
   infoLabel,
   actions,
@@ -22,6 +24,8 @@ export function Panel({
 }: {
   title?: ReactNode;
   icon?: ReactNode;
+  /** round 9 (G9): draw `icon` on a small colour tile (24px), like the mockups' box headers; without it the icon is a quiet grey glyph */
+  tone?: Tone;
   info?: ReactNode;
   infoLabel?: string;
   actions?: ReactNode;
@@ -38,7 +42,12 @@ export function Panel({
     <Tag id={id} data-spy={spy} aria-label={named} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
       {(title || actions) && (
         <header className="flex min-h-11 items-center gap-2 border-b border-bd bg-fill-2 px-4 py-2">
-          {icon && <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">{icon}</span>}
+          {icon &&
+            (tone ? (
+              <NavTile tone={tone} className="size-6 rounded-sm [&_svg]:size-3.5">{icon}</NavTile>
+            ) : (
+              <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">{icon}</span>
+            ))}
           {title && <h2 className="m-0 min-w-0 flex-1 truncate text-base font-semibold leading-snug text-t1">{title}</h2>}
           {info && <InfoTip label={infoLabel ?? `עוד על ${named ?? 'הכרטיס'}`}>{info}</InfoTip>}
           {actions && <div className="ms-auto flex shrink-0 items-center gap-1.5">{actions}</div>}
@@ -95,8 +104,8 @@ export function WindowPane({
       aria-label={contentLabel}
       // a scroll container that holds focusable content needs no tabindex; one that holds none must be reachable
       className={cn(
-        'relative min-h-0 min-w-0 lg:overflow-y-auto lg:overscroll-contain',
-        !filters && 'lg:my-6',
+        // round 9 (G7): the scrollbar sits on the right, like the mockups (`scroll-start`: the box is LTR, its children RTL)
+        'relative min-h-0 min-w-0 lg:scroll-start lg:overflow-y-auto lg:overscroll-contain',
         filters && 'flex-1',
         !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
         contentClassName,
@@ -106,10 +115,10 @@ export function WindowPane({
     </div>
   );
   return (
-    <div className={cn('window-pane grid min-w-0 gap-4 lg:-ms-8 lg:-mt-6 lg:gap-6 lg:grid-cols-[auto_minmax(0,1fr)]', className)}>
+    <div className={cn('window-pane grid min-w-0 max-lg:gap-4 lg:grid-cols-[auto_minmax(0,1fr)]', className)}>
       {menu}
       {filters ? (
-        <div className="flex min-h-0 min-w-0 flex-col gap-3 lg:py-6">
+        <div className="flex min-h-0 min-w-0 flex-col gap-3">
           {filters}
           {content}
         </div>
@@ -126,12 +135,12 @@ export function WindowPane({
  */
 export function PagePane({ children, label, className, contentClassName }: { children: ReactNode; label?: string; className?: string; contentClassName?: string }) {
   return (
-    <div className={cn('window-pane grid min-w-0 lg:-mt-6 lg:grid-rows-[minmax(0,1fr)]', className)}>
+    <div className={cn('window-pane grid min-w-0 lg:grid-rows-[minmax(0,1fr)]', className)}>
       <div
         role={label ? 'region' : undefined}
         aria-label={label}
         className={cn(
-          'relative min-h-0 min-w-0 lg:my-6 lg:overflow-y-auto lg:overscroll-contain lg:rounded-lg lg:border lg:border-bd lg:bg-s1 lg:p-6 lg:shadow-1 lg:[--entry-bg:var(--s1)]',
+          'relative min-h-0 min-w-0 lg:scroll-start lg:overflow-y-auto lg:overscroll-contain lg:rounded-lg lg:border lg:border-bd lg:bg-s1 lg:p-3 lg:shadow-1 lg:[--entry-bg:var(--s1)]',
           contentClassName,
         )}
       >
