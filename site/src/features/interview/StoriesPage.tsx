@@ -1,6 +1,7 @@
-import { BookOpen } from 'lucide-react';
-import { AppLink, EmptyState, IsoNode, SkeletonBlock } from '@/ui';
-import { Panel, Section } from '@/features/progress/Frame';
+import { BookOpen, ListChecks, Mic, Scale, Star } from 'lucide-react';
+import { AppLink, EmptyState, IsoNode, Ltr, SkeletonBlock } from '@/ui';
+import { BoxGrid } from '@/ui/BoxGrid';
+import { Panel as UiPanel } from '@/ui/Panel';
 import { InterviewShell } from './InterviewShell';
 import { useInterviewMeta } from '@/features/progress/hooks';
 
@@ -19,33 +20,54 @@ export default function StoriesPage() {
   else if (meta.status === 'error' || !meta.data.stories) body = <EmptyState icon={<BookOpen />} title="לא הצלחנו לטעון את הסיפורים" hint="בדקו את החיבור ונסו שוב." />;
   else {
     const s = meta.data.stories;
+    const adrs = [...new Set(s.stories.flatMap((st) => st.adr ?? []))];
     body = (
-      <>
-        <Section id="pitch" title="הפיץ׳ של שתי דקות" hint="באנגלית, כי רוב הראיונות לתפקידי דאטה מתנהלים כך. הערות בעברית מתחת.">
-          <Panel>
-            <p dir="ltr" className="whitespace-pre-line text-start text-base">
+      <div className="grid min-w-0 content-start gap-4">
+        <UiPanel title="הפיץ׳ של שתי דקות" icon={<Mic />} tone="pink" info="באנגלית, כי רוב הראיונות לתפקידי דאטה מתנהלים כך. הערות בעברית מתחת." infoLabel="על הפיץ׳">
+          <div className="grid gap-2">
+            <p dir="ltr" className="m-0 whitespace-pre-line text-start text-base">
               {s.pitch.en}
             </p>
-            <p className="whitespace-pre-line text-sm text-t2">
+            <p className="m-0 whitespace-pre-line text-sm text-t2">
               <IsoNode>{s.pitch.he_notes}</IsoNode>
             </p>
-            <div className="grid gap-1">
-              <b className="text-sm">מה חשוב שיהיה בפיץ׳</b>
-              <ul className="m-0 grid gap-1 ps-5 text-sm">
-                {s.pitch.rubric.map((r, i) => (
-                  <li key={i}>
-                    <IsoNode>{r}</IsoNode>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Panel>
-        </Section>
-        <Section id="star" title="ארבעה סיפורי STAR" hint="כל סיפור מבוסס על בעיה אמיתית שקרתה בפרויקט.">
-          <div className="grid-auto card-xl gap-3">
+          </div>
+        </UiPanel>
+        <BoxGrid cols={3} min="16rem" equal>
+          <UiPanel title="מה חשוב שיהיה בפיץ׳" icon={<ListChecks />} tone="orange">
+            <ul className="m-0 grid gap-1.5 ps-5 text-sm">
+              {s.pitch.rubric.map((r, i) => (
+                <li key={i}>
+                  <IsoNode>{r}</IsoNode>
+                </li>
+              ))}
+            </ul>
+          </UiPanel>
+          <UiPanel title="מה אפשר להודות שחסר" icon={<Scale />} tone="blue" info="מראיין בכיר מעריך כנות. אלה המגבלות האמיתיות של הפרויקט, ומה הייתם עושים בהמשך." infoLabel="על המגבלות">
+            <ul className="m-0 grid gap-1.5 ps-5 text-sm">
+              {s.limits.map((l, i) => (
+                <li key={i}>
+                  <IsoNode>{l}</IsoNode>
+                </li>
+              ))}
+            </ul>
+          </UiPanel>
+          {adrs.length > 0 && (
+            <UiPanel title="החלטות שכדאי להכיר" icon={<BookOpen />} tone="green">
+              <p className="m-0 text-sm text-t2">
+                החלטות הארכיטקטורה שמופיעות בסיפורים:{' '}
+                <AppLink to="/hub/adrs" className="font-semibold text-pri-ink">
+                  ADR <Ltr>{adrs.join(', ')}</Ltr>
+                </AppLink>
+              </p>
+            </UiPanel>
+          )}
+        </BoxGrid>
+        <UiPanel title="ארבעה סיפורי STAR" icon={<Star />} tone="indigo" info="כל סיפור מבוסס על בעיה אמיתית שקרתה בפרויקט.">
+          <BoxGrid cols={2} min="20rem" equal className="gap-3">
             {s.stories.map((st) => (
-              <Panel key={st.id}>
-                <h3 className="text-md font-semibold">
+              <article key={st.id} className="grid min-w-0 content-start gap-2 rounded-md border border-bd bg-s1 p-3">
+                <h3 className="m-0 text-base font-semibold">
                   <IsoNode>{st.title_he}</IsoNode>
                 </h3>
                 <dl className="m-0 grid gap-2">
@@ -58,30 +80,11 @@ export default function StoriesPage() {
                     </div>
                   ))}
                 </dl>
-                {st.adr && st.adr.length > 0 && (
-                  <p className="text-xs text-t2">
-                    החלטות קשורות:{' '}
-                    <AppLink to="/hub/adrs" className="font-semibold text-pri-ink">
-                      ADR {st.adr.join(', ')}
-                    </AppLink>
-                  </p>
-                )}
-              </Panel>
+              </article>
             ))}
-          </div>
-        </Section>
-        <Section id="limits" title="מה אפשר להודות שחסר" hint="מראיין בכיר מעריך כנות. אלה המגבלות האמיתיות של הפרויקט, ומה הייתם עושים בהמשך.">
-          <Panel>
-            <ul className="m-0 grid gap-1.5 ps-5 text-sm">
-              {s.limits.map((l, i) => (
-                <li key={i}>
-                  <IsoNode>{l}</IsoNode>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        </Section>
-      </>
+          </BoxGrid>
+        </UiPanel>
+      </div>
     );
   }
   return (
