@@ -1,6 +1,7 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, type ReactNode } from 'react';
 import { MessagesSquare, Swords } from 'lucide-react';
 import { AppLink, Button } from '@/ui';
+import { BoxGrid } from '@/ui/BoxGrid';
 import { Panel } from '@/ui/Panel';
 import { useAuth } from '@/platform/auth/store';
 import { loadChallenges } from './api';
@@ -70,22 +71,25 @@ export function LessonDiscussion({ lessonId }: { lessonId: string }) {
  * discussion takes the whole row, so the thread has room. Signed-out visitors get only the discussion box (its button says
  * to sign in).
  */
-export function ProblemBoxes({ problemId }: { problemId: string }) {
+export function ProblemBoxes({ problemId, lead }: { problemId: string; lead?: ReactNode }) {
   const auth = useAuth();
   const authed = auth.status === 'authed';
+  // round 9 (F3): the interview offer, the discussion and the challenge are equal boxes in one row under the editor
+  const cols = 1 + (authed ? 1 : 0) + (lead ? 1 : 0);
   return (
-    <div className="grid shrink-0 gap-3 @q-md:grid-cols-2">
-      <Panel title="דיון עם חברים" icon={<MessagesSquare />} className="has-[[id^='discussion-']:not([hidden])]:col-span-full">
+    <BoxGrid cols={cols} min="13rem" equal className="shrink-0 gap-3">
+      {lead}
+      <Panel title="דיון עם חברים" icon={<MessagesSquare />} tone="blue" className="has-[[id^='discussion-']:not([hidden])]:col-span-full">
         <Suspense fallback={null}>
           <Discussion refKind="problem" refId={problemId} />
         </Suspense>
       </Panel>
       {authed && (
-        <Panel title="אתגר חבר" icon={<Swords />} bodyClassName="flex flex-wrap items-center justify-between gap-2">
+        <Panel title="אתגר חבר" icon={<Swords />} tone="orange" bodyClassName="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm text-t2">מי פותר מהר יותר?</span>
           <ChallengeButton problemId={problemId} label="לאתגר" />
         </Panel>
       )}
-    </div>
+    </BoxGrid>
   );
 }

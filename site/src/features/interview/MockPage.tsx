@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Clock, Code2, Flame, Server, Sparkles, Timer } from 'lucide-react';
 import { AppLink, Button, EmptyState, IsoNode, Ltr, SkeletonBlock, useDevice } from '@/ui';
+import { PaneHeader } from '@/ui/PaneHeader';
 import { Panel as UiPanel } from '@/ui/Panel';
 import { CardRow, IconCard } from '@/ui/IconCard';
 import { supabase } from '@/platform/client';
@@ -220,14 +221,13 @@ export default function MockPage() {
     const stageTones = ['orange', 'blue', 'indigo'] as const;
     body = (
       <>
-        <header className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-bd bg-fill-2 p-4">
-          <Interviewer size={64} />
-          <div className="grid min-w-0 flex-1 gap-1">
-            <h2 className="m-0 text-lg font-semibold">ראיון מדומה של 45 דקות עם אבי, ראש צוות דאטה</h2>
-            <p className="m-0 text-sm text-t2">שלושה שלבים, שעון לכל שלב, בלי רמזים. בסוף מקבלים רשימת נושאים לחזרה.</p>
-          </div>
-          {preview && preview.minutes === 0 ? null : <Button onClick={startRun} icon={<Timer className="size-4" aria-hidden="true" />}>התחל ראיון</Button>}
-        </header>
+        <PaneHeader
+          as="h2"
+          tile={<Interviewer size={44} />}
+          title="ראיון של 45 דקות עם אבי, ראש צוות דאטה"
+          sub="שלושה שלבים, שעון לכל שלב, בלי רמזים. בסוף מקבלים רשימת נושאים לחזרה."
+          action={preview && preview.minutes === 0 ? null : <Button onClick={startRun} icon={<Timer className="size-4" aria-hidden="true" />}>להתחיל ראיון</Button>}
+        />
         {preview && preview.minutes === 0 ? (
           <p className="m-0 text-sm text-t2">אין עדיין מספיק שאלות לתפקיד הזה. נסו תפקיד אחר.</p>
         ) : (
@@ -242,7 +242,7 @@ export default function MockPage() {
           )
         )}
         {weakSkills.length > 0 && <p className="m-0 text-sm text-t2">בשלב הליבה יופיעו קודם שאלות מהנושאים שבהם אתם חלשים.</p>}
-        <UiPanel title="ראיונות קודמים" icon={<Clock />}>
+        <UiPanel title="ראיונות קודמים" icon={<Clock />} tone="navy">
           <span className="text-sm text-t2">{mocks > 0 ? `סיימתם ${mocks} ראיונות מדומים עד עכשיו.` : 'עוד לא עשיתם ראיון מדומה. הראשון לוקח 45 דקות.'}</span>
         </UiPanel>
       </>
