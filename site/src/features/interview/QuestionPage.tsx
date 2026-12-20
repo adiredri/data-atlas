@@ -72,7 +72,7 @@ export default function QuestionPage({ params }: { params: { id?: string } }) {
       </>
     );
   return (
-    <InterviewShell title="תרגול שאלה" active="question" bare={false}>
+    <InterviewShell title="תרגול שאלה" active="question">
       {body}
     </InterviewShell>
   );

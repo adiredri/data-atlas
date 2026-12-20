@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { BookmarkX } from 'lucide-react';
+import { Bookmark, BookmarkX, NotebookPen } from 'lucide-react';
 import { AppLink, Badge, Button, EmptyState, IsoNode, SkeletonBlock } from '@/ui';
-import { AreaPage, PROGRESS_NAV, Panel, Section } from './Frame';
+import { Panel as Card } from '@/ui/Panel';
+import { ProgressFrame } from './ProgressFrame';
 import { useIndex } from './hooks';
 import { KIND_HE, MAX_NOTE, hrefOf, noteProblem, useNotes, type Note } from './lib/notes';
 import { SignInNotice } from './parts';
@@ -93,11 +94,11 @@ export default function NotesPage() {
   else
     body = (
       <>
-        <Section id="bm" title="סימניות">
+        <Card title="סימניות" icon={<Bookmark />} info="סימנייה מוסיפים בתחתית כל שיעור." infoLabel="איך מוסיפים סימנייה" bodyClassName="grid gap-2">
           {n.bookmarks.length === 0 ? (
-            <p className="text-sm text-t2">אין סימניות.</p>
+            <p className="m-0 text-sm text-t2">אין סימניות.</p>
           ) : (
-            <ul className="m-0 grid list-none gap-2 p-0">
+            <ul className="m-0 grid-auto list-none p-0 card-md">
               {n.bookmarks.map((b) => (
                 <li key={b.id} className="flex flex-wrap items-center gap-2 rounded-md border border-bd bg-s1 px-3 py-2.5">
                   <Badge tone="brand">{KIND_HE[b.ref_kind]}</Badge>
@@ -111,26 +112,23 @@ export default function NotesPage() {
               ))}
             </ul>
           )}
-        </Section>
-        <Section id="notes" title="הערות">
+        </Card>
+        <Card title="הערות" icon={<NotebookPen />} info="הערה פרטית מוסיפים בתחתית כל שיעור. רק אתם רואים אותן, בכל מכשיר." infoLabel="על ההערות">
           {n.notes.length === 0 ? (
-            <p className="text-sm text-t2">אין הערות.</p>
+            <p className="m-0 text-sm text-t2">אין הערות.</p>
           ) : (
-            <ul className="m-0 grid list-none gap-2 p-0">
+            <ul className="m-0 grid-auto list-none p-0 card-lg">
               {n.notes.map((x) => (
                 <NoteRow key={x.id} note={x} title={nameOf(x.ref_id)} onSave={n.editNote} onDelete={n.removeNote} />
               ))}
             </ul>
           )}
-        </Section>
+        </Card>
       </>
     );
   return (
-    <AreaPage title="סימניות והערות" lead="הדברים ששמרתם והערות פרטיות, בכל מכשיר." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות"
-      windowed
-      sections={[{ id: 'bm', label: 'סימניות' }, { id: 'notes', label: 'הערות' }]}>
-      <Panel className="text-sm text-t2">סימנייה והערה מוסיפים בתחתית כל שיעור.</Panel>
+    <ProgressFrame title="הערות שלי" lead="הדברים ששמרתם והערות פרטיות, בכל מכשיר.">
       {body}
-    </AreaPage>
+    </ProgressFrame>
   );
 }

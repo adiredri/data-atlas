@@ -55,40 +55,7 @@
   }
 }
 
-/*
-  List rows play like piano keys (board D-07). Under a pointer, the row under it moves a little aside, its mark hops and
-  turns gently, and the neighbours follow with half the motion. Off under reduced motion (tokens.css) and where there is no hover.
-*/
-.piano-list {
-  --piano-x: 0.375rem;
-}
-/* rows below the fold skip layout and paint until they scroll near the screen (a phone lays out about 10 of the 80 at first) */
-.piano-list > li {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 3.75rem;
-}
-.piano-row {
-  border-radius: var(--radius-md);
-  transition:
-    transform 320ms var(--spring),
-    background-color 200ms var(--ease);
-}
-.piano-row [data-mark] {
-  transition: transform 420ms var(--spring);
-}
-@media (hover: hover) {
-  .piano-row:hover {
-    transform: translateX(calc(var(--piano-x) * -1));
-    background-color: var(--fill-2);
-  }
-  .piano-row:hover [data-mark] {
-    transform: translateY(calc(var(--spacing) * -0.5)) rotate(-6deg) scale(1.06);
-  }
-  .piano-list li:hover + li > .piano-row,
-  .piano-list li:has(+ li:hover) > .piano-row {
-    transform: translateX(calc(var(--piano-x) * -0.4));
-  }
-}
+/* the piano rows (.piano-list / .piano-row) moved to src/ui/tokens.css in round 7: ListRail uses them too */
 
 /* the small arrow of a term preview points at the middle of the word that opened it */
 @keyframes term-pop {
@@ -163,19 +130,13 @@
   --entry-bg: var(--bg);
 }
 
-/* One entry: from 48rem of its own width, a text column and a column of links, and a header that stays while the entry scrolls. */
-@container (min-width: 48rem) {
-  .entry-cols {
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
-  }
+/* One entry: its header card stays while the entry scrolls; the paint around it hides what scrolls under (a card has rounded corners). */
+@container (min-width: 42rem) {
   .entry-head {
     position: sticky;
     inset-block-start: 0;
     z-index: 10;
-    padding-block: 1rem;
-    padding-inline: 0.25rem;
-    background: var(--entry-bg, var(--bg));
-    border-block-end: var(--bw) solid var(--bd);
+    box-shadow: 0 0 0 0.5rem var(--entry-bg, var(--bg));
   }
 }
 

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
-import { Badge, Chip, IsoNode, Ltr, SegmentedControl } from '@/ui';
-import { CodeLink, HubPage, MainAside, TableChipLink } from './HubFrame';
+import { Flag } from 'lucide-react';
+import { Chip, IsoNode, Ltr, SegmentedControl } from '@/ui';
+import { FilterBar, FilterField } from '@/ui/FilterBar';
+import { Box, CodeLink, HubPage, MainAside, TableChipLink } from './HubFrame';
 import { tableIndex } from './lib';
 import type { HubData } from './types';
 
@@ -11,8 +13,7 @@ const SCOPES = [
   { value: 'course', label: 'האתר' },
 ];
 
-function List({ d }: { d: HubData }) {
-  const [scope, setScope] = useState('all');
+function List({ d, scope }: { d: HubData; scope: string }) {
   const { hash } = useLocation();
   const { byKey } = tableIndex(d);
   useEffect(() => {
@@ -20,11 +21,20 @@ function List({ d }: { d: HubData }) {
   }, [hash]);
   const shown = d.adrs.filter((a) => scope === 'all' || a.scope === scope);
   return (
-    <>
-      <SegmentedControl label="סינון החלטות" items={SCOPES} value={scope} onValueChange={setScope} />
-      <ol className="m-0 grid grid-cols-[minmax(0,1fr)] list-none gap-3 p-0">
-        {shown.map((a) => (
-          <li key={a.key} id={`adr-${a.key}`} className="scroll-mt-24 rounded-lg border border-bd bg-s1 p-3.5 target:border-pri target:ring-2 target:ring-pri lg:p-4">
+    <ol className="m-0 grid grid-cols-[minmax(0,1fr)] list-none gap-3 p-0">
+      {shown.map((a) => (
+        <li key={a.key} id={`adr-${a.key}`} className="scroll-mt-24 rounded-lg target:ring-2 target:ring-pri">
+          <Box
+            title={<span className="flex min-w-0 flex-wrap items-center gap-2"><Ltr mono className="text-sm text-t2">{a.id}</Ltr><IsoNode>{a.title}</IsoNode></span>}
+            icon={<Flag />}
+            tone="red"
+            actions={
+              <>
+                {a.scope === 'course' && <Chip>אתר הלימוד</Chip>}
+                <Chip tone={a.status === 'Accepted' ? 'ok' : 'neutral'} dot>{a.status === 'Accepted' ? 'התקבלה' : a.status}</Chip>
+              </>
+            }
+          >
             <MainAside
               aside={
                 <>
@@ -34,26 +44,32 @@ function List({ d }: { d: HubData }) {
                 </>
               }
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="level"><Ltr mono>{a.id}</Ltr></Badge>
-                <Chip tone={a.status === 'Accepted' ? 'ok' : 'neutral'} dot>{a.status === 'Accepted' ? 'התקבלה' : a.status}</Chip>
-                {a.scope === 'course' && <Chip>אתר הלימוד</Chip>}
-                {a.date && <span className="text-sm text-t2" dir="ltr">{a.date}</span>}
-              </div>
-              <h2 className="text-md font-semibold"><IsoNode>{a.title}</IsoNode></h2>
-              <p className="max-w-prose text-sm"><IsoNode>{a.summary}</IsoNode></p>
+              {a.date && <span className="text-sm text-t2" dir="ltr">{a.date}</span>}
+              <p className="m-0 max-w-prose text-sm"><IsoNode>{a.summary}</IsoNode></p>
             </MainAside>
-          </li>
-        ))}
-      </ol>
-    </>
+          </Box>
+        </li>
+      ))}
+    </ol>
   );
 }
 
 export default function AdrsPage() {
+  const [scope, setScope] = useState('all');
   return (
-    <HubPage title="החלטות ארכיטקטוניות" lead="כל החלטה גדולה נרשמת ב־ADR: מה הוחלט, אילו חלופות נשקלו ולמה נבחרה זו. כאן התקציר בעברית, והמסמך המלא באנגלית.">
-      {(d) => <List d={d} />}
+    <HubPage
+      title="החלטות (ADR)"
+      phoneTitle="החלטות ארכיטקטוניות"
+      lead="כל החלטה גדולה נרשמת ב־ADR: מה הוחלט, אילו חלופות נשקלו ולמה נבחרה זו. כאן התקציר בעברית, והמסמך המלא באנגלית."
+      filters={(d) => (
+        <FilterBar id="hub-adrs" label="סינון ההחלטות" count={scope === 'all' ? 0 : 1} onClear={() => setScope('all')} summary={SCOPES.find((s) => s.value === scope)?.label} end={<span className="px-1 text-sm text-t2 tabular-nums">{d.adrs.filter((a) => scope === 'all' || a.scope === scope).length} החלטות</span>}>
+          <FilterField label="תחום">
+            <SegmentedControl label="סינון החלטות" items={SCOPES} value={scope} onValueChange={setScope} />
+          </FilterField>
+        </FilterBar>
+      )}
+    >
+      {(d) => <List d={d} scope={scope} />}
     </HubPage>
   );
 }

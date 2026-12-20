@@ -1,6 +1,7 @@
+import { useBarTitle } from '@/app/barTitle';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLocation } from 'react-router';
-import { CheckCheck, Lightbulb, Play, RotateCcw, TriangleAlert } from 'lucide-react';
+import { CheckCheck, Database, Lightbulb, Play, RotateCcw, Timer, TriangleAlert } from 'lucide-react';
 import {
   AppLink,
   Badge,
@@ -25,6 +26,7 @@ import {
   Tabs,
   useDevice,
 } from '@/ui';
+import { Panel } from '@/ui/Panel';
 import { Splitter, useStoredSize } from '@/ui/Splitter';
 import type { Params } from '@/app/router';
 import { loadArenaProblems, loadProblemDataset, loadTermNames } from './content';
@@ -38,7 +40,7 @@ import { HintsPanel, InterviewBar, InterviewIntro, InterviewSummary, SolutionPan
 import { loadDraft, recordAttempt, recordHint, recordInterview, saveDraft, useProgress } from './progress';
 import { RichText } from './RichText';
 import { emitSubmit } from '@/features/social/challenge';
-import { ProblemBanner, ProblemDiscussion } from '@/features/social/ProblemSocial';
+import { ProblemBanner, ProblemBoxes, ProblemDiscussion } from '@/features/social/ProblemSocial';
 import { ArenaWindow } from './ArenaWindow';
 import { SchemaPanel } from './SchemaPanel';
 import { SqlEditor } from './SqlEditor';
@@ -54,8 +56,7 @@ const STMT_MAX = 66;
 const EDITOR_MIN = 3;
 const EDITOR_MAX = 60;
 
-const roundBtn =
-  'motion-spring hover-lift grid size-9 place-items-center rounded-full bg-fill text-t1 no-underline shadow-1 lg:size-ctl';
+const roundBtn = 'motion-spring hover-lift grid size-9 place-items-center rounded-full bg-fill text-t1 no-underline shadow-1 lg:size-ctl';
 
 export default function ProblemPage({ params }: { params: Params }) {
   const device = useDevice();
@@ -71,15 +72,37 @@ export default function ProblemPage({ params }: { params: Params }) {
   );
 }
 
+/** a modest timer: the time since the exercise opened. It writes to its own text node, so a tick does not re-render the editor. */
+function ElapsedChip() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const t0 = Date.now();
+    const draw = () => {
+      const sec = Math.floor((Date.now() - t0) / 1000);
+      if (ref.current) ref.current.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    };
+    draw();
+    const id = setInterval(draw, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span title="הזמן מאז שפתחתם את התרגיל" className="inline-flex shrink-0 items-center gap-1 rounded-sm bg-fill px-2 py-0.5 text-sm text-t2">
+      <Timer aria-hidden="true" className="size-3.5" />
+      <span ref={ref} className="tabular-nums [direction:ltr]" />
+    </span>
+  );
+}
+
 function ProblemLoader({ params, embedded }: { params: Params; embedded: boolean }) {
   const id = params.id ?? '';
   const [tick, setTick] = useState(0);
   const data = useAsync(`${id}:${tick}`, loadArenaProblems);
   const retry = () => setTick((n) => n + 1);
 
+  // the problem's name goes to the top bar once it is loaded (the route only knows its id)
+  useBarTitle(data.status === 'ready' ? data.value.find((p) => p.id === id)?.title : undefined);
   if (data.status === 'loading') return <SkeletonBlock lines={5} className="py-6" onRetry={retry} />;
-  if (data.status === 'failed')
-    return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את השאלה" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={retry}>נסה שוב</Button>} />;
+  if (data.status === 'failed') return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את השאלה" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={retry}>נסה שוב</Button>} />;
   const problem = data.value.find((p) => p.id === id);
   if (!problem)
     return (
@@ -102,7 +125,13 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   const { search } = useLocation();
   const records = useProgress();
   const rec = records[problem.id];
-  const meta = useMemo(() => ({ difficulty: problem.difficulty, ...(problem.topics[0] ? { topic: problem.topics[0] } : {}) }), [problem]);
+  const meta = useMemo(
+    () => ({
+      difficulty: problem.difficulty,
+      ...(problem.topics[0] ? { topic: problem.topics[0] } : {}),
+    }),
+    [problem],
+  );
 
   const getDataset = useCallback(() => loadProblemDataset(problem), [problem]);
   const isPy = problem.lang === 'python';
@@ -187,7 +216,14 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
     setOutcome(o);
     if (!r.error_he) {
       recordAttempt(problem.id, meta, o.ok, elapsed(), revealed);
-      if (problem.lang !== 'git') emitSubmit({ id: problem.id, passed: o.ok, code, lang: problem.lang, ms: elapsed() });
+      if (problem.lang !== 'git')
+        emitSubmit({
+          id: problem.id,
+          passed: o.ok,
+          code,
+          lang: problem.lang,
+          ms: elapsed(),
+        });
       if (o.ok && interviewing) finishInterview('solved', true);
     }
   }, [runner, code, problem, meta, revealed, interviewing, finishInterview]);
@@ -250,33 +286,31 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
       <RichText text={problem.prompt} className="text-base leading-relaxed @ultra:text-md" />
       {isGit ? (
         <Callout kind="tip" title="איך זה עובד">
-          מתחילים מריפו במצב שמתואר בשאלה. מקלידים פקודות Git בטרמינל (אפשר גם <code>echo "טקסט" &gt; קובץ</code> כדי לערוך קבצים), ואז לוחצים "בדוק תשובה". הבדיקה בוחנת את הריפו שיצא, לא את הפקודות שכתבתם, אז כל דרך נכונה מתקבלת. אפשר לטעות ולהתחיל מחדש בלי נזק.
+          מתחילים מריפו במצב שמתואר בשאלה. מקלידים פקודות Git בטרמינל (אפשר גם <code>echo "טקסט" &gt; קובץ</code> כדי לערוך קבצים), ואז לוחצים "בדוק תשובה". הבדיקה בוחנת את הריפו שיצא, לא את הפקודות
+          שכתבתם, אז כל דרך נכונה מתקבלת. אפשר לטעות ולהתחיל מחדש בלי נזק.
         </Callout>
       ) : isPy ? (
         <>
           {problem.pythonPrelude && (
-            <section aria-label="הנתונים" className="grid gap-2">
-              <h2 className="text-md font-semibold">הנתונים</h2>
+            <Panel title="הנתונים" icon={<Database />} bodyClassName="grid gap-2">
               <p className="text-sm text-t2">הקוד הזה רץ לפני הקוד שלכם, והמשתנים שבו כבר מוגדרים:</p>
               <CodePanel filename="data.py" value={problem.pythonPrelude} lang="python" readOnly />
-            </section>
+            </Panel>
           )}
           {problem.pythonEpilogue && (
-            <section aria-label="הבדיקה" className="grid gap-2">
-              <h2 className="text-md font-semibold">איך הקוד שלכם נבדק</h2>
+            <Panel title="איך הקוד שלכם נבדק" icon={<CheckCheck />} bodyClassName="grid gap-2">
               <p className="text-sm text-t2">אחרי הקוד שלכם ירוץ הקוד הזה, והוא קורא למה שהגדרתם:</p>
               <CodePanel filename="check.py" value={problem.pythonEpilogue} lang="python" readOnly />
-            </section>
+            </Panel>
           )}
           <Callout kind="tip" title="איך בודקים">
             התשובה שלכם צריכה להישמר במשתנה בשם <code>result</code>. אפשר להדפיס עם print כדי לבדוק את עצמכם, אבל רק <code>result</code> נבדק.
           </Callout>
         </>
       ) : (
-        <section aria-label="הטבלאות">
-          <h2 className="mb-2 text-md font-semibold">הטבלאות</h2>
+        <Panel title="הטבלאות" icon={<Database />}>
           <SchemaPanel dataset={runner.dataset} />
-        </section>
+        </Panel>
       )}
       {problem.lessons.length > 0 && (
         <p className="text-sm text-t2">
@@ -330,7 +364,10 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
       onValueChange={setTab}
       items={[
         { value: 'question', label: 'השאלה' },
-        { value: 'hints', label: hintsOpen > 0 ? `רמזים (${hintsOpen}/${problem.hints.length})` : 'רמזים' },
+        {
+          value: 'hints',
+          label: hintsOpen > 0 ? `רמזים (${hintsOpen}/${problem.hints.length})` : 'רמזים',
+        },
         { value: 'solution', label: 'פתרון' },
       ]}
     >
@@ -346,22 +383,21 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
     </Tabs>
   );
 
-  const loadingLine =
-    isGit ? null : runner.phase === 'loading' ? (
-      <div role="status" className="grid gap-1.5 rounded-md border border-bd bg-s2 p-2.5 text-sm text-t2">
-        <span>{isPy ? pythonProgressLabel(runner.progress) : progressLabel(problem.engine, runner.progress)}</span>
-        {runner.progress?.phase === 'download' && runner.progress.total ? (
-          <ProgressBar value={Math.round(((runner.progress.loaded ?? 0) / runner.progress.total) * 100)} label="הורדת המנוע" />
-        ) : null}
-      </div>
-    ) : runner.phase === 'failed' ? (
-      <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-bad bg-bad-s p-2.5 text-sm text-bad-ink">
-        <span className="min-w-0 [overflow-wrap:anywhere]" title={runner.error ?? undefined}>{isPy ? 'המנוע של Python לא נטען.' : 'המנוע או הטבלאות לא נטענו.'} בדוק את החיבור לאינטרנט ונסה שוב.</span>
-        <Button size="sm" variant="secondary" onClick={runner.retry}>
-          נסה שוב
-        </Button>
-      </div>
-    ) : null;
+  const loadingLine = isGit ? null : runner.phase === 'loading' ? (
+    <div role="status" className="grid gap-1.5 rounded-md border border-bd bg-s2 p-2.5 text-sm text-t2">
+      <span>{isPy ? pythonProgressLabel(runner.progress) : progressLabel(problem.engine, runner.progress)}</span>
+      {runner.progress?.phase === 'download' && runner.progress.total ? <ProgressBar value={Math.round(((runner.progress.loaded ?? 0) / runner.progress.total) * 100)} label="הורדת המנוע" /> : null}
+    </div>
+  ) : runner.phase === 'failed' ? (
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-bad bg-bad-s p-2.5 text-sm text-bad-ink">
+      <span className="min-w-0 [overflow-wrap:anywhere]" title={runner.error ?? undefined}>
+        {isPy ? 'המנוע של Python לא נטען.' : 'המנוע או הטבלאות לא נטענו.'} בדוק את החיבור לאינטרנט ונסה שוב.
+      </span>
+      <Button size="sm" variant="secondary" onClick={runner.retry}>
+        נסה שוב
+      </Button>
+    </div>
+  ) : null;
 
   // the draggable splitters are for a desktop page; the phone keeps its stacked layout
   const resizable = device !== 'phone' && !isGit;
@@ -369,7 +405,7 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   const editorSection = isGit ? (
     <GitPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
   ) : (
-    <section aria-label="עורך ותוצאה" className={cn('flex min-w-0 flex-col gap-3', embedded ? '@q-sm:h-full @q-sm:min-h-0' : '@pane:sticky @pane:top-sticky @pane:h-pane-h')}>
+    <section aria-label="עורך ותוצאה" className={cn('flex min-w-0 flex-col gap-3', embedded ? '@q-sm:min-h-0 @q-sm:flex-1' : '@pane:sticky @pane:top-sticky @pane:h-pane-h')}>
       {loadingLine}
       <SqlEditor
         filename={isPy ? 'solution.py' : 'query.sql'}
@@ -383,7 +419,11 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
         onFocusChange={onEditorFocus}
         bodyRef={editorBody}
         bodyHeight={resizable ? editorRem : null}
-        {...(resizable && editorRem === null ? { bodyClassName: embedded ? '@q-sm:min-h-24 @q-sm:grow-[3] @q-sm:basis-0' : '@pane:min-h-editor' } : {})}
+        {...(resizable && editorRem === null
+          ? {
+              bodyClassName: embedded ? '@q-sm:min-h-24 @q-sm:grow-[3] @q-sm:basis-0' : '@pane:min-h-editor',
+            }
+          : {})}
         className={cn('flex flex-col', embedded ? '@q-sm:min-h-0 @q-sm:flex-1' : '@pane:min-h-0 @pane:flex-1')}
       >
         {resizable && (
@@ -399,7 +439,7 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
             className="bg-code-bg"
           />
         )}
-        <div className={cn('bg-s1', embedded ? '@q-sm:min-h-0 @q-sm:flex-[2] @q-sm:overflow-auto' : '@pane:min-h-0 @pane:flex-1 @pane:overflow-auto')}>
+        <div className={cn('bg-s1', embedded ? (lastRun || runner.running ? '@q-sm:min-h-0 @q-sm:flex-[2] @q-sm:overflow-auto' : '@q-sm:flex-none') : '@pane:min-h-0 @pane:flex-1 @pane:overflow-auto')}>
           <ResultPanel
             {...(lastRun
               ? {
@@ -425,60 +465,62 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
           )}
         </div>
       </SqlEditor>
-      <div className="flex items-center gap-2">
-        <Button className="flex-1" onClick={() => void submit()} loading={runner.running} disabled={runner.phase !== 'ready'} icon={<CheckCheck className="size-4" aria-hidden="true" />}>
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-bd bg-s1 px-3 py-2 shadow-1 max-sm:border-0 max-sm:bg-transparent max-sm:p-0 max-sm:shadow-none">
+        <Button className="max-sm:flex-1" onClick={() => void submit()} loading={runner.running} disabled={runner.phase !== 'ready'} icon={<CheckCheck className="size-4" aria-hidden="true" />}>
           בדוק תשובה
         </Button>
-        <Button className="flex-1" variant="secondary" onClick={reset} icon={<RotateCcw className="size-4" aria-hidden="true" />}>
+        <Button className="max-sm:flex-1" variant="secondary" onClick={reset} icon={<RotateCcw className="size-4" aria-hidden="true" />}>
           אפס
         </Button>
+        <span className="ms-auto text-sm whitespace-nowrap text-t2 max-sm:hidden">Ctrl+Enter להרצה</span>
       </div>
     </section>
   );
 
   if (embedded) {
-    // the exercise inside the arena window: a compact top row, the question column and the editor column each scroll on their own
+    // the exercise inside the arena window (round 8, T3): the question column on the start side (title, tags, tabs, tables, the
+    // interview offer pinned to its foot) and the editor column on the other (the editor takes the height, then the check bar and
+    // the discussion and challenge boxes). Each column scrolls on its own, like a code site.
     const crumb = `${LANG_LABEL[problem.lang]} · ${String(problem.number).padStart(3, '0')}`;
     return (
       <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1 lg:h-full lg:overflow-y-auto">
         <div className="cq flex min-h-0 min-w-0 flex-1 flex-col gap-3 p-3 lg:h-full">
-          <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <h1 className="m-0 min-w-0 text-balance text-lg font-semibold leading-snug">
-              <IsoNode>{problem.title}</IsoNode>
-            </h1>
-            <span className="flex flex-wrap items-center gap-1.5">
-              <DifficultyPill difficulty={problem.difficulty} />
-              {problem.topics.slice(0, 3).map((t) => (
-                <Chip key={t}>{topicLabel(t)}</Chip>
-              ))}
-              {problem.interview && <Badge tone="vio">שאלת ראיון</Badge>}
-              {solved && (
-                <Chip tone="ok" dot>
-                  {rec?.assisted ? 'נפתר עם עזרה' : 'נפתר'}
-                </Chip>
-              )}
-            </span>
-            <nav aria-label="בין שאלות" className="ms-auto flex items-center gap-2">
-              <span className="text-sm font-semibold text-t2 [direction:ltr]">{crumb}</span>
-              {prev ? (
-                <AppLink to={`/arena/${prev.id}${search}`} aria-label={`שאלה ${prev.number}`} className={roundBtn}>
-                  <IconBack className="size-5" />
-                </AppLink>
-              ) : null}
-              {next ? (
-                <AppLink to={`/arena/${next.id}${search}`} aria-label={`שאלה ${next.number}`} className={roundBtn}>
-                  <IconForward className="size-5" />
-                </AppLink>
-              ) : null}
-            </nav>
-          </header>
           {interviewing && <InterviewBar left={left} total={total} onGiveUp={() => finishInterview('gave_up', false)} />}
-          <div
-            ref={splitBox}
-            style={{ '--stmt': `${stmtPct ?? STMT_DEFAULT}%` } as CSSProperties}
-            className="grid min-h-0 flex-1 gap-3 @q-sm:grid-cols-[var(--stmt)_auto_minmax(0,1fr)]"
-          >
-            <div className="grid min-w-0 content-start gap-4 @q-sm:min-h-0 @q-sm:overflow-y-auto @q-sm:pe-2">
+          <div ref={splitBox} style={{ '--stmt': `${stmtPct ?? STMT_DEFAULT}%` } as CSSProperties} className="grid min-h-0 flex-1 gap-3 @q-sm:grid-cols-[var(--stmt)_auto_minmax(0,1fr)]">
+            <div className="flex min-w-0 flex-col gap-4 @q-sm:min-h-0 @q-sm:overflow-y-auto @q-sm:pe-2">
+              <header className="grid gap-2 border-b border-bd pb-3">
+                <div className="flex items-start justify-between gap-3">
+                  <h1 className="m-0 min-w-0 text-balance text-xl font-semibold leading-snug">
+                    <IsoNode>{problem.title}</IsoNode>
+                  </h1>
+                  {!interviewing && <ElapsedChip />}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <DifficultyPill difficulty={problem.difficulty} />
+                  {problem.topics.slice(0, 3).map((t) => (
+                    <Chip key={t}>{topicLabel(t)}</Chip>
+                  ))}
+                  {problem.interview && <Badge tone="vio">שאלת ראיון</Badge>}
+                  {solved && (
+                    <Chip tone="ok" dot>
+                      {rec?.assisted ? 'נפתר עם עזרה' : 'נפתר'}
+                    </Chip>
+                  )}
+                  <nav aria-label="בין שאלות" className="ms-auto flex items-center gap-2">
+                    <span className="text-sm font-semibold text-t2 [direction:ltr]">{crumb}</span>
+                    {prev ? (
+                      <AppLink to={`/arena/${prev.id}${search}`} aria-label={`שאלה ${prev.number}`} className={roundBtn}>
+                        <IconBack className="size-5" />
+                      </AppLink>
+                    ) : null}
+                    {next ? (
+                      <AppLink to={`/arena/${next.id}${search}`} aria-label={`שאלה ${next.number}`} className={roundBtn}>
+                        <IconForward className="size-5" />
+                      </AppLink>
+                    ) : null}
+                  </nav>
+                </div>
+              </header>
               <ProblemBanner problemId={problem.id} />
               {mode === 'done' && result && <InterviewSummary result={result} minutes={INTERVIEW_MINUTES[problem.difficulty]} onClose={() => setMode('off')} />}
               {solved && mode !== 'running' && (
@@ -491,9 +533,8 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
                   }}
                 />
               )}
-              {showIntro && <InterviewIntro embedded minutes={INTERVIEW_MINUTES[problem.difficulty]} onStart={startInterview} />}
               {statement}
-              <ProblemDiscussion problemId={problem.id} />
+              {showIntro && <InterviewIntro embedded className="mt-auto" minutes={INTERVIEW_MINUTES[problem.difficulty]} onStart={startInterview} />}
             </div>
             <div className="hidden @q-sm:flex @q-sm:min-h-0">
               <Splitter
@@ -508,7 +549,10 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
                 onReset={() => setStmtPct(null)}
               />
             </div>
-            <div className="flex min-h-0 min-w-0 flex-col">{editorSection}</div>
+            <div className={cn('flex min-h-0 min-w-0 flex-col gap-3', isGit && '@q-sm:overflow-y-auto')}>
+              {editorSection}
+              <ProblemBoxes problemId={problem.id} />
+            </div>
           </div>
         </div>
       </div>
@@ -519,7 +563,11 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
     <Page kind="split" className="cq pb-6">
       {device === 'phone' ? (
         <PhoneNavBar
-          title={<span className="[direction:ltr]">{LANG_LABEL[problem.lang]} · {String(problem.number).padStart(3, '0')}</span>}
+          title={
+            <span className="[direction:ltr]">
+              {LANG_LABEL[problem.lang]} · {String(problem.number).padStart(3, '0')}
+            </span>
+          }
           heading={false}
           to="/arena"
           backLabel="כל השאלות"
@@ -598,7 +646,10 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
               value={tab === 'solution' ? 'solution' : 'hints'}
               onValueChange={setTab}
               items={[
-                { value: 'hints', label: hintsOpen > 0 ? `רמזים (${hintsOpen}/${problem.hints.length})` : 'רמזים' },
+                {
+                  value: 'hints',
+                  label: hintsOpen > 0 ? `רמזים (${hintsOpen}/${problem.hints.length})` : 'רמזים',
+                },
                 { value: 'solution', label: 'פתרון' },
               ]}
             >
@@ -629,11 +680,7 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
         // LeetCode-style split (ADR 0027): the statement on the start side keeps its own scroll while the editor and the
         // result take the wider side. The columns follow the page's width, not the window's, so a dragged window adapts,
         // and the bar between them is the user's to drag (the share is kept in the browser).
-        <div
-          ref={splitBox}
-          style={{ '--stmt': `${stmtPct ?? STMT_DEFAULT}%` } as CSSProperties}
-          className="grid items-start gap-y-5 @pane:grid-cols-[var(--stmt)_auto_minmax(0,1fr)]"
-        >
+        <div ref={splitBox} style={{ '--stmt': `${stmtPct ?? STMT_DEFAULT}%` } as CSSProperties} className="grid items-start gap-y-5 @pane:grid-cols-[var(--stmt)_auto_minmax(0,1fr)]">
           <div className="min-w-0 @pane:sticky @pane:top-sticky @pane:max-h-pane-h @pane:overflow-y-auto @pane:pe-1">{statement}</div>
           <div className="hidden @pane:sticky @pane:top-sticky @pane:flex @pane:h-pane-h">
             <Splitter

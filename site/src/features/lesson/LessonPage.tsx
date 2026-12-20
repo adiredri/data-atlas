@@ -1,6 +1,7 @@
+import { useBarTitle } from '@/app/barTitle';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookX, Check, ChevronLeft, ChevronRight, Undo2 } from 'lucide-react';
+import { BookText, BookX, Bug, Check, ChevronLeft, ChevronRight, Code2, DraftingCompass, Flag, Gamepad2, Hammer, Lightbulb, ListChecks, Scale, Undo2 } from 'lucide-react';
 import {
   AppLink,
   Button,
@@ -16,10 +17,11 @@ import {
   SkeletonBlock,
   cn,
   useDevice,
+  useMediaQuery,
 } from '@/ui';
 import { Surface } from '@/ui/kit';
-import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
-import { WindowPane } from '@/ui/Panel';
+import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
+import { Panel } from '@/ui/Panel';
 import { ArchitectQuestion } from './Architect';
 import { BugHunt } from './BugHunt';
 import { content } from './content';
@@ -28,7 +30,8 @@ import { lessonSequence, mergeModules, neighbours } from './order';
 import { BeforeYouStart, CodeRefs, ConceptSection, ExerciseCard, RoleLens, SectionShell } from './Parts';
 import { Prose } from './Prose';
 import { Quiz } from './Quiz';
-import { progress, useProgress } from './progress';
+import { NumMark, splitTitle } from './LessonParts';
+import { progress, statusOf, useProgress } from './progress';
 import { WIDGETS } from './widgets';
 import { NoteTools } from '@/features/progress/NoteTools';
 import { LessonDiscussion } from '@/features/social/ProblemSocial';
@@ -62,6 +65,35 @@ function usePart(lesson: Lesson, started: number): [number, (n: number) => void]
 export function shortTitle(t: string): string {
   const head = t.split(/\s[-–—]\s|:\s/)[0]!.trim();
   return head.length >= 6 ? head : t;
+}
+
+/** The icon of a lesson part's box. */
+const SECTION_ICON: Record<string, typeof Flag> = {
+  field: Flag,
+  concept: Lightbulb,
+  terms: BookText,
+  code: Code2,
+  play: Gamepad2,
+  why: Scale,
+  quiz: ListChecks,
+  bug: Bug,
+  architect: DraftingCompass,
+  exercise: Hammer,
+};
+
+/** The number of a part in the outline: a check once passed, navy while it is the open part. */
+function PartMark({ n, done, current }: { n: number; done: boolean; current: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'grid size-6 shrink-0 place-items-center rounded-sm text-xs font-bold tabular-nums',
+        current ? 'bg-pri text-on-pri' : done ? 'bg-ok-s text-ok-ink' : 'bg-fill text-t2',
+      )}
+    >
+      {done && !current ? <Check className="size-3.5" strokeWidth={3.4} /> : n}
+    </span>
+  );
 }
 
 /** The lesson's parts as one segmented bar. A finished part is navy, the open one is half-filled, every part is a button. */
@@ -110,6 +142,8 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   const section = lesson.sections[part - 1]!;
   const last = part === lesson.sections.length;
   const desktop = useDevice() === 'desktop';
+  // the chapter's lessons are the second rail: it needs a wide window, below it only the outline of this lesson is a rail
+  const roomForChapter = useMediaQuery('(min-width: 87.5rem)');
   const pane = useRef<HTMLDivElement>(null);
   useEffect(() => {
     progress.reach(lesson.id, part);
@@ -120,6 +154,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   useEffect(() => {
     document.title = `${lesson.title_he} · אטלס הדאטה`;
   }, [lesson.title_he]);
+  useBarTitle(shortTitle(lesson.title_he));
 
   const body = (s: Lesson['sections'][number]) => {
     switch (s.id) {
@@ -283,82 +318,80 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   );
 
   if (desktop) {
-    const chapter = chapterDoc ? { title_he: chapterDoc.title_he, lessons: chapterDoc.lesson_index } : undefined;
-    const items: SideItem[] = lesson.sections.map((sec, i) => ({
-      id: `p${i + 1}`,
-      label: sec.heading,
-      badge: i + 1 < part || (st?.reached ?? 0) > i + 1 ? <Check aria-label="הושלם" className="size-3.5 text-ok" strokeWidth={3} /> : i + 1,
-    }));
+    const chapterItems: RailItem[] = (chapterDoc?.lesson_index ?? []).map((l, i) => {
+      const { head, tail } = splitTitle(l.title_he);
+      return {
+        id: l.id,
+        label: head,
+        sub: tail,
+        icon: <NumMark state={statusOf(p.lessons[l.id])} next={l.id === lesson.id} n={i + 1} />,
+        bareIcon: true,
+        badge: `${l.minutes} דק׳`,
+        to: `/lesson/${l.id}`,
+      };
+    });
+    const outline: RailItem[] = lesson.sections.map((sec, i) => {
+      const n = i + 1;
+      const done = n < part || (st?.reached ?? 0) > n;
+      return { id: `p${n}`, label: sec.heading, icon: <PartMark n={n} done={done} current={n === part} />, bareIcon: true };
+    });
+    const SectionIcon = SECTION_ICON[section.id] ?? Flag;
     return (
       <>
         <h1 className="sr-only">{lesson.title_he}</h1>
-        <WindowPane
+        <RailPane
           contentRef={pane}
           contentLabel="תוכן השיעור"
           contentClassName="!p-0"
           menu={
-            <InnerSideMenu
-              id="lesson"
-              label="בשיעור הזה"
-              items={items}
-              activeId={`p${part}`}
-              onSelect={(id) => /^p\d+$/.test(id) && setPart(Number(id.slice(1)))}
-              width="19rem"
-            >
-              <div className="grid gap-3 border-t border-bd p-2">
-                {chapter && (
-                  <nav aria-label="שיעורי הפרק" className="grid gap-0.5">
-                    <p className="px-2.5 pb-1 text-sm font-semibold text-t2">
-                      <IsoNode>{chapter.title_he.includes(':') ? chapter.title_he.slice(chapter.title_he.indexOf(':') + 1).trim() : chapter.title_he}</IsoNode>
-                    </p>
-                    {chapter.lessons.map((l) => (
-                      <AppLink
-                        key={l.id}
-                        to={`/lesson/${l.id}`}
-                        aria-current={l.id === lesson.id ? 'page' : undefined}
-                        className={cn(
-                          'flex min-h-ctl items-center gap-2 rounded-md px-2.5 py-1 text-sm text-t1 no-underline',
-                          l.id === lesson.id ? 'bg-pri-s font-semibold text-pri-ink sel-mark' : 'hover:bg-fill-2',
-                        )}
-                      >
-                        <span className="min-w-0 flex-1 truncate">
-                          <IsoNode>{l.title_he}</IsoNode>
-                        </span>
-                        {p.lessons[l.id]?.completed && <Check aria-label="הושלם" className="size-3.5 shrink-0 text-ok" strokeWidth={3} />}
-                      </AppLink>
-                    ))}
-                  </nav>
-                )}
-              </div>
-            </InnerSideMenu>
+            chapterItems.length > 0 && roomForChapter ? (
+              <ListRail id="lesson-chapter" label="שיעורי הפרק" width="14.5rem" searchable={chapterItems.length > 8} activeId={lesson.id} items={chapterItems} />
+            ) : undefined
           }
+          rail={<ListRail id="lesson-outline" label="בשיעור הזה" width="13.5rem" activeId={`p${part}`} onSelect={(id) => /^p\d+$/.test(id) && setPart(Number(id.slice(1)))} items={outline} />}
         >
           <div className="sticky top-0 z-10 grid gap-2 border-b border-bd bg-s1/95 px-5 py-3 backdrop-blur-glass">
-            <div className="flex items-center gap-3">
-              <p className="m-0 min-w-0 flex-1 truncate text-lg font-semibold">
-                <IsoNode>{lesson.title_he}</IsoNode>
-              </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <div className="min-w-0 flex-1 basis-72">
+                <p className="m-0 text-xl leading-tight font-bold">
+                  <IsoNode>{lesson.title_he}</IsoNode>
+                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <Chip tone="level">רמה {lesson.level}</Chip>
+                  <Chip>{lesson.minutes} דק׳</Chip>
+                  {lesson.status === 'draft' && <Chip tone="warn">טיוטה</Chip>}
+                  {st?.completed && (
+                    <Chip tone="ok" dot>
+                      הושלם
+                    </Chip>
+                  )}
+                  <span className="text-sm text-t2" dir="ltr" lang="en">
+                    {lesson.title_en}
+                  </span>
+                </div>
+              </div>
               {levelSwitch}
               <span className="text-sm font-semibold tabular-nums text-t2" aria-hidden="true">
-                {part}/{labels.length}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Chip tone="level">רמה {lesson.level}</Chip>
-              <Chip>{lesson.minutes} דק׳</Chip>
-              {lesson.status === 'draft' && <Chip tone="warn">טיוטה</Chip>}
-              {st?.completed && (
-                <Chip tone="ok" dot>
-                  הושלם
-                </Chip>
-              )}
-              <span className="ms-auto text-sm text-t2" dir="ltr" lang="en">
-                {lesson.title_en}
+                {part} / {labels.length}
               </span>
             </div>
             <PartBar labels={labels} part={part} onGo={setPart} />
           </div>
-          <div className="mx-auto grid w-full max-w-(--container-lesson-text) gap-5 p-5">{main}</div>
+          <div className="mx-auto grid w-full max-w-(--container-lesson-text) content-start gap-4 p-5">
+            {part === 1 && <BeforeYouStart ids={lesson.prereq_terms} beginner={beginner} />}
+            <Panel key={section.id} title={section.heading} icon={<SectionIcon />} as="section" className="scroll-mt-24" bodyClassName="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 !p-5">
+              {body(section)}
+            </Panel>
+            {last && (
+              <footer className="grid gap-4 pt-1">
+                <span className="text-sm text-t2">
+                  נבדק מול מקורות חיצוניים: <Ltr>{lesson.verified}</Ltr>
+                </span>
+                <NoteTools kind="lesson" refId={lesson.id} />
+                <LessonDiscussion lessonId={lesson.id} />
+              </footer>
+            )}
+          </div>
           <nav
             aria-label="ניווט בין חלקי השיעור"
             className="sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t border-bd bg-s1/95 px-5 py-2.5 backdrop-blur-glass"
@@ -389,7 +422,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
               </span>
             )}
           </nav>
-        </WindowPane>
+        </RailPane>
       </>
     );
   }

@@ -10,7 +10,7 @@ startNotebookSync();
 const manifest: FeatureManifest = {
   id: 'notebook',
   routes: [
-    { path: '/me/notebook', area: 'me', title: 'המחברת שלי', component: lazyRoute(() => import('./NotebookPage')) },
+    { path: '/me/notebook', area: 'library', title: 'פנקס מונחים חסרים', barTitle: 'מילון וספרייה', component: lazyRoute(() => import('./NotebookPage')) },
     { path: '/admin/gaps', area: 'me', title: 'תיבת מנהל: מחברת חסרים', component: lazyRoute(() => import('./AdminInbox')) },
   ],
   search: [

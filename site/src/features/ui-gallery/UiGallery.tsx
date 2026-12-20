@@ -49,6 +49,7 @@ import { SIDEBAR_ITEMS, TAB_ITEMS } from '@/app/areas';
 import { Block, Label, Row } from './Block';
 import { Frame } from './Frame';
 import { Round4Demo } from './Round4Demo';
+import { Round7Demo } from './Round7Demo';
 
 const SEARCH: SearchProvider = {
   id: 'demo',
@@ -487,6 +488,7 @@ export default function UiGallery() {
             </Row>
           </Block>
           <Round4Demo />
+          <Round7Demo />
         </div>
       </Frame>
     </div>

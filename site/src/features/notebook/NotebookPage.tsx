@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { CloudOff, Inbox, NotebookPen, Plus, Search } from 'lucide-react';
-import { AppLink, Button, Chip, EmptyState, PhoneNavBar, UserText, cn } from '@/ui';
+import { AppLink, Button, Chip, EmptyState, PhoneNavBar, UserText, cn, useDevice } from '@/ui';
+import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
+import { LibraryFrame } from '@/features/library/LibraryFrame';
 import { useAuth } from '@/platform/auth/store';
 import { openGap } from './events';
 import { KINDS, KIND_LABEL, STATUSES, STATUS_LABEL, filterNotes, type GapKind, type GapStatus } from './model';
@@ -26,16 +28,17 @@ export default function NotebookPage() {
     return c;
   }, [notes]);
   const pending = notes.filter((n) => n.dirty && !n.error).length;
+  const desk = useDevice() !== 'phone';
 
-  return (
-    <div className="mx-auto grid max-w-2xl gap-5 py-6">
-      <PhoneNavBar title="המחברת שלי" heading to="/me" />
+  const body = (
+    <div className={cn('mx-auto grid max-w-2xl gap-5', desk ? 'py-1' : 'py-6')}>
+      {!desk && <PhoneNavBar title="המחברת שלי" heading to="/me" />}
       <header className="grid gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="m-0 hidden items-center gap-2 text-2xl lg:flex font-bold text-t1">
+          <h2 className="m-0 hidden items-center gap-2 text-xl lg:flex font-bold text-t1">
             <NotebookPen className="size-6" aria-hidden="true" />
             המחברת שלי
-          </h1>
+          </h2>
           <div className="flex flex-wrap gap-2">
             {isAdmin && (
               <AppLink to="/admin/gaps">
@@ -79,7 +82,7 @@ export default function NotebookPage() {
         </section>
       )}
 
-      {notes.length > 0 && (
+      {notes.length > 0 && !desk && (
         <section aria-label="סינון וחיפוש" className="grid gap-3">
           <div className="relative">
             <Search className="pointer-events-none absolute inset-y-0 my-auto ms-3 size-4 text-t2" aria-hidden="true" />
@@ -143,5 +146,47 @@ export default function NotebookPage() {
         </ul>
       )}
     </div>
+  );
+
+  if (!desk) return body;
+  return (
+    <LibraryFrame
+      label="פנקס מונחים חסרים"
+      filters={
+        notes.length > 0 ? (
+          <FilterBar
+            id="notebook"
+            label="סינון המחברת"
+            count={(query ? 1 : 0) + (status !== 'all' ? 1 : 0) + (kind !== 'all' ? 1 : 0)}
+            onClear={() => (setQuery(''), setStatus('all'), setKind('all'))}
+            end={<span className="px-1 text-sm text-t2 tabular-nums" aria-live="polite">{shown.length} מתוך {notes.length}</span>}
+          >
+            <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+              <label className="focus-ring-within flex h-7 min-w-40 flex-1 items-center gap-1.5 rounded-sm border border-bd bg-s1 px-2 text-sm text-t2">
+                <Search aria-hidden="true" className="size-3.5 shrink-0" />
+                <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="חיפוש במחברת" placeholder="חיפוש במחברת" className="min-w-0 flex-1 border-0 bg-transparent text-sm text-t1 outline-none placeholder:text-t3" />
+              </label>
+              <FilterField label="מצב">
+                {(['all', ...STATUSES] as const).map((s) => (
+                  <ToggleChip key={s} pressed={status === s} onPressedChange={() => setStatus(s)} count={counts[s] ?? 0}>
+                    {s === 'all' ? 'הכול' : STATUS_LABEL[s]}
+                  </ToggleChip>
+                ))}
+              </FilterField>
+              <FilterField label="סוג">
+                <select aria-label="סוג" value={kind} onChange={(e) => setKind(e.target.value as GapKind | 'all')} className="h-7 rounded-sm border border-bd bg-s1 ps-2 pe-6 text-sm font-medium text-t1">
+                  <option value="all">הכול</option>
+                  {KINDS.map((k) => (
+                    <option key={k} value={k}>{KIND_LABEL[k]}</option>
+                  ))}
+                </select>
+              </FilterField>
+            </div>
+          </FilterBar>
+        ) : undefined
+      }
+    >
+      {body}
+    </LibraryFrame>
   );
 }

@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
-import { Swords } from 'lucide-react';
+import { MessagesSquare, Swords } from 'lucide-react';
 import { AppLink, Button } from '@/ui';
+import { Panel } from '@/ui/Panel';
 import { useAuth } from '@/platform/auth/store';
 import { loadChallenges } from './api';
 import { useQuery } from './hooks';
@@ -36,13 +37,13 @@ function Banner({ problemId, me }: { problemId: string; me: string }) {
 }
 
 /** The button that starts a challenge from this problem. It lives next to the discussion at the bottom of the page, where it does not push the title around. */
-function ChallengeButton({ problemId }: { problemId: string }) {
+function ChallengeButton({ problemId, label = 'אתגר חבר בשאלה' }: { problemId: string; label?: string }) {
   const auth = useAuth();
   if (auth.status !== 'authed') return null;
   return (
     <AppLink to={`/friends/challenges?problem=${problemId}`} className="no-underline">
       <Button variant="secondary" tabIndex={-1} icon={<Swords className="size-4" aria-hidden="true" />}>
-        אתגר חבר בשאלה
+        {label}
       </Button>
     </AppLink>
   );
@@ -61,5 +62,30 @@ export function LessonDiscussion({ lessonId }: { lessonId: string }) {
     <Suspense fallback={null}>
       <Discussion refKind="lesson" refId={lessonId} />
     </Suspense>
+  );
+}
+
+/**
+ * The two containers under the editor (round 8, T3): the friends discussion and the challenge, side by side. An open
+ * discussion takes the whole row, so the thread has room. Signed-out visitors get only the discussion box (its button says
+ * to sign in).
+ */
+export function ProblemBoxes({ problemId }: { problemId: string }) {
+  const auth = useAuth();
+  const authed = auth.status === 'authed';
+  return (
+    <div className="grid shrink-0 gap-3 @q-md:grid-cols-2">
+      <Panel title="דיון עם חברים" icon={<MessagesSquare />} className="has-[[id^='discussion-']:not([hidden])]:col-span-full">
+        <Suspense fallback={null}>
+          <Discussion refKind="problem" refId={problemId} />
+        </Suspense>
+      </Panel>
+      {authed && (
+        <Panel title="אתגר חבר" icon={<Swords />} bodyClassName="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-sm text-t2">מי פותר מהר יותר?</span>
+          <ChallengeButton problemId={problemId} label="לאתגר" />
+        </Panel>
+      )}
+    </div>
   );
 }

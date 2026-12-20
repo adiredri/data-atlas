@@ -11,7 +11,8 @@ const sub = (label: string, to?: string) => ({ label, ...(to ? { to } : {}) });
 const manifest: FeatureManifest = {
   id: 'org',
   routes: [
-    { path: '/org', area: 'org', title: 'תרשים הארגון', component: lazyRoute(() => import('./OrgChartPage')) },
+    { path: '/org', area: 'org', title: 'מבנה ארגוני', component: lazyRoute(() => import('./OrgChartPage')) },
+    { path: '/org/roles', area: 'org', title: 'תפקידים', crumbs: () => [orgCrumb, sub('תפקידים')], component: lazyRoute(() => import('./RolePage')) },
     {
       path: '/org/role/:id',
       area: 'org',
@@ -23,14 +24,14 @@ const manifest: FeatureManifest = {
     {
       path: '/org/meetings',
       area: 'org',
-      title: 'סוגי פגישות',
+      title: 'ישיבות',
       component: lazyRoute(() => import('./MeetingsPage').then((m) => ({ default: m.MeetingsPage }))),
     },
     {
       path: '/org/meeting/:id',
       area: 'org',
       title: (p) => `פגישה ${p.id ?? ''}`,
-      barTitle: 'סוגי פגישות',
+      barTitle: 'ישיבות',
       component: lazyRoute(() => import('./MeetingsPage').then((m) => ({ default: m.MeetingPage }))),
     },
     {

@@ -1,16 +1,18 @@
 import { useMemo, useState } from 'react';
-import { Dumbbell } from 'lucide-react';
+import { ChartPie, Dumbbell, Target } from 'lucide-react';
 import { Button, EmptyState, IsoNode, QuizOption, SkeletonBlock, type QuizState } from '@/ui';
+import { Panel as Card } from '@/ui/Panel';
 import { track } from '@/platform/progress/store';
 import { useAuth } from '@/platform/auth/store';
 import { content } from '@/features/lesson/content';
 import type { QuizQuestion } from '@/features/lesson/types';
-import { AreaPage, PROGRESS_NAV, Panel, Section } from './Frame';
+import { Panel } from './Frame';
+import { ProgressFrame } from './ProgressFrame';
 import { useIndex, useRoles, useTerms } from './hooks';
 import { useProgressData } from './lib/data';
 import { candidateLessons, poolFromLesson, splitPracticeId } from './lib/practice';
 import { buildPracticeSet, topWeakSpots, type PracticeItem } from './lib/weak';
-import { SignInNotice, WeakList } from './parts';
+import { BarRow, SignInNotice, WeakCards } from './parts';
 
 const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה'];
 const SIZE = 10;
@@ -82,7 +84,7 @@ export default function WeakPage() {
     const item = run.items[run.i]!;
     const q = run.quiz.get(item.id)!;
     body = (
-      <Panel>
+      <Panel className="mx-auto w-full max-w-2xl">
         <p className="text-sm text-t2" aria-live="polite">
           שאלה {run.i + 1} מתוך {run.items.length}
         </p>
@@ -104,7 +106,7 @@ export default function WeakPage() {
     );
   } else if (run) {
     body = (
-      <Panel>
+      <Panel className="mx-auto w-full max-w-xl">
         <h2 className="text-lg font-semibold">סיימתם את התרגול</h2>
         <p className="text-md">
           {run.right} תשובות נכונות מתוך {run.items.length}. נקודת חולשה נסגרת אחרי 3 תשובות נכונות בימים שונים.
@@ -120,32 +122,45 @@ export default function WeakPage() {
       </Panel>
     );
   } else {
+    const sum = (k: 'wrong_count' | 'lapse_count' | 'hint_count') => spots.reduce((n, w) => n + w[k], 0);
+    const total = sum('wrong_count') + sum('lapse_count') + sum('hint_count');
+    const share = (n: number) => (total ? (n / total) * 100 : 0);
     body = (
-      <Section id="spots" title="חמש הנקודות החלשות" hint="הציון מורכב מטעויות בחידונים, חזרות שנכשלו ורמזים שפתחתם.">
-        <WeakList
-          spots={spots}
-          names={names}
-          action={
-            spots.length > 0 && (
-              <div className="grid gap-2">
+      <>
+        <Card
+          title={spots.length > 0 ? `${spots.length} נושאים שכדאי לחזק` : 'נקודות חולשה'}
+          icon={<Target />}
+          info="הציון מורכב מטעויות בחידונים, חזרות שנכשלו ורמזים שפתחתם. נקודה נסגרת אחרי 3 תשובות נכונות בימים שונים."
+          infoLabel="איך נקבעות נקודות החולשה"
+        >
+          <WeakCards spots={spots} names={names} />
+        </Card>
+        {spots.length > 0 && (
+          <div className="grid items-start gap-4 @q-sm:grid-cols-2">
+            <Card title="מאיפה זה מגיע" icon={<ChartPie />} bodyClassName="grid gap-3">
+              <BarRow label="טעויות בחידונים" value={share(sum('wrong_count'))} ariaLabel={`טעויות בחידונים: ${Math.round(share(sum('wrong_count')))}% מהסימונים`} />
+              <BarRow label="חזרות שנכשלו" value={share(sum('lapse_count'))} ariaLabel={`חזרות שנכשלו: ${Math.round(share(sum('lapse_count')))}% מהסימונים`} />
+              <BarRow label="רמזים שנפתחו" value={share(sum('hint_count'))} ariaLabel={`רמזים שנפתחו: ${Math.round(share(sum('hint_count')))}% מהסימונים`} />
+            </Card>
+            <Card title="תרגול קצר" icon={<Dumbbell />} bodyClassName="grid gap-3">
+              <p className="m-0 text-sm text-t2">{SIZE} שאלות מהחידונים של השיעורים, שנבחרו לפי הנקודות האלה. תשובה נכונה בימים שונים סוגרת נקודה.</p>
+              <div>
                 <Button onClick={() => void start()} loading={state === 'loading'}>
                   תרגול של {SIZE} שאלות
                 </Button>
-                {state === 'empty' && <p role="status" className="text-sm text-t2">עוד אין שאלות תרגול שמתאימות לנקודות האלה. חזרו אחרי שתסיימו עוד שיעורים.</p>}
-                {state === 'error' && <p role="alert" className="text-sm font-semibold text-bad-ink">לא הצלחנו לטעון שאלות. נסו שוב.</p>}
               </div>
-            )
-          }
-        />
-      </Section>
+              {state === 'empty' && <p role="status" className="m-0 text-sm text-t2">עוד אין שאלות תרגול שמתאימות לנקודות האלה. חזרו אחרי שתסיימו עוד שיעורים.</p>}
+              {state === 'error' && <p role="alert" className="m-0 text-sm font-semibold text-bad-ink">לא הצלחנו לטעון שאלות. נסו שוב.</p>}
+            </Card>
+          </div>
+        )}
+      </>
     );
   }
 
   return (
-    <AreaPage title="נקודות חולשה" lead="מה כדאי לתרגל עכשיו, ותרגול קצר שמותאם בדיוק אליו." nav={PROGRESS_NAV} navLabel="דפי ההתקדמות"
-      windowed
-      sections={[{ id: 'spots', label: 'חמש הנקודות החלשות' }]}>
+    <ProgressFrame title="נקודות חולשה" lead="מה כדאי לתרגל עכשיו, ותרגול קצר שמותאם בדיוק אליו.">
       {body}
-    </AreaPage>
+    </ProgressFrame>
   );
 }

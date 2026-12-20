@@ -1,8 +1,10 @@
 import { useMemo, type ReactNode } from 'react';
-import { BookOpen, Building2, CircleCheck, Database, FileCode2, GitBranch, Mic, Repeat, Target, Workflow, Mic as MicIcon } from 'lucide-react';
+import { BookOpen, Building2, CircleCheck, Database, FileCode2, GitBranch, Mic, Target, Workflow, Mic as MicIcon } from 'lucide-react';
 import { AppLink, IconEnter, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
 import { cn } from '@/ui/cn';
-import { SectionTitle, Surface, Tag, Tile, type TileTone } from '@/ui/kit';
+import { Chip } from '@/ui/Chip';
+import { PagePane } from '@/ui/Panel';
+import { SectionTitle, Tag, Tile, type TileTone } from '@/ui/kit';
 import { useAuth } from '@/platform/auth/store';
 import { content } from '@/features/lesson/content';
 import { useAsync as useLessonAsync } from '@/features/lesson/hooks';
@@ -14,6 +16,7 @@ import { topWeakSpots } from '@/features/progress/lib/weak';
 import { SignInNotice } from '@/features/progress/parts';
 import { LiveWidget } from './LiveWidget';
 import { Dashboard, STAT_ICONS } from './Dashboard';
+import { LastLessonsCard, NextReviewCard, StreakCalendar, WeakSpotsCard } from './HomeWidgets';
 import { Reveal } from './Reveal';
 import { greeting, useDaily, useWeek } from './useHomeData';
 
@@ -82,19 +85,28 @@ export default function HomePage() {
   ];
 
   return (
+    <PagePane>
     <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-6 lg:gap-7">
-      <header className="grid grid-cols-[minmax(0,1fr)] gap-1 rounded-lg border border-bd bg-s1 px-5 py-4 shadow-1">
-        <h1 className="text-sm font-medium text-t2 lg:text-xl lg:font-bold lg:tracking-tight lg:text-t1">
-          {greeting(now)}
-          {first && (
-            <>
-              , <IsoNode>{first}</IsoNode>
-            </>
-          )}
-        </h1>
-        <p className="text-sm text-t2 max-lg:hidden">
-          <IsoNode>כל עולם הנתונים על גבי פרויקט אמיתי: עמלות סוכני ביטוח, מהקליטה ועד הדשבורד.</IsoNode>
-        </p>
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 max-lg:rounded-lg max-lg:border max-lg:border-bd max-lg:bg-s1 max-lg:px-5 max-lg:py-4 max-lg:shadow-1">
+        <div className="grid min-w-0 flex-1 basis-80 gap-1">
+          <h1 className="text-sm font-medium text-t2 lg:text-xl lg:font-bold lg:tracking-tight lg:text-t1">
+            {greeting(now)}
+            {first && (
+              <>
+                , <IsoNode>{first}</IsoNode>
+              </>
+            )}
+          </h1>
+          <p className="text-sm text-t2 max-lg:hidden">
+            <IsoNode>כל עולם הנתונים על גבי פרויקט אמיתי: עמלות סוכני ביטוח, מהקליטה ועד הדשבורד.</IsoNode>
+          </p>
+        </div>
+        {auth.status === 'authed' && (
+          <div className="flex flex-wrap items-center gap-2 max-lg:hidden">
+            <Chip tone="level">{data.points.toLocaleString('he-IL')} נקודות</Chip>
+            {data.streak > 0 && <Chip tone="warn">{data.streak} ימים ברצף</Chip>}
+          </div>
+        )}
         {auth.status === 'anon' && <SignInNotice />}
       </header>
 
@@ -124,6 +136,14 @@ export default function HomePage() {
               { tone: 'purple', icon: STAT_ICONS.points, value: data.points.toLocaleString('he-IL'), label: 'נקודות' },
               { tone: 'indigo', icon: STAT_ICONS.path, value: `${pathPct}%`, label: 'התקדמות במסלול', to: '/path' },
             ]}
+            extra={
+              <>
+                <WeakSpotsCard />
+                <NextReviewCard />
+                <LastLessonsCard />
+                <StreakCalendar />
+              </>
+            }
             bars={[
               { label: 'מסלול', percent: pathPct, tone: 'bg-sys-blue' },
               { label: 'SQL', percent: sqlPct, tone: 'bg-sys-indigo' },
@@ -211,27 +231,6 @@ export default function HomePage() {
         <section aria-labelledby="foryou-title" className="grid gap-3">
           <SectionTitle id="foryou-title">בשבילך</SectionTitle>
           <div className="grid-fit card-xl !items-start">
-            {(() => {
-              const title = auth.status !== 'authed' ? 'חזרות מרווחות' : due > 0 ? (due === 1 ? 'מושג אחד לחזרה' : `${due} מושגים לחזרה`) : 'אין חזרות ממתינות';
-              const sub = auth.status !== 'authed' ? 'חזרות נשמרות בחשבון' : due > 0 ? 'חזרה קצרה שומרת אותם בזיכרון' : 'שיעור שתסיימו יוסיף קלפים';
-              const body = (
-                <>
-                  <Tile icon={<Repeat />} tone="pink" />
-                  <div className="min-w-0 flex-1">
-                    <b className="block">{title}</b>
-                    <p className="max-w-find text-sm text-t2">{sub}</p>
-                  </div>
-                  {auth.status === 'authed' && due > 0 && <IconEnter className="size-5 shrink-0 text-t3" />}
-                </>
-              );
-              return auth.status === 'authed' && due > 0 ? (
-                <ChevronRow to="/progress/review" chevron={false}>
-                  {body}
-                </ChevronRow>
-              ) : (
-                <Surface className="flex items-center gap-3.5">{body}</Surface>
-              );
-            })()}
             <ChevronRow to="/interview">
               <Tile icon={<MicIcon />} tone="red" />
               <div className="min-w-0 flex-1">
@@ -246,6 +245,7 @@ export default function HomePage() {
         </>
       )}
     </div>
+    </PagePane>
   );
 }
 

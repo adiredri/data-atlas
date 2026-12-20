@@ -1,5 +1,5 @@
 import type { Domain } from '@/ui';
-import type { Person } from './types';
+import type { OrgData, Person, RoleCard } from './types';
 
 /** Divisions share the seven domain colours of the site. A colour is never the only signal: the division name is always shown. */
 export const DIVISION_DOMAIN: Record<string, Domain> = {
@@ -116,4 +116,13 @@ export const downloadName = (id: string) => `${id}-template.md`;
 /** The level a score places the learner at: 5 or fewer right is simple, 6 to 8 normal, 9 or more advanced (of the 10 scored questions). */
 export function levelForScore(right: number): 'simple' | 'normal' | 'advanced' {
   return right >= 9 ? 'advanced' : right >= 6 ? 'normal' : 'simple';
+}
+
+/** The roles in the order of the divisions, then as written: the list in rail 3 of the roles page. */
+export function rolesByDivision(org: Pick<OrgData, 'divisions' | 'roles'>): RoleCard[] {
+  const rank = new Map(org.divisions.map((d, i) => [d.slug, i]));
+  return [...org.roles.values()]
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => (rank.get(a.r.division) ?? 99) - (rank.get(b.r.division) ?? 99) || a.i - b.i)
+    .map((x) => x.r);
 }

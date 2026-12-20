@@ -1,45 +1,25 @@
 import { useEffect, useState } from 'react';
 import { Eye } from 'lucide-react';
-import { AppLink, Avatar, Button, Chip, IsoNode, Ltr } from '@/ui';
-import { cn } from '@/ui/cn';
-import { AnswerRecorder } from './AnswerRecorder';
+import { AppLink, Button, Chip, IsoNode, Ltr } from '@/ui';
+import { ChatQuestion } from './ChatQuestion';
+import { LEVEL_LABEL, readDraft, writeDraft } from './questionShared';
 import { Panel } from '@/features/progress/Frame';
 import type { BankQuestion, Round } from '@/features/progress/lib/types';
 import { scoreAnswer } from '@/features/progress/lib/mock';
 
-const DRAFT_KEY = 'atlas.iqdraft.v1';
-const readDraft = (id: string): string => {
-  try {
-    return (JSON.parse(localStorage.getItem(DRAFT_KEY) ?? '{}') as Record<string, string>)[id] ?? '';
-  } catch {
-    return '';
-  }
-};
-const writeDraft = (id: string, text: string) => {
-  try {
-    const all = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? '{}') as Record<string, string>;
-    if (text) all[id] = text.slice(0, 4000);
-    else delete all[id];
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(all));
-  } catch {
-    /* private mode: the draft lives for this visit */
-  }
-};
-
-export const LEVEL_LABEL = ['', 'בסיסי', 'בינוני', 'מתקדם', 'בכיר', 'ארכיטקט'] as const;
+export { LEVEL_LABEL } from './questionShared';
 
 /**
  * One interview question to practise: write the answer (the draft is kept, so a refresh loses nothing), open the model
  * answer, tick the rubric lines that the answer covered, and finish with the score. The caller decides what finishing does.
  */
-export function QuestionView({
-  q,
-  round,
-  doneLabel,
-  onDone,
-  extra,
-  desktop = false,
-}: {
+export function QuestionView(props: QuestionViewProps) {
+  // inside the interview window (round 8, T3) a question is a chat with the interviewer
+  if (props.desktop) return <ChatQuestion q={props.q} round={props.round} doneLabel={props.doneLabel} onDone={props.onDone} extra={props.extra} />;
+  return <ClassicQuestion {...props} />;
+}
+
+interface QuestionViewProps {
   q: BankQuestion;
   round?: Round;
   doneLabel: string;
@@ -48,44 +28,27 @@ export function QuestionView({
   extra?: (answer: string) => React.ReactNode;
   /** inside the interview window (round 4): no card of its own, the interviewer asks, and the answer can be spoken */
   desktop?: boolean;
-}) {
+}
+
+function ClassicQuestion({ q, round, doneLabel, onDone, extra }: QuestionViewProps) {
   const [text, setText] = useState(() => readDraft(q.id));
   const [shown, setShown] = useState(false);
   const [ticked, setTicked] = useState<number[]>([]);
   useEffect(() => writeDraft(q.id, text), [q.id, text]);
   const percent = scoreAnswer(ticked.length, q.rubric.length);
-  const Wrap = desktop ? 'div' : Panel;
   return (
     // a reading-width column (72ch) in the middle of the card, and three clearly separate zones once the answer is open:
     // my answer, the self-check (model answer and checklist), and the save (round 3, Z3)
-    <Wrap className={cn('mx-auto grid w-full max-w-prose gap-4', desktop && 'content-start p-1')}>
-      {desktop ? (
-        <div className="flex items-start gap-3">
-          <Avatar name="מראיין" size="lg" />
-          <div className="grid min-w-0 flex-1 gap-1.5">
-            <span className="text-sm text-t2">המראיין שואל</span>
-            <div className="grid gap-2 rounded-xl rounded-ss-sm bg-fill-2 p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                {round && <Chip>{round.he}</Chip>}
-                <Chip tone="level">{LEVEL_LABEL[q.level]}</Chip>
-              </div>
-              <h2 className="m-0 text-lg font-semibold leading-snug">
-                <IsoNode>{q.q}</IsoNode>
-              </h2>
-            </div>
-          </div>
+    <Panel className="mx-auto grid w-full max-w-prose gap-4">
+      <>
+        <div className="flex flex-wrap items-center gap-2">
+          {round && <Chip>{round.he}</Chip>}
+          <Chip tone="level">{LEVEL_LABEL[q.level]}</Chip>
         </div>
-      ) : (
-        <>
-          <div className="flex flex-wrap items-center gap-2">
-            {round && <Chip>{round.he}</Chip>}
-            <Chip tone="level">{LEVEL_LABEL[q.level]}</Chip>
-          </div>
-          <h2 className="text-lg font-semibold leading-snug">
-            <IsoNode>{q.q}</IsoNode>
-          </h2>
-        </>
-      )}
+        <h2 className="text-lg font-semibold leading-snug">
+          <IsoNode>{q.q}</IsoNode>
+        </h2>
+      </>
       <div className="grid gap-1.5">
         <label htmlFor={`ans-${q.id}`} className="text-sm font-semibold">
           התשובה שלי
@@ -99,7 +62,6 @@ export function QuestionView({
           placeholder="כתבו את התשובה כמו שהייתם עונים בראיון, או ענו בקול ופתחו את התשובה לדוגמה."
           className="min-h-32 w-full rounded-md border border-bd bg-s2 p-3 text-base leading-relaxed text-t1 placeholder:text-t3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pri"
         />
-        {desktop && <AnswerRecorder key={q.id} />}
       </div>
       {!shown ? (
         <div>
@@ -163,6 +125,6 @@ export function QuestionView({
           </section>
         </>
       )}
-    </Wrap>
+    </Panel>
   );
 }

@@ -126,8 +126,8 @@ describe('LibraryPage', () => {
 
   it('on a wide screen shows the entry beside the list in the inner side menu layout', async () => {
     localStorage.clear();
-    render(<Wrap device="desktop"><LibraryPage /></Wrap>);
-    await screen.findByText('3 ערכים');
+    render(<Wrap path="/library?d=storage" device="desktop"><LibraryPage /></Wrap>);
+    await screen.findByText('2 מתוך 3 ערכים');
     const panel = await screen.findByRole('region', { name: 'פרטי הערך' });
     expect(await within(panel).findByRole('heading', { level: 1 })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Delta Lake/ }));

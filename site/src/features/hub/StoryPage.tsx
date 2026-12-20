@@ -1,67 +1,66 @@
-import { AppLink, Callout, IsoNode, Ltr, StatTile } from '@/ui';
-import { CodeLink, HubPage, MainAside, Section, TableChipLink } from './HubFrame';
-import { tableIndex } from './lib';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
+import { Clock, History, Route } from 'lucide-react';
+import { SegmentedControl } from '@/ui';
+import { HubPage } from './HubFrame';
+import { StoryBody } from './StoryParts';
+import { DayBody } from './DayParts';
+import { HISTORY_STATUS, HistoryBody } from './HistoryParts';
 
-export default function StoryPage() {
+const PARTS = [
+  { id: 'story', path: '/hub/story', title: 'הסיפור', icon: <Route /> },
+  { id: 'day', path: '/hub/day', title: 'יום בחיי הצינור', icon: <Clock /> },
+  { id: 'history', path: '/hub/history', title: 'היסטוריה', icon: <History /> },
+] as const;
+
+function PartHead({ id, title, icon, actions }: { id: string; title: string; icon: React.ReactNode; actions?: React.ReactNode }) {
   return (
-    <HubPage title="מסלול של שקל עמלה" lead="עסקה אחת, מהחתימה של הלקוח ועד הדשבורד של הסוכן. בדרך נפגוש כל כלל עסקי וכל טבלה.">
-      {(d) => {
-        const { byKey } = tableIndex(d);
-        const adrById = new Map(d.adrs.map((a) => [a.id, a]));
-        return (
-          <>
-            <p className="max-w-prose text-md"><IsoNode>{d.story.intro}</IsoNode></p>
+    <div id={`part-${id}`} className="flex scroll-mt-2 flex-wrap items-center gap-2 pt-2 first:pt-0">
+      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-sm bg-pri-s text-pri-ink [&_svg]:size-4.5">
+        {icon}
+      </span>
+      <h2 className="m-0 min-w-0 flex-1 text-lg font-semibold">{title}</h2>
+      {actions}
+    </div>
+  );
+}
 
-            <Section id="rules" title="ארבעה כללים עסקיים" hint="הכללים האלה חיים במקום אחד בקוד, ומשם כל הצינור קורא אותם.">
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                {d.story.rules.map((r) => (
-                  <StatTile key={r.label} value={r.value} label={r.label} hint={r.text} />
-                ))}
-              </div>
-              {d.story.code && (
-                <p className="text-sm text-t2">
-                  הקוד: <CodeLink to={d.story.code} />
-                </p>
-              )}
-            </Section>
-
-            <Section id="steps" title="התחנות">
-              <ol className="m-0 grid grid-cols-[minmax(0,1fr)] list-none gap-0 p-0">
-                {d.story.steps.map((s, i) => (
-                  <li key={s.id} className="relative grid grid-cols-[auto_minmax(0,1fr)] gap-3 pb-5 last:pb-0">
-                    <div className="flex flex-col items-center">
-                      <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-pri-s text-sm font-semibold text-pri-ink">{i + 1}</span>
-                      {i < d.story.steps.length - 1 && <span aria-hidden="true" className="mt-1 w-px flex-1 bg-bd" />}
-                    </div>
-                    <MainAside
-                      aside={
-                        Boolean(s.tables?.length || s.adrs?.length) && (
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            {s.tables?.map((k) => <TableChipLink key={k} k={k} byKey={byKey} />)}
-                            {s.adrs?.map((a) => (
-                              <AppLink key={a} to={`/hub/adrs#adr-${a}`} className="inline-flex items-center gap-1 rounded-full border border-bd bg-s2 px-2.5 py-0.5 text-sm text-t1 no-underline">
-                                החלטה <Ltr>{a}</Ltr>
-                                <span className="sr-only">: {adrById.get(a)?.title}</span>
-                              </AppLink>
-                            ))}
-                          </div>
-                        )
-                      }
-                    >
-                      <h3 className="text-md font-semibold"><IsoNode>{s.title}</IsoNode></h3>
-                      <p className="max-w-prose text-sm text-t1"><IsoNode>{s.body}</IsoNode></p>
-                    </MainAside>
-                  </li>
-                ))}
-              </ol>
-            </Section>
-
-            <Callout kind="interview">
-              שאלה נפוצה: "מה קורה כשפוליסה מתבטלת אחרי שהעמלה שולמה?". התשובה כאן: אם זה בתוך חלון של 90 יום, העמלה חוזרת כסכום שלילי (chargeback) ומתקזזת בחישוב של החודש. ואם עמלה מגיעה באיחור, היא לא משכתבת את העבר אלא משולמת כהתאמה בתקופה הפתוחה הבאה.
-            </Callout>
-          </>
-        );
-      }}
+/**
+ * The simple pages of the project on one page (round 8, Adir's note on "day"): the story of one commission, one evening of the
+ * pipeline and the project's history, as containers one after another. The hub menu shows them as one row with a chevron; each
+ * sub-row (and each old address, /hub/day and /hub/history) scrolls to its part.
+ */
+export default function StoryPage() {
+  const { pathname } = useLocation();
+  const [status, setStatus] = useState('all');
+  const target = PARTS.find((p) => pathname.startsWith(p.path))?.id ?? 'story';
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!ready) return;
+    const el = document.getElementById(`part-${target}`);
+    // the first part sits at the top already; the others are scrolled to inside the pane
+    if (el && target !== 'story') el.scrollIntoView({ block: 'start' });
+    else el?.closest('[role=region]')?.scrollTo({ top: 0 });
+  }, [target, ready]);
+  return (
+    <HubPage title="הסיפור" phoneTitle="הסיפור, היום וההיסטוריה" lead="עסקה אחת מהחתימה ועד הדשבורד, ערב אחד בחיי הצינור, ואיך הפרויקט גדל שלב אחרי שלב.">
+      {(d) => (
+        <>
+          <Ready onReady={() => setReady(true)} />
+          <PartHead {...PARTS[0]} />
+          <StoryBody d={d} />
+          <PartHead {...PARTS[1]} />
+          <DayBody d={d} />
+          <PartHead {...PARTS[2]} actions={<SegmentedControl label="סטטוס שלב" items={HISTORY_STATUS} value={status} onValueChange={setStatus} />} />
+          <HistoryBody d={d} status={status} />
+        </>
+      )}
     </HubPage>
   );
+}
+
+/** Tells the page that the data is on screen, so it can scroll to the part the address names. */
+function Ready({ onReady }: { onReady: () => void }) {
+  useEffect(() => onReady(), [onReady]);
+  return null;
 }

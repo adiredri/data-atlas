@@ -13,7 +13,7 @@ const manifest: FeatureManifest = {
     { path: '/hub', area: 'hub', title: 'הפרויקט', component: lazyRoute(() => import('./HubHome')) },
     { path: '/hub/story', area: 'hub', title: 'מסלול של שקל עמלה', component: lazyRoute(() => import('./StoryPage')) },
     { path: '/hub/architecture', area: 'hub', title: 'ארכיטקטורה', component: lazyRoute(() => import('./ArchitecturePage')) },
-    { path: '/hub/day', area: 'hub', title: 'יום בחיי הצינור', component: lazyRoute(() => import('./DayPage')) },
+    { path: '/hub/day', area: 'hub', title: 'יום בחיי הצינור', component: lazyRoute(() => import('./StoryPage')) },
     { path: '/hub/tables', area: 'hub', title: 'קטלוג הטבלאות', component: lazyRoute(() => import('./TablesPage')) },
     {
       path: '/hub/table/:id',
@@ -30,7 +30,7 @@ const manifest: FeatureManifest = {
       component: lazyRoute(() => import('./JobPage')),
     },
     { path: '/hub/adrs', area: 'hub', title: 'החלטות ארכיטקטוניות', component: lazyRoute(() => import('./AdrsPage')) },
-    { path: '/hub/history', area: 'hub', title: 'היסטוריית הפרויקט', component: lazyRoute(() => import('./HistoryPage')) },
+    { path: '/hub/history', area: 'hub', title: 'היסטוריית הפרויקט', component: lazyRoute(() => import('./StoryPage')) },
   ],
   search: [
     {

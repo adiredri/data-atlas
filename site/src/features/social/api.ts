@@ -96,6 +96,13 @@ export const loadWeek = (ids: readonly string[], weekStart: string) =>
     ? Promise.resolve<WeekRow[]>([])
     : ok<WeekRow[]>(supabase.from('weekly_stats').select('user_id, minutes, lessons, problems, points').in('user_id', [...ids]).eq('week_start', weekStart));
 
+/** The weekly totals of several people from `fromWeek` on (a Monday, YYYY-MM-DD), or all of them. The caller adds the weeks up per person. */
+export const loadWeeks = (ids: readonly string[], fromWeek: string | null) => {
+  if (ids.length === 0) return Promise.resolve<WeekRow[]>([]);
+  const q = supabase.from('weekly_stats').select('user_id, minutes, lessons, problems, points').in('user_id', [...ids]);
+  return ok<WeekRow[]>((fromWeek ? q.gte('week_start', fromWeek) : q).limit(5000));
+};
+
 /* ───────── one person's progress, as far as the viewer may see it ───────── */
 
 export interface PersonData {

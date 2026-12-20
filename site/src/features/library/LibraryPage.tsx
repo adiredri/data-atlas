@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookOpen, Briefcase, Layers, SearchX, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
+import { BookOpen, Briefcase, Layers, LayoutGrid, SearchX, SlidersHorizontal, Sparkles, Star, Bookmark, TriangleAlert, X } from 'lucide-react';
 import { loadRoles } from '@/features/progress/lib/content';
 import {
+  AppLink,
   Button,
   EmptyState,
   IconButton,
   IconExpand,
+  IsoNode,
   ListToolbar,
   Modal,
   Page,
@@ -17,13 +19,17 @@ import {
   useDevice,
 } from '@/ui';
 import { cn } from '@/ui/cn';
-import { InnerSideMenu } from '@/ui/InnerSideMenu';
-import { WindowPane } from '@/ui/Panel';
+import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
+import { CardRow, IconCard, StatCard } from '@/ui/IconCard';
+import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import { SwitchRow } from '@/ui/SwitchRow';
 import './library.css';
 import { loadDomains, loadGlossary } from './data';
+import { DOMAIN_GLYPH, EntryMark } from './EntryMark';
 import { EntryRow } from './EntryRow';
 import { useIcons } from './icons';
+import { Box, LibraryRail, NOTEBOOK_ROW, type CategoryRow } from './LibraryParts';
+import { useSaved } from './saved';
 import { libraryMemory } from './memory';
 import {
   applyFilters,
@@ -33,6 +39,7 @@ import {
   filtersFromParams,
   filtersToParams,
   HE_LETTERS,
+  LETTER_RANGES,
   hasLogo,
   letterCounts,
   prepare,
@@ -123,6 +130,10 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const [sheet, setSheet] = useState<'domain' | 'role' | 'more' | null>(null);
   const [pick, setPick] = useState<{ key: string; id: string } | null>(libraryMemory.pick);
   const entryPane = useRef<HTMLDivElement>(null);
+  const savedIds = useSaved();
+  const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
+  // "browse all": the first screen of the library is a home; any filter, a search or a pick leaves it, and this button does too
+  const [browse, setBrowse] = useState(false);
   useEffect(() => {
     if (!behindSheet) libraryMemory.search = liveKey;
   }, [behindSheet, liveKey]);
@@ -157,7 +168,8 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const roleMods = filters.role === 'all' ? undefined : roleModules(roleDef, roles.skills);
   if (terms.length === 0) return <EmptyState icon={<BookOpen />} title="המילון עדיין ריק" hint="המונחים מתווספים עם כל שיעור." />;
 
-  const visible = applyFilters(items, filters, roleMods);
+  const base = applyFilters(items, { ...filters, domains: [] }, roleMods, savedSet);
+  const visible = filters.domains.length ? base.filter((t) => filters.domains.some((d) => t.domains.includes(d))) : base;
   const key = params.toString();
   const limit = shown.key === key ? shown.n : PAGE;
   const dirty = key !== '' && JSON.stringify(filters) !== JSON.stringify(DEFAULT_FILTERS);
@@ -169,6 +181,38 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const setSel = (id: string) => setPick({ key, id });
   const domLabel = (id: string) => domains.find((d) => d.id === id)?.he ?? id;
   const moreCount = (filters.tier !== 'all' ? 1 : 0) + (filters.inProject ? 1 : 0) + (filters.letter ? 1 : 0) + (filters.sort !== 'popular' ? 1 : 0);
+
+  const activeCategory = filters.domains.length === 1 ? (filters.domains[0] ?? 'all') : 'all';
+  const dcounts = new Map<string, number>();
+  for (const t of base) for (const d of t.domains) dcounts.set(d, (dcounts.get(d) ?? 0) + 1);
+  const categories: CategoryRow[] = [
+    { id: 'all', label: 'כל המונחים', count: base.length, icon: <LayoutGrid />, tone: 'navy' },
+    ...domains.map((d) => ({ id: d.id, label: d.he, count: dcounts.get(d.id) ?? 0, glyph: d.id })),
+  ];
+  const pickCategory = (id: string) => {
+    setBrowse(id === 'all' ? false : true);
+    set({ domains: id === 'all' ? [] : [id] });
+  };
+  const activeCount = [filters.letter !== '', filters.tier !== 'all', filters.role !== 'all', filters.saved, filters.inProject, filters.group === 'tools', filters.domains.length > 0, filters.q.trim() !== ''].filter(Boolean).length;
+  const summary = [
+    filters.domains.length ? filters.domains.map(domLabel).join(', ') : '',
+    filters.letter && (LETTER_RANGES.find((r) => r.id === filters.letter)?.label ?? filters.letter),
+    filters.tier !== 'all' ? TIER_LABEL[filters.tier] : '',
+    roleDef?.he ?? '',
+    filters.saved ? 'שמורים' : '',
+    filters.inProject ? 'בפרויקט' : '',
+    filters.group === 'tools' ? 'עם לוגו' : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const home = split && !sheetId && !browse && !(pick?.key === key) && activeCount === 0;
+  const railItems: RailItem[] = page.map((t) => ({
+    id: t.id,
+    label: hasLogo(t) ? t.en : t.he,
+    sub: t.short,
+    bareIcon: true,
+    icon: <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="sm" solid className="rounded-sm" />,
+  }));
 
   const list = (
     <div className="grid min-w-0 content-start gap-3">
@@ -282,34 +326,86 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
       {split ? (
         <>
           <h1 className="sr-only">מילון וספרייה</h1>
-          <div className="window-pane grid min-w-0 gap-4 lg:-mt-6 lg:grid-rows-[auto_minmax(0,1fr)] lg:pt-4 lg:pb-4">
-            <div role="search" aria-label="סינון המילון" className="flex min-w-0 flex-wrap items-center gap-3 rounded-lg border border-bd bg-s1 px-4 py-3 shadow-1">
-              <SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="חיפוש מושג או כלי" className="w-72 max-w-full" />
-              {controls}
-              {chips}
-              {dirty && (
-                <button type="button" onClick={() => setParams({}, { replace: true })} className="min-h-ctl-sm rounded-full border-0 bg-transparent px-2 text-sm font-semibold text-pri-ink hover:bg-fill-2">
-                  נקה סינון
-                </button>
-              )}
-              <span role="status" className="ms-auto text-sm text-t2 tabular-nums">
-                {count}
-              </span>
-            </div>
-            <WindowPane
-              contentRef={entryPane}
-              contentLabel="פרטי הערך"
-              className="lg:!m-0 lg:!h-auto lg:!min-h-0 lg:!gap-4 lg:grid-rows-[minmax(0,1fr)]"
-              contentClassName="cq entry-pane lg:!my-0"
-              menu={
-                <InnerSideMenu id="library" label="רשימת ערכים" width="25rem">
-                  <div className="p-2">{list}</div>
-                </InnerSideMenu>
-              }
-            >
-              {selected ? <TermView id={selected} /> : null}
-            </WindowPane>
-          </div>
+          <RailPane
+            {...(home ? { contentRef: entryPane } : {})}
+            contentLabel="המילון"
+            bare={!home}
+            contentClassName={home ? 'cq' : 'lg:overflow-hidden'}
+            menu={<LibraryRail query={filters.q} onQuery={(q) => set({ q })} categories={categories} activeId={activeCategory} onPick={pickCategory} extra={[NOTEBOOK_ROW]} />}
+            filters={
+              <FilterBar
+                id="library"
+                label="סינון המילון"
+                count={activeCount}
+                summary={summary || undefined}
+                onClear={() => (setBrowse(false), setParams(filters.q ? filtersToParams({ ...DEFAULT_FILTERS, q: filters.q }) : {}, { replace: true }))}
+                end={<span role="status" className="px-1 text-sm text-t2 tabular-nums">{count}</span>}
+              >
+                <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+                  <div role="group" aria-label="אות">
+                    <SegmentedControl
+                      label="אות"
+                      value={filters.letter || 'all'}
+                      onValueChange={(v) => {
+                        const r = LETTER_RANGES.find((x) => x.id === v);
+                        set(r ? { script: r.script, letter: r.id } : { letter: '' });
+                      }}
+                      items={[{ value: 'all', label: 'הכול' }, ...LETTER_RANGES.map((r) => ({ value: r.id, label: r.label }))]}
+                    />
+                  </div>
+                  <FilterField label="רמה">
+                    <MiniSelect label="רמה" value={String(filters.tier)} onChange={(v) => set({ tier: v === 'all' ? 'all' : (Number(v) as 1 | 2 | 3) })} options={[['all', 'הכול'], ...([1, 2, 3] as const).map((n) => [String(n), TIER_LABEL[n]] as [string, string])]} />
+                  </FilterField>
+                  {roles.roles.length > 0 && (
+                    <MiniSelect label="תפקיד" value={filters.role} onChange={(v) => set({ role: v })} options={[['all', 'כל התפקידים'], ...roles.roles.map((r) => [r.id, r.he] as [string, string])]} />
+                  )}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <ToggleChip pressed={filters.saved} onPressedChange={(v) => set({ saved: v })} icon={<Bookmark />}>
+                      שמורים
+                    </ToggleChip>
+                    <ToggleChip pressed={filters.inProject} onPressedChange={(v) => set({ inProject: v })}>
+                      בפרויקט
+                    </ToggleChip>
+                    <ToggleChip pressed={filters.group === 'tools'} onPressedChange={(v) => set({ group: v ? 'tools' : 'all' })}>
+                      עם לוגו
+                    </ToggleChip>
+                  </div>
+                </div>
+              </FilterBar>
+            }
+          >
+            {home ? (
+              <LibraryHome terms={terms} domains={domains} savedCount={savedIds.length} onBrowse={() => setBrowse(true)} />
+            ) : (
+              <div className="flex h-full min-h-0 min-w-0 gap-3">
+                <ListRail
+                  id="library-terms"
+                  label="רשימת ערכים"
+                  width="15.5rem"
+                  className="lg:rounded-lg lg:border lg:border-bd lg:shadow-1"
+                  items={railItems}
+                  activeId={selected ?? undefined}
+                  onSelect={setSel}
+                  empty={
+                    <span className="grid justify-items-center gap-2">
+                      <SearchX aria-hidden="true" className="size-6" />
+                      לא נמצא ערך שמתאים
+                    </span>
+                  }
+                  footer={
+                    visible.length > limit ? (
+                      <Button variant="outline" size="sm" onClick={() => setShown({ key, n: limit + PAGE })} className="justify-self-center">
+                        הצג עוד ({visible.length - limit})
+                      </Button>
+                    ) : undefined
+                  }
+                />
+                <div ref={entryPane} role="region" aria-label="פרטי הערך" className="cq entry-pane min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain rounded-lg border border-bd bg-s1 p-3 shadow-1 [--entry-bg:var(--s1)]">
+                  {selected ? <TermView id={selected} /> : <EmptyState icon={<SearchX />} title="לא נמצא ערך שמתאים" hint="נסו מילה אחרת, או הסירו חלק מהסינון." />}
+                </div>
+              </div>
+            )}
+          </RailPane>
         </>
       ) : (
         <>
@@ -332,7 +428,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
         <DomainPicker
           filters={filters}
           set={set}
-          counts={domainCounts(items, filters, domains, roleMods)}
+          counts={domainCounts(items, filters, domains, roleMods, savedSet)}
           count={visible.length}
           onDone={() => setSheet(null)}
         />
@@ -511,6 +607,69 @@ function MorePicker({
         </div>
       </section>
       {!embedded && <DoneButton count={count} onDone={onDone} />}
+    </div>
+  );
+}
+
+/** A small native select for the filter bar: one short control, the same height as the chips beside it. */
+function MiniSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<[string, string]> }) {
+  return (
+    <select
+      aria-label={label}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="motion-state h-7 min-w-0 max-w-40 rounded-sm border border-bd bg-s1 ps-2 pe-6 text-sm font-medium text-t1 transition-colors hover:bg-fill-2"
+    >
+      {options.map(([v, l]) => (
+        <option key={v} value={v}>
+          {l}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+const HOME_TONES = ['orange', 'yellow', 'teal', 'blue', 'purple', 'indigo', 'pink', 'green', 'red'] as const;
+
+/** The library before a category is chosen (round 8): a row of numbers, the domains as cards, and what was added last. */
+function LibraryHome({ terms, domains, savedCount, onBrowse }: { terms: GlossaryTerm[]; domains: Array<{ id: string; he: string }>; savedCount: number; onBrowse: () => void }) {
+  const counts = new Map<string, number>();
+  for (const t of terms) for (const d of t.domains) counts.set(d, (counts.get(d) ?? 0) + 1);
+  const recent = useMemo(() => {
+    const dated = terms.filter((t) => t.verified).sort((a, b) => (b.verified ?? '').localeCompare(a.verified ?? '') || a.en.localeCompare(b.en));
+    return (dated.length >= 8 ? dated : [...terms].reverse()).slice(0, 14);
+  }, [terms]);
+  return (
+    <div className="mx-auto grid max-w-entry min-w-0 content-start gap-4">
+      <CardRow min="9rem" label="המילון במספרים">
+        <StatCard value={terms.length.toLocaleString('en-US')} label="מונחים" icon={<LayoutGrid />} />
+        <StatCard value={terms.filter(hasLogo).length} label="עם לוגו" icon={<Star />} />
+        <StatCard value={terms.filter((t) => t.in_project).length} label="בפרויקט שלנו" icon={<Layers />} />
+        <StatCard value={savedCount} label="שמרתי" icon={<Bookmark />} />
+      </CardRow>
+      <Box title="לפי תחום" icon={<LayoutGrid />} tone="indigo" actions={<Button size="sm" variant="outline" onClick={onBrowse}>לכל המונחים</Button>}>
+        <CardRow min="10rem">
+          {domains.map((d, i) => {
+            const Glyph = DOMAIN_GLYPH[d.id];
+            return (
+              <IconCard key={d.id} to={`/library?d=${d.id}`} tone={HOME_TONES[i % HOME_TONES.length] ?? 'orange'} icon={Glyph ? <Glyph /> : <BookOpen />} title={d.he}>
+                {counts.get(d.id) ?? 0} מונחים
+              </IconCard>
+            );
+          })}
+        </CardRow>
+      </Box>
+      <Box title="נוספו לאחרונה" icon={<Sparkles />} tone="pink">
+        <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+          {recent.map((t) => (
+            <li key={t.id}>
+              <AppLink to={`/term/${t.id}`} className="inline-flex min-h-ctl-sm items-center rounded-sm border border-bd bg-s1 px-2.5 text-sm font-medium text-t1 no-underline transition-colors hover:bg-fill-2">
+                <IsoNode>{hasLogo(t) ? t.en : t.he}</IsoNode>
+              </AppLink>
+            </li>
+          ))}
+        </ul>
+      </Box>
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import { ArrowRight, Briefcase, Clock, ExternalLink, FileText, Lightbulb, ListOrdered, MessageSquareQuote, TriangleAlert, Users } from 'lucide-react';
 import { AppLink, Badge, Callout, CardShell, IsoNode, Ltr, useDevice } from '@/ui';
-import { FlowGrid, Panel } from '@/ui/Panel';
+import { ListRail } from '@/ui/ListRail';
 import { LINK_PILL, NotFound, OrgPage, Section } from './OrgFrame';
-import { DetailHead, MEETING_ICON, ShellData, SideList, SideRow } from './OrgWindow';
+import { Box, BoxGrid, Calm, EntryHeader, Lines, MEETING_ICON, ShellData, toneAt } from './OrgWindow';
 import { SpeakButton } from './speech';
 import { useOrg } from './data';
 import type { Params } from '@/app/router';
@@ -112,76 +112,50 @@ export function MeetingPage({ params }: { params: Params }) {
   );
 }
 
-const Bullets = ({ items }: { items: string[] }) => (
-  <ul className="m-0 grid list-disc gap-2 ps-5 text-md">
-    {items.map((i) => (
-      <li key={i}><IsoNode>{i}</IsoNode></li>
-    ))}
-  </ul>
-);
-
-/** From 1024px (round 4, W5): the meetings are a list in the side menu and the picked one fills the content container. */
+/** From 1024px (round 8, T5): the meetings are a list in rail 3 and the picked one fills the pane as boxes. */
 function MeetingsWindow({ slug }: { slug?: string | undefined }) {
   const state = useOrg();
   return (
-    <ShellData
-      state={state}
-      section="meetings"
-      title="סוגי פגישות"
-      lead="כל פגישה: למה היא קיימת, מי משתתף, איך מנהלים אותה, מה מביאים, וביטויים באנגלית שאפשר להשתמש בהם."
-      contentLabel="פרטי הפגישה"
-    >
+    <ShellData state={state} section="meetings" title="ישיבות" contentLabel="פרטי הישיבה">
       {(org) => {
         // no slug opens the first one; an unknown slug (an old link) says so instead of silently showing another entry
         const idx = slug === undefined ? 0 : org.meetings.findIndex((x) => x.slug === slug);
         const m = org.meetings[idx];
         return {
-          list: (
-            <SideList label="סוגי פגישות" count={`${org.meetings.length} סוגי פגישות`}>
-              {org.meetings.map((x, i) => (
-                <li key={x.slug}>
-                  <SideRow to={`/org/meeting/${x.slug}`} on={i === idx} icon={MEETING_ICON[x.slug] ?? <Users />} tone={i} title={x.he} sub={<Ltr>{x.en}</Ltr>} />
-                </li>
-              ))}
-            </SideList>
+          rail: (
+            <ListRail
+              id="org-meetings"
+              label="סוגי ישיבות"
+              searchable
+              width="17rem"
+              activeId={m?.slug}
+              items={org.meetings.map((x, i) => ({ id: x.slug, label: x.he, sub: x.minutes, icon: MEETING_ICON[x.slug] ?? <Users />, tone: toneAt(i), to: `/org/meeting/${x.slug}` }))}
+            />
           ),
           content: !m ? (
             <NotFound what="את הפגישה" />
           ) : (
-            <article key={m.slug} className="grid min-w-0 gap-4 pe-1">
-              <DetailHead icon={MEETING_ICON[m.slug] ?? <Users />} tone={idx} title={m.he} en={m.en}>
-                <p className="m-0 max-w-prose text-md"><IsoNode>{m.purpose}</IsoNode></p>
-                <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-t2">
-                  <Badge><span className="inline-flex items-center gap-1"><Clock aria-hidden="true" className="size-3.5" /><IsoNode>{m.minutes}</IsoNode></span></Badge>
-                  <span><IsoNode>{`משתתפים: ${m.participants}`}</IsoNode></span>
-                </p>
-              </DetailHead>
-              <FlowGrid min="22rem">
-                <Panel title="מה מביאים" icon={<Briefcase />}><Bullets items={m.bring} /></Panel>
-                <Panel title="איך מנהלים" icon={<ListOrdered />}>
-                  <ol className="m-0 grid list-decimal gap-2 ps-5 text-md">
-                    {m.how_to_run.map((i) => (
-                      <li key={i}><IsoNode>{i}</IsoNode></li>
-                    ))}
-                  </ol>
-                </Panel>
-                <Panel title="ביטויים באנגלית" icon={<MessageSquareQuote />} info="אפשר להשמיע כל ביטוי, אם הדפדפן תומך בהקראה.">
-                  <ul className="m-0 grid list-none gap-2 p-0">
-                    {m.phrases.map((p) => (
-                      <li key={p.phrase} className="flex items-center justify-between gap-3 rounded-md bg-s2 p-3">
-                        <span className="grid gap-0.5 text-sm">
-                          <Ltr className="font-semibold">{p.phrase}</Ltr>
-                          <span className="text-t2"><IsoNode>{p.he}</IsoNode></span>
-                        </span>
-                        <SpeakButton text={p.phrase} />
-                      </li>
-                    ))}
-                  </ul>
-                </Panel>
-                <Panel title="מלכודות נפוצות" icon={<TriangleAlert />}><Bullets items={m.pitfalls} /></Panel>
-                <Panel title="הזווית של הדאטה" icon={<Lightbulb />} className="bg-pri-s/40"><p className="m-0 text-md"><IsoNode>{m.data_angle}</IsoNode></p></Panel>
+            <article key={m.slug} className="grid min-w-0 content-start gap-3">
+              <EntryHeader
+                icon={MEETING_ICON[m.slug] ?? <Users />}
+                tone={toneAt(idx)}
+                title={m.he}
+                subtitle={<IsoNode>{m.purpose}</IsoNode>}
+                tags={
+                  <>
+                    <Badge tone="ok"><span className="inline-flex items-center gap-1"><Clock aria-hidden="true" className="size-3.5" /><IsoNode>{m.minutes}</IsoNode></span></Badge>
+                    <Badge><Ltr>{m.en}</Ltr></Badge>
+                  </>
+                }
+              />
+              <BoxGrid>
+                <Box title="מי משתתף" icon={<Users />} tone="purple"><Calm>{m.participants}</Calm></Box>
+                <Box title="מה מביאים" icon={<Briefcase />} tone="blue"><Lines items={m.bring} /></Box>
+                <Box title="איך מנהלים" icon={<ListOrdered />} tone="teal"><Lines items={m.how_to_run} numbered /></Box>
+                <Box title="מלכודות נפוצות" icon={<TriangleAlert />} tone="red"><Lines items={m.pitfalls} /></Box>
+                <Box title="הזווית של הדאטה" icon={<Lightbulb />} tone="yellow"><Calm>{m.data_angle}</Calm></Box>
                 {(m.documents.length > 0 || m.repo) && (
-                  <Panel title="מסמכים וקבצים" icon={<FileText />}>
+                  <Box title="מסמכים וקבצים" icon={<FileText />} tone="navy">
                     <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                       {m.documents.map((d) => (
                         <li key={d}>
@@ -195,9 +169,22 @@ function MeetingsWindow({ slug }: { slug?: string | undefined }) {
                         <span className="sr-only">(נפתח ב־GitHub)</span>
                       </a>
                     )}
-                  </Panel>
+                  </Box>
                 )}
-              </FlowGrid>
+                <Box title="ביטויים באנגלית" icon={<MessageSquareQuote />} tone="pink" className="" >
+                  <ul className="m-0 grid list-none gap-1.5 p-0">
+                    {m.phrases.map((p) => (
+                      <li key={p.phrase} className="flex items-center justify-between gap-3 rounded-md border border-bd bg-s1 px-3 py-1.5">
+                        <span className="grid min-w-0 gap-0 text-sm">
+                          <Ltr className="font-semibold">{p.phrase}</Ltr>
+                          <span className="text-t2"><IsoNode>{p.he}</IsoNode></span>
+                        </span>
+                        <SpeakButton text={p.phrase} />
+                      </li>
+                    ))}
+                  </ul>
+                </Box>
+              </BoxGrid>
             </article>
           ),
         };

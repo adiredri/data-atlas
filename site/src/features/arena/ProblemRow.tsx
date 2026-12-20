@@ -17,7 +17,7 @@ const DIFF_STEPS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 export function DifficultyPill({ difficulty }: { difficulty: Difficulty }) {
   const steps = DIFF_STEPS[difficulty];
   return (
-    <span className={cn('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold', DIFF_TONE[difficulty])}>
+    <span className={cn('inline-flex items-center gap-1.5 rounded-sm px-2.5 py-0.5 text-xs font-semibold', DIFF_TONE[difficulty])}>
       <span aria-hidden="true" data-difficulty-dots={steps} className="flex gap-0.5">
         {[1, 2, 3].map((n) => (
           <i key={n} className={cn('size-1.5 rounded-full border border-current', n <= steps && 'bg-current')} />

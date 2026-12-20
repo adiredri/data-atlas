@@ -17,6 +17,8 @@ export function Panel({
   className,
   bodyClassName,
   as: Tag = 'section',
+  id,
+  spy,
 }: {
   title?: ReactNode;
   icon?: ReactNode;
@@ -27,10 +29,13 @@ export function Panel({
   className?: string;
   bodyClassName?: string;
   as?: 'section' | 'div' | 'article' | 'aside';
+  id?: string;
+  /** the `data-spy` value a scroll-spy side menu scrolls to */
+  spy?: string;
 }) {
   const named = typeof title === 'string' ? title : undefined;
   return (
-    <Tag aria-label={named} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
+    <Tag id={id} data-spy={spy} aria-label={named} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
       {(title || actions) && (
         <header className="flex min-h-11 items-center gap-2 border-b border-bd bg-fill-2 px-4 py-2">
           {icon && <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">{icon}</span>}
@@ -61,9 +66,12 @@ export function FlowGrid({ min = '20rem', children, className }: { min?: string;
  * content container scroll on their own. From 1024px; below that the menu sits above the content and the page scrolls as usual.
  * `menu` is an `InnerSideMenu` (its width follows its own collapsed state). Give `contentRef` to a scroll-spy menu.
  * `bare` drops the content's card surface when the content brings its own containers.
+ * `filters` (round 7, G2): a `FilterBar` on top of the content, outside its scroll, so it always shows. For a third rail use
+ * `RailPane` from `@/ui/ListRail`.
  */
 export function WindowPane({
   menu,
+  filters,
   children,
   contentRef,
   bare,
@@ -72,6 +80,7 @@ export function WindowPane({
   contentLabel,
 }: {
   menu: ReactNode;
+  filters?: ReactNode;
   children: ReactNode;
   contentRef?: Ref<HTMLDivElement>;
   bare?: boolean;
@@ -79,17 +88,50 @@ export function WindowPane({
   contentClassName?: string;
   contentLabel?: string;
 }) {
+  const content = (
+    <div
+      ref={contentRef}
+      role={contentLabel ? 'region' : undefined}
+      aria-label={contentLabel}
+      // a scroll container that holds focusable content needs no tabindex; one that holds none must be reachable
+      className={cn(
+        'relative min-h-0 min-w-0 lg:overflow-y-auto lg:overscroll-contain',
+        !filters && 'lg:my-6',
+        filters && 'flex-1',
+        !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
+        contentClassName,
+      )}
+    >
+      {children}
+    </div>
+  );
   return (
     <div className={cn('window-pane grid min-w-0 gap-4 lg:-ms-8 lg:-mt-6 lg:gap-6 lg:grid-cols-[auto_minmax(0,1fr)]', className)}>
       {menu}
+      {filters ? (
+        <div className="flex min-h-0 min-w-0 flex-col gap-3 lg:py-6">
+          {filters}
+          {content}
+        </div>
+      ) : (
+        content
+      )}
+    </div>
+  );
+}
+
+/**
+ * One pane exactly the window tall, with no side menu (round 8, G2): for pages such as home that hold boxes only. From 1024px
+ * the page does not scroll; the pane scrolls on its own and is the card the boxes sit in. Below 1024px it is the plain page.
+ */
+export function PagePane({ children, label, className, contentClassName }: { children: ReactNode; label?: string; className?: string; contentClassName?: string }) {
+  return (
+    <div className={cn('window-pane grid min-w-0 lg:-mt-6 lg:grid-rows-[minmax(0,1fr)]', className)}>
       <div
-        ref={contentRef}
-        role={contentLabel ? 'region' : undefined}
-        aria-label={contentLabel}
-        // a scroll container that holds focusable content needs no tabindex; one that holds none must be reachable
+        role={label ? 'region' : undefined}
+        aria-label={label}
         className={cn(
-          'min-h-0 min-w-0 lg:my-6 lg:overflow-y-auto lg:overscroll-contain',
-          !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
+          'relative min-h-0 min-w-0 lg:my-6 lg:overflow-y-auto lg:overscroll-contain lg:rounded-lg lg:border lg:border-bd lg:bg-s1 lg:p-6 lg:shadow-1 lg:[--entry-bg:var(--s1)]',
           contentClassName,
         )}
       >
