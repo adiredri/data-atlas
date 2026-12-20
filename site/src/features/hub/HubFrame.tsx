@@ -1,6 +1,6 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { BarChart3, BookOpen, Clock, Database, ExternalLink, GitBranch, History, LayoutDashboard, ListChecks, Network, Route, Layers, Star } from 'lucide-react';
+import { BarChart3, BookOpen, Database, ExternalLink, GitBranch, LayoutDashboard, ListChecks, Network, Route, Layers, Star } from 'lucide-react';
 import { AppLink, Badge, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn, useDevice } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
@@ -41,7 +41,13 @@ function hubMenu(d: HubData | undefined): { items: SideItem[]; href: Map<string,
   ];
   const items: SideItem[] = [
     add({ id: 'home', label: 'סקירה', icon: <LayoutDashboard /> }, '/hub'),
-    add({ id: 'story', label: 'הסיפור', icon: <Route /> }, '/hub/story'),
+    // round 8 (Adir's note on "day"): the simple pages are one page; the menu shows them as one row with a chevron
+    {
+      id: 'story-group',
+      label: 'הסיפור והיום',
+      icon: <Route />,
+      children: [add({ id: 'story', label: 'הסיפור' }, '/hub/story'), add({ id: 'day', label: 'יום בחיי הצינור' }, '/hub/day'), add({ id: 'history', label: 'היסטוריה' }, '/hub/history')],
+    },
     add({ id: 'lineage', label: 'שושלת נתונים', icon: <GitBranch /> }, '/hub/lineage'),
     {
       id: 'tables',
@@ -65,8 +71,6 @@ function hubMenu(d: HubData | undefined): { items: SideItem[]; href: Map<string,
       children: kids('adrs', 'כל ההחלטות', '/hub/adrs', (d?.adrs ?? []).map((a) => ({ id: `adr-${a.key}`, label: `${a.id} · ${a.title}`, to: `/hub/adrs#adr-${a.key}` }))),
     },
     add({ id: 'architecture', label: 'ארכיטקטורה', icon: <Network /> }, '/hub/architecture'),
-    add({ id: 'day', label: 'יום בחיי הצינור', icon: <Clock /> }, '/hub/day'),
-    add({ id: 'history', label: 'היסטוריה', icon: <History /> }, '/hub/history'),
   ];
   return { items, href };
 }

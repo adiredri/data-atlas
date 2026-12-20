@@ -1,3 +1,4 @@
+import { useBarTitle } from '@/app/barTitle';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLocation } from 'react-router';
 import { CheckCheck, Database, Lightbulb, Play, RotateCcw, Timer, TriangleAlert } from 'lucide-react';
@@ -98,6 +99,8 @@ function ProblemLoader({ params, embedded }: { params: Params; embedded: boolean
   const data = useAsync(`${id}:${tick}`, loadArenaProblems);
   const retry = () => setTick((n) => n + 1);
 
+  // the problem's name goes to the top bar once it is loaded (the route only knows its id)
+  useBarTitle(data.status === 'ready' ? data.value.find((p) => p.id === id)?.title : undefined);
   if (data.status === 'loading') return <SkeletonBlock lines={5} className="py-6" onRetry={retry} />;
   if (data.status === 'failed') return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את השאלה" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={retry}>נסה שוב</Button>} />;
   const problem = data.value.find((p) => p.id === id);

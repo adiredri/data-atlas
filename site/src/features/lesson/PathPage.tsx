@@ -1,3 +1,4 @@
+import { useBarTitle } from '@/app/barTitle';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Map as MapIcon } from 'lucide-react';
@@ -53,6 +54,9 @@ export default function PathPage({ params }: { params: { module?: string } }) {
     [ordered, p],
   );
   const map = useMemo(() => buildColumns(modules, ordered, p, (m) => weightFor(track, m.id, built.get(m.id)?.roles)), [modules, ordered, p, track, built]);
+
+  // a chosen chapter's name goes to the top bar (the route only knows its id)
+  useBarTitle(params.module ? modules.find((m) => m.id === params.module)?.title_he : undefined);
 
   if (res.status === 'loading') return <SkeletonBlock lines={8} />;
   if (res.status === 'error')

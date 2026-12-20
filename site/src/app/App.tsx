@@ -23,6 +23,7 @@ import { navProvider } from './navSearch';
 import { AreaPlaceholder, NotFound } from './pages/Placeholders';
 import { PageErrorBoundary } from './PageErrorBoundary';
 import { matchRoute, normalizePath, resolveBarTitle, resolveTitle } from './router';
+import { useBarTitleOverride } from './barTitle';
 import { transitionKind, withTransition } from './transition';
 
 const SITE = 'אטלס הדאטה';
@@ -131,7 +132,8 @@ function Shell() {
   }, []);
 
   const title = matched ? resolveTitle(matched) : (area?.label ?? reserved?.label ?? 'הדף לא נמצא');
-  const barTitle = matched ? resolveBarTitle(matched) : title;
+  const titleOverride = useBarTitleOverride(path);
+  const barTitle = titleOverride ?? (matched ? resolveBarTitle(matched) : title);
   const activeAreaDef = AREA_BY_ID.get(matched ? (matched.def.area ?? '') : (area?.id ?? reserved?.area ?? ''));
   const stableKey = matched?.def.stableKey;
   const lastStable = useRef<string | undefined>(undefined);

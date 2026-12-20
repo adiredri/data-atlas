@@ -251,7 +251,7 @@ export function RailPane({
     <div
       className={cn(
         'window-pane grid min-w-0 gap-4 lg:-ms-8 lg:-mt-6 lg:gap-0',
-        menu && rail ? 'lg:grid-cols-[auto_auto_minmax(0,1fr)]' : 'lg:grid-cols-[auto_minmax(0,1fr)]',
+        menu && rail ? 'lg:grid-cols-[auto_auto_minmax(0,1fr)]' : menu || rail ? 'lg:grid-cols-[auto_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)]',
         className,
       )}
     >
@@ -264,7 +264,7 @@ export function RailPane({
           role={contentLabel ? 'region' : undefined}
           aria-label={contentLabel}
           className={cn(
-            'min-h-0 min-w-0 flex-1 lg:overflow-y-auto lg:overscroll-contain',
+            'relative min-h-0 min-w-0 flex-1 lg:overflow-y-auto lg:overscroll-contain',
             !bare && 'rounded-lg border border-bd bg-s1 p-4 shadow-1 [--entry-bg:var(--s1)]',
             contentClassName,
           )}

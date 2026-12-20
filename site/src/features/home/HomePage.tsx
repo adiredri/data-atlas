@@ -3,6 +3,7 @@ import { BookOpen, Building2, CircleCheck, Database, FileCode2, GitBranch, Mic, 
 import { AppLink, IconEnter, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
 import { cn } from '@/ui/cn';
 import { Chip } from '@/ui/Chip';
+import { PagePane } from '@/ui/Panel';
 import { SectionTitle, Tag, Tile, type TileTone } from '@/ui/kit';
 import { useAuth } from '@/platform/auth/store';
 import { content } from '@/features/lesson/content';
@@ -84,8 +85,9 @@ export default function HomePage() {
   ];
 
   return (
+    <PagePane>
     <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-6 lg:gap-7">
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-bd bg-s1 px-5 py-4 shadow-1">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 max-lg:rounded-lg max-lg:border max-lg:border-bd max-lg:bg-s1 max-lg:px-5 max-lg:py-4 max-lg:shadow-1">
         <div className="grid min-w-0 flex-1 basis-80 gap-1">
           <h1 className="text-sm font-medium text-t2 lg:text-xl lg:font-bold lg:tracking-tight lg:text-t1">
             {greeting(now)}
@@ -243,6 +245,7 @@ export default function HomePage() {
         </>
       )}
     </div>
+    </PagePane>
   );
 }
 

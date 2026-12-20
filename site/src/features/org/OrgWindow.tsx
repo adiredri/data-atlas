@@ -25,7 +25,7 @@ function orgItems(onEnglish: boolean): SideItem[] {
     { id: 'documents', to: '/org/documents', label: 'מסמכים', icon: <FileText />, tone: 'navy' },
     { id: 'templates', to: '/org/templates', label: 'תבניות', icon: <ClipboardList />, tone: 'orange' },
     { id: 'journey', to: '/org/journey', label: 'מסע של בקשה', icon: <Route />, tone: 'teal' },
-    { id: 'jobs', to: '/hub/jobs', label: 'משרות', icon: <Briefcase />, tone: 'indigo' },
+    { id: 'jobs', to: '/path/m17', label: 'קריירה ומשרות', icon: <Briefcase />, tone: 'indigo' },
     {
       id: 'english',
       label: 'אנגלית עסקית',
