@@ -12,6 +12,7 @@ aliases:
 short: תכנון שבו אדם מאשר צעדים מסוימים, בעיקר כאלה שאי אפשר לבטל, ולא רק קורא את הסיכום בסוף.
 long: null
 lessons:
+- m51-l9
 - m45-l6
 see:
 - irreversible-action
