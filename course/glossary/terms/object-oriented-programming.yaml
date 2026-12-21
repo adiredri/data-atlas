@@ -1,0 +1,27 @@
+id: object-oriented-programming
+en: Object-oriented programming (OOP)
+he: תכנות מונחה עצמים
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- OOP
+- object oriented
+short: 'סגנון תכנות שמארגן קוד סביב עצמים: כל עצם מחזיק נתונים ואת הפעולות שמותר לבצע עליהם. בפרויקט נתונים הוא מתאים למה שיש לו זהות ומצב, ופחות לשלבי טרנספורמציה.'
+lessons:
+- m61-l1
+see:
+- python-class
+- dataclass
+- inheritance
+- immutable-object
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: 'בסקירת קוד של מודול הקליטה שאלה **רעות אלפסי** (ראש צוות טכנית) למה `Source` הוא מחלקה: ל-`policy_admin` יש שם, תיקייה, וחוק "קריטי או לא" שנעים יחד. **עומרי קפלן** (מהנדס backend) הסכים, וגם הציע לא לעטוף כך את `run_gold`, שהיא פשוט פונקציה אחת.'
+example_cast:
+- reut-alfasi
+- omri-kaplan

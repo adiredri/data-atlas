@@ -1,0 +1,31 @@
+id: schema-coercion
+en: Schema coercion
+he: המרת טיפוסים לפי סכמה
+kind: term
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- coerce
+- coerce=True
+- type coercion
+short: 'המרת טיפוסים אוטומטית כחלק מהאימות, למשל `coerce=True` ב-Pandera: המחרוזת `"12.5"` הופכת למספר
+  לפני הבדיקה. נוח, אבל יכול להסתיר מקור ששולח טקסט במקום מספר.'
+long: null
+lessons:
+- m63-l1
+see:
+- dataframe-schema
+- pandera
+- lazy-validation
+- casting
+- data-type
+status: ready
+verified: '2026-12-21'
+example: מכיוון ש-Bronze מחזיק הכול כמחרוזות, **מתן ברק** (מהנדס דאטה) הפעיל `coerce=True` בסכמה של `payments`.
+  **שני אזולאי** (אחראית נתונים) ביקשה לדווח גם כמה ערכים הומרו, כי בריצה הראשונה 3 מתוך 400 ערכים ב-`net_payment_amount`
+  נכשלו בהמרה, אחד מהם `12x`.
+example_cast:
+- matan-barak
+- shani-azulay

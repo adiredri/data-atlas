@@ -1,0 +1,26 @@
+id: theory-of-constraints
+en: Theory of constraints
+he: תורת האילוצים
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- TOC
+- תורת האילוצים
+short: 'שיטה של אליהו גולדרט שקובעת שביצועי המערכת מוגבלים על ידי אילוץ אחד, ולכן משפרים קודם אותו ולא כל שלב. מחזור חמשת שלבים: זיהוי, ניצול, כפיפות, הרחבה וחזרה.'
+long: null
+lessons: []
+see:
+- bottleneck
+- lean
+- queueing-theory
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אלון דגן** (PMO) הציג שאילוץ צוות הדאטה הוא שני מהנדסים שמבצעים סקירת קוד לכל השינויים. **נדב אשל** (מנהל הנדסה) הרחיב את מעגל הסוקרים, וזמן ההמתנה לאישור ירד משלושה ימים ליום.'
+example_cast:
+- alon-dagan
+- nadav-eshel

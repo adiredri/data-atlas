@@ -1,0 +1,26 @@
+id: network-effects
+en: Network effects
+he: אפקט רשת
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- אפקט הרשת
+- Network effect
+short: כשערך המוצר לכל משתמש עולה ככל שמצטרפים אליו עוד משתמשים. בולט בפלטפורמות ושווקים דו-צדדיים.
+long: null
+lessons: []
+see:
+- competitive-moat
+- switching-costs
+- first-mover-advantage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אמיר חדד** (סמנכ"ל מוצר) תיאר את הפורטל כשוק דו-צדדי: ככל שיותר סוכנים מנהלים שם עמלות, כך יותר סוכנויות מעלות מידע לשם ומעניקות ערך. **שיר עמית** (חוקרת UX) ציינה שאפקט הרשת אמיתי רק כשהצד השני באמת משתמש.'
+example_cast:
+- amir-haddad
+- shir-amit

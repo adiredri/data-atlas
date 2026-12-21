@@ -1,0 +1,37 @@
+id: cross-team-dependency
+en: Cross-team dependency
+he: תלות בין צוותים
+kind: term
+domains:
+- product-management
+- operations
+tier: 2
+icon: null
+aliases:
+- inter-team dependency
+- team dependency
+- external dependency
+- תלות חוצת צוותים
+- תלות בצוות אחר
+- cross_team_dependency
+short: 'מצב שבו צוות אינו יכול להשלים את עבודתו בלי תוצר, החלטה או שירות של צוות אחר, שיש לו תוכנית עבודה ועדיפויות משלו. מנהלים אותה בכתב: בעלים בכל צד, תאריך נדרש, תאריך מובטח ותוכנית גיבוי.'
+long: null
+lessons:
+- m76-l10
+see:
+- dependency-mapping
+- task-dependency
+- raid-log
+- scrum-of-scrums
+- steering-committee
+- critical-path
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בתכנון חיבור המקור החמישי ציירה **אורלי שרעבי** (מנהלת תכנית) טבלת תלויות: צוות הנתונים של **מתן ברק** מחכה לשינוי סכמה מצוות ה-backend של **עומרי קפלן**, והאחרון מחכה להחלטת מוצר של **מיכל רון**. לכל שורה נכתבו בעלים, תאריך נדרש ותאריך מובטח, ושתי שורות שהפער בהן עלה על שבוע הועלו לוועדת ההיגוי.'
+example_cast:
+- orly-sharabi
+- matan-barak
+- omri-kaplan
+- michal-ron

@@ -1,0 +1,26 @@
+id: duty-of-care
+en: Duty of care
+he: חובת זהירות
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- חובת זהירות
+- Duty of care
+short: החובה לפעול באופן סביר ובמיומנות, אחרי עיון במידע הרלוונטי. דירקטור שמאשר החלטה בלי לקרוא את החומר עלול להפר אותה.
+long: null
+lessons: []
+see:
+- fiduciary-duty
+- board-evaluation
+- independent-director
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דורון אפשטיין** (יו"ר הדירקטוריון) דרש לשלוח את חבילת הדירקטוריון 7 ימים מראש. **מירב סולומון** (מזכירת החברה) תיעדה בפרוטוקול שהדירקטורים עיינו בחומר, כראיה לחובת הזהירות.'
+example_cast:
+- doron-epstein
+- meirav-solomon

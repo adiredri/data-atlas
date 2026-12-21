@@ -1,0 +1,26 @@
+id: offshoring
+en: Offshoring
+he: העברה לחו"ל (Offshoring)
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- אופשורינג
+- Offshoring
+short: העברת פעילות למדינה אחרת, בדרך כלל למדינה עם עלות עבודה נמוכה יותר. מעלה שאלות של אזורי זמן, פרטיות ורגולציה.
+long: null
+lessons: []
+see:
+- outsourcing
+- shared-services
+- cost-leadership
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ההנהלה בחנה העברת מוקד התמיכה לחו"ל. **רונן שחר** (היועץ המשפטי) סימן שנתוני סוכנים לא יעברו גבולות בלי הסכם, ו**חן אביטל** (ממונה על הגנת הפרטיות) דרשה הערכת השפעה לפני כל החלטה.
+example_cast:
+- ronen-shachar
+- hen-avital

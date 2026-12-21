@@ -1,0 +1,31 @@
+id: contract-enforcement
+en: Contract enforcement
+he: אכיפת חוזה
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- enforcing data contracts
+- אכיפת חוזה נתונים
+short: 'בדיקה אוטומטית שנתונים שנכנסים עומדים בחוזה הנתונים (עמודות, טיפוסים, חובה), יחד עם החלטה מה עושים
+  בכישלון: עוצרים, מתריעים או מבודדים. בלי אכיפה החוזה הוא מסמך שמתיישן.'
+long: null
+lessons:
+- m63-l4
+see:
+- data-contract
+- schema-drift
+- schema-validation-code
+- schema-contract-enforcement
+- backward-compatible-change
+status: ready
+verified: '2026-12-21'
+example: '**עומרי קפלן** (מהנדס backend) הוסיף לפיד התשלומים עמודה `payment_channel` בלי להודיע. בסטנד-אפ
+  **מתן ברק** (מהנדס דאטה) הראה ביומן `_dq_log` אזהרה על עמודה שאינה בחוזה, והריצה עברה. **שני אזולאי**
+  (אחראית נתונים) הדגישה שאילו עמודה חובה הייתה נעלמת, הריצה הייתה נעצרת.'
+example_cast:
+- omri-kaplan
+- matan-barak
+- shani-azulay

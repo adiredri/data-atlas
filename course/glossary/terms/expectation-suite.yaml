@@ -1,0 +1,30 @@
+id: expectation-suite
+en: Expectation suite
+he: חבילת ציפיות
+kind: term
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- suite
+- expectation suite
+- חבילת expectations
+short: אוסף בעל שם של ציפיות (expectations) על טבלה או אצווה, שרצות יחד ואפשר לגרסן ולסקור. בפרויקט המקבילה
+  היא רשימת `Check` שמועברת ל-`run_checks`.
+long: null
+lessons:
+- m63-l3
+see:
+- great-expectations
+- expectations
+- dq-checkpoint
+- data-validation-rule
+status: ready
+verified: '2026-12-21'
+example: ב**סקירת איכות הנתונים** **שני אזולאי** (אחראית נתונים) ביקשה שכל הכללים על `payments` ישבו במקום
+  אחד עם שם, כדי לראות מה השתנה בכל Pull Request. **נגה ששון** (מהנדסת אנליטיקה) הציעה לקרוא לו `payments_suite`
+  ולהריץ אותו על כל אצווה, והסט הראשון כלל 12 כללים.
+example_cast:
+- shani-azulay
+- noga-sasson

@@ -1,0 +1,27 @@
+id: robotic-process-automation
+en: Robotic process automation (RPA)
+he: אוטומציה רובוטית של תהליכים (RPA)
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- RPA
+- אוטומציה רובוטית
+short: תוכנה שמחקה פעולות אדם בממשק, כמו העתקה, הקלדה והעלאת קבצים, כדי להפוך תהליכים חוזרים לאוטומטיים בלי לשנות את המערכות.
+long: null
+lessons: []
+see:
+- process-mining
+- back-office
+- workflow-as-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אבי טל** (חשב) התלונן שמעתיקים ידנית 40 תשלומים בכל סגירה למערכת הנהלת החשבונות הישנה. **חגית ניסים** (מנהלת IT) הציעה רובוט RPA כפתרון ביניים עד שתהיה ממשק API, ו**עדי וקנין** (מהנדס אבטחה) קבע לו הרשאות מינימליות.'
+example_cast:
+- avi-tal
+- hagit-nissim
+- adi-vaknin

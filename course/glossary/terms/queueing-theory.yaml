@@ -1,0 +1,26 @@
+id: queueing-theory
+en: Queueing theory
+he: תורת התורים
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- תורת התורים
+- Queueing theory
+short: 'ענף מתמטי שמנתח המתנה בתורים: קצב הגעה, קצב טיפול ומספר המטפלים. מסביר למה עומס קרוב ל-100% גורם לזמני המתנה ארוכים.'
+long: null
+lessons: []
+see:
+- bottleneck
+- takt-time
+- demand-forecasting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דנה מזרחי** (מדענית נתונים) הראתה שבתחילת החודש, כשהתפוסה של מוקד התמיכה מתקרבת ל-95%, זמני המתנה קופצים פי חמישה. **דפנה אלבז** (סמנכ"לית שירות לקוחות) הוסיפה נציגים לשעות העומס.'
+example_cast:
+- dana-mizrahi
+- dafna-elbaz

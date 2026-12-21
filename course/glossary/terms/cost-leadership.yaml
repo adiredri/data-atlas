@@ -1,0 +1,26 @@
+id: cost-leadership
+en: Cost leadership
+he: מנהיגות עלות
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- מנהיגות עלות
+- Low-cost strategy
+short: אסטרטגיה שמבקשת להיות היצרן או נותן השירות בעלות הנמוכה בענף, ולהתחרות במחיר. דורשת יעילות תפעולית ומשמעת הוצאות.
+long: null
+lessons: []
+see:
+- differentiation-strategy
+- operational-excellence
+- shared-services
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רון אברהמי** (COO) הציג תוכנית להורדת עלות הטיפול בבקשת עמלה מ-14 ל-9 שקלים באמצעות אוטומציה של הצלבות. **טלי רגב** (FinOps) הוסיפה שחסכון בענן הוא חלק מאותה אסטרטגיה, אבל לא על חשבון זמינות ביום התשלום.'
+example_cast:
+- ron-avrahami
+- tali-regev

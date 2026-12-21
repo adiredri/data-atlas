@@ -1,0 +1,25 @@
+id: coso
+en: COSO framework
+he: מסגרת COSO
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- COSO
+- מסגרת COSO
+short: 'מסגרת בינלאומית לבקרה פנימית וניהול סיכונים, שמגדירה חמישה רכיבים: סביבת בקרה, הערכת סיכונים, פעילויות בקרה, מידע ותקשורת, ניטור.'
+long: null
+lessons: []
+see:
+- internal-control
+- enterprise-risk-management
+- three-lines-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יורם אליהו** (ביקורת פנים) מיפה את בקרות העמלות לרכיבי COSO. הוא מצא שפעילויות הבקרה חזקות, אבל הניטור חלש: אף אחד לא בודק שבדיקות איכות הנתונים מופעלות כל לילה.'
+example_cast:
+- yoram-eliyahu

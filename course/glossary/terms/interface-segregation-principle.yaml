@@ -1,0 +1,27 @@
+id: interface-segregation-principle
+en: Interface segregation principle
+he: עקרון הפרדת הממשקים
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- ISP
+- interface segregation
+short: 'עדיף כמה ממשקים קטנים וממוקדים על ממשק אחד גדול: צרכן לא צריך להיות תלוי בפעולות שהוא לא משתמש בהן, ובדיקה לא צריכה לזייף אותן.'
+lessons:
+- m61-l4
+see:
+- solid-principles
+- dependency-inversion-principle
+- unit-test
+- mock
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: בבדיקות של פורטל הסוכנים נאלץ **ברק יוסף** (מהנדס frontend) לזייף 12 פעולות של `AgentPortalClient`, אף שהמסך משתמש בשתיים. **רעות אלפסי** הציעה שני ממשקים, `AgentReader` ו-`PaymentReader`, והמבחן נהיה קצר בשני שלישים.
+example_cast:
+- barak-yosef
+- reut-alfasi

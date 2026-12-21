@@ -1,0 +1,31 @@
+id: pydantic-settings
+en: pydantic-settings
+he: pydantic-settings
+kind: tool
+domains:
+- languages
+tier: 3
+icon: null
+aliases:
+- BaseSettings
+- pydantic settings
+short: ספריית פייתון שטוענת הגדרות ממשתני סביבה או מקובץ `.env` אל מחלקה מוגדרת בטיפוסים, עם אימות בזמן
+  הטעינה. הגדרה שגויה נכשלת בהפעלה ולא באמצע ריצה. בפרויקט ההגדרות נקראות ישירות מ-`os.environ`.
+long: null
+lessons:
+- m62-l5
+see:
+- pydantic
+- twelve-factor-config
+- environment-variable
+- config-file
+- structlog
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) הראה בסקירת תכנון ש-`config._root` קורא את `LAKEHOUSE_ROOT` ישירות
+  מהסביבה, ושמשתנה שנכתב בטעות פשוט נותן את ברירת המחדל `data`. הוא הציע מחלקת הגדרות עם pydantic-settings
+  שבה ערך לא תקין עוצר את ההפעלה לפני ריצת 20:00. **ליאת בן־דוד** (אדריכלית נתונים) ביקשה להשאיר קבועים
+  עסקיים כמו חלון ה-chargeback של 90 ימים בקוד, ולא בסביבה.'
+example_cast:
+- eitan-koren
+- liat-ben-david

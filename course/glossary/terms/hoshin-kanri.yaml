@@ -1,0 +1,26 @@
+id: hoshin-kanri
+en: Hoshin kanri
+he: הושין קאנרי (פריסת מדיניות)
+kind: term
+domains:
+- strategy
+tier: 3
+icon: null
+aliases:
+- פריסת מדיניות
+- Policy deployment
+short: שיטת ניהול יפנית שמתרגמת את האסטרטגיה ליעדים בכל רמה בארגון, בדיאלוג דו-כיווני, עם בדיקה שנתית וחצי שנתית.
+long: null
+lessons: []
+see:
+- strategic-alignment
+- okr
+- lean
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אלה קדוש** (סמנכ"לית אסטרטגיה) הציגה שהשיטה דומה ל-OKR, אבל הדגש הוא על catchball, הדיון חזרה ולמעלה. **רון אברהמי** (COO) הציע לבחון אותה בחטיבת התפעול לפני שמרחיבים לשאר החברה.'
+example_cast:
+- ella-kadosh
+- ron-avrahami
