@@ -1,0 +1,29 @@
+id: airflow-xcom
+en: Airflow XCom
+he: XCom
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- XComs
+- cross-communication
+- xcom_push
+- xcom_pull
+short: 'המנגנון ש-Airflow מעביר בו ערכים קטנים בין משימות: ערך מוחזר נשמר במסד המטא-דאטה ונקרא במשימה הבאה. מתאים לדגלים ולנתיבים, לא לטבלאות.'
+lessons:
+- m49-l2
+see:
+- apache-airflow
+- taskflow-api
+- fan-out
+- data-asset
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: '**הדס לוין** (מהנדסת דאטה) רצתה להעביר מ-`check_sources` ל-Silver רשימה של 52,000 מזהי תשלום דרך XCom. **ליאת בן־דוד** (ארכיטקטית דאטה) עצרה אותה: הרשימה תישב במסד של Airflow, וההחלטה הייתה להעביר רק את `crm_arrived` ואת נתיב התיקייה ולהשאיר את הנתונים ב-Delta.'
+example_cast:
+- hadas-levin
+- liat-ben-david
