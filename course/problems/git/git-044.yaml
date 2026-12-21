@@ -1,0 +1,57 @@
+id: git-044
+lang: git
+title_he: לזרוק שני קומיטים מקומיים ולהתיישר עם השרת
+difficulty: medium
+topics:
+- git-reset
+- git-fetch
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  @origin git config user.name "Dana"
+  @origin git config user.email "dana@example.com"
+  @origin echo "v1" > app.py
+  @origin git add app.py
+  @origin git commit -m "Initial commit"
+  @clone origin
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "print(1)" > debug.py
+  git add debug.py
+  git commit -m "Debug print"
+  echo "x = 1" > hack.py
+  git add hack.py
+  git commit -m "WIP hack"
+  @origin echo "tests" > tests.py
+  @origin git add tests.py
+  @origin git commit -m "Dana: add tests"
+prompt: 'ניסיתם דברים מקומית ויצרתם שני קומיטים (`Debug print` ו-`WIP hack`) שאתם לא רוצים. בינתיים דנה דחפה קומיט חדש (`Dana: add tests`). גרמו ל-`main` המקומי להיות זהה ל-`origin/main` העדכני, בלי להשאיר את שני הקומיטים שלכם.'
+hints:
+- 'קודם צריך לדעת מה יש בשרת: `git fetch`.'
+- אחר כך `git reset --hard origin/main`.
+- בדקו ש-`git status` לא מדווח על הבדלים.
+solution: |
+  git fetch origin
+  git reset --hard origin/main
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - 'Dana: add tests'
+  - Initial commit
+  hint_he: main צריך להיות זהה לשרת העדכני.
+- type: same_commit
+  a: main
+  b: origin/main
+  hint_he: main צריך להצביע על אותו קומיט כמו origin/main.
+- type: clean
+  hint_he: לא אמורים להישאר קבצים.
+explanation: '`reset --hard origin/main` מכריח את הענף המקומי להיות העתק של השרת. הקומיטים המקומיים לא נמחקים מיד: הם נשארים ב-reflog, ולכן אפשר לחזור אם טעיתם. בלי `fetch` קודם, Git היה מתיישר עם מה שהוא זוכר ולא עם מה שיש בשרת.'
+lessons:
+- m56-l2
+- m56-l6
+verified: '2026-12-21'
+status: ready

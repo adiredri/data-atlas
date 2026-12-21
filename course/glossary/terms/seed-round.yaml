@@ -1,0 +1,28 @@
+id: seed-round
+en: Seed round
+he: סבב סיד
+kind: term
+domains:
+- funding
+tier: 2
+icon: null
+aliases:
+- seed_round
+- seed
+- סבב סיד
+- seed funding
+- גיוס סיד
+short: הגיוס המוסדי הראשון של סטארט-אפ, בדרך כלל אחרי רעיון או אב-טיפוס ולפני מוצר בשוק. מממן את הצוות לבניית המוצר הראשון.
+long: null
+lessons: []
+see:
+- pre-seed-round
+- funding-round
+- startup
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: חברת סטארט-אפ שהחברה בוחנת כספקית פלטפורמת דאטה סיימה סבב סיד של 3 מיליון דולר. **ניר בן־עמי** (Procurement) הוסיף לטופס הערכת הספק שאלה כמה חודשים הכסף הזה מחזיק, כי החוזה של החברה עם הספק אמור להימשך שלוש שנים.
+example_cast:
+- nir-ben-ami

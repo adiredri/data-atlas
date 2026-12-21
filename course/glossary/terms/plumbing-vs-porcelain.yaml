@@ -1,0 +1,29 @@
+id: plumbing-vs-porcelain
+en: Plumbing versus porcelain
+he: פקודות צנרת מול פקודות משתמש
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- plumbing
+- porcelain
+- פקודות צנרת
+- git plumbing
+short: 'החלוקה בין פקודות Git ברמה נמוכה (plumbing: `cat-file`, `update-ref`, `hash-object`), שנועדו לסקריפטים ופלט שלהן יציב, לבין פקודות ברמת משתמש (porcelain: `commit`, `switch`) שעוטפות אותן ומוסיפות בדיקות והודעות.'
+long: null
+lessons:
+- m56-l1
+see:
+- git
+- git-object-model
+- git-ref
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אדי וקנין** (מהנדס אבטחה) כתב סקריפט שרץ בכל PR וסופר עם `git rev-list --count` כמה קומיטים נכנסו. **רעות אלפסי** (Tech lead) ביקשה שישתמש בפקודות plumbing, כי הפלט שלהן נועד למכונות, ואילו פלט `git log` עלול להשתנות בין גרסאות.'
+example_cast:
+- adi-vaknin
+- reut-alfasi

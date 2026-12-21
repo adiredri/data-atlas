@@ -1,0 +1,58 @@
+id: git-038
+lang: git
+title_he: לפצל קומיט אחד לשניים
+difficulty: hard
+topics:
+- git-reset
+- staging-area
+interview: false
+roles:
+- engineer
+- platform
+- architect
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "Commissions" > README.md
+  git add README.md
+  git commit -m "Start"
+  echo "RATE = 0.05" > rates.py
+  echo "Rates explained" > docs.md
+  git add rates.py docs.md
+  git commit -m "Add rates and docs"
+prompt: 'הקומיט האחרון (`Add rates and docs`) מערבב קוד ותיעוד. פצלו אותו לשני קומיטים, לפי הסדר: `Add rates` (רק `rates.py`) ואחריו `Add rates docs` (רק `docs.md`).'
+hints:
+- 'בטלו את הקומיט אבל השאירו את הקבצים בתיקייה: `git reset HEAD~1`.'
+- עכשיו הקבצים לא ב-staging. הוסיפו קובץ אחד, צרו קומיט, ואז את השני.
+- בדקו עם `git show --stat HEAD~1`.
+solution: |
+  git reset HEAD~1
+  git add rates.py
+  git commit -m "Add rates"
+  git add docs.md
+  git commit -m "Add rates docs"
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Add rates docs
+  - Add rates
+  - Start
+  hint_he: צריכים להיות שני קומיטים חדשים בסדר הנכון.
+- type: file
+  path: docs.md
+  at: HEAD~1
+  exists: false
+  hint_he: הקומיט Add rates לא אמור לכלול את docs.md.
+- type: file
+  path: rates.py
+  at: HEAD~1
+  hint_he: הקומיט Add rates צריך לכלול את rates.py.
+- type: clean
+  hint_he: לא אמורים להישאר קבצים לא שמורים.
+explanation: '`reset` (mixed, ברירת המחדל) מזיז את הענף אחורה ומנקה את ה-staging, אבל משאיר את הקבצים. זה בדיוק מה שצריך כדי "לפרק" קומיט ולהרכיב אותו מחדש בחלקים. בעבודה אמיתית אותו דבר נעשה עם `git add -p` לפיצול בתוך קובץ.'
+lessons:
+- m56-l2
+verified: '2026-12-21'
+status: ready

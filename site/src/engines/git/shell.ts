@@ -1,5 +1,6 @@
 import * as G from './cmd';
 import * as R from './remote';
+import * as P from './plumbing';
 import { normPath } from './args';
 import { splitLines } from './diff';
 import { syncHub } from '../github/sync';
@@ -119,16 +120,28 @@ const GIT: Record<string, G.Handler> = {
   push: R.push,
   'ls-files': G.lsFiles,
   'rev-parse': G.revParse,
+  'cat-file': P.catFile,
+  'ls-tree': P.lsTree,
+  'hash-object': P.hashObject,
+  'write-tree': P.writeTree,
+  'commit-tree': P.commitTree,
+  'update-ref': P.updateRef,
+  'symbolic-ref': P.symbolicRef,
+  'rev-list': P.revList,
+  fsck: P.fsck,
+  gc: P.gc,
 };
 
-const KNOWN_UNSUPPORTED = ['blame', 'worktree', 'submodule', 'lfs', 'gc', 'fsck', 'describe', 'shortlog', 'archive', 'format-patch', 'am', 'apply', 'filter-repo', 'notes', 'sparse-checkout', 'clone', 'grep', 'range-diff', 'maintenance', 'prune'];
+const KNOWN_UNSUPPORTED = ['blame', 'worktree', 'submodule', 'lfs', 'describe', 'shortlog', 'archive', 'format-patch', 'am', 'apply', 'filter-repo', 'notes', 'sparse-checkout', 'clone', 'grep', 'range-diff', 'maintenance', 'prune'];
 
 export const HELP_TEXT = `Commands in the simulator:
   git init, config, add, rm, mv, restore, clean, status, diff, show, log
   git commit (-m, -a, --amend, --fixup), branch, switch, checkout, tag
   git merge (--no-ff, --squash, --abort), rebase (--onto, --continue, --abort, -i --autosquash)
   git cherry-pick, revert, reset (--soft, --mixed, --hard), stash, reflog, bisect
-  git remote, fetch, pull, push, ls-files, rev-parse
+  git remote, fetch, pull, push, ls-files, rev-parse, rev-list
+  plumbing: cat-file, ls-tree, hash-object, write-tree, commit-tree, update-ref, symbolic-ref
+  housekeeping: fsck, gc (--prune=now), reflog expire
   gh pr|issue|label|workflow|run|release|secret|variable ...   (GitHub, simulated; \`gh --help\`)
   gh sim protect|env|team|role|approve|dependabot ...          (settings the real gh has no command for)
   actionlint [file]                                            (checks .github/workflows)

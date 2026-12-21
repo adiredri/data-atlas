@@ -1,0 +1,28 @@
+id: term-sheet
+en: Term sheet
+he: טרם שיט (מסמך תנאים)
+kind: term
+domains:
+- funding
+tier: 2
+icon: null
+aliases:
+- term_sheet
+- טרם שיט
+- טרם שיט (מסמך תנאים)
+- מסמך תנאים
+short: 'מסמך קצר, לא מחייב ברובו, שמסכם את תנאי העסקה המרכזיים בין משקיע לחברה: שווי, סכום, זכויות. הבסיס להסכמים המחייבים.'
+long: null
+lessons: []
+see:
+- valuation
+- liquidation-preference
+- funding-round
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ספק פלטפורמת הנתונים קיבל Term Sheet מקרן הון סיכון, ו**אדיר** (CEO) ביקש מ**שירה אלון** (Legal Counsel) לבדוק איך הסעיפים עלולים להשפיע על החוזה של החברה איתו. היא סימנה זכות וטו על מכירת החברה.
+example_cast:
+- adir
+- shira-alon

@@ -41,6 +41,7 @@ import {
   unmergedError,
   ahead,
 } from './ops';
+import { reflogExpire } from './plumbing';
 import { decorationMap, decor, fmtDate, renderDiff, renderLog, renderStatus, trackingText, commitBlock } from './render';
 
 /** Local (non-network) git commands. Every handler returns the text git would print and throws GitError for a failure. */
@@ -319,7 +320,7 @@ export const show: Handler = (c, args) => {
 
 export const log: Handler = (c, args) => {
   requireInit(c);
-  const p = parseArgs(args, ['-n', '--max-count', '--format', '--pretty', '--author', '--grep', '--since']);
+  const p = parseArgs(args, ['-n', '--max-count', '--format', '--pretty', '--author', '--grep', '--since', '-S']);
   const r = c.r;
   const tips: string[] = [];
   const excl: string[] = [];
@@ -368,6 +369,15 @@ export const log: Handler = (c, args) => {
   if (author) ids = ids.filter((id) => commitOf(r, id).author.includes(author));
   const grep = opt(p, '--grep');
   if (grep) ids = ids.filter((id) => commitOf(r, id).message.includes(grep));
+  // pickaxe: commits that change the number of occurrences of a string
+  const pickaxe = opt(p, '-S');
+  if (pickaxe) {
+    const count = (t: Files) => Object.values(t).reduce((n, v) => n + v.split(pickaxe).length - 1, 0);
+    ids = ids.filter((id) => {
+      const cm = commitOf(r, id);
+      return count(cm.tree) !== count(treeOf(r, cm.parents[0] ?? null));
+    });
+  }
   if (pathSpecs.length) {
     const specs = pathSpecs.map(normPath);
     ids = ids.filter((id) => {
@@ -726,10 +736,11 @@ export const tag: Handler = (c, args) => {
   }
   const startSpec = annotatedName ? p.pos[0] : p.pos[1];
   const id = startSpec ? parseRev(r, startSpec) : needHead(r);
-  if (r.tags[name]) throw fatal(`tag '${name}' already exists`);
+  const old = r.tags[name];
+  if (old && !has(p, '-f', '--force')) throw fatal(`tag '${name}' already exists`);
   if (annotatedName && msg === undefined) throw new GitError('fatal: no tag message?\nhint: the simulator has no text editor: use git tag -a <name> -m "message"');
   r.tags[name] = { target: id, annotated: annotatedName || msg !== undefined ? (msg ?? '') : null };
-  return '';
+  return old ? `Updated tag '${name}' (was ${short(old.target)})` : '';
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -808,7 +819,13 @@ export const revert: Handler = (c, args) => {
   if (has(p, '--continue')) return continuePick(c);
   if (has(p, '--skip')) return skipPick(c);
   if (!p.pos.length) throw new GitError('error: no commit specified\nusage: git revert [<options>] <commit-ish>...');
-  const ids = p.pos.map((s) => parseRev(r, s));
+  const ids: string[] = [];
+  for (const spec of p.pos) {
+    const dots = /^(.+)\.\.(.+)$/.exec(spec);
+    // a range is reverted newest first, like real Git
+    if (dots) ids.push(...topoLog(r, [parseRev(r, dots[2] as string)], ancestorsOf(r, [parseRev(r, dots[1] as string)])));
+    else ids.push(parseRev(r, spec));
+  }
   return pickMany(c, ids, { revert: true, mainline: Number(opt(p, '-m', '--mainline') ?? 0), noCommit: has(p, '-n', '--no-commit') });
 };
 
@@ -942,6 +959,7 @@ export const stash: Handler = (c, args) => {
 
 export const reflog: Handler = (c, args) => {
   requireInit(c);
+  if (args[0] === 'expire') return reflogExpire(c, args.slice(1));
   const p = parseArgs(args);
   const r = c.r;
   const sub = p.pos[0] === 'show' ? p.pos.slice(1) : p.pos;

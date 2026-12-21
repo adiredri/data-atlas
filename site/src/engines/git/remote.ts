@@ -226,7 +226,7 @@ export const push: Handler = (c, args) => {
   }
   const lines: string[] = [];
   const errors: string[] = [];
-  let rejected: 'fetch first' | 'non-fast-forward' | 'stale info' | 'protected' | null = null;
+  let rejected: 'fetch first' | 'non-fast-forward' | 'stale info' | 'protected' | 'already exists' | null = null;
   const w = Math.max(...specs.map((s) => (s.includes(':') ? s.split(':')[1] ?? '' : s).length), 0);
   for (const raw of specs) {
     let src: string;
@@ -240,6 +240,37 @@ export const push: Handler = (c, args) => {
     } else {
       src = raw === 'HEAD' ? (cur ?? '') : raw;
       dst = src;
+    }
+    // A tag: `refs/tags/x`, or a bare name that is a tag and not a branch (`git push origin v1.0.0`).
+    const tagDst = dst.startsWith('refs/tags/')
+      ? dst.slice('refs/tags/'.length)
+      : !raw.includes(':') && !r.branches[src] && !rr.branches[dst] && (r.tags[src] || (deleting && rr.tags[dst]))
+        ? dst
+        : null;
+    if (tagDst !== null) {
+      if (!src) {
+        if (!rr.tags[tagDst]) throw new GitError(`error: unable to delete '${tagDst}': remote ref does not exist`);
+        delete rr.tags[tagDst];
+        lines.push(` - [deleted]         ${tagDst}`);
+        continue;
+      }
+      const tname = src.replace(/^refs\/tags\//, '');
+      const tag = r.tags[tname];
+      if (!tag) throw new GitError(`error: src refspec ${src} does not match any\nerror: failed to push some refs to '${url}'`);
+      const have = rr.tags[tagDst];
+      if (have && have.target === tag.target && have.annotated === tag.annotated) {
+        lines.push(` = [up to date]      ${tname} -> ${tagDst}`);
+        continue;
+      }
+      if (have && !force) {
+        lines.push(` ! [rejected]        ${tname} -> ${tagDst} (already exists)`);
+        rejected ??= 'already exists';
+        continue;
+      }
+      for (const cid of ancestorsOf(r, [tag.target])) if (!rr.commits[cid]) rr.commits[cid] = structuredClone(r.commits[cid]!);
+      rr.tags[tagDst] = { ...tag };
+      lines.push(have ? ` + ${tname} -> ${tagDst} (forced update)` : ` * [new tag]         ${tname} -> ${tagDst}`);
+      continue;
     }
     dst = dst.replace(/^refs\/heads\//, '');
     if (rr.protectedBranches.includes(dst)) {
@@ -298,7 +329,7 @@ export const push: Handler = (c, args) => {
     if (!tip) lines.push(` * [new branch]      ${src} -> ${dst}`);
     else if (forced) lines.push(` + ${short(tip)}...${short(id)} ${src} -> ${dst} (forced update)`);
     else lines.push(`   ${short(tip)}..${short(id)}  ${src} -> ${dst}`);
-    if (setUp && src === cur) {
+    if (setUp && r.branches[src]) {
       r.upstream[src] = `${remoteName}/${dst}`;
       lines.push(`branch '${src}' set up to track '${remoteName}/${dst}'.`);
     }
@@ -320,7 +351,9 @@ export const push: Handler = (c, args) => {
         ? "hint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details."
         : rejected === 'non-fast-forward'
           ? "hint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details."
-          : '';
+          : rejected === 'already exists'
+            ? "hint: Updates were rejected because the tag already exists in the remote."
+            : '';
     throw new GitError(`${errors.join('\n')}${errors.length ? '\n' : ''}${head}\n${lines.join('\n')}\nerror: failed to push some refs to '${url}'${hint ? `\n${hint}` : ''}`);
   }
   void opt;

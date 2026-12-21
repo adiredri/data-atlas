@@ -1,0 +1,29 @@
+id: loss-adjustment-expense
+en: Loss adjustment expense (LAE)
+he: הוצאות טיפול בתביעות (LAE)
+kind: term
+domains:
+- insurance
+- finance
+tier: 3
+icon: null
+aliases:
+- loss_adjustment_expense
+- LAE
+- הוצאות טיפול בתביעות
+- הוצאות טיפול בתביעות (LAE)
+- claims handling expense
+short: 'ההוצאות על חקירה והסדרה של תביעות: שמאים, עורכי דין, שכר מטפלים, מערכות. מתווספות לתשלום התביעה עצמה.'
+long: null
+lessons: []
+see:
+- cost-per-claim
+- expense-ratio
+- claims
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: מעבר ל-14 מיליון ₪ ששולמו כתביעות, הוציאה החברה 1.6 מיליון ₪ על שמאים והליכים. **אבי טל** (Controller) הציג את ה-LAE בנפרד כדי שהרווחיות של כל קו עסקים לא תיראה גבוהה מדי.
+example_cast:
+- avi-tal

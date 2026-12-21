@@ -1,0 +1,28 @@
+id: working-capital
+en: Working capital
+he: הון חוזר
+kind: term
+domains:
+- finance
+tier: 1
+icon: null
+aliases:
+- working_capital
+- הון חוזר
+- net working capital
+short: ההפרש בין הנכסים השוטפים (מזומן, חייבים) להתחייבויות השוטפות (זכאים, הלוואות קצרות). מראה אם לחברה יש מספיק נזילות לתפעול היומיומי.
+long: null
+lessons: []
+see:
+- current-ratio
+- cash-flow
+- accounts-receivable
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רון אברהמי** (COO) ביקש להקדים את ריצת התשלומים לסוכנים בחמישה ימים. **אבי טל** (Controller) חישב שההקדמה תקטין את ההון החוזר ב-1.8 מיליון ₪ בשבוע הסגירה, ו**נועה שפירא** (CFO) אישרה רק אחרי שראתה שמסגרת האשראי מכסה את הפער.'
+example_cast:
+- ron-avrahami
+- avi-tal
+- noa-shapira

@@ -1,0 +1,28 @@
+id: resource-group
+en: Resource group
+he: קבוצת משאבים
+kind: term
+domains:
+- cloud
+tier: 1
+icon: null
+aliases:
+- resource_group
+- azure resource group
+short: מיכל לוגי ב-Azure למשאבים שחולקים מחזור חיים. כל משאב יושב בקבוצה אחת, אי אפשר לקנן קבוצות, ומחיקת הקבוצה מוחקת את כל מה שבתוכה.
+long: null
+lessons:
+- m78-l1
+see:
+- azure-subscription
+- azure-resource-lock
+- resource-tagging
+- terraform
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-`main.tf` של הפלטפורמה כל משאב מפנה אל `azurerm_resource_group` בשם `rg-commissions-dev`. אחרי הדגמה **איתן קורן** (מהנדס פלטפורמה) הריץ `terraform destroy`, וחשבון האחסון וה-Key Vault נמחקו יחד עם הקבוצה, ו**טלי רגב** (FinOps) אישרה שהחיוב מהסביבה נעצר.
+example_cast:
+- eitan-koren
+- tali-regev

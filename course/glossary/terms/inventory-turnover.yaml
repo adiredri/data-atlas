@@ -1,0 +1,27 @@
+id: inventory-turnover
+en: Inventory turnover
+he: מחזור מלאי
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- inventory_turnover
+- מחזור מלאי
+- stock turnover
+short: כמה פעמים בשנה החברה מוכרת ומחליפה את המלאי שלה, מחושב כעלות המכר חלקי המלאי הממוצע. ערך גבוה מעיד על ניהול מלאי יעיל.
+long: null
+lessons: []
+see:
+- cogs
+- cash-conversion-cycle
+- working-capital
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לחברה אין מלאי פיזי של פוליסות, ולכן כשהוצג המדד בקורס, **רותם אשכנזי** (FP&A) הדגימה אותו על מלאי הרישיונות והמחשבים הניידים של עובדים חדשים. **חגית ניסים** (IT Manager) הראתה שיש מחזור של 3.5 בשנה ושציוד ישן שוכב במחסן.
+example_cast:
+- rotem-ashkenazi
+- hagit-nissim

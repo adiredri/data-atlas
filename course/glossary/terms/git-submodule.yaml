@@ -1,0 +1,28 @@
+id: git-submodule
+en: Git submodule
+he: Git submodule
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- submodule
+- submodules
+- תת-מודול
+short: 'ריפו שלם שמוטמע בתוך ריפו אחר: הריפו החיצוני שומר רק כתובת וקומיט מדויק. מאפשר לנעול גרסה של קוד משותף, אבל דורש `--recurse-submodules` ושינוי בשני מקומות.'
+long: null
+lessons:
+- m56-l3
+see:
+- git-subtree
+- monorepo
+- polyrepo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת תכנון נבחנה האפשרות לשתף את חוקי האימות בין ה-portal לצינור כ-submodule. **מתן ברק** (מהנדס דאטה) הריץ ניסוי ושכח `git submodule update` אחרי `pull`, והצינור רץ על חוקים ישנים. **רעות אלפסי** (Tech lead) הסיקה שהנעילה נוחה אבל דורשת נוהל.
+example_cast:
+- matan-barak
+- reut-alfasi
