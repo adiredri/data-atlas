@@ -1,0 +1,28 @@
+id: dependency-injection
+en: Dependency injection
+he: הזרקת תלויות
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- DI
+- inversion of control
+- IoC
+short: טכניקה שבה הרכיב מקבל את התלויות שלו מבחוץ, בפרמטר או בבנאי, במקום ליצור אותן בעצמו. כך בבדיקה מעבירים גרסה מזויפת, ובייצור את האמיתית.
+lessons:
+- m61-l2
+see:
+- dependency-inversion-principle
+- unit-test
+- mock
+- composition-over-inheritance
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: הפונקציה `fetch_api_rates` מקבלת את `get_json` ואת `sleep` כפרמטרים. **גלי צור** (מהנדסת QA) העבירה להם פונקציות מזויפות ובדקה ארבעה כשלי רשת ברצף בלי להמתין שנייה אחת. **איתן קורן** (מהנדס פלטפורמה) ציין בסקירה שבייצור נשארות ברירות המחדל.
+example_cast:
+- gali-tzur
+- eitan-koren
