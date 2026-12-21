@@ -97,7 +97,7 @@ def check(c: Content) -> None:
                 )
             _check_rows(c, d.path, d.data)
             if isinstance(d.data.get("name"), str) and re.match(
-                r"^(sql|py|design|git)-[0-9]{3}$", d.data["name"]
+                r"^(sql|py|design|git|github)-[0-9]{3}$", d.data["name"]
             ):
                 c.error(
                     "schema",
@@ -127,6 +127,8 @@ def check(c: Content) -> None:
             prefix = {"sql": "sql-", "python": "py-", "design": "design-", "git": "git-"}.get(
                 d.data.get("lang")
             )
+            if d.data.get("lang") == "git" and "github_checks" in d.data:
+                prefix = "github-"
             if prefix and not str(d.data.get("id", "")).startswith(prefix):
                 c.error(
                     "schema",

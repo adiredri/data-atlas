@@ -2,6 +2,9 @@ import * as G from './cmd';
 import * as R from './remote';
 import { normPath } from './args';
 import { splitLines } from './diff';
+import { syncHub } from '../github/sync';
+import { actionlint } from '../github/cli';
+import { baseRepo } from '../github/scenarios';
 import { GitError, emptyRepo, headId, newSession, parseRev, pushReflog, ancestorsOf, type Ctx, type Repo, type Session } from './model';
 
 /**
@@ -125,7 +128,10 @@ export const HELP_TEXT = `Commands in the simulator:
   git commit (-m, -a, --amend, --fixup), branch, switch, checkout, tag
   git merge (--no-ff, --squash, --abort), rebase (--onto, --continue, --abort, -i --autosquash)
   git cherry-pick, revert, reset (--soft, --mixed, --hard), stash, reflog, bisect
-  git remote, fetch, pull, push, ls-files, rev-parse        gh pr create|list|view|merge
+  git remote, fetch, pull, push, ls-files, rev-parse
+  gh pr|issue|label|workflow|run|release|secret|variable ...   (GitHub, simulated; \`gh --help\`)
+  gh sim protect|env|team|role|approve|dependabot ...          (settings the real gh has no command for)
+  actionlint [file]                                            (checks .github/workflows)
 Files: echo "text" > file, echo "text" >> file, printf, cat, ls, touch, rm, mv, cp, sed -i, grep
 Not available: an interactive editor (use -m), \`rebase -i\` without --autosquash.`;
 
@@ -267,6 +273,8 @@ function builtin(c: Ctx, words: string[], redirect: { op: '>' | '>>'; file: stri
     }
     case 'gh':
       return R.gh(c, a);
+    case 'actionlint':
+      return actionlint(c, a);
     default:
       throw new GitError(`${cmd}: command not found. Try "help" to see the commands available here.`);
   }
@@ -278,7 +286,7 @@ function builtin(c: Ctx, words: string[], redirect: { op: '>' | '>>'; file: stri
   return out.replace(/\n$/, '');
 }
 
-const BUILTINS = new Set(['echo', 'printf', 'cat', 'ls', 'pwd', 'cd', 'mkdir', 'clear', 'true', 'false', 'touch', 'rm', 'mv', 'cp', 'sed', 'grep', 'gh']);
+const BUILTINS = new Set(['echo', 'printf', 'cat', 'ls', 'pwd', 'cd', 'mkdir', 'clear', 'true', 'false', 'touch', 'rm', 'mv', 'cp', 'sed', 'grep', 'gh', 'actionlint']);
 
 function runSimple(s: Session, words: string[], redirect: { op: '>' | '>>'; file: string } | null, allowMeta: boolean): string {
   let target: Repo = s.repo;
@@ -286,6 +294,25 @@ function runSimple(s: Session, words: string[], redirect: { op: '>' | '>>'; file
   if (w[0]?.startsWith('@')) {
     if (!allowMeta) throw new GitError(`${w[0]}: command not found`);
     const name = w[0].slice(1);
+    if (name === 'actor') {
+      // `@actor alice gh pr review 1 --approve`: act on GitHub as a teammate for one command
+      const who = w[1];
+      if (!who || !w[2]) throw new GitError('@actor <user> <command>');
+      s.actor = who;
+      try {
+        return runSimple(s, w.slice(2), redirect, allowMeta);
+      } finally {
+        delete s.actor;
+      }
+    }
+    if (name === 'repo') {
+      // `@repo commissions`: the base GitHub repository of the GitHub problems and widgets
+      for (const line of baseRepo(w[1] ?? '')) {
+        const res = run(s, line, true);
+        if (!res.ok) throw new GitError(`@repo ${w[1] ?? ''} failed on "${line}": ${res.out}`);
+      }
+      return '';
+    }
     if (name === 'clone') return cloneRemote(s, w[1] ?? 'origin', w[2]);
     if (name === 'protect') {
       const rr = s.remotes[w[1] ?? 'origin'];
@@ -341,6 +368,12 @@ function cloneRemote(s: Session, name: string, url?: string): string {
 }
 
 function run(s: Session, line: string, allowMeta: boolean): RunResult {
+  const res = runLine(s, line, allowMeta);
+  syncHub(s);
+  return res;
+}
+
+function runLine(s: Session, line: string, allowMeta: boolean): RunResult {
   let toks: Tok[];
   try {
     toks = tokenize(line);
