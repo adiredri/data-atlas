@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: כש**משה ביטון** (מנהל סוכנויות) לוחץ על דוח מרץ, הדפדפן שולח בקשת GET לכתובת של הדוח, והשרת מחזיר JSON. **עומרי קפלן** (מפתח Backend) מתאר בישיבת ההדרכה לצוות החדש את המסלול הזה בשלוש שורות על הלוח.
+example_cast:
+- moshe-biton
+- omri-kaplan

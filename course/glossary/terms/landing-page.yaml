@@ -21,3 +21,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: ב-Data Atlas מי שלא מחובר רואה רק דף כניסה שמציג את שם האתר ואת הכניסה. **אדיר** ביקש שהדף יהיה פשוט וברור, בלי תוכן קורס שמסתתר מאחורי הסיסמה. ההחלטה נרשמה בישיבת ליטוש ה-backlog, ו**אלעד דרור** (מעצב מוצר) הכין את העיצוב.
+example_cast:
+- adir
+- elad-dror

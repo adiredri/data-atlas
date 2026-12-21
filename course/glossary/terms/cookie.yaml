@@ -24,3 +24,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: אחרי כניסה לפורטל השרת שולח עוגיית סשן עם הדגלים HttpOnly, Secure ו-SameSite. כך קוד בדפדפן לא יכול לקרוא אותה, ו**עדי וקנין** (מהנדס אבטחה) אישר שזה מקטין את הסיכון מ-XSS. ההחלטה נרשמה במסמך האבטחה אחרי הסקירה החודשית של **יעל דיין** (מנהלת אבטחת מידע).
+example_cast:
+- adi-vaknin
+- yael-dayan

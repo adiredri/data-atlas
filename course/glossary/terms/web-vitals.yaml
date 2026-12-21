@@ -24,3 +24,6 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: בדוח הביצועים של הפורטל, LCP היה 4.1 שניות בטלפון איטי. בספרינט הבא **ברק יוסף** (מפתח Frontend) הוסיף שלד טעינה וטעינה עצלה, והמדד ירד מתחת ל-2.5, ושני הצעדים נרשמו בסקירת הספרינט.
+example_cast:
+- barak-yosef

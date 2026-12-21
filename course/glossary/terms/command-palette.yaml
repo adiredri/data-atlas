@@ -23,3 +23,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: ב-Data Atlas לחיצה על Ctrl+K פותחת פלטת פקודות, שממנה **אדיר** מגיע לכל מודול, מושג או שיעור. **ברק יוסף** (מפתח Frontend) הוסיף שם גם פעולות, כמו מעבר לערכת נושא כהה. בסקירת הספרינט **אדיר** הדגים אותה על הטלפון, ומשם הוחלט להוסיף לה גם קיצור מגע.
+example_cast:
+- adir
+- barak-yosef

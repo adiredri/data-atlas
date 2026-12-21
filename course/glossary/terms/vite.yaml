@@ -23,3 +23,6 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: Data Atlas נבנה עם Vite, ובפיתוח כל שינוי של **ברק יוסף** (מפתח Frontend) מופיע בדפדפן תוך חלקיק שנייה. לפני הפריסה Vite אורז את האתר לקבצים שנשלחים ל-Vercel. ההחלטה על הכלי נרשמה בסקירת התכנון הראשונה של האתר.
+example_cast:
+- barak-yosef

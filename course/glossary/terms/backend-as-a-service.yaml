@@ -22,3 +22,6 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: 'Data Atlas משתמש ב-Supabase כ-BaaS: בסיס נתונים, כניסה ופונקציות. כך **אדיר** ביקש לבנות חשבונות וחברים בלי לתחזק שרת, ובמסמך ההחלטה נרשם המחיר: תלות בספק אחד.'
+example_cast:
+- adir

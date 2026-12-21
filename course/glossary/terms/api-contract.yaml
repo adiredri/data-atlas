@@ -23,3 +23,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**ברק יוסף** (מפתח Frontend) ו**עומרי קפלן** (מפתח Backend) הסכימו על חוזה לפני שכתבו שורת קוד: רשימת השדות של דוח עמלה ומה חוזר כשחסרות הרשאות. כש**ליהי פלד** (מפתחת Backend) רצתה להוסיף שדה, החוזה עודכן קודם, ורק אחר כך הקוד. בישיבת ליטוש ה-backlog השבועית כל סיפור חדש נפתח כעת בשאלה אם החוזה משתנה.'
+example_cast:
+- barak-yosef
+- omri-kaplan
+- lihi-peled

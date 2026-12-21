@@ -26,3 +26,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**ליהי פלד** (מפתחת Backend) גילתה בבדיקה שנקודת קצה לאישור עמלה הייתה GET, וקישור מדוא״ל אישר עמלה בלחיצה. בפגישת ה-code review הוחלט שכל פעולה שמשנה מצב היא POST או PATCH.'
+example_cast:
+- lihi-peled

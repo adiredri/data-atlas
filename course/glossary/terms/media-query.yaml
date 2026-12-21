@@ -22,3 +22,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: 'ב-Data Atlas יש media query אחד שמכבד את ההעדפה להפחית תנועה: אין אנימציות מעבר למי שהפעיל אותה במערכת. **ברק יוסף** (מפתח Frontend) הוסיף גם בדיקה שמוודאת שהמעברים נעלמים. הדבר נבדק בסקירת הספרינט, ו**יעל דיין** (מנהלת אבטחת מידע) העירה שמדובר גם בדרישת נגישות.'
+example_cast:
+- barak-yosef
+- yael-dayan

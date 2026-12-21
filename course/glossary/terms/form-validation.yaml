@@ -22,3 +22,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) בדק שאחוז עמלה גדול מ-100 נדחה, והראה ב-design review שהדפדפן עצר אותו אבל בקשה ישירה ל-API עברה. **עומרי קפלן** (מפתח Backend) הוסיף את הבדיקה בשרת, והשגיאה חוזרת עם הודעה ברורה.'
+example_cast:
+- matan-barak
+- omri-kaplan

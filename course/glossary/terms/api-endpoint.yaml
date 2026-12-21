@@ -22,3 +22,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: לפורטל יש 23 נקודות קצה. **עומרי קפלן** (מפתח Backend) מנהל אותן בטבלה אחת עם הרשאות לכל אחת, ובפגישת sprint planning כל נקודה חדשה נרשמת שם לפני שמתחילים לכתוב קוד.
+example_cast:
+- omri-kaplan

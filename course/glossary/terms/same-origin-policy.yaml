@@ -23,3 +23,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: הפורטל רץ ב-portal.example וה-API ב-api.example, ולכן הדפדפן חסם את הבקשות עד ש**עומרי קפלן** (מפתח Backend) הוסיף כותרות CORS. ההסבר של **עדי וקנין** (מהנדס אבטחה) בפגישת האבטחה היה שהחסימה מגינה על המשתמש, לא על השרת.
+example_cast:
+- omri-kaplan
+- adi-vaknin

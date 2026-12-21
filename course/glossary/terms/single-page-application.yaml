@@ -23,3 +23,6 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: 'Data Atlas הוא SPA: אחרי הכניסה הראשונה מעבר בין מודול לשיעור לא טוען עמוד מחדש, ורק מביא את התוכן מקובץ JSON. **ברק יוסף** (מפתח Frontend) הסביר בסקירת התכנון הראשונה של האתר שבגלל זה אפשר לפרוס אותו כקבצים סטטיים, בלי שרת משלו.'
+example_cast:
+- barak-yosef

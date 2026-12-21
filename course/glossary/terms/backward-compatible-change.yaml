@@ -22,3 +22,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**ליהי פלד** (מפתחת Backend) הוסיפה לדוח שדה חדש, ו**משה ביטון** (מנהל סוכנויות) לא הרגיש כלום. כשהוצע להחליף שם של שדה קיים, **ברק יוסף** (מפתח Frontend) ביקש לשמור את הישן חודשיים ולהודיע בסקירת הספרינט.'
+example_cast:
+- lihi-peled
+- moshe-biton
+- barak-yosef

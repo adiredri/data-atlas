@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**דניאל עופר** (מהנדס תשתיות ואמינות) הציב reverse proxy מול ה-API, ובו החיבור המוצפן נגמר. בשרתים הפנימיים הבקשות עוברות בלי הצפנה בתוך הרשת הסגורה, ו**יעל דיין** (מנהלת אבטחת מידע) אישרה את זה בפגישת האבטחה.'
+example_cast:
+- daniel-ofer
+- yael-dayan

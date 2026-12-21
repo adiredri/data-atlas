@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: מסך סטטוס של הרצת חישוב עמלות מתעדכן בזמן אמת. **עומרי קפלן** (מפתח Backend) בחר באירועים מהשרת ולא ב-WebSocket, כי הדפדפן צריך רק לקבל התקדמות ולא לשלוח. ההחלטה נרשמה ב-ADR אחרי סקירת התכנון עם **ליאת בן־דוד** (ארכיטקטית דאטה).
+example_cast:
+- omri-kaplan
+- liat-ben-david

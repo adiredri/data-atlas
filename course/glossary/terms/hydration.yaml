@@ -22,3 +22,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: בגרסת SSR ניסיונית הדף נראה מוכן, אבל לחיצה על כפתור לא עשתה כלום שנייה וחצי עד שהקוד נטען. **ברק יוסף** (מפתח Frontend) הראה זאת בסקירת הספרינט, ומשם הוחלט למדוד את זמן ההידרציה לפני ששוקלים SSR.
+example_cast:
+- barak-yosef

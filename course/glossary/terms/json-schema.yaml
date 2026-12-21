@@ -22,3 +22,6 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-21'
+example: ב-Data Atlas כל קובץ תוכן נבדק מול JSON Schema, והפורטל משתמש בסכמה דומה לקלט של נקודת קצה. **מתן ברק** (מהנדס דאטה) הוסיף את הסכמה גם לצד הנתונים, כדי שהחוזה יהיה אותו חוזה. בסקירת התכנון נרשם שהסכמה היא חלק מהחוזה ולא מסמך עזר.
+example_cast:
+- matan-barak
