@@ -1,0 +1,43 @@
+id: github-004
+lang: git
+title_he: לתקן workflow שה-linter דוחה
+difficulty: medium
+topics:
+- github-actions
+- linting
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+github_setup: |
+  @repo commissions
+  printf "name: Release\non:\n  push:\n    tags: ['v*']\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: python -m build\n  publish:\n    needs: biuld\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"publishing\"\n" > .github/workflows/release.yml
+  git add .github/workflows/release.yml
+  git commit -m "Add release workflow"
+  git push
+prompt: הוספתם את `.github/workflows/release.yml` ודחפתם אותו, אבל GitHub מסמן אותו כשגוי. הריצו `actionlint` כדי למצוא מה לא בסדר, תקנו את הקובץ, ודחפו את התיקון ל-`main` בקומיט אחד.
+hints:
+- '`actionlint` מדפיס שורה ומספר חוק לכל בעיה.'
+- ב-`jobs.publish` יש `needs` שמצביע על שם של משימה שלא קיימת. הציצו באיות.
+- כתבו מחדש את הקובץ (`printf ... > .github/workflows/release.yml`), ואז `git commit -am` ו-`git push`.
+solution: |
+  printf "name: Release\non:\n  push:\n    tags: ['v*']\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: python -m build\n  publish:\n    needs: build\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"publishing\"\n" > .github/workflows/release.yml
+  git commit -am "Fix needs in release workflow"
+  git push
+github_checks:
+- type: workflow_diag
+  path: .github/workflows/release.yml
+  rule: needs-unknown
+  present: false
+  at: remote:main
+  hint_he: עדיין יש needs שמצביע על משימה שלא קיימת.
+- type: workflow_valid
+  path: .github/workflows/release.yml
+  at: remote:main
+  hint_he: הקובץ ב-main בשרת עדיין לא תקין. צריך גם לדחוף.
+explanation: 'שגיאות ב-workflow נתפסות מקומית אם מריצים linter (actionlint) לפני ה-push, במקום לגלות אותן בריצה אדומה. `needs` קובע את סדר המשימות, ושם שגוי שובר את הגרף כולו. ההרגל הטוב: להריץ actionlint כחלק מ-pre-commit או כבדיקה ב-CI עצמו.'
+interviewer_checks: שאלו איך מוודאים שקובץ workflow תקין בלי להריץ אותו, ואילו בעיות actionlint לא יכול לתפוס (למשל סוד חסר).
+lessons: []
+verified: '2026-12-21'
+status: ready

@@ -254,6 +254,80 @@
         }
       }
     },
+    "github_setup": {
+      "description": "github: like git_setup, on top of the simulated GitHub. `@repo commissions` builds the standard project (origin with CI workflow, a clone for the learner); `@actor <user> <cmd>` runs one command as another GitHub user; `gh sim ...` sets protection, roles, environments and teams. See course/AUTHORING-github.md.",
+      "type": "string"
+    },
+    "github_checks": {
+      "description": "github: checks on the final state of the simulated GitHub (pull requests, issues, rules, runs, releases) and, for the types of git_checks, on the repositories. They name titles, branches and messages, never ids. See course/AUTHORING-github.md for every type.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": [
+              "head_branch",
+              "head_detached",
+              "branch_exists",
+              "branch_missing",
+              "log",
+              "log_set",
+              "contains_commit",
+              "not_contains_commit",
+              "parents",
+              "file",
+              "clean",
+              "tracked_clean",
+              "no_operation",
+              "no_conflict_markers",
+              "staged",
+              "untracked",
+              "tag",
+              "stash_count",
+              "same_commit",
+              "different_commit",
+              "remote_log",
+              "remote_branch_missing",
+              "upstream",
+              "config",
+              "used",
+              "not_used",
+              "in_progress",
+              "conflicts",
+              "pr_state",
+              "pr_merge_method",
+              "pr_label",
+              "pr_review",
+              "pr_reviewer_requested",
+              "pr_checks",
+              "pr_mergeable",
+              "pr_auto_merge",
+              "pr_count",
+              "issue_state",
+              "issue_label",
+              "issue_closed_by",
+              "label_exists",
+              "protection",
+              "no_protection",
+              "codeowners_owner",
+              "env_protected",
+              "secret_exists",
+              "workflow_valid",
+              "workflow_diag",
+              "run",
+              "run_job",
+              "run_log",
+              "release",
+              "remote_file",
+              "actions_cache"
+            ]
+          },
+          "hint_he": { "$ref": "common.schema.json#/$defs/hebrewText" }
+        }
+      }
+    },
     "python_epilogue": {
       "description": "python: code run after the learner's code, in the same namespace. It calls what the learner defined and sets `result` (for function-writing problems).",
       "type": "string"
@@ -360,9 +434,9 @@
         }
       },
       "then": {
-        "required": [
-          "git_setup",
-          "git_checks"
+        "oneOf": [
+          { "required": ["git_setup", "git_checks"], "not": { "anyOf": [{ "required": ["github_setup"] }, { "required": ["github_checks"] }] } },
+          { "required": ["github_setup", "github_checks"], "not": { "anyOf": [{ "required": ["git_setup"] }, { "required": ["git_checks"] }] } }
         ]
       }
     },

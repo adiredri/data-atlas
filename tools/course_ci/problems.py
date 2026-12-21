@@ -252,6 +252,40 @@ GIT_CHECK_PARAMS: dict[str, list[str]] = {
     "conflicts": ["paths"],
 }
 
+GITHUB_CHECK_PARAMS: dict[str, list[str]] = {
+    "pr_state": ["state"],
+    "pr_merge_method": ["method"],
+    "pr_label": ["label"],
+    "pr_review": ["user", "state"],
+    "pr_reviewer_requested": ["user"],
+    "pr_checks": ["check", "status"],
+    "pr_mergeable": [],
+    "pr_auto_merge": [],
+    "pr_count": ["n"],
+    "issue_state": ["state"],
+    "issue_label": ["label"],
+    "issue_closed_by": [],
+    "label_exists": ["name"],
+    "protection": ["branch"],
+    "no_protection": ["branch"],
+    "codeowners_owner": ["path", "owner"],
+    "env_protected": ["name"],
+    "secret_exists": ["name"],
+    "workflow_valid": ["path"],
+    "workflow_diag": ["path", "rule"],
+    "run": ["workflow"],
+    "run_job": ["workflow", "job", "conclusion"],
+    "run_log": ["workflow", "text"],
+    "release": ["tag"],
+    "remote_file": ["path"],
+    "actions_cache": ["prefix"],
+}
+# these find a pull request or an issue by `title` or `number`
+GITHUB_NEEDS_TARGET = {
+    "pr_state", "pr_merge_method", "pr_label", "pr_review", "pr_reviewer_requested", "pr_checks",
+    "pr_mergeable", "pr_auto_merge", "issue_state", "issue_label", "issue_closed_by",
+}
+
 
 def _check_git(c: Content, d, p: dict) -> None:
     for t in p.get("topics") or []:
@@ -260,13 +294,23 @@ def _check_git(c: Content, d, p: dict) -> None:
     for lid in p.get("lessons") or []:
         if lid not in c.lessons:
             c.error("problems", d.path, f"lessons: {lid!r} is not a lesson")
-    for i, chk in enumerate(p.get("git_checks") or []):
+    github = "github_checks" in p
+    field_name = "github_checks" if github else "git_checks"
+    for i, chk in enumerate(p.get(field_name) or []):
         if not isinstance(chk, dict):
             continue
-        for key in GIT_CHECK_PARAMS.get(chk.get("type"), []):
+        ctype = chk.get("type")
+        params = GIT_CHECK_PARAMS.get(ctype)
+        if params is None and github:
+            params = GITHUB_CHECK_PARAMS.get(ctype, [])
+        for key in params or []:
             if key not in chk:
-                c.error("problems", d.path, f"git_checks[{i}] ({chk.get('type')}) needs `{key}`")
-    for field in ("git_setup", "solution"):
+                c.error("problems", d.path, f"{field_name}[{i}] ({ctype}) needs `{key}`")
+        if github and ctype in GITHUB_NEEDS_TARGET and "title" not in chk and "number" not in chk:
+            c.error("problems", d.path, f"{field_name}[{i}] ({ctype}) needs `title` or `number`")
+    if github and not str(p.get("github_setup") or "").strip():
+        c.error("problems", d.path, "a github problem needs a github_setup")
+    for field in ("git_setup", "github_setup", "solution"):
         for line in str(p.get(field) or "").splitlines():
             if line.strip() and not line.strip().startswith("#") and field == "solution" and line.strip().startswith("@"):
                 c.error("problems", d.path, "the solution may not use @-directives (they are for setup only)")
