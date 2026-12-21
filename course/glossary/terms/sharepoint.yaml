@@ -1,0 +1,32 @@
+id: sharepoint
+en: SharePoint
+he: SharePoint
+kind: tool
+domains:
+- product-management
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- שרפוינט
+- Microsoft SharePoint
+- SharePoint Online
+short: פלטפורמת Microsoft לאתרים, ספריות מסמכים ורשימות בתוך Microsoft 365. חזקה בניהול גרסאות, מטא-דאטה, הרשאות ומדיניות שמירה, והיא גם המקום שבו נשמרים הקבצים של Teams.
+long: null
+lessons:
+- m74-l2
+see:
+- confluence
+- notion
+- retention-policy
+- rbac
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הגית ניסים** (מנהלת IT) הגדירה ב-SharePoint ספריית מסמכים לחוזי ספקים: כל מסמך עם עמודות ספק ותאריך סיום, וגרסאות נשמרות. **שירה אלון** (יועצת משפטית) ביקשה שהחוזים ייפתחו רק לקבוצת הרכש והמשפטית. אחרי שנמצא שתיקיית משנה ירשה הרשאה רחבה מדי, **עדי וקנין** סגר אותה ורשם את התיקון בסקירת הגישה החודשית.'
+example_cast:
+- hagit-nissim
+- shira-alon
+- adi-vaknin

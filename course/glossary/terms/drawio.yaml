@@ -1,0 +1,31 @@
+id: drawio
+en: draw.io
+he: draw.io
+kind: tool
+domains:
+- product-management
+- architecture
+tier: 3
+icon: null
+aliases:
+- diagrams.net
+- drawio
+- Draw.io
+short: עורך תרשימים חופשי וקוד פתוח, זמין בדפדפן ובגרסת שולחן עבודה, ששומר מקומית או אצל ספק אחסון. מתאים לתרשים ארכיטקטורה או לשקף שדורשים שליטה בעיצוב, ופחות לתרשים שחייב להישאר מסונכרן עם הקוד.
+long: null
+lessons:
+- m74-l3
+see:
+- diagrams-as-code
+- mermaid
+- miro
+- figma
+- c4-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורי שגב** (ארכיטקט AI) ציר ב-draw.io את מפת מקרי השימוש של העוזר לסוכנים, עם צבע לכל רמת סיכון ולוגו לכל מערכת, והעביר אותה לשקף של ה-steerco. את הקובץ `.drawio` שמר ליד ה-ADR כדי שאפשר יהיה לערוך אותו שוב. **רון אברהמי** (COO) ביקש להעביר את המפה למצגת הרבעון, והיא יוצאה כ-SVG.'
+example_cast:
+- ori-segev
+- ron-avrahami
