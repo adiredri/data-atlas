@@ -26,6 +26,8 @@
   - permission-boundary
   - service-principal
   - managed-identity
+  - explicit-deny
+  - policy-evaluation-logic
   lessons:
   - m77-l3
 - id: iq-clouddev-02
@@ -114,6 +116,7 @@
   - cloud-cost-tags
   - budget
   - object-lifecycle-policy
+  - azure-cost-management
   lessons:
   - m77-l7
   - m77-l5
@@ -145,6 +148,9 @@
   - least-privilege
   - cost-allocation
   - environments
+  - azure-subscription
+  - management-group
+  - azure-policy
   lessons:
   - m77-l8
   - m78-l1
@@ -231,6 +237,7 @@
   - vpc-peering
   - load-balancer
   - zero-trust
+  - azure-private-link
   lessons:
   - m77-l4
   - m78-l3
@@ -345,6 +352,7 @@
   - object-storage
   - storage-redundancy
   - least-privilege
+  - blob-access-tiers
   lessons:
   - m77-l5
 - id: iq-clouddev-13
@@ -374,6 +382,8 @@
   - iam
   - least-privilege
   - managed-identity
+  - azure-rbac
+  - storage-account
   lessons:
   - m78-l2
   - m78-l4
@@ -404,6 +414,10 @@
   - cloud-cost-tags
   - environments
   - infrastructure-as-code
+  - azure-subscription
+  - resource-group
+  - management-group
+  - azure-policy
   lessons:
   - m78-l1
   - m78-l2
@@ -463,6 +477,8 @@
   - infrastructure-as-code
   - drift-detection
   - gitops
+  - azure-resource-manager
+  - infrastructure-plan
   lessons:
   - m78-l8
   - m79-l4
@@ -494,6 +510,8 @@
   - managed-identity
   - azure-active-directory
   - infrastructure-as-code
+  - azure-virtual-network
+  - azure-private-link
   lessons:
   - m78-l9
   - m78-l3
@@ -524,6 +542,8 @@
   - on-call
   - symptom-based-alerting
   - log-aggregation
+  - log-analytics-workspace
+  - application-insights
   lessons:
   - m78-l7
   - m80-l3
@@ -552,6 +572,7 @@
   - azure-devops
   - azure-data-factory
   - well-architected-framework
+  - azure-certification-path
   lessons:
   - m78-l9
 - id: iq-clouddev-20
