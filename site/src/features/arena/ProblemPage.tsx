@@ -29,7 +29,7 @@ import {
 import { Panel } from '@/ui/Panel';
 import { Splitter, useStoredSize } from '@/ui/Splitter';
 import type { Params } from '@/app/router';
-import { loadArenaProblems, loadProblemDataset, loadTermNames } from './content';
+import { loadArenaProblems, loadProblemDataset, loadTermNames, peekArenaProblems } from './content';
 import { pythonProgressLabel } from './pythonHost';
 import { usePythonRunner } from './usePythonRunner';
 import { useAsync } from './useAsync';
@@ -98,7 +98,7 @@ function ElapsedChip() {
 function ProblemLoader({ params, embedded }: { params: Params; embedded: boolean }) {
   const id = params.id ?? '';
   const [tick, setTick] = useState(0);
-  const data = useAsync(`${id}:${tick}`, loadArenaProblems);
+  const data = useAsync(`${id}:${tick}`, loadArenaProblems, peekArenaProblems);
   const retry = () => setTick((n) => n + 1);
 
   // the problem's id goes to the top bar (round 9: "זירה › sql-007"); its name is the heading of the question column

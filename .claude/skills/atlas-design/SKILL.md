@@ -36,9 +36,13 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 - Page widths come from `Page` in `src/ui/Page.tsx` (read 720, list 1280, split 1440, form 640) and `SearchField` is at most 480px; never stretch a search box or a text column to the full width. Latin names inside Hebrew rows get `dir="auto"` or the `bidi.tsx` helpers.
 - Check every change at 390, 768, 1024, 1366, 1440, 1920 and 2560 px in light and dark.
 
-## Motion and speed (UX audit U4)
-- Route changes go through `RouterLink` in `src/app/App.tsx`: a click runs inside a View Transition (`src/app/transition.ts`; list to detail pushes in, detail to list slides back, same depth fades). Only `#main-content` animates (html[data-vt] rules at the end of tokens.css); the shell stays put. Keep it 140 ms out, 260 ms in, 8px slide. No transition under `prefers-reduced-motion` or without the API.
-- Every feature route is declared with `lazyRoute()` (not `lazy()`), so hovering or focusing a link fetches its chunk. Do not import a feature page statically from the shell.
+## Motion and speed (UX audit U4, content2 UI4)
+- A move the site starts goes through `navigateWithTransition` (`src/app/transition.ts`): `RouterLink` in `src/app/App.tsx` does it for links, and `useAnimatedNavigate` replaces `useNavigate` everywhere a feature opens another page (a replace or the same page never animates; `navigate(-1)` stays plain). Never call `useNavigate` from react-router for a move to a new page.
+- It runs inside a View Transition (kinds: deeper pushes in, shallower slides back, sibling fades, two top-level areas rise). Only `#main-content` animates (html[data-vt] rules in tokens.css, opacity and transform only): 120 ms out, 200 ms in, 6-8 px. No transition under `prefers-reduced-motion`, the site's reduce-motion switch (`html[data-motion=reduce]`) or without the API.
+- The router renders a navigation as a React transition, so a view transition waits for `announceCommit()` (Shell effect) before it takes the "after" picture. Do not use `flushSync` for it.
+- Before the old page freezes, the click waits at most 300 ms for the next page (`prepareRoute` in App.tsx): its code (`lazyRoute().preload()`), its data (`RouteDef.warm`) and, for an intent link, the real address (`RouteDef.resolve`: `/arena?go=1` becomes the first open exercise). Hover, focus and touchstart start the same work. A thin bar (`html[data-nav=pending]`) shows only after 120 ms.
+- A page that needs data at once passes `peek` to `useAsync` (data already in memory renders in the first render), so its first picture is not a skeleton. Slow loads still show a `SkeletonBlock`, never a blank.
+- Every feature route is declared with `lazyRoute()` (not `lazy()`). Do not import a feature page statically from the shell.
 - Anything opened on demand (the command palette, dialogs, the Supabase client, engines) is lazy. Initial JavaScript is capped by `npm run check:bundle` (CI); `npm run knip` fails on unused files and dependencies, so delete dead code instead of leaving it.
 - Searching while typing waits 120 ms for the next letter (the palette does; use the same for list filters that scan a big list).
 

@@ -197,7 +197,7 @@ export function PathDesktop(props: Props) {
                 </Button>
               </AppLink>
             )}
-            <AppLink to="/arena" className="no-underline">
+            <AppLink to="/arena?go=1" className="no-underline">
               <Button variant="outline" tabIndex={-1} icon={<Target className="size-4" aria-hidden="true" />}>
                 לתרגילים בזירה
               </Button>

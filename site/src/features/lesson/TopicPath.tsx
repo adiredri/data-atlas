@@ -18,6 +18,14 @@ export const TOPIC_LABEL: Record<Topic, string> = { all: 'הכול', sql: 'SQL',
 const ACADEMY_NAME: Record<Exclude<Topic, 'all'>, string> = { sql: 'אקדמיית SQL', python: 'אקדמיית Python', git: 'אקדמיית Git' };
 const ARENA_QUERY: Record<Exclude<Topic, 'all'>, string> = { sql: '', python: '?l=py', git: '?l=git' };
 
+/** The arena link of a chapter: its language and, in the SQL and Python academies, the chapter; `go=1` opens the first open exercise at once. */
+function arenaHref(topic: Exclude<Topic, 'all'>, chapter: PathModule): string {
+  const q = new URLSearchParams(ARENA_QUERY[topic]);
+  if (chapter.academy === topic && topic !== 'git') q.set('m', chapter.id);
+  q.set('go', '1');
+  return `/arena?${q.toString()}`;
+}
+
 /** The "תחום" field of the path's filter bar: one segmented switch between the core map and an academy. */
 export function TopicField({ value, onChange }: { value: Topic; onChange: (t: Topic) => void }) {
   return (
@@ -156,7 +164,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
               </Button>
             </AppLink>
           )}
-          <AppLink to={`/arena${ARENA_QUERY[topic]}`} className="no-underline">
+          <AppLink to={arenaHref(topic, sel)} className="no-underline">
             <Button variant="outline" tabIndex={-1} icon={<Target className="size-4" aria-hidden="true" />}>
               לתרגילים בזירה
             </Button>

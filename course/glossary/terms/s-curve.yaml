@@ -1,0 +1,27 @@
+id: s-curve
+en: S-curve
+he: עקומת S
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- S curve
+- עקומה S
+short: גרף של העלות המצטברת לאורך זמן שצורתו כאות S. עליו מציגים את PV, EV ו-AC כדי לראות את מצב הפרויקט במבט אחד.
+example: '**אלון דגן** (PMO) מציג בוועדת ההיגוי את עקומת S של מנוע העמלות ושלושה קווים עליה: מתוכנן, מצטבר ובפועל. קו העלות בפועל נמצא מעל קו הערך המצטבר מאז שבוע 3. **נועה שפירא** (CFO) מבינה מהעקומה במבט אחד שהחריגה אינה חדשה.'
+example_cast:
+- alon-dagan
+- noa-shapira
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- planned-value
+- earned-value
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

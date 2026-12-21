@@ -1,0 +1,31 @@
+id: pmo-types
+en: PMO types
+he: סוגי PMO
+kind: term
+domains:
+- product-management
+- roles
+tier: 3
+icon: null
+aliases:
+- Supportive PMO
+- Controlling PMO
+- Directive PMO
+- PMO models
+- P3O
+short: 'החלוקה המקובלת של משרדי ניהול פרויקטים לפי דרגת השליטה: תומך (תבניות והדרכה), בקרתי (דורש עמידה בסטנדרטים) וישיר (מנהל את הפרויקטים בעצמו).'
+example: 'ה-PMO של **אלון דגן** הוא מסוג תומך: הוא מפיץ תבניות ודוח סטטוס אחיד ומדריך מנהלי פרויקטים, אבל אינו מחייב אותם. אחרי שני פרויקטים שחרגו ביקש **רון אברהמי** (COO) לעבור לסוג בקרתי, עם דוח חודשי חובה ובקרה בשערי שלב. אלון הזהיר שזה יגדיל את העומס על מנהלי הפרויקטים.'
+example_cast:
+- alon-dagan
+- ron-avrahami
+long: null
+lessons:
+- m73-l5
+see:
+- pmo
+- project-portfolio
+- programme-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
