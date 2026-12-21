@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useAnimatedNavigate } from '@/app/transition';
 import { Check, Copy } from 'lucide-react';
 import { Button, Callout, Ltr, useToast } from '@/ui';
 import { AuthCard } from './fields';
 
 /** Shown once after signup: the recovery code replaces "forgot password by email", so it must be saved now. */
 export function RecoveryCodeScreen({ code, title = 'הקוד לשחזור הסיסמה', onContinue }: { code: string; title?: string; onContinue?: () => void }) {
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const toast = useToast();
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);

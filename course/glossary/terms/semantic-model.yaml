@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) בנתה מודל עם קשר בין העובדות ל-`dim_agent`, ומדדים בשמות בעברית כמו “עמלה נטו”. **יונתן רוזן** (אנליסט נתונים) בנה ממנו דוח בלי לכתוב שאילתה, כי הקשרים והמדדים כבר שם.'
+example_cast:
+- noga-sasson
+- yonatan-rosen

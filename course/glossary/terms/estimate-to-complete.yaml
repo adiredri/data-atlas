@@ -1,0 +1,26 @@
+id: estimate-to-complete
+en: Estimate to complete (ETC)
+he: אומדן להשלמה
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- ETC
+short: מה שנותר להוציא כדי לסיים את הפרויקט, כלומר האומדן לסיום פחות העלות בפועל עד היום.
+example: ב-EAC של 467 אלף שקל ועלות בפועל של 210 אלף, **רותם אשכנזי** (FP&A) מחשבת שנותרו להוציא כ-257 אלף. **תומר פישר** (מנהל פרויקט) משווה אותם לתקציב שנשאר, 190 אלף, ומבין שחסרים כ-67 אלף. המספר מאפשר לבקש כסף נוסף עם נימוק.
+example_cast:
+- rotem-ashkenazi
+- tomer-fisher
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- estimate-at-completion
+- actual-cost
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,31 @@
+id: go-no-go
+en: Go / no-go decision
+he: החלטת Go / No-Go
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- Go/No-Go
+- Go no go
+- go-no-go
+- החלטת עלייה
+short: נקודת החלטה מתועדת לפני עלייה לאוויר, על בסיס רשימת קריטריונים מדידים שכולם חייבים להתקיים. מחליט נותן החסות.
+example: יומיים לפני העלייה כינסה **אורלי שרעבי** (מנהלת תכנית) פורום Go / No-Go עם טבלה של שבעה קריטריונים. ההתאמה עברה, אבל **דניאל עופר** (SRE) דיווח שחסר ניטור על מקור ה-CRM, ולכן ההחלטה הייתה No-Go. **נועה שפירא** (CFO) אישרה דחייה של שלושה ימים.
+example_cast:
+- orly-sharabi
+- daniel-ofer
+- noa-shapira
+long: null
+lessons:
+- m73-l3
+see:
+- cutover
+- production-readiness-review
+- stage-gate
+- project-sponsor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

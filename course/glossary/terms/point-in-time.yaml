@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: כדי לחשב פיצ'רים לתאריך 31 במרץ, **דנה מזרחי** (מדענית נתונים) צריכה את דרגת הסוכן באותו יום ולא את `is_current`. **מתן ברק** (מהנדס דאטה) הכין לה צירוף לפי `effective_start_date` ו-`effective_end_date`, כך שאף ערך מהעתיד לא נכנס לאימון.
+example_cast:
+- dana-mizrahi
+- matan-barak

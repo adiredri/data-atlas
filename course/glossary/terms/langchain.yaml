@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) בנה אב-טיפוס ב-LangChain, ו-**רעות אלפסי** (מובילה טכנית) ציינה בסקירה שהוא תלוי בעשר שכבות הפשטה לקריאה אחת למודל. הוא החליף את זה בקוד של 80 שורות שקל יותר לבדוק ולדבג.'
+example_cast:
+- shai-cohen
+- reut-alfasi

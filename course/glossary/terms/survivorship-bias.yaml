@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**מאיה אורן** (אנליסטית נתונים) חישבה עמלה ממוצעת של סוכני Platinum מ-`dim_agent` עם `is_current`, ויצאה גבוהה. **עידו מלכה** (ראש תחום הדאטה) הבהיר בישיבה שסוכנים שעזבו לא נכללים, ולכן הממוצע משקף רק מי שנשאר.'
+example_cast:
+- maya-oren
+- ido-malka

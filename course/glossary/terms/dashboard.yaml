@@ -19,3 +19,8 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) בנה את הדשבורד על `sql/dashboard/01_payroll_overview.sql` כדי לענות על שאלה אחת: כמה משלמים החודש. **רון אברהמי** (סמנכ״ל התפעול) פותח אותו בבוקר של ריצת התשלומים, ואם המספר חורג הוא פונה ל-**קרן חזן** (חשבת עמלות) לפני שהתשלום יוצא.'
+example_cast:
+- gil-nahum
+- ron-avrahami
+- keren-hazan

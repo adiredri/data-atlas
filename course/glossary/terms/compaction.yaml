@@ -21,3 +21,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) עבדה שעות על backfill, וההקשר התמלא. אחרי דחיסה הסוכן שכח את טווח `pay_period` המדויק של ינואר עד מרץ, ולכן היא ביקשה לשמר טווחים ומספרי PR, ושמרה את ההחלטות החשובות בקובץ הערות.'
+example_cast:
+- hadas-levin

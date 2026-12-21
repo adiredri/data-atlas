@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) מריץ את שאילתות הדשבורד על SQL warehouse מסוג serverless מעל טבלאות ה-Gold, כמו `sql/dashboard/04_pipeline_health.sql`. **איתן קורן** (מהנדס פלטפורמה) הזכיר שהסביבה היא Free Edition עם חישוב serverless בלבד, ולכן אי אפשר לבחור אשכול גדול יותר.'
+example_cast:
+- gil-nahum
+- eitan-koren

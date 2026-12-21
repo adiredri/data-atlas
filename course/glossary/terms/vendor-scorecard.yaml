@@ -1,0 +1,28 @@
+id: vendor-scorecard
+en: Vendor scorecard
+he: כרטיס ניקוד לספק
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- Supplier scorecard
+- Vendor performance scorecard
+- כרטיס ביצועי ספק
+short: 'טבלת מדדים רבעונית לניהול ספק: עמידה ב-SLA, איכות הספקה, ממצאי אבטחה, דיוק חשבוניות ויחסי עבודה. בסיס להחלטה על חידוש או החלפה.'
+example: 'בכל רבעון מכינה **טלי רגב** (FinOps) כרטיס ניקוד לספק איכות הנתונים: עמידה ב-SLA של 99.7 אחוז מול יעד של 99.9, פניות שנסגרו בזמן, שני ממצאי אבטחה פתוחים וחשבוניות מדויקות. **ניר בן־עמי** (רכש) מציג אותו בפגישה עם הספק, והציון הנמוך הופך לתנאי לחידוש החוזה.'
+example_cast:
+- tali-regev
+- nir-ben-ami
+long: null
+lessons:
+- m73-l2
+see:
+- vendor-management
+- sla
+- steering-committee
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

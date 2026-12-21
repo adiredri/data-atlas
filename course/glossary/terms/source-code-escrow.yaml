@@ -1,0 +1,28 @@
+id: source-code-escrow
+en: Source code escrow
+he: הפקדת קוד מקור בנאמנות
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- Software escrow
+- Escrow
+- פיקדון קוד
+short: הסכם שבו צד שלישי מחזיק את קוד המקור של ספק, ומשחרר אותו ללקוח בתנאים שנקבעו, כמו פשיטת רגל או הפסקת תמיכה.
+example: הספק של כלי חישוב הסיכון הוא חברה קטנה של שמונה עובדים, ולכן **שירה אלון** (יועצת משפטית) דרשה בחוזה הפקדת קוד מקור אצל צד שלישי. התנאי לשחרור הוא פשיטת רגל או הפסקת תמיכה למשך 30 יום. **תמר גולדמן** (CTO) אישרה את הסעיף בתנאי שהקוד המופקד נבדק ונבנה בפועל.
+example_cast:
+- shira-alon
+- tamar-goldman
+long: null
+lessons:
+- m73-l2
+see:
+- vendor-exit-plan
+- vendor-lock-in
+- master-service-agreement
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

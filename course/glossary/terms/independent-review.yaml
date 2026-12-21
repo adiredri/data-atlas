@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גלי צור** (מהנדסת QA) הפעילה סשן נפרד, בקריאה בלבד, על ה-PR של **הדס לוין** (מהנדסת דאטה) ל-backfill. הוא לא ראה איך הקוד נכתב ומצא שאין בדיקה לכך שהרצה כפולה לא תיצור שורות כפולות, בניגוד לעקרון מ-ADR 0006.'
+example_cast:
+- gali-tzur
+- hadas-levin
