@@ -15,6 +15,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ### Changed
 - Problem ids accept the prefix `np-` (`course/schema/common.schema.json`, `tools/course_ci/schema_check.py`; the social challenge summary treats `np-` as a Python problem). No files renamed or removed.
 
+### Changed
+- Shell (content2 UI2, site code, files taught by the site: `site/src/ui/shell/Nav.tsx`, `site/src/ui/shell/AppShell.tsx`, `site/src/ui/tokens.css`, `site/src/features/notebook/GapOverlay.tsx`, `site/src/features/prefs/PrefsForm.tsx`): the top bar now spans the full width on desktop and starts with the brand ("אטלס הדאטה") followed by the sidebar button, so the button keeps one place whether the sidebar is open, folded or hidden (before, it was in the sidebar footer when open and in the top bar when folded); the sidebar sits under the bar and its own header is gone. The floating "חסר לי כאן" button is draggable by mouse, finger and arrow keys, snaps to the nearest screen edge, starts bottom-left in Hebrew (bottom-right in English), keeps its place per device in `localStorage` (`atlas:gap-fab`), stays clear of the top bar, the sidebar and the phone tab bar, and has "איפוס מיקום" in the accessibility panel. New files: `site/src/features/notebook/GapFab.tsx`, `site/src/features/prefs/fabPosition.ts` (and its unit test), `site/tests/shell-ui2.spec.ts`. The `Sidebar` props `brand` and `onToggle` are gone. No files renamed or removed. Visual baselines for desktop screens change (label `update-visual`).
+
+### Fixed
+- Sidebar icons overlapped on laptops (content2 UI2): the area links used `flex-1` inside a column, which collapsed their height to the icon size, so with the short-window row sizes the tiles touched. The links are now `w-full shrink-0`, and the row, gap and heading sizes follow the window height continuously (`sb-rows` in `tokens.css`) with a floor of one icon plus a hairline, so nothing overlaps at 1024 to 1920 px wide, any height, or when zoomed; a very short window scrolls the list instead.
+
 ## [0.10.0] - 2026-12-20
 
 Content only: three new modules on how modern systems are built (m51 build a system end to end, m52 architectures by system type, m53 analysing an existing system), 20 lessons, 10 design cases, 30 interview questions, lab 53, 8 library entries and 74 new glossary terms. No site code or screen changes; the only screen difference is content counts.
