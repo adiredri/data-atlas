@@ -1,0 +1,30 @@
+id: incident-report
+en: Incident report
+he: דוח אירוע
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- Incident record
+- Incident summary
+- דוח תקלה
+short: 'תיעוד תכליתי של אירוע תפעולי כפי שהתרחש: מה נפגע, מתי התחיל ונגמר, מה היתה ההשפעה, מה נעשה כדי לטפל ומה המצב. הוא עובדות ולא ניתוח של הסיבה.'
+example: 'אחרי שהריצה של 20:00 נעצרה בגלל שער האיכות כתב **דניאל עופר** (SRE) דוח אירוע של עמוד אחד: 9.1 אחוז פרמיות ריקות במערכת הפוליסות, Gold לא עודכן שעתיים, אין השפעה על תשלומים. **גיל נחום** (מפתח BI) קיבל אותו כדי להסביר למנהלים למה הדוחות ישנים. את סיבת השורש השאירו לחקירה נפרדת.'
+example_cast:
+- daniel-ofer
+- gil-nahum
+long: null
+lessons:
+- m75-l18
+see:
+- incident
+- postmortem
+- root-cause-analysis
+- on-call
+- sla
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,33 @@
+id: sttm
+en: Source-to-target mapping (STTM)
+he: מיפוי מקור ליעד
+kind: term
+domains:
+- product-management
+- modeling
+tier: 2
+icon: null
+aliases:
+- STTM
+- Source to target mapping
+- Data mapping document
+- מסמך מיפוי נתונים
+short: טבלה שמגדירה לכל שדה ביעד מאיפה הוא מגיע, איזו המרה או כלל עסקי עוברים עליו ומה קורה בערך חסר, כך שאפשר לבנות ולבדוק טעינה בלי לנחש.
+example: 'לפני בניית `payment_run_summary` ישבו **יובל נבון** (אנליסט עסקי) ו**אבי טל** (בקר) על טבלת מיפוי: העמודה `total_chargeback_deductions` נבנית מסכום `chargeback_deductions` ב-`fact_payments`. הם גילו שהאקסל הישן ספר גם חיובים חוזרים שעדיין לא שולמו, והפער תועד בטבלה כחריג מוסכם, ו**מתן ברק** (מהנדס דאטה) בנה את הטעינה לפיה.'
+example_cast:
+- yuval-navon
+- avi-tal
+- matan-barak
+long: null
+lessons:
+- m75-l7
+see:
+- data-dictionary
+- data-lineage
+- data-contract
+- reconciliation
+- business-analyst
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,30 @@
+id: meeting-minutes
+en: Meeting minutes
+he: סיכום פגישה
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- Minutes
+- Meeting notes
+- פרוטוקול
+short: 'מסמך קצר שנשלח אחרי פגישה: מי נכח, מה הוחלט, אילו פעולות נקבעו עם בעלים ותאריך, ומה נשאר פתוח. הוא התיעוד שאפשר לחזור אליו.'
+example: 'בוועדת ההיגוי של דצמבר סיכם **אלון דגן** (PMO) את הפגישה בעמוד אחד: שתי החלטות (להאריך את ההרצה המקבילה בשבוע ולדחות את הדוח לסוכנים), ארבע פעולות עם בעלים ותאריך, וסיכון חדש על זמינות של קרן. **נועה שפירא** (CFO) אישרה את הסיכום עד סוף היום, וכשבשבוע אחר כך התעורר ויכוח על התקציב, חזרו לשורת ההחלטה.'
+example_cast:
+- alon-dagan
+- noa-shapira
+long: null
+lessons:
+- m75-l12
+see:
+- steering-committee
+- action-item
+- adr
+- retrospective
+- status-report
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
