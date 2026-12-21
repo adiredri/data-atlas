@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: סכום העמלות החודשי ירד פתאום ב-3%, ואף אחד לא ידע מתי זה התחיל. **הדס לוין** (מהנדסת דאטה) ו**מתן ברק** (מהנדס דאטה) הריצו `git bisect` על 300 commits, ואחרי 9 צעדים מצאו את ה-commit שהחליף `>=` ב-`>` בסף הפיצוי.
+example_cast:
+- matan-barak
+- hadas-levin

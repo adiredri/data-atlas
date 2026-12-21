@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: בקשה שנכנסת מה-portal של הסוכנים עוברת דרך שירות העמלות ומשם לשירות החיובים, ולקוחות התלוננו שהיא איטית. **דניאל עופר** (DevOps) פתח את ה-trace של בקשה אחת וראה שמתוך 4 שניות, 3.2 הן קריאה לשירות החיובים. **ברק יוסף** (מהנדס Frontend) הבין שהאיטיות לא נמצאת במסך שלו.
+example_cast:
+- daniel-ofer
+- barak-yosef

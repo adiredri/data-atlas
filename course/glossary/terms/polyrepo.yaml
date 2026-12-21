@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'הפרויקט משתמש בשני מאגרים נפרדים: הפלטפורמה והאתר. **רעות אלפסי** (Tech lead) שמרה על הפרדה כדי שלצוות האתר לא תהיה הרשאה על קוד התשלומים, והסכימה לתאם גרסאות דרך קובץ נעילה.'
+example_cast:
+- nadav-eshel
+- reut-alfasi

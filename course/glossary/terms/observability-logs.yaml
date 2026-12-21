@@ -32,3 +32,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) דיווח שדוח הדאטה לא התעדכן. **דניאל עופר** (DevOps) בדק את שלושת העמודים: הלוג הראה ש-`gold_job` נכשל, המדד הראה שהריצה לא הסתיימה, וה-trace הראה את הקריאה שנתקעה.'
+example_cast:
+- daniel-ofer
+- gil-nahum

@@ -21,3 +21,7 @@ see:
 - cost-optimization
 status: ready
 verified: '2026-12-17'
+example: '**אבי טל** (Controller) ביקש לשמור קבצי תשלום חמש שנים לפי דרישות הביקורת. **טלי רגב** (FinOps) העבירה את הקבצים שמעל שנה למחלקת אחסון קרה, וכך האחסון זול, אבל שליפה לביקורת תיקח כמה שעות.'
+example_cast:
+- tali-regev
+- avi-tal

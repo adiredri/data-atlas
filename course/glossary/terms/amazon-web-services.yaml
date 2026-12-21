@@ -22,3 +22,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נועה שפירא** (CFO) שאלה בוועדת ההיגוי למה הפרויקט לא רץ על AWS. **טלי רגב** (FinOps) הציגה טבלת השוואה בין שירותים מקבילים: S3 מול ADLS, Glue מול Data Factory ו-Athena מול Synapse. **תמר גולדמן** (CTO) ענתה שה-Terraform של הפרויקט כבר כתוב ל-Azure, ולכן AWS נשאר רק אופציה להשוואת מחירים בעתיד.'
+example_cast:
+- noa-shapira
+- tali-regev
+- tamar-goldman

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) כתב ב-`scripts` סקריפט Bash שמריץ את `ruff`, `black` ו-`pytest` בסדר קבוע ויוצא עם `set -e` ברגע שאחד נכשל. **דניאל עופר** (DevOps) קורא לאותו סקריפט גם מה-workflow, כך שהפקודות המקומיות והאוטומטיות זהות.'
+example_cast:
+- eitan-koren
+- daniel-ofer

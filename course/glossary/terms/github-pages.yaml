@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**שיר עמית** (חוקרת UX) רצתה לפרסם את תוצאות מחקר המשתמשים כאתר קטן. **ברק יוסף** (מהנדס Frontend) פרס אותו ב-GitHub Pages מתוך המאגר, והזהיר שיש מגבלות על גודל ותעבורה ושאין בו נתונים רגישים.'
+example_cast:
+- shir-amit
+- barak-yosef

@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: '**גלי צור** (QA) הציעה להריץ בדיקת חוזה כבר ב-PR ולא לחכות לסביבת staging. **רעות אלפסי** (Tech lead) ראתה שעמודה שנמחקה נתפסה בשבע דקות, בזמן הסקירה, ולא בלילה כשצוות הדאטה ראה את הצינור נופל.'
+example_cast:
+- gali-tzur
+- reut-alfasi

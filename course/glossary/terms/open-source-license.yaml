@@ -26,3 +26,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**רעות אלפסי** (Tech lead) רצתה לפרסם את מאגר הקורס כקוד פתוח. **שירה אלון** (יועצת משפטית) בדקה שהחבילות הנוספות תואמות, ובחרה ברישיון MIT, כי GPL היה מחייב כל מי שמשתמש בקוד לפתוח את הנגזרות שלו.'
+example_cast:
+- shira-alon
+- reut-alfasi

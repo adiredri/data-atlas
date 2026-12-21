@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**מתן ברק** (מהנדס דאטה) ניקה את `requirements-dev.txt` והוסיף רק מה שבאמת בשימוש. **איתן קורן** (מהנדס פלטפורמה) נעל את הגרסאות בקובץ, כדי שה-CI של יום שלישי יתקין בדיוק מה שהותקן אצל מתן ביום ראשון.'
+example_cast:
+- matan-barak
+- eitan-koren

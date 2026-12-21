@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**איתן קורן** (מהנדס פלטפורמה) הראה ב-demo ש-`uv pip install` מתקין את `requirements-dev.txt` ב-12 שניות במקום דקה. **מתן ברק** (מהנדס דאטה) התלהב, אבל הוחלט להשאיר את הכלים הנוכחיים עד שיעברו גם את ה-CI.'
+example_cast:
+- eitan-koren
+- matan-barak
