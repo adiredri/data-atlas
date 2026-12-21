@@ -1,0 +1,26 @@
+id: strategy-pattern
+en: Strategy pattern
+he: דפוס Strategy
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- strategy
+short: מגדירים משפחה של אלגוריתמים באותה חתימה ובוחרים ביניהם בזמן ריצה, כך שהקוד הקורא לא משתנה. בפייתון לרוב זו פונקציה שמועברת כפרמטר.
+lessons:
+- m61-l5
+see:
+- open-closed-principle
+- factory-pattern
+- composition-over-inheritance
+- dependency-injection
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: '**נועה שפירא** (CFO) ביקשה חוק עמלה חדש לדרגת Platinum, ו-**הדס לוין** (מהנדסת דאטה) כתבה אותו כפונקציה נוספת באותה חתימה כמו `renewal_rate`, בלי לשנות את `compute_commission`. **אבי טל** (בקר) בדק את החוק בדוח ההתאמות לפני ההפעלה.'
+example_cast:
+- noa-shapira
+- hadas-levin
