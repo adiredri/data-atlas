@@ -145,7 +145,7 @@
     - "העברת שרביט כתובה"
     - "שיפור ה-runbook אחרי חזרה של תקלה"
   skills: [career, observability]
-  terms: [handover, incident-commander]
+  terms: [handover, on-call]
   lessons: [m41-l3]
   verified: "2026-12-21"
 - id: iq-behav-27
