@@ -1,38 +1,50 @@
 lesson: m56-l6
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: עשיתם `git reset --hard HEAD~3` ומתחרטים. מה הצעד הראשון?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: לרוץ `git gc` כדי לנקות את המצב.
+    correct: false
+    explain: לא נכון. gc יכול להסיר בדיוק את מה שרוצים להחזיר, ולכן לא מריצים אותו כשצריך להציל.
+  - text: לעשות clone חדש מהשרת.
+    correct: false
+    explain: לא נכון. ה-commits שלא נדחפו קיימים רק במאגר המקומי, ו-clone חדש לא יכיל אותם.
+  - text: '`git reflog`, ואז `git reset --hard ORIG_HEAD` או `git branch rescue HEAD@{1}`.'
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
-    correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
-    correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: נכון. ה-reflog רושם את מיקום HEAD לפני הפעולה, וה-commits עדיין בדיסק עד שגם gc יסיר אותם.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: מה לא ניתן להחזיר בעזרת reflog או fsck?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: ענף שנמחק עם `branch -D`.
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: אפשר, כל עוד ה-commit עדיין ב-reflog או בדיסק. מחפשים את ה-SHA ויוצרים ענף.
+  - text: commit שהוחלף ב-`--amend`.
+    correct: false
+    explain: אפשר. ה-commit הישן נשאר ב-reflog כ-`HEAD@{1}`.
+  - text: שינוי בקובץ שלא עשיתם לו `git add` ולא `commit`, שנדרס ב-`reset --hard`.
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
-    correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: נכון. Git מעולם לא שמר אותו כאובייקט, ולכן אין מה לשחזר. אם הוא נוסף עם `git add`, יש blob תלוי.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: מפתח API נדחף ל-main לפני שעה. מה הצעד הראשון?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: להריץ `git filter-repo` ולדחוף בכוח.
+    correct: false
+    explain: לא נכון. ניקוי היסטוריה לא מבטל סוד שכבר הועתק, ולכן הוא לא הצעד הראשון.
+  - text: להחליף את הסוד ולבטל את הישן אצל הספק.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. זה הצעד היחיד שמבטל את הסיכון. אחריו מחליטים אם ולאיך לנקות את ההיסטוריה.
+  - text: למחוק את הקובץ ב-commit חדש.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: לא נכון. הקובץ נשאר בהיסטוריה ובכל clone, ולכן זה לא מסיר את הסוד.
+- id: q4
+  q: מה ההבדל המעשי בין `git filter-repo` ל-`git filter-branch`?
+  options:
+  - text: filter-repo משכתב רק את הענף הנוכחי.
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: לא נכון. שניהם יכולים לשכתב את כל ההיסטוריה, וההבדל הוא באמינות ובמהירות.
+  - text: filter-repo מהיר ובטוח יותר, ותיעוד Git ממליץ עליו על פני filter-branch, שיש בו מלכודות רבות.
+    correct: true
+    explain: נכון. filter-repo הוא כלי חיצוני, ועובד על clone טרי, ומסיר את origin כדי שלא תדחפו בטעות.
+  - text: filter-branch שומר את המזהים, ו-filter-repo משנה אותם.
+    correct: false
+    explain: לא נכון. שניהם משכתבים commits ולכן משנים את המזהים.

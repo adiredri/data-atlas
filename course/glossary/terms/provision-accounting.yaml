@@ -1,0 +1,29 @@
+id: provision-accounting
+en: Provision
+he: הפרשה
+kind: term
+domains:
+- finance
+- insurance
+tier: 2
+icon: null
+aliases:
+- provision
+- provision_accounting
+- הפרשה
+- הפרשות
+short: סכום שנרשם כהוצאה היום עבור התחייבות עתידית שסביר שתיווצר ושאפשר להעריך. כך ההוצאה מוכרת בתקופה שבה נוצר המקור שלה.
+long: null
+lessons: []
+see:
+- accrual-accounting
+- bad-debt
+- technical-reserves
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפי כלל ה-chargeback בתוך 90 יום, **קרן חזן** (חשבת עמלות) רושמת מדי חודש הפרשה של 2% מהעמלות החדשות. **אבי טל** (Controller) משווה אותה לחזרות בפועל, וכשהן עלו ל-3% הוא הגדיל את ההפרשה.
+example_cast:
+- keren-hazan
+- avi-tal

@@ -1,0 +1,25 @@
+id: operating-leverage
+en: Operating leverage
+he: מינוף תפעולי
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- operating_leverage
+- מינוף תפעולי
+short: עד כמה הרווח התפעולי רגיש לשינוי בהכנסות. ככל שיש יותר עלויות קבועות, שינוי קטן במכירות יוצר שינוי גדול ברווח.
+long: null
+lessons: []
+see:
+- fixed-vs-variable-costs
+- financial-leverage
+- break-even-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לצוות הדאטה ולפלטפורמה עלויות קבועות גבוהות, ולכן כל סוכנות שמצטרפת מגדילה את הרווח יותר מכפי שהיא מגדילה את העלות. **רותם אשכנזי** (FP&A) הראתה לוועדת ההיגוי שגידול של 10% בהכנסות מעלה את הרווח התפעולי ב-22%.
+example_cast:
+- rotem-ashkenazi

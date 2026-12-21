@@ -1,0 +1,27 @@
+id: pipeline-coverage
+en: Pipeline coverage
+he: כיסוי צנרת
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- pipeline_coverage
+- כיסוי צנרת
+- pipeline coverage ratio
+short: ערך הצנרת הפתוחה של המכירות חלקי היעד ברבעון. יחס של פי 3 עד פי 4 נחשב מקובל, כי חלק מההזדמנויות לא ייסגרו.
+long: null
+lessons: []
+see:
+- win-rate
+- sales-funnel
+- forecast
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כדי להגיע ליעד של 2 מיליון ₪ בגיוס סוכנויות חדשות, **סיוון עמר** (Account Executive) צריכה צנרת של לפחות 6 מיליון. **רותם אשכנזי** (FP&A) ראתה שהיא עומדת על 4.2 והזהירה את ההנהלה.
+example_cast:
+- sivan-amar
+- rotem-ashkenazi

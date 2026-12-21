@@ -36,6 +36,7 @@ github_checks:
   hint_he: תיקיית .github/ שייכת ל-Dana.
 explanation: 'CODEOWNERS מחבר בין נתיבים לאנשים: כשה-PR נוגע בקבצים שלהם, GitHub מבקש מהם ביקורת, ואם מפעילים "Require review from Code Owners" גם אי אפשר למזג בלעדיהם. הכלל האחרון שמתאים קובע, ולכן שמים את הכלל הכללי (`*`) ראשון. בעלים יכול להיות אדם או צוות (`@org/team`), והצוות עדיף כי הוא לא תלוי באדם אחד.'
 interviewer_checks: שאלו מה קורה כשקובץ משויך לבעלים שאין לו הרשאת כתיבה, ואיך מונעים שה-CODEOWNERS עצמו יעודכן בלי ביקורת.
-lessons: []
+lessons:
+- m55-l1
 verified: '2026-12-21'
 status: ready

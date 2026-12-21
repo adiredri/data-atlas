@@ -1,0 +1,27 @@
+id: variance-analysis
+en: Variance analysis
+he: ניתוח סטיות
+kind: term
+domains:
+- finance
+tier: 1
+icon: null
+aliases:
+- variance_analysis
+- ניתוח סטיות
+- variance report
+short: 'השוואה בין מה שתוכנן למה שקרה בפועל, וחיפוש הסיבה לכל פער מהותי: מחיר, כמות, שיעור או תזמון.'
+long: null
+lessons: []
+see:
+- budget-vs-actual
+- forecast-vs-budget
+- root-cause-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'העמלות ברבעון שני יצאו 420 אלף ₪ מעל התחזית. **רותם אשכנזי** (FP&A) פירקה את הסטייה לשלושה גורמים: מכירות חדשות, בונוס מדרגת Gold שהופעל מוקדם, ורישום כפול של פוליסה אחת. את הרישום הכפול העבירה ל**מתן ברק** (Data Engineer) לתיקון.'
+example_cast:
+- rotem-ashkenazi
+- matan-barak

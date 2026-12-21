@@ -1,0 +1,66 @@
+id: git-041
+lang: git
+title_he: ביטול מיזוג שכבר נכנס, בלי לשכתב היסטוריה
+difficulty: hard
+topics:
+- git-revert
+- merge-commit
+interview: true
+roles:
+- engineer
+- platform
+- architect
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c feature
+  echo "new" > feature.py
+  git add feature.py
+  git commit -m "Add feature file"
+  git switch main
+  echo "work" > main.py
+  git add main.py
+  git commit -m "Main work"
+  git merge feature --no-ff -m "Merge feature"
+  echo "text" > docs.md
+  git add docs.md
+  git commit -m "Add docs after merge"
+prompt: 'הענף `feature` מוזג ל-`main` (קומיט `Merge feature`), ואחריו נוסף קומיט תיעוד. התברר ש-`feature` שבור. בטלו את המיזוג עם קומיט ביטול חדש, בלי `reset` ובלי לאבד את קומיט התיעוד. רמז: למיזוג יש שני הורים, ו-Git צריך לדעת איזה מהם נשמר.'
+hints:
+- המיזוג הוא `HEAD~1`.
+- '`git revert` על קומיט מיזוג דורש `-m` (mainline): מספר ההורה שנשמר.'
+- 'ההורה הראשון הוא `main`: `git revert -m 1 HEAD~1 --no-edit`.'
+solution: |
+  git revert -m 1 HEAD~1 --no-edit
+git_checks:
+- type: file
+  path: feature.py
+  at: head
+  exists: false
+  hint_he: feature.py לא אמור להיות ב-HEAD אחרי הביטול.
+- type: file
+  path: docs.md
+  at: head
+  hint_he: קומיט התיעוד צריך להישאר.
+- type: file
+  path: main.py
+  at: head
+  hint_he: העבודה של main צריכה להישאר.
+- type: contains_commit
+  ref: main
+  message: Revert "Merge feature"
+  hint_he: צריך להיות קומיט ביטול חדש.
+- type: not_used
+  command: git reset
+  hint_he: בלי reset.
+explanation: ביטול מיזוג הוא "מחיקת תוצאות המיזוג". אם תמזגו שוב את `feature` אחרי התיקון, Git ידלג על הקומיטים שכבר "נכנסו", ולכן קודם מבטלים את ה-revert (revert של ה-revert) ורק אחר כך ממזגים. זו אחת המלכודות המפורסמות ב-Git.
+interviewer_checks: בודק את ההבנה של mainline ואת מלכודת המיזוג החוזר.
+lessons:
+- m56-l2
+- m56-l6
+verified: '2026-12-21'
+status: ready

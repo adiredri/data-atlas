@@ -1,0 +1,28 @@
+id: solvency-ratio
+en: Solvency ratio
+he: יחס כושר פירעון
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- solvency_ratio
+- יחס כושר פירעון
+- solvency margin
+- יחס כושר פירעון כלכלי
+short: ההון העצמי הכשיר של מבטחת חלקי ההון הנדרש ממנה לפי הרגולציה. ערך מעל 100% אומר שיש לה כרית מעבר למינימום הנדרש.
+long: null
+lessons: []
+see:
+- risk-based-capital
+- solvency-ii
+- capital-market-authority
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: יחס כושר הפירעון של החברה עמד על 138% מול יעד פנימי של 130%. **נועה שפירא** (CFO) הציגה לדירקטוריון שגידול בעמלות מעיק על המדד, ו**אדיר** (CEO) ביקש לדעת כמה אפשר לגדול לפני שיורד מתחת ליעד.
+example_cast:
+- noa-shapira
+- adir

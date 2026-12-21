@@ -1,0 +1,27 @@
+id: customer-retention-rate
+en: Customer retention rate
+he: שיעור שימור לקוחות
+kind: term
+domains:
+- kpis
+tier: 1
+icon: null
+aliases:
+- customer_retention_rate
+- שיעור שימור לקוחות
+- CRR
+short: אחוז הלקוחות שנשארו אחרי תקופה, בלי לספור לקוחות חדשים שהצטרפו בה. משלים את שיעור הנטישה.
+long: null
+lessons: []
+see:
+- retention
+- churn-rate
+- retention-cohort
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: מתוך 1,200 סוכנים בתחילת השנה נשארו 1,056 בסופה, כלומר שיעור שימור של 88%. **משה ביטון** (Agency Manager) הציג את המספר בישיבת ההנהלה, ו**ליאור פרץ** (Data Product Manager) הוסיף אותו לדשבורד הרבעוני.
+example_cast:
+- moshe-biton
+- lior-peretz

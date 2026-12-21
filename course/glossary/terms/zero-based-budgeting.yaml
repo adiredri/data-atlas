@@ -1,0 +1,27 @@
+id: zero-based-budgeting
+en: Zero-based budgeting
+he: תקצוב מבוסס אפס
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- zero_based_budgeting
+- ZBB
+- תקצוב מבוסס אפס
+short: שיטת תקצוב שבה כל סעיף מתחיל מאפס ונדרש להצדיק את עצמו מחדש בכל מחזור, במקום לעדכן את התקציב של השנה שעברה באחוזים.
+long: null
+lessons: []
+see:
+- budget
+- forecast-vs-budget
+- cost-center
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בהכנת תקציב השנה ביקשה **נועה שפירא** (CFO) מכל ראשי התחומים לפתוח מאפס. **עידו מלכה** (Head of Data) נאלץ להצדיק כל אחד מ-14 הדשבורדים התפעוליים, ושלושה מהם שהשתמשו בהם פחות מפעם בחודש נמחקו מהתקציב.
+example_cast:
+- noa-shapira
+- ido-malka

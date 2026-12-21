@@ -1,0 +1,27 @@
+id: grr
+en: Gross revenue retention (GRR)
+he: שימור הכנסה גולמי (GRR)
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- GRR
+- gross revenue retention
+- שימור הכנסה גולמי
+- gross retention
+short: אחוז ההכנסה החוזרת שנשארה מלקוחות קיימים אחרי ביטולים והקטנות, בלי לספור הרחבות. לא יכול לעלות על 100%.
+long: null
+lessons: []
+see:
+- nrr
+- revenue-churn
+- customer-retention-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'ה-GRR של רישיונות הפורטל עמד על 92%: מכל מאה שקל שנחתמו לפני שנה נשארו 92 אחרי ביטולים. **ירדן מור** (Customer Success) הציגה ש-6 מתוך 8 הנקודות האבודות באו מסוכנויות קטנות שנטשו אחרי תקלה בדוח העמלות.'
+example_cast:
+- yarden-mor

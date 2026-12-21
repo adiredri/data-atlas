@@ -1,0 +1,28 @@
+id: balance-sheet
+en: Balance sheet
+he: מאזן
+kind: term
+domains:
+- finance
+tier: 1
+icon: null
+aliases:
+- balance_sheet
+- מאזן
+- statement of financial position
+short: דוח שמציג בנקודת זמן אחת מה יש לחברה (נכסים), מה היא חייבת (התחייבויות) ומה שייך לבעלים (הון עצמי). נכסים שווים תמיד להתחייבויות ועוד הון עצמי.
+long: null
+lessons: []
+see:
+- profit-and-loss
+- cash-flow
+- retained-earnings
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסגירת הרבעון הציג **אבי טל** (Controller) ל**נועה שפירא** (CFO) מאזן שבו 4.2 מיליון ₪ של עמלות סוכנים שטרם שולמו מופיעים כהתחייבות, והמזומן שמולן בצד הנכסים. נועה ביקשה שהסכום ייבדק מול `agent_commission_summary` לפני החתימה. **קרן חזן** (חשבת עמלות) מצאה פער של 12 אלף ₪ שנסגר בסקירת איכות הנתונים.
+example_cast:
+- avi-tal
+- noa-shapira
+- keren-hazan

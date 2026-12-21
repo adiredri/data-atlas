@@ -1,0 +1,26 @@
+id: quota-attainment
+en: Quota attainment
+he: עמידה ביעד מכירות
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- quota_attainment
+- עמידה ביעד מכירות
+- attainment
+short: אחוז היעד האישי או הצוותי שהושג בפועל. נפוץ בחישוב בונוסים ובהערכת ביצועי מכירות.
+long: null
+lessons: []
+see:
+- win-rate
+- commission
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**משה ביטון** (Agency Manager) עוקב אחרי עמידה ביעד של כל סוכן. סוכן שהגיע ל-110% של יעד המכירות עבר מדרגת Silver ל-Gold, וסוכן שעמד על 60% קיבל שיחת תמיכה ממנו.'
+example_cast:
+- moshe-biton

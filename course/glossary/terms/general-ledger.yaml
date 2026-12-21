@@ -1,0 +1,28 @@
+id: general-ledger
+en: General ledger
+he: ספר ראשי
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- general_ledger
+- GL
+- ספר ראשי
+- ספר חשבונות
+short: הרישום המרכזי של כל התנועות הכספיות של החברה, מקובצות לפי חשבון. כל הדוחות הכספיים נבנים ממנו.
+long: null
+lessons: []
+see:
+- chart-of-accounts
+- double-entry-bookkeeping
+- reconciliation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**קרן חזן** (חשבת עמלות) מצליבה כל חודש את סך העמלות ב-`fact_commission_transactions` מול הרישום בספר הראשי. כשהפער חצה 500 ₪, **מתן ברק** (Data Engineer) איתר שורה שנדחתה בשלב ההכנסה ושלח אותה לתיקון.'
+example_cast:
+- keren-hazan
+- matan-barak

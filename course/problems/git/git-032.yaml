@@ -1,0 +1,63 @@
+id: git-032
+lang: git
+title_he: היסטוריה חדשה בענף docs עם symbolic-ref
+difficulty: medium
+topics:
+- git-ref
+- git-index
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "Commissions" > README.md
+  git add README.md
+  git commit -m "Start"
+  echo "Documentation" > docs.md
+prompt: 'רוצים ענף `docs` עם היסטוריה משלו, בלי הורה: הקומיט הראשון שלו הוא `Start docs` ומכיל רק את `docs.md`. אל תשתמשו ב-`--orphan`. הפנו את HEAD לענף שעוד לא קיים עם `git symbolic-ref`, ושימו לב: האינדקס לא משתנה כשמזיזים את HEAD, ולכן `README.md` עוד שם. `main` צריך להישאר כמו שהוא.'
+hints:
+- '`git symbolic-ref HEAD refs/heads/docs` מצביע את HEAD על ענף ריק.'
+- האינדקס עדיין מחזיק את `README.md`. הוציאו אותו מהאינדקס בלבד עם `git rm --cached`.
+- אחר כך `git add docs.md` ו-commit.
+solution: |
+  git symbolic-ref HEAD refs/heads/docs
+  git rm --cached README.md
+  git add docs.md
+  git commit -m "Start docs"
+git_checks:
+- type: parents
+  ref: docs
+  count: 0
+  hint_he: הקומיט הראשון של docs צריך להיות בלי הורה.
+- type: log
+  ref: docs
+  messages:
+  - Start docs
+  hint_he: בענף docs צריך להיות קומיט אחד בשם Start docs.
+- type: file
+  path: docs.md
+  at: docs
+  hint_he: docs.md צריך להיות בקומיט.
+- type: file
+  path: README.md
+  at: docs
+  exists: false
+  hint_he: README.md לא אמור להיות בענף docs.
+- type: log
+  ref: main
+  messages:
+  - Start
+  hint_he: main לא אמור להשתנות.
+- type: used
+  command: git symbolic-ref
+  hint_he: צריך להשתמש ב-symbolic-ref.
+explanation: HEAD הוא קובץ שמצביע על ענף. כשמצביעים אותו על שם שלא קיים, הקומיט הבא הופך לשורש חדש. האינדקס והקבצים לא זזים, ולכן צריך לנקות ידנית את מה שלא שייך. זה בדיוק מה ש-`git switch --orphan` עושה בשבילכם.
+interviewer_checks: בודק הבנה של HEAD כמצביע ושל האינדקס כאזור נפרד מהענף.
+lessons:
+- m56-l1
+verified: '2026-12-21'
+status: ready

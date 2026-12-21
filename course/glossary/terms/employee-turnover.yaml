@@ -1,0 +1,28 @@
+id: employee-turnover
+en: Employee turnover rate
+he: שיעור תחלופת עובדים
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- employee_turnover
+- שיעור תחלופת עובדים
+- turnover rate
+- תחלופה
+short: אחוז העובדים שעזבו את הארגון בתקופה מתוך הממוצע שהיה בה. תחלופה גבוהה מעידה על בעיות תרבות או שכר ויקרה מאוד לחברה.
+long: null
+lessons: []
+see:
+- headcount
+- enps
+- hiring-plan
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: תחלופת העובדים בצוות הנדסת הדאטה עמדה על 18%, כפול מהיעד. **הילה פרץ** (HR) הציגה שכל עזיבה עולה כחצי שנת שכר, ו**עידו מלכה** (Head of Data) הסכים להקדים סבב שכר.
+example_cast:
+- hila-peretz
+- ido-malka

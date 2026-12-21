@@ -1,0 +1,27 @@
+id: roe
+en: Return on equity (ROE)
+he: תשואה על ההון העצמי (ROE)
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- ROE
+- return on equity
+- תשואה על ההון העצמי
+short: הרווח הנקי חלקי ההון העצמי. מראה כמה רווח הניבה כל שקל שהבעלים השקיעו או השאירו בחברה.
+long: null
+lessons: []
+see:
+- roic
+- financial-leverage
+- retained-earnings
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-ROE של החברה עמד על 12%, ו**נועה שפירא** (CFO) הראתה ל**אדיר** (CEO) שהוא בא בעיקר מהמינוף ולא מעליית הרווחיות. השניים סיכמו שהיעד הבא יתמקד בשיפור המרווח התפעולי.
+example_cast:
+- noa-shapira
+- adir
