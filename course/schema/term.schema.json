@@ -27,12 +27,26 @@
       "pattern": "^[a-z0-9_/-]+\\.md$"
     },
     "lessons": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/lessonId" } },
+    "example": {
+      "description": "A concrete scenario in Hebrew, 2-4 sentences, with a named person, a role, a number or artifact and a meeting, set in the insurance commissions organisation (see course/AUTHORING-examples.md). Markdown-lite: **bold** and `code` only.",
+      "$ref": "common.schema.json#/$defs/hebrewText",
+      "minLength": 60,
+      "maxLength": 700
+    },
+    "example_cast": {
+      "description": "ids from course/org/people.yaml of the people who appear in `example` (membership is checked by the validator).",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/termId" }
+    },
     "see": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/termId" } },
     "in_project": { "type": "boolean" },
     "used_by_site": { "type": "boolean" },
     "status": { "enum": ["ready", "stub"] },
     "verified": { "$ref": "common.schema.json#/$defs/date" }
   },
+  "dependentRequired": { "example_cast": ["example"] },
   "allOf": [
     {
       "description": "A ready entry carries a verification date and is not an empty shell.",

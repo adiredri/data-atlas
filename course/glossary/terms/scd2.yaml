@@ -26,3 +26,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בסטנד-אפ של יום ראשון הראה **מתן ברק** (מהנדס דאטה) שסוכן שדרגתו עלתה ל-Gold מופיע בשתי שורות ב-`dim_agent`: אחת עם `effective_end_date` בסוף מרץ והשנייה עם `is_current = true`. **רותם אשכנזי** (FP&A) שאלה למה סך העמלות של מרץ לא קפץ אחרי העלאת הדרגה. מתן הסביר שכל עסקה נקשרת לשורה שהייתה תקפה בתאריך שלה, ולכן מרץ נשאר בשיעור הישן ורק אפריל מחושב בשיעור החדש.'
+example_cast:
+- matan-barak
+- rotem-ashkenazi

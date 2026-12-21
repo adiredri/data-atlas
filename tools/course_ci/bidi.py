@@ -26,6 +26,8 @@ def user_strings(c: Content) -> Iterator[tuple[str, str, str]]:
         if isinstance(d.data, dict):
             yield c.rel(d.path), str(d.data.get("short", "")), "plain"
             yield c.rel(d.path), str(d.data.get("he", "")), "plain"
+            if d.data.get("example"):
+                yield c.rel(d.path), str(d.data["example"]), "plain"
     for lid, les in c.lessons.items():
         f = les.front
         yield c.rel(les.path), str(f.get("title_he", "")), "plain"

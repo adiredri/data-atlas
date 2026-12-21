@@ -29,9 +29,13 @@ def load_content(root: Path) -> Content:
 
 
 def validate(
-    root: Path, only: list[str] | None = None, enforce_coverage: bool = False
+    root: Path,
+    only: list[str] | None = None,
+    enforce_coverage: bool = False,
+    require_examples: str = "",
 ) -> tuple[Content, dict | None]:
     c = load_content(root)
+    c.require_examples = require_examples
     for name, fn in CHECKS.items():
         if only and name not in only:
             continue
@@ -54,6 +58,11 @@ def main(argv: list[str] | None = None) -> int:
         "--enforce-coverage",
         action="store_true",
         help="fail when a significant repo file is not linked",
+    )
+    v.add_argument(
+        "--require-examples",
+        choices=["tier12", "all"],
+        help="final gate: a term without `example` is an error (tier 1-2 terms, or every term)",
     )
     v.add_argument("--strict", action="store_true", help="treat warnings as errors")
     v.add_argument("--coverage-json", help="write the coverage report to this file")
@@ -81,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "validate":
-        c, cov = validate(Path(args.root), args.only, args.enforce_coverage)
+        c, cov = validate(Path(args.root), args.only, args.enforce_coverage, args.require_examples or "")
         for f in sorted(c.findings, key=lambda f: (f.severity != ERROR, f.check, f.where)):
             print(f)
         errors = sum(f.severity == ERROR for f in c.findings)
