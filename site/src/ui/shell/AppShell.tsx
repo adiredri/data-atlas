@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKe
 import { cn } from '../cn';
 import { useDevice } from '../device';
 import { OfflineBar } from '../OfflineBar';
-import { Sidebar, SidebarToggle, SkipLink, TabBar, TopBar, type NavItem, type Tone } from './Nav';
+import { ShellBrand, Sidebar, SkipLink, TabBar, TopBar, type NavItem, type Tone } from './Nav';
 
 const KEY = 'atlas:sidebar';
 const MIN = 224;
@@ -72,6 +72,19 @@ export function AppShell({
   const [peek, setPeek] = useState(false);
   const [dragging, setDragging] = useState(false);
   const sbRef = useRef<HTMLDivElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+
+  // the top bar spans the whole width and the sidebar sits under it: the sidebar sticks below the bar, whose height follows the text size
+  useEffect(() => {
+    const shell = shellRef.current;
+    const bar = shell?.querySelector<HTMLElement>('[data-topbar]');
+    if (!shell || !bar || typeof ResizeObserver === 'undefined') return;
+    const set = () => shell.style.setProperty('--topbar-h', `${bar.getBoundingClientRect().height}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, [desktop]);
 
   useEffect(() => {
     if (embedded) return;
@@ -164,13 +177,26 @@ export function AppShell({
     />
   );
 
+  const bar = (
+    <TopBar
+      leading={desktop ? <ShellBrand collapsed={rail} onToggle={toggle} /> : undefined}
+      onSearch={onSearch}
+      actions={topActions}
+      scrolled={scrolled}
+      title={pageTitle}
+      brandOnPhone={!desktop}
+      className={desktop ? 'col-span-full' : undefined}
+    />
+  );
+
   return (
     <div
+      ref={shellRef}
       data-shell={desktop ? 'desktop' : 'phone'}
-      style={desktop ? ({ '--sbw': `${(narrow && !embedded ? 76 : width) / 16}rem` } as React.CSSProperties) : undefined}
+      style={desktop ? ({ '--sbw': `${(narrow && !embedded ? 76 : width) / 16}rem`, '--topbar-h': '3.75rem' } as React.CSSProperties) : undefined}
       className={cn(
         'bg-bg text-t1',
-        desktop ? 'grid grid-cols-[var(--sbw)_minmax(0,1fr)]' : 'flex flex-col',
+        desktop ? 'grid grid-cols-[var(--sbw)_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]' : 'flex flex-col',
         desktop && !dragging && 'motion-layer transition-[grid-template-columns]',
         dragging && 'cursor-col-resize select-none',
         embedded ? 'relative h-full min-h-0 overflow-hidden' : 'min-h-dvh',
@@ -178,18 +204,18 @@ export function AppShell({
       )}
     >
       {!embedded && <SkipLink />}
+      {bar}
       {desktop && (
-        // the grid cell paints the sidebar's surface for the full page height; the sidebar inside it sticks to the window
-        <div ref={sbRef} className={cn('relative z-20 border-e border-bd bg-glass', embedded && 'h-full overflow-y-auto')}>
+        // the grid cell paints the sidebar's surface for the full page height; the sidebar inside it sticks under the top bar
+        <div ref={sbRef} className={cn('relative border-e border-bd bg-glass', overlay ? 'z-60' : 'z-20', embedded && 'h-full overflow-y-auto')}>
           <Sidebar
             items={sidebarItems}
             activeId={activeId}
             footer={rail ? (collapsedFooter ?? sidebarFooter) : sidebarFooter}
             collapsed={rail}
-            onToggle={toggle}
             onItemClick={() => (rail ? (narrow ? setPeek(true) : save({ ...state, collapsed: false })) : overlay && setPeek(false))}
             className={cn(
-              embedded ? 'h-full' : 'sticky top-0 h-dvh',
+              embedded ? 'h-full' : 'sticky top-(--topbar-h) h-[calc(100dvh-var(--topbar-h))]',
               overlay && 'absolute inset-y-0 inset-s-0 z-60 w-64 shadow-3',
               overlay && 'bg-s1',
             )}
@@ -198,9 +224,8 @@ export function AppShell({
           </Sidebar>
         </div>
       )}
-      {overlay && <div aria-hidden="true" onClick={() => setPeek(false)} className="fixed inset-0 z-50 bg-scrim animate-fade-in" />}
+      {overlay && <div aria-hidden="true" onClick={() => setPeek(false)} className="fixed inset-x-0 bottom-0 top-(--topbar-h) z-50 bg-scrim animate-fade-in" />}
       <div className={cn('flex min-w-0 flex-col', embedded && 'h-full min-h-0 overflow-y-auto')}>
-        <TopBar leading={desktop && rail ? <SidebarToggle collapsed onToggle={toggle} /> : undefined} onSearch={onSearch} actions={topActions} scrolled={scrolled} title={pageTitle} brandOnPhone={!desktop} />
         {!embedded && <OfflineBar />}
         {/* the embedded preview is not a page: no landmark and no skip target, so a page never has two */}
         {embedded ? (

@@ -12,6 +12,10 @@
       "description": "Lifecycle colour from the design tokens.",
       "enum": ["entry", "source", "ingestion", "storage", "processing", "serving", "career"]
     },
+    "academy": {
+      "description": "Optional. The academy this module belongs to: sql and python modules are shown on their academy page (and under the path's topic switch) instead of on the path map; git modules are shown in both. A module without this field is a normal path module.",
+      "enum": ["sql", "python", "git"]
+    },
     "coverage": {
       "description": "full: the repo implements it. part: the repo implements part of it. theory: not in the repo, taught as theory plus a lab.",
       "enum": ["full", "part", "theory"]
