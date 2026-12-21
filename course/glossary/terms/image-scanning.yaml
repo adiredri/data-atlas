@@ -1,0 +1,31 @@
+id: image-scanning
+en: Image vulnerability scanning
+he: סריקת פגיעויות ב-image
+kind: term
+domains:
+- security
+- devops
+tier: 3
+icon: null
+aliases:
+- image scan
+- container scanning
+- image_scanning
+short: 'בדיקה אוטומטית של ה-image: מחלצת את רשימת החבילות, משווה לבסיסי פגיעויות ידועות ומחזירה ממצאים עם חומרה ותיקון. חייבת לחזור גם אחרי הבנייה.'
+long: null
+lessons:
+- m59-l5
+see:
+- vulnerability-scanning
+- sbom
+- devsecops
+- base-image
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת התכנון **עדי וקנין** (מהנדס אבטחה) הציע לסרוק בכל בנייה וגם פעם בשבוע, והראה שממצא קריטי יכול להופיע בחבילה בלי ש-image השתנה. **איתן קורן** (מהנדס פלטפורמה) קבע שער שנכשל על חומרה HIGH ומעלה שיש לה תיקון, ו**יעל דיין** (CISO) אישרה חריגים רק עם תאריך תפוגה.
+example_cast:
+- adi-vaknin
+- eitan-koren
+- yael-dayan

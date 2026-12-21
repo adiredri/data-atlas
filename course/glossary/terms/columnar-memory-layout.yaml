@@ -1,0 +1,32 @@
+id: columnar-memory-layout
+en: Columnar memory layout
+he: פריסת זיכרון עמודתית
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- arrow memory layout
+- validity bitmap
+- columnar_memory_layout
+- פורמט זיכרון עמודתי
+short: 'הדרך שבה Arrow מסדרת עמודה בזיכרון: מאגר נתונים רציף, ומאגר נפרד (validity bitmap) שמסמן אילו
+  ערכים הם null, ובטקסט גם מאגר היסטים.'
+long: library/columnar-memory-layout.md
+example: 'בסטנד-אפ היומי **הדס לוין** (מהנדסת דאטה) שאלה למה סכום של עמודה אחת בקובץ של 30 עמודות כל כך מהיר. **מתן ברק** (מהנדס דאטה) צייר על הלוח: כל עמודה שמורה ברצף אחד בזיכרון, ולכן סכום `net` עובר על רצף אחד ולא נוגע ב-29 העמודות האחרות.'
+example_cast:
+- hadas-levin
+- matan-barak
+lessons:
+- m37-l4
+see:
+- columnar-storage
+- memory-layout
+- apache-arrow
+- zero-copy
+- row-oriented-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

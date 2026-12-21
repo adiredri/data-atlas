@@ -288,5 +288,16 @@ export function entryDomain(t: GlossaryTerm, domains: GlossaryDomain[]): { label
 /** Tools, languages and formats get a logo tile; terms and roles are text cards. */
 export const hasLogo = (t: GlossaryTerm) => t.kind === 'tool' || t.kind === 'language' || t.kind === 'format';
 
+/**
+ * "BASE (זמינות בסיסית, מצב רך)" -> the title and the note in the closing brackets. The header draws the note on its own line, so
+ * a bracket never ends up alone at a line break of a long title. The note is dropped when it only repeats the English name.
+ */
+export function splitTitle(he: string, en = ''): { main: string; note?: string } {
+  const m = /^(.{2,}?)\s*\(([^()]{2,})\)\s*$/.exec(he.trim());
+  if (!m) return { main: he };
+  const note = m[2]!.trim();
+  return note.toLowerCase() === en.trim().toLowerCase() ? { main: m[1]!.trim() } : { main: m[1]!.trim(), note };
+}
+
 /** "Same name in both languages" entries (Apache Spark) show the name once. */
 export const sameName = (t: Pick<GlossaryTerm, 'he' | 'en'>) => t.he.trim().toLowerCase() === t.en.trim().toLowerCase();

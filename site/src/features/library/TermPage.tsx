@@ -14,7 +14,7 @@ import { Box } from './LibraryParts';
 import { toggleSaved, useSaved } from './saved';
 import { useIcons } from './icons';
 import { libraryHref } from './memory';
-import { hasLogo, KIND_LABEL, sameName, TIER_LABEL } from './model';
+import { hasLogo, KIND_LABEL, sameName, splitTitle, TIER_LABEL } from './model';
 import { useAsync } from './useAsync';
 import { LinkedHtml, LinkedText, useBacklinks } from './linked';
 import type { GlossaryTerm } from './types';
@@ -37,6 +37,38 @@ function Tag({ children, to, navy }: { children: React.ReactNode; to?: string; n
     </AppLink>
   ) : (
     chip
+  );
+}
+
+const ALIASES_SHOWN = 5;
+
+/**
+ * "Also called": each alias is its own small tag (isolated, so a Latin alias never reorders its neighbours), the first few at once
+ * and the rest behind a "+N" button, so a term with eleven aliases does not push the header over the page.
+ */
+function Aliases({ aliases }: { aliases: string[] }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? aliases : aliases.slice(0, ALIASES_SHOWN);
+  const more = aliases.length - shown.length;
+  return (
+    <span className="mt-1 flex flex-wrap items-center gap-1">
+      <span className="text-xs font-semibold text-t2">נקרא גם:</span>
+      {shown.map((a) => (
+        <span key={a} data-alias="" className="max-w-full rounded-sm bg-fill px-1.5 py-px text-xs text-t1 [overflow-wrap:anywhere]">
+          <IsoNode>{a}</IsoNode>
+        </span>
+      ))}
+      {(more > 0 || (all && aliases.length > ALIASES_SHOWN)) && (
+        <button
+          type="button"
+          aria-expanded={all}
+          onClick={() => setAll(!all)}
+          className="motion-state hit-area inline-flex h-5 items-center rounded-sm border-0 bg-pri-s px-1.5 text-xs font-semibold text-pri-ink hover:bg-fill-2"
+        >
+          {all ? 'פחות' : `עוד ${more}`}
+        </button>
+      )}
+    </span>
   );
 }
 
@@ -90,6 +122,7 @@ export function TermView({ id }: { id: string }) {
 
   const doms = t.domains.map((d) => domains.find((x) => x.id === d)).filter((d) => d !== undefined);
   const logo = hasLogo(t);
+  const title = splitTitle(t.he, t.en);
   return (
     // a container: from 48rem wide (the library pane, or the page) the boxes are a wide column plus a narrow one
     <article className="cq min-w-0">
@@ -97,27 +130,29 @@ export function TermView({ id }: { id: string }) {
         <div className="entry-head min-w-0">
           <EntryHeader
             logo={<EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="md" solid />}
-            title={logo ? <Ltr>{t.en}</Ltr> : t.he}
+            title={logo ? <Ltr>{t.en}</Ltr> : title.main}
             subtitle={
               <>
+                {title.note && (
+                  <span className="block text-t2">
+                    <IsoNode>{title.note}</IsoNode>
+                  </span>
+                )}
                 <span className="block">
                   <LinkedText text={t.short} selfId={t.id} />
                 </span>
-                {!sameName(t) &&
-                  (logo ? (
-                    <span className="block">
+                {!sameName(t) && (
+                  <span className="mt-0.5 block">
+                    {logo ? (
                       <IsoNode>{t.he}</IsoNode>
-                    </span>
-                  ) : (
-                    <Ltr as="span" className="block font-mono">
-                      {t.en}
-                    </Ltr>
-                  ))}
-                {t.aliases.length > 0 && (
-                  <span className="block">
-                    נקרא גם: <IsoNode>{t.aliases.join(' · ')}</IsoNode>
+                    ) : (
+                      <Ltr as="span" mono className="inline">
+                        {t.en}
+                      </Ltr>
+                    )}
                   </span>
                 )}
+                {t.aliases.length > 0 && <Aliases key={t.id} aliases={t.aliases} />}
               </>
             }
             tags={

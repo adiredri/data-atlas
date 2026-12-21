@@ -1,0 +1,32 @@
+id: rollback-plan
+en: Rollback plan
+he: תוכנית חזרה לאחור
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- Back-out plan
+- Backout plan
+- Revert plan
+- תוכנית ביטול
+short: מסמך שמגדיר מראש מתי מחליטים לבטל שינוי, מי מחליט, אילו צעדים מחזירים את המערכת למצב עובד, מה קורה לנתונים שנכתבו בינתיים ואיך מוודאים את החזרה.
+example: 'בתוכנית המעבר של מנוע העמלות כתב **איתן קורן** (מהנדס פלטפורמה) תוכנית חזרה: אם `dq_gate` נכשל פעמיים או שיש יותר מ-0.5 אחוז הפרשים, משהים את לוחות הזמנים, משחזרים את טבלאות Gold מגרסה קודמת ב-Delta, וקרן חזן סוגרת את החודש באקסל. **דניאל עופר** (SRE) הריץ אותה בחזרה גנרלית וגילה שחסר צעד של הודעה לכספים.'
+example_cast:
+- eitan-koren
+- keren-hazan
+- daniel-ofer
+long: null
+lessons:
+- m75-l17
+see:
+- rollback
+- cutover
+- runbook
+- disaster-recovery
+- time-travel
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,118 @@
+id: lib-019
+lang: python
+title_he: השוואת שתי תוצאות בין מנועים
+difficulty: medium
+topics:
+- floating-point
+- 'null'
+- single-node-analytics
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  import math
+starter: |
+  def same_result(a, b, tol=1e-9):
+      # a, b: רשימות של מילונים. החזירו True אם הן אותה תוצאה, לפי הכללים בבקשה
+      ...
+python_epilogue: |
+  nan = float("nan")
+  cases = {
+      "identical": ([{"k": "A", "v": 1.0}], [{"k": "A", "v": 1.0}]),
+      "reordered": ([{"k": "A", "v": 1.0}, {"k": "B", "v": 2.0}], [{"k": "B", "v": 2.0}, {"k": "A", "v": 1.0}]),
+      "float_noise": ([{"k": "A", "v": 0.1 + 0.2}], [{"k": "A", "v": 0.3}]),
+      "float_far": ([{"k": "A", "v": 0.30}], [{"k": "A", "v": 0.31}]),
+      "null_vs_nan": ([{"k": "A", "v": None}], [{"k": "A", "v": nan}]),
+      "nan_vs_nan": ([{"k": "A", "v": nan}], [{"k": "A", "v": nan}]),
+      "columns_differ": ([{"k": "A", "v": 1.0}], [{"k": "A", "w": 1.0}]),
+      "length_differs": ([{"k": "A", "v": 1.0}], [{"k": "A", "v": 1.0}, {"k": "A", "v": 1.0}]),
+      "int_vs_float": ([{"k": "A", "v": 1}], [{"k": "A", "v": 1.0}]),
+      "duplicates": ([{"k": "A", "v": 1.0}, {"k": "A", "v": 1.0}], [{"k": "A", "v": 1.0}, {"k": "A", "v": 2.0}]),
+  }
+  result = [{"case": name, "same": same_result(a, b)} for name, (a, b) in cases.items()]
+prompt: 'כתבו `same_result(a, b, tol=1e-9)` שמחליטה אם שני מנועים החזירו את אותה תוצאה (שתי רשימות של
+  מילונים). הכללים: סדר השורות לא משנה, אבל מספר המופעים של כל שורה כן (multiset). אותם שמות עמודות. מספרים
+  שווים אם ההפרש עד `tol` (גם שלם מול ממשי). `None` שווה רק ל-`None`. ו-NaN שווה ל-NaN אבל לא ל-`None`.'
+hints:
+- לכל שורה ב-`a` מחפשים שורה תואמת שעוד לא נוצלה ב-`b`, ומוציאים אותה מהרשימה.
+- 'פונקציית עזר להשוואת ערך בודד: קודם `None`, אחר כך NaN (`x != x`), אחר כך מספרים עם `abs(x - y) <=
+  tol`, ובסוף `==`.'
+- בדקו שמספר השורות זהה ושהמפתחות של שתי שורות זהים לפני שמשווים ערכים.
+solution: |
+  def _eq(x, y, tol):
+      if x is None or y is None:
+          return x is None and y is None
+      x_nan = isinstance(x, float) and math.isnan(x)
+      y_nan = isinstance(y, float) and math.isnan(y)
+      if x_nan or y_nan:
+          return x_nan and y_nan
+      if isinstance(x, (int, float)) and isinstance(y, (int, float)):
+          return abs(x - y) <= tol
+      return x == y
+
+  def same_result(a, b, tol=1e-9):
+      if len(a) != len(b):
+          return False
+      unused = list(b)
+      for row in a:
+          for i, other in enumerate(unused):
+              if row.keys() == other.keys() and all(_eq(row[k], other[k], tol) for k in row):
+                  del unused[i]
+                  break
+          else:
+              return False
+      return True
+expected:
+  columns:
+  - case
+  - same
+  rows:
+  - - identical
+    - true
+  - - reordered
+    - true
+  - - float_noise
+    - true
+  - - float_far
+    - false
+  - - null_vs_nan
+    - false
+  - - nan_vs_nan
+    - true
+  - - columns_differ
+    - false
+  - - length_differs
+    - false
+  - - int_vs_float
+    - true
+  - - duplicates
+    - false
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: case
+    key: null_vs_nan
+    col: same
+    equals: true
+  message_he: '`None` ו-NaN הם שני דברים שונים: חסר מול לא-מספר. השוו אותם בנפרד.'
+- when:
+    type: cell
+    key_col: case
+    key: float_noise
+    col: same
+    equals: false
+  message_he: '`0.1 + 0.2` ו-`0.3` שונים בסוף הייצוג. משווים מספרים ממשיים עם סבילות ולא עם `==`.'
+explanation: 'השוואה בין מנועים היא התאמה (reconciliation) ולא `==`: סדר שורות הוא פרט של המנוע, מספרים
+  צפים נבדלים בספרה האחרונה, ו-`null` מול NaN הם שני מצבים (חסר מול לא-מספר) שמנועים שונים מטפלים בהם
+  אחרת. NaN שווה ל-NaN בהשוואה כזו כדי שתוצאה זהה תיחשב זהה, למרות ש-`nan != nan` בפייתון. התאמה של multiset
+  (מספר מופעים) נחוצה כדי שכפילות לא תיחשב זהה לשורה בודדת. זו אותה לוגיקה של `BREAK_TOLERANCE` בדוח ההתאמה
+  של הפרויקט.'
+interviewer_checks: בודקים שהמועמד מבדיל בין null ל-NaN, משתמש בסבילות לצפים, ומתחשב בכפילויות ובסדר.
+lessons:
+- m37-l8
+verified: '2026-12-21'
+status: ready

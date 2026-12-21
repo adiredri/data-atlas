@@ -1,0 +1,122 @@
+id: lib-017
+lang: python
+title_he: להשמיע את לוג ה-Delta בגרסה נתונה
+difficulty: hard
+topics:
+- transaction-log
+- time-travel
+- delta-lake
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  import json
+
+  def _add(path, rows, data_change=True):
+      stats = json.dumps({"numRecords": rows})
+      return json.dumps({"add": {"path": path, "dataChange": data_change, "stats": stats}})
+
+  def _remove(path):
+      return json.dumps({"remove": {"path": path, "dataChange": True}})
+
+  _info = json.dumps({"commitInfo": {"operation": "WRITE"}})
+  _meta = json.dumps({"metaData": {"schemaString": "..."}})
+  _proto = json.dumps({"protocol": {"minReaderVersion": 1, "minWriterVersion": 2}})
+
+  LOG = {
+      0: [_info, _proto, _meta, _add("part-a.parquet", 2)],
+      1: [_info, _add("part-b.parquet", 1)],
+      2: [_info, _add("part-c.parquet", 3), _remove("part-a.parquet")],
+      3: [_info, _remove("part-b.parquet"), _add("part-e.parquet", 1)],
+      4: [_info, _add("part-c.parquet", 3, data_change=False)],
+  }
+starter: |
+  def replay(log, version):
+      # log: {גרסה: [שורות JSON של פעולות]}. החזירו {נתיב קובץ: מספר שורות} של הטבלה בגרסה
+      ...
+python_epilogue: |
+  rows = []
+  for v in (0, 1, 2, 3, 4):
+      live = replay(log=LOG, version=v)
+      rows.append({"version": v, "files": len(live), "rows": sum(live.values()), "status": "ok"})
+  try:
+      replay(LOG, 9)
+      rows.append({"version": 9, "files": 0, "rows": 0, "status": "no error"})
+  except ValueError:
+      rows.append({"version": 9, "files": 0, "rows": 0, "status": "missing version"})
+  result = rows
+prompt: 'כתבו `replay(log, version)` שמשחזרת את הטבלה בגרסה `version` מהלוג בלבד: כל קובץ שנוסף (`add`)
+  ולא הוסר אחר כך (`remove`) עד הגרסה הזו, עם מספר השורות מתוך `stats`. פעולות אחרות מתעלמים מהן. קובץ
+  שנוסף שוב (למשל אחרי דחיסה) נספר פעם אחת. גרסה שאינה בלוג זורקת `ValueError`.'
+hints:
+- עוברים על הגרסאות מ-0 עד `version` לפי הסדר, ובכל גרסה על הפעולות לפי הסדר.
+- 'מילון מנתיב לשורות מתאים: `add` מציב (וגם דורס), `remove` מוחק, ולכן `add` חוזר לא נספר פעמיים.'
+- '`stats` הוא מחרוזת JSON בתוך ה-JSON: `json.loads(action["add"]["stats"])["numRecords"]`. בדקו `version
+  in log` בהתחלה.'
+solution: |
+  def replay(log, version):
+      if version not in log:
+          raise ValueError(f"version {version} is not in the log")
+      live = {}
+      for v in range(version + 1):
+          for line in log[v]:
+              action = json.loads(line)
+              if "add" in action:
+                  add = action["add"]
+                  live[add["path"]] = json.loads(add["stats"])["numRecords"]
+              elif "remove" in action:
+                  live.pop(action["remove"]["path"], None)
+      return live
+expected:
+  columns:
+  - version
+  - files
+  - rows
+  - status
+  rows:
+  - - 0
+    - 1
+    - 2
+    - ok
+  - - 1
+    - 2
+    - 3
+    - ok
+  - - 2
+    - 2
+    - 4
+    - ok
+  - - 3
+    - 2
+    - 4
+    - ok
+  - - 4
+    - 2
+    - 4
+    - ok
+  - - 9
+    - 0
+    - 0
+    - missing version
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: version
+    key: 4
+    col: files
+    equals: 3
+  message_he: קובץ שנוסף שוב (`add` על אותו נתיב) לא נספר פעמיים. אחסנו את הקבצים במילון לפי נתיב.
+explanation: 'הטבלה בגרסה N היא כל קבצי ה-`add` מהלוג עד N שלא הוסרו, וזה מה ש-`DeltaTable(path, version=N)`
+  עושה (בלי checkpoints ו-deletion vectors). מילון לפי נתיב מטפל בשני מקרי הקצה: `add` חוזר על אותו קובץ
+  (למשל אחרי דחיסה או הוספת סטטיסטיקות, עם `dataChange=false`) אינו מכפיל שורות, ו-`remove` אינו מוחק
+  פיזית את הקובץ אלא רק מוציא אותו מהמצב. לכן ספירת קבצי Parquet בתיקייה נותנת מספר שגוי.'
+interviewer_checks: בודקים שהמועמד מבין שהלוג הוא מקור האמת ולא התיקייה, מטפל ב-add חוזר וב-remove, ומסביר
+  מסע בזמן.
+lessons:
+- m37-l7
+verified: '2026-12-21'
+status: ready

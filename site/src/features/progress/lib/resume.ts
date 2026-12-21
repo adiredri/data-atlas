@@ -60,21 +60,31 @@ export function resetPointer() {
 
 /* ───────────── merging two copies of one lesson ───────────── */
 
-/** Union of what two devices know. Neither side loses an answer: the earlier completion, the further position, all ticks. */
+/**
+ * Union of what two devices know. Neither side loses an answer: the earlier completion, the further position, all ticks.
+ * The exception is a reset: `resetAt` is a tombstone, and the newest one wins. A copy from before it contributes nothing except a
+ * completion made after it, so an old device cannot bring back what the learner took back.
+ */
 export function mergeLessonState(local: LessonState | undefined, remote: Partial<LessonState> | undefined): LessonState {
   const a: LessonState = local ?? { reached: 0 };
   const b = remote ?? {};
-  const completed = [a.completed, b.completed].filter((x): x is string => !!x).sort()[0];
-  const quiz = { ...(b.quiz ?? {}), ...(a.quiz ?? {}) }; // the first answer counts: this device's answer wins on a conflict
-  const bugPicked = [...new Set([...(a.bug?.picked ?? []), ...(b.bug?.picked ?? [])])].sort((x, y) => x - y);
+  const resetAt = [a.resetAt, b.resetAt].filter((x): x is string => !!x).sort().pop();
+  const live = (s: Partial<LessonState>) => !resetAt || s.resetAt === resetAt;
+  const keep = (s: Partial<LessonState>): Partial<LessonState> => (live(s) ? s : {});
+  const ka = keep(a);
+  const kb = keep(b);
+  const completed = [a.completed, b.completed].filter((x): x is string => !!x && (!resetAt || x > resetAt)).sort()[0];
+  const quiz = { ...(kb.quiz ?? {}), ...(ka.quiz ?? {}) }; // the first answer counts: this device's answer wins on a conflict
+  const bugPicked = [...new Set([...(ka.bug?.picked ?? []), ...(kb.bug?.picked ?? [])])].sort((x, y) => x - y);
   const merged: LessonState = {
-    reached: Math.max(a.reached ?? 0, b.reached ?? 0),
+    reached: Math.max(ka.reached ?? 0, kb.reached ?? 0),
+    ...(resetAt ? { resetAt } : {}),
     ...(completed ? { completed } : {}),
     ...(Object.keys(quiz).length ? { quiz } : {}),
-    ...(a.bug || b.bug ? { bug: { picked: bugPicked, solved: Boolean(a.bug?.solved || b.bug?.solved) } } : {}),
-    ...((a.answer || b.answer) ? { answer: (a.answer && a.answer.length >= (b.answer?.length ?? 0) ? a.answer : b.answer) ?? '' } : {}),
-    ...(a.revealed || b.revealed ? { revealed: true } : {}),
-    ...((a.rubric?.length || b.rubric?.length) ? { rubric: [...new Set([...(a.rubric ?? []), ...(b.rubric ?? [])])].sort((x, y) => x - y) } : {}),
+    ...(ka.bug || kb.bug ? { bug: { picked: bugPicked, solved: Boolean(ka.bug?.solved || kb.bug?.solved) } } : {}),
+    ...(ka.answer || kb.answer ? { answer: (ka.answer && ka.answer.length >= (kb.answer?.length ?? 0) ? ka.answer : kb.answer) ?? '' } : {}),
+    ...(ka.revealed || kb.revealed ? { revealed: true } : {}),
+    ...(ka.rubric?.length || kb.rubric?.length ? { rubric: [...new Set([...(ka.rubric ?? []), ...(kb.rubric ?? [])])].sort((x, y) => x - y) } : {}),
   };
   return merged;
 }
