@@ -1,0 +1,28 @@
+id: policy-evaluation-logic
+en: Policy evaluation logic
+he: לוגיקת הערכת מדיניות
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- IAM policy evaluation
+- authorization decision
+- סדר הערכת הרשאות
+short: 'הסדר שבו ספק ענן מחליט אם בקשה מותרת: קודם כל דחייה מפורשת מנצחת, אחר כך נדרשת הרשאה מפורשת, וכל מה שלא הותר נדחה כברירת מחדל. הסימולטור באתר מריץ את הסדר הזה צעד אחר צעד.'
+long: library/policy-evaluation-logic.md
+lessons: []
+see:
+- iam
+- least-privilege
+- explicit-deny
+- aws-iam
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יעל דיין** (CISO) שאלה בסקירת אבטחה למה חשבון השירות של ה-ETL יכול לקרוא מדלי `commissions-raw` אף שבמדיניות הזהות כתוב Allow רחב. **איתן קורן** (מהנדס פלטפורמה) הראה שבדלי יש דחייה מפורשת על כל בקשה בלי `aws:SecureTransport`, ושדחייה כזו גוברת על כל Allow. הם תיקנו את הבקשה ל-HTTPS, ו-3 מתוך 3 הבקשות בטבלת ההחלטות הפכו ל-Allow.'
+example_cast:
+- yael-dayan
+- eitan-koren
