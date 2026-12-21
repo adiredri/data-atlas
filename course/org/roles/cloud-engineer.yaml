@@ -40,3 +40,4 @@ questions:
   hint: תפקידים לפי תחום, עקרון הרשאה מינימלית, זהויות מנוהלות במקום סיסמאות.
 repo_hint: 'בפרויקט: `infra/terraform` מגדיר את משאבי הענן, ו-`cd-infra.yml` מפעיל אותם.'
 status: ready
+term: cloud-engineer
