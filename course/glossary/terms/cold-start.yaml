@@ -1,0 +1,30 @@
+id: cold-start
+en: Cold start
+he: התחלה קרה
+kind: term
+domains:
+- cloud
+- processing
+tier: 2
+icon: null
+aliases:
+- cold_start
+- cold starts
+- התחלה קרה בפונקציה
+short: ההשהיה הנוספת בהרצה הראשונה אחרי תקופת חוסר פעילות, כשהענן צריך להקים סביבת הרצה לפני שהקוד יכול לרוץ. מפריעה ל-API בזמן אמת ולא לעבודת לילה.
+long: null
+lessons:
+- m77-l6
+see:
+- serverless
+- serverless-function
+- aws-lambda
+- azure-functions
+- latency
+status: ready
+verified: '2026-12-21'
+example: '**ברק יוסף** (מהנדס frontend) מוסיף פונקציה שמחזירה סיכום סוכן לפורטל. **מיכל רון** (מנהלת מוצר) מתלוננת שהבקשה הראשונה בבוקר איטית בכמה שניות מהשאר, ו**דניאל עופר** (SRE) מסביר שזו התחלה קרה, כי הסביבה כובתה בלילה. הם שומרים מופע חם בשעות העבודה בלבד, ואינם משתמשים בזה בעבודת הלילה של הצינור, שבה ההשהיה אינה משנה.'
+example_cast:
+- barak-yosef
+- michal-ron
+- daniel-ofer

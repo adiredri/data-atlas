@@ -1,0 +1,30 @@
+id: rightsizing
+en: Rightsizing
+he: התאמת גודל משאבים
+kind: term
+domains:
+- cloud
+- business
+tier: 2
+icon: null
+aliases:
+- right-sizing
+- right sizing
+- rightsize
+- התאמת גודל
+short: התאמת גודל משאב לשימוש האמיתי שלו לפי מדידה, בדרך כלל אחוזון 95 ולא ממוצע, כדי לא לשלם על קיבולת שאינה בשימוש. עושים אותו לפני שקונים התחייבות.
+long: null
+lessons:
+- m77-l7
+see:
+- finops
+- cost-optimization
+- autoscaling
+- savings-plan
+- reserved-instances
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) מציג ל**טלי רגב** (FinOps) את נתוני השימוש של סביבת הפיתוח: אחוזון 95 של הזיכרון הוא 30% מהקיבולת. הוא מקטין את המשאב בחצי ומגדיר התראה אם הניצולת עוברת 70%, ורק אחרי כן טלי מאשרת לרכוש התחייבות על הבסיס שנשאר.'
+example_cast:
+- eitan-koren
+- tali-regev

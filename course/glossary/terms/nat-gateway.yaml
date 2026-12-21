@@ -1,0 +1,30 @@
+id: nat-gateway
+en: NAT gateway
+he: שער NAT
+kind: term
+domains:
+- cloud
+- foundations
+tier: 2
+icon: null
+aliases:
+- nat_gateway
+- NAT Gateway
+- שער תרגום כתובות
+short: שירות מנוהל שמאפשר למשאבים בתת-רשת פרטית לפנות החוצה דרך כתובת ציבורית אחת, בלי לאפשר חיבור נכנס מבחוץ. נותן כתובת יוצאת קבועה, ומחויב לפי שעה ולפי נפח.
+long: null
+lessons:
+- m77-l4
+see:
+- nat
+- vpc
+- internet-gateway
+- route-table
+- egress-cost
+status: ready
+verified: '2026-12-21'
+example: בתרחיש שבו ספק התשלומים עובר למסירה ב-API שמאשר רק כתובות IP רשומות, **איתן קורן** (מהנדס פלטפורמה) מציע שער NAT עם כתובת ציבורית אחת לתת-הרשת של העבודות. **יעל דיין** (מנהלת אבטחת מידע) מוודאת שאין כתובות ציבוריות על החישוב עצמו, ו**טלי רגב** (FinOps) מוסיפה את השער לדוח העלויות, כי הוא מחויב לפי שעה ולפי נפח.
+example_cast:
+- eitan-koren
+- yael-dayan
+- tali-regev
