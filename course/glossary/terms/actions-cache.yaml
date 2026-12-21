@@ -1,0 +1,25 @@
+id: actions-cache
+en: Actions cache
+he: מטמון ב-Actions
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- actions/cache
+- dependency caching
+- actions_cache
+- מטמון Actions
+short: 'שמירה של תיקיות כמו תלויות בין ריצות לפי מפתח שנגזר מהתוכן, כמו hash של קובץ נעילה. אופטימיזציה בלבד: נמחק אחרי 7 ימים בלי שימוש, ו-workflow חייב לעבוד גם בלעדיו.'
+long: null
+lessons:
+- m55-l7
+see:
+- github-actions
+- build-artifact
+- dependency-pinning
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'

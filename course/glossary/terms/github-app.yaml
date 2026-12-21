@@ -1,0 +1,25 @@
+id: github-app
+en: GitHub App
+he: GitHub App
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- GitHub Apps
+- github_app
+- app installation
+- אפליקציית GitHub
+short: אפליקציה שמותקנת על ארגון או מאגרים, עם זהות והרשאות מדויקות משלה, שמנפיקה אסימוני התקנה קצרי מועד. מתאימה לאוטומציה שלא תלויה באדם שעשוי לעזוב.
+long: library/github-app.md
+lessons:
+- m55-l2
+see:
+- personal-access-token
+- service-principal
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

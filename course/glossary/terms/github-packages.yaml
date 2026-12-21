@@ -1,0 +1,26 @@
+id: github-packages
+en: GitHub Packages
+he: GitHub Packages
+kind: tool
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- GitHub Packages
+- ghcr.io
+- ghcr
+- github_packages
+- container registry
+short: 'רישום חבילות של GitHub: npm, Maven, NuGet, RubyGems ו-container images ב-ghcr.io. מתחברים עם GITHUB_TOKEN בהרשאת packages: write.'
+long: null
+lessons:
+- m55-l9
+see:
+- artifact-repository
+- docker
+- github-actions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

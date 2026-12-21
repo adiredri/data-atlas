@@ -1,0 +1,25 @@
+id: fine-grained-token
+en: Fine-grained token
+he: אסימון בהרשאות מדויקות
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- fine-grained PAT
+- fine grained token
+- fine_grained_token
+- אסימון fine-grained
+short: סוג של personal access token שמוגבל למאגרים נבחרים, להרשאות מצומצמות ולתפוגה, ואפשר לדרוש עליו אישור ארגוני. GitHub ממליצה עליו על פני classic בכל מקום אפשרי.
+long: library/fine-grained-token.md
+lessons:
+- m55-l2
+see:
+- personal-access-token
+- least-privilege
+- github-app
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
