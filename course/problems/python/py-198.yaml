@@ -1,0 +1,58 @@
+id: py-198
+lang: python
+title_he: שני התשלומים הגדולים לכל סוכנות
+difficulty: hard
+topics:
+- pandas
+- group-by
+- window-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"tx_id": ["T1", "T2", "T3", "T4", "T5", "T6"],
+                     "agency_id": ["N", "N", "N", "S", "S", "S"],
+                     "amount": [50.0, 90.0, 90.0, 10.0, 80.0, 30.0]})
+starter: |
+  # tx מוגדר כבר
+  result = None
+prompt: 'החזירו את שני התשלומים הגדולים בכל `agency_id`. בתיקו, `tx_id` קטן קודם. מיינו לפי `agency_id`
+  ואז `amount` מהגדול, ואז `tx_id`. עמודות: `tx_id`, `agency_id`, `amount`.'
+hints:
+- מיינו קודם לפי כל כללי ההכרעה.
+- '`groupby("agency_id").head(2)` שומר על סדר השורות.'
+- 'כך: `sort_values(["agency_id","amount","tx_id"], ascending=[True,False,True])`'
+solution: |
+  result = (tx.sort_values(["agency_id", "amount", "tx_id"], ascending=[True, False, True])
+              .groupby("agency_id").head(2))
+expected:
+  columns:
+  - tx_id
+  - agency_id
+  - amount
+  rows:
+  - - T2
+    - N
+    - 90.0
+  - - T3
+    - N
+    - 90.0
+  - - T5
+    - S
+    - 80.0
+  - - T6
+    - S
+    - 30.0
+compare:
+  mode: ordered
+explanation: '`head(2)` אחרי מיון מפורש הוא המקבילה ל-`row_number() <= 2`. בלי כלל הכרעה, מי שנכנס בתיקו
+  תלוי בסדר הקלט.'
+interviewer_checks: מה קורה בתיקו ומה ההבדל בין `rank` ל-`row_number`.
+spark_note: 'ב-Spark: `row_number` מעל `Window.partitionBy(..).orderBy(..)` ואז filter.'
+lessons:
+- m33-l7
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,50 @@
+id: py-188
+lang: python
+title_he: 'טקסט ב-pandas 3: ניקוי עמודת str'
+difficulty: easy
+topics:
+- pandas
+- data-cleaning
+- arrow-backed-dtype
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  raw = pd.DataFrame({"agency": ["  north ", "SOUTH", None, "North", "east  "]})
+starter: |
+  # raw מוגדר כבר
+  result = None
+prompt: 'נקו את העמודה `agency`: הסירו רווחים בקצוות והפכו לאותיות `title` (למשל `North`). ערך חסר נשאר
+  חסר. החזירו טבלה עם `agency` ועם `count` (כמה פעמים כל ערך מופיע, בלי החסר), ממוינת לפי `agency`.'
+hints:
+- מתודות טקסט נמצאות תחת `.str`.
+- '`str.strip().str.title()`, ואז `value_counts`.'
+- '`value_counts()` מדלג על חסרים. אחריו `sort_index().rename_axis("agency").reset_index(name="count")`.'
+solution: |
+  clean = raw["agency"].str.strip().str.title()
+  result = clean.value_counts().sort_index().rename_axis("agency").reset_index(name="count")
+expected:
+  columns:
+  - agency
+  - count
+  rows:
+  - - East
+    - 1
+  - - North
+    - 2
+  - - South
+    - 1
+compare:
+  mode: ordered
+explanation: ב-pandas 3 עמודות טקסט הן `str` כברירת מחדל, וערך חסר נשאר חסר לאורך `.str`. `value_counts`
+  מתעלם מחסרים אלא אם מבקשים `dropna=False`, ולכן כדאי להחליט במפורש.
+interviewer_checks: האם המועמד שואל מה קורה לחסרים.
+spark_note: 'ב-Spark: `F.initcap(F.trim("agency"))`, ואז `groupBy().count()`. ב-Spark קבוצת NULL כן מופיעה.'
+lessons:
+- m33-l10
+- m33-l6
+verified: '2026-12-21'
+status: ready

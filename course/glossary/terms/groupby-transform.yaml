@@ -1,0 +1,30 @@
+id: groupby-transform
+en: groupby transform
+he: transform בתוך groupby
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- transform
+- groupby_transform
+short: '`transform` מחשבת ערך לכל קבוצה ומחזירה אותו לכל שורה בקבוצה, כך שמספר השורות לא משתנה. זו המקבילה ב-pandas
+  לפונקציית חלון עם `PARTITION BY`.'
+long: null
+lessons:
+- m33-l3
+see:
+- pandas
+- group-by
+- window-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**קרן חזן** (חשבת עמלות) רצתה לראות ליד כל תנועה את חלקה מסך הסוכן באותו חודש. **הדס לוין** (מהנדסת דאטה)
+  הוסיפה `groupby(["agent_id", "month"])["amount"].transform("sum")`, בלי `merge` ובלי להכפיל שורות, והבדיקה מול
+  Gold יצאה זהה.'
+example_cast:
+- keren-hazan
+- hadas-levin
