@@ -1,0 +1,26 @@
+id: target-operating-model
+en: Target operating model
+he: מודל תפעולי יעד
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- TOM
+- מודל תפעולי
+short: 'תיאור של איך הארגון יעבוד בעתיד כדי לממש את האסטרטגיה: תהליכים, אנשים, טכנולוגיה, ממשל וארגון. מגשר בין אסטרטגיה לביצוע.'
+long: null
+lessons: []
+see:
+- strategic-alignment
+- as-is-to-be
+- shared-services
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אילן סבן** (מנהל טרנספורמציה ראשי) הציג בוועדה המנהלת את ה-TOM לתשלום עמלות בעוד שנתיים: צינור נתונים אחד, בעל תהליך אחד, ושירות עצמי לסוכנים. **ליאת בן־דוד** (ארכיטקטית דאטה) תרגמה אותו לשלבי ארכיטקטורה.'
+example_cast:
+- ilan-saban
+- liat-ben-david

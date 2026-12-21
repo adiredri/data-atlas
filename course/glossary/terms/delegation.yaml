@@ -1,0 +1,23 @@
+id: delegation
+en: Delegation
+he: האצלת סמכויות ומשימות
+kind: term
+domains:
+- leadership
+tier: 1
+icon: null
+aliases:
+- delegating
+short: העברת אחריות ומשימה לאדם אחר יחד עם הסמכות הנדרשת, כשהמנהל נשאר אחראי לתוצאה.
+long: null
+lessons: []
+see:
+- raci
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאור פרץ** (מנהל מוצר דאטה) האציל ל-**יובל נבון** (אנליסט עסקי) את כתיבת מסמך ההגדרות של ה-net commission מול הכספים, כולל סמכות לסגור את הגדרות החיתום. הוא ביקש עדכון בסנכרון הבא וסמך עליו בלי לבדוק כל שורה.'
+example_cast:
+- lior-peretz
+- yuval-navon

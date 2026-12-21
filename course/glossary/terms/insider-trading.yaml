@@ -1,0 +1,26 @@
+id: insider-trading
+en: Insider trading
+he: שימוש במידע פנים
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- מידע פנים
+- Insider trading
+short: מסחר בניירות ערך על סמך מידע מהותי שאינו ידוע לציבור. אסור, והחברה אוכפת מדיניות של חלונות מסחר.
+long: null
+lessons: []
+see:
+- materiality
+- regulatory-reporting
+- code-of-conduct
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גלית ממן** (ראש קשרי משקיעים) הזכירה לצוות הדוחות שתוצאות הרבעון הן מידע פנים עד לפרסום. **רונן שחר** (היועץ המשפטי) שלח הודעת סגירת חלון מסחר לכל מי שרואה את הדוח לפני הפרסום.'
+example_cast:
+- galit-maman
+- ronen-shachar

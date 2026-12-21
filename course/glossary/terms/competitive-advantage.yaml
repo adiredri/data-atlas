@@ -1,0 +1,26 @@
+id: competitive-advantage
+en: Competitive advantage
+he: יתרון תחרותי
+kind: term
+domains:
+- strategy
+tier: 1
+icon: null
+aliases:
+- יתרון תחרותי
+- Competitive edge
+short: מה שמאפשר לארגון להצליח יותר ממתחרים לאורך זמן, בעלות נמוכה יותר או בערך ייחודי. כדי להיות יתרון הוא חייב להיות גם בעל ערך לקהל היעד וגם קשה להעתקה.
+long: null
+lessons: []
+see:
+- competitive-moat
+- differentiation-strategy
+- cost-leadership
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שרון בן־נון** (מנהלת אסטרטגיה ראשית) סיכמה בסקירה הרבעונית שיתרון החברה הוא תשלום עמלות מדויק עד היום העשירי של החודש, כשהמתחרים מאחרים בעשרה ימים. **רון אברהמי** (COO) הוסיף שזה מחזיק רק אם `reconciliation_report` נשאר נקי.'
+example_cast:
+- sharon-ben-nun
+- ron-avrahami

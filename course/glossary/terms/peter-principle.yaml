@@ -1,0 +1,23 @@
+id: peter-principle
+en: Peter principle
+he: עקרון פיטר
+kind: term
+domains:
+- leadership
+tier: 3
+icon: null
+aliases: []
+short: הטענה שאנשים מקודמים עד לדרגה שבה אינם כשירים, כי מקדמים לפי ביצועים בתפקיד הקודם.
+long: null
+lessons: []
+see:
+- leadership-pipeline
+- talent-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עומרי קפלן** היה מפתח backend מצוין, וקודם לראש צוות. תוך חצי שנה התברר שהוא לא אוהב ולא יודע לנהל אנשים, ו-**נדב אשל** הציע לו מסלול מומחה עם אותו שכר.'
+example_cast:
+- omri-kaplan
+- nadav-eshel

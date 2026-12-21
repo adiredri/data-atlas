@@ -1,0 +1,26 @@
+id: dotted-line-reporting
+en: Dotted-line reporting
+he: כפיפות מקווקוות
+kind: term
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- dotted line
+- dotted line manager
+short: דיווח לבכיר נוסף בצד הדיווח הרשמי, למטרות מקצועיות או לפרויקט ספציפי.
+long: null
+lessons: []
+see:
+- raci
+- matrix-organization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עידו מלכה** מדווח רשמית ל-**תמר גולדמן** (CTO) ובקו מקווקו ל-**נועה שפירא** על תחום הדאטה הפיננסי. נועה קובעת את סדרי העדיפויות לדוחות הכספיים, ותמר מאשרת את הארכיטקטורה.'
+example_cast:
+- ido-malka
+- tamar-goldman
+- noa-shapira

@@ -1,0 +1,23 @@
+id: managing-director
+en: Managing director
+he: מנהל כללי (Managing Director)
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- MD
+short: מנהל כללי של חברה או של חברה-בת, ובמדינות רבות התואר המקביל למנכ"ל.
+long: null
+lessons: []
+see:
+- general-manager
+- country-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-MD של חברת הבת הגיע לישיבת ההנהלה עם דוח רבעוני והציג ל-**אדיר** את היעדים. ה-MD אחראי על תוצאות החברה ועל הצוות המקומי.
+example_cast:
+- adir

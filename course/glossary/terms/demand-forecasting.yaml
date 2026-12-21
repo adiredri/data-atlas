@@ -1,0 +1,26 @@
+id: demand-forecasting
+en: Demand forecasting
+he: חיזוי ביקוש
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- חיזוי ביקוש
+- Demand forecast
+short: הערכה כמותית של הביקוש העתידי למוצר, שירות או משאב, לפי נתוני עבר ומגמות. משמשת לתכנון כוח אדם, מלאי וקיבולת.
+long: null
+lessons: []
+see:
+- workforce-planning
+- scenario-planning
+- queueing-theory
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רותם אשכנזי** (FP&A) בנתה חיזוי ביקוש לפניות תמיכה אחרי תשלום העמלות החודשי. **דפנה אלבז** (סמנכ"לית שירות לקוחות) השתמשה בתחזית לקבוע שני נציגים נוספים לשלושת הימים הראשונים של כל חודש.'
+example_cast:
+- rotem-ashkenazi
+- dafna-elbaz

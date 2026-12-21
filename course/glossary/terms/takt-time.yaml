@@ -1,0 +1,26 @@
+id: takt-time
+en: Takt time
+he: זמן טקט
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- Takt time
+- קצב לקוח
+short: 'הקצב שבו צריך לייצר כדי לעמוד בביקוש הלקוחות: זמן העבודה הזמין חלקי כמות הביקוש. מתאים כדי לאזן עבודה בקו.'
+long: null
+lessons: []
+see:
+- demand-forecasting
+- bottleneck
+- just-in-time
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'במוקד התמיכה נרשמו 480 פניות ביום, ב-8 שעות עבודה: פנייה כל דקה. **הילה פרידמן** (נציגת תמיכה) ו**דפנה אלבז** (סמנכ"לית שירות לקוחות) בדקו שעם שישה נציגים ממוצע הטיפול הוא 6 דקות, כלומר זה לא מספיק בלי אוטומציה.'
+example_cast:
+- hila-friedman
+- dafna-elbaz

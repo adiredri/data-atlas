@@ -1,0 +1,26 @@
+id: five-s
+en: 5S
+he: 5S
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- 5S
+- שיטת 5S
+short: 'שיטה בת חמישה שלבים לסדר ויעילות בסביבת עבודה: מיון, סידור, ניקיון, תקנון ושמירה. מקורה ביפן.'
+long: null
+lessons: []
+see:
+- lean
+- kaizen
+- standard-operating-procedure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נדב אשל** (מנהל הנדסה) החיל 5S על ריפו הקוד של צוות ה-Backend: מחק ענפים ישנים, סידר תיקיות, הוסיף README לכל שירות וקבע נוהל נקי. **רעות אלפסי** (ראש צוות טכני) הוסיפה בדיקה אוטומטית שמונעת קבצים מיותרים.'
+example_cast:
+- nadav-eshel
+- reut-alfasi

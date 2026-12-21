@@ -1,0 +1,23 @@
+id: director-level
+en: Director level
+he: דרג מנהל בכיר (Director)
+kind: term
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- director
+short: דרג מנהל בכיר מעל מנהל ומתחת ל-VP, שמנהל כמה צוותים וחבר בקבוצת המנהלים המובילים.
+long: null
+lessons: []
+see:
+- vice-president
+- manager-of-managers
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נדב אשל** (מנהל הנדסה) הוא דרג דירקטור שמנהל שלושה צוותים. הוא משתתף בתכנון הרבעוני ובסקירות תקציב, והוא מקבל החלטות על גיוס.'
+example_cast:
+- nadav-eshel

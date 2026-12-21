@@ -1,0 +1,24 @@
+id: marketing-attribution
+en: Marketing attribution
+he: ייחוס שיווקי
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- attribution model
+short: ייחוס הצלחה שיווקית לפעולות שהשפיעו עליה, כמו קמפיין, מייל או כנס, כדי לדעת על מה להשקיע.
+long: null
+lessons: []
+see:
+- attribution
+- funnel-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורן סבג** (מנהל שיווק) ביקש מ-**מאיה אורן** (אנליסטית) לבדוק איזה ערוץ הביא את הסוכנים שמוכרים הכי הרבה. הניתוח הראה שהמייל מקדם את הפנייה אבל האירוע הפיזי סוגר, ולכן חילקו את התקציב מחדש.'
+example_cast:
+- oren-sabag
+- maya-oren

@@ -1,0 +1,26 @@
+id: caio
+en: Chief AI officer (CAIO)
+he: סמנכ"ל AI (CAIO)
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- CAIO
+- chief AI officer
+short: 'סמנכ"ל AI: חבר הנהלה שאחראי על האסטרטגיה, הממשל והסיכון של AI בכל הארגון.'
+long: null
+lessons: []
+see:
+- cio
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-CAIO כינס ועדת ממשל AI עם **שירה אלון**, **יעל דיין** ו-**חן אביטל** כדי לאשר שימוש במודל שפה על פניות סוכנים. **אורי שגב** (ארכיטקט AI) הציג את התכנון והחליטו על guardrails לפני העלאה.
+example_cast:
+- shira-alon
+- yael-dayan
+- hen-avital
+- ori-segev

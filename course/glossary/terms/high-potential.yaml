@@ -1,0 +1,25 @@
+id: high-potential
+en: High potential (HiPo)
+he: עובד בעל פוטנציאל גבוה
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- HiPo
+short: עובד שהארגון מעריך שיש לו פוטנציאל להתקדם לתפקידים בכירים משמעותית, ולכן משקיעים בו.
+long: null
+lessons: []
+see:
+- nine-box
+- talent-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בכיול הביצועים סימנה **הילה פרץ** (HR) את **נגה ששון** (מהנדסת אנליטיקה) כ-HiPo. **עידו מלכה** (Head of Data) תכנן לה ניהול פרויקט ראשון ומנטור מהנהלה.
+example_cast:
+- hila-peretz
+- noga-sasson
+- ido-malka

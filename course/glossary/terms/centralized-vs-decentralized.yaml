@@ -1,0 +1,24 @@
+id: centralized-vs-decentralized
+en: Centralized versus decentralized
+he: ריכוזי מול מבוזר
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- centralized vs decentralized
+short: הבחירה אם ההחלטות והיכולות מרוכזות בצוות מרכזי אחד או מחולקות לצוותי התחום.
+long: null
+lessons: []
+see:
+- data-mesh
+- organizational-design
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בדיון ב-design review תהו אם לכל תחום עסקי יהיה צוות דאטה משלו או צוות מרכזי של **עידו מלכה**. הוחלט על מודל היברידי: פלטפורמה מרכזית ואנליסטים בתוך החטיבות.'
+example_cast:
+- ido-malka
+- liat-ben-david

@@ -1,0 +1,26 @@
+id: sanctions-compliance
+en: Sanctions compliance
+he: ציות לסנקציות
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- סנקציות
+- Sanctions screening
+short: בדיקה שהארגון אינו עושה עסקים עם גורמים, מדינות או בנקים שבהם הוטלו סנקציות. כוללת סריקת שמות מול רשימות רשמיות.
+long: null
+lessons: []
+see:
+- aml
+- kyc
+- compliance-program
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני תשלום למבטח משנה זר סרקה **לירון שמיר** (קצינת ציות) את שם הישות מול רשימות סנקציות. **עמית זוהר** (ראש ביטוח משנה) המתין לתוצאה, ורק אחרי אישור יצא התשלום.
+example_cast:
+- liron-shamir
+- amit-zohar

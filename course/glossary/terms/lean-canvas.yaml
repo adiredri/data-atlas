@@ -1,0 +1,26 @@
+id: lean-canvas
+en: Lean canvas
+he: קנבס רזה
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- קנבס לין
+- Lean Canvas
+short: גרסה של קנבס המודל העסקי לסטארט-אפים וליוזמות חדשות. מתמקדת בבעיה, בפתרון, במדדי מפתח וביתרון בלתי הוגן, ומיועדת לבדיקה מהירה של השערות.
+long: null
+lessons: []
+see:
+- business-model-canvas
+- value-proposition
+- product-lifecycle
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מיכל רון** (מנהלת מוצר) כתבה קנבס רזה לשירות חדש של התראות תשלום לסוכנים. הבעיה המרכזית היא "אני לא יודע למה קיבלתי פחות", והמדד הוא שיעור הפניות שנסגרות בלי נציג. **שיר עמית** (חוקרת UX) תרוץ ראיונות לבדיקת ההשערה.'
+example_cast:
+- michal-ron
+- shir-amit

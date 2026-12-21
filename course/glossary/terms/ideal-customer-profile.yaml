@@ -1,0 +1,23 @@
+id: ideal-customer-profile
+en: Ideal customer profile (ICP)
+he: פרופיל לקוח אידיאלי (ICP)
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- ICP
+short: 'תיאור של סוג החברה שהכי כדאי למכור לה: גודל, תחום, צרכים ויכולת לשלם, בניגוד לפרסונה של אדם בודד.'
+long: null
+lessons: []
+see:
+- buyer-persona
+- market-segmentation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**סיוון עמר** הגדירה ICP לסוכנויות: 20 עד 100 סוכנים, שלושה קווי מוצר, ובעיית התאמות ידנית. היא עדיפה על סוכנויות קטנות מדי, והרשימה מוצגת ב-QBR.'
+example_cast:
+- sivan-amar

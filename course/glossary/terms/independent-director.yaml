@@ -1,0 +1,26 @@
+id: independent-director
+en: Independent director
+he: דירקטור בלתי תלוי
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- דירקטור בלתי תלוי
+- דירקטור חיצוני
+short: דירקטור שאין לו קשר מהותי לחברה או להנהלה, ולכן יכול לפקח באובייקטיביות. קיימת בדרך כלל חובה לכלול כמה כאלה בדירקטוריון.
+long: null
+lessons: []
+see:
+- audit-committee
+- board-evaluation
+- fiduciary-duty
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נעמי לביא** (דירקטורית חיצונית) שאלה בישיבת הדירקטוריון למה תקציב הנתונים גדל ב-30% בלי יעד הכנסה. כדירקטורית בלתי תלויה היא יכולה לחקור את ההנהלה בלי ניגוד עניינים, ו**אדיר** (מנכ"ל) נאלץ להציג תשובה מסודרת.'
+example_cast:
+- naomi-lavi
+- adir

@@ -1,0 +1,24 @@
+id: chro
+en: Chief human resources officer (CHRO)
+he: סמנכ"ל משאבי אנוש (CHRO)
+kind: role
+domains:
+- executive-roles
+tier: 1
+icon: null
+aliases:
+- CHRO
+- chief human resources officer
+short: 'סמנכ"ל משאבי אנוש: אחראי על אסטרטגיית אנשים, גיוס, פיתוח, תגמול ותרבות.'
+long: null
+lessons: []
+see:
+- compensation-band
+- talent-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** מדווחת ל-CHRO, והוא הציג להנהלה את תוכנית הפיתוח לראשי הצוותים. בישיבה אישר ה-CHRO את טווחי השכר החדשים לתפקידי הדאטה.'
+example_cast:
+- hila-peretz
