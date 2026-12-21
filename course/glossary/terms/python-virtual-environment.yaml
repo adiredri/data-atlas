@@ -1,0 +1,32 @@
+id: python-virtual-environment
+en: Python virtual environment
+he: סביבה וירטואלית בפייתון
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- venv
+- .venv
+- virtualenv
+- סביבה וירטואלית
+short: 'תיקיית `.venv` של פרויקט אחד: מפרש פייתון וחבילות משלו, מופרדים מהמערכת. נוצרת ב-`python -m venv`
+  או ב-`uv venv`, ולא משתפים אותה בין פרויקטים.'
+long: null
+lessons:
+- m62-l1
+see:
+- virtual-environment
+- uv
+- python-packaging
+- dependency-resolver
+- pyproject-toml
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) שדרג את `pandas` בסביבה הכללית של המחשב, וסקריפט ישן שהוא מריץ לפעמים
+  נשבר בלי סיבה נראית לעין. בסטנד-אפ היומי **איתן קורן** (מהנדס פלטפורמה) ביקש שכל מי שמצטרף ייצור `.venv`
+  משלו ויתקין מ-`requirements-dev.txt`, כך שהגרסאות זהות למה שרץ ב-CI.'
+example_cast:
+- matan-barak
+- eitan-koren

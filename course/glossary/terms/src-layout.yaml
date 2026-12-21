@@ -1,0 +1,30 @@
+id: src-layout
+en: src layout
+he: מבנה תיקיות src
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- src layout
+- src/ layout
+- תיקיית src
+short: מבנה שבו קוד החבילה יושב תחת `src/` ולא בשורש הפרויקט, כך שהייבוא מגיע מהחבילה ולא מקובץ תועה בתיקיית
+  העבודה. מונע תקלות "עובד אצלי".
+long: null
+lessons:
+- m62-l1
+see:
+- python-packaging
+- pyproject-toml
+- python-module
+- python-wheel
+status: ready
+verified: '2026-12-21'
+example: '**ליאת בן־דוד** (אדריכלית נתונים) הסבירה בסקירת תכנון שהקוד של `commissions_pipeline` יושב ב-`src/`
+  ולא בשורש, ולכן שם כמו `config` לא מתנגש עם קובץ שנשאר בתיקיית העבודה. **גלי צור** (מהנדסת QA) הוסיפה
+  שלכן בדיקות מריצים עם `PYTHONPATH=src`, והייבוא תמיד מאותו מקום.'
+example_cast:
+- liat-ben-david
+- gali-tzur
