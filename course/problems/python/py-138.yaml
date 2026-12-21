@@ -1,0 +1,82 @@
+id: py-138
+lang: python
+engine: spark
+title_he: כמה צבירות בבת אחת
+difficulty: easy
+topics:
+- spark-agg
+- group-by
+- spark-functions
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  txns = spark.createDataFrame(
+      [
+          ("A-100", "2026-11", "New Business", 1000.0, "POL-1"),
+          ("A-100", "2026-11", "Renewal", 200.0, "POL-2"),
+          ("A-100", "2026-12", "Renewal", 150.0, "POL-2"),
+          ("A-200", "2026-11", "Override", 90.0, "POL-1"),
+          ("A-200", "2026-12", "New Business", 700.0, "POL-3"),
+          ("A-200", "2026-12", "New Business", 300.0, "POL-3"),
+          ("A-300", "2026-12", "Renewal", -40.0, None),
+      ],
+      "agent_id string, pay_period string, kind string, amount double, policy_id string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # txns מוגדר כבר
+  result = txns
+prompt: 'לכל `agent_id` החזירו: `n_rows` (מספר שורות), `total` (סכום), `biggest` (הסכום הגדול).'
+hints:
+- אחרי groupBy קוראים ל-agg עם כמה פונקציות מופרדות בפסיקים.
+- F.count(F.lit(1)) סופר שורות, F.max מחזיר את הגדול.
+- 'הצורה: result = txns.groupBy("agent_id").agg(F.count(F.lit(1)).alias("n_rows"), F.sum("amount").alias("total"),
+  F.max("amount").alias("biggest"))'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = txns.groupBy("agent_id").agg(
+      F.count(F.lit(1)).alias("n_rows"),
+      F.sum("amount").alias("total"),
+      F.max("amount").alias("biggest"),
+  )
+expected:
+  columns:
+  - agent_id
+  - n_rows
+  - total
+  - biggest
+  rows:
+  - - A-100
+    - 3
+    - 1350.0
+    - 1000.0
+  - - A-200
+    - 3
+    - 1090.0
+    - 700.0
+  - - A-300
+    - 1
+    - -40.0
+    - -40.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: columns_missing
+    names:
+    - n_rows
+    - total
+    - biggest
+  message_he: 'שמות העמודות צריכים להיות `n_rows`, `total`, `biggest`: הוסיפו `alias`.'
+explanation: '`agg` מחשב את כל הצבירות בסריקה אחת. ה-`alias` חשוב: בלעדיו שמות העמודות הם `sum(amount)`
+  ו-`max(amount)`, שקשה לעבוד איתם.'
+spark_note: 'הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. `groupBy` דורש shuffle: שורות עם אותו מפתח
+  חייבות להגיע לאותה מחיצה. את זה לא רואים בסימולציה.'
+lessons:
+- m39-l3
+verified: '2026-12-21'
+status: ready

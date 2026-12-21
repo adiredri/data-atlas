@@ -1,0 +1,75 @@
+id: py-149
+lang: python
+engine: spark
+title_he: ניפוח שורות אחרי join
+difficulty: hard
+topics:
+- join
+- join-cardinality
+- spark-agg
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  agents = spark.createDataFrame(
+      [("A-100", "Dana", "G1"), ("A-200", "Yossi", "G2"), ("A-300", "Noa", "G1"), ("A-400", "Eli", None)],
+      "agent_id string, name string, agency_id string",
+  )
+  payments = spark.createDataFrame(
+      [("P1", "A-100", 1200.0), ("P2", "A-100", 300.0), ("P3", "A-200", 450.0), ("P4", "A-999", 80.0)],
+      "payment_id string, agent_id string, amount double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # agents ו-payments מוגדרים כבר
+  result = agents.join(payments, "agent_id", "left").groupBy("agency_id").agg(F.count("agent_id").alias("n_agents"), F.sum("amount").alias("paid"))
+prompt: לכל `agency_id` חשבו את סכום התשלומים `paid` ואת מספר הסוכנים `n_agents`. ב-`payments` יש כמה
+  שורות לסוכן, ולכן ה-join עם `agents` לפני הצבירה ינפח את הספירה. התעלמו מסוכנים בלי סוכנות.
+hints:
+- בדקו כמה שורות יש אחרי ה-join, לפני הצבירה.
+- מסכמים את payments לפי agent_id לפני ה-join, כך שיש שורה אחת לסוכן.
+- totals = payments.groupBy("agent_id").agg(F.sum("amount").alias("amt")), ואז join לפי agent_id וסכום
+  לפי agency_id עם count של שורות.
+solution: |
+  from pyspark.sql import functions as F
+
+  totals = payments.groupBy("agent_id").agg(F.sum("amount").alias("amt"))
+  result = (
+      agents.filter(F.col("agency_id").isNotNull())
+      .join(totals, "agent_id", "left")
+      .groupBy("agency_id")
+      .agg(F.count(F.lit(1)).alias("n_agents"), F.coalesce(F.sum("amt"), F.lit(0.0)).alias("paid"))
+  )
+expected:
+  columns:
+  - agency_id
+  - n_agents
+  - paid
+  rows:
+  - - G2
+    - 1
+    - 450.0
+  - - G1
+    - 2
+    - 1500.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agency_id
+    key: G1
+    col: n_agents
+    equals: 3
+  message_he: 'ב-G1 יש שני סוכנים, אבל נספרו שלוש שורות: התשלומים ניפחו את הספירה.'
+explanation: 'join של 1:N לפני צבירה מכפיל את צד ה-1: `count` של סוכנים סופר תשלומים. התיקון הוא לצמצם
+  כל צד לגרעיניות הנכונה לפני ה-join, ותמיד לבדוק את מספר השורות.'
+interviewer_checks: בודקים שהמועמד שואל על קרדינליות לפני שהוא עושה join, ומצמצם לפני הצבירה.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Databricks אותה טעות לא מעלה שגיאה. בדיקת
+  `count` לפני ואחרי ה-join בטסט תופסת אותה.
+lessons:
+- m39-l4
+verified: '2026-12-21'
+status: ready

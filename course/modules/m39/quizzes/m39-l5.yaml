@@ -1,38 +1,50 @@
 lesson: m39-l5
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: מה מחזיר `regexp_extract` כשאין התאמה?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: מחרוזת ריקה.
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון. לכן `isNull` לא יתפוס את זה.
+  - text: '`null`.'
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
+    explain: הוא מחזיר מחרוזת ריקה.
+  - text: שגיאה.
     correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: 'אין כאן שגיאה: הפונקציה מחזירה ערך רגיל.'
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: מהו תחילת חלון של 12 חודשים שמסתיים ב-`2026-12`?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: '`2025-12`, כלומר `add_months(..., -12)`.'
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: זה 13 חודשים.
+  - text: '`2026-02`.'
+    correct: false
+    explain: זה 11 חודשים בלבד.
+  - text: '`2026-01`, כלומר `add_months(..., -11)`.'
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
-    correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: נכון. 12 חודשים כוללים את החודש האחרון.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: מערך ריק עובר `explode`. מה קורה לשורה?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: נזרקת שגיאה.
+    correct: false
+    explain: אין שגיאה, ולכן זה מסוכן.
+  - text: היא מושמטת.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. `explode_outer` שומר אותה.
+  - text: היא נשארת עם `null`.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: כך עושה `explode_outer`.
+- id: q4
+  q: למה `concat_ws` עדיף על `concat` לשם מלא כששם משפחה חסר?
+  options:
+  - text: הוא מדלג על `null` ולא מוסיף מפריד מיותר.
+    correct: true
+    explain: נכון. `concat` היה מחזיר `null`.
+  - text: הוא מהיר פי כמה.
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: ההבדל הוא בטיפול בחסרים.
+  - text: '`concat` לא עובד על מחרוזות.'
+    correct: false
+    explain: הוא עובד, אבל מחזיר `null` כשחלק חסר.

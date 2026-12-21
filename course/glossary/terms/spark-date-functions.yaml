@@ -1,0 +1,29 @@
+id: spark-date-functions
+en: Spark date functions
+he: פונקציות תאריך ב-Spark
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- date_format
+- datediff
+short: 'פונקציות מובנות לתאריכים: `to_date`, `date_format`, `datediff`, `add_months`, `months_between`.
+  התאריך נגזר לטקסט כמו `yyyy-MM` לצורך קיבוץ.'
+long: null
+lessons:
+- m39-l5
+see:
+- date-function
+- spark-functions
+- chargeback
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ביטול פוליסה ביום ה-91 לא אמור להפעיל החזר עמלה. **יובל נבון** (אנליסט עסקי) ניסח את הגבול בסקירת
+  התכנון, ו-**הדס לוין** (מהנדסת דאטה) כתבה אותו עם `datediff` וכללה את היום ה-90.
+example_cast:
+- yuval-navon
+- hadas-levin
