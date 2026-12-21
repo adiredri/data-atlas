@@ -1,0 +1,73 @@
+id: py-169
+lang: python
+engine: spark
+title_he: להחליף UDF בפונקציות מובנות
+difficulty: medium
+topics:
+- python-udf
+- builtin-function
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  policies = spark.createDataFrame(
+      [("P-1", "life", 1000.0), ("P-2", "health", 200.0), ("P-3", "car", 999.0), ("P-4", "life", None), ("P-5", None, 100.0)],
+      "policy_id string, line string, premium double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # policies מוגדר כבר
+  result = policies
+prompt: 'הקוד הקיים משתמש ב-UDF כדי לחשב עמלה: 10 אחוז מהפרמיה לקו `life`, 7 אחוז ל-`health`, 5 אחוז לכל
+  השאר, ו-0 כשהפרמיה ריקה. כתבו את אותה לוגיקה **בלי UDF**, עם `F.when`, והוסיפו `commission` מעוגל ל-2
+  ספרות. העמודות: `policy_id`, `line`, `premium`, `commission`.'
+hints:
+- F.when(תנאי, ערך).when(...).otherwise(...) הוא ה-if של Spark.
+- את הפרמיה הריקה מטפלים עם F.coalesce("premium", F.lit(0.0)) לפני הכפל.
+- קודם מחשבים את השיעור, ואז מכפילים ומעגלים.
+solution: |
+  from pyspark.sql import functions as F
+
+  rate = F.when(F.col("line") == "life", 0.10).when(F.col("line") == "health", 0.07).otherwise(0.05)
+  result = policies.withColumn("commission", F.round(F.coalesce("premium", F.lit(0.0)) * rate, 2))
+expected:
+  columns:
+  - policy_id
+  - line
+  - premium
+  - commission
+  rows:
+  - - P-1
+    - life
+    - 1000.0
+    - 100.0
+  - - P-2
+    - health
+    - 200.0
+    - 14.0
+  - - P-3
+    - car
+    - 999.0
+    - 49.95
+  - - P-4
+    - life
+    - null
+    - 0.0
+  - - P-5
+    - null
+    - 100.0
+    - 5.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'פונקציות מובנות נשארות בתוך מנוע Spark, שמכיר אותן ויכול לייעל את התוכנית. UDF של פייתון
+  הוא קופסה שחורה: הנתונים עוברים לתהליך פייתון ובחזרה. שימו לב שבקו ריק התנאים נותנים ריק ולכן מגיעים
+  ל-`otherwise`.'
+spark_note: ב-Spark 4.2 UDF רגיל משתמש ב-Arrow כברירת מחדל, וזה מקטין את העלות, אבל עדיין לא הופך אותו
+  לפונקציה מובנית.
+lessons:
+- m39-l8
+verified: '2026-12-21'
+status: ready

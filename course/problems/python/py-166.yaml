@@ -1,0 +1,73 @@
+id: py-166
+lang: python
+engine: spark
+title_he: לא לגלגל רשומה לאחור
+difficulty: hard
+topics:
+- delta-merge-condition
+- idempotency
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  target = spark.createDataFrame(
+      [("A-100", "Gold", "2026-12-10"), ("A-200", "Silver", "2026-12-01"), ("A-300", "Bronze", "2026-11-01")],
+      "agent_id string, tier string, updated_at string",
+  )
+  source = spark.createDataFrame(
+      [("A-100", "Silver", "2026-11-01"), ("A-200", "Gold", "2026-12-01"), ("A-400", "Platinum", "2026-12-12")],
+      "agent_id string, tier string, updated_at string",
+  )
+starter: |
+  from pyspark.sql import Window, functions as F
+
+  # target ו-source מוגדרים כבר
+  result = target
+prompt: 'ב-`target` לכל `agent_id` יש `tier` ו-`updated_at`. ב-`source` אצווה שעשויה להיות ישנה (replay).
+  החזירו את הטבלה אחרי upsert שבו **שורה קיימת מתעדכנת רק אם `updated_at` במקור גדול או שווה לזה שביעד**,
+  ומפתח חדש נוסף. העמודות: `agent_id`, `tier`, `updated_at`.'
+hints:
+- 'התנאי הוא של WHEN MATCHED: שורת מקור ישנה לא מחליפה שורה חדשה יותר.'
+- אפשר לאחד את שתי הטבלאות ולבחור לכל agent_id את ה-updated_at הגבוה ביותר, עם עדיפות למקור בשוויון.
+- הוסיפו עמודה pri עם 1 למקור ו-0 ליעד, ומיינו בחלון לפי updated_at ואחריה pri, שניהם בסדר יורד.
+solution: |
+  from pyspark.sql import Window, functions as F
+
+  both = target.withColumn("pri", F.lit(0)).unionByName(source.withColumn("pri", F.lit(1)))
+  w = Window.partitionBy("agent_id").orderBy(F.col("updated_at").desc(), F.col("pri").desc())
+  result = (
+      both.withColumn("rn", F.row_number().over(w))
+      .filter("rn = 1")
+      .select("agent_id", "tier", "updated_at")
+  )
+expected:
+  columns:
+  - agent_id
+  - tier
+  - updated_at
+  rows:
+  - - A-100
+    - Gold
+    - '2026-12-10'
+  - - A-300
+    - Bronze
+    - '2026-11-01'
+  - - A-200
+    - Gold
+    - '2026-12-01'
+  - - A-400
+    - Platinum
+    - '2026-12-12'
+compare:
+  mode: unordered
+diagnostics: []
+explanation: '`A-100` נשאר `Gold`, כי המקור ישן יותר. `A-200` עם תאריך זהה מתעדכן ל-`Gold`, כי התנאי הוא
+  `>=`. בפרויקט זה `newer_col` בתוך `upsert_delta`.'
+spark_note: ב-`MERGE` כותבים `whenMatchedUpdateAll(condition="source.updated_at >= target.updated_at")`.
+  התנאי לא מסנן הוספות, רק עדכונים.
+lessons:
+- m39-l7
+verified: '2026-12-21'
+status: ready
