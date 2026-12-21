@@ -12,7 +12,8 @@ aliases:
 - import
 short: פעולה שמכניסה משאב שכבר קיים בענן אל ה-state בלי ליצור אותו מחדש. בגרסאות עדכניות כותבים בלוק `import` עם `to` ו-`id`, ו-`plan` מציג 'to import'. אחר כך צריך לכתוב את בלוק ה-resource שיתאים לקיים.
 long: null
-lessons: []
+lessons:
+- m65-l2
 see:
 - terraform-state
 - terraform

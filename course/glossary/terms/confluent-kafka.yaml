@@ -13,7 +13,8 @@ aliases:
 - librdkafka python
 short: קליינט הפייתון של Confluent ל-Kafka, עטיפה דקה מעל librdkafka שנכתבה ב-C. כולל `Producer` ו-`Consumer` שעובדים בשיטת `poll` ו-callbacks, ומותקן עם pip.
 long: null
-lessons: []
+lessons:
+- m64-l4
 see:
 - apache-kafka
 - kafka-partition

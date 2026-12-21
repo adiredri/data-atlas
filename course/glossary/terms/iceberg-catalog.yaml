@@ -13,7 +13,8 @@ aliases:
 - iceberg rest catalog
 short: הרכיב שיודע איפה נמצא קובץ המטא-דאטה הנוכחי של כל טבלת Iceberg, ומתאם עדכונים אטומיים. יכול להיות REST, SQL, Hive או שירות ענן, ומי שקורא טבלה פונה קודם אליו.
 long: null
-lessons: []
+lessons:
+- m64-l6
 see:
 - apache-iceberg
 - catalog

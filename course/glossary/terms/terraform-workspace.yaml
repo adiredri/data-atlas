@@ -12,7 +12,8 @@ aliases:
 - terraform workspace new
 short: מופע state נפרד לאותו קוד ולאותו backend. `terraform workspace new` יוצר אחד חדש. מתאים לעותקים זמניים, פחות להפרדה בין dev ל-prod, כי הקוד, ה-backend וההרשאות זהים.
 long: null
-lessons: []
+lessons:
+- m65-l3
 see:
 - terraform-state
 - terraform-backend

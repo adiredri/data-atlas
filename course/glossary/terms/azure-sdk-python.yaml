@@ -14,7 +14,8 @@ aliases:
 - azure sdk python
 short: משפחת חבילות `azure-*` לפייתון, חבילה לכל שירות (אחסון, Key Vault ועוד), עם אימות משותף דרך `azure-identity`. ה-client מקבל כתובת חשבון ו-credential ולא מחרוזת עם סוד.
 long: null
-lessons: []
+lessons:
+- m64-l2
 see:
 - azure-blob-storage
 - adls

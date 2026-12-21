@@ -14,7 +14,8 @@ aliases:
 - aws sdk
 short: 'ספריית ה-SDK הרשמית של AWS לפייתון: יוצרים client לשירות כמו S3 וקוראים לפעולות שלו כמו לפונקציות. האישורים מגיעים מתפקיד IAM או מפרופיל, לא מהקוד.'
 long: null
-lessons: []
+lessons:
+- m64-l1
 see:
 - amazon-s3
 - iam

@@ -12,7 +12,8 @@ aliases:
 - מודול terraform
 short: תיקייה של קוד Terraform שמקבלת משתנים ומחזירה outputs, כדי להשתמש באותה תבנית כמה פעמים. נקראת עם `source`, ואפשר להצמיד אותה לגרסה ולבדוק אותה בנפרד.
 long: null
-lessons: []
+lessons:
+- m65-l3
 see:
 - terraform
 - infrastructure-as-code

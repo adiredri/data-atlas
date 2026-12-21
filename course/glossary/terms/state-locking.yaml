@@ -13,7 +13,8 @@ aliases:
 - lock info
 short: מנגנון שמונע משתי ריצות של Terraform לשנות את אותו state בו זמנית. ריצה שנייה נכשלת עם שגיאה על נעילה במקום להשחית את הקובץ. ה-backend קובע איך הנעילה עובדת.
 long: null
-lessons: []
+lessons:
+- m65-l2
 see:
 - terraform-state
 - terraform-backend

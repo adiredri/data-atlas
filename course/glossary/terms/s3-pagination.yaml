@@ -14,7 +14,8 @@ aliases:
 - NextContinuationToken
 short: קבלת רשימת אובייקטים ב-S3 בעמודים של עד 1,000 מפתחות, עם אסימון המשך. קריאה בודדת בלי להמשיך מחזירה רשימה קטועה בלי שום שגיאה, ולכן משתמשים ב-paginator.
 long: null
-lessons: []
+lessons:
+- m64-l1
 see:
 - amazon-s3
 - pagination

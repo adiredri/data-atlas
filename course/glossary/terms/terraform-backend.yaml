@@ -14,7 +14,8 @@ aliases:
 - s3 backend
 short: ההגדרה שקובעת איפה Terraform שומר את ה-state ואיך הוא נועל אותו, למשל `azurerm`, `s3` או `local`. בלוק ה-backend לא מקבל משתנים. בפרויקט הוא מוער עד שיוקם חשבון אחסון ל-state.
 long: null
-lessons: []
+lessons:
+- m65-l2
 see:
 - terraform-state
 - terraform

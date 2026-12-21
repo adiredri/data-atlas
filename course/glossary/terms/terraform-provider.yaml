@@ -14,7 +14,8 @@ aliases:
 - .terraform.lock.hcl
 short: תוסף ש-Terraform מוריד כדי לדבר עם API מסוים, כמו `azurerm` ל-Azure או `databricks` ל-Databricks. הגרסה מוצמדת ב-`required_providers`, וקובץ `.terraform.lock.hcl` שומר את הגרסה המדויקת.
 long: null
-lessons: []
+lessons:
+- m65-l1
 see:
 - terraform
 - infrastructure-as-code

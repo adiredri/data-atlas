@@ -13,7 +13,8 @@ aliases:
 - dependency_overrides
 short: פונקציה ש-FastAPI מריץ לפני ה-endpoint ומזריק את התוצאה שלה כפרמטר, עם `Depends`. בה שמים חיבור למחסן, אימות ומפתח API. בבדיקות אפשר להחליף אותה דרך `dependency_overrides`.
 long: null
-lessons: []
+lessons:
+- m64-l7
 see:
 - fastapi
 - api-key

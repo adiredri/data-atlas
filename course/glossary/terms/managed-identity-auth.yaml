@@ -13,7 +13,8 @@ aliases:
 - azure default credential
 short: 'מחלקה ב-azure-identity שמנסה כמה מקורות אימות בסדר קבוע: משתני סביבה, זהות workload, זהות מנוהלת, ואז כלי פיתוח כמו Azure CLI, ועוצרת בראשון שמצליח. נוחה לפיתוח, ובייצור מומלץ credential מפורש.'
 long: null
-lessons: []
+lessons:
+- m64-l2
 see:
 - azure-identity
 - managed-identity

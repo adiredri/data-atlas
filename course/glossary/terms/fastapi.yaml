@@ -12,7 +12,8 @@ aliases:
 - fastapi framework
 short: 'פריימוורק פייתון לבניית API: פונקציות עם type hints הופכות לנתיבים, Pydantic מאמת קלט ופלט, ותיעוד OpenAPI נוצר אוטומטית בכתובת `/docs`.'
 long: null
-lessons: []
+lessons:
+- m64-l7
 see:
 - rest-api
 - pydantic

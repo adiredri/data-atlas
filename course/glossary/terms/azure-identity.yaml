@@ -12,7 +12,8 @@ aliases:
 - azure_identity
 short: 'ספריית הפייתון של Azure לאימות מול Microsoft Entra ID: מחלקות credential שמחזירות אסימונים ל-SDK, כמו זהות מנוהלת, service principal או Azure CLI. אין סיסמה בקוד.'
 long: null
-lessons: []
+lessons:
+- m64-l2
 see:
 - managed-identity
 - service-principal

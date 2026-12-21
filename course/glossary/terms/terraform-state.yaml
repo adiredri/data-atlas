@@ -15,7 +15,8 @@ aliases:
 - קובץ state
 short: הקובץ ש-Terraform שומר כדי לדעת איזה משאב אמיתי מתאים לאיזה בלוק בקוד. הוא כולל מזהים וערכים בטקסט גלוי, ולכן מנהלים אותו בקצה מרוחק, מוצפן ונעול, ולא ב-git.
 long: null
-lessons: []
+lessons:
+- m65-l2
 see:
 - terraform
 - infrastructure-as-code

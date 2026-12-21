@@ -13,7 +13,8 @@ aliases:
 - flush
 short: קוד ששולח הודעות ל-topic. ב-`confluent-kafka` `produce()` רק מכניס הודעה לתור מקומי, והאישור מגיע ב-callback אחרי `poll` או `flush`. בלי `flush` בסוף התוכנית הודעות יכולות ללכת לאיבוד.
 long: null
-lessons: []
+lessons:
+- m64-l4
 see:
 - apache-kafka
 - kafka-partition

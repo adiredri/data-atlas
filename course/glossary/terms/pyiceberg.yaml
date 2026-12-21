@@ -13,7 +13,8 @@ aliases:
 - pyiceberg library
 short: 'ספריית הפייתון הרשמית של Apache Iceberg: טוענת קטלוג וטבלה, קוראת עם `scan` וכותבת עם `append`, בלי Spark. מתאימה לכלים קטנים ולבדיקות, ועבודה כבדה עדיין רצה על מנוע מבוזר.'
 long: null
-lessons: []
+lessons:
+- m64-l6
 see:
 - apache-iceberg
 - delta-lake

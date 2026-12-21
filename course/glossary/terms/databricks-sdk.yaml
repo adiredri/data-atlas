@@ -14,7 +14,8 @@ aliases:
 - databricks.sdk
 short: 'ספריית פייתון רשמית ל-API של Databricks: `WorkspaceClient` מאמת לפי משתני סביבה או פרופיל, ומאפשר להריץ jobs, לרשום ריצות ולנהל קבצים מקוד. רשימות גדולות מתחלקות לעמודים אוטומטית.'
 long: null
-lessons: []
+lessons:
+- m64-l3
 see:
 - databricks-cli
 - personal-access-token

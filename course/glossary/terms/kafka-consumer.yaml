@@ -13,7 +13,8 @@ aliases:
 - auto.offset.reset
 short: קוד שקורא הודעות מ-topic כחלק מקבוצת צרכנים (`group.id`) ומחזיק מיקום (offset) לכל partition. הלולאה היא `poll`, עיבוד ו-commit, וההגדרה `auto.offset.reset` קובעת מאיפה מתחילים כשאין offset שמור.
 long: null
-lessons: []
+lessons:
+- m64-l4
 see:
 - apache-kafka
 - consumer-group

@@ -13,7 +13,8 @@ aliases:
 - enable.auto.commit
 short: הודעה ל-Kafka שהקבוצה סיימה לעבד הודעות עד נקודה מסוימת. commit לפני העיבוד מאבד הודעות אם הצרכן קורס, ו-commit אחרי העיבוד מעבד חלק מההודעות פעמיים, ולכן הכתיבה חייבת להיות אידמפוטנטית.
 long: null
-lessons: []
+lessons:
+- m64-l4
 see:
 - offset
 - consumer-group
