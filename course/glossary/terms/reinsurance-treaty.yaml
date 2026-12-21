@@ -13,7 +13,8 @@ aliases:
 - treaty
 short: חוזה ביטוח משנה שמכסה אוטומטית מקבץ שלם של פוליסות לפי תנאים קבועים מראש. המבטחת הראשית לא צריכה לאשר כל סיכון בנפרד.
 long: null
-lessons: []
+lessons:
+- m19-l9
 see:
 - reinsurance
 - quota-share

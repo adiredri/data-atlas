@@ -13,7 +13,8 @@ aliases:
 - הכנסה ממוצעת ללקוח
 short: ההכנסה הכוללת בתקופה חלקי מספר המשתמשים או הלקוחות הפעילים בה. מראה כמה כל לקוח מניב בממוצע.
 long: null
-lessons: []
+lessons:
+- m66-l3
 see:
 - average-order-value
 - customer-lifetime-value
