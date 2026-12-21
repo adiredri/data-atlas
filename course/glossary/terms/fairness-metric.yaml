@@ -1,0 +1,29 @@
+id: fairness-metric
+en: Fairness metric
+he: מדד הוגנות
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- demographic parity
+- equal opportunity
+- equalized odds
+- מדד הוגנות לקבוצות
+short: 'מספר שמודד הוגנות בין קבוצות: השוואת שיעור התוצאות החיוביות (demographic parity), שיעור הזיהוי של חיוביים אמיתיים (equal opportunity) או שיעורי שני סוגי הטעות יחד (equalized odds). כשהשכיחות בקבוצות שונה אי אפשר לעמוד בכולם בבת אחת, ולכן בוחרים מדד לפי עלות הטעות ומתעדים למה.'
+long: null
+lessons: []
+see:
+- bias-fairness
+- bias-audit
+- precision-recall
+- model-card
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאור פרץ** (מנהל מוצר דאטה) ו-**דנה מזרחי** (מדענית נתונים) בחרו לציון הנטישה את שיעור הזיהוי של סוכנים שבאמת עזבו (recall) כמדד ההוגנות, ודרשו שהפער בין אזורים לא יעלה על 5 נקודות אחוז. בכרטיס המודל הם כתבו למה לא דרשו שוויון בשיעור ההתראות: בצפון עוזבים פי שניים יותר סוכנים, ושוויון בהתראות היה מחייב להחמיץ עזיבות.'
+example_cast:
+- lior-peretz
+- dana-mizrahi

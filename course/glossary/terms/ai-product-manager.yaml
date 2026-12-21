@@ -1,0 +1,29 @@
+id: ai-product-manager
+en: AI product manager
+he: מנהל מוצר AI
+kind: role
+domains:
+- roles
+- product-management
+tier: 2
+icon: null
+aliases:
+- AI PM
+- מנהלת מוצר AI
+- AI product owner
+short: 'מנהל מוצר שהתוצאה של המוצר שלו הסתברותית: הוא מגדיר "טוב מספיק" לפי עלות טעות, מחזיק עם מדען הנתונים את סט ההערכה והספים, מנהל תקציב טוקנים וקובע מה קורה כשהמערכת טועה. הוא מבדיל בין הדגמה מרשימה לבין מוצר שאפשר להפעיל.'
+long: null
+lessons: []
+see:
+- ai-project-manager
+- product-manager
+- evals
+- model-risk
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ניצן הורוביץ** (מנהל מוצר AI) סירב לשחרר את עוזר העמלות כשהדיוק היה 94 אחוז, ושאל קודם מה עולה טעות. **קרן חזן** (חשבת עמלות) אמרה שסכום שגוי בתשלום עולה תיקון ידני, ולכן הוחלט שכל סכום נשלף מהטבלה ולא מנוסח על ידי המודל. את רף ה-94 הותירו רק להסברים בלשון חופשית.'
+example_cast:
+- nitzan-horowitz
+- keren-hazan

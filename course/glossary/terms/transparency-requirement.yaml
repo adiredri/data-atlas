@@ -1,0 +1,29 @@
+id: transparency-requirement
+en: AI transparency requirement
+he: דרישת שקיפות ב-AI
+kind: term
+domains:
+- corporate-governance
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- Article 50
+- AI disclosure
+- גילוי שימוש ב-AI
+short: חובה לומר לאדם שהוא מדבר עם מערכת AI, לסמן תוכן שנוצר או שונה על ידי AI, כמו קול או תמונה מדומים, ולהסביר החלטות כשהחוק מחייב. בחוק האירופי זו קבוצה של חובות שחלה גם על מערכות שאינן בסיכון גבוה.
+long: null
+lessons: []
+see:
+- eu-ai-act
+- human-in-the-loop
+- model-card
+- hallucination
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'לפני ההשקה של העוזר לסוכנים, **ניצן הורוביץ** (מנהל מוצר AI) הוסיף שורה קבועה בראש כל תשובה: "ההסבר נוצר על ידי מערכת AI ומבוסס על דוח העמלות של החודש", ולצידה כפתור "דברו עם נציג". **חן אביטל** (ממונה הגנת הפרטיות) אישר את הנוסח, ובדיקה שהשורה מופיעה נכנסה לסט ההערכה של כל שחרור.'
+example_cast:
+- nitzan-horowitz
+- hen-avital

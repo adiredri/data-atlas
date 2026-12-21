@@ -1,0 +1,29 @@
+id: data-scientist-role
+en: Data scientist role
+he: תפקיד מדען נתונים
+kind: role
+domains:
+- roles
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- data scientist in the AI map
+- מדען נתונים במפת ה-AI
+short: 'בתפקיד במפת ה-AI: מי שמנסח את השאלה כבעיית חיזוי או ניסוי, בוחר מדד הצלחה, מאמן ומעריך מודלים ומסביר מה אפשר ומה אי אפשר להסיק. התוצר הטוב שלו הוא החלטה מבוססת ולא רק מחברת, וחלק גדל מהעבודה עובר להערכה ולניסויים על מערכות AI.'
+long: null
+lessons: []
+see:
+- data-scientist
+- ab-testing
+- evals
+- ml-engineer-role
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דנה מזרחי** (מדענית נתונים) התבקשה "לבנות מודל נטישה", והחזירה קודם שאלה: מה עושים עם הציון? אחרי שיחה עם **ליאור פרץ** (מנהל מוצר דאטה) הוחלט שסוכנים בעשירון העליון יקבלו שיחה מ-**ירדן מור** (Customer Success), והמדד הוא כמה מהם נשארו אחרי 90 יום לעומת קבוצת ביקורת.'
+example_cast:
+- dana-mizrahi
+- lior-peretz
+- yarden-mor

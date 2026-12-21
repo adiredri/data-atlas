@@ -1,0 +1,29 @@
+id: ai-governance-officer
+en: AI governance officer
+he: אחראי ממשל AI
+kind: role
+domains:
+- roles
+- corporate-governance
+tier: 3
+icon: null
+aliases:
+- AI governance lead
+- responsible AI lead
+- אחראית ממשל AI
+short: 'מי שמנהל את הדרך שבה הארגון מאשר ומפקח על AI: רשימה של כל המודלים והשימושים, סיווג סיכון, תהליך אישור, ראיות לביקורת ולרגולטור וסקירה חוזרת. הוא עובד עם משפט, פרטיות, אבטחה והנדסה, ובדרך כלל מזכיר את ועדת ממשל ה-AI.'
+long: null
+lessons: []
+see:
+- ai-governance
+- model-risk
+- ai-risk-register
+- model-card
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ברשימת השימושים שבאחריות **אילת ברנס** (CAIO) יש שישה שימושים. אחראי ממשל ה-AI מוודא לפני כל ועדה שלכל שימוש יש בעלים, סיווג סיכון, תוצאות הערכה ותאריך סקירה. כשמודל החיזוי הוחלף בגרסה חדשה, הוא עצר את השחרור ל-48 שעות עד ש-**דנה מזרחי** (מדענית נתונים) הגישה סט הערכה מעודכן.
+example_cast:
+- eilat-baranes
+- dana-mizrahi

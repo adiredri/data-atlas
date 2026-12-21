@@ -1,0 +1,29 @@
+id: outcome-drift
+en: Outcome drift
+he: דריפט בתוצאה
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- label drift
+- concept drift
+- target drift
+- prior probability shift
+short: 'שינוי בתוצאה האמיתית שהמודל מנסה לחזות: בשכיחות שלה או בקשר בינה לבין הקלטים. מזהים אותו רק כשהתוצאה ידועה, לפעמים אחרי שבועות, ולכן מנטרים גם מדדים מוקדמים כמו התפלגות הציונים ושיעור ההתראות.'
+long: null
+lessons: []
+see:
+- data-drift
+- model-drift
+- drift-detection
+- shadow-mode
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ציון סיכון החיובים אומן כשרק 3.5 אחוז מהדוגמאות היו חיוביות (17 מתוך 480), ובשלושת החודשים האחרונים הגיע שיעור החיוביות ל-10 אחוז (36 מתוך 360). **שי כהן** (מהנדס ML) ראה זאת בדוח הניטור החודשי רק כשהתוויות הבשילו, ו-**דנה מזרחי** (מדענית נתונים) אימנה מחדש על חלון עדכני. אחר כך הם הוסיפו מדד מוקדם של שיעור ההתראות היומי.
+example_cast:
+- shai-cohen
+- dana-mizrahi

@@ -1,0 +1,29 @@
+id: high-risk-ai-system
+en: High-risk AI system
+he: מערכת AI בסיכון גבוה
+kind: term
+domains:
+- corporate-governance
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- High-risk AI
+- Annex III
+- מערכת בסיכון גבוה
+short: 'קטגוריה בחוק ה-AI האירופי של מערכות שחלות עליהן חובות כבדות: ניהול סיכונים, נתוני אימון איכותיים, תיעוד, יומן אירועים, פיקוח אנושי, דיוק ואבטחה. הרשימה כוללת למשל AI שמעריך סיכון ותמחור בביטוח חיים ובריאות, גיוס ודירוג אשראי.'
+long: null
+lessons: []
+see:
+- eu-ai-act
+- model-risk
+- human-in-the-loop
+- model-card
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאור פרץ** (מנהל מוצר דאטה) הציג בוועדת ממשל ה-AI ציון שמדרג סוכנים לפי סיכון נטישה, ו-**שירה אלון** (יועצת משפטית) בדקה אם הוא נכנס לרשימת הסיכון הגבוה. היא סימנה שהחלטה על חוזה של סוכן שנשענת על ציון כזה עלולה להיחשב בתחום העסקה ודורשת בדיקה עם יועץ חיצוני. עד אז הציון רק מתריע, אדם מחליט, וההחלטה נרשמה ביומן הסיכונים.'
+example_cast:
+- lior-peretz
+- shira-alon

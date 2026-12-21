@@ -1,0 +1,29 @@
+id: bias-audit
+en: Bias audit
+he: ביקורת הטיה
+kind: term
+domains:
+- ml-ai
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- algorithmic audit
+- fairness audit
+- בדיקת הטיה
+short: 'בדיקה שיטתית של התוצאות של מערכת AI בין קבוצות: מי מקבל תוצאה טובה או גרועה, באילו שיעורי טעות ומאיזה מקור נתונים. היא מסתיימת בדוח עם מדדים, ממצאים, החלטת תיקון ובעלים, ונעשית לפני שחרור, אחרי שינוי משמעותי ובמחזור קבוע.'
+long: null
+lessons: []
+see:
+- bias-fairness
+- fairness-metric
+- model-card
+- selection-bias
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני שחרור ציון סיכון הנטישה, **דנה מזרחי** (מדענית נתונים) ו-**שני אזולאי** (Data Steward) חתכו את התוצאות לפי אזור, גודל סוכנות וותק. התברר שבסוכנויות של עד שלושה סוכנים שיעור התראות השווא הוא 31 אחוז לעומת 17 בשאר, כי יש להן מעט חודשי היסטוריה. הממצא נכנס לכרטיס המודל, ובוועדת הממשל הוחלט שציון של סוכנות קטנה יסומן "ביטחון נמוך" ולא יישלח אוטומטית.
+example_cast:
+- dana-mizrahi
+- shani-azulay

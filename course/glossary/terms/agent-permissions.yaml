@@ -1,0 +1,32 @@
+id: agent-permissions
+en: Agent permissions
+he: הרשאות סוכן
+kind: term
+domains:
+- ai-architecture
+- security
+tier: 2
+icon: null
+aliases:
+- agent authorization
+- tool permissions
+- agent scopes
+short: 'הגדרה של מה סוכן AI רשאי לעשות: אילו כלים, על אילו נתונים, בשם מי (הזהות שלו או של המשתמש), מה דורש אישור אדם ועד מתי. כלל היסוד הוא מינימום הרשאות והפרדה בין קריאה לכתיבה, כי סוכן מקבל הוראות מטקסט שאפשר להשפיע עליו.'
+long: null
+lessons: []
+see:
+- least-privilege
+- mcp-authorization
+- trust-boundary
+- blast-radius
+- human-in-the-loop
+- ai-agent
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'לסוכן שמכין טיוטות מייל לסוכנויות הגדירו **עדי וקנין** (מהנדס אבטחה) ו-**אורי שגב** (ארכיטקט פתרונות AI) שלוש רמות: קריאה מ-`commissions_serving` בלי אישור, כתיבת טיוטה בלי שליחה, ושליחה רק אחרי אישור של **ירדן מור** (Customer Success). הטוקן שלו תקף ל-30 דקות ומוגבל לסוכנות של השיחה.'
+example_cast:
+- adi-vaknin
+- ori-segev
+- yarden-mor

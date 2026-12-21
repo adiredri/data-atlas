@@ -1,0 +1,29 @@
+id: ai-career-path
+en: AI career path
+he: מסלול קריירה ב-AI
+kind: term
+domains:
+- roles
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- AI career ladder
+- path into AI
+- מעבר מדאטה ל-AI
+short: 'הדרך המעשית של מהנדס נתונים לתפקידי AI: מהנדס ML, מהנדס AI, ארכיטקט AI, מנהל מוצר או ראש תחום. כל מעבר נשען על כישורים שכבר יש (נתונים, צנרת, איכות) ומוסיף חלק אחד: ניסויים והערכה, פריסה וניטור, או תכנון והחלטות.'
+long: null
+lessons: []
+see:
+- ai-engineer
+- mlops-engineer
+- ai-solution-architect
+- ml-engineer-role
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) הציע ל-**עידו מלכה** (ראש תחום הדאטה) תוכנית שנתית: ברבעון הראשון הוא מחבר את ציון הסיכון ל-MLflow ולניטור, בשני בונה את תשתית ההערכה של העוזר, ובשלישי נכנס לוועדת ממשל ה-AI כמי שמסביר נתונים. בשיחת 1:1 הם הסכימו שהמעבר יהיה למהנדס ML ולא לארכיטקט, כי הוא רוצה עוד שנה של קוד.'
+example_cast:
+- matan-barak
+- ido-malka

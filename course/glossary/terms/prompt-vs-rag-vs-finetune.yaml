@@ -1,0 +1,28 @@
+id: prompt-vs-rag-vs-finetune
+en: Prompting versus RAG versus fine-tuning
+he: פרומפט מול RAG מול כוונון
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- prompting vs RAG vs fine-tuning
+- RAG or fine-tuning
+short: 'מסגרת החלטה לבחירת הדרך להתאים מודל: הוראות ודוגמאות בפרומפט (הכי מהיר וזול), RAG כשחסר ידע ארגוני שמשתנה, וכוונון (fine-tuning) כשצריך סגנון, פורמט או התנהגות קבועים שפרומפט לא משיג. מתחילים מהפשוט ועוברים הלאה רק עם מדידה.'
+long: null
+lessons: []
+see:
+- rag
+- fine-tuning
+- prompt-engineering
+- few-shot-prompting
+- evals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'כשהעוזר טעה בניסוח של סעיף בהסכם, **אורי שגב** (ארכיטקט פתרונות AI) הריץ את אותן 150 שאלות בשלוש דרכים: פרומפט משופר (82 אחוז נכון), פרומפט עם אחזור מסעיפי ההסכם (93 אחוז) וכוונון על 400 דוגמאות (91 אחוז, עם עלות אימון מחדש בכל שינוי חוזה). **תמר גולדמן** (CTO) אישרה את האחזור, כי ההסכמים משתנים בכל רבעון.'
+example_cast:
+- ori-segev
+- tamar-goldman

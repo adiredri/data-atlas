@@ -1,0 +1,30 @@
+id: offline-vs-online-evaluation
+en: Offline versus online evaluation
+he: הערכה לא מקוונת ומקוונת
+kind: term
+domains:
+- ml-ai
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- offline evaluation
+- online evaluation
+- offline vs online
+short: הערכה לא מקוונת בודקת מודל על סט נתונים קבוע לפני השחרור, והערכה מקוונת בודקת אותו על תנועה אמיתית באמצעות מצב צל, שחרור מדורג או ניסוי A/B. הראשונה זולה ומהירה אבל בודקת רק מה שחשבו עליו מראש, והשנייה מודדת השפעה אמיתית אך איטית ומסוכנת יותר.
+long: null
+lessons: []
+see:
+- evals
+- golden-dataset
+- shadow-mode
+- ab-testing
+- canary-release
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סט הזהב של העוזר (150 שאלות) רץ בכל Pull Request, ובדיקות ה-QA של **גלי צור** חוסמות שינוי שמוריד את הדיוק מתחת ל-95 אחוז. אחרי מעבר למודל חדש הציון נשאר זהה, אבל במצב צל של שבועיים התברר ש-12 אחוז מהתשובות ארוכות פי שניים, ו-**ניצן הורוביץ** (מנהל מוצר AI) החליט לדחות את המעבר.
+example_cast:
+- gali-tzur
+- nitzan-horowitz

@@ -1,0 +1,31 @@
+id: ai-cost-management
+en: AI cost management
+he: ניהול עלות AI
+kind: term
+domains:
+- ai-architecture
+- business
+tier: 2
+icon: null
+aliases:
+- AI FinOps
+- LLM cost management
+- token budget
+short: 'שליטה בעלות של מערכת AI כיחידה כלכלית: עלות לתשובה ולמשימה ולא רק חשבון חודשי. כוללת תקציב ותקרות, בחירת מודל לפי מורכבות, מטמון פרומפטים, אצווה, קיצור הקשר ומדידה לפי פיצ''ר ולקוח.'
+long: null
+lessons: []
+see:
+- cost-per-token
+- model-routing
+- prompt-caching
+- finops
+- ai-gateway
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) הראתה בדוח החודשי שהעוזר עלה 4,200 שקל, ו-70 אחוז מזה על שאלות פשוטות שנשלחו למודל הגדול. **אורי שגב** (ארכיטקט פתרונות AI) הוסיף ניתוב: שאלות על טבלה למודל קטן, ניסוח מורכב למודל גדול, והמטמון חסך עוד כרבע מהקלט. בדוח הבא העלות לתשובה ירדה מ-0.21 ל-0.11 שקל, ו-**נועה שפירא** (CFO) אישרה את התקרה.'
+example_cast:
+- tali-regev
+- ori-segev
+- noa-shapira
