@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ה-CI של הפרויקט רץ על runner של GitHub עם Ubuntu. **איתן קורן** (מהנדס פלטפורמה) בדק אם כדאי להקים runner עצמי בתוך הרשת, אבל **רעות אלפסי** (Tech lead) הזכירה שאין צורך כי אין גישה לרשת פנימית, והמכונות של GitHub מספיקות.
+example_cast:
+- eitan-koren
+- reut-alfasi

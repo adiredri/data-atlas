@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) התחילה למזג את `main` לענף שלה וראתה 14 קבצים בקונפליקט. היא הריצה `git merge --abort`, חזרה למצב שלפני המיזוג, והתאמה עם **מתן ברק** (מהנדס דאטה) מי משנה מה לפני שניסתה שוב.'
+example_cast:
+- hadas-levin
+- matan-barak

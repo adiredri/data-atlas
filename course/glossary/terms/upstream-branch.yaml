@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) דחף ענף חדש עם `git push -u origin feat/dq-checks`. מאז `git pull` ללא פרמטרים יודע מאיזה ענף מרוחק למשוך, ו**הדס לוין** (מהנדסת דאטה) ראתה שזה חוסך שאלות בצוות.'
+example_cast:
+- matan-barak
+- hadas-levin

@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דניאל עופר** (DevOps) הגדיר ב-Azure Monitor התראה כשחיבור ל-Key Vault נכשל יותר מ-5 פעמים בעשר דקות. ההתראה הראשונה הגיעה ב-20:40, ו**איתן קורן** (מהנדס פלטפורמה) גילה שהסוד פג תוקף ושינה אותו לפני שהריצה הבאה התחילה.'
+example_cast:
+- daniel-ofer
+- eitan-koren

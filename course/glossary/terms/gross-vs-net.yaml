@@ -1,0 +1,31 @@
+id: gross-vs-net
+en: Gross versus net salary
+he: ברוטו ונטו
+kind: term
+domains:
+- hi-tech-career
+- finance
+tier: 1
+icon: null
+aliases:
+- brutto netto
+- bruto neto
+- gross
+- net
+- ברוטו
+- נטו
+short: ברוטו הוא השכר לפני ניכויי מס ותשלומי חובה, ונטו הוא מה שנכנס לחשבון. בהצעות עבודה מציינים ברוטו, והפער תלוי בנקודות זיכוי, מס הכנסה, ביטוח לאומי והפרשות.
+long: null
+example: מועמד השווה בין הצעה ברוטו להצעה נטו. **רותם אשכנזי** (FP&A) הראתה לו בגיליון איך אותו שכר ברוטו של 30,000 ₪ הופך לנטו שונה לפי נקודות זיכוי והפרשות, והמליצה לשאול תמיד באיזה בסיס מדברים.
+example_cast:
+- rotem-ashkenazi
+lessons:
+- m44-l5
+see:
+- total-compensation
+- employer-cost
+- study-fund
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

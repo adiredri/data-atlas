@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: '**הדס לוין** (מהנדסת דאטה) כתבה בדיקת יחידה לפונקציה `calc_override`: קלט של שלושה סוכנים ופלט צפוי, בלי Spark ובלי רשת. **גלי צור** (QA) מריצה אותה בפחות משנייה אחרי כל שינוי.'
+example_cast:
+- gali-tzur
+- hadas-levin

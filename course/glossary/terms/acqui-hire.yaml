@@ -1,0 +1,25 @@
+id: acqui-hire
+en: Acqui-hire
+he: רכישה לצורך גיוס צוות
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases: []
+short: רכישה שמטרתה העיקרית היא לקבל את הצוות ולא את המוצר. המוצר לרוב נסגר, והעובדים מקבלים הצעות שימור במקום תמורה על מניות.
+long: null
+example: בחברה שרכשה מוצר קטן, שלושת המהנדסים שלו הצטרפו לצוות של **נדב אשל** (מנהל הנדסה) והמוצר נסגר. **רעות אלפסי** (טק ליד) הסבירה להם בקליטה שזו רכישה לצורך גיוס צוות, ולכן האופציות הישנות הוחלפו במענק חדש של 4,000 יחידות עם לוח הבשלה משלו.
+example_cast:
+- nadav-eshel
+- reut-alfasi
+lessons: []
+see:
+- acquisition
+- exit
+- startup
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

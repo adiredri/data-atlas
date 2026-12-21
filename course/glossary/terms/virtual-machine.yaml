@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**דניאל עופר** (DevOps) מריץ VM אחת ב-Azure לשרת הניסוי של ה-portal, ואחראי על עדכוני מערכת ההפעלה בה. **איתן קורן** (מהנדס פלטפורמה) הציע להעביר אותה לשירות מנוהל, כדי שהספק יטפל בעדכונים.'
+example_cast:
+- daniel-ofer
+- eitan-koren

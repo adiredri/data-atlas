@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) שינתה בעץ העבודה שלושה קבצים וראתה אותם ב-`git status` כשינויים שלא הוכנו. **מתן ברק** (מהנדס דאטה) הזכיר לה שעד שלא תריץ `git add` שם הם רק קבצים רגילים בתיקייה.'
+example_cast:
+- hadas-levin
+- matan-barak

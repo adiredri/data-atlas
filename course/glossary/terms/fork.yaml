@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שיר עמית** (חוקרת UX) קיבלה fork של מאגר האתר בחשבון שלה והוסיפה שם מסמך מחקר. **רעות אלפסי** (Tech lead) בדקה את ה-PR שהגיע ממנו כמו כל PR, כי לשיר אין הרשאה לדחוף ישר למאגר המקורי.'
+example_cast:
+- shir-amit
+- reut-alfasi

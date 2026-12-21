@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דנה מזרחי** (מדענית נתונים) רצתה לנסות את BigQuery ו-Vertex AI למודל סיכון החיובים. **טלי רגב** (FinOps) פתחה לה פרויקט נפרד עם תקציב של 200 דולר, והמעבדה הזאת לא נוגעת בפלטפורמה שמריצה את התשלומים.'
+example_cast:
+- dana-mizrahi
+- tali-regev

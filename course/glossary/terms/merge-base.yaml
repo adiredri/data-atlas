@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) שאלה למה Git מציג קונפליקט בקובץ שהיא לא שינתה. **רעות אלפסי** (Tech lead) הריצה `git merge-base` והראתה שהאב הקדמון המשותף ישן, ולכן Git ראה שני שינויים שונים מאותה נקודה.'
+example_cast:
+- reut-alfasi
+- hadas-levin

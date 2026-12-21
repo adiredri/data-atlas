@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) כתבה ב-`tests/unit` בדיקה שמפעילה את חישוב ה-override על שלושה סוכנים ובודקת עם `assert` שהסכום הוא 10%. **גלי צור** (QA) מריצה `pytest tests/unit -q` לפני כל PR וה-CI חוזר על אותה פקודה.'
+example_cast:
+- gali-tzur
+- hadas-levin

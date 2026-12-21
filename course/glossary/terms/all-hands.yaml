@@ -1,0 +1,28 @@
+id: all-hands
+en: All-hands meeting
+he: אסיפת כל העובדים
+kind: term
+domains:
+- hi-tech-career
+- business
+tier: 2
+icon: null
+aliases:
+- town hall
+short: אסיפה של כל החברה, בדרך כלל חודשית או רבעונית, שבה ההנהלה מציגה תוצאות, תוכניות ושינויים, ויש מקום לשאלות.
+long: null
+example: באסיפת כל העובדים הציג **אדיר** (מנכ"ל) את תוצאות הרבעון, ו**נועה שפירא** (סמנכ"לית כספים) הסבירה את המספרים. **עידו מלכה** (ראש תחום הדאטה) הציג שקף אחד על הדאטה, ושלושה עובדים שאלו מה אפשר לצפות בשנה הבאה.
+example_cast:
+- adir
+- noa-shapira
+- ido-malka
+lessons:
+- m41-l6
+see:
+- qbr
+- steering-committee
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גלי צור** (QA) החליפה את הקריאה לספק שערי המט״ח בדמה שמחזיר תמיד EUR=1.08. **הדס לוין** (מהנדסת דאטה) בדקה בעזרתה את תרחיש הכשל של ADR 0014 בלי רשת, והבדיקה רצה בפחות משנייה.'
+example_cast:
+- gali-tzur
+- hadas-levin

@@ -1,0 +1,25 @@
+id: fully-diluted
+en: Fully diluted shares
+he: מניות בדילול מלא
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases:
+- diluted
+short: מספר המניות בחברה אם כל האופציות, ה-RSU וההמרות האפשריות כבר מומשו. מחשבים בו כמה אחוזים באמת שווה מענק, ולא רק כמה מניות כתוב בו.
+long: null
+example: מועמדת לתפקיד ארכיטקטית נתונים שאלה את **הילה פרץ** (משאבי אנוש) כמה אחוזים מהחברה מייצגות 10,000 האופציות בהצעה שלה. הילה חישבה בדילול מלא מול כל המניות והאופציות הקיימות וקיבלה 0.05%, והסבירה שהאחוז יקטן עוד בכל סבב גיוס חדש.
+example_cast:
+- hila-peretz
+lessons: []
+see:
+- strike-price
+- equity-compensation
+- cliff
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

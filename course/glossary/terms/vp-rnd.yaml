@@ -1,0 +1,28 @@
+id: vp-rnd
+en: VP R&D
+he: סמנכ"ל פיתוח
+kind: term
+domains:
+- hi-tech-career
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- vp r&d
+- vp engineering
+short: 'תפקיד בכיר בהייטק הישראלי שאחראי על כל מחלקת הפיתוח: אנשים, מסירה וביצוע התוכנית הטכנולוגית. הוא שונה מ-CTO, שמתמקד בכיוון הטכנולוגי והארכיטקטורה.'
+long: null
+example: אצלנו **נדב אשל** (מנהל הנדסה) מדווח ל**תמר גולדמן** (CTO). בחברה גדולה יותר היה ביניהם סמנכ"ל פיתוח שמנהל כמה צוותים, מציג להנהלה את תוכנית המסירה ומחליט על תקציב ההנדסה.
+example_cast:
+- nadav-eshel
+- tamar-goldman
+lessons:
+- m40-l1
+see:
+- cto
+- engineering-manager
+- head-of-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

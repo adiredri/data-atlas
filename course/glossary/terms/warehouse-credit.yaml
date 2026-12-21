@@ -20,3 +20,7 @@ see:
 - finops
 status: ready
 verified: '2026-12-17'
+example: '**טלי רגב** (FinOps) בדקה ל-**נועה שפירא** (CFO) מה יעלה מחסן Snowflake בגודל M שרץ שמונה שעות ביום. היא הראתה שכל שעה צורכת קרדיטים לפי הגודל, ושמחסן שנשאר דלוק בלילה מוסיף עלות בלי שימוש.'
+example_cast:
+- tali-regev
+- noa-shapira

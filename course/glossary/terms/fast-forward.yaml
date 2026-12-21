@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) מיזג את ענף הדשבורד ל-`main` בלי ש-`main` זז באותה שעה, ו-Git רק הזיז אותו קדימה, בלי commit מיזוג. **הדס לוין** (מהנדסת דאטה) ראתה בהיסטוריה שהשינויים של גיל מופיעים ברצף, כאילו נכתבו ישר על `main`.'
+example_cast:
+- hadas-levin
+- gil-nahum
