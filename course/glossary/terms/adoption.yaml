@@ -13,6 +13,7 @@ aliases:
 short: מידה שבה המשתמשים אכן משתמשים במוצר. מדד חשוב למוצרי נתונים, שנבנים לשמש ולא לשבת.
 long: null
 lessons:
+- m67-l6
 - m43-l3
 see:
 - data-product

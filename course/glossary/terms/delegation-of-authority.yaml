@@ -12,7 +12,8 @@ aliases:
 - טבלת סמכויות
 short: 'מסמך שמגדיר מי רשאי לאשר מה ועד איזה סכום: הוצאות, חוזים, החלטות. מבטיח שהחלטות בסיכון גבוה מקבלות רמת אישור מתאימה.'
 long: null
-lessons: []
+lessons:
+- m67-l5
 see:
 - segregation-of-duties
 - internal-control

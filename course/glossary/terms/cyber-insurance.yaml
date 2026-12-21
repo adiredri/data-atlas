@@ -1,0 +1,30 @@
+id: cyber-insurance
+en: Cyber insurance
+he: ביטוח סייבר
+kind: term
+domains:
+- insurance
+- security
+tier: 3
+icon: null
+aliases:
+- cyber liability insurance
+- ביטוח אחריות סייבר
+short: 'ביטוח שמכסה חלק מהנזקים של אירוע סייבר: עלויות חקירה, שחזור, הודעה לנפגעים, תביעות ולעיתים כופר. המבטח בודק את בקרות האבטחה לפני שהוא קובע פרמיה.'
+example: לקראת חידוש הפוליסה נשלח ל**יעל דיין** (CISO) שאלון של המבטח על גיבויים, אימות דו-שלבי ותרגול אירועים. **נועה שפירא** (CFO) השוותה את הפרמיה מול גובה הכיסוי, ו**יותם קרני** (CRO) כלל את הפוליסה בדוח הסיכונים לדירקטוריון.
+example_cast:
+- yael-dayan
+- noa-shapira
+- yotam-karni
+long: null
+lessons:
+- m68-l5
+see:
+- enterprise-risk-management
+- risk-mitigation
+- data-incident
+- insurance-premium
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

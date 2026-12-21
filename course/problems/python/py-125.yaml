@@ -1,0 +1,68 @@
+id: py-125
+lang: python
+engine: spark
+title_he: כתיבה מחולקת לפי חודש עם partitionBy
+difficulty: hard
+topics:
+- partitioning
+- partition-pruning
+- dataframe
+interview: true
+roles:
+- engineer
+- platform
+python_prelude: |
+  import os
+  import tempfile
+
+  out_dir = os.path.join(tempfile.mkdtemp(), "payments_silver")
+  payments = spark.createDataFrame(
+      [
+          ("pay-1", "A-100", "2026-11", 500.0),
+          ("pay-2", "A-100", "2026-12", 120.0),
+          ("pay-3", "A-200", "2026-12", 75.5),
+          ("pay-4", "A-300", "2026-11", 10.0),
+          ("pay-5", "A-300", None, 5.0),
+      ],
+      "payment_id string, agent_id string, month string, amount double",
+  )
+python_epilogue: |
+  parts = sorted(d for d in os.listdir(out_dir) if not d.startswith("_"))
+  back = spark.read.parquet(out_dir)
+  result = back.groupBy("month").count()
+starter: |
+  # payments ו-out_dir מוגדרים כבר
+  payments.write
+prompt: כתבו את `payments` לתיקייה `out_dir` בפורמט Parquet, **מחולק לפי העמודה `month`** (`partitionBy`),
+  במצב `overwrite`. אחרי הקוד שלכם הבדיקה קוראת את התיקייה בחזרה עם `spark.read.parquet` ומחזירה את מספר
+  השורות לכל חודש. שימו לב שהשורה עם `month` ריק לא נעלמת.
+hints:
+- בונים את הכתיבה בשרשרת על payments.write, ואז mode("overwrite"), partitionBy("month") ו-parquet(out_dir).
+- בכל חלוקה נוצרת תת-תיקייה בשם month=<ערך>, ועמודת החלוקה עצמה לא נשמרת בתוך הקבצים אלא רק בשם התיקייה.
+- ב-Spark ערך ריק (null) נכנס לתיקייה בשם __HIVE_DEFAULT_PARTITION__, והקריאה מחזירה אותו כ-null.
+solution: |
+  payments.write.mode("overwrite").partitionBy("month").parquet(out_dir)
+expected:
+  columns:
+  - month
+  - count
+  rows:
+  - - null
+    - 1
+  - - 2026-11
+    - 2
+  - - 2026-12
+    - 2
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'חלוקה פיזית לפי עמודה (`partitionBy`) יוצרת תת-תיקייה לכל ערך, וקריאה עם פילטר על העמודה
+  (`where month = "2026-12"`) קוראת רק את התיקייה הרלוונטית: זה partition pruning. הערך הריק נכתב ל-`__HIVE_DEFAULT_PARTITION__`
+  וחוזר כ-null. חלוקה לפי עמודה עם הרבה ערכים שונים (למשל `agent_id`) יוצרת המון קבצים קטנים: זו הבעיה
+  הקלאסית של small files.'
+spark_note: בסימולציה נוצרות באמת תיקיות `month=...` וקבצי `part-...snappy.parquet` ו-`_SUCCESS` בזיכרון
+  של הדפדפן. אין כאן אכיפת סכמה, חוזים (Delta) או ביצועי כתיבה מקבילית של אשכול.
+lessons:
+- m34-l2
+verified: '2026-12-21'
+status: ready

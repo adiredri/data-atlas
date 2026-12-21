@@ -140,7 +140,8 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   const getDataset = useCallback(() => loadProblemDataset(problem), [problem]);
   const isPy = problem.lang === 'python';
   const isGit = problem.lang === 'git';
-  const sqlRunner = useSqlRunner(problem.engine, problem.id, getDataset, problem.lang === 'sql');
+  const sqlEngine = problem.engine === 'spark' ? 'sqlite' : problem.engine;
+  const sqlRunner = useSqlRunner(sqlEngine, problem.id, getDataset, problem.lang === 'sql');
   const pyRunner = usePythonRunner(problem, isPy);
   const runner = isPy ? pyRunner : sqlRunner;
 
@@ -389,7 +390,7 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
 
   const loadingLine = isGit ? null : runner.phase === 'loading' ? (
     <div role="status" className="grid gap-1.5 rounded-md border border-bd bg-s2 p-2.5 text-sm text-t2">
-      <span>{isPy ? pythonProgressLabel(runner.progress) : progressLabel(problem.engine, runner.progress)}</span>
+      <span>{isPy ? pythonProgressLabel(runner.progress) : progressLabel(sqlEngine, runner.progress)}</span>
       {runner.progress?.phase === 'download' && runner.progress.total ? <ProgressBar value={Math.round(((runner.progress.loaded ?? 0) / runner.progress.total) * 100)} label="הורדת המנוע" /> : null}
     </div>
   ) : runner.phase === 'failed' ? (

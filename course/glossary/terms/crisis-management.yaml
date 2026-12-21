@@ -1,0 +1,34 @@
+id: crisis-management
+en: Crisis management
+he: ניהול משברים
+kind: term
+domains:
+- operations
+- leadership
+tier: 2
+icon: null
+aliases:
+- crisis response
+- crisis communication
+- ניהול אירוע חירום
+short: הדרך שבה ארגון מזהה משבר, מכנס צוות החלטות, מקבל החלטות מהירות בזמן אי-ודאות ומתקשר פנימה והחוצה, עד שחוזרים לשגרה ולומדים מהאירוע.
+example: 'ביום שבו הופסקה ריצת התשלומים לסוכנים כינס **רון אברהמי** (COO) חמישה אנשים: **תמר גולדמן** לטכנולוגיה, **נועה שפירא** לתשלומים, **שירה אלון** למשפט, **רוני אביטל** לתקשורת ו**עומר הלוי** לתיעוד. הוחלט להודיע לסוכנים עד 12:00 ולפתוח עדכון כל שעתיים.'
+example_cast:
+- ron-avrahami
+- tamar-goldman
+- noa-shapira
+- shira-alon
+- roni-avital
+- omer-halevi
+long: null
+lessons:
+- m68-l5
+see:
+- incident-commander
+- business-continuity
+- postmortem
+- disaster-recovery
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

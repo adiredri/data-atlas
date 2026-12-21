@@ -1,0 +1,33 @@
+id: gil
+en: Global interpreter lock (GIL)
+he: נעילת המפרש הגלובלית (GIL)
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- GIL
+- global interpreter lock
+- נעילה גלובלית
+- free-threaded python
+short: נעילה במפרש CPython שמאפשרת לתהליכון אחד בלבד להריץ בייטקוד פייתון בכל רגע. לכן threads מזרזים
+  עבודת I/O וחישוב בספריות שמשחררות את הנעילה, ולא חישוב טהור בפייתון, שדורש תהליכים נפרדים.
+long: null
+lessons:
+- m38-l6
+see:
+- thread-pool
+- process-pool
+- io-bound-vs-cpu-bound
+- asyncio
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שי כהן** (מהנדס למידת מכונה) הריץ חישוב מאפיינים בפייתון טהור על 8 תהליכונים ופלט אותו זמן
+  כמו ריצה רגילה. **אורי שגב** (ארכיטקט פתרונות AI) הסביר בסקירה שה-GIL מסדר את התהליכונים בתור, והמעבר
+  ל-`ProcessPoolExecutor` קיצר את הריצה מ-9 דקות ל-3.'
+example_cast:
+- shai-cohen
+- ori-segev

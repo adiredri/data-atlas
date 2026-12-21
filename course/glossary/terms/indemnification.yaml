@@ -1,0 +1,28 @@
+id: indemnification
+en: Indemnification
+he: שיפוי
+kind: term
+domains:
+- corporate-governance
+tier: 3
+icon: null
+aliases:
+- indemnity
+- indemnify
+- שיפוי
+short: התחייבות של צד בחוזה לפצות את הצד השני על תביעות או הפסדים שנגרמו בגללו, לרוב על הפרת קניין רוחני, סודיות או פרטיות.
+example: 'בחוזה עם ספק הדוחות הוסיפה **שירה אלון** (יועצת משפטית) סעיף שיפוי: אם צד שלישי יתבע את החברה על הפרת זכויות יוצרים בתבנית הדוח של הספק, הספק ישלם את ההגנה המשפטית ואת הפיצוי. **נועה שפירא** (CFO) ביקשה שהסעיף לא יוגבל לתקרת התשלומים החודשיים.'
+example_cast:
+- shira-alon
+- noa-shapira
+long: null
+lessons:
+- m68-l1
+see:
+- limitation-of-liability
+- master-service-agreement
+- force-majeure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

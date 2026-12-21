@@ -1,0 +1,32 @@
+id: tenacity
+en: tenacity
+he: tenacity
+kind: term
+domains:
+- languages
+tier: 3
+icon: null
+aliases:
+- tenacity retry
+- tenacity library
+- '@retry decorator'
+short: 'ספריית ניסיון חוזר לפייתון: דקורטור `@retry` עם תנאי עצירה (`stop_after_attempt`), המתנה (`wait_exponential`,
+  `wait_random`) וסינון לפי סוג שגיאה. מחליפה לולאת retry ידנית, אבל לא הופכת פעולה לאידמפוטנטית.'
+long: null
+lessons:
+- m38-l5
+see:
+- retry
+- exponential-backoff
+- idempotency-key
+- httpx
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת תכנון על קריאת שער המטבע, **ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה להחליף את לולאת הניסיונות
+  הידנית ב-`@retry` עם `wait_exponential` ו-`retry_if_exception_type`. **עדי וקנין** (מהנדס אבטחה) הוסיף
+  שהקריאה לחיוב לא תקבל את הדקורטור לפני שיש לה מפתח אידמפוטנטיות.
+example_cast:
+- liat-ben-david
+- adi-vaknin

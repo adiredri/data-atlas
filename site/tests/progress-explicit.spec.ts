@@ -83,7 +83,7 @@ for (const size of [{ name: 'phone', width: 390, height: 844 }, { name: 'desktop
       // take the mark back, then undo that from the toast
       await card.getByRole('button', { name: 'בטל סימון כהושלם' }).click();
       await expect.poll(async () => (await state(page)).completed).toEqual([]);
-      // the queued event is removed by a lazily loaded chunk (features/progress/manifest.ts), so it goes a moment later
+      // the queued event is dropped by a lazily loaded module, a moment after the local mark
       await expect.poll(async () => (await state(page)).events).toEqual([]);
       await page.getByRole('button', { name: 'ביטול', exact: true }).click();
       await expect.poll(async () => (await state(page)).completed).toEqual([LESSON]);

@@ -12,7 +12,8 @@ aliases:
 - תוכנית המשכיות
 short: 'היכולת של ארגון להמשיך בפעילות קריטית בזמן משבר או תקלה, והתוכנית שמגדירה איך: ספקים חלופיים, מקומות עבודה ותהליכי החלמה.'
 long: null
-lessons: []
+lessons:
+- m68-l5
 see:
 - business-impact-analysis
 - disaster-recovery

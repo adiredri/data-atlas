@@ -10,9 +10,12 @@ icon: null
 aliases:
 - dsa
 - data processing agreement
+- DPA
+- הסכם עיבוד נתונים
 short: הסכם משפטי שמגדיר למה מותר להשתמש בנתונים שמועברים בין גופים, ואילו הגנות נדרשות.
 long: null
-lessons: []
+lessons:
+- m68-l1
 see:
 - data-sharing
 - compliance

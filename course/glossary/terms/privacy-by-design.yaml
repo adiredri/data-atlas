@@ -1,0 +1,30 @@
+id: privacy-by-design
+en: Privacy by design
+he: פרטיות כברירת מחדל ובתכנון
+kind: term
+domains:
+- security
+- architecture
+tier: 2
+icon: null
+aliases:
+- privacy by default
+- data protection by design
+- פרטיות מתכנון
+short: 'עיקרון שלפיו מתכננים הגנת פרטיות מהשלב הראשון של המערכת: אוספים רק מה שנחוץ, מסתירים כברירת מחדל ומגבילים גישה, ולא מוסיפים אותה בסוף.'
+example: כשתכנן **ליאת בן־דוד** (אדריכלית נתונים) את תצוגות השירות, הוחלט שכל עמודה רגישה ממוסכת כברירת מחדל ושרק הקבוצה `pii_readers` רואה אותה גלויה. **יעל דיין** (CISO) אישרה את ההחלטה ב-ADR 0010 לפני שנכתבה שורת קוד אחת של הצגה.
+example_cast:
+- liat-ben-david
+- yael-dayan
+long: null
+lessons:
+- m68-l2
+see:
+- pii
+- gdpr
+- data-governance
+- consent-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -13,7 +13,8 @@ aliases:
 - מסמך תנאים
 short: 'מסמך קצר, לא מחייב ברובו, שמסכם את תנאי העסקה המרכזיים בין משקיע לחברה: שווי, סכום, זכויות. הבסיס להסכמים המחייבים.'
 long: null
-lessons: []
+lessons:
+- m67-l7
 see:
 - valuation
 - liquidation-preference

@@ -1,0 +1,32 @@
+id: pool-pre-ping
+en: Pool pre-ping
+he: בדיקת חיבור לפני שימוש
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- pool_pre_ping
+- pre_ping
+- stale connection check
+short: הגדרה שגורמת לבריכה לשלוח בדיקה קלה לפני שהיא מוסרת חיבור, ולהחליף חיבור שנסגר בצד השרת (למשל אחרי
+  הפעלה מחדש או timeout של חומת אש). מוסיפה הלוך ושוב קטן בכל שימוש ומונעת שגיאות על חיבור מת.
+long: null
+lessons:
+- m38-l3
+see:
+- connection-pool
+- timeout
+- retry
+- runbook
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי חלון התחזוקה של המסד, שירות הדוחות החזיר שגיאות בבוקר הראשון, כי הבריכה החזיקה חיבורים שהמסד
+  כבר סגר. **דניאל עופר** (מהנדס DevOps) הוסיף `pool_pre_ping=True` ותיעד ב-runbook, ו-**איתן קורן** (מהנדס
+  פלטפורמה) הוסיף גם `pool_recycle` נמוך מה-timeout של חומת האש.
+example_cast:
+- daniel-ofer
+- eitan-koren

@@ -39,7 +39,9 @@ def fill(path: Path) -> list[str]:
     if d.get("lang") != "python":
         raise SystemExit(f"{path}: only lang: python is handled")
     cols = d.get("expected", {}).get("columns") or d.get("columns_hint") or []
-    res = run_python(d.get("python_prelude"), d["solution"], cols, d.get("python_epilogue"))
+    res = run_python(
+        d.get("python_prelude"), d["solution"], cols, d.get("python_epilogue"), spark=d.get("engine") == "spark"
+    )
     d.pop("columns_hint", None)
     d["expected"] = {"columns": res.columns, "rows": res.rows}
     # keep `expected` where the schema's author order puts it (after solution)

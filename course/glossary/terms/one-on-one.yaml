@@ -12,6 +12,7 @@ aliases:
 short: פגישה קבועה בין עובד למנהלו, שבה מדברים על התקדמות, חסמים וצמיחה, ולא רק על סטטוס משימות.
 long: null
 lessons:
+- m67-l4
 - m41-l6
 see:
 - engineering-manager

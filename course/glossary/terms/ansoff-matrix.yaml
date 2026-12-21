@@ -11,7 +11,8 @@ aliases:
 - Ansoff growth matrix
 short: 'מסגרת לבחירת כיוון צמיחה לפי שני צירים, מוצר חדש או קיים ושוק חדש או קיים: חדירה לשוק, פיתוח שוק, פיתוח מוצר וגיוון.'
 long: null
-lessons: []
+lessons:
+- m67-l3
 see:
 - growth-strategy
 - diversification

@@ -79,6 +79,13 @@ describe('normalizeProblem', () => {
     expect(p).toMatchObject({ lang: 'python', pythonPrelude: 'X = 1', pythonEpilogue: 'result = X' });
   });
 
+  it('marks PySpark problems (engine: spark) and keeps the SQL engine default', () => {
+    const p = normalizeProblem({ ...RAW_17, lang: 'python', engine: 'spark', id: 'py-121' });
+    expect(p).toMatchObject({ lang: 'python', engine: 'spark' });
+    expect(normalizeProblem({ ...RAW_17, lang: 'python', id: 'py-001' }).engine).toBe('sqlite');
+    expect(normalizeProblem(RAW_17).engine).toBe('sqlite');
+  });
+
   it('requires an expected result', () => {
     const rest: Partial<typeof RAW_17> = { ...RAW_17 };
     delete rest.expected;
