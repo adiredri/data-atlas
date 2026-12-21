@@ -1,0 +1,29 @@
+id: pandas-eval-query
+en: pandas eval and query
+he: eval ו-query ב-pandas
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- query
+- eval
+- df.query
+short: '`query` מסננת שורות ו-`eval` מחשבת עמודות מתוך ביטוי טקסטואלי. הקוד קצר יותר, אבל אסור להכניס לביטוי קלט
+  ממשתמש.'
+long: null
+lessons:
+- m33-l2
+see:
+- pandas
+- method-chaining
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ברק יוסף** (מפתח frontend) הציע בסקירת התכנון לשלוח את טקסט המסנן של המשתמש ישירות ל-`df.query`. **עדי
+  וקנין** (מהנדסת אבטחה) עצרה את זה, והוחלט לבנות את התנאים בקוד ולהעביר ערכים עם `@` בלבד.'
+example_cast:
+- barak-yosef
+- adi-vaknin

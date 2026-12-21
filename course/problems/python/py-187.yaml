@@ -1,0 +1,55 @@
+id: py-187
+lang: python
+title_he: כתיבה בצעד אחד עם loc
+difficulty: easy
+topics:
+- pandas
+- loc-iloc
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  agents = pd.DataFrame({"agent_id": ["A1", "A2", "A3"], "tier": ["Silver", "Gold", "Silver"], "rate": [0.05, 0.07, 0.05]})
+starter: |
+  # agents מוגדר כבר
+  # השורה הבאה היא chained assignment ולא משנה כלום ב-pandas 3
+  agents[agents["tier"] == "Silver"]["rate"] = 0.06
+  result = agents
+prompt: תקנו את הקוד כך ש-`rate` של סוכני Silver יהיה `0.06` בטבלה `agents` עצמה, והחזירו את `agents`
+  ב-`result`.
+hints:
+- הכתיבה חייבת להיות פעולה אחת על `agents`, לא על תוצאת ביניים.
+- השתמשו ב-`loc` עם מסכה ושם עמודה.
+- 'כך: `agents.loc[mask, "rate"] = 0.06`'
+solution: |
+  agents.loc[agents["tier"] == "Silver", "rate"] = 0.06
+  result = agents
+expected:
+  columns:
+  - agent_id
+  - tier
+  - rate
+  rows:
+  - - A1
+    - Silver
+    - 0.06
+  - - A2
+    - Gold
+    - 0.07
+  - - A3
+    - Silver
+    - 0.06
+compare:
+  mode: unordered
+explanation: '`df[mask]["col"] = x` הוא שתי פעולות: הראשונה יוצרת אובייקט ביניים, והשנייה כותבת אליו.
+  ב-pandas 3 זה לעולם לא משנה את המקור. `loc` עושה את הכול בפעולה אחת.'
+interviewer_checks: מחפשים את המילים chained assignment ואת הפתרון עם `loc`.
+spark_note: ב-Spark כותבים `withColumn` עם `when(...).otherwise(...)` ומקבלים DataFrame חדש.
+lessons:
+- m33-l10
+- m33-l2
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,57 @@
+id: py-196
+lang: python
+title_he: pivot_table עם שורת סך הכול
+difficulty: medium
+topics:
+- pandas
+- pandas-pivot-table
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"agency": ["N", "N", "S", "S"], "month": ["10", "11", "10", "10"], "amount": [5.0, 7.0, 3.0, 4.0]})
+starter: |
+  # tx מוגדר כבר
+  result = None
+prompt: 'בנו `pivot_table` של סכום `amount`: שורות לפי `agency`, עמודות לפי `month`, תאים חסרים כ-0, עם
+  סך הכול (`margins=True`, שם `total`). החזירו כשהאינדקס הוא עמודת `agency`.'
+hints:
+- 'כך: `pivot_table(index=..., columns=..., values=..., aggfunc="sum")`'
+- 'כך: `fill_value=0`, `margins=True`, `margins_name="total"`'
+- '`reset_index()` ואז `rename_axis(columns=None)`.'
+solution: |
+  pt = tx.pivot_table(index="agency", columns="month", values="amount", aggfunc="sum",
+                      fill_value=0, margins=True, margins_name="total")
+  result = pt.reset_index().rename_axis(columns=None)
+expected:
+  columns:
+  - agency
+  - '10'
+  - '11'
+  - total
+  rows:
+  - - N
+    - 5.0
+    - 7.0
+    - 12.0
+  - - S
+    - 7.0
+    - 0.0
+    - 7.0
+  - - total
+    - 12.0
+    - 7.0
+    - 19.0
+compare:
+  mode: ordered
+explanation: '`margins` מוסיף שורה ועמודה של סך הכול מהנתונים עצמם, ולכן הוא טוב לבדיקה מול מקור. `fill_value`
+  קובע מה מוצג בתא בלי שורות.'
+interviewer_checks: האם המועמד משווה את הסך הכול למקור.
+spark_note: 'ב-Spark: `groupBy().pivot()` ואז `rollup` או `cube` לסך הכול.'
+lessons:
+- m33-l3
+verified: '2026-12-21'
+status: ready

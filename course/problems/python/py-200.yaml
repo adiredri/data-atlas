@@ -1,0 +1,48 @@
+id: py-200
+lang: python
+title_he: 'resample: סכום חודשי כולל חודש ריק'
+difficulty: medium
+topics:
+- pandas
+- pandas-resample
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"paid_at": pd.to_datetime(["2026-09-05", "2026-09-28", "2026-11-02"]), "amount": [100.0, 50.0, 70.0]})
+starter: |
+  # tx מוגדר כבר
+  result = None
+prompt: סכמו `amount` לפי חודש, כך שגם חודש בלי תשלומים יופיע עם 0. החזירו `month` (מחרוזת `2026-09`)
+  ו-`total`.
+hints:
+- '`resample` עובד על אינדקס תאריך.'
+- 'כך: `set_index("paid_at")["amount"].resample("ME").sum()`'
+- המירו את האינדקס עם `strftime("%Y-%m")`.
+solution: |
+  monthly = tx.set_index("paid_at")["amount"].resample("ME").sum()
+  result = pd.DataFrame({"month": monthly.index.strftime("%Y-%m"), "total": monthly.values})
+expected:
+  columns:
+  - month
+  - total
+  rows:
+  - - 2026-09
+    - 150.0
+  - - 2026-10
+    - 0.0
+  - - 2026-11
+    - 70.0
+compare:
+  mode: ordered
+explanation: '`resample` יוצר את כל התקופות בטווח, כולל ריקות, ו-`groupby` על התאריך לא. ב-pandas 3 הכינוי
+  לסוף חודש הוא `ME`, ו-`M` כבר לא מתקבל.'
+interviewer_checks: האם המועמד שואל על חודשים ללא נתונים.
+spark_note: ב-Spark בונים טבלת לוח שנה (`sequence` + `explode`) ועושים `left join`.
+lessons:
+- m33-l5
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,55 @@
+id: py-195
+lang: python
+title_he: 'agg בשמות: כמה ומה הסכום לסוכנות'
+difficulty: medium
+topics:
+- pandas
+- named-aggregation
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"agency_id": ["N", "N", "S", "S", "S"], "agent_id": ["A1", "A2", "A3", "A3", "A4"],
+                     "amount": [100.0, 40.0, 70.0, -20.0, 10.0]})
+starter: |
+  # tx מוגדר כבר
+  result = None
+prompt: 'לכל `agency_id` חשבו: `agents` (מספר סוכנים שונים), `rows` (מספר שורות), `net` (סכום `amount`,
+  כולל chargeback שלילי). מיינו לפי `net` מהגדול לקטן.'
+hints:
+- '`agg` עם שמות: `agents=("agent_id", "nunique")`.'
+- '`as_index=False` חוסך `reset_index`.'
+- 'כך: `sort_values("net", ascending=False)`'
+solution: |
+  result = (tx.groupby("agency_id", as_index=False)
+              .agg(agents=("agent_id", "nunique"), rows=("agent_id", "size"), net=("amount", "sum"))
+              .sort_values("net", ascending=False))
+expected:
+  columns:
+  - agency_id
+  - agents
+  - rows
+  - net
+  rows:
+  - - N
+    - 2
+    - 2
+    - 140.0
+  - - S
+    - 2
+    - 3
+    - 60.0
+compare:
+  mode: ordered
+explanation: שמות מפורשים בתוך `agg` חוסכים עמודות בשם `amount` שלא אומרות כלום. `size` סופר שורות גם
+  עם חסרים, ו-`count` לא.
+interviewer_checks: ההבדל בין `size`, `count` ו-`nunique`.
+spark_note: 'ב-Spark: `F.countDistinct`, `F.count("*")`, `F.sum`.'
+lessons:
+- m33-l3
+verified: '2026-12-21'
+status: ready
