@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שני אזולאי** (דאטה סטיוארד) מתעדת לכל טבלה בעלים, תיאור, סיווג ו-SLA כתגיות ב-Unity Catalog. **ליאת בן־דוד** (ארכיטקטית נתונים) משתמשת בהן בסקירות כדי לדעת מה השפעת שינוי על אחרים.'
+example_cast:
+- shani-azulay
+- liat-ben-david

@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** (אנליסטית) פתחה את `agent_commission_summary` וראתה שם סוכן כמו `ד****`, כי היא לא ב-`pii_readers`. **שני אזולאי** (דאטה סטיוארד) הסבירה שההסתרה נעשית בפונקציית `mask_name` של שכבת ה-serving, והאנליזה לא נפגעה.'
+example_cast:
+- maya-oren
+- shani-azulay

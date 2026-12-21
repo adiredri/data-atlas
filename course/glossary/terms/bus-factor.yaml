@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'ברטרו שאל **עידו מלכה** (ראש צוות הנתונים) כמה אנשים מבינים את טעינת SCD2 של `dim_agent`, והתשובה הייתה אחד: **מתן ברק** (מהנדס דאטה). **עינב להב** (Scrum Master) רשמה פעולה לספרינט הבא, זוג מתכנתים על המודול ו-runbook, כדי שחופשה של מתן לא תעצור את הצוות.'
+example_cast:
+- ido-malka
+- matan-barak
+- einav-lahav

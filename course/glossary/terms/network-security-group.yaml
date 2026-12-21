@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**עדי וקנין** (מהנדס אבטחה) ביקש בסקירת תכנון שמכונה בסביבת הבדיקות תקבל תעבורה רק מכתובת המשרד. **איתן קורן** (מהנדס פלטפורמה) כתב כלל NSG שמתיר את הפורט הדרוש ממקור אחד וחוסם את כל השאר.'
+example_cast:
+- eitan-koren
+- adi-vaknin

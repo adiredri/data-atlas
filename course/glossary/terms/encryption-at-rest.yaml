@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יעל דיין** (CISO) שאלה בסקירת התכנון אם הנתונים מוצפנים בדיסק ובדרך בין Databricks לאחסון. **איתן קורן** (מהנדס פלטפורמה) הראה שבחשבון האחסון ב-`main.tf` מוגדר `min_tls_version = TLS1_2` ושאחסון Azure מוצפן במנוחה, ויעל רשמה את שני הסעיפים כבקרות.'
+example_cast:
+- yael-dayan
+- eitan-koren

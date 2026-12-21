@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הילה פרידמן** (נציגת תמיכה) קיבלה פנייה מסוכן שלא מבין למה בדף העמלות מופיעה שורה עם מינוס. היא פתחה את תיאור החיוב-חוזר בפורטל, הסבירה אותו, ורק את המקרה החריג העבירה ל**ירדן מור** (Customer Success) עם מספר הפוליסה.'
+example_cast:
+- hila-friedman
+- yarden-mor

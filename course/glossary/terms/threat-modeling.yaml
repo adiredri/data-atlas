@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: לפני בניית יכולת ייצוא לפורטל שרטטו **עדי וקנין** (מהנדס אבטחה) ו**יעל דיין** (CISO) את זרימת הנתונים ושאלו איך תוקף יגיע ל-CSV. הם הוסיפו הגבלת שימוש ואישור לפני שורת קוד אחת, ובכך חסכו תיקון יקר אחרי השקה.
+example_cast:
+- yael-dayan
+- adi-vaknin

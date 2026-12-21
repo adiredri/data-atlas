@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) ביקש מ**איתן קורן** (מהנדס פלטפורמה) להחליף token קלאסי בן שנה ב-token מוגבל למאגר אחד, עם הרשאת קריאה בלבד ותפוגה של 30 יום. אחרי ההחלפה, אם ה-token ידלוף, הנזק מוגבל למאגר אחד וגם הוא פג בקרוב.'
+example_cast:
+- adi-vaknin
+- eitan-koren

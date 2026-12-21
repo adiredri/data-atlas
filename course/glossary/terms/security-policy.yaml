@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: במאגרי הפרויקט אין עדיין קובץ SECURITY.md, ו**עדי וקנין** (מהנדס אבטחה) רשם זאת כממצא. **יעל דיין** (CISO) אישרה שנוסיף אותו עם כתובת דיווח ועם הגרסאות הנתמכות, כך שחוקר שימצא פגיעות ידע למי לפנות.
+example_cast:
+- yael-dayan
+- adi-vaknin

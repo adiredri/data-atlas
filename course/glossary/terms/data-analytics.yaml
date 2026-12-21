@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יונתן רוזן** (אנליסט) בדק עבור **רותם אשכנזי** (FP&A) אם סוכני Platinum מייצרים יותר חיובים-חוזרים מסוכני Bronze. הוא חישב שיעור לכל דרגה מ-`chargeback_exposure` והראה שהשיעור דומה, ולכן ההצעה לצמצם תמריץ בדרגה הגבוהה לא עלתה לדיון בסנכרון.'
+example_cast:
+- yonatan-rosen
+- rotem-ashkenazi
