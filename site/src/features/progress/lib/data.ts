@@ -5,6 +5,7 @@ import { queue, usePendingCount, useLocalProgress } from '@/platform/progress/st
 import type { ProgressSummary } from '@/platform/types';
 import { deriveFromEvents, levelsFromXp } from './derive';
 import type { LessonResult } from './readability';
+import { SERVER_CHANGED } from './events';
 import { effectiveStreak } from './summary';
 import type { LessonStateRow, SkillRow, SrsRow, WeakRow, WeeklyRow } from './types';
 
@@ -87,6 +88,11 @@ export function useProgressData(): ProgressData {
     if (lastPending.current > 0 && pending === 0) refresh();
     lastPending.current = pending;
   }, [pending, refresh]);
+  // the account took lessons back (a reset): read the numbers again
+  useEffect(() => {
+    window.addEventListener(SERVER_CHANGED, refresh);
+    return () => window.removeEventListener(SERVER_CHANGED, refresh);
+  }, [refresh]);
   useEffect(() => {
     const on = () => document.visibilityState === 'visible' && refresh();
     document.addEventListener('visibilitychange', on);

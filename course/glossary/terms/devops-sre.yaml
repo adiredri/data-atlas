@@ -6,7 +6,12 @@ domains:
 - roles
 tier: 3
 icon: null
-aliases: []
+aliases:
+- DevOps engineer
+- site reliability engineer
+- מהנדס DevOps
+- מהנדס אמינות אתרים
+- devops_sre
 short: אחראי על CI/CD, ניטור, אמינות ו-on-call.
 long: null
 lessons: []

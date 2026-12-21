@@ -169,6 +169,17 @@ async function rpc(name: string, args: Record<string, unknown> = {}): Promise<{ 
       else rows.push({ user_id: ME, ref_kind: args.p_kind, ref_id: args.p_ref, state: args.p_state, updated_at: nowIso() });
       return { data: null, error: null };
     }
+    case 'unmark_lessons': {
+      const ids = new Set((args.p_lessons as string[] | undefined) ?? []);
+      let n = 0;
+      for (const r of db.lesson_state ?? []) {
+        if (r.user_id === ME && r.status === 'completed' && ids.has(String(r.lesson_id))) {
+          Object.assign(r, { status: 'in_progress', times_completed: 0, last_completed_at: null });
+          n++;
+        }
+      }
+      return { data: n, error: null };
+    }
     case 'ensure_weekly_challenge': {
       const w = (db.challenges ?? []).find((c) => c.kind === 'weekly');
       return { data: w?.id ?? null, error: null };
