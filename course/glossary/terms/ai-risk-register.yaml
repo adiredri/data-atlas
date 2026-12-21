@@ -1,0 +1,24 @@
+id: ai-risk-register
+en: AI risk register
+he: יומן סיכוני AI
+kind: term
+domains:
+- product-management
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- AI risk log
+short: 'הרחבה של יומן סיכונים לסיכוני AI: תשובה בדויה, דליפת מידע אישי, הזרקת הוראות, עלות מתנפחת, תלות במודל של ספק והטיה. לכל שורה סיבה, בקרה, בעלים וסימן אזהרה.'
+long: null
+lessons:
+- m73-l8
+see:
+- risk-register
+- raid-log
+- model-risk
+- guardrail
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,24 @@
+id: innovation-pipeline
+en: Innovation pipeline
+he: צינור חדשנות
+kind: term
+domains:
+- strategy
+- product-management
+tier: 2
+icon: null
+aliases:
+- innovation funnel
+short: 'שלבים קבועים מרעיון לסינון, ניסוי קצר, פיילוט והחלטה: להרחיב, לשנות או לסגור. לכל שלב יש שאלה אחת, תקציב מרבי ותנאי מעבר, ומעט ניסויים חיים במקביל.'
+long: null
+lessons:
+- m73-l6
+see:
+- stage-gate
+- poc
+- pilot-project
+- sunset-decision
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

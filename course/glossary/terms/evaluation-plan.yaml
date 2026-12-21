@@ -1,0 +1,24 @@
+id: evaluation-plan
+en: Evaluation plan
+he: תוכנית הערכה
+kind: term
+domains:
+- product-management
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- eval plan
+short: מסמך שנכתב לפני הבנייה ומגדיר מה נמדד, על איזו קבוצה, באיזו שיטה, באילו ספי קבלה, ומי מחליט ביציאה ובכישלון. כולל גודל מדגם מספיק ובדיקה נפרדת של כשלים חמורים.
+long: null
+lessons:
+- m73-l8
+see:
+- evals
+- golden-dataset
+- llm-as-judge
+- model-risk
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

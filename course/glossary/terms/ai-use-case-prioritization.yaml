@@ -1,0 +1,24 @@
+id: ai-use-case-prioritization
+en: AI use case prioritization
+he: תעדוף מקרי שימוש ל-AI
+kind: term
+domains:
+- product-management
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- AI opportunity scoring
+short: דירוג רעיונות AI לפי ערך, היתכנות, סיכון ומאמץ, אחרי בדיקה שאכן צריך AI ולא די בשאילתה וכללים. מתחילים במשימות שכיחות ובסיכון נמוך עם אדם שמאשר.
+long: null
+lessons:
+- m73-l8
+see:
+- human-in-the-loop
+- model-risk
+- pilot-to-production
+- poc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,25 @@
+id: release-manager
+en: Release manager
+he: מנהל שחרורים
+kind: role
+domains:
+- roles
+- devops
+tier: 3
+icon: null
+aliases:
+- release engineer
+- מנהל/ת שחרורים
+short: 'מחזיק את הדרך שבה קוד יוצא לייצור: לוח, מועמד, בדיקות, אישורים, פריסה, חזרה והערות שחרור. בארגונים קטנים הוא חלק מתפקיד ה-TPM או מהנדס הפלטפורמה.'
+long: null
+lessons:
+- m73-l10
+see:
+- release-management
+- ci-cd
+- devops-sre
+- platform-engineer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

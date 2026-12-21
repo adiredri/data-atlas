@@ -1,0 +1,25 @@
+id: technical-program-manager
+en: Technical program manager (TPM)
+he: מנהל תוכניות טכנולוגי
+kind: role
+domains:
+- roles
+- product-management
+tier: 3
+icon: null
+aliases:
+- TPM
+- Technical Program Manager
+short: 'מחזיק תוצאה טכנית שחוצה כמה צוותים: תלויות, סיכונים, סדר ותקשורת, בעומק טכני מספיק כדי לשאול שאלות נכונות. אין לו סמכות על אנשים, והכלים שלו הם בהירות, כתיבה והשפעה.'
+long: null
+lessons:
+- m73-l10
+see:
+- program-manager
+- project-manager
+- engineering-manager
+- pmo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

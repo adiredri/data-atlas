@@ -1,0 +1,25 @@
+id: pilot-project
+en: Pilot project
+he: פרויקט פיילוט
+kind: term
+domains:
+- product-management
+- strategy
+tier: 2
+icon: null
+aliases:
+- pilot
+- פיילוט
+short: הפעלה אמיתית בהיקף מוגבל, עם משתמשים ונתונים אמיתיים ותקופה קצובה. קריטריוני ההצלחה, התקציב ומי שמחליט בסוף נכתבים לפני שמתחילים, כדי שהפיילוט לא יהפוך לייצור בדלת האחורית.
+long: null
+lessons:
+- m73-l6
+see:
+- poc
+- mvp
+- pilot-to-production
+- sunset-decision
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

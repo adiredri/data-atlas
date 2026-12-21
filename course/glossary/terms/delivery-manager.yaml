@@ -1,0 +1,24 @@
+id: delivery-manager
+en: Delivery manager
+he: מנהל אספקה
+kind: role
+domains:
+- roles
+- product-management
+tier: 3
+icon: null
+aliases:
+- delivery lead
+- מנהל/ת אספקה
+short: 'אחראי על מסירה עקבית ללקוח או לעסק: עמידה בהתחייבויות, קצב, איכות וניהול כמה צוותים או פרויקטים. קרוב ל-TPM, בדרך כלל עם יותר אחריות על חוזה ועל צוות.'
+long: null
+lessons:
+- m73-l10
+see:
+- project-manager
+- program-manager
+- technical-program-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

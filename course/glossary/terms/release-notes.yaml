@@ -1,0 +1,24 @@
+id: release-notes
+en: Release notes
+he: הערות שחרור
+kind: term
+domains:
+- product-management
+- devops
+tier: 2
+icon: null
+aliases:
+- changelog entry
+short: תיאור קצר, לקורא שלא היה בחדר, של מה נוסף, השתנה, תוקן והוסר בשחרור. שינויים שוברים בראש, עם שלבי מעבר ומי מושפע.
+long: null
+lessons:
+- m73-l9
+see:
+- github-release
+- conventional-commits
+- semantic-versioning
+- backward-compatibility
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,24 @@
+id: technical-product-manager
+en: Technical product manager
+he: מנהל מוצר טכני
+kind: role
+domains:
+- roles
+- product-management
+tier: 3
+icon: null
+aliases:
+- technical PM
+- מנהל/ת מוצר טכני
+short: מנהל מוצר שהמשתמשים שלו מפתחים או מערכות, כמו API או פלטפורמה. מחליט מה לבנות ובאיזה סדר, ולכן צריך עומק טכני, אבל המחויבות שלו היא למוצר ולא לתוכנית.
+long: null
+lessons:
+- m73-l10
+see:
+- product-manager
+- data-product-manager
+- technical-program-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

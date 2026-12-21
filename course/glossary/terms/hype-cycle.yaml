@@ -1,0 +1,24 @@
+id: hype-cycle
+en: Hype cycle
+he: מחזור ההייפ
+kind: term
+domains:
+- strategy
+- business
+tier: 3
+icon: null
+aliases:
+- Gartner hype cycle
+- עקומת ההייפ
+short: 'מודל של Gartner (ג׳קי פן, 1995) לחמישה שלבים בתפיסת טכנולוגיה חדשה: פריצה, שיא ציפיות מנופחות, ירידה לאכזבה, התבהרות ויישום רחב. כלי לשיחה על בשלות ולא תחזית.'
+long: null
+lessons:
+- m73-l6
+see:
+- technology-scouting
+- technology-radar
+- pilot-to-production
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

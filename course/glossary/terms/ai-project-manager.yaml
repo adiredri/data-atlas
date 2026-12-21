@@ -1,0 +1,25 @@
+id: ai-project-manager
+en: AI project manager
+he: מנהל פרויקט AI
+kind: role
+domains:
+- roles
+- ai-architecture
+tier: 3
+icon: null
+aliases:
+- AI PM
+- מנהל/ת פרויקט AI
+short: 'מחזיק את מסירת יוזמת ה-AI מהרעיון להפעלה: תעדוף מקרי שימוש, תוכנית הערכה, יומן סיכונים ותיאום בין מדעני נתונים, פלטפורמה, אבטחה ופרטיות. מחזיק את החלטות היציאה והעצירה.'
+long: null
+lessons:
+- m73-l8
+see:
+- ai-governance
+- model-risk
+- evals
+- pilot-to-production
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
