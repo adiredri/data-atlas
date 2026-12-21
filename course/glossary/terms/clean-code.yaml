@@ -1,0 +1,27 @@
+id: clean-code
+en: Clean code
+he: קוד נקי
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- readable code
+- clean coding
+short: 'קוד שאדם אחר מבין ויכול לשנות בלי לפחד: שמות מדויקים, פונקציות קצרות עם מטרה אחת, בלי הפתעות. הוא נמדד בכמה זמן לוקח לקורא להבין, לא בכמה הוא חכם.'
+lessons:
+- m61-l6
+see:
+- code-smell
+- refactoring
+- single-responsibility-principle
+- code-review
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: 'ברטרו של הצוות העלתה **עינב להב** (Scrum master) שסקירות הקוד נתקעות על שמות. הצוות הסכים על שלוש הנחיות: שם שמתאר מה, פונקציה אחת למשימה אחת, וה-review בודק קריאות לפני סגנון. **מתן ברק** נטל את העדכון של מסמך ההנחיות.'
+example_cast:
+- einav-lahav
+- matan-barak

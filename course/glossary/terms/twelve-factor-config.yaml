@@ -1,0 +1,33 @@
+id: twelve-factor-config
+en: Configuration from the environment
+he: קונפיגורציה מהסביבה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- twelve-factor
+- 12-factor config
+- env vars config
+- הגדרות ממשתני סביבה
+short: 'עיקרון מתוך "אפליקציית 12 גורמים": הגדרות ששונות בין סביבות (נתיבים, כתובות, סודות) באות ממשתני
+  סביבה ולא מהקוד, כך שאותו קוד רץ בפיתוח, ב-CI ובייצור. קבועים עסקיים נשארים בקוד.'
+long: null
+lessons:
+- m62-l5
+see:
+- environment-variable
+- config-file
+- environments
+- environment-secrets
+- pydantic-settings
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) הראה בסקירת תכנון שאותו קוד רץ בבדיקות מקומיות, ב-Docker, ב-CI
+  וב-Databricks, וההבדל היחיד הוא הערך של `LAKEHOUSE_ROOT` בסביבה, בלי `if` בקוד. הסודות נשמרים בסביבות
+  `dev`, `prod` ו-`infra` של GitHub ולא בריפו. **עדי וקנין** (מהנדס אבטחה) ביקש ש-`.env` מקומי לא ייכנס
+  ל-git.'
+example_cast:
+- eitan-koren
+- adi-vaknin
