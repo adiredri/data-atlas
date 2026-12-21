@@ -22,7 +22,7 @@ Each thread of the content2 release may create only the glossary terms listed in
 
 | Group | Files | Terms |
 |---|---|---|
-| TPM academy (m73-m76, role pages) | T1 42, T2 23, T3 21, T4 11, T5 6, T6 5 | 108 |
+| TPM academy (m73-m76, role pages) | T1 41, T2 23, T3 21, T4 11, T5 6, T6 5 | 107 |
 | Cloud and DevOps (m77-m80, simulator, role pages) | Q1 22, Q2 27, Q3 21, Q4 24, Q5 4, Q6 5 | 103 |
 
 Threads: T1 m73 lessons 1-5, T2 m73 lessons 6-10, T3 m74, T4 m75 (20 templates), T5 m76 (12 cases), T6 TPM role pages, interview round and leftovers; Q1 m77, Q2 m78, Q3 m79, Q4 m80, Q5 cloud simulator, Q6 cloud and DevOps role pages and leftovers.
@@ -32,17 +32,18 @@ Candidates that already exist or are claimed by another thread. A lesson thread 
 
 | Wanted by | Wanted | Link this instead |
 |---|---|---|
-| T1 | wbs | wbs (claimed by B3) |
-| T1 | gantt | gantt-chart (claimed by B3) |
-| T1 | critical-path | critical-path (claimed by B3) |
-| T1 | pmbok | pmbok (claimed by B3) |
-| T1 | prince2 | prince2 (claimed by B3) |
+| T1 | wbs | wbs |
+| T1 | gantt | gantt-chart |
+| T1 | critical-path | critical-path |
+| T1 | pmbok | pmbok |
+| T1 | prince2 | prince2 |
 | T1 | total-cost-of-ownership | tco |
-| T1 | program-management | programme-management (claimed by B3) |
+| T1 | program-management | programme-management |
+| T1 | portfolio-management | project-portfolio |
 | T1 | benefits-realization | benefits-realization (claimed by B4) |
 | T1 | steering-committee | steering-committee |
 | T1 | project-sponsor | project-sponsor (claimed by B4) |
-| T1 | stage-gate | stage-gate (claimed by B3) |
+| T1 | stage-gate | stage-gate |
 | T2 | build-buy-partner | build-buy-partner (claimed by G2) |
 | T2 | data-product-manager | data-product-manager |
 | T2 | definition-of-ready | definition-of-ready |
@@ -70,7 +71,7 @@ Candidates that already exist or are claimed by another thread. A lesson thread 
 | Q1 | autoscaling | autoscaling |
 | Q1 | egress-cost | egress-cost |
 | Q1 | well-architected-framework | well-architected-framework |
-| Q1 | iaas-paas-saas | iaas-paas |
+| Q1 | iaas-paas-saas | saas |
 | Q1 | hybrid-cloud | multi-cloud |
 | Q1 | multi-cloud | multi-cloud |
 | Q1 | single-sign-on | single-sign-on |
