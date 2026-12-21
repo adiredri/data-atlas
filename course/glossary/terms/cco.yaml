@@ -11,7 +11,8 @@ aliases:
 - chief compliance officer
 short: 'ממונה ציות ראשי: אחראי על עמידת הארגון בדרישות רגולציה, אתיקה ופנימיות.'
 long: null
-lessons: []
+lessons:
+- m72-l8
 see:
 - compliance-officer
 - cro

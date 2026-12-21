@@ -10,7 +10,8 @@ aliases:
 - director
 short: דרג מנהל בכיר מעל מנהל ומתחת ל-VP, שמנהל כמה צוותים וחבר בקבוצת המנהלים המובילים.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - vice-president
 - manager-of-managers

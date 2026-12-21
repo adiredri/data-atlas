@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: אחראי על ספרים, סגירת חודש, דיווח כספי ובקרות פנימיות.
 long: null
-lessons: []
+lessons:
+- m72-l3
 see:
 - fpa
 in_project: false

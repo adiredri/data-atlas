@@ -12,7 +12,8 @@ aliases:
 - fairness
 short: מודל שמפלה קבוצות באופן לא מוצדק, בגלל נתוני אימון או הגדרת היעד. בביטוח ובאשראי זה גם עניין רגולטורי.
 long: null
-lessons: []
+lessons:
+- m72-l7
 see:
 - ai-governance
 - data-drift

@@ -11,7 +11,8 @@ aliases:
 - chief risk officer
 short: 'מנהל סיכונים ראשי: אחראי על זיהוי, מדידה וניהול של סיכוני הארגון, כולל סיכוני אשראי, תפעול וביטוח.'
 long: null
-lessons: []
+lessons:
+- m72-l8
 see:
 - risk-register
 - risk-based-capital

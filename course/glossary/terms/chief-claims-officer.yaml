@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'מנהל תביעות ראשי: אחראי על ניהול התביעות, עלות התביעות והחוויה של מגישיהן.'
 long: null
-lessons: []
+lessons:
+- m72-l9
 see:
 - chief-underwriting-officer
 - chief-actuary

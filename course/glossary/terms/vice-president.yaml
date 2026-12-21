@@ -10,7 +10,8 @@ aliases:
 - VP
 short: דרג ניהול בכיר שמתחת להנהלה, שאחראי על תחום מקצועי או עסקי ומנהל מנהלים.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - director-level
 - senior-vice-president

@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'מגייס ומפתח עובדים: גיוס, שכר, הערכות ביצועים ותרבות ארגונית.'
 long: null
-lessons: []
+lessons:
+- m72-l7
 see: []
 in_project: false
 used_by_site: false

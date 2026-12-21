@@ -10,7 +10,8 @@ aliases:
 - EVP
 short: תואר בכיר מאוד שמשמש בחברות רבות לחבר הנהלה שמנהל חטיבה גדולה, מעל SVP.
 long: null
-lessons: []
+lessons:
+- m72-l11
 see:
 - senior-vice-president
 - executive-committee
