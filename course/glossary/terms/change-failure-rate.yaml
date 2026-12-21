@@ -1,0 +1,29 @@
+id: change-failure-rate
+en: Change failure rate
+he: שיעור כשלי שינוי
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- CFR
+- change fail rate
+- change_failure_rate
+- שיעור פריסות כושלות
+short: חלק הפריסות שדרשו תיקון מיידי, כמו rollback או hotfix. אחד ממדדי היציבות של DORA.
+long: null
+lessons:
+- m79-l1
+see:
+- dora-metrics
+- rollback
+- deployment-frequency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גלי צור** (מהנדסת QA) ספרה שמתוך 20 פריסות ברבעון, 4 דרשו תיקון באותו ערב, כלומר 20 אחוז. **רעות אלפסי** (Tech Lead) הוסיפה בסקירת ה-PR דרישה לבדיקה לכל באג שתוקן.'
+example_cast:
+- gali-tzur
+- reut-alfasi

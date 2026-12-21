@@ -1,0 +1,28 @@
+id: head-of-reinsurance
+en: Head of reinsurance
+he: ראש ביטוח משנה
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- ראשת ביטוח משנה
+- ראש/ת ביטוח משנה
+short: מנהל את ההסכמים שמעבירים חלק מהסיכון למבטחי משנה, וקובע כמה סיכון החברה מחזיקה בעצמה. כל דוח שלו נבדק על ידי צד חיצוני.
+long: null
+lessons:
+- m72-l9
+see:
+- reinsurance
+- chief-actuary
+- cro
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עמית זוהר** (ראש ביטוח משנה) שלח ל**שני אזולאי** (אחראית נתונים) בקשה לדוח תביעות למבטח המשנה. בבדיקה התגלו 17 רשומות ללא מספר פוליסה, והן הועברו להסגר ותוקנו לפני שהדוח יצא בסוף הרבעון.'
+example_cast:
+- amit-zohar
+- shani-azulay

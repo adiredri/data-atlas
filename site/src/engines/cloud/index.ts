@@ -52,7 +52,14 @@ export function analyze(session: CloudSession): Analysis {
 }
 
 export function grade(session: CloudSession, checks: CloudCheck[]): CloudVerdict {
-  return gradeAnalysis(analyze(session), session.files, checks);
+  let analysis: Analysis;
+  try {
+    analysis = analyze(session);
+  } catch {
+    // a file shape no analyser expected: the answer is wrong, the page must not break
+    return { passed: false, items: [{ ok: false, label_he: 'הקבצים נקראים בלי שגיאות' }] };
+  }
+  return gradeAnalysis(analysis, session.files, checks);
 }
 
 /**

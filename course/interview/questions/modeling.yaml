@@ -57,7 +57,7 @@
 - id: iq-model-05
   round: modeling
   level: 4
-  roles: [architect, engineer, head]
+  roles: [architect, engineer, head, data_steward, systems_analyst, product_manager]
   q: "הנתונים מגיעים באיחור, אחרי שהתקופה כבר שולמה. איך מודלים את זה בלי לשכתב את העבר?"
   model_answer: "לא משייכים את השורה לחודש שבו היא הגיעה, וגם לא משכתבים תקופה שנסגרה. שומרים את התקופה האמיתית של האירוע, מתעדים באיזה חודש השורה נחתה (landed_month), ומייצרים טבלת התאמות מאוחרות שמשולמות בתקופה הבאה. בדוח ההתאמה מול הכספים פער כזה מסומן כהגעה מאוחרת ולא כשבר, כדי שהצוות יתמקד בפערים אמיתיים."
   rubric:
@@ -84,7 +84,7 @@
 - id: iq-model-07
   round: modeling
   level: 2
-  roles: [ai_architect, engineer, architect]
+  roles: [ai_architect, engineer, architect, data_steward, systems_analyst]
   q: "איך מתכננים את הטבלאות של מאגר מסמכים ל-RAG: מה שומרים לכל מקטע?"
   model_answer: "טבלת מסמכים עם מזהה, מקור, גרסה ותאריך עדכון, וטבלת מקטעים עם מזהה, מזהה מסמך, מיקום בתוך המסמך, הטקסט, hash, וקטור embedding ושם מודל ה-embedding. מוסיפים מטא-דאטה לסינון ולהרשאות (מחלקה, רמת רגישות, מוצר), כדי לסנן לפני החיפוש ולא אחריו. הגרעין (grain) של טבלת המקטעים הוא מקטע אחד לגרסה אחת של מסמך, וכך אפשר למחוק ולעדכן בלי לאבד היסטוריה."
   rubric:
@@ -98,7 +98,7 @@
 - id: iq-model-08
   round: modeling
   level: 2
-  roles: [bi_de, analyst, analytics_engineer]
+  roles: [bi_de, analyst, analytics_engineer, data_steward, systems_analyst, product_manager]
   q: מה ההבדל בין טבלת עובדות לטבלת ממד, ואיך מזהים כל אחת?
   model_answer: 'טבלת עובדות מכילה אירועים או מדידות (סכום עמלה, כמות) עם מפתחות זרים לממדים, והיא ארוכה ומתעדכנת בתדירות גבוהה. ממד מכיל מאפיינים תיאוריים (סוכן, מוצר, תאריך) שבהם מסננים ומקבצים. שואלים: האם זה מספר שמסכמים (עובדה) או תיאור שמסננים לפיו (ממד).'
   rubric: [הגדרת שניהם, מדידה מול תיאור, דוגמה]
@@ -109,7 +109,7 @@
 - id: iq-model-09
   round: modeling
   level: 3
-  roles: [bi_de, analytics_engineer]
+  roles: [bi_de, analytics_engineer, data_steward, systems_analyst, product_manager]
   q: מהם שלושה סוגי טבלאות עובדות, ומתי כל אחד?
   model_answer: 'transaction: שורה לכל אירוע (עמלה בודדת). periodic snapshot: מצב בנקודות קבועות (יתרה חודשית לסוכן). accumulating snapshot: שורה לאורך תהליך עם תאריכי אבני דרך (תביעה מפתיחה עד סגירה) שמתעדכנת. הבחירה נגזרת מהשאלה העסקית: אירועים, מצב, או משך תהליך.'
   rubric: [שלושת הסוגים, דוגמה לכל סוג, קשר לשאלה]
@@ -120,7 +120,7 @@
 - id: iq-model-10
   round: modeling
   level: 3
-  roles: [bi_de, analytics_engineer]
+  roles: [bi_de, analytics_engineer, data_steward, systems_analyst, product_manager]
   q: מה זה degenerate dimension, junk dimension ו-role-playing dimension?
   model_answer: 'degenerate: מזהה (מספר חשבונית) שנשמר בטבלת העובדות בלי טבלת ממד. junk: טבלה שמאגדת דגלים ומאפיינים קטנים כדי לא לנפח את העובדות. role-playing: אותו ממד (תאריך) בשימושים שונים (תאריך הנפקה, תאריך תביעה). כל אחד פותר בעיה קטנה במידול ומקצר עיצוב.'
   rubric: [שלושת המושגים, דוגמה לכל אחד, מתי משתמשים]
@@ -131,7 +131,7 @@
 - id: iq-model-11
   round: modeling
   level: 4
-  roles: [bi_de, analytics_engineer, engineer]
+  roles: [bi_de, analytics_engineer, engineer, data_steward, systems_analyst, product_manager]
   q: איך מטפלים ביחס רבים-לרבים בין עובדה לממד (פוליסה עם כמה מוטבים)?
   model_answer: 'טבלת גשר (bridge table) בין העובדה או הממד לממד, עם משקל לחלוקה, כדי שסכום לא יכפיל. אפשרות אחרת: להרחיב את גרגיר העובדה לשורה לכל מוטב. מוודאים שהמדדים לא נספרים פעמיים: הגדרת מדד ברמת הגשר או שימוש במשקלים. מתעדים את הסיכון בצירוף.'
   rubric: [טבלת גשר, שינוי גרגיר, משקל מול כפל, תיעוד סיכון]
@@ -142,7 +142,7 @@
 - id: iq-model-12
   round: modeling
   level: 4
-  roles: [analytics_engineer, engineer]
+  roles: [analytics_engineer, engineer, data_steward, systems_analyst]
   q: איך בוחרים surrogate key מול natural key, ומה הבעיות?
   model_answer: 'natural key הוא מפתח עסקי (מספר פוליסה) שעלול להשתנות, להשתכפל בין מערכות או להיות מורכב. surrogate key הוא מזהה מלאכותי יציב שמאפשר SCD2 ושילוב כמה מקורות. הבעיות: צריך מיפוי ממזהה עסקי, לא ניתן לקריאה, ושימוש בו בטעינות מקביליות דורש יצירה דטרמיניסטית (hash). שומרים את ה-natural key כעמודה לאיתור.'
   rubric: [הגדרות, צורך ב-SCD2 ואיחוד, יצירה דטרמיניסטית]
@@ -153,7 +153,7 @@
 - id: iq-model-13
   round: modeling
   level: 3
-  roles: [bi_de, analytics_engineer]
+  roles: [bi_de, analytics_engineer, data_steward, systems_analyst, product_manager]
   q: מה זה bus matrix ולמה מתחילים ממנו?
   model_answer: bus matrix היא טבלה שבה השורות הן תהליכים עסקיים (עובדות) והעמודות ממדים משותפים (conformed). היא מראה אילו ממדים משותפים לאילו תהליכים ומתעדפת בנייה. מבטיחה שהממדים הזהים (סוכן, תאריך) יוגדרו פעם אחת וייתנו מספרים שמתחברים בין דוחות.
   rubric: [מבנה המטריצה, ממדים משותפים, עקביות בין דוחות]
@@ -164,7 +164,7 @@
 - id: iq-model-14
   round: modeling
   level: 4
-  roles: [architect, analytics_engineer]
+  roles: [architect, analytics_engineer, data_steward, systems_analyst]
   q: מה ההבדל בין Kimball ל-Inmon, ומה בוחרים בלייקהאוס?
   model_answer: 'Kimball בונה מבנים לפי תהליכים עסקיים (data marts עם star schemas) מלמטה למעלה, ו-Inmon בונה מחסן מנורמל ארגוני ואז marts ממנו. בלייקהאוס נהוג להשתמש ב-medallion: Silver מנורמל-חלקית כשכבת integration ו-Gold כ-star schemas לצרכנים. ההחלטה תלויה במספר המקורות, בגודל הצוות ובמהירות השינוי.'
   rubric: [שתי הגישות, התאמה ל-medallion, קריטריוני בחירה]
@@ -175,7 +175,7 @@
 - id: iq-model-15
   round: modeling
   level: 4
-  roles: [analytics_engineer, engineer]
+  roles: [analytics_engineer, engineer, data_steward, systems_analyst]
   q: איך מתמודדים עם late-arriving dimension (עובדה מגיעה לפני הממד)?
   model_answer: 'יוצרים שורת ממד "מושהה" (inferred member) עם surrogate key זמני וערכי ברירת מחדל, ומעדכנים אותה כשהממד האמיתי מגיע. בטבלת עובדות המפתח כבר נכון, ולכן לא צריך לעדכן אותה. מסמנים שורות מושהות ומודדים כמה נשארו פתוחות. חלופה פחות טובה: לדחות את העובדה, שמעכבת דוחות.'
   rubric: [שורת ממד מושהה, לא לעדכן עובדות, מדידת פערים]

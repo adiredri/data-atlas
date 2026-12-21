@@ -1,0 +1,29 @@
+id: chief-procurement-officer
+en: Chief procurement officer
+he: סמנכ"ל רכש
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"לית רכש
+- CPrO
+short: 'מנהל את הרכש והספקים, כולל תוכנה וענן: משא ומתן, חוזים, סיכון ספקים וחיסכון. דואג שהחברה לא תלויה בספק אחד בלי חלופה.'
+long: null
+lessons:
+- m72-l11
+see:
+- cfo
+- vendor-lock-in
+- clo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שלומי דהן** (סמנכ"ל רכש) עצר חידוש של כלי ניטור בגלל שלא היה בו סעיף יציאה. **ניר בן־עמי** (רכש) ו**איתן קורן** (מהנדס פלטפורמה) הגישו תוכנית ייצוא נתונים וחלופה, והחוזה נחתם לשנה אחת במקום שלוש.'
+example_cast:
+- shlomi-dahan
+- nir-ben-ami
+- eitan-koren

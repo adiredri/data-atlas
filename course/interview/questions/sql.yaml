@@ -2,7 +2,7 @@
 - id: iq-sql-01
   round: sql
   level: 2
-  roles: [analyst, analytics_engineer, engineer, bi_de]
+  roles: [analyst, analytics_engineer, engineer, bi_de, data_steward, systems_analyst, ai_engineer, product_manager]
   q: "יש טבלת תשלומים שבה אותו תשלום מופיע כמה פעמים, בגרסאות שונות. איך מחזירים רק את הגרסה האחרונה של כל תשלום?"
   model_answer: "משתמשים ב-window function: ROW_NUMBER() מחולק לפי מזהה התשלום וממוין לפי updated_at יורד, ולוקחים את השורות עם דירוג 1. חשוב להגדיר מה קורה כשיש שוויון בזמן העדכון, למשל להוסיף עמודת מיון שנייה כמו שם הקובץ, אחרת התוצאה אינה דטרמיניסטית. בסביבות שתומכות בזה אפשר להשתמש ב-QUALIFY ולחסוך שכבת תת-שאילתה."
   rubric:
@@ -59,7 +59,7 @@
 - id: iq-sql-05
   round: sql
   level: 4
-  roles: [engineer, architect, bi_de]
+  roles: [engineer, architect, bi_de, data_steward, systems_analyst, ai_engineer, product_manager]
   q: "שאילתה שרצה ארבע שניות על מיליון שורות רצה עכשיו עשר דקות על מאה מיליון. איך ניגשים לבעיה?"
   model_answer: "קודם מסתכלים על תוכנית הביצוע ולא מנחשים: איפה יש scan מלא, איפה shuffle גדול, איפה join שמכפיל שורות. ואז בודקים שלוש שאלות: האם אפשר לסנן מוקדם יותר (predicate pushdown, partition pruning), האם אפשר לקרוא פחות עמודות, והאם ה-join מיותר או הפוך (טבלה קטנה מול גדולה). ב-Lakehouse בודקים גם data skipping ו-clustering, וקבצים קטנים. רק אחרי זה מתחילים בכוונון של שאילתה בודדת."
   rubric:

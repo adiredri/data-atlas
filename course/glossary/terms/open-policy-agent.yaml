@@ -1,0 +1,30 @@
+id: open-policy-agent
+en: Open Policy Agent (OPA)
+he: Open Policy Agent
+kind: tool
+domains:
+- corporate-governance
+- security
+- devops
+tier: 3
+icon: null
+aliases:
+- OPA
+- Rego
+- open_policy_agent
+short: מנוע מדיניות בקוד פתוח שמקבל קלט כ-JSON ומחזיר החלטה לפי כללים שנכתבים בשפת Rego.
+long: null
+lessons:
+- m79-l6
+see:
+- policy-as-code
+- kubernetes
+- infrastructure-as-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בהוכחת היתכנות הזין **עדי וקנין** (מהנדס אבטחה) את פלט ה-plan ל-OPA עם כלל שאוסר חשבון אחסון ציבורי. **ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה להשוות לכלים המובנים של Azure לפני אימוץ.
+example_cast:
+- adi-vaknin
+- liat-ben-david

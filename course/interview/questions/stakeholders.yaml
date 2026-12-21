@@ -1,7 +1,7 @@
 - id: iq-stake-01
   round: stakeholders
   level: 4
-  roles: [head, architect, ai_architect]
+  roles: [head, architect, ai_architect, data_steward, systems_analyst, product_manager, business_ops, legal_risk, executive]
   q: "איך מסבירים למנכ'ל למה צריך להשקיע בשער איכות נתונים?"
   model_answer: "מתרגמים לכסף וסיכון. בפרויקט: מקור שמתקלקל ב-30% מהשורות היה גורם לתשלום עמלות על חלק מהנתונים בלבד, ולתיקונים וטעויות מול סוכנים. שער איכות עוצר את זה לפני התשלום. מציגים את העלות (כמה ימי עבודה) מול העלות של תקלה אחת, ומציעים מדד שיראה את ההשפעה. בלי מילים כמו expectations או quarantine."
   rubric:
@@ -16,7 +16,7 @@
 - id: iq-stake-02
   round: stakeholders
   level: 4
-  roles: [head, architect]
+  roles: [head, architect, data_steward, systems_analyst, product_manager, business_ops, legal_risk, executive]
   q: "איך כותבים business case לפלטפורמת דאטה?"
   model_answer: "מתחילים בבעיה עסקית ובעלות הנוכחית שלה (זמן אנליסטים, החלטות איטיות, תקלות). מציגים אפשרויות כולל 'לא לעשות כלום', עם עלות (CapEx ו-OpEx), תקופת החזר ו-ROI, ושלבי יישום עם נקודות החלטה. מוסיפים סיכונים ותלויות, ומדדי הצלחה שנמדדים אחרי שלושה ושישה חודשים. בשפה של ההנהלה, בעמוד אחד עם נספח."
   rubric:
@@ -30,7 +30,7 @@
 - id: iq-stake-03
   round: stakeholders
   level: 3
-  roles: [head, architect, analytics_engineer, bi_de]
+  roles: [head, architect, analytics_engineer, bi_de, data_steward, systems_analyst, product_manager, business_ops, legal_risk, executive]
   q: "מנהל מכירות אומר שהמספר בדשבורד לא נכון. איך מגיבים?"
   model_answer: "מקשיבים ומבררים איזה מספר הוא ציפה לו ולמה. ואז בודקים: האם ההגדרה שונה (נטו מול ברוטו), האם הנתונים התעדכנו, האם יש באג. מציגים את ההגדרה של המדד ומקור הנתונים, ומשחזרים את המספר מהשורות. אם זה באג מתקנים ומודיעים; אם זו הגדרה שונה מתעדים וממליצים על שם ברור. אחרי זה בודקים איך נמנע את הבלבול מראש."
   rubric:
@@ -44,7 +44,7 @@
 - id: iq-stake-04
   round: stakeholders
   level: 3
-  roles: [ai_architect, architect, head]
+  roles: [ai_architect, architect, head, data_steward, systems_analyst, product_manager, business_ops, legal_risk, executive]
   q: "המנכ\"ל שואל: \"למה שלא פשוט נחבר את כל המסמכים שלנו לצ'אט ונסיים?\". מה עונים ואיך בונים business case?"
   model_answer: "מתחילים בהסכמה על המטרה: חיסכון בזמן של נציגים, דיוק בתשובות ללקוחות או הפחתת שגיאות. מסבירים בשפה פשוטה שחיבור ישיר מסכן דיוק (המודל עלול להמציא), פרטיות והרשאות, ועלות שקשה לחזות. מציעים פיילוט על תהליך אחד: מגדירים מדד הצלחה, מודדים מצב קיים (זמן לטיפול, שיעור שגיאות), ומחשבים עלות שנתית (טוקנים, תשתית, אנשים) מול החיסכון. מסיימים בהחלטה ברורה: מה נבנה ב-90 הימים הקרובים, מה הסיכון ומתי עוצרים."
   rubric:

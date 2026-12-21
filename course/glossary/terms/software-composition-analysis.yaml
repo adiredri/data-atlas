@@ -1,0 +1,28 @@
+id: software-composition-analysis
+en: Software composition analysis (SCA)
+he: ניתוח רכיבי צד שלישי
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- SCA
+- software_composition_analysis
+- סריקת תלויות
+short: זיהוי הספריות שהמוצר משתמש בהן והשוואתן למאגרי חולשות ולתנאי רישוי.
+long: null
+lessons:
+- m79-l6
+see:
+- dependabot
+- sbom
+- sast
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: Dependabot פתח PR חודשי שמעדכן ספריה עם חולשה ידועה. **עדי וקנין** (מהנדס אבטחה) סימן אותו כדחוף, ו-**איתן קורן** (מהנדס פלטפורמה) מיזג אחרי שבדיקות ה-CI עברו.
+example_cast:
+- adi-vaknin
+- eitan-koren

@@ -1,0 +1,28 @@
+id: chief-innovation-officer
+en: Chief innovation officer
+he: סמנכ"ל חדשנות
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"לית חדשנות
+- CINO
+short: 'מוביל ניסויים וטכנולוגיות חדשות לפני שהן הופכות לדרישה: בדיקות היתכנות, שותפויות ויוזמות AI. חלק חשוב בתפקיד הוא להחליט מה לא להמשיך.'
+long: null
+lessons:
+- m72-l11
+see:
+- cpo
+- caio
+- poc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אסף ברוך** (סמנכ"ל חדשנות) ביקש עוזר AI שמסביר לסוכנים את העמלה שלהם. **אורי שגב** (ארכיטקט פתרונות AI) הציע ניסוי של 6 שבועות על 20 סוכנים עם סף דיוק כתוב, ובסופו הוחלט בישיבת ההנהלה אם להמשיך.'
+example_cast:
+- asaf-baruch
+- ori-segev

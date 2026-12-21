@@ -1,0 +1,27 @@
+id: vp-finance
+en: VP finance
+he: סגן נשיא לכספים
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל כספים תפעולי
+short: 'מוביל את תפעול הכספים: חשבונאות, סגירת חודש, דיווח ותהליכי תשלום. מבצע בפועל את מה שה-CFO מחליט.'
+long: null
+lessons:
+- m72-l11
+see:
+- cfo
+- controller
+- month-end-close
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מוטי שגיא** (סגן נשיא לכספים) ביקש שכל פער בסגירה יגיע עם שם בעלים ותאריך. **אבי טל** (חשב) הציג 5 פערים מ-`reconciliation_report`, ארבעה נסגרו עד יום ג׳ והחמישי נשאר עם בעלים ותאריך.'
+example_cast:
+- moti-sagi
+- avi-tal

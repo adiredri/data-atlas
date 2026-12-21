@@ -126,6 +126,11 @@ nothing (performance):
   `pandas_udf`, structured streaming (`readStream`, `writeStream`), `stack(...)` inside `expr` (use `unpivot` or
   `explode(array(struct(...)))`), Delta Lake (`format("delta")`, `MERGE`, time travel; no browser wheel exists), Hive
   catalog, JDBC, `spark.read.format("xml")`.
+- **Three schema differences.** `inferSchema` is ignored (columns stay `string`); a bad value in a CSV read with an explicit
+  schema raises, while real Spark defaults to `PERMISSIVE` and returns `null`; `nullable=False` is not enforced, while real
+  `createDataFrame` rejects a `null`. Name the difference wherever a learner could take the simulator's behaviour for Spark's.
+- **Broadcast needs a hint here.** The simulated plan shows `BroadcastHashJoin` only with `F.broadcast` / `hint`; real Spark
+  broadcasts a side under `spark.sql.autoBroadcastJoinThreshold` (10 MB) by itself. Say so when a lesson removes the hint.
 - `df.sample()` runs but is **not reproducible**: never use it in a graded problem.
 
 ## 6. Gotchas

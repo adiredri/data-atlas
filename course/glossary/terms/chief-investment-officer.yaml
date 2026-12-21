@@ -1,0 +1,29 @@
+id: chief-investment-officer
+en: Chief investment officer
+he: מנהל השקעות ראשי
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- מנהלת השקעות ראשית
+- סמנכ"ל השקעות
+short: 'מנהל את תיק ההשקעות שנבנה מפרמיות עד לתשלום תביעות: הקצאה, סיכון ותשואה מול ההתחייבויות. בקיצור CIO, אותן אותיות כמו מנהל מערכות המידע, ולכן כדאי לציין למי מתכוונים.'
+long: null
+lessons:
+- m72-l11
+see:
+- cfo
+- chief-actuary
+- cro
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גיורא אלמוג** (מנהל השקעות ראשי) שאל בבוקר למה נתון הפרמיות של אתמול חסר בדוח שלו. **מתן ברק** (מהנדס דאטה) מצא שהקובץ של מקור אחד הגיע אחרי 19:30, ו**אבי טל** (חשב) עדכן שהדוח יתבסס על יום קודם עם הערה מפורשת.'
+example_cast:
+- giora-almog
+- matan-barak
+- avi-tal

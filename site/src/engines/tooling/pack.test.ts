@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { prepareWheels, type WheelsConfig } from '../scripts/wheels.mjs';
-import { loadTooling, TOOLING_MODULES, toolingImports } from './loader.mjs';
+import { loadTooling, needsTzdata, TOOLING_MODULES, toolingImports } from './loader.mjs';
 
 /**
  * Every lesson widget that imports a library from the tooling wheel pack (pandera, typer, structlog, tenacity,
@@ -55,6 +55,15 @@ describe('toolingImports', () => {
   });
 });
 
+describe('needsTzdata', () => {
+  it('is true only for code that uses named time zones', () => {
+    expect(needsTzdata('from zoneinfo import ZoneInfo')).toBe(true);
+    expect(needsTzdata('s.dt.tz_convert("Asia/Jerusalem")')).toBe(true);
+    expect(needsTzdata('pd.Timestamp("2026-11-30", tz="Asia/Jerusalem")')).toBe(true);
+    expect(needsTzdata('import pandas as pd\npd.to_datetime(x, utc=True)')).toBe(false);
+  });
+});
+
 describe.skipIf(!enabled)('tooling wheel pack on Pyodide', () => {
   let py: PyLike;
   const state = { unpacked: false, loaded: new Set<string>() };
@@ -89,6 +98,17 @@ describe.skipIf(!enabled)('tooling wheel pack on Pyodide', () => {
     async () => {
       await loadTooling(py, TOOLING_MODULES, io, state);
       await py.runPythonAsync('import pandera.pandas, typer, structlog, tenacity, pydantic_settings, dotenv');
+    },
+    120_000,
+  );
+
+  it(
+    'named time zones work once needsTzdata() loads the package (py-206)',
+    async () => {
+      const code = 'import pandas as pd\nstr(pd.Timestamp("2026-11-30T22:30:00Z").tz_convert("Asia/Jerusalem").date())';
+      await py.loadPackagesFromImports(code);
+      if (needsTzdata(code)) await py.loadPackage(['tzdata']);
+      expect(await py.runPythonAsync(code)).toBe('2026-12-01');
     },
     120_000,
   );

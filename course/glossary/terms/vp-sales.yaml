@@ -1,0 +1,27 @@
+id: vp-sales
+en: VP sales
+he: סגן נשיא למכירות
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל מכירות
+short: מוביל את צוותי המכירות וגיוס הסוכנים. אחראי על היעדים, על צנרת המכירות ועל כך שהמחיר והעמלות מוצגים נכון.
+long: null
+lessons:
+- m72-l11
+see:
+- chief-customer-officer
+- account-executive
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אבירם נחמיאס** (סגן נשיא למכירות) שאל לפני אישור מבצע מי מהסוכנים ירוויח ממנו. **יונתן רוזן** (אנליסט) הראה שרוב הבונוס ילך לסוכני דרג Platinum, ו**סיוון עמר** (מנהלת תיקי לקוחות) הציעה סף נפרד לסוכנים חדשים.'
+example_cast:
+- aviram-nehemias
+- yonatan-rosen
+- sivan-amar

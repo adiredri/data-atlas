@@ -11,11 +11,11 @@ roles:
 - engineer
 - platform
 - architect
-prompt: קובץ ה-Bicep של חשבון האחסון מאפשר HTTP לא מוצפן וגם גישה ציבורית ל-blobs. תקנו את שתי ההגדרות, וודאו שהפריסה מול המצב הקיים (`what-if`) מראה שינויים במקום בלבד ושום משאב לא נמחק.
+prompt: קובץ ה-Bicep של חשבון האחסון מאפשר HTTP לא מוצפן וגם גישה ציבורית ל-blobs. תקנו את שתי ההגדרות, כך שהקוד יתאים למצב הקיים, שכבר תוקן ידנית בפורטל, וה-`what-if` לא יראה אף שינוי.
 hints:
 - שתי ההגדרות נמצאות בתוך `properties`.
 - '`supportsHttpsTrafficOnly` צריך להיות `true`, ו-`allowBlobPublicAccess` צריך להיות `false`.'
-- ה-what-if מציג שינוי אחד במקום (חשבון אחד).
+- אחרי התיקון ה-what-if צריך להראות אפס שינויים.
 cloud_kind: iac
 cloud_setup:
   files:
@@ -103,6 +103,11 @@ cloud_checks:
   - change
   equals: 0
   hint_he: הקוד צריך להתאים למצב הקיים, ולכן אין שינוי.
+- type: resource_attr
+  resource: lake
+  attr: properties.supportsHttpsTrafficOnly
+  equals: true
+  hint_he: חשבון האחסון צריך להישאר בקובץ, עם supportsHttpsTrafficOnly true.
 explanation: 'ב-Azure הפקודה `az deployment group what-if` היא המקבילה של `terraform plan`: היא משווה את הקובץ למצב הקיים ומציגה מה ישתנה לפני שמבצעים. Bicep הוא שפה שמתקמפלת ל-ARM JSON, ובניגוד ל-Terraform אין לו קובץ state: Azure עצמו הוא המצב.'
 lessons:
 - m78-l8

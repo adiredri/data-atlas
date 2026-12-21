@@ -3,7 +3,8 @@
   "python": {
     "packages": [
       "numpy",
-      "pandas"
+      "pandas",
+      "tzdata"
     ],
     "cdn": "https://cdn.jsdelivr.net/pyodide/v{version}/full/",
     "version": "314.0.8"

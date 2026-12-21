@@ -98,13 +98,23 @@ interface ShellResult {
   outputs: Record<string, string>;
 }
 
+/** `a && b && c` as separate commands (not inside quotes). A line that changes folder stays whole: the simulator only knows the root. */
+function commandsOf(line: string): string[] {
+  if (!line.includes('&&') || /\bcd\s/.test(line)) return [line];
+  const out = [''];
+  for (const part of line.match(/&&|"[^"]*"|'[^']*'|[^]/g) ?? []) {
+    if (part === '&&') out.push('');
+    else out[out.length - 1] += part;
+  }
+  return out.map((x) => x.trim()).filter(Boolean);
+}
+
 /** Decide how a shell script would go, by reading its lines. Pure: no file is touched. */
 export function shellOutcome(script: string, tree: Files, o: { checkedOut: boolean; secretsMissing: string[] }): ShellResult {
   const log: string[] = [];
   const outputs: Record<string, string> = {};
-  const lines = script.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
-  for (const raw of lines) {
-    const line = raw.replace(/\s+#.*$/, '');
+  const lines = script.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).flatMap((l) => commandsOf(l.replace(/\s+#.*$/, '')));
+  for (const line of lines) {
     log.push(`$ ${line}`);
     const out = /^echo\s+["']?([\w-]+)=(.*?)["']?\s*>>\s*["']?\$\{?GITHUB_OUTPUT\}?["']?$/.exec(line);
     if (out) {
@@ -203,9 +213,11 @@ function expandMatrix(strategy: YNode | undefined, env: ExprEnv): MatrixCombo[] 
   for (const ex of exclude ?? []) combos = combos.filter((c) => !Object.entries(ex).every(([k, v]) => c[k] === v));
   const include = toJs(get(node, 'include')) as Array<Record<string, Val>> | undefined;
   const axisKeys = new Set(axes.map((a) => a.key));
+  // an include entry extends every original combination whose axis values it does not change, otherwise it is a new combination
+  const originals = [...combos];
   for (const inc of include ?? []) {
     const own = Object.keys(inc).filter((k) => axisKeys.has(k));
-    const hits = combos.filter((c) => own.length > 0 && own.every((k) => c[k] === inc[k]));
+    const hits = originals.filter((c) => own.every((k) => c[k] === inc[k]));
     if (hits.length) hits.forEach((h) => Object.assign(h, inc));
     else combos.push({ ...inc });
   }
@@ -323,6 +335,12 @@ function runJobs(st: RunState, doc: YNode, o: { prefix: string; inputs: Record<s
       st.run.jobs.push({ id, name: `${o.prefix}${baseName}`, needs, status: 'completed', conclusion: 'skipped', steps: [], environment: null, outputs: {}});
       return { conclusion: 'skipped', outputs: {}, result: 'skipped' };
     };
+    // a needed job still waits for a reviewer: this one has not started either
+    if (needs.some((n) => outcomes[n]?.result === 'waiting')) {
+      st.run.jobs.push({ id, name: `${o.prefix}${baseName}`, needs, status: 'waiting', conclusion: 'waiting', steps: [], environment: null, outputs: {} });
+      outcomes[id] = { conclusion: 'waiting', outputs: {}, result: 'waiting' };
+      continue;
+    }
     if (!runIt) {
       outcomes[id] = skip();
       continue;
@@ -638,6 +656,7 @@ function newRun(hub: Hub, wfName: string, path: string, ev: TriggerEvent, rr?: R
     inputs: ev.inputs ?? {},
     pr: ev.pr?.n ?? null,
     note: '',
+    trigger: ev,
   };
   return run;
 }
@@ -672,22 +691,24 @@ export function simulateRun(s: Session, rr: Repo, hub: Hub, path: string, text: 
   const wd = get(get(parsed.root, 'on'), 'workflow_dispatch');
   const defs = get(wd, 'inputs');
   if (isMap(defs)) for (const d of defs.entries) inputs[d.key] = ev.inputs?.[d.key] ?? (str(get(d.value, 'default')) ?? '');
-  runJobs(st, parsed.root, { prefix: '', inputs, secrets: 'inherit', callerSecrets: [] });
+  if (!reuse) applyConcurrency(st, parsed.root, inputs);
+  runJobs(st, parsed.root, { prefix: '', inputs, secrets: 'inherit', callerSecrets: hub.secrets });
   finish(run);
   return run;
 }
 
 /** Concurrency: a new run cancels the waiting runs of the same group when cancel-in-progress is on. */
-function applyConcurrency(hub: Hub, doc: YNode | null, run: Run) {
-  const conc = doc ? get(doc, 'concurrency') : undefined;
+function applyConcurrency(st: RunState, doc: YNode, inputs: Record<string, Val>) {
+  const { hub, run } = st;
+  const conc = get(doc, 'concurrency');
   if (!conc) return;
+  const env: ExprEnv = { vars: { github: ghContext(st, inputs), inputs, vars: hub.vars }, success: () => true, failure: () => false, cancelled: () => false, hashFiles: () => '' };
   const group = isScalar(conc) ? conc.raw : str(get(conc, 'group'));
   if (!group) return;
-  run.concurrencyGroup = group;
-  const cancel = isMap(conc) && toJs(get(conc, 'cancel-in-progress')) === true;
-  if (!cancel) return;
+  run.concurrencyGroup = safeInterp(group, env);
+  if (safeInterp(str(get(conc, 'cancel-in-progress')) ?? '', env) !== 'true') return;
   for (const old of hub.runs) {
-    if (old === run || old.concurrencyGroup !== group || old.status !== 'waiting') continue;
+    if (old === run || old.concurrencyGroup !== run.concurrencyGroup || old.status !== 'waiting') continue;
     old.status = 'completed';
     old.conclusion = 'cancelled';
     for (const j of old.jobs) if (j.conclusion === 'waiting') {
@@ -717,7 +738,6 @@ export function startWorkflows(s: Session, rr: Repo, hub: Hub, ev: TriggerEvent,
     if (!triggerMatches(get(doc.root, 'on'), ev)) continue;
     const run = simulateRun(s, rr, hub, path, text, ev);
     hub.runs.push(run);
-    applyConcurrency(hub, doc.root, run);
     started.push(run);
   }
   return started;
@@ -727,18 +747,14 @@ export function startWorkflows(s: Session, rr: Repo, hub: Hub, ev: TriggerEvent,
 export function approveRun(s: Session, rr: Repo, hub: Hub, run: Run, env: string): void {
   const text = treeOf(rr, run.sha)[run.path];
   if (text === undefined) throw new Error('workflow file is gone');
-  const ev: TriggerEvent = { name: run.event, branch: run.branch, sha: run.sha, actor: run.actor, changed: [], inputs: run.inputs, pr: run.pr ? { n: run.pr, title: run.title, body: '', draft: false } : null };
-  if (run.event === 'push' && !rr.branches[run.branch] && rr.tags[run.branch]) ev.tag = run.branch;
-  simulateRun(s, rr, hub, run.path, text, ev, [...run.approved, env], run);
+  simulateRun(s, rr, hub, run.path, text, run.trigger, [...run.approved, env], run);
 }
 
 export function rerunRun(s: Session, rr: Repo, hub: Hub, run: Run, failedOnly: boolean): Run {
   void failedOnly;
   const text = treeOf(rr, run.sha)[run.path];
   if (text === undefined) throw new Error('workflow file is gone');
-  const ev: TriggerEvent = { name: run.event, branch: run.branch, sha: run.sha, actor: run.actor, changed: [], inputs: run.inputs, pr: run.pr ? { n: run.pr, title: run.title, body: '', draft: false } : null };
-  if (run.event === 'push' && !rr.branches[run.branch] && rr.tags[run.branch]) ev.tag = run.branch;
-  simulateRun(s, rr, hub, run.path, text, ev, run.approved, run);
+  simulateRun(s, rr, hub, run.path, text, run.trigger, run.approved, run);
   return run;
 }
 

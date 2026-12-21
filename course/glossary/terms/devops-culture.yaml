@@ -1,0 +1,28 @@
+id: devops-culture
+en: DevOps culture
+he: תרבות DevOps
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- devops mindset
+- devops_culture
+- תרבות דבאופס
+short: דרך עבודה שבה פיתוח ותפעול חולקים אחריות על המערכת מהקוד ועד הייצור, עם אוטומציה, מדידה ותחקירים ללא האשמה.
+long: null
+lessons:
+- m79-l1
+see:
+- dora-metrics
+- postmortem
+- devsecops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'אחרי ריצה כושלת ב-20:00, **מתן ברק** (מהנדס דאטה), שכתב את השינוי, הצטרף ל-**דניאל עופר** (DevOps) בטיפול במקום להעביר אליו כרטיס. בתחקיר שניהם רשמו פעולה אחת: בדיקת עשן לפני מיזוג.'
+example_cast:
+- matan-barak
+- daniel-ofer
