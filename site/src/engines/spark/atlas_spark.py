@@ -215,7 +215,8 @@ def _translate(e: BaseException, columns: list[str]) -> BaseException | None:
         detail = re.sub(r"^Binder Error:\s*", "", first)
         return AnalysisException(f"[DATATYPE_MISMATCH] {detail}", "DATATYPE_MISMATCH", "42K09")
     if "Catalog Error" in msg:
-        return AnalysisException(f"[CATALOG_ERROR] {re.sub(r'^Catalog Error:\\s*', '', first)}", "CATALOG_ERROR")
+        detail = re.sub(r"^Catalog Error:\s*", "", first)
+        return AnalysisException(f"[CATALOG_ERROR] {detail}", "CATALOG_ERROR")
     if "Python exception" in msg or "Invalid Input Error" in msg and "Python" in msg:
         return PythonException(
             "[UDF_PYTHON_ERROR] Execution of function failed - an exception was thrown from the Python worker.\n" + first,
@@ -1311,7 +1312,8 @@ def _build_functions_module(session_getter) -> types.ModuleType:
                         fn._atlas_registered = reg  # type: ignore[attr-defined]
                     except AttributeError:
                         pass
-                return _sf_functions.call_function(name, *cols).alias(f"{re.sub(r'\W', '_', getattr(fn, '__name__', 'udf'))}({', '.join(_arg_name(c) for c in cols)})")
+                base = re.sub(r"\W", "_", getattr(fn, "__name__", "udf"))
+                return _sf_functions.call_function(name, *cols).alias(f"{base}({', '.join(_arg_name(c) for c in cols)})")
 
             make.__name__ = getattr(fn, "__name__", "udf")
             make.func = fn  # type: ignore[attr-defined]
