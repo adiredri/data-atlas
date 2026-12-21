@@ -1,0 +1,30 @@
+id: data-project-manager
+en: Data project manager
+he: מנהל פרויקט דאטה
+kind: role
+domains:
+- roles
+- product-management
+tier: 3
+icon: null
+aliases:
+- data PM
+- מנהל/ת פרויקט דאטה
+short: 'מנהל את מסירת יוזמות הדאטה מתחילתן ועד סופן: מקורות, צרכנים, איכות, הרשאות ומדידת ערך. בשונה ממנהל מוצר דאטה הוא מחזיק יוזמה עם תחילה וסוף.'
+long: null
+lessons:
+- m73-l7
+see:
+- data-product-manager
+- program-manager
+- data-steward
+- data-quality
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תומר פישר** (מנהל פרויקט) מנהל חיבור של מקור חדש לפלטפורמה: הוא מתאם עם בעלי המקור, מגדיר חוזה נתונים וקריטריוני קבלה עם **קרן חזן** (חשבת עמלות), ומעדכן את **אורלי שרעבי** (מנהלת תכנית) בסנכרון השבועי. אחרי המסירה הוא בודק עם קרן אם סגירת החודש באמת התקצרה.'
+example_cast:
+- tomer-fisher
+- keren-hazan
+- orly-sharabi

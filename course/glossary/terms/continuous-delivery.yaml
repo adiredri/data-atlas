@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-19'
+example: '**תמר גולדמן** (CTO) שאלה בסקירת התכנון מה ההבדל בין מה שיש בפרויקט לבין פריסה רציפה. **איתן קורן** (מהנדס פלטפורמה) ענה שכל שינוי ב-`main` מוכן לייצור ונפרס אוטומטית ל-`dev`, אבל פריסה לייצור מחכה לאישור אדם.'
+example_cast:
+- tamar-goldman
+- eitan-koren

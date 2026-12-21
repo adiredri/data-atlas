@@ -25,3 +25,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) בונה את הצינור כ-wheel עם `pip wheel --no-deps -w dist .` וה-Bundle מעלה אותו ל-Databricks בכל פריסה. **מתן ברק** (מהנדס דאטה) יודע שבזכות הקובץ הזה הקוד שרץ ב-20:00 הוא בדיוק מה שנבדק ב-CI, ושם הגרסה משתנה בכל פריסה כפי ש-ADR 0011 דורש.'
+example_cast:
+- eitan-koren
+- matan-barak

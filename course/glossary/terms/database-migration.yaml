@@ -27,3 +27,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-15'
+example: '**ברק יוסף** (מהנדס Frontend) הוסיף עמודה לטבלת ההתקדמות של האתר בקובץ מיגרציה ממוספר ב-`backend/supabase/migrations`. **רעות אלפסי** (Tech lead) בדקה את הקובץ ב-PR כמו כל קוד, והמיגרציה רצה על הסביבה המקומית לפני שהגיעה ל-Supabase האמיתי.'
+example_cast:
+- barak-yosef
+- reut-alfasi

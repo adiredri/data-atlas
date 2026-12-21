@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) שמר בסוף היום commit אחד שמוסיף את בדיקת הקלט למקור שער התשלומים. בסטנד-אפ למחרת **עינב להב** (Scrum master) ראתה ברשימה של ה-commits שהמשימה הזאת התחילה ביום שלישי, והבינה למה היא התעכבה.'
+example_cast:
+- matan-barak
+- einav-lahav

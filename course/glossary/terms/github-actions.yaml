@@ -21,3 +21,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גלי צור** (QA) פתחה PR, ו-`ci.yml` הריץ `ruff`, `black` ו-`pytest` על מכונת Ubuntu בלי שמישהו לחץ. **איתן קורן** (מהנדס פלטפורמה) גם מסתמך על Actions כדי לפרוס ל-Databricks אחרי מיזוג ל-`main`.'
+example_cast:
+- gali-tzur
+- eitan-koren

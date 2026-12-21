@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: מערכת הפוליסות הישנה רצה על mainframe, והקבצים שלה יוצאים בקידוד EBCDIC. **יובל נבון** (אנליסט עסקי) קיבל מהצוות המתחזק תיעוד של השדות, ו**מתן ברק** (מהנדס דאטה) המיר את הקידוד לפני שהקובץ הגיע לשכבת Bronze.
+example_cast:
+- yuval-navon
+- matan-barak
