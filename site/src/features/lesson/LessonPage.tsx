@@ -1,7 +1,7 @@
 import { useBarTitle } from '@/app/barTitle';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookText, BookX, Bug, Check, ChevronLeft, ChevronRight, Code2, DraftingCompass, Flag, Gamepad2, Hammer, Lightbulb, ListChecks, Mic, Scale, Undo2 } from 'lucide-react';
+import { BookText, BookX, Bug, Check, ChevronLeft, ChevronRight, Code2, DraftingCompass, Flag, Gamepad2, Hammer, Lightbulb, ListChecks, Mic, Scale } from 'lucide-react';
 import {
   AppLink,
   Button,
@@ -34,6 +34,7 @@ import { BeforeYouStart, CodeRefs, ConceptSection, ExerciseCard, RoleLens, Secti
 import { Prose } from './Prose';
 import { Quiz } from './Quiz';
 import { NumMark, splitTitle } from './LessonParts';
+import { DoneToggle, LessonDone } from './LessonDone';
 import { progress, statusOf, useProgress } from './progress';
 import { WIDGETS } from './widgets';
 import { NoteTools } from '@/features/progress/NoteTools';
@@ -284,28 +285,34 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
     />
   );
 
-  const partNav = (
-    <>
-      <Button variant="secondary" className="!bg-fill !text-t1" disabled={part === 1} onClick={() => setPart(part - 1)} icon={<IconBack className="size-4" />}>
-        הקודם
-      </Button>
-      {last ? (
-        st?.completed ? (
-          <Button variant="secondary" icon={<Undo2 className="size-4" aria-hidden="true" />} onClick={() => progress.uncomplete(lesson.id)}>
-            בטל סימון כהושלם
-          </Button>
-        ) : (
-          <Button variant="brand" icon={<Check className="size-4" aria-hidden="true" />} onClick={() => progress.complete(lesson.id)}>
-            סיימתי את השיעור
-          </Button>
-        )
-      ) : (
-        <Button onClick={() => setPart(part + 1)} icon={<IconForward className="size-4" />}>
-          הבא
-        </Button>
-      )}
-    </>
+  /*
+    Previous and Next sit on the two SIDES of the bar (the bar is dir=rtl: the first child is on the right, the second on the left, so
+    "next" is on the side the reader moves toward). Next never turns into something else: on the last part it opens the next
+    lesson. Marking a lesson as done is its own control (LessonDone), far from these buttons, so a tap on Next can never complete it.
+  */
+  const prevPart = (
+    <Button variant="secondary" className="!bg-fill !text-t1" disabled={part === 1} onClick={() => setPart(part - 1)} icon={<IconBack className="size-4" />}>
+      הקודם
+    </Button>
   );
+  const nextPart = last ? (
+    next ? (
+      <AppLink to={`/lesson/${next.id}`} className="no-underline" aria-label={`לשיעור הבא: ${next.title_he}`}>
+        <Button tabIndex={-1} icon={<IconForward className="size-4" />}>
+          השיעור הבא
+        </Button>
+      </AppLink>
+    ) : (
+      <Button disabled icon={<IconForward className="size-4" />}>
+        הבא
+      </Button>
+    )
+  ) : (
+    <Button onClick={() => setPart(part + 1)} icon={<IconForward className="size-4" />}>
+      הבא
+    </Button>
+  );
+  const doneCard = <LessonDone lessonId={lesson.id} title={lesson.title_he} completed={Boolean(st?.completed)} />;
 
   const main = (
     <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-6 text-base lg:gap-5">
@@ -323,12 +330,14 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
           aria-label="ניווט בין חלקי השיעור"
           className="sticky bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] z-10 -mx-1 flex items-center justify-between gap-3 bg-bg/90 px-1 py-2.5 backdrop-blur-glass"
         >
-          {partNav}
+          {prevPart}
+          {nextPart}
         </nav>
       )}
 
       {last && (
         <footer className="grid gap-4 pt-2">
+          {doneCard}
           <span className="text-sm text-t2">
             נבדק מול מקורות חיצוניים: <Ltr>{lesson.verified}</Ltr>
           </span>
@@ -412,6 +421,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
                 </div>
               </div>
               {levelSwitch}
+              <DoneToggle lessonId={lesson.id} title={lesson.title_he} completed={Boolean(st?.completed)} />
               <span className="text-sm font-semibold tabular-nums text-t2" aria-hidden="true">
                 {part} / {labels.length}
               </span>
@@ -441,6 +451,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             )}
             {last && (
               <footer className="grid gap-4 pt-1">
+                {doneCard}
                 <span className="text-sm text-t2">
                   נבדק מול מקורות חיצוניים: <Ltr>{lesson.verified}</Ltr>
                 </span>
@@ -453,7 +464,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             aria-label="ניווט בין חלקי השיעור"
             className="sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t border-bd bg-s1/95 px-5 py-2.5 backdrop-blur-glass"
           >
-            {partNav}
+            {prevPart}
             {(prev || next) && (
               <span className="flex items-center gap-1">
                 {prev && (
@@ -478,6 +489,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
                 )}
               </span>
             )}
+            {nextPart}
           </nav>
         </RailPane>
       </>

@@ -1,0 +1,32 @@
+id: openapi-docs
+en: Generated OpenAPI docs
+he: תיעוד OpenAPI אוטומטי
+kind: term
+domains:
+- architecture
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- openapi json
+- swagger ui
+- /docs
+- api docs
+- תיעוד API אוטומטי
+short: 'תיעוד API שנוצר מהקוד עצמו: נתיבים, פרמטרים וסכמות נכתבים לקובץ `openapi.json`, ומתוכו נבנה דף `/docs` שאפשר לנסות ישירות. התיעוד מתעדכן עם הקוד, כי אין עותק נפרד לתחזק.'
+long: null
+lessons:
+- m64-l7
+see:
+- openapi
+- rest-api
+- json-schema
+- data-contract
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גיל נחום** (מפתח BI) שאל איזה פרמטר נתיב הסיכום מקבל ומה קורה כשהחודש בפורמט שגוי. **נגה ששון** (מהנדסת אנליטיקה) שלחה לו את כתובת `/docs`, והוא ניסה קריאה עם `month=2026-13` וראה את שגיאת ה-422 בלי לכתוב שורת קוד. בסקירת הספרינט נקבע שה-`openapi.json` נשמר גם כחוזה שנבדק ב-CI.'
+example_cast:
+- gil-nahum
+- noga-sasson

@@ -1,0 +1,31 @@
+id: terraform-backend
+en: Terraform backend
+he: Backend ב-Terraform
+kind: term
+domains:
+- devops
+- cloud
+tier: 2
+icon: null
+aliases:
+- backend
+- backend block
+- azurerm backend
+- s3 backend
+short: ההגדרה שקובעת איפה Terraform שומר את ה-state ואיך הוא נועל אותו, למשל `azurerm`, `s3` או `local`. בלוק ה-backend לא מקבל משתנים. בפרויקט הוא מוער עד שיוקם חשבון אחסון ל-state.
+long: null
+lessons:
+- m65-l2
+see:
+- terraform-state
+- terraform
+- azure-blob-storage
+- infrastructure-as-code
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בקובץ `providers.tf` של הפרויקט בלוק ה-backend מסומן כהערה, כי חשבון האחסון של ה-state צריך להיווצר ידנית לפני הפעלתו. **איתן קורן** (מהנדס פלטפורמה) ניסה לכתוב בו `${var.environment}` וקיבל מ-Terraform שגיאה שמשתנים אסורים שם. **ליאת בן־דוד** (אדריכלית דאטה) אישרה ב-ADR לקבוע את הערכים בקובץ נפרד לכל סביבה.
+example_cast:
+- eitan-koren
+- liat-ben-david
