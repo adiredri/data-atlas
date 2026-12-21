@@ -1,5 +1,6 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
+import { useAnimatedNavigate } from '@/app/transition';
 import { BarChart3, BookOpen, Database, ExternalLink, GitBranch, LayoutDashboard, ListChecks, Network, Route, Layers, Star } from 'lucide-react';
 import { AppLink, Badge, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn, useDevice } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
@@ -119,7 +120,7 @@ export function HubPage({
   const hub = useHub();
   const device = useDevice();
   const { pathname } = useLocation();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const data = hub.status === 'ready' ? hub.data : undefined;
   const menu = useMemo(() => hubMenu(data), [data]);
   const barTitle = phoneTitle ?? (typeof title === 'string' ? title : '');

@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
+import { useAnimatedNavigate } from '@/app/transition';
 import { BookOpen, ChartNoAxesColumn, Check, Flame, ListChecks, MessageCircle, Search, Star, Swords, Target, UserMinus, UserPlus, Users, X } from 'lucide-react';
 import { AppLink, Badge, Button, Chip, EmptyState, IconButton, IsoNode, Modal, SegmentedControl, SkeletonBlock, useDevice, useToast } from '@/ui';
 import { CardRow } from '@/ui/IconCard';
@@ -43,7 +44,7 @@ type FilterId = 'all' | 'online' | 'requests';
 function FriendsWindow({ f }: { f: Friends }) {
   const { show: toast } = useToast();
   const [params] = useSearchParams();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const [filter, setFilter] = useState<FilterId>('all');
   const [busy, setBusy] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
