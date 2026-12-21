@@ -1,0 +1,28 @@
+id: management-group
+en: Management group
+he: קבוצת ניהול
+kind: term
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- management_group
+- קבוצת ניהול ב-Azure
+short: רמת קיבוץ מעל מנויים ב-Azure שמאפשרת להציב מדיניות והרשאות פעם אחת ולהוריד אותן לכל המנויים שמתחתיה. המקבילה ב-AWS היא OU, וב-GCP היא folder.
+long: null
+lessons:
+- m78-l1
+see:
+- azure-subscription
+- azure-policy
+- landing-zone
+- rbac
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאת בן־דוד** (ארכיטקטית נתונים) הציעה בסקירת תכנון לפתוח קבוצת ניהול `mg-data` מעל מנויי ה-dev וה-prod. **יעל דיין** (CISO) ביקשה להציב עליה פעם אחת מדיניות שאוסרת כתובת IP ציבורית, כדי שסביבה חדשה לא תוכל לדלג עליה.'
+example_cast:
+- liat-ben-david
+- yael-dayan

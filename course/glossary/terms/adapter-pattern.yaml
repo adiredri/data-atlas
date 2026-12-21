@@ -1,0 +1,27 @@
+id: adapter-pattern
+en: Adapter pattern
+he: דפוס Adapter
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- wrapper
+- adaptor
+short: שכבה דקה שמתרגמת ממשק אחד לאחר, כדי שמקור חיצוני עם צורה משלו ייראה לשאר המערכת בדיוק כמו כל מקור. מבודדת את השינויים של הספק במקום אחד.
+lessons:
+- m61-l5
+see:
+- dependency-inversion-principle
+- repository-pattern
+- data-contract
+- strategy-pattern
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: שערי המט"ח מגיעים כקובץ מהאוצר או מ-API, אבל Silver רוצה שורה אחת בצורה קבועה. **ליהי פלד** (מהנדסת backend) כתבה שתי פונקציות שמחזירות אותה צורה, וכשהספק שינה את שם השדה `as_of`, **מתן ברק** תיקן רק את המתאם של הקובץ.
+example_cast:
+- lihi-peled
+- matan-barak

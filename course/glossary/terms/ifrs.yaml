@@ -1,0 +1,27 @@
+id: ifrs
+en: International Financial Reporting Standards (IFRS)
+he: תקני דיווח כספי בינלאומיים (IFRS)
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- IFRS
+- international financial reporting standards
+- תקני דיווח כספי בינלאומיים
+short: תקני הדיווח הכספי הבינלאומיים. חברות ציבוריות בישראל מדווחות לפיהם, ו-IFRS 17 הוא התקן הייעודי לחוזי ביטוח.
+long: null
+lessons: []
+see:
+- ifrs-17
+- gaap
+- revenue-recognition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** (CFO) הסבירה ב-QBR שהדוחות מוכנים לפי IFRS, ושה-IFRS 17 משנה איך מכירים ברווח על פוליסות. **אורי שגב** (AI Solution Architect) רשם דרישה לפלטפורמה: מעקב אחרי תאריכי כיסוי ברמת הפוליסה.'
+example_cast:
+- noa-shapira
+- ori-segev

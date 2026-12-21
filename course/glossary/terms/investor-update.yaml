@@ -1,0 +1,26 @@
+id: investor-update
+en: Investor update
+he: עדכון משקיעים
+kind: term
+domains:
+- funding
+tier: 3
+icon: null
+aliases:
+- investor_update
+- עדכון משקיעים
+- investor report
+short: 'דוח תקופתי קצר שמנהלי חברה שולחים למשקיעים: מדדים, הישגים, בעיות, ובקשות עזרה. בונה אמון ומקל על גיוס הבא.'
+long: null
+lessons: []
+see:
+- kpi
+- runway
+- funding-round
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ספק סטארט-אפ של החברה שלח ללקוחות ולמשקיעים עדכון חודשי עם ARR, מספר לקוחות, שיעור נטישה ו-runway. **ניר בן־עמי** (Procurement) ביקש להיות על רשימת התפוצה כדי לעקוב אחרי הבריאות של הספק.
+example_cast:
+- nir-ben-ami

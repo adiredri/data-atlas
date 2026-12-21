@@ -1,0 +1,30 @@
+id: accounts-payable
+en: Accounts payable
+he: זכאים (ספקים)
+kind: term
+domains:
+- finance
+tier: 1
+icon: null
+aliases:
+- accounts_payable
+- AP
+- זכאים
+- זכאים (ספקים)
+- payables
+short: כסף שהחברה חייבת לספקים על סחורה או שירות שכבר קיבלה ועדיין לא שילמה. רשום כהתחייבות שוטפת במאזן.
+long: null
+lessons: []
+see:
+- accounts-receivable
+- days-payable-outstanding
+- procurement
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ניר בן־עמי** (Procurement) העביר ל**אבי טל** (Controller) חשבונית של ספק כלי ה-BI, 85 אלף ₪ לתשלום בעוד 45 יום. אבי רשם אותה בזכאים מיד עם קבלת השירות, ו**נועה שפירא** (CFO) ראתה בדוח התזרים מתי היא תצא.'
+example_cast:
+- nir-ben-ami
+- avi-tal
+- noa-shapira

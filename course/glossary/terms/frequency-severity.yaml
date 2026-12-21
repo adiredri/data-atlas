@@ -1,0 +1,28 @@
+id: frequency-severity
+en: Frequency and severity
+he: שכיחות וחומרה
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- frequency_severity
+- שכיחות וחומרה
+- frequency and severity
+- שכיחות ועוצמה
+short: 'שני הרכיבים של עלות תביעות: כמה פעמים קורה נזק (שכיחות) וכמה עולה כל מקרה (חומרה). בדרך כלל מנתחים ומתמחרים כל אחד בנפרד.'
+long: null
+lessons: []
+see:
+- pure-premium
+- glm-pricing
+- loss-ratio
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'עליית הנזקים ברבעון נבעה בעיקר מהחומרה: מספר התביעות נשאר זהה אבל העלות הממוצעת קפצה ב-14%. **דנה מזרחי** (Data Scientist) ו**נועה שפירא** (CFO) התחילו לבדוק אם זה קשור לעליית מחירי תיקונים.'
+example_cast:
+- dana-mizrahi
+- noa-shapira

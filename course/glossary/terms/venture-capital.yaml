@@ -1,0 +1,28 @@
+id: venture-capital
+en: Venture capital
+he: הון סיכון
+kind: term
+domains:
+- funding
+tier: 2
+icon: null
+aliases:
+- venture_capital
+- VC
+- הון סיכון
+- קרן הון סיכון
+short: השקעה בחברות צעירות עם פוטנציאל צמיחה גבוה, תמורת מניות. הקרנות מצפות שהצלחה של מעטות תכסה את הכישלון של רוב התיק.
+long: null
+lessons: []
+see:
+- seed-round
+- angel-investor
+- unicorn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: שני ספקים בבדיקת השוק של **ניר בן־עמי** (Procurement) היו בבעלות קרנות הון סיכון, ובכל אחד מהם הקרן קבעה את קצב ההוצאות. **נועה שפירא** (CFO) ביקשה לבדוק כמה זמן הם נשארים עם המימון.
+example_cast:
+- nir-ben-ami
+- noa-shapira

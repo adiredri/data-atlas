@@ -1,0 +1,27 @@
+id: git-blob
+en: Git blob
+he: אובייקט blob
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- blob
+- אובייקט blob
+short: אובייקט שמכיל רק את התוכן של קובץ אחד, בלי שם ובלי נתיב. שני קבצים עם תוכן זהה הם אותו blob, ולכן Git לא שומר אותו פעמיים.
+long: null
+lessons:
+- m56-l1
+see:
+- git-tree-object
+- git-object-model
+- hash-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) העתיקה את `rates.csv` לשם חדש בלי לשנות שורה. **רעות אלפסי** (Tech lead) הראתה בסקירת קוד ש-`git ls-tree` מציג לשני השמות אותו מזהה blob, ולכן הריפו לא גדל בבייט אחד.'
+example_cast:
+- hadas-levin
+- reut-alfasi

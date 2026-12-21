@@ -1,0 +1,27 @@
+id: time-to-value
+en: Time to value
+he: זמן עד ערך
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- time_to_value
+- TTV
+- זמן עד ערך
+short: הזמן שעובר מהרגע שלקוח מתחיל להשתמש במוצר ועד שהוא מקבל ממנו ערך ממשי. ככל שקצר יותר, כך השימוש יציב יותר.
+long: null
+lessons: []
+see:
+- activation-rate
+- proof-of-value
+- adoption-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: דוח עמלות חדש לצוות הכספים ארך שבעה שבועות מהבקשה ועד השימוש הראשון. **ליאור פרץ** (Data Product Manager) שם יעד של שלושה שבועות ובדק עם **עינב להב** (Scrum Master) אילו שלבים אפשר לבצע במקביל.
+example_cast:
+- lior-peretz
+- einav-lahav

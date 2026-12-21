@@ -1,0 +1,28 @@
+id: wacc
+en: Weighted average cost of capital (WACC)
+he: עלות הון משוקללת (WACC)
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- WACC
+- weighted average cost of capital
+- עלות הון משוקללת
+- עלות ההון
+short: העלות הממוצעת של מימון החברה, משוקללת לפי חלקם של החוב וההון העצמי. משמש כשיעור ההיוון בבדיקת כדאיות של השקעות.
+long: null
+lessons: []
+see:
+- discounted-cash-flow
+- irr
+- debt-to-equity
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** (CFO) עדכנה את שיעור ההיוון של החברה ל-9.5% אחרי שהריבית על ההלוואה עלתה. **רותם אשכנזי** (FP&A) הריצה מחדש שלושה פרויקטי דאטה, ואחד מהם, מחסן נתונים נוסף, ירד מתחת לסף הכדאיות.'
+example_cast:
+- noa-shapira
+- rotem-ashkenazi

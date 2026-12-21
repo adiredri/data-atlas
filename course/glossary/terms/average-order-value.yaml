@@ -1,0 +1,26 @@
+id: average-order-value
+en: Average order value
+he: ערך הזמנה ממוצע
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- average_order_value
+- AOV
+- ערך הזמנה ממוצע
+short: סך ההכנסות חלקי מספר ההזמנות בתקופה. בחנויות ובשיווק משמש להבין כמה לקוח מוציא בכל קנייה.
+long: null
+lessons: []
+see:
+- arpu
+- gross-merchandise-value
+- conversion-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כשהחברה בדקה מכירת תוספות לפוליסות, ערך הפוליסה הממוצע שנסגרה בפורטל עמד על 1,850 ₪. **אורן סבג** (Marketing Manager) הראה שהצעה של חבילת תוספות מעלה אותו ל-2,200 ₪.
+example_cast:
+- oren-sabag

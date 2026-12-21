@@ -1,0 +1,53 @@
+id: git-054
+lang: git
+title_he: hook לפני commit שמגיע לכל הצוות
+difficulty: medium
+topics:
+- pre-commit-hook
+- hook
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "Commissions" > README.md
+  git add README.md
+  git commit -m "Start"
+prompt: 'הוסיפו hook שמריץ בדיקות לפני כל commit, בצורה שתגיע לכל מי ששכפל את הריפו: צרו את `.githooks/pre-commit` (השורה הראשונה `#!/bin/sh`, ואחריה `pytest -q`), הגדירו ל-Git לחפש hooks בתיקייה הזו עם `core.hooksPath`, ושמרו הכול בקומיט `Add pre-commit hook`. הסימולטור לא מריץ hooks, אבל מה שנשמר הוא מה שהצוות יקבל.'
+hints:
+- '`.git/hooks` לא נשמר בקומיט, ולכן שמים את הסקריפט בתיקייה רגילה.'
+- 'כתבו את הקובץ: `printf "#!/bin/sh\npytest -q\n" > .githooks/pre-commit`.'
+- '`git config core.hooksPath .githooks`, ואז add ו-commit.'
+solution: |
+  printf "#!/bin/sh\npytest -q\n" > .githooks/pre-commit
+  git config core.hooksPath .githooks
+  git add .githooks/pre-commit
+  git commit -m "Add pre-commit hook"
+git_checks:
+- type: config
+  key: core.hooksPath
+  value: .githooks
+  hint_he: core.hooksPath צריך להצביע על .githooks.
+- type: file
+  path: .githooks/pre-commit
+  at: head
+  contains:
+  - '#!/bin/sh'
+  - pytest
+  hint_he: הסקריפט צריך להיות בקומיט ולהריץ pytest.
+- type: log
+  ref: main
+  messages:
+  - Add pre-commit hook
+  - Start
+  hint_he: צריך קומיט אחד חדש.
+explanation: 'ה-hooks הרגילים חיים ב-`.git/hooks`, שאינו חלק מהריפו. `core.hooksPath` מאפשר להחזיק אותם בתיקייה שנכנסת לקומיט, אבל כל מפתח צריך להריץ את ההגדרה פעם אחת (או להשתמש בכלי כמו pre-commit שעושה את זה). hook הוא נוחות, לא אכיפה: `--no-verify` עוקף אותו, ולכן הבדיקה האמיתית נשארת ב-CI.'
+interviewer_checks: בודק שהמועמד יודע ש-hook מקומי אינו מנגנון אכיפה.
+lessons:
+- m56-l4
+verified: '2026-12-21'
+status: ready

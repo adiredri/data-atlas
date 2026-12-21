@@ -1,0 +1,26 @@
+id: current-ratio
+en: Current ratio
+he: יחס שוטף
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- current_ratio
+- יחס שוטף
+short: הנכסים השוטפים חלקי ההתחייבויות השוטפות. ערך מעל 1 אומר שלחברה יש מספיק משאבים לכסות את החובות בשנה הקרובה.
+long: null
+lessons: []
+see:
+- liquidity-ratio
+- working-capital
+- balance-sheet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ביום הסגירה היו נכסים שוטפים של 14 מיליון ₪ מול התחייבויות שוטפות של 10 מיליון ₪, כלומר יחס שוטף של 1.4. **אבי טל** (Controller) הוסיף את המספר לדוח הסגירה, ו**רותם אשכנזי** (FP&A) עוקבת אחריו בתחזית.
+example_cast:
+- avi-tal
+- rotem-ashkenazi

@@ -1,0 +1,61 @@
+id: git-034
+lang: git
+title_he: קומיט שחוזר לגרסה ישנה, בצנרת
+difficulty: hard
+topics:
+- git-object-model
+- git-tree-object
+- plumbing-vs-porcelain
+interview: true
+roles:
+- engineer
+- platform
+- architect
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "gold,0.10" > rates.csv
+  git add rates.csv
+  git commit -m "Add rates v1"
+  git tag v1
+  echo "gold,0.20" > rates.csv
+  git add rates.csv
+  git commit -m "Change rates v2"
+  echo "gold,0.30" > rates.csv
+  git add rates.csv
+  git commit -m "Change rates v3"
+prompt: 'חזרו להתנהגות של התג `v1` בקומיט חדש (בלי `revert` ובלי `reset`) בעזרת הצנרת בלבד. קומיט הוא רק עץ, הורים והודעה: צרו קומיט שעץ הקבצים שלו הוא העץ של `v1` וההורה שלו הוא `HEAD`, בהודעה `Restore rates v1`, ואז הזיזו את `main` אליו עם `update-ref`. הפקודה הראשונה מדפיסה את המזהה של הקומיט החדש.'
+hints:
+- '`v1^{tree}` הוא העץ של התג. `git commit-tree <tree> -p <parent> -m "הודעה"` מדפיס מזהה קומיט ולא מזיז שום ענף.'
+- העתיקו את המזהה שהודפס.
+- '`git update-ref refs/heads/main <המזהה>` מזיז את הענף.'
+solution: |
+  git commit-tree v1^{tree} -p HEAD -m "Restore rates v1"
+  git update-ref refs/heads/main 2f9cce816bd24a8120bc95b7ef485994af2fb188
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Restore rates v1
+  - Change rates v3
+  - Change rates v2
+  - Add rates v1
+  hint_he: main צריך להתקדם בקומיט אחד חדש מעל הקומיטים הקיימים.
+- type: file
+  path: rates.csv
+  at: main
+  content: gold,0.10
+  hint_he: התוכן של rates.csv צריך להיות כמו ב-v1.
+- type: used
+  command: git commit-tree
+  hint_he: צריך להשתמש ב-commit-tree.
+- type: not_used
+  command: git revert
+  hint_he: בלי revert.
+explanation: 'ארבע פקודות צנרת הן כל מה שצריך כדי לבנות היסטוריה: `hash-object` (תוכן), `write-tree` (עץ), `commit-tree` (קומיט) ו-`update-ref` (הזזת ref). הקומיט שיצרתם דומה ל-revert של שני הקומיטים, אבל נבנה בלי לחשב הפרשים: הוא פשוט מצביע על עץ ישן. מי שמבין את זה מבין שקומיט הוא תמונת מצב ולא הפרש.'
+interviewer_checks: בודק האם המועמד יודע ש-Git שומר snapshots של עץ ולא diffs.
+lessons:
+- m56-l1
+verified: '2026-12-21'
+status: ready
