@@ -1,0 +1,33 @@
+id: incident-commander
+en: Incident commander
+he: מפקד אירוע
+kind: role
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- IC
+- incident lead
+- incident_commander
+- מפקדת אירוע
+short: 'האדם שמנהל את הטיפול באירוע בזמן אמת: מחליט, מחלק תפקידים, שומר על קשר עם בעלי עניין ולא מתקן בעצמו. התפקיד זמני וניתן לכל אחד שהוכשר.'
+long: library/incident-commander.md
+lessons:
+- m80-l4
+see:
+- incident
+- severity-levels
+- escalation-policy
+- on-call
+- status-page
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כשריצת הלילה נכשלה והדוח של סגירת החודש היה בסכנה, **איתן קורן** (מהנדס פלטפורמה) הכריז על עצמו מפקד אירוע בערוץ. הוא ביקש מ**מתן ברק** (מהנדס דאטה) לתקן, ומ**דניאל עופר** (DevOps/SRE) לעדכן את **אבי טל** (Controller) כל חצי שעה. הוא עצמו לא נגע במקלדת, ורשם ציר זמן שנכנס לתחקיר למחרת.
+example_cast:
+- eitan-koren
+- matan-barak
+- daniel-ofer
+- avi-tal

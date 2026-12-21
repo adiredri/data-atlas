@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בוועדת ההיגוי שאל **אלון דגן** (מנהל משרד הפרויקטים) כמה עולה פיתוח עם סוכנים. **עינב להב** (Scrum Master) חישבה לשבוע: צריכה של 420 יחידות מכסה חלקי 14 PR-ים שהתמזגו, כלומר 30 יחידות ל-PR, ומאז היא משווה כל שבוע ולא סופרת שעות.'
+example_cast:
+- alon-dagan
+- einav-lahav

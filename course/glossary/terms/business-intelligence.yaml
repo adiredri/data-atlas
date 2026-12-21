@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) בנה דוח שבועי על `agent_commission_summary` שמחליף שני ימי עבודה ידנית באקסל. **משה ביטון** (מנהל סוכנויות) פותח אותו בכל יום ראשון, רואה את סך העמלות לפי סוכנות ושולח לסוכנים שלא הגיעו ליעד הודעה, בלי להזמין שאילתה מצוות הנתונים.'
+example_cast:
+- gil-nahum
+- moshe-biton

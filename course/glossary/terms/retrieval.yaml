@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'העוזר ענה שגוי על בונוס לדרגת פלטינום, ו-**אורי שגב** (ארכיטקט פתרונות AI) בדק קודם מה הוחזר: שלושה מקטעים לא רלוונטיים. **שני אזולאי** (Data Steward) עדכנה את המסמך, והאחזור שלף את הסעיף הנכון, כך שהבעיה לא הייתה במודל.'
+example_cast:
+- ori-segev
+- shani-azulay

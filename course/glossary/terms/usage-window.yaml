@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הגיעה למגבלת החלון ביום שלישי אחר הצהריים. בתכנון הספרינט **עינב להב** (Scrum Master) הזיזה את הרפקטורינג הכבד לאחר האיפוס, כך שהוא לא יעצור באמצע.'
+example_cast:
+- hadas-levin
+- einav-lahav

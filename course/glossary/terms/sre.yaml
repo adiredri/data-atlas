@@ -1,0 +1,32 @@
+id: sre
+en: Site reliability engineering (SRE)
+he: הנדסת אמינות
+kind: term
+domains:
+- roles
+- devops
+tier: 2
+icon: null
+aliases:
+- SRE
+- site reliability engineering
+- אמינות אתרים
+- sre_discipline
+short: 'תחום הנדסי שמחיל עקרונות של פיתוח תוכנה על תפעול: מגדיר SLO ותקציב שגיאות, מבטל toil באוטומציה, מנהל אירועים ותחקירים. נולד בגוגל והתפשט לתעשייה.'
+long: library/sre.md
+lessons:
+- m80-l6
+see:
+- devops-sre
+- slo
+- error-budget
+- toil
+- platform-engineer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תמר גולדמן** (CTO) שאלה בסקירה הרבעונית אם צריך לגייס SRE. **דניאל עופר** (DevOps/SRE) ענה שקודם צריך SLO כתוב לדוח העמלות. אחרי חודש מדידה התברר שהדוח עמד ביעד של 99 אחוזים בלי גיוס, והמשאבים הלכו לאוטומציה של ריצות חוזרות במקום למשרה חדשה.'
+example_cast:
+- tamar-goldman
+- daniel-ofer

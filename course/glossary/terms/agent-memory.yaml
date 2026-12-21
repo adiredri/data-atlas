@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) עבד עם סוכן על פני שלושה סשנים, והסוכן רשם בקובץ הערות: “ה-backfill של מרץ דורש קודם לעבד מחדש את `silver/_quarantine/payments`”. בבוקר שלמחרת סשן חדש קרא את ההערה והתחיל מהשלב הנכון, בלי ש-**הדס לוין** (מהנדסת דאטה) תצטרך להסביר שוב מה כבר נעשה.'
+example_cast:
+- matan-barak
+- hadas-levin

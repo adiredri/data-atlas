@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: מהטבלה `fact_chargebacks` יצרה **דנה מזרחי** (מדענית נתונים) את `chargebacks_90d`, ומ-`fact_commission_transactions` את סכום העמלה על עסקאות חדשות ב-30 הימים האחרונים. חלון 90 הימים מתאים לחלון ההחזרים העסקי, וכך **הדס לוין** (מהנדסת דאטה) יכולה לבנות את שני הפיצ'רים כעמודות בטבלת ה-Gold.
+example_cast:
+- dana-mizrahi
+- hadas-levin

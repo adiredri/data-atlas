@@ -1,0 +1,28 @@
+id: parallel-run
+en: Parallel run
+he: הרצה במקביל
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- Parallel running
+- Shadow run
+- הרצה מקבילה
+short: הפעלה של המערכת הישנה והחדשה על אותם נתונים והשוואת התוצאות, כדי לבנות ביטחון לפני שמסתמכים על החדשה. מחירה כפל עבודה.
+example: 'במשך שתי סגירות חודשיות עבדו החישוב הישן והצינור החדש על אותם נתונים. **קרן חזן** (חשבת עמלות) השוותה עמלה לכל סוכן: בסגירה הראשונה נמצאו 11 סוכנים עם סטייה, מהם 9 בגלל באג ישן במערכת הישנה. אחרי תיקון, הסגירה השנייה הסתיימה בלי סטיות, ו**נועה שפירא** (CFO) אישרה מעבר.'
+example_cast:
+- keren-hazan
+- noa-shapira
+long: null
+lessons:
+- m73-l3
+see:
+- cutover
+- reconciliation
+- phased-rollout
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

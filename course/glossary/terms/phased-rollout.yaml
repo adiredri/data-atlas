@@ -1,0 +1,31 @@
+id: phased-rollout
+en: Phased rollout
+he: הטמעה בשלבים
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- Phased release
+- Staged rollout
+- Incremental rollout
+- הטמעה הדרגתית
+short: מעבר הדרגתי למערכת חדשה לפי קבוצות, למשל סוכנות אחר סוכנות. מגביל נזק ומאפשר ללמוד, במחיר תקופה ארוכה של שתי מערכות.
+example: 'החישוב החדש הוטמע בשלבים: בחודש הראשון הסוכנות של **משה ביטון** (מנהל סוכנויות) עם 18 סוכנים, בשני עוד חמש סוכנויות ובשלישי כולם. **ירדן מור** (הצלחת לקוח) אספה פניות בכל שלב, ו**אלון דגן** (PMO) דיווח בוועדת ההיגוי שלא היו תקלות חמורות.'
+example_cast:
+- moshe-biton
+- yarden-mor
+- alon-dagan
+long: null
+lessons:
+- m73-l3
+see:
+- big-bang-release
+- parallel-run
+- canary-release
+- strangler-fig
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

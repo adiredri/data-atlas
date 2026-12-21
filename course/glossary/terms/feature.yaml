@@ -22,3 +22,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בין הפיצ''רים של **דנה מזרחי** (מדענית נתונים) יש `chargebacks_90d`: מספר ההחזרים של סוכן ב-90 הימים האחרונים. סוכן אחד הגיע ל-7, בעוד שהחציון הוא 1, וזה הפיצ''ר שהמודל נתן לו משקל הגבוה ביותר.'
+example_cast:
+- dana-mizrahi

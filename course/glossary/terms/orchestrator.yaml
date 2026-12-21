@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עינב להב** (Scrum Master) פיצלה את המעבר לשלושה תהליכונים, כל אחד עם תדריך, וקבעה שהבדיקות ירוצו רק אחרי הקוד. **מתן ברק** (מהנדס דאטה) אסף את שלושת ה-PR-ים, כי המתאם לא עורך בעצמו אלא מחבר ובודק תלויות.'
+example_cast:
+- einav-lahav
+- matan-barak

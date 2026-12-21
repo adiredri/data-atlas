@@ -1,0 +1,31 @@
+id: otel-collector
+en: OpenTelemetry Collector
+he: אוסף OpenTelemetry
+kind: tool
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- otel collector
+- otelcol
+- OpenTelemetry Collector
+- otel_collector
+- collector
+short: תהליך עצמאי שמקבל טלמטריה (receivers), מעבד אותה (processors) ושולח הלאה (exporters), כדי שהאפליקציה לא תהיה תלויה בספק הניטור.
+long: library/otel-collector.md
+lessons:
+- m80-l2
+see:
+- opentelemetry
+- trace-sampling
+- semantic-conventions
+- log-aggregation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת התכנון של שירות ה-API החדש הציע **דניאל עופר** (DevOps/SRE) שכל שירות ישלח טלמטריה ל-Collector אחד של הצוות ולא ישירות לספק הניטור. **עדי וקנין** (מהנדס אבטחה) ביקש להוסיף ל-Collector מסנן שמסיר מספרי פוליסה מהלוגים לפני שהם יוצאים מהחברה. כשהצוות החליף ספק, השינוי היה קובץ הגדרה אחד ואף שירות לא נפתח.
+example_cast:
+- daniel-ofer
+- adi-vaknin

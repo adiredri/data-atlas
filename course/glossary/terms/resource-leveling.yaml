@@ -1,0 +1,28 @@
+id: resource-leveling
+en: Resource leveling
+he: איזון משאבים
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- Resource levelling
+- Resource smoothing
+- איזון עומסים
+short: הזזת משימות כדי לפתור הקצאת יתר של אדם או צוות. לרוב מאריך את הלוח ויכול להזיז את הנתיב הקריטי, בניגוד ל-smoothing שנשאר בתוך המרווח.
+example: מהנדס הנתונים **מתן ברק** הוקצה לשני פרויקטים באותו שבוע, 80 אחוז לכל אחד. **תומר פישר** (מנהל פרויקט) מזיז את מקור ה-CRM בשבועיים וחושף שזה דוחף את הנתיב הקריטי של מנוע העמלות. **אורלי שרעבי** (מנהלת תכנית) מחליטה לשכור קבלן במקום להאריך את הלוח.
+example_cast:
+- tomer-fisher
+- orly-sharabi
+long: null
+lessons:
+- m73-l5
+see:
+- critical-path
+- float-slack
+- capacity-planning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

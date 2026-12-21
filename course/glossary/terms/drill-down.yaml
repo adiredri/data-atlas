@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**רותם אשכנזי** (FP&A) נכנסת לדשבורד, רואה את העמלה נטו השנתית, לוחצת על רבעון 2, על חודש, על סוכנות ולבסוף על סוכן. זה עובד כי **נגה ששון** (מהנדסת אנליטיקה) הבטיחה ש-`agent_commission_summary` נשמרת ברמת סוכן ו-`pay_period`, ולא רק בסיכום.'
+example_cast:
+- rotem-ashkenazi
+- noga-sasson

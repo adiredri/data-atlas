@@ -9,7 +9,7 @@ import { Panel } from '@/ui/Panel';
 import { cn } from '@/ui/cn';
 import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
-import { loadArenaList, loadTermNames } from './content';
+import { loadArenaList, loadTermNames, peekArenaList } from './content';
 import { applyFilters, filtersFromParams, filtersToParams, topicCounts, type Filters } from './filters';
 import { FilterSelect } from './FilterSelect';
 import { DifficultyPill } from './ProblemRow';
@@ -56,7 +56,7 @@ function NumberMark({ n, solved }: { n: number; solved: boolean }) {
  */
 export function ArenaWindow({ current, defaultLang, children, contentClassName, bare }: { current?: string; defaultLang?: ArenaLang; children: ReactNode; contentClassName?: string; bare?: boolean }) {
   const [tick, setTick] = useState(0);
-  const load = useAsync(`list:${tick}`, loadArenaList);
+  const load = useAsync(`list:${tick}`, loadArenaList, peekArenaList);
   const all = useMemo(() => (load.status === 'ready' ? load.value : []), [load]);
   // an exercise's own address has no filters: the bar then shows the exercise's language
   const [filters, set] = useArenaFilters(defaultLang ?? all.find((p) => p.id === current)?.lang);
@@ -238,7 +238,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
  * as tall as its content: a half-empty pane is fine, a stretched box is not.
  */
 export function ArenaOverview({ lang }: { lang: ArenaLang }) {
-  const load = useAsync('list:overview', loadArenaList);
+  const load = useAsync('list:overview', loadArenaList, peekArenaList);
   const progress = useProgress();
   const [names, setNames] = useState<Record<string, string>>({});
   useEffect(() => {

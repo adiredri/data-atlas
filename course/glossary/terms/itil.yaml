@@ -1,0 +1,29 @@
+id: itil
+en: ITIL
+he: ITIL, ניהול שירותי IT
+kind: term
+domains:
+- corporate-governance
+- operations
+tier: 2
+icon: null
+aliases:
+- ITIL 4
+- Information Technology Infrastructure Library
+short: מסגרת לניהול שירותי IT. גרסה 4 בנויה על מערכת ערך שירות, שבעה עקרונות מנחים ו-34 פרקטיקות, כמו ניהול אירועים ושינויים.
+example: 'מוקד התמיכה של **שגיא אמסלם** (הלפדסק) מסווג פניות לפי ITIL: אירוע, בקשת שירות ושינוי. מי שאין לו גישה לדשבורד פותח אירוע שנסגר תוך שעה, וצוות שמבקש הרשאה חדשה לתיקייה פותח בקשת שירות. **חגית ניסים** (מנהלת IT) קבעה לכל סוג יעד זמן.'
+example_cast:
+- sagi-amsalem
+- hagit-nissim
+long: null
+lessons:
+- m73-l4
+see:
+- it-governance
+- cobit
+- iso-20000
+- cab
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

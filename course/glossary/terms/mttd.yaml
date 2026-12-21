@@ -1,0 +1,32 @@
+id: mttd
+en: Mean time to detect (MTTD)
+he: זמן ממוצע לזיהוי
+kind: term
+domains:
+- operations
+- devops
+tier: 2
+icon: null
+aliases:
+- MTTD
+- mean time to detect
+- time to detect
+- זמן לזיהוי
+short: הזמן הממוצע מרגע שהתקלה התחילה ועד שמישהו או משהו זיהה אותה. מדד לאיכות הניטור, שונה מזמן התיקון.
+long: library/mttd.md
+lessons:
+- m80-l4
+see:
+- mttr
+- incident
+- alerting
+- data-freshness
+- slo-burn-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בתחקיר על דוח עם סכום שגוי, **שני אזולאי** (Data Steward) חישבה: הנתון נפגע בשלוש בלילה והתגלה בתשע ועשרים, כש**קרן חזן** (חשבת עמלות) התלוננה. MTTD של שש שעות ועשרים דקות. הפעולה הראשונה בתחקיר הייתה בדיקת איכות שרצה אחרי כל ריצה, כך שהגילוי לא תלוי יותר בתלונה.'
+example_cast:
+- shani-azulay
+- keren-hazan
