@@ -1,0 +1,48 @@
+id: py-210
+lang: python
+title_he: query עם משתנה חיצוני
+difficulty: easy
+topics:
+- pandas
+- pandas-eval-query
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"agent_id": ["A1", "A2", "A3", "A4"], "region": ["north", "south", "north", "east"], "amount": [500.0, 900.0, 1500.0, 50.0]})
+  min_amount = 100
+  regions = ["north", "south"]
+starter: |
+  # tx, min_amount ו-regions מוגדרים כבר
+  result = None
+prompt: בעזרת `query` שמרו תנועות עם `amount` מעל `min_amount` שה-`region` שלהן ברשימה `regions`. החזירו
+  `agent_id` ו-`amount`.
+hints:
+- משתנה Python נכנס לביטוי עם `@`.
+- 'כך: `region in @regions`'
+- 'כך: `tx.query("amount > @min_amount and region in @regions")`'
+solution: |
+  result = tx.query("amount > @min_amount and region in @regions")[["agent_id", "amount"]]
+expected:
+  columns:
+  - agent_id
+  - amount
+  rows:
+  - - A1
+    - 500.0
+  - - A2
+    - 900.0
+  - - A3
+    - 1500.0
+compare:
+  mode: unordered
+explanation: '`@` מעביר ערך מ-Python בלי להדביק אותו לתוך המחרוזת. לא בונים ביטוי מקלט משתמש.'
+interviewer_checks: האם המועמד מודע לסיכון בביטוי שנבנה מטקסט חופשי.
+spark_note: 'ב-Spark: `filter((F.col("amount") > min_amount) & F.col("region").isin(regions))`.'
+lessons:
+- m33-l2
+verified: '2026-12-21'
+status: ready

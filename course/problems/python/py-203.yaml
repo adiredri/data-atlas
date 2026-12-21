@@ -1,0 +1,59 @@
+id: py-203
+lang: python
+title_he: שינוי באחוזים מהחודש הקודם
+difficulty: medium
+topics:
+- pandas
+- window-function
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  m = pd.DataFrame({"agent_id": ["A1", "A1", "A1", "A2", "A2"], "month": ["09", "10", "11", "10", "11"],
+                    "amount": [100.0, 110.0, 88.0, 50.0, 75.0]})
+starter: |
+  # m מוגדר כבר
+  result = None
+prompt: 'הוסיפו `change_pct`: השינוי באחוזים (כפול 100, מעוגל לספרה אחת) לעומת החודש הקודם של אותו סוכן.
+  בחודש הראשון הערך חסר. החזירו `agent_id`, `month`, `change_pct`.'
+hints:
+- '`shift(1)` בתוך קבוצה נותן את הערך הקודם.'
+- 'כך: `groupby("agent_id")["amount"].shift()`'
+- 'כך: `((amount / prev - 1) * 100).round(1)`'
+solution: |
+  prev = m.sort_values(["agent_id", "month"]).groupby("agent_id")["amount"].shift()
+  result = m.assign(change_pct=((m["amount"] / prev - 1) * 100).round(1))[["agent_id", "month", "change_pct"]]
+expected:
+  columns:
+  - agent_id
+  - month
+  - change_pct
+  rows:
+  - - A1
+    - 09
+    - null
+  - - A1
+    - '10'
+    - 10.0
+  - - A1
+    - '11'
+    - -20.0
+  - - A2
+    - '10'
+    - null
+  - - A2
+    - '11'
+    - 50.0
+compare:
+  mode: unordered
+explanation: 'ערך חסר בתחילת הסדרה הוא תשובה נכונה: אין למה להשוות. אסור למלא אותו ב-0.'
+interviewer_checks: מה קורה כשהחודש הקודם 0 או כשחסר חודש.
+spark_note: 'ב-Spark: `F.lag("amount").over(window)`.'
+lessons:
+- m33-l7
+verified: '2026-12-21'
+status: ready
