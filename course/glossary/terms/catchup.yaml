@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'בסטנד-אפ היומי סיפרה **עינב להב** (Scrum Master) שבכלי תזמור אחר, כשמפעילים catchup ופותחים pipeline עם תאריך התחלה בעבר, נוצרות מאות ריצות בבת אחת. **מתן ברק** (מהנדס דאטה) הסביר שב-`commissions_pipeline` אין התנהגות כזו: ריצה על יום קודם מתבקשת בפרמטר `run_date`, וריצה על כמה ימים ב-`commissions_backfill`. כך אף ריצה לא מתחילה בלי שמישהו ביקש אותה.'
+example_cast:
+- einav-lahav
+- matan-barak

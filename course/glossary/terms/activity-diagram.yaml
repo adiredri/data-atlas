@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: 'בליטוש ה-backlog צייר **יובל נבון** (אנליסט עסקי) תרשים פעילות להצטרפות סוכן חדש: חתימה על חוזה, בדיקת רישיון, ואז שני מסלולים מקבילים, פתיחת רשומה ב-CRM ופתיחה ב-Policy Admin. **מתן ברק** (מהנדס דאטה) שם לב שהמסלולים מסתיימים בזמנים שונים, וביקש להוסיף צעד שמחכה לשניהם לפני שהסוכן נכנס ל-`agent_golden_record`.'
+example_cast:
+- yuval-navon
+- matan-barak

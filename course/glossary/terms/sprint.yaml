@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: הספרינט נמשך שבועיים, מיום ראשון עד יום חמישי של השבוע השני. ביום השמיני נכנסה בקשה דחופה, ו**עינב להב** (Scrum Master) שאלה אם היא יותר דחופה ממה שכבר התחייבו עליו. **גלי צור** (QA) סיימה את הבדיקות ביום האחרון, והספרינט נסגר בזמן.
+example_cast:
+- einav-lahav
+- gali-tzur

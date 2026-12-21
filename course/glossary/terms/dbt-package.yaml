@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) התקינה את חבילת dbt_utils עם `dbt deps` והצמידה אותה לטווח גרסאות ב-`packages.yml`. **איתן קורן** (מהנדס פלטפורמה) ביקש שגם ה-CI יתקין את אותה גרסה, כדי שבנייה לא תיכשל יום אחד בגלל שדרוג של החבילה.'
+example_cast:
+- noga-sasson
+- eitan-koren

@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**משה ביטון** (מנהל סוכנויות) שאל למה מנהל בדרגת Gold קיבל 2,000 ש"ח נוספים בלי שמכר פוליסה. **הדס לוין** (מהנדסת דאטה) הראתה ב-`override_commission` שהסוכנים מתחתיו הניבו 20,000 ש"ח, ושעמלת העל היא 10% מהם. משה העביר את ההסבר למנהל.'
+example_cast:
+- moshe-biton
+- hadas-levin

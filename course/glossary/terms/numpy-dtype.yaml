@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**שי כהן** (מהנדס ML) בחר ל-`premium` טיפוס `float32` כדי לחסוך זיכרון במטריצת תכונות גדולה, ו-**דנה מזרחי** (מדענית נתונים) הזהירה שהדיוק נמוך יותר. הם בדקו ומצאו שהשגיאה קטנה מסנט, וסיכמו לשמור `float64` בכל מה שמגיע לכספים.'
+example_cast:
+- shai-cohen
+- dana-mizrahi

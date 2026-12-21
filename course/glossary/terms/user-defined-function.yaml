@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**סיוון עמר** (מנהלת לקוחות) ביקשה לסווג סוכנים לדרגה לפי פרמיה, ו-**הדס לוין** (מהנדסת דאטה) כתבה פונקציה בפייתון והפעילה אותה ב-Spark. **מתן ברק** (מהנדס דאטה) הראה שהיא איטית מ-`CASE WHEN` מובנה, כי המנוע לא יכול לאפטם אותה, והם החליפו אותה בשאילתה.'
+example_cast:
+- sivan-amar
+- hadas-levin
+- matan-barak

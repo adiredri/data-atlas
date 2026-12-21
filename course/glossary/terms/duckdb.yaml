@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** (אנליסטית נתונים) ביקשה לשאול בלי להרים אשכול קובץ Parquet של שנה שלמה של `commissions_serving`. **יונתן רוזן** (אנליסט נתונים) הריץ DuckDB על המחשב הנייד שלו וקיבל תוצאה בשניות, בלי לפתוח SQL warehouse. **איתן קורן** (מהנדס פלטפורמה) אישר שזה מתאים לחקירה אישית, ולא לדוחות שמתפרסמים.'
+example_cast:
+- maya-oren
+- yonatan-rosen
+- eitan-koren

@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: בסקירת הארכיטקטורה שאלה **תמר גולדמן** (מנהלת טכנולוגיה) אם צריך להיערך לעבודה על Kubernetes. **איתן קורן** (מהנדס פלטפורמה) הסביר ש-Argo Workflows מריץ כל שלב כ-container על אשכול כזה, ושהפלטפורמה כאן רצה על Databricks serverless ואין בה אשכול לנהל. התשובה נרשמה כסיבה לא להוסיף מנוע תזמור נוסף.
+example_cast:
+- tamar-goldman
+- eitan-koren

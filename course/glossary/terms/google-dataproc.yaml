@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ניר בן־עמי** (מנהל רכש) הוסיף להשוואת הספקים את Google Cloud Dataproc, שהוא Spark מנוהל ב-GCP. **איתן קורן** (מהנדס פלטפורמה) הזכיר שבחברה כבר רצים על Databricks, ושהמעבר רק כדי לקבל Spark לא יתרום.'
+example_cast:
+- nir-ben-ami
+- eitan-koren

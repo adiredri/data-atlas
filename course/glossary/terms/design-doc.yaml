@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: לפני שינוי בקליטת נתוני ה-CRM כתב **מתן ברק** (מהנדס דאטה) מסמך של ארבעה עמודים עם שלוש חלופות. הבחירה הייתה לבנות SCD2 לפי LSN ולא לפי זמן ההגעה. **ליאת בן־דוד** (ארכיטקטית נתונים) הוסיפה הערות בסקירת התכנון, והמסמך הפך ל-ADR.
+example_cast:
+- matan-barak
+- liat-ben-david

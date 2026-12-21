@@ -20,3 +20,7 @@ see:
 - catalog
 status: ready
 verified: '2026-12-17'
+example: בבחינת פלטפורמות ענן אחרות שאלה **תמר גולדמן** (CTO) מה מקביל ל-Unity Catalog ב-Google Cloud. **ליאת בן־דוד** (ארכיטקטית נתונים) הציגה את Dataplex כשירות ממשל וקטלוג, ורשמה שהפרויקט לא משתמש בו.
+example_cast:
+- tamar-goldman
+- liat-ben-david

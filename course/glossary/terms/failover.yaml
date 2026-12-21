@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'אחרי מעבר כשל של מסד הנתונים בפורטל נעלמו שלוש רשומות תשלום שנכתבו בשנייה האחרונה לפני הנפילה. **דניאל עופר** הציג בתחקיר תקלה שהן לא שוכפלו לעותק שהוצב כראשי. **קרן חזן** מצאה אותן ב-`reconciliation_report` בסטטוס `CALCULATED_BUT_NOT_PAID`, והן שולמו בריצה הבאה.'
+example_cast:
+- daniel-ofer
+- keren-hazan

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דנה מזרחי** רצתה את כל הסוכנים שהיה להם לפחות חיוב חוזר אחד השנה, כדוגמאות חיוביות למודל. **קרן חזן** ביקשה שכל סוכן יופיע פעם אחת גם אם היו לו שלושה. דנה כתבה `WHERE EXISTS (SELECT 1 FROM fact_chargebacks ...)`, וקיבלה שורה אחת לסוכן בלי כפילויות.'
+example_cast:
+- dana-mizrahi
+- keren-hazan

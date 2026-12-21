@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ניר בן־עמי** הביא הצעה של ספק לכלי Data Fabric. **עידו מלכה** שאל בסקירת התכנון איזו בעיה הכלי פותר, כשכל הנתונים כבר יושבים באגם אחד עם קטלוג של Unity Catalog. ההצעה נדחתה, ונרשם שכדאי לחזור אליה אם יתווספו מקורות מכמה פלטפורמות.'
+example_cast:
+- nir-ben-ami
+- ido-malka

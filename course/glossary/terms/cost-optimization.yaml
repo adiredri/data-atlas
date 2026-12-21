@@ -25,3 +25,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**טלי רגב** פתחה את התוצאה של `sql/monitoring/cost_per_run.sql` וראתה שריצת ה-backfill עלתה פי שישה מריצה רגילה, כי עיבדה שישה ימים. **איתן קורן** הציע שריצת תיקון אחת תעבד את כל הימים, וכך עשו, כי הקליטה מצטברת ופועלת פעם אחת על כל מה שנמסר. בדוח של החודש הבא הוצג חיסכון של כשליש.'
+example_cast:
+- tali-regev
+- eitan-koren

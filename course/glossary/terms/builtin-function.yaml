@@ -13,3 +13,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) כתבה בתחילה UDF שמחלצת את `pay_period` משם הקובץ, ו-**מתן ברק** (מהנדס דאטה) ביקש בסקירת קוד להחליף אותה ב-`regexp_extract` של Spark. הפונקציה המובנית רצה בתוך המנוע ו-Spark יכול לייעל אותה, והקוד התקצר בשלוש שורות.'
+example_cast:
+- hadas-levin
+- matan-barak

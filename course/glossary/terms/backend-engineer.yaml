@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עומרי קפלן** (מהנדס Backend) הוסיף למערכת העמלות עמודה חדשה והודיע על כך בתכנון הספרינט, לפני המיזוג. **מתן ברק** (מהנדס דאטה) עדכן את חוזה הנתונים מראש, ולכן ריצת 20:00 לא נפלה על שינוי שלא ידע עליו.'
+example_cast:
+- omri-kaplan
+- matan-barak

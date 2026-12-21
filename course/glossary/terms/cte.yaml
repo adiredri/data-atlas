@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'שאילתת דירוג הסוכנים של **נגה ששון** היתה בת 90 שורות ובלי אף שם. היא פירקה אותה לשלושה חלקים עם `WITH`: `current_agents`, `period_totals` ו-`ranked`. **גיל נחום** אמר בסקירת הקוד שעכשיו אפשר לקרוא אותה מלמעלה למטה ולבדוק כל חלק לבד.'
+example_cast:
+- noga-sasson
+- gil-nahum

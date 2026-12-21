@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** כתבה שאילתת `date_trunc(''month'', paid_at)` ב-Databricks SQL, ו**ברק יוסף** ניסה להעביר אותה לבעיית תרגול שרצה בדפדפן. המנוע שם לא מכיר את הפונקציה, ולכן הוחלף ב-`strftime` לפי התחביר שלו. אותה שאלה נשארה, והפתרון נכתב בשפה אחרת.'
+example_cast:
+- maya-oren
+- barak-yosef

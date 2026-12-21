@@ -23,3 +23,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: אצל **אלון דגן** (PMO) מתנהל תיק של 17 פרויקטים ותכניות, בעוד שהקיבולת מספיקה לעשרה. בוועדת ההיגוי דירגו **רון אברהמי** (COO) ו**נועה שפירא** (CFO) לפי ערך וסיכון והחליטו לעצור ארבעה ולדחות שלושה. ההחלטה מה לא לעשות הייתה קשה מההחלטה מה לעשות.
+example_cast:
+- alon-dagan
+- ron-avrahami
+- noa-shapira

@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'בניסיון ה-dbt בחרה **נגה ששון** (מהנדסת אנליטיקה) ב-`merge` ולא ב-`append`, כי `fact_payments` יכול לקבל תיקון לשורה קיימת. **מתן ברק** (מהנדס דאטה) אישר שזו הבחירה הנכונה: append היה יוצר כפילות כשהמקור מתקן אירוע, בדיוק התרחיש שה-MERGE של הפרויקט פותר.'
+example_cast:
+- noga-sasson
+- matan-barak

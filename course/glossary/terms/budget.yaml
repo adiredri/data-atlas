@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בתכנון התקציב לשנה שאחרי המעבר מ-Databricks Free Edition לסביבת Azure ביקש **איתן קורן** (מהנדס פלטפורמה) תוספת של 18% כי נוספו ארבעה מקורות. **טלי רגב** (FinOps) הציגה פירוט לפי תג צוות, ו**נועה שפירא** (CFO) שאלה מה קורה אם התוספת לא תאושר. התשובה הייתה: ריצה אחת ביום במקום שתיים, והוועדה אישרה חצי.'
+example_cast:
+- eitan-koren
+- tali-regev
+- noa-shapira

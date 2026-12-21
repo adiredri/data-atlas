@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: חלון ה-90 יום להחזר עמלה מוגדר פעם אחת, כ-`CHARGEBACK_WINDOW_DAYS` ב-`config.py`. **מתן ברק** (מהנדס דאטה) קורא אותו בקוד, ו**גלי צור** (QA) מייבאת אותו לבדיקות. כשהחלון ישתנה יש מקום אחד לשנות, ושום מסמך לא יתנגש.
+example_cast:
+- matan-barak
+- gali-tzur

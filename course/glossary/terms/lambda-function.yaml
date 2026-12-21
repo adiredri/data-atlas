@@ -18,3 +18,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רון אברהמי** ביקש את עשרת הסוכנים עם שיעור החיובים החוזרים הגבוה ביותר. **דנה מזרחי** כתבה `sorted(rows, key=lambda r: r["chargeback_rate"], reverse=True)[:10]`, והפונקציה הקטנה בלי שם אמרה למיון לפי איזה שדה להשוות. הרשימה הגיעה אליו כטבלה של עשר שורות.'
+example_cast:
+- ron-avrahami
+- dana-mizrahi

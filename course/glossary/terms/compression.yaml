@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בדוח העלויות החודשי שאלה **טלי רגב** למה האחסון של Silver קטן כל כך לעומת Bronze. **מתן ברק** הראה שקובץ התשלומים הגולמי, 1.2 ג׳יגה, תופס אחרי המרה ל-Delta בדחיסת Snappy רק 210 מגה, כי ערכים בתוך אותה עמודה דומים. הנתון נכנס כהערה ליד `cost_per_run.sql`.'
+example_cast:
+- tali-regev
+- matan-barak

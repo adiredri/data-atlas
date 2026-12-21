@@ -17,3 +17,6 @@ see:
 status: ready
 verified: '2026-12-15'
 long: library/structured-streaming.md
+example: '**מתן ברק** (מהנדס דאטה) הסביר בהדרכת מהנדס חדש שב-Structured Streaming זרם נחשב לטבלה שרק גדלה, ושאילתה רצה עליו בקבוצות קטנות עם checkpoint. הוא הראה את `stream_ingest.py` כדוגמה, שמעבדת רק קבצים חדשים.'
+example_cast:
+- matan-barak

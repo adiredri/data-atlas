@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**תמר גולדמן** (CTO) סיפרה שמערכת ליבה ותיקה של שותף עסקי רצה על Oracle, ושהוא מוכן לשלוח אלינו קובץ שינויים לילי. **הדס לוין** (מהנדסת דאטה) בדקה איך לקלוט אותו באותה שיטה כמו ה-CRM, כלומר דרך יומן הטרנזקציות. נקבעה פגישה עם הצוות שלהם."
+example_cast:
+- tamar-goldman
+- hadas-levin

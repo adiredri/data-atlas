@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'לפני כל Pull Request מריצה **גלי צור** (QA) משורת הפקודה `databricks bundle validate -t dev`, כך ששגיאות בהגדרות ה-Job נתפסות אחרי שניות ולא אחרי ריצת CI. **איתן קורן** הסביר בסטנד-אפ שכך הצוות חוסך דקות של Actions, ושהפקודה `databricks jobs list` מראה אם הפריסה האחרונה עלתה.'
+example_cast:
+- gali-tzur
+- eitan-koren

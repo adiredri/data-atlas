@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ברק יוסף** שינה בתגובת ה-API את השם `net_total` ל-`net_commission`, ו-TypeScript סימן באתר Data Atlas 11 מקומות שעדיין משתמשים בשם הישן, לפני שהקוד רץ. **נדב אשל** אמר שבלי הטיפוסים המסך היה מציג ריק רק אחרי שחרור. ברק תיקן אותם ביום אחד.'
+example_cast:
+- barak-yosef
+- nadav-eshel

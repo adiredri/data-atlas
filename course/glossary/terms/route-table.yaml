@@ -1,0 +1,29 @@
+id: route-table
+en: Route table
+he: טבלת ניתוב
+kind: term
+domains:
+- cloud
+- foundations
+tier: 2
+icon: null
+aliases:
+- route_table
+- routing table
+- user defined routes
+- טבלת נתבים
+short: טבלה של כללים שקובעים לאן נשלחת תעבורה לפי כתובת היעד. היא מה שהופך תת-רשת לציבורית (דרך שער האינטרנט) או לפרטית.
+long: null
+lessons:
+- m77-l4
+see:
+- vpc
+- internet-gateway
+- nat-gateway
+- network-security-group
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (SRE) מגלה שמכונת בדיקה שהוגדרה כפרטית מקבלת חיבורים מהאינטרנט. בטבלת הניתוב של תת-הרשת יש כלל `0.0.0.0/0` שמוביל לשער האינטרנט, והוא מחליף את היעד לשער NAT. **גלי צור** (מהנדסת QA) מריצה שוב את בדיקת החשיפה ומאשרת שהחיבורים הנכנסים נחסמים.'
+example_cast:
+- daniel-ofer
+- gali-tzur

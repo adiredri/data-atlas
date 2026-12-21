@@ -1,0 +1,43 @@
+id: github-003
+lang: git
+title_he: 'להגן על main: PR, אישור ובדיקה חובה'
+difficulty: medium
+topics:
+- branch-protection
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+github_setup: |
+  @repo commissions
+prompt: 'כרגע כל מי שיש לו הרשאת כתיבה יכול לדחוף ישר ל-`main`. אתם מנהלי הריפו. הגדירו הגנה על `main`: חובה לעבור דרך pull request, אישור אחד לפחות, הבדיקה `test` חייבת לעבור, ואישור ישן יבוטל כשנדחף קוד חדש. בממשק זה ב-Settings ואז Branches; בסימולטור משתמשים ב-`gh sim protect`.'
+hints:
+- הפקודה היא `gh sim protect main` ואחריה דגלים.
+- 'דגלים: `--require-pr`, `--approvals N`, `--checks שם`, `--dismiss-stale`.'
+- 'הפקודה המלאה: `gh sim protect main --require-pr --approvals 1 --checks test --dismiss-stale`'
+solution: |
+  gh sim protect main --require-pr --approvals 1 --checks test --dismiss-stale
+github_checks:
+- type: protection
+  branch: main
+  requirePr: true
+  hint_he: חובה לדרוש pull request.
+- type: protection
+  branch: main
+  approvals: 1
+  hint_he: נדרש אישור אחד.
+- type: protection
+  branch: main
+  checks:
+  - test
+  hint_he: הבדיקה test צריכה להיות חובה (ולא lint).
+- type: protection
+  branch: main
+  dismissStale: true
+  hint_he: אישורים ישנים צריכים להתבטל אחרי push חדש.
+explanation: 'הגנת ענף היא הדרך להפוך נוהל ("תמיד דרך review") לחוק שהשרת אוכף, גם על מי ששכח. אישור שלא מתבטל אחרי push חדש הוא פרצה: אפשר לקבל אישור על קוד תמים ואז להחליף אותו. שימו לב שמסמנים כחובה רק בדיקות שבאמת יציבות, אחרת הצוות ילמד לעקוף את ההגנה.'
+interviewer_checks: שאלו מה ההבדל בין "require status checks" ל-"require approvals", ולמה כדאי לכלול גם את המנהלים (enforce for admins).
+lessons: []
+verified: '2026-12-21'
+status: ready

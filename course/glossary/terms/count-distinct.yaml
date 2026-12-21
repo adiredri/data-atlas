@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**משה ביטון** שאל כמה סוכנים קיבלו עמלה בנובמבר. **מאיה אורן** הריצה `COUNT(*)` על עסקאות ויצאו 3,842, ואז `COUNT(DISTINCT agent_id)` ויצאו 287. בסקירת הספרינט היא הסבירה שהמספר הראשון סופר עסקאות ורק השני סופר אנשים.'
+example_cast:
+- moshe-biton
+- maya-oren
