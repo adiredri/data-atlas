@@ -224,7 +224,6 @@ function computePlan(model: Model, state: StateRes[]): Array<{ address: string; 
 
 const num = (v: Val | undefined): number | null => (typeof v === 'number' ? v : typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : null);
 const str = (v: Val | undefined): string => (typeof v === 'string' ? v : '');
-const lowerType = (t: string) => t.toLowerCase();
 
 function items(attrs: Map<string, Val>, prefix: string): Array<Map<string, Val>> {
   const idx = new Set<number>();

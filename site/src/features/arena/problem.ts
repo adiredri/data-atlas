@@ -1,4 +1,6 @@
 import type { GitCheck } from '@/engines/git/check';
+import type { CloudCheck } from '@/engines/cloud/grade';
+import type { CloudKind, CloudSetup } from '@/engines/cloud/types';
 import type { Cell, CheckSpec, CompareOptions, DatasetSpec, Diagnostic, DiagnosticWhen, SqlEngineKind } from '@/engines';
 
 /**
@@ -17,7 +19,7 @@ interface RawTable {
 
 export interface RawProblem {
   id: string;
-  lang: 'sql' | 'python' | 'git' | 'design';
+  lang: 'sql' | 'python' | 'git' | 'cloud' | 'design';
   title_he: string;
   difficulty: Difficulty;
   topics: string[];
@@ -36,6 +38,10 @@ export interface RawProblem {
   /** git: setup script (one command per line, `@origin` acts as a teammate) and the checks on the final repository */
   git_setup?: string;
   git_checks?: GitCheck[];
+  /** cloud: the simulator (iam, cidr, cost, iac, k8s, ci), its starting files and the checks on the final analysis */
+  cloud_kind?: CloudKind;
+  cloud_setup?: CloudSetup;
+  cloud_checks?: CloudCheck[];
   hints: string[];
   solution: string;
   expected?: { columns: string[]; rows: Cell[][]; compare?: string; tolerance?: number };
@@ -47,7 +53,7 @@ export interface RawProblem {
   lessons?: string[];
 }
 
-export type ArenaLang = 'sql' | 'python' | 'git';
+export type ArenaLang = 'sql' | 'python' | 'git' | 'cloud';
 
 /** What a problem list shows (see `loadArenaList`). */
 export type ArenaSummary = Pick<ArenaProblem, 'id' | 'lang' | 'number' | 'title' | 'difficulty' | 'topics' | 'interview' | 'lessons'>;
@@ -72,6 +78,10 @@ export interface ArenaProblem {
   /** git problems only */
   gitSetup: string;
   gitChecks: GitCheck[];
+  /** cloud problems only */
+  cloudKind: CloudKind | null;
+  cloudSetup: CloudSetup | null;
+  cloudChecks: CloudCheck[];
   hints: string[];
   solution: string;
   explanation: string;
@@ -140,9 +150,10 @@ export function problemNumber(id: string): number {
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
-  if (raw.lang !== 'sql' && raw.lang !== 'python' && raw.lang !== 'git') throw new Error(`${raw.id}: the arena only runs sql, python and git problems`);
-  if (raw.lang !== 'git' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
+  if (raw.lang !== 'sql' && raw.lang !== 'python' && raw.lang !== 'git' && raw.lang !== 'cloud') throw new Error(`${raw.id}: the arena only runs sql, python, git and cloud problems`);
+  if (raw.lang !== 'git' && raw.lang !== 'cloud' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
   if (raw.lang === 'git' && (!raw.git_checks || raw.git_checks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks`);
+  if (raw.lang === 'cloud' && (!raw.cloud_kind || !raw.cloud_setup || !raw.cloud_checks || raw.cloud_checks.length === 0)) throw new Error(`${raw.id}: a cloud problem needs cloud_kind, cloud_setup and cloud_checks`);
   const datasetName = raw.dataset ?? raw.setup?.dataset ?? null;
   const inlineRaw = raw.inline_dataset ?? (raw.setup?.tables ? { tables: raw.setup.tables } : null);
   const expected = raw.expected ?? { columns: [], rows: [] };
@@ -165,6 +176,9 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     pythonEpilogue: raw.python_epilogue ?? '',
     gitSetup: raw.git_setup ?? '',
     gitChecks: raw.git_checks ?? [],
+    cloudKind: raw.cloud_kind ?? null,
+    cloudSetup: raw.cloud_setup ?? null,
+    cloudChecks: raw.cloud_checks ?? [],
     hints: raw.hints,
     solution: raw.solution.trim(),
     explanation: raw.explanation,
@@ -179,7 +193,7 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
   };
 }
 
-export const LANG_LABEL = { sql: 'SQL', python: 'Python', git: 'Git' } as const satisfies Record<ArenaLang, string>;
+export const LANG_LABEL = { sql: 'SQL', python: 'Python', git: 'Git', cloud: 'Cloud' } as const satisfies Record<ArenaLang, string>;
 
 /** Minutes allowed in interview mode. */
 export const INTERVIEW_MINUTES: Record<Difficulty, number> = { easy: 10, medium: 20, hard: 30 };

@@ -19,7 +19,7 @@ export function filtersFromParams(p: URLSearchParams): Filters {
   const d = p.get('d');
   const s = p.get('s');
   return {
-    lang: p.get('l') === 'py' ? 'python' : p.get('l') === 'git' ? 'git' : 'sql',
+    lang: p.get('l') === 'py' ? 'python' : p.get('l') === 'git' ? 'git' : p.get('l') === 'cloud' ? 'cloud' : 'sql',
     difficulty: d === 'easy' || d === 'medium' || d === 'hard' ? d : 'all',
     topic: p.get('t') ?? 'all',
     interview: p.get('i') === '1',
@@ -33,6 +33,7 @@ export function filtersToParams(f: Filters): URLSearchParams {
   const p = new URLSearchParams();
   if (f.lang === 'python') p.set('l', 'py');
   if (f.lang === 'git') p.set('l', 'git');
+  if (f.lang === 'cloud') p.set('l', 'cloud');
   if (f.difficulty !== 'all') p.set('d', f.difficulty);
   if (f.topic !== 'all') p.set('t', f.topic);
   if (f.interview) p.set('i', '1');

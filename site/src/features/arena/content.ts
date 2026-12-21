@@ -60,11 +60,11 @@ export async function loadAreaItem<T>(area: string, id: string): Promise<T | nul
 }
 
 function isArena(p: RawProblem): boolean {
-  return p.lang === 'sql' || p.lang === 'python' || p.lang === 'git';
+  return p.lang === 'sql' || p.lang === 'python' || p.lang === 'git' || p.lang === 'cloud';
 }
 
 /** Every arena problem (SQL and Python), sorted by language and number. Design problems belong to another page. */
-const LANG_ORDER = { sql: 0, python: 1, git: 2 } as const;
+const LANG_ORDER = { sql: 0, python: 1, git: 2, cloud: 3 } as const;
 let loadedAll: ArenaProblem[] | null = null;
 
 export async function loadArenaProblems(): Promise<ArenaProblem[]> {
@@ -90,7 +90,7 @@ export function loadArenaList(): Promise<ArenaSummary[]> {
     if (!m.areas['problems-index']) return loadArenaProblems();
     const raw = await loadAreaItems<RawSummary>('problems-index');
     const list: ArenaSummary[] = raw
-      .filter((p): p is RawSummary & { lang: ArenaSummary['lang'] } => p.lang === 'sql' || p.lang === 'python' || p.lang === 'git')
+      .filter((p): p is RawSummary & { lang: ArenaSummary['lang'] } => p.lang === 'sql' || p.lang === 'python' || p.lang === 'git' || p.lang === 'cloud')
       .map((p) => ({ id: p.id, lang: p.lang, number: problemNumber(p.id), title: p.title_he, difficulty: p.difficulty, topics: p.topics, interview: p.interview, lessons: p.lessons ?? [] }))
       .sort((a, b) => (a.lang === b.lang ? a.number - b.number : LANG_ORDER[a.lang] - LANG_ORDER[b.lang]));
     loadedList = list;
@@ -105,6 +105,7 @@ export const peekArenaList = (): ArenaSummary[] | null => loadedList ?? loadedAl
 
 export const loadSqlProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'sql');
 export const loadGitProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'git');
+export const loadCloudProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'cloud');
 export const loadPythonProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'python');
 
 /** Synchronous view of the problems if they are already loaded (the palette must not wait for the network). */
