@@ -1,0 +1,27 @@
+id: nomination-committee
+en: Nomination committee
+he: ועדת מינויים
+kind: term
+domains:
+- corporate-governance
+tier: 3
+icon: null
+aliases:
+- ועדת מינויים
+- Nominating committee
+short: ועדה של הדירקטוריון שמציעה מועמדים לדירקטוריון ולהנהלה הבכירה, ובוחנת רצף ניהולי ואיזון כישורים.
+long: null
+lessons: []
+see:
+- remuneration-committee
+- independent-director
+- board-evaluation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: הוועדה זיהתה שאין בדירקטוריון מומחה לנתונים ובינה מלאכותית. **דורון אפשטיין** (יו"ר הדירקטוריון) ביקש מ-**הילה פרץ** (משאבי אנוש) לאתר מועמדים, ו**מירב סולומון** (מזכירת החברה) ניהלה את תהליך המינוי.
+example_cast:
+- doron-epstein
+- hila-peretz
+- meirav-solomon

@@ -1,0 +1,26 @@
+id: swot
+en: SWOT analysis
+he: ניתוח SWOT
+kind: term
+domains:
+- strategy
+tier: 1
+icon: null
+aliases:
+- ניתוח חוזקות וחולשות
+- SWOT
+short: 'ניתוח של ארבעה ריבועים: חוזקות וחולשות (פנימיות), הזדמנויות ואיומים (חיצוניים). משמש לפתיחת דיון אסטרטגי, לא להחלטה בפני עצמו.'
+long: null
+lessons: []
+see:
+- pestel
+- porters-five-forces
+- strategy-document
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אלה קדוש** (סמנכ"לית אסטרטגיה) פתחה את ישיבת התכנון השנתי בטבלת SWOT של פלטפורמת הנתונים. חוזקה: נתוני עמלות נקיים ב-`agent_commission_summary`. איום: סוכנים שעוברים למתחרה עם דוחות מהירים יותר. **עידו מלכה** (ראש צוות הדאטה) ביקש להפוך את האיום ליוזמה אחת עם בעלים.'
+example_cast:
+- ella-kadosh
+- ido-malka

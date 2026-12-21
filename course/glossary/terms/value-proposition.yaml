@@ -1,0 +1,26 @@
+id: value-proposition
+en: Value proposition
+he: הצעת ערך
+kind: term
+domains:
+- strategy
+tier: 1
+icon: null
+aliases:
+- הצעת ערך
+- Value prop
+short: ההבטחה למה הלקוח מקבל מהמוצר או מהשירות ולמה כדאי לו לבחור בו על פני חלופות. נבדקת מול צורך אמיתי של קהל מוגדר.
+long: null
+lessons: []
+see:
+- market-positioning
+- business-model-canvas
+- differentiation-strategy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אמיר חדד** (סמנכ"ל מוצר) ו**שיר עמית** (חוקרת UX) ניסחו הצעת ערך לפורטל הסוכנים: "תדע מה תקבל בעמלה הבאה, ולמה, לפני שתתקשר לשאול". הניסוח נבדק בחמישה ראיונות עם סוכנים, ושניים ביקשו להוסיף את תאריך התשלום הצפוי.'
+example_cast:
+- amir-haddad
+- shir-amit

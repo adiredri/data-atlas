@@ -1,0 +1,26 @@
+id: pestel
+en: PESTEL analysis
+he: ניתוח PESTEL
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- PESTLE
+- ניתוח פסטל
+short: 'סריקה של גורמים חיצוניים בשישה תחומים: פוליטיים, כלכליים, חברתיים, טכנולוגיים, משפטיים וסביבתיים. מזהה מגמות שלא בשליטת החברה.'
+long: null
+lessons: []
+see:
+- swot
+- scenario-planning
+- regulatory-reporting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אלה קדוש** (סמנכ"לית אסטרטגיה) הכינה ניתוח PESTEL לקראת ישיבת הדירקטוריון. בגורם המשפטי היא סימנה שינוי צפוי בתקנות עמלות סוכנים, ובטכנולוגי את עלייה בשימוש בבינה מלאכותית בשירות לקוחות. **רונן שחר** (היועץ המשפטי) התבקש לאמוד את ההשפעה על חוזי הסוכנים.'
+example_cast:
+- ella-kadosh
+- ronen-shachar

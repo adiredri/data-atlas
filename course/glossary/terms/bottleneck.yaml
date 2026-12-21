@@ -1,0 +1,25 @@
+id: bottleneck
+en: Bottleneck
+he: צוואר בקבוק
+kind: term
+domains:
+- operations
+tier: 1
+icon: null
+aliases:
+- צוואר בקבוק
+- Constraint
+short: השלב בתהליך עם הקיבולת הנמוכה ביותר, שמגביל את התפוקה של כל התהליך. שיפור שלב אחר לא יעזור.
+long: null
+lessons: []
+see:
+- theory-of-constraints
+- value-stream-mapping
+- queueing-theory
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בצינור של 20:00 הצלבת העמלות של הסוכנויות הגדולות איטית משאר השלבים ולוקחת 25 דקות מתוך 40. **הדס לוין** (מהנדסת דאטה) פיצלה אותה למקטעים מקבילים, והריצה כולה התקצרה ל-22 דקות.
+example_cast:
+- hadas-levin

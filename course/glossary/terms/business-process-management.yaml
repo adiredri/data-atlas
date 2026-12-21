@@ -1,0 +1,26 @@
+id: business-process-management
+en: Business process management (BPM)
+he: ניהול תהליכים עסקיים (BPM)
+kind: term
+domains:
+- operations
+tier: 1
+icon: null
+aliases:
+- BPM
+- ניהול תהליכים
+short: דיסציפלינה של תיעוד, מדידה, ניהול ושיפור תהליכים בארגון לאורך זמן, כך שיתנו תוצאה עקבית.
+long: null
+lessons: []
+see:
+- process-owner
+- standard-operating-procedure
+- process-mining
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יובל נבון** (אנליסט עסקי) הקים ספרייה של תהליכי הליבה: אישור עמלה, תיקון חיוב, סגירת חודש. לכל תהליך יש בעלים ומדד. **אלון דגן** (PMO) בודק אחת לרבעון איזה תהליכים צריכים עדכון.'
+example_cast:
+- yuval-navon
+- alon-dagan

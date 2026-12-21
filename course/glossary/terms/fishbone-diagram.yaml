@@ -1,0 +1,27 @@
+id: fishbone-diagram
+en: Fishbone diagram
+he: דיאגרמת עצם הדג
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- Ishikawa
+- איישיקאווה
+- דיאגרמת איסיקאווה
+short: תרשים שבו בעיה בראש "הדג" ומתחתיה ענפים של גורמים אפשריים, בקטגוריות כמו אנשים, תהליכים, כלים וחומרים. עוזר לנתח את מקור הבעיה.
+long: null
+lessons: []
+see:
+- root-cause-analysis
+- pareto-analysis
+- dmaic
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בתחקיר תקלה **דניאל עופר** (SRE) צייר דיאגרמת עצם הדג לשאלה למה קובץ העמלות הגיע חלקי. הענפים עסקו בכלי, תהליך, תקשורת עם הצוות של **עומרי קפלן** (מהנדס Backend), ובסוף נמצאה סיבה בתהליך שחרור לא מתואם.
+example_cast:
+- daniel-ofer
+- omri-kaplan

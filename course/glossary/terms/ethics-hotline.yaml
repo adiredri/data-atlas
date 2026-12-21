@@ -1,0 +1,26 @@
+id: ethics-hotline
+en: Ethics hotline
+he: קו חם לאתיקה
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- קו חם אתיקה
+- Speak-up line
+short: ערוץ חסוי או אנונימי לדיווח על בעיות אתיות או התנהגות לא ראויה, שמנוהל לעיתים על ידי גורם חיצוני כדי לחזק אמון.
+long: null
+lessons: []
+see:
+- whistleblower
+- code-of-conduct
+- compliance-program
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אילנה בלום** (קצינת ציות ראשית) פרסמה את הקו החם בכל חדר צוות. במחצית הראשונה התקבלו 6 פניות, 4 נסגרו בהבהרה, ושתיים עברו ל-**יורם אליהו** (ביקורת פנים) לחקירה.'
+example_cast:
+- ilana-blum
+- yoram-eliyahu

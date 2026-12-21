@@ -1,0 +1,26 @@
+id: poka-yoke
+en: Poka-yoke
+he: פוקה יוקה (מניעת טעויות)
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- מניעת טעויות
+- Mistake-proofing
+short: תכנון שמונע טעות או מגלה אותה מיד, כך שקשה לטעות. למשל מחבר שמתאים רק בכיוון אחד.
+long: null
+lessons: []
+see:
+- kaizen
+- lean
+- data-quality
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) הוסיף לתהליך הטעינה בדיקה שפוסלת קובץ עם שדה `agent_id` ריק לפני שהוא נכנס ל-Silver. כך טעות אנוש בקובץ מהסוכנות נעצרת בשער ולא מגיעה לדוח שאבי טל מאשר.'
+example_cast:
+- matan-barak
+- avi-tal

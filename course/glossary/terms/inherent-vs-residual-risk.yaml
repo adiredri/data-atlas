@@ -1,0 +1,28 @@
+id: inherent-vs-residual-risk
+en: Inherent versus residual risk
+he: סיכון מובנה וסיכון שיורי
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- סיכון מובנה
+- סיכון שיורי
+- Inherent risk
+- Residual risk
+short: סיכון מובנה הוא הסיכון לפני בקרות, וסיכון שיורי הוא מה שנשאר אחרי שבקרות הופעלו. ההפרש הוא ערך הבקרה.
+long: null
+lessons: []
+see:
+- internal-control
+- risk-register
+- control-self-assessment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יותם קרני** (סמנכ"ל סיכונים) הראה שטעות בתשלום עמלה היא סיכון מובנה גבוה. עם אישור כפול ובדיקות אוטומטיות הוא יורד לשיורי נמוך, ובישיבת הוועדה **נועה שפירא** (CFO) שאלה מה קורה אם הבדיקות לא מופעלות.'
+example_cast:
+- yotam-karni
+- noa-shapira

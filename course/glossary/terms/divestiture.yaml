@@ -1,0 +1,27 @@
+id: divestiture
+en: Divestiture
+he: מימוש נכס (Divestiture)
+kind: term
+domains:
+- strategy
+tier: 3
+icon: null
+aliases:
+- מכירת עסק
+- Divestment
+short: מכירה או הפרדה של יחידה עסקית או נכס, כדי להתמקד בליבה, לגייס כסף או להיפטר מפעילות לא רווחית.
+long: null
+lessons: []
+see:
+- portfolio-strategy
+- bcg-matrix
+- m-and-a
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**בועז כרמלי** (מנהל קו עסקים) הציג שקו הביטוח המסחרי מפסיד שלוש שנים ברציפות. **יניב רוזנטל** (סמנכ"ל פיתוח תאגידי) בדק מכירה לחברה גדולה, ו**עידו מלכה** (ראש צוות הדאטה) ביקש להפריד את נתוני הקו ממאגר העמלות לפני העסקה.'
+example_cast:
+- boaz-carmeli
+- yaniv-rosenthal
+- ido-malka
