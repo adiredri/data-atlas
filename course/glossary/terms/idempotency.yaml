@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ריצת 20:00 נפלה באמצע הטעינה של `fact_payments`, ו**דניאל עופר** (DevOps/SRE) הריץ אותה שוב ידנית ב-22:15. **הדס לוין** (מהנדסת דאטה) בדקה בבוקר שמספר השורות נשאר 52,310 ולא הוכפל, כי הטעינה עושה `MERGE` לפי `payment_id` ולא `append`. בתחקיר התקלה נרשם שהרצה חוזרת בטוחה היא מה שמאפשר למי שמתורן בלילה ללחוץ Run בלי לחשוב פעמיים.
+example_cast:
+- daniel-ofer
+- hadas-levin
