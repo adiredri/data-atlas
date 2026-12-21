@@ -1,0 +1,64 @@
+id: lib-012
+lang: python
+title_he: סכום לסוכן עם פרמטר מקושר
+difficulty: easy
+topics:
+- duckdb-python
+- sql-injection
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import duckdb
+
+  con = duckdb.connect()
+  con.execute("CREATE TABLE payments (agent_id VARCHAR, amt DOUBLE)")
+  con.execute("INSERT INTO payments VALUES ('A01', 1000.0), ('A01', -150.0), ('A02', 500.0), ('A''03', 300.0)")
+starter: |
+  def agent_total(con, agent_id):
+      # החזירו את סכום amt של הסוכן, או 0.0 אם אין לו שורות. אסור להדביק את agent_id לתוך המחרוזת
+      ...
+python_epilogue: |
+  ids = ["A01", "A02", "A01' OR '1'='1", "A'03", "A99"]
+  result = [{"agent_id": a, "total": agent_total(con, a)} for a in ids]
+prompt: כתבו `agent_total(con, agent_id)` שמחזירה את סכום `amt` לסוכן, ו-0.0 כשאין לו שורות. העבירו את
+  `agent_id` כפרמטר (`?`) ולא בהדבקה. הבדיקה כוללת סוכן עם גרש בשם (`A'03`) וקלט שמנסה לשבור את התנאי.
+hints:
+- '`con.execute(sql, [value])` שולח את הערך בנפרד מהשאילתה.'
+- 'סכום של אפס שורות הוא `NULL`, ולכן `coalesce(sum(amt), 0.0)`. לערך בודד: `fetchall()[0][0]`.'
+- 'הצורה: `con.execute("SELECT coalesce(sum(amt), 0.0) FROM payments WHERE agent_id = ?", [agent_id]).fetchall()[0][0]`'
+solution: |
+  def agent_total(con, agent_id):
+      rows = con.execute(
+          "SELECT coalesce(sum(amt), 0.0) FROM payments WHERE agent_id = ?", [agent_id]
+      ).fetchall()
+      return rows[0][0]
+expected:
+  columns:
+  - agent_id
+  - total
+  rows:
+  - - A01
+    - 850.0
+  - - A02
+    - 500.0
+  - - A01' OR '1'='1
+    - 0.0
+  - - A'03
+    - 300.0
+  - - A99
+    - 0.0
+compare:
+  mode: ordered
+explanation: 'פרמטר מקושר נשלח בנפרד מהשאילתה, ולכן הוא תמיד ערך: הקלט `A01'' OR ''1''=''1` הוא סתם שם
+  סוכן שלא קיים, וגרש בשם (`A''03`) לא שובר דבר. הדבקה עם f-string הופכת את אותו קלט לחלק מהשאילתה (SQL
+  injection) והבדיקה כאן נכשלת בשגיאת תחביר על `A''03`. את הערך בודדים בקוד שרץ גם ב-DuckDB 1.5.1 (הדפדפן)
+  וגם ב-2.0.1 (CI) עם `fetchall()[0][0]`: `fetchone()` על תוצאה פתוחה חוסם בגרסה 2.0 את החיבור.'
+interviewer_checks: בודקים שהמועמד מכיר פרמטרים מקושרים, יודע שאי אפשר לקשור שם עמודה או טבלה, ומטפל באפס
+  שורות עם `coalesce`.
+lessons:
+- m37-l6
+verified: '2026-12-21'
+status: ready

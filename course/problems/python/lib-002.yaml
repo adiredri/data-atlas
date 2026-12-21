@@ -1,0 +1,83 @@
+id: lib-002
+lang: python
+title_he: דרגת סוכן לפי פרמיה שנתית
+difficulty: easy
+topics:
+- polars-expression
+- 'null'
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import polars as pl
+
+  agents = pl.DataFrame({
+      "agent_id": ["A01", "A02", "A03", "A04", "A05", "A06"],
+      "ytd_premium": [4_500.0, 10_000.0, 49_999.99, 50_000.0, 120_000.0, None],
+  })
+starter: |
+  # agents: agent_id, ytd_premium (יכול להיות חסר)
+  result = ...
+prompt: 'הוסיפו עמודה `tier` לפי `ytd_premium`: מתחת ל-10,000 `bronze`, מ-10,000 ועד פחות מ-50,000 `silver`,
+  מ-50,000 ועד פחות מ-100,000 `gold`, מ-100,000 ומעלה `platinum`. ערך חסר מקבל `unknown`. החזירו רשימת
+  מילונים עם `agent_id` ו-`tier`, בסדר המקורי.'
+hints:
+- שרשרת `pl.when(...).then(...).when(...).then(...).otherwise(...)`, והתנאים נבדקים לפי הסדר.
+- השוואה עם `null` נותנת `null` ולא `False`, ולכן שורה חסרה תיפול ל-`otherwise` אם לא בודקים אותה קודם.
+- פתחו ב-`pl.when(c.is_null()).then(pl.lit("unknown"))`, ואז הגבולות מהקטן לגדול עם `<` (לא `<=`).
+solution: |
+  c = pl.col("ytd_premium")
+  tier = (
+      pl.when(c.is_null()).then(pl.lit("unknown"))
+      .when(c < 10_000).then(pl.lit("bronze"))
+      .when(c < 50_000).then(pl.lit("silver"))
+      .when(c < 100_000).then(pl.lit("gold"))
+      .otherwise(pl.lit("platinum"))
+      .alias("tier")
+  )
+  result = agents.select("agent_id", tier).to_dicts()
+expected:
+  columns:
+  - agent_id
+  - tier
+  rows:
+  - - A01
+    - bronze
+  - - A02
+    - silver
+  - - A03
+    - silver
+  - - A04
+    - gold
+  - - A05
+    - platinum
+  - - A06
+    - unknown
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: A06
+    col: tier
+    equals: platinum
+  message_he: ערך חסר נפל ל-`otherwise`. השוואה עם `null` אינה `False`, ולכן בודקים `is_null()` ראשון.
+- when:
+    type: cell
+    key_col: agent_id
+    key: A02
+    col: tier
+    equals: bronze
+  message_he: בדיוק 10,000 צריך להיות `silver`. הגבול התחתון כלול, ולכן משווים עם `<` ולא עם `<=`.
+explanation: '`when/then` נבדק לפי הסדר והראשון שמתקיים מנצח. בגלל ש-`null < 10_000` הוא `null` ולא `False`,
+  שורה חסרה לא מתאימה לאף `when` ונופלת ל-`otherwise`, וכך סוכן בלי נתונים הופך בשקט ל-platinum. לכן המקרה
+  החריג נבדק ראשון. טעות שנייה נפוצה היא `<=`, ששומרת את הגבול בדרגה הנמוכה. בצינור אמיתי היו משאירים
+  `null` ולא ממציאים `unknown`, אבל כאן המטרה היא להראות איך המקרה החריג נתפס.'
+interviewer_checks: בודקים שהמועמד מכיר את הסמנטיקה של `null` בהשוואות, שולט בסדר התנאים ובגבולות, ולא
+  מסתפק בבדיקת המקרה הרגיל.
+lessons:
+- m37-l2
+verified: '2026-12-21'
+status: ready

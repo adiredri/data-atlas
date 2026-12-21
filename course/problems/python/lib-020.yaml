@@ -1,0 +1,112 @@
+id: lib-020
+lang: python
+title_he: בחירת כלי לפי עובדות
+difficulty: medium
+topics:
+- single-node-analytics
+- out-of-core-processing
+- apache-spark
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+- architect
+- head
+python_prelude: |
+  # no data: the scenarios are in the checker
+starter: |
+  def choose_engine(raw_gb, ram_gb, disk_gb=500, shared_table=False, sql_first=False, expansion=4.0):
+      # החזירו "pandas", "polars", "duckdb" או "spark" לפי הכללים בבקשה
+      ...
+python_epilogue: |
+  cases = [
+      dict(raw_gb=0.2, ram_gb=16),
+      dict(raw_gb=0.99, ram_gb=16),
+      dict(raw_gb=1.0, ram_gb=16),
+      dict(raw_gb=8, ram_gb=64),
+      dict(raw_gb=8, ram_gb=64, sql_first=True),
+      dict(raw_gb=0.5, ram_gb=4),
+      dict(raw_gb=0.51, ram_gb=4),
+      dict(raw_gb=30, ram_gb=16),
+      dict(raw_gb=30, ram_gb=16, sql_first=True),
+      dict(raw_gb=40, ram_gb=64, shared_table=True),
+      dict(raw_gb=500, ram_gb=256),
+      dict(raw_gb=500.5, ram_gb=256),
+  ]
+  result = [{"case": i, "engine": choose_engine(**c)} for i, c in enumerate(cases, start=1)]
+prompt: 'כתבו `choose_engine(...)` לפי הכללים הבאים, בסדר הזה: (1) טבלה משותפת (`shared_table`) היא `spark`.
+  (2) נתונים גדולים מהדיסק של מכונה אחת (`raw_gb > disk_gb`) הם `spark`. (3) אם הנפח בזיכרון (`raw_gb
+  * expansion`) קטן או שווה למחצית מ-`ram_gb`: `duckdb` כשהצוות עובד ב-SQL (`sql_first`), אחרת `pandas`
+  מתחת לגיגה אחת ו-`polars` מגיגה אחת ומעלה. (4) אחרת (גדול מהזיכרון): `duckdb` כש-`sql_first`, אחרת `polars`.'
+hints:
+- 'הכללים בסדר עדיפות: שיתוף, גודל דיסק, ואז זיכרון. כל כלל שמתקיים מחזיר מיד.'
+- 'גבולות: `raw_gb > disk_gb` (מחמיר), `raw_gb * expansion <= ram_gb * 0.5` (כולל), `raw_gb < 1` ל-pandas.'
+- 'בבלוק של הזיכרון: `if sql_first: return "duckdb"` ואז `return "pandas" if raw_gb < 1 else "polars"`.'
+solution: |
+  def choose_engine(raw_gb, ram_gb, disk_gb=500, shared_table=False, sql_first=False, expansion=4.0):
+      if shared_table:
+          return "spark"
+      if raw_gb > disk_gb:
+          return "spark"
+      if raw_gb * expansion <= ram_gb * 0.5:
+          if sql_first:
+              return "duckdb"
+          return "pandas" if raw_gb < 1 else "polars"
+      return "duckdb" if sql_first else "polars"
+expected:
+  columns:
+  - case
+  - engine
+  rows:
+  - - 1
+    - pandas
+  - - 2
+    - pandas
+  - - 3
+    - polars
+  - - 4
+    - polars
+  - - 5
+    - duckdb
+  - - 6
+    - pandas
+  - - 7
+    - polars
+  - - 8
+    - polars
+  - - 9
+    - duckdb
+  - - 10
+    - spark
+  - - 11
+    - polars
+  - - 12
+    - spark
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: case
+    key: 6
+    col: engine
+    equals: polars
+  message_he: '0.5 גיגה עם מקדם 4 הם 2 גיגה, בדיוק מחצית מ-4. הגבול כלול: השוו עם `<=`.'
+- when:
+    type: cell
+    key_col: case
+    key: 11
+    col: engine
+    equals: spark
+  message_he: '500 גיגה על דיסק של 500 גיגה עדיין נכנסים: התנאי הוא `>` ולא `>=`.'
+explanation: 'הפונקציה היא נקודת פתיחה לשיחה, ולא חוק: היא מקודדת את סדר השאלות (שיתוף לפני גודל, גודל
+  לפני העדפה) ומראה כמה החלטות תלויות בגבולות. שני הגבולות נבדקים בכוונה: 0.5 גיגה עם מקדם 4 על זיכרון
+  של 4 גיגה נכנסים בדיוק (2 מתוך 2), ו-500 גיגה על דיסק של 500 עדיין נכנסים. בפרודקשן מכיילים את המקדם
+  ואת סף הדיסק על הנתונים, ומתעדים את ההחלטה כ-ADR עם תנאי חזרה.'
+interviewer_checks: בודקים שהמועמד מסדר את הקריטריונים (שיתוף, גודל, זיכרון), מציין גבולות, ומבין שהפונקציה
+  נקודת פתיחה ולא כלל.
+lessons:
+- m37-l9
+verified: '2026-12-21'
+status: ready

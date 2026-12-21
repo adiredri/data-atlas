@@ -1,0 +1,76 @@
+id: lib-008
+lang: python
+title_he: סכמת Arrow לתשלומים
+difficulty: easy
+topics:
+- arrow-schema
+- pyarrow
+- data-contract
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  import pyarrow as pa
+  from decimal import Decimal
+
+  rows = [
+      {"agent_id": "A01", "pay_period": "2026-01", "net": Decimal("1200.50")},
+      {"agent_id": "A02", "pay_period": "2026-01", "net": Decimal("650.00")},
+      {"agent_id": "A03", "pay_period": "2026-02", "net": None},
+  ]
+starter: |
+  # rows: רשימת מילונים עם Decimal
+  schema = ...
+python_epilogue: |
+  table = pa.Table.from_pylist(rows, schema=schema)
+  result = [{"name": f.name, "type": str(f.type), "nullable": f.nullable} for f in table.schema]
+prompt: 'הגדירו `schema` עם שלוש עמודות: `agent_id` (טקסט, לא nullable), `pay_period` (טקסט, לא nullable)
+  ו-`net` (כסף: `decimal128` עם 12 ספרות ו-2 אחרי הנקודה, nullable). הבדיקה בונה טבלה מהנתונים עם הסכמה
+  שלכם ומחזירה את השדות.'
+hints:
+- 'הצורה: `pa.schema([pa.field(name, type, nullable=...), ...])`.'
+- 'כסף לא שומרים כ-`float64`: `pa.decimal128(precision, scale)`.'
+- 'הצורה: `pa.schema([pa.field("agent_id", pa.string(), nullable=False), pa.field("pay_period", pa.string(),
+  nullable=False), pa.field("net", pa.decimal128(12, 2))])`'
+solution: |
+  schema = pa.schema([
+      pa.field("agent_id", pa.string(), nullable=False),
+      pa.field("pay_period", pa.string(), nullable=False),
+      pa.field("net", pa.decimal128(12, 2), nullable=True),
+  ])
+expected:
+  columns:
+  - name
+  - type
+  - nullable
+  rows:
+  - - agent_id
+    - string
+    - false
+  - - pay_period
+    - string
+    - false
+  - - net
+    - decimal128(12, 2)
+    - true
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: name
+    key: agent_id
+    col: nullable
+    equals: true
+  message_he: מפתחות צריכים להיות `nullable=False`. ברירת המחדל של `pa.field` היא nullable.
+explanation: 'סכמה היא החוזה של הטבלה: שם, טיפוס ואפשרות null לכל שדה. כסף נשמר כ-`decimal128(12, 2)`
+  כי `float64` מוסיף שגיאת ייצוג (ו-PyArrow אפילו מסרבת להמיר `Decimal` ל-`float64` בבנייה). שימו לב:
+  `nullable=False` מתועד ונבדק בכתיבה ל-Parquet, אבל `Table.from_pylist` אינה אוכפת אותו על `null` שנכנס,
+  ולכן בגבול המערכת בודקים `null_count` במפורש.'
+interviewer_checks: בודקים שהמועמד בוחר decimal לכסף, מכיר nullable, ויודע שהדגל לא נאכף בכל שלב.
+lessons:
+- m37-l4
+verified: '2026-12-21'
+status: ready

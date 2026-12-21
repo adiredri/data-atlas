@@ -1,0 +1,74 @@
+id: lib-009
+lang: python
+title_he: 'צבירה ב-PyArrow: נטו וספירת שורות'
+difficulty: medium
+topics:
+- pyarrow
+- arrow-table
+- group-by
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pyarrow as pa
+  import pyarrow.compute as pc
+
+  table = pa.table({
+      "agent_id": ["A01", "A01", "A02", "A03"],
+      "amt": [1000.0, -150.0, 500.0, None],
+  })
+starter: |
+  # table: pa.Table עם agent_id ו-amt (חלק מהסכומים חסרים)
+  out = ...  # pa.Table עם העמודות agent_id, net, n
+python_epilogue: |
+  result = [{c: row[c] for c in ("agent_id", "net", "n")} for row in out.sort_by("agent_id").to_pylist()]
+prompt: חשבו לכל סוכן `net` (סכום `amt`, ו-`null` אם כל הערכים חסרים) ו-`n` (מספר השורות של הסוכן, גם
+  כשהסכום חסר). הניחו ש-`out` היא `pa.Table` עם העמודות `agent_id`, `net`, `n`.
+hints:
+- '`table.group_by("agent_id").aggregate([...])` מחזירה עמודות בשם `amt_sum` ו-`amt_count`.'
+- 'ברירת המחדל של `count` סופרת רק ערכים שאינם `null`. לספירת כל השורות: `pc.CountOptions(mode="all")`
+  כשלישית בטופל.'
+- '`agg = table.group_by("agent_id").aggregate([("amt", "sum"), ("amt", "count", pc.CountOptions(mode="all"))])`
+  ואז בנו טבלה לפי שמות עמודות, לא לפי מיקום.'
+solution: |
+  agg = table.group_by("agent_id").aggregate([
+      ("amt", "sum"),
+      ("amt", "count", pc.CountOptions(mode="all")),
+  ])
+  out = pa.table({"agent_id": agg["agent_id"], "net": agg["amt_sum"], "n": agg["amt_count"]})
+expected:
+  columns:
+  - agent_id
+  - net
+  - n
+  rows:
+  - - A01
+    - 850.0
+    - 2
+  - - A02
+    - 500.0
+    - 1
+  - - A03
+    - null
+    - 1
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: A03
+    col: n
+    equals: 0
+  message_he: '`count` רגיל מדלג על `null`. כדי לספור את כל השורות משתמשים ב-`pc.CountOptions(mode="all")`.'
+explanation: 'צבירה ב-PyArrow מקבלת רשימת (עמודה, פונקציה, אפשרויות) ונותנת עמודות בשם `<עמודה>_<פונקציה>`.
+  `count` ברירת מחדל סופרת ערכים תקפים בלבד (`only_valid`), ולכן סוכן שכל הסכומים שלו חסרים מקבל 0 ולא
+  את מספר השורות. מי שרוצה ספירת שורות מבקש `mode="all"`. ושימו לב: סכום של עמודה שכולה `null` הוא `null`.
+  מיקום עמודות המפתח בתוצאה השתנה בין גרסאות PyArrow, ולכן בוחרים עמודות לפי שם ולא לפי אינדקס.'
+interviewer_checks: בודקים שהמועמד מכיר את ההבדל בין ספירת ערכים תקפים לספירת שורות, בוחר עמודות לפי שם,
+  ומבין מה סכום של `null`ים.
+lessons:
+- m37-l4
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,32 @@
+id: annual-operating-plan
+en: Annual operating plan
+he: תוכנית עבודה שנתית
+kind: term
+domains:
+- strategy
+- business
+tier: 2
+icon: null
+aliases:
+- AOP
+- annual plan
+- annual operating plan
+- תוכנית שנתית
+- תכנית עבודה שנתית
+short: תוכנית לשנה הקרובה שמתרגמת את האסטרטגיה ליעדים, תקציב, משאבים ויוזמות. היא נקבעת בסבב תכנון עם כל ראשי התחומים ומאושרת בדירקטוריון.
+long: null
+lessons: []
+see:
+- okr
+- roadmap
+- data-strategy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בסבב התכנון השנתי הגישו **נועה שפירא** (CFO) ו**עידו מלכה** (ראש תחום הדאטה) בקשה לשלוש יוזמות דאטה בתקציב של 400 אלף שקל: מעבר לענן, איכות נתונים ונתוני סוכנים. **אדיר** (המנכ״ל) אישר שתיים, ו**עומר הלוי** (ראש הלשכה) רשם את היעדים של כל יוזמה בתוכנית. ה-OKR הרבעוניים של הצוות נגזרו ממנה.'
+example_cast:
+- noa-shapira
+- ido-malka
+- adir
+- omer-halevi
