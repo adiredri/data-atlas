@@ -8,7 +8,6 @@ tier: 1
 icon: null
 aliases:
 - inner join
-- join
 - inner
 short: צירוף שמחזיר רק שורות שיש להן התאמה בשתי הטבלאות. שורה בלי התאמה נעלמת.
 long: library/inner-join.md

@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**ניר בן־עמי** (Procurement) הצליח לשנות את תנאי התשלום לספק הענן מ-30 ל-60 יום. **אבי טל** (Controller) ראה שה-DPO עלה ל-52 ימים ושהמזומן בסוף החודש גדל ב-400 אלף ₪.'
+example: '**ניר בן־עמי** (מנהל רכש) הצליח לשנות את תנאי התשלום לספק הענן מ-30 ל-60 יום. **אבי טל** (Controller) ראה שה-DPO עלה ל-52 ימים ושהמזומן בסוף החודש גדל ב-400 אלף ₪.'
 example_cast:
 - nir-ben-ami
 - avi-tal

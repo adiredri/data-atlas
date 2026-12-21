@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**מתן ברק** (מהנדס דאטה) איחד לפני הסקירה חמישה commits קטנים של `WIP` ל-commit אחד עם הודעה מסודרת. **רעות אלפסי** (Tech lead) קיבלה היסטוריה שאפשר לקרוא ולא עשרה צעדי ניסוי.'
+example: '**מתן ברק** (מהנדס דאטה) איחד לפני הסקירה חמישה commits קטנים של `WIP` ל-commit אחד עם הודעה מסודרת. **רעות אלפסי** (Tech Lead) קיבלה היסטוריה שאפשר לקרוא ולא עשרה צעדי ניסוי.'
 example_cast:
 - matan-barak
 - reut-alfasi

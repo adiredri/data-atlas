@@ -8,7 +8,6 @@ tier: 3
 icon: null
 aliases:
 - microbatch
-- structured streaming
 - micro_batch
 short: גישה ל-Streaming שמעבדת את הזרם בקבוצות קטנות מאוד, כל כמה שניות. כך Spark Structured Streaming
   עובד כברירת מחדל.

@@ -19,7 +19,7 @@ short: 'WebSocket הוא חיבור פתוח בין דפדפן לשרת שמאפ
   באתר: הודעות שיחה והתראות מגיעות כך דרך Supabase Realtime.'
 long: null
 lessons:
-- m50-l7
+- m81-l5
 see:
 - stream-processing
 - supabase
@@ -27,7 +27,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-15'
-example: '**ברק יוסף** (מהנדס Frontend) הוסיף לאתר Data Atlas התראות על הודעות חדשות בשיחה, בחיבור WebSocket דרך Supabase Realtime. הדפדפן לא שואל כל שנייה, והשרת דוחף עדכון מיד. **גלי צור** (בודקת QA) בדקה שההתראה מגיעה גם אחרי ניתוק קצר.'
+example: '**ברק יוסף** (מפתח Frontend) הוסיף לאתר Data Atlas התראות על הודעות חדשות בשיחה, בחיבור WebSocket דרך Supabase Realtime. הדפדפן לא שואל כל שנייה, והשרת דוחף עדכון מיד. **גלי צור** (מהנדסת QA) בדקה שההתראה מגיעה גם אחרי ניתוק קצר.'
 example_cast:
 - barak-yosef
 - gali-tzur

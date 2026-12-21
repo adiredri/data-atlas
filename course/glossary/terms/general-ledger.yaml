@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**קרן חזן** (חשבת עמלות) מצליבה כל חודש את סך העמלות ב-`fact_commission_transactions` מול הרישום בספר הראשי. כשהפער חצה 500 ₪, **מתן ברק** (Data Engineer) איתר שורה שנדחתה בשלב ההכנסה ושלח אותה לתיקון.'
+example: '**קרן חזן** (חשבת עמלות) מצליבה כל חודש את סך העמלות ב-`fact_commission_transactions` מול הרישום בספר הראשי. כשהפער חצה 500 ₪, **מתן ברק** (מהנדס דאטה) איתר שורה שנדחתה בשלב ההכנסה ושלח אותה לתיקון.'
 example_cast:
 - keren-hazan
 - matan-barak

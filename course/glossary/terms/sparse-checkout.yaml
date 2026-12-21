@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: בתרחיש שבו האתר והפלטפורמה היו במאגר אחד, **ברק יוסף** (מהנדס פרונטאנד) היה צריך רק את `site/`, והגדיר `git sparse-checkout set site`. עץ העבודה שלו ירד לשבריר מהגודל, ו-**איתן קורן** (מהנדס פלטפורמה) הציע לעשות אותו דבר ב-CI כדי לקצר את ה-checkout.
+example: בתרחיש שבו האתר והפלטפורמה היו במאגר אחד, **ברק יוסף** (מפתח Frontend) היה צריך רק את `site/`, והגדיר `git sparse-checkout set site`. עץ העבודה שלו ירד לשבריר מהגודל, ו-**איתן קורן** (מהנדס פלטפורמה) הציע לעשות אותו דבר ב-CI כדי לקצר את ה-checkout.
 example_cast:
 - barak-yosef
 - eitan-koren

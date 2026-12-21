@@ -9,7 +9,6 @@ tier: 2
 icon: null
 aliases:
 - kappa
-- structured streaming
 short: אותו קוד ואותה טבלה משרתים גם עיבוד אצוות וגם עיבוד מתמשך. בכך נמנעים משני קווי עיבוד נפרדים.
 long: null
 lessons:

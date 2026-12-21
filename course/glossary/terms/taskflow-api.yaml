@@ -23,7 +23,7 @@ status: ready
 in_project: false
 verified: '2026-12-21'
 used_by_site: false
-example: '**מתן ברק** (מהנדס דאטה) כתב בענף ניסוי את `commissions_pipeline` כ-DAG של Airflow, כדי להשוות לקובץ ה-job הקיים. ב-review הצביעה **רעות אלפסי** (ראש צוות טכנית) על כך שהערך שמחזירה `check_sources` עובר ל-`crm_delivered` בלי שורת XCom אחת, והקובץ ירד מ-140 שורות לכ-90. המסקנה נרשמה בטיוטת ה-ADR של בחירת הכלי.'
+example: '**מתן ברק** (מהנדס דאטה) כתב בענף ניסוי את `commissions_pipeline` כ-DAG של Airflow, כדי להשוות לקובץ ה-job הקיים. ב-review הצביעה **רעות אלפסי** (Tech Lead) על כך שהערך שמחזירה `check_sources` עובר ל-`crm_delivered` בלי שורת XCom אחת, והקובץ ירד מ-140 שורות לכ-90. המסקנה נרשמה בטיוטת ה-ADR של בחירת הכלי.'
 example_cast:
 - matan-barak
 - reut-alfasi

@@ -20,7 +20,8 @@ status: ready
 in_project: false
 verified: '2026-12-21'
 used_by_site: false
-example: '**נועה שפירא** (CFO) ביקשה חוק עמלה חדש לדרגת Platinum, ו-**הדס לוין** (מהנדסת דאטה) כתבה אותו כפונקציה נוספת באותה חתימה כמו `renewal_rate`, בלי לשנות את `compute_commission`. **אבי טל** (בקר) בדק את החוק בדוח ההתאמות לפני ההפעלה.'
+example: '**נועה שפירא** (CFO) ביקשה חוק עמלה חדש לדרגת Platinum, ו-**הדס לוין** (מהנדסת דאטה) כתבה אותו כפונקציה נוספת באותה חתימה כמו `renewal_rate`, בלי לשנות את `compute_commission`. **אבי טל** (Controller) בדק את החוק בדוח ההתאמות לפני ההפעלה.'
 example_cast:
 - noa-shapira
 - hadas-levin
+- avi-tal

@@ -28,5 +28,4 @@ verified: '2026-12-21'
 example: '**קרן חזן** (חשבת עמלות) ביקשה לאוטמט שליחת מייל לסוכן כשתשלום עולה על ה-hold. **הגית ניסים** (מנהלת IT) בנתה בעזרתה ב-Power Automate זרימה שמופעלת מרשימה ב-SharePoint, אבל מדיניות ה-DLP חסמה מחבר לשירות חיצוני שלא אושר. **יעל דיין** (CISO) אישרה חלופה שכולה בתוך Microsoft 365.'
 example_cast:
 - keren-hazan
-- hagit-nissim
 - yael-dayan

@@ -22,5 +22,4 @@ status: ready
 verified: '2026-12-15'
 example: אותה גרסה של ה-wheel נפרסה ל-`dev`, נבדקה, ורק אז קודמה ל-`prod` בלי בנייה חדשה. **תמר גולדמן** (CTO) ביקשה בסקירת התכנון לראות ב-CI את מספר הגרסה בשתי הסביבות, כדי לוודא שהן באמת זהות.
 example_cast:
-- eitan-koren
 - tamar-goldman

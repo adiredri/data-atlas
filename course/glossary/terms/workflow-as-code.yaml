@@ -23,7 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) הסביר בסקירת הספרינט למה לא עורכים jobs בממשק: כל שינוי ב-`commissions_job.yml` עובר Pull Request ו-review של **ליאת בן־דוד** (ארכיטקטית דאטה), ו-CI פורס אותו עם Databricks Asset Bundles. אחרי תקלה **דניאל עופר** (מהנדס DevOps) יכול לחזור לגרסה קודמת ב-Git ולא לשחזר לחיצות מהזיכרון.'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר בסקירת הספרינט למה לא עורכים jobs בממשק: כל שינוי ב-`commissions_job.yml` עובר Pull Request ו-review של **ליאת בן־דוד** (ארכיטקטית דאטה), ו-CI פורס אותו עם Databricks Asset Bundles. אחרי תקלה **דניאל עופר** (DevOps/SRE) יכול לחזור לגרסה קודמת ב-Git ולא לשחזר לחיצות מהזיכרון.'
 example_cast:
 - eitan-koren
 - liat-ben-david

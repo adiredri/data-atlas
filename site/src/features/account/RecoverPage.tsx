@@ -44,7 +44,7 @@ export default function RecoverPage() {
   }
 
   return (
-    <AuthCard title="שחזור סיסמה" lead="הקלד את קוד השחזור שקיבלת בהרשמה. אם אבד גם הוא, עדיר יכול לאפס לך סיסמה.">
+    <AuthCard title="שחזור סיסמה" lead="הקלד את קוד השחזור שקיבלת בהרשמה. אם אבד גם הוא, אדיר יכול לאפס לך סיסמה.">
       <form onSubmit={submit} className="grid gap-4" noValidate>
         <Field label="שם משתמש" latin autoComplete="username" value={form.username} onChange={set('username')} />
         <Field label="קוד שחזור" latin autoComplete="off" value={form.code} onChange={set('code')} placeholder="XXXXX-XXXXX-XXXXX-XXXXX" />

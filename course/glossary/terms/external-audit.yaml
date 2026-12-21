@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: רואה החשבון המבקר ביקש מ-**אבי טל** (חשב) הוכחה שעמלות הרבעון כולן נרשמו. אבי ו**שני אזולאי** (דאטה סטיוארד) הראו `reconciliation_report` עם חתימה, והמבקר דגם 40 תשלומים עד הרשומה המקורית.
+example: רואה החשבון המבקר ביקש מ-**אבי טל** (Controller) הוכחה שעמלות הרבעון כולן נרשמו. אבי ו**שני אזולאי** (Data Steward) הראו `reconciliation_report` עם חתימה, והמבקר דגם 40 תשלומים עד הרשומה המקורית.
 example_cast:
 - avi-tal
 - shani-azulay

@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: 'בפיילוט של צוות הנתונים **הדס לוין** (מהנדסת נתונים) הריצה backfill של שבוע כ-`Job` עם `backoffLimit: 3` ו-`activeDeadlineSeconds: 5400`, כמו מגבלות העבודה ב-Databricks. הניסיון השני הצליח, ו**קרן חזן** (חשבת עמלות) אישרה בסקירת איכות הנתונים שהסכומים תואמים.'
+example: 'בפיילוט של צוות הנתונים **הדס לוין** (מהנדסת דאטה) הריצה backfill של שבוע כ-`Job` עם `backoffLimit: 3` ו-`activeDeadlineSeconds: 5400`, כמו מגבלות העבודה ב-Databricks. הניסיון השני הצליח, ו**קרן חזן** (חשבת עמלות) אישרה בסקירת איכות הנתונים שהסכומים תואמים.'
 example_cast:
 - hadas-levin
 - keren-hazan

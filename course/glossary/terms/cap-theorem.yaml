@@ -10,7 +10,6 @@ aliases:
 - CAP
 - consistency
 - availability
-- eventual consistency
 - cap_theorem
 short: מערכת מבוזרת בזמן תקלת רשת חייבת לבחור בין עקביות (Consistency) לזמינות (Availability). בסיס לדיון
   על מסדי NoSQL.

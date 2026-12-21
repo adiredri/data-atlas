@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: ב-RFP לכלי ניטור **דניאל עופר** (DevOps) הציג את Datadog כמועמד שמרכז לוגים, מדדים ו-traces של ה-portal ושל הצינורות. **ניר בן־עמי** (רכש) ביקש הצעת מחיר ל-20 מארחים והשווה אותה למה שכבר יש ב-Azure Monitor.
+example: ב-RFP לכלי ניטור **דניאל עופר** (DevOps/SRE) הציג את Datadog כמועמד שמרכז לוגים, מדדים ו-traces של ה-portal ושל הצינורות. **ניר בן־עמי** (מנהל רכש) ביקש הצעת מחיר ל-20 מארחים והשווה אותה למה שכבר יש ב-Azure Monitor.
 example_cast:
 - daniel-ofer
 - nir-ben-ami

@@ -19,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: ב-data-atlas Dependabot פתח ארבעה PR שמעלים גרסאות של תלויות האתר. **ברק יוסף** (מהנדס Frontend) מיזג את האחד הקטן אחרי שה-CI עבר, ו**גלי צור** (QA) ביקשה להריץ בדיקות דפדפן לפני שנוגעים בתלויות הגדולות.
+example: ב-data-atlas Dependabot פתח ארבעה PR שמעלים גרסאות של תלויות האתר. **ברק יוסף** (מפתח Frontend) מיזג את האחד הקטן אחרי שה-CI עבר, ו**גלי צור** (מהנדסת QA) ביקשה להריץ בדיקות דפדפן לפני שנוגעים בתלויות הגדולות.
 example_cast:
 - barak-yosef
 - gali-tzur

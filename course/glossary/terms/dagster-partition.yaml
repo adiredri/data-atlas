@@ -21,7 +21,7 @@ status: ready
 in_project: false
 verified: '2026-12-21'
 used_by_site: false
-example: אחרי שמקור ה-FX פרסם שערים שגויים בין ה-1 ל-14 בדצמבר, **הדס לוין** סימנה ב-UI של Dagster את 14 המחיצות של `bronze_fx_rates` והריצה אותן מחדש בפעולה אחת. **אבי טל** (בקר) ביקש לראות שכל 14 הימים הופיעו כ-materialized לפני שחתם על סגירת החודש.
+example: אחרי שמקור ה-FX פרסם שערים שגויים בין ה-1 ל-14 בדצמבר, **הדס לוין** סימנה ב-UI של Dagster את 14 המחיצות של `bronze_fx_rates` והריצה אותן מחדש בפעולה אחת. **אבי טל** (Controller) ביקש לראות שכל 14 הימים הופיעו כ-materialized לפני שחתם על סגירת החודש.
 example_cast:
 - hadas-levin
 - avi-tal

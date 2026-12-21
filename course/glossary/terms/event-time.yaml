@@ -8,7 +8,6 @@ domains:
 tier: 2
 icon: null
 aliases:
-- processing time
 - ingestion time
 - event_time
 short: event time הוא מתי האירוע קרה בעולם. processing time הוא מתי המערכת ראתה אותו. הפער ביניהם הוא

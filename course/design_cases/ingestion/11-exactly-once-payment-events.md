@@ -72,7 +72,7 @@
 
 **שיעורים:** `m14-l2`, `m14-l1`, `m06-l2`, `m06-l1`
 
-**מונחים:** `exactly-once-semantics`, `at-least-once-delivery`, `idempotent-consumer`, `outbox-pattern`, `idempotency-key`
+**מונחים:** `exactly-once`, `at-least-once-delivery`, `idempotent-consumer`, `outbox-pattern`, `idempotency-key`
 
 **ADR בריפו:** 0012, 0006
 
