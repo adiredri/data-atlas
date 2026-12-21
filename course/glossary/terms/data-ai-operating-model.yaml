@@ -1,0 +1,39 @@
+id: data-ai-operating-model
+en: Data and AI operating model
+he: מודל תפעול לדאטה ו-AI
+kind: term
+domains:
+- strategy
+- business
+tier: 2
+icon: null
+aliases:
+- data and AI operating model
+- data & AI operating model
+- D&A operating model
+- מודל תפעולי לדאטה ו-AI
+- מודל תפעול דאטה
+- data_ai_operating_model
+short: 'ההגדרה של מי מחליט, מי בונה, איך מממנים ואיך מנהלים נתונים ו-AI בארגון: מבנה הצוותים, חלוקת האחריות בין מרכז ליחידות העסקיות, ממשל, תקציב ומדדי הצלחה. הוא הופך אסטרטגיה לשגרה של עבודה.'
+long: null
+lessons:
+- m76-l11
+see:
+- data-operating-model
+- data-strategy
+- center-of-excellence
+- hub-and-spoke-model
+- data-mesh
+- governance-council
+- ai-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בסקירה הרבעונית הציג **עידו מלכה** (ראש תחום הנתונים) ל**נועה שפירא** (CFO) ול**אדיר** (מנכ״ל) מודל תפעול: ליבת פלטפורמה אחת בצוות של **איתן קורן**, ושני מוצרי דאטה שבבעלות הכספים והמכירות, ומועצת ממשל שמתכנסת פעם בחודש. כל יוזמת AI חדשה, למשל סוכן של **אורי שגב** (ארכיטקט פתרונות AI), עוברת באותה מועצה ומקבלת בעלים עסקי לפני שיש לה תקציב.'
+example_cast:
+- ido-malka
+- noa-shapira
+- adir
+- eitan-koren
+- ori-segev
