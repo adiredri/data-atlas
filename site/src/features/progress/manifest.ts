@@ -17,6 +17,14 @@ import { startResumeSync } from './lib/resume';
 installProgressBridge();
 startStudyTimer();
 startResumeSync();
+// resets are rare: the code that tells the account loads on the first one (or at once when a retry is waiting in storage)
+const loadReset = () => import('./lib/reset');
+window.addEventListener('atlas:progress-reset', (e) => void loadReset().then((m) => (m.startResetSync(), m.onReset(e))));
+try {
+  if (localStorage.getItem('atlas.progress.unmark.v1')) void loadReset().then((m) => m.startResetSync());
+} catch {
+  /* storage blocked: nothing waits */
+}
 
 const crumbs = (label?: string) => () => [{ label: 'ההתקדמות שלי', to: '/progress' }, ...(label ? [{ label }] : [])];
 
