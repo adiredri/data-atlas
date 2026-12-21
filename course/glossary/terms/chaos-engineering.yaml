@@ -1,0 +1,33 @@
+id: chaos-engineering
+en: Chaos engineering
+he: הנדסת כאוס
+kind: term
+domains:
+- devops
+- operations
+tier: 3
+icon: null
+aliases:
+- chaos_engineering
+- chaos testing
+- fault injection
+- Chaos Monkey
+- הזרקת תקלות
+short: ניסויים מבוקרים שמזריקים תקלה למערכת כדי לבדוק אם היא עומדת בהבטחה שלה, ולמצוא חולשות לפני שמשתמשים ימצאו אותן. מתחיל בהיקף קטן ובהשערה כתובה.
+long: library/chaos-engineering.md
+lessons:
+- m80-l6
+see:
+- game-day
+- sre
+- error-budget
+- runbook
+- slo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עידו מלכה** (ראש תחום הדאטה) ביקש להוכיח שהצינור שורד כשמקור אחד נעלם. **מתן ברק** (מהנדס דאטה) הריץ בסביבת הפיתוח את `source_systems_daily` עם הפרמטר `skip`, וצפה ב-`pipeline_health`. הריצה המשיכה, הדוח יצא והמקור החסר סומן באזהרה. הממצא נרשם בתחקיר כהצלחה.'
+example_cast:
+- ido-malka
+- matan-barak

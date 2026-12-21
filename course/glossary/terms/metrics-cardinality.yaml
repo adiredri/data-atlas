@@ -1,0 +1,31 @@
+id: metrics-cardinality
+en: Metric cardinality
+he: קרדינליות של מדדים
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- cardinality
+- high cardinality
+- קרדינליות
+- metrics_cardinality
+- series cardinality
+short: מספר הצירופים הייחודיים של ערכי תוויות (labels) במדד אחד. כל צירוף הוא סדרת זמן נפרדת, ולכן תווית כמו user_id יכולה להפוך מדד אחד למיליוני סדרות ולפוצץ זיכרון ועלות.
+long: library/metrics-cardinality.md
+lessons:
+- m80-l1
+see:
+- metric-type
+- prometheus-grafana
+- three-pillars-of-observability
+- structured-logging
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גיל נחום** (BI developer) הוסיף תווית `agent_id` למדד ספירת השורות כדי לראות איזה סוכן שולח הכי הרבה. אחרי יום אחד קפץ חשבון הניטור, כי 300 הסוכנים הפכו 300 סדרות לכל מדד. **איתן קורן** (מהנדס פלטפורמה) העביר את הפירוט ללוג והשאיר במדד רק את שם המקור, והשינוי נכנס לסקירת התכנון של אותו שבוע.'
+example_cast:
+- gil-nahum
+- eitan-koren
