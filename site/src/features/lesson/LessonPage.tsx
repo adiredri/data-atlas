@@ -34,7 +34,6 @@ import { BeforeYouStart, CodeRefs, ConceptSection, ExerciseCard, RoleLens, Secti
 import { Prose } from './Prose';
 import { Quiz } from './Quiz';
 import { NumMark, splitTitle } from './LessonParts';
-import { TOPIC_MODULES } from './TopicPath';
 import { progress, statusOf, useProgress } from './progress';
 import { WIDGETS } from './widgets';
 import { NoteTools } from '@/features/progress/NoteTools';
@@ -107,11 +106,6 @@ function splitInterview(html: string): { rest: string; interview: string[] } {
     return '';
   });
   return { rest, interview };
-}
-
-/** The academy a chapter belongs to, for the colour of its lessons and the way up in the top bar. */
-function academyOf(moduleId: string): 'sql' | 'python' | 'git' | null {
-  return (['sql', 'python', 'git'] as const).find((t) => TOPIC_MODULES[t].test(moduleId)) ?? null;
 }
 
 /** The number of a part in the outline: a check once passed, navy while it is the open part. */
@@ -187,7 +181,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   useEffect(() => {
     document.title = `${lesson.title_he} · אטלס הדאטה`;
   }, [lesson.title_he]);
-  const academy = academyOf(lesson.module);
+  const academy = chapterDoc?.academy ?? null;
   useBarTitle(
     shortTitle(lesson.title_he),
     academy

@@ -1,0 +1,31 @@
+id: ip-assignment
+en: IP assignment
+he: העברת קניין רוחני למעסיק
+kind: term
+domains:
+- hi-tech-career
+- leadership
+- security
+tier: 2
+icon: null
+aliases:
+- invention assignment
+- service invention
+- IP assignment agreement
+- קניין רוחני
+short: סעיף בחוזה שמצהיר שקוד, המצאות ותוצרים שנוצרו במסגרת העבודה שייכים למעסיק. בישראל ברירת המחדל היא שהמעסיק הוא הבעלים של המצאת שירות, אך תגמול העובד מוסדר בחוק הפטנטים ובהסכם, ולכן קוראים מה כתוב.
+long: null
+example: '**עומרי קפלן** (מהנדס backend) כתב בסוף שבוע כלי קטן לבדיקת עמלות ושאל את **שירה אלון** (יועצת משפטית) אם הוא שלו או של החברה. שירה ענתה שכיוון שנכתב לצורכי העבודה, והסעיף בחוזה מעביר את הזכויות, הכלי שייך לחברה.'
+example_cast:
+- omri-kaplan
+- shira-alon
+lessons:
+- m40-l6
+see:
+- nda
+- non-compete
+- employee-vs-contractor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

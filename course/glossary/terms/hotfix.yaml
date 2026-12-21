@@ -1,0 +1,29 @@
+id: hotfix
+en: Hotfix
+he: תיקון חם
+kind: term
+domains:
+- product-management
+- devops
+tier: 2
+icon: null
+aliases:
+- emergency fix
+- תיקון דחוף
+short: תיקון קטן ודחוף שיוצא מחוץ לקצב הרגיל מהגרסה שבייצור, עם בדיקות רלוונטיות ואישור מזורז, ואחר כך מוחזר לענף הראשי. מגדירים מראש מה נחשב תיקון חם.
+long: null
+lessons:
+- m73-l9
+see:
+- rollback
+- incident
+- postmortem
+- release-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ביום חמישי ב-21:10 מתגלה ששער מטבע שגוי משפיע על `commission_amount` בתשלום שממתין. **עידו מלכה** (ראש תחום הדאטה) מכריז על תיקון חם לפי הכלל שנקבע מראש, **דניאל עופר** (SRE) פורס מהתגית האחרונה, והתיקון חוזר ל-`main` בבוקר, לפני תחקיר של שעה.
+example_cast:
+- ido-malka
+- daniel-ofer

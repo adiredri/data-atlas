@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) התקין חבילה גלובלית שקלקלה פרויקט אחר במחשב שלו. **מתן ברק** (מהנדס דאטה) יצר לו סביבה וירטואלית ב-`.venv` לפרויקט העמלות, ושם הוא התקין את `requirements-dev.txt` בלי להשפיע על כלום.'
+example_cast:
+- matan-barak
+- gil-nahum

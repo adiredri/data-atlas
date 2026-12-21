@@ -1,0 +1,30 @@
+id: release-manager
+en: Release manager
+he: מנהל שחרורים
+kind: role
+domains:
+- roles
+- devops
+tier: 3
+icon: null
+aliases:
+- release engineer
+- מנהל/ת שחרורים
+short: 'מחזיק את הדרך שבה קוד יוצא לייצור: לוח, מועמד, בדיקות, אישורים, פריסה, חזרה והערות שחרור. בארגונים קטנים הוא חלק מתפקיד ה-TPM או מהנדס הפלטפורמה.'
+long: null
+lessons:
+- m73-l10
+see:
+- release-management
+- ci-cd
+- devops-sre
+- platform-engineer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (SRE) משמש מנהל שחרורים של הפלטפורמה: הוא מחזיק את הלוח, עובר על רשימת go/no-go עם **אורלי שרעבי** (מנהלת תכנית) ופורס אחרי אישור של **תמר גולדמן** (CTO). אחרי הפריסה הוא מריץ בדיקת עשן ובודק את ריצת 20:00.'
+example_cast:
+- daniel-ofer
+- orly-sharabi
+- tamar-goldman

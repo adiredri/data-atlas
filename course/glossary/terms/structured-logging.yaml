@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) החליף הודעות כמו `loaded 4,210 rows` ברשומות JSON עם השדות `source`, `rows` ו-`run_date`. **דניאל עופר** (DevOps) מסנן לפי `source=crm_cdc` ורואה מיד את כל הריצות של אותו מקור.'
+example_cast:
+- daniel-ofer
+- matan-barak

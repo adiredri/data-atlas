@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: ה-portal של הסוכנים מושך את הנתונים דרך GraphQL, ובכל בקשה ביקש רק 3 שדות. **מתן ברק** (מהנדס דאטה) רצה לחלץ את כל הסוכנים, ו**ברק יוסף** (מהנדס Frontend) הסביר שצריך לעבור עמוד אחר עמוד, כי השרת מגביל את גודל התשובה.
+example_cast:
+- barak-yosef
+- matan-barak

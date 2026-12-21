@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: 'ל-PR של **גיל נחום** (מפתח BI) היו שלושה commits נקיים: טבלה, דשבורד ובדיקה. **רעות אלפסי** (Tech lead) מיזגה אותו בשיטת rebase, ושלושתם נכנסו ל-`main` בשורה ישרה עם SHAs חדשים ובלי commit מיזוג.'
+example_cast:
+- reut-alfasi
+- gil-nahum

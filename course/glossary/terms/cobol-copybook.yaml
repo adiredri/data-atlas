@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: מערכת הפוליסות הישנה של הסוכנות הקודמת שולחת קובץ בינארי. **יובל נבון** (אנליסט עסקי) השיג את ה-copybook, ו**מתן ברק** (מהנדס דאטה) השתמש בו כדי לפענח שדה אחר שדה, כולל מספרים בפורמט packed decimal. בלי הקובץ הזה אי אפשר היה לדעת איפה מתחילה הפרמיה.
+example_cast:
+- matan-barak
+- yuval-navon

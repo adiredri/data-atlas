@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) שאל איפה נמצאת כל ההיסטוריה של הצינור. **מתן ברק** (מהנדס דאטה) הראה לו את התיקייה `.git` במאגר `atlas-platform`: שם נשמרים כל ה-commits, וכל מי ששכפל את המאגר מחזיק עותק מלא.'
+example_cast:
+- matan-barak
+- gil-nahum

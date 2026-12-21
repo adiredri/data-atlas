@@ -1,0 +1,26 @@
+id: unicorn
+en: Unicorn
+he: חד קרן (יוניקורן)
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases:
+- יוניקורן
+- חד-קרן
+short: 'חברה פרטית ששוויה, לפי הסבב האחרון שלה, הוא מיליארד דולר ויותר. זו תווית שיווקית ולא מדד איכות: שווי הוא הערכה של משקיעים, לא רווח ולא יציבות.'
+long: null
+example: בשיחת היכרות עם מועמד אמרה **הילה פרץ** (משאבי אנוש) שהחברה אינה יוניקורן, כלומר שוויה אינו מיליארד דולר, אבל היא רווחית ברבעון השלישי. היא הציעה למועמד לבדוק במכתב ההצעה את השכר ואת מחיר המימוש של האופציות ולא את התווית.
+example_cast:
+- hila-peretz
+lessons: []
+see:
+- startup
+- scale-up
+- funding-round
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

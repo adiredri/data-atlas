@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-19'
+example: ה-workflow של תשתית ה-Azure מקבל מ-GitHub אסימון קצר מועד בכל ריצה, ו-Azure סומך עליו דרך OIDC. **עדי וקנין** (מהנדס אבטחה) הצביע בסקירה שאין סוד ב-GitHub שאפשר לדלוף, ו**איתן קורן** (מהנדס פלטפורמה) מחק את המפתח הישן.
+example_cast:
+- eitan-koren
+- adi-vaknin

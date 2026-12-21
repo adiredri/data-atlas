@@ -1,0 +1,31 @@
+id: section-102
+en: Section 102 (Israel)
+he: סעיף 102 (פקודת מס הכנסה)
+kind: term
+domains:
+- hi-tech-career
+- funding
+- finance
+tier: 2
+icon: null
+aliases:
+- '102'
+- סעיף 102
+- capital gains track
+- מסלול רווח הון
+short: הסדר מס ישראלי למענקי מניות ואופציות לעובדים. במסלול רווח הון, המניות מוחזקות אצל נאמן לתקופה של 24 חודשים לפחות, וכך הרווח ממוסה בשיעור מס רווח הון (כ-25%) ולא כהכנסת עבודה. תנאים ושיעורים משתנים, ולכן בודקים מול רשות המסים ומול רואה החשבון.
+long: null
+example: '**רותם אשכנזי** (FP&A) הכינה לעובדים טבלה שמסבירה את מסלול רווח הון של סעיף 102 מול מסלול הכנסת עבודה. בישיבת ההנהלה הדגישה **נועה שפירא** (סמנכ"לית כספים) שהתוכנית נרשמה מראש מול רשות המסים ושהנאמן מחזיק את המניות עד תום 24 חודשים מיום המענק.'
+example_cast:
+- rotem-ashkenazi
+- noa-shapira
+lessons:
+- m40-l3
+see:
+- equity-compensation
+- exercise-options
+- strike-price
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

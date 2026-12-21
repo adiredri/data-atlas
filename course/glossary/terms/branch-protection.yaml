@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עדי וקנין** (מהנדס אבטחה) גילה שאפשר לדחוף ישר ל-`main` בלי סקירה. בסקירת התכנון הוא וגם **רעות אלפסי** (Tech lead) הציעו לחייב Pull Request, בדיקת CI ירוקה ואישור אחד לפחות, ולחסום דחיפה בכוח.'
+example_cast:
+- adi-vaknin
+- reut-alfasi

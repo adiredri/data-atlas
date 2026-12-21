@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עינב להב** (Scrum master) בנתה לוח תורנויות שבועי לצוות הדאטה, ובשבוע הבא התור של **דניאל עופר** (DevOps). הוא קיבל את ה-runbook ואת רשימת ההתראות, וכשסיים את השבוע כתב לתורן הבא מה נשאר פתוח.'
+example_cast:
+- daniel-ofer
+- einav-lahav
