@@ -24,7 +24,8 @@ export interface RawProblem {
   interview: boolean;
   roles?: string[];
   prompt: string;
-  engine?: SqlEngineKind;
+  /** sql: sqlite | duckdb. python: `spark` runs the problem on mini-Spark (ADR 0032). */
+  engine?: SqlEngineKind | 'spark';
   dataset?: string;
   inline_dataset?: { tables: RawTable[] | Record<string, RawTable>; title_he?: string; setup_sql?: string[] };
   /** older shape: tables inside `setup` */
@@ -64,7 +65,8 @@ export interface ArenaProblem {
   topics: string[];
   interview: boolean;
   prompt: string;
-  engine: SqlEngineKind;
+  /** SQL engine of a SQL problem; `spark` marks a python problem on mini-Spark (PySpark API over DuckDB, ADR 0032): the runner loads it and injects `spark` */
+  engine: SqlEngineKind | 'spark';
   /** a shared dataset to fetch, or null when the problem carries its own tables */
   datasetName: string | null;
   inlineDataset: DatasetSpec | null;

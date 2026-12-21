@@ -5,6 +5,7 @@ import type { ArenaProblem } from './problem';
 import type { RunOutput, RunnerState } from './useSqlRunner';
 
 const MAX_ROWS = 200;
+const SPARK_RUN_TIMEOUT_MS = 25_000;
 
 /** The learner forgot to set `result`: say so in plain words instead of a NameError. */
 export const MISSING_RESULT_HE = 'הקוד לא יצר משתנה בשם result. בסוף הקוד כתבו result = ... עם התשובה.';
@@ -15,6 +16,8 @@ export interface PythonRunSpec {
   epilogue?: string;
   /** turn `result` into a table (arena problems); playgrounds show stdout and the last expression instead */
   columns?: string[];
+  /** PySpark problems and widgets: load mini-Spark and give the code a `spark` session */
+  spark?: boolean;
 }
 
 export async function runPythonProblem(code: string, spec: PythonRunSpec): Promise<RunOutput> {
@@ -22,6 +25,8 @@ export async function runPythonProblem(code: string, spec: PythonRunSpec): Promi
   const r = await getPythonEngine().run(code, {
     ...(spec.prelude ? { prelude: spec.prelude } : {}),
     ...(spec.epilogue ? { epilogue: spec.epilogue } : {}),
+    // PySpark runs plan every query through sqlglot + DuckDB: give them more room than plain Python
+    ...(spec.spark ? { spark: true, timeoutMs: SPARK_RUN_TIMEOUT_MS } : {}),
     ...(arena ? { capture: { variable: 'result', columns: spec.columns } } : {}),
   });
   const missing = arena && r.error_raw !== null && /name 'result' is not defined/.test(r.error_raw);
@@ -48,20 +53,21 @@ export function usePythonRunner(problem: ArenaProblem | null, enabled: boolean) 
   const [settled, setSettled] = useState<{ tick: number; error: string | null } | null>(null);
   const [progress, setProgress] = useState<EngineProgress | null>(null);
   const [running, setRunning] = useState(false);
+  const spark = problem?.engine === 'spark';
 
   useEffect(() => {
     if (!enabled) return;
     let live = true;
     const off = onPythonProgress((p) => live && setProgress(p));
     getPythonEngine()
-      .ready()
+      .ready(spark ? { spark: true } : {})
       .then(() => live && setSettled({ tick: retryTick, error: null }))
       .catch((e: unknown) => live && setSettled({ tick: retryTick, error: e instanceof Error ? e.message : String(e) }));
     return () => {
       live = false;
       off();
     };
-  }, [enabled, retryTick]);
+  }, [enabled, retryTick, spark]);
 
   const current = settled?.tick === retryTick ? settled : null;
   const state: RunnerState = {
@@ -79,6 +85,7 @@ export function usePythonRunner(problem: ArenaProblem | null, enabled: boolean) 
           prelude: problem?.pythonPrelude ?? '',
           epilogue: problem?.pythonEpilogue ?? '',
           columns: problem?.check.expected.columns ?? [],
+          spark: problem?.engine === 'spark',
         });
       } finally {
         setRunning(false);

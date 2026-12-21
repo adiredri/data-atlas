@@ -11,13 +11,17 @@ export function starterFromHtml(html: string): string {
   return (code?.textContent ?? '').trim();
 }
 
-/** Mounts the Python playground for lessons whose front matter says `widget: py-play` or `py-pandas`. */
+/** Mounts the Python playground for lessons whose front matter says `widget: py-play`, `py-pandas` or `spark-sandbox`. */
 export function PyLessonWidget({ widgetId, playHtml }: { widgetId: string; playHtml: string }) {
   const w = pyWidget(widgetId);
   if (!w) return null;
   return (
     <Suspense fallback={<SkeletonBlock lines={4} />}>
-      <PyPlayground starter={starterFromHtml(playHtml) || 'print("שלום")'} prefetchPandas={w.pandas} />
+      <PyPlayground
+        starter={starterFromHtml(playHtml) || (w.spark ? 'df = spark.range(3)\ndf.show()' : 'print("שלום")')}
+        prefetchPandas={w.pandas}
+        spark={w.spark === true}
+      />
     </Suspense>
   );
 }

@@ -10,10 +10,21 @@ import { SqlEditor } from './SqlEditor';
 /**
  * "שחק עם זה" for Python lessons: a runnable editor that shows what the code printed, the value of the last
  * expression and, for a pandas DataFrame, a table. It never grades anything. The lesson renderer mounts it for
- * lessons whose front matter says `widget: py-play` or `py-pandas` (see widgets.ts); the starter code comes from
+ * lessons whose front matter says `widget: py-play`, `py-pandas` or `spark-sandbox` (see widgets.ts); the starter code comes from
  * the lesson's own "play" section.
  */
-export function PyPlayground({ starter, filename = 'play.py', prefetchPandas = false }: { starter: string; filename?: string; prefetchPandas?: boolean }) {
+export function PyPlayground({
+  starter,
+  filename = 'play.py',
+  prefetchPandas = false,
+  spark = false,
+}: {
+  starter: string;
+  filename?: string;
+  prefetchPandas?: boolean;
+  /** PySpark mode: the first run loads mini-Spark (about 3 MB of wheels plus DuckDB) and gives the code a `spark` session */
+  spark?: boolean;
+}) {
   const [code, setCode] = useState(starter);
   const [out, setOut] = useState<RunOutput | null>(null);
   const [running, setRunning] = useState(false);
@@ -39,7 +50,7 @@ export function PyPlayground({ starter, filename = 'play.py', prefetchPandas = f
     setRunning(true);
     try {
       // pandas lessons: the import line below would load it anyway, this only makes the wait visible in one place
-      setOut(await runPythonProblem(prefetchPandas && !/import pandas/.test(code) ? `import pandas as pd\n${code}` : code, {}));
+      setOut(await runPythonProblem(prefetchPandas && !/import pandas/.test(code) ? `import pandas as pd\n${code}` : code, spark ? { spark: true } : {}));
     } finally {
       setRunning(false);
     }
@@ -49,6 +60,11 @@ export function PyPlayground({ starter, filename = 'play.py', prefetchPandas = f
   return (
     <div className="grid gap-3">
       {phase === 'loading' && (
+        <p role="status" className="text-sm text-t2">
+          {pythonProgressLabel(progress)}
+        </p>
+      )}
+      {spark && running && (
         <p role="status" className="text-sm text-t2">
           {pythonProgressLabel(progress)}
         </p>
