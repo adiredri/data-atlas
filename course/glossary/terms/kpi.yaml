@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'ה-KPI של מוצר העמלות הוא אחוז הסוכנים שקיבלו תשלום בזמן. **שני אזולאי** (Data Steward) כתבה את ההגדרה, **קרן חזן** (חשבת עמלות) היא הבעלים, ו**ליאור פרץ** (מנהל מוצר נתונים) מציג אותו בסקירה: 98.7% מול יעד של 99%.'
+example_cast:
+- shani-azulay
+- keren-hazan
+- lior-peretz

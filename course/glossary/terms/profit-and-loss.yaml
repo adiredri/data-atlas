@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: בדוח רווח והפסד החודשי מצאה **רותם אשכנזי** (FP&A) שורת "ענן ותשתיות" שגדלה ב-12%. **טלי רגב** (FinOps) הסבירה שהגידול הוא ריצת backfill חד-פעמית של 90 יום ולא מגמה. רותם הוסיפה הערה לדוח כדי שההנהלה לא תקרא את זה כקצב חדש.
+example_cast:
+- rotem-ashkenazi
+- tali-regev

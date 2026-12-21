@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: 'ה-velocity של הצוות הוא 34 נקודות בספרינט. **נדב אשל** (מנהל הנדסה) ביקש להשוות בין צוות הדאטה לצוות הפורטל. **עינב להב** (Scrum Master) סירבה: הנקודות נקבעות לכל צוות לחוד, ולכן המספר מיועד לתכנון של הצוות עצמו.'
+example_cast:
+- nadav-eshel
+- einav-lahav

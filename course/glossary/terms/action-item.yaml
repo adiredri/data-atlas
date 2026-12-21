@@ -17,3 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בתחקיר התקלה אחרי ריצה שנתקעה ב-20:40 רשמה **עינב להב** (Scrum Master) פעולה אחת בלבד: "להוסיף התראה כשחסר `_SUCCESS` בתיקיית הקליטה". הבעלים הוא **דניאל עופר** (DevOps/SRE) והתאריך הוא סוף הספרינט הבא. פעולה בלי בעלים ובלי תאריך הייתה נשארת בסיכום ולא נעשית.'
+example_cast:
+- einav-lahav
+- daniel-ofer

@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: לקראת הדיווח לפי IFRS 17 ביקש **אבי טל** (בקר) נתוני פוליסה ברמת חוזה, כולל תאריך תחילה וסיום. **ליאת בן־דוד** (ארכיטקטית נתונים) בדקה אילו שדות כבר קיימים ב-Silver של מערכת הפוליסות וגילתה שחסר תאריך סיום מקורי. הפער נכנס ל-backlog.
+example_cast:
+- avi-tal
+- liat-ben-david

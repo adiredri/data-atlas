@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בליטוש הסכימו **ליאור פרץ** ו**מתן ברק** על הגדרת מוכנות: כרטיס נכנס לספרינט רק אם יש בעלים עסקי, דוגמת קלט ופלט ותלות מקור ידועה. הגדרת הסיום כוללת בדיקות שעברו, עדכון החוזה ושורה ב-data dictionary לכל טבלת Gold חדשה. **עינב להב** (Scrum Master) ראתה ברטרו ירידה בכרטיסים שחזרו מהבדיקות.'
+example_cast:
+- lior-peretz
+- matan-barak
+- einav-lahav

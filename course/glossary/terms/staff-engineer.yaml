@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'אחרי שקודם לדרגת Staff, לא קיבל **מתן ברק** (מהנדס דאטה) צוות. **תמר גולדמן** (CTO) ביקשה ממנו להוביל החלטה שחוצה צוותים: חוזי נתונים בין צד השרת לדאטה. הוא כתב ADR, ניהל את סקירת התכנון והעביר את המימוש לצוותים.'
+example_cast:
+- matan-barak
+- tamar-goldman

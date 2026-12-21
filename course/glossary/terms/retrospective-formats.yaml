@@ -27,3 +27,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: 'אחרי שלוש רטרוספקטיבות ברצף בפורמט Start-Stop-Continue בחרה **עינב להב** (Scrum Master) בפורמט ארבע ה-L: מה אהבנו, מה למדנו, מה חסר ולמה התגעגענו. **הדס לוין** (מהנדסת דאטה) כתבה בעמודת "חסר" שאין סביבת בדיקה, וזה נכנס כפעולה לספרינט.'
+example_cast:
+- einav-lahav
+- hadas-levin

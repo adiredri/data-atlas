@@ -23,3 +23,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: 'בפרויקט המעבר נקבע מה קבוע: תקציב ואבני דרך שמאשרת ועדת ההיגוי. מה גמיש: סדר הסיפורים בכל ספרינט. **עינב להב** (Scrum Master) מריצה ספרינטים של שבועיים, ו**תומר פישר** (מנהל פרויקט) מדווח לוועדה פעם בחודש. **אורלי שרעבי** כתבה את הכללים בעמוד אחד.'
+example_cast:
+- einav-lahav
+- tomer-fisher
+- orly-sharabi

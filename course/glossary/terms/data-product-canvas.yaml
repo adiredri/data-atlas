@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בליטוש מילא **ליאור פרץ** (מנהל מוצר נתונים) קנבס עבור `reconciliation_report`: הצרכנים הם **קרן חזן** ו-**אבי טל**, הצורך הוא למצוא BREAK עד 09:00, והמקורות הם מנוע העמלות ו-`fact_payments`. מדד ההצלחה: אחוז שורות `MATCHED` מעל 99%. הבעלים: ליאור.'
+example_cast:
+- lior-peretz
+- keren-hazan
