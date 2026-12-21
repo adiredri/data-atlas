@@ -20,3 +20,9 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) ביקש להעלות נקודת קצה לשירות מודל מחוץ ל-Unity Catalog. ועדת הארכיטקטורה, **תמר גולדמן** (CTO), **ליאת בן־דוד** ו**יעל דיין** (CISO), אישרה בתנאי: רישום המודל ב-Unity Catalog וגישה רק דרך קבוצה ייעודית. ההחלטה נרשמה ב-ADR ושי חזר לביקורת אחרי 30 יום.'
+example_cast:
+- shai-cohen
+- tamar-goldman
+- liat-ben-david
+- yael-dayan

@@ -20,3 +20,9 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'ל**שינוי בהגדרת chargeback** הכין **אלון דגן** (PMO) טבלת RACI: **שני אזולאי** (Data Steward) מבצעת, **עידו מלכה** אחראי סופית, **נועה שפירא** (CFO) מתייעצים איתה, והסוכנויות מעודכנות. כשהתברר שלא הייתה התייעצות עם כספים, נעצר השינוי עד שנועה אישרה.'
+example_cast:
+- alon-dagan
+- shani-azulay
+- ido-malka
+- noa-shapira

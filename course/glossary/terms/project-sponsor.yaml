@@ -25,3 +25,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**רון אברהמי** (COO) הוא נותן החסות של פרויקט המעבר. הוא חתם על האמנה ושחרר מהנדס מצוות אחר כשהפרויקט נתקע על כוח אדם. **תומר פישר** (מנהל פרויקט) ניהל את התכנית היומיומית, והחלטות הסלמה הלכו לרון.'
+example_cast:
+- ron-avrahami
+- tomer-fisher

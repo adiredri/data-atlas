@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יובל נבון** (אנליסט עסקי) כתב מסמך דרישות עסקיות בן שלושה עמודים: "סוכנויות צריכות לראות את החזרי העמלה שלהן עד 09:00 ביום התשלום". **נועה שפירא** (CFO) חתמה עליו, ורק אחר כך בדק **ליאור פרץ** (מנהל מוצר נתונים) אם `payment_run_summary` מספיקה. המסמך לא כלל שם של טבלה.'
+example_cast:
+- yuval-navon
+- noa-shapira
+- lior-peretz

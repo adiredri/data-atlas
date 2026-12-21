@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: 'בתכנון הספרינט הציג **ליאור פרץ** (מנהל מוצר נתונים) יעד: "סוכן רואה למה התשלום קטן". **עינב להב** (Scrum Master) הזכירה שה-velocity הממוצע הוא 34 נקודות והצוות לקח 32. אחרי התכנון נשארו ארבעה סיפורים בספרינט ושלושה ב-backlog.'
+example_cast:
+- lior-peretz
+- einav-lahav

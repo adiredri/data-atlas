@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: אחרי שדוח הדירוג הציג פעם אחת נתוני אתמול בלי אזהרה, התחילה **נועה שפירא** (CFO) לבדוק כל מספר באקסל. **גיל נחום** (מפתח BI) הוסיף לראש הדשבורד פס סטטוס מ-`pipeline_health` (OK, WARN, STALE או FAILING). אחרי חודש בלי הפתעות היא הפסיקה לבדוק.
+example_cast:
+- noa-shapira
+- gil-nahum

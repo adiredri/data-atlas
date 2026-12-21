@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: סוכן פנה לתמיכה בנוגע לפוליסה POL-10482. **הילה פרידמן** (נציגת תמיכה) ראתה שהיא במצב `Active` ושהעמלה על המכירה שולמה. **קרן חזן** (חשבת עמלות) הוסיפה שבפוליסה לא היה ביטול, ולכן אין chargeback. הסוכן קיבל הסבר בשיחה אחת.
+example_cast:
+- hila-friedman
+- keren-hazan
