@@ -1,0 +1,33 @@
+id: recursion
+en: Recursion
+he: רקורסיה
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- recursive
+- recursive function
+- רקורסיבי
+- recursion depth
+short: פונקציה שפותרת בעיה על ידי קריאה לעצמה על גרסה קטנה יותר של אותה בעיה, עד תנאי עצירה. כל קריאה תופסת מקום
+  במחסנית, ובפייתון העומק מוגבל כברירת מחדל ל-1,000.
+long: null
+lessons:
+- m60-l8
+see:
+- stack-data-structure
+- tree-traversal
+- dynamic-programming
+- recursive-cte
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליהי פלד** (מהנדסת Backend) קיבלה מאירוע CRM מטען JSON מקונן, ו-**מתן ברק** (מהנדס דאטה) כתב פונקציה
+  שמשטחת אותו: אם ערך הוא מילון, היא קוראת לעצמה על המילון הפנימי עם קידומת של שם המפתח. הוא הוסיף תנאי עצירה על
+  ערך שאינו מילון ובדיקה על עומק של 50 רמות, רחוק מהמגבלה של 1,000.'
+example_cast:
+- lihi-peled
+- matan-barak

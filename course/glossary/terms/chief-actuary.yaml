@@ -11,7 +11,8 @@ aliases:
 - appointed actuary
 short: 'אקטואר ראשי: אחראי על המודלים שמעריכים סיכון, תמחור ועתודות, ועל חתימת הדוחות האקטואריים.'
 long: null
-lessons: []
+lessons:
+- m72-l9
 see:
 - risk-based-capital
 - chief-underwriting-officer

@@ -11,7 +11,8 @@ aliases:
 - board materials
 short: 'חבילת חומרים שהדירקטורים מקבלים לפני ישיבה: דוחות, החלטות לאישור וסיכום סיכונים.'
 long: null
-lessons: []
+lessons:
+- m72-l2
 see:
 - board-meeting
 - executive-summary

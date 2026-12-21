@@ -1,0 +1,84 @@
+id: alg-052
+lang: python
+title_he: אורך המסלול הקצר ביותר בגרף
+difficulty: medium
+topics:
+- bfs
+- queue-data-structure
+- time-complexity
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  from collections import deque
+starter: |
+  def shortest_path_len(edges, source, target):
+      ...
+python_epilogue: |
+  edges = [("a", "b"), ("b", "c"), ("a", "d"), ("d", "c"), ("c", "e"), ("x", "y")]
+  pairs = [("a", "e"), ("a", "a"), ("e", "a"), ("a", "y"), ("b", "e"), ("q", "q"), ("q", "a")]
+  result = [{"from": s, "to": t, "hops": shortest_path_len(edges, s, t)} for s, t in pairs]
+prompt: גרף מכוון בלתי ממושקל נתון כרשימת קשתות. כתבו `shortest_path_len(edges, source, target)` שמחזירה
+  את מספר הקשתות במסלול הקצר ביותר מ-`source` ל-`target`, או `-1` אם אין מסלול. מסלול מצומת לעצמו הוא
+  0, גם אם הצומת אינו מופיע בקשתות. `deque` כבר מיובא.
+hints:
+- BFS מוצא מסלולים קצרים ביותר בגרף בלתי ממושקל.
+- שומרים מרחק לכל צומת שביקרנו בו, ומחפשים את ה-`target` תוך כדי.
+- מחזירים את המרחק ברגע שפוגשים את היעד בהוצאה מהתור.
+solution: |
+  def shortest_path_len(edges, source, target):
+      if source == target:
+          return 0
+      graph = {}
+      for a, b in edges:
+          graph.setdefault(a, []).append(b)
+      dist = {source: 0}
+      queue = deque([source])
+      while queue:
+          node = queue.popleft()
+          for nxt in graph.get(node, []):
+              if nxt not in dist:
+                  dist[nxt] = dist[node] + 1
+                  if nxt == target:
+                      return dist[nxt]
+                  queue.append(nxt)
+      return -1
+expected:
+  columns:
+  - from
+  - to
+  - hops
+  rows:
+  - - a
+    - e
+    - 3
+  - - a
+    - a
+    - 0
+  - - e
+    - a
+    - -1
+  - - a
+    - y
+    - -1
+  - - b
+    - e
+    - 2
+  - - q
+    - q
+    - 0
+  - - q
+    - a
+    - -1
+compare:
+  mode: ordered
+explanation: 'BFS מבקר את הצמתים לפי מרחק עולה, ולכן הביקור הראשון ביעד הוא הקצר ביותר. `O(V + E)`. ב-DFS
+  אין ערובה כזו. בגרף ממושקל משתמשים ב-Dijkstra עם ערימה. השימוש בנתונים: מספר הקפיצות בין שתי טבלאות
+  ב-lineage, או דרגת הפרדה בין שני אנשים בגרף חברים.'
+interviewer_checks: בודקים שהמועמד מסביר למה BFS ולא DFS, ושהוא מטפל במקרה של אותו צומת ושל יעד שאינו
+  ניתן להגעה.
+lessons:
+- m60-l9
+verified: '2026-12-21'
+status: ready

@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: הכנה מראש של מחליפים לתפקידי מפתח כדי שהארגון ימשיך לתפקד אם בעל התפקיד עוזב.
 long: null
-lessons: []
+lessons:
+- m72-l7
 see:
 - talent-management
 - leadership-pipeline

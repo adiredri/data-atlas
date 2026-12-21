@@ -1,0 +1,34 @@
+id: top-k-problem
+en: Top-K problem
+he: בעיית Top-K
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- top k
+- top-k
+- k largest
+- nlargest
+- K הגדולים ביותר
+short: 'מציאת K הערכים הגדולים ביותר מתוך N בלי למיין הכול: מחזיקים ערימה בגודל K ומעדכנים אותה תוך כדי סריקה, כך
+  שהעלות היא O(n log k) והזיכרון O(k).'
+long: null
+lessons:
+- m60-l7
+see:
+- heap-data-structure
+- priority-queue
+- ranking
+- window-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רותם אשכנזי** (אנליסטית תכנון פיננסי) ביקשה לקראת ה-QBR את 10 הסוכנים עם העמלה הגבוהה ביותר מתוך 4,000.
+  **הדס לוין** (מהנדסת דאטה) לא מיינה את כולם: היא החזיקה ערימה בגודל 10 ועברה פעם אחת על הרשימה, וכל סוכן שחדר
+  לערימה הוציא את הקטן ביותר.'
+example_cast:
+- rotem-ashkenazi
+- hadas-levin

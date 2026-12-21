@@ -1,0 +1,54 @@
+id: alg-014
+lang: python
+title_he: הסוכנים הפעילים ביותר
+difficulty: easy
+topics:
+- hash-table
+- collections-module
+- sorting-key
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def top_agents(events, k):
+      ...
+python_epilogue: |
+  events = ["ag3", "ag1", "ag2", "ag1", "ag3", "ag1", "ag2", "ag4", "ag3"]
+  result = [{"agent": a, "events": c} for a, c in top_agents(events, 3)]
+prompt: קיבלתם רשימת אירועים, בכל אחד מזהה סוכן. כתבו `top_agents(events, k)` שמחזירה רשימה של `k` זוגות
+  `(סוכן, מספר אירועים)` מהסוכן הפעיל ביותר לפחות פעיל. בשוויון מסדרים לפי מזהה הסוכן בסדר עולה, כך שהתוצאה
+  דטרמיניסטית.
+hints:
+- ספרו עם `Counter`, או עם מילון ו-`get`.
+- '`Counter.most_common` לא מבטיחה סדר קבוע בשוויון לפי מזהה.'
+- מיינו את `counts.items()` לפי מפתח `(-ספירה, מזהה)` וחתכו `k`.
+solution: |
+  from collections import Counter
+
+  def top_agents(events, k):
+      counts = Counter(events)
+      ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+      return ranked[:k]
+expected:
+  columns:
+  - agent
+  - events
+  rows:
+  - - ag1
+    - 3
+  - - ag3
+    - 3
+  - - ag2
+    - 2
+compare:
+  mode: ordered
+explanation: הספירה `O(n)` והמיון `O(m log m)` כש-`m` הוא מספר הסוכנים השונים. אפשר לשפר ל-`O(m log k)`
+  עם ערימה כשרק `k` קטן מעניין אותנו. מפתח מיון עם מינוס הופך את הסדר היורד בלי `reverse`, וכך שוויון
+  נפתר בסדר העולה של המזהה.
+interviewer_checks: בודקים שהמועמד מקבע את סדר השוויון במפורש, ושהוא יודע להציע ערימה כש-`k` קטן בהרבה
+  מ-`m`.
+lessons:
+- m60-l3
+verified: '2026-12-21'
+status: ready

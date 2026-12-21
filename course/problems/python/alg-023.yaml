@@ -1,0 +1,67 @@
+id: alg-023
+lang: python
+title_he: כמה ערכים בטווח
+difficulty: medium
+topics:
+- binary-search
+- sorting-key
+- time-complexity
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  from bisect import bisect_left, bisect_right
+starter: |
+  def count_in_range(sorted_values, lo, hi):
+      ...
+python_epilogue: |
+  data = [2, 4, 4, 4, 8, 10, 10, 15]
+  queries = [(4, 10), (3, 3), (0, 100), (10, 4), (16, 20), (4, 4)]
+  result = [{"lo": a, "hi": b, "count": count_in_range(data, a, b)} for a, b in queries]
+prompt: ברשימה ממוינת, כתבו `count_in_range(sorted_values, lo, hi)` שמחזירה כמה ערכים `v` מקיימים `lo
+  <= v <= hi` (שני הקצוות כלולים), ב-`O(log n)` לשאילתה. אם `lo > hi` התשובה 0. `bisect_left` ו-`bisect_right`
+  כבר מיובאות.
+hints:
+- מספר הערכים קטנים מ-`lo` הוא `bisect_left(data, lo)`.
+- מספר הערכים קטנים או שווים ל-`hi` הוא `bisect_right(data, hi)`.
+- התשובה היא ההפרש, ולא פחות מאפס.
+solution: |
+  def count_in_range(sorted_values, lo, hi):
+      if lo > hi:
+          return 0
+      return bisect_right(sorted_values, hi) - bisect_left(sorted_values, lo)
+expected:
+  columns:
+  - lo
+  - hi
+  - count
+  rows:
+  - - 4
+    - 10
+    - 6
+  - - 3
+    - 3
+    - 0
+  - - 0
+    - 100
+    - 8
+  - - 10
+    - 4
+    - 0
+  - - 16
+    - 20
+    - 0
+  - - 4
+    - 4
+    - 3
+compare:
+  mode: ordered
+explanation: שני חיפושים בינאריים נותנים `O(log n)` לשאילתה אחרי מיון חד-פעמי `O(n log n)`. זה עדיף על
+  מעבר מלא כשיש הרבה שאילתות על אותה רשימה. הבדיקה `lo > hi` מונעת מספר שלילי. השילוב של שני הצדדים (שמאל
+  לקצה התחתון, ימין לקצה העליון) הוא הדפוס לטווחים סגורים.
+interviewer_checks: בודקים שהמועמד בוחר נכון בין שמאל לימין לכל קצה, ובודק את מקרה `lo > hi`.
+lessons:
+- m60-l4
+verified: '2026-12-21'
+status: ready

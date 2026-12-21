@@ -1,0 +1,63 @@
+id: alg-035
+lang: python
+title_he: חישוב ביטוי בכתיב פולני הפוך
+difficulty: medium
+topics:
+- stack-data-structure
+- python-list
+- time-complexity
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def eval_rpn(tokens):
+      ...
+python_epilogue: |
+  cases = [["2", "1", "+", "3", "*"], ["4", "13", "5", "/", "+"], ["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"], ["7"], ["7", "-2", "/"], ["-7", "2", "/"]]
+  result = [eval_rpn(c) for c in cases]
+prompt: ביטוי ב-RPN (כתיב פולני הפוך) מקבל קודם את האופרנדים ואז את האופרטור, למשל `["2", "1", "+", "3",
+  "*"]` הוא `(2 + 1) * 3 = 9`. כתבו `eval_rpn(tokens)` שמחשבת ביטוי עם `+ - * /`. החילוק הוא חילוק שלמים
+  שמעגל לכיוון אפס (`-7 / 2` נותן `-3`). הקלט תקין.
+hints:
+- 'מחסנית של מספרים: מספר נדחף, אופרטור מוציא שני אופרנדים ודוחף את התוצאה.'
+- 'האופרנד הראשון שמוצאים הוא הימני: `b = pop()`, ואז `a = pop()`.'
+- 'לעיגול לכיוון אפס: `int(a / b)` במקום `a // b`.'
+solution: |
+  def eval_rpn(tokens):
+      stack = []
+      for t in tokens:
+          if t in ("+", "-", "*", "/"):
+              b = stack.pop()
+              a = stack.pop()
+              if t == "+":
+                  stack.append(a + b)
+              elif t == "-":
+                  stack.append(a - b)
+              elif t == "*":
+                  stack.append(a * b)
+              else:
+                  stack.append(int(a / b))
+          else:
+              stack.append(int(t))
+      return stack[0]
+expected:
+  columns:
+  - value
+  rows:
+  - - 9
+  - - 6
+  - - 22
+  - - 7
+  - - -3
+  - - -3
+compare:
+  mode: ordered
+explanation: מחסנית מחליפה סוגריים ועדיפויות, ולכן RPN הוא הצורה שמחשבונים ומהדרים מעדיפים. `O(n)` זמן.
+  החילוק של פייתון `//` מעגל כלפי מינוס אינסוף, ולכן `-7 // 2 == -4`, וצריך `int(a / b)` לעיגול לכיוון
+  אפס. סדר האופרנדים חשוב לחיסור ולחילוק. זה הבסיס לפרסור של ביטויי חישוב בכלי BI.
+interviewer_checks: בודקים שהמועמד שם לב לסדר האופרנדים ולעיגול של חילוק שלילי.
+lessons:
+- m60-l6
+verified: '2026-12-21'
+status: ready

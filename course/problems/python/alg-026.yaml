@@ -1,0 +1,73 @@
+id: alg-026
+lang: python
+title_he: חיפוש במערך ממוין שסובב
+difficulty: hard
+topics:
+- binary-search
+- time-complexity
+- python-list
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def search_rotated(a, x):
+      ...
+python_epilogue: |
+  data = [15, 18, 21, 3, 5, 8, 11]
+  result = [{"x": x, "index": search_rotated(data, x)} for x in [15, 21, 3, 11, 4, 100]] + [{"x": 1, "index": search_rotated([], 1)}, {"x": 5, "index": search_rotated([5], 5)}]
+prompt: רשימה ממוינת בסדר עולה וללא כפילויות סובבה בנקודה לא ידועה, למשל `[15, 18, 21, 3, 5, 8, 11]`.
+  כתבו `search_rotated(a, x)` שמחזירה את האינדקס של `x`, או `-1` אם אינו קיים, ב-`O(log n)`.
+hints:
+- בכל חיפוש בינארי, לפחות חצי אחד של הטווח ממוין.
+- אם `a[lo] <= a[mid]` החצי השמאלי ממוין, אחרת הימני.
+- בודקים אם `x` נופל בתוך החצי הממוין, ואם כן מצמצמים אליו. אחרת אל החצי השני.
+solution: |
+  def search_rotated(a, x):
+      lo, hi = 0, len(a) - 1
+      while lo <= hi:
+          mid = (lo + hi) // 2
+          if a[mid] == x:
+              return mid
+          if a[lo] <= a[mid]:
+              if a[lo] <= x < a[mid]:
+                  hi = mid - 1
+              else:
+                  lo = mid + 1
+          else:
+              if a[mid] < x <= a[hi]:
+                  lo = mid + 1
+              else:
+                  hi = mid - 1
+      return -1
+expected:
+  columns:
+  - x
+  - index
+  rows:
+  - - 15
+    - 0
+  - - 21
+    - 2
+  - - 3
+    - 3
+  - - 11
+    - 6
+  - - 4
+    - -1
+  - - 100
+    - -1
+  - - 1
+    - -1
+  - - 5
+    - 0
+compare:
+  mode: ordered
+explanation: 'החיפוש הבינארי לא דורש שכל הרשימה ממוינת, אלא שאפשר להחליט בכל צעד איזה חצי להשליך. בסיבוב
+  תמיד יש חצי ממוין אחד, ובו בודקים אם `x` נמצא. עם כפילויות הטענה נשברת (`a[lo] == a[mid]` לא קובע) והסיבוכיות
+  יורדת ל-`O(n)` במקרה הגרוע. אנלוגיה: מחיצות של טבלה שהוחלפו (rotation) או לוג מעגלי שנכתב מחדש.'
+interviewer_checks: בודקים שהמועמד מזהה את החצי הממוין בכל צעד, ושהוא מעלה מעצמו את בעיית הכפילויות.
+lessons:
+- m60-l4
+verified: '2026-12-21'
+status: ready

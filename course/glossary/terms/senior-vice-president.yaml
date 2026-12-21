@@ -10,7 +10,8 @@ aliases:
 - SVP
 short: דרג מעל VP, בארגונים גדולים, שאחראי על קבוצת תחומים או חטיבה שלמה.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - vice-president
 - executive-vice-president

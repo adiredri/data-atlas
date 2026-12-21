@@ -1,0 +1,28 @@
+id: asana
+en: Asana
+he: Asana
+kind: tool
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- אסנה
+short: 'כלי לניהול משימות ופרויקטים שמתאים גם לצוותים עסקיים: משימות עם בעלים ותאריך יעד, סעיפים (sections), תצוגות רשימה, לוח וציר זמן, ואוטומציות פשוטות.'
+long: null
+lessons:
+- m74-l1
+see:
+- monday-com
+- trello
+- jira
+- roadmap
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בהצעה שהכינה **אורלי שרעבי** (מנהלת תוכנית) לניהול הטמעת הכלים, כל שלב הוא סעיף בפרויקט Asana: משימות עם בעלים ותאריך יעד, ותצוגת ציר זמן שמראה אילו משימות תלויות זו בזו. **רותם אשכנזי** (FP&A) ואנשי הכספים רואים רק את הסעיפים שלהם, כך שאינם צריכים להיכנס ל-Jira של המפתחים. ב-steerco החודשי **אלון דגן** מציג את אותה תצוגה בלי להכין מצגת.'
+example_cast:
+- orly-sharabi
+- rotem-ashkenazi
+- alon-dagan

@@ -1,0 +1,65 @@
+id: alg-021
+lang: python
+title_he: שיוך דרגה לפי ספים עם bisect
+difficulty: easy
+topics:
+- binary-search
+- python-list
+- sorting-key
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  from bisect import bisect_right
+starter: |
+  def tier_of(premium, thresholds, labels):
+      ...
+python_epilogue: |
+  thresholds = [1000, 5000, 20000]
+  labels = ["bronze", "silver", "gold", "platinum"]
+  premiums = [0, 999, 1000, 4999, 5000, 19999, 20000, 150000]
+  result = [{"premium": p, "tier": tier_of(p, thresholds, labels)} for p in premiums]
+prompt: הספים `thresholds` ממוינים בסדר עולה, ויש תווית אחת יותר מספים. פרמיה קטנה מהסף הראשון היא `labels[0]`,
+  פרמיה שווה לסף הראשון או גדולה ממנו וקטנה מהשני היא `labels[1]`, וכן הלאה. כתבו `tier_of(premium, thresholds,
+  labels)` ב-`O(log n)`, בעזרת `bisect_right` (כבר מיובאת).
+hints:
+- '`bisect_right(thresholds, x)` מחזירה כמה ספים קטנים או שווים ל-`x`.'
+- זה בדיוק האינדקס של התווית.
+- מחזירים `labels[bisect_right(thresholds, premium)]`.
+solution: |
+  def tier_of(premium, thresholds, labels):
+      return labels[bisect_right(thresholds, premium)]
+expected:
+  columns:
+  - premium
+  - tier
+  rows:
+  - - 0
+    - bronze
+  - - 999
+    - bronze
+  - - 1000
+    - silver
+  - - 4999
+    - silver
+  - - 5000
+    - gold
+  - - 19999
+    - gold
+  - - 20000
+    - platinum
+  - - 150000
+    - platinum
+compare:
+  mode: ordered
+explanation: '`bisect_right` מחזירה את נקודת ההכנסה מימין לערכים שווים, ולכן ערך ששווה בדיוק לסף נופל
+  בדרגה הגבוהה. עם `bisect_left` היה נופל בדרגה הנמוכה, וזו הטעות הנפוצה בגבולות. חיפוש בינארי עולה `O(log
+  n)` לעומת `O(n)` של שרשרת `if`, אבל לרוב ההבדל זניח כשיש מעט ספים. היתרון האמיתי הוא שהקוד כולו נתונים
+  ולא לוגיקה.'
+interviewer_checks: בודקים שהמועמד מכריע נכון בין `bisect_left` ל-`bisect_right` לפי הגדרת הגבול (כולל
+  או לא), ושהוא מחזיק את הספים כנתון ולא כקוד.
+lessons:
+- m60-l4
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,32 @@
+id: time-complexity
+en: Time complexity
+he: סיבוכיות זמן
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- time complexity
+- סיבוכיות זמן ריצה
+- runtime complexity
+short: כמה פעולות אלגוריתם מבצע כפונקציה של גודל הקלט n, בלי לספור שניות. מתארים את קצב הגידול, למשל O(n) או O(n
+  log n), ובדרך כלל את המקרה הגרוע.
+long: null
+lessons:
+- m60-l1
+see:
+- big-o
+- space-complexity
+- amortized-analysis
+- data-skew
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) התאים 52,000 תשלומים ל-4,000 סוכנים בלולאה מקוננת, ובבדיקה על דוגמה קטנה הכול
+  עבר מהר. **רעות אלפסי** (Tech Lead) חישבה בסקירת הקוד שזה כ-208 מיליון השוואות בריצת 20:00, ושהזמן גדל עם מכפלת
+  שני הגדלים. מתן הכניס את הסוכנים למילון לפי `agent_id`, וכל תשלום נבדק בפעולה אחת.'
+example_cast:
+- matan-barak
+- reut-alfasi
