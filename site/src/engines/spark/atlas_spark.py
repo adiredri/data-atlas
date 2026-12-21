@@ -35,6 +35,7 @@ from sqlglot import exp, parse_one
 
 from sqlframe.base import types as _types
 from sqlframe.base.column import Column as _BaseColumn
+from sqlframe.base.operations import Operation, operation
 from sqlframe.duckdb import functions as _sf_functions
 from sqlframe.duckdb import (
     Column,
@@ -805,12 +806,32 @@ def _select_keeps_case(orig):
     return _keep_wrapped(select, orig)
 
 
+def _pivot_keeps_case(df):
+    """sqlframe writes the pivot output as unquoted aliases, which SQL generation lower-cases: `New Business`
+    would then come back as `new business` from collect() and could not be renamed. Quote them, case kept."""
+    names = list(df.columns)
+    expression = df.expression.copy()
+    if len(names) != len(expression.expressions):
+        return df
+    projections = []
+    for projection, name in zip(expression.expressions, names):
+        inner = projection.this if isinstance(projection, exp.Alias) else projection
+        alias = exp.Alias(this=inner.copy(), alias=_case_sensitive_ident(name))
+        alias._meta = {"display_name": name}
+        projections.append(alias)
+    expression.set("expressions", projections)
+    result = df.copy(expression=expression)
+    # the spelling must survive later CTE steps, where sqlframe reads it from this mapping
+    result.display_name_mapping.update({df.session._normalize_string(n): n for n in names})
+    return result
+
+
 def _group_keeps_case(method: str, orig):
     @functools.wraps(orig)
     def wrapper(self, *args, **kwargs):
         res = orig(self, *args, **kwargs)
         if getattr(self, "pivot_col", None) is not None:
-            return res
+            return _pivot_keeps_case(res)
         keys = [_arg_name(c) for c in getattr(self, "group_by_cols", [])]
         if method == "count":
             expected = keys + ["count"]
@@ -848,12 +869,13 @@ def _fillna_typed(orig):
     def fillna(self, value, subset=None):
         if value is None:
             raise IllegalArgumentException("value should be a float, int, string, bool or dict")
-        fields = {f.name.lower(): f for f in self.schema.fields}
+        # schema field names of columns with a space come back wrapped in backticks
+        fields = {f.name.strip("`").lower(): f for f in self.schema.fields}
         kinds = {k: f.dataType for k, f in fields.items()}
         if isinstance(value, dict):
             pairs = dict(value)
         else:
-            cols = [subset] if isinstance(subset, str) else list(subset) if subset else [f.name for f in self.schema.fields]
+            cols = [subset] if isinstance(subset, str) else list(subset) if subset else [f.name.strip("`") for f in self.schema.fields]
             pairs = {c: value for c in cols}
         pairs = {c: v for c, v in pairs.items() if c.lower() in kinds and _fill_compatible(v, kinds[c.lower()])}
         # coalesce per column (sqlframe's own fillna builds a CASE that a later filter() evaluates against the old column)
@@ -863,7 +885,8 @@ def _fillna_typed(orig):
             lit = _sf_functions.lit(v)
             if isinstance(f.dataType, _NUMERIC):
                 lit = lit.cast(f.dataType.simpleString())
-            res = res.withColumn(f.name, _sf_functions.coalesce(_sf_functions.col(f.name), lit))
+            name = f.name.strip("`")
+            res = res.withColumn(name, _sf_functions.coalesce(_sf_functions.col(exp.column(name, quoted=True)), lit))
         return res
 
     return _keep_wrapped(fillna, orig)
@@ -1339,8 +1362,9 @@ def _build_functions_module(session_getter) -> types.ModuleType:
         return F.lit("").alias("input_file_name()")
 
     def explode_outer(col):
-        name = col if isinstance(col, str) else col.alias_or_name
-        return F.explode(F.expr(f"CASE WHEN {name} IS NULL OR len({name}) = 0 THEN [NULL] ELSE {name} END")).alias("col")
+        # built from the column itself, not from its name: `split(tags, ",")` is an expression, not a column
+        c = F.col(col) if isinstance(col, str) else col
+        return F.explode(F.when(c.isNull() | (F.size(c) == 0), F.array(F.lit(None))).otherwise(c)).alias("col")
 
     def call_udf(udfName, *cols):
         return _sf_functions.call_function(udfName, *cols)
@@ -1513,10 +1537,95 @@ def _patch_column_alias() -> None:
             cls.alias = alias
 
 
+_using_joins = 0
+_FULL_OR_RIGHT = {"full", "outer", "fullouter", "right", "rightouter"}
+
+
+def _patch_using_join() -> None:
+    """full / right join on column names: the key is `coalesce(left, right)`, which sqlframe loses at the next step
+    (it resolves the name against the left table again, so a right-only key turns into null). Materialise the join."""
+    original = DuckDBDataFrame.join
+
+    def join(self, other, on=None, how="inner", **kwargs):
+        global _using_joins
+        out = original(self, other, on, how, **kwargs)
+        keys = [on] if isinstance(on, str) else on
+        if str(how).lower().replace("_", "") in _FULL_OR_RIGHT and keys and all(isinstance(k, str) for k in keys):
+            _using_joins += 1
+            return out.alias(f"atlas_using_{_using_joins}")
+        return out
+
+    DuckDBDataFrame.join = _keep_wrapped(join, original)
+
+
+def _patch_column_lookup() -> None:
+    """Spark matches column names case-insensitively. sqlframe lower-cases the name it looks for but not the
+    (case-kept) column it compares with, so `withColumn` added a duplicate of `Total` and renaming it failed."""
+
+    original = DuckDBDataFrame.withColumns.__wrapped__
+
+    def withColumns(self, *colsMap):
+        # after sqlframe moves a step into a CTE, `columns` is lower-cased and the real spelling is in the mapping
+        columns = [self.display_name_mapping.get(c, c).strip("`") for c in self.columns]
+        new = list(colsMap[0]) if len(colsMap) == 1 else []
+        if all(n == n.lower() and n.isidentifier() for n in columns + new):
+            return original(self, *colsMap)  # sqlframe is right for plain lower-case names
+        names = [n.lower() for n in columns]
+        exprs = [_alias(_sf_functions.col(exp.column(n, quoted=True)), n) for n in columns]
+        for name, value in colsMap[0].items():
+            item = _alias(self._ensure_and_normalize_col(value), name)
+            if name.lower() in names:
+                exprs[names.index(name.lower())] = item
+            else:
+                names.append(name.lower())
+                exprs.append(item)
+        result = self.select.__wrapped__(self, *exprs)
+        result.display_name_mapping.update({self.session._normalize_string(n): n for n in colsMap[0]})
+        return result
+
+    def _rename_columns(self, cols_map, raise_on_missing):
+        """sqlframe's own in-place rename, matching without case. Spark: renaming a missing column does nothing."""
+        df = self
+        if df.last_op == Operation.INIT:
+            df = df._convert_leaf_to_cte()
+            df.last_op = Operation.NO_OP
+        if Operation.SELECT < df.last_op:
+            df = df._convert_leaf_to_cte()
+        expression = df.expression.copy()
+        outer = expression.find(exp.Select)
+        wanted = {k.lower(): v for k, v in cols_map.items()}
+        updates = {}
+        for i, projection in enumerate(outer.expressions if outer else []):
+            new_name = wanted.get(projection.alias_or_name.lower())
+            if new_name is None:
+                continue
+            inner = projection.this if isinstance(projection, exp.Alias) else projection
+            alias = exp.Alias(this=inner.copy(), alias=_case_sensitive_ident(new_name))
+            alias._meta = {"display_name": new_name}
+            outer.expressions[i] = alias
+            updates[df.session._normalize_string(new_name)] = new_name
+        result = df.copy(expression=expression)
+        result.last_op = Operation.SELECT
+        result.display_name_mapping.update(updates)
+        return result
+
+    DuckDBDataFrame.withColumns = operation(Operation.SELECT)(withColumns)
+    lowered = DuckDBDataFrame.columns.fget
+
+    def columns(self):
+        # a step that moved into a CTE reports `total` for `Total`: show the spelling the column was given
+        return [self.display_name_mapping.get(c, c).strip("`") if c == c.lower() else c for c in lowered(self)]
+
+    DuckDBDataFrame.columns = property(columns)
+    DuckDBDataFrame._rename_columns = _rename_columns
+
+
 def _patch_once() -> None:
     if getattr(DuckDBDataFrame, "_atlas_patched", False):
         return
     _patch_types()
+    _patch_using_join()
+    _patch_column_lookup()
     _patch_column_alias()
     DuckDBDataFrame.show = _show
     DuckDBDataFrame.printSchema = _print_schema
