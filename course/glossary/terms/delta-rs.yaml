@@ -1,0 +1,33 @@
+id: delta-rs
+en: delta-rs
+he: delta-rs
+kind: tool
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- deltalake python
+- deltalake
+- delta rs
+- delta_rs
+short: מימוש של פרוטוקול Delta Lake בשפת Rust, עם חבילת פייתון `deltalake`. קורא וכותב טבלאות Delta בלי
+  Spark ובלי JVM.
+long: library/delta-rs.md
+example: '**איתן קורן** (מהנדס פלטפורמה) קרא בסקריפט את `fact_payments` בגרסה של יום חמישי עם `DeltaTable(path, version=...)`, בלי אשכול, ו**קרן חזן** (חשבת עמלות) קיבלה את הסכום לפני התשלום. הוא רשם ב-runbook שספירת קבצי Parquet בתיקייה לא נותנת את גודל הטבלה, כי קבצים שהוסרו נשארים עד `vacuum`.'
+example_cast:
+- eitan-koren
+- keren-hazan
+lessons:
+- m37-l7
+see:
+- delta-lake
+- transaction-log
+- apache-parquet
+- apache-spark
+- upsert
+- time-travel
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
