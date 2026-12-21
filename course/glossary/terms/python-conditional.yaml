@@ -17,3 +17,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בקוד של Gold בודק תנאי `if` אם `net_commission` נמוך מ-`PAYMENT_HOLD_THRESHOLD`, שהוא מינוס 500, ואז התשלום מסומן `Held`. **אבי טל** שאל מה קורה כשהערך בדיוק מינוס 500, ו**הדס לוין** הראתה שהתנאי חד ושהתשלום הזה יוצא. הם הוסיפו בדיקה לערך הגבול.'
+example_cast:
+- avi-tal
+- hadas-levin

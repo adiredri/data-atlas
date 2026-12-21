@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**עומרי קפלן** שאל איך אפשר לבדוק שינוי בעמודה בלי להפעיל את Databricks. **גלי צור** הראתה שקבצי ה-`jobs/` דקים וקוראים לפונקציות ב-`transformations`, ושאת הפונקציות בודקים על Spark מקומי עם קובץ קטן. הוא בדק את השינוי תוך דקות, בלי Job.'
+example_cast:
+- omri-kaplan
+- gali-tzur

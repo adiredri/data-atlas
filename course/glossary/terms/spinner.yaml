@@ -1,0 +1,28 @@
+id: spinner
+en: Spinner
+he: מחוון טעינה
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- loading spinner
+- loader
+- activity indicator
+- ספינר
+short: אייקון מסתובב שמראה שמשהו בתהליך. מתאים לפעולות קצרות או כשלא ידוע כמה זמן ייקח, ולא לתוכן שמבנהו ידוע.
+long: null
+lessons:
+- m81-l2
+see:
+- skeleton-loader
+- optimistic-ui
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בלחיצה על ייצוא ל-Excel מופיע ספינר בכפתור עצמו עד שהקובץ מוכן. **עומרי קפלן** (מפתח Backend) מדד שהייצוא נמשך בין שתיים לשמונה שניות, ולכן אין טעם בשלד טעינה לכל המסך. ההחלטה נרשמה בישיבת הליטוש והוסברה ל**שיר עמית** (חוקרת משתמשים) כחלק מבדיקת השימושיות.
+example_cast:
+- omri-kaplan
+- shir-amit

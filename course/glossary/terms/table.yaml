@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אלעד דרור** תכנן את מסך התלוש מתוך הטבלה `agent_commission_summary`: כל עמודה הפכה לשדה על המסך, וכל שורה לתלוש אחד. **נגה ששון** הזהירה שהסדר בטבלה אינו מובטח, ולכן המסך יסדר לפי `pay_period` בעצמו. התיאום הזה חסך הפתעה בבדיקה הראשונה.'
+example_cast:
+- elad-dror
+- noga-sasson

@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) פירקה את קליטת הערב ב-`commissions_pipeline` לארבע משימות עצמאיות, אחת לכל מקור, והריצה אותן במקביל. **מתן ברק** (מהנדס דאטה) מדד שריצה רגילה נמשכת כעשר דקות, וכלל הבריאות מתריע רק אחרי 45. ב-`commissions_backfill` אותו רעיון רץ על רשימת תאריכים עם `for_each`.'
+example_cast:
+- hadas-levin
+- matan-barak

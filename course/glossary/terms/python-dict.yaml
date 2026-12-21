@@ -18,3 +18,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**משה ביטון** שאל מה שיעור החיובים החוזרים של סוכן מסוים. **דנה מזרחי** בנתה מילון `{agent_id: chargeback_rate}` מ-`chargeback_exposure`, והתשובה לכל שאלה היתה חיפוש אחד לפי מפתח במקום סריקה של 300 סוכנים. היא שלחה לו את התשובה תוך שניות.'
+example_cast:
+- moshe-biton
+- dana-mizrahi

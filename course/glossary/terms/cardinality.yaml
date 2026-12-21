@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'אחרי צירוף של `dim_agent` לעסקאות קפץ סך העמלות בפי שניים. **נגה ששון** מצאה בעמודה `agent_id` קרדינליות של אחד לרבים, כי כל סוכן שעבר דרגה מופיע בשתי שורות. **מאיה אורן** תיקנה את השאילתה בתנאי `is_current = true`, והסכום חזר להתאים לדוח ההתאמות.'
+example_cast:
+- noga-sasson
+- maya-oren

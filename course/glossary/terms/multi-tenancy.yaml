@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'סוכנויות צריכות לראות רק את הסוכנים שלהן. **איתן קורן** הסביר ל**יעל דיין** שה-serving views ב-`commissions_serving` מסננים לפי הטבלה `agency_access`, שמצמידה קבוצה לסוכנות, ושהאנליסטים לא רואים את הטבלאות הפיזיות. יעל אישרה בסקירת אבטחה שהגישה נקבעת בנתונים ולא בקוד.'
+example_cast:
+- eitan-koren
+- yael-dayan

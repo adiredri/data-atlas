@@ -1,0 +1,28 @@
+id: middleware
+en: Middleware
+he: middleware
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- middlewares
+- request middleware
+- interceptor
+short: 'קוד שרץ על כל בקשה לפני הטיפול העיקרי או אחריו: אימות, רישום, הגבלת קצב או CORS. מוסיפים אותו פעם אחת, והוא חל על כולם.'
+long: null
+lessons:
+- m81-l5
+see:
+- request-id
+- cors
+- authorization
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: 'ב-API של הפורטל ארבעה middleware: זיהוי משתמש, בדיקת הרשאה, רישום בקשות והגבלת קצב. **ליהי פלד** (מפתחת Backend) הוסיפה גם מזהה בקשה לכל תשובה, וכך אפשר לחפש בלוגים לפי בקשה אחת. הרצף נרשם בתרשים בסקירת התכנון, ובראשותה של **רעות אלפסי** (ראשת צוות טכני).'
+example_cast:
+- lihi-peled
+- reut-alfasi

@@ -1,0 +1,31 @@
+id: multi-region
+en: Multi-region deployment
+he: פריסה רב-רגיונית
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases:
+- multi-region
+- multi region
+- multi_region
+- פריסה רב-אזורית גאוגרפית
+short: פריסה על פני שני אזורים גאוגרפיים או יותר, כדי לשרוד כשל של אזור שלם ולשרת משתמשים בכמה מקומות. ההעתקה בדרך כלל אסינכרונית ולכן יש RPO גדול מאפס, והעלות והמורכבות גבוהות.
+long: null
+lessons:
+- m77-l2
+see:
+- multi-az
+- disaster-recovery
+- rto
+- rpo
+- egress-cost
+- data-residency
+status: ready
+verified: '2026-12-21'
+example: בוועדת ההיגוי שואל **רון אברהמי** (COO) אם צריך אתר שני לריצת התשלומים. **עידו מלכה** (ראש תחום הנתונים) מציג דרישת RTO של ארבע שעות ו-RPO של שעה, ומראה שהעתקה אסינכרונית של הנתונים לאזור שני מספיקה והיא זולה בהרבה מסביבה פעילה בשני אזורים. ההחלטה והמחיר שנדחה נרשמים ב-ADR.
+example_cast:
+- ron-avrahami
+- ido-malka

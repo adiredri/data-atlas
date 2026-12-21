@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-`stream_ingest.py` נכתב אותו קוד כמו ב-DataFrame, ו-Spark Structured Streaming מעבד רק קבצים חדשים בצורה מצטברת. **הדס לוין** (מהנדסת דאטה) הסבירה ל-**מתן ברק** (מהנדס דאטה) שהמנוע הוא מה שמנהל את ה-checkpoint, כך שאין צורך בקוד ניהול ידני.
+example_cast:
+- hadas-levin
+- matan-barak

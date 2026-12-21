@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**דנה מזרחי** (מדענית נתונים) כתבה `np.einsum("ij,j->i", weights, features)` כדי לחשב ציון סיכון לכל סוכן במכפלה אחת, במקום לולאה. **שי כהן** (מהנדס ML) ביקש להוסיף הערה על משמעות האינדקסים, וביקורת הקוד אישרה את הנוסחה אחרי שהשוואה ללולאה נתנה אותן תוצאות.'
+example_cast:
+- dana-mizrahi
+- shai-cohen

@@ -20,3 +20,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** הוסיף חוזה YAML למקור חדש של מסמכי חוזים, באותו מבנה של `agents.yaml`: בעלים, מפתח ראשי, `freshness_sla_hours` ועמודות. **איתן קורן** הריץ `databricks bundle validate -t dev`, והסתבר שהזחה אחת היתה שגויה. התיקון לקח דקה, והחוזה נכנס לצנרת.'
+example_cast:
+- ori-segev
+- eitan-koren

@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יונתן רוזן** (אנליסט נתונים) חזר על ניתוח של קובץ גדול ב-Polars במקום פנדס, כי הוא משתמש בכל הליבות ויודע להריץ עצלה. **מאיה אורן** (אנליסטית נתונים) בדקה שהתוצאה זהה ל-`agent_commission_summary`, והזמן ירד משמעותית. הם הציגו את ההשוואה בסנכרון של צוות האנליסטים.'
+example_cast:
+- yonatan-rosen
+- maya-oren

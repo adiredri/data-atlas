@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) בדקה בניסיון ה-dbt אסטרטגיה של microbatch שבונה את `fact_payments` בחלונות של יום. **מתן ברק** (מהנדס דאטה) שאל מה קורה כשמסתבר שיום אחד חושב לא נכון, והיא הראתה שאפשר להריץ מחדש רק אותו, בלי לגעת בשאר הטבלה.'
+example_cast:
+- noga-sasson
+- matan-barak

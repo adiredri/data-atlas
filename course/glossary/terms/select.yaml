@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הילה פרידמן** כתבה את השאילתה הראשונה שלה עם `SELECT *` מתוך `commissions_serving` וראתה שם סוכן מוסתר בכוכביות. **מאיה אורן** הסבירה שהתצוגה מסתירה מידע אישי למי שלא בקבוצה המורשית, ושמספיק לבחור `agent_id` ו-`tier`. הילה למדה לבחור רק את העמודות שהיא באמת צריכה.'
+example_cast:
+- hila-friedman
+- maya-oren

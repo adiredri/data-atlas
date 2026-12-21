@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**הדס לוין** (מהנדסת דאטה) הציגה כיצד Kafka Connect יכול לשנות שם שדה או לנתב לנושא אחר בכל הודעה בדרך, בלי קוד נוסף. **ליהי פלד** (מהנדסת Backend) שאלה אם אפשר להסתיר כך PII, ו-**חן אביטל** (ממונה פרטיות) אמר שהנושא עובר לסקירת פרטיות.'
+example_cast:
+- hadas-levin
+- lihi-peled
+- hen-avital

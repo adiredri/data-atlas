@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דניאל עופר** (מהנדס DevOps) נבהל כשראה ב-job `commissions_pipeline` את הביטוי `0 0 20 * * ?`, כי חשב שזו שעת UTC. **הדס לוין** (מהנדסת דאטה) הצביעה על השדה `timezone_id: Asia/Jerusalem` שלידו והסבירה שהריצה מתחילה ב-20:00 לפי שעון ישראל כל ערב, וגם `source_systems_daily` מוגדר כך ל-19:30. **דניאל** העתיק את שני הביטויים לתיעוד התורנות.'
+example_cast:
+- daniel-ofer
+- hadas-levin

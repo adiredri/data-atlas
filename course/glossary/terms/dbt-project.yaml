@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) פתחה בניסיון תיקייה עם `dbt_project.yml`, מודלים, בדיקות ו-macros, והציגה אותה בסקירת ספרינט כיחידה אחת. **איתן קורן** (מהנדס פלטפורמה) הוסיף ל-CI בנייה ובדיקה של התיקייה כולה בכל Pull Request.'
+example_cast:
+- noga-sasson
+- eitan-koren

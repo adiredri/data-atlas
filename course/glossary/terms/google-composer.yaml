@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ניר בן־עמי** (מנהל רכש) הכין לוועדת ההיגוי השוואה שכללה את Cloud Composer, שהוא Airflow מנוהל של גוגל. **תמר גולדמן** (מנהלת טכנולוגיה) שאלה אם לחברה יש פרויקט ב-GCP, ו-**ניר** ענה שלא, ולכן האפשרות סומנה ב-ADR 0013 כלא רלוונטית.'
+example_cast:
+- nir-ben-ami
+- tamar-goldman

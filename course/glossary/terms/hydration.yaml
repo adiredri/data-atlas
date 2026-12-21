@@ -1,0 +1,27 @@
+id: hydration
+en: Hydration
+he: הידרציה
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- hydrate
+- rehydration
+- partial hydration
+short: השלב שבו הדפדפן מחבר קוד JavaScript ל-HTML שהשרת כבר שלח, כך שהעמוד הופך לאינטראקטיבי. אם ה-HTML והקוד לא תואמים, מתקבלות שגיאות.
+long: null
+lessons:
+- m81-l4
+see:
+- server-side-rendering
+- react
+- web-vitals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בגרסת SSR ניסיונית הדף נראה מוכן, אבל לחיצה על כפתור לא עשתה כלום שנייה וחצי עד שהקוד נטען. **ברק יוסף** (מפתח Frontend) הראה זאת בסקירת הספרינט, ומשם הוחלט למדוד את זמן ההידרציה לפני ששוקלים SSR.
+example_cast:
+- barak-yosef

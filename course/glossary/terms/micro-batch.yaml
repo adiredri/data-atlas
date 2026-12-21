@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-`stream_ingest.py` Spark Structured Streaming מעבד את הזרם בקבוצות קטנות ולא אירוע אחר אירוע. **הדס לוין** (מהנדסת דאטה) הסבירה ל-**מתן ברק** (מהנדס דאטה) שזה מתאים לקליטה של קבצים שנוחתים פעם ביום, ושאין צורך בזמן תגובה של מילי-שניות.
+example_cast:
+- hadas-levin
+- matan-barak

@@ -25,3 +25,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רון אברהמי** (COO) ביקש לראות מה שולם לכל סוכנות בכל ריצת תשלומים. **נגה ששון** הסבירה שזה בדיוק `payment_run_summary`: `GROUP BY pay_period, agency_id` עם `SUM` על ברוטו וניכויים, ו-`num_held` שנספר בעזרת תנאי. הטבלה אחת לתקופה לסוכנות, והוא יכול לסנן מהר.'
+example_cast:
+- ron-avrahami
+- noga-sasson

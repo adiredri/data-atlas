@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הציג ל-**גיל נחום** (מפתח BI) את Azure Stream Analytics, שמריץ SQL על זרם מ-Event Hubs. **גיל** שאל אם אפשר להשתמש בו לדשבורד של כשלי תשלום בזמן אמת, ו-**ליאור פרץ** (מנהל מוצר דאטה) ענה שהצורך העסקי הוא פעם ביום, ולכן הרעיון לא נכנס לספרינט.'
+example_cast:
+- eitan-koren
+- gil-nahum
+- lior-peretz

@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**תמר גולדמן** (מנהלת טכנולוגיה) שאלה בסקירת הארכיטקטורה איך מריצים תהליך שנמשך ימים ושורד כשל באמצע. **ליאת בן־דוד** (ארכיטקטית דאטה) הזכירה את Temporal, שמשמר את המצב לאורך כל הריצה, והסבירה שריצה של `commissions_pipeline` נמשכת כעשר דקות, ולכן אין צורך בו.'
+example_cast:
+- tamar-goldman
+- liat-ben-david

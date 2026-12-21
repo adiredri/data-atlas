@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) כתבה `{{ ref(''agent_commission_summary'') }}` במודל הדירוג, ו-dbt הסיק ממנו שצריך לבנות קודם את הסיכום. **מתן ברק** (מהנדס דאטה) אישר בסקירת קוד שאין צורך לציין סדר ידנית, כי הגרף נבנה מההפניות.'
+example_cast:
+- noga-sasson
+- matan-barak

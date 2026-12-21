@@ -1,0 +1,29 @@
+id: local-storage
+en: localStorage
+he: אחסון מקומי בדפדפן
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- local storage
+- web storage
+- sessionStorage
+- browser storage
+short: אחסון קטן של מפתח וערך בדפדפן שנשאר גם אחרי סגירתו. מתאים להעדפות כמו גודל פאנל או ערכת נושא, ולא לסיסמאות ולמידע רגיש.
+long: null
+lessons:
+- m81-l5
+see:
+- cookie
+- xss
+- ui-state
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: גודל הפאנלים בזירה והמיקום של הכפתור הצף נשמרים ב-localStorage, וכך **אדיר** מוצא אותם כפי שהשאיר. **עדי וקנין** (מהנדס אבטחה) אסר לשמור שם אסימוני גישה, כי כל סקריפט בעמוד יכול לקרוא אותם. הכלל נרשם בסקירת התכנון ובמסמך הסטנדרטים של הצוות.
+example_cast:
+- adir
+- adi-vaknin

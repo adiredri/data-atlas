@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'אתר Data Atlas רץ בדפדפן, אבל ה-CI בונה אותו עם Node.js באמצעות `npm ci` ו-`npm run build`. **ברק יוסף** הסביר ל**גלי צור** בליטוש ה-backlog שהבדיקות הוויזואליות רצות באותה סביבה, ולכן הפער בין המחשב המקומי לשרת הבנייה נובע מגרסת Node ולא מהקוד. גלי הוסיפה את הגרסה לתיעוד ההרצה.'
+example_cast:
+- barak-yosef
+- gali-tzur
