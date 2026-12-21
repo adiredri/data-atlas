@@ -1,0 +1,64 @@
+id: infra-008
+lang: python
+title_he: כמה חיבורים הבריכה נותנת
+difficulty: medium
+topics:
+- connection-pool
+- sqlalchemy-core
+- timeout
+interview: true
+roles:
+- engineer
+- platform
+python_prelude: |
+  import os
+  import tempfile
+
+  from sqlalchemy import create_engine
+  from sqlalchemy.exc import TimeoutError as PoolTimeout
+
+  path = os.path.join(tempfile.mkdtemp(), "pool.db")
+  engine = create_engine(f"sqlite:///{path}", pool_size=2, max_overflow=1, pool_timeout=0.05)
+starter: |
+  # פתחו חיבורים מה-engine, בלי לסגור אותם, עד שמתקבלת PoolTimeout
+  conns = []
+  ...
+  result = {"opened": len(conns), "pool_class": type(engine.pool).__name__}
+  # בסוף סגרו את כל החיבורים
+prompt: ל-`engine` מוגדרת בריכה עם `pool_size=2`, `max_overflow=1` ו-`pool_timeout=0.05` שניות. בקשו חיבורים
+  בלי להחזיר אותם, עד שנזרקת `PoolTimeout`. החזירו ב-`result` כמה חיבורים הצלחתם לפתוח (`opened`) ואת
+  שם המחלקה של הבריכה (`pool_class`). אל תשכחו לסגור את החיבורים בסוף.
+hints:
+- '`engine.connect()` לוקח חיבור מהבריכה, והוא חוזר אליה רק כשקוראים ל-`close()`.'
+- לולאה עם `try/except PoolTimeout` שמוסיפה כל חיבור לרשימה עוצרת כשהבריכה מלאה.
+- 'המספר הוא `pool_size + max_overflow`: חיבורים קבועים ועוד חיבורי גלישה זמניים.'
+solution: |
+  conns = []
+  try:
+      while True:
+          conns.append(engine.connect())
+  except PoolTimeout:
+      pass
+  result = {"opened": len(conns), "pool_class": type(engine.pool).__name__}
+  for c in conns:
+      c.close()
+expected:
+  columns:
+  - opened
+  - pool_class
+  rows:
+  - - 3
+    - QueuePool
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: בריכת חיבורים (`QueuePool`) שומרת `pool_size` חיבורים פתוחים וכשכולם תפוסים פותחת עד `max_overflow`
+  חיבורי גלישה. מעבר לזה הבקשה ממתינה `pool_timeout` שניות וזורקת `TimeoutError`. כאן 2 ועוד 1 נותן 3.
+  בפרודקשן הכשל הזה נראה כמו שירות תקוע, והסיבה הנפוצה היא קוד ששכח לסגור חיבור, או יותר מדי עובדים שחולקים
+  בריכה קטנה.
+interviewer_checks: בודקים שהמועמד מבין ש-`close()` מחזיר חיבור לבריכה ולא סוגר אותו באמת, ושהוא יודע
+  לחשב את תקרת החיבורים ולהסביר מה קורה כשהיא מתמלאת.
+lessons:
+- m38-l3
+verified: '2026-12-21'
+status: ready

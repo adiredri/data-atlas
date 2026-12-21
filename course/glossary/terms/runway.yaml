@@ -10,6 +10,7 @@ aliases: []
 short: כמה חודשים החברה יכולה לפעול עם המזומן שיש לה, בקצב השריפה הנוכחי.
 long: null
 lessons:
+- m67-l7
 - m40-l3
 see:
 - burn-rate

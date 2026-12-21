@@ -12,7 +12,8 @@ aliases:
 - junior mid senior
 short: הגדרה של דרגות בתחום, מג'וניור ועד בכיר וראש, עם ציפיות לכל דרגה. עוזרת לתכנן קידום.
 long: null
-lessons: []
+lessons:
+- m67-l4
 see:
 - promotion
 - staff-engineer

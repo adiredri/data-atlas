@@ -1,0 +1,104 @@
+id: infra-006
+lang: python
+title_he: לחסל N+1 עם selectinload
+difficulty: medium
+topics:
+- n-plus-one-query
+- sqlalchemy-orm
+- sqlalchemy-session
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  from sqlalchemy import ForeignKey, create_engine, event, select
+  from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, selectinload
+
+
+  class Base(DeclarativeBase):
+      pass
+
+
+  class Agent(Base):
+      __tablename__ = "agents"
+      agent_id: Mapped[str] = mapped_column(primary_key=True)
+      name: Mapped[str]
+      tier: Mapped[str]
+      payments: Mapped[list["Payment"]] = relationship(back_populates="agent")
+
+
+  class Payment(Base):
+      __tablename__ = "payments"
+      payment_id: Mapped[str] = mapped_column(primary_key=True)
+      agent_id: Mapped[str] = mapped_column(ForeignKey("agents.agent_id"))
+      net: Mapped[float]
+      agent: Mapped["Agent"] = relationship(back_populates="payments")
+
+
+  engine = create_engine("sqlite://")
+  Base.metadata.create_all(engine)
+  with Session(engine) as seed:
+      seed.add_all(
+          [
+              Agent(agent_id="A-1", name="dana", tier="Gold"),
+              Agent(agent_id="A-2", name="omri", tier="Silver"),
+              Agent(agent_id="A-3", name="maya", tier="Gold"),
+              Payment(payment_id="P-1", agent_id="A-1", net=250.0),
+              Payment(payment_id="P-2", agent_id="A-1", net=40.0),
+              Payment(payment_id="P-3", agent_id="A-2", net=300.0),
+              Payment(payment_id="P-4", agent_id="A-3", net=120.0),
+              Payment(payment_id="P-5", agent_id="A-3", net=90.0),
+              Payment(payment_id="P-6", agent_id="A-3", net=500.0),
+          ]
+      )
+      seed.commit()
+
+  statements = []
+
+
+  @event.listens_for(engine, "before_cursor_execute")
+  def _count(conn, cursor, statement, parameters, context, executemany):
+      statements.append(statement)
+
+
+  statements.clear()
+starter: |
+  # הקוד הנאיבי: שאילתה אחת לסוכנים ועוד שאילתה לכל סוכן בגלל a.payments
+  with Session(engine) as session:
+      agents = session.scalars(select(Agent)).all()
+      payments_total = sum(len(a.payments) for a in agents)
+      result = {"agents": len(agents), "payments": payments_total, "statements": len(statements)}
+prompt: הקוד בעורך טוען סוכנים ואז ניגש ל-`a.payments` לכל אחד, ולכן נשלחות 1 ועוד N שאילתות (`statements`
+  סופר אותן). שנו אותו כך שיישלחו בדיוק שתי שאילתות בסך הכול (אחת לסוכנים ואחת לכל התשלומים שלהם), בלי
+  לשנות את המודלים ובלי לכתוב join ידני.
+hints:
+- 'הבעיה היא טעינה עצלה (lazy loading): כל גישה ל-`a.payments` שולחת שאילתה נפרדת.'
+- אפשר לבקש טעינה מראש בשאילתה עצמה עם `.options(...)`.
+- '`selectinload(Agent.payments)` טוענת את כל התשלומים בשאילתה אחת נוספת עם `IN`.'
+solution: |
+  with Session(engine) as session:
+      agents = session.scalars(select(Agent).options(selectinload(Agent.payments))).all()
+      payments_total = sum(len(a.payments) for a in agents)
+      result = {"agents": len(agents), "payments": payments_total, "statements": len(statements)}
+expected:
+  columns:
+  - agents
+  - payments
+  - statements
+  rows:
+  - - 3
+    - 6
+    - 2
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: 'עם טעינה עצלה, שלושה סוכנים נותנים 1 + 3 = 4 שאילתות, ו-1,000 סוכנים נותנים 1,001. `selectinload`
+  שולחת שאילתה אחת נוספת: `WHERE agent_id IN (...)`, ובסך הכול שתיים, בלי תלות במספר הסוכנים. אלטרנטיבה
+  היא `joinedload`, אחת שאילתה עם JOIN, שמתאימה לקשר של אחד-לאחד אבל מכפילה שורות בקשר של אחד-לרבים.'
+interviewer_checks: בודקים שהמועמד יודע לזהות N+1 (ספירת שאילתות או לוג של `echo=True`), יודע את ההבדל
+  בין `selectinload` ל-`joinedload`, ולא פותר ב-`all()` על כל טבלת התשלומים.
+lessons:
+- m38-l2
+verified: '2026-12-21'
+status: ready

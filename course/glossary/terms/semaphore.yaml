@@ -1,0 +1,32 @@
+id: semaphore
+en: Semaphore
+he: סמפור
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- asyncio.Semaphore
+- concurrency limit
+- מגבלת מקביליות
+short: 'מונה שמגביל כמה פעולות רצות במקביל: כל פעולה לוקחת מקום לפני שהיא מתחילה ומשחררת אותו בסיום, והשאר
+  ממתינות. מונע הצפה של שרת, של בסיס נתונים או של rate limit כשיוצרים אלפי משימות יחד.'
+long: null
+lessons:
+- m38-l7
+see:
+- asyncio
+- rate-limiting
+- thread-pool
+- backpressure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) הפעיל 2,000 בקשות במקביל ל-API של השער וקיבל 429 מיד. אחרי שהוסיף `asyncio.Semaphore(20)`
+  הקריאות נפרסו לאורך זמן, והוא וגם **דניאל עופר** (מהנדס DevOps) רשמו ב-runbook שמגבלת המקביליות היא
+  פרמטר שמוגדר מול הצד שמספק את ה-API.'
+example_cast:
+- matan-barak
+- daniel-ofer

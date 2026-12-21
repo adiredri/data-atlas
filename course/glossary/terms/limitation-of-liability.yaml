@@ -1,0 +1,28 @@
+id: limitation-of-liability
+en: Limitation of liability
+he: הגבלת אחריות
+kind: term
+domains:
+- corporate-governance
+tier: 3
+icon: null
+aliases:
+- liability cap
+- cap on liability
+- תקרת אחריות
+short: סעיף בחוזה שמגביל את סכום הפיצוי שצד ישלם, לרוב לפי התשלומים בשנה האחרונה. מבקשים תקרה גבוהה יותר או חריג לאירועי פרטיות וסודיות.
+example: בחוזה עם ספק הענן הייתה תקרה של דמי שירות של שלושה חודשים, כ-30 אלף שקל. **נועה שפירא** (CFO) ו**שירה אלון** (יועצת משפטית) ביקשו תקרה נפרדת לאירוע פרטיות, והוסכם על כפל דמי השנה.
+example_cast:
+- noa-shapira
+- shira-alon
+long: null
+lessons:
+- m68-l1
+see:
+- indemnification
+- sla
+- vendor-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'מודל לניהול שינוי ברמת הפרט בחמישה שלבים: מודעות, רצון, ידע, יכולת וחיזוק.'
 long: null
-lessons: []
+lessons:
+- m67-l6
 see:
 - change-management
 - kotter-model

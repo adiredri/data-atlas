@@ -12,6 +12,7 @@ aliases:
 short: מדד שמתריע שסיכון מתגבר לפני שהוא מתממש, עם ספי אזהרה. נבדל ממדד ביצוע כי הוא מסתכל קדימה.
 long: null
 lessons:
+- m68-l4
 - m72-l8
 see:
 - risk-appetite

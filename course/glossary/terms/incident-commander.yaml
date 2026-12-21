@@ -14,6 +14,7 @@ aliases:
 short: 'האדם שמנהל את הטיפול באירוע בזמן אמת: מחליט, מחלק תפקידים, שומר על קשר עם בעלי עניין ולא מתקן בעצמו. התפקיד זמני וניתן לכל אחד שהוכשר.'
 long: library/incident-commander.md
 lessons:
+- m68-l5
 - m80-l4
 see:
 - incident

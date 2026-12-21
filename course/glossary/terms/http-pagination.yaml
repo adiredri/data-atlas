@@ -1,0 +1,33 @@
+id: http-pagination
+en: HTTP pagination
+he: עימוד ב-API
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- api paging
+- page parameter
+- cursor loop
+- עימוד בקריאות API
+short: הדרך שבה API מחזיר רשימה גדולה בחלקים (עמוד, offset או cursor) והלקוח עובר עליהם בלולאה עד הסוף.
+  חשוב לבחור תנאי עצירה, לבדוק סטטוס בכל בקשה ולדעת מה קורה כשנתונים משתנים באמצע.
+long: null
+lessons:
+- m38-l4
+see:
+- api-pagination-cursor
+- pagination
+- httpx
+- rest-api
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) משכה את אירועי התשלום מה-API של השער בעימוד לפי מספר עמוד, ובבוקר
+  אחד סכום החיובים היה נמוך מהצפוי ב-12 שורות. **שני אזולאי** (דאטה סטיוארדית) הראתה בסקירת איכות הנתונים
+  שחיובים חדשים הזיזו שורות בין העמודים, וההחלטה הייתה לעבור לעימוד לפי cursor.'
+example_cast:
+- hadas-levin
+- shani-azulay

@@ -1,0 +1,62 @@
+id: infra-017
+lang: python
+title_he: זמן סיום עם בריכת עובדים
+difficulty: medium
+topics:
+- thread-pool
+- io-bound-vs-cpu-bound
+- capacity-planning
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  import heapq
+
+  durations = [4, 3, 3, 2, 2, 1]  # שניות לכל משימה, לפי סדר ההגשה
+starter: |
+  def makespan(durations, workers):
+      # כל משימה, לפי הסדר, עוברת לעובד שמתפנה ראשון
+      ...
+python_epilogue: |
+  result = [{"workers": w, "seconds": makespan(durations, w)} for w in (1, 2, 3, 4)]
+prompt: 'בריכה של `workers` עובדים מקבלת את המשימות לפי הסדר. כל משימה מגיעה לעובד שמתפנה ראשון ורצה `durations[i]`
+  שניות. כתבו `makespan(durations, workers)`: הזמן הכולל עד שכל המשימות הסתיימו. התעלמו מעלויות הפעלה.'
+hints:
+- שמרו ערימה (`heapq`) של הזמנים שבהם כל עובד מתפנה, שמתחילה ב-`[0] * workers`.
+- 'לכל משימה: `free = heapq.heappop(heap)` ואז `heapq.heappush(heap, free + d)`.'
+- הזמן הכולל הוא `max(heap)` בסוף.
+solution: |
+  def makespan(durations, workers):
+      heap = [0] * workers
+      heapq.heapify(heap)
+      for d in durations:
+          free = heapq.heappop(heap)
+          heapq.heappush(heap, free + d)
+      return max(heap)
+expected:
+  columns:
+  - workers
+  - seconds
+  rows:
+  - - 1
+    - 15
+  - - 2
+    - 8
+  - - 3
+    - 5
+  - - 4
+    - 4
+compare:
+  mode: ordered
+explanation: 'מספר העובדים לא מקצר את הזמן באופן ליניארי: משימה ארוכה אחת קובעת רצפה (4 שניות כאן), והחלוקה
+  בין עובדים לא תמיד מאוזנת. מעבר מעובד אחד לשניים חוסך 7 שניות, ומשלושה לארבעה רק שנייה אחת, וה-4 הוא
+  הרצפה שאי אפשר לרדת מתחתיה. לכן מגדילים את גודל הבריכה לפי מדידה, ולא לפי תחושה, ושמים לב לעלות של כל
+  עובד נוסף (זיכרון, חיבורים, rate limit של השרת).'
+interviewer_checks: בודקים שהמועמד מזהה ערימה כדרך הטבעית, מבין שיש רצפה והחזר שהולך ויורד, ושואל מה מגביל
+  בפועל את מספר העובדים.
+lessons:
+- m38-l6
+verified: '2026-12-21'
+status: ready
