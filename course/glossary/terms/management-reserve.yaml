@@ -1,0 +1,23 @@
+id: management-reserve
+en: Management reserve
+he: רזרבה ניהולית
+kind: term
+domains:
+- product-management
+- business
+tier: 3
+icon: null
+aliases:
+- Management contingency
+short: כסף שמוחזק מחוץ לקו הבסיס לאירועים שלא זוהו מראש. שחרורו דורש אישור של נותן החסות או של ההנהלה.
+long: null
+lessons:
+- m73-l1
+see:
+- contingency-reserve
+- project-sponsor
+- evm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,26 @@
+id: float-slack
+en: Float (slack)
+he: מרווח בלוח הזמנים
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- Float
+- Slack
+- Total float
+- Free float
+- מרווח
+short: כמה זמן אפשר לדחות משימה בלי לדחות את סיום הפרויקט. למשימות בנתיב הקריטי המרווח הוא אפס.
+long: null
+lessons:
+- m73-l1
+see:
+- critical-path
+- gantt-chart
+- wbs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,26 @@
+id: vendor-exit-plan
+en: Vendor exit plan
+he: תוכנית יציאה מספק
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- Exit plan
+- Exit strategy
+- Exit management
+- תוכנית יציאה
+short: 'מסמך שנכתב בזמן החתימה ומגדיר איך עוזבים ספק: ייצוא נתונים בפורמט פתוח, תקופת מעבר, העברת ידע, מחיקה וחלופה מתוכננת.'
+long: null
+lessons:
+- m73-l2
+see:
+- vendor-lock-in
+- source-code-escrow
+- disaster-recovery
+- vendor-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

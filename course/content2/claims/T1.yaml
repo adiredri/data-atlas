@@ -44,3 +44,7 @@ terms:
   - {id: cab, en: Change advisory board (CAB), he: ועדת שינויים, domain: corporate-governance}
   - {id: emergency-change, en: Emergency change, he: שינוי חירום, domain: corporate-governance}
   - {id: it-governance, en: IT governance, he: ממשל IT, domain: corporate-governance}
+  - {id: project-intake, en: Project intake, he: קליטת פרויקטים, domain: product-management}
+  - {id: portfolio-prioritization, en: Portfolio prioritization, he: תעדוף תיק פרויקטים, domain: product-management}
+  - {id: resource-leveling, en: Resource leveling, he: איזון משאבים, domain: product-management}
+  - {id: pmo-types, en: PMO types, he: סוגי PMO, domain: product-management}

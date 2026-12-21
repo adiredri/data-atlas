@@ -1,0 +1,24 @@
+id: vendor-scorecard
+en: Vendor scorecard
+he: כרטיס ניקוד לספק
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- Supplier scorecard
+- Vendor performance scorecard
+- כרטיס ביצועי ספק
+short: 'טבלת מדדים רבעונית לניהול ספק: עמידה ב-SLA, איכות הספקה, ממצאי אבטחה, דיוק חשבוניות ויחסי עבודה. בסיס להחלטה על חידוש או החלפה.'
+long: null
+lessons:
+- m73-l2
+see:
+- vendor-management
+- sla
+- steering-committee
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

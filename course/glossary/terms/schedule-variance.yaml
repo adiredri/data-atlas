@@ -1,0 +1,23 @@
+id: schedule-variance
+en: Schedule variance (SV)
+he: סטיית לוח זמנים
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- SV
+short: ההפרש בין הערך המצטבר לערך המתוכנן (EV פחות PV), בשקלים. ערך שלילי מבטא פיגור בלוח הזמנים.
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- schedule-performance-index
+- planned-value
+- earned-value
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

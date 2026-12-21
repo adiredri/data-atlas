@@ -1,0 +1,23 @@
+id: master-service-agreement
+en: Master service agreement (MSA)
+he: הסכם שירותים מסגרת
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- MSA
+- Master services agreement
+short: חוזה מסגרת שקובע את התנאים הכלליים (אחריות, קניין רוחני, סודיות, פרטיות, סיום) לכל העבודות עם ספק. כל עבודה מוגדרת ב-SOW נפרד.
+long: null
+lessons:
+- m73-l2
+see:
+- statement-of-work
+- sla
+- vendor-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

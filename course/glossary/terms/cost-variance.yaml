@@ -1,0 +1,23 @@
+id: cost-variance
+en: Cost variance (CV)
+he: סטיית עלות
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- CV
+short: ההפרש בין הערך המצטבר לעלות בפועל (EV פחות AC). ערך שלילי מבטא חריגה בעלות.
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- cost-performance-index
+- earned-value
+- actual-cost
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,25 @@
+id: itil
+en: ITIL
+he: ITIL, ניהול שירותי IT
+kind: term
+domains:
+- corporate-governance
+- operations
+tier: 2
+icon: null
+aliases:
+- ITIL 4
+- Information Technology Infrastructure Library
+short: מסגרת לניהול שירותי IT. גרסה 4 בנויה על מערכת ערך שירות, שבעה עקרונות מנחים ו-34 פרקטיקות, כמו ניהול אירועים ושינויים.
+long: null
+lessons:
+- m73-l4
+see:
+- it-governance
+- cobit
+- iso-20000
+- cab
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

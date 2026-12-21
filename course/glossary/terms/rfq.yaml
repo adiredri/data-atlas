@@ -1,0 +1,23 @@
+id: rfq
+en: Request for quotation (RFQ)
+he: בקשה להצעת מחיר
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- RFQ
+- Request for quote
+short: בקשה למחיר ליחידה או לשירות כשהמפרט ידוע היטב, למשל חידוש רישיונות. הקריטריון העיקרי הוא מחיר.
+long: null
+lessons:
+- m73-l2
+see:
+- rfp
+- rfi
+- procurement
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,25 @@
+id: time-and-materials
+en: Time and materials contract
+he: חוזה זמן וחומרים
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- T&M
+- Time & materials
+- Time and material
+- תשלום לפי שעות
+short: חוזה שבו משלמים לפי שימוש בפועל, בתעריף שעתי או יומי. הלקוח נושא בסיכון העלות, ולכן מקובל להוסיף תקרה ותעריפון.
+long: null
+lessons:
+- m73-l2
+see:
+- fixed-price-contract
+- statement-of-work
+- budget
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

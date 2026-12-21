@@ -1,0 +1,25 @@
+id: it-governance
+en: IT governance
+he: ממשל IT
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- Governance of IT
+- IT governance framework
+- ממשל טכנולוגיות מידע
+short: המערכת שבה ההנהלה מעריכה, מנחה ומפקחת כדי שההשקעה בטכנולוגיה תייצר ערך, תנוהל בסיכון מקובל ותעמוד בדרישות. ממשל קובע מי מחליט ועל מה, וניהול מבצע.
+long: null
+lessons:
+- m73-l4
+see:
+- cobit
+- itil
+- data-governance
+- architecture-review-board
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,25 @@
+id: dress-rehearsal
+en: Dress rehearsal
+he: חזרה גנרלית לפני עלייה
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- Dry run
+- Cutover rehearsal
+- חזרה גנרלית
+- הרצת ניסיון
+short: מעבר מלא על תוכנית ה-cutover בסביבה שהיא העתק של הייצור, כולל מדידת זמנים, כדי לחשוף שגיאות לפני הרגע האמיתי.
+long: null
+lessons:
+- m73-l3
+see:
+- cutover
+- go-no-go
+- rollback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

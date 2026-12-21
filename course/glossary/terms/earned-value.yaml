@@ -1,0 +1,24 @@
+id: earned-value
+en: Earned value (EV)
+he: ערך מצטבר
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- EV
+- BCWP
+- Budgeted cost of work performed
+short: הערך התקציבי של העבודה שהסתיימה בפועל עד תאריך הדיווח. נמדד לפי התקציב המקורי ולא לפי מה ששולם.
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- planned-value
+- actual-cost
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

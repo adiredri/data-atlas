@@ -1,0 +1,24 @@
+id: big-bang-release
+en: Big bang release
+he: מעבר בבת אחת
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- Big bang
+- Big-bang cutover
+- Big bang go-live
+short: אסטרטגיית מעבר שבה מכבים את המערכת הישנה ומדליקים את החדשה בבת אחת. פשוטה ובלי תחזוקה כפולה, אבל הסיכון מרוכז וקשה לחזור.
+long: null
+lessons:
+- m73-l3
+see:
+- phased-rollout
+- parallel-run
+- cutover
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

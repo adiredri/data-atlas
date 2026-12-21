@@ -1,0 +1,24 @@
+id: cutover
+en: Cutover
+he: מעבר לייצור
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- Cut-over
+- Go-live cutover
+short: רצף הצעדים שבו מערכת חדשה מחליפה את הישנה בייצור, לפי תוכנית של שעות, בעלים, אימות ונקודת אל-חזור.
+long: null
+lessons:
+- m73-l3
+see:
+- rollback
+- hypercare
+- go-no-go
+- dress-rehearsal
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

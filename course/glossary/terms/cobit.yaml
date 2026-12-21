@@ -1,0 +1,25 @@
+id: cobit
+en: COBIT
+he: COBIT, מסגרת ממשל IT
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- COBIT 2019
+- Control Objectives for Information and Related Technologies
+- ISACA COBIT
+short: מסגרת של ISACA לממשל וניהול של טכנולוגיית מידע. גרסת 2019 מגדירה 40 יעדי ממשל וניהול בחמישה תחומים, ויעדי הממשל נמצאים בתחום EDM.
+long: null
+lessons:
+- m73-l4
+see:
+- it-governance
+- itil
+- iso-27001
+- compliance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

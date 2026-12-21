@@ -1,0 +1,24 @@
+id: planned-value
+en: Planned value (PV)
+he: ערך מתוכנן
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- PV
+- BCWS
+- Budgeted cost of work scheduled
+short: הערך התקציבי של העבודה שהייתה אמורה להסתיים עד תאריך הדיווח, לפי קו הבסיס של הלוח והתקציב.
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- earned-value
+- schedule-variance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,26 @@
+id: phased-rollout
+en: Phased rollout
+he: הטמעה בשלבים
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- Phased release
+- Staged rollout
+- Incremental rollout
+- הטמעה הדרגתית
+short: מעבר הדרגתי למערכת חדשה לפי קבוצות, למשל סוכנות אחר סוכנות. מגביל נזק ומאפשר ללמוד, במחיר תקופה ארוכה של שתי מערכות.
+long: null
+lessons:
+- m73-l3
+see:
+- big-bang-release
+- parallel-run
+- canary-release
+- strangler-fig
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

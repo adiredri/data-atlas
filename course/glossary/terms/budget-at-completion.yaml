@@ -1,0 +1,23 @@
+id: budget-at-completion
+en: Budget at completion (BAC)
+he: תקציב עד לסיום
+kind: term
+domains:
+- product-management
+- business
+tier: 3
+icon: null
+aliases:
+- BAC
+short: התקציב המאושר של הפרויקט כולו, כלומר סך הערך המתוכנן בסוף. נקודת הייחוס של תחזיות EVM.
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- estimate-at-completion
+- budget
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
