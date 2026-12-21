@@ -29,6 +29,9 @@ insert into auth.users (id, instance_id, aud, role, email, raw_app_meta_data, ra
 select is(has_function_privilege('anon', 'public.unmark_lessons(text[])', 'execute'), false, 'anon cannot call unmark_lessons');
 select is(has_function_privilege('authenticated', 'public.unmark_lessons(text[])', 'execute'), true, 'a signed-in user can call unmark_lessons');
 
+-- two sessions at once cannot run inside one pgTAP transaction, so this only guards the lock that makes them safe (migration 12)
+select matches(pg_get_functiondef('public.unmark_lessons(text[])'::regprocedure), 'for update', 'the completed lessons are locked before the rewards are taken back');
+
 select tests.login('a1111111-1111-1111-1111-111111111111');
 select public.record_events('[
   {"client_event_id":"aaaaaaaa-0000-0000-0000-000000000011","kind":"lesson_completed","ref_id":"m05-l3","payload":{"module":"m05","skills":["sql"]}},

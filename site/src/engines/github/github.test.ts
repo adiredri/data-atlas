@@ -396,3 +396,66 @@ describe('github grading', () => {
     expect(gradeGithub(s, [{ type: 'protection', branch: 'main', approvals: 2, requirePr: true, checks: ['test'] }]).passed).toBe(true);
   });
 });
+
+describe('review E2e: behaviour of the real GitHub', () => {
+  const wfRun = (wf: string, setup: string[] = []) => fresh(['@repo commissions', put('.github/workflows/w.yml', wf), ...setup, 'git add .', 'git commit -m "w"', 'git push']);
+  const head = 'on: push\npermissions:\n  contents: read\njobs:\n';
+  it('a job that needs a deployment waiting for approval does not run before the approval', () => {
+    const wf = `name: Gate\n${head}  deploy:\n    runs-on: ubuntu-latest\n    environment: production\n    steps:\n      - run: echo deploy\n  smoke:\n    needs: deploy\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo smoke\n`;
+    const s = fresh(['@repo commissions', '@actor You gh sim env production --reviewer You', put('.github/workflows/w.yml', wf), 'git add .', 'git commit -m "w"', 'git push']);
+    const run = hub(s).runs.find((r) => r.workflow === 'Gate')!;
+    expect(run.jobs.map((j) => `${j.id}=${j.conclusion}`)).toEqual(['deploy=waiting', 'smoke=waiting']);
+    sh(s, `gh sim approve ${run.id}`);
+    expect(run.jobs.map((j) => `${j.id}=${j.conclusion}`)).toEqual(['deploy=success', 'smoke=success']);
+  });
+  it('secrets: inherit hands the repository secrets to a reusable workflow', () => {
+    const callee = 'name: Callee\non:\n  workflow_call:\npermissions:\n  contents: read\njobs:\n  d:\n    runs-on: ubuntu-latest\n    steps:\n      - run: databricks bundle deploy\n        env:\n          TOKEN: ${{ secrets.TOKEN }}\n      - uses: actions/checkout@v4\n'.replace('      - run: databricks bundle deploy\n        env:\n          TOKEN: ${{ secrets.TOKEN }}\n      - uses: actions/checkout@v4\n', '      - uses: actions/checkout@v4\n      - run: databricks bundle deploy\n        env:\n          TOKEN: ${{ secrets.TOKEN }}\n');
+    const call = (sec: string) => `name: Caller\n${head}  call:\n    uses: ./.github/workflows/callee.yml\n${sec}`;
+    const go = (sec: string) => hub(wfRun(call(sec), ['gh secret set TOKEN --body x', put('.github/workflows/callee.yml', callee)])).runs.find((r) => r.workflow === 'Caller')!.conclusion;
+    expect(go('    secrets: inherit\n')).toBe('success');
+    expect(go('    secrets:\n      TOKEN: ${{ secrets.TOKEN }}\n')).toBe('success');
+    expect(go('')).toBe('failure');
+  });
+  it('an include entry without a matrix key extends every combination', () => {
+    const wf = `name: M\n${head}  t:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        n: [1, 2]\n        include:\n          - color: green\n    steps:\n      - run: echo hi\n`;
+    expect(hub(wfRun(wf)).runs.find((r) => r.workflow === 'M')!.jobs.map((j) => j.name)).toEqual(['t (1, green)', 't (2, green)']);
+  });
+  it('a failing test after && fails the step', () => {
+    const wf = `name: T\n${head}  t:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pip install pytest && pytest\n`;
+    const s = wfRun(wf, [put('tests/test_bad.py', 'def test_x():\n    assert False')]);
+    expect(hub(s).runs.find((r) => r.workflow === 'T')!.conclusion).toBe('failure');
+  });
+  it('concurrency groups are per branch when the group uses github.ref', () => {
+    const wf = 'name: C\non: push\npermissions:\n  contents: read\nconcurrency:\n  group: c-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  d:\n    runs-on: ubuntu-latest\n    environment: production\n    steps:\n      - run: echo hi\n';
+    const s = fresh(['@repo commissions', '@actor You gh sim env production --reviewer You', put('.github/workflows/w.yml', wf), 'git add .', 'git commit -m "w"', 'git push', 'git switch -c other', 'git push -u origin other']);
+    expect(hub(s).runs.filter((r) => r.workflow === 'C').map((r) => `${r.branch}=${r.conclusion}`)).toEqual(['main=waiting', 'other=waiting']);
+    sh(s, 'git commit --allow-empty -m "again"\ngit push');
+    expect(hub(s).runs.filter((r) => r.workflow === 'C').map((r) => `${r.branch}=${r.conclusion}`)).toEqual(['main=waiting', 'other=cancelled', 'other=waiting']);
+  });
+  it('a rerun of a Dependabot run still has no secrets', () => {
+    const wf = 'name: P\non: pull_request\npermissions:\n  contents: read\njobs:\n  p:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: databricks bundle validate\n        env:\n          TOKEN: ${{ secrets.TOKEN }}\n';
+    const s = wfRun(wf, ['gh secret set TOKEN --body x']);
+    sh(s, 'gh sim dependabot requests 2.31.0 2.32.0');
+    const run = hub(s).runs.find((r) => r.workflow === 'P')!;
+    expect(run.conclusion).toBe('failure');
+    sh(s, `gh run rerun ${run.id}`);
+    expect(run.conclusion).toBe('failure');
+  });
+  it('short flags of gh pr review and gh pr merge do not swallow the next word', () => {
+    const s = fresh(SCENARIOS['github-pr']!.setup);
+    expect(execute(s, 'gh pr review -a 1 -b "ok"').out).toContain('Approved pull request #1');
+    expect(execute(s, 'gh pr merge -s 1 -d').out).toContain('Squashed and merged');
+    expect(s.remotes.origin!.branches['feature/fx-rates']).toBeUndefined();
+  });
+  it('gh workflow run accepts -F as well as -f', () => {
+    const s = fresh(SCENARIOS['github-actions']!.setup);
+    sh(s, 'gh workflow run deploy.yml -F target=prod');
+    expect(hub(s).runs.at(-1)!.inputs).toEqual({ target: 'prod' });
+  });
+  it('**/ stops at a folder boundary', () => {
+    expect(globMatch('**/test.py', 'mytest.py')).toBe(false);
+    expect(globMatch('**/test.py', 'test.py')).toBe(true);
+    expect(globMatch('src/**/test.py', 'src/a/b/test.py')).toBe(true);
+    expect(ownersPatternMatches('src/**/test.py', 'src/mytest.py')).toBe(false);
+  });
+});

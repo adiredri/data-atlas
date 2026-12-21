@@ -293,3 +293,86 @@ def test_missing_table_is_an_analysis_exception(spark):
         spark.table("no_such_table")
     with pytest.raises(AnalysisException, match="TABLE_OR_VIEW_NOT_FOUND"):
         spark.sql("select * from no_such_table")
+
+
+# ---- results that differed from PySpark 3.5.0 (each expected value was read off the real engine) ----
+
+
+def test_subtract_removes_every_copy_of_a_row(atlas, spark):
+    a = spark.createDataFrame([(1,), (1,), (2,), (2,)], "x int")
+    b = spark.createDataFrame([(1,)], "x int")
+    assert [r.x for r in a.subtract(b).collect()] == [2]
+
+
+def test_cast_to_an_integer_truncates(atlas, spark):
+    from pyspark.sql import functions as F
+
+    df = spark.createDataFrame([(2.7, "12"), (-2.7, "7"), (None, None)], "d double, s string")
+    rows = df.select(F.col("d").cast("int").alias("i"), F.col("d").cast("long").alias("l"), F.col("s").cast("int").alias("s")).collect()
+    assert [tuple(r) for r in rows] == [(2, 2, 12), (-2, -2, 7), (None, None, None)]
+
+
+def test_collect_list_and_set_skip_nulls(atlas, spark):
+    from pyspark.sql import Window
+    from pyspark.sql import functions as F
+
+    df = spark.createDataFrame([("k", None), ("k", 1), ("k", 3), ("k", 3), ("e", None)], "k string, x int")
+    rows = df.groupBy("k").agg(F.sort_array(F.collect_list("x")).alias("l"), F.sort_array(F.collect_set("x")).alias("s"), F.size(F.collect_list("x")).alias("n")).orderBy("k").collect()
+    assert [tuple(r) for r in rows] == [("e", [], [], 0), ("k", [1, 3, 3], [1, 3], 3)]
+    over = df.filter("k = 'k'").withColumn("l", F.size(F.collect_list("x").over(Window.partitionBy("k")))).collect()
+    assert {r.l for r in over} == {3}
+
+
+def test_window_order_puts_nulls_first(atlas, spark):
+    from pyspark.sql import Window
+    from pyspark.sql import functions as F
+
+    df = spark.createDataFrame([(None,), (1,), (3,)], "x int")
+    asc, desc = Window.orderBy("x"), Window.orderBy(F.col("x").desc())
+    rows = df.select("x", F.row_number().over(asc).alias("a"), F.rank().over(desc).alias("d")).collect()
+    assert {r.x: (r.a, r.d) for r in rows} == {None: (1, 3), 1: (2, 2), 3: (3, 1)}
+
+
+def test_last_ignorenulls_over_a_window_fills_forward(atlas, spark):
+    from pyspark.sql import Window
+    from pyspark.sql import functions as F
+
+    df = spark.createDataFrame([(1, 5), (2, None), (3, 7), (4, None)], "i int, x int")
+    w = Window.orderBy("i").rowsBetween(Window.unboundedPreceding, Window.currentRow)
+    rows = df.withColumn("f", F.last("x", ignorenulls=True).over(w)).withColumn("g", F.first("x", True).over(w)).orderBy("i").collect()
+    assert [(r.f, r.g) for r in rows] == [(5, 5), (5, 5), (7, 5), (7, 5)]
+    assert df.agg(F.last("x", ignorenulls=True).alias("v")).collect()[0].v == 7
+
+
+def test_division_by_zero_is_null(atlas, spark):
+    from pyspark.sql import functions as F
+
+    df = spark.createDataFrame([(1.0, 0.0), (6.0, 3.0)], "a double, b double")
+    assert [r.q for r in df.select((F.col("a") / F.col("b")).alias("q")).collect()] == [None, 2.0]
+
+
+def test_trunc_accepts_the_spark_formats(atlas, spark):
+    import datetime
+
+    from pyspark.sql import functions as F
+
+    df = spark.createDataFrame([("2026-05-17",)], "d string").withColumn("d", F.to_date("d"))
+    row = df.select(F.trunc("d", "MM").alias("m"), F.trunc("d", "year").alias("y"), F.trunc("d", "Q").alias("q")).collect()[0]
+    assert tuple(row) == (datetime.date(2026, 5, 1), datetime.date(2026, 1, 1), datetime.date(2026, 4, 1))
+
+
+def test_explode_names_its_column_col(atlas, spark):
+    from pyspark.sql import functions as F
+
+    df = spark.createDataFrame([(1, [2, 3])], "i int, a array<int>")
+    assert df.select("i", F.explode("a")).columns == ["i", "col"]
+    assert df.select(F.explode("a").alias("v")).columns == ["v"]
+
+
+def test_save_as_table_error_mode_refuses_to_replace(atlas, spark):
+    from pyspark.sql.utils import AnalysisException
+
+    df = spark.createDataFrame([(1,)], "x int")
+    df.write.mode("overwrite").saveAsTable("e2e_t")
+    with pytest.raises(AnalysisException):
+        df.write.saveAsTable("e2e_t", mode="error")
