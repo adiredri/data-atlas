@@ -1,0 +1,27 @@
+id: dag-testing
+en: DAG testing
+he: בדיקות ל-DAG
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- testing DAGs
+- pipeline definition test
+short: 'בדיקות שמוודאות שהגדרת הצינור תקינה לפני שהיא רצה: אין שגיאת ייבוא, אין מעגל, התלויות והניסיונות החוזרים הם מה שהוסכם, והלוגיקה בפונקציות רגילות נבדקת בנפרד.'
+lessons:
+- m49-l6
+see:
+- dag
+- apache-airflow
+- dagster
+- unit-test
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: 'ב-CI של ענף הניסוי כשל מבחן אחד: **גלי צור** כתבה בדיקה שטוענת את כל קבצי ה-DAG ומוודאת ש-`silver_transform` תלוי בארבע הקליטות. מתן שינה בטעות את שם `ingest_fx_rates`, והבדיקה נכשלה בדקה הראשונה ולא ב-20:00. **מתן ברק** תיקן את השם לפני ה-merge.'
+example_cast:
+- gali-tzur
+- matan-barak

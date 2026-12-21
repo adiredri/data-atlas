@@ -1,0 +1,62 @@
+id: git-040
+lang: git
+title_he: שני קומיטים כקומיט אחד על ענף השחרור
+difficulty: hard
+topics:
+- cherry-pick
+- squash-merge
+interview: false
+roles:
+- engineer
+- platform
+- architect
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git branch release
+  git switch -c feature
+  echo "RATES = 1" > fx.py
+  git add fx.py
+  git commit -m "Add fx table"
+  echo "ROUND = 2" >> fx.py
+  git add fx.py
+  git commit -m "Fix fx rounding"
+  git switch main
+prompt: ל-`release` צריך להגיע התוצאה של שני הקומיטים של `feature`, אבל כקומיט אחד בשם `Add FX support`. עשו את זה עם `cherry-pick` בלי לקבע בשלב הביניים, וסיימו על `release`.
+hints:
+- '`git cherry-pick -n` (no-commit) מחיל את השינוי בלי ליצור קומיט.'
+- 'אפשר לתת כמה קומיטים באותה פקודה: `feature~1 feature`.'
+- אחרי זה `git commit -m "Add FX support"`.
+solution: |
+  git switch release
+  git cherry-pick -n feature~1 feature
+  git commit -m "Add FX support"
+git_checks:
+- type: head_branch
+  name: release
+  hint_he: צריך לסיים על release.
+- type: log
+  ref: release
+  messages:
+  - Add FX support
+  - Start
+  hint_he: על release צריך קומיט אחד חדש בלבד.
+- type: file
+  path: fx.py
+  at: head
+  contains:
+  - RATES = 1
+  - ROUND = 2
+  hint_he: שני השינויים צריכים להיות בקובץ.
+- type: used
+  command: cherry-pick -n
+  hint_he: צריך להשתמש ב-cherry-pick -n.
+explanation: עם `-n` ה-cherry-pick מכין את השינוי ב-index ובעץ העבודה ונעצר. זו דרך להרכיב קומיט אחד ממקורות שונים, וכך מתקבל מה ש-`merge --squash` נותן אבל על קומיטים נבחרים בלבד.
+lessons:
+- m56-l2
+verified: '2026-12-21'
+status: ready

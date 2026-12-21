@@ -1,0 +1,30 @@
+id: git-ref
+en: Git ref
+he: הפניה (ref) ב-Git
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- ref
+- refs
+- reference
+- refs/heads
+short: 'שם קריא שמצביע על אובייקט: ענף (`refs/heads/main`), תג (`refs/tags/v1.0`) או ענף מרוחק. בפועל זה קובץ קטן שמכיל מזהה של קומיט, ולכן יצירה ומחיקה של ענף זולות.'
+long: null
+lessons:
+- m56-l1
+see:
+- git-head
+- git-branch
+- git-tag
+- git-object-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (מהנדס SRE) מחק בטעות ענף שחרור עם `git branch -D`. **עינב להב** (Scrum master) נרגעה בסטנד-אפ כשהוא הסביר שנמחק רק ה-ref ושהקומיטים עדיין נמצאים ב-reflog, והענף חזר תוך דקה.'
+example_cast:
+- daniel-ofer
+- einav-lahav

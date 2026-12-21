@@ -1,0 +1,28 @@
+id: catastrophe-model
+en: Catastrophe model
+he: מודל קטסטרופות
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- catastrophe_model
+- מודל קטסטרופות
+- cat model
+- nat cat
+short: מודל שמדמה אלפי אירועים גדולים (רעידת אדמה, שיטפון, סערה) ומעריך כמה הפסד כל אחד יגרום לתיק. הבסיס לתמחור ביטוח משנה והון.
+long: null
+lessons: []
+see:
+- excess-of-loss
+- risk-based-capital
+- reinsurance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני חידוש ההסכם הריצה **דנה מזרחי** (Data Scientist) את מודל הרעידות על תיק הנכסים שנמצא בטבלת `dim_policy`. הפסד אפשרי של 40 מיליון ₪ בתרחיש הקשה הוביל את **נועה שפירא** (CFO) לבקש כיסוי נוסף.
+example_cast:
+- dana-mizrahi
+- noa-shapira

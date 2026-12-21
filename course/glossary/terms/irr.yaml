@@ -1,0 +1,27 @@
+id: irr
+en: Internal rate of return (IRR)
+he: שיעור תשואה פנימי (IRR)
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- IRR
+- internal rate of return
+- שיעור תשואה פנימי
+short: שיעור ההיוון שבו ה-NPV של פרויקט שווה אפס, כלומר התשואה השנתית שהפרויקט מניב. משווים אותו לעלות ההון כדי להחליט אם כדאי.
+long: null
+lessons: []
+see:
+- npv
+- wacc
+- payback-period
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'שתי הצעות הגיעו לוועדת ההיגוי: מחסן נתונים חדש עם IRR של 14%, ואוטומציה של התאמות עם IRR של 31%. **אלון דגן** (PMO) הציג את שתיהן מול עלות ההון של החברה, ו**נועה שפירא** (CFO) התעקשה להסתכל גם ב-NPV כי ההשקעות בגדלים שונים.'
+example_cast:
+- alon-dagan
+- noa-shapira

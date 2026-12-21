@@ -1,0 +1,51 @@
+id: git-050
+lang: git
+title_he: תג שהוצמד לקומיט הלא נכון
+difficulty: medium
+topics:
+- git-tag
+- git-ref
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  echo "v1.0" > app.py
+  git add app.py
+  git commit -m "Release 1.0 candidate"
+  echo "x" > exp.py
+  git add exp.py
+  git commit -m "Add experiment"
+  git tag -a v1.0 -m "Release 1.0"
+prompt: התג המחתום `v1.0` הוצמד בטעות על `Add experiment` (הקומיט האחרון). הוא אמור להצביע על `Release 1.0 candidate`. העבירו אותו לשם והשאירו אותו תג מחתום בהודעה `Release 1.0`.
+hints:
+- '`git tag -f` מחליף תג קיים.'
+- 'תג מחתום: `-a` ו-`-m`. נקודת היעד: `HEAD~1`.'
+- 'הפקודה: `git tag -f -a v1.0 -m "Release 1.0" HEAD~1`.'
+solution: |
+  git tag -f -a v1.0 -m "Release 1.0" HEAD~1
+git_checks:
+- type: tag
+  name: v1.0
+  annotated: true
+  points_to: Release 1.0 candidate
+  hint_he: v1.0 צריך להיות תג מחתום על Release 1.0 candidate.
+- type: log
+  ref: main
+  messages:
+  - Add experiment
+  - Release 1.0 candidate
+  - Start
+  hint_he: ההיסטוריה לא אמורה להשתנות.
+explanation: 'תגים אמורים להיות קבועים: הזזת תג אחרי שנדחף שוברת את מי ששכפל. לכן הצוותים מגדירים מדיניות של "תג לא זז", ואם טעו, מוציאים גרסה חדשה (`v1.0.1`) במקום להזיז תג שכבר פורסם.'
+lessons:
+- m56-l3
+verified: '2026-12-21'
+status: ready

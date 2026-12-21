@@ -1,0 +1,61 @@
+id: git-049
+lang: git
+title_he: שינוי שם ענף מקומית ובשרת
+difficulty: hard
+topics:
+- git-branch
+- upstream-branch
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  @origin git config user.name "Dana"
+  @origin git config user.email "dana@example.com"
+  @origin echo "v1" > app.py
+  @origin git add app.py
+  @origin git commit -m "Initial commit"
+  @clone origin
+  git config user.name "You"
+  git config user.email "you@example.com"
+  git switch -c fix/rate
+  echo "RATE = 0.05" > rate.py
+  git add rate.py
+  git commit -m "Fix rate"
+  git push -u origin fix/rate
+  git switch main
+prompt: הענף `fix/rate` נקרא לא לפי המוסכמות של הצוות. שנו את שמו ל-`bugfix/rate` מקומית ובשרת, כך ש-`bugfix/rate` עוקב אחרי `origin/bugfix/rate`, והשם הישן נעלם משני המקומות.
+hints:
+- '`git branch -m <ישן> <חדש>` משנה שם מקומית.'
+- דחפו את החדש עם `git push -u origin bugfix/rate`.
+- 'מחקו את הישן בשרת: `git push origin --delete fix/rate`.'
+solution: |
+  git branch -m fix/rate bugfix/rate
+  git push -u origin bugfix/rate
+  git push origin --delete fix/rate
+git_checks:
+- type: branch_exists
+  name: bugfix/rate
+  hint_he: הענף החדש צריך להיות קיים.
+- type: branch_missing
+  name: fix/rate
+  hint_he: הענף הישן צריך להיעלם מקומית.
+- type: remote_log
+  branch: bugfix/rate
+  messages:
+  - Fix rate
+  - Initial commit
+  hint_he: הענף החדש צריך להיות בשרת.
+- type: remote_branch_missing
+  branch: fix/rate
+  hint_he: הענף הישן צריך להיעלם מהשרת.
+- type: upstream
+  branch: bugfix/rate
+  to: origin/bugfix/rate
+  hint_he: צריך מעקב אחרי origin/bugfix/rate.
+explanation: 'אין "שינוי שם" בשרת: זו יצירה של ענף חדש ומחיקה של הישן. אם יש PR פתוח על הענף הישן, מחיקתו תסגור אותו, ולכן ב-GitHub עדיף לשנות שם דרך הממשק (הוא מעביר את ה-PR).'
+lessons:
+- m56-l3
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,27 @@
+id: repository-pattern
+en: Repository pattern
+he: דפוס Repository
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- data access layer
+- repository
+short: אובייקט שמסתיר איפה ואיך נשמרים הנתונים ומציע ממשק פשוט כמו get ו-save. הלוגיקה העסקית לא יודעת אם מאחורי הממשק יש טבלת Delta, קובץ או מילון בזיכרון.
+lessons:
+- m61-l5
+see:
+- adapter-pattern
+- dependency-inversion-principle
+- separation-of-concerns
+- unit-test
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: '`table_ref` מחליטה אם טבלה היא תיקייה מקומית או טבלה ב-Unity Catalog, וכל הטרנספורמציות לא יודעות את ההבדל. **איתן קורן** (מהנדס פלטפורמה) הציג בישיבת תכנון שאותו קוד רץ על המחשב של **גלי צור** (מהנדסת QA) ובסביבת הייצור, והחלופה הייתה if בכל קובץ.'
+example_cast:
+- eitan-koren
+- gali-tzur

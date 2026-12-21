@@ -1,0 +1,55 @@
+id: git-047
+lang: git
+title_he: 'ניקוי ענף שמוזג: גם בשרת'
+difficulty: medium
+topics:
+- git-branch
+- upstream-branch
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  @origin git config user.name "Dana"
+  @origin git config user.email "dana@example.com"
+  @origin echo "v1" > app.py
+  @origin git add app.py
+  @origin git commit -m "Initial commit"
+  @clone origin
+  git config user.name "You"
+  git config user.email "you@example.com"
+  git switch -c feature/old
+  echo "x" > old.py
+  git add old.py
+  git commit -m "Add old feature"
+  git push -u origin feature/old
+  git switch main
+  git merge feature/old
+  git push
+prompt: הענף `feature/old` כבר מוזג ל-`main` ונדחף. מחקו אותו, גם מקומית וגם מהשרת, ושמרו על `main` כמו שהוא.
+hints:
+- 'מחיקה מקומית: `git branch -d`.'
+- 'מחיקה בשרת: `git push origin --delete <ענף>`.'
+- בדקו ש-`git branch -a` לא מראה אותו.
+solution: |
+  git branch -d feature/old
+  git push origin --delete feature/old
+git_checks:
+- type: branch_missing
+  name: feature/old
+  hint_he: הענף המקומי צריך להימחק.
+- type: remote_branch_missing
+  branch: feature/old
+  hint_he: הענף בשרת צריך להימחק.
+- type: log
+  ref: main
+  messages:
+  - Add old feature
+  - Initial commit
+  hint_he: main לא אמור להשתנות.
+explanation: מחיקת ענף מוחקת רק מצביע, לא קומיטים, ולכן בטוח למחוק ענף שמוזג. ענף מקומי וענף בשרת הם שני מצביעים נפרדים, וצריך למחוק את שניהם. ב-GitHub אפשר לסמן מחיקה אוטומטית אחרי מיזוג.
+lessons:
+- m56-l3
+verified: '2026-12-21'
+status: ready

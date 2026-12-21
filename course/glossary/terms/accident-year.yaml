@@ -1,0 +1,28 @@
+id: accident-year
+en: Accident year
+he: שנת אירוע (Accident Year)
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- accident_year
+- שנת אירוע
+- שנת אירוע (Accident Year)
+- loss year
+short: קיבוץ של תביעות לפי השנה שבה קרה הנזק, בלי קשר למתי נפתחה התביעה או נחתמה הפוליסה. בסיס לניתוח משולשי התפתחות.
+long: null
+lessons: []
+see:
+- underwriting-year
+- loss-triangle
+- chain-ladder
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כשבנו את משולש התביעות סיווג **מתן ברק** (Data Engineer) כל תביעה לפי תאריך האירוע ולא לפי תאריך הדיווח, ולכן תביעה על אירוע בדצמבר שדווחה בפברואר נכנסה לשנת האירוע הקודמת. **דנה מזרחי** (Data Scientist) אישרה שזה מה שהמודל מצפה לו.
+example_cast:
+- matan-barak
+- dana-mizrahi
