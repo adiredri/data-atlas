@@ -7,7 +7,7 @@ import { fetchBytes, serve, workerBase } from './common.mjs';
 import RESULT_TABLE_PY from './result_table.py';
 import ATLAS_SPARK_PY from '../spark/atlas_spark.py';
 import { loadSpark, SPARK_SESSION_SNIPPET } from '../spark/loader.mjs';
-import { loadTooling, toolingImports } from '../tooling/loader.mjs';
+import { loadTooling, needsTzdata, toolingImports } from '../tooling/loader.mjs';
 
 /** @type {any} */
 let py = null;
@@ -123,9 +123,10 @@ serve({
   async prepare({ code, packages, spark }, progress) {
     if (wantsSpark(code, spark)) await ensureSpark(progress);
     await ensureTooling(code, progress);
-    if (packages?.length) {
-      progress({ phase: 'packages', label: packages.join(', ') });
-      await py.loadPackage(packages);
+    const named = [...(packages ?? []), ...(needsTzdata(code) ? ['tzdata'] : [])];
+    if (named.length) {
+      progress({ phase: 'packages', label: named.join(', ') });
+      await py.loadPackage(named);
     }
     // Detect `import pandas` etc. and load the wheels listed in the lock file.
     progress({ phase: 'packages', label: 'imports' });

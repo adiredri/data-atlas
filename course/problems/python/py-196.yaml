@@ -50,7 +50,7 @@ compare:
 explanation: '`margins` מוסיף שורה ועמודה של סך הכול מהנתונים עצמם, ולכן הוא טוב לבדיקה מול מקור. `fill_value`
   קובע מה מוצג בתא בלי שורות.'
 interviewer_checks: האם המועמד משווה את הסך הכול למקור.
-spark_note: 'ב-Spark: `groupBy().pivot()` ואז `rollup` או `cube` לסך הכול.'
+spark_note: 'ב-Spark: `groupBy().pivot()` לטבלה הרחבה. אין `margins`, ולכן את שורת הסך הכול מחשבים בצבירה נפרדת ומחברים ב-`unionByName`.'
 lessons:
 - m33-l3
 verified: '2026-12-21'
