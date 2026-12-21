@@ -1,0 +1,26 @@
+id: marginal-cost
+en: Marginal cost
+he: עלות שולית
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- marginal_cost
+- עלות שולית
+short: העלות הנוספת של ייצור או שירות של יחידה אחת נוספת. בשירותי דאטה ובענן היא לרוב נמוכה בהרבה מהעלות הממוצעת.
+long: null
+lessons: []
+see:
+- fixed-vs-variable-costs
+- contribution-margin
+- cost-to-serve
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) חישבה שהוספת סוכנות נוספת לריצת הלילה מוסיפה כ-3 ₪ ליום, בעוד העלות הממוצעת לסוכנות היא 40 ₪. **סיוון עמר** (Account Executive) השתמשה בנתון כדי להציע הנחה לסוכנויות חדשות.'
+example_cast:
+- tali-regev
+- sivan-amar

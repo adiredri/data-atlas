@@ -1,0 +1,26 @@
+id: rule-of-40
+en: Rule of 40
+he: כלל ה-40
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- rule_of_40
+- כלל ה-40
+- Rule of 40
+short: 'כלל אצבע לחברות תוכנה: סכום קצב הצמיחה השנתי ומרווח הרווח (למשל מרווח ה-FCF) צריך להגיע ל-40% לפחות. מאזן בין צמיחה לרווחיות.'
+long: null
+lessons: []
+see:
+- free-cash-flow
+- operating-margin
+- kpi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ספק פלטפורמת ה-BI שהחברה בוחנת צמח ב-30% והוא רווחי ב-12%, כלומר 42 על פי הכלל. **ניר בן־עמי** (Procurement) הוסיף את המספר לדוח הערכת הספקים כאינדיקציה לכך שהספק יישאר קיים.
+example_cast:
+- nir-ben-ami

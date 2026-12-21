@@ -1,0 +1,31 @@
+id: leading-vs-lagging-indicators
+en: Leading versus lagging indicators
+he: מדדים מובילים ומדדים מאחרים
+kind: term
+domains:
+- kpis
+tier: 1
+icon: null
+aliases:
+- leading_vs_lagging_indicators
+- מדדים מובילים ומדדים מאחרים
+- leading indicator
+- lagging indicator
+- מדד מוביל
+- מדד מאחר
+short: מדד מוביל מנבא תוצאה עתידית (פגישות מכירה, בקשות הצטרפות). מדד מאחר מדווח על תוצאה שכבר קרתה (הכנסה, נטישה). מנהלים טובים עוקבים אחרי שניהם.
+long: null
+lessons: []
+see:
+- leading-indicator
+- kpi
+- north-star-metric
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בדוח הרבעוני הראה **עידו מלכה** (Head of Data) ל**נועה שפירא** (CFO) שההכנסה מעמלות היא מדד מאחר, ושמספר הסוכנים הפעילים בשבוע הוא המדד המוביל שמזהיר חודשיים מראש. **מאיה אורן** (Data Analyst) הוסיפה את שניהם לאותו דשבורד.
+example_cast:
+- ido-malka
+- noa-shapira
+- maya-oren

@@ -1,0 +1,28 @@
+id: convertible-note
+en: Convertible note
+he: הלוואה המירה
+kind: term
+domains:
+- funding
+tier: 3
+icon: null
+aliases:
+- convertible_note
+- הלוואה המירה
+- convertible loan
+- כתב התחייבות להמרה
+short: הלוואה שמשקיע נותן לחברה צעירה, ובמקום החזר בכסף היא מומרת למניות בגיוס הבא, בדרך כלל בהנחה. דוחה את שאלת השווי.
+long: null
+lessons: []
+see:
+- safe-note
+- valuation
+- seed-round
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סטארט-אפ שהחברה בוחנת גייס 500 אלף דולר בהלוואה המירה, עם המרה בהנחה של 20% בסבב הבא. **שירה אלון** (Legal Counsel) הסבירה ל**ניר בן־עמי** (Procurement) שזה מקטין את הסיכון של הספק לטווח הקצר.
+example_cast:
+- shira-alon
+- nir-ben-ami

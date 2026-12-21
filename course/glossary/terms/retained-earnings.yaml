@@ -1,0 +1,27 @@
+id: retained-earnings
+en: Retained earnings
+he: עודפים
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- retained_earnings
+- עודפים
+- עודפי רווח
+short: הרווחים הנצברים שהחברה שמרה אצלה ולא חילקה לבעלים. סעיף בהון העצמי שגדל עם כל רווח ופוחת בחלוקת דיבידנד.
+long: null
+lessons: []
+see:
+- balance-sheet
+- net-margin
+- roe
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: הדירקטוריון דן בחלוקת דיבידנד, ו**נועה שפירא** (CFO) הראתה שהעודפים עומדים על 21 מיליון ₪ אך המזומן הפנוי קטן בהרבה. **אדיר** (CEO) הבין שעודפים הם נתון חשבונאי ולא כסף בקופה.
+example_cast:
+- noa-shapira
+- adir

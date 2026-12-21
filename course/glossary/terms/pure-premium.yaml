@@ -1,0 +1,26 @@
+id: pure-premium
+en: Pure premium
+he: פרמיה נקייה
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- pure_premium
+- פרמיה נקייה
+- loss cost
+short: התביעות הצפויות ליחידת חשיפה, בלי הוצאות, עמלות או רווח. שכיחות כפול עוצמה, והבסיס שמעליו מוסיפים את שאר רכיבי המחיר.
+long: null
+lessons: []
+see:
+- frequency-severity
+- glm-pricing
+- insurance-premium
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: המודל חישב לקבוצת נהגים פרמיה נקייה של 1,300 ₪ בשנה. **נועה שפירא** (CFO) הוסיפה עמלות וסוכנים והוצאות כלליות ורווח, והגיעה למחיר סופי של 1,850 ₪.
+example_cast:
+- noa-shapira

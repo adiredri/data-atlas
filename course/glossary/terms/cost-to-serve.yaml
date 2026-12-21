@@ -1,0 +1,28 @@
+id: cost-to-serve
+en: Cost to serve
+he: עלות שירות ללקוח
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- cost_to_serve
+- עלות שירות ללקוח
+- cost to serve
+short: 'כל העלויות הישירות והעקיפות שנדרשות כדי לשרת לקוח או מגזר: תמיכה, עיבוד, ענן, ניהול. שונה בין לקוחות גם כשהם משלמים אותו מחיר.'
+long: null
+lessons: []
+see:
+- activity-based-costing
+- marginal-cost
+- cogs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) מצאה שסוכנות קטנה אחת עולה 38 ₪ לחודש לשרת ו**ירדן מור** (Customer Success) מצאה שהיא פותחת פי ארבעה יותר פניות מהממוצע. **נועה שפירא** (CFO) החליטה להציע לה חבילה בתשלום נפרד.'
+example_cast:
+- tali-regev
+- yarden-mor
+- noa-shapira

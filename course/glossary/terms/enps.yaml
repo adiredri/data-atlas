@@ -1,0 +1,26 @@
+id: enps
+en: Employee net promoter score (eNPS)
+he: מדד המלצה של עובדים (eNPS)
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- eNPS
+- employee net promoter score
+- מדד המלצה של עובדים
+short: 'מדד שמודד אם עובדים ימליצו על הארגון כמקום עבודה, בדרך כלל בסולם 0 עד 10: מקדמים פחות מבקרים. נע בין 100- ל-100.'
+long: null
+lessons: []
+see:
+- employee-turnover
+- net-promoter-score-trend
+- retrospective
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקר השנתי ה-eNPS של צוות הדאטה עמד על 24, וירד ל-8 בצוות התשתיות. **עינב להב** (Scrum Master) העלתה את הנושא ברטרו, והצוות ביקש לצמצם את העומס של התורנות.
+example_cast:
+- einav-lahav

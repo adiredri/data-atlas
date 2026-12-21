@@ -1,0 +1,27 @@
+id: experience-rating
+en: Experience rating
+he: תמחור לפי ניסיון
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- experience_rating
+- תמחור לפי ניסיון
+- merit rating
+- experience modification
+short: התאמת הפרמיה של מבוטח או קבוצה לפי היסטוריית התביעות שלהם עצמם, ולא רק לפי ממוצעי שוק. מחליף חלק מהתמחור הכללי.
+long: null
+lessons: []
+see:
+- credibility-theory
+- loss-ratio
+- underwriting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לסוכנות גדולה עם ביטוח קבוצתי חידשה החברה את הפוליסה בפרמיה מופחתת ב-8%, כי שנתיים רצופות היו בה תביעות מתחת לממוצע. **נועה שפירא** (CFO) ביקשה שהנתונים ישמרו בדוח רב־שנתי.
+example_cast:
+- noa-shapira

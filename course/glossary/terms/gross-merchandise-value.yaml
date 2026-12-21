@@ -1,0 +1,26 @@
+id: gross-merchandise-value
+en: Gross merchandise value (GMV)
+he: ערך סחורה ברוטו (GMV)
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- gross_merchandise_value
+- GMV
+- ערך סחורה ברוטו
+short: הערך הכולל של כל העסקאות שבוצעו בפלטפורמה לפני הורדת עמלות והחזרים. נפוץ בשוקי סחר, והוא לא ההכנסה של הפלטפורמה.
+long: null
+lessons: []
+see:
+- average-order-value
+- revenue
+- commission
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רותם אשכנזי** (FP&A) הסבירה לעמית שבא מעולם המסחר הדיגיטלי שהמקבילה ל-GMV אצלנו היא סך הפרמיות שנמכרו דרך הסוכנים. ההכנסה של החברה היא רק העמלה והשירות, ולכן חשוב לא לבלבל בין השניים בדוח.'
+example_cast:
+- rotem-ashkenazi

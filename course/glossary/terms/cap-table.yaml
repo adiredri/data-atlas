@@ -1,0 +1,28 @@
+id: cap-table
+en: Cap table
+he: טבלת הון (Cap Table)
+kind: term
+domains:
+- funding
+tier: 2
+icon: null
+aliases:
+- cap_table
+- capitalization table
+- טבלת הון
+- טבלת הון (Cap Table)
+- טבלת בעלות
+short: 'טבלה שמראה מי מחזיק איזה אחוז מהחברה: מייסדים, משקיעים, מאגר אופציות. מתעדכנת בכל גיוס וחושבת בה דילול.'
+long: null
+lessons: []
+see:
+- dilution
+- option-pool
+- fully-diluted
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בבדיקת נאותות לספק סטארט-אפ ביקשה **שירה אלון** (Legal Counsel) לקבל את ה-Cap Table. היא גילתה שהמייסדים מחזיקים 38% בלבד, ו-20% נוספים שמורים למאגר אופציות, ולכן הוסיפה לחוזה סעיף שמגן על החברה אם הספק יימכר.
+example_cast:
+- shira-alon
