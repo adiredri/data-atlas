@@ -1,0 +1,54 @@
+id: alg-004
+lang: python
+title_he: סכום עמלות בזרם בלי לשמור את הקובץ
+difficulty: easy
+topics:
+- space-complexity
+- generator
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def total_commission(lines):
+      ...
+python_epilogue: |
+  def gen():
+      yield "agent,amount"
+      for i in range(1, 6):
+          yield f"a{i},{i * 10.5}"
+      yield ""
+      yield "a9,0.25"
+
+  result = total_commission(gen())
+prompt: הפונקציה `total_commission(lines)` מקבלת איטרטור של שורות טקסט `agent,amount`. השורה הראשונה היא
+  כותרת, ויש גם שורות ריקות. החזירו את סכום הסכומים מעוגל לשתי ספרות. עברו על השורות פעם אחת ושמרו רק
+  את הסכום הנוכחי, כך שהזיכרון קבוע (`O(1)`) גם לקובץ של מיליוני שורות.
+hints:
+- '`for line in lines` עובד גם על generator, בלי להמיר אותו לרשימה.'
+- צריך לדלג על הכותרת ועל שורות ריקות.
+- '`float(line.split(",")[1])`, וצוברים במשתנה אחד.'
+solution: |
+  def total_commission(lines):
+      total = 0.0
+      for line in lines:
+          line = line.strip()
+          if not line or line.startswith("agent"):
+              continue
+          total += float(line.split(",")[1])
+      return round(total, 2)
+expected:
+  columns:
+  - value
+  rows:
+  - - 157.75
+compare:
+  mode: tolerance
+explanation: אילו כתבנו `list(lines)`, כל הקובץ היה נטען לזיכרון, `O(n)`. מעבר אחד עם משתנה מצטבר משאיר
+  `O(1)` זיכרון, ומאפשר לעבד קובץ גדול מהזיכרון. הדפוס הזה הוא הבסיס לעיבוד זרמים וקבצים בקטעים. הסכום
+  הוא `10.5 + 21 + 31.5 + 42 + 52.5 + 0.25 = 157.75`.
+interviewer_checks: בודקים שהמועמד מבדיל בין זמן וזיכרון, ומכיר generator כדרך לעבד נתונים בלי לטעון הכול.
+lessons:
+- m60-l1
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,54 @@
+id: alg-018
+lang: python
+title_he: הרצף הארוך ביותר של ימים רצופים
+difficulty: medium
+topics:
+- hash-table
+- python-set
+- time-complexity
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def longest_run(days):
+      ...
+python_epilogue: |
+  cases = [[100, 4, 200, 1, 3, 2], [0, 3, 7, 2, 5, 8, 4, 6, 0, 1], [], [5], [1, 1, 1], [10, 12, 11, 20, 21]]
+  result = [longest_run(c) for c in cases]
+prompt: קיבלתם רשימת מספרי ימים (לא ממוינת, יכולה להכיל כפילויות). כתבו `longest_run(days)` שמחזירה את
+  אורך הרצף הארוך ביותר של מספרים עוקבים (כל מספר גדול ב-1 מקודמו), בלי למיין. הפתרון צריך להיות `O(n)`.
+hints:
+- מיון נותן `O(n log n)`. קבוצה נותנת בדיקת קיום ב-`O(1)`.
+- התחילו ספירה רק ממספר `x` ש-`x - 1` אינו בקבוצה (תחילת רצף).
+- מכל תחילת רצף הולכים קדימה כל עוד `x + 1` בקבוצה.
+solution: |
+  def longest_run(days):
+      present = set(days)
+      best = 0
+      for x in present:
+          if x - 1 not in present:
+              length = 1
+              while x + length in present:
+                  length += 1
+              best = max(best, length)
+      return best
+expected:
+  columns:
+  - value
+  rows:
+  - - 4
+  - - 9
+  - - 0
+  - - 1
+  - - 1
+  - - 3
+compare:
+  mode: ordered
+explanation: כל מספר נספר ברצף אחד בלבד, כי רק תחילת רצף מתחילה לולאת `while`, ולכן הכל `O(n)` למרות הלולאה
+  המקוננת. מיון נותן `O(n log n)` ופתרון פשוט יותר, וכדאי להזכיר אותו. הסט מנקה כפילויות בחינם.
+interviewer_checks: בודקים שהמועמד מנמק למה הלולאה המקוננת אינה ריבועית (ניתוח אמורטייזד של תחילת רצף).
+lessons:
+- m60-l3
+verified: '2026-12-21'
+status: ready

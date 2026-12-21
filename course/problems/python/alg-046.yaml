@@ -1,0 +1,51 @@
+id: alg-046
+lang: python
+title_he: עומק של עץ בינארי
+difficulty: easy
+topics:
+- binary-tree
+- recursion
+- time-complexity
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def max_depth(tree):
+      ...
+python_epilogue: |
+  # a tree is (value, left, right), an empty tree is None
+  t1 = (1, (2, (4, None, None), None), (3, None, None))
+  t2 = (9, None, None)
+  t3 = (1, None, (2, None, (3, None, (4, None, None))))
+  result = [max_depth(None), max_depth(t2), max_depth(t1), max_depth(t3)]
+prompt: 'עץ בינארי מיוצג כשלשה `(value, left, right)`, ועץ ריק הוא `None`. כתבו `max_depth(tree)` שמחזירה
+  את מספר הצמתים בנתיב הארוך ביותר משורש לעלה (עץ ריק: 0, צומת בודד: 1).'
+hints:
+- 'המקרה הבסיסי: עץ ריק הוא 0.'
+- העומק הוא 1 ועוד המקסימום של עומק התת-עץ השמאלי והימני.
+- 'שימו לב לפרק את השלשה: `value, left, right = tree`.'
+solution: |
+  def max_depth(tree):
+      if tree is None:
+          return 0
+      _, left, right = tree
+      return 1 + max(max_depth(left), max_depth(right))
+expected:
+  columns:
+  - value
+  rows:
+  - - 0
+  - - 1
+  - - 3
+  - - 4
+compare:
+  mode: ordered
+explanation: 'כל צומת נבקר פעם אחת: `O(n)` זמן, ו-`O(h)` זיכרון עבור מחסנית הקריאות, כש-`h` הוא הגובה.
+  בעץ מנוון (רשימה) `h = n`, ובפייתון עומק רקורסיה מעל כאלף נכשל, ולכן לעצים עמוקים יש גרסה איטרטיבית
+  עם מחסנית. זה הבסיס לכל תרגיל עצים: מקרה בסיס, ושילוב התוצאות של התת-עצים.'
+interviewer_checks: בודקים שהמועמד כותב מקרה בסיס, ויודע על מגבלת עומק הרקורסיה ועל גרסה איטרטיבית.
+lessons:
+- m60-l8
+verified: '2026-12-21'
+status: ready

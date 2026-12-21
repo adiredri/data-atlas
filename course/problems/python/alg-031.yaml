@@ -1,0 +1,56 @@
+id: alg-031
+lang: python
+title_he: תת-מחרוזת ארוכה ללא חזרות
+difficulty: hard
+topics:
+- sliding-window
+- hash-table
+- python-dict
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def longest_unique_substring(s):
+      ...
+python_epilogue: |
+  cases = ["abcabcbb", "bbbbb", "pwwkew", "", "abcdef", "abba", "dvdf"]
+  result = [longest_unique_substring(s) for s in cases]
+prompt: כתבו `longest_unique_substring(s)` שמחזירה את אורך התת-מחרוזת הרצופה הארוכה ביותר שבה אין תו שחוזר.
+  הפתרון צריך להיות `O(n)` זמן.
+hints:
+- חלון `[left, right]` שתמיד חסר חזרות. מרחיבים את `right` ומתקנים את `left` כשצריך.
+- שומרים מילון מתו לאינדקס האחרון שבו נראה.
+- כשתו `c` כבר בתוך החלון (`last[c] >= left`), מזיזים `left` ל-`last[c] + 1`. התנאי `>= left` חיוני.
+solution: |
+  def longest_unique_substring(s):
+      last = {}
+      left = 0
+      best = 0
+      for right, c in enumerate(s):
+          if c in last and last[c] >= left:
+              left = last[c] + 1
+          last[c] = right
+          best = max(best, right - left + 1)
+      return best
+expected:
+  columns:
+  - value
+  rows:
+  - - 3
+  - - 1
+  - - 3
+  - - 0
+  - - 6
+  - - 2
+  - - 3
+compare:
+  mode: ordered
+explanation: 'כל תו נקרא פעם אחת ו-`left` רק מתקדם, ולכן `O(n)` זמן ו-`O(min(n, |Σ|))` זיכרון. הטעות הנפוצה:
+  להזיז את `left` לאחור כשרואים תו ישן מחוץ לחלון, למשל ב-`"abba"`. התנאי `last[c] >= left` מונע זאת.
+  הדפוס הזה נפוץ בניתוח רצפים בלי חזרות, כמו סשנים ללא אירוע כפול.'
+interviewer_checks: בודקים שהמועמד מטפל במקרה `abba` ומנמק למה `left` אינו חוזר אחורה.
+lessons:
+- m60-l5
+verified: '2026-12-21'
+status: ready

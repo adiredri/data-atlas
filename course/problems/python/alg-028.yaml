@@ -1,0 +1,58 @@
+id: alg-028
+lang: python
+title_he: מיזוג שתי רשימות ממוינות
+difficulty: easy
+topics:
+- two-pointers
+- merge-sort
+- sort-merge-join
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def merge_sorted(a, b):
+      ...
+python_epilogue: |
+  cases = [([1, 3, 5], [2, 3, 6, 8]), ([], [1, 2]), ([4, 5], []), ([], []), ([1, 1], [1])]
+  result = [str(merge_sorted(a, b)) for a, b in cases]
+prompt: כתבו `merge_sorted(a, b)` שמקבלת שתי רשימות ממוינות בסדר עולה ומחזירה רשימה ממוינת אחת עם כל האיברים,
+  ב-`O(len(a) + len(b))`. כשיש ערך שווה בשתי הרשימות, איבר מ-`a` בא לפני האיבר מ-`b`. אסור להשתמש ב-`sorted`
+  או ב-`heapq.merge`.
+hints:
+- שני מצביעים, אחד לכל רשימה.
+- משווים את האיברים שמצביעים עליהם ומוסיפים את הקטן (בשוויון, מ-`a`).
+- בסוף מוסיפים את מה שנשאר באחת הרשימות.
+solution: |
+  def merge_sorted(a, b):
+      out = []
+      i = j = 0
+      while i < len(a) and j < len(b):
+          if a[i] <= b[j]:
+              out.append(a[i])
+              i += 1
+          else:
+              out.append(b[j])
+              j += 1
+      out.extend(a[i:])
+      out.extend(b[j:])
+      return out
+expected:
+  columns:
+  - value
+  rows:
+  - - '[1, 2, 3, 3, 5, 6, 8]'
+  - - '[1, 2]'
+  - - '[4, 5]'
+  - - '[]'
+  - - '[1, 1, 1]'
+compare:
+  mode: ordered
+explanation: 'זה השלב "מיזוג" של מיון מיזוג, וגם הבסיס של `sort-merge join` ושל קריאת קבצים ממוינים מכמה
+  מקורות. הזמן `O(n + m)` והזיכרון הוא הפלט. הבחירה `<=` שומרת על יציבות: ערכים שווים נשארים בסדר המקורי
+  בין הרשימות.'
+interviewer_checks: בודקים שהמועמד מטפל בשארית, בשוויון (יציבות), וברשימות ריקות.
+lessons:
+- m60-l5
+verified: '2026-12-21'
+status: ready
