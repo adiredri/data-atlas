@@ -1,0 +1,26 @@
+id: remuneration-committee
+en: Remuneration committee
+he: ועדת תגמול
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- ועדת תגמול
+- Compensation committee
+short: ועדה של הדירקטוריון שקובעת ומפקחת על מדיניות השכר והבונוסים של בכירים. מוודאת שהתגמול מותאם לביצועים ולסיכון.
+long: null
+lessons: []
+see:
+- nomination-committee
+- independent-director
+- board-evaluation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ועדת התגמול דנה בבונוס של סוכנים בכירים ושל הנהלה. **טל מימון** (סמנכ"ל אנשים) הציגה השוואת שוק, ו**נעמי לביא** (דירקטורית חיצונית) ביקשה לקשור חלק מהבונוס ליעד איכות נתונים ולא רק להכנסות.
+example_cast:
+- tal-maimon
+- naomi-lavi

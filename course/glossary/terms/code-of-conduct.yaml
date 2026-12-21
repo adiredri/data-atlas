@@ -1,0 +1,27 @@
+id: code-of-conduct
+en: Code of conduct
+he: קוד התנהגות
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- קוד אתי
+- קוד התנהגות
+- Code of ethics
+short: מסמך שמגדיר את ערכי הארגון ואת ההתנהגות המצופה מעובדים, ספקים וסוכנים. נחתם בכניסה לעבודה והדרכות חוזרות.
+long: null
+lessons: []
+see:
+- tone-at-the-top
+- conflict-of-interest
+- ethics-hotline
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (משאבי אנוש) מוסיפה את קוד ההתנהגות לחבילת הקליטה של כל עובד, ו**אילנה בלום** (קצינת ציות ראשית) מעדכנת אותו פעם בשנה. הסוכנים החדשים חותמים על תמצית שלו בחוזה.'
+example_cast:
+- hila-peretz
+- ilana-blum

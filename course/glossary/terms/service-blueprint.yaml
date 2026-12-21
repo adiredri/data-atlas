@@ -1,0 +1,27 @@
+id: service-blueprint
+en: Service blueprint
+he: שרטוט שירות
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- שרטוט שירות
+- Service blueprint
+short: תרשים של שירות שמראה את הפעולות של הלקוח, את מה שהלקוח רואה ואת התהליכים שמאחורי הקלעים שתומכים בו.
+long: null
+lessons: []
+see:
+- sipoc
+- front-office
+- value-stream-mapping
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שיר עמית** (חוקרת UX) ו**אלעד דרור** (מעצב מוצר) שרטטו שירות "שאלה על עמלה". השלב הגלוי: הודעה בפורטל. מאחורי הקלעים: חיפוש ב-`commissions_serving` ובדיקה של **הילה פרידמן** (נציגת תמיכה).'
+example_cast:
+- shir-amit
+- elad-dror
+- hila-friedman

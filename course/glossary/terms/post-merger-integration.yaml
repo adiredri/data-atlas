@@ -1,0 +1,27 @@
+id: post-merger-integration
+en: Post-merger integration
+he: אינטגרציה לאחר מיזוג
+kind: term
+domains:
+- strategy
+tier: 3
+icon: null
+aliases:
+- PMI
+- אינטגרציה אחרי מיזוג
+short: התהליך שאחרי חתימת עסקת מיזוג או רכישה, שבו מחברים מערכות, תהליכים ותרבויות כדי לממש את הערך שהוצדק בעסקה.
+long: null
+lessons: []
+see:
+- m-and-a
+- change-management
+- target-operating-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אילן סבן** (מנהל טרנספורמציה ראשי) ניהל את אינטגרציית הסוכנות שנרכשה. **מתן ברק** (מהנדס דאטה) מיפה את שדות העמלות שלהם מול `dim_agent`, ו**נועה שפירא** (CFO) ביקשה דוח סינרגיות חודשי עד חתימת הסיכום.'
+example_cast:
+- ilan-saban
+- matan-barak
+- noa-shapira

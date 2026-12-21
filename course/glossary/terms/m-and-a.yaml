@@ -1,0 +1,27 @@
+id: m-and-a
+en: Mergers and acquisitions (M&A)
+he: מיזוגים ורכישות (M&A)
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- מיזוגים ורכישות
+- Mergers and Acquisitions
+- M&A
+short: עסקאות שבהן חברות מתמזגות או שחברה אחת רוכשת אחרת. כוללות בדיקת נאותות, תמחור, חתימה ואינטגרציה לאחר העסקה.
+long: null
+lessons: []
+see:
+- post-merger-integration
+- due-diligence
+- joint-venture
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יניב רוזנטל** (סמנכ"ל פיתוח תאגידי) הציג לדירקטוריון הצעה לרכוש סוכנות ביטוח קטנה עם 300 סוכנים. **עידו מלכה** (ראש צוות הדאטה) הזהיר שחיבור מערכת העמלות שלהם לפלטפורמה ידרוש חצי שנה, ולכן הדבר נכנס לתוכנית האינטגרציה.'
+example_cast:
+- yaniv-rosenthal
+- ido-malka

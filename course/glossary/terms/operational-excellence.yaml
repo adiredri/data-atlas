@@ -1,0 +1,27 @@
+id: operational-excellence
+en: Operational excellence
+he: מצוינות תפעולית
+kind: term
+domains:
+- operations
+tier: 1
+icon: null
+aliases:
+- OpEx
+- מצוינות תפעולית
+short: מצב שבו הארגון מבצע את התהליכים שלו בעקביות, ביעילות ובאיכות גבוהה, בדרך כלל בעזרת Lean, שש סיגמא ומדידה שוטפת.
+long: null
+lessons: []
+see:
+- lean
+- continuous-improvement
+- target-operating-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רון אברהמי** (COO) הגדיר יעד לשנה: 99% ריצות לילה ללא התערבות ידנית. **דניאל עופר** (SRE) ו**אורלי שרעבי** (מנהלת תוכנית) מדדו את זה בלוח מחוונים שבועי, ובישיבת הוועדה המנהלת הוא הוצג לצד יעדי הכספים.'
+example_cast:
+- ron-avrahami
+- daniel-ofer
+- orly-sharabi

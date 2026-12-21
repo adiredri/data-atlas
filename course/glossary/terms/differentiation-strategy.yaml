@@ -1,0 +1,27 @@
+id: differentiation-strategy
+en: Differentiation strategy
+he: אסטרטגיית בידול
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- אסטרטגיית בידול
+- Differentiation
+short: אסטרטגיה שמתחרה בערך ייחודי שמצדיק מחיר גבוה יותר, ולא במחיר הנמוך ביותר. הבידול יכול להיות בשירות, במותג, בחדשנות או באיכות.
+long: null
+lessons: []
+see:
+- cost-leadership
+- competitive-advantage
+- market-positioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שירלי ויזל** (CMO) בחרה לבדל את החברה בשירות אישי לסוכנים ולא בעמלה הגבוהה ביותר. **ירדן מור** (הצלחת לקוחות) בנתה לכל סוכן פלטינה מנהל קשר, ו**נועה שפירא** (CFO) ביקשה לראות את עלות השירות מול שיעור השימור.'
+example_cast:
+- shirly-wiesel
+- yarden-mor
+- noa-shapira

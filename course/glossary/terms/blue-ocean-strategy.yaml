@@ -1,0 +1,26 @@
+id: blue-ocean-strategy
+en: Blue ocean strategy
+he: אסטרטגיית האוקיינוס הכחול
+kind: term
+domains:
+- strategy
+tier: 3
+icon: null
+aliases:
+- אוקיינוס כחול
+- Blue Ocean
+short: גישה שמחפשת שוק חדש ללא תחרות במקום להילחם על שוק קיים ("אוקיינוס אדום"), על ידי שינוי יחס העלות והערך שמציעים ללקוח.
+long: null
+lessons: []
+see:
+- differentiation-strategy
+- disruptive-innovation
+- value-proposition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אסף ברוך** (מנהל חדשנות ראשי) הציע בסדנת חדשנות להפסיק להתחרות על דוח עמלות מהיר יותר, ולהציע לסוכנים תחזית הכנסה אישית. **אמיר חדד** (סמנכ"ל מוצר) ביקש לבדוק קודם עם חמישה סוכנים אם זה ערך שהם מוכנים לשלם עליו.'
+example_cast:
+- asaf-baruch
+- amir-haddad

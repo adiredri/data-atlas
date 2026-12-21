@@ -1,0 +1,27 @@
+id: quality-management-system
+en: Quality management system
+he: מערכת ניהול איכות
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- QMS
+- מערכת ניהול איכות
+- ISO 9001
+short: מערך של מדיניות, תהליכים ונהלים שמבטיח איכות עקבית ושיפור מתמיד. מבוסס לעתים על תקן ISO 9001.
+long: null
+lessons: []
+see:
+- standard-operating-procedure
+- continuous-improvement
+- internal-control
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רונית בר** (סמנכ"לית איכות) הכינה את החברה לביקורת איכות. היא הראתה שנהלי חיובי העמלות, תיעוד בדיקות ומדדי איכות מנוהלים במערכת אחת, ו**יורם אליהו** (ביקורת פנים) ביצע ביקורת מדגמית.'
+example_cast:
+- ronit-bar
+- yoram-eliyahu

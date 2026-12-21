@@ -1,0 +1,27 @@
+id: external-audit
+en: External audit
+he: ביקורת חיצונית (רואה חשבון מבקר)
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- ביקורת חיצונית
+- רואה חשבון מבקר
+- External auditor
+short: בדיקה בלתי תלויה של הדוחות הכספיים על ידי משרד רואי חשבון, שמחווה דעה אם הם משקפים באופן נאות את המצב. נבדלת מביקורת פנים.
+long: null
+lessons: []
+see:
+- audit-committee
+- internal-control
+- audit-trail
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: רואה החשבון המבקר ביקש מ-**אבי טל** (חשב) הוכחה שעמלות הרבעון כולן נרשמו. אבי ו**שני אזולאי** (דאטה סטיוארד) הראו `reconciliation_report` עם חתימה, והמבקר דגם 40 תשלומים עד הרשומה המקורית.
+example_cast:
+- avi-tal
+- shani-azulay
