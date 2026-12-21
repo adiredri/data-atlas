@@ -166,7 +166,8 @@ const STATEFUL = new Set([
 ]);
 
 const same = (a: Val | undefined, b: Val | undefined): boolean => JSON.stringify(a) === JSON.stringify(b);
-const isUnknown = (v: Val | undefined): boolean => v instanceof Ref || v instanceof Unknown;
+/** also a list with a reference in it: `[aws_security_group.a.id]` is known only after apply */
+const isUnknown = (v: Val | undefined): boolean => v instanceof Ref || v instanceof Unknown || (Array.isArray(v) && v.some(isUnknown));
 
 interface StateRes {
   address: string;

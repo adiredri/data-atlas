@@ -186,7 +186,7 @@ export function analyzeCidr(session: CloudSession): Analysis {
   }
   // largest free block (a power of two, aligned) left in the network
   let largest = 0;
-  for (let p = vnet.prefix; p <= 30; p++) {
+  for (let p = vnet.prefix; p <= 30 && covered < total; p++) {
     const size = blockSize(p);
     for (let at = vnet.start; at + size - 1 <= vnet.end && largest < size; at += size) if (!sorted.some((s) => overlaps(s, { ip: at, prefix: p, start: at, end: at + size - 1, hostBits: false }))) largest = size;
   }

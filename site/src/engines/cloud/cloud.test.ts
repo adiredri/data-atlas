@@ -81,6 +81,14 @@ describe('iam', () => {
     expect(rules(bad)).toContain('iam-invalid-statement');
     expect(analyze(createSession('iam', { files: [{ name: 'policy.json', content: '{oops' }] })).parsed).toBe(false);
   });
+  it('reports an unknown condition operator instead of ignoring the Deny, and survives a null statement', () => {
+    const typo = analyze(iam({ Version: '2012-10-17', Statement: [{ Effect: 'Deny', Action: '*', Resource: '*', Condition: { Boolean: { 'aws:SecureTransport': 'false' } } }] }));
+    expect(rules(typo)).toContain('iam-invalid-condition');
+    expect(typo.parsed).toBe(false);
+    const ok = { 'ForAnyValue:StringLike': { 'aws:TagKeys': 'x*' }, BoolIfExists: { 'aws:SecureTransport': 'true' }, NotIpAddress: { 'aws:SourceIp': '10.0.0.0/8' } };
+    expect(rules(analyze(iam({ Version: '2012-10-17', Statement: [{ Effect: 'Deny', Action: '*', Resource: '*', Condition: ok }] })))).not.toContain('iam-invalid-condition');
+    expect(rules(analyze(iam({ Version: '2012-10-17', Statement: [null] })))).toContain('iam-invalid-statement');
+  });
 });
 
 describe('cidr', () => {
@@ -99,6 +107,10 @@ describe('cidr', () => {
     expect(rules(a)).toEqual(expect.arrayContaining(['cidr-overlap', 'cidr-outside-vnet', 'cidr-too-small']));
     expect(a.facts.overlaps).toBe(1);
   });
+  it('answers at once when the subnets fill a very large network', () => {
+    const s = createSession('cidr', { files: [{ name: 'n.json', content: j({ vnet: '0.0.0.0/0', subnets: [{ name: 'a', cidr: '0.0.0.0/0' }] }) }] });
+    expect(analyze(s).facts).toMatchObject({ freeAddresses: 0, largestFreeBlock: 0 });
+  });
   it('checks peering overlap and private ranges', () => {
     const s = createSession('cidr', { files: [{ name: 'n.json', content: j({ vnet: '10.0.0.0/16', subnets: [] }) }], peers: ['10.0.0.0/8'] });
     expect(rules(analyze(s))).toContain('cidr-peer-overlap');
@@ -111,6 +123,7 @@ describe('cost', () => {
   it('adds up with discounts and free tiers', () => {
     expect(est([{ sku: 'vm.medium', qty: 2 }]).facts.total).toBe(146);
     expect(est([{ sku: 'vm.medium', qty: 1, pricing: 'reserved-1y' }]).facts.total).toBe(47.45);
+    expect(est([{ sku: 'vm.medium', hours: 200, pricing: 'reserved-1y' }]).facts.total).toBe(47.45);
     expect(est([{ sku: 'egress', gb: 300 }]).facts.total).toBe(18);
     expect(est([{ sku: 'storage.hot', gb: 1000 }]).facts.total).toBe(20);
   });
@@ -136,6 +149,8 @@ describe('iac terraform', () => {
     const repl = tf(bucket.replace('raw-', 'new-'), state);
     expect(repl.facts.plan).toMatchObject({ add: 1, destroy: 1, replace: 1 });
     expect(rules(repl)).toContain('iac-plan-destroys-stateful');
+    const inList = tf('resource "aws_instance" "a" {\n  vpc_security_group_ids = [aws_security_group.s.id]\n}\n', { resources: [{ address: 'aws_instance.a', type: 'aws_instance', attrs: { vpc_security_group_ids: ['sg-1'] } }] });
+    expect(inList.facts.actions).toEqual({ 'aws_instance.a': 'none' });
     const gone = tf('', state);
     expect(gone.facts.plan).toMatchObject({ destroy: 1 });
     const fresh = tf(bucket);
@@ -228,6 +243,9 @@ describe('ci', () => {
     const r = rules(run(risky));
     expect(r).toEqual(expect.arrayContaining(['ci-script-injection', 'ci-action-branch-ref', 'ci-no-permissions']));
     expect(rules(run(good.replace('needs: test', 'needs: nope')))).toContain('ci-needs-unknown');
+    expect(rules(run(good.replace('needs: test', 'needs: [test, test]')))).not.toContain('ci-needs-cycle');
+    const fallback = "on: push\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"${{ github.event.issue.title || 'none' }}\"\n";
+    expect(rules(run(fallback))).toContain('ci-script-injection');
     expect(rules(run(good.replace('  test:\n', '  test:\n    needs: deploy\n')))).toContain('ci-needs-cycle');
     expect(rules(run(good.replace('${{ secrets.DATABRICKS_TOKEN }}', 'dapi123456')))).toContain('ci-hardcoded-secret');
     expect(rules(run(good.replace('contents: read', 'write-all')))).toContain('ci-write-all');

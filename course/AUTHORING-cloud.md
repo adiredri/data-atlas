@@ -89,7 +89,7 @@ first item, "the files read without errors".
 
 ### Rule ids (what `no_finding` and `has_finding` name)
 
-- **iam**: `iam-full-admin`, `iam-wildcard-action`, `iam-service-wildcard`, `iam-wildcard-resource`, `iam-allow-notaction`, `iam-allow-notresource`, `iam-passrole-wildcard`, `iam-public-principal`, `iam-missing-version`, `iam-invalid-json`, `iam-invalid-policy`, `iam-invalid-statement`.
+- **iam**: `iam-full-admin`, `iam-wildcard-action`, `iam-service-wildcard`, `iam-wildcard-resource`, `iam-allow-notaction`, `iam-allow-notresource`, `iam-passrole-wildcard`, `iam-public-principal`, `iam-missing-version`, `iam-invalid-json`, `iam-invalid-policy`, `iam-invalid-statement`, `iam-invalid-condition`.
 - **cidr**: `cidr-invalid`, `cidr-host-bits`, `cidr-not-private`, `cidr-peer-overlap`, `cidr-duplicate-name`, `cidr-size-limit`, `cidr-outside-vnet`, `cidr-too-small`, `cidr-wasteful`, `cidr-missing-subnet`, `cidr-overlap`, `cidr-invalid-json`.
 - **cost**: `cost-unknown-sku`, `cost-invalid-item`, `cost-over-budget`, `cost-always-on-dev`, `cost-spot-stateful`, `cost-missing-owner-tag`, `cost-egress-heavy`, `cost-no-discount`, `cost-reserved-dev`, `cost-invalid-json`.
 - **iac**: `iac-public-storage`, `iac-no-https`, `iac-weak-tls`, `iac-unencrypted`, `iac-public-network`, `iac-open-ingress`, `iac-hardcoded-secret`, `iac-missing-tags`, `iac-sensitive-output`, `iac-unpinned-provider`, `iac-plan-destroys-stateful`, `iac-prevent-destroy`, `iac-old-api-version`, `iac-parse-error`, `iac-invalid-state`.
@@ -104,7 +104,7 @@ Severities: `error` (the file cannot be read or is invalid; `no_finding` never c
   Evaluation order (AWS style, stated on screen): explicit Deny, boundary must Allow, identity or resource policy must Allow, otherwise implicit deny. Files with `role: resource` are resource policies,
   `role: boundary` boundaries. Condition operators supported: `String*`, `Arn*`, `Numeric*`, `Date*`, `IpAddress`/`NotIpAddress`, `Bool`, `Null`, with `ForAnyValue`/`ForAllValues` and `IfExists`; policy variables `${aws:username}` and any key in `context`.
 - **cidr**: JSON `{vnet, subnets: [{name, cidr}]}`. Reserved addresses per subnet: 5 in AWS and Azure, 4 in GCP. Size limits follow the provider: a VPC and its subnets are /16 to /28 in AWS, and /8 to /29 in Azure and GCP.
-- **cost**: JSON `{items: [{sku, qty?, hours?, gb?, pricing?, env?, tags?}]}`. `pricing`: `on-demand`, `reserved-1y` (x0.65), `reserved-3y` (x0.5), `spot` (x0.3). A month is 730 hours.
+- **cost**: JSON `{items: [{sku, qty?, hours?, gb?, pricing?, env?, tags?}]}`. `pricing`: `on-demand`, `reserved-1y` (x0.65), `reserved-3y` (x0.5), `spot` (x0.3). A month is 730 hours. A reserved item is billed for the whole month even when `hours` is lower.
   **The price table is illustrative** (labelled so on the screen) and has 18 SKUs (`vm.small`, `vm.medium`, `vm.large`, `k8s.control-plane`, `db.medium`, `dbu.jobs`, `dbu.sql`, `storage.hot`, `storage.cool`, `storage.archive`, `disk.ssd`,
   `egress`, `nat.gateway`, `nat.data`, `lb.standard`, `functions.requests`, `logs.ingest`, `monitor.metrics`). Never present them as real prices; a lesson that quotes real prices must say where and when it checked.
 - **iac**: Terraform (HCL subset: `resource`, `variable`, `output`, `locals`, `provider`, `terraform` blocks, strings, numbers, booleans, lists, maps, `var.x`, `local.x`, references and `${}` interpolation) or Bicep (`param`, `var`, `resource`, `output`, objects and arrays, `'${x}'` interpolation, `existing`).

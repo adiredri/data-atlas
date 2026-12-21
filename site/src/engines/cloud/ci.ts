@@ -11,7 +11,7 @@ import { parseYaml, YamlError } from './yaml';
 type Obj = Record<string, unknown>;
 
 const SHA = /^[0-9a-f]{40}$/;
-const UNTRUSTED = /\$\{\{\s*(github\.event\.(issue\.(title|body)|pull_request\.(title|body|head\.(ref|label|repo\.default_branch))|comment\.body|review\.body|review_comment\.body|pages\.[^}]*\.page_name|commits\.[^}]*\.(message|author\.(email|name))|head_commit\.(message|author\.(email|name))|workflow_run\.(head_branch|head_commit\.message))|github\.head_ref)\s*\}\}/;
+const UNTRUSTED = /\$\{\{\s*(github\.event\.(issue\.(title|body)|pull_request\.(title|body|head\.(ref|label|repo\.default_branch))|comment\.body|review\.body|review_comment\.body|pages\.[^}]*\.page_name|commits\.[^}]*\.(message|author\.(email|name))|head_commit\.(message|author\.(email|name))|workflow_run\.(head_branch|head_commit\.message))|github\.head_ref)\s*(\|\|[^}]*)?\}\}/;
 const SECRET_NAME = /(password|passwd|secret|token|api[_-]?key|private[_-]?key|credential)/i;
 const LITERAL_TOKEN = /(ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bap]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/;
 
@@ -61,7 +61,7 @@ export function analyzeCi(session: CloudSession): Analysis {
       f('ci-bad-job', 'error', `ה-job ${id} חייב להיות אובייקט`, id);
       continue;
     }
-    const n = asArray(j.needs as string | string[] | undefined).map(String);
+    const n = [...new Set(asArray(j.needs as string | string[] | undefined).map(String))];
     needs.set(id, n);
     for (const dep of n) if (!jobIds.includes(dep)) f('ci-needs-unknown', 'error', `ה-job ${id} תלוי ב-${dep} שלא קיים`, id);
     const reusable = typeof j.uses === 'string';
