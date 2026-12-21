@@ -1,0 +1,30 @@
+id: kafka-consumer
+en: Kafka consumer
+he: Consumer ב-Kafka
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- consumer
+- kafka consumer
+- group.id
+- auto.offset.reset
+short: קוד שקורא הודעות מ-topic כחלק מקבוצת צרכנים (`group.id`) ומחזיק מיקום (offset) לכל partition. הלולאה היא `poll`, עיבוד ו-commit, וההגדרה `auto.offset.reset` קובעת מאיפה מתחילים כשאין offset שמור.
+long: null
+lessons:
+- m64-l4
+see:
+- apache-kafka
+- consumer-group
+- offset
+- kafka-partition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: הצרכן של `payment_events` רץ בקבוצה `silver-payments`. כשהוסיפו מופע שני, **הדס לוין** (מהנדסת דאטה) ראתה ש-Kafka חילק ביניהם את ה-partitions, ושהמופע החדש התחיל מההתחלה כי `auto.offset.reset` היה `earliest` והקבוצה חדשה. **דניאל עופר** (SRE) ביקש להוסיף התראה על פיגור הצרכן.
+example_cast:
+- hadas-levin
+- daniel-ofer

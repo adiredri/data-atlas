@@ -175,3 +175,12 @@
   skills: [tpm, project-management]
   extra: true
   depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 1, platform: 1, architect: 2, head: 2, ai_architect: 1, tpm: 3, cloud_devops: 1}
+- id: cloud-devops
+  he: ענן ו-DevOps בפועל
+  en: Cloud and DevOps in practice
+  asks: תקלות והרשאות בענן, רשת ועלות, Azure, פריסות, תשתית כקוד, סודות, ניטור, אירועים ו-SRE
+  practice: מודולים 77 עד 80
+  link: /path/m77
+  skills: [cloud, devops, observability]
+  extra: true
+  depth: {bi_de: 1, analyst: 0, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 2, ai_architect: 1, tpm: 2, cloud_devops: 3}
