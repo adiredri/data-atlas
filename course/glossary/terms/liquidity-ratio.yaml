@@ -1,0 +1,28 @@
+id: liquidity-ratio
+en: Liquidity ratio
+he: יחס נזילות
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- liquidity_ratio
+- יחס נזילות
+- quick ratio
+- יחס מהיר
+short: משפחת מדדים שבודקת אם לחברה יש מספיק מזומן ונכסים נזילים לכסות התחייבויות קצרות. כולל את היחס השוטף ואת היחס המהיר.
+long: null
+lessons: []
+see:
+- current-ratio
+- working-capital
+- runway
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: הבנק שמלווה את החברה דורש בהסכם יחס נזילות של לפחות 1.2. **אבי טל** (Controller) בודק אותו בכל סגירת חודש, ו**נועה שפירא** (CFO) קיבלה התראה כשהוא ירד ל-1.25 בגלל תשלום גדול לספק.
+example_cast:
+- avi-tal
+- noa-shapira

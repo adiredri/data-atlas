@@ -1,0 +1,27 @@
+id: utilization-rate
+en: Utilization rate
+he: שיעור ניצולת
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- utilization_rate
+- שיעור ניצולת
+- ניצולת
+- billable utilization
+short: אחוז שעות העבודה שמושקעות בפעילות שמניבה ערך (לקוח או פרויקט) מתוך השעות הזמינות. נפוץ בחברות שירות וייעוץ.
+long: null
+lessons: []
+see:
+- revenue-per-employee
+- cost-to-serve
+- headcount
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: חברת ייעוץ שהחברה שכרה לפרויקט הדאטה דיווחה ל**אלון דגן** (PMO) על ניצולת של 72%. הוא השווה אותה ליעד החוזי של 80%, וביקש תוכנית כדי שהחשבונית תשקף את השעות שבוצעו.
+example_cast:
+- alon-dagan

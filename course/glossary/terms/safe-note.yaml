@@ -1,0 +1,28 @@
+id: safe-note
+en: SAFE
+he: הסכם SAFE
+kind: term
+domains:
+- funding
+tier: 3
+icon: null
+aliases:
+- safe_note
+- SAFE
+- הסכם SAFE
+- simple agreement for future equity
+short: הסכם פשוט שבו משקיע נותן כסף עכשיו וזכאי למניות בעתיד, בגיוס הבא, בלי ריבית ובלי תאריך פירעון. הומצא להחליף הלוואה המירה.
+long: null
+lessons: []
+see:
+- convertible-note
+- valuation
+- seed-round
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ספק קטן גייס מכמה משקיעים בהסכמי SAFE, ו**שירה אלון** (Legal Counsel) הראתה שבלי שווי קבוע אי אפשר לדעת כמה אחוזים ינתנו בהמרה. היא ביקשה מ**ניר בן־עמי** (Procurement) להכליל את הסיכון בהערכת הספק.
+example_cast:
+- shira-alon
+- nir-ben-ami

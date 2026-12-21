@@ -1,0 +1,28 @@
+id: quota-share
+en: Quota share
+he: שיתוף יחסי (Quota Share)
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- quota_share
+- שיתוף יחסי
+- שיתוף יחסי (Quota Share)
+- proportional reinsurance
+short: סוג ביטוח משנה שבו מבטחת המשנה לוקחת אחוז קבוע מכל פוליסה, מהפרמיה ומהתביעות. האחוז זהה לכל התיק.
+long: null
+lessons: []
+see:
+- reinsurance-treaty
+- ceding-commission
+- excess-of-loss
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפי הסכם שיתוף יחסי של 30%, 30% מכל פרמיה ומכל תביעה עוברים למבטחת המשנה. **אבי טל** (Controller) בנה דוח שמפריד בין הסכום המלא לחלק החברה, ו**נועה שפירא** (CFO) קראה אותו לפני סגירת הרבעון.
+example_cast:
+- avi-tal
+- noa-shapira

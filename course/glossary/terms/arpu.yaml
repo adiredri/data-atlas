@@ -1,0 +1,27 @@
+id: arpu
+en: Average revenue per user (ARPU)
+he: הכנסה ממוצעת למשתמש (ARPU)
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- ARPU
+- average revenue per user
+- הכנסה ממוצעת למשתמש
+- הכנסה ממוצעת ללקוח
+short: ההכנסה הכוללת בתקופה חלקי מספר המשתמשים או הלקוחות הפעילים בה. מראה כמה כל לקוח מניב בממוצע.
+long: null
+lessons: []
+see:
+- average-order-value
+- customer-lifetime-value
+- cac-payback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-ARPU של סוכנות בדרגת Silver עומד על 4,100 ₪ לחודש, מול 6,300 ₪ בדרגת Gold. **סיוון עמר** (Account Executive) השתמשה בפער כדי להסביר לסוכנות למה כדאי לעבור דרגה.
+example_cast:
+- sivan-amar

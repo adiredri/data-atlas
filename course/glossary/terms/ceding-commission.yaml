@@ -1,0 +1,28 @@
+id: ceding-commission
+en: Ceding commission
+he: עמלת ביטוח משנה (Ceding Commission)
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- ceding_commission
+- עמלת ביטוח משנה
+- עמלת ביטוח משנה (Ceding Commission)
+- reinsurance commission
+short: עמלה שמבטחת המשנה משלמת למבטחת הראשית בהסכם יחסי, כדי לכסות את עלויות המכירה והטיפול בפוליסות שהעבירה. מוגדרת באחוז מהפרמיה המועברת.
+long: null
+lessons: []
+see:
+- quota-share
+- commission
+- reinsurance-treaty
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בהסכם שיתוף יחסי קיבלה החברה עמלת ביטוח משנה של 25% מהפרמיות שהעבירה, ו**קרן חזן** (חשבת עמלות) התאימה בין זה לעמלות שהחברה משלמת לסוכנים. **אבי טל** (Controller) בדק שהעמלה לא מכסה לגמרי את עלות הסוכנים.
+example_cast:
+- keren-hazan
+- avi-tal

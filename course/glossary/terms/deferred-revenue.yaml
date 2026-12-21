@@ -1,0 +1,28 @@
+id: deferred-revenue
+en: Deferred revenue
+he: הכנסה נדחית
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- deferred_revenue
+- unearned revenue
+- הכנסה נדחית
+- הכנסות מראש
+short: כסף שהתקבל מלקוח לפני שהחברה סיפקה את השירות. נרשם כהתחייבות, וגדל להכנסה בהדרגה לפי ביצוע השירות.
+long: null
+lessons: []
+see:
+- revenue-recognition
+- unearned-premium-reserve
+- accrual-accounting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סוכנות שילמה דמי רישיון שנתיים של 120 אלף ₪ בינואר. **אבי טל** (Controller) רשם אותם כהכנסה נדחית ומכיר בעשרה אלפים בכל חודש, ו**רותם אשכנזי** (FP&A) משתמשת בקצב הזה בתחזית.
+example_cast:
+- avi-tal
+- rotem-ashkenazi

@@ -1,0 +1,60 @@
+id: git-053
+lang: git
+title_he: 'סגירת ענף שחרור: מיזוג עם קומיט, תג ומחיקה'
+difficulty: medium
+topics:
+- merge-commit
+- git-tag
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c release/2.0
+  echo "2.0" > version.py
+  git add version.py
+  git commit -m "Bump version 2.0"
+  echo "ok" > fix.py
+  git add fix.py
+  git commit -m "Fix release bug"
+  git switch main
+  echo "work" > main.py
+  git add main.py
+  git commit -m "Main work"
+prompt: ענף השחרור `release/2.0` מוכן. מזגו אותו ל-`main` בקומיט מיזוג מפורש בשם `Merge release 2.0`, סמנו את קומיט המיזוג בתג מחתום `v2.0.0` (הודעה `Release 2.0.0`), ומחקו את ענף השחרור.
+hints:
+- '`git merge --no-ff release/2.0 -m "..."` יוצר קומיט מיזוג תמיד.'
+- '`git tag -a v2.0.0 -m "..."` על ה-HEAD.'
+- '`git branch -d release/2.0` בסוף.'
+solution: |
+  git merge --no-ff release/2.0 -m "Merge release 2.0"
+  git tag -a v2.0.0 -m "Release 2.0.0"
+  git branch -d release/2.0
+git_checks:
+- type: parents
+  ref: main
+  count: 2
+  hint_he: HEAD צריך להיות קומיט מיזוג.
+- type: tag
+  name: v2.0.0
+  annotated: true
+  points_to: Merge release 2.0
+  hint_he: התג צריך להצביע על קומיט המיזוג.
+- type: branch_missing
+  name: release/2.0
+  hint_he: ענף השחרור צריך להימחק.
+- type: head_branch
+  name: main
+  hint_he: צריך להיות על main.
+explanation: ב-GitFlow ענף השחרור חוזר ל-`main` בקומיט מיזוג שמסמן "כאן שוחרר". התג על הקומיט הזה הוא נקודת העוגן לגרסה. הענף עצמו כבר לא נחוץ, כי כל הקומיטים שלו נגישים דרך המיזוג והתג.
+lessons:
+- m56-l3
+verified: '2026-12-21'
+status: ready

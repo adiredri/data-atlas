@@ -1,0 +1,26 @@
+id: net-new-arr
+en: Net new ARR
+he: ARR נקי חדש
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- net_new_arr
+- ARR נקי חדש
+- net new ARR
+short: 'השינוי בהכנסה השנתית החוזרת בתקופה: חדשים ועוד הרחבה פחות נטישה והקטנה. מדד הצמיחה הבסיסי של חברת מנויים.'
+long: null
+lessons: []
+see:
+- arr-mrr
+- expansion-revenue
+- revenue-churn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ברבעון שנסגר הוסיפה החברה 800 אלף ₪ ARR ממנויים חדשים ו-300 אלף מהרחבות, ואיבדה 450 אלף מנטישה, כלומר ARR נקי חדש של 650 אלף ₪. **רותם אשכנזי** (FP&A) הציגה את הפירוק ב-QBR.
+example_cast:
+- rotem-ashkenazi

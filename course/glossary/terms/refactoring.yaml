@@ -1,0 +1,27 @@
+id: refactoring
+en: Refactoring
+he: ריפקטורינג
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- refactor
+- code refactoring
+short: שינוי מבנה הקוד בלי לשנות את ההתנהגות שלו, בצעדים קטנים ועם בדיקות ירוקות לפני ואחרי כל צעד. מטרתו להקל על השינוי הבא, לא להוסיף פיצ'ר.
+lessons:
+- m61-l6
+see:
+- code-smell
+- clean-code
+- unit-test
+- technical-debt
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: '**הדס לוין** (מהנדסת דאטה) חילקה בשלושה commits את פיצול הפונקציה הגדולה ב-Gold, ובכל אחד הריצה את אותם 40 מבחנים. **גלי צור** (מהנדסת QA) הוסיפה מבחן אחד על מקרה קצה לפני הצעד הראשון, כדי להוכיח שההתנהגות לא זזה.'
+example_cast:
+- hadas-levin
+- gali-tzur

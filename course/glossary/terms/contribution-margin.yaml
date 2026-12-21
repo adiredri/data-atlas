@@ -1,0 +1,27 @@
+id: contribution-margin
+en: Contribution margin
+he: מרווח תרומה
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- contribution_margin
+- מרווח תרומה
+- CM
+short: ההכנסה ממוצר או מכירה פחות העלויות המשתנות שלו. הסכום שנשאר לכיסוי העלויות הקבועות וליצירת רווח.
+long: null
+lessons: []
+see:
+- break-even-analysis
+- fixed-vs-variable-costs
+- gross-margin
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: מכל פוליסה שנמכרת דרך סוכנות מדרגת Silver נשאר מרווח תרומה של 180 ₪ אחרי עמלה ועלות עיבוד. **רותם אשכנזי** (FP&A) השוותה אותו לדרגת Gold, ו**סיוון עמר** (Account Executive) קיבלה ממנה נתונים לשיחות על תנאי העמלה.
+example_cast:
+- rotem-ashkenazi
+- sivan-amar

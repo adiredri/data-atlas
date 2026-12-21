@@ -38,6 +38,7 @@ github_checks:
   hint_he: הקובץ ב-main בשרת עדיין לא תקין. צריך גם לדחוף.
 explanation: 'שגיאות ב-workflow נתפסות מקומית אם מריצים linter (actionlint) לפני ה-push, במקום לגלות אותן בריצה אדומה. `needs` קובע את סדר המשימות, ושם שגוי שובר את הגרף כולו. ההרגל הטוב: להריץ actionlint כחלק מ-pre-commit או כבדיקה ב-CI עצמו.'
 interviewer_checks: שאלו איך מוודאים שקובץ workflow תקין בלי להריץ אותו, ואילו בעיות actionlint לא יכול לתפוס (למשל סוד חסר).
-lessons: []
+lessons:
+- m55-l7
 verified: '2026-12-21'
 status: ready

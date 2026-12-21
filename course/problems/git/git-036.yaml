@@ -1,0 +1,60 @@
+id: git-036
+lang: git
+title_he: להעביר ענף מ-develop אל main עם rebase --onto
+difficulty: hard
+topics:
+- rebase
+- git-branch
+interview: true
+roles:
+- engineer
+- platform
+- architect
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c develop
+  echo "DEV = True" > dev.py
+  git add dev.py
+  git commit -m "Add dev flag"
+  git switch -c topic
+  echo "feature" > topic.py
+  git add topic.py
+  git commit -m "Add topic feature"
+  git switch main
+  echo "fix" > hotfix.py
+  git add hotfix.py
+  git commit -m "Hotfix on main"
+prompt: הענף `topic` נוצר בטעות מ-`develop`, ולכן הוא סוחב איתו את הקומיט `Add dev flag` שלא אמור להגיע ל-`main`. הניחו את הקומיט `Add topic feature` בלבד על `main` (מעל `Hotfix on main`). הענף `develop` צריך להישאר כמו שהוא.
+hints:
+- '`git rebase --onto <היעד> <מאיפה מתחילים לא לכלול> <הענף>`.'
+- 'היעד: `main`. את הקומיטים של `develop` רוצים להשאיר מאחור, ולכן "מאיפה" הוא `develop`.'
+- 'הפקודה: `git rebase --onto main develop topic`.'
+solution: |
+  git rebase --onto main develop topic
+git_checks:
+- type: log
+  ref: topic
+  messages:
+  - Add topic feature
+  - Hotfix on main
+  - Start
+  hint_he: topic צריך להכיל רק את הקומיט שלו מעל main.
+- type: log
+  ref: develop
+  messages:
+  - Add dev flag
+  - Start
+  hint_he: develop לא אמור להשתנות.
+- type: no_operation
+  hint_he: אסור שיישאר rebase באמצע.
+explanation: 'ל-`--onto` שלושה חלקים: לאן להניח, מאיפה לא לקחת, ומה להזיז. בלי `--onto` אי אפשר לבטא "קחו את הקומיטים בין X ל-Y והניחו אותם על Z". זו הפקודה שמתקנת ענפים שהתפצלו מהמקום הלא נכון.'
+interviewer_checks: 'שאלה קלאסית: מה ההבדל בין rebase רגיל ל-rebase --onto.'
+lessons:
+- m56-l2
+verified: '2026-12-21'
+status: ready

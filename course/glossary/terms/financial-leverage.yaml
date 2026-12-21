@@ -1,0 +1,28 @@
+id: financial-leverage
+en: Financial leverage
+he: מינוף פיננסי
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- financial_leverage
+- מינוף פיננסי
+- leverage
+- מינוף
+short: שימוש בחוב כדי לממן פעילות. מגדיל את התשואה על ההון העצמי כשהעסק מרוויח יותר מעלות החוב, ומגדיל את הסיכון כשהוא לא.
+long: null
+lessons: []
+see:
+- debt-to-equity
+- roe
+- operating-leverage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** (CFO) הסבירה לדירקטוריון שמימון הרכישה בהלוואה העלה את התשואה על ההון העצמי מ-9% ל-13%, אבל גם הפך כל ירידה של 10% בהכנסות לפגיעה כואבת יותר ברווח. **אדיר** (CEO) ביקש תרחיש שבו עמלות הסוכנים יורדות.'
+example_cast:
+- noa-shapira
+- adir

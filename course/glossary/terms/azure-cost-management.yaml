@@ -1,0 +1,27 @@
+id: azure-cost-management
+en: Azure Cost Management
+he: Azure Cost Management
+kind: tool
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- azure_cost_management
+- Cost Management
+short: 'כלי הניתוח והבקרה של עלויות ב-Azure: ניתוח לפי תגית, מנוי או קבוצה, תקציבים והתראות והמלצות חיסכון. מקבילות: Cost Explorer ו-Budgets ב-AWS, Billing reports ב-GCP.'
+long: null
+lessons:
+- m78-l9
+see:
+- finops
+- resource-tagging
+- azure-subscription
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) הגדירה תקציב חודשי עם התראה ב-80%, ופילטרה את הדוח לפי התגית `domain = commissions`. כשההתראה הגיעה באמצע החודש, **איתן קורן** (מהנדס פלטפורמה) מצא סביבת בדיקה שנשכחה דולקת וכיבה אותה.'
+example_cast:
+- tali-regev
+- eitan-koren

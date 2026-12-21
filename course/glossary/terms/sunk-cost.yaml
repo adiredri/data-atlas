@@ -1,0 +1,26 @@
+id: sunk-cost
+en: Sunk cost
+he: עלות שקועה
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- sunk_cost
+- עלות שקועה
+- sunk cost fallacy
+short: עלות שכבר הוצאה ואי אפשר להחזיר. לא צריכה להשפיע על החלטה על העתיד, והנטייה להמשיך בפרויקט רק בגללה נקראת כשל העלות השקועה.
+long: null
+lessons: []
+see:
+- opportunity-cost
+- sunset-decision
+- roi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי שנה ו-2 מיליון ₪ על שדרוג מערכת הדוחות הישנה, הציע צוות להמשיך לשפץ אותה כדי לא "לבזבז" את ההשקעה. **נועה שפירא** (CFO) קבעה שהכסף כבר יצא, והשאלה היחידה היא מה הכי משתלם מכאן והלאה.
+example_cast:
+- noa-shapira

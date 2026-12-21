@@ -1,0 +1,27 @@
+id: lapse-rate
+en: Lapse rate
+he: שיעור ביטולי פוליסות
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- lapse_rate
+- שיעור ביטולי פוליסות
+- cancellation rate
+- lapse ratio
+short: אחוז הפוליסות שבוטלו או לא חודשו בתקופה מסוימת מתוך כלל הפוליסות. משפיע על הרווחיות ועל הערך של כל לקוח.
+long: null
+lessons: []
+see:
+- lapse
+- persistency
+- customer-retention-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'שיעור הביטולים של פוליסות חדשות ב-12 החודשים הראשונים עמד על 17%, וזה ישירות משפיע על העמלות: בתוך 90 יום המכירה עלולה להתבטל והסוכן חייב להחזיר את העמלה. **משה ביטון** (Agency Manager) קיבל רשימת סוכנים עם שיעור ביטולים חריג.'
+example_cast:
+- moshe-biton

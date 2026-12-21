@@ -1,0 +1,65 @@
+id: git-056
+lang: git
+title_he: 'קובץ גדול נכנס בטעות: להפסיק לעקוב ולהתעלם'
+difficulty: medium
+topics:
+- gitignore
+- staging-area
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "Commissions" > README.md
+  git add README.md
+  git commit -m "Start"
+  mkdir data
+  echo "a,b,c" > data/big.csv
+  git add data/big.csv
+  git commit -m "Add big export"
+prompt: הקובץ `data/big.csv` נכנס לריפו בקומיט `Add big export`. הפסיקו לעקוב אחריו מעכשיו (הקובץ עצמו חייב להישאר בדיסק), הוסיפו את `data/*.csv` ל-`.gitignore`, ושמרו הכול בקומיט אחד בשם `Stop tracking exports`. הקובץ הגדול לא יימחק מההיסטוריה (זה נושא אחר).
+hints:
+- '`git rm --cached <קובץ>` מוציא מהמעקב ושומר על הקובץ.'
+- הוסיפו את הכלל ל-`.gitignore` ו-`git add .gitignore`.
+- בדקו ש-`git status` נקי ושהקובץ עדיין ב-`ls data`.
+solution: |
+  git rm --cached data/big.csv
+  echo "data/*.csv" > .gitignore
+  git add .gitignore
+  git commit -m "Stop tracking exports"
+git_checks:
+- type: file
+  path: data/big.csv
+  at: worktree
+  hint_he: הקובץ צריך להישאר בדיסק.
+- type: file
+  path: data/big.csv
+  at: head
+  exists: false
+  hint_he: הקובץ לא אמור להיות במעקב ב-HEAD.
+- type: file
+  path: .gitignore
+  at: head
+  contains:
+  - data/*.csv
+  hint_he: הכלל צריך להיות ב-.gitignore שבקומיט.
+- type: untracked
+  paths: []
+  hint_he: הקובץ צריך להיות מוסתר ולא "לא מנוהל".
+- type: log
+  ref: main
+  messages:
+  - Stop tracking exports
+  - Add big export
+  - Start
+  hint_he: צריך קומיט אחד חדש.
+explanation: '`.gitignore` משפיע רק על קבצים שעוד לא במעקב. קובץ שכבר נכנס חייב קודם לצאת מהאינדקס עם `git rm --cached`. ההיסטוריה עדיין מחזיקה אותו, ולכן שכפול חדש עדיין מוריד אותו: כדי להקטין את הריפו צריך לשכתב היסטוריה עם filter-repo.'
+lessons:
+- m56-l5
+- m56-l6
+verified: '2026-12-21'
+status: ready

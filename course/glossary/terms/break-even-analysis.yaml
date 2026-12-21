@@ -1,0 +1,28 @@
+id: break-even-analysis
+en: Break-even analysis
+he: ניתוח נקודת איזון
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- break_even_analysis
+- ניתוח נקודת איזון
+- break-even point
+- נקודת איזון
+short: חישוב כמה צריך למכור כדי שההכנסות יכסו את כל העלויות, כך שהרווח הוא אפס. נקודת האיזון היא העלויות הקבועות חלקי מרווח התרומה ליחידה.
+long: null
+lessons: []
+see:
+- break-even
+- contribution-margin
+- fixed-vs-variable-costs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני פתיחת קו מוצר חדש חישבה **רותם אשכנזי** (FP&A) שהעלויות הקבועות של 600 אלף ₪ בשנה דורשות מכירת 2,400 פוליסות במרווח תרומה של 250 ₪. **אמיר חדד** (CPO) קיבל ממנה את המספר ובדק אם הצוות העסקי מסוגל להגיע אליו.
+example_cast:
+- rotem-ashkenazi
+- amir-haddad
