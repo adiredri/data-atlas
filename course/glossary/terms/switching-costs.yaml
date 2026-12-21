@@ -1,0 +1,26 @@
+id: switching-costs
+en: Switching costs
+he: עלויות מעבר
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- עלות מעבר
+- Switching cost
+short: העלות, בכסף, בזמן או בסיכון, שלקוח משלם כשהוא עובר לספק אחר. עלות מעבר גבוהה מחזיקה לקוחות, אבל גם מעוררת תסכול.
+long: null
+lessons: []
+see:
+- competitive-moat
+- vendor-lock-in
+- network-effects
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**משה ביטון** (מנהל סוכנות) סיפר לישיבת לקוחות שהסוכנות לא עוברת לחברה אחרת כי היסטוריית העמלות והדוחות כולה אצלנו. **ירדן מור** (הצלחת לקוחות) הזהירה שיש הבדל בין סוכנים נאמנים לבין סוכנים שרק לכודים.'
+example_cast:
+- moshe-biton
+- yarden-mor

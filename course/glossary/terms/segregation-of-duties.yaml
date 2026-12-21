@@ -1,0 +1,27 @@
+id: segregation-of-duties
+en: Segregation of duties
+he: הפרדת תפקידים
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- SoD
+- הפרדת תפקידים
+- הפרדת סמכויות
+short: עיקרון שלפיו משימות רגישות מחולקות בין כמה אנשים, כך שאף אחד לא יכול לבצע ולאשר לבד פעולה אחת, כדי למנוע טעות והונאה.
+long: null
+lessons: []
+see:
+- internal-control
+- delegation-of-authority
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) סקר הרשאות והבחין שמפתח אחד יכול גם לשנות כלל עמלה בקוד וגם לאשר אותו לפריסה. **תמר גולדמן** (CTO) חייבה סוקר שני, ומדיניות הענפים נאכפת כעת בהגדרות המאגר.'
+example_cast:
+- adi-vaknin
+- tamar-goldman

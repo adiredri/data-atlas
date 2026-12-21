@@ -1,0 +1,31 @@
+id: cli-subcommand
+en: CLI subcommand
+he: תת-פקודה בשורת פקודה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- subcommand
+- sub-command
+- תת פקודה
+short: 'פקודה בתוך כלי שורת פקודה אחד, כמו `git commit` או `dbt run`: שם הכלי הוא הפקודה הראשית וכל פעולה
+  היא תת-פקודה עם ארגומנטים משלה. נותן כלי אחד במקום תריסר סקריפטים נפרדים.'
+long: null
+lessons:
+- m62-l4
+see:
+- command-line
+- argparse
+- typer
+- click-library
+- entry-point
+status: ready
+verified: '2026-12-21'
+example: בסקירת תכנון **ליאת בן־דוד** (אדריכלית נתונים) הציעה לאחד את 11 נקודות הכניסה ב-`[project.scripts]`
+  לכלי אחד, `commissions`, עם תת-פקודות כמו `check-sources` ו-`gate`, כמו ש-`git` עושה. **מתן ברק** (מהנדס
+  דאטה) הזכיר שהמעבר דורש לעדכן גם את הגדרות ה-Job של Databricks, והנושא נרשם כרעיון ולא כהחלטה.
+example_cast:
+- liat-ben-david
+- matan-barak

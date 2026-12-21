@@ -1,0 +1,25 @@
+id: materiality
+en: Materiality
+he: מהותיות
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- מהותיות
+- Materiality
+short: עיקרון לפיו מידע, טעות או סיכון הם "מהותיים" אם הם עשויים להשפיע על החלטות של משתמשי הדוחות. קובע מה חייבים לדווח ומה אפשר להשמיט.
+long: null
+lessons: []
+see:
+- regulatory-reporting
+- esg
+- insider-trading
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: במהלך ביקורת **אבי טל** (חשב) גילה טעות של 4,000 שקלים בעמלה אחת מתוך 60 מיליון בסך התשלומים. הוסכם עם רואה החשבון המבקר שהיא לא מהותית ולכן לא מתקנים את הדוח, אבל כן מתקנים את הנתון בפלטפורמה.
+example_cast:
+- avi-tal

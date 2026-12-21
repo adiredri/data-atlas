@@ -1,0 +1,26 @@
+id: board-evaluation
+en: Board evaluation
+he: הערכת דירקטוריון
+kind: term
+domains:
+- corporate-governance
+tier: 3
+icon: null
+aliases:
+- הערכת דירקטוריון
+- Board assessment
+short: בדיקה תקופתית של האפקטיביות של הדירקטוריון, הוועדות והדירקטורים, בשאלון או בראיונות, לעתים עם גורם חיצוני.
+long: null
+lessons: []
+see:
+- independent-director
+- duty-of-care
+- nomination-committee
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דורון אפשטיין** (יו"ר הדירקטוריון) ביצע הערכה שנתית. הדירקטורים ציינו שחבילות החומרים מגיעות מאוחר, ושאין מספיק זמן לדיון על סיכוני נתונים. **מירב סולומון** (מזכירת החברה) קיבלה על עצמה לתקן.'
+example_cast:
+- doron-epstein
+- meirav-solomon

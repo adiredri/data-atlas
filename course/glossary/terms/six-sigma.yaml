@@ -1,0 +1,26 @@
+id: six-sigma
+en: Six Sigma
+he: שש סיגמא
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- 6 סיגמא
+- Six Sigma
+short: שיטה לשיפור איכות ולהפחתת שונות בתהליך, שמטרתה כמעט אפס פגמים (3.4 לכל מיליון הזדמנויות). נשענת על מדידה, נתונים וסטטיסטיקה.
+long: null
+lessons: []
+see:
+- dmaic
+- lean
+- pareto-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רונית בר** (סמנכ"לית איכות) הפעילה פרויקט שש סיגמא על טעויות בדוחות עמלות. הנתונים הראו שחוזרות 140 טעויות לחודש, 60% מהן בשדה סוג מוצר, ו**מתן ברק** (מהנדס דאטה) הוסיף בדיקה שמצמצמת אותן.'
+example_cast:
+- ronit-bar
+- matan-barak

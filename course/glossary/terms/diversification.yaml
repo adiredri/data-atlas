@@ -1,0 +1,26 @@
+id: diversification
+en: Diversification
+he: גיוון עסקי
+kind: term
+domains:
+- strategy
+tier: 3
+icon: null
+aliases:
+- גיוון עסקי
+- Business diversification
+short: כניסה למוצרים או לשווקים חדשים כדי לפזר סיכון ולמצוא צמיחה. יכולה להיות קשורה לעסק הקיים או רחוקה ממנו.
+long: null
+lessons: []
+see:
+- ansoff-matrix
+- growth-strategy
+- portfolio-strategy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** (CFO) הראתה לדירקטוריון שרוב ההכנסה נשענת על ביטוח רכב ודרשה גיוון. **בועז כרמלי** (מנהל קו עסקים) הציע להרחיב לביטוח דירות ויתרון הנתונים הקיימים על סוכנים ולקוחות יעזור.'
+example_cast:
+- noa-shapira
+- boaz-carmeli

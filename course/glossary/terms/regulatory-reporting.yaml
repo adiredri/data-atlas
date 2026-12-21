@@ -1,0 +1,27 @@
+id: regulatory-reporting
+en: Regulatory reporting
+he: דיווח רגולטורי
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- דיווח לרגולטור
+- Regulatory reporting
+short: 'דוחות שהחברה מחויבת להגיש לרשויות פיקוח, בפורמט ובמועד קבועים: דוחות כספיים, הון, תלונות וסיכונים. עבור נתונים זה דורש מקור יחיד ומסלול ביקורת.'
+long: null
+lessons: []
+see:
+- materiality
+- audit-trail
+- compliance-program
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**לירון שמיר** (קצינת ציות) הכינה דיווח רבעוני לרגולטור על תלונות סוכנים. **חן אביטל** (ממונה על הגנת הפרטיות) בדקה שהדוח לא חושף מידע אישי, ו**מתן ברק** (מהנדס דאטה) הפיק אותו מ-`commissions_serving`.'
+example_cast:
+- liron-shamir
+- hen-avital
+- matan-barak

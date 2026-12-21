@@ -1,0 +1,27 @@
+id: whistleblower
+en: Whistleblower
+he: חושף שחיתויות
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- חושף שחיתויות
+- Whistleblower
+- מדווח
+short: אדם שמדווח על מעשה לא חוקי או לא אתי בארגון. החוק והנוהל אמורים להגן עליו מפני נקמנות.
+long: null
+lessons: []
+see:
+- ethics-hotline
+- code-of-conduct
+- anti-bribery
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: מהנדס בצוות הרכש דיווח על חשד שספק שילם טובת הנאה. **לירון שמיר** (קצינת ציות) קיבלה את הדיווח בסודיות, **רונן שחר** (היועץ המשפטי) פתח בירור, וההגנה על המדווח הובטחה בכתב.
+example_cast:
+- liron-shamir
+- ronen-shachar

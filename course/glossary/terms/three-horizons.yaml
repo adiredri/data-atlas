@@ -1,0 +1,26 @@
+id: three-horizons
+en: Three horizons model
+he: מודל שלושת האופקים
+kind: term
+domains:
+- strategy
+tier: 3
+icon: null
+aliases:
+- שלושה אופקים
+- Three horizons
+short: 'מודל לניהול צמיחה בשלוש תקופות במקביל: אופק 1 שומר ומייעל את הליבה, אופק 2 בונה עסקים חדשים, ואופק 3 בוחן אפשרויות עתידיות.'
+long: null
+lessons: []
+see:
+- portfolio-strategy
+- growth-strategy
+- strategic-initiative
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אסף ברוך** (מנהל חדשנות ראשי) חילק את תיק היוזמות: אופק 1 הוא האצת תשלום העמלות, אופק 2 פורטל סוכנים, אופק 3 ניסוי עם סוכן בינה מלאכותית. **נועה שפירא** (CFO) קבעה תקציב נפרד לכל אופק.'
+example_cast:
+- asaf-baruch
+- noa-shapira
