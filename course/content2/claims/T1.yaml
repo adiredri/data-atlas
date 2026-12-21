@@ -1,0 +1,46 @@
+# Term claims of thread T1. Only this thread creates these terms (see course/content2/README.md).
+thread: T1
+scope: 'Advanced TPM lessons 1-5 (m73): EVM, procurement, go-live, IT governance, portfolio and PMO'
+modules: [m73]
+terms:
+  - {id: evm, en: Earned value management (EVM), he: ניהול ערך מצטבר, domain: product-management}
+  - {id: planned-value, en: Planned value (PV), he: ערך מתוכנן, domain: product-management}
+  - {id: earned-value, en: Earned value (EV), he: ערך מצטבר, domain: product-management}
+  - {id: actual-cost, en: Actual cost (AC), he: עלות בפועל, domain: product-management}
+  - {id: cost-performance-index, en: Cost performance index (CPI), he: מדד ביצועי עלות, domain: product-management}
+  - {id: schedule-performance-index, en: Schedule performance index (SPI), he: מדד ביצועי לוח זמנים, domain: product-management}
+  - {id: cost-variance, en: Cost variance (CV), he: סטיית עלות, domain: product-management}
+  - {id: schedule-variance, en: Schedule variance (SV), he: סטיית לוח זמנים, domain: product-management}
+  - {id: budget-at-completion, en: Budget at completion (BAC), he: תקציב עד לסיום, domain: product-management}
+  - {id: estimate-at-completion, en: Estimate at completion (EAC), he: אומדן לסיום, domain: product-management}
+  - {id: estimate-to-complete, en: Estimate to complete (ETC), he: אומדן להשלמה, domain: product-management}
+  - {id: contingency-reserve, en: Contingency reserve, he: רזרבה לסיכונים ידועים, domain: product-management}
+  - {id: management-reserve, en: Management reserve, he: רזרבה ניהולית, domain: product-management}
+  - {id: float-slack, en: Float (slack), he: מרווח בלוח הזמנים, domain: product-management}
+  - {id: s-curve, en: S-curve, he: עקומת S, domain: product-management}
+  - {id: rfi, en: Request for information (RFI), he: בקשה למידע, domain: business}
+  - {id: rfq, en: Request for quotation (RFQ), he: בקשה להצעת מחיר, domain: business}
+  - {id: statement-of-work, en: Statement of work (SOW), he: הצהרת עבודה, domain: business}
+  - {id: master-service-agreement, en: Master service agreement (MSA), he: הסכם שירותים מסגרת, domain: business}
+  - {id: tender, en: Tender, he: מכרז, domain: business}
+  - {id: fixed-price-contract, en: Fixed-price contract, he: חוזה במחיר קבוע, domain: business}
+  - {id: time-and-materials, en: Time and materials contract, he: חוזה זמן וחומרים, domain: business}
+  - {id: vendor-exit-plan, en: Vendor exit plan, he: תוכנית יציאה מספק, domain: business}
+  - {id: source-code-escrow, en: Source code escrow, he: הפקדת קוד מקור בנאמנות, domain: business}
+  - {id: vendor-scorecard, en: Vendor scorecard, he: כרטיס ניקוד לספק, domain: business}
+  - {id: cutover, en: Cutover, he: מעבר לייצור, domain: operations}
+  - {id: hypercare, en: Hypercare, he: תקופת ליווי צמוד אחרי עלייה, domain: operations}
+  - {id: parallel-run, en: Parallel run, he: הרצה במקביל, domain: operations}
+  - {id: go-no-go, en: Go / no-go decision, he: החלטת Go / No-Go, domain: operations}
+  - {id: production-readiness-review, en: Production readiness review (PRR), he: סקירת מוכנות לייצור, domain: operations}
+  - {id: dress-rehearsal, en: Dress rehearsal, he: חזרה גנרלית לפני עלייה, domain: operations}
+  - {id: change-freeze, en: Change freeze, he: הקפאת שינויים, domain: operations}
+  - {id: big-bang-release, en: Big bang release, he: מעבר בבת אחת, domain: operations}
+  - {id: phased-rollout, en: Phased rollout, he: הטמעה בשלבים, domain: operations}
+  - {id: cobit, en: COBIT, he: "COBIT, מסגרת ממשל IT", domain: corporate-governance}
+  - {id: itil, en: ITIL, he: "ITIL, ניהול שירותי IT", domain: corporate-governance}
+  - {id: iso-27001, en: ISO/IEC 27001, he: "ISO 27001, תקן אבטחת מידע", domain: corporate-governance}
+  - {id: iso-20000, en: ISO/IEC 20000, he: "ISO 20000, תקן ניהול שירותי IT", domain: corporate-governance}
+  - {id: cab, en: Change advisory board (CAB), he: ועדת שינויים, domain: corporate-governance}
+  - {id: emergency-change, en: Emergency change, he: שינוי חירום, domain: corporate-governance}
+  - {id: it-governance, en: IT governance, he: ממשל IT, domain: corporate-governance}

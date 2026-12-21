@@ -1,0 +1,24 @@
+id: cone-of-uncertainty
+en: Cone of uncertainty
+he: חרוט אי-הוודאות
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- uncertainty cone
+- חרוט הוודאות
+short: תיאור של הטווח הרחב שבו ההערכה יכולה לטעות בתחילת פרויקט, ושמצטמצם רק כשלומדים ומקבלים החלטות. מקורו בעבודה של Barry Boehm.
+long: library/cone-of-uncertainty.md
+lessons:
+- m57-l9
+see:
+- reference-class-forecasting
+- three-point-estimate
+- mvp
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

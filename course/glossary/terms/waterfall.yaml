@@ -6,7 +6,9 @@ domains:
 - business
 tier: 1
 icon: null
-aliases: []
+aliases:
+- waterfall model
+- מודל מפל המים
 short: 'שיטת עבודה בשלבים עוקבים: דרישות, תכנון, בנייה, בדיקות ושחרור. מתאימה כשהדרישות קבועות וברורות.'
 long: null
 lessons:

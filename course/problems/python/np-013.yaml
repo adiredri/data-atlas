@@ -1,0 +1,67 @@
+id: np-013
+lang: python
+title_he: התאמות חוזרות לאותו סוכן
+difficulty: hard
+topics:
+- fancy-indexing
+- ufunc
+- view-vs-copy
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  balances = np.array([100.0, 200.0, 300.0])
+  idx = np.array([0, 2, 0, 1, 0])
+  delta = np.array([10.0, -50.0, 5.0, 20.0, -2.5])
+starter: |
+  def apply_adjustments(balances, idx, delta):
+      ...
+python_epilogue: |
+  orig = balances.copy()
+  new = apply_adjustments(balances, idx, delta)
+  result = [
+      {"agent": i, "balance": float(b), "input_untouched": bool(balances[i] == orig[i])}
+      for i, b in enumerate(new)
+  ]
+prompt: '`idx[k]` הוא הסוכן ו-`delta[k]` ההתאמה ה-k, ואותו סוכן יכול להופיע כמה פעמים. כתבו `apply_adjustments(balances,
+  idx, delta)` שמחזירה יתרות חדשות אחרי כל ההתאמות, **מצטברות**, בלי לשנות את `balances` ובלי לולאה.'
+hints:
+- '`new[idx] += delta` לא מצטבר באינדקסים כפולים: כל איבר מקבל רק התאמה אחת.'
+- יש ufunc שמבצעת פעולה לא מאוחסנת באינדקסים כפולים, `np.add.at`. עבדו על עותק.
+- 'הפתרון המלא: `out = balances.copy(); np.add.at(out, idx, delta); return out`'
+solution: |
+  def apply_adjustments(balances, idx, delta):
+      out = balances.copy()
+      np.add.at(out, idx, delta)
+      return out
+expected:
+  columns:
+  - agent
+  - balance
+  - input_untouched
+  rows:
+  - - 0
+    - 112.5
+    - true
+  - - 1
+    - 220.0
+    - true
+  - - 2
+    - 250.0
+    - true
+compare:
+  mode: ordered
+explanation: '`out[idx] += delta` קורא, מחשב וכותב פעם אחת לכל האינדקסים יחד, ולכן באינדקס כפול רק הכתיבה
+  האחרונה נשארת והתאמות הולכות לאיבוד. `np.add.at` מבצעת את החיבור בצורה לא מאוחסנת וצוברת נכון, אבל איטית
+  יחסית. לאינדקסים שלמים אי-שליליים ונפח גדול `np.bincount(idx, weights=delta, minlength=n)` מהירה בהרבה.
+  ההעתקה הראשונה שומרת על הקלט.'
+interviewer_checks: בודקים שהמועמד מזהה את הבעיה של `+=` עם אינדקס כפול, מכיר את `np.add.at` ואת `bincount`
+  כחלופה מהירה, ושומר על הקלט.
+lessons:
+- m36-l4
+- m36-l2
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,27 @@
+id: project-sponsor
+en: Project sponsor
+he: נותן חסות לפרויקט
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- sponsor
+- נותן חסות
+- בעל חסות
+short: בכיר עם סמכות ותקציב שמחזיק את התיק העסקי של הפרויקט, חותם על האמנה, מסיר חסמים ומחליט בהסלמות. אינו מנהל הפרויקט.
+long: library/project-sponsor.md
+lessons:
+- m57-l11
+see:
+- project-charter
+- steering-committee
+- escalation
+- business-case
+- stakeholder
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

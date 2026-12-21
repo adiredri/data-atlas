@@ -1,0 +1,32 @@
+# Term claims of thread Q2. Only this thread creates these terms (see course/content2/README.md).
+thread: Q2
+scope: Azure lessons (m78) with AWS and GCP mapping
+modules: [m78]
+terms:
+  - {id: azure-subscription, en: Azure subscription, he: מנוי Azure, domain: cloud}
+  - {id: resource-group, en: Resource group, he: קבוצת משאבים, domain: cloud}
+  - {id: management-group, en: Management group, he: קבוצת ניהול, domain: cloud}
+  - {id: azure-policy, en: Azure Policy, he: Azure Policy, domain: corporate-governance}
+  - {id: azure-rbac, en: Azure role-based access control, he: בקרת גישה מבוססת תפקידים ב-Azure, domain: security}
+  - {id: conditional-access, en: Conditional access, he: גישה מותנית, domain: security}
+  - {id: azure-virtual-network, en: Azure Virtual Network, he: רשת וירטואלית ב-Azure, domain: cloud}
+  - {id: azure-private-link, en: Azure Private Link, he: Azure Private Link, domain: security}
+  - {id: storage-account, en: Azure storage account, he: חשבון אחסון ב-Azure, domain: cloud}
+  - {id: azure-virtual-machines, en: Azure Virtual Machines, he: מכונות וירטואליות ב-Azure, domain: cloud}
+  - {id: azure-app-service, en: Azure App Service, he: Azure App Service, domain: cloud}
+  - {id: azure-container-apps, en: Azure Container Apps, he: Azure Container Apps, domain: cloud}
+  - {id: azure-kubernetes-service, en: Azure Kubernetes Service (AKS), he: Azure Kubernetes Service, domain: cloud}
+  - {id: log-analytics-workspace, en: Log Analytics workspace, he: סביבת Log Analytics, domain: cloud}
+  - {id: application-insights, en: Application Insights, he: Application Insights, domain: cloud}
+  - {id: azure-cost-management, en: Azure Cost Management, he: Azure Cost Management, domain: cloud}
+  - {id: azure-certification-path, en: Azure certification path, he: מסלול התעודות של Azure, domain: cloud}
+  - {id: azure-front-door, en: Azure Front Door, he: Azure Front Door, domain: cloud}
+  - {id: azure-application-gateway, en: Azure Application Gateway, he: Azure Application Gateway, domain: cloud}
+  - {id: azure-firewall, en: Azure Firewall, he: Azure Firewall, domain: security}
+  - {id: azure-bastion, en: Azure Bastion, he: Azure Bastion, domain: security}
+  - {id: azure-expressroute, en: Azure ExpressRoute, he: Azure ExpressRoute, domain: cloud}
+  - {id: blob-access-tiers, en: Blob access tiers, he: שכבות גישה ל-Blob, domain: cloud}
+  - {id: azure-resource-lock, en: Azure resource lock, he: נעילת משאב ב-Azure, domain: corporate-governance}
+  - {id: microsoft-defender-for-cloud, en: Microsoft Defender for Cloud, he: Microsoft Defender for Cloud, domain: security}
+  - {id: azure-container-registry, en: Azure Container Registry, he: Azure Container Registry, domain: cloud}
+  - {id: azure-resource-manager, en: Azure Resource Manager, he: Azure Resource Manager, domain: cloud}

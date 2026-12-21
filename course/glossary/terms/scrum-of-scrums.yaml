@@ -1,0 +1,23 @@
+id: scrum-of-scrums
+en: Scrum of scrums
+he: Scrum of Scrums
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- SoS
+- scrum of scrum
+short: 'מפגש תיאום קצר של נציגי צוותים, כמה פעמים בשבוע. שלוש שאלות: מה הצוות שלי עשה שמשפיע על אחרים, מה יעשה, ומה חוסם. מנגנון קל, לא מסגרת.'
+long: null
+lessons:
+- m57-l5
+see:
+- safe-framework
+- less-framework
+- dependency-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

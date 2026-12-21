@@ -1,0 +1,26 @@
+id: view-vs-copy
+en: View versus copy
+he: view מול עותק
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- numpy view
+- numpy copy
+- view and copy
+short: view הוא מערך שחולק זיכרון עם מערך אחר, וכתיבה בו משנה את המקור. עותק הוא זיכרון נפרד. חיתוך נותן view, אינדקס מתוחכם ומסכה נותנים עותק.
+long: library/view-vs-copy.md
+lessons:
+- m36-l2
+see:
+- ndarray
+- array-strides
+- array-reshape
+- fancy-indexing
+- idempotency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

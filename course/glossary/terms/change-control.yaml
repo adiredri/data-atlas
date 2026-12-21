@@ -1,0 +1,28 @@
+id: change-control
+en: Change control
+he: בקרת שינויים
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- change request process
+- change management process
+- CCB
+- ניהול שינויים בפרויקט
+short: 'תהליך קבוע לבקשות שינוי בהיקף, בתאריך או בתקציב: רישום, ניתוח השפעה, החלטה של מי שמוסמך, עדכון קו הבסיס והודעה לבעלי העניין.'
+long: library/change-control.md
+lessons:
+- m57-l8
+see:
+- project-charter
+- scope-creep
+- change-management
+- raid-log
+- steering-committee
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

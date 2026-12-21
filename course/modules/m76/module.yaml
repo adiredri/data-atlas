@@ -1,0 +1,27 @@
+id: m76
+order: 39
+stage: career
+coverage: theory
+title_he: שנים עשר מקרי בוחן של ניהול פרויקט טכנולוגי
+title_en: Twelve technology project management case studies
+summary: 'שנים עשר מקרים בפורמט של מקרה תכנון: הקשר, אילוצים, החלטות, תקציב, לוח זמנים, סיכונים ותחקיר בדיעבד. מהחלפת מערכת כספים ותיקה ועד הקמת מחלקת דאטה ו-AI.'
+lessons:
+- m76-l1
+- m76-l2
+- m76-l3
+- m76-l4
+- m76-l5
+- m76-l6
+- m76-l7
+- m76-l8
+- m76-l9
+- m76-l10
+- m76-l11
+- m76-l12
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 1
+  platform: 1
+  architect: 3
+  head: 3

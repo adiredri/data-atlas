@@ -1,0 +1,66 @@
+id: np-006
+lang: python
+title_he: דגימה ניתנת לשחזור בלי לשנות את הרשימה
+difficulty: medium
+topics:
+- view-vs-copy
+- ndarray
+- determinism
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  agent_ids = np.array([f"A{i:02d}" for i in range(1, 21)])
+starter: |
+  def sample_agents(ids, k, seed):
+      ...
+python_epilogue: |
+  snapshot = agent_ids.copy()
+  a = sample_agents(agent_ids, 15, 7)
+  b = sample_agents(agent_ids, 15, 7)
+  result = {
+      "size_ok": len(a) == 15,
+      "distinct": len(set(a.tolist())) == 15,
+      "subset": set(a.tolist()) <= set(agent_ids.tolist()),
+      "reproducible": bool(np.array_equal(a, b)),
+      "input_unchanged": bool(np.array_equal(agent_ids, snapshot)),
+  }
+prompt: כתבו `sample_agents(ids, k, seed)` שמחזירה `k` סוכנים **שונים** מתוך `ids`, כך שאותו `seed` נותן
+  אותה דגימה, ו-`ids` לא משתנה. השתמשו במחולל מפורש (`default_rng`) ולא במצב גלובלי. הקוד שאחריה בודק
+  חמש תכונות.
+hints:
+- צרו מחולל מקומי עם `np.random.default_rng(seed)`.
+- ל-`rng.choice` יש פרמטר `replace` שקובע אם מותר לחזור על איבר (ברירת המחדל מאפשרת חזרות).
+- '`return rng.choice(ids, size=k, replace=False)`. הפונקציה אינה משנה את `ids`.'
+solution: |
+  def sample_agents(ids, k, seed):
+      rng = np.random.default_rng(seed)
+      return rng.choice(ids, size=k, replace=False)
+expected:
+  columns:
+  - size_ok
+  - distinct
+  - subset
+  - reproducible
+  - input_unchanged
+  rows:
+  - - true
+    - true
+    - true
+    - true
+    - true
+compare:
+  mode: ordered
+explanation: 'מחולל מפורש (`default_rng(seed)`) נותן שחזור בלי מצב גלובלי: אותו `seed` מחזיר אותה דגימה,
+  ושום קוד אחר לא משפיע על הזרם. `replace=False` מבטיח סוכנים שונים, ו-`choice` לא משנה את הקלט (בניגוד
+  ל-`np.random.shuffle` שמערבב במקום). בבדיקה בודקים תכונות ולא ערכים מדויקים, כי NumPy לא מבטיחה אותו
+  זרם בין גרסאות.'
+interviewer_checks: בודקים שהמועמד מעדיף `default_rng` על `np.random.seed`, יודע ש-`choice` מחזיר חזרות
+  כברירת מחדל, ובודק תכונות בבדיקות ולא ערכים.
+lessons:
+- m36-l2
+verified: '2026-12-21'
+status: ready

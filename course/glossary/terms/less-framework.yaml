@@ -1,0 +1,24 @@
+id: less-framework
+en: Large-Scale Scrum (LeSS)
+he: LeSS
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- LeSS
+- LeSS Huge
+- Large-Scale Scrum
+short: 'מסגרת מינימלית להרחבת Scrum לכמה צוותים: מוצר אחד, רשימה אחת, בעל מוצר אחד וספרינט משותף. LeSS רגיל לשניים עד שמונה צוותים, ו-LeSS Huge ליותר.'
+long: null
+lessons:
+- m57-l5
+see:
+- safe-framework
+- scrum-of-scrums
+- scrum
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

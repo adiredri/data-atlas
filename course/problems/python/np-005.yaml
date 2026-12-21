@@ -1,0 +1,68 @@
+id: np-005
+lang: python
+title_he: סיכומי רבעון עם reshape
+difficulty: medium
+topics:
+- array-reshape
+- axis-reduction
+- view-vs-copy
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  # 3 סוכנים x 12 חודשים, שטוח: כל 12 הערכים הראשונים הם של סוכן 0, אחר כך סוכן 1 וסוכן 2
+  flat = np.arange(1, 37, dtype=np.int64) * 100
+starter: |
+  # flat: מערך חד-ממדי באורך 36
+  result = ...
+prompt: '`flat` מחזיק מכירות חודשיות של 3 סוכנים, סוכן אחרי סוכן (12 חודשים לכל אחד). החזירו רשימת מילונים,
+  אחד לכל סוכן, עם `agent` (0 עד 2) ו-`q1` עד `q4` (סכום המכירות ברבעון).'
+hints:
+- 'שנו את הצורה לשלושה ממדים: סוכנים, רבעונים, חודשים בתוך רבעון.'
+- '`flat.reshape(3, 4, 3)` ואז סכום על הציר האחרון.'
+- '`q = flat.reshape(3, 4, 3).sum(axis=2)` ואז בנו מילון לכל שורה.'
+solution: |
+  q = flat.reshape(3, 4, 3).sum(axis=2)
+  result = [
+      {"agent": i, "q1": int(r[0]), "q2": int(r[1]), "q3": int(r[2]), "q4": int(r[3])}
+      for i, r in enumerate(q)
+  ]
+expected:
+  columns:
+  - agent
+  - q1
+  - q2
+  - q3
+  - q4
+  rows:
+  - - 0
+    - 600
+    - 1500
+    - 2400
+    - 3300
+  - - 1
+    - 4200
+    - 5100
+    - 6000
+    - 6900
+  - - 2
+    - 7800
+    - 8700
+    - 9600
+    - 10500
+compare:
+  mode: ordered
+explanation: '`reshape` מפרש את אותם 36 איברים בצורה חדשה, בלי להעתיק (כי המערך רציף). סדר הממדים חשוב:
+  הנתונים שמורים סוכן-אחרי-סוכן, ולכן הצורה הנכונה היא `(3, 4, 3)` ולא `(3, 3, 4)` או `(4, 3, 3)`. הצורה
+  הלא נכונה לא זורקת שגיאה, והסכומים פשוט שגויים. אחרי שינוי הצורה, הסכום על `axis=2` מצמצם את החודשים
+  בכל רבעון.'
+interviewer_checks: בודקים שהמועמד מבין את סדר הממדים ב-reshape ובוחר את הציר הנכון לצמצום, ושהוא מאמת
+  עם סכום כולל (`q.sum() == flat.sum()`).
+lessons:
+- m36-l2
+- m36-l5
+verified: '2026-12-21'
+status: ready

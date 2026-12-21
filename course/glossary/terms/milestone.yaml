@@ -1,0 +1,27 @@
+id: milestone
+en: Milestone
+he: אבן דרך
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- milestones
+- gate
+- נקודת ציון
+- אבני דרך
+short: נקודה בזמן שבה תוצאה ניתנת לאימות הושגה, ושאחריה מקבלים החלטה להמשיך, לעצור או לשנות כיוון. אבן דרך טובה היא בינארית.
+long: library/milestone.md
+lessons:
+- m57-l10
+see:
+- roadmap-types
+- roadmap
+- project-charter
+- status-report
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

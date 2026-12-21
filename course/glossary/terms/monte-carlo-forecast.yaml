@@ -1,0 +1,26 @@
+id: monte-carlo-forecast
+en: Monte Carlo forecast
+he: תחזית מונטה קרלו
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- Monte Carlo simulation
+- סימולציית מונטה קרלו
+- probabilistic forecast
+short: תחזית שמריצה אלפי תרחישים אקראיים מתוך נתוני עבר, ומחזירה אחוזוני סיכוי לתאריך ולא תאריך בודד.
+long: library/monte-carlo-forecast.md
+lessons:
+- m57-l9
+see:
+- throughput
+- cycle-time
+- three-point-estimate
+- velocity-forecast
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
