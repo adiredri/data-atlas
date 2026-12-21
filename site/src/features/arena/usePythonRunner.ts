@@ -53,7 +53,7 @@ export function usePythonRunner(problem: ArenaProblem | null, enabled: boolean) 
   const [settled, setSettled] = useState<{ tick: number; error: string | null } | null>(null);
   const [progress, setProgress] = useState<EngineProgress | null>(null);
   const [running, setRunning] = useState(false);
-  const spark = problem?.spark ?? false;
+  const spark = problem?.engine === 'spark';
 
   useEffect(() => {
     if (!enabled) return;
@@ -85,7 +85,7 @@ export function usePythonRunner(problem: ArenaProblem | null, enabled: boolean) 
           prelude: problem?.pythonPrelude ?? '',
           epilogue: problem?.pythonEpilogue ?? '',
           columns: problem?.check.expected.columns ?? [],
-          spark: problem?.spark ?? false,
+          spark: problem?.engine === 'spark',
         });
       } finally {
         setRunning(false);
