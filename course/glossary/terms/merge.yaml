@@ -25,3 +25,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) הריץ בטעות את `commissions_pipeline` פעמיים באותו ערב. ה-MERGE ב-Silver השווה כל שורה למפתח הראשי והחליף רק שורות עם `_bronze_ingested_at` חדש יותר, ולכן ב-`fact_payments` לא נוספה אף שורה. **דניאל עופר** (מהנדס DevOps) רשם ב-runbook שהרצה חוזרת בטוחה.'
+example_cast:
+- matan-barak
+- daniel-ofer

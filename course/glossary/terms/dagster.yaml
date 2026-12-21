@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נגה ששון** (מהנדסת אנליטיקה) ראתה בכנס שצוות אחר מגדיר ב-Dagster את הטבלאות ולא את המשימות, והציעה בסקירת הספרינט לעבוד כך גם כאן. **מתן ברק** (מהנדס דאטה) ענה שהמודל של `commissions_pipeline` מבוסס על משימות ב-Lakeflow Jobs, ושמעבר כזה ידרוש ADR חדש, ולכן הרעיון נכנס ל-backlog כמחקר.'
+example_cast:
+- noga-sasson
+- matan-barak

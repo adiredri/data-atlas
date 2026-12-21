@@ -18,3 +18,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) הציע בסנכרון הצוות ללכת לכלי Mage כי הוא נראה לו נוח בממשק מחברות. **מתן ברק** (מהנדס דאטה) שאל מה זה ייתן מעבר ל-Lakeflow Jobs שכבר מריץ את הפרויקט, ו-**עינב להב** (Scrum Master) רשמה את ההצעה ב-backlog עם הערה שההחלטה צריכה לעבור סקירת תכנון.'
+example_cast:
+- gil-nahum
+- matan-barak
+- einav-lahav

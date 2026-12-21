@@ -27,3 +27,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-Silver `ROW_NUMBER` על המפתח הראשי, לפי `_bronze_ingested_at` יורד, משאיר שורה אחת לכל מפתח בלי לצמצם את הטבלה האחרת. **רותם אשכנזי** (אנליסטית תכנון פיננסי) השתמשה באותה פונקציית חלון עם `SUM OVER` כדי לחשב סכום מצטבר לכל סוכן, ו-**נגה ששון** (מהנדסת אנליטיקה) בדקה אותה.
+example_cast:
+- rotem-ashkenazi
+- noga-sasson

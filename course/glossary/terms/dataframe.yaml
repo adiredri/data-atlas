@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יונתן רוזן** (אנליסט נתונים) בנה בפנדס DataFrame מתוך תוצאות `commissions_serving` ושאל **מאיה אורן** (אנליסטית נתונים) למה עמודת `tier` נראית טקסטואלית. היא הסבירה שכל עמודה ב-DataFrame היא סדרה עם טיפוס, ושאפשר להמיר אותה לקטגוריה כדי לחסוך זיכרון.'
+example_cast:
+- yonatan-rosen
+- maya-oren

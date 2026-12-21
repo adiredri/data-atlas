@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-`commissions_pipeline` למשימה `check_sources` יש 3 ניסיונות חוזרים במרווח של 10 דקות. כשמקור הפוליסות איחר בערב אחד, **הדס לוין** (מהנדסת דאטה) ראתה בבוקר שהריצה הצליחה בניסיון השני בלי שאיש התערב. **דניאל עופר** (מהנדס DevOps) הוסיף ל-runbook שניסיון חוזר מתאים רק כשכל משימה אידמפוטנטית.
+example_cast:
+- hadas-levin
+- daniel-ofer

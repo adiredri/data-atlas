@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) הציע בסקירת התכנון לבדוק את ההגעה של ארבעת המקורות בעזרת חיישני Airflow, אחד לכל קובץ `_SUCCESS`. **ליאת בן־דוד** (ארכיטקטית דאטה) ענתה שאותה בדיקה כבר רצה ב-`check_sources` בתוך ה-job הקיים, ושהמעבר לכלי אחר רק יוסיף מערכת לתחזק. הנימוק נרשם בנספח של ADR 0013.'
+example_cast:
+- matan-barak
+- liat-ben-david

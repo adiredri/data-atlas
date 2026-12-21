@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ליהי פלד** (מהנדסת Backend) הציעה שאירועי התשלום יישלחו לנושא בשם `payment-events`, ו-**הדס לוין** (מהנדסת דאטה) הוסיפה שלנושא נפרד יהיה `crm-agent-cdc`. **ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה לכתוב את שמות הנושאים בנספח של ADR 0012, כך שגם צוותים אחרים יכירו אותם.'
+example_cast:
+- lihi-peled
+- hadas-levin
+- liat-ben-david

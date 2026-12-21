@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ליאת בן־דוד** (ארכיטקטית דאטה) מצאה במדריך ישן קוד עם RDD ושאלה אם צריך לכתוב כך. **מתן ברק** (מהנדס דאטה) הסביר ש-RDD הוא הבסיס ההיסטורי של Spark, שהכול מורכב ממנו, אבל ב-`commissions_pipeline` כל הקוד כתוב ב-DataFrame, כי רק כך המנוע יכול לייעל.'
+example_cast:
+- liat-ben-david
+- matan-barak

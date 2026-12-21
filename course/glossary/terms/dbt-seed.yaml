@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**יובל נבון** (אנליסט עסקי) העביר ל-**נגה ששון** (מהנדסת אנליטיקה) קובץ CSV קטן שממפה קודי מוצר לשם מוצר. **נגה** שמרה אותו כ-seed בריפו, ו-dbt טען אותו כטבלה. כל שינוי במיפוי עבר Pull Request כמו שינוי בקוד.'
+example_cast:
+- yuval-navon
+- noga-sasson

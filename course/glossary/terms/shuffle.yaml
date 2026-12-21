@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) הראה בתוכנית ההרצה של Gold צומת `Exchange` ליד `groupBy(''agent_id'',''pay_period'')`, שמעביר שורות בין מחשבים כדי שכל הקבוצות ישבו יחד. **הדס לוין** (מהנדסת דאטה) הבינה שזו הפעולה היקרה ביותר, ולכן ביקשה לסנן מוקדם כדי להעביר פחות שורות.'
+example_cast:
+- matan-barak
+- hadas-levin

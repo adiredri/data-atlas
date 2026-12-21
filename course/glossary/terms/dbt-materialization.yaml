@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) החליטה שהמודל `agent_leaderboard` ייבנה כ-table, כי **גיל נחום** (מפתח BI) קורא אותו כל בוקר, ושמודל קטן שמשתנה פעם ביום יישאר view. **מתן ברק** (מהנדס דאטה) שאל בסקירה אם צריך incremental, והיא ענתה שעוד לא, כי הטבלה קטנה.'
+example_cast:
+- noga-sasson
+- gil-nahum
+- matan-barak
