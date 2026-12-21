@@ -1,0 +1,81 @@
+id: cloud-022
+lang: cloud
+title_he: דלי שנפתח לכולם
+difficulty: easy
+topics:
+- terraform
+- infrastructure-as-code
+- infrastructure-plan
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: מישהו שינה את הדלי הגולמי ל-`public-read` כדי "לפתור בעיית גישה". כל מי שמכיר את הכתובת יכול לקרוא את הנתונים. החזירו את הדלי למצב פרטי, וודאו שהתוכנית (plan) מול המצב הקיים חוזרת להיות ללא שינויים.
+hints:
+- הממצא `iac-public-storage` מצביע על השדה `acl`.
+- הערך המתאים לדלי פרטי הוא `"private"`.
+- כדי שהתוכנית תהיה ריקה הקוד צריך להתאים בדיוק למצב הקיים (קובץ `state.json`).
+cloud_kind: iac
+cloud_setup:
+  files:
+  - name: main.tf
+    content: |
+      resource "aws_s3_bucket" "raw" {
+        bucket = "commissions-raw-dev"
+        acl    = "public-read"
+
+        tags = {
+          owner = "data-platform"
+          env   = "dev"
+        }
+      }
+  - name: state.json
+    content: |
+      {
+        "resources": [
+          {
+            "address": "aws_s3_bucket.raw",
+            "type": "aws_s3_bucket",
+            "attrs": {
+              "bucket": "commissions-raw-dev",
+              "acl": "private",
+              "tags.owner": "data-platform",
+              "tags.env": "dev"
+            }
+          }
+        ]
+      }
+    readonly: true
+solution: |
+  resource "aws_s3_bucket" "raw" {
+    bucket = "commissions-raw-dev"
+    acl    = "private"
+
+    tags = {
+      owner = "data-platform"
+      env   = "dev"
+    }
+  }
+cloud_checks:
+- type: no_finding
+  rule: iac-public-storage
+  min_severity: info
+  hint_he: הדלי עדיין פתוח לציבור.
+- type: fact
+  path:
+  - plan
+  - change
+  equals: 0
+  hint_he: 'התוכנית עדיין משנה משהו: הקוד צריך להתאים למצב הקיים.'
+- type: resource_attr
+  resource: aws_s3_bucket.raw
+  attr: acl
+  equals: private
+  hint_he: acl צריך להיות private.
+explanation: 'plan היא ההשוואה בין הקוד למצב הקיים. תוכנית ריקה אומרת שהתשתית תואמת את הקוד, ושינוי ידני בקונסולה ("drift") יופיע כהפרש בתוכנית הבאה. בנוסף, פתיחה לציבור אינה רק `acl`: בענן אמיתי חוסמים גישה ציבורית ברמת החשבון (Block Public Access), כך שהטעות לא תתאפשר בכלל.'
+lessons:
+- m65-l1
+- m65-l4
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,113 @@
+id: cloud-027
+lang: cloud
+title_he: שינוי אזור מחליף את חשבון האחסון
+difficulty: medium
+topics:
+- bicep
+- infrastructure-plan
+- drift-detection
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: ביקשו לעבור לאחסון עמיד גיאוגרפית (`Standard_GRS`), ובמקביל מישהו "תיקן" את האזור ל-`northeurope`. ה-what-if מראה החלפה של חשבון האחסון, וכל הנתונים שבו יאבדו. השאירו את האזור במקומו (`westeurope`) ושנו רק את סוג ההעתקה, כך שהתוכנית תהיה שינוי במקום.
+hints:
+- שינוי של `location` מחייב מחיקה ויצירה מחדש, כי אי אפשר להעביר משאב בין אזורים.
+- החזירו את `location` ל-`westeurope`.
+- 'שנו את `sku.name` ל-`Standard_GRS`: זה שינוי במקום.'
+cloud_kind: iac
+cloud_setup:
+  files:
+  - name: main.bicep
+    content: |
+      param location string = 'northeurope'
+
+      resource lake 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+        name: 'stcommissionsdev'
+        location: location
+        kind: 'StorageV2'
+        sku: {
+          name: 'Standard_LRS'
+        }
+        tags: {
+          owner: 'data-platform'
+          env: 'dev'
+        }
+        properties: {
+          supportsHttpsTrafficOnly: true
+          allowBlobPublicAccess: false
+          minimumTlsVersion: 'TLS1_2'
+        }
+      }
+  - name: state.json
+    content: |
+      {
+        "resources": [
+          {
+            "address": "lake",
+            "type": "Microsoft.Storage/storageAccounts",
+            "attrs": {
+              "name": "stcommissionsdev",
+              "location": "westeurope",
+              "kind": "StorageV2",
+              "sku.name": "Standard_LRS",
+              "tags.owner": "data-platform",
+              "tags.env": "dev",
+              "properties.supportsHttpsTrafficOnly": true,
+              "properties.allowBlobPublicAccess": false,
+              "properties.minimumTlsVersion": "TLS1_2"
+            }
+          }
+        ]
+      }
+    readonly: true
+solution: |
+  param location string = 'westeurope'
+
+  resource lake 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+    name: 'stcommissionsdev'
+    location: location
+    kind: 'StorageV2'
+    sku: {
+      name: 'Standard_GRS'
+    }
+    tags: {
+      owner: 'data-platform'
+      env: 'dev'
+    }
+    properties: {
+      supportsHttpsTrafficOnly: true
+      allowBlobPublicAccess: false
+      minimumTlsVersion: 'TLS1_2'
+    }
+  }
+cloud_checks:
+- type: fact
+  path:
+  - plan
+  - replace
+  equals: 0
+  hint_he: התוכנית עדיין מחליפה את החשבון.
+- type: fact
+  path:
+  - plan
+  - change
+  equals: 1
+  hint_he: צריך להיות שינוי אחד במקום.
+- type: resource_attr
+  resource: lake
+  attr: sku.name
+  equals: Standard_GRS
+  hint_he: sku.name צריך להיות Standard_GRS.
+- type: resource_attr
+  resource: lake
+  attr: location
+  equals: westeurope
+  hint_he: האזור צריך להישאר westeurope.
+explanation: 'מה שניתן לשנות במקום ומה מחייב החלפה תלוי במשאב ובספק: אזור, שם וסוג חשבון כמעט תמיד מחליפים. תיעוד הספק אומר, ובסימולטור יש רק רשימה מצומצמת. הנוהג הבטוח: להריץ what-if בצינור ולדרוש אישור אנושי כשיש מחיקה.'
+lessons:
+- m78-l8
+- m77-l2
+verified: '2026-12-21'
+status: ready

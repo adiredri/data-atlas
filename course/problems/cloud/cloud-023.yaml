@@ -1,0 +1,92 @@
+id: cloud-023
+lang: cloud
+title_he: התוכנית רוצה למחוק את מסד הנתונים
+difficulty: medium
+topics:
+- terraform
+- infrastructure-as-code
+- infrastructure-plan
+- drift-detection
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ביקשתם להגדיל את מסד הנתונים ל-`db.t3.medium`, ובדרך שיניתם גם את ה-`identifier` ל-`commissions-meta-v2` "לסדר". התוכנית מציגה **החלפה**: מחיקה של המסד הקיים ויצירה של חדש, כלומר אובדן נתונים. תקנו את הקוד כך שהתוכנית תהיה שינוי במקום (in-place) בלבד: רק גודל המכונה משתנה.'
+hints:
+- שדות מסוימים (כמו `identifier`) אי אפשר לשנות על משאב קיים, ולכן Terraform מוחק ויוצר מחדש.
+- החזירו את `identifier` ל-`commissions-meta`.
+- 'משאירים רק את `instance_class = "db.t3.medium"`: אחד לשינוי, אפס למחיקה.'
+cloud_kind: iac
+cloud_setup:
+  files:
+  - name: main.tf
+    content: |
+      resource "aws_db_instance" "meta" {
+        identifier        = "commissions-meta-v2"
+        engine            = "postgres"
+        instance_class    = "db.t3.medium"
+        storage_encrypted = true
+
+        tags = {
+          owner = "data-platform"
+        }
+      }
+  - name: state.json
+    content: |
+      {
+        "resources": [
+          {
+            "address": "aws_db_instance.meta",
+            "type": "aws_db_instance",
+            "attrs": {
+              "identifier": "commissions-meta",
+              "engine": "postgres",
+              "instance_class": "db.t3.small",
+              "storage_encrypted": true,
+              "tags.owner": "data-platform"
+            }
+          }
+        ]
+      }
+    readonly: true
+solution: |
+  resource "aws_db_instance" "meta" {
+    identifier        = "commissions-meta"
+    engine            = "postgres"
+    instance_class    = "db.t3.medium"
+    storage_encrypted = true
+
+    tags = {
+      owner = "data-platform"
+    }
+  }
+cloud_checks:
+- type: fact
+  path:
+  - plan
+  - destroy
+  equals: 0
+  hint_he: התוכנית עדיין מוחקת משהו.
+- type: fact
+  path:
+  - plan
+  - change
+  equals: 1
+  hint_he: צריך להיות בדיוק שינוי אחד במקום.
+- type: no_finding
+  rule: iac-plan-destroys-stateful
+  min_severity: info
+  hint_he: התוכנית מוחקת משאב ששומר נתונים.
+- type: resource_attr
+  resource: aws_db_instance.meta
+  attr: instance_class
+  equals: db.t3.medium
+  hint_he: גודל המכונה צריך להיות db.t3.medium.
+explanation: 'ב-plan סימן `~` הוא שינוי במקום, ו-`-/+` הוא החלפה. החלפה של משאב שמחזיק נתונים היא שינוי שיש לבדוק בעיון לפני apply: אחרי apply אי אפשר לחזור. מנגנוני הגנה: `lifecycle { prevent_destroy = true }`, גיבוי לפני שינוי, וסקירה אנושית של plan ב-pull request. בסימולטור רשימת השדות שמחייבים החלפה היא מצומצמת ואינה סכמת הספק האמיתית.'
+interviewer_checks: 'שאלה מצוינת לראיון: איך נמנעים ממחיקת נתונים בטעות בשינוי תשתית (plan בסקירה, prevent_destroy, גיבוי, ו-apply מאושר).'
+lessons:
+- m65-l1
+- m65-l4
+verified: '2026-12-21'
+status: ready

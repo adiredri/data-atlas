@@ -75,6 +75,7 @@ export function FilterSheet({ open, onOpenChange, filters, set, reset, count, to
               { value: 'sql', label: 'SQL' },
               { value: 'python', label: 'Python' },
               { value: 'git', label: 'Git' },
+              { value: 'cloud', label: 'ענן' },
             ]}
           />
           {topics.length > 0 && (

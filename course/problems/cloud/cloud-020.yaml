@@ -1,0 +1,137 @@
+id: cloud-020
+lang: cloud
+title_he: תגיות בעלים ותקציב בפרויקט אחד
+difficulty: hard
+topics:
+- finops
+- cost-optimization
+- resource-tagging
+- budget
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'לארגון יש כלל: כל פריט חייב תג `owner`, אחרת אי אפשר לדעת למי להעביר את העלות. בקובץ שישה פריטים בלי תגים, והחשבון חורג מהתקציב (500 דולר). הוסיפו תג `owner` לכולם וצמצמו את החשבון: הקטנת שעות סביבת הפיתוח או תמחור מוזל לעומס יציב. אל תמחקו פריטים.'
+hints:
+- 'התגים נכתבים בשדה `tags` של כל פריט: `"tags": {"owner": "data-platform"}`.'
+- ב-4 מכונות `vm.small` של סביבת dev אין סיבה לשלם על לילות וסופי שבוע.
+- תמחור `reserved-1y` למכונות הייצור וכ-200 שעות ל-dev מורידים את החשבון מתחת ל-500.
+cloud_kind: cost
+cloud_setup:
+  files:
+  - name: estimate.json
+    content: |
+      {
+        "items": [
+          {
+            "sku": "vm.small",
+            "qty": 4,
+            "hours": 730,
+            "env": "dev"
+          },
+          {
+            "sku": "vm.medium",
+            "qty": 2,
+            "hours": 730,
+            "pricing": "on-demand",
+            "env": "prod"
+          },
+          {
+            "sku": "storage.hot",
+            "gb": 3000
+          },
+          {
+            "sku": "egress",
+            "gb": 600
+          },
+          {
+            "sku": "logs.ingest",
+            "gb": 300
+          },
+          {
+            "sku": "dbu.jobs",
+            "qty": 4,
+            "hours": 120
+          }
+        ]
+      }
+  budget_usd: 500
+  required_tags:
+  - owner
+solution: |
+  {
+    "items": [
+      {
+        "sku": "vm.small",
+        "qty": 4,
+        "hours": 200,
+        "env": "dev",
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "vm.medium",
+        "qty": 2,
+        "hours": 730,
+        "pricing": "reserved-1y",
+        "env": "prod",
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "storage.hot",
+        "gb": 3000,
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "egress",
+        "gb": 600,
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "logs.ingest",
+        "gb": 300,
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "dbu.jobs",
+        "qty": 4,
+        "hours": 120,
+        "tags": {
+          "owner": "data-platform"
+        }
+      }
+    ]
+  }
+cloud_checks:
+- type: no_finding
+  rule: cost-missing-owner-tag
+  min_severity: info
+  hint_he: יש פריטים בלי תג owner.
+- type: no_finding
+  rule: cost-always-on-dev
+  min_severity: info
+  hint_he: סביבת ה-dev עדיין רצה כמעט כל החודש.
+- type: fact
+  path: underBudget
+  equals: true
+  hint_he: העלות עדיין מעל התקציב.
+- type: fact
+  path: itemCount
+  equals: 6
+  hint_he: צריכים להישאר שישה פריטים.
+explanation: 'תגיות הן הבסיס של FinOps: בלי בעלים אין אחריות, ובלי אחריות החשבון לא יורד. התהליך המקובל: חובה לתייג (ונאכף ב-policy), דוח עלות לפי תג, ובעלים שמקבל התראה כשהסכום חורג. בסימולטור זו בדיקה מול קובץ, ובענן אמיתי מדיניות (Azure Policy, SCP) יכולה לחסום פריסה בלי תג.'
+interviewer_checks: 'שאלה על FinOps: איך מייחסים עלות לצוותים, ומה עושים עם עלויות משותפות שלא ניתן לתייג.'
+lessons:
+- m77-l7
+verified: '2026-12-21'
+status: ready

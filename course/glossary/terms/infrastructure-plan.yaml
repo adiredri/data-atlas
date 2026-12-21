@@ -1,0 +1,30 @@
+id: infrastructure-plan
+en: Infrastructure plan (terraform plan)
+he: תוכנית תשתית
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- terraform plan
+- plan
+- what-if
+- execution plan
+- תוכנית שינויים
+short: 'תצוגה מקדימה של מה כלי התשתית כקוד ישנה: מה ייווצר, ישתנה או יימחק, לפני שנוגעים בענן. זו נקודת הבקרה העיקרית לפני `apply`.'
+long: library/infrastructure-plan.md
+lessons: []
+see:
+- terraform
+- infrastructure-as-code
+- bicep
+- drift-detection
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני הפריסה של סביבת ה-staging הריץ **איתן קורן** (מהנדס פלטפורמה) `terraform plan` וראה `1 to add, 1 to change, 1 to destroy`, והמחיקה הייתה של מסד נתונים. בסקירת השינוי **תמר גולדמן** (CTO) דרשה `prevent_destroy`, והוא מצא ששינוי ב-`name` של המשאב גורם להחלפה. השינוי תוקן ל-in-place והתוכנית נסגרה על 0 מחיקות.
+example_cast:
+- eitan-koren
+- tamar-goldman

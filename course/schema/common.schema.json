@@ -10,7 +10,7 @@
     },
     "moduleId": { "type": "string", "pattern": "^m(-1|[0-9]{2})$" },
     "lessonId": { "type": "string", "pattern": "^m(-1|[0-9]{2})-l[0-9]{1,2}$" },
-    "problemId": { "type": "string", "pattern": "^(sql|py|np|lib|infra|alg|design|git|github)-[0-9]{3}$" },
+    "problemId": { "type": "string", "pattern": "^(sql|py|np|lib|infra|alg|design|git|github|cloud)-[0-9]{3}$" },
     "date": {
       "description": "ISO date, always quoted in YAML so it stays a string.",
       "type": "string",
