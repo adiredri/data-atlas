@@ -1,0 +1,31 @@
+id: strategy-document
+en: Strategy document
+he: מסמך אסטרטגיה
+kind: term
+domains:
+- strategy
+- business
+tier: 2
+icon: null
+aliases:
+- strategy document
+- strategy doc
+- strategic plan
+- תוכנית אסטרטגית
+- מסמך אסטרטגי
+short: 'מסמך כתוב שמסביר לאן החברה הולכת: אבחון של המצב, בחירות מרכזיות, מה לא עושים ואיך מודדים הצלחה. הוא מחייב את התוכנית השנתית ואת מפות הדרכים של התחומים.'
+long: null
+lessons: []
+see:
+- data-strategy
+- roadmap
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שרון בן־נון** (סמנכ״לית אסטרטגיה) כתבה מסמך אסטרטגיה של שבעה עמודים, ובו הבחירה לגדול דרך סוכנים בשכבות Gold ו-Platinum ולא דרך ערוץ ישיר. **אלה קדוש** (סגנית נשיא לאסטרטגיה) ביקשה מ**עידו מלכה** (ראש תחום הדאטה) סדרה של חמש שנים של שימור סוכנים, כדי להוכיח את ההנחה, ובישיבת ההנהלה היא הוצגה בעמוד 4.'
+example_cast:
+- sharon-ben-nun
+- ella-kadosh
+- ido-malka

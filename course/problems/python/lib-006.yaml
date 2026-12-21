@@ -1,0 +1,81 @@
+id: lib-006
+lang: python
+title_he: פונקציה שמחזירה שאילתה עצלה
+difficulty: medium
+topics:
+- lazy-frame
+- polars-expression
+- group-by
+interview: false
+roles:
+- engineer
+- platform
+python_prelude: |
+  import polars as pl
+
+  payments = pl.DataFrame({
+      "agent_id": ["A01", "A01", "A02", "A02", "A03", "A03", "A04"],
+      "pay_period": ["2026-01", "2026-02", "2026-01", "2026-02", "2026-01", "2026-02", "2026-02"],
+      "amt": [1000.0, -150.0, 500.0, -100.0, 300.0, None, None],
+  })
+starter: |
+  def build_query(lf, period):
+      # lf: pl.LazyFrame. החזירו LazyFrame, בלי להפעיל collect בתוך הפונקציה
+      ...
+python_epilogue: |
+  q = build_query(payments.lazy(), "2026-02")
+  is_lazy = isinstance(q, pl.LazyFrame)
+  df = q.collect() if is_lazy else q
+  result = [dict(r, is_lazy=is_lazy) for r in df.sort("agent_id").to_dicts()]
+prompt: 'כתבו `build_query(lf, period)`: היא מקבלת `LazyFrame`, מסננת לפי `pay_period == period` ומחזירה
+  סכום `amt` לכל סוכן בעמודה `net`. הפונקציה צריכה להחזיר `LazyFrame` ולא להריץ את השאילתה, כדי שהקורא
+  יוכל להוסיף עליה שלבים ולהריץ פעם אחת.'
+hints:
+- כל פעולה על `LazyFrame` מחזירה `LazyFrame` חדש, ושום דבר לא רץ עד `collect()`.
+- 'אל תקראו ל-`collect()` בתוך הפונקציה: מי שקורא יחליט מתי להריץ ויוכל להוסיף סינון נוסף.'
+- 'הצורה: `return lf.filter(pl.col("pay_period") == period).group_by("agent_id").agg(pl.col("amt").sum().alias("net"))`'
+solution: |
+  def build_query(lf, period):
+      return (
+          lf.filter(pl.col("pay_period") == period)
+          .group_by("agent_id")
+          .agg(pl.col("amt").sum().alias("net"))
+      )
+expected:
+  columns:
+  - agent_id
+  - net
+  - is_lazy
+  rows:
+  - - A01
+    - -150.0
+    - true
+  - - A02
+    - -100.0
+    - true
+  - - A03
+    - 0.0
+    - true
+  - - A04
+    - 0.0
+    - true
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: A01
+    col: is_lazy
+    equals: false
+  message_he: הפונקציה החזירה `DataFrame` ולא `LazyFrame`. הסירו את `collect()` מתוך הפונקציה ותנו לקורא
+    להריץ.
+explanation: 'פונקציה שמחזירה `LazyFrame` היא אבן בניין: הקורא יכול לשרשר עליה סינון או join, ורק `collect()`
+  אחד בסוף מריץ את כל התוכנית כשהאופטימייזר רואה אותה כולה. הפונקציה שקוראת ל-`collect()` בעצמה מכריחה
+  חישוב מיידי וחוסמת אופטימיזציה, וגם הופכת כל שימוש בה לריצה נפרדת. הכלל: ספריות ופונקציות עזר מחזירות
+  תוכנית, והקצה (הדוח, הבדיקה) מריץ.'
+interviewer_checks: בודקים שהמועמד מבין מי צריך לקרוא ל-`collect`, ושהחזרת `LazyFrame` מאפשרת הרכבה ואופטימיזציה.
+lessons:
+- m37-l3
+verified: '2026-12-21'
+status: ready

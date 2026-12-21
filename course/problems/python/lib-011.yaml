@@ -1,0 +1,112 @@
+id: lib-011
+lang: python
+title_he: האם ההמרה ל-NumPy היא zero-copy
+difficulty: hard
+topics:
+- zero-copy
+- pyarrow
+- columnar-memory-layout
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  import datetime as dt
+  from decimal import Decimal
+  import pyarrow as pa
+
+  cases = {
+      "int64": pa.array([1, 2, 3], type=pa.int64()),
+      "float64": pa.array([1.5, 2.5]),
+      "int64_null": pa.array([1, None, 3], type=pa.int64()),
+      "bool": pa.array([True, False]),
+      "string": pa.array(["a", "b"]),
+      "decimal": pa.array([Decimal("1.10"), Decimal("2.20")], type=pa.decimal128(12, 2)),
+      "timestamp": pa.array([dt.datetime(2026, 1, 1), dt.datetime(2026, 1, 2)], type=pa.timestamp("us")),
+      "date32": pa.array([dt.date(2026, 1, 1)], type=pa.date32()),
+      "sliced": pa.array(range(10), type=pa.int64()).slice(2, 3),
+      "chunked": pa.chunked_array([pa.array([1, 2], type=pa.int64()), pa.array([3], type=pa.int64())]),
+  }
+starter: |
+  def can_zero_copy(arr):
+      # arr: pa.Array או pa.ChunkedArray. החזירו True אם to_numpy(zero_copy_only=True) יצליח
+      ...
+python_epilogue: |
+  result = [{"name": name, "zero_copy": can_zero_copy(arr)} for name, arr in cases.items()]
+prompt: 'כתבו `can_zero_copy(arr)` שמחליטה, לפי הטיפוס והתוכן ולא לפי תפיסת חריגה, אם ההמרה ל-NumPy בלי
+  העתקה אפשרית. הכלל: מערך רגיל (לא `ChunkedArray`), בלי אף `null`, מטיפוס שלם, ממשי או `timestamp`.'
+hints:
+- 'ל-`pa.types` יש פונקציות בדיקה: `is_integer`, `is_floating`, `is_timestamp`.'
+- '`ChunkedArray` לעולם לא zero-copy, ו-`arr.null_count` אומר אם יש `null`.'
+- 'הצורה: `isinstance(arr, pa.Array) and arr.null_count == 0 and (pa.types.is_integer(arr.type) or pa.types.is_floating(arr.type)
+  or pa.types.is_timestamp(arr.type))`'
+solution: |
+  def can_zero_copy(arr):
+      if not isinstance(arr, pa.Array):
+          return False
+      if arr.null_count > 0:
+          return False
+      t = arr.type
+      return pa.types.is_integer(t) or pa.types.is_floating(t) or pa.types.is_timestamp(t)
+expected:
+  columns:
+  - name
+  - zero_copy
+  rows:
+  - - int64
+    - true
+  - - float64
+    - true
+  - - int64_null
+    - false
+  - - bool
+    - false
+  - - string
+    - false
+  - - decimal
+    - false
+  - - timestamp
+    - true
+  - - date32
+    - false
+  - - sliced
+    - true
+  - - chunked
+    - false
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: name
+    key: int64_null
+    col: zero_copy
+    equals: true
+  message_he: 'עמודה עם `null` לא יכולה להיות zero-copy ל-NumPy: אין ל-NumPy ייצוג של `null` בשלמים. בדקו
+    `null_count`.'
+- when:
+    type: cell
+    key_col: name
+    key: chunked
+    col: zero_copy
+    equals: true
+  message_he: '`ChunkedArray` מורכב מכמה מאגרים, ולכן ההמרה חייבת להעתיק. בדקו אם זה `pa.Array`.'
+- when:
+    type: cell
+    key_col: name
+    key: bool
+    col: zero_copy
+    equals: true
+  message_he: בוליאני ב-Arrow הוא ביטים ארוזים, וב-NumPy בייט לכל ערך. הוא לא ברשימת הטיפוסים המותרים.
+explanation: 'הפונקציה מסכמת את הכלל שנבדק במציאות (PyArrow 22, והבדיקה נעשתה בהרצה אמיתית של `to_numpy(zero_copy_only=True)`
+  על כל המקרים): מספר או `timestamp` בלי `null` ב-`pa.Array` רגיל עובר בלי העתקה, וכל השאר נכשל: `null`
+  (אין ייצוג ל-NumPy), בוליאני (ביטים), טקסט ו-decimal (אין פריסה תואמת), `date32` ו-`ChunkedArray` (כמה
+  מאגרים). חיתוך (`slice`) לא שובר זאת. בפרודקשן עדיף לתפוס `ArrowInvalid` מאשר להסתמך על רשימה, אבל הפונקציה
+  עוזרת להבין מה בדיוק משנה.'
+interviewer_checks: בודקים שהמועמד מסביר למה `null`, בוליאני וטקסט שוברים zero-copy, ושחיתוך ו-view הם
+  שיתוף של אותו מאגר.
+lessons:
+- m37-l5
+verified: '2026-12-21'
+status: ready

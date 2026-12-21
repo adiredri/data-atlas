@@ -1,0 +1,30 @@
+id: investor-meeting
+en: Investor meeting
+he: פגישת משקיעים
+kind: term
+domains:
+- executive-roles
+- business
+tier: 2
+icon: null
+aliases:
+- investor meeting
+- investor call
+- שיחת משקיעים
+- פגישה עם משקיעים
+short: פגישה של ההנהלה עם בעלי מניות, מלווים או משקיעים פוטנציאליים. מציגים תוצאות ואסטרטגיה ועונים על שאלות, ולכן כל מספר בה צריך להתאים לדוחות שפורסמו.
+long: null
+lessons: []
+see:
+- board-of-directors
+- qbr
+- c-level
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני פגישת משקיעים ברבעון השני ביקשה **גלית ממן** (ראשת קשרי משקיעים) מ**עידו מלכה** (ראש תחום הדאטה) לאשר שאחוז הנטישה של סוכנים במצגת, 6.8%, מחושב כמו בדוח הרבעוני. הוא גילה שהמצגת ספרה גם סוכנים שהושעו, תיקן את ההגדרה ב-`agents.yaml`, ו**נועה שפירא** (CFO) אישרה את המספר המתוקן (6.2%) לפני היציאה לפגישה.
+example_cast:
+- galit-maman
+- ido-malka
+- noa-shapira

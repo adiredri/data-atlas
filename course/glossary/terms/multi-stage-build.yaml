@@ -1,0 +1,28 @@
+id: multi-stage-build
+en: Multi-stage build
+he: בנייה רב-שלבית
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- multi stage build
+- multistage
+- multi_stage_build
+short: 'Dockerfile עם כמה שלבי `FROM`: שלב אחד בונה, והשלב האחרון מעתיק ממנו רק את התוצר. כלי הבנייה והפיתוח לא נכנסים ל-image הסופי.'
+long: null
+lessons:
+- m59-l2
+see:
+- docker-image
+- image-layer
+- base-image
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בסקירת התכנון **איתן קורן** (מהנדס פלטפורמה) הציע לפצל את ה-`Dockerfile` לשני שלבים: שלב בנייה שמייצר את ה-wheel של הצינור, ושלב הרצה שמעתיק רק אותו. **תמר גולדמן** (CTO) שאלה מה מרוויחים, והוא הראה ש-`pytest`, `ruff` ו-`black` נשארים בשלב הבנייה, וה-image הסופי קטן יותר ויש בו פחות חבילות לסרוק.'
+example_cast:
+- eitan-koren
+- tamar-goldman

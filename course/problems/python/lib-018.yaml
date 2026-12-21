@@ -1,0 +1,88 @@
+id: lib-018
+lang: python
+title_he: האם הנתונים נכנסים לזיכרון
+difficulty: easy
+topics:
+- single-node-analytics
+- out-of-memory
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  GIB = 1024 ** 3
+starter: |
+  def fits_in_memory(rows, bytes_per_row, ram_gib, overhead):
+      # החזירו True אם הנתונים נכנסים לפי הכלל בבקשה
+      ...
+python_epilogue: |
+  cases = [
+      (10_000_000, 200, 16, 3.0),
+      (100_000_000, 200, 16, 3.0),
+      (30_000_000, 200, 16, 1.0),
+      (30_000_000, 200, 16, 2.0),
+      (536_870_912, 4, 8, 2.0),
+      (536_870_913, 4, 8, 2.0),
+      (0, 200, 16, 3.0),
+  ]
+  result = [
+      {"case": i, "fits": fits_in_memory(*c)} for i, c in enumerate(cases, start=1)
+  ]
+prompt: 'כתבו `fits_in_memory(rows, bytes_per_row, ram_gib, overhead)`: הנתונים בזיכרון תופסים `rows *
+  bytes_per_row * overhead` בתים, והם נכנסים אם הנפח הזה קטן או שווה למחצית מהזיכרון (`ram_gib` בגיבי-בתים,
+  `GIB` מוגדר בנתונים), כדי להשאיר מקום לעותקים זמניים ולמערכת.'
+hints:
+- 'ממירים את הזיכרון לבתים: `ram_gib * GIB`.'
+- הכלל כולל את הגבול (קטן או שווה), ואת המחצית של הזיכרון.
+- 'הצורה: `return rows * bytes_per_row * overhead <= ram_gib * GIB * 0.5`'
+solution: |
+  def fits_in_memory(rows, bytes_per_row, ram_gib, overhead):
+      needed = rows * bytes_per_row * overhead
+      return needed <= ram_gib * GIB * 0.5
+expected:
+  columns:
+  - case
+  - fits
+  rows:
+  - - 1
+    - true
+  - - 2
+    - false
+  - - 3
+    - true
+  - - 4
+    - false
+  - - 5
+    - true
+  - - 6
+    - false
+  - - 7
+    - true
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: case
+    key: 5
+    col: fits
+    equals: false
+  message_he: 'בדיוק על הגבול הנתונים נכנסים: ההשוואה היא `<=` ולא `<`.'
+- when:
+    type: cell
+    key_col: case
+    key: 4
+    col: fits
+    equals: true
+  message_he: לא שכחתם את מקדם התקורה? בדוגמה 4 הנתונים תופסים 11.2 גיבי-בתים, יותר ממחצית הזיכרון.
+explanation: 'ההחלטה הראשונה בבחירת כלי היא מספר: כמה הנתונים תופסים בזיכרון, ולא כמה הם תופסים בדיסק.
+  שורה בזיכרון גדולה משורה בקובץ דחוס, ועל כך מוסיפים תקורה לעותקים זמניים (מיון, מיזוג, המרות), ולכן
+  מכפילים במקדם ומשאירים חצי מהזיכרון. המקדם הוא הנחה שמכיילים במדידה, ולכן הוא פרמטר. מקרה הגבול נבדק
+  בכוונה: `<=` מול `<` הוא הבדל של בית אחד בנתונים שבדיוק מחצית מהזיכרון.'
+interviewer_checks: בודקים שהמועמד מתחיל מנפח בזיכרון ולא בדיסק, מוסיף מקדם ושארית, ומטפל בגבול.
+lessons:
+- m37-l1
+verified: '2026-12-21'
+status: ready
