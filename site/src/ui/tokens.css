@@ -548,24 +548,15 @@
     background-color: transparent;
   }
 }
-/* Round 8 (G9): the main sidebar breathes on a tall window and tightens on a short one, so the last areas stay in reach. */
+/* The main sidebar breathes on a tall window and tightens on a short one, so the last areas stay in reach. Content2 UI2: the sizes follow the window
+   height continuously (no steps) and have a floor of one icon tile plus a hairline of air, so two icons never touch or overlap at any laptop size or
+   zoom; when even the floor does not fit, the list scrolls instead. */
 @utility sb-rows {
-  --sb-row: 3.25rem;
-  --sb-gap: 0.375rem;
-  --sb-nrow: 2.5rem;
-  --sb-head: 0.875rem;
-  @media (max-height: 56rem) {
-    --sb-row: 2.875rem;
-    --sb-gap: 0.125rem;
-    --sb-nrow: 2.375rem;
-    --sb-head: 0.5rem;
-  }
-  @media (max-height: 50rem) {
-    --sb-row: 2.375rem;
-    --sb-gap: 0;
-    --sb-nrow: 2rem;
-    --sb-head: 0.25rem;
-  }
+  --sb-tile: 2.25rem;
+  --sb-row: clamp(calc(var(--sb-tile) + 0.25rem), calc((100dvh - 12rem) / 16), 3.25rem);
+  --sb-gap: clamp(0.0625rem, calc((100dvh - 34rem) / 40), 0.375rem);
+  --sb-nrow: clamp(2rem, calc(var(--sb-row) - 0.5rem), 2.5rem);
+  --sb-head: clamp(0.25rem, calc((100dvh - 34rem) / 36), 0.875rem);
 }
 @utility scroll-start {
   &:dir(rtl) {

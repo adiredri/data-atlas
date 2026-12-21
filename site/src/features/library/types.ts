@@ -17,6 +17,10 @@ export interface GlossaryTerm {
   has_long?: boolean;
   lessons?: string[];
   see?: string[];
+  /** a concrete scenario in the org (course/AUTHORING-examples.md); markdown-lite: **bold** and `code` */
+  example?: string;
+  /** who appears in the example, resolved by the build from course/org/people.yaml */
+  example_people?: Array<{ id: string; name: string; role: string }>;
   in_project?: boolean;
   used_by_site?: boolean;
   status?: string;

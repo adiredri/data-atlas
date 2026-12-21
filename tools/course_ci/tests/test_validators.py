@@ -348,3 +348,75 @@ def test_python_arena_import_policy():
     assert "allowlist" in check_imports("import torch")[0]
     assert check_imports("from . import x") == []
     assert len(check_imports("import torch\nimport torch.nn")) == 1  # reported once per package
+
+
+# ---------------------------------------------------------------- term examples (course/AUTHORING-examples.md)
+EXAMPLE = (
+    "בסטנד-אפ הראה **מתן ברק** (מהנדס דאטה) ש-`dim_agent` מכילה שתי שורות לסוכן אחד. "
+    "**רותם אשכנזי** (FP&A) שאלה למה סך מרץ לא השתנה, ומתן הסביר שכל עסקה נקשרת לשורה שהייתה תקפה בתאריך שלה."
+)
+PEOPLE = (
+    "- {id: matan-barak, name_he: מתן ברק, role: data-engineer, reports_to: null, bio_he: מהנדס דאטה}\n"
+    "- {id: rotem-ashkenazi, name_he: רותם אשכנזי, role: fpa, reports_to: matan-barak, bio_he: אנליסטית כספים}\n"
+)
+JOIN = "glossary/terms/join.yaml"
+
+
+def _with_example(sandbox, example=EXAMPLE, cast=("matan-barak", "rotem-ashkenazi")):
+    sandbox.write("org/people.yaml", PEOPLE)
+
+    def add(d):
+        d["example"] = example
+        if cast:
+            d["example_cast"] = list(cast)
+
+    sandbox.mutate(JOIN, add)
+
+
+def test_term_example_is_accepted(sandbox):
+    _with_example(sandbox)
+    assert sandbox.errors("schema") == [] and sandbox.errors("glossary", only=["terms"]) == []
+    assert sandbox.errors("bidi") == []
+
+
+def test_term_example_is_optional_and_counted(sandbox):
+    msgs = [f.message for f in sandbox.run(["terms"]) if f.severity == "warn"]
+    assert any("term(s) have no `example`" in m for m in msgs)
+    _with_example(sandbox)
+    msgs = [f.message for f in sandbox.run(["terms"]) if f.severity == "warn"]
+    assert any("term(s) have no `example`" in m for m in msgs)  # the other terms still have none
+
+
+def test_example_cast_needs_an_example(sandbox):
+    sandbox.mutate(JOIN, lambda d: d.update(example_cast=["matan-barak"]))
+    assert any("example" in e for e in sandbox.errors("schema"))
+
+
+def test_example_cast_must_be_people(sandbox):
+    _with_example(sandbox, cast=("matan-barak", "nobody-here"))
+    assert any("'nobody-here' is not a person" in e for e in sandbox.errors("glossary", only=["terms"]))
+
+
+def test_example_must_not_repeat_short(sandbox):
+    short = "חיבור של שתי טבלאות לפי עמודה משותפת, כמו VLOOKUP באקסל. זה לא סיפור על אדם בארגון בכלל."
+    sandbox.mutate(JOIN, lambda d: d.update(short=short, example=short))
+    assert any("repeats `short`" in e for e in sandbox.errors("glossary", only=["terms"]))
+
+
+def test_example_markdown_lite_only(sandbox):
+    _with_example(sandbox, example=EXAMPLE + "\n\n- פריט ברשימה שלא מותר\n" + "x" * 5)
+    assert any("markdown-lite" in e for e in sandbox.errors("glossary", only=["terms"]))
+    _with_example(sandbox, example=EXAMPLE + " **פתוח")
+    assert any("unclosed" in e for e in sandbox.errors("glossary", only=["terms"]))
+
+
+def test_require_examples_gate(sandbox):
+    from tools.course_ci.cli import validate as run
+
+    c, _ = run(sandbox.root, ["terms"], require_examples="tier12")
+    errs = [f.message for f in c.findings if f.severity == "error"]
+    assert any("still need an `example` (tier12)" in e for e in errs)
+    # tier 3 only terms do not fail the tier12 gate
+    _with_example(sandbox)
+    c, _ = run(sandbox.root, ["terms"], require_examples="all")
+    assert any("(all)" in f.message for f in c.findings if f.severity == "error")

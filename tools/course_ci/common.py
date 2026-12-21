@@ -140,6 +140,7 @@ class Content:
     repo: Path = REPO_ROOT  # this repository (Data Atlas)
     platform: Path = field(default_factory=platform_root)  # the pinned platform checkout
     findings: list[Finding] = field(default_factory=list)
+    require_examples: str = ""  # "", "tier12" or "all": missing term examples become errors (final gate)
     modules: dict[str, Doc] = field(default_factory=dict)
     lessons: dict[str, LessonDoc] = field(default_factory=dict)
     quizzes: dict[Path, Doc] = field(default_factory=dict)  # keyed by resolved file path
