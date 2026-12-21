@@ -1,0 +1,58 @@
+id: py-176
+lang: python
+engine: spark
+title_he: 'בדיקת חוזה: עמודות חסרות ומיותרות'
+difficulty: medium
+topics:
+- dataframe-schema
+- data-contract
+- unit-vs-integration-test
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  contract = ["payment_id", "agent_id", "amount", "status"]
+  batches = [
+      ("ok", spark.createDataFrame([("p1", "a1", 1.0, "Paid")], "payment_id string, agent_id string, amount double, status string")),
+      ("drift", spark.createDataFrame([("p1", "a1", 1.0, "x")], "payment_id string, agentId string, amount double, note string")),
+  ]
+python_epilogue: |
+  result = [(name, ",".join(schema_drift(df, contract)[0]), ",".join(schema_drift(df, contract)[1])) for name, df in batches]
+starter: |
+  # batches ו-contract מוגדרים כבר
+  def schema_drift(df, contract):
+      return ([], [])
+prompt: 'כתבו `schema_drift(df, contract)` שמחזירה טאפל של שתי רשימות ממוינות: עמודות **חסרות** (בחוזה
+  ולא ב-DataFrame) ו**מיותרות** (ב-DataFrame ולא בחוזה). `contract` הוא רשימת שמות.'
+hints:
+- df.columns היא רשימת שמות העמודות.
+- חיסור של קבוצות נותן את ההפרש בשני הכיוונים.
+- sorted() נותנת סדר קבוע, אחרת הבדיקה תלויה בסדר של set.
+solution: |
+  def schema_drift(df, contract):
+      return sorted(set(contract) - set(df.columns)), sorted(set(df.columns) - set(contract))
+expected:
+  columns:
+  - batch
+  - missing
+  - extra
+  rows:
+  - - ok
+    - ''
+    - ''
+  - - drift
+    - agent_id,status
+    - agentId,note
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'בדיקה זו מפרידה בין שתי תקלות: עמודה חסרה עוצרת את הריצה, ועמודה חדשה רק מתריעה. זה מה ש-`drift_report`
+  בפרויקט עושה לפי חוזה הנתונים.'
+spark_note: שימו לב ששינוי שם (`agent_id` ל-`agentId`) נראה כעמודה חסרה ועמודה מיותרת יחד. בחוזה אמיתי
+  זו שבירה.
+lessons:
+- m39-l9
+verified: '2026-12-21'
+status: ready

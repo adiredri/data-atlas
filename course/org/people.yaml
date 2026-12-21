@@ -384,7 +384,7 @@
   name_he: ירדן מור
   role: customer-success
   reports_to: anat-zamir
-  bio_he: דואג לכך שסוכנים יצליחו להשתמש במערכות ולהבין את הדוחות.
+  bio_he: דואגת לכך שסוכנים יצליחו להשתמש במערכות ולהבין את הדוחות.
 - id: hila-friedman
   name_he: הילה פרידמן
   role: support-agent
@@ -481,7 +481,7 @@
   name_he: חן אביטל
   role: dpo
   reports_to: shira-alon
-  bio_he: ממונה הגנת הפרטיות. מאשר מי רשאי לראות איזה מידע אישי.
+  bio_he: ממונת הגנת הפרטיות. מאשרת מי רשאי לראות איזה מידע אישי.
 - id: liron-shamir
   name_he: לירון שמיר
   role: compliance-officer

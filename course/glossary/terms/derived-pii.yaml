@@ -20,7 +20,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
-example: '**שני אזולאי** (דאטה סטיוארד) שמה לב ש-`agent_name` ב-`agent_leaderboard` נוצרת משם פרטי ושם משפחה, ולכן עדיין חושפת זהות. **עדי וקנין** (מהנדס אבטחה) הוסיף אותה ל-`DERIVED_PII`, והמיסוך נאכף גם עליה.'
+example: '**שני אזולאי** (Data Steward) שמה לב ש-`agent_name` ב-`agent_leaderboard` נוצרת משם פרטי ושם משפחה, ולכן עדיין חושפת זהות. **עדי וקנין** (מהנדס אבטחה) הוסיף אותה ל-`DERIVED_PII`, והמיסוך נאכף גם עליה.'
 example_cast:
 - shani-azulay
 - adi-vaknin

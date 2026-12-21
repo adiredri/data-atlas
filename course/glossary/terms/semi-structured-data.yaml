@@ -9,7 +9,6 @@ tier: 1
 icon: null
 aliases:
 - json xml
-- schema on read
 short: נתונים עם מבנה גמיש כמו JSON, XML או Avro, שאינם דורשים סכמה קבועה מראש וקרובים יותר לטבלה מאשר טקסט חופשי.
 long: null
 lessons:

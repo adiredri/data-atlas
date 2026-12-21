@@ -20,7 +20,7 @@ Lakeflow Jobs, Apache Airflow, Fivetran, Microsoft Fabric Data Factory
 
 ## עלות ומורכבות
 
-בונים בממשק גרפי, מה שנוח להתחלה אבל קשה ל-code review. עלות לפי הרצות ו-activities. ב-Fabric יש גרסה משלו של Data Factory.
+בונים בממשק גרפי, מה שנוח להתחלה אבל קשה ל-code review. עלות לפי הרצות ו-activities. Data Factory שבתוך Microsoft Fabric הוא הדור הבא של השירות, ו-Microsoft מפנה אליו פרויקטים חדשים.
 
 ## איפה זה בפרויקט
 

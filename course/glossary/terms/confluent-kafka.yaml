@@ -24,7 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: בפיילוט של שער התשלומים בחרה **ליהי פלד** (מהנדסת Backend) ב-`confluent-kafka` כי הוא נותן callback על כל הודעה שנשלחה. **הדס לוין** (מהנדסת דאטה) כתבה את הצרכן שקורא את `payment_events` אל Bronze. הפיילוט נשאר בענף, כי ADR 0012 קבע שהקליטה נשארת מקבצים כל עוד העסק צריך נתונים פעם ביום.
+example: בפיילוט של שער התשלומים בחרה **ליהי פלד** (מפתחת Backend) ב-`confluent-kafka` כי הוא נותן callback על כל הודעה שנשלחה. **הדס לוין** (מהנדסת דאטה) כתבה את הצרכן שקורא את `payment_events` אל Bronze. הפיילוט נשאר בענף, כי ADR 0012 קבע שהקליטה נשארת מקבצים כל עוד העסק צריך נתונים פעם ביום.
 example_cast:
 - lihi-peled
 - hadas-levin

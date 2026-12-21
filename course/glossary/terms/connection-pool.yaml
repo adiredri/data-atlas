@@ -25,9 +25,10 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: בערב שבו כל שירותי הדוחות רצו יחד, **דניאל עופר** (מהנדס DevOps) קיבל התראה על `too many connections`
-  במסד של הפורטל. **איתן קורן** (מהנדס פלטפורמה) חישב `replicas * (pool_size + max_overflow)` לכל שירות,
-  גילה 135 חיבורים מול תקרה של 90, והקטין את הבריכה של שירות הדוחות.
+example: בערב שבו כל שירותי הדוחות רצו יחד, **דניאל עופר** (DevOps/SRE) קיבל התראה
+  על `too many connections` במסד של הפורטל. **איתן קורן** (מהנדס פלטפורמה) חישב `replicas
+  * (pool_size + max_overflow)` לכל שירות, גילה 135 חיבורים מול תקרה של 90, והקטין
+  את הבריכה של שירות הדוחות.
 example_cast:
 - daniel-ofer
 - eitan-koren

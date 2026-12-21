@@ -1,0 +1,31 @@
+id: spark-test-fixture
+en: Spark test fixture
+he: תשתית בדיקות ל-Spark
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- SparkSession fixture
+- conftest spark
+short: fixture של pytest שיוצר SparkSession אחד לכל ריצת הבדיקות ונותן אותו לכל בדיקה. חוסך את זמן ההפעלה
+  של Spark בכל בדיקה.
+long: null
+example: '**מתן ברק** (מהנדס דאטה) ראה שכל קובץ בדיקות מקים SparkSession משלו והריצה ב-CI ארוכה. הוא העביר
+  את ה-fixture ל-`conftest.py` עם `scope="session"`, ו**איתן קורן** (מהנדס פלטפורמה) אישר את ה-Pull Request
+  אחרי שראה את הזמן ביומן ה-CI.'
+example_cast:
+- matan-barak
+- eitan-koren
+lessons:
+- m39-l9
+see:
+- fixture
+- pytest
+- spark-session
+- unit-test
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) הסביר בהדרכה של מהנדסים חדשים שאשכול הוא כמה מחשבים שעובדים כמערכת אחת. `commissions_pipeline` רץ ב-serverless, כך שאין אשכול ליצור או לנהל, ו-**טלי רגב** (אחראית FinOps) רואה את העלות לפי ריצה.'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר בהדרכה של מהנדסים חדשים שאשכול הוא כמה מחשבים שעובדים כמערכת אחת. `commissions_pipeline` רץ ב-serverless, כך שאין אשכול ליצור או לנהל, ו-**טלי רגב** (FinOps) רואה את העלות לפי ריצה.'
 example_cast:
 - eitan-koren
 - tali-regev

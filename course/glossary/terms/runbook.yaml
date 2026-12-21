@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**דניאל עופר** (DevOps) כתב ספר הפעלה לתקלה של מקור חסר: איך בודקים את `_SUCCESS`, איך מריצים `source_systems_daily` עם `skip` ואיך מודיעים לכספים. **קרן חזן** (חשבת עמלות) קראה אותו וידעה מה לצפות בלי לחכות לדניאל.'
+example: '**דניאל עופר** (DevOps/SRE) כתב ספר הפעלה לתקלה של מקור חסר: איך בודקים את `_SUCCESS`, איך מריצים `source_systems_daily` עם `skip` ואיך מודיעים לכספים. **קרן חזן** (חשבת עמלות) קראה אותו וידעה מה לצפות בלי לחכות לדניאל.'
 example_cast:
 - daniel-ofer
 - keren-hazan

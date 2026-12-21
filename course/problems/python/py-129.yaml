@@ -1,0 +1,64 @@
+id: py-129
+lang: python
+engine: spark
+title_he: דוח טיפוסים של DataFrame
+difficulty: medium
+topics:
+- spark-schema
+- struct-type
+- spark-dataframe-reader
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = spark.createDataFrame(
+      [("P1", "A-100", 1200.0, 3, True)],
+      "payment_id string, agent_id string, amount double, n_policies int, paid boolean",
+  )
+starter: |
+  # payments מוגדר כבר
+  result = ...
+prompt: 'ה-DataFrame `payments` כבר מוגדר. החזירו **רשימת מילונים** עם שורה לכל עמודה, לפי סדר העמודות:
+  `column` (שם), `type` (כמו ש-`dtypes` מחזיר) ו-`numeric` (אמת כשהטיפוס מספרי).'
+hints:
+- 'ל-DataFrame יש מאפיין dtypes: רשימה של זוגות (שם, טיפוס).'
+- 'אין צורך בפעולה כלשהי על הנתונים: הסכמה ידועה מראש.'
+- 'הצורה: result = [{"column": n, "type": t, "numeric": t in ("int", "bigint", "double", "float")} for
+  n, t in payments.dtypes]'
+solution: |
+  result = [
+      {"column": n, "type": t, "numeric": t in ("int", "bigint", "double", "float")}
+      for n, t in payments.dtypes
+  ]
+expected:
+  columns:
+  - column
+  - type
+  - numeric
+  rows:
+  - - payment_id
+    - string
+    - false
+  - - agent_id
+    - string
+    - false
+  - - amount
+    - double
+    - true
+  - - n_policies
+    - int
+    - true
+  - - paid
+    - boolean
+    - false
+compare:
+  mode: unordered
+explanation: 'הסכמה היא מטא־נתון: `dtypes` ו-`schema` ידועים בלי להריץ חישוב. שם הטיפוס של שלם 32 סיביות
+  הוא `int`, ושל שלם 64 הוא `bigint`, כך ש-`LongType` מופיע כ-`bigint`.'
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Databricks אפשר לראות את אותו מידע ב-`df.printSchema()`
+  או ב-`DESCRIBE TABLE`.
+lessons:
+- m39-l1
+verified: '2026-12-21'
+status: ready

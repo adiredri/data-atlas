@@ -8,8 +8,6 @@ tier: 1
 icon: null
 aliases:
 - BI
-- דשבורד
-- dashboard
 - דוחות
 - business_intelligence
 short: דוחות ודשבורדים שמסכמים את מצב העסק לפי נתונים. זו נקודת ההתחלה שלך, ושכבת ה-Gold בנויה בשבילה.

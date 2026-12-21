@@ -1,0 +1,30 @@
+id: python-udf
+en: Python UDF
+he: UDF בפייתון
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- pyspark udf
+- F.udf
+short: פונקציית פייתון שלכם שמופעלת על כל שורה ב-DataFrame. הנתונים עוברים לתהליך פייתון ובחזרה, והמנוע
+  לא יודע לייעל אותה, ולכן משתמשים רק כשאין פונקציה מובנית.
+long: null
+example: '**מתן ברק** (מהנדס דאטה) כתב UDF לחישוב שיעור עמלה ו**נגה ששון** (מהנדסת אנליטיקה) החליפה אותו
+  בסקירת קוד ב-`F.when`. התוצאה הייתה זהה על 5 מקרי בדיקה, והקוד הפסיק לקרוס על `premium` ריק.'
+example_cast:
+- matan-barak
+- noga-sasson
+lessons:
+- m39-l8
+see:
+- udf
+- builtin-function
+- pandas-udf
+- arrow-optimization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

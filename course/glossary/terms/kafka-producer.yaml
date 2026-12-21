@@ -7,7 +7,6 @@ domains:
 tier: 2
 icon: null
 aliases:
-- producer
 - kafka producer
 - produce
 - flush
@@ -24,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**ליהי פלד** (מהנדסת Backend) כתבה producer שמפרסם אירוע בכל תשלום, עם `payment_id` כמפתח כדי שכל האירועים של אותו תשלום יגיעו לאותו partition. בבדיקת העומס התוכנית הסתיימה מהר מדי ו-40 הודעות אבדו, כי לא קראה ל-`flush()` לפני היציאה. **גלי צור** (QA) הוסיפה בדיקה שסופרת callbacks.'
+example: '**ליהי פלד** (מפתחת Backend) כתבה producer שמפרסם אירוע בכל תשלום, עם `payment_id` כמפתח כדי שכל האירועים של אותו תשלום יגיעו לאותו partition. בבדיקת העומס התוכנית הסתיימה מהר מדי ו-40 הודעות אבדו, כי לא קראה ל-`flush()` לפני היציאה. **גלי צור** (מהנדסת QA) הוסיפה בדיקה שסופרת callbacks.'
 example_cast:
 - lihi-peled
 - gali-tzur

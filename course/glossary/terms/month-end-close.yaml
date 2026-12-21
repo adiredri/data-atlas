@@ -24,7 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: ביום העבודה השלישי של החודש התכנסו **אבי טל** (Controller) ו**קרן חזן** (חשבת עמלות) לסגירה. הם קראו את `reconciliation_report`, חמש שורות לא תאמו, **מתן ברק** (Data Engineer) תיקן אותן בריצה, ו**נועה שפירא** (CFO) חתמה בצהריים.
+example: ביום העבודה השלישי של החודש התכנסו **אבי טל** (Controller) ו**קרן חזן** (חשבת עמלות) לסגירה. הם קראו את `reconciliation_report`, חמש שורות לא תאמו, **מתן ברק** (מהנדס דאטה) תיקן אותן בריצה, ו**נועה שפירא** (CFO) חתמה בצהריים.
 example_cast:
 - avi-tal
 - keren-hazan

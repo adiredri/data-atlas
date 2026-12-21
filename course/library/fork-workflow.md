@@ -23,7 +23,7 @@ gh pr create --repo acme/data-platform --fill
 
 ## עלות ומורכבות
 
-צריך לשמור את ה-fork מסונכרן (`fetch upstream` ואז `rebase`). הסיכון האבטחתי הוא ב-workflows שרצים על pull requests מ-fork: `pull_request` בטוח כי אין לו סודות, ו-`pull_request_target` מסוכן אם מריצים בו את הקוד של ה-PR.
+צריך לשמור את ה-fork מסונכרן (`fetch upstream` ואז `rebase`). הסיכון האבטחתי הוא ב-workflows שרצים על pull requests מ-fork: `pull_request` בטוח כי אין לו סודות, ו-`pull_request_target` מסוכן אם מריצים בו את הקוד של ה-PR. מדצמבר 2026 GitHub חוסמת אותו כברירת מחדל במאגרים ציבוריים.
 
 ## איפה זה בפרויקט
 

@@ -7,6 +7,7 @@
 //   duckdb-eh.wasm                                         DuckDB wasm, ~33 MiB raw
 //   pyodide/   (only with --python-selfhost)               Pyodide core + trimmed lock + wheels
 //   wheels/    (unless --skip spark)                       Spark wheel pack (sqlframe, sqlglot, prettytable) + index.json
+//   wheels-tooling/ (unless --skip tooling)                pandera, typer, structlog, tenacity, pydantic-settings + index.json
 //   manifest.json                                          sizes and versions
 //
 // Production loads Pyodide from the pinned jsDelivr path (see PYODIDE_CDN in engine code), so the
@@ -14,10 +15,10 @@
 // Wheels are not in the npm package: they come from PYODIDE_WHEEL_CACHE / --wheel-cache when
 // present, otherwise from the Pyodide CDN at build time, and are verified against the lock file.
 //
-// The Spark wheel pack is pinned in assets.config.json ("wheels"), downloaded from PyPI at build time (or taken from
+// Both wheel packs are pinned in assets.config.json ("wheels", "tooling"), downloaded from PyPI at build time (or taken from
 // --spark-wheel-cache / SPARK_WHEEL_CACHE), verified by sha256 and served from our own origin: the CSP blocks PyPI.
 //
-// Usage: node scripts/prepare-assets.mjs [--out DIR] [--python-selfhost] [--wheel-cache DIR] [--skip duckdb,python,spark]
+// Usage: node scripts/prepare-assets.mjs [--out DIR] [--python-selfhost] [--wheel-cache DIR] [--skip duckdb,python,spark,tooling]
 
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -161,6 +162,13 @@ async function copyPyodide() {
   manifest.python = { packages: wanted };
 }
 
+async function copyToolingWheels() {
+  const { files } = await prepareWheels(config.tooling, path.join(out, 'wheels-tooling'), { cacheDir: sparkWheelCache, log });
+  for (const [file, bytes] of Object.entries(files)) manifest.files[`wheels-tooling/${file}`] = { bytes };
+  await record('wheels-tooling/index.json');
+  manifest.tooling = { wheels: Object.keys(files) };
+}
+
 async function copySparkWheels() {
   const { files } = await prepareWheels(config.wheels, path.join(out, 'wheels'), { cacheDir: sparkWheelCache, log });
   for (const [file, bytes] of Object.entries(files)) manifest.files[`wheels/${file}`] = { bytes };
@@ -178,6 +186,7 @@ if (!skip.has('sqlite')) await copySqlite();
 if (!skip.has('duckdb')) await copyDuckdb();
 if (!skip.has('python') && args.includes('--python-selfhost')) await copyPyodide();
 if (!skip.has('spark')) await copySparkWheels();
+if (!skip.has('tooling')) await copyToolingWheels();
 
 manifest.totalBytes = Object.values(manifest.files).reduce((a, f) => a + f.bytes, 0);
 await writeFile(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));

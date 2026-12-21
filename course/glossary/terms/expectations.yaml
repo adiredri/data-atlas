@@ -24,7 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: "**נגה ששון** (מהנדסת אנליטיקה) כתבה לטבלת `payments` ציפיות `not_null` על `payment_id`, `unique` על המפתח ו-`positive` על `net_payment_amount` בקובץ `dq/expectations.py`. **שני אזולאי** (דאטה סטיוארד) הוסיפה ציפייה `in_set` ל-`payment_status` עם ארבעת הערכים החוקיים. בריצה הראשונה נתפסו 14 שורות עם סטטוס ריק, ונשלחו להסגר. **מתן ברק** (מהנדס דאטה) הוסיף את הציפיות לסקירת הקוד, והן רצות בכל ריצה."
+example: '**נגה ששון** (מהנדסת אנליטיקה) כתבה לטבלת `payments` ציפיות `not_null` על `payment_id`, `unique` על המפתח ו-`positive` על `net_payment_amount` בקובץ `dq/expectations.py`. **שני אזולאי** (Data Steward) הוסיפה ציפייה `in_set` ל-`payment_status` עם ארבעת הערכים החוקיים. בריצה הראשונה נתפסו 14 שורות עם סטטוס ריק, ונשלחו להסגר. **מתן ברק** (מהנדס דאטה) הוסיף את הציפיות לסקירת הקוד, והן רצות בכל ריצה.'
 example_cast:
 - noga-sasson
 - shani-azulay

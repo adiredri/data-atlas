@@ -1,0 +1,29 @@
+id: spark-coalesce-function
+en: coalesce function
+he: פונקציית coalesce
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- F.coalesce
+short: הפונקציה `F.coalesce(a, b, ...)` מחזירה את הערך הראשון שאינו null. אל תבלבלו עם `df.coalesce(n)`,
+  שמקטינה את מספר המחיצות.
+long: null
+lessons:
+- m39-l4
+see:
+- coalesce
+- repartition-coalesce
+- 'null'
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בדוח ההתאמה שורות שקיימות רק במערכת הכספים קיבלו נטו ריק. **הדס לוין** (מהנדסת
+  דאטה) עטפה את הסכום ב-`F.coalesce` עם אפס, ו-**אבי טל** (Controller) אישר שהפער
+  נראה כעת מספרית.
+example_cast:
+- hadas-levin
+- avi-tal

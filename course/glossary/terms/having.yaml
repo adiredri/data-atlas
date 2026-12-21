@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ירדן מור** (הצלחת לקוחות) ביקש רשימת סוכנויות שבהן שיעור החיובים החוזרים עולה על 25%, כדי לתאם שיחות. **מאיה אורן** כתבה `GROUP BY agency_id` ו-`HAVING SUM(chargeback_deductions)` מחולק בעמלות העסקאות החדשות מעל 0.25. `WHERE` לא היה עוזר, כי התנאי הוא על סכום של קבוצה ולא על שורה.'
+example: '**ירדן מור** (מנהלת הצלחת לקוחות) ביקשה רשימת סוכנויות שבהן שיעור החיובים החוזרים עולה על 25%, כדי לתאם שיחות. **מאיה אורן** כתבה `GROUP BY agency_id` ו-`HAVING SUM(chargeback_deductions)` מחולק בעמלות העסקאות החדשות מעל 0.25. `WHERE` לא היה עוזר, כי התנאי הוא על סכום של קבוצה ולא על שורה.'
 example_cast:
 - yarden-mor
 - maya-oren

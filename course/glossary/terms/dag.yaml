@@ -22,7 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: 'בישיבת התכנון ציירה **ליאת בן־דוד** (ארכיטקטית דאטה) על הלוח את התלויות של `commissions_pipeline`: `check_sources`, פיצול לארבע קליטות, איחוד ב-Silver ואז Gold. **תמר גולדמן** (מנהלת טכנולוגיה) בדקה שאין מעגל ושום משימה לא מחכה לעצמה, ו-**מתן ברק** (מהנדס דאטה) כתב את אותו גרף כ-`depends_on` בקובץ ה-job.'
+example: 'בישיבת התכנון ציירה **ליאת בן־דוד** (ארכיטקטית דאטה) על הלוח את התלויות של `commissions_pipeline`: `check_sources`, פיצול לארבע קליטות, איחוד ב-Silver ואז Gold. **תמר גולדמן** (CTO) בדקה שאין מעגל ושום משימה לא מחכה לעצמה, ו-**מתן ברק** (מהנדס דאטה) כתב את אותו גרף כ-`depends_on` בקובץ ה-job.'
 example_cast:
 - liat-ben-david
 - tamar-goldman

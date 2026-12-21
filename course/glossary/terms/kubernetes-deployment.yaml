@@ -24,7 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: בעדכון גרסה של פורטל הסוכנים **עומרי קפלן** (מהנדס Backend) החליף את ה-image ב-`Deployment`, ו-Kubernetes החליף את שלושת העותקים אחד אחרי השני בלי הפסקה. כשבדיקת הבריאות של הגרסה החדשה נכשלה, **דניאל עופר** (מהנדס SRE) הריץ `kubectl rollout undo` וחזר לגרסה הקודמת תוך דקה.
+example: בעדכון גרסה של פורטל הסוכנים **עומרי קפלן** (מפתח Backend) החליף את ה-image ב-`Deployment`, ו-Kubernetes החליף את שלושת העותקים אחד אחרי השני בלי הפסקה. כשבדיקת הבריאות של הגרסה החדשה נכשלה, **דניאל עופר** (DevOps/SRE) הריץ `kubectl rollout undo` וחזר לגרסה הקודמת תוך דקה.
 example_cast:
 - omri-kaplan
 - daniel-ofer

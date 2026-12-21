@@ -8,7 +8,6 @@ tier: 2
 icon: null
 aliases:
 - data access layer
-- repository
 short: אובייקט שמסתיר איפה ואיך נשמרים הנתונים ומציע ממשק פשוט כמו get ו-save. הלוגיקה העסקית לא יודעת אם מאחורי הממשק יש טבלת Delta, קובץ או מילון בזיכרון.
 lessons:
 - m61-l5

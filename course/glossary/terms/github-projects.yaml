@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**עינב להב** (Scrum master) בנתה ב-GitHub Projects לוח קנבן לספרינט עם עמודות Todo, In progress ו-Review. **ליאור פרץ** (מנהל מוצר דאטה) רואה שם גם PR ו-issues משני מאגרים, ומציג אותם בסנכרון עם בעלי העניין.'
+example: '**עינב להב** (Scrum Master) בנתה ב-GitHub Projects לוח קנבן לספרינט עם עמודות Todo, In progress ו-Review. **ליאור פרץ** (מנהל מוצר דאטה) רואה שם גם PR ו-issues משני מאגרים, ומציג אותם בסנכרון עם בעלי העניין.'
 example_cast:
 - einav-lahav
 - lior-peretz

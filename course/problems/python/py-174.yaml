@@ -1,0 +1,67 @@
+id: py-174
+lang: python
+engine: spark
+title_he: להוציא את הלוגיקה לפונקציה שאפשר לבדוק
+difficulty: medium
+topics:
+- spark-test-fixture
+- unit-vs-integration-test
+- dataframe
+interview: true
+roles:
+- engineer
+- analytics_engineer
+- platform
+python_prelude: |
+  schema = "agent_id string, gross double, chargeback double"
+  cases = {
+      "simple": spark.createDataFrame([("A-100", 100.0, -10.0)], schema),
+      "null_cb": spark.createDataFrame([("A-200", 50.0, None)], schema),
+      "empty": spark.createDataFrame([], schema),
+  }
+python_epilogue: |
+  from functools import reduce
+
+  parts = [net_commission(df).withColumn("case", F.lit(name)) for name, df in cases.items()]
+  result = reduce(lambda a, b: a.unionByName(b), parts)
+starter: |
+  from pyspark.sql import functions as F
+
+
+  def net_commission(df):
+      return df.select("agent_id", (F.col("gross") + F.col("chargeback")).alias("net"))
+prompt: כתבו פונקציה `net_commission(df)` שמוסיפה `net = gross + chargeback` (ערך ריק ב-`chargeback` נחשב
+  0), ומחזירה `agent_id`, `net`. הבדיקה תריץ אותה על שלושה קלטים קטנים, כולל קלט ריק, ותאחד את התוצאות
+  עם שם המקרה.
+hints:
+- הפונקציה מקבלת DataFrame ומחזירה DataFrame, ולא קוראת ולא כותבת שום קובץ.
+- F.coalesce("chargeback", F.lit(0.0)) מטפל בערך הריק.
+- בוחרים בסוף רק את agent_id ואת net.
+solution: |
+  from pyspark.sql import functions as F
+
+
+  def net_commission(df):
+      return df.select("agent_id", (F.col("gross") + F.coalesce("chargeback", F.lit(0.0))).alias("net"))
+expected:
+  columns:
+  - agent_id
+  - net
+  - case
+  rows:
+  - - A-100
+    - 90.0
+    - simple
+  - - A-200
+    - 50.0
+    - null_cb
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'פונקציה טהורה של DataFrame אל DataFrame היא בדיקת יחידה פשוטה: בונים שלוש שורות, קוראים
+  לפונקציה, משווים. לא צריך קבצים, קטלוג או job. כך בנוי גם הפרויקט, שבו `transform` מופרד מ-`run`.'
+spark_note: ב-pytest משתמשים ב-fixture שיוצר SparkSession אחד לכל הריצה, כמו `conftest.py` בפרויקט.
+lessons:
+- m39-l9
+verified: '2026-12-21'
+status: ready

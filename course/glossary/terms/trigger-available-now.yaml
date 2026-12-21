@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: 'ב-`stream_ingest.py` זרם הקליטה רץ עם `trigger(availableNow=True)`: מעבד את כל מה שהצטבר ונעצר. **הדס לוין** (מהנדסת דאטה) הסבירה ל-**דניאל עופר** (מהנדס DevOps) שכך משתמשים בקוד סטרימינג וב-checkpoint בתוך job רגיל של 20:00, בלי אשכול שרץ כל היום.'
+example: 'ב-`stream_ingest.py` זרם הקליטה רץ עם `trigger(availableNow=True)`: מעבד את כל מה שהצטבר ונעצר. **הדס לוין** (מהנדסת דאטה) הסבירה ל-**דניאל עופר** (DevOps/SRE) שכך משתמשים בקוד סטרימינג וב-checkpoint בתוך job רגיל של 20:00, בלי אשכול שרץ כל היום.'
 example_cast:
 - hadas-levin
 - daniel-ofer

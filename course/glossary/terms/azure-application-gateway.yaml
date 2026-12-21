@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**דניאל עופר** (DevOps) הציב Application Gateway לפני שני שירותים באותו VNet: הנתיב `/api` מנותב לשירות התשלומים והנתיב `/portal` לפורטל. **אדי וקנין** (מהנדס אבטחה) הפעיל עליו WAF, בתחילה במצב זיהוי בלבד.'
+example: '**דניאל עופר** (DevOps/SRE) הציב Application Gateway לפני שני שירותים באותו VNet: הנתיב `/api` מנותב לשירות התשלומים והנתיב `/portal` לפורטל. **עדי וקנין** (מהנדס אבטחה) הפעיל עליו WAF, בתחילה במצב זיהוי בלבד.'
 example_cast:
 - daniel-ofer
 - adi-vaknin

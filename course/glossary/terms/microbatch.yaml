@@ -7,7 +7,6 @@ domains:
 tier: 3
 icon: null
 aliases:
-- micro batch
 - microbatch incremental
 short: אסטרטגיה אינקרמנטלית שמחלקת לפי חלונות זמן ומריצה כל חלון בנפרד, כך אפשר להריץ מחדש טווח מסוים.
 long: null

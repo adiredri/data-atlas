@@ -1,0 +1,70 @@
+id: py-128
+lang: python
+engine: spark
+title_he: קריאת CSV עם סכמה מפורשת
+difficulty: medium
+topics:
+- spark-dataframe-reader
+- spark-schema
+- struct-type
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import tempfile
+
+  path = tempfile.mkdtemp()
+  with open(path + "/commissions.csv", "w") as fh:
+      fh.write("agent_id,amount,tx_date\nA-100,1200.0,2026-11-03\nA-200,-80.0,2026-11-10\nA-100,300.5,2026-11-20\nA-300,0.0,2026-12-01\n")
+starter: |
+  from pyspark.sql import functions as F
+  from pyspark.sql.types import StructType, StructField, StringType, DoubleType, DateType
+
+  # path מוגדר כבר
+  result = spark.read.option("header", True).csv(path)
+prompt: 'בתיקייה שנמצאת במשתנה `path` יש קובץ CSV עם כותרת. קראו אותו עם סכמה מפורשת (`agent_id` טקסט,
+  `amount` מספר `double`, `tx_date` תאריך) והחזירו רק את העמלות החיוביות: `agent_id`, `amount`, `tx_date`.'
+hints:
+- בונים StructType עם StructField לכל עמודה, לפי סדר העמודות בקובץ.
+- spark.read.option("header", True).schema(schema).csv(path), ואפשר גם מחרוזת DDL במקום StructType.
+- 'אחרי הקריאה: filter(F.col("amount") > 0).'
+solution: |
+  from pyspark.sql import functions as F
+  from pyspark.sql.types import StructType, StructField, StringType, DoubleType, DateType
+
+  schema = StructType(
+      [
+          StructField("agent_id", StringType()),
+          StructField("amount", DoubleType()),
+          StructField("tx_date", DateType()),
+      ]
+  )
+  result = spark.read.option("header", True).schema(schema).csv(path).filter(F.col("amount") > 0)
+expected:
+  columns:
+  - agent_id
+  - amount
+  - tx_date
+  rows:
+  - - A-100
+    - 1200.0
+    - '2026-11-03'
+  - - A-100
+    - 300.5
+    - '2026-11-20'
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 2
+  message_he: נשארו שורות שאינן חיוביות. האם סיננתם `amount > 0` אחרי שהעמודה מספרית?
+explanation: 'בלי סכמה, קריאת CSV מחזירה טקסט בכל העמודות, והשוואה של טקסט למספר נותנת תוצאות מפתיעות.
+  סכמה מפורשת היא חוזה: היא קובעת שמות וטיפוסים ומונעת סריקה נוספת של הקובץ לצורך ניחוש.'
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. קריאת CSV שורה אחר שורה תלויה ב-`mode` (PERMISSIVE,
+  DROPMALFORMED, FAILFAST). בסימולציה ערך לא תקין מעלה שגיאה, ב-Spark אמיתי ברירת המחדל היא PERMISSIVE.
+lessons:
+- m39-l1
+verified: '2026-12-21'
+status: ready

@@ -24,9 +24,9 @@ see:
 - pydantic
 status: ready
 verified: '2026-12-21'
-example: '**רעות אלפסי** (ראש צוות טכני) ביקשה בסקירת קוד שפונקציית הטרנספורמציה תצהיר בחתימה איזה DataFrame
-  היא מקבלת. **גלי צור** (מהנדסת QA) כתבה מחלקה `Payments(pa.DataFrameModel)` עם תשע העמודות של החוזה,
-  וה-IDE מציג מעכשיו מה צפוי בקלט.'
+example: '**רעות אלפסי** (Tech Lead) ביקשה בסקירת קוד שפונקציית הטרנספורמציה תצהיר
+  בחתימה איזה DataFrame היא מקבלת. **גלי צור** (מהנדסת QA) כתבה מחלקה `Payments(pa.DataFrameModel)`
+  עם תשע העמודות של החוזה, וה-IDE מציג מעכשיו מה צפוי בקלט.'
 example_cast:
 - reut-alfasi
 - gali-tzur

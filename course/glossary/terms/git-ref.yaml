@@ -24,7 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**דניאל עופר** (מהנדס SRE) מחק בטעות ענף שחרור עם `git branch -D`. **עינב להב** (Scrum master) נרגעה בסטנד-אפ כשהוא הסביר שנמחק רק ה-ref ושהקומיטים עדיין נמצאים ב-reflog, והענף חזר תוך דקה.'
+example: '**דניאל עופר** (DevOps/SRE) מחק בטעות ענף שחרור עם `git branch -D`. **עינב להב** (Scrum Master) נרגעה בסטנד-אפ כשהוא הסביר שנמחק רק ה-ref ושהקומיטים עדיין נמצאים ב-reflog, והענף חזר תוך דקה.'
 example_cast:
 - daniel-ofer
 - einav-lahav
