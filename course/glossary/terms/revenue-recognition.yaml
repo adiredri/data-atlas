@@ -12,7 +12,8 @@ aliases:
 - IFRS 15
 short: 'הכללים שקובעים מתי מותר לרשום הכנסה בדוחות: כשהחברה מילאה את מחויבותה ללקוח, לא כשנחתם החוזה או התקבל הכסף.'
 long: null
-lessons: []
+lessons:
+- m66-l1
 see:
 - accrual-accounting
 - deferred-revenue

@@ -13,7 +13,8 @@ aliases:
 - שיעור שמירה
 short: הסכום המרבי שהמבטחת מוכנה לשאת בעצמה על סיכון בודד, בלי ביטוח משנה. מה שמעליו מועבר למבטחת משנה.
 long: null
-lessons: []
+lessons:
+- m19-l9
 see:
 - excess-of-loss
 - reinsurance-treaty

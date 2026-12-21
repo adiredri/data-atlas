@@ -12,7 +12,8 @@ aliases:
 - loss cost
 short: התביעות הצפויות ליחידת חשיפה, בלי הוצאות, עמלות או רווח. שכיחות כפול עוצמה, והבסיס שמעליו מוסיפים את שאר רכיבי המחיר.
 long: null
-lessons: []
+lessons:
+- m19-l7
 see:
 - frequency-severity
 - glm-pricing

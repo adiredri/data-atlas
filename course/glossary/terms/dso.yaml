@@ -13,7 +13,8 @@ aliases:
 - ימי לקוחות
 short: ממוצע הימים שלוקח לחברה לגבות כסף אחרי שביצעה מכירה. ככל שהמספר גדול יותר, כך הכסף נתקע זמן רב יותר אצל הלקוחות.
 long: null
-lessons: []
+lessons:
+- m66-l2
 see:
 - accounts-receivable
 - cash-conversion-cycle

@@ -14,7 +14,8 @@ aliases:
 - non-proportional reinsurance
 short: ביטוח משנה שבו מבטחת המשנה משלמת רק את החלק של תביעה (או צבר תביעות) שעולה על סכום שנקבע, עד תקרה. מגן מפני תביעות גדולות.
 long: null
-lessons: []
+lessons:
+- m19-l9
 see:
 - reinsurance-treaty
 - retention-limit

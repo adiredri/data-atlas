@@ -1,0 +1,26 @@
+id: cfo-conversation
+en: CFO conversation
+he: שיחה עם סמנכ"ל הכספים
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases: []
+short: 'הצגת בקשת השקעה או החלטה לסמנכ"ל הכספים בשפה שלו: כמה זה עולה, מה זה מחזיר ומתי, ומה הסיכון כולל הסיכון של לא לעשות. מקדימה את הבעיה בשקלים ללפני הטכנולוגיה.'
+long: null
+lessons:
+- m66-l6
+see:
+- business-case
+- npv
+- roi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עידו מלכה** (ראש תחום הנתונים) הציג ל**נועה שפירא** (CFO) פלטפורמת איכות נתונים דרך הבעיה: **קרן חזן** (חשבת עמלות) מבזבזת שלושה ימים בחודש בהתאמות. הוא הביא שני תרחישים, NPV של כ-192 אלף ₪ בבסיס ושלילי בתרחיש שמרני, וביקש החלטה אחת: פיילוט של רבעון.'
+example_cast:
+- ido-malka
+- noa-shapira
+- keren-hazan
