@@ -22,7 +22,7 @@ status: ready
 in_project: false
 verified: '2026-12-21'
 used_by_site: false
-example: '**מתן ברק** (מהנדס דאטה) הוסיף `make_check(spec)` שמקבל שורה מקובץ YAML, כמו `not_null: agent_id`, ומחזיר את הבדיקה המתאימה. **שני אזולאי** (אחראית נתונים) הוסיפה בדיקה חדשה בקובץ בלבד, בלי לבקש שינוי בקוד של הצינור.'
+example: '**מתן ברק** (מהנדס דאטה) הוסיף `make_check(spec)` שמקבל שורה מקובץ YAML, כמו `not_null: agent_id`, ומחזיר את הבדיקה המתאימה. **שני אזולאי** (Data Steward) הוסיפה בדיקה חדשה בקובץ בלבד, בלי לבקש שינוי בקוד של הצינור.'
 example_cast:
 - matan-barak
 - shani-azulay

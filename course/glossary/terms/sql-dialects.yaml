@@ -7,13 +7,18 @@ domains:
 tier: 1
 icon: null
 aliases:
-- tsql
 - plpgsql
 - spark sql
 - ansi sql
-short: SQL הוא תקן, אך כל מנוע מוסיף תחביר ופונקציות משלו. מעבר בין T-SQL, Spark SQL ו-PostgreSQL דורש התאמות.
+- ניב של SQL
+- dialect
+- ניב
+- sql flavor
+- sql-dialect
+short: הגרסה של SQL שמנוע מסוים מדבר. SQL הוא תקן, אבל כל מנוע (SQLite, DuckDB, Spark SQL, T-SQL, PostgreSQL) מוסיף תחביר ופונקציות משלו, ולכן מעבר ביניהם דורש התאמות בתאריכים, בהגבלת שורות ובפונקציות.
 long: null
 lessons:
+- m25-l1
 - m25-l6
 see:
 - sql

@@ -6,10 +6,7 @@ domains:
 - storage
 tier: 2
 icon: null
-aliases:
-- Z-order
-- ZORDER
-- data skipping
+aliases: []
 short: סידור פיזי של הנתונים בקבצים לפי עמודות מסוימות, כדי שהמנוע ידלג על קבצים שאין בהם מה שחיפשו. Z-order
   היה הכלי הקלאסי.
 long: null

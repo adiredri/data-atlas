@@ -69,7 +69,6 @@ terms:
   - {id: distribution-channel, en: Distribution channel, he: ערוץ הפצה, domain: go-to-market}
   - {id: agent-distribution, en: Agent distribution, he: הפצה דרך סוכנים, domain: go-to-market}
   - {id: direct-to-consumer, en: Direct to consumer (D2C), he: מכירה ישירה לצרכן (D2C), domain: go-to-market}
-  - {id: b2b-vs-b2c, en: B2B versus B2C, he: B2B מול B2C, domain: go-to-market}
   - {id: sales-enablement, en: Sales enablement, he: העצמת מכירות, domain: go-to-market}
   - {id: competitive-battlecard, en: Competitive battlecard, he: כרטיס קרב תחרותי, domain: go-to-market}
   - {id: win-loss-analysis, en: Win-loss analysis, he: ניתוח ניצחונות והפסדים, domain: go-to-market}

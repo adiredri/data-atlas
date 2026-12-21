@@ -21,7 +21,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) כתב ב-Terraform את ה-Storage Account ואת ה-Key Vault של Azure, בלי ללחוץ בפורטל. **ליאת בן־דוד** (ארכיטקטית נתונים) סקרה את ה-PR כמו קוד, ו-`terraform plan` הראה לה בדיוק אילו משאבים ייווצרו.'
+example: '**איתן קורן** (מהנדס פלטפורמה) כתב ב-Terraform את ה-Storage Account ואת ה-Key Vault של Azure, בלי ללחוץ בפורטל. **ליאת בן־דוד** (ארכיטקטית דאטה) סקרה את ה-PR כמו קוד, ו-`terraform plan` הראה לה בדיוק אילו משאבים ייווצרו.'
 example_cast:
 - eitan-koren
 - liat-ben-david

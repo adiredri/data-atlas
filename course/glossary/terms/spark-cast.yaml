@@ -21,8 +21,9 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: ריצת הלילה נפלה על `CAST_INVALID_INPUT` בעמודה `net_payment_amount`. **דניאל עופר** (מהנדס SRE)
-  קיבל את ההתראה, ו-**מתן ברק** (מהנדס דאטה) מצא ערך `12,5` מהמקור וכתב בדיקה שמעבירה שורות כאלה להסגר.
+example: ריצת הלילה נפלה על `CAST_INVALID_INPUT` בעמודה `net_payment_amount`. **דניאל
+  עופר** (DevOps/SRE) קיבל את ההתראה, ו-**מתן ברק** (מהנדס דאטה) מצא ערך `12,5` מהמקור
+  וכתב בדיקה שמעבירה שורות כאלה להסגר.
 example_cast:
 - daniel-ofer
 - matan-barak

@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**דניאל עופר** (DevOps) מריץ Prometheus שאוסף כל דקה מדד של זמן תגובה מה-portal של הסוכנים, ו-Grafana מציגה אותו בדשבורד עם התראה מעל 2 שניות. **טלי רגב** (FinOps) הוסיפה לאותו דשבורד לוח של עלות לפי תג, ושניהם נראים בסקירה השבועית.'
+example: '**דניאל עופר** (DevOps/SRE) מריץ Prometheus שאוסף כל דקה מדד של זמן תגובה מה-portal של הסוכנים, ו-Grafana מציגה אותו בדשבורד עם התראה מעל 2 שניות. **טלי רגב** (FinOps) הוסיפה לאותו דשבורד לוח של עלות לפי תג, ושניהם נראים בסקירה השבועית.'
 example_cast:
 - daniel-ofer
 - tali-regev

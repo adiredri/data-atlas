@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**רעות אלפסי** (Tech lead) הציעה בסקירה שינוי של שם משתנה בבלוק suggestion. **הדס לוין** (מהנדסת דאטה) אימצה אותו בלחיצה אחת על Commit suggestion, ולא צריכה סבב נוסף.'
+example: '**רעות אלפסי** (Tech Lead) הציעה בסקירה שינוי של שם משתנה בבלוק suggestion. **הדס לוין** (מהנדסת דאטה) אימצה אותו בלחיצה אחת על Commit suggestion, ולא צריכה סבב נוסף.'
 example_cast:
 - reut-alfasi
 - hadas-levin

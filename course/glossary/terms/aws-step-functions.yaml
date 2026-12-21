@@ -19,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ניר בן־עמי** (מנהל רכש) הכין לקראת ועדת ההיגוי השוואת ספקים, ו-**טלי רגב** (אחראית FinOps) ביקשה לדעת מה עולה תזמור ב-AWS Step Functions. **איתן קורן** (מהנדס פלטפורמה) הסביר שהכלי מתאים כשמחברים שירותי AWS, ואילו `commissions_pipeline` רץ כולו ב-Databricks, ולכן האפשרות לא נכנסה להשוואה הסופית.'
+example: '**ניר בן־עמי** (מנהל רכש) הכין לקראת ועדת ההיגוי השוואת ספקים, ו-**טלי רגב** (FinOps) ביקשה לדעת מה עולה תזמור ב-AWS Step Functions. **איתן קורן** (מהנדס פלטפורמה) הסביר שהכלי מתאים כשמחברים שירותי AWS, ואילו `commissions_pipeline` רץ כולו ב-Databricks, ולכן האפשרות לא נכנסה להשוואה הסופית.'
 example_cast:
 - nir-ben-ami
 - tali-regev

@@ -20,7 +20,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
-example: ב-`check_sources` משימה שמפרסמת את הערך `crm_arrived` שמצביע אם ה-CRM שלח נתונים. **הדס לוין** (מהנדסת דאטה) הסבירה ל-**גלי צור** (בודקת QA) שמשימת התנאי `crm_delivered` קוראת את הערך הזה ומדלגת על קליטת ה-CRM כשהוא `false`, כך שמקור אופציונלי שלא הגיע לא עוצר את כל הערב.
+example: ב-`check_sources` משימה שמפרסמת את הערך `crm_arrived` שמצביע אם ה-CRM שלח נתונים. **הדס לוין** (מהנדסת דאטה) הסבירה ל-**גלי צור** (מהנדסת QA) שמשימת התנאי `crm_delivered` קוראת את הערך הזה ומדלגת על קליטת ה-CRM כשהוא `false`, כך שמקור אופציונלי שלא הגיע לא עוצר את כל הערב.
 example_cast:
 - hadas-levin
 - gali-tzur

@@ -214,7 +214,7 @@
   model_answer: 'מחפשים: סוג הצירוף (broadcast מול sort-merge), שלבי exchange (shuffle) ומספרם, האם סינון ובחירת עמודות הוזזו למקור (pushdown), כמה שורות וקבצים נסרקו, ושלבים עם spill או משימות לא מאוזנות. משווים בין תכנית לפני ואחרי שינוי, ומתמקדים בשלב הדומיננטי בזמן במקום להתעסק בכל הקודים.'
   rubric: [שלבי shuffle, סוג join ו-pushdown, כמות נסרקת, spill וחוסר איזון]
   skills: [spark]
-  terms: [execution-plan, shuffle, predicate-pushdown, sort-merge-join, spill-to-disk]
+  terms: [query-plan, shuffle, predicate-pushdown, sort-merge-join, spill-to-disk]
   lessons: [m04-l3]
   verified: '2026-12-17'
 - id: iq-dbx-21

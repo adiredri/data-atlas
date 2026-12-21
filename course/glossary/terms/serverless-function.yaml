@@ -9,10 +9,7 @@ tier: 1
 icon: null
 aliases:
 - edge function
-- lambda
-- azure functions
 - cloud function
-- פונקציה
 - serverless_function
 short: 'קוד קצר שרץ לפי בקשה בלי שרת שמנהלים. הספק מקצה משאבים לכל הפעלה, ומחייב לפי שימוש. דוגמאות: Vercel
   Functions, Supabase Edge Functions, AWS Lambda. באתר: הרשמה והמורה.'
@@ -27,7 +24,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-15'
-example: '**ברק יוסף** (מהנדס Frontend) הוסיף לאתר Data Atlas פונקציה שמחזירה את התקדמות המשתמש, והיא רצה כ-Edge Function של Supabase. **דניאל עופר** (DevOps) אהב שאין שרת לנטר, והחיוב נעשה רק לפי הפעלה.'
+example: '**ברק יוסף** (מפתח Frontend) הוסיף לאתר Data Atlas פונקציה שמחזירה את התקדמות המשתמש, והיא רצה כ-Edge Function של Supabase. **דניאל עופר** (DevOps/SRE) אהב שאין שרת לנטר, והחיוב נעשה רק לפי הפעלה.'
 example_cast:
 - barak-yosef
 - daniel-ofer

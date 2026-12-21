@@ -3,7 +3,7 @@ lang: design
 title_he: אירועי תשלום בדיוק פעם אחת
 difficulty: hard
 topics:
-- exactly-once-semantics
+- exactly-once
 - at-least-once-delivery
 - idempotent-consumer
 - outbox-pattern

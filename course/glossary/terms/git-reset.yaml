@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**הדס לוין** (מהנדסת דאטה) שמרה בטעות commit על `main` במקום על הענף שלה. **רעות אלפסי** (Tech lead) הנחתה אותה להריץ `git reset --soft HEAD~1` כדי להחזיר את השינויים למצב מוכן ל-commit, לפני שהיא דחפה אותו לאף אחד.'
+example: '**הדס לוין** (מהנדסת דאטה) שמרה בטעות commit על `main` במקום על הענף שלה. **רעות אלפסי** (Tech Lead) הנחתה אותה להריץ `git reset --soft HEAD~1` כדי להחזיר את השינויים למצב מוכן ל-commit, לפני שהיא דחפה אותו לאף אחד.'
 example_cast:
 - hadas-levin
 - reut-alfasi

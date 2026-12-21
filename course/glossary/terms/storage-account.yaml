@@ -23,7 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: 'ב-`main.tf` מוגדר חשבון אחסון אחד עם `is_hns_enabled = true` ובו שני containers: `lakehouse` ו-`raw`. **הדס לוין** (מהנדסת נתונים) שאלה למה ב-dev הגיבוי LRS, ו**איתן קורן** (מהנדס פלטפורמה) הראה ב-`prod.tfvars.example` שרק ב-prod נבחר GRS.'
+example: 'ב-`main.tf` מוגדר חשבון אחסון אחד עם `is_hns_enabled = true` ובו שני containers: `lakehouse` ו-`raw`. **הדס לוין** (מהנדסת דאטה) שאלה למה ב-dev הגיבוי LRS, ו**איתן קורן** (מהנדס פלטפורמה) הראה ב-`prod.tfvars.example` שרק ב-prod נבחר GRS.'
 example_cast:
 - hadas-levin
 - eitan-koren

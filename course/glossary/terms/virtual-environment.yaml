@@ -11,13 +11,20 @@ aliases:
 - venv
 - virtualenv
 - conda env
-short: תיקייה מבודדת עם גרסת פייתון וחבילות משלה לכל פרויקט, כדי שפרויקטים לא יפריעו זה לזה.
+- סביבה וירטואלית בפייתון
+- python-virtual-environment
+short: תיקייה מבודדת (בדרך כלל `.venv`) עם מפרש פייתון וחבילות משלה לכל פרויקט, כדי שפרויקטים לא יפריעו זה לזה. נוצרת ב-`python -m venv` או ב-`uv venv`, ולא משתפים אותה בין פרויקטים.
 long: null
 lessons:
 - m11-l6
+- m62-l1
 see:
 - python
 - dependency-conflict
+- uv
+- python-packaging
+- dependency-resolver
+- pyproject-toml
 in_project: false
 used_by_site: false
 status: ready

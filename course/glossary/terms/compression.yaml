@@ -15,7 +15,7 @@ short: 'הקטנת גודל הקבצים. פורמט עמודתי כמו Parquet
   Snappy, ZSTD.'
 long: null
 lessons:
-- m45-l2
+- m26-l6
 see:
 - apache-parquet
 in_project: false

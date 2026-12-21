@@ -25,9 +25,9 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: בסקירת הקוד **רעות אלפסי** (ראש צוות טכני) הצביעה על `fetch_agent(id)` שנקראה בלי `await`, והתוצאה
-  הייתה אובייקט קורוטינה במקום נתונים עם אזהרה `never awaited`. **מתן ברק** (מהנדס דאטה) הוסיף `await`
-  והוסיף כלל ל-`ruff` שתופס את המקרה.
+example: בסקירת הקוד **רעות אלפסי** (Tech Lead) הצביעה על `fetch_agent(id)` שנקראה
+  בלי `await`, והתוצאה הייתה אובייקט קורוטינה במקום נתונים עם אזהרה `never awaited`.
+  **מתן ברק** (מהנדס דאטה) הוסיף `await` והוסיף כלל ל-`ruff` שתופס את המקרה.
 example_cast:
 - reut-alfasi
 - matan-barak

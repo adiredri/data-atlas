@@ -13,6 +13,9 @@ aliases:
 - exactly once
 - מסירה
 - exactly_once
+- Exactly-once vs at-least-once vs at-most-once
+- הבטחות מסירה
+- exactly-once-semantics
 short: at-most-once (עלול לאבד), at-least-once (עלול לשכפל), exactly-once (בדיוק פעם אחת). בפועל בונים
   at-least-once ועושים עיבוד אידמפוטנטי.
 long: null
@@ -21,11 +24,12 @@ lessons:
 see:
 - idempotency
 - apache-kafka
+- at-least-once-delivery
 in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**תמר גולדמן** (מנהלת טכנולוגיה) שאלה בסקירה אם הפלטפורמה מבטיחה exactly-once. **מתן ברק** (מהנדס דאטה) ענה שלא בקליטה: המסירה היא לפחות פעם אחת, אבל כל שלב כותב בצורה אידמפוטנטית, ולכן התוצאה בטבלה היא כאילו כל אירוע עובד בדיוק פעם אחת.'
+example: '**תמר גולדמן** (CTO) שאלה בסקירה אם הפלטפורמה מבטיחה exactly-once. **מתן ברק** (מהנדס דאטה) ענה שלא בקליטה: המסירה היא לפחות פעם אחת, אבל כל שלב כותב בצורה אידמפוטנטית, ולכן התוצאה בטבלה היא כאילו כל אירוע עובד בדיוק פעם אחת.'
 example_cast:
 - tamar-goldman
 - matan-barak

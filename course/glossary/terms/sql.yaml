@@ -10,7 +10,6 @@ icon: null
 aliases:
 - אס קיו אל
 - sequel
-- T-SQL
 - Spark SQL
 short: השפה של נתונים בטבלאות. הכלי הכי חשוב בכל תפקיד דאטה, ואתה כבר מכיר אותו מ-BI.
 long: library/sql.md

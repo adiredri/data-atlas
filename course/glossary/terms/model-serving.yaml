@@ -12,7 +12,7 @@ aliases:
 short: הפעלת מודל כשירות שאפשר לקרוא לו מיישומים, עם סקיילינג, ניטור וגרסאות.
 long: null
 lessons:
-- m10-l6
+- m16-l2
 see:
 - inference
 - mlops

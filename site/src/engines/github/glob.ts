@@ -11,9 +11,12 @@ export function globToRegExp(pattern: string): RegExp {
     const ch = pattern[i] as string;
     if (ch === '*') {
       if (pattern[i + 1] === '*') {
-        re += '.*';
         i++;
-        if (pattern[i + 1] === '/') i++;
+        // `**/` is any number of whole folders, also none: it never ends in the middle of a name
+        if (pattern[i + 1] === '/') {
+          re += '(?:.*/)?';
+          i++;
+        } else re += '.*';
       } else re += '[^/]*';
     } else if (ch === '?') re += '[^/]';
     else if (ch === '[') {
@@ -62,9 +65,11 @@ export function ownersPatternMatches(pattern: string, path: string): boolean {
     const ch = p[i] as string;
     if (ch === '*') {
       if (p[i + 1] === '*') {
-        re += '.*';
         i++;
-        if (p[i + 1] === '/') i++;
+        if (p[i + 1] === '/') {
+          re += '(?:.*/)?';
+          i++;
+        } else re += '.*';
       } else re += '[^/]*';
     } else if (ch === '?') re += '[^/]';
     else re += escapeRe(ch);

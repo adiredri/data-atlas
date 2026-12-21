@@ -8,7 +8,6 @@ domains:
 tier: 2
 icon: null
 aliases:
-- stakeholder map
 - power-interest grid
 short: רשימת כל מי שהמערכת משפיעה עליו או שיכול להשפיע עליה, עם מידת ההשפעה והעניין של כל אחד. מטריצת השפעה מול עניין קובעת את מי לשתף מקרוב ואת מי רק לעדכן.
 long: null

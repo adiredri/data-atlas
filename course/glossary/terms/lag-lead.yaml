@@ -13,7 +13,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
-example: '**רותם אשכנזי** (אנליסטית תכנון פיננסי) רצתה לדעת על כל סוכן את השינוי בעמלה לעומת החודש הקודם. **נגה ששון** (מהנדסת אנליטיקה) כתבה `LAG(net_commission) OVER (PARTITION BY agent_id ORDER BY pay_period)` ב-`commissions_serving`, וב-pandas אותו דבר נעשה עם `shift`. התחזית של **רותם** התבססה על העמודה הזו.'
+example: '**רותם אשכנזי** (FP&A) רצתה לדעת על כל סוכן את השינוי בעמלה לעומת החודש הקודם. **נגה ששון** (מהנדסת אנליטיקה) כתבה `LAG(net_commission) OVER (PARTITION BY agent_id ORDER BY pay_period)` ב-`commissions_serving`, וב-pandas אותו דבר נעשה עם `shift`. התחזית של **רותם** התבססה על העמודה הזו.'
 example_cast:
 - rotem-ashkenazi
 - noga-sasson

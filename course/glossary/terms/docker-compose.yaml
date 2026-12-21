@@ -24,7 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**גלי צור** (מהנדסת בדיקות) הצטרפה לצוות והריצה `docker compose -f docker/docker-compose.yml run --rm pipeline bash`. תוך דקות היא הריצה את `pytest tests/unit` עם אותם Java ו-Python שמוגדרים ל-CI, ו**עינב להב** (Scrum Master) הוסיפה לרשימת ההצטרפות של הצוות את הפקודה הזו כמשימה של היום הראשון.'
+example: '**גלי צור** (מהנדסת QA) הצטרפה לצוות והריצה `docker compose -f docker/docker-compose.yml run --rm pipeline bash`. תוך דקות היא הריצה את `pytest tests/unit` עם אותם Java ו-Python שמוגדרים ל-CI, ו**עינב להב** (Scrum Master) הוסיפה לרשימת ההצטרפות של הצוות את הפקודה הזו כמשימה של היום הראשון.'
 example_cast:
 - gali-tzur
 - einav-lahav

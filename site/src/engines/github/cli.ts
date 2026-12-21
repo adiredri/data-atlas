@@ -156,8 +156,20 @@ function mergePr(g: G, p: Parsed): string {
   return lines.join('\n');
 }
 
+/** Short options that take a value differ per subcommand: `-a` is an assignee in `create` and "approve" in `review`. */
+const PR_SHORT: Record<string, string[]> = {
+  create: ['-t', '-B', '-H', '-b', '-l', '-r', '-a'],
+  list: ['-B', '-H', '-l', '-a', '-s', '-A'],
+  review: ['-b'],
+  merge: ['-b', '-t'],
+  close: ['-c'],
+  reopen: ['-c'],
+  comment: ['-b'],
+  edit: ['-t', '-B', '-b'],
+};
+
 function prCmd(g: G, sub: string | undefined, rest: string[]): string {
-  const p = parseArgs(rest, ['--title', '-t', '--base', '-B', '--head', '-H', '--body', '-b', '--label', '-l', '--reviewer', '-r', '--assignee', '-a', '--state', '-s', '--author', '-A', '--add-label', '--remove-label', '--add-reviewer', '--remove-reviewer', '--comment', '-c']);
+  const p = parseArgs(rest, [...(PR_SHORT[sub ?? ''] ?? []), '--title', '--base', '--head', '--body', '--label', '--reviewer', '--assignee', '--state', '--author', '--add-label', '--remove-label', '--add-reviewer', '--remove-reviewer']);
   switch (sub) {
     case 'create':
       need(g, 'write', 'open a pull request');
@@ -387,7 +399,7 @@ function workflowCmd(g: G, sub: string | undefined, rest: string[]): string {
     const hasDispatch = on && ((isScalar(on) && on.raw === 'workflow_dispatch') || (on.t === 'seq' && on.items.some((i) => isScalar(i) && i.raw === 'workflow_dispatch')) || (on.t === 'map' && on.entries.some((e) => e.key === 'workflow_dispatch')));
     if (!hasDispatch) throw fail(`HTTP 422: Workflow does not have 'workflow_dispatch' trigger (${path})`);
     const inputs: Record<string, string> = {};
-    for (const kv of [...(p.all['--field'] ?? []), ...(p.all['-f'] ?? []), ...(p.all['--raw-field'] ?? [])]) {
+    for (const kv of [...(p.all['--field'] ?? []), ...(p.all['-f'] ?? []), ...(p.all['--raw-field'] ?? []), ...(p.all['-F'] ?? [])]) {
       const i = kv.indexOf('=');
       if (i > 0) inputs[kv.slice(0, i)] = kv.slice(i + 1);
     }

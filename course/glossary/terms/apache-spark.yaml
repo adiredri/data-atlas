@@ -24,7 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**מתן ברק** (מהנדס דאטה) הסביר ל-**הילה פרץ** (מגייסת) בהכנת תיאור תפקיד שכל הלילה של `commissions_pipeline` נבנה ב-PySpark: קריאה מקבצים, ניקוי, MERGE ל-Silver ואגרגציות ל-Gold. הוא הוסיף שאותו קוד רץ גם בבדיקות על המחשב, עם Spark מקומי, וגם ב-Databricks. כך תיאור התפקיד נכתב סביב מנוע אחד.'
+example: '**מתן ברק** (מהנדס דאטה) הסביר ל-**הילה פרץ** (משאבי אנוש) בהכנת תיאור תפקיד שכל הלילה של `commissions_pipeline` נבנה ב-PySpark: קריאה מקבצים, ניקוי, MERGE ל-Silver ואגרגציות ל-Gold. הוא הוסיף שאותו קוד רץ גם בבדיקות על המחשב, עם Spark מקומי, וגם ב-Databricks. כך תיאור התפקיד נכתב סביב מנוע אחד.'
 example_cast:
 - matan-barak
 - hila-peretz

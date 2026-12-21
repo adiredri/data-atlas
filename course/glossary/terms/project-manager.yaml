@@ -10,7 +10,6 @@ tier: 2
 icon: null
 aliases:
 - pm
-- program manager
 short: אחראי על לוח זמנים, תקציב, משאבים וסיכונים של פרויקט. מוגדר בזמן, בניגוד למנהל מוצר שמלווה מוצר לאורך חייו.
 long: null
 lessons: []

@@ -20,7 +20,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ליאת בן־דוד** (ארכיטקטית נתונים) ביקשה לדעת מי שינה את החוזה של `commission_transactions` ולמה. `git log` הראה ש-**רעות אלפסי** (Tech lead) אישרה את השינוי לפני חודשיים, וההודעה שלה הפנתה ל-ADR 0007.'
+example: '**ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה לדעת מי שינה את החוזה של `commission_transactions` ולמה. `git log` הראה ש-**רעות אלפסי** (Tech Lead) אישרה את השינוי לפני חודשיים, וההודעה שלה הפנתה ל-ADR 0007.'
 example_cast:
 - liat-ben-david
 - reut-alfasi

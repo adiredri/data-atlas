@@ -4,6 +4,7 @@ he: הפיכת שורות לעמודות
 kind: term
 domains:
 - languages
+- processing
 tier: 2
 icon: null
 aliases:
@@ -11,7 +12,11 @@ aliases:
 - cross tab
 - crosstab
 - wide to long
-short: הפיכת ערכים של עמודה אחת לעמודות נפרדות, כמו סוג עסקה שהופך לעמודה. מבצעים עם SUM(CASE ...) או עם PIVOT.
+- Pivot and unpivot
+- סיבוב טבלה
+- transpose
+- pivot-unpivot
+short: pivot הופך ערכים של עמודה אחת לעמודות נפרדות, כמו סוג עסקה שהופך לעמודה, ומבצעים אותו עם SUM(CASE ...) או עם PIVOT. unpivot עושה את ההפך ומחזיר מבנה ארוך של שורות.
 long: null
 lessons:
 - m23-l5
@@ -19,6 +24,7 @@ lessons:
 see:
 - case-expression
 - group-by
+- aggregate-function
 in_project: false
 used_by_site: false
 status: ready

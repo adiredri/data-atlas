@@ -21,8 +21,9 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: בחוזה `agents` נדרש `license_state` באותיות גדולות. **שני אזולאי** (מנהלת איכות נתונים) ראתה
-  ערכים כמו `  tx `, ו-**מתן ברק** (מהנדס דאטה) הוסיף ב-`dim_agent` את `F.upper(F.trim(...))`.
+example: בחוזה `agents` נדרש `license_state` באותיות גדולות. **שני אזולאי** (Data
+  Steward) ראתה ערכים כמו `  tx `, ו-**מתן ברק** (מהנדס דאטה) הוסיף ב-`dim_agent`
+  את `F.upper(F.trim(...))`.
 example_cast:
 - shani-azulay
 - matan-barak

@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
-example: בבדיקה של סביבת ה-Azure הקיימת **איתן קורן** (מהנדס פלטפורמה) ייצא ממנה קובץ ARM של 1,200 שורות JSON. **ליאת בן־דוד** (ארכיטקטית נתונים) ביקשה לא לתחזק אותו ביד, וקבעה שכל מה שחדש נכתב ב-Terraform שכבר נמצא ב-`infra/terraform`.
+example: בבדיקה של סביבת ה-Azure הקיימת **איתן קורן** (מהנדס פלטפורמה) ייצא ממנה קובץ ARM של 1,200 שורות JSON. **ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה לא לתחזק אותו ביד, וקבעה שכל מה שחדש נכתב ב-Terraform שכבר נמצא ב-`infra/terraform`.
 example_cast:
 - eitan-koren
 - liat-ben-david

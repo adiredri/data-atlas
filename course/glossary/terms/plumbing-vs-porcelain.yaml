@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**אדי וקנין** (מהנדס אבטחה) כתב סקריפט שרץ בכל PR וסופר עם `git rev-list --count` כמה קומיטים נכנסו. **רעות אלפסי** (Tech lead) ביקשה שישתמש בפקודות plumbing, כי הפלט שלהן נועד למכונות, ואילו פלט `git log` עלול להשתנות בין גרסאות.'
+example: '**עדי וקנין** (מהנדס אבטחה) כתב סקריפט שרץ בכל PR וסופר עם `git rev-list --count` כמה קומיטים נכנסו. **רעות אלפסי** (Tech Lead) ביקשה שישתמש בפקודות plumbing, כי הפלט שלהן נועד למכונות, ואילו פלט `git log` עלול להשתנות בין גרסאות.'
 example_cast:
 - adi-vaknin
 - reut-alfasi

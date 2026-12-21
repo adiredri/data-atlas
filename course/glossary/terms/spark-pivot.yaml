@@ -14,7 +14,6 @@ lessons:
 - m39-l3
 see:
 - pivot
-- pivot-unpivot
 - spark-agg
 in_project: true
 used_by_site: false

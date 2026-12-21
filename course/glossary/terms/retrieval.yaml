@@ -8,7 +8,6 @@ tier: 2
 icon: null
 aliases:
 - document retrieval
-- semantic search
 short: שליפת המסמכים או הקטעים הרלוונטיים ביותר לשאלה, לפי דמיון או מילות מפתח, ולפני שהמודל עונה.
 long: null
 lessons:

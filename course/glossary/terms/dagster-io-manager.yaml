@@ -21,7 +21,7 @@ status: ready
 in_project: false
 verified: '2026-12-21'
 used_by_site: false
-example: '**נועה ששון** (מהנדסת אנליטיקה) כתבה נכס שמחזיר את שורות הבדיקה של `source_deliveries`. **ליאת בן־דוד** ביקשה שהשורות ייכתבו כקובץ JSON לכל יום תחת `audit/`, ו-**נועה** הוסיפה IO manager אחד במקום קוד כתיבה בכל נכס. בפיתוח המקומי הוחלף ה-IO manager בתיקייה זמנית.'
+example: '**נגה ששון** (מהנדסת אנליטיקה) כתבה נכס שמחזיר את שורות הבדיקה של `source_deliveries`. **ליאת בן־דוד** ביקשה שהשורות ייכתבו כקובץ JSON לכל יום תחת `audit/`, ו-**נגה** הוסיפה IO manager אחד במקום קוד כתיבה בכל נכס. בפיתוח המקומי הוחלף ה-IO manager בתיקייה זמנית.'
 example_cast:
 - noga-sasson
 - liat-ben-david

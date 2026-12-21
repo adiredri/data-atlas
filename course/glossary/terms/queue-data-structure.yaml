@@ -25,9 +25,9 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**ליהי פלד** (מהנדסת Backend) מקבלת אירועי תשלום משער התשלומים, ו-**דניאל עופר** (DevOps / SRE) דרש שהם
-  יטופלו בדיוק בסדר ההגעה. הם הוסיפו תור `deque` עם `append` בצד אחד ו-`popleft` בצד השני, כי `list.pop(0)` היה
-  מזיז את כל שאר האירועים בכל שליפה.'
+example: '**ליהי פלד** (מפתחת Backend) מקבלת אירועי תשלום משער התשלומים, ו-**דניאל
+  עופר** (DevOps/SRE) דרש שהם יטופלו בדיוק בסדר ההגעה. הם הוסיפו תור `deque` עם `append`
+  בצד אחד ו-`popleft` בצד השני, כי `list.pop(0)` היה מזיז את כל שאר האירועים בכל שליפה.'
 example_cast:
 - lihi-peled
 - daniel-ofer

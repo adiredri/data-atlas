@@ -12,19 +12,22 @@ aliases:
 - matrix_build
 - include exclude
 - fail-fast
+- מטריצת הרצה
+- matrix
+- build-matrix
 short: הרצה של אותו job על כל צירוף של צירים (גרסה, מערכת הפעלה) עם include, exclude, fail-fast ו-max-parallel. לפי התיעוד, עד 256 jobs לריצה. מטריצה דינמית נבנית מ-JSON.
 long: library/matrix-build.md
 lessons:
+- m50-l9
 - m55-l7
 see:
-- build-matrix
 - github-actions
 - runner
 in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**גלי צור** (QA) רצתה לבדוק את החבילה על שלוש גרסאות Python ושתי מערכות הפעלה, ובנתה מטריצה של שישה jobs. **איתן קורן** (מהנדס פלטפורמה) הגביל את הריצה המקבילית ל-3 ב-`max-parallel`, כדי לא לבזבז דקות CI.'
+example: '**גלי צור** (מהנדסת QA) רצתה לבדוק את החבילה על שלוש גרסאות Python ושתי מערכות הפעלה, ובנתה מטריצה של שישה jobs. **איתן קורן** (מהנדס פלטפורמה) הגביל את הריצה המקבילית ל-3 ב-`max-parallel`, כדי לא לבזבז דקות CI.'
 example_cast:
 - gali-tzur
 - eitan-koren

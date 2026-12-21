@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**עומרי קפלן** (מהנדס Backend) שינה commit שכבר נדחף ל-`main` עם `--amend`, ו-Git דרש force push. **רעות אלפסי** (Tech lead) עצרה אותו: שבעה אנשים כבר משכו את הענף, ושכתוב היסטוריה משותפת יפגע בהם.'
+example: '**עומרי קפלן** (מפתח Backend) שינה commit שכבר נדחף ל-`main` עם `--amend`, ו-Git דרש force push. **רעות אלפסי** (Tech Lead) עצרה אותו: שבעה אנשים כבר משכו את הענף, ושכתוב היסטוריה משותפת יפגע בהם.'
 example_cast:
 - reut-alfasi
 - omri-kaplan

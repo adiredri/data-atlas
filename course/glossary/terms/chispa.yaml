@@ -11,9 +11,9 @@ aliases:
 short: ספריית עזר לבדיקות PySpark שמשווה DataFrames ומציגה את השורות השונות. `assert_df_equality` עם `ignore_row_order`
   היא השימוש הנפוץ.
 long: null
-example: '**הדס לוין** (מהנדסת דאטה) הוסיפה בדיקה לסיכום העמלות עם `assert_df_equality(..., ignore_row_order=True)`,
-  והכישלון הציג את השורה של `A-200` עם `net_commission` שונה. **אבי טל** (חשב) ביקש שהמקרה יהפוך לבדיקה
-  קבועה ב-CI.'
+example: '**הדס לוין** (מהנדסת דאטה) הוסיפה בדיקה לסיכום העמלות עם `assert_df_equality(...,
+  ignore_row_order=True)`, והכישלון הציג את השורה של `A-200` עם `net_commission` שונה.
+  **אבי טל** (Controller) ביקש שהמקרה יהפוך לבדיקה קבועה ב-CI.'
 example_cast:
 - hadas-levin
 - avi-tal
