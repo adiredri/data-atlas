@@ -252,6 +252,20 @@ GIT_CHECK_PARAMS: dict[str, list[str]] = {
     "conflicts": ["paths"],
 }
 
+# terminal checks (the mini-terminal of module m58): the parameters each type needs
+TERMINAL_CHECK_PARAMS: dict[str, list[str]] = {
+    "file": ["path"],
+    "dir": ["path"],
+    "link": ["path", "target"],
+    "mode": ["path", "mode"],
+    "cwd": ["path"],
+    "env": ["name", "value"],
+    "output": [],
+    "status": [],
+    "used": [],
+    "not_used": [],
+}
+
 GITHUB_CHECK_PARAMS: dict[str, list[str]] = {
     "pr_state": ["state"],
     "pr_merge_method": ["method"],
@@ -294,13 +308,20 @@ def _check_git(c: Content, d, p: dict) -> None:
     for lid in p.get("lessons") or []:
         if lid not in c.lessons:
             c.error("problems", d.path, f"lessons: {lid!r} is not a lesson")
+    terminal = "terminal_checks" in p
     github = "github_checks" in p
-    field_name = "github_checks" if github else "git_checks"
+    field_name = "terminal_checks" if terminal else "github_checks" if github else "git_checks"
     for i, chk in enumerate(p.get(field_name) or []):
         if not isinstance(chk, dict):
             continue
         ctype = chk.get("type")
-        params = GIT_CHECK_PARAMS.get(ctype)
+        params = TERMINAL_CHECK_PARAMS.get(ctype) if terminal else GIT_CHECK_PARAMS.get(ctype)
+        if terminal and ctype in ("used", "not_used") and "command" not in chk and "commands" not in chk:
+            c.error("problems", d.path, f"{field_name}[{i}] ({ctype}) needs `command` or `commands`")
+        if terminal and ctype == "output" and not any(k in chk for k in ("equals", "lines", "contains", "matches")):
+            c.error("problems", d.path, f"{field_name}[{i}] (output) needs one of equals, lines, contains, matches")
+        if terminal and ctype not in TERMINAL_CHECK_PARAMS:
+            c.error("problems", d.path, f"{field_name}[{i}] has an unknown type {ctype!r}")
         if params is None and github:
             params = GITHUB_CHECK_PARAMS.get(ctype, [])
         for key in params or []:
@@ -310,6 +331,12 @@ def _check_git(c: Content, d, p: dict) -> None:
             c.error("problems", d.path, f"{field_name}[{i}] ({ctype}) needs `title` or `number`")
     if github and not str(p.get("github_setup") or "").strip():
         c.error("problems", d.path, "a github problem needs a github_setup")
+    if terminal and not isinstance(p.get("terminal_setup"), dict):
+        c.error("problems", d.path, "a terminal problem needs a terminal_setup")
+    if str(p.get("id", "")).startswith("term-") and not terminal:
+        c.error("problems", d.path, "a term- problem needs terminal_setup and terminal_checks")
+    if terminal and not (p.get("lessons") or []):
+        c.error("problems", d.path, "a terminal problem must name the lessons of module m58 it practises (lessons)")
     for field in ("git_setup", "github_setup", "solution"):
         for line in str(p.get(field) or "").splitlines():
             if line.strip() and not line.strip().startswith("#") and field == "solution" and line.strip().startswith("@"):

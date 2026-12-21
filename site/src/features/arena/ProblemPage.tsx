@@ -1,5 +1,5 @@
 import { useBarTitle } from '@/app/barTitle';
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLocation } from 'react-router';
 import { CheckCheck, Database, Lightbulb, Play, RotateCcw, Timer, TriangleAlert } from 'lucide-react';
 import {
@@ -47,6 +47,8 @@ import { SqlEditor } from './SqlEditor';
 import { GitPractice } from '@/features/git/GitPractice';
 import { useSqlRunner, verdict, type RunOutput } from './useSqlRunner';
 import type { CheckOutcome } from '@/engines';
+
+const TerminalPractice = lazy(() => import('@/features/terminal/TerminalPractice'));
 
 /** the statement pane's share of the page, in percent: where it starts, and how far a drag may take it */
 const STMT_DEFAULT = 40;
@@ -405,7 +407,13 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   const resizable = device !== 'phone' && !isGit;
   const rootPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const editorSection = isGit ? (
-    <GitPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
+    problem.terminal ? (
+      <Suspense fallback={<SkeletonBlock lines={8} />}>
+        <TerminalPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
+      </Suspense>
+    ) : (
+      <GitPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
+    )
   ) : (
     <section aria-label="עורך ותוצאה" className={cn('flex min-w-0 flex-col gap-3', embedded ? '@q-sm:min-h-0 @q-sm:flex-1' : '@pane:sticky @pane:top-sticky @pane:h-pane-h')}>
       {loadingLine}

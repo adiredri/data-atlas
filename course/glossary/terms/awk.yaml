@@ -1,0 +1,33 @@
+id: awk
+en: awk
+he: awk
+kind: tool
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- awk
+- gawk
+- עמודות בטקסט
+short: 'שפה קטנה לעיבוד טקסט שמחולק לעמודות: `awk -F, ''$4=="held" {print $1}'' payments.csv` מדפיס את
+  העמודה הראשונה בשורות שבהן העמודה הרביעית היא held. מתאים לסיכומים מהירים בלי לכתוב סקריפט.'
+long: null
+lessons:
+- m58-l4
+see:
+- sed
+- grep
+- pipe
+- csv
+- bash
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**קרן חזן** (חשבת עמלות) שאלה כמה תשלומים מוחזקים ב-`payments.csv` של היום. **יונתן רוזן** (אנליסט
+  נתונים) כתב `awk -F, ''$4=="held" {n++} END {print n}''` והחזיר 2 תוך שנייה, לפני שפתח את הקובץ באקסל,
+  ו-**קרן** הדביקה את התוצאה בסקירת איכות הנתונים.'
+example_cast:
+- keren-hazan
+- yonatan-rosen

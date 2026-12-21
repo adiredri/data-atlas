@@ -1,0 +1,35 @@
+id: dns
+en: DNS
+he: DNS
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- DNS
+- Domain Name System
+- A record
+- CNAME
+- שרת שמות
+- TTL
+short: 'מערכת שמתרגמת שם כמו `api.commissions.local` לכתובת IP. רשומות נפוצות: A (כתובת), CNAME (כינוי),
+  MX (דואר), TXT, ולכל רשומה יש TTL שקובע כמה זמן שומרים אותה.'
+long: null
+lessons: []
+see:
+- ip-address
+- load-balancer
+- tls-https
+- networking
+- port-number
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (מהנדס DevOps) החליף את שרת ה-API ושינה את רשומת ה-`A` של `api.commissions.local`
+  ל-`10.0.1.40`. **גיל נחום** (מפתח BI) המשיך לראות את הכתובת הישנה עוד חצי שעה, כי ה-TTL היה 1800 שניות,
+  וההנחיה שהוסכמה ב-**תחקיר התקלה** היא להוריד את ה-TTL ל-60 לפני כל החלפה.'
+example_cast:
+- daniel-ofer
+- gil-nahum

@@ -1,0 +1,36 @@
+id: systemd
+en: systemd
+he: systemd
+kind: tool
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- systemd
+- systemctl
+- journalctl
+- unit
+- service
+- שירות
+- daemon
+short: 'מנהל השירותים של רוב ההפצות: מפעיל תהליכים בעלייה, מפעיל אותם מחדש כשהם נופלים ומתזמן אותם עם
+  קבצי `.service` ו-`.timer`. `systemctl` שולט בו ו-`journalctl` קורא את היומנים.'
+long: null
+lessons: []
+see:
+- cron
+- process-id
+- unix-signal
+- linux
+- runbook
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בתרגיל ה-on-call **דניאל עופר** (מהנדס DevOps) התבקש להוכיח שהאפליקציה על מכונת הבנייה עולה לבד
+  אחרי אתחול. הוא הראה קובץ `unit` עם `Restart=on-failure`, הריץ `systemctl status` ו-`journalctl -u build-agent
+  -n 50`, ו-**תמר גולדמן** (CTO) ביקשה לתעד את זה בדף ה-runbook.
+example_cast:
+- daniel-ofer
+- tamar-goldman

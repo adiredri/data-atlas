@@ -1,0 +1,33 @@
+id: curl
+en: curl
+he: curl
+kind: tool
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- curl
+- wget
+- HTTP client
+- לקוח HTTP
+short: 'לקוח HTTP בשורת הפקודה: `curl -i URL` מראה גם כותרות, `-X POST -d` שולח נתונים, `-H` מוסיף כותרת,
+  ו-`-w ''%{http_code}''` מדפיס את קוד המצב. בלי `-f` הוא מחזיר 0 גם על תשובת 404.'
+long: null
+lessons: []
+see:
+- http-method
+- http-status-code
+- api
+- jq
+- tls-https
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גיל נחום** (מפתח BI) דיווח שלוח הבקרה מציג נתונים ישנים. **דניאל עופר** (מהנדס DevOps) הריץ
+  `curl -s -o /dev/null -w "%{http_code}" https://api.commissions.local/health`, קיבל 503, ועדכן בסנכרון
+  שהבעיה בשכבת ה-API ולא ב-pipeline של הלילה.'
+example_cast:
+- gil-nahum
+- daniel-ofer

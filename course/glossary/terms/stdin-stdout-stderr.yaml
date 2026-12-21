@@ -1,0 +1,38 @@
+id: stdin-stdout-stderr
+en: stdin, stdout and stderr
+he: קלט, פלט ושגיאות סטנדרטיים
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- stdin
+- stdout
+- stderr
+- 2>&1
+- /dev/null
+- redirect
+- הפניה
+- file descriptor
+short: 'שלושה ערוצים שכל תהליך מקבל: קלט (0), פלט רגיל (1) ופלט שגיאות (2). `>` שולח פלט לקובץ, `2>` שגיאות
+  לקובץ, ו-`2>&1` מאחד אותם.'
+long: null
+lessons:
+- m58-l2
+see:
+- pipe
+- bash
+- command-line
+- logging
+- exit-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) הריץ את `run_silver` מתוך ה-job והיומן נשאר ריק, כי השגיאות נכתבו ל-stderr
+  ולא נשמרו. **דניאל עופר** (מהנדס DevOps) ביקש להוסיף `> run.log 2>&1` לפקודה, וב-post-mortem נרשם סעיף
+  פעולה: כל שלב ב-pipeline שומר גם פלט וגם שגיאות לאותו קובץ.'
+example_cast:
+- matan-barak
+- daniel-ofer

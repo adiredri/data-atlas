@@ -1,0 +1,35 @@
+id: firewall
+en: Firewall
+he: חומת אש
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- firewall
+- security group
+- NSG
+- ACL
+- allow list
+- חוקי רשת
+short: סט כללים שמתיר או חוסם תעבורה לפי מקור, יעד, פורט ופרוטוקול. כלל ברירת המחדל הרצוי הוא לחסום הכול
+  ולפתוח רק מה שנחוץ. בענן הוא נקרא security group או network security group.
+long: null
+lessons: []
+see:
+- network-security-group
+- port-number
+- least-privilege
+- subnet
+- zero-trust
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בבדיקת האבטחה **איתי שלום** (אנליסט אבטחת מידע) מצא כלל שמתיר פורט 22 מכל כתובת ברחבי האינטרנט
+  על שרת הבנייה. **יעל דיין** (CISO) דרשה ב-**סקירת התכנון** לצמצם את הכלל לכתובת של שרת הקפיצה בלבד,
+  ו-**איתן קורן** (מהנדס פלטפורמה) תיקן אותו באותו יום.
+example_cast:
+- itay-shalom
+- yael-dayan

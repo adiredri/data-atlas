@@ -97,7 +97,7 @@ def check(c: Content) -> None:
                 )
             _check_rows(c, d.path, d.data)
             if isinstance(d.data.get("name"), str) and re.match(
-                r"^(sql|py|np|design|git|github)-[0-9]{3}$", d.data["name"]
+                r"^(sql|py|np|design|git|github|term)-[0-9]{3}$", d.data["name"]
             ):
                 c.error(
                     "schema",
@@ -128,7 +128,7 @@ def check(c: Content) -> None:
                 "sql": ("sql-",),
                 "python": ("py-", "np-"),  # np-: the NumPy set of module m36
                 "design": ("design-",),
-                "git": ("git-", "github-"),
+                "git": ("git-", "github-", "term-"),  # term-: the mini-terminal set of module m58
             }.get(d.data.get("lang"))
             if prefix and not str(d.data.get("id", "")).startswith(prefix):
                 c.error(

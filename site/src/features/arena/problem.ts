@@ -1,4 +1,5 @@
 import type { GitCheck } from '@/engines/git/check';
+import type { TerminalSetup } from '@/engines/terminal/types';
 import type { Cell, CheckSpec, CompareOptions, DatasetSpec, Diagnostic, DiagnosticWhen, SqlEngineKind } from '@/engines';
 
 /**
@@ -39,6 +40,9 @@ export interface RawProblem {
   /** github: same idea on top of the git engine; `github_setup` may use `@repo commissions` and `@actor <user>` */
   github_setup?: string;
   github_checks?: GitCheck[];
+  /** terminal: the starting filesystem of the mini-terminal and the checks on the files and output it ends with */
+  terminal_setup?: TerminalSetup;
+  terminal_checks?: GitCheck[];
   hints: string[];
   solution: string;
   expected?: { columns: string[]; rows: Cell[][]; compare?: string; tolerance?: number };
@@ -77,6 +81,9 @@ export interface ArenaProblem {
   gitChecks: GitCheck[];
   /** true for `github-NNN` problems: graded with `gradeGithub`, shown with the GitHub panels */
   github: boolean;
+  /** true for `term-NNN` problems: the mini-terminal (module m58); `gitChecks` holds the terminal checks */
+  terminal: boolean;
+  terminalSetup: TerminalSetup | null;
   hints: string[];
   solution: string;
   explanation: string;
@@ -143,15 +150,16 @@ function compareOptions(raw: RawProblem): CompareOptions {
 export function problemNumber(id: string): number {
   const m = /-(\d+)$/.exec(id);
   const n = m ? Number(m[1]) : 0;
-  return id.startsWith('github-') ? 100 + n : n;
+  return id.startsWith('github-') ? 100 + n : id.startsWith('term-') ? 200 + n : n;
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
   if (raw.lang !== 'sql' && raw.lang !== 'python' && raw.lang !== 'git') throw new Error(`${raw.id}: the arena only runs sql, python and git problems`);
   if (raw.lang !== 'git' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
   const github = raw.lang === 'git' && !!raw.github_checks;
-  const rawChecks = github ? raw.github_checks : raw.git_checks;
-  if (raw.lang === 'git' && (!rawChecks || rawChecks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks (or github_checks)`);
+  const terminal = raw.lang === 'git' && !!raw.terminal_checks;
+  const rawChecks = terminal ? raw.terminal_checks : github ? raw.github_checks : raw.git_checks;
+  if (raw.lang === 'git' && (!rawChecks || rawChecks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks (or github_checks, or terminal_checks)`);
   const datasetName = raw.dataset ?? raw.setup?.dataset ?? null;
   const inlineRaw = raw.inline_dataset ?? (raw.setup?.tables ? { tables: raw.setup.tables } : null);
   const expected = raw.expected ?? { columns: [], rows: [] };
@@ -175,6 +183,8 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     gitSetup: (github ? raw.github_setup : raw.git_setup) ?? '',
     gitChecks: rawChecks ?? [],
     github,
+    terminal,
+    terminalSetup: terminal ? (raw.terminal_setup ?? {}) : null,
     hints: raw.hints,
     solution: raw.solution.trim(),
     explanation: raw.explanation,
