@@ -1,0 +1,51 @@
+id: py-191
+lang: python
+title_he: 'groupby על קטגוריה: מה עם tier בלי סוכנים'
+difficulty: hard
+topics:
+- pandas
+- categorical-dtype
+- group-by
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tiers = pd.CategoricalDtype(["Bronze", "Silver", "Gold", "Platinum"], ordered=True)
+  sales = pd.DataFrame({"tier": pd.Series(["Gold", "Bronze", "Gold"], dtype=tiers), "amount": [100.0, 50.0, 200.0]})
+starter: |
+  # sales מוגדר כבר
+  result = None
+prompt: סכמו `amount` לפי `tier`, כך שכל ארבע הדרגות מופיעות (גם עם 0), בסדר העסקי. החזירו `tier` ו-`total`.
+hints:
+- ברירת המחדל של `observed` היא `True` ב-pandas 3, ולכן דרגות בלי שורות נעלמות.
+- 'כך: `groupby("tier", observed=False)`'
+- 'כך: `.sum().rename("total").reset_index()`'
+solution: |
+  result = sales.groupby("tier", observed=False)["amount"].sum().rename("total").reset_index()
+expected:
+  columns:
+  - tier
+  - total
+  rows:
+  - - Bronze
+    - 50.0
+  - - Silver
+    - 0.0
+  - - Gold
+    - 300.0
+  - - Platinum
+    - 0.0
+compare:
+  mode: ordered
+explanation: עם קטגוריות, `observed=True` (ברירת המחדל ב-pandas 3) מציג רק קבוצות שקיימות בנתונים. בדוח
+  שצריך להראות אפסים מציינים `observed=False`.
+interviewer_checks: האם המועמד מודע לפער בין "אפס" ל"חסר בדוח".
+spark_note: ב-Spark עושים `left join` מטבלת הדרגות ואז `fillna(0)`.
+lessons:
+- m33-l10
+- m33-l3
+verified: '2026-12-21'
+status: ready

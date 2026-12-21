@@ -1,0 +1,132 @@
+id: cloud-008
+lang: cloud
+title_he: ארבע הרשאות מסוכנות באותו תפקיד
+difficulty: hard
+topics:
+- iam
+- least-privilege
+- aws-iam
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ביקורת אבטחה מצאה בתפקיד הפריסה הרשאות רחבות במיוחד: `Action` של `*`, `NotAction`, `iam:PassRole` על כל משאב ו-`Resource` של `*`. התפקיד באמת צריך רק שלוש יכולות: להעלות קבצים לדלי `commissions-artifacts`, לקרוא את ההגדרות שלו, ולהעביר את התפקיד `deploy-runtime` לשירות. כתבו מחדש את המדיניות כך שהשלוש יעבדו וכל השאר ייחסם.'
+hints:
+- הצהרה אחת לכל יכולת, כל אחת עם Action ו-Resource מדויקים.
+- 'ל-`iam:PassRole` מציינים את ה-ARN של התפקיד הספציפי: `arn:aws:iam::111122223333:role/deploy-runtime`.'
+- מסירים את ההצהרה עם `NotAction` ואת ההצהרה עם `*` לגמרי. אין בקשה שתלויה בהן.
+cloud_kind: iam
+cloud_setup:
+  files:
+  - name: policy.json
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "Upload",
+            "Effect": "Allow",
+            "Action": "*",
+            "Resource": "*"
+          },
+          {
+            "Sid": "AlmostAll",
+            "Effect": "Allow",
+            "NotAction": [
+              "iam:DeleteUser"
+            ],
+            "Resource": "*"
+          },
+          {
+            "Sid": "Pass",
+            "Effect": "Allow",
+            "Action": "iam:PassRole",
+            "Resource": "*"
+          }
+        ]
+      }
+  requests:
+  - id: upload
+    label_he: להעלות חבילה
+    action: s3:PutObject
+    resource: arn:aws:s3:::commissions-artifacts/pkg/app-1.4.zip
+  - id: config
+    label_he: לקרוא הגדרות
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-artifacts/config/prod.json
+  - id: pass
+    label_he: להעביר את תפקיד הריצה
+    action: iam:PassRole
+    resource: arn:aws:iam::111122223333:role/deploy-runtime
+  - id: pass-admin
+    label_he: להעביר תפקיד מנהל
+    action: iam:PassRole
+    resource: arn:aws:iam::111122223333:role/admin
+  - id: delete-bucket
+    label_he: למחוק דלי
+    action: s3:DeleteBucket
+    resource: arn:aws:s3:::commissions-artifacts
+  - id: create-user
+    label_he: ליצור משתמש
+    action: iam:CreateUser
+    resource: arn:aws:iam::111122223333:user/x
+solution: |
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "Upload",
+        "Effect": "Allow",
+        "Action": "s3:PutObject",
+        "Resource": "arn:aws:s3:::commissions-artifacts/*"
+      },
+      {
+        "Sid": "ReadConfig",
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::commissions-artifacts/config/*"
+      },
+      {
+        "Sid": "PassRuntime",
+        "Effect": "Allow",
+        "Action": "iam:PassRole",
+        "Resource": "arn:aws:iam::111122223333:role/deploy-runtime"
+      }
+    ]
+  }
+cloud_checks:
+- type: decision
+  request: upload
+  expect: allow
+  hint_he: ההעלאה לדלי החבילות צריכה לעבוד.
+- type: decision
+  request: config
+  expect: allow
+  hint_he: קריאת ההגדרות צריכה לעבוד.
+- type: decision
+  request: pass
+  expect: allow
+  hint_he: העברת תפקיד הריצה צריכה לעבוד.
+- type: decision
+  request: pass-admin
+  expect: deny
+  hint_he: 'אסור להעביר תפקיד מנהל: זו הסלמת הרשאות.'
+- type: decision
+  request: delete-bucket
+  expect: deny
+  hint_he: מחיקת דלי צריכה להיחסם.
+- type: decision
+  request: create-user
+  expect: deny
+  hint_he: יצירת משתמשים צריכה להיחסם.
+- type: no_finding
+  min_severity: medium
+  hint_he: 'נשארה הרשאה רחבה: חפשו * ב-Action או ב-Resource, NotAction, או PassRole על כל משאב.'
+explanation: '`iam:PassRole` על `*` הוא אחד מנתיבי ההסלמה הנפוצים בענן: מי שיכול להעביר כל תפקיד לשירות יכול להפעיל קוד עם הרשאות מנהל. `NotAction` ב-Allow הופך את הלוגיקה הפוכה ("הכול חוץ מ..."), ולכן כמעט תמיד טעות. מדיניות טובה נבנית מהבקשות שהתפקיד באמת שולח, והן ידועות מראש מהלוגים.'
+interviewer_checks: מראיינים מחפשים הכרות עם PassRole ועם הסלמת הרשאות, ועם הגישה "מתחילים מלוגי גישה (Access Analyzer) ולא מניחושים".
+lessons:
+- m77-l3
+- m78-l2
+verified: '2026-12-21'
+status: ready

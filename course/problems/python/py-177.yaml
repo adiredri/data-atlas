@@ -1,0 +1,57 @@
+id: py-177
+lang: python
+engine: spark
+title_he: להשוות עמודה מול צפוי, כולל ריקים
+difficulty: medium
+topics:
+- chispa
+- column
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  checked = spark.createDataFrame(
+      [(1, 1.0, 1.0), (2, None, None), (3, None, 5.0), (4, 5.0, None), (5, 2.0, 3.0)],
+      "id long, actual double, expected double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # checked מוגדר כבר
+  result = checked.filter(F.col("actual") != F.col("expected"))
+prompt: 'ב-`checked` יש `actual` ו-`expected` לכל שורה. החזירו רק את השורות **שלא תואמות**. שני ריקים
+  הם התאמה, וריק מול מספר הוא אי התאמה. העמודות: `id`, `actual`, `expected`.'
+hints:
+- השוואה רגילה של NULL ל-NULL מחזירה ריק ולא אמת.
+- F.col("actual").eqNullSafe(F.col("expected")) מחזיר תמיד אמת או שקר.
+- 'מסננים את ההיפוך: ~.'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = checked.filter(~F.col("actual").eqNullSafe(F.col("expected")))
+expected:
+  columns:
+  - id
+  - actual
+  - expected
+  rows:
+  - - 3
+    - null
+    - 5.0
+  - - 4
+    - 5.0
+    - null
+  - - 5
+    - 2.0
+    - 3.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: עם `!=` שורות 3 ו-4 נעלמות, כי ההשוואה מחזירה ריק והמסנן משליך אותו. כלומר דווקא הבאגים המעניינים,
+  ערך שהפך לריק, עוברים בשקט. `eqNullSafe` (ה-`<=>` ב-SQL) פותר את זה.
+spark_note: ב-`MERGE` של הפרויקט תנאי המפתח משתמש ב-`<=>` מאותה סיבה.
+lessons:
+- m39-l9
+verified: '2026-12-21'
+status: ready

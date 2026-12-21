@@ -1,0 +1,81 @@
+id: cloud-024
+lang: cloud
+title_he: SSH פתוח לכל האינטרנט
+difficulty: medium
+topics:
+- terraform
+- network-security-group
+- zero-trust
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: קבוצת האבטחה של שרת הגישה (bastion) מאפשרת SSH (פורט 22) מכל כתובת באינטרנט. אפשר להתחבר רק מרשת החברה, `10.0.0.0/8` ומרשת המשרד `203.0.113.0/24`. תקנו את הקוד כך ששתי הרשתות האלה (ורק הן) מורשות.
+hints:
+- הכתובת `0.0.0.0/0` פירושה "כולם". זה הממצא `iac-open-ingress`.
+- 'השדה `cidr_blocks` מקבל רשימה: `["10.0.0.0/8", "203.0.113.0/24"]`.'
+- 'אל תשנו את הפורט: SSH נשאר 22, רק המקור מצטמצם.'
+cloud_kind: iac
+cloud_setup:
+  files:
+  - name: main.tf
+    content: |
+      resource "aws_security_group" "bastion" {
+        name   = "commissions-bastion"
+        vpc_id = "vpc-0abc123"
+
+        ingress {
+          from_port   = 22
+          to_port     = 22
+          protocol    = "tcp"
+          cidr_blocks = ["0.0.0.0/0"]
+        }
+
+        tags = {
+          owner = "data-platform"
+        }
+      }
+solution: |
+  resource "aws_security_group" "bastion" {
+    name   = "commissions-bastion"
+    vpc_id = "vpc-0abc123"
+
+    ingress {
+      from_port   = 22
+      to_port     = 22
+      protocol    = "tcp"
+      cidr_blocks = ["10.0.0.0/8", "203.0.113.0/24"]
+    }
+
+    tags = {
+      owner = "data-platform"
+    }
+  }
+cloud_checks:
+- type: no_finding
+  rule: iac-open-ingress
+  min_severity: info
+  hint_he: עדיין פתוח לכל האינטרנט.
+- type: resource_attr
+  resource: aws_security_group.bastion
+  attr: ingress.cidr_blocks
+  includes: 203.0.113.0/24
+  hint_he: רשת המשרד צריכה להיות ברשימה.
+- type: resource_attr
+  resource: aws_security_group.bastion
+  attr: ingress.cidr_blocks
+  includes: 10.0.0.0/8
+  hint_he: רשת החברה צריכה להיות ברשימה.
+- type: resource_attr
+  resource: aws_security_group.bastion
+  attr: ingress.from_port
+  equals: 22
+  hint_he: הפורט צריך להישאר 22.
+explanation: 'סריקות אוטומטיות של האינטרנט מחפשות פורט 22 ו-3389 פתוחים בכל רגע, ומנסות סיסמאות תוך דקות מהפתיחה. האפשרות הטובה יותר: בכלל בלי פורט פתוח (Azure Bastion, AWS Systems Manager Session Manager, או VPN). כשחייבים פורט, מצמצמים למקור ידוע ומתעדים מי ולמה.'
+lessons:
+- m65-l1
+- m65-l4
+- m77-l4
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,110 @@
+id: cloud-026
+lang: cloud
+title_he: חשבון אחסון ב-Bicep עם HTTP וגישה ציבורית
+difficulty: easy
+topics:
+- bicep
+- infrastructure-as-code
+- infrastructure-plan
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: קובץ ה-Bicep של חשבון האחסון מאפשר HTTP לא מוצפן וגם גישה ציבורית ל-blobs. תקנו את שתי ההגדרות, וודאו שהפריסה מול המצב הקיים (`what-if`) מראה שינויים במקום בלבד ושום משאב לא נמחק.
+hints:
+- שתי ההגדרות נמצאות בתוך `properties`.
+- '`supportsHttpsTrafficOnly` צריך להיות `true`, ו-`allowBlobPublicAccess` צריך להיות `false`.'
+- ה-what-if מציג שינוי אחד במקום (חשבון אחד).
+cloud_kind: iac
+cloud_setup:
+  files:
+  - name: main.bicep
+    content: |
+      param location string = 'westeurope'
+
+      resource lake 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+        name: 'stcommissionsdev'
+        location: location
+        kind: 'StorageV2'
+        sku: {
+          name: 'Standard_LRS'
+        }
+        tags: {
+          owner: 'data-platform'
+          env: 'dev'
+        }
+        properties: {
+          supportsHttpsTrafficOnly: false
+          allowBlobPublicAccess: true
+          minimumTlsVersion: 'TLS1_2'
+        }
+      }
+  - name: state.json
+    content: |
+      {
+        "resources": [
+          {
+            "address": "lake",
+            "type": "Microsoft.Storage/storageAccounts",
+            "attrs": {
+              "name": "stcommissionsdev",
+              "location": "westeurope",
+              "kind": "StorageV2",
+              "sku.name": "Standard_LRS",
+              "tags.owner": "data-platform",
+              "tags.env": "dev",
+              "properties.supportsHttpsTrafficOnly": true,
+              "properties.allowBlobPublicAccess": false,
+              "properties.minimumTlsVersion": "TLS1_2"
+            }
+          }
+        ]
+      }
+    readonly: true
+solution: |
+  param location string = 'westeurope'
+
+  resource lake 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+    name: 'stcommissionsdev'
+    location: location
+    kind: 'StorageV2'
+    sku: {
+      name: 'Standard_LRS'
+    }
+    tags: {
+      owner: 'data-platform'
+      env: 'dev'
+    }
+    properties: {
+      supportsHttpsTrafficOnly: true
+      allowBlobPublicAccess: false
+      minimumTlsVersion: 'TLS1_2'
+    }
+  }
+cloud_checks:
+- type: no_finding
+  rule: iac-no-https
+  min_severity: info
+  hint_he: עדיין מותר HTTP לא מוצפן.
+- type: no_finding
+  rule: iac-public-storage
+  min_severity: info
+  hint_he: עדיין מותרת גישה ציבורית ל-blobs.
+- type: fact
+  path:
+  - plan
+  - destroy
+  equals: 0
+  hint_he: אסור שהתוכנית תמחק משאב.
+- type: fact
+  path:
+  - plan
+  - change
+  equals: 0
+  hint_he: הקוד צריך להתאים למצב הקיים, ולכן אין שינוי.
+explanation: 'ב-Azure הפקודה `az deployment group what-if` היא המקבילה של `terraform plan`: היא משווה את הקובץ למצב הקיים ומציגה מה ישתנה לפני שמבצעים. Bicep הוא שפה שמתקמפלת ל-ARM JSON, ובניגוד ל-Terraform אין לו קובץ state: Azure עצמו הוא המצב.'
+lessons:
+- m78-l8
+verified: '2026-12-21'
+status: ready

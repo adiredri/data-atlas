@@ -1,0 +1,68 @@
+id: py-202
+lang: python
+title_he: חלון נע של 3 חודשים לכל סוכן
+difficulty: hard
+topics:
+- pandas
+- window-function
+- groupby-transform
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  m = pd.DataFrame({"agent_id": ["A1"] * 4 + ["A2"] * 3,
+                    "month": ["07", "08", "09", "10", "08", "09", "10"],
+                    "amount": [10.0, 20.0, 30.0, 40.0, 5.0, 15.0, 25.0]})
+starter: |
+  # m מוגדר כבר, ממוין לפי חודש בתוך כל סוכן
+  result = None
+prompt: 'הוסיפו `avg3`: ממוצע נע של עד 3 החודשים האחרונים (כולל הנוכחי) לכל סוכן. בשני החודשים הראשונים
+  הממוצע על מה שיש. החזירו `agent_id`, `month`, `avg3`.'
+hints:
+- החלון צריך להתאפס בין סוכנים.
+- 'כך: `groupby("agent_id")["amount"].transform(lambda s: ...)`'
+- 'כך: `s.rolling(3, min_periods=1).mean()`'
+solution: |
+  avg = m.groupby("agent_id")["amount"].transform(lambda s: s.rolling(3, min_periods=1).mean())
+  result = m.assign(avg3=avg)[["agent_id", "month", "avg3"]]
+expected:
+  columns:
+  - agent_id
+  - month
+  - avg3
+  rows:
+  - - A1
+    - '07'
+    - 10.0
+  - - A1
+    - 08
+    - 15.0
+  - - A1
+    - 09
+    - 20.0
+  - - A1
+    - '10'
+    - 30.0
+  - - A2
+    - 08
+    - 5.0
+  - - A2
+    - 09
+    - 10.0
+  - - A2
+    - '10'
+    - 15.0
+compare:
+  mode: unordered
+explanation: בלי `groupby` החלון היה חוצה מסוכן לסוכן. `min_periods=1` מחליט מה קורה בתחילת הסדרה, וזו
+  החלטה עסקית.
+interviewer_checks: האם המועמד שואל מה קורה עם חודש חסר באמצע.
+spark_note: 'ב-Spark: `avg` מעל `Window.partitionBy(..).orderBy(..).rowsBetween(-2, 0)`.'
+lessons:
+- m33-l7
+- m33-l5
+verified: '2026-12-21'
+status: ready

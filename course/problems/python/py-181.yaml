@@ -1,0 +1,72 @@
+id: py-181
+lang: python
+engine: spark
+title_he: האם יש shuffle
+difficulty: hard
+topics:
+- physical-plan
+- spark-stage-and-task
+- shuffle
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  from pyspark.sql import functions as F
+
+  sales = spark.createDataFrame([("a", 1), ("b", 2), ("a", 3)], "agent string, n long")
+  dim = spark.createDataFrame([("a", "North"), ("b", "South")], "agent string, region string")
+  cases = [
+      ("filter", sales.filter("n > 1")),
+      ("group_by", sales.groupBy("agent").agg(F.sum("n"))),
+      ("broadcast_join", sales.join(F.broadcast(dim), "agent")),
+      ("plain_join", sales.join(dim, "agent")),
+  ]
+python_epilogue: |
+  result = [(name, has_shuffle(df)) for name, df in cases]
+starter: |
+  # cases מוגדר כבר
+  def has_shuffle(df):
+      return False
+prompt: כתבו `has_shuffle(df)` שמחזירה `True` אם התוכנית הפיזית שלו כוללת `Exchange` (העברת נתונים בין
+  מחיצות). השתמשו ב-`df.explain()` ולכדו את הפלט.
+hints:
+- explain מדפיסה ולא מחזירה, ולכן לוכדים עם redirect_stdout.
+- StringIO אוסף את הטקסט המודפס.
+- בודקים אם הטקסט כולל Exchange hashpartitioning. המילה Exchange לבדה תופסת גם BroadcastExchange.
+solution: |
+  import io
+  from contextlib import redirect_stdout
+
+
+  def has_shuffle(df):
+      buf = io.StringIO()
+      with redirect_stdout(buf):
+          df.explain()
+      return "Exchange hashpartitioning" in buf.getvalue()
+expected:
+  columns:
+  - case
+  - shuffle
+  rows:
+  - - filter
+    - false
+  - - group_by
+    - true
+  - - broadcast_join
+    - false
+  - - plain_join
+    - true
+compare:
+  mode: unordered
+diagnostics: []
+explanation: סינון לבדו לא מזיז נתונים. `groupBy` ו-join רגיל כן, כי שורות עם אותו מפתח חייבות להגיע לאותה
+  מחיצה. broadcast join לא מזיז את הטבלה הגדולה. כל `Exchange hashpartitioning` בתוכנית הוא גבול של שלב
+  חדש.
+spark_note: זו תוכנית מדומה. ב-Spark אמיתי יש גם AQE שמשנה תוכנית בזמן ריצה, ולכן מה שרואים לפני הריצה
+  אינו תמיד מה שרץ.
+lessons:
+- m39-l10
+verified: '2026-12-21'
+status: ready

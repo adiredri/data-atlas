@@ -1,0 +1,58 @@
+id: py-170
+lang: python
+engine: spark
+title_he: UDF רשום ב-SQL
+difficulty: easy
+topics:
+- python-udf
+- sql
+interview: false
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  spark.createDataFrame(
+      [("A-100", 800.0), ("A-205", 100.0), (None, 20.0)], "agent_id string, net double"
+  ).createOrReplaceTempView("agents")
+starter: |
+  from pyspark.sql.types import StringType
+
+  # התצוגה agents מוגדרת כבר
+  result = spark.sql("SELECT agent_id AS masked, net FROM agents")
+prompt: רשמו UDF בשם `mask_id` שמקבל מזהה סוכן ומחזיר את שלושת התווים האחרונים עם `***` לפניהם (`A-100`
+  הופך ל-`***100`), וריק נשאר ריק. אחר כך כתבו שאילתת SQL על התצוגה `agents` שמחזירה `masked` ו-`net`.
+hints:
+- spark.udf.register("mask_id", פונקציה, StringType()) עושה אותו זמין ב-SQL.
+- בפייתון שלושת התווים האחרונים הם agent_id[-3:].
+- 'ב-SQL: SELECT mask_id(agent_id) AS masked, net FROM agents.'
+solution: |
+  from pyspark.sql.types import StringType
+
+
+  def mask_id(agent_id):
+      return None if agent_id is None else "***" + agent_id[-3:]
+
+
+  spark.udf.register("mask_id", mask_id, StringType())
+  result = spark.sql("SELECT mask_id(agent_id) AS masked, net FROM agents")
+expected:
+  columns:
+  - masked
+  - net
+  rows:
+  - - '***100'
+    - 800.0
+  - - '***205'
+    - 100.0
+  - - null
+    - 20.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: רישום עושה את הפונקציה זמינה ב-SQL של אותו session. זה שימושי, אבל להגנה אמיתית על מידע מזהה
+  משתמשים במסכות ובתצוגות ממושלות בקטלוג, ולא ב-UDF שכל אחד יכול לעקוף.
+spark_note: בפרויקט המסכות נעשות בתצוגות `commissions_serving` (ADR 0010), לא ב-UDF.
+lessons:
+- m39-l8
+verified: '2026-12-21'
+status: ready

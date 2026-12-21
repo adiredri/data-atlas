@@ -1,0 +1,29 @@
+id: spark-ui
+en: Spark UI
+he: ממשק Spark UI
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- spark web ui
+short: ממשק האינטרנט של Spark שמציג jobs, שלבים, משימות וזמנים, ומאפשר לראות skew ו-shuffle. ב-serverless
+  של Databricks הוא לא זמין, ומשתמשים ב-query profile.
+long: null
+example: '**הדס לוין** (מהנדסת דאטה) חיפשה את Spark UI כשה-job של הערב התארך, וגילתה ש-serverless לא מציג
+  אותו. **איתן קורן** (מהנדס פלטפורמה) הראה לה את query profile ורשם ב-runbook איפה מוצאים את השלב האיטי.'
+example_cast:
+- hadas-levin
+- eitan-koren
+lessons:
+- m39-l10
+see:
+- physical-plan
+- spark-stage-and-task
+- data-skew
+- serverless
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

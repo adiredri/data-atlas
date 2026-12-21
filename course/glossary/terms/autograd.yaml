@@ -1,0 +1,31 @@
+id: autograd
+en: Automatic differentiation (autograd)
+he: גזירה אוטומטית (autograd)
+kind: term
+domains:
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- autograd
+- automatic differentiation
+- אוטוגראד
+short: מנגנון שרושם את הפעולות על tensors ומחשב מהן את הנגזרות לפי כלל השרשרת. ב-PyTorch מפעילים אותו עם `requires_grad=True`
+  ו-`backward()`.
+long: null
+lessons:
+- m16-l7
+see:
+- tensor
+- pytorch
+- gradient-descent
+- training-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שי כהן** (מהנדס ML) בדק לולאת אימון של **דנה מזרחי** (מדענית נתונים) למודל ה-chargeback, וראה שה-loss
+  עולה ויורד בלי כיוון. בסקירת הקוד התברר שחסרה `zero_grad()`, כך ש-autograd צבר נגזרות מכל ה-batches הקודמים.'
+example_cast:
+- shai-cohen
+- dana-mizrahi

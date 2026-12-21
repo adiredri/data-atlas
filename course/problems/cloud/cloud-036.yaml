@@ -1,0 +1,78 @@
+id: cloud-036
+lang: cloud
+title_he: workflow שלא רץ לעולם
+difficulty: easy
+topics:
+- ci-cd
+- github-actions
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ה-workflow הזה לא עולה: הוא לא מוגדר לאף אירוע, ל-job `test` חסר מקום להרצה, וה-job `report` תלוי ב-job `lint` שאינו קיים. תקנו את שלושת הדברים (הרצה על `push`).'
+hints:
+- '`on:` קובע מה מפעיל את ה-workflow. בלי זה הוא לא יופעל.'
+- כל job צריך `runs-on`, למשל `ubuntu-latest`.
+- '`needs` יכול להפנות רק ל-job שמוגדר באותו קובץ.'
+cloud_kind: ci
+cloud_setup:
+  files:
+  - name: workflow.yml
+    content: |
+      name: Test
+      jobs:
+        test:
+          steps:
+            - uses: actions/checkout@v4
+            - run: pytest -q
+        report:
+          needs: [test, lint]
+          runs-on: ubuntu-latest
+          steps:
+            - run: echo done
+solution: |
+  name: Test
+  on: [push]
+  permissions:
+    contents: read
+  jobs:
+    test:
+      runs-on: ubuntu-latest
+      timeout-minutes: 10
+      steps:
+        - uses: actions/checkout@v4
+        - run: pytest -q
+    report:
+      needs: [test]
+      runs-on: ubuntu-latest
+      timeout-minutes: 5
+      steps:
+        - run: echo done
+cloud_checks:
+- type: no_finding
+  rule: ci-no-trigger
+  min_severity: info
+  hint_he: עדיין חסר on:.
+- type: no_finding
+  rule: ci-no-runs-on
+  min_severity: info
+  hint_he: ל-job חסר runs-on.
+- type: no_finding
+  rule: ci-needs-unknown
+  min_severity: info
+  hint_he: יש needs ל-job שלא קיים.
+- type: fact
+  path: jobs
+  equals: 2
+  hint_he: צריכים להישאר שני jobs.
+- type: fact
+  path: events
+  includes: push
+  hint_he: ה-workflow צריך לרוץ על push.
+explanation: 'ה-workflow הוא קובץ הצהרתי: אירוע מפעיל (`on`), ו-jobs רצים על מכונות (`runs-on`) בסדר שנקבע לפי `needs`. טעות בשלושה אלה שוברת את הצינור לפני שהוא מתחיל. שגיאות מבנה כאלה מתגלות מהר עם linter כמו `actionlint`, לפני שמריצים כלום.'
+lessons:
+- m79-l2
+- m79-l5
+verified: '2026-12-21'
+status: ready

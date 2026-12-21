@@ -1,0 +1,52 @@
+id: py-193
+lang: python
+title_he: 'MultiIndex: מחודשים לעמודות'
+difficulty: medium
+topics:
+- pandas
+- multiindex
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"agent_id": ["A1", "A1", "A2", "A2", "A2"],
+                     "month": ["2026-10", "2026-11", "2026-10", "2026-10", "2026-11"],
+                     "amount": [100.0, 150.0, 80.0, 20.0, 90.0]})
+starter: |
+  # tx מוגדר כבר
+  result = None
+prompt: 'בנו טבלה רחבה: שורה לכל `agent_id` ועמודה לכל חודש עם סכום `amount`. עמודות התוצאה: `agent_id`,
+  `2026-10`, `2026-11`.'
+hints:
+- '`groupby` על שתי עמודות יוצר MultiIndex.'
+- '`unstack("month")` מעביר רמה לעמודות.'
+- '`.reset_index()` ואז `rename_axis(columns=None)`.'
+solution: |
+  wide = tx.groupby(["agent_id", "month"])["amount"].sum().unstack("month")
+  result = wide.reset_index().rename_axis(columns=None)
+expected:
+  columns:
+  - agent_id
+  - 2026-10
+  - 2026-11
+  rows:
+  - - A1
+    - 100.0
+    - 150.0
+  - - A2
+    - 100.0
+    - 90.0
+compare:
+  mode: unordered
+explanation: אחרי groupby על שתי עמודות יש אינדקס בשתי רמות, ו-`unstack` הופך רמה אחת לעמודות. `reset_index`
+  מחזיר את `agent_id` לעמודה רגילה.
+interviewer_checks: שהמועמד מסביר מה זה MultiIndex ולא רק מעתיק `reset_index`.
+spark_note: 'ב-Spark: `groupBy("agent_id").pivot("month").sum("amount")`.'
+lessons:
+- m33-l3
+verified: '2026-12-21'
+status: ready

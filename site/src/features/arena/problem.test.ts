@@ -36,8 +36,19 @@ describe('normalizeProblem', () => {
     expect(p.inlineDataset?.tables.t?.columns[0]?.type).toBe('REAL');
   });
 
+  it('keeps the raw simulator fields of a cloud problem for the lazy workbench', () => {
+    const base = { ...RAW_17, lang: 'cloud' as const, id: 'cloud-001' };
+    delete (base as Partial<typeof RAW_17>).expected;
+    const raw = { ...base, cloud_kind: 'iam' as const, cloud_setup: { files: [{ name: 'policy.json', content: '{}' }] }, cloud_checks: [{ type: 'no_finding' as const }] };
+    const p = normalizeProblem(raw);
+    expect(p.lang).toBe('cloud');
+    expect(p.raw.cloud_kind).toBe('iam');
+    expect(p.raw.cloud_setup?.files[0]?.name).toBe('policy.json');
+    expect(p.raw.cloud_checks).toHaveLength(1);
+  });
+
   it('refuses design problems', () => {
-    expect(() => normalizeProblem({ ...RAW_17, lang: 'design' })).toThrow(/sql, python and git/);
+    expect(() => normalizeProblem({ ...RAW_17, lang: 'design' })).toThrow(/unsupported lang/);
   });
 
   it('reads a git problem without an expected result', () => {

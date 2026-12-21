@@ -1,0 +1,83 @@
+id: py-158
+lang: python
+engine: spark
+title_he: סכום מצטבר של עמלות לפי חודש
+difficulty: medium
+topics:
+- window-function
+- running-total
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  monthly = spark.createDataFrame(
+      [
+          ("A-100", "2026-11", 500.0),
+          ("A-100", "2026-10", 300.0),
+          ("A-100", "2026-12", -200.0),
+          ("A-200", "2026-11", 40.0),
+          ("A-200", "2026-12", 60.0),
+      ],
+      "agent_id string, month string, net double",
+  )
+starter: |
+  from pyspark.sql import Window, functions as F
+
+  # monthly מוגדר כבר
+  result = monthly
+prompt: 'ב-`monthly` יש נטו לכל סוכן בכל חודש. הוסיפו את העמודה `running_net`: הסכום המצטבר של `net` לאותו
+  סוכן, מהחודש הראשון ועד החודש הנוכחי כולל. העמודות: `agent_id`, `month`, `net`, `running_net`.'
+hints:
+- החלון מחולק לפי agent_id וממוין לפי month.
+- כדי להגדיר במפורש מתחילת הקבוצה ועד השורה הנוכחית משתמשים ב-rowsBetween עם Window.unboundedPreceding
+  ו-Window.currentRow.
+- F.sum("net").over(w) עם החלון הזה נותן את המצטבר.
+solution: |
+  from pyspark.sql import Window, functions as F
+
+  w = (
+      Window.partitionBy("agent_id")
+      .orderBy("month")
+      .rowsBetween(Window.unboundedPreceding, Window.currentRow)
+  )
+  result = monthly.withColumn("running_net", F.sum("net").over(w))
+expected:
+  columns:
+  - agent_id
+  - month
+  - net
+  - running_net
+  rows:
+  - - A-100
+    - 2026-10
+    - 300.0
+    - 300.0
+  - - A-100
+    - 2026-11
+    - 500.0
+    - 800.0
+  - - A-100
+    - 2026-12
+    - -200.0
+    - 600.0
+  - - A-200
+    - 2026-11
+    - 40.0
+    - 40.0
+  - - A-200
+    - 2026-12
+    - 60.0
+    - 100.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: ה-frame קובע אילו שורות נכנסות לסכום. כשיש `orderBy` בלי frame, ברירת המחדל היא `range` מתחילת
+  הקבוצה עד הערך הנוכחי, ואז שתי שורות עם אותו חודש היו מקבלות את אותו סכום. `rowsBetween` מפורש מגדיר
+  התנהגות לפי שורות.
+spark_note: 'ב-Spark כדאי לכתוב את ה-frame במפורש: קוראים את הקוד ויודעים מה הוא מחשב, ואין הפתעות כשיש
+  ערכים כפולים במפתח המיון.'
+lessons:
+- m39-l6
+verified: '2026-12-21'
+status: ready

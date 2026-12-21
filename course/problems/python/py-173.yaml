@@ -1,0 +1,57 @@
+id: py-173
+lang: python
+engine: spark
+title_he: 'בדיקת סכמה: להסיר UDF שהחזיר מחרוזת'
+difficulty: medium
+topics:
+- python-udf
+- dataframe-schema
+- casting
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  payments = spark.createDataFrame(
+      [("p1", 9.5), ("p2", 100.0), ("p3", 20.25)], "payment_id string, amount double"
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  to_agorot = F.udf(lambda x: int(round(x * 100)))
+  # payments מוגדר כבר
+  result = payments.select("payment_id", to_agorot("amount").alias("agorot")).orderBy(F.col("agorot").desc())
+prompt: 'עמיתה כתבה UDF שמכפיל ב-100 כדי לקבל אגורות, אבל לא הגדירה טיפוס החזרה, ולכן התוצאה היא מחרוזת
+  והסכומים מתמיינים לא נכון. החליפו ל**פונקציה מובנית** שמחזירה `agorot` מסוג long, ומיינו לפי הסכום בסדר
+  יורד. העמודות: `payment_id`, `agorot`.'
+hints:
+- F.udf בלי טיפוס החזרה נותן StringType.
+- הכפלה ב-100 ו-cast ל-long היא פעולה מובנית, בלי UDF.
+- מעגלים עם F.round לפני ה-cast, כדי ש-0.1 אגורות לא ייעלמו.
+solution: |
+  from pyspark.sql import functions as F
+
+  result = payments.select("payment_id", F.round(F.col("amount") * 100).cast("long").alias("agorot")).orderBy(
+      F.col("agorot").desc()
+  )
+expected:
+  columns:
+  - payment_id
+  - agorot
+  rows:
+  - - p2
+    - 10000
+  - - p3
+    - 2025
+  - - p1
+    - 950
+compare:
+  mode: ordered
+diagnostics: []
+explanation: ה-UDF בלי טיפוס מחזיר מחרוזות, ומיון מחרוזות שם את `950` לפני `10000`. טעות שקטה כזאת עוברת
+  את כל הבדיקות שלא בודקות טיפוס. פונקציה מובנית עם `cast` מפורש פותרת את שתי הבעיות.
+spark_note: בפרודקשן שומרים כסף ב-`decimal(18,2)`, לא ב-double. כאן התרגיל על טיפוסים ועל UDF.
+lessons:
+- m39-l8
+verified: '2026-12-21'
+status: ready

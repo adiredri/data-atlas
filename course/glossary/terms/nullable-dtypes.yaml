@@ -1,0 +1,32 @@
+id: nullable-dtypes
+en: Nullable dtypes
+he: טיפוסים תומכי null
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- Int64
+- boolean dtype
+- pd.NA
+short: טיפוסי pandas כמו `Int64`, `Float64` ו-`boolean` שמייצגים ערך חסר כ-`pd.NA` בלי להפוך את כל העמודה ל-float
+  או ל-object.
+long: null
+lessons:
+- m33-l10
+see:
+- pandas
+- nan
+- 'null'
+- arrow-backed-dtype
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) קרא קובץ תשלומים שבו `policy_year` חסר ב-3 שורות,
+  והעמודה הפכה ל-float עם ערכים כמו `2.0`. בסקירת איכות הנתונים השבועית **שני אזולאי**
+  (Data Steward) ביקשה לשמור על מספר שלם, ומתן המיר ל-`Int64` כך שהחסרים נשארו `pd.NA`.'
+example_cast:
+- matan-barak
+- shani-azulay

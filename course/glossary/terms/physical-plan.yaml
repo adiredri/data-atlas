@@ -1,0 +1,29 @@
+id: physical-plan
+en: Physical plan
+he: תוכנית פיזית
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- spark physical plan
+short: 'התוכנית שה-Spark מתכוון להריץ: אילו פעולות, באיזה סדר, עם איזה סוג join ואיפה יש `Exchange`. מקבלים
+  אותה עם `explain()`.'
+long: null
+example: '**מתן ברק** (מהנדס דאטה) הריץ `explain()` על ה-join של שערי המטבע וראה `SortMergeJoin`
+  במקום broadcast. בסקירת הביצועים **ליאת בן־דוד** (ארכיטקטית דאטה) אישרה להוסיף רמז
+  broadcast לטבלה הקטנה, והתוכנית החדשה צורפה ל-Pull Request.'
+example_cast:
+- matan-barak
+- liat-ben-david
+lessons:
+- m39-l6
+see:
+- query-plan
+- catalyst-optimizer
+- broadcast-join
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

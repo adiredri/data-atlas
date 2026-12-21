@@ -1,0 +1,30 @@
+id: spark-bucketing
+en: Bucketing
+he: Bucketing
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- bucketBy
+- bucketed table
+short: חלוקה קבועה של שורות למספר ידוע של דליים לפי גיבוב של עמודה, כדי לחסוך shuffle ב-join חוזר. טכניקה
+  של טבלאות Spark ו-Hive, ובטבלאות Delta ב-Databricks ההמלצה היא liquid clustering.
+long: null
+example: '**מתן ברק** (מהנדס דאטה) הציע bucketing לפי `agent_id` כדי לזרז join חוזר
+  בדוח הסוכנים. **ליאת בן־דוד** (ארכיטקטית דאטה) רשמה ב-ADR שבטבלאות Delta בפרויקט
+  לא משתמשים בו, ובמקומו בודקים liquid clustering אם יתגלה צוואר בקבוק.'
+example_cast:
+- matan-barak
+- liat-ben-david
+lessons:
+- m39-l7
+see:
+- shuffle
+- partitioning
+- join
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

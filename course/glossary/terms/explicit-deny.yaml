@@ -1,0 +1,28 @@
+id: explicit-deny
+en: Explicit deny
+he: דחייה מפורשת
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- Deny statement
+- explicit deny wins
+- Deny גובר
+short: משפט Deny שמתאים לבקשה ודוחה אותה בלי קשר לכל Allow אחר. זו הדרך להבטיח שדבר מה לעולם לא יקרה, גם אם מישהו יוסיף בטעות הרשאה רחבה.
+long: library/explicit-deny.md
+lessons: []
+see:
+- policy-evaluation-logic
+- least-privilege
+- iam
+- zero-trust
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'אחרי שמישהו מחק בטעות את הדלי `commissions-gold`, **תמר גולדמן** (CTO) ביקשה בסקירת הארכיטקטורה להוסיף משפט Deny על `s3:DeleteBucket` לכל מי שאינו תפקיד ה-break-glass. **איתן קורן** (מהנדס פלטפורמה) כתב אותו כמדיניות אחת, והסימולטור הראה שגם מנהל עם `Action: "*"` נדחה. הכלל נכנס ל-ADR של הרשאות הפלטפורמה.'
+example_cast:
+- tamar-goldman
+- eitan-koren

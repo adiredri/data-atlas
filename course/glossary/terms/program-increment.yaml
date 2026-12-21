@@ -1,6 +1,6 @@
 id: program-increment
-en: Program increment
-he: Program Increment
+en: Planning interval (PI)
+he: מחזור תכנון (PI)
 kind: term
 domains:
 - product-management
@@ -9,7 +9,8 @@ icon: null
 aliases:
 - PI
 - PI planning
-short: 'מחזור תכנון ומסירה ב-SAFe: חלון זמן קבוע של כמה שבועות שמתחיל באירוע תכנון משותף של כל הצוותים ומסתיים בהדגמה משותפת ובסקירת שיפור.'
+- Program increment
+short: 'מחזור תכנון ומסירה ב-SAFe: חלון זמן קבוע של שמונה עד שנים עשר שבועות, שמתחיל באירוע תכנון משותף של כל הצוותים ומסתיים בהדגמה משותפת ובסקירת שיפור. עד גרסה 6.0 נקרא Program Increment.'
 long: null
 lessons:
 - m57-l5

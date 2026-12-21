@@ -1,0 +1,53 @@
+id: py-165
+lang: python
+engine: spark
+title_he: 'אירועים שנמסרו פעמיים: הוספה בלבד'
+difficulty: medium
+topics:
+- delta-merge-condition
+- idempotency
+- deduplication
+interview: true
+roles:
+- engineer
+- platform
+python_prelude: |
+  events = spark.createDataFrame([("e1", 10.0), ("e2", 20.0)], "event_id string, amount double")
+  batch = spark.createDataFrame(
+      [("e2", 20.0), ("e3", 30.0), ("e3", 30.0), ("e4", 40.0), ("e1", 10.0)],
+      "event_id string, amount double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # events ו-batch מוגדרים כבר
+  result = batch
+prompt: 'ב-`events` נמצאים אירועי תשלום שכבר נקלטו, וב-`batch` אירועים שמסופקים לפחות פעם אחת (חלקם שוב).
+  החזירו רק את **השורות ש-MERGE של הוספה בלבד היה מוסיף**: אירועים שה-`event_id` שלהם עוד לא קיים, בלי
+  כפילויות בתוך האצווה עצמה. העמודות: `event_id`, `amount`.'
+hints:
+- whenNotMatchedInsertAll מוסיף רק מפתחות שאין ביעד, אבל לא מסיר כפילויות בתוך המקור.
+- left_anti מול מפתחות היעד מסנן את מה שכבר קיים.
+- את הכפילויות בתוך האצווה מסירים עם dropDuplicates על event_id.
+solution: |
+  result = batch.dropDuplicates(["event_id"]).join(events.select("event_id"), "event_id", "left_anti")
+expected:
+  columns:
+  - event_id
+  - amount
+  rows:
+  - - e4
+    - 40.0
+  - - e3
+    - 30.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: הוספה בלבד מתאימה לאירועים שלא משתנים. התיעוד של Databricks מזהיר שבאצווה עם כפילויות, שורות
+  חדשות כפולות יוכנסו שתיהן, ולכן מסירים כפילויות לפני ה-`MERGE`.
+spark_note: בפרויקט `insert_new_keys` עושה בדיוק את זה עבור אירועי גבייה, עם `whenNotMatchedInsertAll`
+  בלבד.
+lessons:
+- m39-l7
+verified: '2026-12-21'
+status: ready

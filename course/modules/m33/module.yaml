@@ -5,7 +5,7 @@ academy: python
 coverage: part
 title_he: 'pandas: טבלאות בזיכרון'
 title_en: 'pandas: tables in memory'
-summary: 'טבלאות בזיכרון: בחירה, groupby, merge, תאריכים, ניקוי, חלונות, וקטוריזציה, והשוואה מלאה ל-SQL. הדוגמאות מגיעות מהמחולל והסימולטור של הפרויקט.'
+summary: 'טבלאות בזיכרון: בחירה, groupby, merge, תאריכים, ניקוי, חלונות, וקטוריזציה, השוואה מלאה ל-SQL, ושיעור על pandas 3. הדוגמאות מגיעות מהמחולל והסימולטור של הפרויקט.'
 lessons:
 - m33-l1
 - m33-l2
@@ -16,6 +16,7 @@ lessons:
 - m33-l7
 - m33-l8
 - m33-l9
+- m33-l10
 roles:
   analyst: 3
   analytics_engineer: 3

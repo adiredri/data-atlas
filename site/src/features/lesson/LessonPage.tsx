@@ -42,6 +42,7 @@ import { LessonDiscussion } from '@/features/social/ProblemSocial';
 import { SqlLessonWidget } from './widgets/SqlLessonWidget';
 import { PyLessonWidget } from './widgets/PyLessonWidget';
 import { GitLessonWidget } from './widgets/GitLessonWidget';
+import { CloudLessonWidget } from './widgets/CloudLessonWidget';
 import type { Lesson } from './types';
 
 /** Which part of the lesson is open: `?part=` takes a number (1..N) or a section id such as `quiz`; without it the lesson opens where the learner stopped. */
@@ -220,6 +221,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             {!Widget && lesson.widget?.startsWith('sql-') && <SqlLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             {!Widget && (lesson.widget?.startsWith('py-') || lesson.widget === 'spark-sandbox') && <PyLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             {!Widget && (lesson.widget?.startsWith('git-') || lesson.widget?.startsWith('github-')) && <GitLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
+            {!Widget && lesson.widget?.startsWith('cloud-') && <CloudLessonWidget widgetId={lesson.widget} />}
             <Prose html={s.html} />
           </>
         );

@@ -1,0 +1,81 @@
+id: cloud-015
+lang: cloud
+title_he: 'מחירון: שני SKU שלא קיימים'
+difficulty: easy
+topics:
+- finops
+- cost-optimization
+interview: false
+roles:
+- engineer
+- platform
+- architect
+- head
+prompt: 'הערכת העלות של סביבת הבדיקה לא נטענת: שני פריטים מפנים ל-SKU שלא קיים במחירון (שגיאות כתיב). תקנו אותם כך שההערכה תחושב, ובדקו שהסכום נשאר בתקציב של 400 דולר. שימו לב: המחירון להמחשה בלבד ואינו מחירי ספק אמיתיים.'
+hints:
+- השגיאה מציגה את רשימת ה-SKU הקיימים. השוו לכתיב בקובץ.
+- אחד מהם כתוב עם מקף במקום נקודה, והשני עם אות חסרה.
+- 'הערכים הנכונים: `vm.medium` ו-`storage.hot`.'
+cloud_kind: cost
+cloud_setup:
+  files:
+  - name: estimate.json
+    content: |
+      {
+        "items": [
+          {
+            "sku": "vm.mediun",
+            "qty": 2
+          },
+          {
+            "sku": "storage-hot",
+            "gb": 500
+          },
+          {
+            "sku": "egress",
+            "gb": 200
+          },
+          {
+            "sku": "db.medium"
+          }
+        ]
+      }
+  budget_usd: 400
+solution: |
+  {
+    "items": [
+      {
+        "sku": "vm.medium",
+        "qty": 2
+      },
+      {
+        "sku": "storage.hot",
+        "gb": 500
+      },
+      {
+        "sku": "egress",
+        "gb": 200
+      },
+      {
+        "sku": "db.medium"
+      }
+    ]
+  }
+cloud_checks:
+- type: fact
+  path: itemCount
+  equals: 4
+  hint_he: צריכים להישאר ארבעה פריטים.
+- type: fact
+  path: total
+  equals: 311
+  hint_he: 'הסכום החודשי צריך להיות 311 דולר: 146 למכונות, 10 לאחסון, 9 ל-egress ו-146 למסד הנתונים.'
+- type: fact
+  path: underBudget
+  equals: true
+  hint_he: צריך להישאר בתוך התקציב.
+explanation: 'הערכת עלות היא טבלה של כמות כפול מחיר יחידה. טעות כתיב ב-SKU היא טעות נפוצה גם בכלים אמיתיים (מחשבון המחירים של הספק, תבניות Terraform). שני דברים שכדאי לשים לב אליהם: תעריפי שעה מחושבים על 730 שעות בחודש, ו-egress כולל מכסה חינמית ראשונה.'
+lessons:
+- m77-l7
+verified: '2026-12-21'
+status: ready

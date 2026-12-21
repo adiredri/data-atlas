@@ -1,0 +1,30 @@
+id: arrow-optimization
+en: Arrow optimization
+he: אופטימיזציית Arrow
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- Arrow-optimized UDF
+- useArrow
+short: העברת נתונים בין Spark לפייתון בפורמט עמודות של Apache Arrow במקום pickle שורה אחר שורה. ב-Spark
+  4.2 היא ברירת המחדל ל-UDF רגיל.
+long: null
+example: '**איתן קורן** (מהנדס פלטפורמה) שאל בישיבת הפלטפורמה למה זמני ה-UDF השתנו אחרי שדרוג גרסה, וה-release
+  notes הראו שינוי ברירת מחדל ל-Arrow. **טלי רגב** (FinOps) ביקשה למדוד את זמן הריצה לפני ואחרי לפני שמעדכנים
+  את ה-runbook.'
+example_cast:
+- eitan-koren
+- tali-regev
+lessons:
+- m39-l8
+see:
+- apache-arrow
+- python-udf
+- pandas-udf
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

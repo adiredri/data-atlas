@@ -1,0 +1,56 @@
+id: py-186
+lang: python
+title_he: 'Copy-on-Write: לתקן עותק בלי לגעת במקור'
+difficulty: medium
+topics:
+- pandas
+- dataframe
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  payments = pd.DataFrame({"agent_id": ["A1", "A2", "A3", "A4"],
+                           "status": ["held", "paid", "held", "paid"],
+                           "amount": [100.0, 200.0, 300.0, 400.0]})
+starter: |
+  # payments מוגדר כבר. שימו את התוצאה ב-result
+  held = payments[payments["status"] == "held"]
+  result = None
+prompt: קחו את התשלומים המוחזקים (`held`) לטבלה נפרדת ואפסו בה את `amount`. אחר כך החזירו ב-`result` טבלה
+  אחת עם העמודות `agent_id`, `original`, `adjusted` עבור המוחזקים בלבד, כאשר `original` הוא הסכום שב-`payments`
+  (שלא השתנה) ו-`adjusted` הוא 0.
+hints:
+- ב-pandas 3 כל תוצאה של בחירה מתנהגת כעותק.
+- '`held.assign(...)` או `held["amount"] = 0` לא ישנו את `payments`.'
+- בנו טבלה עם `agent_id`, `payments.loc[held.index, "amount"]` ו-`0.0`.
+solution: |
+  held = payments[payments["status"] == "held"].copy()
+  held["amount"] = 0.0
+  result = pd.DataFrame({"agent_id": held["agent_id"],
+                         "original": payments.loc[held.index, "amount"],
+                         "adjusted": held["amount"]})
+expected:
+  columns:
+  - agent_id
+  - original
+  - adjusted
+  rows:
+  - - A1
+    - 100.0
+    - 0.0
+  - - A3
+    - 300.0
+    - 0.0
+compare:
+  mode: unordered
+explanation: ב-pandas 3 כתיבה לתוצאה של סינון לא משנה את הטבלה המקורית (Copy-on-Write). ב-pandas 2 בלי
+  הגדרה זו אפשר היה לקבל אזהרת `SettingWithCopyWarning`, ולכן `copy()` עדיין מתעד כוונה ועובד בשתי הגרסאות.
+interviewer_checks: שהמועמד יודע מתי שינוי משפיע על המקור, ולא סומך על מזל.
+spark_note: 'ב-Spark אין בעיה כזו: DataFrame אינו ניתן לשינוי, וכל טרנספורמציה מחזירה חדש.'
+lessons:
+- m33-l10
+verified: '2026-12-21'
+status: ready

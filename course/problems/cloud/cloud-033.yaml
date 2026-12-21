@@ -1,0 +1,152 @@
+id: cloud-033
+lang: cloud
+title_he: סיסמת מסד נתונים כטקסט בהגדרה
+difficulty: medium
+topics:
+- kubernetes
+- kubernetes-manifest
+- secret-management
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ב-Deployment הסיסמה של מסד הנתונים כתובה ישירות במשתנה הסביבה `DB_PASSWORD`. העבירו אותה ל-Secret בשם `commissions-db` (המפתח `password`), והפנו אליו מהקונטיינר עם `valueFrom.secretKeyRef`. ב-`Secret` ערכים בשדה `data` חייבים להיות base64: השתמשו ב-`czNjcjN0LXBhc3M=`.'
+hints:
+- 'Secret הוא אובייקט נפרד: מוסיפים מסמך YAML שני אחרי `---` מסוג `Secret`.'
+- 'במשתנה הסביבה: `valueFrom: { secretKeyRef: { name: commissions-db, key: password } }` במקום `value`.'
+- ערכי `data` ב-Secret הם base64 (זה קידוד, לא הצפנה).
+cloud_kind: k8s
+cloud_setup:
+  files:
+  - name: deployment.yaml
+    content: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: commissions-api
+        namespace: data
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: commissions-api
+        template:
+          metadata:
+            labels:
+              app: commissions-api
+          spec:
+            containers:
+              - name: api
+                image: ghcr.io/example/commissions-api:1.4.2
+                ports:
+                  - containerPort: 8080
+                env:
+                  - name: DB_PASSWORD
+                    value: s3cr3t-pass
+                resources:
+                  requests:
+                    cpu: 250m
+                    memory: 256Mi
+                  limits:
+                    cpu: 500m
+                    memory: 512Mi
+                readinessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 5
+                livenessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 15
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+solution: |
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    name: commissions-api
+    namespace: data
+  spec:
+    replicas: 2
+    selector:
+      matchLabels:
+        app: commissions-api
+    template:
+      metadata:
+        labels:
+          app: commissions-api
+      spec:
+        containers:
+          - name: api
+            image: ghcr.io/example/commissions-api:1.4.2
+            ports:
+              - containerPort: 8080
+            env:
+              - name: DB_PASSWORD
+                valueFrom:
+                  secretKeyRef:
+                    name: commissions-db
+                    key: password
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 512Mi
+            readinessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 5
+            livenessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 15
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 10001
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+  ---
+  apiVersion: v1
+  kind: Secret
+  metadata:
+    name: commissions-db
+    namespace: data
+  type: Opaque
+  data:
+    password: czNjcjN0LXBhc3M=
+cloud_checks:
+- type: no_finding
+  rule: k8s-secret-in-env
+  min_severity: info
+  hint_he: הסיסמה עדיין כתובה כערך ישיר.
+- type: no_finding
+  rule: k8s-secret-bad-base64
+  min_severity: info
+  hint_he: ערך ב-Secret אינו base64 תקין.
+- type: fact
+  path:
+  - kinds
+  - Secret
+  equals: 1
+  hint_he: צריך להוסיף אובייקט Secret אחד.
+- type: file_contains
+  file: deployment.yaml
+  text: secretKeyRef
+  hint_he: המשתנה צריך להפנות ל-secretKeyRef.
+explanation: 'Secret ב-Kubernetes שומר ערכים בקידוד base64, וזה לא מגן: כל מי שיכול לקרוא את האובייקט קורא את הסיסמה. ההגנה האמיתית היא RBAC צר על secrets, הצפנה של etcd, ובעיקר לא לשמור סודות גלויים ב-Git: Sealed Secrets, External Secrets Operator או Key Vault מסנכרנים סוד לאשכול בלי להכניסו לקוד.'
+lessons:
+- m59-l6
+- m59-l7
+- m79-l5
+verified: '2026-12-21'
+status: ready

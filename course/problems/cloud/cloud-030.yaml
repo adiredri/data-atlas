@@ -1,0 +1,129 @@
+id: cloud-030
+lang: cloud
+title_he: תמונה בלי גרסה ובלי הגדרת משאבים
+difficulty: easy
+topics:
+- kubernetes
+- kubernetes-manifest
+- docker
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ה-Deployment משתמש בתמונה `commissions-api:latest`, ולקונטיינר אין הגדרות משאבים. שני דברים לתקן: נעלו גרסה (`1.4.2`), והגדירו בקשות ומגבלות (requests ו-limits) לזיכרון ול-CPU: בקשה `250m` ו-`256Mi`, מגבלה `500m` ו-`512Mi`.'
+hints:
+- התג `latest` משתנה עם הזמן. אותה הגדרה תריץ קוד אחר בהרצה הבאה.
+- בתוך הקונטיינר מוסיפים בלוק `resources` עם `requests` ו-`limits`.
+- כמויות CPU נכתבות ב-millicores (`250m`) והזיכרון ב-`Mi` או `Gi`.
+cloud_kind: k8s
+cloud_setup:
+  files:
+  - name: deployment.yaml
+    content: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: commissions-api
+        namespace: data
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: commissions-api
+        template:
+          metadata:
+            labels:
+              app: commissions-api
+          spec:
+            containers:
+              - name: api
+                image: ghcr.io/example/commissions-api:latest
+                ports:
+                  - containerPort: 8080
+                readinessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 5
+                livenessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 15
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+solution: |
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    name: commissions-api
+    namespace: data
+  spec:
+    replicas: 2
+    selector:
+      matchLabels:
+        app: commissions-api
+    template:
+      metadata:
+        labels:
+          app: commissions-api
+      spec:
+        containers:
+          - name: api
+            image: ghcr.io/example/commissions-api:1.4.2
+            ports:
+              - containerPort: 8080
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 512Mi
+            readinessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 5
+            livenessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 15
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 10001
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+cloud_checks:
+- type: no_finding
+  rule: k8s-image-latest
+  min_severity: info
+  hint_he: התמונה עדיין ב-latest.
+- type: no_finding
+  rule: k8s-image-no-tag
+  min_severity: info
+  hint_he: לתמונה אין תג.
+- type: no_finding
+  rule: k8s-no-requests
+  min_severity: info
+  hint_he: חסרות בקשות משאבים.
+- type: no_finding
+  rule: k8s-no-limits
+  min_severity: info
+  hint_he: חסרה מגבלת זיכרון.
+- type: fact
+  path: images
+  includes: ghcr.io/example/commissions-api:1.4.2
+  hint_he: התמונה צריכה להיות commissions-api בגרסה 1.4.2.
+explanation: '`requests` הן מה שהמתזמן משריין: לפיהן הוא בוחר צומת. `limits` הן התקרה: חריגה בזיכרון היא הריגה של הקונטיינר (OOMKilled), וחריגה ב-CPU היא האטה. בלי requests הפוד נחשב בעדיפות הנמוכה ביותר ונהרג ראשון כשהצומת עמוס. ותג קבוע (או digest) הוא תנאי לפריסה שאפשר לשחזר.'
+interviewer_checks: 'שאלה נפוצה: מה ההבדל בין request ל-limit, ומה קורה כשפוד חורג מכל אחד.'
+lessons:
+- m59-l6
+- m59-l7
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,77 @@
+id: py-168
+lang: python
+engine: spark
+title_he: UDF שלא קורס על ערך ריק
+difficulty: easy
+topics:
+- python-udf
+- udf
+interview: true
+roles:
+- engineer
+python_prelude: |
+  agents = spark.createDataFrame(
+      [("A-100", 800.0), ("A-200", 100.0), ("A-300", 20.0), ("A-400", None)],
+      "agent_id string, net double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+  from pyspark.sql.types import StringType
+
+
+  def tier_of(net):
+      return "Gold" if net >= 500 else "Bronze"
+
+
+  # agents מוגדר כבר
+  result = agents
+prompt: 'ב-`agents` יש `net`, ולחלק מהסוכנים הוא ריק. כתבו UDF בשם `tier_of` שמקבל נטו ומחזיר `"Gold"`
+  אם `net >= 500`, `"Silver"` אם `net >= 100`, `"Bronze"` אחרת, ו-`"Unknown"` כשאין ערך. הוסיפו את העמודה
+  `tier`. העמודות: `agent_id`, `net`, `tier`.'
+hints:
+- ערך ריק ב-Spark מגיע ל-UDF בתור None, ו-None >= 500 זורק שגיאה בפייתון.
+- בודקים if net is None לפני כל השוואה.
+- מגדירים עם F.udf(tier_of, StringType()) ומפעילים ב-withColumn.
+solution: |
+  from pyspark.sql import functions as F
+  from pyspark.sql.types import StringType
+
+
+  def tier_of(net):
+      if net is None:
+          return "Unknown"
+      if net >= 500:
+          return "Gold"
+      return "Silver" if net >= 100 else "Bronze"
+
+
+  result = agents.withColumn("tier", F.udf(tier_of, StringType())("net"))
+expected:
+  columns:
+  - agent_id
+  - net
+  - tier
+  rows:
+  - - A-100
+    - 800.0
+    - Gold
+  - - A-200
+    - 100.0
+    - Silver
+  - - A-300
+    - 20.0
+    - Bronze
+  - - A-400
+    - null
+    - Unknown
+compare:
+  mode: unordered
+diagnostics: []
+explanation: ב-UDF הקוד שלכם אחראי על `None`. פונקציה מובנית מתנהגת לפי כללי SQL ומטפלת בערך ריק בעצמה,
+  ו-UDF פשוט קורס. זו אחת הסיבות להעדיף `F.when`.
+spark_note: ב-Spark אמיתי השגיאה מופיעה בזמן הריצה של השלב, עם עקבות ארוכות של פייתון. בסימולציה היא קצרה
+  יותר.
+lessons:
+- m39-l8
+verified: '2026-12-21'
+status: ready

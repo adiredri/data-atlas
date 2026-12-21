@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
-import { BarChart3, Check, Code2, Database, GitBranch, Gauge } from 'lucide-react';
+import { BarChart3, Check, Cloud, Code2, Database, GitBranch, Gauge } from 'lucide-react';
 import { ArrowLeft } from 'lucide-react';
 import { AppLink, Button, Chip, SegmentedControl, SkeletonBlock } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
@@ -21,11 +21,13 @@ export const LANG_ICON = {
   sql: Database,
   python: Code2,
   git: GitBranch,
+  cloud: Cloud,
 } as const;
 const LANG_TITLE: Record<ArenaLang, string> = {
   sql: 'SQL',
   python: 'Python',
   git: 'Git',
+  cloud: 'ענן',
 };
 
 /** the filters the menu shows: from the address, and on a problem's address (which has none) the problem's own language */
@@ -122,6 +124,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
             { value: 'sql', label: 'SQL' },
             { value: 'python', label: 'Python' },
             { value: 'git', label: 'Git' },
+            { value: 'cloud', label: 'ענן' },
           ]}
         />
       </FilterField>
@@ -266,7 +269,7 @@ export function ArenaOverview({ lang }: { lang: ArenaLang }) {
         sub={`נפתרו ${solved.length} מתוך ${problems.length} · ${solved.length === 0 ? 'התחילו מתרגיל 1 או בחרו מהרשימה' : 'בחרו תרגיל מהרשימה או המשיכו מהמקום שעצרתם'}`}
         action={
           next && (
-            <AppLink to={`/arena/${next.id}${lang === 'sql' ? '' : lang === 'python' ? '?l=py' : '?l=git'}`} className="no-underline">
+            <AppLink to={`/arena/${next.id}${lang === 'sql' ? '' : lang === 'python' ? '?l=py' : `?l=${lang}`}`} className="no-underline">
               <Button tabIndex={-1}>
                 {solved.length === 0 ? 'להתחיל מתרגיל 1' : `להמשיך מתרגיל ${next.number}`}
                 <ArrowLeft aria-hidden="true" className="size-4" />

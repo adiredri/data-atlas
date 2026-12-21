@@ -1,0 +1,31 @@
+id: training-loop
+en: Training loop
+he: לולאת אימון
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- training loop
+- train loop
+short: 'הרצף שחוזר בכל batch: חישוב תחזית, חישוב loss, חישוב נגזרות ועדכון המשקלים. מעבר אחד על כל נתוני האימון
+  הוא epoch.'
+long: null
+lessons:
+- m16-l7
+see:
+- epoch
+- model-training
+- gradient-descent
+- autograd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דנה מזרחי** (מדענית נתונים) הראתה בסקירת התכנון לולאת אימון של 20 epochs לחיזוי סיכון chargeback. **ליאור
+  פרץ** (מנהל מוצר דאטה) ביקש לראות אחרי כל epoch גם את ה-loss על התקופה שלא נכנסה לאימון, והאימון נעצר ב-epoch
+  8 כשהוא התחיל לעלות.'
+example_cast:
+- dana-mizrahi
+- lior-peretz
