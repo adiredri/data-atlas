@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: 'בריטרו הציגה **עינב להב** (סקרום מאסטר) ניתוח של היסטוריית git: `fact_payments.py` השתנה ב-23 מתוך 60 הקומיטים האחרונים והיו בו רוב הבאגים של הרבעון. **מתן ברק** לקח פעולה להפריד את לוגיקת ההחזקה למודול נפרד עם בדיקות, עד סוף הספרינט.'
+example_cast:
+- einav-lahav
+- matan-barak

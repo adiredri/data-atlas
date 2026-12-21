@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עומרי קפלן** הסביר בסקירת תכנון שהחילוץ היומי מ-Policy Admin רץ מהר כי יש אינדקס על `updated_at`. **הדס לוין** ביקשה מקובץ שמכיל רק שורות שהשתנו מאז הריצה הקודמת, והם הסכימו שהמסירה תהיה כך. הקובץ קטן יותר והקליטה מהירה יותר.'
+example_cast:
+- omri-kaplan
+- hadas-levin

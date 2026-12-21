@@ -18,3 +18,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '`check_schema_drift` מקבלת שתי רשימות קבועות: העמודות החסרות והעמודות החדשות, כ-tuple. **מתן ברק** הסביר ל**רעות אלפסי** בסקירה שאף שלב לא אמור לשנות אותן, ולכן הטיפוס מונע שינוי בטעות. עמודה נדרשת שחסרה עוצרת את הריצה, ועמודה חדשה רק מתריעה.'
+example_cast:
+- matan-barak
+- reut-alfasi

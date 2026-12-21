@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**תומר פישר** (מנהל פרויקטים) שאל בליטוש ה-backlog למה הוספת נתונים של חודש לא מכפילה את זמן הריצה. **איתן קורן** הסביר ש-Spark מחלק את `fact_commission_transactions` למחיצות ומעבד אותן במקביל על כמה מעבדים, ולכן עבודה גדולה יותר מתפזרת על יותר כוח. הוחלט שהצפי לריצה מבוסס על מספר המחיצות ולא על מספר השורות.'
+example_cast:
+- tomer-fisher
+- eitan-koren

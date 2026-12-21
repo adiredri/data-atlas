@@ -17,3 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** הסביר ל**שי כהן** שה-linter `ruff` שרץ ב-CI כתוב ב-Rust, ולכן בודק את כל המאגר בפחות משנייה. אף אחד מהצוות לא כותב Rust, וההחלטה לא קשורה לשפה. מה שכן, כשכלי חדש נכתב בה אפשר לצפות לזמן ריצה קצר מאוד.'
+example_cast:
+- eitan-koren
+- shai-cohen

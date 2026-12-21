@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רותם אשכנזי** שאלה למה ב-`agent_commission_summary` יש עמודה נפרדת לכל סוג עמלה. **גיל נחום** הסביר שה-Gold הופך את `transaction_type`, כלומר New Business, Renewal ו-Override, לעמודות בעזרת `SUM(CASE ...)`, כדי שהדוח יהיה שורה אחת לסוכן בתקופה. סוג עסקה חדש יצריך עמודה חדשה, ורותם ביקשה להכין אותה מראש.'
+example_cast:
+- rotem-ashkenazi
+- gil-nahum

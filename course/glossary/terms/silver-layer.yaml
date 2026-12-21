@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יונתן רוזן** ספר 52,014 שורות תשלום ב-Bronze ו-52,000 ב-Silver ושאל לאן הלכו ארבע-עשרה השורות. **נגה ששון** הראתה שהן בהסגר, ושרק מ-Silver נבנות `dim_agent` ו-`fact_payments` על מפתחות ברורים וטיפוסים נכונים. הוא הבין שהפער איננו אובדן נתונים אלא סינון מבוקר.'
+example_cast:
+- yonatan-rosen
+- noga-sasson

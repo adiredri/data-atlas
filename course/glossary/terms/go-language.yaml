@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דניאל עופר** הציע בסטנד-אפ לכתוב בדיקת תקינות קטנה ב-Go, כי היא מתקמפלת לקובץ אחד. **איתן קורן** סירב: כל הצוות כותב Python ואין בפלטפורמה קוד ב-Go. מה שכן צריך מ-Go הוא קריאת הודעות שגיאה של Terraform ו-Kubernetes, ולכן סיכמו שדניאל יסביר אותן בהדרכה.'
+example_cast:
+- daniel-ofer
+- eitan-koren
