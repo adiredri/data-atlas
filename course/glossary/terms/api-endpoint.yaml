@@ -1,0 +1,27 @@
+id: api-endpoint
+en: API endpoint
+he: נקודת קצה ב-API
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- api route
+- route handler
+- נקודת קצה
+short: 'כתובת ושיטה ב-API שמבצעות פעולה אחת, למשל GET /agencies/12/statements. לכל נקודת קצה יש חוזה: מה היא מקבלת ומה היא מחזירה.'
+long: null
+lessons:
+- m81-l5
+see:
+- rest-api
+- api-contract
+- http-method
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפורטל יש 23 נקודות קצה. **עומרי קפלן** (מפתח Backend) מנהל אותן בטבלה אחת עם הרשאות לכל אחת, ובפגישת sprint planning כל נקודה חדשה נרשמת שם לפני שמתחילים לכתוב קוד.
+example_cast:
+- omri-kaplan

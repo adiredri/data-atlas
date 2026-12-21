@@ -1,0 +1,28 @@
+id: skeleton-loader
+en: Skeleton loader
+he: שלד טעינה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- skeleton
+- skeleton screen
+- placeholder shimmer
+short: מבנה אפור שמחקה את צורת התוכן בזמן שהוא נטען. הוא מרגיע את העין ומונע קפיצות פריסה כשהנתונים מגיעים.
+long: null
+lessons:
+- m81-l2
+see:
+- spinner
+- empty-state
+- web-vitals
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: טבלת העמלות החודשית נטענת תוך שנייה וחצי. **אלעד דרור** (מעצב מוצר) תכנן שלד של חמש שורות, ו**ברק יוסף** (מפתח Frontend) חיבר אותו, כך שהטבלה לא קופצת כשהנתונים מגיעים, וגם מדד CLS ירד. התוצאה הוצגה בסקירת הספרינט, והכלל נכנס למערכת העיצוב.
+example_cast:
+- elad-dror
+- barak-yosef

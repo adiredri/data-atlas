@@ -1,0 +1,28 @@
+id: wcag
+en: WCAG
+he: הנחיות נגישות WCAG
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- Web Content Accessibility Guidelines
+- WCAG 2.2
+- תקן נגישות
+short: 'ההנחיות של W3C לנגישות תוכן באינטרנט, בשלוש רמות: A, AA ו-AAA. גרסה 2.2 פורסמה באוקטובר 2023, ורמה AA היא היעד הנפוץ.'
+long: null
+lessons:
+- m81-l3
+see:
+- accessibility
+- aria
+- focus-ring
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: ההחלטה בפורטל היא לעמוד ברמה AA של גרסה 2.2. למשל, כל יעד לחיצה הוא לפחות 24 על 24 פיקסלים, ו**עדי וקנין** (מהנדס אבטחה) הוסיף את זה להגדרת הסיום של כל מסך חדש. ההחלטה נרשמה ב-ADR, ו**יעל דיין** (מנהלת אבטחת מידע) חתמה עליה בסקירת התכנון.
+example_cast:
+- adi-vaknin
+- yael-dayan

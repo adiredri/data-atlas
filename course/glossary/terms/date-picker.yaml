@@ -1,0 +1,27 @@
+id: date-picker
+en: Date picker
+he: בוחר תאריכים
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- datepicker
+- calendar input
+- date range picker
+short: רכיב לבחירת תאריך או טווח תאריכים מלוח שנה. צריך לטפל באזורי זמן, בתחילת שבוע ובכתיבה מימין לשמאל.
+long: null
+lessons:
+- m81-l2
+see:
+- rtl
+- localization
+- api-contract
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסינון תקופה בפורטל בוחרים חודש ושנה. **חגית ניסים** (מנהלת IT) מה-IT גילתה שבמחשבים עם שפת מערכת אנגלית השבוע מתחיל ביום ראשון ובמחשבים אחרים ביום שני, והדוחות לא הסתדרו זה עם זה. לכן הוחלט לשלוח לשרת תאריכים בפורמט ISO בלבד. ההחלטה נרשמה בסקירת התכנון ובמסמך חוזה ה-API.
+example_cast:
+- hagit-nissim

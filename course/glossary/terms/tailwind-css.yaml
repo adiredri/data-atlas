@@ -1,0 +1,28 @@
+id: tailwind-css
+en: Tailwind CSS
+he: Tailwind CSS
+kind: tool
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- tailwind
+- tailwindcss
+- utility-first css
+short: ספריית CSS שמורכבת ממחלקות קטנות לשימוש ישיר ב-HTML, כמו מרווח או צבע. היא מזרזת בנייה, ומחייבת משמעת כדי שהקוד יישאר קריא.
+long: null
+lessons:
+- m81-l3
+see:
+- css
+- design-token
+- vite
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: Data Atlas משתמש ב-Tailwind, יחד עם אסימוני עיצוב, כך ש**אלעד דרור** (מעצב מוצר) ו**ברק יוסף** (מפתח Frontend) מדברים באותן מחלקות. בדיקה אוטומטית אוסרת על צבע שכתוב ישירות. ההחלטה נרשמה בסקירת התכנון הראשונה של האתר.
+example_cast:
+- elad-dror
+- barak-yosef

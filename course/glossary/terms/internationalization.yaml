@@ -1,0 +1,27 @@
+id: internationalization
+en: Internationalization (i18n)
+he: בינאום
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- i18n
+- internationalisation
+- בינאום מוצר
+short: 'הכנת התוכנה לתמוך בכמה שפות ואזורים: טקסטים מחוץ לקוד, פורמט תאריכים ומספרים, וכיווני כתיבה. נעשה פעם אחת, לפני הלוקליזציה.'
+long: null
+lessons:
+- m81-l3
+see:
+- localization
+- rtl
+- date-picker
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: הפורטל נבנה מראש עם טקסטים בקובץ נפרד, כך שכשהחברה פתחה סוכנות דוברת רוסית, אפשר היה להוסיף שפה בלי לשנות קוד. **רעות אלפסי** (ראשת צוות טכני) הציגה את ההחלטה בפגישת הארכיטקטורה.
+example_cast:
+- reut-alfasi

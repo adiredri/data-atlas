@@ -1,0 +1,27 @@
+id: web-server
+en: Web server
+he: שרת אינטרנט
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- http server
+- application server
+- web host
+short: תוכנה שמקבלת בקשות HTTP ומחזירה תשובות, כקבצים או כתוצאת קוד. יכולה להגיש אתר סטטי או להריץ לוגיקת API.
+long: null
+lessons:
+- m81-l5
+see:
+- reverse-proxy
+- staging-environment
+- tls-https
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסביבת הפיתוח הפורטל רץ על שרת קטן במחשב של כל מפתח. ב-staging ובייצור **דניאל עופר** (מהנדס תשתיות ואמינות) מריץ אותו בקונטיינר מאחורי reverse proxy, כדי שהתנהגותו תהיה זהה. ההחלטה נרשמה בסקירת התכנון, והפריסה נבדקה בסקירת הספרינט.
+example_cast:
+- daniel-ofer

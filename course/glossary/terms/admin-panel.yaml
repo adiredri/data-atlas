@@ -1,0 +1,27 @@
+id: admin-panel
+en: Admin panel
+he: לוח ניהול
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- admin dashboard
+- ממשק ניהול
+short: מסך למנהלי מערכת לניהול משתמשים, הרשאות ותוכן. הוא חזק, ולכן דורש הרשאות מחמירות ורישום של כל פעולה.
+long: null
+lessons:
+- m81-l1
+see:
+- internal-tool
+- authorization
+- crud
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בלוח הניהול של הפורטל מנהלים הרשאות לסוכנויות. **עדי וקנין** (מהנדס אבטחה) דרש שכל שינוי יירשם בלוג עם שם המבצע, ו**יורם אליהו** (ביקורת פנימית) ביקש לראות דוגמה לפני הביקורת. ההחלטה נרשמה בסקירת התכנון, ומשם נכנסה לרשימת הבדיקות של כל גרסה.
+example_cast:
+- adi-vaknin
+- yoram-eliyahu

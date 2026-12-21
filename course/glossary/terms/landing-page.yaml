@@ -1,0 +1,27 @@
+id: landing-page
+en: Landing page
+he: דף נחיתה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- marketing page
+- home page
+short: עמוד הכניסה של מוצר, שמסביר מה הוא ולמי ומוביל לפעולה אחת, כמו הרשמה. מי שאינו מחובר רואה אותו ראשון.
+long: null
+lessons:
+- m81-l2
+see:
+- user-flow
+- authentication
+- responsive-design
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: ב-Data Atlas מי שלא מחובר רואה רק דף כניסה שמציג את שם האתר ואת הכניסה. **אדיר** ביקש שהדף יהיה פשוט וברור, בלי תוכן קורס שמסתתר מאחורי הסיסמה. ההחלטה נרשמה בישיבת ליטוש ה-backlog, ו**אלעד דרור** (מעצב מוצר) הכין את העיצוב.
+example_cast:
+- adir
+- elad-dror

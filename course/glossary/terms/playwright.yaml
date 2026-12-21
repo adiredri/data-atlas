@@ -1,0 +1,28 @@
+id: playwright
+en: Playwright
+he: Playwright
+kind: tool
+domains:
+- software-development
+- devops
+tier: 2
+icon: null
+aliases:
+- playwright test
+- browser automation
+- e2e playwright
+short: 'כלי קוד פתוח להרצת דפדפן אמיתי בבדיקות אוטומטיות: לוחץ, מקליד ובודק מה מוצג. מתאים לבדיקות קצה לקצה ולצילומי מסך להשוואה.'
+long: null
+lessons:
+- m81-l6
+see:
+- end-to-end-test
+- smoke-test
+- storybook
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: '**גלי צור** (מהנדסת בדיקות) כתבה ב-Playwright בדיקה שנכנסת לפורטל, בוחרת סוכנות ובודקת שהדוח מוצג. אותו כלי מצלם את המסכים בטלפון ובלפטופ ומשווה לצילומים קודמים, כך שחריגה בעיצוב נתפסת לפני המיזוג. בסקירת הספרינט היא הציגה שתי תקלות שנתפסו לפני המיזוג.'
+example_cast:
+- gali-tzur

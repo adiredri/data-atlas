@@ -1,0 +1,29 @@
+id: props
+en: Props
+he: props
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- properties
+- component props
+- component inputs
+short: הנתונים שרכיב מקבל מהרכיב שמעליו, כמו כותרת, צבע או פונקציה לקריאה בלחיצה. רכיב לא משנה את ה-props שלו, רק מציג לפיהם.
+long: null
+lessons:
+- m81-l4
+see:
+- ui-component
+- ui-state
+- react
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: לרכיב סטטוס יש props של ערך וגודל. כש**גלי צור** (מהנדסת בדיקות) ביקשה להציג את הסטטוס גם בטקסט, **ברק יוסף** (מפתח Frontend) הוסיף prop של תווית, ולא כתב רכיב חדש. ההחלטה נרשמה בסקירת הקוד, ו**אלעד דרור** (מעצב מוצר) אישר את העיצוב החדש.
+example_cast:
+- gali-tzur
+- barak-yosef
+- elad-dror

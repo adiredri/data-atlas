@@ -1,0 +1,30 @@
+id: debounce
+en: Debounce
+he: השהיית קלט
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- debouncing
+- throttle
+- input delay
+- דיבאונס
+short: השהיית פעולה עד שהמשתמש הפסיק לפעול, למשל שליחת חיפוש רק אחרי 300 אלפיות שנייה בלי הקלדה. חוסכת בקשות מיותרות לשרת.
+long: null
+lessons:
+- m81-l2
+see:
+- combobox
+- fetch-api
+- background-job
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בחיפוש הסוכנויות כל הקלדה שלחה בקשה, ו**עומרי קפלן** (מפתח Backend) ראה בלוגים 40 בקשות לחיפוש אחד. **ברק יוסף** (מפתח Frontend) הוסיף השהיה של 300 אלפיות שנייה, והעומס ירד בחצי. התוצאה הוצגה בסקירת הספרינט, ו**דניאל עופר** (מהנדס תשתיות ואמינות) הוסיף את המדד ללוח הניטור.
+example_cast:
+- omri-kaplan
+- barak-yosef
+- daniel-ofer

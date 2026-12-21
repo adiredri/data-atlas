@@ -1,0 +1,31 @@
+id: top-bar
+en: Top bar (app bar)
+he: סרגל עליון
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- app bar
+- header bar
+- navbar
+- top_bar
+- סרגל כלים עליון
+short: פס קבוע בראש המסך עם שם המוצר, כפתור פתיחה של סרגל הצד, חיפוש וגישה לפרופיל. הוא נשאר במקום בכל עמוד, ולכן הוא העוגן של הניווט.
+long: null
+lessons:
+- m81-l1
+see:
+- sidebar
+- breadcrumb
+- design-system
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בדיון ב-design review של הפורטל, **אלעד דרור** (מעצב מוצר) הראה שכפתור פתיחת התפריט קפץ ממקום למקום כשהסרגל נסגר. **ברק יוסף** (מפתח Frontend) העביר אותו לסרגל העליון מיד אחרי שם המוצר, וכך הוא עומד תמיד באותו גובה. בדיוק את זה **אדיר** ביקש גם באתר Data Atlas.
+example_cast:
+- elad-dror
+- barak-yosef
+- adir
