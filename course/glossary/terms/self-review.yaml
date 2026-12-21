@@ -1,0 +1,27 @@
+id: self-review
+en: Self-review
+he: הערכה עצמית
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- self assessment
+short: מסמך שבו העובד מתאר בעצמו מה השיג במחזור הביצועים, עם דוגמאות ומספרים. מנהל שאין לו מידע על ההישגים מסתמך עליו כדי לכתוב הערכה הוגנת.
+long: null
+example: '**מאיה אורן** (אנליסטית דאטה) כתבה את ההערכה העצמית שלה והביאה אליה שלוש דוגמאות: לוח הבקרה של העמלות, קיצור זמן הטעינה מ-12 ל-4 שניות והדרכה לצוות. **ליאור פרץ** (מנהל מוצר דאטה) התחיל איתן את שיחת הביצועים שלהם.'
+example_cast:
+- maya-oren
+- lior-peretz
+lessons:
+- m41-l6
+see:
+- performance-review
+- promotion-packet
+- calibration
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

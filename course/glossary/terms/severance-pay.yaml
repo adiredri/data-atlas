@@ -1,0 +1,29 @@
+id: severance-pay
+en: Severance pay
+he: פיצויי פיטורים
+kind: term
+domains:
+- hi-tech-career
+- leadership
+- finance
+tier: 1
+icon: null
+aliases:
+- severance
+- פיצויים
+short: תשלום לעובד מפוטר אחרי שנה לפחות, בסך משכורת אחרונה על כל שנת עבודה. במקרים רבים המעסיק מפריש מדי חודש (כ-8.33%) לקרן, ואז הכסף שמור לעובד גם אם יתפטר. סכומים ותנאים תלויים בהסכם.
+long: null
+example: '**אבי טל** (בקר כספים) כלל בתחזית העלויות של **נועה שפירא** (סמנכ"לית כספים) את ההפרשות החודשיות לפיצויים, בערך 8.33% מהשכר לכל עובד. כשהצוות בחברת בת התכווץ, **הילה פרץ** (משאבי אנוש) וידאה שההפרשות מכסות את הסכום שכל מי שפוטר זכאי לו.'
+example_cast:
+- avi-tal
+- noa-shapira
+- hila-peretz
+lessons: []
+see:
+- notice-period
+- dismissal-hearing
+- employer-cost
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -21,3 +21,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הגדיר ב-`infra/terraform` את המשאבים של Azure, ו-`terraform plan` הראה ל-**ליאת בן־דוד** (ארכיטקטית נתונים) שישה משאבים שייווצרו. הם עדיין לא הופעלו, כי הפרויקט רץ על Free Edition.'
+example_cast:
+- eitan-koren
+- liat-ben-david

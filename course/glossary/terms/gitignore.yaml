@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הוסיפה ל-`.gitignore` את התיקייה `data/` ואת הקובץ `.env`, כדי שנתוני בדיקה וסודות לא יגיעו למאגר בטעות. **עדי וקנין** (מהנדס אבטחה) הריץ `git check-ignore .env` בסקירה וראה שהקובץ באמת מתעלמים ממנו.'
+example_cast:
+- hadas-levin
+- adi-vaknin

@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יונתן רוזן** (אנליסט נתונים) שאל את Genie כמה תשלומים הוחזקו החודש, וקיבל שאילתה על התצוגה המוגשת. **איתן קורן** (מהנדס פלטפורמה) נתן לו גישה לסכמת `commissions_serving` בלבד, כך שהמסכות על עמודות PII חלות גם על השאלות בשפה טבעית.'
+example_cast:
+- yonatan-rosen
+- eitan-koren

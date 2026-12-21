@@ -24,3 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-`databricks.yml` מוגדרות המטרות `dev` ו-`prod`, וב-`dev` הסכמות מקבלות קידומת עם שם המשתמש כדי ששני מהנדסים לא ידרסו זה את זה. **ליאת בן־דוד** (ארכיטקטית נתונים) קבעה שלייצור לא נפרס קוד שלא עבר דרך `dev`, ו**איתן קורן** (מהנדס פלטפורמה) אוכף את זה ב-CD.
+example_cast:
+- liat-ben-david
+- eitan-koren

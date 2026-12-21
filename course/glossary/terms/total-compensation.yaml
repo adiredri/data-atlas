@@ -1,0 +1,27 @@
+id: total-compensation
+en: Total compensation (TC)
+he: תגמול כולל (TC)
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 1
+icon: null
+aliases:
+- tc
+- total comp
+short: 'כל מה שמקבלים בשנה: שכר בסיס, בונוס, שווי המניות או האופציות שמבשילות באותה שנה, והטבות. משווים בין הצעות לפי TC ולא לפי שכר הבסיס בלבד.'
+long: null
+example: מועמד למשרת מהנדס דאטה קיבל שתי הצעות. **הילה פרץ** (משאבי אנוש) הראתה לו שאצלנו שכר הבסיס נמוך ב-5,000 ₪ בחודש, אבל ה-TC השנתי גבוה בזכות מענק מניות שמבשיל בארבע שנים, ובטבלת ההשוואה בחר לפי הסכום הכולל.
+example_cast:
+- hila-peretz
+lessons:
+- m44-l5
+see:
+- equity-compensation
+- salary-negotiation
+- offer-letter
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

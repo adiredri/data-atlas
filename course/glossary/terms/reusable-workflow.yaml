@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-19'
+example: שלושה מאגרים של החברה העתיקו את אותם שלבי lint ובדיקות. **איתן קורן** (מהנדס פלטפורמה) כתב workflow אחד עם `workflow_call`, ו**גלי צור** (QA) קראה לו ב-CI של כל מאגר ב-5 שורות.
+example_cast:
+- eitan-koren
+- gali-tzur

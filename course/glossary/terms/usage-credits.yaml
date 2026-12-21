@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: חלון השבוע של **עינב להב** (Scrum Master) נגמר ביום חמישי באמצע ספרינט. היא הפעילה קרדיט שימוש בתקרה שאישרה **טלי רגב** (FinOps), והצוות סיים בלי שיעצור את העבודה ובלי חריגה בתקציב.
+example_cast:
+- einav-lahav
+- tali-regev

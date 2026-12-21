@@ -1,0 +1,28 @@
+id: reserve-duty
+en: Reserve duty
+he: שירות מילואים
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 1
+icon: null
+aliases:
+- miluim
+- מילואים
+short: שירות צבאי שאליו נקראים משוחררי צה"ל, לימים או לשבועות, כמה פעמים בשנה. עובד שנקרא למילואים משוחרר מהעבודה, המעסיק ממשיך לשלם שכר ומקבל החזר מביטוח לאומי, ופיטורים בשל השירות אסורים. הכללים משתנים עם הזמן, ולכן בודקים עדכניים.
+long: null
+example: '**שי כהן** (מהנדס ML) נקרא לשלושה שבועות מילואים באמצע ספרינט. **נדב אשל** (מנהל הנדסה) הוציא את המשימות שלו מהספרינט בישיבת התכנון, ו**הילה פרץ** (משאבי אנוש) טיפלה בבקשה להחזר מביטוח לאומי כך שהמשכורת לא נפגעה.'
+example_cast:
+- shai-cohen
+- nadav-eshel
+- hila-peretz
+lessons: []
+see:
+- notice-period
+- total-compensation
+- probation-period
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

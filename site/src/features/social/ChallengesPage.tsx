@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
+import { useAnimatedNavigate } from '@/app/transition';
 import { CalendarDays, Flag, Send, Swords, Timer } from 'lucide-react';
 import { AppLink, Button, Chip, EmptyState, SegmentedControl, SkeletonBlock, useDevice, useToast } from '@/ui';
 import { FilterSelect } from '@/features/arena/FilterSelect';
@@ -135,7 +136,7 @@ const control = 'h-7 min-w-0 rounded-sm border border-bd bg-s1 px-2 text-sm text
 /** "שליחת אתגר": one row of compact controls (friend, kind) and the problem picker under it. */
 function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
   const { show } = useToast();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const [params] = useSearchParams();
   const wanted = params.get('to')?.toLowerCase();
   const start = [...f.people.values()].find((p) => p.username === wanted && f.lists.friends.includes(p.id))?.id ?? f.lists.friends[0] ?? '';

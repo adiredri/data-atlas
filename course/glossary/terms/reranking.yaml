@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) הוסיף שלב שמדרג מחדש את 20 המועמדים הראשונים ומחזיר חמישה. ה-recall@5 עלה מ-85 ל-93 אחוזים, וזמן התגובה גדל ב-300 אלפיות, ו-**דניאל עופר** (מהנדס SRE) אישר שזה בטווח הסביר.'
+example_cast:
+- ori-segev
+- daniel-ofer

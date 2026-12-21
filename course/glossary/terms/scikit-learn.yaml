@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דנה מזרחי** (מדענית נתונים) הראתה ל-**יונתן רוזן** (אנליסט נתונים) מודל בסיס ב-15 שורות: `train_test_split`, `LogisticRegression` ו-`predict_proba`. יונתן, שרגיל רק ל-SQL, הריץ אותו על הנתונים של הסוכנויות באותו יום.'
+example_cast:
+- dana-mizrahi
+- yonatan-rosen

@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: ב-`pyproject.toml` הוגדר entry point בשם `bronze-job` שמצביע על פונקציה בחבילה. **איתן קורן** (מהנדס פלטפורמה) הפעיל אותו מה-job ב-Databricks בלי נתיב לקובץ, ו**מתן ברק** (מהנדס דאטה) יכול להריץ את אותה פקודה בטרמינל.
+example_cast:
+- eitan-koren
+- matan-barak

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) תייג את ה-commit שנפרס לפני סגירת החודש בתגית `platform-v0.2.0`. **נועה שפירא** (CFO) שאלה אחר כך איזו גרסה חישבה את העמלות של נובמבר, והתגית ענתה על כך בלי לחפש בהיסטוריה.'
+example_cast:
+- eitan-koren
+- noa-shapira

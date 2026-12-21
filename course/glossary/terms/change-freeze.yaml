@@ -1,0 +1,31 @@
+id: change-freeze
+en: Change freeze
+he: הקפאת שינויים
+kind: term
+domains:
+- operations
+- corporate-governance
+tier: 3
+icon: null
+aliases:
+- Code freeze
+- Freeze window
+- Change moratorium
+- הקפאת קוד
+short: תקופה שבה אין שינויים לא קשורים בסביבה, כדי לצמצם משתנים סביב עלייה או סגירת חודש. חריגים עוברים נוהל מסודר.
+example: שלושה ימי עבודה לפני סגירת החודש הכריזה **אורלי שרעבי** (מנהלת תכנית) על הקפאת שינויים בפלטפורמה. **נדב אשל** (מנהל הנדסה) ביקש להכניס שינוי סכמה במערכת המקור, ו**תמר גולדמן** (CTO) דחתה אותו לשבוע הבא. רק תיקוני חירום עוברים בקשה מסודרת.
+example_cast:
+- orly-sharabi
+- nadav-eshel
+- tamar-goldman
+long: null
+lessons:
+- m73-l3
+see:
+- cutover
+- emergency-change
+- change-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

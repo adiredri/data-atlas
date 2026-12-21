@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**טלי רגב** (FinOps) הראתה בסקירת העלויות ש-18% מהחשבון בלי תג `team`. **איתן קורן** (מהנדס פלטפורמה) הוסיף ל-Terraform כלל שמחייב `team` ו-`environment` על כל משאב, כדי שאפשר יהיה לחלק את החשבון בין מוצר הדאטה לפרויקטים אחרים.'
+example_cast:
+- tali-regev
+- eitan-koren

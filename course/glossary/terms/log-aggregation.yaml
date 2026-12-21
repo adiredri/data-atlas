@@ -1,0 +1,32 @@
+id: log-aggregation
+en: Log aggregation
+he: איסוף לוגים מרוכז
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- log aggregator
+- centralized logging
+- log_aggregation
+- לוגים מרכזיים
+- log management
+short: איסוף לוגים מכל המכונות והשירותים למקום אחד שאפשר לחפש בו. בלי זה, בתקלה מחפשים בשרת אחרי שרת, ולוגים של מכונות זמניות נעלמים איתן.
+long: library/log-aggregation.md
+lessons:
+- m80-l1
+see:
+- logging
+- structured-logging
+- log-level
+- otel-collector
+- observability-logs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) ביקש מכל שירות חדש לכתוב לוגים בפורמט JSON עם שם משימה ומזהה ריצה. כש**נדב אשל** (מנהל הנדסה) חיפש שגיאה שחזרה, הוא סינן לפי מזהה הריצה וקיבל את כל המשימות של אותה ריצה בשאילתה אחת, במקום לפתוח שישה חלונות. הנוהל נכנס ל-runbook של הצוות.'
+example_cast:
+- eitan-koren
+- nadav-eshel

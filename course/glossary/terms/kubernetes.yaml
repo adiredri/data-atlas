@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**תמר גולדמן** (CTO) שאלה אם הצינור צריך Kubernetes. **איתן קורן** (מהנדס פלטפורמה) ענה שה-jobs רצים על Databricks serverless, ושרק שירות ה-portal של הסוכנים של צוות הקצה האחורי רץ על אשכול כזה.'
+example_cast:
+- tamar-goldman
+- eitan-koren

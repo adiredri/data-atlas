@@ -24,3 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) כתב ב-`infra/terraform` את ה-Resource Group, את ה-Storage Account עם Data Lake Gen2, את ה-Key Vault ואת ה-workspace של Databricks ב-Azure. **תמר גולדמן** (CTO) אישרה את הכיוון, אבל התשתית עוד לא הופעלה, והפרויקט רץ בינתיים על Free Edition.'
+example_cast:
+- eitan-koren
+- tamar-goldman

@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) ביקש מהסוכן להריץ `ruff check` ו-`pytest tests/unit -q` עד ששניהם עוברים. הסוכן עשה שלושה סיבובים, ו-**גלי צור** (מהנדסת QA) מצאה ב-PR שאין צורך בבדיקה ידנית נוספת.'
+example_cast:
+- matan-barak
+- gali-tzur

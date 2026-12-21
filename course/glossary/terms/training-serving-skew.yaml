@@ -15,3 +15,7 @@ see:
 - mlops
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) גילה שבאימון `chargebacks_90d` חושב ב-pandas בלי ביטולים של יום אחד, ובשירות ב-SQL עם. הציונים בייצור נראו אחרים, ו-**דנה מזרחי** (מדענית נתונים) העבירה את החישוב לפונקציה אחת בשני המקומות.'
+example_cast:
+- shai-cohen
+- dana-mizrahi

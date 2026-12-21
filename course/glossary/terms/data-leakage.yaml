@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: המודל הראשון של **דנה מזרחי** (מדענית נתונים) הגיע ל-AUC של 0.97, ו-**שי כהן** (מהנדס ML) הבחין שהפיצ'ר `chargeback_count_total` כלל החזרים שקרו אחרי נקודת החיתוך. אחרי בנייה מחדש רק עם נתונים שהיו ידועים בזמן ההחלטה הציון ירד ל-0.81, והוא הציון האמיתי.
+example_cast:
+- dana-mizrahi
+- shai-cohen

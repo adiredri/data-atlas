@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עדי וקנין** (מהנדס אבטחה) סקר את התדריך של סשני Claude Code וקבע שהסוכן יקבל קריאה בלבד על `commissions_serving` ויעבוד בענף אישי. **איתן קורן** (מהנדס פלטפורמה) הוסיף שלסוכן אין הרשאת מחיקה ב-`silver`, כך שהנזק הגרוע ביותר הוא PR רע ולא טבלה שנמחקה.'
+example_cast:
+- adi-vaknin
+- eitan-koren

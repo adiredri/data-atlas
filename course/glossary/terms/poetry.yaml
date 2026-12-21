@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: צוות אחד בחברה מפרסם חבילה פנימית ומנהל את התלויות שלה ב-Poetry. **איתן קורן** (מהנדס פלטפורמה) הראה לצוות הדאטה את `poetry.lock`, אבל הוחלט בסקירה להישאר עם `pyproject.toml` ו-`requirements.txt` כפי שהפרויקט עובד היום.
+example_cast:
+- reut-alfasi
+- eitan-koren

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) הצטרף לצוות וקיבל מ-**מתן ברק** (מהנדס דאטה) את הפקודה `git clone` של המאגר. אחרי דקה היו אצלו על המחשב הקוד וכל ההיסטוריה, והוא יכול היה לעבור ל-`commissions_serving` ולראות מי שינה את התצוגות.'
+example_cast:
+- gil-nahum
+- matan-barak

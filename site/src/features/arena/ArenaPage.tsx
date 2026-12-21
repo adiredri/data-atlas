@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Navigate, useSearchParams } from 'react-router';
 import { Cloud, Code2, Database, GitBranch, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
 import { AppLink, Button, cn, EmptyState, IconExpand, ListToolbar, Ltr, Page, PageHeader, ProgressRing, SearchField, SegmentedControl, SkeletonBlock, useDevice } from '@/ui';
 import { ArenaOverview, ArenaWindow, useArenaFilters } from './ArenaWindow';
 import { FilterSheet } from './FilterSheet';
 import { ProblemRow } from './ProblemRow';
-import { loadArenaList, loadTermNames } from './content';
+import { loadArenaList, loadTermNames, peekArenaList } from './content';
+import { firstExercise } from './go';
 import { prefetchPython } from './pythonHost';
 import { useAsync } from './useAsync';
 import { prefetchEngine } from './engineHost';
@@ -30,21 +31,33 @@ export default function ArenaPage() {
 
 function ArenaDesktop() {
   const [filters] = useArenaFilters();
+  const [params] = useSearchParams();
   return (
     <Page kind="split" className="pb-6 lg:pb-0">
       <h1 className="sr-only">זירת התרגול</h1>
-      <ArenaWindow>
-        <ArenaOverview lang={filters.lang} />
-      </ArenaWindow>
+      <ArenaWindow>{params.get('go') === '1' ? <OpenFirst filters={filters} /> : <ArenaOverview lang={filters.lang} />}</ArenaWindow>
     </Page>
   );
+}
+
+/**
+ * A link from the path ("לתרגילים בזירה", `?go=1`) lands here: instead of an empty overview the first exercise that is
+ * still open (else the first one) in the chosen filters opens at once, inside the same window, so going from the path to
+ * an exercise is one continuous move. Only the language and the chapter come from the path; nothing else is filtered.
+ */
+function OpenFirst({ filters }: { filters: Filters }) {
+  const load = useAsync('list:overview', loadArenaList, peekArenaList);
+  const [params] = useSearchParams();
+  if (load.status === 'loading') return <SkeletonBlock lines={6} />;
+  const to = load.status === 'ready' ? firstExercise(`/arena?${params.toString()}`) : undefined;
+  return to ? <Navigate to={to} replace /> : <ArenaOverview lang={filters.lang} />;
 }
 
 function ArenaPhone() {
   const [tick, setTick] = useState(0);
   const [sheet, setSheet] = useState(false);
   const [more, setMore] = useState({ key: '', n: PAGE });
-  const load = useAsync(`list:${tick}`, loadArenaList);
+  const load = useAsync(`list:${tick}`, loadArenaList, peekArenaList);
   const [names, setNames] = useState<Record<string, string>>({});
   const [params, setParams] = useSearchParams();
   const progress = useProgress();

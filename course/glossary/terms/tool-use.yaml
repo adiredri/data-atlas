@@ -23,3 +23,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** (אנליסטית נתונים) שאלה את הסוכן כמה תשלומים עצורים. המודל ביקש להפעיל את הכלי `run_sql`, קיבל 37 שורות והמשיך לענות עליהן, ואת הכלי הפעילה המערכת עם הרשאות מאיה.'
+example_cast:
+- maya-oren

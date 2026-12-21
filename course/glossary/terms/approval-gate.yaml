@@ -20,3 +20,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: לפני שפריסה ל-`prod` יוצאת לדרך, ה-job ממתין ב-Environment בשם `prod` עד ש**תמר גולדמן** (CTO) או **איתן קורן** (מהנדס פלטפורמה) מאשרים אותה. בסקירת התכנון הוסכם ששינוי בחישוב העמלות לא נפרס לייצור בלי עיניים של אדם נוסף.
+example_cast:
+- eitan-koren
+- tamar-goldman

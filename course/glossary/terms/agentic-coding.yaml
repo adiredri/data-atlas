@@ -25,3 +25,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) ביקשה מ-Claude Code להוסיף עמודה ל-`payment_run_summary`. הסוכן קרא את הקוד הקיים, ערך את הטרנספורמציה, הריץ את הבדיקות ופתח PR, ובסקירה שלמחרת עברה **רעות אלפסי** (מובילה טכנית) על ההבדלים לפני המיזוג, כי המפתחת מגדירה מטרה וסוקרת ולא מקלידה את כל השורות.'
+example_cast:
+- hadas-levin
+- reut-alfasi

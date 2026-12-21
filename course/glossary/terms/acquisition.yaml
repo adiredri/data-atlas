@@ -1,0 +1,30 @@
+id: acquisition
+en: Acquisition (M&A)
+he: רכישת חברה (מיזוג ורכישה)
+kind: term
+domains:
+- hi-tech-career
+- funding
+- business
+tier: 2
+icon: null
+aliases:
+- m&a
+- merger
+- רכישה
+short: חברה אחת קונה חברה אחרת, או חלק ממנה. בהייטק זו הדרך הנפוצה ביותר לאקזיט, ועובדי החברה הנרכשת פוגשים אותה דרך חוזה חדש, תקופת הסתגלות ולעיתים הצעת שימור.
+long: null
+example: חברה גדולה ביקשה לרכוש את מוצר העמלות, ו**תמר גולדמן** (CTO) עם **עידו מלכה** (ראש תחום הדאטה) עברו איתה על מצב הדאטה במסגרת due diligence. הם הציגו את חוזי הנתונים ב-`agents.yaml`, ואת רשימת הספקים, ושאלת ההמשך הייתה מה יקרה לצוות אחרי החתימה.
+example_cast:
+- tamar-goldman
+- ido-malka
+lessons:
+- m40-l3
+see:
+- exit
+- equity-compensation
+- startup
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

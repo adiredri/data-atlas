@@ -25,6 +25,13 @@ export interface RouteDef {
    */
   stableKey?: string;
   component: PreloadableRoute<{ params: Params }>;
+  /** data the page needs at once (the arena's list): started with the code when a link to the page is hovered, focused or tapped */
+  warm?: (to: string) => Promise<unknown> | void;
+  /**
+   * A link that names a page by intent (`/arena?go=1`) can say which page it really means, once `warm` has finished and
+   * the data is in memory: the click then goes straight there, so the animation ends on the destination.
+   */
+  resolve?: (to: string) => string | undefined;
 }
 
 export interface Matched {

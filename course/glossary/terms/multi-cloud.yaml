@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: אחרי הצעה מ-AWS, **תמר גולדמן** (CTO) שאלה אם כדאי להפעיל גם ענן שני כדי לא להיות תלויים בספק. **טלי רגב** (FinOps) חישבה שצוות הדאטה לא יכול לתחזק שני סטים של כלים, והוחלט להישאר בענן אחד ולבדוק זאת שוב ב-QBR.
+example_cast:
+- tamar-goldman
+- tali-regev

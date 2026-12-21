@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) רצה לשמור במאגר קובץ דוגמה של 120 MB לבדיקות. **איתן קורן** (מהנדס פלטפורמה) הציע Git LFS, כך שבהיסטוריה נשארת הפניה קטנה והמאגר נשאר מהיר לשכפול.'
+example_cast:
+- matan-barak
+- eitan-koren

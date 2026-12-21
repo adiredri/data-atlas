@@ -507,7 +507,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
 
 export default function LessonPage({ params }: { params: { id?: string } }) {
   const id = params.id ?? '';
-  const res = useAsync(() => content.lesson(id), id);
+  const res = useAsync(() => content.lesson(id), id, () => content.peekLesson(id) ?? undefined);
   if (res.status === 'loading') return <SkeletonBlock lines={8} />;
   if (res.status === 'error')
     return (

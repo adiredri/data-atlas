@@ -1,0 +1,27 @@
+id: angel-investor
+en: Angel investor
+he: משקיע מלאך
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases:
+- angel
+- מלאך
+short: אדם פרטי, לרוב יזם או בכיר לשעבר, שמשקיע מכספו בחברה צעירה תמורת מניות, ולעיתים גם מביא ניסיון וקשרים.
+long: null
+example: משקיע מלאך ותיק מעולם הביטוח שאל בעדכון משקיעים מה שיעור הטעויות בחישוב עמלות. **אדיר** (מנכ"ל) הציג את `reconciliation_report` של **עידו מלכה** (ראש תחום הדאטה), ושיעור הפערים שירד ל-0.4% שכנע את המשקיע להגדיל את ההשקעה.
+example_cast:
+- adir
+- ido-malka
+lessons: []
+see:
+- funding-round
+- startup
+- pre-seed-round
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
