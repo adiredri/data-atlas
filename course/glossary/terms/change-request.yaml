@@ -1,0 +1,31 @@
+id: change-request
+en: Change request
+he: בקשת שינוי
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- CR
+- Change request form
+- טופס שינוי
+short: בקשה כתובה לשנות משהו שכבר אושר, כמו היקף, לוח, תקציב או תכנון, עם נימוק, השפעה על כל אחד מהם, חלופות והחלטה של מי שמוסמך.
+example: '**משה ביטון** (מנהל סוכנויות) ביקש דוח התאמה חודשי למנהלי הסוכנויות. **תומר פישר** (מנהל פרויקט) הגיש בקשת שינוי 007: שלושה ימי עבודה נוספים ו-12 אלף שקל מהרזרבה, בלי לגעת בתאריך העלייה. בוועדת ההיגוי הוחלט לאשר אחרי ש**נועה שפירא** (CFO) אישרה את הסכום, וקו הבסיס של התוכנית התעדכן.'
+example_cast:
+- moshe-biton
+- tomer-fisher
+- noa-shapira
+long: null
+lessons:
+- m75-l14
+see:
+- change-control
+- scope-creep
+- project-plan
+- steering-committee
+- raid-log
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

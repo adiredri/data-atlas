@@ -1,0 +1,84 @@
+id: lib-007
+lang: python
+title_he: הגרסה האחרונה לכל תשלום
+difficulty: hard
+topics:
+- polars-expression
+- deduplication
+- 'null'
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  import polars as pl
+
+  events = pl.DataFrame({
+      "payment_id": ["P01", "P01", "P01", "P02", "P02", "P03", "P03"],
+      "version": [1, 2, 3, 1, 2, 1, 2],
+      "updated_at": ["2026-01-05", "2026-01-09", "2026-01-09", "2026-01-07", None, "2026-01-08", "2026-01-08"],
+      "amt": [100.0, 110.0, 115.0, 200.0, 250.0, 300.0, 310.0],
+  })
+starter: |
+  # events: payment_id, version, updated_at (טקסט ISO, לפעמים חסר), amt
+  result = ...
+prompt: 'השאירו לכל `payment_id` שורה אחת: זו עם `updated_at` המאוחר ביותר. בתיקו ב-`updated_at` בוחרים
+  את ה-`version` הגבוה, ו-`updated_at` חסר נחשב הכי ישן. החזירו רשימת מילונים עם `payment_id`, `version`,
+  `amt`, ממוינת לפי `payment_id`.'
+hints:
+- מיינו כך שהשורה הרצויה תהיה אחרונה בכל קבוצה, ואז `unique` עם `keep="last"`.
+- המיון לפי `["payment_id", "updated_at", "version"]` מטפל בתיקו, ו-`null` ממוין בתחילה (הכי ישן) כברירת
+  מחדל.
+- 'הצורה: `events.sort("payment_id", "updated_at", "version").unique(subset="payment_id", keep="last",
+  maintain_order=True)`'
+solution: |
+  latest = (
+      events.sort("payment_id", "updated_at", "version")
+      .unique(subset="payment_id", keep="last", maintain_order=True)
+  )
+  result = latest.select("payment_id", "version", "amt").sort("payment_id").to_dicts()
+expected:
+  columns:
+  - payment_id
+  - version
+  - amt
+  rows:
+  - - P01
+    - 3
+    - 115.0
+  - - P02
+    - 1
+    - 200.0
+  - - P03
+    - 2
+    - 310.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: payment_id
+    key: P02
+    col: version
+    equals: 2
+  message_he: '`updated_at` חסר צריך להיחשב הכי ישן, ולכן גרסה 2 של P02 לא מנצחת. בדקו איפה `null` ממוין.'
+- when:
+    type: cell
+    key_col: payment_id
+    key: P01
+    col: version
+    equals: 2
+  message_he: 'בתיקו ב-`updated_at` צריך לבחור את ה-`version` הגבוה: הוסיפו אותו למיון.'
+explanation: '`unique(keep="last")` שומר את השורה האחרונה בסדר הנוכחי, ולכן הטריק הוא למיין קודם כך שהשורה
+  הרצויה אחרונה. תיקו ב-`updated_at` חייב מפתח שובר שוויון (כאן `version`), אחרת התוצאה תלויה בסדר הקלט
+  והיא לא דטרמיניסטית. ו-`null` ב-`updated_at` הוא מקרה קצה: ברירת המחדל של Polars מציבה אותו בתחילה,
+  כלומר הכי ישן, וזה בדיוק מה שהדרישה אומרת. בצינור אמיתי אותו דבר נעשה עם `row_number` מעל חלון, וזו
+  שאלת הראיון הקלאסית של dedupe.'
+interviewer_checks: בודקים שהמועמד מגדיר שובר שוויון מפורש, מטפל ב-`null`, ויודע לבטא את אותו רעיון עם
+  `over` או עם `row_number`.
+lessons:
+- m37-l3
+- m37-l2
+verified: '2026-12-21'
+status: ready

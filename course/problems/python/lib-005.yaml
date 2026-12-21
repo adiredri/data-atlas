@@ -1,0 +1,74 @@
+id: lib-005
+lang: python
+title_he: 'עמלה לפי סוג עסקה: עמודות קבועות'
+difficulty: medium
+topics:
+- polars-expression
+- pivot
+- group-by
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import polars as pl
+
+  tx = pl.DataFrame({
+      "agent_id": ["A01", "A01", "A02", "A03", "A03"],
+      "ttype": ["new_business", "renewal", "new_business", "renewal", "renewal"],
+      "amt": [1000.0, 200.0, 800.0, 150.0, 50.0],
+  })
+  TYPES = ["new_business", "renewal", "override"]
+starter: |
+  # tx: agent_id, ttype, amt. TYPES: שלושת סוגי העסקה שהדוח חייב להציג
+  result = ...
+prompt: 'הפכו את הטבלה הארוכה לרחבה: שורה לכל סוכן, ועמודה לכל סוג מ-`TYPES` עם סכום `amt` של אותו סוג
+  (0.0 כשאין). העמודה `override` חייבת להופיע גם אם אין אף עסקה כזו בנתונים. החזירו רשימת מילונים עם `agent_id`
+  ואז שלוש העמודות, ממוינת לפי `agent_id`.'
+hints:
+- דוח עם עמודות קבועות לא יכול להסתמך על מה שקיים בנתונים של החודש.
+- '`pivot` יוצר רק עמודות לערכים שמופיעים. במקומו אפשר סכום מותנה: `pl.col("amt").filter(pl.col("ttype")
+  == t).sum()`.'
+- 'בנו רשימת ביטויים: `[pl.col("amt").filter(pl.col("ttype") == t).sum().alias(t) for t in TYPES]` והעבירו
+  ל-`agg`.'
+solution: |
+  exprs = [pl.col("amt").filter(pl.col("ttype") == t).sum().alias(t) for t in TYPES]
+  result = tx.group_by("agent_id").agg(exprs).sort("agent_id").to_dicts()
+expected:
+  columns:
+  - agent_id
+  - new_business
+  - renewal
+  - override
+  rows:
+  - - A01
+    - 1000.0
+    - 200.0
+    - 0.0
+  - - A02
+    - 800.0
+    - 0.0
+    - 0.0
+  - - A03
+    - 0.0
+    - 200.0
+    - 0.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: columns_missing
+    names:
+    - override
+  message_he: 'העמודה `override` חסרה: `pivot` יוצר רק עמודות לערכים שמופיעים בנתונים. סכום מותנה לכל
+    סוג ברשימה נותן עמודות קבועות.'
+explanation: 'דוח שהעמודות שלו תלויות בנתונים של החודש נשבר כשסוג עסקה לא מופיע: העמודה נעלמת וקוד במורד
+  הזרם נכשל. סכום מותנה (`filter` בתוך הביטוי) מגדיר את העמודות בקוד, וסכום של קבוצה ריקה הוא 0.0, ולכן
+  אין צורך ב-`fill_null`. זו אותה סיבה שבצינור של הפרויקט `pivot` מקבל רשימה מפורשת של ערכים. `pivot`
+  נשאר מתאים לחקירה, כשהעמודות לא צריכות להיות חוזה.'
+interviewer_checks: בודקים שהמועמד מבין ש-pivot יוצר עמודות דינמיות, ושדוחות וחוזי נתונים דורשים סכמה
+  קבועה.
+lessons:
+- m37-l2
+verified: '2026-12-21'
+status: ready
