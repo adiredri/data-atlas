@@ -1,0 +1,24 @@
+id: president-role
+en: President
+he: נשיא החברה
+kind: role
+domains:
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- president
+short: 'נשיא החברה: תפקיד בכיר שמשתנה בין חברות, לפעמים הכוונה לאחראי תפעולי ולפעמים לתפקיד מקביל למנכ"ל.'
+long: null
+lessons: []
+see:
+- executive-committee
+- managing-director
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בחברת האם בארה"ב יש President שאחראי על התפעול ו-CEO שאחראי על האסטרטגיה. **אדיר** הסביר ל-**נועה שפירא** שבישראל התפקיד המקביל הוא לרוב המנכ"ל.
+example_cast:
+- adir
+- noa-shapira

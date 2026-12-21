@@ -1,0 +1,23 @@
+id: channel-partner
+en: Channel partner
+he: שותף ערוץ
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- channel partners
+short: שותף עסקי חיצוני שמוכר או מפיץ את מוצרי החברה בתמורה לעמלה או לרווח מהעסקה.
+long: null
+lessons: []
+see:
+- distribution-channel
+- agent-distribution
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**משה ביטון** (מנהל סוכנויות) חתם עם סוכנות ביטוח אזורית כשותף ערוץ: היא מוכרת פוליסות של החברה ומקבלת עמלה לפי הדרגה. `dim_agency` מתעדכן והוא מופיע בדוח המכירות של ה-QBR.'
+example_cast:
+- moshe-biton

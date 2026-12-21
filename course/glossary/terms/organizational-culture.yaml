@@ -1,0 +1,24 @@
+id: organizational-culture
+en: Organizational culture
+he: תרבות ארגונית
+kind: term
+domains:
+- leadership
+tier: 1
+icon: null
+aliases:
+- company culture
+short: הערכים, הנורמות וההתנהגויות הלא-כתובות שקובעות איך אנשים עובדים יחד בארגון.
+long: null
+lessons: []
+see:
+- psychological-safety
+- team-charter
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-Data Atlas אומרים שמי שמגלה טעות בטבלת Gold מדווח מיד לערוץ הצוות, בלי לחכות למישהו אחר. **קרן חזן** (חשבת עמלות) מצאה פער בדוח ההתאמה, כתבה בערוץ וקיבלה תגובה מ-**מתן ברק** בתוך שעה.
+example_cast:
+- keren-hazan
+- matan-barak

@@ -1,0 +1,23 @@
+id: executive-vice-president
+en: Executive vice president (EVP)
+he: סמנכ"ל בכיר (EVP)
+kind: role
+domains:
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- EVP
+short: תואר בכיר מאוד שמשמש בחברות רבות לחבר הנהלה שמנהל חטיבה גדולה, מעל SVP.
+long: null
+lessons: []
+see:
+- senior-vice-president
+- executive-committee
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בחברת האם של הקבוצה מונה EVP לתחום הביטוח הכללי. **נועה שפירא** הסבירה בסקירת ה-QBR שה-EVP מדווח למנכ"ל וקובע את יעדי החטיבה.
+example_cast:
+- noa-shapira
