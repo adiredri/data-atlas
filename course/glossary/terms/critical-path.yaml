@@ -1,0 +1,24 @@
+id: critical-path
+en: Critical path
+he: נתיב קריטי
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- CPM
+- critical path method
+short: הרצף הארוך ביותר של משימות תלויות בפרויקט. הוא קובע את מועד הסיום המוקדם, ולכל משימה בו פער (float) אפס, ולכן עיכוב בה מזיז את הסיום.
+long: null
+lessons:
+- m57-l2
+see:
+- gantt-chart
+- wbs
+- task-dependency
+- dag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
