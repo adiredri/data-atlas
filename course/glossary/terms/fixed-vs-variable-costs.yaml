@@ -13,7 +13,8 @@ aliases:
 - variable costs
 short: עלויות קבועות לא משתנות עם היקף הפעילות (שכר דירה, רישיונות), ועלויות משתנות גדלות איתו (עמלות, עלות עיבוד). ההבחנה מכתיבה את נקודת האיזון ואת הגמישות.
 long: null
-lessons: []
+lessons:
+- m66-l1
 see:
 - break-even-analysis
 - contribution-margin

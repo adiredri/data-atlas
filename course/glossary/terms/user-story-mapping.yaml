@@ -1,0 +1,30 @@
+id: user-story-mapping
+en: User story mapping
+he: מיפוי סיפורי משתמש
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- story mapping
+- story map
+- מפת סיפורים
+short: 'סדנה שבה מציירים על לוח את מסע המשתמש: פעילויות גדולות למעלה כעמוד שדרה, צעדים מתחתיהן, ופרוסות אופקיות לשחרורים. הפרוסה הראשונה היא שלד שעובר מקצה לקצה.'
+long: null
+lessons:
+- m69-l1
+see:
+- user-story
+- moscow
+- mvp
+- product-discovery
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאור פרץ** (מנהל מוצר נתונים) הוביל סדנה על מסע הסוכן בפורטל: עמוד השדרה כלל ארבע פעילויות (כניסה, צפייה בתקופה, הבנת ניכויים וערעור). **מיכל רון** (מנהלת מוצר) חתכה את הפרוסה הראשונה לשלד שעובר מקצה לקצה, ו**הילה פרידמן** (נציגת תמיכה) הוסיפה שתי פעילויות שהצוות לא חשב עליהן.'
+example_cast:
+- lior-peretz
+- michal-ron
+- hila-friedman

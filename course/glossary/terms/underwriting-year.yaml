@@ -12,7 +12,8 @@ aliases:
 - policy year
 short: קיבוץ של פוליסות ותביעות לפי השנה שבה הפוליסה נחתמה. שונה משנת האירוע, ומשמש בעיקר בביטוח משנה.
 long: null
-lessons: []
+lessons:
+- m19-l9
 see:
 - accident-year
 - reinsurance-treaty

@@ -12,7 +12,8 @@ aliases:
 - credibility
 short: שיטה שמחליטה כמה משקל לתת לניסיון של מבוטח או קבוצה קטנה, ולכמה להסתמך על נתוני הענף, לפי כמות הנתונים. ככל שיש יותר נתונים, האמינות גבוהה.
 long: null
-lessons: []
+lessons:
+- m19-l7
 see:
 - experience-rating
 - glm-pricing

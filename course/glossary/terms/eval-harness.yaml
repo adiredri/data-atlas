@@ -1,0 +1,31 @@
+id: eval-harness
+en: Evaluation harness
+he: תשתית הערכה
+kind: term
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- evaluation harness
+- eval framework
+- eval runner
+short: הקוד שמריץ מערכת AI על סט דוגמאות, מפעיל בודקים (קוד, התאמה למקור, שופט LLM), מחשב מדדים ומשווה בין גרסאות. הוא מה שהופך "נראה טוב" להחלטה, ונכנס ל-CI כדי לחסום שחרור שמדרדר איכות.
+long: null
+lessons:
+- m71-l3
+see:
+- evals
+- golden-dataset
+- llm-as-judge
+- ci-cd
+- llm-observability
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) הרחיב בדיקה שמחשבת recall@3 לכלי שמריץ 150 שאלות, שומר כל תשובה עם גרסת הפרומפט ומדפיס טבלת שינוי מול הגרסה הקודמת. **מתן ברק** (מהנדס דאטה) חיבר אותו לצנרת ה-CI, כך ש-Pull Request שמוריד את הציון מתחת לסף נכשל עם דוח של השאלות שהידרדרו.'
+example_cast:
+- ori-segev
+- matan-barak

@@ -13,7 +13,8 @@ aliases:
 - experience modification
 short: התאמת הפרמיה של מבוטח או קבוצה לפי היסטוריית התביעות שלהם עצמם, ולא רק לפי ממוצעי שוק. מחליף חלק מהתמחור הכללי.
 long: null
-lessons: []
+lessons:
+- m19-l8
 see:
 - credibility-theory
 - loss-ratio

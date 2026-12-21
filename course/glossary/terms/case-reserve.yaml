@@ -13,7 +13,8 @@ aliases:
 - רזרבת תביעה
 short: הסכום שמבטחת מפרישה לתביעה מסוימת שדווחה אך טרם שולמה במלואה, לפי מה שידוע על המקרה. מתעדכן כשמגיע מידע חדש.
 long: null
-lessons: []
+lessons:
+- m19-l7
 see:
 - ibnr
 - technical-reserves
