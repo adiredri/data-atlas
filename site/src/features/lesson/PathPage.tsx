@@ -1,13 +1,13 @@
 import { useBarTitle } from '@/app/barTitle';
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Navigate, useSearchParams } from 'react-router';
 import { Map as MapIcon } from 'lucide-react';
 import { AppLink, Button, EmptyState, IconForward, IsoNode, PhoneNavBar, ProgressRing, SkeletonBlock, useDevice } from '@/ui';
 import { Surface, Tile } from '@/ui/kit';
 import { ROLE_TRACKS } from './curriculum';
 import { content } from './content';
 import { useAsync } from './hooks';
-import { lessonSequence, mergeModules, orderForTrack, weightFor, type PathModule } from './order';
+import { isOffPath, lessonSequence, mergeModules, orderForTrack, weightFor, type PathModule } from './order';
 import { buildColumns } from './pathMap';
 import { PathDesktop } from './PathDesktop';
 import { LessonList, RoleMenu, StageTimeline, visOf } from './PathMapView';
@@ -69,6 +69,10 @@ export default function PathPage({ params }: { params: { module?: string } }) {
         action={<Button onClick={() => location.reload()}>נסה שוב</Button>}
       />
     );
+
+  // a SQL or Python academy chapter has no page on the path map: an old or shared /path/m36 link opens its academy
+  const academyChapter = params.module ? res.data.find((m) => m.id === params.module && isOffPath(m)) : undefined;
+  if (academyChapter?.academy) return <Navigate to={`/path?t=${academyChapter.academy}`} replace />;
 
   if (params.module && !modules.some((m) => m.id === params.module))
     return (

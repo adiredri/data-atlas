@@ -1,6 +1,7 @@
 id: m32
 order: 112
 stage: ingestion
+academy: python
 coverage: part
 title_he: קבצים, פורמטים ו-API
 title_en: Files, formats and APIs

@@ -1,6 +1,7 @@
 id: m31
 order: 111
 stage: processing
+academy: python
 coverage: part
 title_he: Python מעבר לבסיס
 title_en: Beyond the basics

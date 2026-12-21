@@ -1,6 +1,7 @@
 id: m38
 order: 118
 stage: processing
+academy: python
 coverage: theory
 title_he: 'פייתון לתשתית: SQLAlchemy, API במקביליות ו-asyncio'
 title_en: 'Python for infrastructure: SQLAlchemy, API clients and concurrency'
