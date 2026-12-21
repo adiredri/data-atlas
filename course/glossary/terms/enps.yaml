@@ -12,7 +12,8 @@ aliases:
 - מדד המלצה של עובדים
 short: 'מדד שמודד אם עובדים ימליצו על הארגון כמקום עבודה, בדרך כלל בסולם 0 עד 10: מקדמים פחות מבקרים. נע בין 100- ל-100.'
 long: null
-lessons: []
+lessons:
+- m67-l4
 see:
 - employee-turnover
 - net-promoter-score-trend

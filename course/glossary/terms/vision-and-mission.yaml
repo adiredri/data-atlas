@@ -12,7 +12,8 @@ aliases:
 - Mission
 short: החזון הוא התמונה העתידית שהארגון שואף אליה, והשליחות היא הסיבה לקיומו והדרך שבה הוא פועל היום. שניהם מכוונים החלטות בלי לפרט משימות.
 long: null
-lessons: []
+lessons:
+- m67-l3
 see:
 - strategic-alignment
 - strategy-document

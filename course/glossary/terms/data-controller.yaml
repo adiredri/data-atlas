@@ -1,0 +1,30 @@
+id: data-controller
+en: Data controller
+he: בעל מאגר (Data Controller)
+kind: term
+domains:
+- security
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- controller
+- בעל מאגר
+- בעל המאגר
+short: מי שמחליט למה ואיך מעבדים נתונים אישיים. בעל המאגר נושא באחריות מול נושאי המידע ומול הרגולטור, גם כשהעיבוד נעשה אצל ספק.
+example: בישיבת מועצת ממשל הנתונים אישרה **חן אביטל** (ממונת הגנת הפרטיות) שהחברה היא בעלת המאגר של נתוני הסוכנים. לכן כשסוכן ביקש לתקן שם שגוי, **שני אזולאי** (דאטה סטיוארד) טיפלה בבקשה ולא ספק התוכנה שמריץ את הדוחות.
+example_cast:
+- hen-avital
+- shani-azulay
+long: null
+lessons:
+- m68-l1
+see:
+- data-processor
+- data-sharing-agreement
+- dpo
+- israeli-privacy-law
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -13,6 +13,7 @@ aliases:
 short: 'מסגרת ניהול: יעד שאפתני אחד (Objective) ועוד כמה תוצאות מדידות (Key Results) שמראות אם הושג. נפוצה בצוותי מוצר ונתונים.'
 long: null
 lessons:
+- m67-l4
 - m40-l5
 see:
 - kpi
