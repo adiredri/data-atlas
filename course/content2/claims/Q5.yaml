@@ -1,0 +1,9 @@
+# Term claims of thread Q5. Only this thread creates these terms (see course/content2/README.md).
+thread: Q5
+scope: Cloud simulator terms (IAM evaluator, CIDR planner, cost estimator, manifest validator)
+modules: [glossary]
+terms:
+  - {id: policy-evaluation-logic, en: Policy evaluation logic, he: לוגיקת הערכת מדיניות, domain: security}
+  - {id: explicit-deny, en: Explicit deny, he: דחייה מפורשת, domain: security}
+  - {id: kubernetes-manifest, en: Kubernetes manifest, he: מניפסט של Kubernetes, domain: devops}
+  - {id: infrastructure-plan, en: Infrastructure plan (terraform plan), he: תוכנית תשתית, domain: devops}
