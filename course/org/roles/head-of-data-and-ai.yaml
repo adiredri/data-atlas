@@ -39,3 +39,4 @@ questions:
   hint: לבדוק אם האיכות והממשל מוכנים, כי AI על נתונים לא אמינים רק מכפיל את הבעיה.
 repo_hint: 'בפרויקט: ראש הדאטה הוא `ido-malka`. זה התפקיד המורחב שלו בחברה גדולה יותר.'
 status: ready
+term: head-of-data-and-ai

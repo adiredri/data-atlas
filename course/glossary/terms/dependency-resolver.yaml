@@ -1,0 +1,33 @@
+id: dependency-resolver
+en: Dependency resolver
+he: פותר תלויות
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- resolver
+- pip resolver
+- dependency resolution
+- פתרון תלויות
+short: רכיב שמקבל את התלויות שחבילות מצהירות עליהן ובוחר גרסה לכל חבילה כך שכל האילוצים מתקיימים יחד.
+  כשאין צירוף כזה הוא נכשל או משדרג חבילה שלא התכוונתם לגעת בה.
+long: null
+lessons:
+- m62-l1
+see:
+- dependency-conflict
+- dependency-pinning
+- dependency-management
+- uv
+- python-wheel
+status: ready
+verified: '2026-12-21'
+example: 'הפריסה הראשונה ל-Databricks נכשלה כי ה-wheel הצהיר על `numpy>=1.24`, ו-pip שדרג את numpy של
+  הסביבה ושבר את pandas שבנוי מולו. **איתן קורן** (מהנדס פלטפורמה) תיעד את זה ב-ADR 0011: בלי חסמים תחתונים
+  על ספריות שהסביבה מספקת, כדי שהפותר ישאיר אותן כמו שהן. **מתן ברק** (מהנדס דאטה) הוסיף שב-CI זה לא הופיע,
+  כי שם pip מתקין את שתיהן יחד.'
+example_cast:
+- eitan-koren
+- matan-barak

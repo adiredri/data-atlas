@@ -1,0 +1,35 @@
+id: change-fatigue
+en: Change fatigue
+he: עייפות משינויים
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- change saturation
+- initiative fatigue
+- change overload
+- שחיקה משינויים
+- עומס שינויים
+- change_fatigue
+short: מצב שבו עובדים נשחקים מרצף שינויים תכוף בכלים, בתהליכים ובמבנה, ולכן מתנגדים, מאטים או מתעלמים גם משינוי טוב. מזהים אותו בירידה באימוץ, בעלייה בפניות תמיכה ובדחיות חוזרות של הדרכות.
+long: null
+lessons:
+- m76-l6
+see:
+- change-management
+- adoption-rate
+- stakeholder-analysis
+- communication-plan
+- lessons-learned
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי שלושה שינויים בשנה אחת (קובצי אקסל חדשים, תהליך סגירה חדש ודוח התאמה חדש) מראה **גיל נחום** (מפתח BI) שרק 41 אחוז מצוות הכספים פתחו את הדוח החדש בחודש האחרון. **אלון דגן** (PMO) הציע לדחות את ההחלפה הבאה בחודשיים, ו**הילה פרץ** (גיוס ופיתוח) הוסיפה הדרכה קצרה בתוך שעות העבודה. הנתון נכנס לסקירת הספרינט כמדד אימוץ, ולא כבעיה של המשתמשים.
+example_cast:
+- gil-nahum
+- alon-dagan
+- hila-peretz

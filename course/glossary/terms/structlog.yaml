@@ -1,0 +1,29 @@
+id: structlog
+en: structlog
+he: structlog
+kind: tool
+domains:
+- languages
+tier: 3
+icon: null
+aliases:
+- structured logging library
+- structlog python
+short: 'ספריית פייתון לרישום מובנה: כל אירוע הוא שם עם שדות, ושרשרת מעבדים מוסיפה הקשר, מסתירה מידע רגיש
+  ומרנדרת ל-JSON. בפרויקט אין structlog, ההדפסות הן `print` והתוצאות נכתבות ל-`_dq_log`.'
+long: null
+lessons:
+- m62-l5
+see:
+- structured-logging
+- logging
+- log-processor
+- pydantic-settings
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (איש DevOps) ביקש בתחקיר תקלה שכל שורת לוג תכלול את `run_id`, כדי לשייך שורות
+  לאותה ריצה של 20:00. **מתן ברק** (מהנדס דאטה) הראה ש-`bind(run_id=...)` ב-structlog מוסיף את השדה לכל
+  אירוע בלי להעביר אותו ידנית, ושכ-25 קריאות `print` שיש היום בקוד לא נושאות אותו. ההצעה נרשמה בבקלוג.'
+example_cast:
+- daniel-ofer
+- matan-barak

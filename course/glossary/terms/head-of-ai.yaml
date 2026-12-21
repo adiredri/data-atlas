@@ -1,0 +1,32 @@
+id: head-of-ai
+en: Head of AI
+he: ראש תחום AI
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- ראש/ת תחום AI
+- AI lead
+- מנהל תחום AI
+short: 'מוביל את יכולות ה-AI בארגון: אסטרטגיה, צוות, פלטפורמה ובקרה. מחליט אילו שימושים בונים ואילו קונים, ומחזיק את ממשל ה-AI מול אבטחה, פרטיות וכספים.'
+long: null
+lessons:
+- m73-l8
+see:
+- head-of-data
+- ai-project-manager
+- ai-governance
+- model-risk
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני שעוזר ההסברים לסוכנים עבר מפיילוט לשימוש רחב, ראש תחום ה-AI כינס ועדת ממשל AI עם **אורי שגב** (ארכיטקט AI), **יעל דיין** (CISO) ו**חן אביטל** (DPO). הוא אישר את ההרחבה רק אחרי שהוצגו תוכנית הערכה עם סף איכות ויומן סיכונים עם מתג כיבוי, ואת העלות החודשית הציג ל**נועה שפירא** (CFO) כשורה אחת.
+example_cast:
+- ori-segev
+- yael-dayan
+- hen-avital
+- noa-shapira
