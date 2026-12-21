@@ -115,8 +115,8 @@ export function CloudView({ view }: { view: View }) {
           </div>
           <ProgressBar value={Math.min(100, Math.round(view.used_pct))} label="ניצול הרשת" />
           <Table label="תתי-רשתות" head={['שם', 'CIDR', 'טווח', 'כתובות', 'שמישות', 'נדרשות']}>
-            {view.rows.map((r) => (
-              <tr key={`${r.name}-${r.cidr}`}>
+            {view.rows.map((r, i) => (
+              <tr key={`${r.name}-${r.cidr}-${i}`}>
                 <Td>
                   {r.name} {!r.ok && <Badge tone="bad">בעיה</Badge>}
                 </Td>
@@ -141,8 +141,8 @@ export function CloudView({ view }: { view: View }) {
         <div className="grid gap-2">
           <p className="m-0 rounded-md border border-bd bg-s2 p-2 text-xs text-t2">המחירים כאן להמחשה בלבד. הם לא מחירון אמיתי של אף ספק, ובמציאות בודקים במחשבון הרשמי.</p>
           <Table label="חישוב עלות חודשית" head={['פריט', 'כמות', 'תמחור', 'לחודש']}>
-            {view.rows.map((r) => (
-              <tr key={r.sku}>
+            {view.rows.map((r, i) => (
+              <tr key={`${r.sku}-${i}`}>
                 <Td>
                   {r.label}{' '}
                   <span className="text-t2">
@@ -191,8 +191,8 @@ export function CloudView({ view }: { view: View }) {
         <p className="m-0 text-sm text-t2">לא נמצאו אובייקטים.</p>
       ) : (
         <Table label="אובייקטים במניפסט" head={['אובייקט', 'סוג', 'הערות']}>
-          {view.objects.map((o) => (
-            <tr key={o.ref}>
+          {view.objects.map((o, i) => (
+            <tr key={`${o.ref}-${i}`}>
               <Td mono>
                 <bdi dir="ltr">{o.name}</bdi>
               </Td>
