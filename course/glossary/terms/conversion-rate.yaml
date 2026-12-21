@@ -10,7 +10,8 @@ aliases:
 - conversion
 short: אחוז המשתמשים שביצעו פעולה רצויה מתוך מי שהגיע לשלב מסוים, למשל ליד שהפך ללקוח.
 long: null
-lessons: []
+lessons:
+- m72-l6
 see:
 - sales-funnel
 - kpi

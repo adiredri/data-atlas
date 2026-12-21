@@ -12,7 +12,8 @@ aliases:
 - general counsel
 short: 'יועץ משפטי ראשי: אחראי על החוזים, הרגולציה, ההגנה על הארגון והייעוץ המשפטי להנהלה.'
 long: null
-lessons: []
+lessons:
+- m72-l8
 see:
 - compliance-officer
 - governance-council

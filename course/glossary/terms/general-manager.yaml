@@ -10,7 +10,8 @@ aliases:
 - GM
 short: מנהל קו עסקים או יחידה עצמאית שאחראי על הרווח וההפסד שלה ופועל כמעט כמנכ"ל קטן.
 long: null
-lessons: []
+lessons:
+- m72-l9
 see:
 - pnl-owner
 - business-unit-head

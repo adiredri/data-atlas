@@ -11,7 +11,8 @@ aliases:
 - chief information officer
 short: 'סמנכ"ל מערכות מידע: אחראי על תשתיות ה-IT הארגוניות, המערכות העסקיות והאבטחה התפעולית שלהן.'
 long: null
-lessons: []
+lessons:
+- m72-l5
 see:
 - cto
 - ciso
