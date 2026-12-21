@@ -14,3 +14,8 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: "סקריפט של **מתן ברק** (מהנדס דאטה) קיבל נתיב `abfss://lakehouse@account.dfs.core.windows.net/bronze` והשתמש ב-`os.path.exists`, והתוצאה הייתה שקרית. **איתן קורן** (מהנדס פלטפורמה) הסביר שזו כתובת באחסון ענן ולא נתיב בדיסק. התיקון היה לקרוא דרך Spark. **רעות אלפסי** (ראש צוות טכני) הוסיפה את הכלל לרשימת סקירת הקוד."
+example_cast:
+- eitan-koren
+- matan-barak
+- reut-alfasi

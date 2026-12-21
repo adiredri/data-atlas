@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**ליהי פלד** (מפתחת Backend) הציעה שאירועי התשלום יישלחו לתור כקבצי Avro עם הסכמה בתוך הקובץ ולא כ-JSON. **הדס לוין** (מהנדסת דאטה) התלהבה מהקומפקטיות, אבל ציינה שהפלטפורמה קולטת היום JSON Lines ושהמעבר דורש שינוי בחוזה `payment_events`. הם הסכימו להתחיל במקור אחד ולבדוק את הגודל לפני שמרחיבים."
+example_cast:
+- hadas-levin
+- lihi-peled

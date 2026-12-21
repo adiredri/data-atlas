@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "בסגירת חודש גילה **אבי טל** (בקר) שמישהו תיקן נתון ב-`fact_payments` אחרי שהדוח נשלח, והמספרים כבר לא מתאימים. **מתן ברק** (מהנדס דאטה) הריץ `VERSION AS OF 12` וקרא את הטבלה כפי שהייתה בזמן הדוח. ההפרש היה 7,800 שקלים, ותועד בפגישה עם הכספים."
+example_cast:
+- avi-tal
+- matan-barak

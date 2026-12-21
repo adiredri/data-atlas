@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**אבי טל** רצה שרישום התשלום והרישום בספר הכספים יתבצעו יחד או לא בכלל. **נדב אשל** הסביר בסקירת תכנון שהתחייבות דו-שלבית נתקעת אם המתאם נופל, ולכן הצוות בחר בתיבת יוצאים ובהתאמה יומית ב-`reconciliation_report`. אבי קיבל הבטחה שפער יתגלה תוך יום.'
+example_cast:
+- avi-tal
+- nadav-eshel

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** ביקש את התשלום האחרון של כל סוכן. **מאיה אורן** כתבה `QUALIFY ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY paid_at DESC) = 1` ב-Databricks SQL, בלי תת-שאילתה. התוצאה כוללת שורה אחת לסוכן, והשאילתה קצרה בחצי.'
+example_cast:
+- gil-nahum
+- maya-oren

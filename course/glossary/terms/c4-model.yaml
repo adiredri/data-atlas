@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**ליאת בן־דוד** הכינה לסקירת התכנון שני תרשימים של אותה מערכת. ברמה הראשונה יש קופסה אחת של הפלטפורמה וסביבה ארבעה מקורות וצרכנים, וברמת ה-containers מופיעים ה-Jobs, טבלאות ה-Delta וה-serving views. **תמר גולדמן** (CTO) אמרה שהרמה הראשונה מספיקה להנהלה, ובקשה ללכת לרמה השנייה רק על החלק של ה-CDC.'
+example_cast:
+- liat-ben-david
+- tamar-goldman

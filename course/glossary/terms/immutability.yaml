@@ -20,3 +20,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יונתן רוזן** שמר סכומים לפי סוכן ותקופה במילון, עם מפתח מהצורה `(agent_id, pay_period)`. **דנה מזרחי** ציינה בסקירה שרק tuple יכול להיות מפתח, כי הוא בלתי ניתן לשינוי, ורשימה לא תתאים. כשרצה לשנות את התקופה בטעות, הקוד נכשל מיד ולא הפיק מספרים שגויים.'
+example_cast:
+- yonatan-rosen
+- dana-mizrahi

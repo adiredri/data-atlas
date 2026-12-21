@@ -18,3 +18,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בבדיקת האיכות של דרגות הסוכנים הגדירה **שני אזולאי** `in_set` עם הקבוצה Bronze, Silver, Gold ו-Platinum. **הדס לוין** ראתה בריצת הלילה ערך חדש, Diamond, והוא נשלח להסגר עם הסיבה "ערך לא מוכר". כך מישהו בדק עם צוות המכירות אם נוספה דרגה, לפני שהיא הגיעה ל-Gold.'
+example_cast:
+- shani-azulay
+- hadas-levin

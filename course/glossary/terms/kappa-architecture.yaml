@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'כשהציעה **הדס לוין** נתיב זרימה לאירועי התשלום, שאלה **ליאת בן־דוד** איך מעבדים מחדש יום שבו התגלה באג. הדס אמרה שב-Kappa משמיעים שוב את הלוג, כל עוד הוא שומר מספיק היסטוריה. ליאת הזכירה שהפלטפורמה כבר עושה דבר דומה עם Job ה-backfill שמריץ ימים מהעבר.'
+example_cast:
+- hadas-levin
+- liat-ben-david

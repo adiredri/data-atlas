@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'אצל סוכנים בלי upline העמודה `upline_agent_id` ריקה. **עומרי קפלן** שאל למה הם לא מקבלים גרסה חדשה בכל ריצה, ו**מתן ברק** הראה ב-`delta_helpers.py` שזיהוי שינוי נעשה עם השוואה בטוחה ל-NULL של Spark, האופרטור שמחזיר אמת כששני הצדדים ריקים. השוואה רגילה בין שני NULL לא היתה מחזירה אמת, והסוכנים האלה היו נראים כמשתנים כל לילה.'
+example_cast:
+- omri-kaplan
+- matan-barak

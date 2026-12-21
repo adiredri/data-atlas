@@ -23,3 +23,8 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "ב-Gold נבנתה `fact_payments` במרכז, ומסביבה `dim_agent`, `dim_agency`, `dim_policy` ו-`dim_product`. **גיל נחום** (מפתח BI) הכיר את המבנה מ-Power BI, וחיבר אותם בדשבורד בצירוף אחד לכל ממד. **ליאת בן־דוד** (אדריכלית דאטה) תיעדה את הצורה ב-`docs/erd.md`. **נגה ששון** (מהנדסת אנליטיקה) הציגה את המבנה בסקירת הספרינט."
+example_cast:
+- liat-ben-david
+- gil-nahum
+- noga-sasson

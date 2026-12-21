@@ -18,3 +18,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: "**גלי צור** (בודקת תוכנה) גילתה שמסך הסוכן הציג לרגע דרגה חדשה שבסוף לא נשמרה, כי הטרנזקציה בוטלה. **עומרי קפלן** (מפתח Backend) מצא שהשאילתה קראה נתון שעוד לא אושר, והעלה את רמת הבידוד ל-Read Committed. מאז הקורא רואה רק שינויים שנשמרו. **רעות אלפסי** (ראש צוות טכני) קבעה בסקירת הקוד שאין רמת בידוד נמוכה מ-Read Committed."
+example_cast:
+- omri-kaplan
+- gali-tzur
+- reut-alfasi

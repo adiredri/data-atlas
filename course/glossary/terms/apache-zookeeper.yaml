@@ -17,3 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בסקירת תכנון על זרם אירועים אפשרי שאלה **תמר גולדמן** (CTO) כמה מכונות נוספות הצוות יצטרך לתחזק. **איתן קורן** (מהנדס פלטפורמה) ענה שבגרסאות חדשות של Kafka הקוורום מנוהל פנימית ב-KRaft, ולכן אין צורך באשכול ZooKeeper נפרד של שלוש מכונות. ההחלטה נרשמה בטיוטת ה-ADR.'
+example_cast:
+- tamar-goldman
+- eitan-koren

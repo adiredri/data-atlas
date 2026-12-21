@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**רותם אשכנזי** הריצה דוח ב-20:05, בדיוק כש-MERGE כתב ל-`fact_payments`. **דניאל עופר** הסביר שב-Delta כל קורא רואה גרסה שלמה ועקבית של הטבלה, ולכן קיבלה את המצב מ-20:00 או את התוצאה הסופית, אבל לא חצי מכל אחד. היא לא היתה צריכה לחכות לסיום הריצה.'
+example_cast:
+- rotem-ashkenazi
+- daniel-ofer

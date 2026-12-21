@@ -40,4 +40,25 @@ describe('GitPractice', () => {
     type('git status');
     expect(screen.getByRole('log', { name: 'פלט הטרמינל' }).textContent).toContain('README.md');
   });
+
+  it('grades a github problem on the simulated GitHub and shows its panels', () => {
+    const gh = {
+      id: 'github-003',
+      github: true,
+      gitSetup: '@repo commissions',
+      gitChecks: [{ type: 'protection', branch: 'main', approvals: 1, hint_he: 'הגדירו אישור אחד.' }],
+    } as unknown as ArenaProblem;
+    const onSubmitted = vi.fn();
+    function H() {
+      const [code, setCode] = useState('');
+      return <GitPractice problem={gh} code={code} onCode={setCode} onSubmitted={onSubmitted} />;
+    }
+    render(<H />);
+    expect(screen.getByText('כללי הגנה על ענפים')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'בדוק תשובה' }));
+    expect(onSubmitted).toHaveBeenLastCalledWith(false);
+    type('gh sim protect main --approvals 1');
+    fireEvent.click(screen.getByRole('button', { name: 'בדוק תשובה' }));
+    expect(onSubmitted).toHaveBeenLastCalledWith(true);
+  });
 });

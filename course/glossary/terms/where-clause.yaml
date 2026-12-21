@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ירדן מור** ביקש לדעת אילו תשלומים הוחזקו בנובמבר. **מאיה אורן** כתבה `WHERE pay_period = ''2026-11'' AND payment_status = ''Held''`, וקיבלה תשעה תשלומים. התנאי רץ לפני כל חישוב, ולכן המנוע לא סרק את שאר החודשים.'
+example_cast:
+- yarden-mor
+- maya-oren
