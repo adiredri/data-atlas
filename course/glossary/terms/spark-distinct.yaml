@@ -19,9 +19,9 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**שני אזולאי** (מנהלת איכות נתונים) ראתה שסוכן אחד מופיע פעמיים ב-Bronze. **מתן ברק** (מהנדס
-  דאטה) ניקה ב-Silver עם `dropDuplicates(["agent_id"])` כמו ב-`dim_agent`, והעיר שכשיש גרסאות שונות בוחרים
-  בחלון מפורש.'
+example: '**שני אזולאי** (Data Steward) ראתה שסוכן אחד מופיע פעמיים ב-Bronze. **מתן
+  ברק** (מהנדס דאטה) ניקה ב-Silver עם `dropDuplicates(["agent_id"])` כמו ב-`dim_agent`,
+  והעיר שכשיש גרסאות שונות בוחרים בחלון מפורש.'
 example_cast:
 - shani-azulay
 - matan-barak
