@@ -1,0 +1,23 @@
+id: tuckman-stages
+en: Tuckman's stages
+he: שלבי התפתחות קבוצה של טקמן
+kind: term
+domains:
+- leadership
+tier: 3
+icon: null
+aliases:
+- forming storming norming performing
+short: 'ארבעה שלבים של התפתחות צוות: היווצרות, סערה, התגבשות וביצוע (ולפעמים התפרקות).'
+long: null
+lessons: []
+see:
+- team-charter
+- retrospective
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בצוות החדש של שירות ההפצה כל פגישה נגמרה בוויכוח על כלי אחד, וזה השלב של "סערה". **עינב להב** (Scrum master) הבינה את זה בתחילת הרטרו ויצרה כללי עבודה משותפים, והצוות עבר ל"התגבשות".
+example_cast:
+- einav-lahav

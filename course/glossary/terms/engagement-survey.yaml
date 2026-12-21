@@ -1,0 +1,24 @@
+id: engagement-survey
+en: Engagement survey
+he: סקר מעורבות
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- employee engagement survey
+short: סקר תקופתי שמודד עד כמה העובדים מחויבים, מרוצים ורואים משמעות בעבודה.
+long: null
+lessons: []
+see:
+- retrospective
+- organizational-culture
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקר השנתי קיבל צוות הדאטה ציון נמוך בשאלה "אני מקבל משוב קבוע". **עינב להב** (Scrum master) הציעה ב-retro להוסיף 1:1 דו-שבועי, ו-**עידו מלכה** אישר.
+example_cast:
+- einav-lahav
+- ido-malka

@@ -1,0 +1,23 @@
+id: senior-vice-president
+en: Senior vice president (SVP)
+he: סגן נשיא בכיר (SVP)
+kind: role
+domains:
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- SVP
+short: דרג מעל VP, בארגונים גדולים, שאחראי על קבוצת תחומים או חטיבה שלמה.
+long: null
+lessons: []
+see:
+- vice-president
+- executive-vice-president
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בתאגיד הביטוח הגדול מונה SVP לכל החטיבה העסקית, והוא מנהל כמה VP כמו מנהל ההפצה ומנהל התפעול. בישיבת האסטרטגיה הוא הציג את תוצאות החטיבה לפני **אדיר**.
+example_cast:
+- adir

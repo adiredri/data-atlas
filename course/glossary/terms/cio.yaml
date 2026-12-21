@@ -1,0 +1,25 @@
+id: cio
+en: Chief information officer (CIO)
+he: סמנכ"ל מערכות מידע (CIO)
+kind: role
+domains:
+- executive-roles
+tier: 1
+icon: null
+aliases:
+- CIO
+- chief information officer
+short: 'סמנכ"ל מערכות מידע: אחראי על תשתיות ה-IT הארגוניות, המערכות העסקיות והאבטחה התפעולית שלהן.'
+long: null
+lessons: []
+see:
+- cto
+- ciso
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**חגית ניסים** (מנהלת IT) מדווחת ל-CIO שאחראי על המחשוב הארגוני, בעוד ה-CTO אחראי על המוצר. בישיבת התקציב ביקש ה-CIO לקצץ בהוצאות רישיונות וביקש מ-**איתן קורן** סיוע בהסדרת הגישות לפלטפורמה.'
+example_cast:
+- hagit-nissim
+- eitan-koren

@@ -1,0 +1,24 @@
+id: cco
+en: Chief compliance officer (CCO)
+he: ממונה ציות ראשי (CCO)
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- CCO
+- chief compliance officer
+short: 'ממונה ציות ראשי: אחראי על עמידת הארגון בדרישות רגולציה, אתיקה ופנימיות.'
+long: null
+lessons: []
+see:
+- compliance-officer
+- cro
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**לירון שמיר** (ממונת ציות) הציגה ל-CCO ממצא: דוחות לרגולטור נשלחו בשני ימי איחור. ה-CCO דרש תחקיר ופעולה מתקנת בוועדת הסיכונים.'
+example_cast:
+- liron-shamir

@@ -1,0 +1,23 @@
+id: inbound-marketing
+en: Inbound marketing
+he: שיווק נכנס
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases: []
+short: משיכת לקוחות באמצעות תוכן ושימושיות, כך שהם מגיעים בעצמם ולא מופעל עליהם לחץ מכירתי.
+long: null
+lessons: []
+see:
+- content-marketing
+- outbound-sales
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורן סבג** פרסם מדריך "איך לקרוא דוח עמלות" והביא 300 כניסות מחיפוש אורגני. שמונה סוכנים השאירו פרטים לטופס, ו-**סיוון עמר** התקשרה אליהם.'
+example_cast:
+- oren-sabag
+- sivan-amar

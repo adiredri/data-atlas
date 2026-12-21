@@ -1,0 +1,22 @@
+id: country-manager
+en: Country manager
+he: מנהל מדינה
+kind: role
+domains:
+- executive-roles
+tier: 3
+icon: null
+aliases: []
+short: מנהל שאחראי על פעילות החברה במדינה מסוימת, כולל מכירות, תפעול ורגולציה מקומית.
+long: null
+lessons: []
+see:
+- general-manager
+- managing-director
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בכניסה לשוק חדש מונה מנהל מדינה שאחראי על רישיון, גיוס סוכנים ויחסים עם הרגולטור. הוא ביקש מצוות הדאטה להתאים את `dim_agent` לשדות המקומיים.
+example_cast:
+- matan-barak

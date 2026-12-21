@@ -1,0 +1,25 @@
+id: compensation-band
+en: Compensation band
+he: טווח שכר
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- salary band
+- pay band
+short: טווח שכר מינימלי ומקסימלי לדרג מסוים בארגון, ששומר על הוגנות ועל עקביות בהצעות.
+long: null
+lessons: []
+see:
+- performance-review
+- hiring-plan
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) הראתה לשני מנהלים שטווח השכר של מהנדס דאטה בכיר הוא בין 38 ל-52 אלף, ושהצעה ל-**מתן ברק** שנמצאת באמצע הטווח. כך נמנעים מפערים לא מוסברים בין אנשים באותו תפקיד.'
+example_cast:
+- hila-peretz
+- matan-barak

@@ -1,0 +1,23 @@
+id: sales-enablement
+en: Sales enablement
+he: העצמת מכירות
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases: []
+short: מתן כלים, תוכן והדרכה לצוות המכירות כדי שימכור טוב יותר.
+long: null
+lessons: []
+see:
+- competitive-battlecard
+- sales-pipeline
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ירדן מור** ו-**סיוון עמר** בנו ערכת מכירה: מצגת, דוגמת דוח וחוברת התנגדויות נפוצות. נציג חדש עמד בהם תוך שבוע ולא תוך חודש.'
+example_cast:
+- yarden-mor
+- sivan-amar
