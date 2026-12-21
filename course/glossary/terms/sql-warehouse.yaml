@@ -22,3 +22,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) מריץ את שאילתות הדשבורד שב-`sql/dashboard/01_payroll_overview.sql` על SQL warehouse ולא על המחשוב של ה-job. **טלי רגב** (אחראית FinOps) שאלה על העלות, ו-**איתן קורן** (מהנדס פלטפורמה) הסביר שתמחור ה-warehouse שונה מזה של אשכול Spark רגיל, ולכן כדאי להפסיק אותו כשאין שימוש.'
+example_cast:
+- gil-nahum
+- tali-regev
+- eitan-koren

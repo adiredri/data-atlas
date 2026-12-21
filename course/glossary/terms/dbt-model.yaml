@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) העבירה את שאילתת הדירוג של הסוכנים לקובץ אחד, `agent_leaderboard.sql`, עם SELECT בלבד. dbt יצר מהקובץ טבלה בשם הקובץ ללא פקודת CREATE. **מתן ברק** (מהנדס דאטה) בדק בסקירה שאין בה לוגיקת כתיבה.'
+example_cast:
+- noga-sasson
+- matan-barak

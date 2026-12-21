@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**איתן קורן** (מהנדס פלטפורמה) כתב בכלי CI סקריפט שקורא את ה-manifest.json ש-dbt מייצר ובודק אילו מודלים תלויים בעמודה שמשתנה. **נגה ששון** (מהנדסת אנליטיקה) קיבלה בבקשת Pull Request רשימה של שישה מודלים לבדיקה לפני המיזוג.'
+example_cast:
+- eitan-koren
+- noga-sasson

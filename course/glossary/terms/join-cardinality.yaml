@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) חיבר `fact_commission_transactions` ל-`dim_agent` והסכומים בדשבורד תפחו. **נגה ששון** (מהנדסת אנליטיקה) זיהתה ש-`dim_agent` מכיל שורה לכל תקופת דרגה של סוכן, ולכן הקשר הוא אחד לרבים. בקוד של `agent_commission_summary` כבר יש `is_current = true`, ו-**גיל** הוסיף אותו גם לדשבורד.'
+example_cast:
+- gil-nahum
+- noga-sasson

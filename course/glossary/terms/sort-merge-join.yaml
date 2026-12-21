@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**מתן ברק** (מהנדס דאטה) הראה ל-**הדס לוין** (מהנדסת דאטה) שבצירוף של `fact_commission_transactions` ל-`fact_payments` ב-`reconciliation_report` Spark ממיין את שני הצדדים לפי מפתח וממזג אותם. שתי הטבלאות גדולות מדי לשידור, ולכן זה האלגוריתם הרגיל, והוא כולל shuffle.'
+example_cast:
+- matan-barak
+- hadas-levin

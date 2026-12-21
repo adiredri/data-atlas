@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הסבירה לצוות שנושא שמייצג את מצב הסוכן הנוכחי יכול להשתמש ב-compaction, ואז נשמרת רק ההודעה האחרונה לכל `agent_id`. **שני אזולאי** (דאטה סטיוארדית) שאלה מה קורה להיסטוריה, והתשובה הייתה שזה מתאים לנושא מצב ולא לזרם אירועים.'
+example_cast:
+- hadas-levin
+- shani-azulay

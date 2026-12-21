@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ניר בן־עמי** (מנהל רכש) סימן בהשוואת הספקים שב-Snowflake אפשר לכתוב עיבוד ב-Python שרץ בתוך המחסן עם Snowpark. **מתן ברק** (מהנדס דאטה) אמר שזה מקביל ל-PySpark של הפרויקט, אבל לא מחליף את ההחלטה ב-ADR 0004 על Databricks.'
+example_cast:
+- nir-ben-ami
+- matan-barak

@@ -23,3 +23,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: ב-`agent_leaderboard` מדורגים הסוכנים לפי עמלה נטו עם `rank`. **משה ביטון** (מנהל סוכנויות) שאל למה שני סוכנים נמצאים במקום 3 ואין מקום 4, ו-**מתן ברק** (מהנדס דאטה) הסביר שבשוויון `rank` מדלג ו-`row_number` היה נותן מקום שונה לכל שורה. הם החליטו להשאיר `rank`, כי שוויון הוא תוצאה אמיתית.
+example_cast:
+- moshe-biton
+- matan-barak

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יובל נבון** (אנליסט עסקי) שאל אם אפשר לצרף טבלה ב-Databricks לטבלה במסד של מערכת הפוליסות בשאילתה אחת. **איתן קורן** (מהנדס פלטפורמה) הסביר ש-Trino מריץ SQL על כמה מקורות בלי להעתיק אותם, אבל הפרויקט מעתיק את הנתונים ל-Bronze כדי שהכול יופיע בשושלת ובבדיקות האיכות.'
+example_cast:
+- yuval-navon
+- eitan-koren

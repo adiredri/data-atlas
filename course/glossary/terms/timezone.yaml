@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בעבר **הדס לוין** (מהנדסת דאטה) ראתה שריצה של 01:30 לפי שעון ישראל הסתכלה על תיקיית "אתמול" לפי UTC. מאז `check_sources` מחשבת את `run_date` לפי `Asia/Jerusalem`, והתזמון של 19:30 ו-20:00 מוגדר באותו אזור זמן. **דניאל עופר** (מהנדס DevOps) רשם ב-runbook לבדוק שעון קיץ פעמיים בשנה.
+example_cast:
+- hadas-levin
+- daniel-ofer

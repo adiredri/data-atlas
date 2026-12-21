@@ -16,3 +16,7 @@ see:
 - exactly-once
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) גרמה בבדיקה לאותו אירוע תשלום להגיע שלוש פעמים. `fact_premium_collections` ספר אותו פעם אחת, כי `event_id` הוא מפתח יציב ו-MERGE לא משנה שורה קיימת. **גלי צור** (בודקת QA) הוסיפה את התרחיש לבדיקות, כדי שאף שינוי לא ישבור את זה.'
+example_cast:
+- hadas-levin
+- gali-tzur

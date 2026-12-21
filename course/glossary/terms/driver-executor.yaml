@@ -24,3 +24,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) הסביר בהדרכת מהנדס חדש שב-`agent_leaderboard.py` ה-`collect` מחזיר ל-driver ערך אחד בלבד, התקופה האחרונה, ושה-`groupBy` על כל הסוכנים רץ ב-executors במקביל. הוא הוסיף שהשורה הזו בטוחה כי היא מושכת תא אחד, ולא טבלה שלמה.'
+example_cast:
+- matan-barak

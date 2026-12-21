@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) בנתה בניסיון dbt מודל אינקרמנטלי ל-`fact_payments`, כך שכל ריצה מוסיפה רק תשלומים חדשים. **מתן ברק** (מהנדס דאטה) העיר שכדי לדעת מה חדש צריך עמודה אמינה, ו-`_bronze_ingested_at` מתאימה לכך יותר מתאריך התשלום, כפי שהחליט ADR 0006.'
+example_cast:
+- noga-sasson
+- matan-barak
