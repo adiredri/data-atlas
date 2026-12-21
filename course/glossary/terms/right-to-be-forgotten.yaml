@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: סוכן ביקש למחוק את פרטיו, ו**חן אביטל** (ממונת הגנת הפרטיות) פתחה בקשה. **מתן ברק** (מהנדס דאטה) מחק את הסוכן בכל שכבה, הריץ VACUUM כי Delta שומרת קבצים ישנים, ומחק גם את קבצי הנחיתה.
+example_cast:
+- hen-avital
+- matan-barak

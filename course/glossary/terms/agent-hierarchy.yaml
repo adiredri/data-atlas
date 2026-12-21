@@ -24,3 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: סוכנת בדרגת Silver עברה סוכנות באמצע החודש, ו**מתן ברק** (מהנדס דאטה) ראה ב-`dim_agent` שורה חדשה עם `effective_start_date` ו-`is_current`. בלי השינוי בהיררכיה עמלת העל של 10% הייתה נרשמת למנהל הישן. **משה ביטון** (מנהל סוכנויות) אישר מי המנהל החדש, וההפרש תוקן בריצה הבאה.
+example_cast:
+- matan-barak
+- moshe-biton

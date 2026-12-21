@@ -23,3 +23,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עידו מלכה** (Head of Data) בנה את מפת הדרכים של הנתונים לרבעון: חיוב-חוזר ראשון, בקרת סגירת חודש אחר כך. **נועה שפירא** (CFO) שאלה בוועדת ההיגוי כמה זה עולה, ו**תמר גולדמן** (CTO) שאלה מה קורה כשמתן בחופשה; עידו ענה על שתיהן עם מספר ותוכנית.'
+example_cast:
+- ido-malka
+- noa-shapira
+- tamar-goldman

@@ -36,6 +36,9 @@ export interface RawProblem {
   /** git: setup script (one command per line, `@origin` acts as a teammate) and the checks on the final repository */
   git_setup?: string;
   git_checks?: GitCheck[];
+  /** github: same idea on top of the git engine; `github_setup` may use `@repo commissions` and `@actor <user>` */
+  github_setup?: string;
+  github_checks?: GitCheck[];
   hints: string[];
   solution: string;
   expected?: { columns: string[]; rows: Cell[][]; compare?: string; tolerance?: number };
@@ -72,6 +75,8 @@ export interface ArenaProblem {
   /** git problems only */
   gitSetup: string;
   gitChecks: GitCheck[];
+  /** true for `github-NNN` problems: graded with `gradeGithub`, shown with the GitHub panels */
+  github: boolean;
   hints: string[];
   solution: string;
   explanation: string;
@@ -134,15 +139,19 @@ function compareOptions(raw: RawProblem): CompareOptions {
   };
 }
 
+/** `github-NNN` problems sit after `git-NNN` in sort order and display (offset 100), so the two series never collide. */
 export function problemNumber(id: string): number {
   const m = /-(\d+)$/.exec(id);
-  return m ? Number(m[1]) : 0;
+  const n = m ? Number(m[1]) : 0;
+  return id.startsWith('github-') ? 100 + n : n;
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
   if (raw.lang !== 'sql' && raw.lang !== 'python' && raw.lang !== 'git') throw new Error(`${raw.id}: the arena only runs sql, python and git problems`);
   if (raw.lang !== 'git' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
-  if (raw.lang === 'git' && (!raw.git_checks || raw.git_checks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks`);
+  const github = raw.lang === 'git' && !!raw.github_checks;
+  const rawChecks = github ? raw.github_checks : raw.git_checks;
+  if (raw.lang === 'git' && (!rawChecks || rawChecks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks (or github_checks)`);
   const datasetName = raw.dataset ?? raw.setup?.dataset ?? null;
   const inlineRaw = raw.inline_dataset ?? (raw.setup?.tables ? { tables: raw.setup.tables } : null);
   const expected = raw.expected ?? { columns: [], rows: [] };
@@ -163,8 +172,9 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     starter: raw.starter ?? '',
     pythonPrelude: raw.python_prelude ?? '',
     pythonEpilogue: raw.python_epilogue ?? '',
-    gitSetup: raw.git_setup ?? '',
-    gitChecks: raw.git_checks ?? [],
+    gitSetup: (github ? raw.github_setup : raw.git_setup) ?? '',
+    gitChecks: rawChecks ?? [],
+    github,
     hints: raw.hints,
     solution: raw.solution.trim(),
     explanation: raw.explanation,

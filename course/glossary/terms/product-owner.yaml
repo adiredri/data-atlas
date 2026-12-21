@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בתכנון הספרינט הוריד **ליאור פרץ** (בעל המוצר של צוות הדאטה) מה-backlog פריט מקום 4 כי אין לו בעלים עסקי. **עינב להב** (Scrum Master) שמרה שהצוות לא יתחייב ליותר ממה שנכנס. הסדר ב-backlog הוא ההחלטה של ליאור, וההרכב של הספרינט הוא של הצוות.
+example_cast:
+- lior-peretz
+- einav-lahav

@@ -1,0 +1,39 @@
+id: github-006
+lang: git
+title_he: 'ריצת deploy נכשלה: להוסיף סוד ולהריץ שוב'
+difficulty: hard
+topics:
+- actions-secret
+- github-actions
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+github_setup: |
+  @repo commissions
+  printf "name: Deploy\non:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: databricks bundle deploy -t dev\n        env:\n          DATABRICKS_TOKEN: \${{ secrets.DATABRICKS_TOKEN }}\n" > .github/workflows/deploy.yml
+  git add .github/workflows/deploy.yml
+  git commit -m "Add deploy workflow"
+  git push
+prompt: 'הוספתם workflow בשם `Deploy` שרץ על כל push ל-`main`, והריצה הראשונה שלו נכשלה. הסיבה: הסוד `DATABRICKS_TOKEN` לא מוגדר בריפו. הגדירו את הסוד (ערך לדוגמה כלשהו, לא טוקן אמיתי) והריצו שוב את הריצה שנכשלה, כך שתעבור. מזהה הריצה מופיע ב-`gh run list`.'
+hints:
+- '`gh run list` מראה את הריצות והמזהים שלהן. מצאו את זו של Deploy.'
+- סוד מגדירים עם `gh secret set NAME --body ערך`.
+- '`gh run rerun <id>` מריץ שוב ריצה שנכשלה.'
+solution: |
+  gh secret set DATABRICKS_TOKEN --body "dapi-example-not-real"
+  gh run rerun 3
+github_checks:
+- type: secret_exists
+  name: DATABRICKS_TOKEN
+  hint_he: הסוד DATABRICKS_TOKEN עוד לא מוגדר.
+- type: run
+  workflow: deploy.yml
+  conclusion: success
+  hint_he: הריצה האחרונה של Deploy צריכה להצליח.
+explanation: 'סודות נשמרים בשרת ולא בקוד, ולכן workflow שמשתמש בסוד שלא הוגדר נכשל גם כשהקוד תקין. אחרי שמוסיפים את הסוד לא צריך קומיט חדש: מריצים שוב (`rerun`) את אותה ריצה. אל תכתבו סוד אמיתי ב-`run:` או ב-`echo`; GitHub מצנזר אותו בלוג, אבל רק אם הוא הוגדר כסוד. בסביבות רגישות (production) כדאי להגדיר את הסוד ב-environment עם מאשרים.'
+interviewer_checks: שאלו איפה נכון לשמור סוד (repo, environment, organization), ומה ההבדל בין secrets ל-variables.
+lessons: []
+verified: '2026-12-21'
+status: ready

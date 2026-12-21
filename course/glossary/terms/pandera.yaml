@@ -18,3 +18,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**דנה מזרחי** (מדענית נתונים) טענה DataFrame עם נתוני החזרים למחברת, ו**נגה ששון** (מהנדסת אנליטיקה) הגדירה לה סכמה ב-Pandera: `chargeback_amount` שלילי, `agent_id` ללא ערכים ריקים. בהרצה ראשונה נתפסו שתי שורות עם סכום חיובי. הבדיקה רצה בתחילת המחברת ועוצרת לפני האימון. **ליאור פרץ** (מנהל מוצר דאטה) הציג את הבדיקה בסקירת הספרינט."
+example_cast:
+- noga-sasson
+- dana-mizrahi
+- lior-peretz

@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בדוח הסטטוס השבועי של חמש שורות כתב **תומר פישר** (מנהל פרויקט): מצב צהוב, הושלם Bronze, הבא Silver, סיכון אחד (אישור הרשאות), ובקשה מההנהלה להחליט על מקור חמישי. **רון אברהמי** (COO) ענה ביום שלמחרת.'
+example_cast:
+- tomer-fisher
+- ron-avrahami

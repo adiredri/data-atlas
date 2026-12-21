@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: אחרי ריצה שנכשלה בשלוש לפנות בוקר שאלה **תמר גולדמן** (CTO) מי יודע עליה ומה קורה אם זה חוזר. בסקירת התכנון אישרה תורנות מסודרת ל**דניאל עופר** (DevOps/SRE), עם runbook ו-SLO למועד הגעת הנתונים. תמר דחתה שינוי גדול נוסף עד שהתורנות תפעל חודש.
+example_cast:
+- tamar-goldman
+- daniel-ofer

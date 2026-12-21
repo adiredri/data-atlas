@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: 'כששמעו הצעה לארגן את הצוותים כ-squads וכ-tribes, הזכירה **עינב להב** (Scrum Master) שהמודל תיאר את Spotify בשנת 2012 ולא נבנה כמסגרת. **עידו מלכה** אימץ רק רעיון אחד: קבוצת מקצוע למהנדסי דאטה שנפגשת פעם בשבועיים. השאר נשאר כפי שהיה.'
+example_cast:
+- einav-lahav
+- ido-malka

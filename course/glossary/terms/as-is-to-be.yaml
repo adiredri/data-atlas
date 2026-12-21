@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: 'בפגישת הפתיחה שרטט **יובל נבון** (אנליסט עסקי) עם **קרן חזן** (חשבת עמלות) את המצב הקיים: בסוף החודש היא מורידה שלושה קבצי Excel ומתאימה ידנית, יומיים עבודה. במצב הרצוי היא פותחת את `reconciliation_report` ומטפלת רק בשורות שאינן `MATCHED`. ההשוואה הראתה שהפער הוא בהגדרת BREAK (סטייה מעל דולר אחד) ולא בטכנולוגיה.'
+example_cast:
+- yuval-navon
+- keren-hazan

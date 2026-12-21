@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**חן אביטל** (ממונת הגנת הפרטיות) קבעה שכל עמודה בחוזה מסווגת: שם, אימייל, טלפון או מזהה ממשלתי. **איתן קורן** (מהנדס פלטפורמה) הריץ את `tag_sql`, והתגיות על הטבלאות הפכו את הסיווג לחיפוש ולביקורת.'
+example_cast:
+- hen-avital
+- eitan-koren

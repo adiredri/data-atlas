@@ -11,7 +11,8 @@ import type { GitCheck } from './index';
  */
 
 const DIR = join(__dirname, '../../../../course/problems/git');
-const files = readdirSync(DIR).filter((f) => f.endsWith('.yaml')).sort();
+// GitHub problems (`github-NNN`) are run by ../github/problems.test.ts
+const files = readdirSync(DIR).filter((f) => f.endsWith('.yaml') && !f.startsWith('github-')).sort();
 
 interface Problem {
   id: string;

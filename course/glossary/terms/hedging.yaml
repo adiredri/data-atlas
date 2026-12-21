@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בסקירת קוד באנגלית כתבה **רעות אלפסי** (Tech Lead): "It seems the join may drop agents with a null tier, could we double-check?" ולא "This is wrong". **עומרי קפלן** (מהנדס צד שרת) בדק ומצא שאכן יש בעיה. הניסוח הרך שמר על מקצועיות והוביל לתיקון באותו יום.'
+example_cast:
+- reut-alfasi
+- omri-kaplan

@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) הפעיל code scanning על מאגר הפורטל, ובלשונית Security הופיעה התראה על שרשור קלט לתוך שאילתה. **רעות אלפסי** (Tech Lead) החליטה בסקירת ספרינט לתקן אותה לפני כל פיצ''ר חדש.'
+example_cast:
+- adi-vaknin
+- reut-alfasi

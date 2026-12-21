@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) העריכה את בניית ה-backfill: אופטימי 3 ימים, סביר 5 ופסימי 14. **תומר פישר** (מנהל פרויקט) חישב לפי PERT (3 + 4 כפול 5 + 14) חלקי 6, כלומר כ-6.2 ימים, וסטיית תקן של כ-1.8. הוא רשם בלוח 7 ימים.'
+example_cast:
+- hadas-levin
+- tomer-fisher

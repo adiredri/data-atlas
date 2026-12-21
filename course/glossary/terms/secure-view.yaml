@@ -23,3 +23,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: '**ליאת בן־דוד** (ארכיטקטית נתונים) כתבה ב-ADR 0010 שהתצוגות ב-`commissions_serving` מסתירות עמודות לפי קבוצה, אבל רק אם לאנליסטים אין גישה לטבלה שמתחת. **מאיה אורן** (אנליסטית) ניסתה לקרוא את הטבלה הפיזית וקיבלה שגיאת הרשאה, ולכן ההגנה עובדת.'
+example_cast:
+- liat-ben-david
+- maya-oren

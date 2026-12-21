@@ -22,3 +22,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'בדוח הדירוג נוסף מדד "מספר פוליסות חדשות", וסוכנים התחילו למכור פוליסות קטנות שבוטלו תוך 90 יום. **דנה מזרחי** (מדענית נתונים) הראתה שהמדד הפסיק לשקף איכות. **ליאור פרץ** ו**משה ביטון** הוסיפו מעקה: `chargeback_rate` מעל 0.25 מסמן `is_high_risk`, והדירוג משקלל אותו.'
+example_cast:
+- dana-mizrahi
+- lior-peretz
+- moshe-biton

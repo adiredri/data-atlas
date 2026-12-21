@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דנה מזרחי** (Data Scientist) בנתה מודל שחוזה אילו סוכנים צפויים לחיוב-חוזר בתוך 90 יום. היא הגיעה לדיוק טוב במחברת, ובסקירת הספרינט הסכימה עם **שי כהן** (מהנדס ML) שהפיצ''רים יילקחו מ-Gold ולא יחושבו מחדש, כדי שהמודל יעבוד גם בייצור.'
+example_cast:
+- dana-mizrahi
+- shai-cohen

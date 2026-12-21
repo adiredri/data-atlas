@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ברק יוסף** (מהנדס Frontend) שיפר את מסך העמלות בפורטל הסוכנים כך שימלא את הדף גם בטלפון, אחרי תלונה בסקירת ספרינט. **גיל נחום** (מפתח BI) הראה לו אילו עמודות ב-`commissions_serving` הכי חשובות לסוכן, ולכן המסך הציג רק ארבע מהן.'
+example_cast:
+- barak-yosef
+- gil-nahum

@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בשיחה עם ספק אמריקאי כתב **מתן ברק** (מהנדס דאטה) שהדוח "is not actual", והספק הבין שהדוח לא רלוונטי. **ניר בן־עמי** (רכש) הסביר שצריך לכתוב "not up to date" ושהמילה actual באנגלית אומרת "ממשי". הוא הוסיף את המקרה לרשימת הצוות.
+example_cast:
+- matan-barak
+- nir-ben-ami
