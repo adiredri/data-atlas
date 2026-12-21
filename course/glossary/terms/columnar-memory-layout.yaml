@@ -1,0 +1,27 @@
+id: columnar-memory-layout
+en: Columnar memory layout
+he: פריסת זיכרון עמודתית
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- arrow memory layout
+- validity bitmap
+- columnar_memory_layout
+- פורמט זיכרון עמודתי
+short: 'הדרך שבה Arrow מסדרת עמודה בזיכרון: מאגר נתונים רציף, ומאגר נפרד (validity bitmap) שמסמן אילו
+  ערכים הם null, ובטקסט גם מאגר היסטים.'
+long: library/columnar-memory-layout.md
+lessons: []
+see:
+- columnar-storage
+- memory-layout
+- apache-arrow
+- zero-copy
+- row-oriented-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,26 @@
+id: polars-expression
+en: Polars expression
+he: ביטוי ב-Polars
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- polars expr
+- pl.col
+- polars_expression
+- pl.Expr
+short: 'תיאור של חישוב על עמודות ב-Polars, כמו `pl.col("net").sum()`. הוא לא מחשב כלום בעצמו: מוכנס להקשר
+  כמו `select` או `agg`, ושם רץ.'
+long: library/polars-expression.md
+lessons: []
+see:
+- polars
+- lazy-frame
+- vectorization
+- window-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

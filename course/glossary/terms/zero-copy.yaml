@@ -1,0 +1,27 @@
+id: zero-copy
+en: Zero-copy
+he: zero-copy
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- zero copy
+- zerocopy
+- ללא העתקה
+- zero_copy
+short: 'העברת נתונים בין כלים או בין שכבות בלי להעתיק את הבתים בזיכרון: הצד השני קורא את אותו מאגר. מהיר
+  וחוסך זיכרון, אבל רק כשהפריסה בזיכרון תואמת.'
+long: library/zero-copy.md
+lessons: []
+see:
+- apache-arrow
+- memory-layout
+- view-vs-copy
+- serialization
+- columnar-memory-layout
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,28 @@
+id: delta-rs
+en: delta-rs
+he: delta-rs
+kind: tool
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- deltalake python
+- deltalake
+- delta rs
+- delta_rs
+short: מימוש של פרוטוקול Delta Lake בשפת Rust, עם חבילת פייתון `deltalake`. קורא וכותב טבלאות Delta בלי
+  Spark ובלי JVM.
+long: library/delta-rs.md
+lessons: []
+see:
+- delta-lake
+- transaction-log
+- apache-parquet
+- apache-spark
+- upsert
+- time-travel
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

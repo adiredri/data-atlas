@@ -1,0 +1,27 @@
+id: parquet-row-group
+en: Parquet row group
+he: קבוצת שורות ב-Parquet
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- row group
+- row_group
+- rowgroup
+- parquet row_group
+short: 'חלק אופקי של קובץ Parquet: מספר שורות (אלפים עד מיליונים) שמאוחסנות יחד לכל עמודה, עם סטטיסטיקות
+  מינימום ומקסימום שמאפשרות לדלג עליה.'
+long: library/parquet-row-group.md
+lessons: []
+see:
+- apache-parquet
+- data-skipping
+- predicate-pushdown
+- columnar-storage
+- statistics
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

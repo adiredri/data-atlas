@@ -1,0 +1,26 @@
+id: record-batch
+en: Record batch
+he: Record Batch
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- recordbatch
+- pa.RecordBatch
+- record_batch
+- אצוות רשומות
+short: 'קבוצה של עמודות באורך זהה וסכמה אחת, ללא chunks: היחידה שבה Arrow מעבירה נתונים בזרם, למשל כשקוראים
+  קובץ Parquet בחלקים.'
+long: library/record-batch.md
+lessons: []
+see:
+- arrow-table
+- pyarrow
+- zero-copy
+- parquet-row-group
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

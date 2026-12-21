@@ -1,0 +1,26 @@
+id: polars-streaming
+en: Polars streaming engine
+he: מנוע streaming של Polars
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- polars streaming
+- engine=streaming
+- polars_streaming
+- streaming collect
+short: מנוע הרצה ב-Polars שמעבד את התוכנית בקבוצות שורות קטנות ולא בבת אחת, ולכן יכול לעבוד על נתונים
+  גדולים מהזיכרון. מפעילים אותו עם `collect(engine="streaming")`.
+long: library/polars-streaming.md
+lessons: []
+see:
+- lazy-frame
+- out-of-core-processing
+- polars
+- spill-to-disk
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

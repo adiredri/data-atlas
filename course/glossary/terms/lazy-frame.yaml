@@ -1,0 +1,28 @@
+id: lazy-frame
+en: LazyFrame
+he: LazyFrame
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- lazyframe
+- pl.LazyFrame
+- polars lazy
+- lazy_frame
+- מסגרת עצלה
+short: אובייקט ב-Polars שמחזיק תוכנית שאילתה ולא נתונים. החישוב קורה רק ב-`collect()` או ב-`sink_*`, אחרי
+  שהמנוע ביצע אופטימיזציה לכל התוכנית.
+long: library/lazy-frame.md
+lessons: []
+see:
+- polars
+- lazy-evaluation
+- query-plan
+- predicate-pushdown
+- projection-pushdown
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,26 @@
+id: duckdb-relation
+en: DuckDB relation
+he: DuckDB relation
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- DuckDBPyRelation
+- relation api
+- duckdb_relation
+- duckdb relational api
+short: אובייקט שמייצג שאילתה של DuckDB שעדיין לא רצה. אפשר לשרשר עליו `filter`, `aggregate` ו-`order`,
+  והוא רץ רק כשמבקשים תוצאה.
+long: library/duckdb-relation.md
+lessons: []
+see:
+- duckdb-python
+- lazy-evaluation
+- query-plan
+- dataframe
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

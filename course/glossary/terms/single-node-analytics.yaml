@@ -1,0 +1,27 @@
+id: single-node-analytics
+en: Single-node analytics
+he: אנליטיקה על מכונה אחת
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- single node
+- single-node
+- עיבוד על מכונה אחת
+- single_node_analytics
+short: עיבוד אנליטי על מחשב אחד בלי אשכול. הכלים העמודתיים והעצלים של היום (Polars, DuckDB) מרחיבים מאוד
+  את גודל הנתונים שמכונה אחת מטפלת בו.
+long: library/single-node-analytics.md
+lessons: []
+see:
+- duckdb
+- polars
+- pandas
+- apache-spark
+- out-of-memory
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

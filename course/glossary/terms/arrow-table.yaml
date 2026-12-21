@@ -1,0 +1,27 @@
+id: arrow-table
+en: Arrow table
+he: טבלת Arrow
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- pa.Table
+- pyarrow table
+- arrow_table
+- טבלת pyarrow
+short: אוסף של עמודות בעלות אותו אורך וסכמה אחת, שכל אחת מהן נשמרת בזיכרון בפורמט Arrow ויכולה להיות מחולקת
+  ל-chunks.
+long: library/arrow-table.md
+lessons: []
+see:
+- pyarrow
+- record-batch
+- arrow-schema
+- dataframe
+- columnar-memory-layout
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
