@@ -11,6 +11,65 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  // PySpark on mini-Spark (ADR 0031). The message starts with Spark's own error class in brackets.
+  {
+    type: /^AnalysisException$/,
+    msg: /\[UNRESOLVED_COLUMN\.WITH_SUGGESTION\] A column or function parameter with name `([^`]+)` cannot be resolved\. Did you mean one of the following\? \[([^\]]*)\]/,
+    he: (_m, m) =>
+      `העמודה ${m?.[1] ?? ''} לא קיימת ב-DataFrame הזה. העמודות שיש בו: ${(m?.[2] ?? '').replace(/`/g, '')}. בדקו איות, ושלא מחקתם או שיניתם את העמודה בשלב קודם בשרשרת.`,
+  },
+  {
+    type: /^AnalysisException$/,
+    msg: /\[UNRESOLVED_COLUMN[^\]]*\] A column or function parameter with name `([^`]+)` cannot be resolved/,
+    he: (_m, m) => `העמודה ${m?.[1] ?? ''} לא קיימת ב-DataFrame הזה. בדקו איות ואת שמות העמודות עם df.columns.`,
+  },
+  {
+    type: /^AnalysisException$/,
+    msg: /\[TABLE_OR_VIEW_NOT_FOUND\] The table or view `([^`]+)` cannot be found/,
+    he: (_m, m) => `הטבלה או התצוגה ${m?.[1] ?? ''} לא קיימת. יוצרים אותה עם df.createOrReplaceTempView("${m?.[1] ?? ''}") לפני spark.sql, או כותבים אותה קודם עם saveAsTable.`,
+  },
+  {
+    type: /^AnalysisException$/,
+    msg: /\[UNRESOLVED_ROUTINE\] Cannot resolve function `([^`]+)`/,
+    he: (_m, m) => `הפונקציה ${m?.[1] ?? ''} לא קיימת. בדקו איות, או שוכחים לייבא אותה: from pyspark.sql import functions as F.`,
+  },
+  {
+    type: /^AnalysisException$/,
+    msg: /\[AMBIGUOUS_REFERENCE\] Reference `([^`]+)` is ambiguous/,
+    he: (_m, m) => `העמודה ${m?.[1] ?? ''} מופיעה ביותר מ-DataFrame אחד אחרי ה-join. תנו לכל DataFrame כינוי עם alias, ופנו לעמודה כך: F.col("a.${m?.[1] ?? 'x'}").`,
+  },
+  {
+    type: /^AnalysisException$/,
+    msg: /\[PATH_ALREADY_EXISTS\] Path (\S+) already exists/,
+    he: (_m, m) => `התיקייה ${m?.[1] ?? ''} כבר קיימת. Spark לא דורס כברירת מחדל: הוסיפו .mode("overwrite") לכתיבה.`,
+  },
+  {
+    type: /^AnalysisException$/,
+    msg: /\[DATATYPE_MISMATCH\] (.*)/,
+    he: (_m, m) => `סוגי הנתונים לא מתאימים לפעולה: ${m?.[1] ?? ''} המירו עם .cast("double") או בדקו את סוג העמודה עם df.printSchema().`,
+  },
+  { type: /^AnalysisException$/, he: (msg) => `שגיאת ניתוח של Spark (AnalysisException): ${msg}` },
+  {
+    type: /^ParseException$/,
+    he: () => 'Spark לא הצליח לפענח את מחרוזת ה-SQL או הביטוי. בדקו סוגריים, פסיקים ומרכאות, ושימוש במילות מפתח של SQL.',
+  },
+  {
+    type: /^NumberFormatException$/,
+    msg: /\[CAST_INVALID_INPUT\] The value '([^']*)' of the type "(\w+)" cannot be cast to "(\w+)"/,
+    he: (_m, m) => `אי אפשר להמיר את הערך '${m?.[1] ?? ''}' (${m?.[2] ?? ''}) ל-${m?.[3] ?? ''}. נקו את הערך קודם, או השתמשו ב-try_cast כדי לקבל null במקום שגיאה.`,
+  },
+  {
+    type: /^PythonException$/,
+    msg: /\[UDF_PYTHON_ERROR\][^]*?executing the UDF: (.*)/,
+    he: (_m, m) => `הפונקציה (UDF) שכתבתם זרקה חריגה בזמן שרצה על השורות. השגיאה שלה: ${m?.[1] ?? ''}`,
+  },
+  { type: /^PythonException$/, he: (msg) => `הפונקציה (UDF) שכתבתם נכשלה: ${msg}` },
+  {
+    type: /^(PySparkNotImplementedError|UnsupportedOperationException)$/,
+    msg: /\[NOT_SUPPORTED_IN_SIMULATION\] (.*)/,
+    he: (_m, m) => `הסימולציה בדפדפן לא תומכת בזה: ${m?.[1] ?? ''}`,
+  },
+  { type: /^IllegalArgumentException$/, he: (msg) => `ארגומנט לא תקין ל-Spark: ${msg}` },
   { type: /^IndentationError$/, he: () => 'שגיאת הזחה: השורות בתוך בלוק (אחרי נקודתיים) צריכות להיות מוזחות באותו מספר רווחים.' },
   { type: /^TabError$/, he: () => 'ערבוב של טאבים ורווחים בהזחה. השתמשו ברווחים בלבד.' },
   {
@@ -116,8 +175,10 @@ export function translatePythonError(raw: string): string {
   const lines = raw.trim().split('\n');
   const last = lines[lines.length - 1] ?? raw;
   const m = /^([A-Za-z_][\w.]*?)(?::\s*(.*))?$/.exec(last.trim());
-  const type = (m?.[1] ?? 'Error').split('.').pop() ?? 'Error';
-  const message = m?.[2] ?? '';
+  // mini-Spark errors can span several lines (the real exception line is not the last one)
+  const spark = /^pyspark\.errors\.exceptions\.\w+\.(\w+)(?::[ \t]*([^]*))?$/m.exec(raw.trim());
+  const type = spark?.[1] ?? (m?.[1] ?? 'Error').split('.').pop() ?? 'Error';
+  const message = spark ? (spark[2] ?? '').trim() : (m?.[2] ?? '');
   const lineNo = failingLine(raw);
   const where = lineNo ? ` (בשורה ${lineNo})` : '';
   for (const rule of RULES) {

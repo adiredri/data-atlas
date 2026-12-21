@@ -121,10 +121,11 @@
       }
     },
     "engine": {
-      "description": "sql problems only: the engine the solution is validated on, and the one the site runs it on. sqlite is the default and the light one; duckdb is needed for QUALIFY / MERGE / PIVOT / ASOF JOIN / list types (ADR 0015).",
+      "description": "sql problems: the engine the solution is validated on, and the one the site runs it on. sqlite is the default and the light one; duckdb is needed for QUALIFY / MERGE / PIVOT / ASOF JOIN / list types (ADR 0015). python problems: only `spark`, which runs the problem on the mini-Spark engine (PySpark API over DuckDB, ADR 0031): `pyspark` imports work, `spark` is a ready session, and `result` may be a Spark DataFrame (course/AUTHORING-pyspark.md).",
       "enum": [
         "sqlite",
-        "duckdb"
+        "duckdb",
+        "spark"
       ]
     },
     "dataset": {
@@ -320,11 +321,6 @@
           "anyOf": [
             {
               "required": [
-                "engine"
-              ]
-            },
-            {
-              "required": [
                 "dataset"
               ]
             },
@@ -334,6 +330,42 @@
               ]
             }
           ]
+        }
+      }
+    },
+    {
+      "description": "`engine` outside sql problems exists only as `spark` on python problems (ADR 0031).",
+      "if": {
+        "required": [
+          "engine"
+        ],
+        "properties": {
+          "lang": {
+            "enum": [
+              "design",
+              "git"
+            ]
+          }
+        }
+      },
+      "then": false
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "python"
+          }
+        },
+        "required": [
+          "engine"
+        ]
+      },
+      "then": {
+        "properties": {
+          "engine": {
+            "const": "spark"
+          }
         }
       }
     },

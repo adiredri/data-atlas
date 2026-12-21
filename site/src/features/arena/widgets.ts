@@ -33,15 +33,18 @@ export function sqlWidget(id: string | undefined | null): SqlWidget | null {
 
 /**
  * Lesson widgets of the Python academy. `py-play` is a plain runnable editor, `py-pandas` is the same with pandas
- * loaded up front. The starter code comes from the lesson's "play" section.
+ * loaded up front, `spark-sandbox` runs PySpark (a `spark` session exists). The starter code comes from the lesson's "play" section.
  */
 export interface PyWidget {
   pandas: boolean;
+  /** `spark-sandbox`: PySpark on mini-Spark (ADR 0031); loads on the first run and gives the code a `spark` session */
+  spark?: boolean;
 }
 
 export const PY_WIDGETS: Record<string, PyWidget> = {
   'py-play': { pandas: false },
   'py-pandas': { pandas: true },
+  'spark-sandbox': { pandas: false, spark: true },
 };
 
 export function pyWidget(id: string | undefined | null): PyWidget | null {

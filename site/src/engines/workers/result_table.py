@@ -11,6 +11,8 @@ Rules (the Hebrew arena prompt tells learners the same thing):
   list of lists/tuples columns = the problem's expected columns
   list/tuple/set/gen   of scalars: one column (a set is sorted first)
   dict                 one row, the keys are the columns
+  Spark DataFrame      (mini-Spark, ADR 0031) collect()ed: its columns and rows, in the order Spark returns them
+  list of Rows         (what df.collect() returns) like a list of dicts
   anything else        one row, one column
 """
 
@@ -58,6 +60,15 @@ def atlas_result_table(x, columns=None):
                 "rows": json.loads(x.to_json(orient="values", date_format="iso")),
             }
         )
+    if (
+        not isinstance(x, (dict, list, tuple, set, frozenset, str, bytes))
+        and hasattr(x, "collect")
+        and hasattr(x, "columns")
+        and hasattr(x, "toPandas")
+    ):
+        return json.dumps({"columns": [str(c) for c in x.columns], "rows": [[_cell(v) for v in r] for r in x.collect()]})
+    if isinstance(x, (list, tuple)) and x and all(hasattr(r, "asDict") for r in x):
+        x = [r.asDict() for r in x]
     if isinstance(x, dict):
         keys = list(x.keys())
         out = {"columns": [str(k) for k in keys], "rows": [[_cell(x[k]) for k in keys]]}

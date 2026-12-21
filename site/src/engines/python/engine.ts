@@ -46,6 +46,11 @@ export interface PythonRunOptions {
    * workers/result_table.py. `columns` names the columns when the value cannot (a list of lists).
    */
   capture?: { variable: string; columns?: string[] };
+  /**
+   * PySpark mode (ADR 0031): loads mini-Spark (sqlframe over DuckDB, about 3 MB of wheels plus DuckDB) on first use and
+   * gives the code a fresh session named `spark`. Also switched on by `import pyspark` in the code.
+   */
+  spark?: boolean;
 }
 
 export interface PythonRunResult extends PythonResult {
@@ -84,9 +89,20 @@ export class PythonEngine {
     this.rpc = new WorkerRpc(spawn, this.timeoutMs);
   }
 
-  /** Start Python without running anything (prefetch while the learner reads). */
-  ready(): Promise<void> {
-    return this.enqueue(() => this.ensureInit());
+  /**
+   * Start Python without running anything (prefetch while the learner reads).
+   * `{ spark: true }` also loads mini-Spark (a few MB), so the first PySpark run does not pay for it.
+   */
+  ready(options: { spark?: boolean } = {}): Promise<void> {
+    return this.enqueue(async () => {
+      await this.ensureInit();
+      if (options.spark) {
+        await this.rpc.call('prepare', { code: '', packages: [], spark: true }, {
+          timeoutMs: this.initTimeoutMs,
+          ...(this.onProgress ? { onProgress: this.onProgress } : {}),
+        });
+      }
+    });
   }
 
   run(code: string, options: PythonRunOptions = {}): Promise<PythonRunResult> {
@@ -96,7 +112,7 @@ export class PythonEngine {
         await this.ensureInit();
         // Downloads get the long budget (and progress events keep it alive); the code itself gets the strict one.
         try {
-          await this.rpc.call('prepare', { code: [options.prelude, code, options.epilogue].filter(Boolean).join('\n'), packages: options.packages ?? [] }, {
+          await this.rpc.call('prepare', { code: [options.prelude, code, options.epilogue].filter(Boolean).join('\n'), packages: options.packages ?? [], ...(options.spark ? { spark: true } : {}) }, {
             timeoutMs: this.initTimeoutMs,
             ...(this.onProgress ? { onProgress: this.onProgress } : {}),
           });
@@ -112,6 +128,7 @@ export class PythonEngine {
             ...(options.prelude ? { prelude: options.prelude } : {}),
             ...(options.epilogue ? { epilogue: options.epilogue } : {}),
             ...(options.capture ? { capture: options.capture } : {}),
+            ...(options.spark ? { spark: true } : {}),
           },
           { timeoutMs },
         );
