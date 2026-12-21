@@ -1,0 +1,58 @@
+id: np-016
+lang: python
+title_he: עיגול half-up בשלמים
+difficulty: hard
+topics:
+- float-precision
+- numpy-dtype
+- ufunc
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  mills = np.array([2675, 2665, 1005, -2675, -1, 5, -5, 0], dtype=np.int64)   # אלפיות דולר
+starter: |
+  # mills: סכומים באלפיות דולר (שלמים)
+  result = ...
+prompt: 'המירו אלפיות דולר לסנטים שלמים לפי כלל עסקי של half-up **הרחק מאפס**: חצי סנט מעוגל כלפי מעלה
+  בערך מוחלט (`2675` נותן 268, ו-`-2675` נותן 268-). עבדו בשלמים בלבד, בלי נקודה צפה. החזירו רשימה.'
+hints:
+- 'עיגול של 10 אלפיות לסנט: מוסיפים 5 ומחלקים ב-10 בחלוקה שלמה, אבל זה נכון רק לחיוביים.'
+- בשלילי, חלוקה שלמה (`//`) מעגלת מטה. עבדו על הערך המוחלט ושמרו את הסימן.
+- 'הפתרון המלא: `np.sign(mills) * ((np.abs(mills) + 5) // 10)`'
+solution: |
+  result = (np.sign(mills) * ((np.abs(mills) + 5) // 10)).tolist()
+expected:
+  columns:
+  - value
+  rows:
+  - - 268
+  - - 267
+  - - 101
+  - - -268
+  - - 0
+  - - 1
+  - - -1
+  - - 0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - 266
+  message_he: 2665 אלפיות הוא 266.5 סנט, וב-half-up הוא מעוגל ל-267. כך `np.round` (half-to-even) נותנת
+    266.
+explanation: 'עיגול half-up הרחק מאפס בשלמים: מוסיפים 5, מחלקים ב-10 בחלוקה שלמה על הערך המוחלט, וחוזרים
+  לסימן. כך אין שגיאת ייצוג של נקודה צפה. `np.round` של NumPy עושה half-to-even ובנוסף עובדת בכפל והיפוך,
+  ולכן נותנת תוצאות אחרות (266 ל-2665 במקום 267). בכסף חשוב להגדיר את כלל העיגול הרשמי ולבדוק אותו, ולהעדיף
+  שלמים.'
+interviewer_checks: בודקים שהמועמד מבדיל בין half-even ל-half-up, מטפל בשליליים, ובוחר שלמים כדי להימנע
+  משגיאות נקודה צפה.
+lessons:
+- m36-l5
+verified: '2026-12-21'
+status: ready

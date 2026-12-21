@@ -1,0 +1,64 @@
+id: np-003
+lang: python
+title_he: כמה זיכרון תופס מערך בלי ליצור אותו
+difficulty: easy
+topics:
+- numpy-dtype
+- ndarray
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import math
+  import numpy as np
+
+  specs = [
+      ("premiums", (10_000_000,), "float64"),
+      ("flags", (10_000_000,), "bool"),
+      ("matrix", (1000, 3), "float32"),
+      ("codes", (5_000_000,), "int16"),
+      ("names", (1000,), "U8"),
+      ("days", (365,), "datetime64[D]"),
+  ]
+starter: |
+  # specs: רשימה של (שם, צורה, טיפוס)
+  result = ...
+prompt: '`specs` מתאר מערכים שעוד לא נוצרו: שם, צורה (`shape`) ושם טיפוס. החזירו ב-`result` רשימת מילונים
+  עם `name` ו-`bytes` (כמה בתים יתפוס כל מערך), בלי להקצות אותם.'
+hints:
+- כל מערך תופס מספר האיברים כפול `itemsize` של הטיפוס.
+- '`np.dtype("float64").itemsize` נותן את גודל האיבר, ו-`math.prod(shape)` את מספר האיברים.'
+- 'הפתרון המלא: `result = [{"name": n, "bytes": math.prod(s) * np.dtype(t).itemsize} for n, s, t in specs]`'
+solution: |
+  result = [{"name": n, "bytes": math.prod(s) * np.dtype(t).itemsize} for n, s, t in specs]
+expected:
+  columns:
+  - name
+  - bytes
+  rows:
+  - - premiums
+    - 80000000
+  - - flags
+    - 10000000
+  - - matrix
+    - 12000
+  - - codes
+    - 10000000
+  - - names
+    - 32000
+  - - days
+    - 2920
+compare:
+  mode: ordered
+explanation: 'הזיכרון של מערך הוא מספר האיברים כפול גודל איבר, ולכן אפשר לתכנן תקציב זיכרון לפני שמקצים.
+  שימו לב לשלושה פרטים: `bool` תופס בית (לא ביט), מחרוזת `U8` תופסת 4 בתים לתו (32 בתים לאיבר), ו-`datetime64`
+  תופס 8 בתים. `math.prod` של צורה ריקה הוא 1. ההחלטה בין `float64` ל-`float32` חוסכת חצי מהזיכרון, בעלות
+  בדיוק.'
+interviewer_checks: בודקים שהמועמד מחשב זיכרון מהטיפוס והצורה, יודע ש-`U8` הוא 32 בתים, ומחבר את זה להחלטה
+  על טיפוס בנפח גדול.
+lessons:
+- m36-l1
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,26 @@
+# Term claims of thread T3. Only this thread creates these terms (see course/content2/README.md).
+thread: T3
+scope: 'Professional tools lessons (m74): work management, documentation, diagrams, delivery, BI, automation'
+modules: [m74]
+terms:
+  - {id: confluence, en: Confluence, he: Confluence, domain: product-management}
+  - {id: linear-app, en: Linear, he: Linear, domain: product-management}
+  - {id: asana, en: Asana, he: Asana, domain: product-management}
+  - {id: monday-com, en: monday.com, he: monday.com, domain: product-management}
+  - {id: trello, en: Trello, he: Trello, domain: product-management}
+  - {id: notion, en: Notion, he: Notion, domain: product-management}
+  - {id: sharepoint, en: SharePoint, he: SharePoint, domain: product-management}
+  - {id: mermaid, en: Mermaid, he: "Mermaid, תרשימים מטקסט", domain: product-management}
+  - {id: plantuml, en: PlantUML, he: PlantUML, domain: product-management}
+  - {id: diagrams-as-code, en: Diagrams as code, he: תרשימים כקוד, domain: product-management}
+  - {id: drawio, en: draw.io, he: draw.io, domain: product-management}
+  - {id: miro, en: Miro, he: Miro, domain: product-management}
+  - {id: figma, en: Figma, he: Figma, domain: product-management}
+  - {id: n8n, en: n8n, he: n8n, domain: product-management}
+  - {id: make-automation, en: Make (automation platform), he: "Make, פלטפורמת אוטומציה", domain: product-management}
+  - {id: power-automate, en: Power Automate, he: Power Automate, domain: product-management}
+  - {id: github-copilot, en: GitHub Copilot, he: GitHub Copilot, domain: architecture}
+  - {id: microsoft-copilot, en: Microsoft 365 Copilot, he: Microsoft 365 Copilot, domain: architecture}
+  - {id: low-code, en: Low-code platform, he: פלטפורמת Low-code, domain: product-management}
+  - {id: tool-selection-matrix, en: Tool selection matrix, he: מטריצת בחירת כלי, domain: product-management}
+  - {id: shadow-it, en: Shadow IT, he: IT צל, domain: corporate-governance}

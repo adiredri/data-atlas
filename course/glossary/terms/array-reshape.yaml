@@ -1,0 +1,25 @@
+id: array-reshape
+en: Array reshape
+he: שינוי צורת מערך
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- reshape
+- ravel
+- flatten
+short: שינוי הצורה (shape) של מערך בלי לשנות את הנתונים. מחזיר view כשאפשר ועותק כשלא. אפשר לכתוב `-1` באחד הממדים והוא יחושב אוטומטית.
+long: library/array-reshape.md
+lessons:
+- m36-l2
+see:
+- ndarray
+- view-vs-copy
+- array-strides
+- memory-layout
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

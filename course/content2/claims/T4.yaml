@@ -1,0 +1,16 @@
+# Term claims of thread T4. Only this thread creates these terms (see course/content2/README.md).
+thread: T4
+scope: 'Template library lessons (m75): the document types behind the 20 templates'
+modules: [m75]
+terms:
+  - {id: project-plan, en: Project plan, he: תוכנית פרויקט, domain: product-management}
+  - {id: hld, en: High-level design (HLD), he: עיצוב ברמה גבוהה, domain: architecture}
+  - {id: lld, en: Low-level design (LLD), he: עיצוב ברמה נמוכה, domain: architecture}
+  - {id: sttm, en: Source-to-target mapping (STTM), he: מיפוי מקור ליעד, domain: product-management}
+  - {id: stakeholder-register, en: Stakeholder register, he: רישום בעלי עניין, domain: product-management}
+  - {id: meeting-minutes, en: Meeting minutes, he: סיכום פגישה, domain: product-management}
+  - {id: change-request, en: Change request, he: בקשת שינוי, domain: product-management}
+  - {id: deployment-plan, en: Deployment plan, he: תוכנית פריסה, domain: devops}
+  - {id: rollback-plan, en: Rollback plan, he: תוכנית חזרה לאחור, domain: devops}
+  - {id: incident-report, en: Incident report, he: דוח אירוע, domain: operations}
+  - {id: closure-report, en: Project closure report, he: דוח סגירת פרויקט, domain: product-management}

@@ -1,0 +1,59 @@
+id: np-014
+lang: python
+title_he: סכום עמלות לכל סוכן בסנטים
+difficulty: medium
+topics:
+- axis-reduction
+- float-precision
+- group-by
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  agent_idx = np.array([0, 1, 0, 2, 1, 0, 3])
+  commission = np.array([120.05, 80.10, 19.99, 5.25, 300.0, 0.29, 1.15])   # דולרים
+  n_agents = 5
+starter: |
+  # agent_idx: מזהה סוכן (0 עד 4) לכל עסקה. commission: דולרים, float64
+  result = ...
+prompt: חשבו לכל סוכן (0 עד `n_agents - 1`, גם מי שאין לו עסקאות) את סך העמלות **בסנטים שלמים**. החזירו
+  רשימת מילונים עם `agent` ו-`total_cents` (מספר שלם), בלי לולאה על העסקאות.
+hints:
+- המירו כל עמלה לסנטים שלמים קודם (עם עיגול), ואחר כך סכמו.
+- '`np.bincount(agent_idx, weights=..., minlength=n_agents)` מסכם לפי קטגוריה, אבל מחזיר `float64`.'
+- 'הפתרון המלא: `cents = np.round(commission * 100).astype(np.int64)` ואז `np.bincount(agent_idx, weights=cents, minlength=n_agents).astype(np.int64)`'
+solution: |
+  cents = np.round(commission * 100).astype(np.int64)
+  totals = np.bincount(agent_idx, weights=cents, minlength=n_agents).astype(np.int64)
+  result = [{"agent": i, "total_cents": int(t)} for i, t in enumerate(totals)]
+expected:
+  columns:
+  - agent
+  - total_cents
+  rows:
+  - - 0
+    - 14033
+  - - 1
+    - 38010
+  - - 2
+    - 525
+  - - 3
+    - 115
+  - - 4
+    - 0
+compare:
+  mode: ordered
+explanation: '`np.bincount` עם `weights` הוא "sum group by" לקטגוריות שלמות. עוברים לסנטים שלמים לפני
+  הסכימה, ואז החיבור מדויק ואסוציאטיבי ושום סדר לא משנה. `minlength` מבטיח שגם סוכן בלי עסקאות מופיע עם
+  0. חשוב לעגל לפני `astype`, ש-`19.99 * 100` הוא `1998.9999999999998`. ההמרה האחרונה ל-`int64` בטוחה
+  כי הסכומים קטנים מ-2 בחזקת 53.'
+interviewer_checks: בודקים שהמועמד עובר לסנטים לפני הסכימה, מכיר `bincount` עם `weights` ו-`minlength`,
+  ומעגל ולא חותך.
+lessons:
+- m36-l5
+- m36-l1
+verified: '2026-12-21'
+status: ready

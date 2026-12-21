@@ -1,0 +1,36 @@
+id: m75
+order: 38
+stage: career
+coverage: theory
+title_he: ספריית תבניות
+title_en: Template library
+summary: 'ספרייה של עשרים תבניות מסמכים לניהול פרויקט טכנולוגי, מאמנת פרויקט ועד לקחים. לכל תבנית: מתי משתמשים, מי כותב, שדות, טעויות נפוצות ודוגמה מלאה על פרויקט העמלות. שיעור פתיחה אחד מסביר איך להשתמש בספרייה.'
+lessons:
+- m75-l1
+- m75-l2
+- m75-l3
+- m75-l4
+- m75-l5
+- m75-l6
+- m75-l7
+- m75-l8
+- m75-l9
+- m75-l10
+- m75-l11
+- m75-l12
+- m75-l13
+- m75-l14
+- m75-l15
+- m75-l16
+- m75-l17
+- m75-l18
+- m75-l19
+- m75-l20
+- m75-l21
+roles:
+  analyst: 1
+  analytics_engineer: 1
+  engineer: 1
+  platform: 1
+  architect: 2
+  head: 2
