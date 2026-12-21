@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Bookmark, Clock3, Code2, Gauge, Layers, Lightbulb, MapPin, Shuffle, TriangleAlert } from 'lucide-react';
+import { BookOpen, Bookmark, Clock3, Code2, Gauge, Layers, Lightbulb, MapPin, Shuffle, TriangleAlert, Users } from 'lucide-react';
 import { type TileTone } from '@/ui/kit';
 import { AppLink, Button, Chip, EmptyState, IconBack, IconEnter, IsoNode, Ltr, SkeletonBlock } from '@/ui';
 import { cn } from '@/ui/cn';
@@ -186,6 +186,55 @@ function sections(html: string): Array<{ title: string; html: string }> {
 /** Sections that read as the main text; the rest of the extended entry goes to the narrow column. */
 const MAIN = new Set(['', 'מה זה', 'דוגמה', 'איפה זה בפרויקט']);
 
+/**
+ * `**bold**` and `code` spans of an example (markdown-lite: the validator allows nothing else). Latin runs stay isolated, code is
+ * always LTR monospace.
+ */
+function exampleParts(text: string): Array<{ kind: 'text' | 'bold' | 'code'; text: string }> {
+  return text
+    .split(/(\*\*[^*]+\*\*|`[^`]+`)/)
+    .filter((x) => x !== '')
+    .map((x) =>
+      x.startsWith('**') ? { kind: 'bold' as const, text: x.slice(2, -2) } : x.startsWith('`') ? { kind: 'code' as const, text: x.slice(1, -1) } : { kind: 'text' as const, text: x },
+    );
+}
+
+/** The labelled example of an entry: one scenario in the org, and who is in it. Nothing is drawn for an entry without one. */
+function ExampleBox({ term }: { term: GlossaryTerm }) {
+  if (!term.example) return null;
+  const people = term.example_people ?? [];
+  return (
+    <Box title="דוגמה מהארגון" icon={<Users />} tone="teal">
+      <p className="m-0 text-base leading-relaxed text-t1">
+        {exampleParts(term.example).map((p, i) =>
+          p.kind === 'code' ? (
+            <Ltr key={i} as="code" className="rounded-sm bg-fill-2 px-1 font-mono text-sm">
+              {p.text}
+            </Ltr>
+          ) : p.kind === 'bold' ? (
+            <strong key={i} className="font-semibold">
+              <IsoNode>{p.text}</IsoNode>
+            </strong>
+          ) : (
+            <IsoNode key={i}>{p.text}</IsoNode>
+          ),
+        )}
+      </p>
+      {people.length > 0 && (
+        <ul aria-label="מי בדוגמה" className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0">
+          {people.map((x) => (
+            <li key={x.id}>
+              <Chip tone="neutral">
+                <IsoNode>{`${x.name} · ${x.role}`}</IsoNode>
+              </Chip>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Box>
+  );
+}
+
 /** The boxes of an entry, in two columns: the sentence and the long sections on one side, the rest and the links on the other. */
 function Extended({ id, term }: { id: string; term: GlossaryTerm }) {
   const wantsLong = Boolean(term.has_long || term.long);
@@ -202,17 +251,25 @@ function Extended({ id, term }: { id: string; term: GlossaryTerm }) {
   // a short entry has no sections: its links share the whole row instead of leaving a column empty
   if (!wantsLong)
     return (
-      <div style={flowColumns('16rem', 2)} className="col-span-full grid min-w-0 content-start items-start">
-        <Related term={term} />
-        <Lessons term={term} />
-        <AlsoIn id={id} />
-      </div>
+      <>
+        {term.example && (
+          <div className="col-span-full min-w-0">
+            <ExampleBox term={term} />
+          </div>
+        )}
+        <div style={flowColumns('16rem', 2)} className="col-span-full grid min-w-0 content-start items-start">
+          <Related term={term} />
+          <Lessons term={term} />
+          <AlsoIn id={id} />
+        </div>
+      </>
     );
   return (
     <>
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
         {wantsLong && entry.status === 'loading' && <SkeletonBlock lines={5} />}
         {wantsLong && entry.status === 'failed' && <p className="m-0 text-t2">לא הצלחנו לטעון את הערך המורחב.</p>}
+        <ExampleBox term={term} />
         {secs.map((sec, i) => (MAIN.has(sec.title) ? box(sec, i) : null))}
       </div>
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
