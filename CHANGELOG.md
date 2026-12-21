@@ -63,6 +63,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - The org chart page lead no longer states a fixed number of people (it said 54; the chart now has 96 and R6b adds more).
 
 ### Fixed
+
+- m38 in the browser (D4 follow-up): Pyodide 314.0.8 ships httpx 0.28.1 and lists no dependencies for it, so `infra-010` to `infra-012` and the `m38-l4` example now also `import idna`; CI pins the same httpx version (was 0.29.0).
 - Progress: lessons got marked as done without the learner meaning to. On the last part of a lesson the Next button changed in place into "I finished the lesson", so a tap meant for Next (or a quick tap while skimming lessons to look at pace) completed the lesson. Completion now happens only through an explicit "סמן כהושלם" that sits away from Next. New unit tests and Playwright tests prove that opening lessons, reading to the end, scrolling, answering and Previous/Next never write a completion or a `lesson_completed` event. Lessons that are already marked done cannot be told apart from deliberate ones (the data has no source column), so use "איפוס" on the progress page, or reset a chapter or a lesson, to undo them (UI3).
 - Sidebar icons overlapped on laptops (content2 UI2): the area links used `flex-1` inside a column, which collapsed their height to the icon size, so with the short-window row sizes the tiles touched. The links are now `w-full shrink-0`, and the row, gap and heading sizes follow the window height continuously (`sb-rows` in `tokens.css`) with a floor of one icon plus a hairline, so nothing overlaps at 1024 to 1920 px wide, any height, or when zoomed; a very short window scrolls the list instead.
 
