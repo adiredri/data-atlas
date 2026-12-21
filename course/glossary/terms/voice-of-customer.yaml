@@ -1,0 +1,24 @@
+id: voice-of-customer
+en: Voice of the customer
+he: קול הלקוח
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- VoC
+short: איסוף שיטתי של רצונות, תלונות והערות של לקוחות לצורך החלטות על מוצר ושירות.
+long: null
+lessons: []
+see:
+- customer-journey
+- csat
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ירדן מור** (Customer success) ריכזה מ-40 פניות תמיכה ושלוש שיחות סוכנים תבנית: "אני לא מבין למה העמלה קטנה". **ליאור פרץ** הוסיף לבקלוג תצוגת פירוט עמלה והציג זאת בסנכרון בעלי העניין.'
+example_cast:
+- yarden-mor
+- lior-peretz

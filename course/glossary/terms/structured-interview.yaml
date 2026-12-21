@@ -1,0 +1,23 @@
+id: structured-interview
+en: Structured interview
+he: ראיון מובנה
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases: []
+short: ראיון שבו כל המועמדים נשאלים אותן שאלות ומוערכים לפי קריטריונים קבועים, כדי להקטין הטיות.
+long: null
+lessons: []
+see:
+- hiring-loop
+- hiring-bar
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) הכינה טופס ראיון: שלוש שאלות על SQL ושתיים על עבודה בצוות, עם ציון 1 עד 4 לכל אחת. **מתן ברק** מילא אותו אחרי הראיון, ובדיון הסיכום השוו ציונים במקום רושמים.'
+example_cast:
+- hila-peretz
+- matan-barak

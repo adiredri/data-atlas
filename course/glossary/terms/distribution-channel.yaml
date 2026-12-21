@@ -1,0 +1,23 @@
+id: distribution-channel
+en: Distribution channel
+he: ערוץ הפצה
+kind: term
+domains:
+- go-to-market
+tier: 1
+icon: null
+aliases:
+- sales channel
+short: 'הדרך שבה המוצר מגיע מהחברה ללקוח: ישירות, דרך סוכנים, ברוקרים או שותפים.'
+long: null
+lessons: []
+see:
+- agent-distribution
+- channel-partner
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בביטוח הדרך העיקרית היא סוכנים, אבל **משה ביטון** בחן גם ברוקר וערוץ דיגיטלי. הוא הציג ב-QBR התפלגות מכירות: 68% סוכנים, 22% ברוקרים ו-10% ישיר.'
+example_cast:
+- moshe-biton

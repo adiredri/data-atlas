@@ -1,0 +1,24 @@
+id: hiring-bar
+en: Hiring bar
+he: רף גיוס
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- bar raiser
+short: הרף המינימלי של כישורים והתאמה שמועמד חייב לעמוד בו כדי להתקבל, ושמחזיק את איכות הצוות.
+long: null
+lessons: []
+see:
+- hiring-loop
+- structured-interview
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בדיון הסיכום על מועמד למהנדס דאטה אמרה **ליאת בן־דוד**: "הוא טוב, אבל לא מעל הרף של מי שכבר בצוות". **הילה פרץ** (HR) הסבירה שהחלטה כזו נרשמת כדי לשמור על עקביות בין ראיונות.'
+example_cast:
+- liat-ben-david
+- hila-peretz

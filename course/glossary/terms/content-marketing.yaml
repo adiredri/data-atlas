@@ -1,0 +1,23 @@
+id: content-marketing
+en: Content marketing
+he: שיווק תוכן
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases: []
+short: יצירה והפצה של תוכן בעל ערך, כמו מדריכים, מקרי בוחן וסרטונים, כדי למשוך ולהניע לקוחות.
+long: null
+lessons: []
+see:
+- inbound-marketing
+- brand-positioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורן סבג** פרסם מקרה בוחן של סוכנות שקיצרה את חודש הסגירה מ-5 ימים ליומיים. **מאיה אורן** סיפקה את המספרים מ-`reconciliation_report`.'
+example_cast:
+- oren-sabag
+- maya-oren

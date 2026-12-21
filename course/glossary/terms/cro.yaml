@@ -1,0 +1,24 @@
+id: cro
+en: Chief risk officer (CRO)
+he: מנהל סיכונים ראשי (CRO)
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- CRO
+- chief risk officer
+short: 'מנהל סיכונים ראשי: אחראי על זיהוי, מדידה וניהול של סיכוני הארגון, כולל סיכוני אשראי, תפעול וביטוח.'
+long: null
+lessons: []
+see:
+- risk-register
+- risk-based-capital
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-CRO ביקש מ-**דנה מזרחי** (מדענית נתונים) מדד חדש לסיכון חיובים חוזרים (chargebacks). הוא הציג את התוצאה בוועדת סיכונים ושאל מה ההשפעה על ה-RBC.
+example_cast:
+- dana-mizrahi

@@ -1,0 +1,27 @@
+id: executive-committee
+en: Executive committee
+he: ועדת הנהלה
+kind: term
+domains:
+- executive-roles
+tier: 1
+icon: null
+aliases:
+- exec committee
+- ExCo
+short: קבוצת בכירי החברה, בדרך כלל המנכ"ל וראשי התחומים, שמנהלת את החברה ומקבלת את ההחלטות העיקריות.
+long: null
+lessons: []
+see:
+- board-of-directors
+- vice-president
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אדיר** (מנכ"ל) מכנס כל שבוע את ועדת ההנהלה עם **נועה שפירא**, **תמר גולדמן** ו-**רון אברהמי**. השבוע אישרו את תקציב הפלטפורמה ודחו הרחבת מוצר חדש לרבעון הבא.'
+example_cast:
+- adir
+- noa-shapira
+- tamar-goldman
+- ron-avrahami

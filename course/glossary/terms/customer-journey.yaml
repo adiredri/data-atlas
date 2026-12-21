@@ -1,0 +1,24 @@
+id: customer-journey
+en: Customer journey
+he: מסע לקוח
+kind: term
+domains:
+- go-to-market
+tier: 1
+icon: null
+aliases:
+- customer journey map
+short: כל השלבים שלקוח עובר מהיכרות עם המוצר ועד נאמנות, כולל נקודות המגע והרגשות בדרך.
+long: null
+lessons: []
+see:
+- voice-of-customer
+- buyer-persona
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שיר עמית** (UX researcher) מיפתה את מסע הסוכן: הרשמה, קבלת הדוח הראשון, שאלה על חיוב ושיחה עם תמיכה. נקודת הכאב הגדולה הייתה ההמתנה לתשובה, ו-**הילה פרידמן** (תמיכה) קיבלה כלי חדש לתשובה מהירה.'
+example_cast:
+- shir-amit
+- hila-friedman

@@ -1,0 +1,25 @@
+id: raci-vs-daci
+en: RACI versus DACI
+he: RACI מול DACI
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- RACI vs DACI
+- DACI
+short: 'השוואה בין שני מסגרות תפקידים: RACI מחלק אחריות וביצוע, ו-DACI מוסיף מקבל החלטה אחד (Driver, Approver, Contributors, Informed).'
+long: null
+lessons: []
+see:
+- raci
+- design-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תמר גולדמן** (CTO) ביקשה לעבור ל-DACI עבור ההחלטה על בחירת כלי התזמור, כי ב-RACI שני אנשים סימנו A. ב-DACI **ליאת בן־דוד** סומנה כ-Driver ו-**תמר** כמאשרת, וההחלטה נסגרה בפגישה אחת.'
+example_cast:
+- tamar-goldman
+- liat-ben-david

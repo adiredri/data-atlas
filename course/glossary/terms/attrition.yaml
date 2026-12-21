@@ -1,0 +1,24 @@
+id: attrition
+en: Attrition
+he: נשירת עובדים
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- employee attrition
+short: 'נשירת עובדים: עזיבה של עובדים שלא מוחלפים מיד, בדרך כלל נמדדת באחוז שנתי.'
+long: null
+lessons: []
+see:
+- employee-turnover
+- engagement-survey
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) הציגה ב-QBR שהנשירה בצוות הדאטה עלתה ל-18% מול 10% בשנה שעברה. **עידו מלכה** ביקש לבדוק את שיחות היציאה ולהחליט אם הבעיה היא שכר או עומס on-call.'
+example_cast:
+- hila-peretz
+- ido-malka

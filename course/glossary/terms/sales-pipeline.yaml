@@ -1,0 +1,25 @@
+id: sales-pipeline
+en: Sales pipeline
+he: צנרת מכירות
+kind: term
+domains:
+- go-to-market
+tier: 1
+icon: null
+aliases:
+- pipeline
+- sales funnel
+short: תצוגה של כל העסקאות הפתוחות לפי שלב, מליד ראשוני ועד סגירה, שמשמשת לחיזוי ולניהול המכירות.
+long: null
+lessons: []
+see:
+- lead-scoring
+- win-loss-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**סיוון עמר** הציגה ב-QBR צנרת של 24 עסקאות בשווי של 1.2 מיליון שקל, כשרק שבע בשלב משא ומתן. **אדיר** (מנכ"ל) ביקש שתציג גם אחוזי המרה בין שלבים.'
+example_cast:
+- sivan-amar
+- adir

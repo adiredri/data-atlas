@@ -1,0 +1,25 @@
+id: kotter-model
+en: Kotter's eight steps
+he: שמונת השלבים של קוטר
+kind: term
+domains:
+- leadership
+tier: 3
+icon: null
+aliases:
+- Kotter 8 steps
+- Kotter's 8 steps
+short: מודל לניהול שינוי בשמונה שלבים, מיצירת תחושת דחיפות ועד ביסוס השינוי בתרבות הארגונית.
+long: null
+lessons: []
+see:
+- change-management
+- adkar
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רון אברהמי** (COO) הוביל את המעבר מדוחות Excel של הכספים ללוח מכירות על `commissions_serving`. הוא פתח בדחיפות (שלושה דוחות שונים לאותו מספר), בנה קואליציה עם **נועה שפירא** והציג ניצחון קטן ראשון בסקירת הספרינט.'
+example_cast:
+- ron-avrahami
+- noa-shapira
