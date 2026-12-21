@@ -31,6 +31,7 @@ export function FilterBar({
   onClear,
   end,
   sticky = true,
+  layout = 'line',
   children,
   className,
 }: {
@@ -43,6 +44,11 @@ export function FilterBar({
   onClear?: () => void;
   end?: ReactNode;
   sticky?: boolean;
+  /**
+   * `line` (default): one row that scrolls sideways. `wrap`: the controls are centred, spaced and wrap onto more rows (put each
+   * row in its own element and use stacked `FilterField`s); the buttons of the bar stay at the top corners.
+   */
+  layout?: 'line' | 'wrap';
   children: ReactNode;
   className?: string;
 }) {
@@ -85,13 +91,16 @@ export function FilterBar({
   }
 
   const open = mode === 'open';
+  const wrap = layout === 'wrap';
   return (
     <div
       role="search"
       aria-label={label}
       data-filterbar={mode}
       className={cn(
-        'z-20 flex min-h-11 min-w-0 shrink-0 items-center gap-2 rounded-lg border border-bd bg-s1/95 px-2.5 py-1 shadow-1 backdrop-blur-glass',
+        'z-20 min-h-11 min-w-0 shrink-0 gap-2 rounded-lg border border-bd bg-s1/95 px-2.5 py-1 shadow-1 backdrop-blur-glass',
+        // wrap: the buttons of the bar share one strip on top, the controls are centred under it across the whole width
+        wrap && open ? 'grid grid-cols-[auto_minmax(0,1fr)] items-center gap-y-1 pb-3' : 'flex items-center',
         sticky && 'sticky top-0',
         className,
       )}
@@ -105,14 +114,20 @@ export function FilterBar({
         className="motion-state inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border-0 bg-transparent px-1.5 text-sm font-semibold text-t1 transition-colors hover:bg-fill-2"
       >
         <ListFilter aria-hidden="true" className="size-4 text-t2" />
-        <span className={cn(open && 'sr-only')}>{label}</span>
+        <span className={cn(open && !wrap && 'sr-only')}>{label}</span>
         {badge}
       </button>
       {/* round 9: one line, always (mockup `.fb`); a row longer than the bar scrolls sideways instead of growing a second line */}
-      <div id={panel} className="flex min-h-8 min-w-0 flex-1 flex-nowrap items-center gap-x-3.5 overflow-x-auto p-0.5 [scrollbar-width:none]">
+      <div
+        id={panel}
+        className={cn(
+          'flex min-h-8 min-w-0 flex-1 p-0.5',
+          wrap && open ? 'col-span-full row-start-2 flex-col gap-3 px-2 py-0.5' : 'flex-nowrap items-center gap-x-3.5 overflow-x-auto [scrollbar-width:none]',
+        )}
+      >
         {open ? children : <span className="min-w-0 truncate text-sm text-t2">{summary ?? (count ? `${count} מסננים פעילים` : 'הכול מוצג')}</span>}
       </div>
-      <div className="flex h-8 shrink-0 items-center gap-1">
+      <div className={cn('flex h-8 shrink-0 items-center gap-1', wrap && open && 'col-start-2 row-start-1 justify-self-end')}>
         {end}
         {onClear && count > 0 && (
           <button
@@ -121,7 +136,7 @@ export function FilterBar({
             className="motion-state inline-flex h-7 items-center gap-1 rounded-sm border-0 bg-transparent px-2 text-sm font-semibold text-pri-ink transition-colors hover:bg-fill-2"
           >
             <X aria-hidden="true" className="size-3.5" />
-            נקה
+            {wrap ? 'נקה הכול' : 'נקה'}
           </button>
         )}
         <button type="button" onClick={() => setMode(open ? 'line' : 'open')} aria-label={open ? 'קיפול המסננים לשורה אחת' : 'פתיחת המסננים'} title={open ? 'קיפול לשורה אחת' : 'פתיחה'} className={iconBtn}>
@@ -136,14 +151,27 @@ export function FilterBar({
 }
 
 /** One filter in a `FilterBar`: a short label right beside its control, on one line. */
-export function FilterField({ label, icon, children, className }: { label: string; icon?: ReactNode; children: ReactNode; className?: string }) {
+export function FilterField({
+  label,
+  icon,
+  children,
+  className,
+  stacked,
+}: {
+  label: string;
+  icon?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  /** the label above its control (for a `wrap` bar) instead of beside it */
+  stacked?: boolean;
+}) {
   return (
-    <div role="group" aria-label={label} className={cn('flex shrink-0 items-center gap-1.5 whitespace-nowrap', className)}>
-      <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1 text-sm text-t3 [&_svg]:size-4">
+    <div role="group" aria-label={label} className={cn('flex shrink-0 gap-1.5', stacked ? 'flex-col items-stretch gap-1' : 'items-center whitespace-nowrap', className)}>
+      <span aria-hidden="true" className={cn('inline-flex shrink-0 items-center gap-1 text-t3 [&_svg]:size-4', stacked ? 'text-xs font-semibold text-t2' : 'text-sm')}>
         {icon}
         {label}
       </span>
-      <div className="flex flex-nowrap items-center gap-1">{children}</div>
+      <div className={cn('flex items-center gap-1', stacked ? 'min-h-8 flex-wrap' : 'flex-nowrap')}>{children}</div>
     </div>
   );
 }

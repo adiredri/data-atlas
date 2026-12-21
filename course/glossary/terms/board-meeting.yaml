@@ -1,0 +1,30 @@
+id: board-meeting
+en: Board meeting
+he: ישיבת דירקטוריון
+kind: term
+domains:
+- executive-roles
+- business
+tier: 2
+icon: null
+aliases:
+- board meeting
+- ישיבת דירקטוריון
+- ישיבת הדירקטוריון
+short: ישיבה מחזורית שבה הדירקטוריון מקבל דוחות מההנהלה, מעלה שאלות ומקבל החלטות מחייבות שנרשמות בפרוטוקול. החומר מגיע מראש בחבילת דירקטוריון.
+long: null
+lessons: []
+see:
+- board-of-directors
+- c-level
+- qbr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מירב סולומון** (מזכירת החברה) שלחה שבוע מראש את חבילת הדירקטוריון, ובה עמוד אחד של **עידו מלכה** (ראש תחום הדאטה) על דיוק דוח העמלות: 99.7% התאמה לכספים. בישיבה שאלה **נעמי לביא** (דירקטורית חיצונית) למה נשארו 14 פערים פתוחים, ו**נועה שפירא** (CFO) התחייבה לסגור אותם עד סוף החודש. ההחלטה נרשמה בפרוטוקול עם בעלים ותאריך.'
+example_cast:
+- meirav-solomon
+- ido-malka
+- naomi-lavi
+- noa-shapira
