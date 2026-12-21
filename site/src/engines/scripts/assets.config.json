@@ -22,5 +22,43 @@
       "sqlglot-30.40.0-py3-none-any.whl": "508b8a662e360206b1c5559fba2576f081603a54248db888b623f4d8f89b5617",
       "prettytable-3.19.0-py3-none-any.whl": "66d0eaf75f21198e92ce09e59a12c140be76c78b8a89252e7e87ac8994f96383"
     }
+  },
+  "tooling": {
+    "pyodidePackages": [],
+    "needs": {
+      "pandera": [
+        "numpy",
+        "pandas",
+        "pydantic",
+        "packaging",
+        "typing-extensions",
+        "typing-inspection"
+      ],
+      "typer": [
+        "rich",
+        "annotated-doc",
+        "pydantic"
+      ],
+      "structlog": [],
+      "tenacity": [],
+      "pydantic_settings": [
+        "pydantic",
+        "typing-inspection",
+        "typing-extensions"
+      ],
+      "dotenv": []
+    },
+    "files": {
+      "pandera-0.37.1-py3-none-any.whl": "bde6ddb3c808bf86185251f536a6df92871d63c57035b285a05a2c65c1114268",
+      "typeguard-4.7.0-py3-none-any.whl": "18464521f97ed12123218be0feaa0ede5ec4e55c09ee30ebe3ada7b2266d5674",
+      "typing_inspect-0.9.0-py3-none-any.whl": "9ee6fc59062311ef8547596ab6b955e1b8aa46242d854bfc78f4f6b0eff35f9f",
+      "mypy_extensions-1.2.0-py3-none-any.whl": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768",
+      "typer-0.29.5-py3-none-any.whl": "4faa8363dddaf3637e17aa3c172ae6d8e036da07cf8956d405e9acaff78d737b",
+      "shellingham-1.5.4-py2.py3-none-any.whl": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+      "structlog-26.1.0-py3-none-any.whl": "e081a26d6c373e6d201eca24eede26d8ffab07f88f477822e679183428d3d91e",
+      "tenacity-9.2.1-py3-none-any.whl": "9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e",
+      "pydantic_settings-2.16.4-py3-none-any.whl": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+      "python_dotenv-1.2.4-py3-none-any.whl": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc"
+    }
   }
 }

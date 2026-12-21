@@ -21,5 +21,5 @@
     "paths": { "@/*": ["./src/*"] }
   },
   "include": ["src", "tests", "vite.config.ts", "playwright.config.ts"],
-  "exclude": ["src/engines/spark/problems.test.ts"]
+  "exclude": ["src/engines/spark/problems.test.ts", "src/engines/tooling/pack.test.ts"]
 }
