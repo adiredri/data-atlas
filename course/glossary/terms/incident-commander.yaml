@@ -25,3 +25,9 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: כשריצת הלילה נכשלה והדוח של סגירת החודש היה בסכנה, **איתן קורן** (מהנדס פלטפורמה) הכריז על עצמו מפקד אירוע בערוץ. הוא ביקש מ**מתן ברק** (מהנדס דאטה) לתקן, ומ**דניאל עופר** (DevOps/SRE) לעדכן את **אבי טל** (Controller) כל חצי שעה. הוא עצמו לא נגע במקלדת, ורשם ציר זמן שנכנס לתחקיר למחרת.
+example_cast:
+- eitan-koren
+- matan-barak
+- daniel-ofer
+- avi-tal

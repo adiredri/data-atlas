@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) ביקש בסקירת התכנון שכל השירותים ישתמשו בשמות התכונות הסטנדרטיים של OpenTelemetry לקריאות HTTP, ושכל שדה של החברה, כמו מזהה הריצה, יקבל קידומת אחידה. **דניאל עופר** (DevOps/SRE) הוסיף שבחירה כזו מאפשרת להחליף ספק ניטור בלי לבנות מחדש את הדשבורדים.'
+example_cast:
+- adi-vaknin
+- daniel-ofer

@@ -27,3 +27,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: חשבון הניטור של הצוות גדל מדי חודש. **איתן קורן** (מהנדס פלטפורמה) הפעיל דגימה של 10 אחוזים מהבקשות, ו**דניאל עופר** (DevOps/SRE) הוסיף כלל ששומר כל trace שבו יש שגיאה. בתחקיר הבא מצאו את הבקשה הכושלת, שבדגימה אקראית הייתה נעלמת.
+example_cast:
+- eitan-koren
+- daniel-ofer

@@ -27,3 +27,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: לפני חופשה של **חגית ניסים** (מנהלת IT) הריצו **עידו מלכה** (ראש תחום הדאטה) ו**דניאל עופר** (DevOps/SRE) game day של שעה, והפעילו את `source_systems_daily` עם `skip` למקור אחד. התברר שה-runbook מפנה לטבלה ששמה השתנה. הם תיקנו אותו באותו יום ורשמו את ציר הזמן לתחקיר.
+example_cast:
+- ido-malka
+- daniel-ofer
+- hagit-nissim

@@ -25,3 +25,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**עומרי קפלן** (מהנדס backend) הוסיף שירות API קטן מעל טבלאות ה-Gold. ה-trace נעצר בשער ה-API, כי השער הוריד את הכותרת `traceparent`. **דניאל עופר** (DevOps/SRE) תיקן הגדרה אחת בשער, ומאותו שבוע גם הבקשות מהפורטל נראו ב-trace אחד.'
+example_cast:
+- omri-kaplan
+- daniel-ofer

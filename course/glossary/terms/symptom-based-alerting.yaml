@@ -26,3 +26,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**חגית ניסים** (מנהלת IT) ביקשה בסטנד-אפ שיעירו אותה כשכל משימה נכשלת. **דניאל עופר** (DevOps/SRE) הציע להעיר רק כשמקור קריטי מאחר מעבר ל-`freshness_sla_hours`, ולשלוח את שאר הכשלים במייל בשבע בבוקר. במשך ארבעה לילות רצופים איש לא הועיר, והדוח של 08:00 היה מוכן בכל אחד מהם.'
+example_cast:
+- hagit-nissim
+- daniel-ofer

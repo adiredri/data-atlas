@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) רצתה לדעת למה `silver_transform` התחיל באיחור ביום ראשון, ובנתה בסטנד-אפ תרשים שבו לכל משימה ברצף יש שעת התחלה ומשך. התרשים הראה ש-`ingest_crm_cdc` המתין ארבע דקות לקובץ ועצר את כל מה שאחריו. **דניאל עופר** (DevOps/SRE) ביקש לשמור את התרשים לתחקיר של אותו שבוע.'
+example_cast:
+- hadas-levin
+- daniel-ofer

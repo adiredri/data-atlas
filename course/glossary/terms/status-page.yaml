@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: 'ביום שהמקור של אירועי התשלום התאחר, **דניאל עופר** (DevOps/SRE) פרסם בערוץ ארבע שורות עם שעות: מה מושפע, מה כבר פועל, מתי העדכון הבא. **אבי טל** (Controller) קרא אותן ולא שלח לו אף הודעה פרטית. בתחקיר הוחלט להפוך את `pipeline_health` לעמוד שאפשר לפתוח בלי לשאול איש.'
+example_cast:
+- daniel-ofer
+- avi-tal

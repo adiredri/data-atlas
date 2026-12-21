@@ -27,3 +27,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**יובל נבון** (Business Analyst) הציע שבדיקה אוטומטית תפתח את דוח העמלות ב-07:30, חצי שעה לפני ש**קרן חזן** (חשבת עמלות) מגיעה אליו. אם הדוח ריק או ישן, **דניאל עופר** (DevOps/SRE) מקבל כרטיס. בשבוע השני הבדיקה תפסה טבלה שהתעדכנה אבל חזרה עם אפס שורות.'
+example_cast:
+- yuval-navon
+- keren-hazan
+- daniel-ofer
