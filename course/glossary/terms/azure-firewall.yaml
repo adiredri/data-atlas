@@ -1,0 +1,28 @@
+id: azure-firewall
+en: Azure Firewall
+he: Azure Firewall
+kind: tool
+domains:
+- security
+- cloud
+tier: 3
+icon: null
+aliases:
+- azure_firewall
+short: 'חומת אש מנוהלת של Azure עם סינון לפי כתובת, פורט ו-FQDN ולוגים מרכזיים. משמשת בדרך כלל ב-VNet מרכזי (hub) שדרכו עוברת כל התעבורה היוצאת. מקבילות: AWS Network Firewall ו-GCP Cloud NGFW.'
+long: null
+lessons:
+- m78-l3
+see:
+- azure-virtual-network
+- network-security-group
+- zero-trust
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יעל דיין** (CISO) דרשה שכל תעבורה יוצאת מסביבת הנתונים תעבור נקודת בקרה אחת. **איתן קורן** (מהנדס פלטפורמה) הציב Azure Firewall ב-VNet מרכזי והגדיר שמותר לצאת רק לשמות של מאגרי חבילות ושל Databricks, ו**איתי שלום** (אנליסט infosec) קיבל את הלוגים.'
+example_cast:
+- yael-dayan
+- eitan-koren
+- itay-shalom
