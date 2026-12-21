@@ -1,0 +1,30 @@
+id: estimate-at-completion
+en: Estimate at completion (EAC)
+he: אומדן לסיום
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- EAC
+- תחזית עלות סופית
+- forecast at completion
+short: 'תחזית לעלות הסופית של הפרויקט. אין נוסחה אחת: BAC חלקי CPI כשהמגמה ממשיכה, או AC ועוד הנשאר כשהסטייה חד-פעמית.'
+example: 'אחרי שבוע 6 **רותם אשכנזי** (FP&A) מציגה ל**נועה שפירא** (CFO) שלוש תחזיות לעלות הסופית של מנוע העמלות: כ-430 אלף שקל אם הסטייה הייתה חד-פעמית, כ-467 אלף אם המגמה נמשכת וכ-552 אלף אם גם הלוח מאחר. נועה מבקשת להחליט לפי הסיבה לחריגה ולא לבחור את המספר הנוח.'
+example_cast:
+- rotem-ashkenazi
+- noa-shapira
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- estimate-to-complete
+- budget-at-completion
+- cost-performance-index
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

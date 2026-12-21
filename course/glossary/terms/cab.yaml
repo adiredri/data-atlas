@@ -1,0 +1,32 @@
+id: cab
+en: Change advisory board (CAB)
+he: ועדת שינויים
+kind: term
+domains:
+- corporate-governance
+- operations
+tier: 2
+icon: null
+aliases:
+- CAB
+- Change Advisory Board
+- Change approval board
+- ועדת אישור שינויים
+short: פורום שבוחן שינויים בסיכון בינוני וגבוה לפני ביצוע. בגישות מודרניות הוא שמור לשינויים שבאמת מצדיקים אותו, ושאר הבקרה נמצאת בצינור.
+example: 'בכל יום שלישי בעשר מתכנסת ועדת שינויים של 30 דקות: **חגית ניסים** (מנהלת IT), **דניאל עופר** (SRE) ו**שני אזולאי** (דאטה סטיוארד). הם מאשרים הרחבת הרשאה לנתוני PII, ודוחים שינוי סכמה בלי תוכנית חזרה. שינויים קטנים בתיעוד ובקוד שעברו סקירה לא מגיעים לוועדה.'
+example_cast:
+- hagit-nissim
+- daniel-ofer
+- shani-azulay
+long: null
+lessons:
+- m73-l4
+see:
+- emergency-change
+- change-management
+- architecture-review-board
+- itil
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

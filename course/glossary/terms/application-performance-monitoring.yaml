@@ -1,0 +1,31 @@
+id: application-performance-monitoring
+en: Application performance monitoring (APM)
+he: ניטור ביצועי אפליקציה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- APM
+- application performance management
+- application_performance_monitoring
+- ניטור אפליקציות
+short: 'כלי או קטגוריה של כלים שמודדים ביצועים ושגיאות של אפליקציה, בדרך כלל עם traces, מדדים וזיהוי אוטומטי של תלויות. דוגמאות: Datadog, Azure Application Insights, New Relic.'
+long: library/application-performance-monitoring.md
+lessons:
+- m80-l1
+see:
+- three-pillars-of-observability
+- distributed-tracing
+- real-user-monitoring
+- datadog
+- azure-monitor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כשאתר הלימוד נהיה איטי, **ברק יוסף** (מהנדס frontend) פתח את כלי ה-APM וראה שבקשה אחת מבצעת עשרים שאילתות לאותו משתמש. תיקון של שאילתה אחת הוריד את הזמן לשליש. **נדב אשל** (מנהל הנדסה) ביקש לשמור את התרשים כדוגמה במסמך ההנדסה של הצוות.
+example_cast:
+- barak-yosef
+- nadav-eshel

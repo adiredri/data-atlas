@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
+import { useAnimatedNavigate } from '@/app/transition';
 import { Briefcase, Cloud, CloudOff, Database, Download, IdCard, KeyRound, Keyboard, Link2, Lock, LogOut, Palette, Pencil, Settings, ShieldCheck, Target, Trophy, UserRound, type LucideIcon } from 'lucide-react';
 import { AppLink, Button, Callout, EmptyState, Ltr, Page, PhoneNavBar, Rule, Skeleton, StatTile, UserText, cn, useToast } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
@@ -150,7 +151,7 @@ interface Draft {
 export default function AccountPage() {
   const auth = useAuth();
   const toast = useToast();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const { hash } = useLocation();
   const device = useDevice();
   const pending = usePendingCount();

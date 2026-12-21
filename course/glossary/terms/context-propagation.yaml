@@ -1,0 +1,31 @@
+id: context-propagation
+en: Context propagation
+he: הפצת הקשר בין שירותים
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- context_propagation
+- trace context
+- traceparent
+- W3C Trace Context
+- הפצת הקשר
+short: העברת מזהה ה-trace ופרטים נוספים מרכיב אחד לבא אחריו, בדרך כלל בכותרות HTTP, כדי ש-spans משירותים שונים יתחברו לעץ אחד. התקן הוא W3C Trace Context.
+long: library/context-propagation.md
+lessons:
+- m80-l2
+see:
+- distributed-tracing
+- trace-span
+- opentelemetry
+- semantic-conventions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עומרי קפלן** (מהנדס backend) הוסיף שירות API קטן מעל טבלאות ה-Gold. ה-trace נעצר בשער ה-API, כי השער הוריד את הכותרת `traceparent`. **דניאל עופר** (DevOps/SRE) תיקן הגדרה אחת בשער, ומאותו שבוע גם הבקשות מהפורטל נראו ב-trace אחד.'
+example_cast:
+- omri-kaplan
+- daniel-ofer

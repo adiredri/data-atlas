@@ -90,6 +90,9 @@ export function recordInterview(id: string, passed: boolean, ms: number): void {
   update(id, (r) => ({ ...r, interview: { passed, ms, at: new Date().toISOString() } }));
 }
 
+/** The whole map outside React (a link that decides where it goes). */
+export const currentProgress = (): ProgressMap => read();
+
 export function getRecord(id: string): ProblemRecord | undefined {
   return read()[id];
 }

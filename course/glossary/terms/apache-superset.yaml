@@ -18,3 +18,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) בנה בצהריים אב-טיפוס של דשבורד לסוכנויות ב-Superset מהשאילתה `sql/dashboard/02_reconciliation.sql`. **ניר בן־עמי** (מנהל רכש) אהב שאין עלות רישוי, ו-**איתן קורן** (מהנדס פלטפורמה) העיר שמישהו צריך לארח, לשדרג ולגבות את השרת, ולכן העלות האמיתית אינה אפס.'
+example_cast:
+- gil-nahum
+- nir-ben-ami
+- eitan-koren

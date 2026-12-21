@@ -28,6 +28,8 @@ const manifest: FeatureManifest = {
       barTitle: 'שיעור',
       crumbs: () => [{ label: 'מסלול', to: '/path' }, { label: 'שיעור' }],
       component: lazyRoute(() => import('./LessonPage')),
+      // the lesson's own chunk arrives with the page's code, so opening it from the path shows the lesson, not a skeleton
+      warm: (to) => content.lesson(to.split(/[?#]/)[0]!.split('/')[2] ?? '').then(() => undefined),
     },
   ],
   search: [

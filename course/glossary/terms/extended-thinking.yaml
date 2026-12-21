@@ -21,3 +21,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) נתנה לסוכן משימה קשה: ליישב עדכוני late-arriving עם ההחלטה ב-ADR 0008, והפעילה חשיבה מורחבת. טוקני החשיבה נספרו כפלט, והמשימה לקחה יותר זמן, ולכן לשינוי שם פשוט היא לא תפעיל אותה.'
+example_cast:
+- hadas-levin

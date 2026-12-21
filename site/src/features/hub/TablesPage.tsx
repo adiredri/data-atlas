@@ -1,4 +1,5 @@
-import { useSearchParams, useNavigate, useLocation } from 'react-router';
+import { useSearchParams, useLocation } from 'react-router';
+import { useAnimatedNavigate } from '@/app/transition';
 import { SearchX } from 'lucide-react';
 import { AppLink, Button, EmptyState, SegmentedControl, useDevice } from '@/ui';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
@@ -20,7 +21,7 @@ const pickTable = (d: HubData, id: string | undefined, layer: Layer | 'all'): Ta
  */
 function TablesFrame({ id }: { id?: string }) {
   const [params, setParams] = useSearchParams();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const { search } = useLocation();
   const device = useDevice();
   const layer = (IDS.includes(params.get('layer') ?? '') ? params.get('layer') : 'all') as Layer | 'all';

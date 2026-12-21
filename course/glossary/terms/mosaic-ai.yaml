@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) בדק אם Mosaic AI מספיק לשירות מודלים וסוכנים, מה שחוסך להוציא נתונים מחוץ ל-Unity Catalog. **איתן קורן** (מהנדס פלטפורמה) הזכיר שהסביבה היא Free Edition ושאסור להפעיל חישוב בתשלום, ולכן כל יכולת כזו נבדקת בינתיים על הנייר בלבד.'
+example_cast:
+- shai-cohen
+- eitan-koren

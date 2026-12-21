@@ -1,0 +1,29 @@
+id: hypercare
+en: Hypercare
+he: תקופת ליווי צמוד אחרי עלייה
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- Hyper care
+- Post go-live support
+- ליווי צמוד
+short: תקופה קצובה אחרי עלייה לאוויר שבה הצוות שבנה את המערכת זמין, פגישה יומית מנהלת תקלות, והיציאה ממנה לפי קריטריונים מדידים.
+example: אחרי העלייה של החישוב החדש נשאר הצוות בליווי צמוד לשתי סגירות חודשיות. **דניאל עופר** (SRE) מקיים פגישה של 15 דקות כל בוקר, **קרן חזן** (חשבת עמלות) מדווחת על הפרשים, והתקופה נגמרת רק כשאין תקלה חמורה בשתי הסגירות.
+example_cast:
+- daniel-ofer
+- keren-hazan
+long: null
+lessons:
+- m73-l3
+see:
+- cutover
+- runbook
+- on-call
+- incident
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

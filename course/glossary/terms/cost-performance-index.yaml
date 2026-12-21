@@ -1,0 +1,27 @@
+id: cost-performance-index
+en: Cost performance index (CPI)
+he: מדד ביצועי עלות
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- CPI
+- מדד יעילות עלות
+short: הערך המצטבר חלקי העלות בפועל (EV חלקי AC). מתחת ל-1 משמעו שכל שקל שהוצא מייצר פחות משקל אחד של עבודה שהושלמה.
+example: '**תומר פישר** (מנהל פרויקט) מחשב CPI של 0.86 למנוע העמלות: 180 אלף שקל של עבודה שהושלמה מול 210 אלף שהוצאו. כל שקל שהוצא יצר 86 אגורות של עבודה. בוועדת ההיגוי **נועה שפירא** (CFO) שואלת אם המגמה תימשך, והמדד הופך לבסיס לתחזית.'
+example_cast:
+- tomer-fisher
+- noa-shapira
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- cost-variance
+- estimate-at-completion
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,29 @@
+id: actual-cost
+en: Actual cost (AC)
+he: עלות בפועל
+kind: term
+domains:
+- product-management
+- business
+tier: 3
+icon: null
+aliases:
+- AC
+- ACWP
+- Actual cost of work performed
+short: מה ששולם בפועל על העבודה שבוצעה עד תאריך הדיווח, כולל שכר, ספקים וענן.
+example: '**טלי רגב** (FinOps) מחברת את חשבונית הענן של התג `domain: commissions` לשכר הצוות ולספקים, ויוצא ש-210 אלף שקל שולמו על מנוע העמלות עד שבוע 6. **תומר פישר** (מנהל פרויקט) מציב את המספר ליד הערך המצטבר של 180 אלף. בלי התג על העבודה בענן החישוב היה חסר.'
+example_cast:
+- tali-regev
+- tomer-fisher
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- earned-value
+- cost-variance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
