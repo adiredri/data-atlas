@@ -1,0 +1,24 @@
+id: burndown-chart
+en: Burndown chart
+he: תרשים Burndown
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- burndown
+- burn-down chart
+- burn-up chart
+short: גרף של העבודה שנותרה בספרינט לאורך הימים, לעומת קו אידיאלי יורד. קל לקריאה, אבל מסתיר תוספת היקף באמצע, ולכן לפעמים מעדיפים Burn-up.
+long: null
+lessons:
+- m57-l3
+see:
+- sprint
+- velocity
+- story-points
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
