@@ -1,0 +1,27 @@
+id: technical-project-manager
+en: Technical Project Manager
+he: מנהל פרויקטים טכנולוגיים
+kind: role
+domains:
+- roles
+- product-management
+tier: 3
+icon: null
+aliases:
+- מנהלת פרויקטים טכנולוגיים
+- מנהל/ת פרויקטים טכנולוגיים
+short: 'מנהל פרויקט שמבין את הטכנולוגיה: לוח זמנים, תלויות בין מערכות, סיכונים טכניים ושחרור. בניגוד ל-TPM הוא מחזיק לרוב פרויקט מוגדר אחד ולא תוצאה חוצת ארגון.'
+long: null
+lessons:
+- m73-l10
+see:
+- technical-program-manager
+- project-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אסף גרינברג** (מנהל פרויקטים טכנולוגיים) גילה שמעבר מקור התשלומים תלוי בשינוי סכמה שצוות ה-backend טרם תכנן. הוא פתח סיכון ב-RAID log עם תאריך, קבע עם **עומרי קפלן** (מהנדס backend) מועד לשינוי, ודחה את חלון העלייה בשבוע.'
+example_cast:
+- asaf-greenberg
+- omri-kaplan

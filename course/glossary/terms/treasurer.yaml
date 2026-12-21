@@ -1,0 +1,28 @@
+id: treasurer
+en: Treasurer
+he: גזבר
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- גזברית
+short: 'מנהל המזומנים והנזילות של החברה: תזרים, בנקים וגיוס חוב. דואג שיש כסף לשלם עמלות ותביעות בזמן.'
+long: null
+lessons:
+- m72-l3
+see:
+- cfo
+- controller
+- fpa
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אופיר בר־לב** (גזבר) ביקש לדעת עד יום רביעי כמה כסף ייצא בתשלום העמלות. **רותם אשכנזי** (FP&A) שלפה את הסכום מ-`agent_commission_summary`, ו**קרן חזן** (חשבת עמלות) הורידה ממנו 12 תשלומים מוחזקים, כך שהגזבר העביר את הסכום הנכון.'
+example_cast:
+- ofir-bar-lev
+- rotem-ashkenazi
+- keren-hazan

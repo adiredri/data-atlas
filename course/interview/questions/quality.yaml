@@ -40,7 +40,7 @@
 - id: iq-dq-04
   round: quality
   level: 4
-  roles: [architect, head, platform]
+  roles: [architect, head, platform, data_steward, systems_analyst, product_manager]
   q: "למה views מאובטחים ולא column masks ישירות על הטבלה?"
   model_answer: "Masks ברמת הטבלה מגבילים פעולות שה-pipeline תלוי בהן, כמו MERGE ו-time travel. views נפרדים שומרים על טבלת הבסיס פתוחה ל-pipeline, וחושפים לצרכנים רק את התצוגה המסוכמת או המוסכת. המחיר הוא שצריך לנהל שכבת views נוספת, ולכן היא נוצרת אוטומטית מהחוזים. בגרסאות חדשות כדאי לבדוק מחדש אם המגבלות עדיין קיימות."
   rubric:
@@ -66,7 +66,7 @@
 - id: iq-dq-06
   round: quality
   level: 4
-  roles: [architect, head, engineer]
+  roles: [architect, head, engineer, data_steward, systems_analyst, ai_engineer, product_manager]
   q: "איך מממשים בקשת מחיקה לפי GDPR בלייקהאוס שבו יש היסטוריה ו-time travel?"
   model_answer: "מחיקה אמיתית צריכה להגיע גם לגרסאות ישנות. מוחקים את השורות בכל השכבות לפי מפתח הנושא, ואז מריצים VACUUM כדי להסיר קבצים ישנים (אחרי תקופת שמירה מוגדרת). גישה משלימה היא crypto-shredding: מצפינים PII במפתח לכל אדם, ובמחיקה משמידים את המפתח. חשוב לתעד את הבקשה (audit log), ולהבהיר ללקוח מה לא נמחק מסיבות חוקיות."
   rubric:
@@ -80,7 +80,7 @@
 - id: iq-dq-07
   round: quality
   level: 3
-  roles: [ai_architect, architect, head, engineer]
+  roles: [ai_architect, architect, head, engineer, data_steward, systems_analyst, ai_engineer, product_manager]
   q: "המודל או ה-RAG התחילו לענות פחות טוב בלי שמישהו שינה קוד. איך בודקים אם זה drift בנתונים?"
   model_answer: "משווים את ההתפלגות של הקלט היום מול תקופת בסיס: סוגי שאלות חדשים, שפה, אורך, מסמכים חדשים באינדקס או שדות שהשתנו במקור. בודקים שינוי סכמה ואיכות (ריקים, כפילויות, פורמט) לפני שחושדים במודל. מריצים את סט ההערכה הקבוע על הגרסה הנוכחית ומשווים לציון הבסיס, כדי להפריד בין שינוי בנתונים לבין שינוי בהתנהגות המודל או הספק. אם יש drift מגדירים התראה אוטומטית, ומחליטים אם לעדכן אינדקס, prompt או סט הערכה."
   rubric:
@@ -94,7 +94,7 @@
 - id: iq-dq-08
   round: quality
   level: 3
-  roles: [engineer, analytics_engineer]
+  roles: [engineer, analytics_engineer, data_steward, systems_analyst, ai_engineer]
   q: אילו ששת מימדי איכות נתונים אתם בודקים, ומה הדוגמה לכל אחד?
   model_answer: 'שלמות (completeness: אין ערכים חסרים), דיוק (accuracy: מתאים למציאות), עקביות (בין מערכות), תקפות (validity: עומד בפורמט וטווח), ייחודיות (uniqueness) ועדכניות (timeliness). לכל מימד בדיקה קונקרטית, למשל "אין סוכן בלי מזהה" או "סכום העמלות שווה לכספים". בוחרים לפי סיכון עסקי ולא בודקים הכול.'
   rubric: [שישה מימדים, דוגמה לכל אחד, עדיפות לפי סיכון]
@@ -105,7 +105,7 @@
 - id: iq-dq-09
   round: quality
   level: 3
-  roles: [engineer, analytics_engineer]
+  roles: [engineer, analytics_engineer, data_steward, systems_analyst, ai_engineer]
   q: איזו בדיקה חוסמת צינור ואיזו רק מתריעת, ואיך מחליטים?
   model_answer: 'חוסמים כשהנתון הפגום יגרום נזק שקשה לתקן (תשלום שגוי, דוח רגולטורי). מתריעים כשהפגם מקומי וניתן לתיקון. מגדירים סף: שורה אחת פגומה מוסגרת (quarantine), ושיעור גבוה עוצר את הריצה. הכלל נקבע עם בעלי העניין ונכתב ב-data contract.'
   rubric: [נזק ובלתי הפיך, הסגר מול עצירה, סף, הסכמה עם בעלי עניין]
@@ -116,7 +116,7 @@
 - id: iq-dq-10
   round: quality
   level: 4
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: איך מנטרים data drift ואיך שונה מ-schema drift?
   model_answer: schema drift הוא שינוי במבנה (עמודה נוספת, טיפוס שונה), ו-data drift הוא שינוי בהתפלגות הערכים (שיעור ריקים, טווח סכומים, שונות בקטגוריות) כשהמבנה זהה. מזהים schema drift בחוזה ובהשוואת סכימה, ו-data drift בפרופיל סטטיסטי לאורך זמן והתראה לחריגה. שני הסוגים מסוכנים כי לא שוברים ריצה.
   rubric: [הבחנה, זיהוי בכל סוג, התראה]
@@ -127,7 +127,7 @@
 - id: iq-dq-11
   round: quality
   level: 3
-  roles: [engineer, analytics_engineer]
+  roles: [engineer, analytics_engineer, data_steward, systems_analyst, ai_engineer]
   q: איך כותבים בדיקה טובה, ולמה שורות רעות נשמרות ולא רק נספרות?
   model_answer: בדיקה טובה היא פונקציה שמחזירה את השורות הרעות, לא רק ספירה, כך שמי שמקבל התראה מקבל ראיות לאיתור. היא דטרמיניסטית, מהירה, עם שם שמסביר מה נכשל, ובעלת בעלים. שומרים את השורות הפגומות בטבלת הסגר לטיפול ולהתאמה.
   rubric: [מחזירה שורות, דטרמיניסטית ובעלים, הסגר]
@@ -138,7 +138,7 @@
 - id: iq-dq-12
   round: quality
   level: 4
-  roles: [analytics_engineer, architect]
+  roles: [analytics_engineer, architect, data_steward, systems_analyst]
   q: מה ההבדל בין בדיקות ברמת הצינור לבין observability?
   model_answer: 'בדיקות הן כללים מראש שנכשלים בצורה בינארית ומפעילות פעולה. observability היא ניטור רציף של בריאות הנתונים (טריות, נפח, התפלגות, סכימה, lineage) שמגלה גם בעיות שלא חזינו. צריך את שניהם: בדיקות לדברים שאנחנו יודעים שחשובים, observability לגילוי לא ידוע.'
   rubric: [בינארי מול רציף, ידוע מול לא ידוע, שילוב]
@@ -149,7 +149,7 @@
 - id: iq-dq-13
   round: quality
   level: 3
-  roles: [engineer, bi_de]
+  roles: [engineer, bi_de, ai_engineer, product_manager]
   q: איך מונעים סכום כפול אחרי JOIN, ומה בדיקה שתופסת את זה?
   model_answer: 'סכום כפול נוצר כשהמפתח אינו ייחודי בצד אחד של הצירוף (join fan-out). בודקים ייחודות מפתח לפני הצירוף, מצרפים לטבלה ברמת הגרגיר המתאים, או מצברים לפני הצירוף. בדיקה: סך המדד אחרי הצירוף שווה לסך לפני, וספירת שורות לא גדלה.'
   rubric: ['הסיבה: מפתח לא ייחודי', מניעה, בדיקת סכומים]
@@ -160,7 +160,7 @@
 - id: iq-dq-14
   round: quality
   level: 4
-  roles: [engineer, architect]
+  roles: [engineer, architect, data_steward, systems_analyst, ai_engineer]
   q: איך מגדירים בדיקות התאמה בין שכבות (Bronze, Silver, Gold)?
   model_answer: 'בכל מעבר בודקים שסכומי בקרה ושורות מתאימים אחרי חריגים מוסברים: ספירה, סכום מדד מרכזי ומפתחות ייחודיים. שורות שנדחו נספרות במפורש (מוסגרות), כך שהמשוואה היא נכנס = עבר + נדחה. התאמה לפי תקופה חושפת איחורים. כשל מתריע ובעל תפקיד בודק.'
   rubric: [ספירה וסכום, נכנס = עבר + נדחה, לפי תקופה]

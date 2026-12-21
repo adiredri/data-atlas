@@ -1,0 +1,27 @@
+id: head-of-investor-relations
+en: Head of investor relations
+he: ראש תחום קשרי משקיעים
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- ראשת קשרי משקיעים
+- Head of IR
+short: 'הקול של החברה מול בעלי מניות, בנקים ומשקיעים: מכין את הודעת התוצאות ומנהל את שאלות המשקיעים. כל מספר שיוצא החוצה עובר דרכו.'
+long: null
+lessons:
+- m72-l11
+see:
+- cfo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גלית ממן** (ראשת קשרי משקיעים) קראה במצגת הרבעון שהעמלות גדלו ב-8 אחוז, ושאלה איך חושב המספר. **ליאור פרץ** (מנהל מוצר דאטה) הראה את ההגדרה ב-`agent_commission_summary`, ו**נועה שפירא** (CFO) אישרה אותה לפני פרסום.'
+example_cast:
+- galit-maman
+- lior-peretz
+- noa-shapira

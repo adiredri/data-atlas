@@ -1,6 +1,6 @@
 # Writing GitHub problems and lesson widgets
 
-GitHub is a layer on the Git engine (`site/src/engines/github`, ADR 0031). The simulated server keeps pull requests, issues, labels, branch protection, CODEOWNERS, environments, secrets, workflow runs and releases on the remote repository (`Repo.hub`). Nothing a workflow says is ever executed: runs are decided by rules (below). Read `AUTHORING-git.md` first; everything there (shell, `@origin`, `@clone`, check types of Git) still applies.
+GitHub is a layer on the Git engine (`site/src/engines/github`, ADR 0034). The simulated server keeps pull requests, issues, labels, branch protection, CODEOWNERS, environments, secrets, workflow runs and releases on the remote repository (`Repo.hub`). Nothing a workflow says is ever executed: runs are decided by rules (below). Read `AUTHORING-git.md` first; everything there (shell, `@origin`, `@clone`, check types of Git) still applies.
 
 ## A problem file
 `course/problems/git/github-NNN.yaml`, `lang: git`, id `github-NNN`. Two fields replace the Git ones (use one pair, never both):

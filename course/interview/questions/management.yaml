@@ -1,7 +1,7 @@
 - id: iq-mgmt-01
   round: management
   level: 5
-  roles: [head, architect]
+  roles: [head, architect, data_steward, systems_analyst, product_manager, business_ops, legal_risk, executive]
   q: "איך תבנו צוות דאטה לארגון כזה?"
   model_answer: "הייתי מתחיל ב-platform קטן, שניים או שלושה מהנדסים, שמספק תשתית משותפת: קליטה, CI/CD, governance ו-observability. סביבו צוותי domain שמחזיקים data products, כמו עמלות, פוליסות וכספים. לכל data product יש בעלים, חוזה ו-SLA. בפרויקט שלי החוזים ו-pipeline_health הם הזרע של המודל הזה. מתחילים קטן, ומודדים לפני שמגדילים."
   rubric:
@@ -14,7 +14,7 @@
 - id: iq-mgmt-02
   round: management
   level: 5
-  roles: [head]
+  roles: [head, data_steward, product_manager, business_ops, legal_risk, executive]
   q: "איך מודדים צוות דאטה?"
   model_answer: "ארבעה צירים. אמינות: אחוז הריצות שעמדו ב-SLA וכמה תקלות הגיעו לצרכנים לפני שגילינו אותן. איכות: מספר פערי התאמה לא מוסברים לתקופה. עלות: עלות לריצה ולנפח, עם תגיות לכל domain. ערך: החלטות עסקיות שנשענו על הנתונים, למשל איתור סוכנים בסיכון chargeback. נמנעים ממדדי פעילות כמו מספר pipelines, כי הם מעודדים כמות במקום תועלת."
   rubric:
@@ -27,7 +27,7 @@
 - id: iq-mgmt-03
   round: management
   level: 5
-  roles: [head, architect]
+  roles: [head, architect, data_steward, systems_analyst, product_manager, business_ops, legal_risk, executive]
   q: "Build או buy: איך מחליטים?"
   model_answer: "קונים את מה שאינו יתרון תחרותי: קליטה מ-SaaS, תזמור, קטלוג. בונים את מה שהוא ליבה, כמו לוגיקת העמלות וההתאמה הכספית. שוקלים עלות כוללת (TCO) ולא רק מחיר רישיון: זמן הטמעה, תחזוקה, נעילה לספק ויכולת להחליף. בפרויקט DQ התחלנו בפריימוורק קטן משלנו, עם תנאי ברור למתי לעבור לכלי מוכן, וזה מתועד ב-ADR."
   rubric:
@@ -41,7 +41,7 @@
 - id: iq-mgmt-04
   round: management
   level: 5
-  roles: [head]
+  roles: [head, data_steward, product_manager, business_ops, legal_risk, executive]
   q: "איך מיישמים governance בלי להאט את כולם?"
   model_answer: "Governance as code. כל מה שאפשר לאכוף אוטומטית נאכף אוטומטית: מהנדס שמוסיף עמודה מסמן pii בחוזה וזה כל מה שנדרש ממנו, והמיסוך נוצר לבד. מה שידני נשכח. מגדירים מעט כללים ברורים, בעלים לכל data product, ותהליך חריגים קצר. מודדים את זמן הפיתוח, לא רק את ההתאמה לכללים."
   rubric:
@@ -55,7 +55,7 @@
 - id: iq-mgmt-05
   round: management
   level: 4
-  roles: [architect, head]
+  roles: [architect, head, data_steward, systems_analyst, product_manager, business_ops, legal_risk, executive]
   q: כיצד מפרקים פרויקט גדול לעבודה שכמה צוותים יוכלו לעשות במקביל, בלי שיחכו זה לזה?
   model_answer: 'מתחילים בשלד מהלך (walking skeleton): גרסה מינימלית שעוברת את כל השכבות מקצה לקצה, כדי לאמת את הארכיטקטורה והפריסה מוקדם. מפרקים לפרוסות אנכיות, שכל אחת מספקת יכולת שלמה למשתמש, ולא לשכבות (צוות מסד, צוות ממשק) שמחכות זו לזו. מגדירים חוזים בין רכיבים מראש (ממשקים, אירועים) כדי שצוותים יעבדו במקביל מול חוזה, עם בדיקות חוזה. מזהים תלויות וסיכונים מוקדם, וממקמים ספייקים לפני ההתחייבות. סנכרון קצר וקבוע במקום פגישות ארוכות.'
   rubric: [הצעתי שלד מהלך, העדפתי פרוסות אנכיות על פני שכבות, הגדרתי חוזים מראש, הזכרתי ספייק לסיכונים]
@@ -66,7 +66,7 @@
 - id: iq-mgmt-06
   round: management
   level: 4
-  roles: [architect, head]
+  roles: [architect, head, data_steward, systems_analyst, product_manager, business_ops, legal_risk, executive]
   q: איך מארגנים צוותים כך שהארכיטקטורה והצוותים יתאימו זה לזה?
   model_answer: המבנה של המערכת נוטה לשקף את מבנה הארגון, ולכן בוחרים בכוונה. צוות שמחזיק תחום עסקי מקצה לקצה (מוצר, קוד, תפעול) מקטין תלויות ומאיץ שינוי. צוותי פלטפורמה מספקים שירות עצמי לצוותים האחרים, וצוות מומחים עוזר זמנית בנושאים כמו אבטחה. בוחרים גבולות צוות לפי גבולות עסקיים ולא לפי טכנולוגיה. כשרואים שכל שינוי דורש שלושה צוותים, זה סימן לגבול שגוי, בארגון או בקוד. מתחילים בצוות קטן אחד ומתאימים לפי מדדי אספקה.
   rubric: [קישרתי בין מבנה צוות למבנה מערכת, הצעתי צוות לפי תחום מקצה לקצה, הזכרתי פלטפורמה ומומחים, זיהיתי סימן לגבול שגוי]

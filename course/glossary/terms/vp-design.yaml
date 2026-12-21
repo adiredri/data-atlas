@@ -1,0 +1,28 @@
+id: vp-design
+en: VP design
+he: סגן נשיא לעיצוב
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל עיצוב
+- VP UX
+short: 'מוביל את עיצוב המוצר והחוויה: ממשק, מחקר משתמשים ומערכת עיצוב. אחראי שהמוצר ברור ונגיש, גם כשהוא מציג נתונים כבדים.'
+long: null
+lessons:
+- m72-l11
+see:
+- product-designer
+- cpo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**לילך שמעוני** (סגנית נשיא לעיצוב) לא אישרה את דשבורד העמלות בלי בדיקה עם משתמש. **שיר עמית** (חוקרת UX) ישבה עם 4 סוכנים, גילתה ששלושה קראו את הסכום ברוטו כנטו, ו**אלעד דרור** (מעצב מוצר) שינה את הכותרות.'
+example_cast:
+- lilach-shimoni
+- shir-amit
+- elad-dror

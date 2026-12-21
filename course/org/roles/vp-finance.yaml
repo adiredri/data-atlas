@@ -36,4 +36,5 @@ questions:
   hint: תיאור, סכום, סיבה, מי אישר ותאריך סגירה. מצרפים קישור לדוח ולשאילתה.
 insurance: בביטוח הסגירה כוללת גם עמלות, עתודות והשקעות, ולכן הפערים נמדדים בכמה מערכות במקביל.
 repo_hint: 'בפרויקט: `aggregations/reconciliation_report.py`.'
+term: vp-finance
 status: ready

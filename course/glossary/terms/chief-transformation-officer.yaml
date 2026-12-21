@@ -1,0 +1,28 @@
+id: chief-transformation-officer
+en: Chief transformation officer
+he: סמנכ"ל טרנספורמציה
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"לית טרנספורמציה
+- CTrO
+short: מוביל שינויים גדולים בארגון, כמו מעבר לענן או ארגון מחדש, ואחראי שהשינוי מתקבל גם בצד האנושי ולא רק בטכנולוגיה.
+long: null
+lessons:
+- m72-l11
+see:
+- steering-committee
+- change-management
+- pmo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אילן סבן** (סמנכ"ל טרנספורמציה) סירב להתחיל את ההחלפה של גיליונות העמלות בלי קו בסיס כתוב. **קרן חזן** (חשבת עמלות) מדדה שהסגירה אורכת יומיים, והמדד הזה נבדק שוב אחרי 3 חודשים בוועדת ההיגוי.'
+example_cast:
+- ilan-saban
+- keren-hazan

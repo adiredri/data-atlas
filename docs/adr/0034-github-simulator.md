@@ -1,4 +1,4 @@
-# 0031. GitHub simulator on top of the Git engine
+# 0034. GitHub simulator on top of the Git engine
 
 - **Status:** Accepted
 - **Date:** 2026-12-21

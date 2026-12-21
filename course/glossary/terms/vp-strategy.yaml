@@ -1,0 +1,25 @@
+id: vp-strategy
+en: VP strategy
+he: סגן נשיא לאסטרטגיה
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases: []
+short: 'מוביל את צוות האסטרטגיה: ניתוחי שוק, מודלים וקשר בין היעדים לתוכנית השנתית. עושה את העבודה שמאחורי מסמך האסטרטגיה.'
+long: null
+lessons:
+- m72-l11
+see:
+- cso
+- fpa
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אלה קדוש** (סגנית נשיא לאסטרטגיה) בנתה מודל שמראה איזה מגזר סוכנים צומח, ודרשה שאפשר יהיה לשחזר אותו. **נגה ששון** (אנליסטית אנליטיקס) העבירה את החישוב מאקסל לשאילתה על טבלאות ה-Gold, והמודל נכנס לתוכנית השנתית.'
+example_cast:
+- ella-kadosh
+- noga-sasson

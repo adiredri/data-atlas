@@ -1,4 +1,4 @@
-# Interview round `lawrisk` (m68: law, regulation and risk): seed questions from R0, E1 extends the bank. Roles omitted means every role may be asked.
+# Interview round `lawrisk` (m68: law, regulation and risk): extended by E1a. Roles omitted means every role may be asked.
 - id: iq-law-01
   round: lawrisk
   level: 2
@@ -18,6 +18,8 @@
   - pii
   - gdpr
   - rbac
+  lessons:
+  - m68-l2
   verified: '2026-12-21'
 - id: iq-law-02
   round: lawrisk
@@ -37,6 +39,8 @@
   terms:
   - data-lineage
   - compliance
+  lessons:
+  - m68-l4
   verified: '2026-12-21'
 - id: iq-law-03
   round: lawrisk
@@ -57,6 +61,9 @@
   terms:
   - human-in-the-loop
   - compliance
+  lessons:
+  - m68-l4
+  - m68-l2
   verified: '2026-12-21'
 - id: iq-law-04
   round: lawrisk
@@ -75,6 +82,8 @@
   - law-risk
   terms:
   - risk-register
+  lessons:
+  - m68-l4
   verified: '2026-12-21'
 - id: iq-law-05
   round: lawrisk
@@ -94,4 +103,375 @@
   terms:
   - compliance
   - pii
+  lessons:
+  - m68-l1
+  - m68-l5
+  verified: '2026-12-21'
+- id: iq-law-06
+  round: lawrisk
+  level: 2
+  q: מה ההבדל בין בעל שליטה בנתונים (controller) לבין מעבד (processor)?
+  model_answer: בעל השליטה קובע מטרות ואמצעים של העיבוד, והמעבד פועל בשמו ולפי הוראותיו. זה קובע מי אחראי כלפי האדם, מה צריך להיות בחוזה ומה מותר לספק. בארגון אותה חברה יכולה להיות שניהם בהקשרים שונים. יש לאשר את הסיווג עם ייעוץ משפטי.
+  rubric:
+  - הגדרות נכונות
+  - משמעות לאחריות
+  - בדיקה עם משפטי
+  follow_ups:
+  - איך מסווגים ספק ענן?
+  - מה צריך בחוזה?
+  skills: &id001
+  - law-risk
+  terms:
+  - data-controller
+  - data-processor
+  lessons:
+  - m68-l1
+  verified: '2026-12-21'
+- id: iq-law-07
+  round: lawrisk
+  level: 2
+  q: אילו סעיפים היית קורא בחוזה עם ספק דאטה?
+  model_answer: היקף השירות ו-SLA, בעלות ושימוש בנתונים, אבטחה והודעה על אירוע, ספקי משנה, אחריות ושיפוי, מה קורה ביציאה ואיך מקבלים את הנתונים. את הניסוח המשפטי מאשר עורך דין.
+  rubric:
+  - רשימת סעיפים מהותיים
+  - יציאה מהחוזה
+  - הגבלת האמירה שאינה ייעוץ משפטי
+  follow_ups:
+  - מה הסיכון בהגבלת אחריות?
+  - מה עושים בלי סעיף יציאה?
+  skills: *id001
+  terms:
+  - indemnification
+  - limitation-of-liability
+  - data-sharing-agreement
+  lessons:
+  - m68-l1
+  verified: '2026-12-21'
+- id: iq-law-08
+  round: lawrisk
+  level: 3
+  q: מה זה force majeure ולמה הוא לא פוטר אותך מתכנון?
+  model_answer: 'סעיף שפוטר צד מביצוע באירוע שמחוץ לשליטתו, לפי ההגדרות בחוזה. הוא לא מחליף המשכיות עסקית: הלקוח עדיין צריך את השירות. קוראים מה נכלל ומתכננים גיבוי בהתאם.'
+  rubric:
+  - הגדרה
+  - קשר להמשכיות
+  - קריאה של ההגדרות
+  follow_ups:
+  - מה זה BCP?
+  - איך בודקים אותו?
+  skills: *id001
+  terms:
+  - force-majeure
+  - business-continuity
+  lessons:
+  - m68-l1
+  - m68-l5
+  verified: '2026-12-21'
+- id: iq-law-09
+  round: lawrisk
+  level: 3
+  q: מהי Privacy by Design ואיך תראה בפלטפורמת עמלות?
+  model_answer: 'פרטיות בתכנון ולא אחרי: איסוף מינימלי, מסכות, הרשאות לפי תפקיד, תקופת שמירה ומחיקה, ויומן גישה. בודקים את זה בסקירת תכנון ובבדיקות ולא רק במסמך.'
+  rubric:
+  - עקרונות
+  - יישום קונקרטי
+  - אכיפה בבדיקות
+  follow_ups:
+  - איך מטפלים בבקשת מחיקה?
+  - מה שומרים לביקורת?
+  skills: *id001
+  terms:
+  - privacy-by-design
+  - data-subject-rights
+  lessons:
+  - m68-l2
+  verified: '2026-12-21'
+- id: iq-law-10
+  round: lawrisk
+  level: 3
+  q: בקשת עיון או מחיקה של סוכן מגיעה. מה התהליך?
+  model_answer: מאמתים זהות, מאתרים את הנתונים בכל המערכות והגיבויים, בודקים חובת שמירה לפי חוק או ביקורת, ומשיבים בלוח זמנים שנקבע. את הדין והמועדים קובעים DPO ומשפטי. שושלת נתונים טובה מקלה מאוד.
+  rubric:
+  - אימות ואיתור
+  - התנגשות עם חובת שמירה
+  - הפניה לגורם המוסמך
+  follow_ups:
+  - מה עושים בגיבויים?
+  - איך מוכיחים שנמחק?
+  skills: *id001
+  terms:
+  - data-subject-rights
+  - data-lineage
+  - dpo
+  lessons:
+  - m68-l2
+  verified: '2026-12-21'
+- id: iq-law-11
+  round: lawrisk
+  level: 4
+  q: איך מטפלים בהעברת נתונים אישיים לספק בחו"ל?
+  model_answer: בודקים בסיס חוקי, איפה מאוחסן ומי ניגש, וחוזה מתאים, ולעיתים סעיפים חוזיים סטנדרטיים. מצמצמים את הנתונים ומצפינים. ההחלטה המשפטית היא של DPO ומשפטי לפי הדין העדכני.
+  rubric:
+  - בסיס ומיקום
+  - צמצום והגנה
+  - לא מנחשים דין
+  follow_ups:
+  - מה זה תקן SCC?
+  - מה אם הספק מחליף ספק משנה?
+  skills: *id001
+  terms:
+  - standard-contractual-clauses
+  - israeli-privacy-law
+  lessons:
+  - m68-l2
+  verified: '2026-12-21'
+- id: iq-law-12
+  round: lawrisk
+  level: 4
+  q: מה רגולטור ביטוח מצפה לראות ממערכות נתונים?
+  model_answer: בדרך כלל יכולת להסביר דוח, בקרות, גישה מוגבלת, תיעוד שינויים והמשכיות. הדרישות המדויקות משתנות ונקבעות בהוראות הרשות, ולכן מציינים שיש לבדוק את ההוראה העדכנית. אסור להמציא סעיפים.
+  rubric:
+  - שקיפות ובקרה
+  - זהירות לגבי פרטים
+  - שיתוף ציות
+  follow_ups:
+  - מי אצלנו אחראי?
+  - איך מכינים ביקורת?
+  skills: *id001
+  terms:
+  - capital-market-authority
+  - regulatory-reporting
+  lessons:
+  - m68-l3
+  verified: '2026-12-21'
+- id: iq-law-13
+  round: lawrisk
+  level: 3
+  q: מה זה ERM, ואיך נתון איכות הופך לסיכון ארגוני?
+  model_answer: 'ERM הוא ניהול שיטתי של סיכונים בארגון כולו: זיהוי, הערכה, בעלים, בקרה ודיווח. כשל באיכות נתון הופך לסיכון כשהוא משפיע על כסף, דיווח או לקוח, ואז מקבל בעלים ומדד.'
+  rubric:
+  - הגדרה
+  - קשר להשפעה
+  - בעלים ומדד
+  follow_ups:
+  - מה זה COSO?
+  - מה תדווח להנהלה?
+  skills: *id001
+  terms:
+  - enterprise-risk-management
+  - coso
+  lessons:
+  - m68-l4
+  verified: '2026-12-21'
+- id: iq-law-14
+  round: lawrisk
+  level: 3
+  q: מה ההבדל בין סיכון אינהרנטי לסיכון שיורי?
+  model_answer: אינהרנטי הוא לפני בקרות, שיורי אחרי. ההשוואה מראה אם הבקרות עובדות ואם מה שנשאר בתוך התיאבון לסיכון. מציגים בקרה עם ראיה שהיא באמת מופעלת.
+  rubric:
+  - הגדרות
+  - שימוש בבקרות
+  - תיאבון סיכון
+  follow_ups:
+  - איך בודקים בקרה?
+  - מי מקבל את השיורי?
+  skills: *id001
+  terms:
+  - inherent-vs-residual-risk
+  - risk-appetite
+  lessons:
+  - m68-l4
+  verified: '2026-12-21'
+- id: iq-law-15
+  round: lawrisk
+  level: 3
+  q: מה תפקיד שלושת קווי ההגנה, ואיפה צוות הדאטה?
+  model_answer: 'קו ראשון מנהל את הסיכון בעבודה היומית, קו שני (ציות, סיכונים) קובע מדיניות ומפקח, וקו שלישי (ביקורת פנימית) בודק באופן עצמאי. צוות הדאטה הוא לרוב בקו הראשון: בעל הבקרות על הנתונים.'
+  rubric:
+  - שלושת הקווים
+  - מיקום הצוות
+  - עצמאות ביקורת
+  follow_ups:
+  - מה אם הקווים מתערבבים?
+  - איזה מדד תגדיר?
+  skills: *id001
+  terms:
+  - three-lines-model
+  - internal-audit
+  - key-risk-indicator
+  lessons:
+  - m68-l4
+  verified: '2026-12-21'
+- id: iq-law-16
+  round: lawrisk
+  level: 4
+  q: התגלה שנתוני לקוחות נחשפו. מה עושים בשעה הראשונה?
+  model_answer: 'מפעילים את נוהל האירועים: עוצרים את הדליפה בלי להשמיד ראיות, מודיעים ל-CISO, ל-DPO ולמשפטי, מתעדים ציר זמן ומעריכים היקף. ההחלטה על הודעה לרשות ולאנשים והמועדים היא של הגורמים המוסמכים לפי הדין.'
+  rubric:
+  - בלימה ושמירת ראיות
+  - הסלמה לגורמים נכונים
+  - ציר זמן
+  follow_ups:
+  - מי מדבר עם הציבור?
+  - מה לא אומרים עדיין?
+  skills: *id001
+  terms:
+  - data-breach-notification
+  - crisis-management
+  - incident-commander
+  lessons:
+  - m68-l5
+  verified: '2026-12-21'
+- id: iq-law-17
+  round: lawrisk
+  level: 4
+  q: מה ההבדל בין BCP ל-DR, ואיך בודקים?
+  model_answer: המשכיות עסקית מתייחסת לאיך הארגון ממשיך לפעול, DR לאיך משחזרים מערכות. בודקים בתרגיל עם יעדי זמן שחזור ונקודת שחזור, ומתעדים מה לא עבד.
+  rubric:
+  - הבחנה
+  - תרגיל ומדדים
+  - תיקון אחרי
+  follow_ups:
+  - מה זה RTO ו-RPO?
+  - כמה פעמים מתרגלים?
+  skills: *id001
+  terms:
+  - business-continuity
+  - cyber-insurance
+  lessons:
+  - m68-l5
+  verified: '2026-12-21'
+- id: iq-law-18
+  round: lawrisk
+  level: 3
+  q: איך מנהלים ביטוח סייבר ומה הוא לא עושה?
+  model_answer: ביטוח מעביר חלק מהנזק הכספי, אבל לא מחזיר אמון ולא מחליף בקרות. בודקים תנאים, חריגים ודרישות מוקדמות, כמו אימות דו-שלבי, שאחרת התביעה עלולה להידחות. זה מול ברוקר ומשפטי.
+  rubric:
+  - תפקיד הביטוח
+  - חריגים ודרישות
+  - משלים לבקרות
+  follow_ups:
+  - מי מטפל בתביעה?
+  - מה מתעדים מראש?
+  skills: *id001
+  terms:
+  - cyber-insurance
+  lessons:
+  - m68-l5
+  verified: '2026-12-21'
+- id: iq-law-19
+  round: lawrisk
+  level: 3
+  q: איך מוכיחים בביקורת שהרשאות לנתונים מנוהלות?
+  model_answer: מדיניות, רשימת תפקידים, בקשה ואישור לכל גישה, סקירה תקופתית, שלילה בעזיבה ויומנים. ראיה היא רשומות אמיתיות ולא רק מסמך מדיניות.
+  rubric:
+  - תהליך
+  - סקירה תקופתית
+  - ראיות
+  follow_ups:
+  - איך מגלים גישה יתרה?
+  - מה עם חשבונות שירות?
+  skills: *id001
+  terms:
+  - internal-audit
+  - retention-policy
+  lessons:
+  - m68-l4
+  verified: '2026-12-21'
+- id: iq-law-20
+  round: lawrisk
+  level: 4
+  q: איך קובעים תקופת שמירה לנתוני עמלות?
+  model_answer: בודקים דרישות חוקיות, חשבונאיות ועסקיות עם משפטי ו-DPO, מגדירים לכל סוג נתון ערך ומחיקה, ומיישמים אוטומטית כולל גיבויים. לא שומרים "ליתר ביטחון", כי זה מגדיל חשיפה.
+  rubric:
+  - מקורות הדרישה
+  - יישום אוטומטי
+  - צמצום חשיפה
+  follow_ups:
+  - מה אם שתי דרישות מתנגשות?
+  - איך מתעדים מחיקה?
+  skills: *id001
+  terms:
+  - retention-policy
+  lessons:
+  - m68-l2
+  - m68-l1
+  verified: '2026-12-21'
+- id: iq-law-21
+  round: lawrisk
+  level: 4
+  q: איך תאזן בין חדשנות ב-AI לבין ציות?
+  model_answer: 'מסווגים שימושים לפי סיכון: נמוך עם כללים קלים, גבוה עם הערכה, פיקוח אנושי ואישור. מתחילים בנתונים לא רגישים, ומתעדים. לא מונעים הכל, אבל לא מעלים דבר בלי בעלים.'
+  rubric:
+  - סיווג לפי סיכון
+  - פיקוח אנושי
+  - בעלים ותיעוד
+  follow_ups:
+  - מה השאלות לספק?
+  - מתי עוצרים מוצר?
+  skills: *id001
+  terms:
+  - risk-appetite
+  - privacy-by-design
+  lessons:
+  - m68-l2
+  - m68-l4
+  verified: '2026-12-21'
+- id: iq-law-22
+  round: lawrisk
+  level: 2
+  q: איך מסבירים לצוות הנדסה מה זה מידע אישי?
+  model_answer: 'כל מידע שאפשר לקשר לאדם, ישירות או בצירוף עם מידע אחר. לא רק שם ותעודת זהות: גם מזהה סוכן, טלפון ומיקום. אם יש ספק, מתייחסים כאישי ושואלים את ה-DPO.'
+  rubric:
+  - הגדרה רחבה
+  - דוגמאות
+  - הסלמה בספק
+  follow_ups:
+  - האם מזהה מוצפן נחשב?
+  - איך מתייגים בקוד?
+  skills: *id001
+  terms:
+  - pii
+  - israeli-privacy-law
+  lessons:
+  - m68-l2
+  verified: '2026-12-21'
+- id: iq-law-23
+  round: lawrisk
+  level: 4
+  q: מה מבקשים מצוות משפטי כשמעלים מוצר דאטה חדש?
+  model_answer: 'מביאים תיאור קצר: מה הנתונים, מטרה, מי ניגש, איפה מאוחסן, ספקים ותקופת שמירה. מבקשים תשובה על בסיס חוקי, הודעות ונדרש הסכם או DPIA. מביאים אותם בתחילה ולא ביום ההשקה.'
+  rubric:
+  - תיאור מוכן
+  - שאלות ממוקדות
+  - מוקדם
+  follow_ups:
+  - מתי צריך DPIA?
+  - מה אם התשובה "לא"?
+  skills: *id001
+  terms:
+  - data-sharing-agreement
+  lessons:
+  - m68-l1
+  - m68-l2
+  verified: '2026-12-21'
+- id: iq-law-24
+  round: lawrisk
+  level: 3
+  q: מה מייצר נזק משפטי בדוח שגוי לסוכנים, ומה עושים?
+  model_answer: תשלום שגוי, פגיעה באמון ואולי טענות חוזיות. מתקנים, מעדכנים נפגעים בשקיפות, מתעדים סיבה ובקרה מונעת, ומערבים משפטי ושירות לפי היקף.
+  rubric:
+  - השפעה
+  - תיקון והודעה
+  - בקרה מונעת
+  follow_ups:
+  - מי מאשר הודעה?
+  - איך מונעים חזרה?
+  skills: *id001
+  terms:
+  - crisis-management
+  - key-risk-indicator
+  lessons:
+  - m68-l5
+  - m68-l4
   verified: '2026-12-21'

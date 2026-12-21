@@ -1,0 +1,27 @@
+id: vp-corporate-development
+en: VP corporate development
+he: סגן נשיא לפיתוח תאגידי
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל פיתוח תאגידי
+short: אחראי על מיזוגים, רכישות, מיזמים משותפים והשקעות אסטרטגיות. בודק אם לקנות, לשתף או לבנות, ומנהל את בדיקת הנאותות.
+long: null
+lessons:
+- m72-l11
+see:
+- due-diligence
+- clo
+- cfo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יניב רוזנטל** (סגן נשיא לפיתוח תאגידי) בדק רכישה של סוכנות קטנה ושאל מה קורה לנתונים ביום הראשון. **ליאת בן־דוד** (ארכיטקטית דאטה) מצאה שמזהי הפוליסות שלהם חופפים לשלנו, ובדיקת הנאותות קיבלה סעיף של מיפוי מזהים לפני חתימה.'
+example_cast:
+- yaniv-rosenthal
+- liat-ben-david

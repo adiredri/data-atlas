@@ -1,4 +1,4 @@
-# Interview round `mlops` (m70 and m71: MLOps and responsible AI): seed questions from R0, E1 extends the bank. Roles omitted means every role may be asked.
+# Interview round `mlops` (m70 and m71: MLOps and responsible AI): extended by E1a. Roles omitted means every role may be asked.
 - id: iq-mlops-01
   round: mlops
   level: 2
@@ -17,6 +17,8 @@
   - ml-ai
   terms:
   - mlops
+  lessons:
+  - m71-l1
   verified: '2026-12-21'
   roles:
   - ai_architect
@@ -42,6 +44,8 @@
   terms:
   - model-drift
   - mlops
+  lessons:
+  - m71-l2
   verified: '2026-12-21'
   roles:
   - ai_architect
@@ -66,6 +70,8 @@
   - ml-ai
   terms:
   - human-in-the-loop
+  lessons:
+  - m71-l3
   verified: '2026-12-21'
   roles:
   - ai_architect
@@ -90,6 +96,8 @@
   terms:
   - human-in-the-loop
   - compliance
+  lessons:
+  - m71-l6
   verified: '2026-12-21'
   roles:
   - ai_architect
@@ -112,9 +120,378 @@
   - ai-roles
   terms:
   - mlops
+  lessons:
+  - m70-l1
+  - m70-l2
+  - m70-l5
   verified: '2026-12-21'
   roles:
   - ai_architect
   - ai_engineer
   - engineer
   - platform
+- id: iq-mlops-06
+  round: mlops
+  level: 2
+  q: מה זה model registry ואילו שלבים מודל עובר?
+  model_answer: 'מאגר גרסאות מודלים עם מטא-נתונים, ארטיפקטים ושושלת. מקדמים גרסה לפי שערים: הערכה, אישור ופריסה, ואפשר לחזור לגרסה קודמת. מה שמקודם קשור לקוד, לנתונים ולמדדים.'
+  rubric:
+  - גרסאות ושושלת
+  - שערי קידום
+  - חזרה לאחור
+  follow_ups:
+  - איך מתייגים מודל בייצור?
+  - מי מאשר?
+  skills: &id001
+  - ai-roles
+  - ml-ai
+  terms:
+  - model-lifecycle
+  - model-serving-contract
+  lessons:
+  - m71-l1
+  verified: '2026-12-21'
+- id: iq-mlops-07
+  round: mlops
+  level: 3
+  q: מה כולל חוזה שירות של מודל בהגשה?
+  model_answer: סכמת קלט ופלט, טווחי ערכים, זמן תגובה, זמינות, טיפול בקלט לא תקין וגרסה. מגדירים גם מה קורה כשהמודל לא בטוח או לא זמין. כך צרכנים לא תלויים בהתנהגות מקרית.
+  rubric:
+  - סכמה ומגבלות
+  - כשל ונפילה
+  - גרסאות
+  follow_ups:
+  - מה עושים בשינוי שובר?
+  - מה זמן התגובה הסביר?
+  skills: *id001
+  terms:
+  - model-serving-contract
+  lessons:
+  - m71-l1
+  verified: '2026-12-21'
+- id: iq-mlops-08
+  round: mlops
+  level: 3
+  q: מה ההבדל בין drift בנתונים, בקונספט ובתוצאה?
+  model_answer: 'drift בנתונים: ההתפלגות של הקלט משתנה. concept: הקשר בין קלט לתוצאה משתנה. outcome: תוצאות בפועל סוטות, ולעיתים מגיעות באיחור. מנטרים את כולם, כי כל אחד מוביל לפעולה אחרת.'
+  rubric:
+  - שלוש ההגדרות
+  - איך מודדים
+  - פעולה
+  follow_ups:
+  - מה עושים כשאין תוויות?
+  - מתי לאמן מחדש?
+  skills: *id001
+  terms:
+  - outcome-drift
+  lessons:
+  - m71-l2
+  verified: '2026-12-21'
+- id: iq-mlops-09
+  round: mlops
+  level: 3
+  q: איך בונים סט הערכה טוב ל-LLM?
+  model_answer: אוספים שאלות אמיתיות, מקרים קשים ומקרי סירוב, עם תשובה או קריטריונים מצופים. מפרידים בין סט פיתוח לבין סט שלא נגעו בו, מגרסאים אותו ומוסיפים כל תקלה שנמצאה.
+  rubric:
+  - מקרים אמיתיים וקשים
+  - הפרדת סטים
+  - עדכון מתקלות
+  follow_ups:
+  - כמה דוגמאות מספיקות?
+  - מי כותב תשובות?
+  skills: *id001
+  terms:
+  - eval-harness
+  lessons:
+  - m71-l3
+  verified: '2026-12-21'
+- id: iq-mlops-10
+  round: mlops
+  level: 4
+  q: מתי משתמשים ב-LLM כשופט, ומה הסיכון?
+  model_answer: 'לקנה מידה ולקריטריונים איכותיים שקשה למדוד בקוד. הסיכון: הטיות, חוסר עקביות והסכמה עם עצמו. מכיילים מול שיפוט אנושי, מגדירים רובריקה ודוגמים ידנית.'
+  rubric:
+  - שימוש מתאים
+  - כיול מול אדם
+  - רובריקה
+  follow_ups:
+  - מה מודדים בקוד במקום?
+  - איך בודקים עקביות?
+  skills: *id001
+  terms:
+  - eval-harness
+  - llm-as-judge
+  lessons:
+  - m71-l3
+  verified: '2026-12-21'
+- id: iq-mlops-11
+  round: mlops
+  level: 3
+  q: מה ההבדל בין הערכה offline ל-online?
+  model_answer: 'offline על סט קבוע לפני פריסה, online על שימוש אמיתי: משוב, ניסוי A/B ומדדי עסק. offline מונע נסיגות, online מגלה מה שלא חשבו עליו. צריך את שתיהן.'
+  rubric:
+  - הגדרות
+  - שילוב
+  - מדדים
+  follow_ups:
+  - מה עושים כשהם סותרים?
+  - איך אוספים משוב?
+  skills: *id001
+  terms:
+  - offline-vs-online-evaluation
+  lessons:
+  - m71-l3
+  verified: '2026-12-21'
+- id: iq-mlops-12
+  round: mlops
+  level: 3
+  q: מה זה MCP ולמה הוא משנה את נושא ההרשאות?
+  model_answer: פרוטוקול שמחבר מודלים לכלים ולמקורות מידע באופן אחיד. כשסוכן יכול לקרוא ולפעול, כל כלי צריך הרשאה מינימלית, אישור לפעולות מסוכנות ויומן. קלט מכלי הוא לא הוראה.
+  rubric:
+  - תיאור
+  - הרשאות מינימליות
+  - אמון בקלט
+  follow_ups:
+  - איך מתמודדים עם prompt injection?
+  - מה דורש אישור אדם?
+  skills: *id001
+  terms:
+  - agent-permissions
+  - ai-guardrails
+  - mcp
+  lessons:
+  - m71-l4
+  verified: '2026-12-21'
+- id: iq-mlops-13
+  round: mlops
+  level: 4
+  q: איך מגבילים סוכן שיכול לשנות נתונים?
+  model_answer: מפרידים קריאה מכתיבה, מגדירים פעולות מותרות, אישור אנושי לשינוי בלתי הפיך, מגבלות כמות ועלות, סביבת ניסוי ויומן. בודקים תרחישי תקיפה לפני פריסה.
+  rubric:
+  - הפרדה ואישור
+  - מגבלות
+  - בדיקות תקיפה
+  follow_ups:
+  - מה זה מתג כיבוי?
+  - מי אחראי על טעות?
+  skills: *id001
+  terms:
+  - ai-guardrails
+  - agent-permissions
+  - red-teaming
+  lessons:
+  - m71-l4
+  verified: '2026-12-21'
+- id: iq-mlops-14
+  round: mlops
+  level: 3
+  q: איך בוחרים בין prompting, RAG ו-fine-tuning?
+  model_answer: מתחילים ב-prompting, עוברים ל-RAG כשחסר ידע עדכני או פנימי, ו-fine-tuning כשצריך התנהגות או פורמט עקבי ויש נתונים. משווים בהערכה ובעלות ולא בתחושה.
+  rubric:
+  - סדר בחירה
+  - צורך לכל אחד
+  - השוואה בהערכה
+  follow_ups:
+  - מה עם עדכניות?
+  - מתי משלבים?
+  skills: *id001
+  terms:
+  - prompt-vs-rag-vs-finetune
+  lessons:
+  - m71-l5
+  verified: '2026-12-21'
+- id: iq-mlops-15
+  round: mlops
+  level: 4
+  q: RAG מחזיר תשובה שגויה בבטחה. איך מאבחנים?
+  model_answer: 'מפרידים בין אחזור ליצירה: האם המסמך הנכון נשלף, והאם התשובה נאמנה לו. בודקים חלוקה לקטעים, דירוג ומסנני הרשאות, ומוסיפים את המקרה לסט ההערכה.'
+  rubric:
+  - הפרדת שלבים
+  - נאמנות למקור
+  - למידה מהמקרה
+  follow_ups:
+  - איך מציגים מקורות?
+  - מתי המודל צריך לסרב?
+  skills: *id001
+  terms:
+  - rag
+  - eval-harness
+  lessons:
+  - m71-l5
+  - m71-l3
+  verified: '2026-12-21'
+- id: iq-mlops-16
+  round: mlops
+  level: 3
+  q: איך בודקים הטיה במודל שמשפיע על סוכנים?
+  model_answer: מגדירים קבוצות ומדדי הוגנות מתאימים, משווים שגיאות והשפעה בין קבוצות, ובודקים נתוני אימון ופרוקסי. אין מדד הוגנות אחד, ולכן מתעדים את הבחירה עם משפטי.
+  rubric:
+  - קבוצות ומדדים
+  - פרוקסי
+  - תיעוד ההחלטה
+  follow_ups:
+  - מה זה disparate impact?
+  - מה עושים אם נמצאה?
+  skills: *id001
+  terms:
+  - bias-audit
+  - fairness-metric
+  lessons:
+  - m71-l6
+  verified: '2026-12-21'
+- id: iq-mlops-17
+  round: mlops
+  level: 4
+  q: מה זה EU AI Act בקווים כלליים, ומה לא תאמר בוודאות?
+  model_answer: חקיקה אירופית שמסווגת מערכות AI לפי סיכון ומטילה חובות בהתאם, עם חובות כבדות יותר לסיכון גבוה וחובות שקיפות. מועדי התחולה והפרטים משתנים, ולכן בודקים במקור רשמי ומתייעצים ולא מצטטים מזיכרון.
+  rubric:
+  - גישת סיכון
+  - זהירות לגבי מועדים
+  - התייעצות
+  follow_ups:
+  - איך מסווגים מוצר שלך?
+  - מה זו שקיפות למשתמש?
+  skills: *id001
+  terms:
+  - eu-ai-act
+  - high-risk-ai-system
+  - transparency-requirement
+  lessons:
+  - m71-l6
+  verified: '2026-12-21'
+- id: iq-mlops-18
+  round: mlops
+  level: 3
+  q: מה זה red teaming, ואיך עושים אותו בקנה מידה קטן?
+  model_answer: 'ניסיון מכוון לשבור את המערכת: הזרקות, חשיפת מידע, תוכן אסור ופעולות לא מורשות. אפשר להתחיל ברשימת תרחישים, שני אנשים ויום אחד, לתעד ממצאים ולהוסיף לבדיקות.'
+  rubric:
+  - תקיפה מכוונת
+  - תרחישים
+  - הפיכה לבדיקות
+  follow_ups:
+  - מי צריך להשתתף?
+  - מה חומרת ממצא?
+  skills: *id001
+  terms:
+  - red-teaming
+  - ai-guardrails
+  lessons:
+  - m71-l6
+  - m71-l4
+  verified: '2026-12-21'
+- id: iq-mlops-19
+  round: mlops
+  level: 3
+  q: איך מנהלים עלות של מערכת LLM?
+  model_answer: מודדים אסימונים ועלות לשאלה מוצלחת, מקצרים הקשר, משתמשים במטמון ובמודל קטן למשימות פשוטות, ומגדירים תקציב והתראה. בודקים שחיסכון לא פוגע באיכות בהערכה.
+  rubric:
+  - מדד עלות
+  - טכניקות
+  - בקרת איכות
+  follow_ups:
+  - מה זה מטמון הנחיות?
+  - מתי מודל גדול משתלם?
+  skills: *id001
+  terms:
+  - ai-cost-management
+  lessons:
+  - m71-l7
+  verified: '2026-12-21'
+- id: iq-mlops-20
+  round: mlops
+  level: 4
+  q: איך מגדירים "טוב מספיק" למוצר AI?
+  model_answer: 'לפי עלות הטעות: מה קורה בטעות, מי מגלה ומה התיקון. קובעים סף על סט ההערכה, מקרים קריטיים שאסור להיכשל בהם, ומנגנון אדם בלולאה. הרף שונה בין הסבר חופשי לבין סכום לתשלום.'
+  rubric:
+  - עלות טעות
+  - סף ומקרים קריטיים
+  - אדם בלולאה
+  follow_ups:
+  - מי מאשר את הסף?
+  - איך משנים אותו בהמשך?
+  skills: *id001
+  terms:
+  - ai-product-manager
+  - eval-harness
+  lessons:
+  - m71-l7
+  - m70-l4
+  verified: '2026-12-21'
+- id: iq-mlops-21
+  round: mlops
+  level: 2
+  q: מה עושה מהנדס AI לעומת ארכיטקט AI?
+  model_answer: 'מהנדס AI בונה יישומים סביב מודלים: הקשר, כלים, הערכות ושילוב. ארכיטקט AI מחליט על מבנה, פלטפורמה, סיכון ועלות ברמת הארגון. בצוות קטן אותו אדם עושה את שניהם.'
+  rubric:
+  - הגדרות
+  - רמת החלטה
+  - חפיפה
+  follow_ups:
+  - מה נדרש ממהנדס דאטה לעבור?
+  - מי אחראי על ממשל?
+  skills: *id001
+  terms:
+  - ai-career-path
+  - ai-engineer
+  lessons:
+  - m70-l3
+  verified: '2026-12-21'
+- id: iq-mlops-22
+  round: mlops
+  level: 3
+  q: מה תפקיד אחראי ממשל AI ואיך עובדים איתו?
+  model_answer: מחזיק מדיניות, רשימת שימושים, סיווג סיכון ואישורים, ומתאם משפט, פרטיות ואבטחה. מביאים אליו מוקדם עם תיאור, נתונים, הערכה ותוכנית כשל.
+  rubric:
+  - אחריות
+  - ממשק עם צוות
+  - מה מביאים
+  follow_ups:
+  - מה קורה כשדוחים?
+  - איך לא להפוך לחסם?
+  skills: *id001
+  terms:
+  - ai-governance-officer
+  - ai-governance
+  lessons:
+  - m70-l4
+  verified: '2026-12-21'
+- id: iq-mlops-23
+  round: mlops
+  level: 3
+  q: מה נתוני אימון ופיצ'רים דורשים כדי למנוע דליפה?
+  model_answer: מחשבים פיצ'רים רק ממידע שהיה זמין בזמן ההחלטה, מפצלים לפי זמן, ומוודאים אותה לוגיקה באימון ובהגשה. דליפה מייצרת מדדים מרשימים שלא מתקיימים.
+  rubric:
+  - זמינות בזמן
+  - פיצול זמני
+  - עקביות אימון-הגשה
+  follow_ups:
+  - איך מזהים דליפה?
+  - מה זה feature store?
+  skills: *id001
+  terms:
+  - feature-store
+  - data-leakage
+  lessons:
+  - m71-l1
+  - m16-l1
+  verified: '2026-12-21'
+- id: iq-mlops-24
+  round: mlops
+  level: 4
+  q: מה עושים כשמודל בייצור מחזיר שגיאות אחרי שינוי סכמה במקור?
+  model_answer: עוצרים או עוברים לגיבוי, מתקנים את החוזה ואת הבדיקות, מחשבים מחדש מה שנפגע ומדווחים לצרכנים. מוסיפים בדיקת סכמה לשער לפני ההגשה.
+  rubric:
+  - בלימה
+  - תיקון ושחזור
+  - מניעה
+  follow_ups:
+  - מה נרשם בתחקיר?
+  - מי צריך לדעת?
+  skills: *id001
+  terms:
+  - data-contract
+  - model-serving-contract
+  lessons:
+  - m71-l1
+  - m71-l2
+  verified: '2026-12-21'
