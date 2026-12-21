@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'אחראי על האסטרטגיה של המוצר: מה בונים, לאילו לקוחות, ובאיזה סדר.'
 long: null
-lessons: []
+lessons:
+- m72-l6
 see: []
 in_project: false
 used_by_site: false

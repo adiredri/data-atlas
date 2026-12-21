@@ -11,7 +11,8 @@ aliases:
 - chief marketing officer
 short: 'סמנכ"ל שיווק: אחראי על מותג, ביקוש, תקשורת שיווקית ומדידת התוצאות של השיווק.'
 long: null
-lessons: []
+lessons:
+- m72-l6
 see:
 - marketing-attribution
 - brand-positioning

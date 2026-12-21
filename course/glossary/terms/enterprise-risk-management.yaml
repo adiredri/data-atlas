@@ -13,6 +13,7 @@ short: תהליך אחיד לזיהוי, הערכה, טיפול וניטור ס�
 long: null
 lessons:
 - m68-l4
+- m72-l8
 see:
 - risk-appetite
 - risk-register

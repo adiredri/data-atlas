@@ -11,7 +11,8 @@ aliases:
 - opt in
 short: שמירה ואכיפה של מה שאדם הסכים לעשות עם המידע שלו, וביטול ההסכמה בכל המערכות.
 long: null
-lessons: []
+lessons:
+- m72-l6
 see:
 - gdpr
 - pii

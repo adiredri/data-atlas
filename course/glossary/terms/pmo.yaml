@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'מרכז את תהליכי ניהול הפרויקטים בארגון: תבניות, דיווח, תעדוף תיק פרויקטים ובקרה.'
 long: null
-lessons: []
+lessons:
+- m72-l4
 see:
 - program-manager
 in_project: false

@@ -1,0 +1,30 @@
+id: pyramid-principle
+en: Pyramid principle
+he: עקרון הפירמידה
+kind: term
+domains:
+- executive-roles
+- business
+tier: 2
+icon: null
+aliases:
+- Minto pyramid
+- minto pyramid principle
+short: שיטה לארגון חשיבה וכתיבה, מבית ברברה מינטו, שמתחילה במסקנה אחת, מתחתיה שלושה נימוקים ראשיים, ומתחת לכל נימוק הנתונים שתומכים בו. הקורא יכול לעצור בכל רמה ועדיין להבין.
+long: null
+lessons:
+- m72-l12
+see:
+- bluf
+- executive-summary
+- data-storytelling
+- executive-presentation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'לפני ישיבת הדירקטוריון כתבה **מירב סולומון** (מזכירת החברה) יחד עם **עידו מלכה** (ראש תחום הדאטה) את העמוד על דיוק דוח העמלות. בראש העמוד המסקנה: "אפשר לסמוך על המספר, ונשארו 14 פערים פתוחים". מתחתיה שלושה נימוקים, התאמה של 99.7 אחוז לכספים, פערים מוסברים ב-`LATE_ARRIVAL` ותוכנית סגירה עד סוף החודש, ומתחת לכל אחד המקור שאפשר לשחזר. **נעמי לביא** (דירקטורית חיצונית) קראה רק את הראש ושאלה שאלה אחת.'
+example_cast:
+- meirav-solomon
+- ido-malka
+- naomi-lavi
