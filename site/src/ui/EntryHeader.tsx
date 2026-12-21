@@ -35,10 +35,10 @@ export function EntryHeader({
     <header className={cn('flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-bd bg-s1 px-4 py-3.5 shadow-1', className)}>
       {logo ?? (icon && <NavTile tone={tone} className="size-12 rounded-lg [&_svg]:size-6">{icon}</NavTile>)}
       <div className="min-w-0 flex-1 basis-60">
-        <Tag className="m-0 text-xl leading-tight font-semibold text-t1">
+        <Tag className="m-0 text-xl leading-tight font-semibold text-balance text-t1 [overflow-wrap:anywhere]">
           <IsoNode>{title}</IsoNode>
         </Tag>
-        {subtitle && <p className="m-0 mt-0.5 text-sm leading-snug text-t2">{subtitle}</p>}
+        {subtitle && <p className="m-0 mt-0.5 text-sm leading-snug text-t2 [overflow-wrap:anywhere]">{subtitle}</p>}
       </div>
       {(tags || actions) && (
         <div className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-1.5">
