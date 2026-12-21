@@ -1,0 +1,28 @@
+id: factory-pattern
+en: Factory pattern
+he: דפוס Factory
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- factory method
+- factory function
+- creational pattern
+short: פונקציה או מחלקה שאחראית ליצור את האובייקט הנכון לפי קלט, כדי שהקוד שמשתמש בו לא יצטרך לדעת איזה סוג בדיוק נוצר. נפוץ כשיש הרבה וריאציות של אותה פעולה.
+lessons:
+- m61-l5
+see:
+- open-closed-principle
+- strategy-pattern
+- dependency-injection
+- dataclass
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: '**מתן ברק** (מהנדס דאטה) הוסיף `make_check(spec)` שמקבל שורה מקובץ YAML, כמו `not_null: agent_id`, ומחזיר את הבדיקה המתאימה. **שני אזולאי** (אחראית נתונים) הוסיפה בדיקה חדשה בקובץ בלבד, בלי לבקש שינוי בקוד של הצינור.'
+example_cast:
+- matan-barak
+- shani-azulay
