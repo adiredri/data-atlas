@@ -1,0 +1,51 @@
+id: np-018
+lang: python
+title_he: בדיקות איכות על מערך סכומים
+difficulty: medium
+topics:
+- nan-handling
+- 'null'
+- data-profiling
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  amount = np.array([120.0, np.nan, -5.0, 0.0, np.inf, 75.0, -0.01])
+starter: |
+  # amount: float64
+  result = ...
+prompt: 'כתבו שלוש בדיקות בסגנון שכבת האיכות, וספרו כמה שורות נכשלות בכל אחת: `missing` (ערך חסר), `non_positive`
+  (ערך **חוקי** קטן או שווה ל-0, לא כולל חסר ולא כולל אינסוף), `infinite` (אינסוף חיובי או שלילי). החזירו
+  מילון עם שלושת המספרים.'
+hints:
+- כל בדיקה צריכה להתעלם מהערכים שנספרים בבדיקות האחרות.
+- '`x <= 0` על `NaN` נותן `False`, אבל `-inf <= 0` נותן `True`. הוציאו אינסוף במפורש.'
+- 'הפתרון המלא: `non_positive = np.isfinite(amount) & (amount <= 0)`'
+solution: |
+  missing = np.isnan(amount)
+  infinite = np.isinf(amount)
+  non_positive = np.isfinite(amount) & (amount <= 0)
+  result = {"missing": int(missing.sum()), "non_positive": int(non_positive.sum()), "infinite": int(infinite.sum())}
+expected:
+  columns:
+  - missing
+  - non_positive
+  - infinite
+  rows:
+  - - 1
+    - 3
+    - 1
+compare:
+  mode: ordered
+explanation: 'זה אותו רעיון של `not_null` ו-`positive` בפרויקט, בגרסת NumPy: כל בדיקה צריכה להגדיר במפורש
+  מה היא עושה עם ערך חסר. `~(amount > 0)` היה סופר גם את ה-`NaN` כשורה לא חיובית, וספירה כפולה מעוותת
+  את אחוז הכשלים. `np.isfinite` מוציא גם `NaN` וגם אינסוף, וכך כל שורה נספרת בבדיקה אחת ברורה.'
+interviewer_checks: בודקים שהמועמד שם לב שהשוואה עם `NaN` היא `False`, שאינסוף שלילי מקיים `<= 0`, ושהוא
+  מגדיר כל בדיקה בלי חפיפה.
+lessons:
+- m36-l6
+verified: '2026-12-21'
+status: ready

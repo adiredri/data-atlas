@@ -1,0 +1,25 @@
+id: dtype-promotion
+en: Dtype promotion
+he: קידום טיפוסים
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- type promotion
+- NEP 50
+- result_type
+short: הכלל שקובע את הטיפוס של התוצאה כשמשלבים טיפוסים שונים. ב-NumPy 2 (NEP 50) מספר פייתון הוא "חלש" ומתאים עצמו לטיפוס המערך, וסקלר של NumPy משמר את הטיפוס שלו.
+long: library/dtype-promotion.md
+lessons:
+- m36-l3
+see:
+- numpy-dtype
+- ndarray
+- broadcasting
+- casting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,28 @@
+# Term claims of thread T2. Only this thread creates these terms (see course/content2/README.md).
+thread: T2
+scope: 'Advanced TPM lessons 6-10 (m73): innovation, data PM, AI PM, software and release management, specialisations'
+modules: [m73]
+terms:
+  - {id: technology-scouting, en: Technology scouting, he: סריקת טכנולוגיות, domain: strategy}
+  - {id: technology-radar, en: Technology radar, he: רדאר טכנולוגי, domain: strategy}
+  - {id: hype-cycle, en: Hype cycle, he: מחזור ההייפ, domain: strategy}
+  - {id: innovation-pipeline, en: Innovation pipeline, he: צינור חדשנות, domain: strategy}
+  - {id: proof-of-value, en: Proof of value (PoV), he: הוכחת ערך, domain: strategy}
+  - {id: pilot-project, en: Pilot project, he: פרויקט פיילוט, domain: product-management}
+  - {id: sunset-decision, en: Sunset decision, he: החלטת סגירה של מוצר או מערכת, domain: strategy}
+  - {id: data-project-manager, en: Data project manager, he: מנהל פרויקט דאטה, domain: roles}
+  - {id: data-prioritization, en: Data work prioritization, he: תעדוף עבודת דאטה, domain: product-management}
+  - {id: data-value-case, en: Data value case, he: תיק ערך לדאטה, domain: product-management}
+  - {id: ai-project-manager, en: AI project manager, he: מנהל פרויקט AI, domain: roles}
+  - {id: ai-use-case-prioritization, en: AI use case prioritization, he: תעדוף מקרי שימוש ל-AI, domain: product-management}
+  - {id: evaluation-plan, en: Evaluation plan, he: תוכנית הערכה, domain: product-management}
+  - {id: ai-risk-register, en: AI risk register, he: יומן סיכוני AI, domain: product-management}
+  - {id: release-management, en: Release management, he: ניהול שחרורים, domain: product-management}
+  - {id: release-calendar, en: Release calendar, he: לוח שחרורים, domain: product-management}
+  - {id: release-candidate, en: Release candidate, he: מועמד לשחרור, domain: product-management}
+  - {id: release-notes, en: Release notes, he: הערות שחרור, domain: product-management}
+  - {id: hotfix, en: Hotfix, he: תיקון חם, domain: product-management}
+  - {id: technical-program-manager, en: Technical program manager (TPM), he: מנהל תוכניות טכנולוגי, domain: roles}
+  - {id: delivery-manager, en: Delivery manager, he: מנהל אספקה, domain: roles}
+  - {id: release-manager, en: Release manager, he: מנהל שחרורים, domain: roles}
+  - {id: technical-product-manager, en: Technical product manager, he: מנהל מוצר טכני, domain: roles}

@@ -1,0 +1,26 @@
+id: nan-handling
+en: NaN handling
+he: טיפול ב-NaN
+kind: term
+domains:
+- processing
+- quality
+tier: 2
+icon: null
+aliases:
+- handling NaN
+- nan functions
+short: 'הכללים לעבודה עם `NaN` ב-NumPy: הוא אינו שווה לעצמו, מדביק כל חישוב, ולכן בודקים אותו עם `isnan` ומשתמשים בפונקציות `nansum`, `nanmean` או במסכה.'
+long: library/nan-handling.md
+lessons:
+- m36-l6
+see:
+- nan
+- 'null'
+- masked-array
+- floating-point
+- data-profiling
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

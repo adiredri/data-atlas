@@ -1,0 +1,23 @@
+id: m79
+order: 42
+stage: processing
+coverage: theory
+title_he: DevOps בפועל
+title_en: DevOps in practice
+summary: 'שמונה שיעורים על DevOps ברמת מי שמפעיל פלטפורמה: תרבות ומדדי DORA, תכנון pipeline, אסטרטגיות שחרור, GitOps, ניהול סודות, DevSecOps, DataOps וסביבות dev, test ו-prod.'
+lessons:
+- m79-l1
+- m79-l2
+- m79-l3
+- m79-l4
+- m79-l5
+- m79-l6
+- m79-l7
+- m79-l8
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 3
+  platform: 3
+  architect: 2
+  head: 1

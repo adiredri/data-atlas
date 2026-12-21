@@ -1,0 +1,68 @@
+id: np-008
+lang: python
+title_he: טבלת עמלות לכל מוצר ודרגה
+difficulty: medium
+topics:
+- broadcasting
+- vectorization
+- ndarray
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  premium = np.array([1200.0, 800.0, 1500.0])      # פרמיה לכל מוצר
+  base_rate = np.array([0.10, 0.07, 0.05])      # שיעור בסיס לכל מוצר
+  tier_bonus = np.array([0.00, 0.01, 0.02, 0.03])  # תוספת לכל דרגה
+starter: |
+  # premium, base_rate: (3,)   tier_bonus: (4,)
+  result = ...
+prompt: 'עמלה של מוצר `p` בדרגה `t` היא `premium[p] * (base_rate[p] + tier_bonus[t])`. בלי לולאה, חשבו
+  את כל 12 הצירופים, עגלו לשתי ספרות, והחזירו רשימת מילונים: שורה לכל מוצר עם `product` (0 עד 2) ו-`t0`
+  עד `t3`.'
+hints:
+- 'צריך מטריצה בצורה `(3, 4)`: מוצרים בשורות, דרגות בעמודות.'
+- הפכו את הווקטורים של המוצרים לעמודות עם `[:, None]` כדי שה-broadcasting ייצור מטריצה.
+- '`m = premium[:, None] * (base_rate[:, None] + tier_bonus[None, :])` ואז `np.round(m, 2)`.'
+solution: |
+  m = np.round(premium[:, None] * (base_rate[:, None] + tier_bonus[None, :]), 2)
+  result = [
+      {"product": i, "t0": float(r[0]), "t1": float(r[1]), "t2": float(r[2]), "t3": float(r[3])}
+      for i, r in enumerate(m)
+  ]
+expected:
+  columns:
+  - product
+  - t0
+  - t1
+  - t2
+  - t3
+  rows:
+  - - 0
+    - 120.0
+    - 132.0
+    - 144.0
+    - 156.0
+  - - 1
+    - 56.0
+    - 64.0
+    - 72.0
+    - 80.0
+  - - 2
+    - 75.0
+    - 90.0
+    - 105.0
+    - 120.0
+compare:
+  mode: ordered
+explanation: עמודה `(3, 1)` ושורה `(1, 4)` נותנות מטריצה `(3, 4)`, וכך מחליפים שתי לולאות מקוננות בפעולה
+  אחת. אם משאירים את הווקטורים `(3,)` ו-`(4,)` מתקבלת שגיאת צורה, ואם מניחים `(3,)` מול `(3, 1)` מקבלים
+  `(3, 3)` שגוי בלי שגיאה. לכן בודקים `shape` לפני ואחרי.
+interviewer_checks: בודקים שהמועמד מוסיף ממד עם `[:, None]` בכוונה, מזהה את הצורה הצפויה, ומציין עלות
+  זיכרון של התוצאה המורחבת.
+lessons:
+- m36-l3
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,24 @@
+id: broadcasting
+en: Broadcasting
+he: שידור (Broadcasting)
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- numpy broadcasting
+- שידור מערכים
+short: 'הכלל ש-NumPy משתמשת בו כדי לבצע פעולה איבר-איבר בין מערכים בצורות שונות, בלי להעתיק נתונים: משווים את הצורות מהסוף, וממד בגודל 1 או חסר מתרחב.'
+long: library/broadcasting.md
+lessons:
+- m36-l3
+see:
+- ndarray
+- ufunc
+- vectorization
+- array-reshape
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

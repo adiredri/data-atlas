@@ -1,0 +1,26 @@
+id: memory-layout
+en: Memory layout (C and Fortran order)
+he: פריסת זיכרון
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- C order
+- Fortran order
+- row-major
+- column-major
+- contiguous
+short: 'הסדר שבו איברי מערך רב-ממדי שמורים בזיכרון: שורה אחרי שורה (סדר C, row-major) או עמודה אחרי עמודה (סדר Fortran, column-major). משפיע על מהירות.'
+long: library/memory-layout.md
+lessons:
+- m36-l1
+see:
+- ndarray
+- array-strides
+- columnar-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

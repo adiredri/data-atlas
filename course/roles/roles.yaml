@@ -18,8 +18,8 @@ skills:
   - {id: orchestration, he: תזמור, en: "Orchestration", module: m08, modules: [m49]}
   - {id: declarative, he: Pipelines הצהרתיים, en: "Declarative pipelines", module: m09}
   - {id: governance, he: ממשל ואבטחה, en: "Governance and security", module: m10}
-  - {id: devops, he: DataOps ו-CI/CD, en: "DataOps, CI/CD and IaC", module: m11, modules: [m65]}
-  - {id: observability, he: ניטור ועלויות, en: "Observability and FinOps", module: m12}
+  - {id: devops, he: DataOps ו-CI/CD, en: "DataOps, CI/CD and IaC", module: m11, modules: [m65, m79]}
+  - {id: observability, he: ניטור ועלויות, en: "Observability and FinOps", module: m12, modules: [m80]}
   - {id: serving, he: הגשה ו-BI, en: "Serving and BI", module: m13}
   - {id: streaming, he: Streaming ואירועים, en: "Streaming and events", module: m14}
   - {id: architecture, he: ארכיטקטורה וענן, en: "Architecture and cloud", module: m15}
@@ -54,6 +54,8 @@ skills:
   - {id: systems-analysis, he: "ניתוח ואפיון מערכות מידע", en: "Information systems analysis", module: m69}
   - {id: ai-roles, he: "תפקידי AI, MLOps ואחריות", en: "AI roles, MLOps and responsibility", module: m70, modules: [m71]}
   - {id: executives, he: 'ספר הסמנכ"לים', en: "The book of executives", module: m72}
+  - {id: tpm, he: "ניהול פרויקטים טכנולוגיים מתקדם (TPM)", en: "Advanced technology project management (TPM)", module: m73, modules: [m74, m75, m76]}
+  - {id: cloud, he: "ענן: יסודות ו-Azure", en: "Cloud fundamentals and Azure", module: m77, modules: [m78]}
   - {id: sql, he: SQL, en: "SQL", module: null, modules: [m20, m21, m22, m23, m24, m25]}
   - {id: python, he: Python, en: "Python", module: null, modules: [m30, m31, m32, m33, m34, m35]}
 
@@ -111,6 +113,8 @@ roles:
       "m69": 1
       "m70": 0
       "m72": 1
+      "m73": 1
+      "m77": 2
     extra: {sql: 3, python: 3, finance: 1}
   - id: analyst
     he: "Data Analyst"
@@ -165,6 +169,8 @@ roles:
       "m69": 2
       "m70": 1
       "m72": 1
+      "m73": 1
+      "m77": 1
     extra: {sql: 3, python: 1, finance: 1}
   - id: analytics_engineer
     he: "Analytics Engineer"
@@ -219,6 +225,8 @@ roles:
       "m69": 1
       "m70": 0
       "m72": 0
+      "m73": 1
+      "m77": 1
     extra: {sql: 3, python: 2, finance: 1}
   - id: engineer
     he: "Data Engineer"
@@ -273,6 +281,8 @@ roles:
       "m69": 1
       "m70": 1
       "m72": 0
+      "m73": 1
+      "m77": 3
     extra: {sql: 3, python: 3, finance: 1}
   - id: platform
     he: "Platform Engineer"
@@ -327,6 +337,8 @@ roles:
       "m69": 1
       "m70": 1
       "m72": 0
+      "m73": 1
+      "m77": 3
     extra: {sql: 1, python: 3, finance: 1}
   - id: architect
     he: "Data Architect"
@@ -381,6 +393,8 @@ roles:
       "m69": 3
       "m70": 2
       "m72": 2
+      "m73": 2
+      "m77": 3
     extra: {sql: 3, python: 2, finance: 2}
   - id: head
     he: "Head of Data"
@@ -435,6 +449,8 @@ roles:
       "m69": 2
       "m70": 2
       "m72": 3
+      "m73": 3
+      "m77": 2
     extra: {sql: 1, python: 1, finance: 3}
   - id: ai_architect
     he: "AI Solution Architect"
@@ -489,4 +505,118 @@ roles:
       "m69": 1
       "m70": 3
       "m72": 2
+      "m73": 2
+      "m77": 2
     extra: {sql: 1, python: 2, finance: 2}
+  - id: tpm
+    he: "מנהל פרויקטים טכנולוגיים (TPM)"
+    en: "Technical Program Manager"
+    summary: "מוביל פרויקטי דאטה, תוכנה ו-AI מקצה לקצה: תקציב, לוחות זמנים, ספקים, עלייה לאוויר, ממשל ותקשורת עם ההנהלה."
+    target: 80
+    modules:
+      "m-1": 2
+      "m00": 3
+      "m01": 2
+      "m02": 1
+      "m03": 1
+      "m04": 0
+      "m05": 1
+      "m06": 1
+      "m07": 2
+      "m08": 1
+      "m09": 0
+      "m10": 2
+      "m11": 2
+      "m12": 2
+      "m13": 2
+      "m14": 1
+      "m15": 2
+      "m16": 1
+      "m17": 2
+      "m18": 3
+      "m19": 2
+      "m40": 3
+      "m41": 3
+      "m43": 3
+      "m44": 3
+      "m45": 2
+      "m46": 1
+      "m29": 0
+      "m26": 0
+      "m48": 1
+      "m50": 2
+      "m51": 3
+      "m47": 1
+      "m36": 0
+      "m39": 0
+      "m62": 0
+      "m55": 2
+      "m57": 3
+      "m58": 0
+      "m59": 0
+      "m60": 0
+      "m64": 0
+      "m67": 3
+      "m68": 2
+      "m69": 3
+      "m70": 2
+      "m72": 3
+      "m73": 3
+      "m77": 2
+    extra: {sql: 1, python: 0, finance: 3}
+  - id: cloud_devops
+    he: "מ-DevOps לענן ו-SRE"
+    en: "Cloud, DevOps and SRE"
+    summary: "בונה ומפעיל פלטפורמה בענן: רשת והרשאות, Azure, קונטיינרים, pipelines של שחרור, תשתית כקוד וניטור אמינות."
+    target: 80
+    modules:
+      "m-1": 2
+      "m00": 1
+      "m01": 1
+      "m02": 2
+      "m03": 2
+      "m04": 1
+      "m05": 0
+      "m06": 1
+      "m07": 2
+      "m08": 3
+      "m09": 2
+      "m10": 3
+      "m11": 3
+      "m12": 3
+      "m13": 0
+      "m14": 2
+      "m15": 3
+      "m16": 1
+      "m17": 2
+      "m18": 1
+      "m19": 0
+      "m40": 1
+      "m41": 1
+      "m43": 0
+      "m44": 2
+      "m45": 1
+      "m46": 1
+      "m29": 2
+      "m26": 2
+      "m48": 3
+      "m50": 3
+      "m51": 3
+      "m47": 0
+      "m36": 0
+      "m39": 1
+      "m62": 3
+      "m55": 3
+      "m57": 1
+      "m58": 3
+      "m59": 3
+      "m60": 1
+      "m64": 3
+      "m67": 1
+      "m68": 1
+      "m69": 1
+      "m70": 0
+      "m72": 0
+      "m73": 1
+      "m77": 3
+    extra: {sql: 1, python: 2, finance: 1}

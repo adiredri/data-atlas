@@ -1,0 +1,27 @@
+# Term claims of thread Q1. Only this thread creates these terms (see course/content2/README.md).
+thread: Q1
+scope: Cloud fundamentals lessons (m77)
+modules: [m77]
+terms:
+  - {id: cloud-region, en: Cloud region, he: אזור ענן, domain: cloud}
+  - {id: multi-az, en: Multi-AZ deployment, he: פריסה רב-אזורית, domain: cloud}
+  - {id: multi-region, en: Multi-region deployment, he: פריסה רב-רגיונית, domain: cloud}
+  - {id: iam-policy, en: IAM policy, he: מדיניות הרשאות, domain: security}
+  - {id: vpc, en: Virtual private cloud (VPC), he: רשת וירטואלית פרטית בענן, domain: cloud}
+  - {id: nat-gateway, en: NAT gateway, he: שער NAT, domain: cloud}
+  - {id: block-storage, en: Block storage, he: אחסון בלוקים, domain: cloud}
+  - {id: file-storage, en: File storage, he: אחסון קבצים, domain: cloud}
+  - {id: cost-allocation, en: Cost allocation, he: הקצאת עלויות, domain: cloud}
+  - {id: cloud-native, en: Cloud native, he: "Cloud native, מותאם לענן", domain: cloud}
+  - {id: temporary-credentials, en: Temporary credentials, he: אישורי גישה זמניים, domain: security}
+  - {id: permission-boundary, en: Permission boundary, he: גבול הרשאות, domain: security}
+  - {id: bastion-host, en: Bastion host, he: שרת קפיצה, domain: security}
+  - {id: vpn-gateway, en: VPN gateway, he: שער VPN, domain: cloud}
+  - {id: vpc-peering, en: VPC peering, he: חיבור בין רשתות וירטואליות, domain: cloud}
+  - {id: route-table, en: Route table, he: טבלת ניתוב, domain: cloud}
+  - {id: internet-gateway, en: Internet gateway, he: שער אינטרנט, domain: cloud}
+  - {id: content-delivery-network, en: Content delivery network (CDN), he: רשת הפצת תוכן, domain: cloud}
+  - {id: storage-redundancy, en: Storage redundancy, he: יתירות אחסון, domain: cloud}
+  - {id: object-lifecycle-policy, en: Object lifecycle policy, he: מדיניות מחזור חיים לאובייקטים, domain: cloud}
+  - {id: cold-start, en: Cold start, he: התחלה קרה, domain: cloud}
+  - {id: rightsizing, en: Rightsizing, he: התאמת גודל משאבים, domain: cloud}

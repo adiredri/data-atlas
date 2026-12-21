@@ -1,0 +1,26 @@
+id: numpy-dtype
+en: NumPy dtype
+he: טיפוס נתונים ב-NumPy (dtype)
+kind: term
+domains:
+- processing
+- languages
+tier: 1
+icon: null
+aliases:
+- dtype
+- numpy dtypes
+short: 'הטיפוס של כל איברי המערך: `int8`, `int64`, `float32`, `float64`, `bool`, מחרוזת קבועה, `datetime64` ועוד. הוא קובע כמה בתים תופס איבר, מה הטווח ומה הדיוק.'
+long: library/numpy-dtype.md
+lessons:
+- m36-l1
+see:
+- ndarray
+- dtype-promotion
+- float-precision
+- data-type
+- casting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

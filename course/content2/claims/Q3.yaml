@@ -1,0 +1,26 @@
+# Term claims of thread Q3. Only this thread creates these terms (see course/content2/README.md).
+thread: Q3
+scope: DevOps lessons (m79)
+modules: [m79]
+terms:
+  - {id: devops-culture, en: DevOps culture, he: תרבות DevOps, domain: devops}
+  - {id: deployment-frequency, en: Deployment frequency, he: תדירות פריסה, domain: devops}
+  - {id: lead-time-for-changes, en: Lead time for changes, he: זמן אספקה לשינוי, domain: devops}
+  - {id: change-failure-rate, en: Change failure rate, he: שיעור כשלי שינוי, domain: devops}
+  - {id: pipeline-as-code, en: Pipeline as code, he: Pipeline כקוד, domain: devops}
+  - {id: progressive-delivery, en: Progressive delivery, he: אספקה הדרגתית, domain: devops}
+  - {id: argo-cd, en: Argo CD, he: Argo CD, domain: devops}
+  - {id: flux-cd, en: Flux, he: Flux, domain: devops}
+  - {id: sast, en: Static application security testing (SAST), he: בדיקת אבטחה סטטית, domain: security}
+  - {id: dast, en: Dynamic application security testing (DAST), he: בדיקת אבטחה דינמית, domain: security}
+  - {id: software-composition-analysis, en: Software composition analysis (SCA), he: ניתוח רכיבי צד שלישי, domain: security}
+  - {id: supply-chain-security, en: Software supply chain security, he: אבטחת שרשרת האספקה של תוכנה, domain: security}
+  - {id: ephemeral-environment, en: Ephemeral environment, he: סביבה זמנית, domain: devops}
+  - {id: dark-launch, en: Dark launch, he: השקה חשוכה, domain: devops}
+  - {id: helm-chart, en: Helm chart, he: Helm chart, domain: devops}
+  - {id: container-image-scanning, en: Container image scanning, he: "סריקת אימג'ים", domain: security}
+  - {id: secret-rotation, en: Secret rotation, he: החלפת סודות תקופתית, domain: security}
+  - {id: policy-as-code, en: Policy as code, he: מדיניות כקוד, domain: corporate-governance}
+  - {id: open-policy-agent, en: Open Policy Agent (OPA), he: Open Policy Agent, domain: corporate-governance}
+  - {id: slsa, en: SLSA framework, he: מסגרת SLSA, domain: security}
+  - {id: deployment-pipeline, en: Deployment pipeline, he: צינור פריסה, domain: devops}

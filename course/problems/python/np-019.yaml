@@ -1,0 +1,59 @@
+id: np-019
+lang: python
+title_he: מילוי חוסר בממוצע הדרגה
+difficulty: hard
+topics:
+- nan-handling
+- axis-reduction
+- fancy-indexing
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  tier = np.array([0, 1, 0, 1, 2, 0, 2, 3])
+  premium = np.array([100.0, np.nan, 300.0, 500.0, np.nan, np.nan, 50.0, np.nan])
+  n_tiers = 4
+starter: |
+  # tier: קוד דרגה (0 עד 3). premium: יכול להכיל NaN
+  result = ...
+prompt: 'מלאו כל ערך חסר (`NaN`) בממוצע הערכים **החוקיים** של אותה דרגה. דרגה שאין בה אף ערך חוקי (דרגה
+  3) נשארת `NaN`. בלי לולאה: `np.bincount` ואינדקס מתוחכם. החזירו רשימה של הערכים המלאים (`NaN` יוצג כ-null).'
+hints:
+- חשבו סכום ומספר ערכים חוקיים לכל דרגה, בנפרד.
+- ממוצע לדרגה = סכום חלקי ספירה, וחלוקה באפס צריכה טיפול (`where`).
+- '`means[tier]` נותן לכל שורה את ממוצע הדרגה שלה, ו-`np.where(valid, premium, means[tier])` ממלא.'
+solution: |
+  valid = ~np.isnan(premium)
+  sums = np.bincount(tier[valid], weights=premium[valid], minlength=n_tiers)
+  counts = np.bincount(tier[valid], minlength=n_tiers)
+  means = np.divide(sums, counts, out=np.full(n_tiers, np.nan), where=counts > 0)
+  result = np.where(valid, premium, means[tier]).tolist()
+expected:
+  columns:
+  - value
+  rows:
+  - - 100.0
+  - - 500.0
+  - - 300.0
+  - - 500.0
+  - - 50.0
+  - - 200.0
+  - - 50.0
+  - - null
+compare:
+  mode: ordered
+explanation: '`bincount` עם `weights` נותן סכום לכל דרגה על הערכים החוקיים בלבד, ו-`bincount` בלי `weights`
+  נותן את הספירה. החלוקה של דרגה בלי ערכים חוקיים היא `0 / 0`, ולכן `np.divide` עם `where` ו-`out=nan`
+  שומרת על `NaN` במקום אזהרה. `means[tier]` הוא טבלת חיפוש, ו-`np.where` מחליף רק איפה שהערך חסר. זו הכללה
+  של `fillna` עם `groupby` ב-pandas.'
+interviewer_checks: בודקים שהמועמד מחשב ממוצעים רק על חוקיים, מטפל בדרגה ריקה, ומשתמש ב-`bincount` ובאינדקס
+  מתוחכם ולא בלולאה.
+lessons:
+- m36-l6
+- m36-l5
+- m36-l4
+verified: '2026-12-21'
+status: ready
