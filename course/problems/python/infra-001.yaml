@@ -1,0 +1,83 @@
+id: infra-001
+lang: python
+title_he: שאילתת Core עם פרמטרים
+difficulty: easy
+topics:
+- sqlalchemy-core
+- sql
+- sqlite
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  from sqlalchemy import Column, Float, MetaData, String, Table, create_engine, func, insert, select, text
+
+  engine = create_engine("sqlite://")
+  metadata = MetaData()
+  payments = Table(
+      "payments",
+      metadata,
+      Column("payment_id", String, primary_key=True),
+      Column("agent_id", String, nullable=False),
+      Column("net", Float, nullable=False),
+      Column("status", String, nullable=False),
+  )
+  metadata.create_all(engine)
+  with engine.begin() as conn:
+      conn.execute(
+          insert(payments),
+          [
+              {"payment_id": "P-001", "agent_id": "A-102", "net": 120.5, "status": "paid"},
+              {"payment_id": "P-002", "agent_id": "A-102", "net": 80.0, "status": "paid"},
+              {"payment_id": "P-003", "agent_id": "A-102", "net": 310.25, "status": "paid"},
+              {"payment_id": "P-004", "agent_id": "A-205", "net": 500.0, "status": "paid"},
+              {"payment_id": "P-005", "agent_id": "A-102", "net": -40.0, "status": "held"},
+              {"payment_id": "P-006", "agent_id": "A-300", "net": 90.0, "status": "paid"},
+              {"payment_id": "P-007", "agent_id": "A-300", "net": 60.0, "status": "paid"},
+          ],
+      )
+
+  agent = "A-102"
+  min_net = 100.0
+starter: |
+  # engine, payments (Table), agent ו-min_net מוגדרים למעלה
+  with engine.connect() as conn:
+      stmt = ...
+      result = ...
+prompt: בנו שאילתה בעזרת `select` (בלי מחרוזת SQL ובלי f-string) שמחזירה את `payment_id` ו-`net` של התשלומים
+  של `agent` בסטטוס `paid` עם `net` גדול מ-`min_net`, ממוינים מהגדול לקטן לפי `net`. החזירו ב-`result`
+  רשימת מילונים, מילון לכל שורה.
+hints:
+- השתמשו ב-`select(payments.c.payment_id, payments.c.net)` ובעמודות של הטבלה דרך `payments.c`.
+- אפשר לתת ל-`.where(...)` כמה תנאים, והערכים מהמשתנים הופכים לפרמטרים בטוחים אוטומטית.
+- כל שורה בתוצאה היא `Row`, ו-`dict(row._mapping)` הופך אותה למילון.
+solution: |
+  stmt = (
+      select(payments.c.payment_id, payments.c.net)
+      .where(payments.c.agent_id == agent, payments.c.status == "paid", payments.c.net > min_net)
+      .order_by(payments.c.net.desc())
+  )
+  with engine.connect() as conn:
+      result = [dict(row._mapping) for row in conn.execute(stmt)]
+expected:
+  columns:
+  - payment_id
+  - net
+  rows:
+  - - P-003
+    - 310.25
+  - - P-001
+    - 120.5
+compare:
+  mode: ordered
+explanation: 'ב-SQLAlchemy Core השאילתה היא אובייקט (`select(...)`) שנבנה מעמודות הטבלה, ולא מחרוזת. הערכים
+  `agent` ו-`min_net` נשלחים לבסיס הנתונים כפרמטרים מקושרים (bind parameters) ולא נדבקים לטקסט, ולכן אין
+  סיכון של SQL injection וגם אפשר להשתמש שוב באותה שאילתה. התשלום `P-005` בסטטוס `held` ו-`P-002` עם `net`
+  נמוך מהסף הם המלכודות: התנאים חייבים לפעול ביחד.'
+interviewer_checks: בודקים שהמועמד בונה שאילתה מאובייקטים ולא מחבר מחרוזות, שהוא יודע שערכים הופכים לפרמטרים
+  מקושרים, ושהוא מכיר את `Row._mapping` או `.mappings()`.
+lessons:
+- m38-l1
+verified: '2026-12-21'
+status: ready

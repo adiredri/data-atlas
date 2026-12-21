@@ -1,0 +1,82 @@
+id: infra-011
+lang: python
+title_he: עימוד לפי cursor
+difficulty: medium
+topics:
+- api-pagination-cursor
+- http-pagination
+- httpx
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  import httpx
+
+  ITEMS = [f"P-{i:03d}" for i in range(1, 9)]
+  calls = []
+
+
+  def handler(request: httpx.Request) -> httpx.Response:
+      calls.append(str(request.url))
+      limit = int(request.url.params.get("limit", "3"))
+      cursor = request.url.params.get("cursor") or "0"
+      start = int(cursor)
+      chunk = ITEMS[start : start + limit]
+      nxt = str(start + limit) if start + limit < len(ITEMS) else None
+      return httpx.Response(200, json={"items": chunk, "next_cursor": nxt})
+
+
+  client = httpx.Client(transport=httpx.MockTransport(handler), base_url="https://api.example.test")
+starter: |
+  def fetch_all(client, limit=3):
+      # עקבו אחרי next_cursor עד שהוא null
+      ...
+python_epilogue: |
+  ids = fetch_all(client)
+  result = {"count": len(ids), "last": ids[-1], "requests": len(calls)}
+prompt: 'ה-API מחזיר `{"items": [...], "next_cursor": "..."}` ל-`GET /payments?limit=N&cursor=C`. בבקשה
+  הראשונה אין `cursor`, ובעמוד האחרון `next_cursor` הוא `null`. כתבו `fetch_all(client, limit=3)` שמחזירה
+  את כל ה-id, ועוקבת אחרי ה-cursor שהשרת נותן ולא מחשבת מספרי עמודים בעצמה.'
+hints:
+- שמרו משתנה `cursor` שמתחיל ב-`None` ומתעדכן מהתשובה בכל סיבוב.
+- בנו את `params` כמילון עם `limit`, והוסיפו `cursor` רק כשהוא לא `None`.
+- 'עצרו כש-`next_cursor` הוא `None`. ה-cursor הוא ערך אטום: אל תנסו לפרש או לחשב אותו.'
+solution: |
+  def fetch_all(client, limit=3):
+      ids = []
+      cursor = None
+      while True:
+          params = {"limit": limit}
+          if cursor is not None:
+              params["cursor"] = cursor
+          resp = client.get("/payments", params=params)
+          resp.raise_for_status()
+          body = resp.json()
+          ids.extend(body["items"])
+          cursor = body["next_cursor"]
+          if cursor is None:
+              return ids
+expected:
+  columns:
+  - count
+  - last
+  - requests
+  rows:
+  - - 8
+    - P-008
+    - 3
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: עימוד לפי cursor לא נשבר כשנתונים נוספים באמצע, כי ה-cursor מצביע על מקום ולא על מספר עמוד,
+  והשרת מחליט איך להתקדם. 8 פריטים ב-`limit=3` נותנים 3 בקשות, בלי בקשה ריקה בסוף, כי השרת אומר מפורשות
+  שהסתיים. שימו לב ש-`httpx` מקודדת `None` בפרמטרים כמחרוזת ריקה (`cursor=`) במקום להשמיט אותו, ולכן בונים
+  את המילון בתנאי.
+interviewer_checks: בודקים שהמועמד מבין למה cursor עמיד יותר מ-offset, לא מנסה לפרש את ה-cursor, ובונה
+  פרמטרים בלי לשלוח `None`.
+lessons:
+- m38-l4
+verified: '2026-12-21'
+status: ready

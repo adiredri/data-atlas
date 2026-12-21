@@ -1,0 +1,34 @@
+id: async-cancellation
+en: Async cancellation
+he: ביטול משימה אסינכרונית
+kind: term
+domains:
+- languages
+tier: 3
+icon: null
+aliases:
+- CancelledError
+- task.cancel
+- asyncio.timeout
+- ביטול task
+short: ב-asyncio ביטול משימה (`task.cancel()` או `asyncio.timeout`) נזרק כחריגה `CancelledError` בנקודת
+  ה-`await` שבה היא עומדת. בלוק `finally` רץ, ומי שתופס את החריגה חייב לזרוק אותה שוב אחרי ניקוי, אחרת
+  המשימה לא נעצרת באמת.
+long: null
+lessons:
+- m38-l7
+see:
+- asyncio
+- coroutine
+- timeout
+- context-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ריצת סנכרון שנתקעה על שרת איטי נחתכה אחרי 30 שניות בעזרת `asyncio.timeout`, אבל החיבור למסד נשאר
+  פתוח. **דניאל עופר** (מהנדס DevOps) מצא ב-post-mortem שהקוד תפס את `CancelledError` ולא זרק אותה שוב,
+  ו-**רעות אלפסי** (ראש צוות טכני) הוסיפה את הכלל לרשימת הבדיקות של הסקירה.
+example_cast:
+- daniel-ofer
+- reut-alfasi

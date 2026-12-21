@@ -13,7 +13,8 @@ aliases:
 - Residual risk
 short: סיכון מובנה הוא הסיכון לפני בקרות, וסיכון שיורי הוא מה שנשאר אחרי שבקרות הופעלו. ההפרש הוא ערך הבקרה.
 long: null
-lessons: []
+lessons:
+- m68-l4
 see:
 - internal-control
 - risk-register

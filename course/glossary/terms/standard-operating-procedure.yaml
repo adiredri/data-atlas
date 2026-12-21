@@ -12,7 +12,8 @@ aliases:
 - נוהל
 short: מסמך שמתאר צעד אחר צעד איך מבצעים פעולה, כדי שהתוצאה תהיה עקבית וניתנת להעברה בין אנשים.
 long: null
-lessons: []
+lessons:
+- m67-l1
 see:
 - runbook
 - process-owner

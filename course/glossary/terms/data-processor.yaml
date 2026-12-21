@@ -1,0 +1,28 @@
+id: data-processor
+en: Data processor
+he: מעבד מידע (Data Processor)
+kind: term
+domains:
+- security
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- processor
+- מעבד מידע
+- מעבד נתונים
+short: ספק שמעבד נתונים אישיים בשם בעל המאגר ולפי הוראותיו. אם הוא מחליט בעצמו על מטרה חדשה לנתונים, הוא עלול להפוך לבעל מאגר.
+example: 'ספק ענן שמריץ את הדוחות של צוות הכספים הוא מעבד: הוא מקבל את הנתונים, מעבד אותם לפי ההגדרות של החברה, ואין לו זכות להשתמש בהם לצרכיו. **איתן קורן** (מהנדס פלטפורמה) בדק בהגדרות הכלי שהספק אינו שומר עותקים מעבר לתקופת השירות.'
+example_cast:
+- eitan-koren
+long: null
+lessons:
+- m68-l1
+see:
+- data-controller
+- data-sharing-agreement
+- vendor-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
