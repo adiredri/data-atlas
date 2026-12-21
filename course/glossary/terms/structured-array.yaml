@@ -1,0 +1,25 @@
+id: structured-array
+en: Structured array
+he: מערך מובנה
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- record array
+- recarray
+- structured arrays
+short: מערך שבו לכל איבר כמה שדות עם שמות וטיפוסים שונים, כמו רשומה, בפריסת זיכרון קבועה. ניגשים לשדה לפי שם (`rec["premium"]`).
+long: library/structured-array.md
+lessons:
+- m36-l7
+see:
+- ndarray
+- numpy-dtype
+- dataframe
+- datetime64
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

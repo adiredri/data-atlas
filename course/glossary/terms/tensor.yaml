@@ -1,0 +1,25 @@
+id: tensor
+en: Tensor
+he: טנזור
+kind: term
+domains:
+- ml-ai
+- processing
+tier: 2
+icon: null
+aliases:
+- tensors
+- torch tensor
+short: מערך רב-ממדי של מספרים בשפת ה-ML. ב-PyTorch הוא `ndarray` עם מכשיר (CPU או GPU), יכולת גזירה אוטומטית וטיפוס ברירת מחדל `float32`.
+long: library/tensor.md
+lessons:
+- m36-l8
+see:
+- ndarray
+- pytorch
+- einsum
+- embedding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

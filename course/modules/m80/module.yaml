@@ -1,0 +1,21 @@
+id: m80
+order: 43
+stage: processing
+coverage: theory
+title_he: Observability, SRE ואירועים
+title_en: Observability, SRE and incidents
+summary: 'שישה שיעורים על ניטור ואמינות: לוגים, מדדים ו-traces, OpenTelemetry, SLI, SLO והתראות, ניהול אירועים ו-on-call, תרבות פוסט-מורטם והפרופיל של מהנדס SRE.'
+lessons:
+- m80-l1
+- m80-l2
+- m80-l3
+- m80-l4
+- m80-l5
+- m80-l6
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 3
+  architect: 2
+  head: 2

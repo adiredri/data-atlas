@@ -1,0 +1,23 @@
+id: m77
+order: 40
+stage: storage
+coverage: theory
+title_he: יסודות הענן
+title_en: Cloud fundamentals
+summary: 'שמונה שיעורים שמסבירים ענן מאפס, בלי תלות בספק: אחריות משותפת, אזורים וזמינות, הרשאות מינימליות, רשתות, אחסון, מחשוב, עלות ו-FinOps ואיך בוחרים שירות.'
+lessons:
+- m77-l1
+- m77-l2
+- m77-l3
+- m77-l4
+- m77-l5
+- m77-l6
+- m77-l7
+- m77-l8
+roles:
+  analyst: 1
+  analytics_engineer: 1
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 2

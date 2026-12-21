@@ -1,0 +1,25 @@
+id: hybrid-methodology
+en: Hybrid methodology
+he: שיטה היברידית
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- hybrid
+- water-scrum-fall
+- hybrid project management
+short: שילוב מכוון בין גישות, למשל שערים ותכנון מראש יחד עם איטרציה בבנייה, עם הגדרה כתובה של מה קבוע, מה גמיש ואיך מדווחים. בלי כללים זה הופך ל-Water-Scrum-Fall.
+long: null
+lessons:
+- m57-l6
+see:
+- waterfall
+- agile
+- kanban
+- dual-track-agile
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

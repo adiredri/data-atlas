@@ -1,0 +1,23 @@
+id: program-increment
+en: Program increment
+he: Program Increment
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- PI
+- PI planning
+short: 'מחזור תכנון ומסירה ב-SAFe: חלון זמן קבוע של כמה שבועות שמתחיל באירוע תכנון משותף של כל הצוותים ומסתיים בהדגמה משותפת ובסקירת שיפור.'
+long: null
+lessons:
+- m57-l5
+see:
+- safe-framework
+- sprint
+- release-train
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

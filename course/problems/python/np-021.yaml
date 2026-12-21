@@ -1,0 +1,72 @@
+id: np-021
+lang: python
+title_he: as-of join עם searchsorted
+difficulty: medium
+topics:
+- datetime64
+- as-of-join
+- ndarray
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  rate_dates = np.array(["2026-01-01", "2026-01-05", "2026-01-09"], dtype="datetime64[D]")
+  rates = np.array([3.30, 3.31, 3.35])
+  fact_dates = np.array(["2026-01-03", "2026-01-05", "2026-01-10", "2025-12-31"], dtype="datetime64[D]")
+starter: |
+  # rate_dates ממוין עולה, בלי כפילויות
+  result = ...
+prompt: 'לכל גבייה (`fact_dates`) הצמידו את השער האחרון שפורסם **עד** תאריכה, כולל אותו יום, ואת גילו
+  בימים. גבייה שקודמת לכל השערים לא מקבלת שער: `rate` ו-`age_days` יהיו `NaN` (יוצגו כ-null). בלי join
+  ובלי לולאה. החזירו רשימת מילונים: `fact_date`, `rate`, `age_days`.'
+hints:
+- חיפוש בינארי מוצא את מקום ההכנסה של כל תאריך במערך הממוין.
+- '`np.searchsorted(rate_dates, fact_dates, side="right") - 1` נותן את האינדקס של השער האחרון שקטן או
+  שווה לתאריך.'
+- 'אינדקס `-1` אומר שאין שער, ולא "האחרון": חסמו עם `np.clip` והשתמשו ב-`np.where(pos >= 0, ..., np.nan)`.'
+solution: |
+  pos = np.searchsorted(rate_dates, fact_dates, side="right") - 1
+  ok = pos >= 0
+  safe = np.clip(pos, 0, None)
+  rate = np.where(ok, rates[safe], np.nan)
+  age = np.where(ok, (fact_dates - rate_dates[safe]).astype(np.int64), np.nan)
+  result = [
+      {"fact_date": d, "rate": float(r), "age_days": float(a)}
+      for d, r, a in zip(np.datetime_as_string(fact_dates).tolist(), rate.tolist(), age.tolist())
+  ]
+expected:
+  columns:
+  - fact_date
+  - rate
+  - age_days
+  rows:
+  - - '2026-01-03'
+    - 3.3
+    - 2.0
+  - - '2026-01-05'
+    - 3.31
+    - 0.0
+  - - '2026-01-10'
+    - 3.35
+    - 1.0
+  - - '2025-12-31'
+    - null
+    - null
+compare:
+  mode: ordered
+explanation: 'זו הגרסה של NumPy ל-`as_of_rates` של הפרויקט. `searchsorted` עם `side="right"` מוצא את מקום
+  ההכנסה אחרי כל השערים השווים, וחיסור 1 נותן את האחרון שקטן או שווה. התוצאה `-1` (התאריך מוקדם מכל שער)
+  חייבת טיפול: אינדקס שלילי ב-NumPy מצביע על האיבר האחרון, וכך הגבייה הייתה מקבלת בשקט שער שמתפרסם אחריה,
+  כלומר דליפת נתונים מהעתיד. `age_days` הוא מה שמאפשר לדחות שער ישן מדי, כמו `fx_age_days` בפרויקט. התנאי:
+  המערך ממוין ובלי כפילויות.'
+interviewer_checks: בודקים שהמועמד משתמש ב-`side="right"`, מטפל באינדקס שלילי, ומציין את התנאי המקדים
+  של מיון וייחודיות.
+spark_note: 'ב-Spark זה join עם `rate_date <= event_date` ו-`row_number` לבחירת הקרוב ביותר, כמו `as_of_rates`.
+  ב-pandas: `merge_asof`.'
+lessons:
+- m36-l7
+verified: '2026-12-21'
+status: ready

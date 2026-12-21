@@ -11,7 +11,7 @@ Rules (the Hebrew arena prompt tells learners the same thing):
   list of lists/tuples columns = the problem's expected columns
   list/tuple/set/gen   of scalars: one column (a set is sorted first)
   dict                 one row, the keys are the columns
-  Spark DataFrame      (mini-Spark, ADR 0031) collect()ed: its columns and rows, in the order Spark returns them
+  Spark DataFrame      (mini-Spark, ADR 0032) collect()ed: its columns and rows, in the order Spark returns them
   list of Rows         (what df.collect() returns) like a list of dicts
   anything else        one row, one column
 """

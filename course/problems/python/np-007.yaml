@@ -1,0 +1,62 @@
+id: np-007
+lang: python
+title_he: גבייה נטו בדולרים עם סימן
+difficulty: medium
+topics:
+- vectorization
+- ufunc
+- broadcasting
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  event = np.array(["premium.charged", "premium.refunded", "premium.charged", "premium.failed", "premium.refunded"])
+  amount = np.array([120.0, 120.0, 300.0, 80.0, 45.5])
+  fx = np.array([1.0, 1.0, 0.93, 3.32, 0.777])
+starter: |
+  # event, amount (במטבע מקומי), fx (יחידות מקומיות לדולר)
+  result = ...
+prompt: 'לכל גבייה חשבו `net_usd`: `amount / fx` מעוגל לשתי ספרות, כפול סימן: `+1` ל-`premium.charged`,
+  `-1` ל-`premium.refunded`, ו-`0` לכל סוג אחר (כמו `premium.failed`). החזירו את הערכים (מעוגלים שוב לשתי
+  ספרות) כרשימה רגילה, בלי לולאה.'
+hints:
+- 'שלושה חישובים וקטוריים: חילוק, סימן, כפל.'
+- את הסימן אפשר לבנות עם `np.select` (כמו `CASE WHEN`), עם `default=0`.
+- '`usd = np.round(amount / fx, 2)`, `sign = np.select([event == "premium.charged", event == "premium.refunded"],
+  [1, -1], default=0)`, ואז `np.round(sign * usd, 2).tolist()`.'
+solution: |
+  usd = np.round(amount / fx, 2)
+  sign = np.select([event == "premium.charged", event == "premium.refunded"], [1, -1], default=0)
+  result = np.round(sign * usd, 2).tolist()
+expected:
+  columns:
+  - value
+  rows:
+  - - 120.0
+  - - -120.0
+  - - 322.58
+  - - 0.0
+  - - -58.56
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - 24.1
+  message_he: גבייה כושלת (`premium.failed`) נכנסה בסכום חיובי. סוג לא מוכר צריך לקבל סימן 0, ולכן `default=0` ב-`np.select`.
+explanation: 'זו גרסת NumPy של `price` בפרויקט: חילוק בשער, עיגול, והכפלה בסימן לפי סוג האירוע. `np.select`
+  הוא `CASE WHEN`, וכל סוג אירוע לא מוכר מקבל `0` ולא נכנס לסכום בטעות. כל פעולה היא על עמודה שלמה, ולכן
+  אין לולאה. העיגול מתבצע פעמיים, פעם על ההמרה ופעם על התוצאה, כפי שהקוד של הפרויקט עושה.'
+interviewer_checks: בודקים שהמועמד מחליף לולאה בפעולות עמודה, משתמש ב-`np.select` עם ברירת מחדל, ושומר
+  על סדר העיגול.
+spark_note: 'ב-Spark: `F.round(F.col("amount") / F.col("fx_rate"), 2)` ו-`F.when(...).when(...).otherwise(0)`,
+  כמו ב-`price` בפרויקט.'
+lessons:
+- m36-l3
+- m36-l4
+verified: '2026-12-21'
+status: ready

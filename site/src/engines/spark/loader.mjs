@@ -1,4 +1,4 @@
-// Starts mini-Spark inside a Pyodide instance (ADR 0031). Shared by workers/python.worker.mjs (browser) and
+// Starts mini-Spark inside a Pyodide instance (ADR 0032). Shared by workers/python.worker.mjs (browser) and
 // spark/problems.test.ts (Node), so the tests exercise the same steps as the page.
 //
 // Steps: load Pyodide's own packages (duckdb, pandas, numpy and a few pure-Python helpers), unpack the pinned wheel

@@ -1,4 +1,4 @@
-// The Spark wheel pack (ADR 0030, 0031): a few pure-Python wheels that Pyodide does not ship
+// The Spark wheel pack (ADR 0030, 0032): a few pure-Python wheels that Pyodide does not ship
 // (sqlframe, sqlglot, prettytable). The browser's CSP blocks PyPI, so the build downloads the pinned
 // files once, verifies their sha256 against assets.config.json and serves them from our own origin
 // (engines/wheels/). Used by prepare-assets.mjs and by spark/problems.test.ts.

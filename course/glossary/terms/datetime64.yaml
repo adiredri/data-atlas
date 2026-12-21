@@ -1,0 +1,25 @@
+id: datetime64
+en: datetime64
+he: טיפוס זמן datetime64
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases:
+- np.datetime64
+- timedelta64
+short: 'טיפוס התאריך והשעה של NumPy: מספר שלם ויחידה (ימים, חודשים, שניות ועוד), ללא אזור זמן. הפרש בין שני תאריכים הוא `timedelta64`, והחוסר הוא `NaT`.'
+long: library/datetime64.md
+lessons:
+- m36-l7
+see:
+- ndarray
+- numpy-dtype
+- date-function
+- timezone
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

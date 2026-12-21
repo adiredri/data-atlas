@@ -1,0 +1,26 @@
+id: planning-poker
+en: Planning poker
+he: פוקר תכנון
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- scrum poker
+- agile poker
+- פוקר סקראם
+short: 'שיטת הערכה קבוצתית: כל חבר צוות בוחר קלף בסתר ולאחר מכן כולם חושפים יחד. פערים מובילים לדיון שחושף הנחות.'
+long: library/planning-poker.md
+lessons:
+- m57-l9
+see:
+- story-points
+- user-story-estimation
+- sprint-planning
+- backlog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

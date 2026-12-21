@@ -27,7 +27,7 @@ The academy page `/python` lists them. They are hidden from the path map (order 
 Total about 49 lessons. Lesson ids `m30-l1`.. . A lesson `exercise` is `{kind: python, run: py-NNN}` when a
 problem fits, otherwise `{kind: repo, run: "python -m pytest ... -q"}` (always for PySpark, which does not run in
 the browser: show the pandas equivalent next to it, and give a repo exercise with a ready test).
-**Update (ADR 0031):** PySpark now runs in the browser on mini-Spark. PySpark lessons and problems follow
+**Update (ADR 0032):** PySpark now runs in the browser on mini-Spark. PySpark lessons and problems follow
 `course/AUTHORING-pyspark.md` (`engine: spark`, widget `spark-sandbox`); the repo exercise stays for the parts mini-Spark
 does not simulate.
 
@@ -95,5 +95,5 @@ Rules of thumb:
   looks for. `topics` are glossary term ids. `lessons` link the lesson(s) that teach it.
 - Hebrew in `title_he`, `prompt`, `hints`, `explanation`, and in code comments inside `starter`.
 
-Id ranges: py-001..py-040 (WS-I, language and basics), py-041..py-080, py-081..py-120 (content threads). Target mix
+Id ranges: py-001..py-040 (WS-I, language and basics), py-041..py-080, py-081..py-120 (content threads), np-001..np-025 (NumPy module m36; return ndarray results as `.tolist()` or a list of dicts, use explicit `dtype=np.int64` because Pyodide is wasm32, avoid NumPy 2.5-only calls such as `np.sort(descending=True)`: CI runs NumPy 2.4 at most). Target mix
 per 40: about 15 easy, 17 medium, 8 hard; about a third marked `interview: true`.

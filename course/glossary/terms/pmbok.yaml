@@ -1,0 +1,23 @@
+id: pmbok
+en: PMBOK
+he: PMBOK
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- PMBOK Guide
+- Project Management Body of Knowledge
+short: מדריך הידע של מכון ניהול הפרויקטים (PMI), מדריך ולא שיטה מחייבת. המהדורה השביעית (2021) עברה לעקרונות ותחומי ביצוע, והשמינית פורסמה בנובמבר 2025.
+long: null
+lessons:
+- m57-l2
+see:
+- prince2
+- stage-gate
+- project-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

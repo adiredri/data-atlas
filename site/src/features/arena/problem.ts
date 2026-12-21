@@ -24,7 +24,7 @@ export interface RawProblem {
   interview: boolean;
   roles?: string[];
   prompt: string;
-  /** sql: sqlite | duckdb. python: `spark` runs the problem on mini-Spark (ADR 0031). */
+  /** sql: sqlite | duckdb. python: `spark` runs the problem on mini-Spark (ADR 0032). */
   engine?: SqlEngineKind | 'spark';
   dataset?: string;
   inline_dataset?: { tables: RawTable[] | Record<string, RawTable>; title_he?: string; setup_sql?: string[] };

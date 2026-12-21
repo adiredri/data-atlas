@@ -1,4 +1,4 @@
-"""atlas_spark: a small PySpark-compatible engine for the Data Atlas arena and lessons (ADR 0030, ADR 0031).
+"""atlas_spark: a small PySpark-compatible engine for the Data Atlas arena and lessons (ADR 0030, ADR 0032).
 
 ONE source of truth for two runners: the browser worker (bundled as text by prepare-assets, runs in Pyodide) and the
 content CI (tools/course_ci/problems.py and tests read this file and run it in CPython).

@@ -1,0 +1,48 @@
+id: np-010
+lang: python
+title_he: פרמיות בטווח
+difficulty: easy
+topics:
+- fancy-indexing
+- nan-handling
+- ndarray
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  premium = np.array([100.0, 80.0, 1000.0, 450.5, np.nan, 1000.01, 99.99, 300.0])
+starter: |
+  # premium: float64, כולל ערך חסר
+  result = ...
+prompt: ספרו כמה פרמיות הן בטווח הסגור `100 <= p <= 1000` וחשבו את הסכום שלהן. החזירו מילון עם `count`
+  ו-`total` (מעוגל לשתי ספרות). ערך חסר (`NaN`) לא נחשב.
+hints:
+- מסכה בוליאנית מורכבת משני תנאים עם `&`, ועם סוגריים סביב כל תנאי.
+- '`NaN` נותן `False` בכל השוואה, ולכן נשאר מחוץ למסכה בלי טיפול מיוחד.'
+- '`m = (premium >= 100) & (premium <= 1000)` ואז `m.sum()` ו-`premium[m].sum()`.'
+solution: |
+  m = (premium >= 100) & (premium <= 1000)
+  result = {"count": int(m.sum()), "total": round(float(premium[m].sum()), 2)}
+expected:
+  columns:
+  - count
+  - total
+  rows:
+  - - 4
+    - 1850.5
+compare:
+  mode: ordered
+explanation: 'מסכה בוליאנית נבנית עם `&`, `|` ו-`~` (לא `and`, `or`, `not`) ועם סוגריים, כי לאופרטורים
+  האלה עדיפות גבוהה מההשוואות. הגבולות כלולים (`>=` ו-`<=`), ולכן 100 ו-1000 נספרים. `NaN` נותן `False`
+  בכל השוואה ולכן אינו במסכה, אבל זה נכון כאן במקרה: בבדיקות איכות חשוב לספור חסרים בנפרד.'
+interviewer_checks: בודקים שהמועמד מכיר את הצורך בסוגריים ובאופרטורים הבוליאניים, מטפל בגבולות, ומודע
+  להתנהגות של `NaN` בהשוואות.
+lessons:
+- m36-l4
+- m36-l6
+verified: '2026-12-21'
+status: ready

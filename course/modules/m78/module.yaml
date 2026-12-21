@@ -1,0 +1,24 @@
+id: m78
+order: 41
+stage: storage
+coverage: theory
+title_he: Azure מאפס ועד עבודה מעשית
+title_en: Azure from zero to practitioner
+summary: 'תשעה שיעורים על Azure, ובכל אחד טבלת התאמה ל-AWS ול-GCP: מנויים וקבוצות משאבים, Entra ID ו-RBAC, רשת, אחסון, מחשוב, Key Vault ו-managed identity, ניטור, Bicep ופריסת פלטפורמת דאטה, ומפת תעודות.'
+lessons:
+- m78-l1
+- m78-l2
+- m78-l3
+- m78-l4
+- m78-l5
+- m78-l6
+- m78-l7
+- m78-l8
+- m78-l9
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 1

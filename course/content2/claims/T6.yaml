@@ -1,0 +1,10 @@
+# Term claims of thread T6. Only this thread creates these terms (see course/content2/README.md).
+thread: T6
+scope: TPM role pages, interview round and leftover terms
+modules: [org]
+terms:
+  - {id: bi-project-manager, en: BI project manager, he: מנהל פרויקט BI, domain: roles}
+  - {id: head-of-ai, en: Head of AI, he: ראש תחום AI, domain: roles}
+  - {id: head-of-data-and-ai, en: Head of Data and AI, he: ראש תחום דאטה ו-AI, domain: roles}
+  - {id: pmp, en: Project Management Professional (PMP), he: תעודת PMP, domain: roles}
+  - {id: tpm-interview-round, en: TPM interview round, he: סבב ראיון TPM, domain: roles}

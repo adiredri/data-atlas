@@ -1,4 +1,4 @@
-"""The mini-Spark adapter (site/src/engines/spark/atlas_spark.py, ADR 0031) on CPython.
+"""The mini-Spark adapter (site/src/engines/spark/atlas_spark.py, ADR 0032) on CPython.
 
 The browser runs the same file on Pyodide (site/src/engines/spark/problems.test.ts proves that for every problem).
 These tests pin the Spark behaviour the lessons and problems rely on, and the places where the simulation

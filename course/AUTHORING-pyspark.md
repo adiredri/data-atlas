@@ -1,4 +1,4 @@
-# Authoring PySpark problems and lessons (mini-Spark, ADR 0031)
+# Authoring PySpark problems and lessons (mini-Spark, ADR 0032)
 
 Read `course/AUTHORING.md` and `course/AUTHORING-python.md` first (Hebrew style, glossary rule, lesson anatomy, the
 `py-NNN` problem format). This file adds what is specific to PySpark: PySpark code now **runs in the browser**, on
@@ -158,4 +158,4 @@ nothing (performance):
 | Result contract (DataFrame to table) | `site/src/engines/workers/result_table.py` |
 | Validator rules | `tools/course_ci/problems.py` (`_check_spark`, `check_imports`) |
 | Proof on real Pyodide | `site/src/engines/spark/problems.test.ts` (every `engine: spark` problem: starter does not solve, solution does) |
-| Decision | `docs/adr/0031-mini-spark-engine.md` |
+| Decision | `docs/adr/0032-mini-spark-engine.md` |

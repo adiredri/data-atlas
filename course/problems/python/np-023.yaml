@@ -1,0 +1,46 @@
+id: np-023
+lang: python
+title_he: עמלה לכל סוכן עם einsum
+difficulty: easy
+topics:
+- einsum
+- ndarray
+- axis-reduction
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  premium = np.array([[1200.0, 800.0, 0.0],
+                      [300.0, 0.0, 450.0]])   # סוכנים בשורות, מוצרים בעמודות
+  rate = np.array([0.05, 0.08, 0.10])             # שיעור לכל מוצר
+starter: |
+  # premium: (2, 3)  rate: (3,)
+  result = ...
+prompt: 'חשבו את סך העמלה לכל סוכן: סכום על המוצרים של `premium * rate`. השתמשו ב-`np.einsum` (או ב-`@`).
+  עגלו לשתי ספרות והחזירו רשימה.'
+hints:
+- סכום המכפלות לאורך המוצרים הוא כפל מטריצה בווקטור.
+- במחרוזת של `einsum`, אינדקס שמופיע בקלט ולא בפלט מסוכם.
+- 'הפתרון המלא: `np.einsum("ij,j->i", premium, rate)`'
+solution: |
+  result = np.round(np.einsum("ij,j->i", premium, rate), 2).tolist()
+expected:
+  columns:
+  - value
+  rows:
+  - - 124.0
+  - - 60.0
+compare:
+  mode: ordered
+explanation: '`"ij,j->i"` אומר: `i` סוכנים, `j` מוצרים, ו-`j` מסוכם כי אינו בפלט. זה שקול ל-`premium @
+  rate`, ללא מערך ביניים של המכפלות. הסימון נוח כשיש יותר מציר אחד לסכם, אבל לפעולה פשוטה כזו `@` קריא
+  יותר. חשוב שהצורות יתאימו: `(2, 3)` ו-`(3,)`.'
+interviewer_checks: בודקים שהמועמד קורא מחרוזת `einsum`, יודע איזה אינדקס מסוכם, ומחליט מתי `@` מספיק.
+lessons:
+- m36-l8
+verified: '2026-12-21'
+status: ready

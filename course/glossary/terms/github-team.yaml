@@ -1,0 +1,26 @@
+id: github-team
+en: GitHub team
+he: צוות ב-GitHub
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- team
+- teams
+- github_team
+- צוותים ב-GitHub
+short: קבוצת חברי ארגון שמקבלת הרשאה אחת על מאגרים. אפשר לקנן צוותים, להזכיר אותם ב-@org/team ולהצביע עליהם ב-CODEOWNERS.
+long: null
+lessons:
+- m55-l1
+see:
+- github-organization
+- repository-roles
+- codeowners
+- rbac
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

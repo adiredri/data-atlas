@@ -1,0 +1,27 @@
+id: personal-access-token
+en: Personal access token (PAT)
+he: אסימון גישה אישי (PAT)
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- PAT
+- personal access token
+- pat
+- personal_access_token
+- אסימון גישה אישי
+short: אסימון שמייצג אדם ב-API וב-Git. הוא יורש את הרשאות האדם, ולכן חייב תפוגה, הרשאות מצומצמות ושמירה כסוד. עדיף fine-grained על classic.
+long: null
+lessons:
+- m55-l2
+see:
+- fine-grained-token
+- token
+- secrets-management
+- github-app
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'

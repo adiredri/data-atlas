@@ -37,7 +37,7 @@ export function sqlWidget(id: string | undefined | null): SqlWidget | null {
  */
 export interface PyWidget {
   pandas: boolean;
-  /** `spark-sandbox`: PySpark on mini-Spark (ADR 0031); loads on the first run and gives the code a `spark` session */
+  /** `spark-sandbox`: PySpark on mini-Spark (ADR 0032); loads on the first run and gives the code a `spark` session */
   spark?: boolean;
 }
 

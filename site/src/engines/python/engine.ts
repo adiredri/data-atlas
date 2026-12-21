@@ -47,7 +47,7 @@ export interface PythonRunOptions {
    */
   capture?: { variable: string; columns?: string[] };
   /**
-   * PySpark mode (ADR 0031): loads mini-Spark (sqlframe over DuckDB, about 3 MB of wheels plus DuckDB) on first use and
+   * PySpark mode (ADR 0032): loads mini-Spark (sqlframe over DuckDB, about 3 MB of wheels plus DuckDB) on first use and
    * gives the code a fresh session named `spark`. Also switched on by `import pyspark` in the code.
    */
   spark?: boolean;

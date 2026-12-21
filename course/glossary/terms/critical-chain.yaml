@@ -1,0 +1,27 @@
+id: critical-chain
+en: Critical chain method
+he: שיטת השרשרת הקריטית
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- critical chain
+- CCPM
+- critical chain project management
+- שרשרת קריטית
+short: שיטת תזמון של Goldratt שמתחשבת במגבלות משאבים, מוציאה את כריות הביטחון מכל משימה ומרכזת אותן בחוצצים משותפים לפרויקט ולנתיבים מזינים.
+long: library/critical-chain.md
+lessons:
+- m57-l11
+see:
+- task-dependency
+- dependency-mapping
+- three-point-estimate
+- wip-limit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

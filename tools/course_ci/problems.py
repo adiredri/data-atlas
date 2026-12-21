@@ -45,7 +45,7 @@ ARENA_WHEELPACK = {
 }  # fmt: skip
 # Never runnable in the browser: read-only code in lessons, never in a problem.
 ARENA_NEVER = {
-    "pyspark": "PySpark runs only through the mini-Spark engine: set `engine: spark` on the problem (ADR 0031)",
+    "pyspark": "PySpark runs only through the mini-Spark engine: set `engine: spark` on the problem (ADR 0032)",
     "sqlframe": "sqlframe is internal to the mini-Spark engine: write `from pyspark.sql import ...` and set `engine: spark`",
     "sqlglot": "sqlglot is internal to the mini-Spark engine",
     "deltalake": "deltalake (delta-rs) has no WebAssembly wheel",
@@ -57,7 +57,7 @@ ARENA_NEVER = {
 def check_imports(*sources: str | None, engine: str | None = None) -> list[str]:
     """Top-level imports of the problem's code that are outside the arena policy (empty = fine).
 
-    `engine="spark"` (mini-Spark, ADR 0031) additionally allows `pyspark`, which the engine provides itself."""
+    `engine="spark"` (mini-Spark, ADR 0032) additionally allows `pyspark`, which the engine provides itself."""
     problems: list[str] = []
     seen: set[str] = set()
     for src in sources:
@@ -94,7 +94,7 @@ def check_imports(*sources: str | None, engine: str | None = None) -> list[str]:
 
 # One source of truth with the browser: the Pyodide worker bundles this same file as text.
 RESULT_TABLE_PY = Path(__file__).resolve().parents[2] / "site/src/engines/workers/result_table.py"
-# The mini-Spark adapter (ADR 0031), also bundled as text into the browser worker.
+# The mini-Spark adapter (ADR 0032), also bundled as text into the browser worker.
 ATLAS_SPARK_PY = Path(__file__).resolve().parents[2] / "site/src/engines/spark/atlas_spark.py"
 # Row order of a Spark result is undefined until `orderBy`; the engines (DuckDB 2.0 here, 1.5 in the browser) differ.
 _ORDERING_CALLS = ("orderBy", "sort(", "sortWithinPartitions")

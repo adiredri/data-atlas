@@ -11,7 +11,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
-  // PySpark on mini-Spark (ADR 0031). The message starts with Spark's own error class in brackets.
+  // PySpark on mini-Spark (ADR 0032). The message starts with Spark's own error class in brackets.
   {
     type: /^AnalysisException$/,
     msg: /\[UNRESOLVED_COLUMN\.WITH_SUGGESTION\] A column or function parameter with name `([^`]+)` cannot be resolved\. Did you mean one of the following\? \[([^\]]*)\]/,

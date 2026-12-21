@@ -1,4 +1,4 @@
-# 0031. Mini-Spark engine: how PySpark runs in the browser and in the content CI
+# 0032. Mini-Spark engine: how PySpark runs in the browser and in the content CI
 
 - **Status:** Accepted
 - **Date:** 2026-12-21

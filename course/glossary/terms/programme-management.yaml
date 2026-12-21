@@ -1,0 +1,23 @@
+id: programme-management
+en: Programme management
+he: ניהול תכנית
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- program management
+- ניהול תוכנית
+short: ניהול מתואם של כמה פרויקטים קשורים כדי להשיג תועלת עסקית שאף אחד מהם לא משיג לבד. כולל תלויות, תקציב משותף ומימוש תועלות.
+long: null
+lessons:
+- m57-l1
+see:
+- project-portfolio
+- program-manager
+- pmo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

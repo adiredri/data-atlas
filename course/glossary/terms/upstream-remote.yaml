@@ -1,0 +1,24 @@
+id: upstream-remote
+en: Upstream remote
+he: remote בשם upstream
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- upstream
+- remote upstream
+- upstream_remote
+short: remote בשם upstream שמצביע על המאגר המקורי ב-fork. מושכים ממנו עדכונים (fetch ואז rebase), ודוחפים רק ל-origin, שהוא ה-fork. לא לבלבל עם ענף upstream, ענף המעקב.
+long: null
+lessons:
+- m55-l5
+see:
+- fork-workflow
+- upstream-branch
+- git-fetch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

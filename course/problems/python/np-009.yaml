@@ -1,0 +1,66 @@
+id: np-009
+lang: python
+title_he: דירוג בלי מיון
+difficulty: hard
+topics:
+- broadcasting
+- ufunc
+- vectorization
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  agent = np.array(["A01", "A02", "A03", "A04", "A05"])
+  total = np.array([900.0, 700.0, 900.0, 500.0, 700.0])
+starter: |
+  # agent, total: (5,)
+  result = ...
+prompt: 'דרגו כל סוכן לפי `total` (הגבוה ביותר מקבל 1) בדירוג תחרותי כמו `RANK()` ב-SQL: שוויון נותן אותו
+  מקום, והמקום הבא מדלג. בלי מיון ובלי לולאה: השוו כל סוכן לכל האחרים. החזירו רשימת מילונים עם `agent`
+  ו-`rank`.'
+hints:
+- הדירוג של סוכן הוא 1 ועוד מספר הסוכנים עם `total` גבוה ממש ממנו.
+- השוואה של כל זוג נותנת מטריצה בוליאנית `(5, 5)`, ואז סוכמים כל שורה.
+- 'הפתרון המלא: `(total[None, :] > total[:, None]).sum(axis=1) + 1`'
+solution: |
+  rank = (total[None, :] > total[:, None]).sum(axis=1) + 1
+  result = [{"agent": a, "rank": int(r)} for a, r in zip(agent.tolist(), rank.tolist())]
+expected:
+  columns:
+  - agent
+  - rank
+  rows:
+  - - A01
+    - 1
+  - - A02
+    - 3
+  - - A03
+    - 1
+  - - A04
+    - 5
+  - - A05
+    - 3
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - A01
+    - 0
+  message_he: הדירוג התחיל ב-0. דרגה היא מספר הסוכנים שמעל, ועוד 1.
+explanation: 'ההשוואה `total[None, :] > total[:, None]` מייצרת מטריצה `(5, 5)` שבה תא `(i, j)` אמת אם
+  `j` גבוה ממש מ-`i`, וסכום השורה הוא מספר הסוכנים שמעליו. `>` ולא `>=` הוא מה שנותן שוויון אותו מקום.
+  המחיר: מטריצה של `n` על `n`, ולכן זה בסדר ל-`n` קטן, ובנפחים גדולים ממיינים ב-`O(n log n)`. פתרון עם
+  `argsort` בלבד שוכח את השוויון.'
+interviewer_checks: בודקים שהמועמד מגדיר דירוג תחרותי נכון עם שוויון, מבין את עלות הזיכרון `O(n²)`, ומציע
+  מיון כחלופה לנפחים גדולים.
+spark_note: 'ב-Spark: `F.rank().over(Window.orderBy(F.desc("total")))`. ב-pandas: `Series.rank(method="min",
+  ascending=False)`.'
+lessons:
+- m36-l3
+verified: '2026-12-21'
+status: ready

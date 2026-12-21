@@ -1,0 +1,23 @@
+id: array-strides
+en: Array strides
+he: צעדי זיכרון (strides)
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- strides
+- stride
+short: לכל ציר של מערך, מספר הבתים שצריך לדלג בזיכרון כדי להגיע לאיבר הבא באותו ציר. בזכותם טרנספוזיציה וחיתוכים הם view בלי העתקה.
+long: library/array-strides.md
+lessons:
+- m36-l1
+see:
+- ndarray
+- memory-layout
+- view-vs-copy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

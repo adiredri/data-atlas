@@ -1,0 +1,29 @@
+# Term claims of thread Q4. Only this thread creates these terms (see course/content2/README.md).
+thread: Q4
+scope: Observability, SRE and incidents lessons (m80)
+modules: [m80]
+terms:
+  - {id: three-pillars-of-observability, en: Three pillars of observability, he: שלושת עמודי התווך של observability, domain: devops}
+  - {id: trace-span, en: Trace span, he: Span במעקב מבוזר, domain: devops}
+  - {id: metrics-cardinality, en: Metric cardinality, he: קרדינליות של מדדים, domain: devops}
+  - {id: otel-collector, en: OpenTelemetry Collector, he: אוסף OpenTelemetry, domain: devops}
+  - {id: golden-signals, en: Four golden signals, he: ארבעת האותות הזהובים, domain: devops}
+  - {id: symptom-based-alerting, en: Symptom-based alerting, he: התראות לפי סימפטום, domain: devops}
+  - {id: incident-commander, en: Incident commander, he: מפקד אירוע, domain: operations}
+  - {id: severity-levels, en: Incident severity levels, he: רמות חומרה של אירוע, domain: operations}
+  - {id: status-page, en: Status page, he: דף סטטוס, domain: operations}
+  - {id: escalation-policy, en: Escalation policy, he: מדיניות הסלמה, domain: operations}
+  - {id: toil, en: Toil, he: עבודת Toil, domain: operations}
+  - {id: sre, en: Site reliability engineering (SRE), he: הנדסת אמינות, domain: roles}
+  - {id: chaos-engineering, en: Chaos engineering, he: הנדסת כאוס, domain: devops}
+  - {id: mttd, en: Mean time to detect (MTTD), he: זמן ממוצע לזיהוי, domain: operations}
+  - {id: log-aggregation, en: Log aggregation, he: איסוף לוגים מרוכז, domain: devops}
+  - {id: alert-routing, en: Alert routing, he: ניתוב התראות, domain: devops}
+  - {id: synthetic-monitoring, en: Synthetic monitoring, he: ניטור סינתטי, domain: devops}
+  - {id: real-user-monitoring, en: Real user monitoring (RUM), he: ניטור משתמשים אמיתיים, domain: devops}
+  - {id: application-performance-monitoring, en: Application performance monitoring (APM), he: ניטור ביצועי אפליקציה, domain: devops}
+  - {id: trace-sampling, en: Trace sampling, he: דגימת traces, domain: devops}
+  - {id: context-propagation, en: Context propagation, he: הפצת הקשר בין שירותים, domain: devops}
+  - {id: semantic-conventions, en: Semantic conventions, he: מוסכמות סמנטיות ב-OpenTelemetry, domain: devops}
+  - {id: error-budget-policy, en: Error budget policy, he: מדיניות תקציב שגיאות, domain: operations}
+  - {id: game-day, en: Game day, he: יום תרגול כשלים, domain: operations}

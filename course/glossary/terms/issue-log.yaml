@@ -1,0 +1,27 @@
+id: issue-log
+en: Issue log
+he: יומן תקלות
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- issues log
+- issue register
+- יומן בעיות
+- issue tracker log
+short: רשימה של בעיות שכבר קרו בפרויקט, עם בעלים, חומרה, סטטוס ותאריך יעד לפתרון. סיכון שהתממש עובר מרשימת הסיכונים אל היומן הזה.
+long: library/issue-log.md
+lessons:
+- m57-l11
+see:
+- raid-log
+- risk-register
+- escalation
+- incident
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

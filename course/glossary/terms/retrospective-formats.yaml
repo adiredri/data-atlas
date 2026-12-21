@@ -1,0 +1,29 @@
+id: retrospective-formats
+en: Retrospective formats
+he: תבניות רטרוספקטיבה
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- retro formats
+- start stop continue
+- 4Ls
+- sailboat retrospective
+- mad sad glad
+- תבניות רטרו
+short: 'מבנים קבועים לניהול ישיבת רטרוספקטיבה: Start-Stop-Continue, ארבע ה-L, Mad-Sad-Glad, ספינת מפרש וציר זמן. מחליפים ביניהם כדי לשמור על רעננות.'
+long: library/retrospective-formats.md
+lessons:
+- m57-l14
+see:
+- retrospective
+- action-item
+- postmortem
+- root-cause-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

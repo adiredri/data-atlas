@@ -14,7 +14,7 @@ const verdict = check(problem.check, res);     // { ok, kind, message_he }
 const py = createPythonEngine();               // nothing downloads until ready() or run()
 const out = await py.run('import pandas as pd\npd.DataFrame({"a": [1]})');   // out.table is checker-ready
 
-// PySpark (mini-Spark, ADR 0031): loads sqlframe + DuckDB on first use, gives the code a `spark` session
+// PySpark (mini-Spark, ADR 0032): loads sqlframe + DuckDB on first use, gives the code a `spark` session
 await py.run('result = spark.range(3)', { spark: true, capture: { variable: 'result' } });
 ```
 
