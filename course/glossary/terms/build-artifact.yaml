@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-19'
+example: ה-CI בונה את קובץ ה-wheel של `commissions_pipeline` פעם אחת, ו**גלי צור** (QA) מריצה עליו את בדיקות הקבלה בסביבת staging. **איתן קורן** (מהנדס פלטפורמה) מקדם לייצור את אותו קובץ בדיוק, כדי שמה שנבדק הוא מה שירוץ ב-20:00.
+example_cast:
+- eitan-koren
+- gali-tzur

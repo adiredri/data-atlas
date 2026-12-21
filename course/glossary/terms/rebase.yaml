@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ענף העבודה של **הדס לוין** (מהנדסת דאטה) התחיל לפני 15 commits שנכנסו ל-`main`. **רעות אלפסי** (Tech lead) המליצה לעשות rebase, כדי שה-PR יתחיל מהקוד העדכני ובהיסטוריה לא יהיה commit מיזוג מיותר, ולא לעשות זאת על ענף שאחרים כבר משכו.
+example_cast:
+- hadas-levin
+- reut-alfasi

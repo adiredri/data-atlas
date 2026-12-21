@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**יעל דיין** (CISO) שאלה מי אחראי על הצפנת הקבצים ב-Storage Account. **עדי וקנין** (מהנדס אבטחה) הסביר ש-Azure אחראית על הדיסקים והתשתית, אבל ההרשאות, מפתחות ההצפנה וסגירת גישה ציבורית הם באחריות החברה.'
+example_cast:
+- adi-vaknin
+- yael-dayan

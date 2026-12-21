@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הכין קונטיינר עם Spark ו-Delta שמופיע ב-`docker`, כך ש-**גיל נחום** (מפתח BI) מריץ את אותו צינור על המחשב הנייד שלו. הוא לא היה צריך להתקין Java ולא להסתבך עם גרסאות.'
+example_cast:
+- eitan-koren
+- gil-nahum

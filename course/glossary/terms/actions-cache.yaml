@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) התלונן בסטנד-אפ היומי שה-job `test` ב-`ci.yml` מוריד את ה-jars של Delta בכל PR ורץ כ-9 דקות. **איתן קורן** (מהנדס פלטפורמה) שמר את התיקייה `~/.ivy2` ב-cache עם המפתח `ivy-delta-3.1.0`, והריצה ירדה לכ-5 דקות. הוא הוסיף שה-workflow חייב לעבוד גם כשה-cache נמחק אחרי 7 ימים בלי שימוש.'
+example_cast:
+- matan-barak
+- eitan-koren

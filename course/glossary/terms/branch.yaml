@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בתכנון הספרינט **הדס לוין** (מהנדסת דאטה) פתחה ענף `feat/backfill-late-data` כדי לעבוד על טעינת נתונים מאחרים בלי לגעת ב-`main`. **עינב להב** (Scrum master) שאלה כמה זמן ייקח, והתשובה הייתה ארבעה ימים עם עוד שני ענפים קטנים במקביל.
+example_cast:
+- hadas-levin
+- einav-lahav

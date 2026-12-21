@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**רעות אלפסי** (Tech lead) הוסיפה Makefile עם `make test` ו-`make lint`, כדי שכל מפתח יריץ את אותן פקודות. **גלי צור** (QA) הוסיפה `make e2e` למי שרוצה את הבדיקה האיטית, וה-CI קורא לאותם יעדים.'
+example_cast:
+- reut-alfasi
+- gali-tzur
