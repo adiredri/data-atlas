@@ -1214,7 +1214,9 @@ class AtlasWriter:
         return self.save(path, "json", mode, **options)
 
     def saveAsTable(self, name, format=None, mode=None, partitionBy=None, **options):
-        m = mode or self._mode
+        if mode is not None:
+            self.mode(mode)  # validates the name and turns "error" into "errorifexists"
+        m = self._mode
         con = self._df.session._conn
         sql = _duck_sql(self._df)
         exists = bool(con.execute("SELECT count(*) FROM duckdb_tables() WHERE table_name = ?", [name]).fetchone()[0])
@@ -1288,6 +1290,13 @@ def _alias(col, name: str):
     return type(col)(alias)
 
 
+def _skip_nulls(column):
+    """collect_list and collect_set drop nulls in Spark; `_patch_sql_generator` writes the filter."""
+    for node in column.expression.find_all(exp.ArrayAgg):
+        node.set("nulls_excluded", True)
+    return column
+
+
 def _wrap_function(name: str, fn):
     @functools.wraps(fn)
     def wrapper(*args, **kwargs):
@@ -1297,10 +1306,14 @@ def _wrap_function(name: str, fn):
         if isinstance(res, _BaseColumn) and isinstance(res.expression, exp.Alias):
             alias = res.expression.alias
             if re.fullmatch(r"[A-Za-z0-9_]+?__.*__", alias):  # the auto alias sqlframe gives to un-aliased functions
-                return _alias(res, _spark_auto_name(name, args, kwargs))
+                return _alias(res, "col" if name == "explode" else _spark_auto_name(name, args, kwargs))
         return res
 
     return wrapper
+
+
+# the spellings Spark's trunc and date_trunc accept, as DuckDB names them
+_TRUNC_UNITS = {"yyyy": "year", "yy": "year", "mon": "month", "mm": "month", "q": "quarter", "dd": "day"}
 
 
 def _build_functions_module(session_getter) -> types.ModuleType:
@@ -1366,9 +1379,26 @@ def _build_functions_module(session_getter) -> types.ModuleType:
         c = F.col(col) if isinstance(col, str) else col
         return F.explode(F.when(c.isNull() | (F.size(c) == 0), F.array(F.lit(None))).otherwise(c)).alias("col")
 
+    def collect_list(col):
+        return _skip_nulls(_collect_list(col))
+
+    def collect_set(col):
+        return _skip_nulls(_collect_set(col))
+
+    def trunc(date, format):
+        return _trunc(date, _TRUNC_UNITS.get(format.lower(), format))
+
+    def date_trunc(format, timestamp):
+        return _date_trunc(_TRUNC_UNITS.get(format.lower(), format), timestamp)
+
     def call_udf(udfName, *cols):
         return _sf_functions.call_function(udfName, *cols)
 
+    _collect_list, _collect_set, _trunc, _date_trunc = mod.collect_list, mod.collect_set, mod.trunc, mod.date_trunc
+    mod.collect_list = collect_list
+    mod.collect_set = collect_set
+    mod.trunc = trunc
+    mod.date_trunc = date_trunc
     mod.broadcast = broadcast
     mod.udf = udf
     mod.pandas_udf = pandas_udf
@@ -1414,6 +1444,12 @@ def _new_session():
     _BaseSession._instance = None
     s = DuckDBSession()
     s._atlas_conf = {}
+    # x / 0 is null, as in Spark 3.5 by default. DuckDB 1.x needs the first setting, 2.x has the second as well
+    for setting in ("ieee_floating_point_ops", "error_on_division_by_zero"):
+        try:
+            s._conn.execute(f"SET {setting} = false")
+        except duckdb.CatalogException:
+            pass
     return s
 
 
@@ -1620,10 +1656,79 @@ def _patch_column_lookup() -> None:
     DuckDBDataFrame._rename_columns = _rename_columns
 
 
+_INT_TYPES = (exp.DataType.Type.TINYINT, exp.DataType.Type.SMALLINT, exp.DataType.Type.INT, exp.DataType.Type.BIGINT)
+
+
+def _patch_sql_generator() -> None:
+    """Three places where the same SQL means something else in DuckDB than in Spark."""
+    from sqlglot.dialects.duckdb import DuckDB
+
+    generator = DuckDB.Generator
+    cast_sql, arrayagg_sql, window_sql = generator.cast_sql, generator.arrayagg_sql, generator.window_sql
+
+    def cast(self, expression, safe_prefix=None):
+        """A fraction cast to an integer is cut in Spark (2.7 is 2); DuckDB rounds it."""
+        plain = cast_sql(self, expression, safe_prefix)
+        inner = expression.this
+        if expression.to.this not in _INT_TYPES or isinstance(inner, exp.Null) or (isinstance(inner, exp.Literal) and (inner.is_string or inner.is_int)):
+            return plain
+        if inner.find(exp.Explode, exp.Unnest):  # may not be repeated, nor sit inside a CASE
+            return plain
+        value = self.sql(inner)
+        kind = f"TYPEOF({value})"
+        cut = f"{safe_prefix or ''}CAST(TRUNC(TRY_CAST({value} AS DOUBLE)) AS {self.sql(expression, 'to')})"
+        return f"CASE WHEN {kind} IN ('DOUBLE', 'FLOAT') OR {kind} LIKE 'DECIMAL%' THEN {cut} ELSE {plain} END"
+
+    def arrayagg(self, expression):
+        """A group with nothing but nulls collects an empty array, not null."""
+        sql = arrayagg_sql(self, expression)
+        if expression.args.get("nulls_excluded") and not isinstance(expression.parent, exp.Window):
+            return f"COALESCE({sql}, [])"
+        return sql
+
+    def window(self, expression):
+        sql = window_sql(self, expression)
+        if isinstance(expression.this, exp.ArrayAgg) and expression.this.args.get("nulls_excluded"):
+            return f"COALESCE({sql}, [])"
+        return sql
+
+    generator.cast_sql = cast
+    generator.arrayagg_sql = arrayagg
+    generator.window_sql = window
+
+
+def _patch_windows() -> None:
+    from sqlframe.base.window import WindowSpec
+
+    order_by, over = WindowSpec.orderBy, _BaseColumn.over
+
+    def orderBy(self, *cols):
+        """Spark sorts nulls first in ascending order; DuckDB sorts them last unless told."""
+        spec = order_by(self, *cols)
+        order = spec.expression.args.get("order")
+        if order is not None:
+            order.set("expressions", [e if isinstance(e, exp.Ordered) else exp.Ordered(this=e, desc=False, nulls_first=True) for e in order.expressions])
+        return spec
+
+    def _over(self, window):
+        """first/last(ignorenulls=True): sqlframe writes a FILTER, which DuckDB refuses for a window function."""
+        expression = self.expression
+        inner = expression.this if isinstance(expression, exp.Alias) else expression
+        if isinstance(inner, exp.Filter) and isinstance(inner.this, (exp.First, exp.Last)):
+            value = exp.LastValue if isinstance(inner.this, exp.Last) else exp.FirstValue
+            self = type(self)(exp.IgnoreNulls(this=value(this=inner.this.this.copy())))
+        return over(self, window)
+
+    WindowSpec.orderBy = orderBy
+    _BaseColumn.over = _over
+
+
 def _patch_once() -> None:
     if getattr(DuckDBDataFrame, "_atlas_patched", False):
         return
     _patch_types()
+    _patch_sql_generator()
+    _patch_windows()
     _patch_using_join()
     _patch_column_lookup()
     _patch_column_alias()
@@ -1634,7 +1739,7 @@ def _patch_once() -> None:
     DuckDBDataFrame.tail = _tail
     DuckDBDataFrame.describe = _describe
     DuckDBDataFrame.sample = _sample
-    DuckDBDataFrame.subtract = lambda self, other: self.exceptAll(other).distinct()
+    DuckDBDataFrame.subtract = lambda self, other: self.distinct().exceptAll(other.distinct())
     DuckDBDataFrame.take = _take
     DuckDBDataFrame.sortWithinPartitions = _sort_within_partitions
     DuckDBDataFrame.rollup = _rollup_cube("rollup")

@@ -3,6 +3,8 @@
  * `origin`). Plain JSON, like the Git model, so a session can be cloned and compared in tests.
  */
 
+import type { TriggerEvent } from './actions';
+
 export type Role = 'read' | 'write' | 'admin';
 
 export interface Review {
@@ -92,6 +94,8 @@ export interface Run {
   pr: number | null;
   /** why the run could not start (an invalid workflow file), otherwise empty */
   note: string;
+  /** the event that started the run: an approval or a rerun continues with the same one */
+  trigger: TriggerEvent;
 }
 
 export interface Release {
