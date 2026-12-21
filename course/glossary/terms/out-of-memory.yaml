@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: המחברת של **יונתן רוזן** (אנליסט נתונים) נהרגה כשקרא ל-`toPandas` על `fact_payments` כולה. **הדס לוין** (מהנדסת דאטה) הסבירה שהכול נמשך לזיכרון של ה-driver, והציעה לסנן ולצמצם עמודות לפני המשיכה. **איתן קורן** (מהנדס פלטפורמה) הוסיף להנחיות לאנליסטים שורה על גודל סביר.
+example_cast:
+- yonatan-rosen
+- hadas-levin
+- eitan-koren

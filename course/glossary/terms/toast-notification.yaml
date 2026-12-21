@@ -1,0 +1,29 @@
+id: toast-notification
+en: Toast notification
+he: הודעה קופצת
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- toast
+- snackbar
+- flash message
+- הודעת toast
+short: הודעה קצרה שמופיעה לשניות ספורות בפינת המסך ונעלמת לבד, כדי לאשר פעולה בלי להפריע. לא מתאימה להודעת שגיאה שחייבים לקרוא.
+long: null
+lessons:
+- m81-l1
+see:
+- accessibility
+- aria
+- optimistic-ui
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: אחרי שמירת הגדרות בפורטל מופיעה הודעה קופצת של ארבע שניות. **גלי צור** (מהנדסת בדיקות) מצאה שקורא מסך לא הקריא אותה, ו**עדי וקנין** (מהנדס אבטחה) הוסיף לה role של status כדי שהיא תוכרז. הממצא נרשם בסקירת הספרינט והתיקון נבדק בספרינט.
+example_cast:
+- gali-tzur
+- adi-vaknin

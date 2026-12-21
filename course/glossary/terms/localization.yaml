@@ -1,0 +1,30 @@
+id: localization
+en: Localization (l10n)
+he: לוקליזציה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- l10n
+- locale
+- localisation
+- התאמה מקומית
+short: 'התאמת התוכנה לשפה ולאזור מסוימים: תרגום, מטבע, פורמט תאריך וניסוח מקומי. מתבצעת אחרי שהבינאום מאפשר אותה.'
+long: null
+lessons:
+- m81-l3
+see:
+- internationalization
+- rtl
+- date-picker
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בדוח העמלות הסכומים מוצגים בשקלים עם פסיק לאלפים ושני ספרות אחרי הנקודה. **קרן חזן** (חשבת עמלות) ביקשה שהתאריכים יופיעו בפורמט ישראלי, יום חודש שנה, ו**מיכל רון** (מנהלת מוצר) רשמה את זה כקריטריון קבלה. הקריטריון נבדק בסקירת הספרינט עם **קרן חזן** ועם **יובל נבון** (אנליסט עסקי).
+example_cast:
+- keren-hazan
+- michal-ron
+- yuval-navon

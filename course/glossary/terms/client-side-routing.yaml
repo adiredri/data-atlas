@@ -1,0 +1,28 @@
+id: client-side-routing
+en: Client-side routing
+he: ניווט בצד הלקוח
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- client routing
+- router
+- spa routing
+- react router
+short: החלפת מסך והכתובת בדפדפן בקוד, בלי לבקש עמוד חדש מהשרת. כל מסך מקבל כתובת משלו, כדי שאפשר יהיה לשמור קישור או ללחוץ חזרה.
+long: null
+lessons:
+- m81-l4
+see:
+- single-page-application
+- breadcrumb
+- protected-route
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: ב-Data Atlas לכל שיעור יש כתובת כמו path/m81, ולחיצה על חזרה מחזירה לשיעור הקודם. כדי שרענון לא ייתן שגיאה 404, **דניאל עופר** (מהנדס תשתיות ואמינות) הגדיר בפריסה שכל כתובת תחזיר את אותו index.html. ההגדרה הזו נרשמה ב-runbook של הפריסה אחרי תחקיר קצר על השגיאה שנתפסה בסקירת הספרינט.
+example_cast:
+- daniel-ofer

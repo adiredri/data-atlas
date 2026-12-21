@@ -1,0 +1,27 @@
+id: orm
+en: ORM
+he: ORM
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- Object-Relational Mapping
+- object relational mapper
+- ORM layer
+short: ספרייה שממפה טבלאות בבסיס נתונים לאובייקטים בקוד, כך שאפשר לקרוא ולכתוב בלי לכתוב SQL ידנית. נוח, אבל מסתיר שאילתות שעלולות להיות איטיות.
+long: null
+lessons:
+- m81-l6
+see:
+- n-plus-one-query
+- database-migration
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בפורטל משתמשים ב-ORM לפעולות רגילות, ובשאילתות דוחות כבדות כותבים SQL ישירות. **מתן ברק** (מהנדס דאטה) מהנדס הנתונים ביקש שבדוחות הכבדים השאילתה תהיה בקובץ שאפשר לבדוק ולמדוד. ההחלטה נרשמה בסקירת התכנון בעקבות דיון עם **ליאת בן־דוד** (ארכיטקטית דאטה).
+example_cast:
+- matan-barak
+- liat-ben-david

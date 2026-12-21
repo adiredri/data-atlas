@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**קרן חזן** (חשבת עמלות) חיפשה תשלום אחד לפי `event_id` בשאילתה שסרקה את כל `fact_payments`. **מתן ברק** (מהנדס דאטה) הסביר שסריקה מלאה מתאימה כשצריך את רוב הנתונים, אבל כאן היא יקרה, והציע לסנן לפי `pay_period` קודם. השאילתה התקצרה.'
+example_cast:
+- keren-hazan
+- matan-barak

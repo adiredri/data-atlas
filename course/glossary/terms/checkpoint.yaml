@@ -23,3 +23,8 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: אחרי תקלה באמצע קליטת `payment_events` חזרה **הדס לוין** (מהנדסת דאטה) על הריצה, והיא המשיכה מ-checkpoint מהקובץ האחרון שעובד, בלי לעבד קבצים שוב ובלי לדלג. **מתן ברק** (מהנדס דאטה) הראה שהתיקייה של ה-checkpoint היא מה שמבטיח את זה, ו-**דניאל עופר** (מהנדס DevOps) הוסיף אותה לגיבויים.
+example_cast:
+- hadas-levin
+- matan-barak
+- daniel-ofer

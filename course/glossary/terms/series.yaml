@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** (אנליסטית נתונים) בדקה ב-pandas רק את העמודה `net_commission` של `agent_commission_summary` וקיבלה Series עם אינדקס ועם טיפוס אחד. **יונתן רוזן** (אנליסט נתונים) הראה לה שהפעולות עליה, כמו `describe` ו-`sum`, פועלות על הכול בבת אחת.'
+example_cast:
+- maya-oren
+- yonatan-rosen

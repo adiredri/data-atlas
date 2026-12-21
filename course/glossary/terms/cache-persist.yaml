@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) ראתה שאותו DataFrame של עסקאות מסוננות נקרא שלוש פעמים בשלושה חישובי Gold. **מתן ברק** (מהנדס דאטה) הציע `cache` אחרי הקריאה הראשונה ו-`unpersist` בסוף, והם סיכמו שזה כדאי רק כי משתמשים בנתונים יותר מפעם אחת.'
+example_cast:
+- hadas-levin
+- matan-barak

@@ -1,0 +1,27 @@
+id: breakpoint
+en: Breakpoint
+he: נקודת שבירה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- breakpoints
+- screen width breakpoint
+- css breakpoint
+short: רוחב מסך שבו הפריסה משתנה, למשל מתחת ל-768 פיקסלים עוברים מעמודות לעמודה אחת. בוחרים אותה לפי התוכן, לא לפי מכשיר מסוים.
+long: null
+lessons:
+- m81-l3
+see:
+- media-query
+- responsive-design
+- sidebar
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: נקודת השבירה שבה סרגל הצד של הפורטל מתכווץ לאייקונים נקבעה ל-1024 פיקסלים. אחרי תלונה של **משה ביטון** (מנהל סוכנויות) על לפטופ בגודל 1366 הוחלט לבדוק גם 1280 ו-1440, בכל רמות הזום. הטבלה עם הגדלים שנבדקו נכנסה לסיכום הרטרו כבדיקה קבועה לפני כל שחרור.
+example_cast:
+- moshe-biton

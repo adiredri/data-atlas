@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'אירוע חיוב ב-3 בחודש הגיע אחרי אירוע ב-5 בו. **הדס לוין** (מהנדסת דאטה) הסבירה ל-**קרן חזן** (חשבת עמלות) שהסדר בזרם לא מובטח, ולכן Silver לא מניח סדר: הוא מסתמך על `occurred_at` ועל `event_id`. **קרן** ראתה שהדוח לא השתנה.'
+example_cast:
+- hadas-levin
+- keren-hazan

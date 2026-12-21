@@ -1,0 +1,27 @@
+id: range-slider
+en: Slider
+he: מחוון גרירה
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- range input
+- range slider
+- slider input
+short: בקרה שבוחרים בה ערך או טווח בגרירה. נוחה לערך משוער, קשה לערך מדויק, ולכן מוסיפים לצידה שדה מספר.
+long: null
+lessons:
+- m81-l2
+see:
+- text-input
+- form-control
+- accessibility
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בכלי סימולציה של עמלות, מחוון קובע אחוז בונוס בין 0 ל-20. **ליאור פרץ** (מנהל מוצר דאטה) ביקש להוסיף שדה מספר לצידו, כי אנליסטים רצו לכתוב 7.5 ולא לנסות לתפוס אותו בגרירה. ההחלטה נרשמה בסנכרון עם בעלי העניין, ומאז גם שדה המספר נבדק בנגישות.
+example_cast:
+- lior-peretz

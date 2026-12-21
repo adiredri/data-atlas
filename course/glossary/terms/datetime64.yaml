@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**דנה מזרחי** (מדענית נתונים) מצאה שהפרש בין שני תאריכי תשלום נראה כמו מספר חריג כי היחידה לא הייתה ימים. **שי כהן** (מהנדס ML) הסביר שב-NumPy `datetime64[D]` שומר ימים, ושההפרש הוא `timedelta64`. אחרי ההמרה הוא קיבל 90, בדיוק חלון ה-chargeback.'
+example_cast:
+- dana-mizrahi
+- shai-cohen

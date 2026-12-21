@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** (אנליסטית נתונים) כתבה ב-pandas `agg(gross=(''commission'',''sum''), n=(''agent_id'',''nunique''))`, כך שעמודות התוצאה קיבלו שמות ברורים ולא `sum` ו-`nunique`. **גיל נחום** (מפתח BI) הדביק אותן בדשבורד בלי לשנות שמות, והפעולה חסכה לו עוד שלב.'
+example_cast:
+- maya-oren
+- gil-nahum

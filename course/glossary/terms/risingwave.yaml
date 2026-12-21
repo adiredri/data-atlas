@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**הדס לוין** (מהנדסת דאטה) הראתה בסקירת ארכיטקטורה את RisingWave, מסד סטרימינג תואם PostgreSQL שמחזיק materialized views מעל זרמים. **גיל נחום** (מפתח BI) שאל אם אפשר לקרוא ממנו דשבורד, והיא ענתה שכן, אבל זה עניין לשלב שבו יש זרם אמיתי.'
+example_cast:
+- hadas-levin
+- gil-nahum

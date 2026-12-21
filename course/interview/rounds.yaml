@@ -157,3 +157,12 @@
   skills: [head-of-data]
   extra: true
   depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 0, platform: 0, architect: 1, head: 3, ai_architect: 1, tpm: 2, cloud_devops: 0}
+- id: web
+  he: בניית תוכנת אינטרנט
+  en: Building web software
+  asks: חזית וצד שרת, HTTP, אימות, CORS, נגישות, ביצועים וחוזי API
+  practice: מודול 81
+  link: /path/m81
+  skills: [web-dev]
+  extra: true
+  depth: {bi_de: 1, analyst: 1, analytics_engineer: 2, engineer: 2, platform: 2, architect: 2, head: 1, ai_architect: 1, tpm: 1, cloud_devops: 2}

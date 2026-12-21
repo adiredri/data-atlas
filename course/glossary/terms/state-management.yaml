@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הסבירה לצוות שחישוב כמו סכום חיובים מצטבר לכל פוליסה דורש שמירת מצב בין אירועים. המנוע שומר אותו ב-checkpoint, ולכן אחרי כשל הסכום ממשיך מאותו מקום. **דניאל עופר** (מהנדס DevOps) שאל כמה זיכרון זה דורש.'
+example_cast:
+- hadas-levin
+- daniel-ofer

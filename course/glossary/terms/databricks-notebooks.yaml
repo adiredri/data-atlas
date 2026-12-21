@@ -17,3 +17,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** (אנליסטית נתונים) ניסחה ב-Databricks notebook שאילתה שבודקת למה העמלות ירדו ברבעון השני. **גיל נחום** (מפתח BI) לקח את הקוד כמות שהוא והפך אותו לדשבורד, ו-**מתן ברק** (מהנדס דאטה) העביר את הלוגיקה הקבועה לקוד ב-Git. כל אחד השתמש באותה מחברת לשלב אחר.'
+example_cast:
+- maya-oren
+- gil-nahum
+- matan-barak

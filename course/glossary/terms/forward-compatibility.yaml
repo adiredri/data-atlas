@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**ליהי פלד** (מהנדסת Backend) אמרה בסקירה שהשער יכול לשדרג את הסכמה לפני הצרכנים. **ליאת בן־דוד** (ארכיטקטית דאטה) הסבירה שזו תאימות קדימה, כלומר שסכמה ישנה קוראת נתונים חדשים, ושה-data contract שלנו מחייב שדות חדשים להיות אופציונליים, כדי ש-Silver לא יישבר.'
+example_cast:
+- lihi-peled
+- liat-ben-david

@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ניר בן־עמי** (מנהל רכש) הכין לוועדת ההיגוי השוואה של Snowflake, ו-**איתן קורן** (מהנדס פלטפורמה) הסביר שה-stream עוקב אחרי שינויים בטבלה וה-task מריץ SQL בתזמון, כך שמתקבלת מקבילה לעיבוד מצטבר. **תמר גולדמן** (מנהלת טכנולוגיה) שאלה אם זה מחליף את ה-jobs, והוא ענה שרק אם עוברים לפלטפורמה אחרת.'
+example_cast:
+- nir-ben-ami
+- eitan-koren
+- tamar-goldman
