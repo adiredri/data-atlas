@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הריצה `explain` על שאילתת Gold והראתה ל-**מתן ברק** (מהנדס דאטה) ש-Catalyst דחף את הסינון מוקדם יותר וקרא רק שתי עמודות מתוך 20. בשום שלב היא לא כתבה את זה בקוד. הם השתמשו בדוגמה בהדרכה של מהנדס חדש.'
+example_cast:
+- hadas-levin
+- matan-barak

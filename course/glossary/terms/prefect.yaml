@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ביום חמישי ניסתה **הדס לוין** (מהנדסת דאטה) את Prefect על דוגמה קטנה של `check_sources`, כדי להבין איך נראה flow שנכתב כפונקציות Python. בסקירת הספרינט הראתה את ההבדל מול `commissions_job.yml`. **ליאת בן־דוד** (ארכיטקטית דאטה) ענתה שהיתרון קטן כל עוד כל הריצה נמצאת ב-Databricks.
+example_cast:
+- hadas-levin
+- liat-ben-david

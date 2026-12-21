@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) מצא בתיעוד התורנות את השם Databricks Workflows ותיקן אותו ל-Lakeflow Jobs. הוא הוסיף הערה ש-`resources/commissions_job.yml` מגדיר את אותו מוצר בשם החדש, כדי ש-**דניאל עופר** (מהנדס DevOps) לא יחפש בממשק תפריט שכבר לא קיים.'
+example_cast:
+- eitan-koren
+- daniel-ofer

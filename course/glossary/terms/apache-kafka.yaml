@@ -23,3 +23,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ליהי פלד** (מהנדסת Backend) הציעה שהשער ישלח את אירועי התשלום ל-Kafka במקום לכתוב קבצי JSON Lines. **הדס לוין** (מהנדסת דאטה) אמרה שהצרכנים יוכלו לקרוא כשהם רוצים ולחזור אחורה, אבל **ליאת בן־דוד** (ארכיטקטית דאטה) הזכירה ש-ADR 0012 משאיר את הקליטה מקבצים כל עוד העסק צריך נתונים פעם ביום. ההצעה נשארה ב-backlog.'
+example_cast:
+- lihi-peled
+- hadas-levin
+- liat-ben-david

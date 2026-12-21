@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: שורה פגומה ב-`payments` לא עוצרת את הריצה, אלא עוברת ל-`silver/_quarantine/payments`, המקבילה של תור הודעות כושלות. **שני אזולאי** (דאטה סטיוארדית) מפרטת אותה בסקירת איכות הנתונים השבועית, ו-**קרן חזן** (חשבת עמלות) מאשרת מה לתקן ומה להעיף.
+example_cast:
+- shani-azulay
+- keren-hazan

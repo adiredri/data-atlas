@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**הדס לוין** (מהנדסת דאטה) כתבה ל-Spark פונקציה לחישוב ניקוד איכות כ-pandas UDF, כך שהנתונים עוברים בחבילות דרך Arrow. **מתן ברק** (מהנדס דאטה) מדד ומצא שהיא מהירה בהרבה מ-UDF רגילה שפועלת שורה אחרי שורה, והוא אישר אותה בסקירת קוד.'
+example_cast:
+- hadas-levin
+- matan-barak

@@ -13,3 +13,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הוסיפה `count()` לדיבוג באמצע Silver, וה-job התארך כי הפעולה הפעילה את כל החישוב עד אותה נקודה. **מתן ברק** (מהנדס דאטה) הסביר ש-`filter` ו-`join` רק מתארים חישוב, ורק פעולה כמו `count` או `write` מפעילה אותו.'
+example_cast:
+- hadas-levin
+- matan-barak

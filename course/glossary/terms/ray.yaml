@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) ו-**שי כהן** (מהנדס ML) בדקו איך להריץ אימון של מודל סיכון על כמה מחשבים, ו-**שי** הציג את Ray כמסגרת Python לעבודה מבוזרת. **דנה מזרחי** (מדענית נתונים) שאלה אם זה מחליף את Spark, והם הסכימו ש-Spark נשאר לעיבוד הטבלאות ו-Ray יכול לשמש רק לאימון.'
+example_cast:
+- ori-segev
+- shai-cohen
+- dana-mizrahi

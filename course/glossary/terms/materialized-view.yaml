@@ -21,3 +21,8 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: בגרסה ההצהרתית של הפרויקט, `agent_commission_summary` ו-`reconciliation_report` מוגדרים כ-materialized view שמתעדכן אוטומטית. **הדס לוין** (מהנדסת דאטה) הסבירה ל-**אבי טל** (בקר) שהתוצאה נשמרת כטבלה ולא נחשבת מחדש בכל קריאה, ולכן **קרן חזן** (חשבת עמלות) קוראת אותה מהר גם בסגירת חודש.
+example_cast:
+- hadas-levin
+- avi-tal
+- keren-hazan

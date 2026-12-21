@@ -20,3 +20,6 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-`generate_synthetic_data.py` יוצר **מתן ברק** (מהנדס דאטה) את הנתונים הסינתטיים של 300 סוכנים ו-15,000 פוליסות בעזרת NumPy. הוא הסביר בהדרכת מהנדס חדש שזו הספרייה שמאחורי פנדס, ושחישוב על מערכים שלמים מהיר בהרבה מלולאה בפייתון.
+example_cast:
+- matan-barak

@@ -27,3 +27,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-15'
+example: '**ברק יוסף** (מהנדס Frontend) הוסיף לאתר Data Atlas התראות על הודעות חדשות בשיחה, בחיבור WebSocket דרך Supabase Realtime. הדפדפן לא שואל כל שנייה, והשרת דוחף עדכון מיד. **גלי צור** (בודקת QA) בדקה שההתראה מגיעה גם אחרי ניתוק קצר.'
+example_cast:
+- barak-yosef
+- gali-tzur

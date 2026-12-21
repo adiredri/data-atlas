@@ -27,3 +27,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה בסקירת התכנון להשוות מול גרסה הצהרתית של `commissions_pipeline`, ו-**הדס לוין** (מהנדסת דאטה) כתבה את `pipelines/commissions_ldp.py` שמצהיר על הטבלאות והבדיקות במקום על סדר ההרצה. ההשוואה הובילה ל-ADR 0009: ה-job נשאר המסלול הראשי, והגרסה ההצהרתית מפרסמת את אותו מודל לסכמה `commissions_ldp`.'
+example_cast:
+- liat-ben-david
+- hadas-levin

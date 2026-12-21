@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**הדס לוין** (מהנדסת דאטה) בדקה את Materialize, שמחזיק materialized views מתעדכנים בזמן אמת בתוך מסד תואם PostgreSQL. **גיל נחום** (מפתח BI) שאל אם זה יחליף את הדשבורד, והיא ענתה שרק אם יהיה צורך מוכח בעדכון מתמשך.'
+example_cast:
+- hadas-levin
+- gil-nahum
