@@ -1,0 +1,27 @@
+id: exercise-options
+en: Exercising options
+he: מימוש אופציות
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 2
+icon: null
+aliases:
+- exercise
+- options exercise
+short: ההחלטה לקנות בפועל את המניות לפי מחיר המימוש. מי שעוזב חברה מקבל בדרך כלל חלון זמן קצר לממש, וצריך לדעת מראש מה המחיר ומה המס.
+long: null
+example: '**הדס לוין** (מהנדסת דאטה) הודיעה על עזיבה, ובמכתב הסיום נכתב שיש לה 90 יום לממש את מה שהבשיל. לפני שחתמה ביקשה מ**הילה פרץ** (משאבי אנוש) לחשב כמה עולה מימוש 3,000 אופציות במחיר 2 ₪, והמסמך שקיבלה כלל גם את המס הצפוי.'
+example_cast:
+- hadas-levin
+- hila-peretz
+lessons: []
+see:
+- strike-price
+- equity-compensation
+- section-102
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

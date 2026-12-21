@@ -1,0 +1,25 @@
+id: bar-raiser
+en: Bar raiser
+he: מעלה סטנדרט (Bar raiser)
+kind: term
+domains:
+- hi-tech-career
+- business
+tier: 3
+icon: null
+aliases: []
+short: מראיין מנוסה שלא שייך לצוות המגייס, ושתפקידו לוודא שהמועמד לפחות באותה רמה כמו העובדים הקיימים. יש לו לעיתים זכות וטו.
+long: null
+example: בגיוס ראש צוות נתונים הוזמנה **תמר גולדמן** (CTO), שלא קשורה לצוות הדאטה, לשמש מעלת סטנדרט. היא ראיינה את המועמד על שיקול דעת והחלטות, ובישיבת הסיכום הצביעה שהוא עומד ברף של החברה.
+example_cast:
+- tamar-goldman
+lessons:
+- m18-l4
+see:
+- hiring-loop
+- hiring-manager
+- behavioral-interview
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

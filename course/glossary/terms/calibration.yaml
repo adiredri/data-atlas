@@ -1,0 +1,29 @@
+id: calibration
+en: Calibration (performance)
+he: כיול ביצועים
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- calibration session
+- performance calibration
+short: ישיבה של מנהלים שבה משווים את הדירוגים בין צוותים, כדי שאותה רמת ביצועים תקבל אותו דירוג בכל מקום, ואחרי זה קובעים בונוס וקידום.
+long: null
+example: בסוף השנה נפגשו **נדב אשל** (מנהל הנדסה), **עידו מלכה** (ראש תחום הדאטה) ו**הילה פרץ** (משאבי אנוש) לישיבת כיול. הם גילו שנדב נתן דירוג מצוין ל-8 מתוך 9 עובדים, והסכימו לעדכן כך שהפער בין הצוותים יתאים להיקף העבודה בפועל.
+example_cast:
+- nadav-eshel
+- ido-malka
+- hila-peretz
+lessons:
+- m41-l6
+see:
+- performance-review
+- promotion
+- annual-bonus
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

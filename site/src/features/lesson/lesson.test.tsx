@@ -10,12 +10,13 @@ import { enhance, placeCard, splitSimpler } from './Prose';
 import { VERSIONS, commission, monthDate, versionOn } from './widgets/scd2-time-machine';
 import { addCorrection, addReplayOfOld, runSilver, START } from './widgets/watermark-replay';
 import { checkPasses } from './widgets/dq-tolerance';
-import type { ModuleData, QuizQuestion } from './types';
+import type { Academy, ModuleData, QuizQuestion } from './types';
 
-const mod = (id: string, order: number, lessons: string[]): ModuleData => ({
+const mod = (id: string, order: number, lessons: string[], academy?: Academy): ModuleData => ({
   id,
   order,
   stage: 'processing',
+  ...(academy ? { academy } : {}),
   coverage: 'full',
   title_he: id,
   title_en: id,
@@ -53,10 +54,15 @@ describe('path order', () => {
     expect(m.find((x) => x.id === 'm05')?.built).toBe(true);
     expect(m.find((x) => x.id === 'm06')?.built).toBe(false);
   });
-  it('keeps academy modules (order 100 to 119) out of the path map', () => {
-    const m = mergeModules([mod('m05', 6, ['m05-l1']), mod('m20', 100, ['m20-l1']), mod('m30', 110, ['m30-l1'])]);
-    expect(m.some((x) => x.id === 'm20' || x.id === 'm30')).toBe(false);
-    expect(lessonSequence(m).some((l) => l.id === 'm20-l1' || l.id === 'm30-l1')).toBe(false);
+  it('keeps the SQL and Python academy modules (module.yaml `academy`) out of the path map', () => {
+    const m = mergeModules([mod('m05', 6, ['m05-l1']), mod('m20', 100, ['m20-l1'], 'sql'), mod('m30', 110, ['m30-l1'], 'python'), mod('m36', 116, ['m36-l1'], 'python')]);
+    expect(m.some((x) => ['m20', 'm30', 'm36'].includes(x.id))).toBe(false);
+    expect(lessonSequence(m).some((l) => ['m20-l1', 'm30-l1', 'm36-l1'].includes(l.id))).toBe(false);
+  });
+  it('shows a module without an academy on the path, whatever its order, and the Git academy modules too', () => {
+    const m = mergeModules([mod('m05', 6, ['m05-l1']), mod('m37', 117, ['m37-l1']), mod('m55', 131, ['m55-l1'], 'git')]);
+    expect(m.map((x) => x.id)).toContain('m37');
+    expect(m.find((x) => x.id === 'm55')?.academy).toBe('git');
   });
   it('shows path modules that come after the academies (order 120 and up)', () => {
     const m = mergeModules([mod('m05', 6, ['m05-l1']), mod('m40', 120, ['m40-l1']), mod('m45', 125, ['m45-l1'])]);

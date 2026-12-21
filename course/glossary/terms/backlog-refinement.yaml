@@ -1,0 +1,29 @@
+id: backlog-refinement
+en: Backlog refinement
+he: ליטוש בקלוג
+kind: term
+domains:
+- hi-tech-career
+- product-management
+tier: 1
+icon: null
+aliases:
+- grooming
+- backlog grooming
+- refinement
+short: פגישה סדירה שבה הצוות מפרק משימות לגדלים סבירים, מבהיר את הדרישות ומעריך מאמץ, כדי שבתכנון הספרינט הבא אפשר יהיה לבחור משימות מוכנות.
+long: null
+example: 'בליטוש ה-backlog של יום רביעי הציגה **עינב להב** (סקרום מאסטר) משימה גדולה מדי: שלושה שבועות עבודה. **ליאור פרץ** (מנהל מוצר דאטה) הוסיף קריטריוני קבלה, והצוות פירק אותה לשלוש משימות של שלושה ימים שנכנסות לספרינט.'
+example_cast:
+- einav-lahav
+- lior-peretz
+lessons:
+- m41-l4
+see:
+- backlog
+- sprint-planning
+- definition-of-done
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

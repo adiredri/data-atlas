@@ -1,6 +1,7 @@
 id: m35
 order: 115
 stage: processing
+academy: python
 coverage: part
 title_he: הנדסת תוכנה בפייתון
 title_en: Software engineering in Python

@@ -1,6 +1,7 @@
 id: m23
 order: 103
 stage: serving
+academy: sql
 coverage: part
 title_he: 'אקדמיית SQL, רמה 4: דפוסים של הנדסת נתונים'
 title_en: 'SQL Academy, level 4: data engineering patterns'

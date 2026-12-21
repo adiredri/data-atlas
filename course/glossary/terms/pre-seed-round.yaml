@@ -1,0 +1,27 @@
+id: pre-seed-round
+en: Pre-seed round
+he: סבב פרה-סיד
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases:
+- pre seed
+short: הכסף הראשון שחברה צעירה מגייסת, לפני סבב ה-Seed, בדרך כלל ממייסדים, מחברים ומשקיעי מלאכים. הוא נועד לבנות אב-טיפוס ולבדוק אם יש בעיה שאנשים מוכנים לשלם עליה.
+long: null
+example: לפני שהוקמה מחלקת הדאטה, **אדיר** (מנכ"ל) ושני שותפים סגרו סבב פרה-סיד קטן של 250,000 ₪ כדי לבנות את הגרסה הראשונה של חישוב העמלות. **נועה שפירא** (סמנכ"לית כספים) בנתה אז גיליון runway והראתה שהכסף מספיק לשמונה חודשים. בישיבת ההיגוי הראשונה הוחלט ש-pipeline אחד יחליף את שלושת הקבצים שרצו ידנית.
+example_cast:
+- adir
+- noa-shapira
+lessons:
+- m40-l3
+see:
+- funding-round
+- startup
+- runway
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
