@@ -1,0 +1,25 @@
+id: project-portfolio
+en: Project portfolio
+he: תיק פרויקטים
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- portfolio management
+- ניהול תיק פרויקטים
+- PPM
+short: כל הפרויקטים, התכניות והמוצרים שהארגון משקיע בהם, מנוהלים יחד כדי לתעדף לפי ערך, סיכון וקיבולת. ההחלטה היא מה להתחיל, מה לעצור ומה לא לעשות.
+long: null
+lessons:
+- m57-l1
+see:
+- programme-management
+- pmo
+- project-manager
+- business-case
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

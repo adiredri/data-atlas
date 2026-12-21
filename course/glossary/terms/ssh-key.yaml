@@ -1,0 +1,26 @@
+id: ssh-key
+en: SSH key
+he: מפתח SSH
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- SSH keys
+- ssh keys
+- ssh_key
+- ed25519
+- מפתחות SSH
+short: זוג מפתחות, פרטי שנשאר במחשב וציבורי שרשום ב-GitHub, שמאפשר לדחוף ולמשוך בלי אסימון. אותו סוג מפתח משמש גם לחתימת commits, ברישום נפרד.
+long: null
+lessons:
+- m55-l2
+see:
+- personal-access-token
+- deploy-key
+- signed-commits
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

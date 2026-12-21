@@ -14,6 +14,7 @@
 
 מעבדות מודול 45 (ארכיטקט פתרונות AI) נמצאות ב-`course/labs/ai/`.
 מעבדות מודול 50 (Git ו-GitHub, שמונה מעבדות על Git אמיתי) נמצאות ב-`course/labs/git/`, ופקודת הבדיקה היא `python -m pytest course/labs/git/test_lab50.py -q`.
+מעבדות מודול 55 (GitHub כפלטפורמה: ביקורת workflows, CODEOWNERS, מטריצות, OIDC ותגיות) נמצאות ב-`course/labs/github/`, ופקודת הבדיקה היא `python -m pytest course/labs/github/test_lab55.py -q`. `python course/labs/github/audit.py` מדפיס ממצאים על המאגר ועל הפלטפורמה הנעולה.
 מעבדה 53 (פירוק מערכת קיימת והצגה להנהלה, מודול 53) נמצאת ב-`course/labs/systems/lab53_teardown/`, ופקודת הבדיקה היא `python -m pytest course/labs/systems/lab53_teardown/test_lab53.py -q`.
 
 ## כללי כנות
