@@ -1,0 +1,68 @@
+id: py-136
+lang: python
+engine: spark
+title_he: סינון עם כמה תנאים
+difficulty: easy
+topics:
+- spark-column-expression
+- spark-functions
+- 'null'
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  txns = spark.createDataFrame(
+      [
+          ("T1", "A-100", "New Business", 1000.0, -100.0),
+          ("T2", "A-100", "Renewal", 200.0, None),
+          ("T3", "A-200", "Override", 90.0, -700.0),
+          ("T4", "A-300", "New Business", None, -50.0),
+          ("T5", "A-200", "Renewal", 250.0, 0.0),
+      ],
+      "tx_id string, agent_id string, kind string, gross double, chargeback double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # txns מוגדר כבר
+  result = txns
+prompt: החזירו `tx_id` ו-`agent_id` של עסקאות שבהן `kind` הוא `New Business` או `Override`, **וגם** אין
+  `gross` חסר.
+hints:
+- F.col("kind").isin("New Business", "Override") בודק אם הערך ברשימה.
+- F.col("gross").isNotNull() בודק שהערך קיים, ומחברים תנאים עם & ובסוגריים.
+- 'הצורה: result = txns.filter(F.col("kind").isin("New Business", "Override") & F.col("gross").isNotNull()).select("tx_id",
+  "agent_id")'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = txns.filter(
+      F.col("kind").isin("New Business", "Override") & F.col("gross").isNotNull()
+  ).select("tx_id", "agent_id")
+expected:
+  columns:
+  - tx_id
+  - agent_id
+  rows:
+  - - T1
+    - A-100
+  - - T3
+    - A-200
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - T4
+    - A-300
+  message_he: ב-T4 אין `gross`, ולכן הוא לא אמור להופיע.
+explanation: התנאים מחוברים ב-`&`, `|` ו-`~`, ולא ב-`and`, `or`, `not`, ולכל תנאי צריך סוגריים משלו כי
+  `&` קושר חזק יותר מ-`==`.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. Spark מבצע את הסינון לפני ההקרנה כשאפשר (predicate
+  pushdown), ולכן אין חשיבות לסדר הכתיבה.
+lessons:
+- m39-l2
+verified: '2026-12-21'
+status: ready

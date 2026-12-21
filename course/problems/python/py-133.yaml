@@ -1,0 +1,88 @@
+id: py-133
+lang: python
+engine: spark
+title_he: סטטוס תשלום עם when ו-otherwise
+difficulty: medium
+topics:
+- when-otherwise
+- spark-functions
+- chargeback
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  txns = spark.createDataFrame(
+      [
+          ("T1", "A-100", "New Business", 1000.0, -100.0),
+          ("T2", "A-100", "Renewal", 200.0, None),
+          ("T3", "A-200", "Override", 90.0, -700.0),
+          ("T4", "A-300", "New Business", None, -50.0),
+          ("T5", "A-200", "Renewal", 250.0, 0.0),
+      ],
+      "tx_id string, agent_id string, kind string, gross double, chargeback double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # txns מוגדר כבר
+  result = txns
+prompt: 'לכל שורה ב-`txns` חשבו `net` (ערך חסר הוא 0) והוסיפו `status`: `"Held"` כאשר `net` קטן מ-`-500`,
+  `"Negative"` כאשר `net` שלילי אך לא קטן מ-`-500`, אחרת `"Paid"`. החזירו `tx_id`, `net`, `status`.'
+hints:
+- F.when(תנאי, ערך).when(תנאי, ערך).otherwise(ערך) נבדק לפי הסדר, והתנאי הראשון שמתקיים מנצח.
+- את התנאי המחמיר (קטן מ-500-) שמים ראשון.
+- חשבו net עם withColumn ואחר כך withColumn("status", F.when(F.col("net") < -500, "Held").when(F.col("net")
+  < 0, "Negative").otherwise("Paid"))
+solution: |
+  from pyspark.sql import functions as F
+
+  net = F.coalesce("gross", F.lit(0.0)) + F.coalesce("chargeback", F.lit(0.0))
+  result = (
+      txns.withColumn("net", net)
+      .withColumn(
+          "status",
+          F.when(F.col("net") < -500, "Held").when(F.col("net") < 0, "Negative").otherwise("Paid"),
+      )
+      .select("tx_id", "net", "status")
+  )
+expected:
+  columns:
+  - tx_id
+  - net
+  - status
+  rows:
+  - - T1
+    - 900.0
+    - Paid
+  - - T2
+    - 200.0
+    - Paid
+  - - T3
+    - -610.0
+    - Held
+  - - T4
+    - -50.0
+    - Negative
+  - - T5
+    - 250.0
+    - Paid
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: cell
+    key_col: tx_id
+    key: T3
+    col: status
+    equals: Negative
+  message_he: T3 נמוך מ-500- ולכן הוא `Held`. בדקו את סדר התנאים.
+explanation: 'הסדר ב-`when` קובע: אם שמים `net < 0` לפני `net < -500`, התנאי השני לא ייבדק לעולם. הכלל:
+  מהמחמיר למקל.'
+interviewer_checks: בודקים את הסדר של התנאים ואת הטיפול בערך חסר לפני ההשוואה.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. בלי `otherwise` שורות שלא עמדו באף תנאי מקבלות
+  `null`, לא ברירת מחדל.
+lessons:
+- m39-l2
+verified: '2026-12-21'
+status: ready

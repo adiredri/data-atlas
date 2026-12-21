@@ -1,0 +1,26 @@
+id: spark-with-column-renamed
+en: withColumnRenamed
+he: withColumnRenamed
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases: []
+short: פעולה שמשנה שם של עמודה אחת ב-DataFrame. אם השם הישן לא קיים היא לא עושה כלום ואינה מתריעה, ולכן
+  שגיאת הקלדה עוברת בשקט.
+long: null
+lessons:
+- m39-l2
+see:
+- dataframe
+- spark-schema
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי שעמודה `New Business` נשארה בשם הישן בדוח, **נגה ששון** (מהנדסת אנליטיקה) מצאה שגיאת הקלדה
+  ב-`withColumnRenamed`. **גלי צור** (בודקת QA) הוסיפה בדיקה שמשווה את רשימת העמודות לחוזה.
+example_cast:
+- noga-sasson
+- gali-tzur

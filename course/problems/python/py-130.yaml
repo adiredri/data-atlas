@@ -1,0 +1,78 @@
+id: py-130
+lang: python
+engine: spark
+title_he: שדה בתוך מבנה מקונן
+difficulty: medium
+topics:
+- struct-type
+- spark-schema
+- spark-column-expression
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  from pyspark.sql import Row
+  from pyspark.sql.types import StructType, StructField, StringType, DoubleType
+
+  schema = StructType(
+      [
+          StructField("event_id", StringType()),
+          StructField("agent", StructType([StructField("id", StringType()), StructField("region", StringType())])),
+          StructField("amount", DoubleType()),
+      ]
+  )
+  events = spark.createDataFrame(
+      [
+          ("e1", Row(id="A-100", region="north"), 120.0),
+          ("e2", Row(id="A-200", region="south"), 80.0),
+          ("e3", Row(id="A-300", region="north"), 45.0),
+      ],
+      schema,
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # events: event_id, agent (struct id, region), amount
+  result = events
+prompt: ב-`events` יש עמודה `agent` מסוג struct עם השדות `id` ו-`region`. החזירו `agent_id`, `region`
+  ו-`amount` עבור אירועים באזור `"north"` בלבד.
+hints:
+- 'ניגשים לשדה בתוך struct עם נקודה: F.col("agent.region").'
+- כדי לקבל שם עמודה נקי משתמשים ב-alias.
+- 'הצורה: result = events.filter(F.col("agent.region") == "north").select(F.col("agent.id").alias("agent_id"),
+  F.col("agent.region").alias("region"), "amount")'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = events.filter(F.col("agent.region") == "north").select(
+      F.col("agent.id").alias("agent_id"), F.col("agent.region").alias("region"), "amount"
+  )
+expected:
+  columns:
+  - agent_id
+  - region
+  - amount
+  rows:
+  - - A-100
+    - north
+    - 120.0
+  - - A-300
+    - north
+    - 45.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: columns_missing
+    names:
+    - agent_id
+  message_he: חסרה עמודה בשם `agent_id`. השתמשו ב-`alias`.
+explanation: JSON מקונן מגיע כ-struct, ו-Spark ניגש לשדה פנימי בנקודה. `alias` נדרש כי שם ברירת המחדל
+  של השדה אינו ייחודי מספיק לטבלה שטוחה.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Databricks עם Unity Catalog אפשר לשמור struct
+  בטבלת Delta, אבל לרוב משטחים אותו ב-Silver.
+lessons:
+- m39-l1
+verified: '2026-12-21'
+status: ready

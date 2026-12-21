@@ -1,38 +1,50 @@
 lesson: m39-l4
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: איזה join מחזיר את התשלומים של סוכנים שאינם ב-`agents`?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: '`inner` עם `filter` על `null`.'
+    correct: false
+    explain: '`inner` כבר השמיט את מי שלא התאים.'
+  - text: '`left_anti` מ-`payments` ל-`agents`.'
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון. רק שורות שמאל בלי התאמה, ובלי עמודות ימין.
+  - text: '`left_semi` מ-`payments` ל-`agents`.'
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
-    correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: 'זה ההפך: רק אלה שיש להם סוכן.'
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: אחרי `a.join(b, a["id"] == b["id"])`, מה יקרה ב-`select("id")`?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
-    correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+  - text: שגיאת `AMBIGUOUS_REFERENCE`, כי יש שתי עמודות בשם זה.
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
+    explain: נכון. מפנים דרך ה-DataFrame, עם alias, או עושים join לפי שם.
+  - text: Spark יבחר את העמודה של `a`.
     correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: Spark לא מנחש.
+  - text: העמודות יתמזגו אוטומטית.
+    correct: false
+    explain: מיזוג קורה רק ב-join לפי שם.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: 'ב-join רגיל, שתי שורות עם מפתח `null` משני הצדדים:'
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: מתאימות, כי שני הערכים ריקים.
+    correct: false
+    explain: כך זה עם `eqNullSafe` בלבד.
+  - text: גורמות לשגיאה.
+    correct: false
+    explain: אין שגיאה, פשוט אין התאמה.
+  - text: לא מתאימות זו לזו, אלא אם משתמשים ב-`eqNullSafe`.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. `null == null` אינו אמת.
+- id: q4
+  q: מה מסוכן ב-`left` join ואחריו `filter(F.col("right_amount") > 0)`?
+  options:
+  - text: Spark מסרב להריץ.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: הקוד ירוץ, והתוצאה פשוט שונה מהכוונה.
+  - text: השורות בלי התאמה נעלמות, ובפועל זה `inner`.
+    correct: true
+    explain: נכון. `null > 0` אינו אמת, ולכן הן מסוננות.
+  - text: הסינון מתעלם משורות עם `null` ומשאיר אותן.
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: 'להפך: סינון משאיר רק אמת.'

@@ -1,0 +1,70 @@
+id: py-148
+lang: python
+engine: spark
+title_he: join עם ערכים חסרים במפתח
+difficulty: hard
+topics:
+- join
+- null-safe-equality
+- 'null'
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  agents = spark.createDataFrame(
+      [("A-100", "Dana", "G1"), ("A-200", "Yossi", "G2"), ("A-300", "Noa", "G1"), ("A-400", "Eli", None)],
+      "agent_id string, name string, agency_id string",
+  )
+  payments = spark.createDataFrame(
+      [("P1", "A-100", 1200.0), ("P2", "A-100", 300.0), ("P3", "A-200", 450.0), ("P4", "A-999", 80.0)],
+      "payment_id string, agent_id string, amount double",
+  )
+  targets = spark.createDataFrame([("G1", 100), ("G2", 200), (None, 50)], "agency_id string, target int")
+starter: |
+  from pyspark.sql import functions as F
+
+  # agents ו-targets מוגדרים כבר
+  result = agents.join(targets, "agency_id", "left")
+prompt: ב-`targets` יש יעד לכל `agency_id`, כולל שורה של `null` שהיא ברירת המחדל לסוכנים בלי סוכנות. החזירו
+  `agent_id` ו-`target` לכל סוכן, כך שסוכן בלי סוכנות מקבל את ברירת המחדל.
+hints:
+- ב-join רגיל null לא שווה ל-null, ולכן Eli לא מקבל יעד.
+- 'יש השוואה שמחזירה אמת כששני הצדדים null: eqNullSafe.'
+- 'הצורה: result = agents.join(targets, agents["agency_id"].eqNullSafe(targets["agency_id"]), "left").select("agent_id",
+  "target")'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = agents.join(targets, agents["agency_id"].eqNullSafe(targets["agency_id"]), "left").select("agent_id", "target")
+expected:
+  columns:
+  - agent_id
+  - target
+  rows:
+  - - A-100
+    - 100
+  - - A-200
+    - 200
+  - - A-300
+    - 100
+  - - A-400
+    - 50
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - A-400
+    - null
+  message_he: 'Eli (`A-400`) נשאר בלי יעד: ה-join לא מתאים `null` ל-`null`. השתמשו ב-`eqNullSafe`.'
+explanation: '`null == null` אינו אמת, ולכן שורה עם מפתח חסר לא מוצאת התאמה. `eqNullSafe` (`<=>` ב-SQL)
+  מתייחס לשני null כשווים. כאן זו בחירה עסקית מפורשת: "בלי סוכנות" היא קטגוריה.'
+interviewer_checks: בודקים שהמועמד יודע ש-null לא מתאים ל-null, ושהוא שואל אם זה מה שהעסק רוצה.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Databricks אפשר לכתוב `a.agency_id <=> t.agency_id`.
+  שימו לב ש-`eqNullSafe` על מפתח עם הרבה null יוצר skew.
+lessons:
+- m39-l4
+verified: '2026-12-21'
+status: ready
