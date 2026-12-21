@@ -15,7 +15,8 @@ aliases:
 short: 'חיבור SSH שמעביר פורט מקומי דרך שרת ביניים אל שירות שאי אפשר לגשת אליו ישירות: `ssh -L 5432:db.internal:5432
   bastion` פותח את `localhost:5432` אל מסד הנתונים. התעבורה מוצפנת בדרך.'
 long: null
-lessons: []
+lessons:
+- m58-l7
 see:
 - ssh
 - bastion-host

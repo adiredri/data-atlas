@@ -17,7 +17,8 @@ aliases:
 short: 'מנהל השירותים של רוב ההפצות: מפעיל תהליכים בעלייה, מפעיל אותם מחדש כשהם נופלים ומתזמן אותם עם
   קבצי `.service` ו-`.timer`. `systemctl` שולט בו ו-`journalctl` קורא את היומנים.'
 long: null
-lessons: []
+lessons:
+- m58-l6
 see:
 - cron
 - process-id

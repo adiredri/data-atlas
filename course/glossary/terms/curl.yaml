@@ -14,7 +14,8 @@ aliases:
 short: 'לקוח HTTP בשורת הפקודה: `curl -i URL` מראה גם כותרות, `-X POST -d` שולח נתונים, `-H` מוסיף כותרת,
   ו-`-w ''%{http_code}''` מדפיס את קוד המצב. בלי `-f` הוא מחזיר 0 גם על תשובת 404.'
 long: null
-lessons: []
+lessons:
+- m58-l8
 see:
 - http-method
 - http-status-code

@@ -16,7 +16,8 @@ aliases:
 short: סט כללים שמתיר או חוסם תעבורה לפי מקור, יעד, פורט ופרוטוקול. כלל ברירת המחדל הרצוי הוא לחסום הכול
   ולפתוח רק מה שנחוץ. בענן הוא נקרא security group או network security group.
 long: null
-lessons: []
+lessons:
+- m58-l9
 see:
 - network-security-group
 - port-number

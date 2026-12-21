@@ -17,7 +17,8 @@ aliases:
 short: 'מספר בין 0 ל-65,535 שמציין איזה שירות במכונה מקבל את החיבור: 22 ל-SSH, 80 ל-HTTP, 443 ל-HTTPS,
   5432 ל-PostgreSQL. כתובת מלאה היא IP ופורט, כמו `10.0.2.20:5432`.'
 long: null
-lessons: []
+lessons:
+- m58-l9
 see:
 - ip-address
 - firewall

@@ -15,7 +15,8 @@ aliases:
 short: מעטפת ושפת סקריפט של Microsoft. בניגוד ל-bash, צינור בה מעביר אובייקטים ולא טקסט, והפקודות (cmdlets)
   נקראות פועל-שם כמו `Get-ChildItem`. PowerShell 7 רץ גם על Linux ו-macOS.
 long: null
-lessons: []
+lessons:
+- m58-l10
 see:
 - bash
 - bash-scripting

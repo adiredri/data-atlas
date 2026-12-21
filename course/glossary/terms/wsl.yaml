@@ -14,7 +14,8 @@ aliases:
 short: שכבה של Windows שמריצה הפצת Linux אמיתית ליד Windows, עם מסוף bash. ב-WSL 2 יש ליבת Linux בתוך
   מכונה וירטואלית קלה. קובצי Windows נראים תחת `/mnt/c`, ופרויקט שגר בתוך Linux רץ מהר יותר.
 long: null
-lessons: []
+lessons:
+- m58-l10
 see:
 - linux
 - bash

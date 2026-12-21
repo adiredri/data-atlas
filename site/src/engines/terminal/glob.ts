@@ -1,4 +1,4 @@
-import { abs, children, join, lookup } from './fs';
+import { abs, children, join, lookup, parentOf } from './fs';
 import type { Session } from './types';
 
 /** Shell globbing: `*`, `?` and `[abc]`. In a pattern, a backslash escapes the next character. */
@@ -47,7 +47,7 @@ export function expandGlob(s: Session, pattern: string): string[] {
     const sep = shown === '' ? '' : shown === '/' ? '' : '/';
     if (!hasMeta(seg)) {
       const name = unescape(seg);
-      const next = join(baseAbs, name);
+      const next = name === '..' ? parentOf(baseAbs) : name === '.' ? baseAbs : join(baseAbs, name);
       if (lookup(s, next)) rec(next, `${shown}${sep}${name}`, idx + 1);
       return;
     }

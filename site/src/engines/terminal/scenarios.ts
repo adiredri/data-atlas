@@ -58,8 +58,8 @@ fi
 
 const RUN_SH = `#!/bin/bash
 # the daily run, in miniature
-echo "start $(date_placeholder)"
 grep -c ERROR logs/pipeline.log
+echo "run finished"
 `;
 
 const SETTINGS = `DB_HOST=db.commissions.local
@@ -76,7 +76,7 @@ export const PROJECT: TerminalSetup = {
     'commissions/data/payments.csv': PAYMENTS,
     'commissions/logs/pipeline.log': PIPELINE_LOG,
     'commissions/logs/old/2026-12-19.log': OLD_LOG,
-    'commissions/scripts/run_pipeline.sh': RUN_SH.replace('echo "start $(date_placeholder)"', 'echo "starting the daily run"'),
+    'commissions/scripts/run_pipeline.sh': RUN_SH,
     'commissions/scripts/check_data.sh': { content: CHECK_SH, mode: '755' },
     'commissions/config/settings.env': { content: SETTINGS, mode: '600' },
   },

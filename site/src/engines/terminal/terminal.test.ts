@@ -161,7 +161,7 @@ describe('permissions and scripts', () => {
     expect(run(s, 'echo x >> data/payments.csv').out).toBe('bash: data/payments.csv: Permission denied');
     expect(run(s, './scripts/run_pipeline.sh').out).toBe('bash: ./scripts/run_pipeline.sh: Permission denied');
     expect(run(s, './scripts/run_pipeline.sh').status).toBe(126);
-    expect(run(s, 'bash scripts/run_pipeline.sh').out).toContain('starting the daily run');
+    expect(run(s, 'bash scripts/run_pipeline.sh').out).toContain('run finished');
   });
 
   it('runs scripts with arguments and exit codes', () => {

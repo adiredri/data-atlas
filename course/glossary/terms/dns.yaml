@@ -16,7 +16,8 @@ aliases:
 short: 'מערכת שמתרגמת שם כמו `api.commissions.local` לכתובת IP. רשומות נפוצות: A (כתובת), CNAME (כינוי),
   MX (דואר), TXT, ולכל רשומה יש TTL שקובע כמה זמן שומרים אותה.'
 long: null
-lessons: []
+lessons:
+- m58-l9
 see:
 - ip-address
 - load-balancer
