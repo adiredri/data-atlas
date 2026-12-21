@@ -1,0 +1,32 @@
+id: diagrams-as-code
+en: Diagrams as code
+he: תרשימים כקוד
+kind: term
+domains:
+- product-management
+- architecture
+tier: 2
+icon: null
+aliases:
+- diagram as code
+- text-to-diagram
+- תרשים כקוד
+- תרשימים מטקסט
+short: גישה שבה תרשים נכתב כטקסט בקובץ (Mermaid, PlantUML ואחרים) והכלי מצייר אותו. הטקסט נשמר ב-git, נסקר ב-Pull Request ויכול להיווצר אוטומטית מהמטא-דאטה, כך שהתרשים מתעדכן יחד עם המערכת.
+long: null
+lessons:
+- m74-l3
+see:
+- mermaid
+- plantuml
+- c4-model
+- adr
+- design-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס נתונים) כתב סקריפט קטן שקורא את הסכמות של טבלאות ה-Silver ומוציא `erDiagram` של Mermaid. את הקובץ שנוצר מריץ ה-CI, ו**ליאת בן־דוד** רואה בכל PR אם נוספה עמודה בלי שהתרשים התעדכן. כך נמנע המצב שבו התרשים שבמצגת מראה `dim_agent` בלי עמודות ה-SCD2.'
+example_cast:
+- matan-barak
+- liat-ben-david

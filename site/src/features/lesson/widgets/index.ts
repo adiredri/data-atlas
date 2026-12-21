@@ -5,4 +5,5 @@ export const WIDGETS: Record<string, LazyExoticComponent<ComponentType>> = {
   'scd2-time-machine': lazy(() => import('./scd2-time-machine')),
   'watermark-replay': lazy(() => import('./watermark-replay')),
   'dq-tolerance': lazy(() => import('./dq-tolerance')),
+  'diagram-from-text': lazy(() => import('./diagram-from-text')),
 };

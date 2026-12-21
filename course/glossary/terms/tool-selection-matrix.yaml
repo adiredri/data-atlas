@@ -1,0 +1,35 @@
+id: tool-selection-matrix
+en: Tool selection matrix
+he: מטריצת בחירת כלי
+kind: term
+domains:
+- product-management
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- decision matrix
+- weighted scoring
+- טבלת החלטה
+- מטריצת החלטה
+short: טבלה שמשווה כלים מול קריטריונים שנקבעו מראש, עם משקל לכל קריטריון וציון לכל כלי. היא לא מחליפה שיקול דעת, אבל מכריחה לנסח מה חשוב לפני שמתאהבים בכלי.
+long: null
+lessons:
+- m74-l7
+see:
+- tco
+- rfp
+- poc
+- vendor-lock-in
+- adr
+- vendor-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בבחירת כלי לניהול עבודה כתבו **אלון דגן** ו**ניר בן־עמי** (רכש) שבעה קריטריונים לפני שראו הדגמה, והקצו משקל: התאמה 5, אבטחה 4, עלות כוללת 3. **עינב להב** העבירה פיילוט לכל כלי, וה-CFO **נועה שפירא** ראתה בסוף שהכלי עם הציון הכי גבוה לא עבר את סף האבטחה שנקבע מראש. ההחלטה נרשמה ב-ADR עם הציונים.'
+example_cast:
+- alon-dagan
+- nir-ben-ami
+- einav-lahav
+- noa-shapira
