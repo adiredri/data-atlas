@@ -5,7 +5,7 @@ academy: python
 coverage: part
 title_he: PySpark לצד pandas
 title_en: PySpark alongside pandas
-summary: 'אותם רעיונות בקנה מידה גדול: SparkSession, חישוב עצל, חלונות, join ו-broadcast, UDF מול פונקציות מובנות, וקריאה של קוד Spark אמיתי מהפרויקט. PySpark לא רץ בדפדפן, ולכן בכל שיעור יש גם שקילות ב-pandas ותרגיל על הריפו.'
+summary: 'אותם רעיונות בקנה מידה גדול: SparkSession, חישוב עצל, חלונות, join ו-broadcast, UDF מול פונקציות מובנות, וקריאה של קוד Spark אמיתי מהפרויקט. הקוד רץ בדפדפן על mini-Spark, ולכל שיעור יש תרגיל בארנה, עם המשך לתרגול מעמיק במודול m39.'
 lessons:
 - m34-l1
 - m34-l2

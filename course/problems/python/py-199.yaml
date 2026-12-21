@@ -1,0 +1,53 @@
+id: py-199
+lang: python
+title_he: 'melt: מטבלה רחבה לארוכה'
+difficulty: easy
+topics:
+- pandas
+- data-transformation
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  targets = pd.DataFrame({"agent_id": ["A1", "A2"], "q1": [100, 80], "q2": [120, 90]})
+starter: |
+  # targets מוגדר כבר
+  result = None
+prompt: הפכו את הטבלה לארוכה עם העמודות `agent_id`, `quarter`, `target`, ממוינת לפי `agent_id` ואז `quarter`.
+hints:
+- '`melt` הוא ההפוך של pivot.'
+- 'כך: `id_vars="agent_id"`, `var_name`, `value_name`.'
+- אחרי `melt` מיינו.
+solution: |
+  result = (targets.melt(id_vars="agent_id", var_name="quarter", value_name="target")
+                   .sort_values(["agent_id", "quarter"]))
+expected:
+  columns:
+  - agent_id
+  - quarter
+  - target
+  rows:
+  - - A1
+    - q1
+    - 100
+  - - A1
+    - q2
+    - 120
+  - - A2
+    - q1
+    - 80
+  - - A2
+    - q2
+    - 90
+compare:
+  mode: ordered
+explanation: טבלה ארוכה (שורה לכל מדידה) נוחה לסינון, קיבוץ וטעינה למחסן. טבלה רחבה נוחה לקריאה.
+interviewer_checks: האם המועמד יודע מתי כל צורה מתאימה.
+spark_note: 'ב-Spark: `unpivot` (או `stack` ב-`selectExpr`).'
+lessons:
+- m33-l3
+verified: '2026-12-21'
+status: ready

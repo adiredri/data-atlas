@@ -1,0 +1,61 @@
+id: py-197
+lang: python
+title_he: 'transform: חלקו של כל תשלום בסך הסוכן'
+difficulty: medium
+topics:
+- pandas
+- groupby-transform
+- window-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"tx_id": ["T1", "T2", "T3", "T4", "T5"], "agent_id": ["A1", "A1", "A2", "A2", "A2"],
+                     "amount": [60.0, 40.0, 10.0, 20.0, 70.0]})
+starter: |
+  # tx מוגדר כבר
+  result = None
+prompt: 'הוסיפו `share`: החלק של `amount` מתוך סך ה-`amount` של אותו סוכן. מספר השורות לא משתנה. החזירו
+  `tx_id`, `agent_id`, `share`.'
+hints:
+- '`transform` מחזיר ערך לכל שורה.'
+- 'כך: `tx.groupby("agent_id")["amount"].transform("sum")`'
+- חלקו את `amount` בתוצאה ובחרו שלוש עמודות.
+solution: |
+  total = tx.groupby("agent_id")["amount"].transform("sum")
+  result = tx.assign(share=tx["amount"] / total)[["tx_id", "agent_id", "share"]]
+expected:
+  columns:
+  - tx_id
+  - agent_id
+  - share
+  rows:
+  - - T1
+    - A1
+    - 0.6
+  - - T2
+    - A1
+    - 0.4
+  - - T3
+    - A2
+    - 0.1
+  - - T4
+    - A2
+    - 0.2
+  - - T5
+    - A2
+    - 0.7
+compare:
+  mode: unordered
+explanation: '`agg` מצמצם לשורה לקבוצה, ו-`transform` שומר על הגרגיר המקורי. זו המקבילה ל-`SUM() OVER
+  (PARTITION BY agent_id)`.'
+interviewer_checks: האם המועמד מכיר את ההבדל בין `agg` ל-`transform`.
+spark_note: 'ב-Spark: `F.sum("amount").over(Window.partitionBy("agent_id"))`.'
+lessons:
+- m33-l3
+- m33-l7
+verified: '2026-12-21'
+status: ready

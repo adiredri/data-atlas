@@ -114,6 +114,45 @@ def test_broadcast_changes_the_simulated_plan_not_the_result(capsys, df, spark):
     assert "simulated" in out
 
 
+@pytest.mark.parametrize("how", ["full", "outer", "right"])
+def test_using_join_key_survives_the_next_step(atlas, spark, how):
+    from pyspark.sql import functions as F
+
+    a = spark.createDataFrame([("a", 1), ("b", 2)], "id string, n int")
+    b = spark.createDataFrame([("c", 9), ("a", 5)], "id string, m int")
+    joined = a.join(b, "id", how)
+    assert "c" in [r.id for r in joined.select("id", "m").collect()]
+    assert [tuple(r) for r in joined.filter(F.col("id") == "c").collect()] == [("c", None, 9)]
+    assert None not in [r.id for r in joined.withColumn("x", F.lit(1)).orderBy("id").collect()]
+
+
+def test_explode_outer_over_an_expression(atlas, spark):
+    from pyspark.sql import functions as F
+
+    tags = spark.createDataFrame([(1, "a,b"), (2, None)], "id int, tags string")
+    rows = tags.select("id", F.explode_outer(F.split("tags", ",")).alias("t")).collect()
+    assert [(r.id, r.t) for r in rows] == [(1, "a"), (1, "b"), (2, None)]
+
+
+def test_pivot_columns_keep_their_spelling(atlas, spark):
+    from pyspark.sql import functions as F
+
+    sales = spark.createDataFrame([(1, "New Business", 10), (1, "Renewal", 20), (2, "Renewal", 5)], "id int, kind string, amt int")
+    wide = sales.groupBy("id").pivot("kind", ["New Business", "Renewal"]).agg(F.sum("amt")).fillna(0)
+    renamed = wide.withColumnRenamed("New Business", "nb").withColumnRenamed("Renewal", "rn")
+    assert renamed.columns == ["id", "nb", "rn"]
+    assert [tuple(r) for r in renamed.orderBy("id").collect()] == [(1, 10, 20), (2, 0, 5)]
+
+
+def test_column_names_are_matched_without_case(atlas, spark):
+    from pyspark.sql import functions as F
+
+    frame = spark.createDataFrame([(1, 7)], ["id", "Total"])
+    assert frame.withColumn("total", F.lit(5)).columns == ["id", "total"]
+    assert frame.withColumnRenamed("TOTAL", "t").columns == ["id", "t"]
+    assert frame.withColumnRenamed("missing", "x").columns == ["id", "Total"]
+
+
 def test_explain_shapes(capsys, df):
     from pyspark.sql import functions as F
 
