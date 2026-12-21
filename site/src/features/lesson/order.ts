@@ -1,38 +1,38 @@
 import { BI_FIRST_ORDER, PLANNED, ROLE_TRACKS, moduleIndex, type PlannedModule } from './curriculum';
-import type { LessonIndexEntry, ModuleData } from './types';
+import type { Academy, LessonIndexEntry, ModuleData } from './types';
 
 /** A module as the path page shows it: planned metadata, overridden by built content when it exists. */
 export interface PathModule extends PlannedModule {
   built: boolean;
   order: number;
+  academy?: Academy;
   lessons: LessonIndexEntry[];
 }
 
 /**
- * Academy modules (SQL academy m20-m25 at /sql, Python academy m30-m35) have module order 100 to 119 and
- * their own pages, so they stay out of the path map. Path modules that come later in the curriculum
- * (organisation and business m40-m44 at 120 to 124, the AI track at 125) have order 120 and up and are shown.
+ * The academy of a module is its `academy` field in module.yaml. The SQL and Python academies have their own pages (and the path's
+ * topic switch), so their modules stay out of the path map; the Git academy's modules are on the path as well. A module without
+ * the field is a path module, so a new module can never disappear: it shows on the path, or on an academy page.
  */
-export const ACADEMY_ORDER_FROM = 100;
-export const ACADEMY_ORDER_UNTIL = 120;
+export const OFF_PATH_ACADEMIES: readonly Academy[] = ['sql', 'python'];
 
-export function isAcademyOrder(order: number): boolean {
-  return order >= ACADEMY_ORDER_FROM && order < ACADEMY_ORDER_UNTIL;
+export function isOffPath(m: { academy?: Academy }): boolean {
+  return m.academy !== undefined && OFF_PATH_ACADEMIES.includes(m.academy);
 }
 
 export function mergeModules(allBuilt: ModuleData[]): PathModule[] {
-  const built = allBuilt.filter((m) => !isAcademyOrder(m.order));
+  const built = allBuilt.filter((m) => !isOffPath(m));
   const byId = new Map(built.map((m) => [m.id, m]));
   const merged: PathModule[] = PLANNED.map((p, i) => {
     const b = byId.get(p.id);
     return b
-      ? { id: b.id, stage: b.stage, cross: p.cross, coverage: b.coverage, title_he: b.title_he, title_en: b.title_en, summary: b.summary, built: true, order: b.order, lessons: b.lesson_index }
+      ? { id: b.id, stage: b.stage, cross: p.cross, coverage: b.coverage, title_he: b.title_he, title_en: b.title_en, summary: b.summary, built: true, order: b.order, academy: b.academy, lessons: b.lesson_index }
       : { ...p, built: false, order: i, lessons: [] };
   });
   // a built module that the static map does not know yet is still shown
   for (const b of built) {
     if (!PLANNED.some((p) => p.id === b.id)) {
-      merged.push({ id: b.id, stage: b.stage, coverage: b.coverage, title_he: b.title_he, title_en: b.title_en, summary: b.summary, built: true, order: b.order, lessons: b.lesson_index });
+      merged.push({ id: b.id, stage: b.stage, coverage: b.coverage, title_he: b.title_he, title_en: b.title_en, summary: b.summary, built: true, order: b.order, academy: b.academy, lessons: b.lesson_index });
     }
   }
   return merged.sort((a, b) => a.order - b.order);

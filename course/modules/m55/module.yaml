@@ -1,6 +1,7 @@
 id: m55
 order: 131
 stage: entry
+academy: git
 coverage: part
 title_he: 'GitHub כפלטפורמה: שיתוף, ניהול עבודה, אבטחה ופרסום'
 title_en: 'GitHub as a platform: collaboration, work tracking, security and publishing'

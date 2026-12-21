@@ -1,6 +1,7 @@
 id: m25
 order: 105
 stage: serving
+academy: sql
 coverage: part
 title_he: 'אקדמיית SQL, רמה 6: ניבים, DuckDB, Spark ו-Delta'
 title_en: 'SQL Academy, level 6: dialects, DuckDB, Spark and Delta'

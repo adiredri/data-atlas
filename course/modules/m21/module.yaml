@@ -1,6 +1,7 @@
 id: m21
 order: 101
 stage: serving
+academy: sql
 coverage: part
 title_he: 'אקדמיית SQL, רמה 2: קיבוץ וצירוף'
 title_en: 'SQL Academy, level 2: grouping and joining'

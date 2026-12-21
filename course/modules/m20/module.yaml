@@ -1,6 +1,7 @@
 id: m20
 order: 100
 stage: serving
+academy: sql
 coverage: part
 title_he: 'אקדמיית SQL, רמה 1: יסודות'
 title_en: 'SQL Academy, level 1: the basics'
