@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: אחרי שסיסמת אנליסט דלפה בדליפה חיצונית, **עדי וקנין** (מהנדס אבטחה) דרש אימות דו-שלבי לכל הכניסות ל-Databricks. **שגיא אמסלם** (Helpdesk) עזר ל-40 עובדים להגדיר אפליקציית קוד, ושלושה ניסיונות כניסה עם הסיסמה הדלופה נחסמו.
+example_cast:
+- adi-vaknin
+- sagi-amsalem

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הוסיפה לשאילתה על `fact_payments` תנאי `pay_period = ''2026-11''`, ו-**מתן ברק** (מהנדס דאטה) הראה בתוכנית ההרצה שהתנאי נדחף לשכבת קריאת ה-Parquet. כך המנוע קרא רק את הקבצים הרלוונטיים לחודש, ולא את כל הטבלה.'
+example_cast:
+- hadas-levin
+- matan-barak

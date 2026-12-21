@@ -1,0 +1,26 @@
+id: stacking-context
+en: Stacking context
+he: הקשר שכבות
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- stacking contexts
+- stacking order context
+short: קבוצת רכיבים שהשכבות שלהם נקבעות יחד, כמו קופסה סגורה. רכיב בתוך הקשר אחד לא יכול לעלות מעל רכיב שנמצא בהקשר אחר, גם עם z-index עצום.
+long: null
+lessons:
+- m81-l3
+see:
+- z-index
+- popover
+- dom
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: הרכיב בעל z-index של 9999 עדיין הופיע מאחורי הסרגל, כי ההורה שלו הוגדר עם transform והפך להקשר שכבות נפרד. **רעות אלפסי** (ראשת צוות טכני) הסבירה זאת ב-design review, והפתרון היה להעביר את החלון הצף לשורש העמוד.
+example_cast:
+- reut-alfasi

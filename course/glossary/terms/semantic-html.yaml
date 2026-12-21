@@ -1,0 +1,28 @@
+id: semantic-html
+en: Semantic HTML
+he: HTML סמנטי
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- semantic markup
+- semantic elements
+- html5 semantics
+short: שימוש בתגיות לפי משמעותן, כמו nav, main, button ו-h1, ולא בכל מקום div. כך דפדפנים, מנועי חיפוש וקוראי מסך מבינים את המבנה.
+long: null
+lessons:
+- m81-l3
+see:
+- html
+- aria
+- accessibility
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בפורטל הישן כל הכפתורים היו div עם קליק, ולא הגיבו למקלדת. בגרסה החדשה **ברק יוסף** (מפתח Frontend) החליף אותם ב-button, ואחרי ההחלפה **גלי צור** (מהנדסת בדיקות) לא מצאה יותר בעיות פוקוס. **גלי צור** הציגה את זה בסקירת הספרינט, והכלל נכנס לסקירות הקוד.
+example_cast:
+- barak-yosef
+- gali-tzur

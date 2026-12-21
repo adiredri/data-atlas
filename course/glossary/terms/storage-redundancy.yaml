@@ -1,0 +1,34 @@
+id: storage-redundancy
+en: Storage redundancy
+he: יתירות אחסון
+kind: term
+domains:
+- cloud
+- storage
+tier: 2
+icon: null
+aliases:
+- storage_redundancy
+- replication type
+- lrs
+- zrs
+- grs
+- gzrs
+- סוג העתקה
+short: 'כמה עותקים נשמרים מהנתונים ובאילו מיקומים: מרכז נתונים אחד (LRS), בין אזורי זמינות (ZRS) או אזור שני (GRS). קובעת באיזה כשל הנתונים שורדים, ועולה בהתאם. אינה גיבוי.'
+long: null
+lessons:
+- m77-l5
+see:
+- multi-az
+- multi-region
+- storage-class
+- disaster-recovery
+- rpo
+status: ready
+verified: '2026-12-21'
+example: בסקירת תכנון שואל **דניאל עופר** (SRE) מה יקרה לקבצי הנחיתה אם מרכז הנתונים יאבד. **ליאת בן־דוד** (ארכיטקטית נתונים) מראה שחשבון האחסון מוגדר `LRS`, כלומר שלושה עותקים באתר אחד, והיא מציעה `ZRS` לייצור ורושמת את ההחלטה ב-ADR. **נועה שפירא** (סמנכ״לית כספים) מאשרת את העלות הנוספת.
+example_cast:
+- daniel-ofer
+- liat-ben-david
+- noa-shapira

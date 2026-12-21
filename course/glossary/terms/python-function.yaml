@@ -18,3 +18,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רותם אשכנזי** התחילה ללמוד Python וכתבה פונקציה `variance(actual, forecast)` שמחזירה את הפער באחוזים, עם `forecast` כפרמטר חובה. **נגה ששון** עברה על זה איתה בסקירה והראתה איך לתת ברירת מחדל לסף. הפונקציה החליפה נוסחה שרותם העתיקה בין תשעה גיליונות.'
+example_cast:
+- rotem-ashkenazi
+- noga-sasson

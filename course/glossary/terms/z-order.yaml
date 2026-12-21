@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "בטבלת התשלומים מבקשים לעיתים קרובות גם לפי `agent_id` וגם לפי `payment_date`, וסידור לפי עמודה אחת עזר רק לאחת. **הדס לוין** (מהנדסת דאטה) הריצה `OPTIMIZE ... ZORDER BY (agent_id, payment_date)`, ו**טלי רגב** (FinOps) ראתה ירידה בנפח הנסרק. בסקירת התכנון נקבע שבטבלאות חדשות מעדיפים קיבוץ נזיל."
+example_cast:
+- hadas-levin
+- tali-regev

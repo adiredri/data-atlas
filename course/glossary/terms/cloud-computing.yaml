@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בוועדת היגוי שאלה **נועה שפירא** (CFO) כמה עולה הענן. **טלי רגב** (FinOps) הסבירה שהפלטפורמה רצה על Databricks Free Edition ללא תשלום לפי ADR 0004, ושמשאבי Azure מופיעים כרגע רק כקוד Terraform שלא הופעל. היא ביקשה לחזור לשאלה ברגע שמחליטים לעבור לסביבת ייצור בתשלום.'
+example_cast:
+- noa-shapira
+- tali-regev

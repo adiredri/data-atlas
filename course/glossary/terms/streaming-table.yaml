@@ -22,3 +22,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: בגרסה ההצהרתית `commissions_ldp` הטבלאות של Bronze ו-`quarantine_fact_payments` מוגדרות כ-streaming table. **הדס לוין** (מהנדסת דאטה) הסבירה ל-**שני אזולאי** (דאטה סטיוארדית) שכל ריצה מעבדת רק קבצים חדשים, ולכן שורות שנכשלו בבדיקה נספרות בלי לחשב מחדש את ההיסטוריה.
+example_cast:
+- hadas-levin
+- shani-azulay

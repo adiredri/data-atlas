@@ -3,7 +3,6 @@ thread: Q1
 scope: Cloud fundamentals lessons (m77)
 modules: [m77]
 terms:
-  - {id: cloud-region, en: Cloud region, he: אזור ענן, domain: cloud}
   - {id: multi-az, en: Multi-AZ deployment, he: פריסה רב-אזורית, domain: cloud}
   - {id: multi-region, en: Multi-region deployment, he: פריסה רב-רגיונית, domain: cloud}
   - {id: iam-policy, en: IAM policy, he: מדיניות הרשאות, domain: security}

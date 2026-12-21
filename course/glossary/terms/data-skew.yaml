@@ -24,3 +24,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) שמה לב שבצירוף Gold משימה אחת רצה 40 דקות בזמן שהאחרות סיימו תוך 3, כי סוכנות אחת מחזיקה חלק עצום מהעסקאות. **מתן ברק** (מהנדס דאטה) הציע salting של המפתח, ו-AQE כבר טיפל בחלק מהבעיה. **עינב להב** (Scrum Master) רשמה זאת כלקח ברטרו.'
+example_cast:
+- hadas-levin
+- matan-barak
+- einav-lahav

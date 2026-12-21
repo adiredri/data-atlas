@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**הדס לוין** (מהנדסת דאטה) הציגה זרם אירועים שמחולק לפי `policy_id`, כך שכל האירועים של פוליסה אחת מטופלים באותה משימה ויכולים לשמור state מקומי של סכום גבייה. **דנה מזרחי** (מדענית נתונים) שאלה אם אפשר לחשב כך סיכון לכל סוכן, והיא ענתה שכן, בעזרת מפתח `agent_id`.'
+example_cast:
+- hadas-levin
+- dana-mizrahi

@@ -1,4 +1,5 @@
 import { sha1 } from './sha1';
+import type { Hub } from '../github/types';
 
 /**
  * The data model of the Git simulator. Everything is plain JSON (Maps and classes are avoided on purpose), so a
@@ -57,6 +58,21 @@ export interface PullRequest {
   base: string;
   head: string;
   state: 'open' | 'merged' | 'closed';
+  /** everything below is filled in by the GitHub layer (engines/github); a bare `gh pr create` leaves it unset */
+  author?: string;
+  body?: string;
+  draft?: boolean;
+  labels?: string[];
+  assignees?: string[];
+  /** requested reviewers: user names, or `org/team` */
+  reviewers?: string[];
+  reviews?: Array<{ user: string; state: 'APPROVED' | 'CHANGES_REQUESTED' | 'COMMENTED' | 'DISMISSED'; sha: string; body: string }>;
+  comments?: Array<{ user: string; body: string }>;
+  /** auto-merge enabled with this method */
+  auto?: 'merge' | 'squash' | 'rebase' | null;
+  method?: 'merge' | 'squash' | 'rebase';
+  mergedSha?: string;
+  mergedBy?: string;
 }
 
 export interface Repo {
@@ -82,6 +98,8 @@ export interface Repo {
   protectedBranches: string[];
   /** names of branches (in a remote) the last push to which was done by the learner; used by gh */
   initialised: boolean;
+  /** the simulated GitHub side (issues, protection rules, Actions runs); created on first use, see engines/github */
+  hub?: Hub;
 }
 
 export interface Session {
@@ -92,6 +110,8 @@ export interface Session {
   tick: number;
   /** commands the learner ran (the terminal replays these) */
   log: string[];
+  /** who is acting on GitHub for the current command (`@actor alice gh ...` in a setup); unset = the learner */
+  actor?: string;
 }
 
 export interface Ctx {

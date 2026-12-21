@@ -17,3 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**טלי רגב** (FinOps) שלחה לכל צוות דוח חודשי: הדאטה 62% מהעלות, המוצר 21%. זה showback, כי איש לא חויב. **נועה שפירא** (CFO) שקלה לעבור לחיוב ממשי מהרבעון הבא, והצוותים התחילו לכבות סביבות בסוף היום.'
+example_cast:
+- tali-regev
+- noa-shapira

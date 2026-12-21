@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: בסקירת התכנון של ADR 0013 שאלה **תמר גולדמן** (מנהלת טכנולוגיה) מה היה משתנה לו בחרו ב-Airflow. **ליאת בן־דוד** (ארכיטקטית דאטה) הסבירה שכל משימה ב-job `commissions_pipeline`, למשל `check_sources`, הייתה הופכת ל-operator עם אותה חבילת `commissions_pipeline` בפנים, ושרק עטיפת התזמון הייתה מוחלפת. ההחלטה נשארה ב-Lakeflow Jobs כי כל המקורות כבר בתוך Databricks.
+example_cast:
+- tamar-goldman
+- liat-ben-david

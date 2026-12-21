@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**גיל נחום** (מפתח BI) שאל מדוע שאילתה שמבקשת שתי עמודות מ-`fact_commission_transactions` רצה מהר כל כך. **מתן ברק** (מהנדס דאטה) הסביר שבפורמט עמודתי Spark קורא מהאחסון רק את העמודות הנחוצות, ולכן כדאי להימנע מ-`SELECT *` בדשבורדים.'
+example_cast:
+- gil-nahum
+- matan-barak

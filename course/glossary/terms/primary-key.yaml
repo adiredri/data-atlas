@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בבדיקת איכות נכשלה בדיקת `unique` על `payment_id`, מפתח התשלום ב-`fact_payments`, כי שלושה מזהים הופיעו פעמיים. **שני אזולאי** העבירה את הכפילויות להסגר, ו**נגה ששון** אישרה שבלי המפתח לא ברור איזה מהשניים הוא התשלום האמיתי. בסקירת איכות הנתונים נרשם שהמקור יתקן.'
+example_cast:
+- shani-azulay
+- noga-sasson

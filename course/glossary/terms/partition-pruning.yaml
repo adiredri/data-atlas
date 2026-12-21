@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "שאילתה על `agent_commission_summary` עם התנאי `pay_period = '2026-11'` קראה רק תיקייה אחת מתוך 24, כי הטבלה מחולקת לפי התקופה. **הדס לוין** (מהנדסת דאטה) הראתה ל**טלי רגב** (FinOps) בתוכנית הביצוע שהמנוע דילג על 23 המחיצות האחרות. בלי התנאי על העמודה כל המחיצות היו נקראות. **עידו מלכה** (ראש תחום הדאטה) הדגיש ב-QBR שהחיסכון מגיע מהמבנה ולא מחומרה."
+example_cast:
+- hadas-levin
+- tali-regev
+- ido-malka

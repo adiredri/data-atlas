@@ -24,3 +24,7 @@ in_project: true
 used_by_site: true
 status: ready
 verified: '2026-12-15'
+example: '**משה ביטון** (מנהל סוכנויות) פותח את `agent_commission_summary` ורואה רק את הסוכנות שלו, כי התצוגה מסננת לפי הטבלה `agency_access`. כשנוסף מנהל חדש, **איתן קורן** (מהנדס פלטפורמה) רק הוסיף שורה לטבלה, בלי לשנות קוד.'
+example_cast:
+- moshe-biton
+- eitan-koren

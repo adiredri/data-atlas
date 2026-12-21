@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר ל-**יונתן רוזן** (אנליסט נתונים) שב-Spark Connect האפליקציה בלפטופ שולחת תוכנית לשרת מרוחק, בלי להפעיל שם driver. **יונתן** יכול לכתוב קוד בסביבת הפיתוח שלו ולהריץ אותו על הנתונים ב-Databricks.'
+example_cast:
+- eitan-koren
+- yonatan-rosen

@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**דנה מזרחי** (מדענית נתונים) הראתה שביטולים בתוך 30 יום מנבאים את ה-chargeback שיגיע חודש וחצי אחר כך. **עידו מלכה** הציג בסקירה הרבעונית את המדד המוביל לצד המאחר, והשיחה עברה מ"כמה קוזז" ל"איפה אפשר להתערב השבוע".'
+example_cast:
+- dana-mizrahi
+- ido-malka

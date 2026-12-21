@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'ב-Bronze ערך הפרמיה הוא מחרוזת. ב-Silver המיר **מתן ברק** אותה לעשרוני, וכשערך כמו `1 250.00` עם רווח לא עבר המרה הוא הפך ל-NULL ונפל בבדיקת not-null לטבלת ההסגר. **שני אזולאי** סיכמה בסקירת איכות הנתונים שהמקור יתקן את הפורמט, ושעד אז מונים כל כשל המרה בנפרד.'
+example_cast:
+- matan-barak
+- shani-azulay

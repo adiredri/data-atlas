@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הילה פרידמן** ביקשה שרשימת התלושים של סוכן תציג את החדש ראשון. **גיל נחום** הוסיף `ORDER BY pay_period DESC` לשאילתת הדשבורד, ובלי זה שני סוכנים ראו את אותם נתונים בסדר שונה. הילה אישרה שעכשיו כל נציגה רואה את אותו תלוש ראשון.'
+example_cast:
+- hila-friedman
+- gil-nahum

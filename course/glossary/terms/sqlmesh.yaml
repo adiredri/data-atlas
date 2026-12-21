@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נגה ששון** (מהנדסת אנליטיקה) השוותה בניסיון בין dbt ל-SQLMesh, שמוסיף סביבות וירטואליות וזיהוי שינויי סכמה. **איתן קורן** (מהנדס פלטפורמה) שאל על תמיכה בקהילה, והיא ענתה שהיא קטנה יותר, ולכן ההחלטה נשארה ב-dbt לניסוי הבא.'
+example_cast:
+- noga-sasson
+- eitan-koren

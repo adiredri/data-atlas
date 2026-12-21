@@ -1,0 +1,30 @@
+id: bastion-host
+en: Bastion host
+he: שרת קפיצה
+kind: term
+domains:
+- security
+- cloud
+tier: 3
+icon: null
+aliases:
+- bastion_host
+- bastion
+- jump host
+- jump server
+- jumpbox
+short: נקודת כניסה מוקשחת אחת שדרכה מנהלים משאבים בתת-רשת פרטית, במקום לחשוף פורט ניהול של כל שרת לאינטרנט. ספקי ענן מציעים גרסה מנוהלת.
+long: null
+lessons:
+- m77-l4
+see:
+- vpc
+- network-security-group
+- zero-trust
+- least-privilege
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (SRE) צריך להיכנס בלילה לשרת בתת-רשת פרטית כדי לחקור תקלה. במקום לפתוח פורט SSH לאינטרנט הוא נכנס דרך שרת קפיצה מנוהל שמתעד כל כניסה, ו**איתי שלום** (אנליסט אבטחת מידע) קורא את הרישום בבוקר.'
+example_cast:
+- daniel-ofer
+- itay-shalom

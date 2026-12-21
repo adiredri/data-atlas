@@ -1,0 +1,30 @@
+id: inner-sidebar
+en: Inner sidebar
+he: סרגל צד פנימי
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- secondary sidebar
+- side panel
+- inner side menu
+- תפריט צד פנימי
+short: 'סרגל נוסף בתוך עמוד אחד, לצד התוכן: רשימת סינונים, פרקים של מסמך או פריטים לבחירה. הוא שייך למסך, לא לאפליקציה כולה.'
+long: null
+lessons:
+- m81-l1
+see:
+- sidebar
+- filter-bar
+- split-pane
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: במסך הדוחות של הפורטל יש משמאל סרגל פנימי עם מסנני תקופה וסוכנות, ובצד ימין טבלת התוצאות. **עומרי קפלן** (מפתח Backend) ביקש לשמור את מצב המסננים ב-URL, כדי ש**קרן חזן** (חשבת עמלות) תוכל לשלוח למשה קישור לאותו מסך סינון בדיוק. הפתרון נבדק בסקירת הספרינט, ו**משה ביטון** (מנהל סוכנויות) אישר שהקישור עובד גם בטלפון.
+example_cast:
+- omri-kaplan
+- keren-hazan
+- moshe-biton

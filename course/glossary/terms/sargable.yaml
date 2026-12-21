@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** סיננה סוכנים לפי `WHERE YEAR(effective_start_date) = 2026`, והשאילתה סרקה את כל הטבלה. **נגה ששון** שכתבה את התנאי כטווח תאריכים על העמודה עצמה, ומנוע השאילתות דילג על קבצים שלא רלוונטיים. הזמן ירד מדקה לשניות.'
+example_cast:
+- maya-oren
+- noga-sasson

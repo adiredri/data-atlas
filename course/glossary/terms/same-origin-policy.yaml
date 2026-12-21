@@ -1,0 +1,29 @@
+id: same-origin-policy
+en: Same-origin policy
+he: מדיניות אותו מקור
+kind: term
+domains:
+- software-development
+- security
+tier: 3
+icon: null
+aliases:
+- SOP
+- same origin
+- origin policy
+short: 'כלל אבטחה של הדפדפן: קוד מאתר אחד לא יכול לקרוא נתונים מאתר אחר, אלא אם האתר השני הרשה זאת. מקור הוא שילוב של פרוטוקול, דומיין ופורט.'
+long: null
+lessons:
+- m81-l5
+see:
+- cors
+- csrf
+- xss
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: הפורטל רץ ב-portal.example וה-API ב-api.example, ולכן הדפדפן חסם את הבקשות עד ש**עומרי קפלן** (מפתח Backend) הוסיף כותרות CORS. ההסבר של **עדי וקנין** (מהנדס אבטחה) בפגישת האבטחה היה שהחסימה מגינה על המשתמש, לא על השרת.
+example_cast:
+- omri-kaplan
+- adi-vaknin

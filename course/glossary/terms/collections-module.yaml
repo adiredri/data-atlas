@@ -19,3 +19,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**משה ביטון** שאל אילו דרגות מופיעות הכי הרבה בין הסוכנים שסומנו `is_high_risk`. **דנה מזרחי** (מדענית נתונים) הריצה במחברת `Counter` על עמודת `tier` ומצאה שרוב הסוכנים בסיכון גבוה הם Bronze. היא הציגה את זה בסקירת הספרינט בשורה אחת במקום בטבלה מלאה.'
+example_cast:
+- moshe-biton
+- dana-mizrahi

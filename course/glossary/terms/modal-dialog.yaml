@@ -1,0 +1,28 @@
+id: modal-dialog
+en: Modal dialog
+he: חלון מודאלי
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- modal
+- dialog
+- lightbox
+short: חלון שנפתח מעל העמוד וחוסם את מה שמאחוריו עד שסוגרים אותו. מתאים להחלטה אחת קצרה, כמו אישור מחיקה, ולא לטפסים ארוכים.
+long: null
+lessons:
+- m81-l1
+see:
+- drawer-sheet
+- focus-ring
+- popover
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: לפני אישור תשלום עמלה, הפורטל פותח חלון מודאלי עם הסכום והסוכנות. **קרן חזן** (חשבת עמלות) ביקשה שהחלון יציג את הסכום באותיות גדולות, ו**גלי צור** (מהנדסת בדיקות) בדקה שמקש Escape סוגר אותו ושהפוקוס חוזר לכפתור שפתח אותו. הכללים נכנסו להגדרת הסיום אחרי סקירת הספרינט.
+example_cast:
+- keren-hazan
+- gali-tzur

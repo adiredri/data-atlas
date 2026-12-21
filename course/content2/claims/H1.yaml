@@ -1,0 +1,526 @@
+# Term claims of thread H1. Only this thread creates these terms (see course/content2/README.md).
+thread: H1
+scope: Software development terms (UI anatomy, front end, back end, delivery) and module m81
+modules:
+- m81
+terms:
+- id: top-bar
+  en: Top bar (app bar)
+  he: סרגל עליון
+  domain: software-development
+- id: sidebar
+  en: Sidebar
+  he: סרגל צד
+  domain: software-development
+- id: inner-sidebar
+  en: Inner sidebar
+  he: סרגל צד פנימי
+  domain: software-development
+- id: breadcrumb
+  en: Breadcrumb
+  he: פירורי לחם
+  domain: software-development
+- id: ui-tabs
+  en: Tabs (UI)
+  he: לשוניות
+  domain: software-development
+- id: modal-dialog
+  en: Modal dialog
+  he: חלון מודאלי
+  domain: software-development
+- id: drawer-sheet
+  en: Drawer (sheet)
+  he: מגירה
+  domain: software-development
+- id: popover
+  en: Popover
+  he: חלון צף
+  domain: software-development
+- id: tooltip
+  en: Tooltip
+  he: רמז בריחוף
+  domain: software-development
+- id: dropdown-menu
+  en: Dropdown menu
+  he: תפריט נפתח
+  domain: software-development
+- id: listbox
+  en: Listbox
+  he: תיבת רשימה
+  domain: software-development
+- id: combobox
+  en: Combobox (chosen box)
+  he: תיבת בחירה עם חיפוש
+  domain: software-development
+- id: multi-select
+  en: Multi-select
+  he: בחירה מרובה
+  domain: software-development
+- id: toast-notification
+  en: Toast notification
+  he: הודעה קופצת
+  domain: software-development
+- id: skeleton-loader
+  en: Skeleton loader
+  he: שלד טעינה
+  domain: software-development
+- id: spinner
+  en: Spinner
+  he: מחוון טעינה
+  domain: software-development
+- id: empty-state
+  en: Empty state
+  he: מצב ריק
+  domain: software-development
+- id: form-control
+  en: Form control
+  he: רכיב טופס
+  domain: software-development
+- id: text-input
+  en: Text input
+  he: שדה טקסט
+  domain: software-development
+- id: checkbox
+  en: Checkbox
+  he: תיבת סימון
+  domain: software-development
+- id: radio-button
+  en: Radio button
+  he: כפתור רדיו
+  domain: software-development
+- id: toggle-switch
+  en: Toggle switch
+  he: מתג
+  domain: software-development
+- id: segmented-control
+  en: Segmented control
+  he: בקרה מפוצלת
+  domain: software-development
+- id: date-picker
+  en: Date picker
+  he: בוחר תאריכים
+  domain: software-development
+- id: range-slider
+  en: Slider
+  he: מחוון גרירה
+  domain: software-development
+- id: infinite-scroll
+  en: Infinite scroll
+  he: גלילה אינסופית
+  domain: software-development
+- id: data-table
+  en: Data table
+  he: טבלת נתונים
+  domain: software-development
+- id: ui-card
+  en: Card (UI)
+  he: כרטיס
+  domain: software-development
+- id: chip
+  en: Chip
+  he: צ'יפ
+  domain: software-development
+- id: accordion
+  en: Accordion
+  he: אקורדיון
+  domain: software-development
+- id: stepper
+  en: Stepper (wizard)
+  he: אשף שלבים
+  domain: software-development
+- id: command-palette
+  en: Command palette
+  he: פלטת פקודות
+  domain: software-development
+- id: split-pane
+  en: Split pane
+  he: מפצל חלונות
+  domain: software-development
+- id: floating-action-button
+  en: Floating action button (FAB)
+  he: כפתור צף
+  domain: software-development
+- id: hamburger-menu
+  en: Hamburger menu
+  he: תפריט המבורגר
+  domain: software-development
+- id: filter-bar
+  en: Filter bar
+  he: סרגל סינון
+  domain: software-development
+- id: focus-ring
+  en: Focus ring
+  he: טבעת פוקוס
+  domain: software-development
+- id: z-index
+  en: z-index
+  he: שכבות תצוגה
+  domain: software-development
+- id: stacking-context
+  en: Stacking context
+  he: הקשר שכבות
+  domain: software-development
+- id: flexbox
+  en: Flexbox
+  he: פריסת Flexbox
+  domain: software-development
+- id: css-grid
+  en: CSS Grid
+  he: פריסת Grid
+  domain: software-development
+- id: design-token
+  en: Design token
+  he: אסימון עיצוב
+  domain: software-development
+- id: css-variable
+  en: CSS variable
+  he: משתנה CSS
+  domain: software-development
+- id: media-query
+  en: Media query
+  he: media query
+  domain: software-development
+- id: container-query
+  en: Container query
+  he: container query
+  domain: software-development
+- id: viewport
+  en: Viewport
+  he: viewport
+  domain: software-development
+- id: responsive-design
+  en: Responsive design
+  he: עיצוב רספונסיבי
+  domain: software-development
+- id: mobile-first
+  en: Mobile first
+  he: מובייל תחילה
+  domain: software-development
+- id: breakpoint
+  en: Breakpoint
+  he: נקודת שבירה
+  domain: software-development
+- id: rtl
+  en: RTL (right to left)
+  he: כתיבה מימין לשמאל
+  domain: software-development
+- id: internationalization
+  en: Internationalization (i18n)
+  he: בינאום
+  domain: software-development
+- id: localization
+  en: Localization (l10n)
+  he: לוקליזציה
+  domain: software-development
+- id: dark-mode
+  en: Dark mode
+  he: מצב כהה
+  domain: software-development
+- id: accessibility
+  en: Accessibility (a11y)
+  he: נגישות
+  domain: software-development
+- id: wcag
+  en: WCAG
+  he: הנחיות נגישות WCAG
+  domain: software-development
+- id: aria
+  en: ARIA
+  he: תכונות ARIA
+  domain: software-development
+- id: semantic-html
+  en: Semantic HTML
+  he: HTML סמנטי
+  domain: software-development
+- id: html
+  en: HTML
+  he: HTML
+  domain: software-development
+- id: css
+  en: CSS
+  he: CSS
+  domain: software-development
+- id: dom
+  en: DOM
+  he: עץ ה-DOM
+  domain: software-development
+- id: ui-component
+  en: Component
+  he: רכיב
+  domain: software-development
+- id: props
+  en: Props
+  he: props
+  domain: software-development
+- id: ui-state
+  en: UI state
+  he: מצב ממשק
+  domain: software-development
+- id: react
+  en: React
+  he: React
+  domain: software-development
+- id: virtual-dom
+  en: Virtual DOM
+  he: DOM וירטואלי
+  domain: software-development
+- id: bundler
+  en: Bundler
+  he: bundler
+  domain: software-development
+- id: vite
+  en: Vite
+  he: Vite
+  domain: software-development
+- id: tree-shaking
+  en: Tree shaking
+  he: הסרת קוד לא בשימוש
+  domain: software-development
+- id: code-splitting
+  en: Code splitting
+  he: פיצול קוד
+  domain: software-development
+- id: lazy-loading
+  en: Lazy loading
+  he: טעינה עצלה
+  domain: software-development
+- id: single-page-application
+  en: Single-page application (SPA)
+  he: אפליקציית עמוד יחיד
+  domain: software-development
+- id: server-side-rendering
+  en: Server-side rendering (SSR)
+  he: רינדור בצד השרת
+  domain: software-development
+- id: static-site-generation
+  en: Static site generation (SSG)
+  he: יצירת אתר סטטי
+  domain: software-development
+- id: hydration
+  en: Hydration
+  he: הידרציה
+  domain: software-development
+- id: client-side-routing
+  en: Client-side routing
+  he: ניווט בצד הלקוח
+  domain: software-development
+- id: protected-route
+  en: Protected route
+  he: נתיב מוגן
+  domain: software-development
+- id: browser-cache
+  en: Browser cache
+  he: מטמון הדפדפן
+  domain: software-development
+- id: service-worker
+  en: Service worker
+  he: Service Worker
+  domain: software-development
+- id: web-vitals
+  en: Core Web Vitals
+  he: מדדי Web Vitals
+  domain: software-development
+- id: tailwind-css
+  en: Tailwind CSS
+  he: Tailwind CSS
+  domain: software-development
+- id: local-storage
+  en: localStorage
+  he: אחסון מקומי בדפדפן
+  domain: software-development
+- id: cookie
+  en: Cookie
+  he: עוגייה
+  domain: software-development
+- id: same-origin-policy
+  en: Same-origin policy
+  he: מדיניות אותו מקור
+  domain: software-development
+- id: cors
+  en: CORS
+  he: CORS
+  domain: software-development
+- id: xss
+  en: Cross-site scripting (XSS)
+  he: XSS
+  domain: software-development
+- id: csrf
+  en: Cross-site request forgery (CSRF)
+  he: CSRF
+  domain: software-development
+- id: fetch-api
+  en: Fetch API
+  he: Fetch API
+  domain: software-development
+- id: debounce
+  en: Debounce
+  he: השהיית קלט
+  domain: software-development
+- id: form-validation
+  en: Form validation
+  he: ולידציית טופס
+  domain: software-development
+- id: devtools
+  en: Browser DevTools
+  he: כלי מפתחים בדפדפן
+  domain: software-development
+- id: http
+  en: HTTP
+  he: HTTP
+  domain: software-development
+- id: http-method
+  en: HTTP method
+  he: שיטת HTTP
+  domain: software-development
+- id: http-request-response
+  en: Request and response
+  he: בקשה ותגובה
+  domain: software-development
+- id: api-endpoint
+  en: API endpoint
+  he: נקודת קצה ב-API
+  domain: software-development
+- id: crud
+  en: CRUD
+  he: CRUD
+  domain: software-development
+- id: web-session
+  en: Web session
+  he: סשן אינטרנטי
+  domain: software-development
+- id: refresh-token
+  en: Refresh token
+  he: אסימון רענון
+  domain: software-development
+- id: password-hashing
+  en: Password hashing
+  he: גיבוב סיסמאות
+  domain: software-development
+- id: middleware
+  en: Middleware
+  he: middleware
+  domain: software-development
+- id: orm
+  en: ORM
+  he: ORM
+  domain: software-development
+- id: n-plus-one-query
+  en: N+1 query problem
+  he: בעיית N+1
+  domain: software-development
+- id: background-job
+  en: Background job
+  he: משימת רקע
+  domain: software-development
+- id: http-caching
+  en: HTTP caching
+  he: מטמון HTTP
+  domain: software-development
+- id: etag
+  en: ETag
+  he: ETag
+  domain: software-development
+- id: reverse-proxy
+  en: Reverse proxy
+  he: reverse proxy
+  domain: software-development
+- id: backend-as-a-service
+  en: Backend as a service (BaaS)
+  he: Backend כשירות
+  domain: software-development
+- id: api-contract
+  en: API contract
+  he: חוזה API
+  domain: software-development
+- id: api-first
+  en: API-first design
+  he: תכנון API תחילה
+  domain: software-development
+- id: backend-for-frontend
+  en: Backend for frontend (BFF)
+  he: Backend ללקוח ספציפי
+  domain: software-development
+- id: server-sent-events
+  en: Server-sent events
+  he: אירועים מהשרת
+  domain: software-development
+- id: long-polling
+  en: Long polling
+  he: long polling
+  domain: software-development
+- id: staging-environment
+  en: Staging environment
+  he: סביבת staging
+  domain: software-development
+- id: playwright
+  en: Playwright
+  he: Playwright
+  domain: software-development
+- id: storybook
+  en: Storybook
+  he: Storybook
+  domain: software-development
+- id: design-handoff
+  en: Design handoff
+  he: העברת עיצוב לפיתוח
+  domain: software-development
+- id: code-formatter
+  en: Code formatter
+  he: מעצב קוד
+  domain: software-development
+- id: hot-reload
+  en: Hot reload
+  he: טעינה חמה
+  domain: software-development
+- id: changelog
+  en: Changelog
+  he: יומן שינויים
+  domain: software-development
+- id: json-schema
+  en: JSON Schema
+  he: JSON Schema
+  domain: software-development
+- id: request-id
+  en: Request ID
+  he: מזהה בקשה
+  domain: software-development
+- id: optimistic-ui
+  en: Optimistic UI
+  he: ממשק אופטימי
+  domain: software-development
+- id: internal-tool
+  en: Internal tool
+  he: כלי פנימי
+  domain: software-development
+- id: admin-panel
+  en: Admin panel
+  he: לוח ניהול
+  domain: software-development
+- id: landing-page
+  en: Landing page
+  he: דף נחיתה
+  domain: software-development
+- id: ui-vs-ux
+  en: UI vs UX
+  he: UI מול UX
+  domain: software-development
+- id: user-flow
+  en: User flow
+  he: זרימת משתמש
+  domain: software-development
+- id: tls-https
+  en: HTTPS and TLS
+  he: HTTPS ו-TLS
+  domain: software-development
+- id: web-server
+  en: Web server
+  he: שרת אינטרנט
+  domain: software-development
+- id: error-boundary
+  en: Error boundary
+  he: גבול שגיאות
+  domain: software-development
+- id: backward-compatible-change
+  en: Backward-compatible change
+  he: שינוי תואם לאחור
+  domain: software-development

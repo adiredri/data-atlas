@@ -1,0 +1,41 @@
+id: github-005
+lang: git
+title_he: לכתוב CODEOWNERS לפי צוותים
+difficulty: hard
+topics:
+- codeowners
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+github_setup: |
+  @repo commissions
+prompt: 'בריפו אין קובץ `CODEOWNERS`. הוסיפו אותו ב-`.github/CODEOWNERS` ודחפו ל-`main` (ההגנה על הענף תוגדר אחר כך). הכללים: כל קובץ שייך ל-`@Dana`; כל מה שבתיקיית `src/` שייך לצוות `@acme/data-team`; ותיקיית `.github/` שייכת ל-`@Dana`. זכרו שבקובץ הזה הכלל האחרון שמתאים הוא שקובע.'
+hints:
+- 'כל שורה: תבנית, רווח, ואז בעלים אחד או יותר. `*` מתאים לכל הקבצים.'
+- 'סדר חשוב: כללים כלליים קודם, ספציפיים אחריהם, כי הכלל האחרון המתאים מנצח.'
+- 'השורות: `* @Dana`, `/src/ @acme/data-team`, `/.github/ @Dana`. כתבו עם printf, הוסיפו עם `git add`, בצעו commit ו-`git push`.'
+solution: |
+  printf "* @Dana\n/src/ @acme/data-team\n/.github/ @Dana\n" > .github/CODEOWNERS
+  git add .github/CODEOWNERS
+  git commit -m "Add CODEOWNERS"
+  git push
+github_checks:
+- type: codeowners_owner
+  path: src/commissions.py
+  owner: acme/data-team
+  hint_he: קבצי src/ צריכים להיות של acme/data-team.
+- type: codeowners_owner
+  path: README.md
+  owner: Dana
+  hint_he: שאר הקבצים של Dana (הכלל הכללי *).
+- type: codeowners_owner
+  path: .github/workflows/ci.yml
+  owner: Dana
+  hint_he: תיקיית .github/ שייכת ל-Dana.
+explanation: 'CODEOWNERS מחבר בין נתיבים לאנשים: כשה-PR נוגע בקבצים שלהם, GitHub מבקש מהם ביקורת, ואם מפעילים "Require review from Code Owners" גם אי אפשר למזג בלעדיהם. הכלל האחרון שמתאים קובע, ולכן שמים את הכלל הכללי (`*`) ראשון. בעלים יכול להיות אדם או צוות (`@org/team`), והצוות עדיף כי הוא לא תלוי באדם אחד.'
+interviewer_checks: שאלו מה קורה כשקובץ משויך לבעלים שאין לו הרשאת כתיבה, ואיך מונעים שה-CODEOWNERS עצמו יעודכן בלי ביקורת.
+lessons: []
+verified: '2026-12-21'
+status: ready

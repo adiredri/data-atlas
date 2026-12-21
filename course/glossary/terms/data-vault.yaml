@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**ליאת בן־דוד** (אדריכלית דאטה) הציגה בסקירת התכנון חלופה ל-SCD2 שבפלטפורמה: Data Vault עם האב `hub_agent`, קישור `link_agent_policy` ולוויין לכל מערכת מקור. **תמר גולדמן** (CTO) שאלה כמה טבלאות יהיו, ולא קיבלה תשובה נוחה: כארבעים במקום תשע. ההחלטה נרשמה: למחסן קטן עם מקורות יציבים לא מוסיפים את המורכבות הזו."
+example_cast:
+- liat-ben-david
+- tamar-goldman

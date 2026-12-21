@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**הדס לוין** (מהנדסת דאטה) הסבירה בסקירה שאם יהיה ב-Flink state גדול, כמו כל האירועים של 90 ימי חלון ה-chargeback, כדאי לשמור אותו בדיסק עם RocksDB ולא בזיכרון. **איתן קורן** (מהנדס פלטפורמה) שאל על העלות, והיא ענתה שהיא תלויה בגודל ה-state.'
+example_cast:
+- hadas-levin
+- eitan-koren

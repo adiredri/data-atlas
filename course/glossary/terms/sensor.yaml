@@ -21,3 +21,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-20:00 מתחילה `check_sources` ובודקת שקובץ `_SUCCESS` של כל מקור קיים. כשהמקור מאחר היא נכשלת, ו-Lakeflow Jobs מנסה שוב כל 10 דקות, ושלושה ניסיונות מכסים חצי שעה של איחור. **מתן ברק** (מהנדס דאטה) הסביר ל-**אבי טל** (בקר) שכך הדוח לא מתפרסם על חצי מהנתונים.
+example_cast:
+- matan-barak
+- avi-tal

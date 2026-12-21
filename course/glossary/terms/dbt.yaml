@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נגה ששון** (מהנדסת אנליטיקה) הציעה בסקירת ספרינט לכתוב את ה-views של `commissions_serving` כמודלים ב-dbt, כל אחד כ-SELECT עם בדיקות. **מתן ברק** (מהנדס דאטה) שאל על תיעוד ושושלת, והיא הראתה ש-dbt מייצר אותם בעצמו. ההצעה נכנסה ל-backlog כמחקר.'
+example_cast:
+- noga-sasson
+- matan-barak

@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'מערכת הכספים עובדת על SQL Server, וה-View `vw_payments` כתוב ב-T-SQL עם `DATEADD`. **מתן ברק** תרגם אותו לשאילתת חילוץ מול **קרן חזן**, כדי שהקובץ היומי יכלול בדיוק את אותן שורות כמו הדוח שהיא מכירה. בדיקה על חודש אחד נתנה אותו סכום עד האגורה.'
+example_cast:
+- matan-barak
+- keren-hazan

@@ -1,0 +1,30 @@
+id: combobox
+en: Combobox (chosen box)
+he: תיבת בחירה עם חיפוש
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- chosen box
+- autocomplete
+- typeahead
+- searchable select
+- השלמה אוטומטית
+short: 'שדה שמשלב הקלדה ורשימה: מקלידים כדי לצמצם את האפשרויות ובוחרים. הכרחי כשיש מאות ערכים, כמו שמות סוכנויות או מושגים.'
+long: null
+lessons:
+- m81-l2
+see:
+- listbox
+- multi-select
+- debounce
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: יש בפורטל 420 סוכנויות, והסינון בשם סוכנות הפך לתיבת בחירה עם חיפוש אחרי ש**משה ביטון** (מנהל סוכנויות) סיפר שהוא גולל שלוש דקות. **עומרי קפלן** (מפתח Backend) הוסיף נקודת קצה לחיפוש שחוזרת עם עשר התוצאות הראשונות. השינוי הוצג בסקירת הספרינט, ו**משה ביטון** אישר שהחיפוש חוסך לו את הגלילה.
+example_cast:
+- moshe-biton
+- omri-kaplan

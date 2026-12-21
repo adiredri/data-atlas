@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רותם אשכנזי** ביקשה עמלה מצטברת מתחילת השנה לכל סוכן כדי לראות מי חורג מהתקציב. **יונתן רוזן** כתב `SUM(net_commission) OVER (PARTITION BY agent_id ORDER BY pay_period)`, והעמודה צמחה חודש אחרי חודש. בסקירת הספרינט היא סימנה ארבעה סוכנים שחצו את התחזית מוקדם.'
+example_cast:
+- rotem-ashkenazi
+- yonatan-rosen

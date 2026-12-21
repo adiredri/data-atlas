@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בתכנון הספרינט חילקו **מתן ברק** (מהנדס דאטה) ו**נגה ששון** (אנליטיקס אנג''ינר) את המשימה: מתן יטען את `fact_payments` ל-Silver עם בדיקות חוזה, ונגה תבנה מעליו תצוגה עם הגדרת "עמלה נטו". שתי המשימות חיכו זו לזו, ולכן נכנסו לאותו ספרינט עם סדר ברור.'
+example_cast:
+- matan-barak
+- noga-sasson

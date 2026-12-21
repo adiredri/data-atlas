@@ -61,6 +61,15 @@ describe('normalizeProblem', () => {
     expect(() => normalizeProblem({ ...(rest as typeof RAW_17), lang: 'git', git_checks: [] })).toThrow(/git_checks/);
   });
 
+  it('reads a github problem: its own fields, grader flag and a number after the git series', () => {
+    const rest: Partial<typeof RAW_17> = { ...RAW_17 };
+    delete rest.expected;
+    const p = normalizeProblem({ ...(rest as typeof RAW_17), lang: 'git', id: 'github-003', github_setup: '@repo commissions', github_checks: [{ type: 'protection', branch: 'main' }] });
+    expect(p).toMatchObject({ lang: 'git', github: true, number: 103, gitSetup: '@repo commissions' });
+    expect(p.gitChecks).toHaveLength(1);
+    expect(normalizeProblem({ ...(rest as typeof RAW_17), lang: 'git', id: 'git-003', git_setup: 'git init', git_checks: [{ type: 'clean' }] }).github).toBe(false);
+  });
+
   it('keeps the python prelude and epilogue', () => {
     const p = normalizeProblem({ ...RAW_17, lang: 'python', python_prelude: 'X = 1', python_epilogue: 'result = X' });
     expect(p).toMatchObject({ lang: 'python', pythonPrelude: 'X = 1', pythonEpilogue: 'result = X' });

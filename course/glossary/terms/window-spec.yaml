@@ -13,3 +13,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הגדירה ב-`dim_agent_crm` חלון עם `partitionBy(''agent_id'')` ו-`orderBy(''lsn'')`, כדי לספור גרסאות לכל סוכן לפי סדר השינויים במקור. **מתן ברק** (מהנדס דאטה) העיר שבלי `orderBy` המספור היה נותן תוצאה שונה בכל ריצה.'
+example_cast:
+- hadas-levin
+- matan-barak

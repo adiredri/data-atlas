@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: 'בסקירת תכנון על החלפת Policy Admin דרשה **ליאת בן־דוד** (ארכיטקטית דאטה) שכבה אחת שמתרגמת את המבנה של המערכת החדשה אל החוזה `policies.yaml`, כדי ש-Silver ו-Gold לא ירגישו בהחלפה. **נדב אשל** (מנהל הנדסה) הסכים שצוות הבקאנד יחזיק את השכבה, ושמודל הנתונים הישן לא ידלוף לתוך מוצרי הנתונים.'
+example_cast:
+- liat-ben-david
+- nadav-eshel

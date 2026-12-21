@@ -1,0 +1,29 @@
+id: background-job
+en: Background job
+he: משימת רקע
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- background task
+- worker job
+- async job
+- job queue
+short: עבודה שהשרת מבצע אחרי שהבקשה כבר הסתיימה, כמו שליחת מייל או הפקת דוח גדול. המשתמש מקבל תשובה מיידית, והתוצאה מגיעה אחר כך.
+long: null
+lessons:
+- m81-l6
+see:
+- message-broker
+- webhook
+- toast-notification
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: יצירת קובץ ה-Excel של כל העמלות החודשיות לוקחת דקה, ולכן הפורטל מחזיר מייד אישור ושולח הודעה כשהקובץ מוכן. **דניאל עופר** (מהנדס תשתיות ואמינות) מנטר את משך המשימה, ו**עומרי קפלן** (מפתח Backend) הוסיף ניסיון חוזר. המשימה נוספה ל-runbook, וב-stand-up של הבוקר **דניאל עופר** בודק אם הרצת הלילה הסתיימה.
+example_cast:
+- daniel-ofer
+- omri-kaplan

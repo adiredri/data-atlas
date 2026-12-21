@@ -22,3 +22,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**הדס לוין** (מהנדסת דאטה) פתחה את התיקייה `_delta_log` של `fact_payments` וראתה קבצי JSON ממוספרים, אחד לכל כתיבה. **איתן קורן** (מהנדס פלטפורמה) הסביר שהיומן הוא מה שגורם לשינויים להיות אטומיים ושומר על גרסאות לשחזור. בלי היומן הטבלה הייתה אוסף קבצים בלבד. **תמר גולדמן** (CTO) ציינה בסקירת התכנון שהיומן הזה הוא סיבת הבחירה ב-Delta ב-ADR 0001."
+example_cast:
+- eitan-koren
+- hadas-levin
+- tamar-goldman

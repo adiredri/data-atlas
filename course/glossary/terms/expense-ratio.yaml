@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: בבדיקת תרחיש להפחית את עמלת החידוש מ-50% ל-45% חישבה **רותם אשכנזי** (FP&A) שיחס ההוצאות יורד ב-0.4 נקודה. **רון אברהמי** (COO) שאל איך זה ישפיע על שימור הסוכנים, והחלטה נדחתה עד שיהיה נתון על כך.
+example_cast:
+- rotem-ashkenazi
+- ron-avrahami

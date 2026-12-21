@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**גלי צור** (בודקת QA) שאלה למה הבדיקות ב-pytest בונות session בעצמן, בזמן ש-Databricks מספק אחת מוכנה. **הדס לוין** (מהנדסת דאטה) הראתה ב-`get_spark` שמקומית נבנה Spark מקומי עם 8 מחיצות, ובענן נקרא `getOrCreate` בלי לבנות. כך אותו קוד רץ בשני המקומות.'
+example_cast:
+- gali-tzur
+- hadas-levin

@@ -17,3 +17,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בסקירת Pull Request שם **מתן ברק** לב שפונקציה של **הדס לוין** פותחת חיבור ל-API ולא סוגרת אותו כשנזרקת חריגה. הדס עטפה אותה ב-`with`, כך שהחיבור נסגר גם בכישלון. אחרי התיקון לא נשארו חיבורים פתוחים אחרי ריצה שנפלה.'
+example_cast:
+- matan-barak
+- hadas-levin

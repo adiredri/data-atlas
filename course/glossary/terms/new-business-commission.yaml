@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**יונתן רוזן** (אנליסט) שאל למה בחודש מסוים `new_business_commission` של סוכן Gold היה 4,800 ש"ח ו-`renewal_commission` רק 900. **הדס לוין** (מהנדסת דאטה) הסבירה שעמלה על מכירה חדשה גבוהה מעמלת חידוש, ושהחודש הזה היה עמוס במכירות. יונתן הוסיף לדוח פילוח לפי סוג עמלה.'
+example_cast:
+- yonatan-rosen
+- hadas-levin

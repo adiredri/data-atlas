@@ -23,3 +23,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "הדוחות הישנים של הכספים רצים על SQL Server ונכתבים ב-T-SQL, ו**יונתן רוזן** (אנליסט) ביקש מ**גיל נחום** (מפתח BI) להעביר אותם לפלטפורמה. הם מצאו ששתי פונקציות לא קיימות ב-Spark SQL וכתבו אותן מחדש. הדוח הראשון עבר בשלושה ימים. **נועה שפירא** (CFO) קיבלה את הדוח החדש בסקירת הספרינט."
+example_cast:
+- gil-nahum
+- yonatan-rosen
+- noa-shapira

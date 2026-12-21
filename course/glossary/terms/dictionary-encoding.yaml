@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: "בעמודה `payment_status` יש רק ארבעה ערכים שונים על פני 30 מיליון שורות, ו-Parquet שומר אותם כארבעה מספרים קטנים ומילון. **הדס לוין** (מהנדסת דאטה) הראתה ל**איתן קורן** (מהנדס פלטפורמה) שהעמודה תופסת פחות מאחוז מגודל הקובץ. לעמודה כמו `payment_id`, שכל ערך בה שונה, הקידוד הזה לא עוזר. **טלי רגב** (FinOps) הציגה את החיסכון בוועדת ההיגוי."
+example_cast:
+- hadas-levin
+- eitan-koren
+- tali-regev

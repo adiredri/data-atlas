@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: פוליסה שנתית בסך 12,000 ש"ח נחתמה ב-1 באפריל ושולמה מראש. **רותם אשכנזי** (FP&A) הראתה שבסוף יוני הורווחו 3,000 ש"ח בלבד, והשאר עדיין לא. **אבי טל** (בקר) רשם את היתרה בסגירת הרבעון בנפרד מההכנסה.
+example_cast:
+- rotem-ashkenazi
+- avi-tal
