@@ -13,7 +13,8 @@ aliases:
 - nat cat
 short: מודל שמדמה אלפי אירועים גדולים (רעידת אדמה, שיטפון, סערה) ומעריך כמה הפסד כל אחד יגרום לתיק. הבסיס לתמחור ביטוח משנה והון.
 long: null
-lessons: []
+lessons:
+- m19-l8
 see:
 - excess-of-loss
 - risk-based-capital

@@ -1,0 +1,30 @@
+id: ai-guardrails
+en: AI guardrails
+he: מעקות בטיחות ל-AI
+kind: term
+domains:
+- ai-architecture
+- security
+tier: 2
+icon: null
+aliases:
+- layered guardrails
+- AI safety controls
+- בקרות סביב מודל
+short: 'מערך הבקרות שעוטף מערכת AI ולא בדיקה בודדת: סינון קלט, הרשאות לכלים, אימות פלט (סכמה, עובדות, מידע אישי), הגבלת קצב ועלות, אישור אנושי לפעולות רגישות ומתג כיבוי. כל שכבה תופסת כשל אחר ואף אחת לא מספיקה לבדה.'
+long: null
+lessons:
+- m71-l4
+see:
+- guardrail
+- deterministic-control
+- human-in-the-loop
+- ai-gateway
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בעוזר של הסוכנים בנו **אורי שגב** (ארכיטקט פתרונות AI) ו-**דניאל עופר** (SRE) ארבע שכבות: כלי שרשאי לקרוא רק מ-`commissions_serving`, סינון מספרי חשבון בפלט, תקרה של 0.15 שקל לתשובה ומתג כיבוי שכל תורן יכול להפעיל. בתרגיל כבה מסנן הפלט בטעות, והדליפה נחסמה בכל זאת בשכבת ההרשאות.'
+example_cast:
+- ori-segev
+- daniel-ofer

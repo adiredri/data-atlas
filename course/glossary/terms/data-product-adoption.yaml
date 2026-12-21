@@ -13,7 +13,8 @@ aliases:
 - adoption rate of data products
 short: אחוז הצרכנים הפוטנציאליים של מוצר דאטה (דוח, טבלה, API) שמשתמשים בו בפועל בקביעות. מדד ההצלחה האמיתי של צוות דאטה.
 long: null
-lessons: []
+lessons:
+- m66-l7
 see:
 - adoption-rate
 - data-democratization

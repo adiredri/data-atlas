@@ -13,7 +13,8 @@ aliases:
 - שיטת שרשרת הסולם (Chain Ladder)
 short: 'שיטה אקטוארית להערכת התשלומים הסופיים על תביעות: מחשבים את היחס בין התשלומים המצטברים בתקופות עוקבות במשולש ההפסדים, וממשיכים אותם קדימה.'
 long: null
-lessons: []
+lessons:
+- m19-l7
 see:
 - loss-triangle
 - loss-development-factor

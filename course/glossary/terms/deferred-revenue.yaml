@@ -13,7 +13,8 @@ aliases:
 - הכנסות מראש
 short: כסף שהתקבל מלקוח לפני שהחברה סיפקה את השירות. נרשם כהתחייבות, וגדל להכנסה בהדרגה לפי ביצוע השירות.
 long: null
-lessons: []
+lessons:
+- m66-l2
 see:
 - revenue-recognition
 - unearned-premium-reserve
