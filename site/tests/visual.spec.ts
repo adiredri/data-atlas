@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SCHEMES, VIEWPORTS, freezeSticky, hasHorizontalScroll, ready, useLocalFonts, watchViolations } from './helpers';
+import { SCHEMES, VIEWPORTS, freezeSticky, hasHorizontalScroll, pinDailyContent, ready, useLocalFonts, watchViolations } from './helpers';
 
 const BLOCKS = ['shell', 'cards', 'buttons', 'tabs', 'menus', 'modal', 'quiz', 'code', 'status'] as const;
 
@@ -15,6 +15,7 @@ for (const vp of VIEWPORTS) {
         await page.clock.setFixedTime(new Date('2026-12-16T10:00:00'));
         await page.goto('/');
         await ready(page);
+        await pinDailyContent(page);
         await freezeSticky(page);
         // the home dashboard is tall at 1280px and a full-page shot is slow on the CI runner: give it time to settle
         await expect(page).toHaveScreenshot(`home-${vp.name}-${scheme}.png`, { fullPage: true, timeout: 20_000 });

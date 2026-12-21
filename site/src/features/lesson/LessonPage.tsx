@@ -218,7 +218,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
               </Suspense>
             )}
             {!Widget && lesson.widget?.startsWith('sql-') && <SqlLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
-            {!Widget && lesson.widget?.startsWith('py-') && <PyLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
+            {!Widget && (lesson.widget?.startsWith('py-') || lesson.widget === 'spark-sandbox') && <PyLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             {!Widget && (lesson.widget?.startsWith('git-') || lesson.widget?.startsWith('github-')) && <GitLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             <Prose html={s.html} />
           </>

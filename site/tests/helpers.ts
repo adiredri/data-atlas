@@ -43,3 +43,32 @@ export async function freezeSticky(page: Page, { hideFixed = false } = {}) {
   // set through the CSSOM: the page's CSP (correctly) refuses injected <style> elements
   await page.evaluate(() => document.querySelectorAll<HTMLElement>('.sticky').forEach((e) => e.style.setProperty('position', 'static', 'important')));
 }
+
+/**
+ * The home page shows a challenge and a concept of the day that are picked from the arena list and the glossary, so every
+ * content PR changes their text, wrapping and the page height. Swap the text for fixed one-line strings: the layout is
+ * what the baseline checks, not the words, and the baselines then stop drifting whenever problems or terms are added.
+ */
+export async function pinDailyContent(page: Page) {
+  // the challenge and the concept load from two separate files, so their panels appear at different moments: wait for both
+  await page.waitForSelector('#main-content a[href^="/arena/"]');
+  await page.waitForSelector('#main-content a[href^="/term/"]');
+  await page.evaluate(() => {
+    const FIXED_TITLE = 'כותרת קבועה';
+    const FIXED_BLURB = 'תיאור קבוע קצר';
+    const pin = () => {
+      document.querySelectorAll<HTMLElement>('#main-content a[href^="/arena/"], #main-content a[href^="/term/"]').forEach((link) => {
+        link.querySelectorAll<HTMLElement>('b').forEach((b) => {
+          if (b.textContent !== FIXED_TITLE) b.textContent = FIXED_TITLE;
+        });
+        // the term blurb is the clamped span; IsoNode may split its text into child elements, so replace the whole content
+        link.querySelectorAll<HTMLElement>('span[class*="line-clamp"]').forEach((span) => {
+          if (span.textContent !== FIXED_BLURB) span.textContent = FIXED_BLURB;
+        });
+      });
+    };
+    pin();
+    // anything that renders later (a slide, a re-render) is pinned too, so the shot never races the data
+    new MutationObserver(pin).observe(document.querySelector('#main-content')!, { subtree: true, childList: true, characterData: true });
+  });
+}
