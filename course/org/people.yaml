@@ -6,6 +6,8 @@
   bio_he: מנכ״ל החברה, רק לחוויה. מבקש מכל ראש תחום מספר אחד ברור ולא שלושה דוחות שונים.
   learner: true
   portrait: adir.webp
+  dotted_to:
+  - doron-epstein
 - id: noa-shapira
   name_he: נועה שפירא
   role: cfo
@@ -35,6 +37,220 @@
   role: ciso
   reports_to: adir
   bio_he: אחראית על אבטחת המידע. רגועה, מדויקת, ולא אוהבת הפתעות.
+- id: doron-epstein
+  name_he: דורון אפשטיין
+  role: chair-of-the-board
+  reports_to: adir
+  bio_he: יושב ראש הדירקטוריון, מנהל בכיר בעבר בחברות ביטוח. בתרשים הוא מופיע ליד המנכ״ל כי כל התרשים בנוי סביבו, אבל בפועל המנכ״ל כפוף לדירקטוריון. קורא כל חבילה לפני הישיבה.
+- id: naomi-lavi
+  name_he: נעמי לביא
+  role: non-executive-director
+  reports_to: doron-epstein
+  bio_he: דירקטורית חיצונית, מומחית לאקטואריה ולניהול סיכונים. שואלת תמיד איך בודקים שהמספר נכון ולא רק מי חישב אותו.
+- id: amos-rabinovich
+  name_he: עמוס רבינוביץ
+  role: audit-committee-chair
+  reports_to: doron-epstein
+  bio_he: יושב ראש ועדת הביקורת, רואה חשבון בעבר. רגוע, שואל שאלה אחת בכל נושא ומחכה לתשובה עד הסוף.
+- id: meirav-solomon
+  name_he: מירב סולומון
+  role: company-secretary
+  reports_to: doron-epstein
+  bio_he: מזכירת החברה, מארגנת כל ישיבת דירקטוריון. אומרת שהחלטה שלא נכתבה היא החלטה שלא התקבלה.
+- id: omer-halevi
+  name_he: עומר הלוי
+  role: chief-of-staff
+  reports_to: adir
+  bio_he: ראש הלשכה של המנכ״ל, קודם יועץ ניהולי. אוסף מספרים מכולם ושואל מי הבעלים של כל אחד.
+- id: sharon-ben-nun
+  name_he: שרון בן־נון
+  role: cso
+  reports_to: adir
+  bio_he: סמנכ״לית אסטרטגיה, ביצעה בעבר מיזוגים ורכישות. אוהבת תרחישים כתובים בעמוד אחד.
+- id: ella-kadosh
+  name_he: אלה קדוש
+  role: vp-strategy
+  reports_to: sharon-ben-nun
+  bio_he: סגנית נשיא לאסטרטגיה, מובילה צוות של ארבעה אנליסטים. בונה מודלים שאפשר לשחזר ולא רק להציג.
+- id: yaniv-rosenthal
+  name_he: יניב רוזנטל
+  role: vp-corporate-development
+  reports_to: sharon-ben-nun
+  bio_he: סגן נשיא לפיתוח תאגידי, בעל ניסיון בעסקאות ובנקאות השקעות. תמיד מבקש לדעת מה יקרה לנתונים ביום הראשון אחרי החתימה.
+- id: galit-maman
+  name_he: גלית ממן
+  role: head-of-investor-relations
+  reports_to: noa-shapira
+  bio_he: ראשת קשרי משקיעים, עברה מדסק מחקר בבנק השקעות. קוראת כל מצגת כמו משקיעה סקפטית.
+- id: roni-avital
+  name_he: רוני אביטל
+  role: head-of-communications
+  reports_to: adir
+  bio_he: ראשת התקשורת, עיתונאית בעבר. אומרת שהמשפט הראשון בהודעה צריך להיות עובדה אחת מאומתת.
+- id: tahel-menashe
+  name_he: תהל מנשה
+  role: vp-product
+  reports_to: amir-haddad
+  bio_he: סגנית נשיא למוצר, שבע שנים בחברות תוכנה. מתחילה כל ישיבת תעדוף בשאלה איזה מספר ישתנה אם נבנה את זה.
+- id: asaf-baruch
+  name_he: אסף ברוך
+  role: chief-innovation-officer
+  reports_to: adir
+  bio_he: סמנכ״ל חדשנות, ייסד בעבר סטארט־אפ. מסביר שרעיון שלא נבדק מול נתונים הוא עדיין רק רעיון.
+- id: lilach-shimoni
+  name_he: לילך שמעוני
+  role: vp-design
+  reports_to: amir-haddad
+  bio_he: סגנית נשיא לעיצוב, מנהלת מערכת העיצוב של החברה. בודקת כל דשבורד עם משתמש לפני שמאשרת אותו.
+- id: idan-gabay
+  name_he: עידן גבאי
+  role: vp-engineering
+  reports_to: tamar-goldman
+  bio_he: סגן נשיא להנדסה, מנהל ארבעה צוותי פיתוח. אוהב שחרורים קטנים ותכופים ושונא הפתעות בסכימה.
+- id: yahli-kahana
+  name_he: יהלי כהנא
+  role: director-of-engineering
+  reports_to: idan-gabay
+  bio_he: מנהל הנדסה בכיר, מנהל את צוותי הליבה של מערכות העמלות. מחזיק לוח שמראה לאיזה צוות כל תלות.
+- id: ronit-bar
+  name_he: רונית בר
+  role: vp-quality
+  reports_to: idan-gabay
+  bio_he: סגנית נשיא לאיכות, התחילה כבודקת. מאמינה שבדיקה שלא רצה אוטומטית היא בדיקה שתישכח.
+- id: ilan-saban
+  name_he: אילן סבן
+  role: chief-transformation-officer
+  reports_to: adir
+  bio_he: סמנכ״ל טרנספורמציה, הוביל שני מעברי מערכות בחברות אחרות. מתעקש שכל יוזמה תתחיל בקו בסיס כתוב.
+- id: neta-golan
+  name_he: נטע גולן
+  role: vp-delivery
+  reports_to: ilan-saban
+  bio_he: סגנית נשיא לביצוע ומסירה, מובילה את ה-PMO. מנהלת לוח אחד של כל הפרויקטים ומסמנת תלות בכל שורה.
+- id: shirly-wiesel
+  name_he: שירלי ויזל
+  role: cmo
+  reports_to: adir
+  bio_he: סמנכ״לית שיווק, באה מעולם הצרכנות. אומרת שאם אי אפשר למדוד קמפיין, אפשר לפחות לנסח מה היה אמור לקרות.
+- id: aviram-nehemias
+  name_he: אבירם נחמיאס
+  role: vp-sales
+  reports_to: boaz-carmeli
+  bio_he: סגן נשיא למכירות, בן 20 שנה בענף. מכיר את הסוכנים בשמם, ושואל על כל מספר 'מי ממנו הרוויח?'.
+- id: anat-zamir
+  name_he: ענת זמיר
+  role: vp-customer-success
+  reports_to: yuval-arad
+  bio_he: סגנית נשיא להצלחת לקוחות, מנהלת את קליטת הסוכנים. מבקשת לראות את הלקוח לפני שהוא מתקשר.
+- id: yuval-arad
+  name_he: יובל ארד
+  role: chief-customer-officer
+  reports_to: adir
+  bio_he: סמנכ״ל לקוחות, בא מעולם השירות. מקשיב לשיחות מוקלטות כל שבוע ומבקש לראות את אותן תלונות במספרים.
+- id: reuven-peleg
+  name_he: ראובן פלג
+  role: chief-underwriting-officer
+  reports_to: adir
+  bio_he: מנהל חיתום ראשי, עשרים וחמש שנים בענף. רוצה שכל מודל יוכל להסביר החלטה במשפט אחד לסוכן.
+- id: sigal-marom
+  name_he: סיגל מרום
+  role: chief-claims-officer
+  reports_to: adir
+  bio_he: מנהלת תביעות ראשית, התחילה כשמאית. אומרת שמהירות בלי הגינות היא רק עוד סוג של מחיר.
+- id: boaz-carmeli
+  name_he: בועז כרמלי
+  role: general-manager-business-line
+  reports_to: adir
+  bio_he: מנהל קו עסק רכב ורכוש. מנהל מספר אחד בתחום, ושואל בכל ישיבה אם המספר מגיע מהכספים.
+- id: haim-ohayon
+  name_he: חיים אוחיון
+  role: vp-agency-distribution
+  reports_to: boaz-carmeli
+  bio_he: סגן נשיא להפצה, מכיר מאות סוכנים אישית. מבקש שכל סוכן יראה את החישוב שלו בעמוד אחד.
+- id: dafna-elbaz
+  name_he: דפנה אלבז
+  role: vp-customer-service
+  reports_to: yuval-arad
+  bio_he: סגנית נשיא לשירות לקוחות, מנהלת מוקד של 80 נציגים. קוראת כל בוקר את חמש הפניות הנפוצות ביותר.
+- id: orit-gross
+  name_he: אורית גרוס
+  role: chief-actuary
+  reports_to: adir
+  bio_he: אקטוארית ראשית, דוקטור לסטטיסטיקה. מבקשת תאריך לכל נתון ולא מקבלת 'עדכנו אתמול'.
+  dotted_to:
+  - noa-shapira
+- id: moti-sagi
+  name_he: מוטי שגיא
+  role: vp-finance
+  reports_to: noa-shapira
+  bio_he: סגן נשיא לכספים, מנהל את הסגירה החודשית. אוהב כשפער מגיע עם שם של בעלים ותאריך.
+- id: ofir-bar-lev
+  name_he: אופיר בר־לב
+  role: treasurer
+  reports_to: noa-shapira
+  bio_he: גזבר החברה, בודק כל בוקר את התזרים לפני שמישהו אחר מגיע. שונא תשלום שיצא ולא ברור למה.
+- id: giora-almog
+  name_he: גיורא אלמוג
+  role: chief-investment-officer
+  reports_to: noa-shapira
+  bio_he: מנהל ההשקעות הראשי, שנים בניהול תיקים. מבקש תמיד לדעת מה קרה לנתון שלא הגיע בבוקר.
+- id: moran-haimovich
+  name_he: מורן חיימוביץ
+  role: head-of-pricing
+  reports_to: orit-gross
+  bio_he: ראשת התמחור, אקטוארית במקור. כותבת לכל שינוי מחיר פסקה על מי עלול להיפגע ממנו.
+- id: amit-zohar
+  name_he: עמית זוהר
+  role: head-of-reinsurance
+  reports_to: orit-gross
+  bio_he: ראש ביטוח משנה, כותב כל דוח למבטחי משנה כאילו מישהו יבדוק כל שורה. כי אכן יבדוק.
+  dotted_to:
+  - yotam-karni
+- id: shlomi-dahan
+  name_he: שלומי דהן
+  role: chief-procurement-officer
+  reports_to: noa-shapira
+  bio_he: סמנכ״ל רכש, מנהל משא ומתן קשוח ומבקש תמיד סעיף יציאה. אומר שחוזה שלא כתוב בו איך יוצאים ממנו הוא חוזה חד־כיווני.
+- id: vered-nagar
+  name_he: ורד נגר
+  role: chro
+  reports_to: adir
+  bio_he: סמנכ״לית משאבי אנוש, מובילה את תהליך הערכת הביצועים. אומרת שדאטה על אנשים הוא דאטה על אנשים קודם כול.
+- id: tal-maimon
+  name_he: טל מימון
+  role: vp-people
+  reports_to: vered-nagar
+  bio_he: סגנית נשיא לאנשים, מנהלת את צוות הגיוס והקליטה. אוהבת לוח אחד של כל המשרות הפתוחות.
+- id: ronen-shachar
+  name_he: רונן שחר
+  role: clo
+  reports_to: adir
+  bio_he: 'היועץ המשפטי הראשי, מומחה לרגולציה פיננסית. מבקש מכולם שאלה אחת לפני שמתחילים: איזה נתונים נוגעים בזה.'
+- id: ilana-blum
+  name_he: אילנה בלום
+  role: cco
+  reports_to: ronen-shachar
+  bio_he: ממונת ציות ראשית, אחרי עשר שנים ברשות פיקוח. מצפה שכל דוח יעמוד בבדיקה כאילו הרגולטור כבר קורא אותו.
+- id: yotam-karni
+  name_he: יותם קרני
+  role: cro
+  reports_to: adir
+  bio_he: מנהל הסיכונים הראשי, מתמטיקאי במקור. שואל לכל מודל מה יקרה ביום שהוא טועה.
+- id: morit-shalev
+  name_he: מורית שלו
+  role: head-of-esg
+  reports_to: yotam-karni
+  bio_he: 'ראשת ה-ESG, באה מעולם הקיימות התאגידית. שואלת על כל מדד: מי יבדוק אותו בעוד שנה?'
+- id: nissim-buzaglo
+  name_he: ניסים בוזגלו
+  role: vp-it-infrastructure
+  reports_to: tamar-goldman
+  bio_he: סגן נשיא לתשתיות IT, 25 שנה בתחום. שואל על כל שינוי מה קורה אם צריך לחזור אחורה.
+- id: hilit-shacham
+  name_he: הילית שחם
+  role: vp-enterprise-applications
+  reports_to: tamar-goldman
+  bio_he: סגנית נשיא למערכות ארגוניות, מובילה את שדרוג מערכת העמלות. אוספת מראש כל שדה שדאטה מסתמך עליו.
 - id: ido-malka
   name_he: עידו מלכה
   role: head-of-data
@@ -117,7 +333,7 @@
 - id: avi-tal
   name_he: אבי טל
   role: controller
-  reports_to: noa-shapira
+  reports_to: moti-sagi
   bio_he: אחראי על סגירת החודש והדוחות הכספיים. סבלנות גדולה להתאמות.
 - id: keren-hazan
   name_he: קרן חזן
@@ -127,7 +343,7 @@
 - id: nir-ben-ami
   name_he: ניר בן־עמי
   role: procurement
-  reports_to: noa-shapira
+  reports_to: shlomi-dahan
   bio_he: מנהל הצעות מחיר וחוזי ספקים. מבקש תמיד לראות חלופה.
 - id: tali-regev
   name_he: טלי רגב
@@ -137,7 +353,7 @@
 - id: alon-dagan
   name_he: אלון דגן
   role: pmo
-  reports_to: ron-avrahami
+  reports_to: neta-golan
   bio_he: מנהל את משרד הפרויקטים. רואה את כל התלויות בין הצוותים.
 - id: orly-sharabi
   name_he: אורלי שרעבי
@@ -157,32 +373,32 @@
 - id: moshe-biton
   name_he: משה ביטון
   role: agency-manager
-  reports_to: ron-avrahami
+  reports_to: haim-ohayon
   bio_he: מנהל את רשת הסוכנויות. הלקוח הנלהב ביותר של דוח הדירוג.
 - id: sivan-amar
   name_he: סיוון עמר
   role: account-executive
-  reports_to: moshe-biton
+  reports_to: aviram-nehemias
   bio_he: מנהלת קשר עם סוכנויות גדולות ומקבלת מהן שאלות על עמלות.
 - id: yarden-mor
   name_he: ירדן מור
   role: customer-success
-  reports_to: moshe-biton
+  reports_to: anat-zamir
   bio_he: דואג לכך שסוכנים יצליחו להשתמש במערכות ולהבין את הדוחות.
 - id: hila-friedman
   name_he: הילה פרידמן
   role: support-agent
-  reports_to: moshe-biton
+  reports_to: dafna-elbaz
   bio_he: עונה לפניות סוכנים. מזהה ראשונה כשמשהו בנתונים נראה מוזר.
 - id: oren-sabag
   name_he: אורן סבג
   role: marketing-manager
-  reports_to: ron-avrahami
+  reports_to: shirly-wiesel
   bio_he: מנהל קמפיינים לאיתור סוכנים חדשים ומודד כל אחד מהם.
 - id: nadav-eshel
   name_he: נדב אשל
   role: engineering-manager
-  reports_to: tamar-goldman
+  reports_to: yahli-kahana
   bio_he: מנהל את צוותי הפיתוח. מגן על זמן הצוות מפני בקשות פתאומיות.
 - id: reut-alfasi
   name_he: רעות אלפסי
@@ -217,7 +433,7 @@
 - id: hagit-nissim
   name_he: חגית ניסים
   role: it-manager
-  reports_to: tamar-goldman
+  reports_to: nissim-buzaglo
   bio_he: מנהלת את תשתיות המשרד והגישה של העובדים.
 - id: sagi-amsalem
   name_he: שגיא אמסלם
@@ -239,27 +455,27 @@
 - id: michal-ron
   name_he: מיכל רון
   role: product-manager
-  reports_to: amir-haddad
+  reports_to: tahel-menashe
   bio_he: מנהלת את מוצר הסוכנים. מקבלת דרישות מכל כיוון ומחליטה מה קודם.
 - id: elad-dror
   name_he: אלעד דרור
   role: product-designer
-  reports_to: amir-haddad
+  reports_to: lilach-shimoni
   bio_he: מעצב את חוויית הסוכן. מבקש לראות איך אנשים באמת משתמשים בדוח.
 - id: shir-amit
   name_he: שיר עמית
   role: ux-researcher
-  reports_to: amir-haddad
+  reports_to: lilach-shimoni
   bio_he: מראיינת משתמשים ומגלה מה הם באמת צריכים, לא רק מה הם מבקשים.
 - id: yuval-navon
   name_he: יובל נבון
   role: business-analyst
-  reports_to: amir-haddad
+  reports_to: tahel-menashe
   bio_he: כותב אפיונים ומגדיר דרישות. הגשר בין השטח לצוות הדאטה.
 - id: shira-alon
   name_he: שירה אלון
   role: legal-counsel
-  reports_to: adir
+  reports_to: ronen-shachar
   bio_he: היועצת המשפטית. קוראת חוזים ורגולציה, ושואלת מה קורה אם מישהו יתלונן.
 - id: hen-avital
   name_he: חן אביטל
@@ -269,7 +485,7 @@
 - id: liron-shamir
   name_he: לירון שמיר
   role: compliance-officer
-  reports_to: shira-alon
+  reports_to: ilana-blum
   bio_he: אחראית לעמידה בדרישות הרגולטור והדיווח אליו.
 - id: yoram-eliyahu
   name_he: יורם אליהו
@@ -277,9 +493,9 @@
   reports_to: adir
   bio_he: מבקר פנים. בודק שהבקרות אכן פועלות ולא רק כתובות.
   dotted_to:
-  - noa-shapira
+  - amos-rabinovich
 - id: hila-peretz
   name_he: הילה פרץ
   role: hr-talent
-  reports_to: adir
+  reports_to: vered-nagar
   bio_he: מגייסת ומלווה את הצוותים. שואלת תמיד איך נראה תפקיד הדאטה בעוד שנה.
