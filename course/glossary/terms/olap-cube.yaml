@@ -7,7 +7,6 @@ domains:
 tier: 3
 icon: null
 aliases:
-- cube
 - SSAS
 - olap_cube
 short: מבנה מוכן מראש של מדדים לפי ממדים, שמאפשר חיתוך ופירוט מהיר. הרעיון חי היום במודל סמנטי של Power

@@ -8,7 +8,6 @@ tier: 2
 icon: null
 aliases:
 - רווח תפעולי לפני פחת
-- operating profit
 short: רווח לפני ריבית, מס, פחת והפחתות. מדד נפוץ לרווחיות תפעולית וליחס שוויים של חברות.
 long: null
 lessons:

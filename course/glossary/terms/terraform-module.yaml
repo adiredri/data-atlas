@@ -7,7 +7,6 @@ domains:
 tier: 2
 icon: null
 aliases:
-- module
 - terraform modules
 - מודול terraform
 short: תיקייה של קוד Terraform שמקבלת משתנים ומחזירה outputs, כדי להשתמש באותה תבנית כמה פעמים. נקראת עם `source`, ואפשר להצמיד אותה לגרסה ולבדוק אותה בנפרד.

@@ -64,6 +64,11 @@ def test_anatomy_requires_all_ten_sections(sandbox):
     assert any("Missing" in e and "מצא את הבאג" in e for e in sandbox.errors("anatomy"))
 
 
+def test_anatomy_requires_the_simpler_marker_the_site_looks_for(sandbox):
+    sandbox.replace(LESSON, "**תסביר יותר פשוט.**", "**הסבר פשוט יותר.**")
+    assert any("תסביר יותר פשוט" in e for e in sandbox.errors("anatomy"))
+
+
 def test_anatomy_rejects_wrong_order(sandbox):
     text = sandbox.read(LESSON)
     a, b = "## מונחים", "## בתוך הקוד"

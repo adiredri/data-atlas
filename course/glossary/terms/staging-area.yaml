@@ -7,10 +7,8 @@ domains:
 tier: 2
 icon: null
 aliases:
-- index
 - staging
 - stage
-- אינדקס
 - staging_area
 short: הרשימה של מה שייכנס ל-commit הבא. מוסיפים אליה עם git add, ובוחרים בכך אילו שינויים ייכנסו.
 long: null

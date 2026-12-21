@@ -8,7 +8,6 @@ tier: 3
 icon: huggingface
 aliases:
 - huggingface
-- transformers
 - hugging_face
 short: מרכז מודלים ומערכי נתונים פתוחים, וספריית transformers. נקודת המפגש העיקרית לשימוש במודלי שפה בקוד
   פתוח.

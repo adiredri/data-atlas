@@ -9,7 +9,6 @@ tier: 2
 icon: null
 aliases:
 - data bug
-- incident
 short: 'מצב שבו נתונים שגויים הגיעו לצרכנים. מטופל כמו תקלת מערכת: זיהוי, תקשורת, תיקון ותחקיר.'
 long: null
 lessons:

@@ -7,7 +7,6 @@ domains:
 tier: 2
 icon: null
 aliases:
-- producer
 - kafka producer
 - produce
 - flush

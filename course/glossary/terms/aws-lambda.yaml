@@ -7,8 +7,7 @@ domains:
 - processing
 tier: 2
 icon: null
-aliases:
-- lambda
+aliases: []
 short: פונקציה ללא שרת ב-AWS שרצה בתגובה לאירוע, כמו הגעת קובץ ל-S3. משלמים לפי הרצה.
 long: null
 lessons:

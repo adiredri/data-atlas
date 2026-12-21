@@ -6,8 +6,7 @@ domains:
 - streaming
 tier: 2
 icon: null
-aliases:
-- snapshot
+aliases: []
 short: קריאה של כל הטבלה כשה-connector של CDC מתחיל לראשונה, לפני המעבר לקריאת היומן. האירועים מסומנים op=r.
 long: null
 lessons:

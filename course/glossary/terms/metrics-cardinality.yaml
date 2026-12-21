@@ -7,9 +7,7 @@ domains:
 tier: 2
 icon: null
 aliases:
-- cardinality
 - high cardinality
-- קרדינליות
 - metrics_cardinality
 - series cardinality
 short: מספר הצירופים הייחודיים של ערכי תוויות (labels) במדד אחד. כל צירוף הוא סדרת זמן נפרדת, ולכן תווית כמו user_id יכולה להפוך מדד אחד למיליוני סדרות ולפוצץ זיכרון ועלות.

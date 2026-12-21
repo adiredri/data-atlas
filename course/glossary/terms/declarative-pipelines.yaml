@@ -10,7 +10,6 @@ icon: null
 aliases:
 - LDP
 - SDP
-- DLT
 - Delta Live Tables
 - lakeflow pipelines
 - declarative_pipelines

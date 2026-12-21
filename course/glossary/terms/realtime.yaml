@@ -11,9 +11,7 @@ aliases:
 - websocket
 - websockets
 - ws
-- push
 - realtime
-- polling
 - זמן אמת
 short: 'WebSocket הוא חיבור פתוח בין דפדפן לשרת שמאפשר לשרת לדחוף עדכונים מיד, בלי שהדפדפן ישאל כל הזמן.
   באתר: הודעות שיחה והתראות מגיעות כך דרך Supabase Realtime.'

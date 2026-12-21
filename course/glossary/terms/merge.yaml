@@ -9,8 +9,6 @@ tier: 1
 icon: null
 aliases:
 - MERGE INTO
-- upsert
-- upserts
 short: פקודה אחת שמעדכנת, מוחקת ומוסיפה שורות לפי התאמה למפתח, בטרנזקציה אחת.
 long: library/merge.md
 lessons:

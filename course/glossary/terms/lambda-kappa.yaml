@@ -8,7 +8,6 @@ domains:
 tier: 3
 icon: null
 aliases:
-- lambda
 - kappa
 - lambda_kappa
 short: Lambda מריצה נתיב batch ונתיב streaming במקביל. Kappa מבוססת על נתיב streaming אחד שאפשר להריץ
