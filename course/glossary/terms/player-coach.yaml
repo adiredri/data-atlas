@@ -1,0 +1,26 @@
+id: player-coach
+en: Player-coach
+he: מנהל שחקן (Player-coach)
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 3
+icon: null
+aliases: []
+short: מנהל שממשיך לבצע עבודה מקצועית בעצמו לצד ניהול הצוות. טוב בצוותים קטנים, אבל דורש לבחור מה לא עושים.
+long: null
+example: '**ניר בן־עמי** (רכש) מנהל שני עובדים, ובתקופות עומס הוא עדיין מטפל בעצמו בבקשות רכש. **נועה שפירא** (סמנכ"לית כספים) ביקשה ממנו ב-1:1 להגדיר אילו שלוש משימות הוא מוריד מהשולחן, כדי להשאיר שעה ביום לניהול הצוות.'
+example_cast:
+- nir-ben-ami
+- noa-shapira
+lessons:
+- m18-l4
+see:
+- tech-lead-manager
+- engineering-manager
+- individual-contributor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
