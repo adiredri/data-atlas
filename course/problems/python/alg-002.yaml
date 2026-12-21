@@ -1,0 +1,56 @@
+id: alg-002
+lang: python
+title_he: איזה קצב גידול זה?
+difficulty: medium
+topics:
+- time-complexity
+- big-o
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def growth_label(steps_n, steps_2n):
+      ...
+python_epilogue: |
+  cases = [(1000, 1010), (1000, 2000), (1000, 2100), (1000, 4000), (1000, 8200), (1000, 1000000)]
+  result = [growth_label(a, b) for a, b in cases]
+prompt: 'מדדו את מספר הצעדים של אלגוריתם על קלט בגודל n (`steps_n`) ועל קלט בגודל 2n (`steps_2n`). כתבו
+  `growth_label` שמחזירה לפי היחס `steps_2n / steps_n`: פחות מ-1.3 "O(1)", מ-1.3 עד 2.5 "O(n)", מ-2.5
+  עד 5 "O(n^2)", מ-5 עד 12 "O(n^3)", ומעל זה "exponential".'
+hints:
+- מחשבים `ratio = steps_2n / steps_n` ובודקים באיזה טווח הוא נופל.
+- 'הטווחים עולים בסדר: קבוע, ליניארי, ריבועי, מעוקב, מעריכי.'
+- סדרת `if` עם `ratio < גבול` בסדר עולה מספיקה, והאחרון הוא `exponential`.
+solution: |
+  def growth_label(steps_n, steps_2n):
+      ratio = steps_2n / steps_n
+      if ratio < 1.3:
+          return "O(1)"
+      if ratio < 2.5:
+          return "O(n)"
+      if ratio < 5:
+          return "O(n^2)"
+      if ratio < 12:
+          return "O(n^3)"
+      return "exponential"
+expected:
+  columns:
+  - value
+  rows:
+  - - O(1)
+  - - O(n)
+  - - O(n)
+  - - O(n^2)
+  - - O(n^3)
+  - - exponential
+compare:
+  mode: ordered
+explanation: כשמכפילים את הקלט, אלגוריתם `O(n)` מכפיל את הצעדים, `O(n^2)` מכפיל פי ארבעה, `O(n^3)` פי
+  שמונה, ואלגוריתם מעריכי מעלה את הצעדים בריבוע. מדידה בגדלים שונים היא הדרך לאשר השערה על סיבוכיות, אבל
+  היא חייבת להיעשות על כמה גדלים כי רעש ב-n קטן מטעה.
+interviewer_checks: בודקים שהמועמד קושר יחס גידול לסיבוכיות, ומציין שמדידה אחת אינה הוכחה.
+lessons:
+- m60-l1
+verified: '2026-12-21'
+status: ready

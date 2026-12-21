@@ -1,0 +1,76 @@
+id: alg-033
+lang: python
+title_he: התאמה בין שתי רשימות ממוינות של תשלומים
+difficulty: medium
+topics:
+- two-pointers
+- reconciliation
+- sort-merge-join
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def reconcile_sorted(left, right):
+      ...
+python_epilogue: |
+  left = [1001, 1002, 1004, 1007, 1009]
+  right = [1002, 1003, 1004, 1008, 1009, 1010]
+  result = reconcile_sorted(left, right)
+prompt: 'שתי רשימות ממוינות וחסרות כפילויות של מזהי תשלום: `left` ממערכת אחת ו-`right` מהבנק. כתבו `reconcile_sorted(left,
+  right)` שמחזירה רשימת מילונים `{"id": ..., "side": ...}` לפי סדר המזהים, כאשר `side` הוא `"both"`, `"left_only"`
+  או `"right_only"`. הפתרון צריך לעבור פעם אחת על כל רשימה (`O(n + m)`).'
+hints:
+- אותם שני מצביעים כמו במיזוג.
+- 'אם שני האיברים שווים: `both` ומקדמים את שניהם.'
+- 'אם השמאלי קטן: `left_only` ומקדמים אותו. אם הימני קטן: `right_only`. בסוף מוסיפים את השאריות.'
+solution: |
+  def reconcile_sorted(left, right):
+      out = []
+      i = j = 0
+      while i < len(left) and j < len(right):
+          if left[i] == right[j]:
+              out.append({"id": left[i], "side": "both"})
+              i += 1
+              j += 1
+          elif left[i] < right[j]:
+              out.append({"id": left[i], "side": "left_only"})
+              i += 1
+          else:
+              out.append({"id": right[j], "side": "right_only"})
+              j += 1
+      out.extend({"id": x, "side": "left_only"} for x in left[i:])
+      out.extend({"id": x, "side": "right_only"} for x in right[j:])
+      return out
+expected:
+  columns:
+  - id
+  - side
+  rows:
+  - - 1001
+    - left_only
+  - - 1002
+    - both
+  - - 1003
+    - right_only
+  - - 1004
+    - both
+  - - 1007
+    - left_only
+  - - 1008
+    - right_only
+  - - 1009
+    - both
+  - - 1010
+    - right_only
+compare:
+  mode: ordered
+explanation: 'זה `FULL OUTER JOIN` על מפתח, במימוש של מיזוג: `O(n + m)` זמן וללא טבלת גיבוב, בתנאי שהקלט
+  כבר ממוין. אם הקלט אינו ממוין, מילון או קבוצה נותנים `O(n + m)` עם זיכרון נוסף. זה גם מה ש-`sort-merge
+  join` ב-Spark עושה אחרי ערבוב ומיון. עם כפילויות צריך לטפל בקבוצות של מפתחות שווים.'
+interviewer_checks: בודקים שהמועמד קושר את האלגוריתם ל-`full outer join` ושואל על כפילויות ועל קלט שאינו
+  ממוין.
+lessons:
+- m60-l5
+verified: '2026-12-21'
+status: ready

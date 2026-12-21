@@ -1,6 +1,7 @@
 id: m60
 order: 135
 stage: entry
+academy: python
 coverage: theory
 title_he: אלגוריתמים, מבני נתונים וסיבוכיות לראיונות
 title_en: Algorithms, data structures and complexity for interviews

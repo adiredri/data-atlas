@@ -1,0 +1,78 @@
+id: alg-060
+lang: python
+title_he: מרחק עריכה בין שתי מחרוזות
+difficulty: hard
+topics:
+- dynamic-programming
+- string-function
+- space-complexity
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def edit_distance(a, b):
+      ...
+python_epilogue: |
+  pairs = [("kitten", "sitting"), ("", "abc"), ("abc", ""), ("same", "same"), ("flaw", "lawn"), ("Intention", "Execution"), ("a", "b")]
+  result = [{"a": a, "b": b, "distance": edit_distance(a, b)} for a, b in pairs]
+prompt: מרחק עריכה (Levenshtein) בין שתי מחרוזות הוא המספר הקטן ביותר של פעולות הוספת תו, מחיקת תו או
+  החלפת תו שנדרש כדי להפוך את `a` ל-`b`. כתבו `edit_distance(a, b)` ב-`O(len(a) * len(b))` זמן. היעד הוא
+  להשתמש ב-`O(min(len(a), len(b)))` זיכרון בעזרת שורה אחת בלבד מהטבלה.
+hints:
+- '`dp[i][j]` הוא המרחק בין `i` התווים הראשונים של `a` לבין `j` הראשונים של `b`. `dp[i][0] = i` ו-`dp[0][j]
+  = j`.'
+- אם התווים שווים, `dp[i][j] = dp[i-1][j-1]`. אחרת `1 + min(החלפה, מחיקה, הוספה)`.
+- כל שורה תלויה רק בקודמת, ולכן שומרים שתי שורות (או שורה אחת עם משתנה עזר).
+solution: |
+  def edit_distance(a, b):
+      if len(b) > len(a):
+          a, b = b, a
+      prev = list(range(len(b) + 1))
+      for i, ca in enumerate(a, 1):
+          cur = [i] + [0] * len(b)
+          for j, cb in enumerate(b, 1):
+              if ca == cb:
+                  cur[j] = prev[j - 1]
+              else:
+                  cur[j] = 1 + min(prev[j - 1], prev[j], cur[j - 1])
+          prev = cur
+      return prev[-1]
+expected:
+  columns:
+  - a
+  - b
+  - distance
+  rows:
+  - - kitten
+    - sitting
+    - 3
+  - - ''
+    - abc
+    - 3
+  - - abc
+    - ''
+    - 3
+  - - same
+    - same
+    - 0
+  - - flaw
+    - lawn
+    - 2
+  - - Intention
+    - Execution
+    - 5
+  - - a
+    - b
+    - 1
+compare:
+  mode: ordered
+explanation: 'הטבלה המלאה עולה `O(m * n)` זיכרון, ושורה אחת עולה `O(min(m, n))`. המרחק סימטרי, ולכן אפשר
+  להחליף כך שהמחרוזת הקצרה היא העמודות. השימושים: התאמה מטושטשת של שמות (entity resolution), תיקון שגיאות
+  הקלדה ובדיקת דמיון בין מזהים. עבור מחרוזות ארוכות מאוד ו-`n` גדול מחפשים הפחתה (חסימה לפי קידומת, `soundex`)
+  לפני ההשוואה המלאה.'
+interviewer_checks: בודקים שהמועמד מגדיר תת-בעיה ונוסחת מעבר, מקצץ זיכרון לשורה, ומקשר ל-entity resolution.
+lessons:
+- m60-l10
+verified: '2026-12-21'
+status: ready

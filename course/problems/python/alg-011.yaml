@@ -1,0 +1,49 @@
+id: alg-011
+lang: python
+title_he: הרצף הרווחי ביותר של ימים
+difficulty: hard
+topics:
+- time-complexity
+- dynamic-programming
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def best_streak(daily_net):
+      ...
+python_epilogue: |
+  cases = [[-2, 1, -3, 4, -1, 2, 1, -5, 4], [-3, -1, -2], [5], [1, 2, 3], [3, -1, 2, -5, 4]]
+  result = [best_streak(c) for c in cases]
+prompt: ברשימה של סכומים נטו יומיים, מצאו את סכום הרצף הרציף (לפחות יום אחד) עם הסכום הגבוה ביותר. כתבו
+  `best_streak(daily_net)` בזמן `O(n)` ו-`O(1)` זיכרון. אם כל הערכים שליליים, התשובה היא הערך הגדול ביותר.
+hints:
+- 'לכל יום שואלים: לצרף אותו לרצף הקודם או להתחיל רצף חדש?'
+- '`cur = max(x, cur + x)` מחזיק את הסכום הטוב ביותר שמסתיים כאן.'
+- מעדכנים `best = max(best, cur)` בכל צעד. מתחילים עם האיבר הראשון, לא עם 0.
+solution: |
+  def best_streak(daily_net):
+      best = cur = daily_net[0]
+      for x in daily_net[1:]:
+          cur = max(x, cur + x)
+          best = max(best, cur)
+      return best
+expected:
+  columns:
+  - value
+  rows:
+  - - 6
+  - - -1
+  - - 5
+  - - 6
+  - - 4
+compare:
+  mode: ordered
+explanation: 'זה אלגוריתם Kadane: אם הסכום המצטבר לפני היום שלילי, עדיף להתחיל מחדש. התחלה עם 0 במקום
+  האיבר הראשון שוברת את המקרה שבו כולם שליליים ומחזירה 0. זו בעיה בסיסית של תכנות דינמי חד-ממדי: `cur`
+  תלוי רק בקודמו.'
+interviewer_checks: בודקים שהמועמד כותב את הנוסחה, מטפל בקלט שכולו שלילי, ומציין `O(n)` ו-`O(1)`.
+lessons:
+- m60-l2
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,55 @@
+id: alg-017
+lang: python
+title_he: כמה תת-מערכים מסתכמים ל-k
+difficulty: hard
+topics:
+- hash-table
+- running-total
+- time-complexity
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def count_subarrays(values, k):
+      ...
+python_epilogue: |
+  cases = [([1, 1, 1], 2), ([1, 2, 3], 3), ([3, -3, 3, -3], 0), ([], 0), ([5], 5), ([1, -1, 1, -1, 1], 0)]
+  result = [count_subarrays(v, k) for v, k in cases]
+prompt: כתבו `count_subarrays(values, k)` שמחזירה כמה תת-מערכים רצופים (לא ריקים) מסתכמים בדיוק ל-`k`.
+  הערכים יכולים להיות גם שליליים, ולכן שני מצביעים לא יעבדו. היעד הוא `O(n)`.
+hints:
+- סכום תת-מערך הוא ההפרש בין שני סכומים מצטברים.
+- בכל נקודה, כמה פעמים ראינו סכום מצטבר ששווה ל-`running - k`?
+- 'שומרים מילון ספירה של סכומים מצטברים ומתחילים אותו עם `{0: 1}` בשביל תת-מערכים שמתחילים בהתחלה.'
+solution: |
+  def count_subarrays(values, k):
+      seen = {0: 1}
+      running = 0
+      total = 0
+      for x in values:
+          running += x
+          total += seen.get(running - k, 0)
+          seen[running] = seen.get(running, 0) + 1
+      return total
+expected:
+  columns:
+  - value
+  rows:
+  - - 2
+  - - 2
+  - - 4
+  - - 0
+  - - 1
+  - - 6
+compare:
+  mode: ordered
+explanation: 'תת-מערך שמסתיים בנקודה `i` ומסתכם ל-`k` קיים לכל סכום מצטבר קודם שערכו `running - k`. מילון
+  הספירה נותן את המספר ב-`O(1)`, ולכן הכל `O(n)` זמן ו-`O(n)` זיכרון. השכחה של `{0: 1}` מפספסת את כל התת-מערכים
+  שמתחילים באינדקס 0. עם `k = 0` ו-ערכים שליליים יש כמה תשובות חופפות, ולכן ספירה ולא קבוצה.'
+interviewer_checks: 'בודקים שהמועמד מבין למה חלון נע לא עובד עם ערכים שליליים, ומגיע לסכום מצטבר עם מילון.
+  מקרה הקצה הנפוץ: `{0: 1}`.'
+lessons:
+- m60-l3
+verified: '2026-12-21'
+status: ready

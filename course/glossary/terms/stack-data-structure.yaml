@@ -1,0 +1,32 @@
+id: stack-data-structure
+en: Stack
+he: מחסנית
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- stack
+- LIFO
+- call stack
+- מחסנית קריאות
+short: אוסף שמוסיפים לו ושולפים ממנו רק בקצה אחד, והאחרון שנכנס הוא הראשון שיוצא (LIFO). ב-Python משתמשים ברשימה
+  עם `append` ו-`pop`.
+long: null
+lessons:
+- m60-l6
+see:
+- queue-data-structure
+- recursion
+- python-list
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עומרי קפלן** (מהנדס Backend) כתב בדיקה לנוסחת עמלה שמגיעה כטקסט כמו `(base + (bonus * 0.5))`. הוא עובר
+  על התווים ושומר סוגריים פותחים במחסנית, וכל סוגר סוגר מוציא את האחרון שנפתח. **רעות אלפסי** (Tech Lead) ביקשה
+  בסקירת הקוד שמחסנית ריקה בסוף תהיה תנאי להצלחה, כדי לתפוס סוגר שלא נסגר.'
+example_cast:
+- omri-kaplan
+- reut-alfasi

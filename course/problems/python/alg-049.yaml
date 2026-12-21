@@ -1,0 +1,61 @@
+id: alg-049
+lang: python
+title_he: האם זה עץ חיפוש בינארי
+difficulty: medium
+topics:
+- binary-tree
+- recursion
+- tree-traversal
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def is_valid_bst(tree):
+      ...
+python_epilogue: |
+  good = (8, (3, (1, None, None), (6, None, None)), (10, None, (14, None, None)))
+  bad_deep = (8, (3, (1, None, None), (9, None, None)), (10, None, None))
+  dup = (2, (2, None, None), None)
+  cases = [None, (5, None, None), good, bad_deep, dup, (2, (1, None, None), (3, None, None))]
+  result = [str(is_valid_bst(c)) for c in cases]
+prompt: 'עץ חיפוש בינארי תקין: לכל צומת, כל הערכים בתת-העץ השמאלי קטנים ממנו ממש, וכל הערכים בימני גדולים
+  ממנו ממש (בלי כפילויות). כתבו `is_valid_bst(tree)` (עץ כשלשות `(value, left, right)`). עץ ריק תקין.
+  התוצאות מוצגות כטקסט.'
+hints:
+- 'בדיקה מקומית של ילד מול אב אינה מספיקה: ערך עמוק יכול להפר גבול של אב רחוק.'
+- מעבירים בקריאה הרקורסיבית טווח `(low, high)` שהערך חייב להיות בתוכו, בגבולות פתוחים.
+- בירידה שמאלה `high` הופך לערך הצומת, ובירידה ימינה `low`.
+solution: |
+  def is_valid_bst(tree):
+      def check(node, low, high):
+          if node is None:
+              return True
+          value, left, right = node
+          if low is not None and value <= low:
+              return False
+          if high is not None and value >= high:
+              return False
+          return check(left, low, value) and check(right, value, high)
+
+      return check(tree, None, None)
+expected:
+  columns:
+  - value
+  rows:
+  - - 'True'
+  - - 'True'
+  - - 'True'
+  - - 'False'
+  - - 'False'
+  - - 'True'
+compare:
+  mode: ordered
+explanation: '`O(n)` זמן ו-`O(h)` זיכרון. הטעות הנפוצה: להשוות רק לאב הישיר, ולכן העץ `bad_deep` (הערך
+  9 בצד שמאל של 8) נראה תקין. חלופה: סריקה inorder צריכה להיות עולה ממש. הגבולות הפתוחים (`<=` ו-`>=`
+  נפסלים) מגדירים אי-קיום כפילויות, וכדאי לשאול את המראיין אם כפילויות מותרות.'
+interviewer_checks: בודקים שהמועמד מזהה את הטעות של בדיקה מול האב בלבד ושואל על כפילויות.
+lessons:
+- m60-l8
+verified: '2026-12-21'
+status: ready

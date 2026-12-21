@@ -1,0 +1,58 @@
+id: alg-034
+lang: python
+title_he: סוגריים מאוזנים
+difficulty: easy
+topics:
+- stack-data-structure
+- time-complexity
+- python-list
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def is_balanced(s):
+      ...
+python_epilogue: |
+  cases = ["()", "([]{})", "(]", "((", "", "{[()]}", "([)]", ")(", "a(b)c[d]"]
+  result = [str(is_balanced(c)) for c in cases]
+prompt: כתבו `is_balanced(s)` שמחזירה `True` אם כל סוגר פותח `(`, `[`, `{` נסגר בסוגר המתאים ובסדר הנכון.
+  תווים אחרים מתעלמים מהם. מחרוזת ריקה נחשבת מאוזנת. התוצאות מוצגות כטקסט.
+hints:
+- 'מחסנית: דוחפים סוגר פותח, וכשמגיע סוגר סוגר מוציאים את הפותח האחרון.'
+- מילון מסוגר סוגר לפותח המתאים שלו.
+- בסוף המחסנית חייבת להיות ריקה, וסגירה על מחסנית ריקה היא כישלון.
+solution: |
+  def is_balanced(s):
+      pairs = {")": "(", "]": "[", "}": "{"}
+      stack = []
+      for c in s:
+          if c in "([{":
+              stack.append(c)
+          elif c in pairs:
+              if not stack or stack.pop() != pairs[c]:
+                  return False
+      return not stack
+expected:
+  columns:
+  - value
+  rows:
+  - - 'True'
+  - - 'True'
+  - - 'False'
+  - - 'False'
+  - - 'True'
+  - - 'True'
+  - - 'False'
+  - - 'False'
+  - - 'True'
+compare:
+  mode: ordered
+explanation: 'כל תו נקרא פעם אחת, `O(n)` זמן ו-`O(n)` זיכרון במקרה הגרוע. מונה אחד מספיק רק לסוג יחיד
+  של סוגריים, וכשיש כמה סוגים צריך מחסנית כדי לזכור את הסדר. שני כשלים נפוצים: סוגר סוגר על מחסנית ריקה,
+  ופותחים שנשארו בסוף. אותו רעיון מתקף JSON, XML ו-SQL מקונן.'
+interviewer_checks: בודקים שהמועמד זוכר את שני מקרי הקצה (מחסנית ריקה, שאריות) ומסביר למה מונה אינו מספיק.
+lessons:
+- m60-l6
+verified: '2026-12-21'
+status: ready

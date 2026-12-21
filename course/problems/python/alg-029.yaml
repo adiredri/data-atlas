@@ -1,0 +1,51 @@
+id: alg-029
+lang: python
+title_he: הסרת כפילויות מרשימה ממוינת
+difficulty: easy
+topics:
+- two-pointers
+- deduplication
+- space-complexity
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def unique_sorted(a):
+      ...
+python_epilogue: |
+  cases = [[1, 1, 2, 3, 3, 3], [], [5], [4, 4, 4], [1, 2, 3]]
+  result = [str(unique_sorted(c)) for c in cases]
+prompt: 'כתבו `unique_sorted(a)` שמקבלת רשימה ממוינת ומחזירה רשימה חדשה בלי כפילויות, בסדר המקורי, בעזרת
+  שני מצביעים ובלי `set`. הרעיון: מצביע אחד קורא ואחד כותב. הרשימה המקורית אינה משתנה.'
+hints:
+- ברשימה ממוינת כפילויות תמיד סמוכות.
+- איבר חדש הוא איבר שונה מהאחרון שכבר נכתב.
+- אפשר לעבור עם `for x in a` ולהשוות ל-`out[-1]`.
+solution: |
+  def unique_sorted(a):
+      out = []
+      for x in a:
+          if not out or x != out[-1]:
+              out.append(x)
+      return out
+expected:
+  columns:
+  - value
+  rows:
+  - - '[1, 2, 3]'
+  - - '[]'
+  - - '[5]'
+  - - '[4]'
+  - - '[1, 2, 3]'
+compare:
+  mode: ordered
+explanation: מעבר אחד, `O(n)` זמן. בגרסה "במקום" (in place) על מערך בשפות אחרות אותו רעיון נותן `O(1)`
+  זיכרון נוסף. אם הקלט אינו ממוין, `set` או מילון נותנים את אותה תוצאה ב-`O(n)` אבל עם זיכרון נוסף, ושומרים
+  סדר רק עם `dict.fromkeys`. ברשימה ממוינת מספיק להשוות לשכן.
+interviewer_checks: בודקים שהמועמד מנצל את המיון ואינו משתמש ב-`set` שלא לצורך, ומציין את הסדר ב-`dict.fromkeys`
+  כשלא ממוין.
+lessons:
+- m60-l5
+verified: '2026-12-21'
+status: ready

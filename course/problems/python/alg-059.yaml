@@ -1,0 +1,57 @@
+id: alg-059
+lang: python
+title_he: מינימום מטבעות לסכום
+difficulty: medium
+topics:
+- dynamic-programming
+- time-complexity
+- space-complexity
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def min_coins(coins, amount):
+      ...
+python_epilogue: |
+  cases = [([1, 2, 5], 11), ([2], 3), ([1], 0), ([5, 10, 25], 30), ([3, 7], 11), ([4, 9], 18), ([2, 5, 10], 7)]
+  result = [min_coins(c, a) for c, a in cases]
+prompt: 'כתבו `min_coins(coins, amount)` שמחזירה את המספר הקטן ביותר של מטבעות (מכל ערך אפשר להשתמש כמה
+  פעמים שרוצים) שסכומם בדיוק `amount`, או `-1` אם אי אפשר. עבור `amount = 0` התשובה 0. גישה חמדנית (תמיד
+  המטבע הגדול) אינה נכונה תמיד: בדקו עם `[3, 7]` ו-`11`.'
+hints:
+- הגדירו `best[x]` כמספר המטבעות המינימלי לסכום `x`, עם `best[0] = 0`.
+- '`best[x] = 1 + min(best[x - c])` עבור כל מטבע `c <= x` ש-`best[x - c]` סופי לגביו.'
+- אם אין סכום קודם סופי, `best[x]` נשאר אינסוף. בסוף ממירים אינסוף ל-`-1`.
+solution: |
+  def min_coins(coins, amount):
+      INF = amount + 1
+      best = [0] + [INF] * amount
+      for x in range(1, amount + 1):
+          for c in coins:
+              if c <= x and best[x - c] + 1 < best[x]:
+                  best[x] = best[x - c] + 1
+      return best[amount] if best[amount] != INF else -1
+expected:
+  columns:
+  - value
+  rows:
+  - - 3
+  - - -1
+  - - 0
+  - - 2
+  - - -1
+  - - 2
+  - - 2
+compare:
+  mode: ordered
+explanation: '`O(amount * len(coins))` זמן ו-`O(amount)` זיכרון. השימוש ב-`INF = amount + 1` חוסך `float("inf")`,
+  כי אף תשובה אמיתית אינה עולה על `amount` מטבעות. החמדנות נכשלת כי הבחירה הטובה כרגע אינה בהכרח חלק מהפתרון
+  האופטימלי, ולכן שומרים את תשובת כל תת-בעיה. אותו מבנה נמצא בחלוקת תשלום לפי שטרות או בקיבוץ קבצים לגודל
+  יעד.'
+interviewer_checks: בודקים שהמועמד מראה למה חמדנות נכשלת (דוגמה נגדית), ושהוא מגדיר תת-בעיה, נוסחת מעבר
+  ומקרי בסיס.
+lessons:
+- m60-l10
+verified: '2026-12-21'
+status: ready

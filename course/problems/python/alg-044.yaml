@@ -1,0 +1,83 @@
+id: alg-044
+lang: python
+title_he: תזמון עבודות לפי עדיפות
+difficulty: medium
+topics:
+- priority-queue
+- heap-data-structure
+- sorting-key
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import heapq
+starter: |
+  def schedule(jobs):
+      ...
+python_epilogue: |
+  jobs = [
+      {"id": "j1", "arrive": 0, "priority": 3, "duration": 4},
+      {"id": "j2", "arrive": 1, "priority": 1, "duration": 2},
+      {"id": "j3", "arrive": 2, "priority": 2, "duration": 3},
+      {"id": "j4", "arrive": 2, "priority": 1, "duration": 1},
+      {"id": "j5", "arrive": 20, "priority": 5, "duration": 2},
+  ]
+  result = schedule(jobs)
+prompt: יש עובד אחד, ועבודות עם `id`, `arrive` (זמן הגעה), `priority` (מספר נמוך הוא דחוף יותר) ו-`duration`.
+  העובד מריץ עבודה עד סופה (בלי הפסקה באמצע), ובכל פעם שהוא פנוי בוחר מבין העבודות שכבר הגיעו את הדחופה
+  ביותר, ובשוויון את ה-`id` הנמוך. אם אין עבודה זמינה הוא ממתין להגעה הבאה. כתבו `schedule(jobs)` שמחזירה
+  רשימת `{"id", "start", "end"}` לפי סדר הריצה.
+hints:
+- מיינו את העבודות לפי `arrive`, וערימה של עבודות שהגיעו עם מפתח `(priority, id)`.
+- 'בלולאה: דחפו לערימה כל מה שהגיע עד `time`. אם הערימה ריקה, קפצו לזמן ההגעה הבא.'
+- הוציאו את הראש, רשמו `start` ו-`end`, והעלו את `time` ל-`end`.
+solution: |
+  def schedule(jobs):
+      pending = sorted(jobs, key=lambda j: (j["arrive"], j["id"]))
+      heap = []
+      time = 0
+      i = 0
+      out = []
+      while i < len(pending) or heap:
+          if not heap and time < pending[i]["arrive"]:
+              time = pending[i]["arrive"]
+          while i < len(pending) and pending[i]["arrive"] <= time:
+              j = pending[i]
+              heapq.heappush(heap, (j["priority"], j["id"], j["duration"]))
+              i += 1
+          priority, job_id, duration = heapq.heappop(heap)
+          out.append({"id": job_id, "start": time, "end": time + duration})
+          time += duration
+      return out
+expected:
+  columns:
+  - id
+  - start
+  - end
+  rows:
+  - - j1
+    - 0
+    - 4
+  - - j2
+    - 4
+    - 6
+  - - j4
+    - 6
+    - 7
+  - - j3
+    - 7
+    - 10
+  - - j5
+    - 20
+    - 22
+compare:
+  mode: ordered
+explanation: 'ערימה נותנת את העבודה הדחופה ב-`O(log n)`, וסה"כ `O(n log n)`. זה מודל פשוט של תור עדיפויות
+  במתזמן (Airflow pools, תורי Databricks). בלי preemption: עבודה דחופה שמגיעה באמצע ממתינה. שימו לב לקפיצת
+  הזמן כשהערימה ריקה, שאחרת הלולאה נתקעת. אפשר להרחיב ל-aging כדי למנוע הרעבה של עבודות לא דחופות.'
+interviewer_checks: בודקים שהמועמד מטפל בזמן סרק, בשוויון ובמקרה שהערימה ריקה, ומציין הרעבה (starvation).
+lessons:
+- m60-l7
+verified: '2026-12-21'
+status: ready

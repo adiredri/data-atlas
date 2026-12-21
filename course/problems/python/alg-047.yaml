@@ -1,0 +1,89 @@
+id: alg-047
+lang: python
+title_he: סך המכירות של הכפופים לכל סוכן
+difficulty: hard
+topics:
+- binary-tree
+- recursion
+- dfs
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def downline_totals(agents, sales):
+      ...
+python_epilogue: |
+  sales = {"a": 100, "b": 50, "c": 70, "d": 30, "e": 20}
+  tree = [("a", None), ("b", "a"), ("c", "a"), ("d", "b"), ("e", "d")]
+  leaf_only = [("x", None)]
+  cycle = [("p", "q"), ("q", "p"), ("r", None)]
+  cases = [("tree", tree), ("single", leaf_only), ("cycle", cycle)]
+  result = []
+  for name, agents in cases:
+      out = downline_totals(agents, sales if name == "tree" else {"x": 5, "p": 1, "q": 2, "r": 3})
+      result.append({"case": name, "output": str(out)})
+prompt: 'קיבלתם רשימת זוגות `(agent, upline)` (הסוכן העליון בעץ מקבל `None`) ומילון `sales` של מכירות
+  לכל סוכן. כתבו `downline_totals(agents, sales)` שמחזירה מילון סוכן לסך המכירות של כל הכפופים שלו, ישירים
+  ועקיפים, בלי המכירות שלו עצמו (סוכן בלי כפופים: 0). אם הנתונים מכילים מעגל מחזירים `None` לכל הקריאה.
+  הפתרון צריך להיות `O(n)` ולא להיכנס ללולאה אינסופית.'
+hints:
+- בונים מילון `children` מהזוגות. שורשים הם סוכנים שה-`upline` שלהם `None`.
+- 'DFS מצבים: לא נבקר, בביקור, סיים. ביקור חוזר בצומת שבביקור הוא מעגל.'
+- אם יש סוכנים שלא הגעתם אליהם משורש, הם בתוך מעגל (או תלויים בו).
+solution: |
+  def downline_totals(agents, sales):
+      children = {a: [] for a, _ in agents}
+      roots = []
+      for a, up in agents:
+          if up is None:
+              roots.append(a)
+          elif up in children:
+              children[up].append(a)
+          else:
+              roots.append(a)
+      totals = {}
+      state = {}
+
+      def visit(node):
+          state[node] = 1
+          below = 0
+          for c in children[node]:
+              if state.get(c) == 1:
+                  return None
+              got = visit(c)
+              if got is None:
+                  return None
+              below += got + sales.get(c, 0)
+          totals[node] = below
+          state[node] = 2
+          return below
+
+      for r in roots:
+          if visit(r) is None:
+              return None
+      if len(totals) != len(children):
+          return None
+      return {k: totals[k] for k in sorted(totals)}
+expected:
+  columns:
+  - case
+  - output
+  rows:
+  - - tree
+    - '{''a'': 170, ''b'': 50, ''c'': 0, ''d'': 20, ''e'': 0}'
+  - - single
+    - '{''x'': 0}'
+  - - cycle
+    - None
+compare:
+  mode: ordered
+explanation: 'כל סוכן נבקר פעם אחת, `O(n)`, ו-`O(h)` זיכרון למחסנית. סכום הכפופים של צומת הוא סכום (מכירות
+  הילד ועוד הכפופים של הילד) על הילדים שלו. מעגל נתפס בשתי דרכים: ביקור בצומת שנמצא באמצע הביקור, או סוכנים
+  שלא הגיעו אליהם משום שורש. סוכן שה-`upline` שלו חסר בטבלה נחשב לשורש. ב-SQL אותו חישוב הוא `WITH RECURSIVE`,
+  ועל מעגל הוא נתקע בלי תנאי עצירה.'
+interviewer_checks: בודקים שהמועמד בונה `children` פעם אחת, מזהה מעגל ומטפל בסוכן עם upline חסר.
+lessons:
+- m60-l8
+verified: '2026-12-21'
+status: ready

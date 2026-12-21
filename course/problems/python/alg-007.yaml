@@ -1,0 +1,55 @@
+id: alg-007
+lang: python
+title_he: דחיסת רצפים (RLE)
+difficulty: easy
+topics:
+- time-complexity
+- string-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def rle(s):
+      ...
+python_epilogue: |
+  result = [rle(s) for s in ("aaabcc", "", "z", "aabbaa", "aaaaaaaaaaaa")]
+prompt: כתבו `rle(s)` שדוחסת רצפים של תווים זהים לצורה `תו` ואחריו מספר החזרות. למשל `"aaabcc"` הופך ל-`"a3b1c2"`.
+  מחרוזת ריקה נשארת ריקה. בנו את התוצאה ברשימה ואחר כך חברו ב-`"".join` ולא בחיבור מחרוזות בלולאה.
+hints:
+- עוברים על המחרוזת ומחזיקים את התו הנוכחי ואת מספר החזרות.
+- כשהתו משתנה, מוסיפים את התו והמספר לרשימת חלקים.
+- לא לשכוח לצרף את הרצף האחרון אחרי הלולאה.
+solution: |
+  def rle(s):
+      if not s:
+          return ""
+      parts = []
+      cur, count = s[0], 1
+      for ch in s[1:]:
+          if ch == cur:
+              count += 1
+          else:
+              parts.append(f"{cur}{count}")
+              cur, count = ch, 1
+      parts.append(f"{cur}{count}")
+      return "".join(parts)
+expected:
+  columns:
+  - value
+  rows:
+  - - a3b1c2
+  - - ''
+  - - z1
+  - - a2b2a2
+  - - a12
+compare:
+  mode: ordered
+explanation: המעבר יחיד, `O(n)` זמן. שימוש ב-`"".join` על רשימת חלקים נמנע מיצירת מחרוזת חדשה בכל חיבור.
+  הטעות השכיחה היא לשכוח את הרצף האחרון, שמוסיפים אחרי הלולאה. דחיסת RLE מתאימה לנתונים עם רצפים ארוכים,
+  ומפריזה בנתונים רגילים.
+interviewer_checks: בודקים טיפול במחרוזת ריקה ובצירוף הרצף האחרון, ושימוש ב-`join`.
+lessons:
+- m60-l2
+verified: '2026-12-21'
+status: ready
