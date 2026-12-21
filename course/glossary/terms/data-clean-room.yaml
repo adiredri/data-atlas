@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**רון אברהמי** (COO) רצה להשוות נתוני חיובים מול חברת ביטוח שותפה בלי להעביר רשימות. **חן אביטל** (ממונת הגנת הפרטיות) הציעה clean room, שבו שני הצדדים מריצים אותה שאילתה ורואים רק תוצאה מקובצת.'
+example_cast:
+- ron-avrahami
+- hen-avital

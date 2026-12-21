@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: ב-1:1 שבועי עם **ליאת בן־דוד** (ארכיטקטית נתונים) שאלה **נגה ששון** (אנליטיקס אנג'ינר) איך לומדים לכתוב ADR. ליאת נתנה לה לנסח את ההחלטה הבאה בעצמה, תיקנה במשותף, ואחרי חודשיים נגה הציגה ADR בסקירת התכנון.
+example_cast:
+- liat-ben-david
+- noga-sasson

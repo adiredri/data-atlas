@@ -1,0 +1,29 @@
+id: risk-exposure
+en: Risk exposure
+he: חשיפה לסיכון
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- risk score
+- exposure score
+- ציון חשיפה
+short: ציון שמשלב את הסבירות שסיכון יתממש עם עוצמת הנזק שלו, בדרך כלל הסתברות כפול השפעה. משמש לדירוג רשימת הסיכונים ולהשוואת עלות מענה למה שהוא מוריד.
+long: null
+example: ברשימת הסיכונים של פרויקט שערי המטבע נרשם סיכון "מגבלת קצב של ספק השערים" בהסתברות 4 והשפעה 3, כלומר חשיפה של 12 מתוך 25. **תומר פישר** (מנהל פרויקט) הציג בסקירת יומן RAID השבועית שמענה של יומיים עבודה מוריד את החשיפה ל-3, בעוד שבניית שירות שערים עצמאי מטפלת בסיכון אחר שחשיפתו 5, ולכן **אלון דגן** (משרד ניהול פרויקטים) אישר רק את הראשון.
+example_cast:
+- tomer-fisher
+- alon-dagan
+lessons: []
+see:
+- risk-register
+- risk-assessment
+- risk-mitigation
+- raid-log
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

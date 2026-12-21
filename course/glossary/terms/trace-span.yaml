@@ -1,0 +1,30 @@
+id: trace-span
+en: Trace span
+he: Span במעקב מבוזר
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- span
+- spans
+- trace_span
+- קטע במעקב
+short: 'יחידת עבודה אחת בתוך trace: פעולה בעלת שם, זמן התחלה, משך, תכונות (attributes) והורה. עץ של spans הוא trace שלם של בקשה.'
+long: library/trace-span.md
+lessons:
+- m80-l1
+see:
+- distributed-tracing
+- context-propagation
+- trace-sampling
+- opentelemetry
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) רצתה לדעת למה `silver_transform` התחיל באיחור ביום ראשון, ובנתה בסטנד-אפ תרשים שבו לכל משימה ברצף יש שעת התחלה ומשך. התרשים הראה ש-`ingest_crm_cdc` המתין ארבע דקות לקובץ ועצר את כל מה שאחריו. **דניאל עופר** (DevOps/SRE) ביקש לשמור את התרשים לתחקיר של אותו שבוע.'
+example_cast:
+- hadas-levin
+- daniel-ofer

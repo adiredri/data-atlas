@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הגדיר hook שרץ לפני כל עריכה ב-`databricks.yml` ובודק אם משתנים לוחות הזמנים. אם כן הוא מסיים בקוד 2 והעריכה נחסמת, כפי ש-**תמר גולדמן** (מנהלת הטכנולוגיה) ביקשה אחרי שאלה על שינוי שהיה יכול להשפיע על ריצת 20:00.'
+example_cast:
+- eitan-koren
+- tamar-goldman

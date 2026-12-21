@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) כתב מדד `Net Commission YTD` עם `CALCULATE`, ו-**נגה ששון** (מהנדסת אנליטיקה) גילתה בסקירה שהמספר משתנה כשמוסיפים סלייסר של סוכנות. זה לא באג: הנוסחה מחושבת בהקשר הסינון הנוכחי, ולכן גיל שינה אותה להתעלם ממנו במקרה הזה.'
+example_cast:
+- gil-nahum
+- noga-sasson

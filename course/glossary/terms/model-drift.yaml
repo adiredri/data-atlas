@@ -15,3 +15,7 @@ see:
 - model-registry
 status: ready
 verified: '2026-12-15'
+example: אחרי השקת מוצר חדש ההתפלגות של `new_business_commission_30d` השתנתה. **שי כהן** (מהנדס ML) ראה בניטור שה-AUC ירד מ-0.81 ל-0.72, ו-**דנה מזרחי** (מדענית נתונים) אימנה מחדש על נתונים עדכניים.
+example_cast:
+- shai-cohen
+- dana-mizrahi

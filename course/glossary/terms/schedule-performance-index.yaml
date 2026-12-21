@@ -1,0 +1,27 @@
+id: schedule-performance-index
+en: Schedule performance index (SPI)
+he: מדד ביצועי לוח זמנים
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- SPI
+- מדד יעילות לוח זמנים
+short: הערך המצטבר חלקי הערך המתוכנן (EV חלקי PV). מתחת ל-1 משמעו שמבצעים פחות עבודה מהמתוכנן.
+example: '**אורלי שרעבי** (מנהלת תכנית) מחשבת SPI של 0.75 לפרויקט מנוע העמלות: הושלמו 180 אלף שקל מתוך 240 אלף שתוכננו. הצוות מבצע שלושה רבעים מהקצב המתוכנן. היא מבקשת מ**תומר פישר** (מנהל פרויקט) תוכנית התאוששות לפני ועדת ההיגוי הבאה.'
+example_cast:
+- orly-sharabi
+- tomer-fisher
+long: null
+lessons:
+- m73-l1
+see:
+- evm
+- schedule-variance
+- estimate-at-completion
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) רצה לכוון מודל לנסח הסברים לדפי עמלות. **אורי שגב** (ארכיטקט פתרונות AI) הראה שפרומפט עם RAG כבר מגיע ל-90 אחוזים על סט הזהב, ולכן בסקירה הוחלט לא להשקיע בכיוונון עדין עכשיו.'
+example_cast:
+- shai-cohen
+- ori-segev

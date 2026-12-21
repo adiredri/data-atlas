@@ -1,0 +1,30 @@
+id: status-page
+en: Status page
+he: דף סטטוס
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- statuspage
+- status_page
+- דף מצב שירות
+- service status page
+short: דף שמראה לצרכנים של השירות אם הוא תקין ומה קורה באירוע פעיל. הוא מונע שאלות חוזרות לצוות ומעדכן בטון עובדתי עם שעות.
+long: library/status-page.md
+lessons:
+- m80-l4
+see:
+- incident
+- incident-commander
+- severity-levels
+- sla-vs-slo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'ביום שהמקור של אירועי התשלום התאחר, **דניאל עופר** (DevOps/SRE) פרסם בערוץ ארבע שורות עם שעות: מה מושפע, מה כבר פועל, מתי העדכון הבא. **אבי טל** (Controller) קרא אותן ולא שלח לו אף הודעה פרטית. בתחקיר הוחלט להפוך את `pipeline_health` לעמוד שאפשר לפתוח בלי לשאול איש.'
+example_cast:
+- daniel-ofer
+- avi-tal

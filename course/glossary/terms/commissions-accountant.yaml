@@ -16,3 +16,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**קרן חזן** (חשבת עמלות) גילתה בסגירת חודש שתשלום אחד מוחזק כי הנטו ירד מתחת ל-500 מינוס, בגלל חיוב-חוזר. היא העבירה את מספר הסוכן ל**הדס לוין** (מהנדסת דאטה), שוידאה ב-`reconciliation_report` שהחיוב נכנס פעם אחת בלבד. התשלום שוחרר בריצה הבאה.'
+example_cast:
+- keren-hazan
+- hadas-levin

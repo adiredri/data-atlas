@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**חן אביטל** (ממונה הגנת הפרטיות) שאל לאן יוצא המידע כשהאב-טיפוס של **אורי שגב** (ארכיטקט פתרונות AI) מסכם תלונות של סוכנים. אורי הסביר שהקריאה עוברת דרך Azure OpenAI Service בהסכם הארגון, ושכל שדה PII נחתך לפני שליחת הטקסט.'
+example_cast:
+- hen-avital
+- ori-segev

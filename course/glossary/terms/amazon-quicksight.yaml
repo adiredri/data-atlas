@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ניר בן־עמי** (מנהל רכש) ביקש במסמך ההשוואה בין כלי BI לדעת איך העלות גדלה, ו-**גיל נחום** (מפתח BI) הסביר שב-QuickSight משלמים לפי משתמש, כך שמאות מנהלי סוכנויות שנכנסים פעם בחודש יעלו הרבה. הכלי נשאר מחוץ לרשימה הקצרה, כי הדשבורדים ב-`sql/dashboard` כבר רצים על Databricks SQL.'
+example_cast:
+- nir-ben-ami
+- gil-nahum

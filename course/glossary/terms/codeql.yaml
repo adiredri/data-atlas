@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) הוסיף ל-workflow של המאגר שלב CodeQL שרץ בכל Pull Request. בריצה הראשונה הוא סימן שימוש לא בטוח בקלט משתמש בקוד של הפורטל, ו**רעות אלפסי** (Tech Lead) ביקשה לתקן אותו לפני המיזוג.'
+example_cast:
+- adi-vaknin
+- reut-alfasi

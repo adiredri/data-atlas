@@ -1,0 +1,29 @@
+id: iso-20000
+en: ISO/IEC 20000
+he: ISO 20000, תקן ניהול שירותי IT
+kind: term
+domains:
+- corporate-governance
+- operations
+tier: 3
+icon: null
+aliases:
+- ISO 20000
+- ISO/IEC 20000-1
+- ISO20000
+short: תקן בינלאומי למערכת לניהול שירותי IT, שאפשר לקבל לפיו הסמכה. מקביל בנושאיו ל-ITIL, ולכן ארגונים רבים משלבים את השניים.
+example: '**חגית ניסים** (מנהלת IT) מחליטה לא להסמיך את מחלקת ה-IT לפי ISO 20000 כרגע, אבל משתמשת בדרישות התקן כרשימת בדיקה: יעדי שירות כתובים, ניהול אירועים ושינויים ודוח חודשי. **יורם אליהו** (ביקורת פנימית) מוצא שני תהליכים בלי בעלים, והיא ממנה לכל אחד בעלים.'
+example_cast:
+- hagit-nissim
+- yoram-eliyahu
+long: null
+lessons:
+- m73-l4
+see:
+- itil
+- iso-27001
+- it-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

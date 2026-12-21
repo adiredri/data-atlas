@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) טען ב-PyTorch מודל פתוח לבדיקה מקומית, ו-**איתן קורן** (מהנדס פלטפורמה) שם לב שקובץ checkpoint של 2 גיגה נוחת באחסון הצוות. עבור מהנדס דאטה התשובה היא איפה שומרים את הקובץ ומי מורשה להוריד אותו.'
+example_cast:
+- shai-cohen
+- eitan-koren
