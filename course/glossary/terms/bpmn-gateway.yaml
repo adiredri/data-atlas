@@ -1,0 +1,35 @@
+id: bpmn-gateway
+en: BPMN gateway
+he: שער ב-BPMN
+kind: term
+domains:
+- modeling
+- business
+tier: 3
+icon: null
+aliases:
+- gateway
+- exclusive gateway
+- parallel gateway
+- inclusive gateway
+- XOR gateway
+- שער בלעדי
+- שער מקבילי
+short: 'מעוין ב-BPMN שבו זרימה מתפצלת או מתמזגת: בלעדי (נתיב אחד), מקבילי (כל הנתיבים), מכליל (אחד או יותר), מבוסס אירוע או מורכב. לכל פיצול צריך מיזוג מאותו סוג.'
+long: null
+lessons:
+- m69-l2
+see:
+- bpmn
+- activity-diagram
+- swimlane-diagram
+- orchestration
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בשרטוט אישור התשלום של **יובל נבון** (אנליסט עסקי) יש שער בלעדי: נטו מתחת למינוס 500 עובר לבדיקת **אבי טל** (בקר), ואחרת התשלום משוחרר. **גלי צור** (בודקת תוכנה) שמה לב שהשרטוט מתמזג אחר כך בשער מקבילי שמחכה לשני הנתיבים, ולכן כל תשלום היה נתקע. השער הוחלף במיזוג בלעדי לפני שנכתבה שורת קוד.'
+example_cast:
+- yuval-navon
+- avi-tal
+- gali-tzur
