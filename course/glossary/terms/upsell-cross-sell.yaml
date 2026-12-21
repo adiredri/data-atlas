@@ -1,0 +1,24 @@
+id: upsell-cross-sell
+en: Upsell and cross-sell
+he: מכירה משלימה ומכירה מוגברת
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- upsell
+- cross-sell
+short: 'Upsell: מכירת גרסה יקרה יותר לאותו לקוח. Cross-sell: מכירת מוצר נוסף לצידו.'
+long: null
+lessons: []
+see:
+- land-and-expand
+- customer-journey
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ירדן מור** הציעה לסוכנות שמשלמת על דוח בסיסי לשדרג ל-Gold (upsell) ולהוסיף דשבורד ביצועים (cross-sell). מתוך עשר סוכנויות שהיא פנתה אליהן, שלוש בחרו בשדרוג.'
+example_cast:
+- yarden-mor

@@ -1,0 +1,24 @@
+id: chief-underwriting-officer
+en: Chief underwriting officer
+he: מנהל חיתום ראשי
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- CUO
+- chief underwriting officer
+short: 'מנהל חיתום ראשי: אחראי על כללי קבלת הסיכונים והתמחור בחיתום הביטוחי.'
+long: null
+lessons: []
+see:
+- chief-actuary
+- chief-claims-officer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: מנהל החיתום הראשי ביקש לחדד את כללי הבחירה של פוליסות רכב מחדש. **ליאור פרץ** תרגם את הכללים לעמודות ב-`dim_policy` והציג אותם לצוות.
+example_cast:
+- lior-peretz

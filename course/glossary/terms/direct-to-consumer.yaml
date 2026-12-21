@@ -1,0 +1,24 @@
+id: direct-to-consumer
+en: Direct to consumer (D2C)
+he: מכירה ישירה לצרכן (D2C)
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- D2C
+- DTC
+short: מכירה ישירה של המוצר לצרכן הסופי, בלי מתווכים כמו סוכנים או חנויות.
+long: null
+lessons: []
+see:
+- distribution-channel
+- b2b-vs-b2c
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אמיר חדד** (CPO) בחן מכירת ביטוח דירה ישירות באתר, בלי סוכן. הנתונים הראו שהחיסכון בעמלה גדול, אבל שיעור ההמרה נמוך ב-40% והסוכנים התנגדו.'
+example_cast:
+- amir-haddad

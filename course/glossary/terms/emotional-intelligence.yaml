@@ -1,0 +1,24 @@
+id: emotional-intelligence
+en: Emotional intelligence
+he: אינטליגנציה רגשית
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- EQ
+- EI
+short: היכולת לזהות ולהבין רגשות של עצמך ושל אחרים ולהשתמש בכך כדי לנהל אינטראקציות ולהחליט טוב יותר.
+long: null
+lessons: []
+see:
+- design-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאת בן־דוד** (ארכיטקטית דאטה) הרגישה בסקירת התכנון ש**איתן קורן** נעשה שקט אחרי ההערה על ה-Terraform שלו. היא עצרה ושאלה אותו בנפרד מה חסר לו כדי לקבל את ההחלטה, וקיבלה הסבר על לחץ זמנים שלא נאמר בחדר.'
+example_cast:
+- liat-ben-david
+- eitan-koren

@@ -1,0 +1,23 @@
+id: chief-customer-officer
+en: Chief customer officer
+he: סמנכ"ל לקוחות
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases: []
+short: 'סמנכ"ל לקוחות: אחראי על חוויית הלקוח, שימור, שירות והצלחת לקוחות בכל הארגון.'
+long: null
+lessons: []
+see:
+- voice-of-customer
+- churn-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סמנכ"ל הלקוחות איחד את פניות התמיכה והמכירות לתמונה אחת, וביקש מ-**ירדן מור** דוח על סוכנים שיוצאים מהפעילות. **מאיה אורן** הכינה אותו מנתוני `agent_leaderboard`.
+example_cast:
+- yarden-mor
+- maya-oren

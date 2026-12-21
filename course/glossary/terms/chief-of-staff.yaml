@@ -1,0 +1,23 @@
+id: chief-of-staff
+en: Chief of staff
+he: ראש לשכה (Chief of Staff)
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases: []
+short: יד ימינו של בכיר, שמרכזת את סדר היום, פרויקטים בין-תחומיים ותיאום מול הנהלה, ולא מחליפה אותו.
+long: null
+lessons: []
+see:
+- board-pack
+- executive-sponsor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ראש הלשכה של **אדיר** ריכזה את ההכנות לישיבת הדירקטוריון, ביקשה מ-**עידו מלכה** סיכום תוצאות והעבירה אותו למנכ"ל. היא גם ידעה איזו החלטה תקועה ומי צריך לקבל אותה.
+example_cast:
+- adir
+- ido-malka

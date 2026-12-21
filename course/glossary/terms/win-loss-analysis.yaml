@@ -1,0 +1,25 @@
+id: win-loss-analysis
+en: Win-loss analysis
+he: ניתוח ניצחונות והפסדים
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- win loss analysis
+short: בחינה שיטתית של עסקאות שנסגרו ונכשלו כדי להבין למה לקוחות בחרו בנו או במתחרה.
+long: null
+lessons: []
+see:
+- competitive-battlecard
+- sales-pipeline
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**סיוון עמר** ו-**מאיה אורן** ניתחו 30 עסקאות ברבעון. מ-12 הפסדים, 7 נבעו מכך שלמתחרה יש ממשק לאפליקציה, ו-**אמיר חדד** הכניס את זה לתוכנית המוצר.'
+example_cast:
+- sivan-amar
+- maya-oren
+- amir-haddad

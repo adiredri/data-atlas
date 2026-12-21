@@ -1,0 +1,23 @@
+id: market-segmentation
+en: Market segmentation
+he: פילוח שוק
+kind: term
+domains:
+- go-to-market
+tier: 1
+icon: null
+aliases:
+- segmentation
+short: חלוקת השוק לקבוצות לקוחות עם צרכים דומים, כדי להתאים להן מוצר, מסר וערוץ.
+long: null
+lessons: []
+see:
+- buyer-persona
+- ideal-customer-profile
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורן סבג** (מנהל שיווק) פילח את הסוכנים לפי גודל הסוכנות ומוצר מוביל: ביטוח חיים, רכב ובריאות. כל פלח קיבל מסר שונה בקמפיין, וה-ROI נמדד לפי פלח ב-`agent_leaderboard`.'
+example_cast:
+- oren-sabag

@@ -1,0 +1,23 @@
+id: remote-leadership
+en: Remote leadership
+he: ניהול צוות מרחוק
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- managing remote teams
+short: 'ניהול צוות שמפוזר גיאוגרפית: אמון, תקשורת כתובה, ציפיות ברורות ופגישות שמחליפות את המפגש הפיזי.'
+long: null
+lessons: []
+see:
+- one-on-one
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עינב להב** העבירה את הסטנד-אפ ל-Teams והוסיפה סיכום כתוב בערוץ, כדי ש-**הדס לוין** שעובדת מהבית תדע מה מתוכנן. היא גם קבעה קפה וירטואלי שבועי, כי הצוות הפסיק להכיר זה את זה.'
+example_cast:
+- einav-lahav
+- hadas-levin

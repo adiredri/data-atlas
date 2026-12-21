@@ -1,0 +1,24 @@
+id: product-market-fit
+en: Product-market fit
+he: התאמת מוצר לשוק
+kind: term
+domains:
+- go-to-market
+tier: 1
+icon: null
+aliases:
+- PMF
+short: מצב שבו המוצר מספק צורך אמיתי של שוק מספיק גדול, והלקוחות מבקשים אותו ולא רק מקבלים אותו.
+long: null
+lessons: []
+see:
+- voice-of-customer
+- customer-journey
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אמיר חדד** (CPO) ראה שאחרי שלושה חודשים 70% מהסוכנויות בפיילוט נכנסות לפורטל כל שבוע ומבקשות עוד דוחות. **מיכל רון** (Product manager) סימנה זאת בישיבת ה-QBR כסימן ראשון ל-product-market fit.'
+example_cast:
+- amir-haddad
+- michal-ron

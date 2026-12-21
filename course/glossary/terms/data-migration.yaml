@@ -1,0 +1,31 @@
+id: data-migration
+en: Data migration
+he: מיגרציית נתונים
+kind: term
+domains:
+- processing
+- storage
+tier: 2
+icon: null
+aliases:
+- legacy data migration
+- מיגרציית נתונים ממערכת ישנה
+short: 'העברה חד-פעמית של נתונים עסקיים ממערכת קיימת לחדשה: מלאי, פרופיל, מיפוי וניקוי, חזרות טעינה עם מדידת התאמה, ודלתא אחרונה בחלון המעבר.'
+long: null
+lessons:
+- m69-l8
+see:
+- database-migration
+- etl
+- cutover
+- parallel-run
+- sttm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת נתונים) טענה לסביבת הבדיקה שנתיים של היסטוריית דרגות מהמערכת הישנה, ו**קרן חזן** (חשבת עמלות) השוותה סכומים לפי סוכן. נמצאו 300 סוכנים עם `Plat` במקום `Platinum`, ו**יובל נבון** (אנליסט עסקי) תיקן את כלל המיפוי לפני הטעינה הסופית. בלי החזרה הזו הם היו מקבלים שיעור עמלה שגוי כבר בחודש הראשון.'
+example_cast:
+- hadas-levin
+- keren-hazan
+- yuval-navon
