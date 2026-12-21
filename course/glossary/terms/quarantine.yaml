@@ -20,3 +20,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בריצת 20:00 של אתמול נכשלו 14 שורות תשלום מתוך 52,000 בבדיקה ש-`net_payment_amount` אינו ריק, והריצה בכל זאת הסתיימה. **שני אזולאי** (Data Steward) פתחה בבוקר את `silver/_quarantine/payments`, ראתה את כל ה-14 עם סיבת הכישלון, והעבירה את הרשימה ל**קרן חזן** (חשבת עמלות) כדי לברר מול מערכת הכספים. בסקירת איכות הנתונים השבועית סגרו את הנושא, והשורות המתוקנות נכנסו לטבלה בריצה הבאה.
+example_cast:
+- shani-azulay
+- keren-hazan

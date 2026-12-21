@@ -77,12 +77,17 @@ export function NavTile({ tone = 'navy', children, className }: { tone?: Tone; c
   );
 }
 
-/** The sidebar button (round 8, G9): a round button with a panel icon and a chevron; collapses the sidebar to icons, or (in the top bar) opens it again. */
+/**
+ * The sidebar button: a round button with a panel icon. It lives in the top bar right after the brand title (ShellBrand), so it never
+ * moves when the sidebar opens or closes. The panel icon points at the side the sidebar is on (right in Hebrew, left in English).
+ */
 export function SidebarToggle({ collapsed, onToggle, className }: { collapsed: boolean; onToggle: () => void; className?: string }) {
   const Icon = collapsed ? PanelRightOpen : PanelRightClose;
   return (
     <button
       type="button"
+      data-chrome="sidebar-toggle"
+      aria-expanded={!collapsed}
       onClick={onToggle}
       aria-label={collapsed ? 'פתיחת סרגל הצד' : 'כיווץ סרגל הצד'}
       title={collapsed ? 'פתיחת סרגל הצד' : 'כיווץ סרגל הצד'}
@@ -91,8 +96,21 @@ export function SidebarToggle({ collapsed, onToggle, className }: { collapsed: b
         className,
       )}
     >
-      <Icon aria-hidden="true" className="size-5" />
+      <Icon aria-hidden="true" className="size-5 ltr:-scale-x-100" />
     </button>
+  );
+}
+
+/** The brand and the sidebar button as one block at the start of the top bar: the toggle's place is the same with the sidebar open, folded or hidden. */
+export function ShellBrand({ collapsed, onToggle, brand = 'אטלס הדאטה' }: { collapsed: boolean; onToggle: () => void; brand?: string }) {
+  return (
+    <div data-shell-brand className="flex shrink-0 items-center gap-2">
+      <AppLink to="/" aria-label={brand} className="flex items-center gap-2.5 rounded-sm text-t1 no-underline">
+        <BrandMark className="size-9" />
+        <span className="text-lg font-extrabold tracking-tight whitespace-nowrap">{brand}</span>
+      </AppLink>
+      <SidebarToggle collapsed={collapsed} onToggle={onToggle} />
+    </div>
   );
 }
 
@@ -120,26 +138,22 @@ export function useScrollingFlag<T extends HTMLElement>(ref: React.RefObject<T |
 
 /**
  * Desktop sidebar: a Mac-style list. Grouped under small headings, each area on a coloured icon tile, the current one in a soft navy pill.
- * Collapsed (76px) it shows only the tiles, the brand mark on top and the profile at the bottom; a click on a tile opens the area.
- * The toggle button collapses it; the inline-end edge drags to resize (see AppShell). `footer` is the profile block pinned to the bottom.
+ * Collapsed (76px) it shows only the tiles and the profile at the bottom; a click on a tile opens the area.
+ * The brand and the toggle button are in the top bar (ShellBrand); the inline-end edge drags to resize (see AppShell). `footer` is the profile block pinned to the bottom.
  */
 export function Sidebar({
   items,
   activeId,
-  brand = 'אטלס הדאטה',
   footer,
   collapsed = false,
-  onToggle,
   onItemClick,
   className,
   children,
 }: {
   items: NavItem[];
   activeId?: string;
-  brand?: string;
   footer?: ReactNode;
   collapsed?: boolean;
-  onToggle?: () => void;
   /** called after a click on an area (in the icon rail it opens the sidebar; over the page it closes it) */
   onItemClick?: () => void;
   className?: string;
@@ -173,13 +187,7 @@ export function Sidebar({
     else groups.push({ name: it.group, items: [it] });
   }
   return (
-    <aside data-chrome="sidebar" data-collapsed={collapsed || undefined} className={cn('sb-rows relative flex flex-col overflow-hidden bg-glass px-3 pt-3.5', className)}>
-      <div className={cn('flex gap-2', collapsed ? 'flex-col items-center pb-2' : 'items-center pb-3')}>
-        <AppLink to="/" aria-label={brand} className="flex min-w-0 items-center gap-3 rounded-sm px-1 text-t1 no-underline">
-          <BrandMark className={collapsed ? 'size-11' : 'size-12'} />
-          {!collapsed && <span className="truncate text-xl font-extrabold tracking-tight">{brand}</span>}
-        </AppLink>
-      </div>
+    <aside data-chrome="sidebar" data-collapsed={collapsed || undefined} className={cn('sb-rows relative flex flex-col overflow-hidden bg-glass px-3 pt-3', className)}>
       <nav ref={navRef} data-scrollbar="auto" aria-label="אזורי האתר" className="scroll-start min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-3">
         <div className="flex flex-col gap-(--sb-gap)">
         {groups.map((g, gi) => (
@@ -195,7 +203,7 @@ export function Sidebar({
               const children = collapsed ? undefined : kids.get(it.id);
               const childCurrent = Boolean(children?.some((c) => c.id === activeId));
               const open = Boolean(children) && (openIds.includes(it.id) || childCurrent);
-              const link = (c: NavItem, nested: boolean) => {
+              const link = (c: NavItem, nested: boolean, inRow = false) => {
                 const on = c.id === activeId;
                 return (
                   <AppLink
@@ -206,7 +214,9 @@ export function Sidebar({
                     aria-label={collapsed ? c.label : undefined}
                     aria-current={on ? 'page' : undefined}
                     className={cn(
-                      'motion-state flex min-w-0 flex-1 items-center gap-3 rounded-md px-1.5 text-base whitespace-nowrap no-underline transition-colors',
+                      // flex-1 only inside the parent's row (it sets the width there); in the column it would set the height to zero and the rows would shrink onto each other
+                      'motion-state flex min-w-0 shrink-0 items-center gap-3 rounded-md px-1.5 text-base whitespace-nowrap no-underline transition-colors',
+                      inRow ? 'flex-1' : 'w-full',
                       nested ? 'h-10 lg:h-(--sb-nrow)' : 'h-12 lg:h-(--sb-row)',
                       collapsed && 'justify-center',
                       on ? 'bg-pri-s font-semibold text-pri-ink' : 'text-t1 hover:bg-fill-2',
@@ -222,7 +232,7 @@ export function Sidebar({
               return (
                 <div key={it.id} className="grid grid-cols-[minmax(0,1fr)]">
                   <div className={cn('flex items-center gap-0.5 rounded-md', current && 'bg-pri-s')}>
-                    {link(it, false)}
+                    {link(it, false, true)}
                     <button
                       type="button"
                       aria-expanded={open}
@@ -246,10 +256,9 @@ export function Sidebar({
         ))}
         </div>
       </nav>
-      {(footer || onToggle) && (
+      {footer && (
         <div className={cn('flex items-center gap-1 border-t border-bd py-3', collapsed && 'justify-center')}>
           <div className="min-w-0 flex-1">{footer}</div>
-          {onToggle && !collapsed && <SidebarToggle collapsed={false} onToggle={onToggle} />}
         </div>
       )}
       {children}
