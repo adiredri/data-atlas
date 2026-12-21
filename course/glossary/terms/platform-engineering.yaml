@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: '**תמר גולדמן** (CTO) הגדירה ל**איתן קורן** (מהנדס פלטפורמה) יעד: מפתח חדש מפעיל שירות בייצור תוך יום. איתן בנה תבניות, פריסה אוטומטית ותיעוד, ובסקירה הרבעונית מדד כמה זמן לקח לשלושה מפתחים חדשים.'
+example_cast:
+- eitan-koren
+- tamar-goldman

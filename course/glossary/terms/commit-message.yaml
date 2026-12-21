@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רעות אלפסי** (Tech lead) החזירה PR בגלל הודעת commit שהייתה רק מילה אחת, `fix`. **הדס לוין** (מהנדסת דאטה) שינתה אותה ל-`Fix late payment merge dropping rows after midnight`, והשורה הזאת עזרה שלושה חודשים אחר כך למי שחיפש מתי הוחלף ה-MERGE.'
+example_cast:
+- reut-alfasi
+- hadas-levin

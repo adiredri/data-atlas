@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) כותבת את אגרגציות ה-Gold ב-VS Code במחשב שלה, אבל מריצה אותן על אשכול Databricks עם Databricks Connect. כך היא רואה תוצאות על נתוני dev אמיתיים בלי להעלות notebook, ו**מתן ברק** (מהנדס דאטה) יכול להריץ את אותו קוד בבדיקות.'
+example_cast:
+- hadas-levin
+- matan-barak

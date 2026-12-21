@@ -22,3 +22,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: '**טלי רגב** (FinOps) פתחה בסקירה החודשית דשבורד שמפרק את חשבון הענן לפי תג `team` ו-`environment`. **איתן קורן** (מהנדס פלטפורמה) הראה ש-60% מהעלות היא שני אשכולות שנשארו דלוקים בסופי שבוע, והוסכם להגדיר להם כיבוי אוטומטי.'
+example_cast:
+- tali-regev
+- eitan-koren

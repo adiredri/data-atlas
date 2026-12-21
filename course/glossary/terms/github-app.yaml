@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: 'אוטומציה שפותחת PR לעדכון הגרסה הייתה רצה עם טוקן אישי של **איתן קורן** (מהנדס פלטפורמה). **עדי וקנין** (מהנדס אבטחה) ביקש להחליף אותה ב-GitHub App עם הרשאה רק ל-`contents: write` במאגר אחד, כדי שהאוטומציה לא תיעלם כשאיתן יעבור צוות.'
+example_cast:
+- adi-vaknin
+- eitan-koren

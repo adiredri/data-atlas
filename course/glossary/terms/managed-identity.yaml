@@ -16,3 +16,7 @@ see:
 - azure-key-vault
 status: ready
 verified: '2026-12-15'
+example: ה-Databricks workspace ב-Azure צריך לקרוא מה-Storage Account, ו**איתן קורן** (מהנדס פלטפורמה) נתן לו זהות מנוהלת עם תפקיד קריאה בלבד על המשאב. **עדי וקנין** (מהנדס אבטחה) אישר כי אין מפתח להעתיק או לדלוף.
+example_cast:
+- eitan-koren
+- adi-vaknin

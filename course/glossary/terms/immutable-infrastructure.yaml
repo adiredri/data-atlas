@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דניאל עופר** (DevOps) הפסיק להיכנס ב-SSH לשרתי ה-portal ולתקן אותם ביד. **איתן קורן** (מהנדס פלטפורמה) בונה תמונה חדשה בכל שינוי ומחליף את השרת, כך שאין שני שרתים שנראים שונים אחרי חודש.'
+example_cast:
+- daniel-ofer
+- eitan-koren

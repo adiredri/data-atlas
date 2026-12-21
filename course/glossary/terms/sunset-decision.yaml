@@ -1,0 +1,29 @@
+id: sunset-decision
+en: Sunset decision
+he: החלטת סגירה של מוצר או מערכת
+kind: term
+domains:
+- strategy
+- product-management
+tier: 2
+icon: null
+aliases:
+- sunsetting
+- end of life decision
+short: החלטה כתובה להפסיק פיילוט, מוצר או מערכת, עם תאריך, בעלים, תוכנית לנתונים ולמשתמשים ופינוי הרשאות. קובעים תנאי סגירה בתחילת הדרך כדי שעלות שקועה לא תכריע.
+long: null
+lessons:
+- m73-l6
+see:
+- pilot-project
+- technical-debt
+- vendor-lock-in
+- innovation-pipeline
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי ארבעה חודשים הדשבורד הישן של החיובים החוזרים עדיין רץ במקביל לחדש. **אורלי שרעבי** (מנהלת תכנית) מביאה לוועדת ההיגוי החלטת סגירה עם תאריך כיבוי, רשימת צרכנים שכבר עברו וארכיון של הנתונים, ו**אבי טל** (בקר כספים) חותם שהסגירה הבאה תיעשה רק על החדש.
+example_cast:
+- orly-sharabi
+- avi-tal

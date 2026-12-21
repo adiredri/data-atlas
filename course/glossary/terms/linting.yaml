@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רעות אלפסי** (Tech lead) ביקשה ש-`ruff check` יפעל ב-CI על `src`, `tests`, `jobs`, `scripts` ו-`pipelines`. **הדס לוין** (מהנדסת דאטה) התבשרה ב-PR שהיא השאירה import שלא בשימוש, ותיקנה אותו לפני שמישהו ביקר בקוד.'
+example_cast:
+- reut-alfasi
+- hadas-levin

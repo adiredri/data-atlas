@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הוסיפה ל-clone של הפרויקט remote נוסף של מאגר הניסוי של **מתן ברק** (מהנדס דאטה). כך היא משכה ממנו ענף ובדקה אותו, בלי להעתיק קבצים ביד.'
+example_cast:
+- hadas-levin
+- matan-barak

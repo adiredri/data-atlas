@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: בתחקיר התקלה **דניאל עופר** (DevOps) הציג שהצינור שנפל ב-20:40 חזר לפעול ב-21:25, 45 דקות. **עינב להב** (Scrum master) ביקשה להגדיר לפני כן אם MTTR נמדד מרגע ההתראה או מרגע שהמשתמש הרגיש, כדי שהמספר יהיה ברור בין הרבעונים.
+example_cast:
+- daniel-ofer
+- einav-lahav

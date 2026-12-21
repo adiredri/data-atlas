@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) ריכז ב-`pyproject.toml` את שם החבילה `commissions_pipeline`, הגרסה, התלויות והגדרות `ruff` ו-`pytest`. **מתן ברק** (מהנדס דאטה) מתקין אותה מהקובץ הזה ב-`pip install -e .`, ולכן אין צורך לחפש הגדרות בכמה מקומות.'
+example_cast:
+- matan-barak
+- eitan-koren

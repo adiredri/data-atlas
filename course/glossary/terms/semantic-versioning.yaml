@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: הגרסה `0.2.0` של הפלטפורמה הוסיפה טבלת Gold חדשה בלי לשבור את הישנות. **איתן קורן** (מהנדס פלטפורמה) העלה MINOR, ו**נועה שפירא** (CFO) ביקשה שכל שינוי שמשנה סכום יסומן כ-MAJOR, כדי לדעת מראש שצריך לבדוק מחדש.
+example_cast:
+- eitan-koren
+- noa-shapira

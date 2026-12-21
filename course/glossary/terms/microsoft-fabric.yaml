@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) הראה לצוות שהדוחות שלו ב-Power BI יכולים לרוץ ב-Fabric בלי להעתיק נתונים. **תמר גולדמן** (CTO) ביקשה בסקירת התכנון להשוות את זה לפתרון הנוכחי של Databricks, לפני שמחליטים להוסיף פלטפורמה נוספת.'
+example_cast:
+- tamar-goldman
+- gil-nahum

@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-19'
+example: אתר ה-Data Atlas של **ברק יוסף** (מהנדס Frontend) נפרס ל-Vercel מיד אחרי ששינוי ב-`main` עובר את הבדיקות, בלי אישור ידני. **דניאל עופר** (DevOps) הסכים לכך רק כי יש דרך חזרה בלחיצה, ושהאתר לא מכיל תשלומים.
+example_cast:
+- barak-yosef
+- daniel-ofer
