@@ -15,6 +15,7 @@ on:
       - "platform.lock"
       - "scripts/fetch-platform.sh"
       - "site/src/engines/workers/result_table.py"
+      - "site/src/engines/spark/atlas_spark.py"
       - ".github/workflows/course.yml"
   push:
     branches: [main]
@@ -26,6 +27,7 @@ on:
       - "platform.lock"
       - "scripts/fetch-platform.sh"
       - "site/src/engines/workers/result_table.py"
+      - "site/src/engines/spark/atlas_spark.py"
       - ".github/workflows/course.yml"
 
   workflow_dispatch:

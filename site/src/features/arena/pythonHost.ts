@@ -28,6 +28,9 @@ export function prefetchPython(): void {
 
 export function pythonProgressLabel(p: EngineProgress | null): string {
   if (!p) return 'מכינים את Python…';
+  if (p.label?.includes('Spark')) return 'מכינים את Spark בדפדפן: DuckDB ו-pandas (בפעם הראשונה זה לוקח כמה שניות)…';
+  if (p.phase === 'download' && p.label?.endsWith('.whl')) return 'מורידים את מנוע Spark (כמה מגה-בייט, רק בפעם הראשונה)…';
+  if (p.phase === 'init' && p.label === 'mini-Spark') return 'מפעילים את Spark…';
   if (p.phase === 'download' && p.loaded != null && p.total) return `מורידים את Python: ${Math.round((p.loaded / p.total) * 100)}% (רק בפעם הראשונה)`;
   if (p.phase === 'packages') return `טוענים חבילות${p.label ? `: ${p.label}` : ''}… (בפעם הראשונה זה לוקח כמה שניות)`;
   if (p.phase === 'compile' || p.phase === 'init') return 'מפעילים את Python…';

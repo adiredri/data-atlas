@@ -6,6 +6,7 @@
 //   sql-wasm-browser.wasm                                  sql.js (SQLite) wasm, ~0.7 MB
 //   duckdb-eh.wasm                                         DuckDB wasm, ~33 MiB raw
 //   pyodide/   (only with --python-selfhost)               Pyodide core + trimmed lock + wheels
+//   wheels/    (unless --skip spark)                       Spark wheel pack (sqlframe, sqlglot, prettytable) + index.json
 //   manifest.json                                          sizes and versions
 //
 // Production loads Pyodide from the pinned jsDelivr path (see PYODIDE_CDN in engine code), so the
@@ -13,7 +14,10 @@
 // Wheels are not in the npm package: they come from PYODIDE_WHEEL_CACHE / --wheel-cache when
 // present, otherwise from the Pyodide CDN at build time, and are verified against the lock file.
 //
-// Usage: node scripts/prepare-assets.mjs [--out DIR] [--python-selfhost] [--wheel-cache DIR] [--skip duckdb,python]
+// The Spark wheel pack is pinned in assets.config.json ("wheels"), downloaded from PyPI at build time (or taken from
+// --spark-wheel-cache / SPARK_WHEEL_CACHE), verified by sha256 and served from our own origin: the CSP blocks PyPI.
+//
+// Usage: node scripts/prepare-assets.mjs [--out DIR] [--python-selfhost] [--wheel-cache DIR] [--skip duckdb,python,spark]
 
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -22,6 +26,7 @@ import { copyFile, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { prepareWheels } from './wheels.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..'); // site/src/engines
@@ -34,6 +39,7 @@ const arg = (name, fallback) => {
 };
 const out = path.resolve(arg('out', path.join(root, '..', '..', 'public', 'engines')));
 const wheelCache = arg('wheel-cache', process.env.PYODIDE_WHEEL_CACHE);
+const sparkWheelCache = arg('spark-wheel-cache', process.env.SPARK_WHEEL_CACHE);
 const skip = new Set((arg('skip', '') || '').split(',').filter(Boolean));
 
 const config = JSON.parse(await readFile(path.join(here, 'assets.config.json'), 'utf8'));
@@ -155,6 +161,13 @@ async function copyPyodide() {
   manifest.python = { packages: wanted };
 }
 
+async function copySparkWheels() {
+  const { files } = await prepareWheels(config.wheels, path.join(out, 'wheels'), { cacheDir: sparkWheelCache, log });
+  for (const [file, bytes] of Object.entries(files)) manifest.files[`wheels/${file}`] = { bytes };
+  await record('wheels/index.json');
+  manifest.spark = { wheels: Object.keys(files), pyodidePackages: config.wheels.pyodidePackages };
+}
+
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 // Keep generated files out of git without touching anyone else's .gitignore.
@@ -164,6 +177,7 @@ await bundleWorkers();
 if (!skip.has('sqlite')) await copySqlite();
 if (!skip.has('duckdb')) await copyDuckdb();
 if (!skip.has('python') && args.includes('--python-selfhost')) await copyPyodide();
+if (!skip.has('spark')) await copySparkWheels();
 
 manifest.totalBytes = Object.values(manifest.files).reduce((a, f) => a + f.bytes, 0);
 await writeFile(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));

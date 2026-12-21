@@ -37,4 +37,29 @@ describe('translatePythonError', () => {
   it('works for a bare one-line message', () => {
     expect(translatePythonError('ZeroDivisionError: division by zero')).toMatch(/חילוק באפס/);
   });
+
+  describe('PySpark (mini-Spark)', () => {
+    const spark = (cls: string, msg: string, mod = 'captured') => tb(`pyspark.errors.exceptions.${mod}.${cls}: ${msg}`);
+    it.each([
+      [
+        spark('AnalysisException', '[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column or function parameter with name `amout` cannot be resolved. Did you mean one of the following? [`agent`, `amount`]. SQLSTATE: 42703'),
+        /העמודה amout לא קיימת.*agent, amount/,
+      ],
+      [spark('AnalysisException', '[TABLE_OR_VIEW_NOT_FOUND] The table or view `paymnets` cannot be found. Verify the spelling. SQLSTATE: 42P01'), /הטבלה או התצוגה paymnets.*createOrReplaceTempView/],
+      [spark('AnalysisException', '[UNRESOLVED_ROUTINE] Cannot resolve function `nofn` on search path. SQLSTATE: 42883'), /הפונקציה nofn/],
+      [spark('AnalysisException', '[AMBIGUOUS_REFERENCE] Reference `agent_id` is ambiguous, could be: [`agent_id`, `agent_id`]. SQLSTATE: 42704'), /agent_id.*alias/],
+      [spark('AnalysisException', '[PATH_ALREADY_EXISTS] Path file:/tmp/out already exists. Set mode as "overwrite" to overwrite the existing path. SQLSTATE: 42K04'), /overwrite/],
+      [spark('ParseException', '[PARSE_SYNTAX_ERROR] Syntax error in the SQL text. SQLSTATE: 42601'), /מחרוזת ה-SQL/],
+      [spark('NumberFormatException', `[CAST_INVALID_INPUT] The value 'abc' of the type "STRING" cannot be cast to "INT" because it is malformed.`), /'abc'.*INT/],
+      [
+        tb(
+          'pyspark.errors.exceptions.base.PythonException: [UDF_PYTHON_ERROR] Execution of function failed - an exception was thrown from the Python worker.\nInvalid Input Error: Python exception occurred while executing the UDF: ZeroDivisionError: division by zero',
+        ),
+        /UDF.*ZeroDivisionError: division by zero/,
+      ],
+      [spark('PySparkNotImplementedError', '[NOT_SUPPORTED_IN_SIMULATION] `DataFrame.rdd` is not available. RDD אינו נתמך', 'base'), /לא תומכת.*rdd/],
+    ])('%#', (raw, expected) => {
+      expect(translatePythonError(raw)).toMatch(expected);
+    });
+  });
 });

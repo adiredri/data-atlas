@@ -27,6 +27,9 @@ The academy page `/python` lists them. They are hidden from the path map (order 
 Total about 49 lessons. Lesson ids `m30-l1`.. . A lesson `exercise` is `{kind: python, run: py-NNN}` when a
 problem fits, otherwise `{kind: repo, run: "python -m pytest ... -q"}` (always for PySpark, which does not run in
 the browser: show the pandas equivalent next to it, and give a repo exercise with a ready test).
+**Update (ADR 0032):** PySpark now runs in the browser on mini-Spark. PySpark lessons and problems follow
+`course/AUTHORING-pyspark.md` (`engine: spark`, widget `spark-sandbox`); the repo exercise stays for the parts mini-Spark
+does not simulate.
 
 Widgets: `widget: py-play` (runnable editor) or `widget: py-pandas` (same, pandas loaded). The starter code is the
 **first Python code block of section 5 (שחק עם זה)**. Keep it short, runnable, and printing something. Lessons
