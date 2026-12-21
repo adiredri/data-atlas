@@ -13,7 +13,8 @@ aliases:
 - מדד הוגנות לקבוצות
 short: 'מספר שמודד הוגנות בין קבוצות: השוואת שיעור התוצאות החיוביות (demographic parity), שיעור הזיהוי של חיוביים אמיתיים (equal opportunity) או שיעורי שני סוגי הטעות יחד (equalized odds). כשהשכיחות בקבוצות שונה אי אפשר לעמוד בכולם בבת אחת, ולכן בוחרים מדד לפי עלות הטעות ומתעדים למה.'
 long: null
-lessons: []
+lessons:
+- m71-l6
 see:
 - bias-fairness
 - bias-audit
