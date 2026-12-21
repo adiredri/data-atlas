@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בלוג של Job שנכשל ראתה **הדס לוין** שגיאה בשם `java.lang.NullPointerException` מעל קוד Python. **רעות אלפסי** הסבירה שהיא רצה על ה-JVM שמאחורי Spark, ושמספיק לקרוא את השורה הראשונה של ה-traceback כדי להבין שיש NULL בעמודה שחוזה לא אפשר לו. הם הוסיפו בדיקה שמונעת את זה.'
+example_cast:
+- hadas-levin
+- reut-alfasi

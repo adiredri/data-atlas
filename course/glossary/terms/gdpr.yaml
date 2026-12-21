@@ -24,3 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**חן אביטל** (ממונת הגנת הפרטיות) ו**שירה אלון** (יועצת משפטית) הבהירו בוועדת ממשל הנתונים שסוכן אירופי יכול לדרוש מחיקה, ושהמחיקה חייבת להגיע לכל השכבות. הצוות עבר על בקשת מחיקה לדוגמה וספר ארבעה מקומות: נחיתה, Bronze, Silver ו-Gold.'
+example_cast:
+- hen-avital
+- shira-alon

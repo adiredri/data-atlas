@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**עידו מלכה** (ראש צוות הנתונים) ו**עינב להב** (Scrum Master) בנו בתכנון הרבעון מטריצה של חמישה כישורים לכל אחד בצוות, והתברר שרק אחד יודע Terraform. הם הוסיפו הדרכה לשני מהנדסים ברבעון, כדי שלא יישאר אדם יחיד עם ידע קריטי.'
+example_cast:
+- ido-malka
+- einav-lahav

@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ירדן מור** (Customer Success) קיבלה תלונה מסוכן ותיק שהעמלה לחידוש הייתה נמוכה, והסבירה לו שחידוש משלם 50% משיעור השנה הראשונה. היא העבירה ל**קרן חזן** (חשבת עמלות) את מספר הפוליסה כדי לוודא שהחישוב נכון, ולא חזרה לסוכן בלי הסבר.'
+example_cast:
+- yarden-mor
+- keren-hazan

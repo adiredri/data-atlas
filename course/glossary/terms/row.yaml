@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**קרן חזן** שאלה מה זה בדיוק שורה כשאומרים שיש 52,000 שורות ב-`fact_payments`. **מאיה אורן** הראתה לה שורה אחת: תשלום אחד לסוכן אחד בתקופה אחת, עם `payment_id`, סכום וסטטוס. אחרי זה כל מספר בדוח היה ברור יותר.'
+example_cast:
+- keren-hazan
+- maya-oren

@@ -20,3 +20,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: '**תמר גולדמן** שאלה אם החברה נעולה על ספק אחד. **איתן קורן** הראה שאותו קוד רץ על מחשב נייד עם `LAKEHOUSE_ROOT=data` ועל Databricks מול אחסון ענן, ושרק הגדרות ה-Jobs וכללי ה-Unity Catalog קשורים לפלטפורמה. הוא הוסיף שהעברה לפלטפורמה אחרת תחייב כתיבה מחדש של החלק הזה בלבד.'
+example_cast:
+- tamar-goldman
+- eitan-koren

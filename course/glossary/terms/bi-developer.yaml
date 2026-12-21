@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) בנה דשבורד סוכנויות על `commissions_serving`, ומיד אחרי השקה התלונן בסטנד-אפ שהנתונים "ישנים". **מאיה אורן** (אנליסטית) הראתה שהסיבה היא שריצת 20:00 הסתיימה באיחור, וגיל הוסיף לדשבורד תאריך עדכון אחרון ליד כל גרף.'
+example_cast:
+- gil-nahum
+- maya-oren

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) התחילה את יום העבודה בבדיקת ריצת 20:00 של הלילה ומצאה שה-job עבר, אבל `agent_leaderboard` נטען פעמיים. היא תיקנה את התנאי, הריצה מחדש ודיווחה בסטנד-אפ של **עינב להב** (Scrum Master) בשתי שורות: מה קרה, ומה השתנה.'
+example_cast:
+- hadas-levin
+- einav-lahav

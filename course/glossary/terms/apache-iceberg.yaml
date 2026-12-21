@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "שותפה חיצונית ביקשה לקרוא את טבלאות ה-Gold ב-Trino, ו**תמר גולדמן** (CTO) שאלה אם צריך להעתיק אותן. **ליאת בן־דוד** (אדריכלית דאטה) הסבירה שאפשר לחשוף את טבלת Delta גם כמטא-דאטה של Iceberg, בלי לשכפל קבצים. נרשם ב-ADR שהקריאה מצד השותפה היא לקריאה בלבד, ושהפורמט הפנימי נשאר Delta."
+example_cast:
+- liat-ben-david
+- tamar-goldman

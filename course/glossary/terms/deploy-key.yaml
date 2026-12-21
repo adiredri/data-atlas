@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: שרת הבנייה צריך למשוך קוד ממאגר אחד בלבד, ולכן **איתן קורן** (מהנדס פלטפורמה) רשם עליו deploy key לקריאה בלבד. **עדי וקנין** (מהנדס אבטחה) העדיף זאת על token אישי, כי אם המפתח ידלוף, הוא לא פותח שום מאגר אחר.
+example_cast:
+- eitan-koren
+- adi-vaknin

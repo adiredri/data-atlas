@@ -22,3 +22,7 @@ status: ready
 in_project: false
 verified: '2026-12-15'
 used_by_site: false
+example: 'סינון של כל מי ש-`agent_status` שלו שונה מ-`Terminated` החמיץ 14 סוכנים, כי בשדה הסטטוס שלהם מה-CRM היה NULL. **שני אזולאי** הסבירה ל**מאיה אורן** שהתנאי על NULL לא אמת ולא שקר אלא לא ידוע, ולכן השורה לא עוברת. מאיה הוסיפה `OR agent_status IS NULL`, והסוכנים האלה חזרו לדוח.'
+example_cast:
+- shani-azulay
+- maya-oren

@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**חגית ניסים** (מנהלת IT) חיברה את Databricks לספק הזהויות של הארגון, כך שעובד נכנס פעם אחת ורואה את כל המערכות. **שגיא אמסלם** (Helpdesk) התלונן פחות על איפוס סיסמאות, כי היום יש רק סיסמה אחת לכל העובדים.'
+example_cast:
+- hagit-nissim
+- sagi-amsalem

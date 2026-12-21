@@ -19,3 +19,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שני אזולאי** ביקשה שהתראת בדיקת האיכות תהיה קריאה לבני אדם. **גלי צור** כתבה הודעה עם `f"{table}: {failing_rows:,} of {total_rows:,} rows failed"`, והיא מציגה למשל `silver.fact_payments: 14 of 52,000 rows failed`. בסקירת איכות הנתונים אפשר לקרוא אותה ישירות, בלי לפתוח את הלוג.'
+example_cast:
+- shani-azulay
+- gali-tzur

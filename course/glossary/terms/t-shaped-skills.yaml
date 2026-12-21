@@ -15,3 +15,7 @@ see:
 - data-architect
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) היא חזקה ב-SQL וב-Delta, אבל מכירה גם קצת Terraform וקצת BI. ב-1:1 עם **ליאת בן־דוד** (ארכיטקטית נתונים) הסכימו שהעומק שלה הוא בטעינות, ושהרוחב מאפשר לה להשתתף בסקירת תכנון של תשתית.'
+example_cast:
+- hadas-levin
+- liat-ben-david

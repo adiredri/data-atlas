@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בליטוש הגרסה הבאה של הדוח דירג **ליאור פרץ** (מנהל מוצר נתונים) יחד עם **משה ביטון** (מנהל סוכנויות): Must עמודת קיזוז, Should סינון לפי סוכנות, Could ייצוא ל-Excel, ו-Won''t בגרסה הזאת עדכון בזמן אמת. משה ויתר על הסינון בגרסה הראשונה, והדוח יצא בזמן.'
+example_cast:
+- lior-peretz
+- moshe-biton

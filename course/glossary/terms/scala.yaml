@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**תמר גולדמן** שאלה בסקירת תכנון למה הצנרת בפייתון, כש-Spark עצמו כתוב ב-Scala. **מתן ברק** ענה שרוב עבודת Spark עוברת ב-DataFrame API ורצה על אותו מנוע, ולכן אין הבדל בביצועים, ושהצוות כבר מכיר פייתון. Scala נשארת נחוצה רק לקריאת הקוד של Spark עצמו.'
+example_cast:
+- tamar-goldman
+- matan-barak

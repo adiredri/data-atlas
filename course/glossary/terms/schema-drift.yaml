@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**עומרי קפלן** (מפתח Backend) הוסיף למערכת העמלות את העמודה `override_flag` בלי להודיע, ובריצה של 20:00 `drift_report` סימן אזהרה: עמודה חדשה שאינה בחוזה `commission_transactions`. **מתן ברק** (מהנדס דאטה) ראה שהקליטה לא נפלה והעמודה ממתינה ב-Bronze. בסקירת התכנון של שבוע אחר כך הוחלט אם להוסיף אותה לחוזה."
+example_cast:
+- matan-barak
+- omri-kaplan

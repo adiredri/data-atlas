@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**ניר בן־עמי** קיבל ארבע הצעות מחיר לכלים נפרדים: קליטה, מחסן, טרנספורמציה ו-BI. **נגה ששון** סיכמה בטבלה שכל חלק של ה-Modern Data Stack מוחלף בנפרד, אבל כל כלי מוסיף חוזה, אבטחה ועלות משלו. הפלטפורמה של החברה רצה על Databricks, ולכן הוחלט להשוות רק את החלקים שחסרים בה.'
+example_cast:
+- nir-ben-ami
+- noga-sasson

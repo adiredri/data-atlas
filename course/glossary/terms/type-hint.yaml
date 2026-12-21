@@ -19,3 +19,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתי שלום** כתב סקריפט התראות, ו**אורי שגב** ביקש להוסיף רמזי טיפוס כמו `agent_id: str` ו-`-> bool`. הסקירה לקחה חצי מהזמן, כי כל פרמטר הוסבר בחתימה. הכלים בעורך הקוד גם התחילו להציע השלמות נכונות.'
+example_cast:
+- itay-shalom
+- ori-segev

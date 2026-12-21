@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: בשאילתה של אותו אימייל סוכן ראתה **מאיה אורן** (אנליסטית) `****@example.com`, ואילו מנהל בקבוצת `pii_readers` ראה את הכתובת המלאה. **איתן קורן** (מהנדס פלטפורמה) הראה שהנתון עצמו לא שונה בטבלה, כי הפונקציה בודקת את הקבוצה של הקורא בכל שאילתה.
+example_cast:
+- maya-oren
+- eitan-koren

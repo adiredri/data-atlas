@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דניאל עופר** (DevOps / SRE) קיבל התראה ב-20:40 שריצת הצנרת לא סיימה, והפעיל מחדש את ה-job בבטחה כי הוא idempotent. למחרת רשמה **עינב להב** (Scrum Master) את הפעולה מהתחקיר בספרינט: התראה אוטומטית אחרי 20:30.'
+example_cast:
+- daniel-ofer
+- einav-lahav

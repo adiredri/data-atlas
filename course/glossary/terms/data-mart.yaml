@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**רותם אשכנזי** (FP&A) ביקשה בסנכרון עם **ליאור פרץ** (מנהל מוצר דאטה) טבלה אחת ששייכת לכספים ומכילה רק עמלות לפי חודש וסוכן. ליאור הראה שטבלת `agent_commission_summary` ב-Gold כבר משרתת בדיוק את הצורך הזה, בלי להכניס אליה את נתוני הגבייה והאבטחה. זו מארט: נושא אחד, צרכן אחד, ומבנה שמוכן לשאילתות."
+example_cast:
+- lior-peretz
+- rotem-ashkenazi

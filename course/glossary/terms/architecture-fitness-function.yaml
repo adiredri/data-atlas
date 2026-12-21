@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: '**ליאת בן־דוד** קבעה בסקירת תכנון שמודול ב-`aggregations` אסור שיייבא מ-`ingestion`. **איתן קורן** הסכים להפוך את הכלל לבדיקה אוטומטית בצנרת ה-CI, שמפילה את ה-Pull Request כשמופיע ייבוא אסור. כך הכלל נאכף בכל שינוי ולא תלוי בזיכרון של מי שעושה את הסקירה.'
+example_cast:
+- liat-ben-david
+- eitan-koren

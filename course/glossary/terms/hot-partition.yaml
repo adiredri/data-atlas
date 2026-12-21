@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'משימת Gold אחת נמשכה כמעט פי שלושה מהאחרות. **הדס לוין** גילתה שסוכנות אחת מחזיקה 40% מהעסקאות, ולכן מחיצה אחת קיבלה את רוב העבודה בזמן שהאחרות סיימו. **איתן קורן** הציע לפצל את המפתח לפי `agency_id` ו-`agent_id` יחד, וזמן הריצה ירד.'
+example_cast:
+- hadas-levin
+- eitan-koren
