@@ -11,7 +11,8 @@ aliases:
 - chief human resources officer
 short: 'סמנכ"ל משאבי אנוש: אחראי על אסטרטגיית אנשים, גיוס, פיתוח, תגמול ותרבות.'
 long: null
-lessons: []
+lessons:
+- m72-l7
 see:
 - compensation-band
 - talent-management

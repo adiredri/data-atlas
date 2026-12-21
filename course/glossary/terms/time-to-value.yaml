@@ -12,7 +12,8 @@ aliases:
 - זמן עד ערך
 short: הזמן שעובר מהרגע שלקוח מתחיל להשתמש במוצר ועד שהוא מקבל ממנו ערך ממשי. ככל שקצר יותר, כך השימוש יציב יותר.
 long: null
-lessons: []
+lessons:
+- m72-l6
 see:
 - activation-rate
 - proof-of-value

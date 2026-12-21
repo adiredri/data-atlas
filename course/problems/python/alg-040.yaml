@@ -1,0 +1,60 @@
+id: alg-040
+lang: python
+title_he: K העמלות הגבוהות בעזרת ערימה
+difficulty: easy
+topics:
+- top-k-problem
+- heap-data-structure
+- time-complexity
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import heapq
+starter: |
+  def top_k(values, k):
+      ...
+python_epilogue: |
+  data = [41, 7, 93, 18, 93, 5, 66, 28]
+  result = [str(top_k(data, k)) for k in (0, 1, 3, 8, 12)] + [str(top_k([], 2))]
+prompt: 'כתבו `top_k(values, k)` שמחזירה את `k` הערכים הגדולים ביותר מהגדול לקטן (בכפילויות כל מופע נספר).
+  אם `k` גדול מהאורך מחזירים את כולם, ואם `k <= 0` רשימה ריקה. השתמשו בערימת מינימום בגודל `k` ולא במיון
+  מלא: `O(n log k)`. `heapq` כבר מיובא.'
+hints:
+- ערימת מינימום בגודל `k` שומרת את `k` הגדולים עד כה, והקטן שבהם בראש.
+- אם יש פחות מ-`k` איברים, דוחפים. אחרת מחליפים את הראש אם האיבר החדש גדול ממנו (`heapq.heappushpop`).
+- בסוף ממיינים את הערימה בסדר יורד.
+solution: |
+  def top_k(values, k):
+      if k <= 0:
+          return []
+      heap = []
+      for x in values:
+          if len(heap) < k:
+              heapq.heappush(heap, x)
+          else:
+              heapq.heappushpop(heap, x)
+      return sorted(heap, reverse=True)
+expected:
+  columns:
+  - value
+  rows:
+  - - '[]'
+  - - '[93]'
+  - - '[93, 93, 66]'
+  - - '[93, 93, 66, 41, 28, 18, 7, 5]'
+  - - '[93, 93, 66, 41, 28, 18, 7, 5]'
+  - - '[]'
+compare:
+  mode: ordered
+explanation: 'כל איבר עולה `O(log k)` ולכן `O(n log k)` זמן ו-`O(k)` זיכרון, לעומת `O(n log n)` של מיון
+  מלא. היתרון הגדול הוא בזרם: אפשר לעבד קלט שאינו נכנס בזיכרון. הערימה של `heapq` היא ערימת מינימום, ולכן
+  שומרים את `k` הגדולים עם הקטן שבהם בראש כדי לדעת מי הראשון לצאת. `heapq.nlargest` עושה אותו דבר, והשאלה
+  בראיון היא להסביר למה.'
+interviewer_checks: בודקים שהמועמד יודע למה ערימת מינימום (ולא מקסימום) מתאימה ל-top-K הגדולים, ומשווה
+  ל-`O(n log n)`.
+lessons:
+- m60-l7
+verified: '2026-12-21'
+status: ready

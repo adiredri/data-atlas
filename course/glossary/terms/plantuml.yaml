@@ -1,0 +1,30 @@
+id: plantuml
+en: PlantUML
+he: PlantUML
+kind: tool
+domains:
+- product-management
+- architecture
+tier: 3
+icon: null
+aliases:
+- Plant UML
+- פלנטיואמ
+short: 'כלי שמייצר תרשימים מטקסט, בעיקר דיאגרמות UML: sequence, class, activity, component, state ו-use case. רץ על Java, זמין בכמה רישיונות, והתרשים עצמו שייך למי שכתב את הטקסט.'
+long: null
+lessons:
+- m74-l3
+see:
+- diagrams-as-code
+- mermaid
+- uml
+- sequence-diagram
+- class-diagram
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'לפני סקירת התכנון ציירה **ליאת בן־דוד** ב-PlantUML תרשים רצף של בקשת תשלום: הסוכן, פורטל הסוכנים, מערכת הכספים ושער התשלומים. **תמר גולדמן** (CTO) שאלה מה קורה כשהשער לא עונה, וליאת הוסיפה שורה אחת של חלופה (`alt`) וטיימאאוט. הקובץ נשמר ב-`docs/` יחד עם ה-ADR, כך שההיסטוריה נשארת ב-git.'
+example_cast:
+- liat-ben-david
+- tamar-goldman

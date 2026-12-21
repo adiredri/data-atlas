@@ -12,7 +12,8 @@ aliases:
 - שמירת נתונים
 short: כלל שקובע כמה זמן שומרים נתונים ומתי מוחקים או מעבירים לארכיון, לפי צורך עסקי וחובה חוקית.
 long: null
-lessons: []
+lessons:
+- m72-l8
 see:
 - data-lifecycle
 - gdpr

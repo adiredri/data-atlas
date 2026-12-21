@@ -1,0 +1,31 @@
+id: priority-queue
+en: Priority queue
+he: תור עדיפויות
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- priority queue
+- PQ
+- תור עם עדיפויות
+short: תור שבו כל איבר קיבל עדיפות, והאיבר שיוצא הוא תמיד בעל העדיפות הגבוהה ביותר ולא הראשון שהגיע. בדרך כלל ממומש
+  כערימה.
+long: null
+lessons:
+- m60-l7
+see:
+- heap-data-structure
+- queue-data-structure
+- top-k-problem
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'אחרי תקלת לילה, בתחקיר התקלה, החליטו **דניאל עופר** (DevOps / SRE) ו-**איתן קורן** (מהנדס פלטפורמה) שקבצים
+  שנכשלו יעובדו מחדש לפי עדיפות: קודם מקורות קריטיים (מערכת הפוליסות ושער התשלומים) ובתוכם הישן ביותר. התור לא עובד
+  לפי סדר ההגעה אלא לפי הצמד עדיפות וגיל, והבדיקה של הכלל נכתבה כבדיקת יחידה.'
+example_cast:
+- daniel-ofer
+- eitan-koren

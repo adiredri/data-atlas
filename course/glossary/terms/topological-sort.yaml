@@ -1,0 +1,34 @@
+id: topological-sort
+en: Topological sort
+he: מיון טופולוגי
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- topological ordering
+- topo sort
+- toposort
+- Kahn algorithm
+- סדר טופולוגי
+short: סידור של צמתי גרף מכוון ללא מעגלים כך שכל צומת מופיע אחרי כל מי שהוא תלוי בו. כך מחליטים באיזה סדר להריץ
+  משימות עם תלויות.
+long: null
+lessons:
+- m60-l9
+see:
+- dag
+- task-dependency
+- dfs
+- bfs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) הוסיף משימה `dq_gate` ל-job של 20:00 והצהיר עליה `depends_on: silver_transform`.
+  **עינב להב** (Scrum master) שאלה בסנכרון הצוות מי קובע את הסדר, ומתן הסביר ש-Lakeflow מסדר את המשימות טופולוגית:
+  משימה רצה רק אחרי כל התלויות שלה, ומשימות בלי תלות הדדית רצות במקביל.'
+example_cast:
+- matan-barak
+- einav-lahav

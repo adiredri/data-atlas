@@ -1,0 +1,55 @@
+id: alg-036
+lang: python
+title_he: כמה ימים עד יום עם מכירות גבוהות יותר
+difficulty: medium
+topics:
+- stack-data-structure
+- time-complexity
+- python-list
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def days_until_higher(sales):
+      ...
+python_epilogue: |
+  cases = [[73, 74, 75, 71, 69, 72, 76, 73], [30, 40, 50, 60], [30, 20, 10], [], [5], [5, 5, 5]]
+  result = [str(days_until_higher(c)) for c in cases]
+prompt: לכל יום ברשימת מכירות, כתבו `days_until_higher(sales)` שמחזירה רשימה שבה כל איבר הוא מספר הימים
+  עד היום הבא עם מכירות גבוהות ממש, או 0 אם אין יום כזה. הפתרון צריך להיות `O(n)`, כלומר בלי לסרוק קדימה
+  מכל יום. התוצאות מוצגות כטקסט.
+hints:
+- מחסנית של אינדקסים שעדיין מחכים ליום גבוה יותר.
+- כשמגיע יום שגבוה מזה שבראש המחסנית, מוציאים ומחשבים את ההפרש באינדקסים.
+- האינדקסים שנשארו בסוף נשארים 0.
+solution: |
+  def days_until_higher(sales):
+      answer = [0] * len(sales)
+      stack = []
+      for i, x in enumerate(sales):
+          while stack and sales[stack[-1]] < x:
+              j = stack.pop()
+              answer[j] = i - j
+          stack.append(i)
+      return answer
+expected:
+  columns:
+  - value
+  rows:
+  - - '[1, 1, 4, 2, 1, 1, 0, 0]'
+  - - '[1, 1, 1, 0]'
+  - - '[0, 0, 0]'
+  - - '[]'
+  - - '[0]'
+  - - '[0, 0, 0]'
+compare:
+  mode: ordered
+explanation: 'זו "מחסנית מונוטונית": ערכי המכירות באינדקסים שבמחסנית יורדים (או שווים) מהתחתית לראש. כל
+  אינדקס נדחף ויוצא לכל היותר פעם אחת, ולכן `O(n)` אמורטייזד למרות ה-`while` שבתוך `for`. השוו ל-`LEAD`
+  בחלון SQL, שעוזר רק ליום הבא ולא ליום גבוה יותר.'
+interviewer_checks: בודקים שהמועמד מנמק למה הלולאה המקוננת אינה ריבועית, ושהוא מטפל בשוויון (גבוה "ממש").
+lessons:
+- m60-l6
+verified: '2026-12-21'
+status: ready

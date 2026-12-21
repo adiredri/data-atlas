@@ -1,0 +1,58 @@
+id: alg-051
+lang: python
+title_he: מה ניתן להגיע אליו מצומת
+difficulty: easy
+topics:
+- dfs
+- dag
+- python-set
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def reachable(edges, start):
+      ...
+python_epilogue: |
+  edges = [("raw", "bronze"), ("bronze", "silver"), ("silver", "gold"), ("silver", "mart"), ("ref", "silver"), ("lonely", "ghost")]
+  result = [str(reachable(edges, s)) for s in ["raw", "silver", "gold", "ref", "nowhere"]]
+prompt: גרף מכוון נתון כרשימת קשתות `(from, to)`. כתבו `reachable(edges, start)` שמחזירה רשימה ממוינת
+  של כל הצמתים שאפשר להגיע אליהם מ-`start` (כולל `start` עצמו, גם אם אינו מופיע בקשתות). הפתרון צריך להיות
+  `O(V + E)` וגם לטפל במעגלים.
+hints:
+- 'בונים מילון שכנויות: צומת לרשימת הצמתים שיוצאות ממנו קשתות.'
+- DFS עם קבוצת `seen`, ומחסנית במקום רקורסיה אם אתם רוצים להימנע מעומק.
+- מוסיפים לקבוצה לפני שדוחפים למחסנית, כדי לא לבקר פעמיים.
+solution: |
+  def reachable(edges, start):
+      graph = {}
+      for a, b in edges:
+          graph.setdefault(a, []).append(b)
+      seen = {start}
+      stack = [start]
+      while stack:
+          node = stack.pop()
+          for nxt in graph.get(node, []):
+              if nxt not in seen:
+                  seen.add(nxt)
+                  stack.append(nxt)
+      return sorted(seen)
+expected:
+  columns:
+  - value
+  rows:
+  - - '[''bronze'', ''gold'', ''mart'', ''raw'', ''silver'']'
+  - - '[''gold'', ''mart'', ''silver'']'
+  - - '[''gold'']'
+  - - '[''gold'', ''mart'', ''ref'', ''silver'']'
+  - - '[''nowhere'']'
+compare:
+  mode: ordered
+explanation: 'כל צומת וכל קשת נבדקים פעם אחת: `O(V + E)`. קבוצת `seen` היא מה שמונע לולאה אינסופית במעגל.
+  ב-lineage של נתונים זו "ניתוח השפעה": אילו טבלאות במורד הזרם תושפענה אם שינינו את `silver`. הסדר של
+  DFS ושל BFS שונה, אבל קבוצת התוצאה זהה.'
+interviewer_checks: בודקים שהמועמד בונה מילון שכנויות פעם אחת, מונע ביקור חוזר, ומציין את הקשר ל-lineage.
+lessons:
+- m60-l9
+verified: '2026-12-21'
+status: ready

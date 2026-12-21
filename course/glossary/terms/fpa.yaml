@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: בונה תקציבים, תחזיות וניתוחי סטיות, ומסביר את המספרים להנהלה.
 long: null
-lessons: []
+lessons:
+- m72-l3
 see:
 - forecast-vs-budget
 in_project: false

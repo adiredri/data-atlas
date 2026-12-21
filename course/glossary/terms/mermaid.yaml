@@ -1,0 +1,33 @@
+id: mermaid
+en: Mermaid
+he: Mermaid, תרשימים מטקסט
+kind: tool
+domains:
+- product-management
+- architecture
+tier: 2
+icon: null
+aliases:
+- mermaid.js
+- Mermaid.js
+- מרמייד
+short: 'שפה וספריית JavaScript שמציירות תרשימים מטקסט: flowchart, sequence, ER, class, state, gantt ועוד. נתמכת ישירות ב-Markdown של GitHub, כך שהתרשים נכתב, נסקר ומתועד יחד עם הקוד.'
+long: null
+lessons:
+- m74-l3
+see:
+- diagrams-as-code
+- plantuml
+- drawio
+- c4-model
+- erd
+- sequence-diagram
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-`docs/architecture.md` של הפלטפורמה כתבה **ליאת בן־דוד** את זרימת ה-Medallion כ-`flowchart LR` של Mermaid. כשהוסיף **מתן ברק** (מהנדס נתונים) מקור רביעי, הוא עדכן בשורה אחת את הטקסט באותו Pull Request של הקוד, ו**איתן קורן** ראה בסקירה בדיוק מה השתנה בתרשים. בלי קובץ תמונה בינארי שאף אחד לא זוכר לפתוח.
+example_cast:
+- liat-ben-david
+- matan-barak
+- eitan-koren

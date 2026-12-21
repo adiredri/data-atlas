@@ -1,0 +1,32 @@
+id: microsoft-copilot
+en: Microsoft 365 Copilot
+he: Microsoft 365 Copilot
+kind: tool
+domains:
+- architecture
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- M365 Copilot
+- Copilot for Microsoft 365
+- Microsoft Copilot
+short: עוזר AI שמשולב ביישומי Microsoft 365 (מסמכים, אקסל, מיילים, פגישות) ושולף נתונים מ-Microsoft Graph. לפי התיעוד של Microsoft הוא מציג רק תוכן שלמשתמש יש עליו הרשאת צפייה, ולכן הוא חושף את כל מה שהרשאות ה-SharePoint פתחו יותר מדי.
+long: null
+lessons:
+- m74-l6
+see:
+- github-copilot
+- sharepoint
+- power-automate
+- least-privilege
+- rbac
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני הפעלת Copilot בכספים הריצה **הגית ניסים** (מנהלת IT) בדיקת הרשאות ב-SharePoint, ו**עדי וקנין** (מהנדס אבטחה) גילה תיקיית שכר שפתוחה לכל הארגון. **חן אביטל** (DPO) דרשה לסגור אותה לפני הפיילוט, כי העוזר היה עונה למי שמבקש מידע שהרשאה שכחה לחסום. הפיילוט התחיל רק אחרי התיקון.
+example_cast:
+- hagit-nissim
+- adi-vaknin
+- hen-avital

@@ -1,0 +1,28 @@
+id: linear-app
+en: Linear
+he: Linear
+kind: tool
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- Linear app
+- ליניאר
+short: כלי לניהול עבודה בצוותי מוצר והנדסה, מהיר ומכוון דעה. היחידה הבסיסית היא issue, ומעליה projects, cycles (מחזורי תכנון דמויי ספרינט) ו-initiatives, עם דגש על קיצורי מקלדת ועל מיון (triage) של פניות נכנסות.
+long: null
+lessons:
+- m74-l1
+see:
+- jira
+- azure-devops
+- kanban
+- sprint
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בפיילוט של מחזור אחד בדק **ברק יוסף** (מהנדס frontend) את Linear לעבודה על אתר הלמידה: כל באג נכנס קודם למיון (triage), והמשימות שלא הסתיימו במחזור של השבועיים עברו למחזור הבא. **אלון דגן** (PMO) ביקש דוח אחיד מול הצוותים שעובדים ב-Jira, ולכן סקירת הפיילוט סיכמה: הכלי מהיר לצוות קטן, אבל הדיווח המאוחד דורש חיבור לאותו מקור נתונים.'
+example_cast:
+- barak-yosef
+- alon-dagan

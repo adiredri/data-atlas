@@ -1,0 +1,54 @@
+id: alg-030
+lang: python
+title_he: סכום החלון הגדול ביותר
+difficulty: medium
+topics:
+- sliding-window
+- time-complexity
+- python-list
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def max_window_sum(values, k):
+      ...
+python_epilogue: |
+  cases = [([2, 1, 5, 1, 3, 2], 3), ([4, 2, 1, 7, 8, 1, 2, 8, 1, 0], 3), ([5], 1), ([1, 2], 3), ([-1, -2, -3], 2), ([3, 3, 3], 3)]
+  result = [max_window_sum(v, k) for v, k in cases]
+prompt: 'כתבו `max_window_sum(values, k)` שמחזירה את הסכום הגדול ביותר של `k` איברים רצופים. אם יש פחות
+  מ-`k` איברים מחזירים 0. הפתרון צריך להיות `O(n)`: החלון זז, לא מחושב מחדש.'
+hints:
+- חשבו את סכום החלון הראשון, ואז בכל צעד הוסיפו את האיבר החדש והורידו את הישן.
+- הישן הוא `values[i - k]`.
+- שמרו את המקסימום לאורך הדרך. הערכים יכולים להיות שליליים.
+solution: |
+  def max_window_sum(values, k):
+      if k <= 0 or len(values) < k:
+          return 0
+      window = sum(values[:k])
+      best = window
+      for i in range(k, len(values)):
+          window += values[i] - values[i - k]
+          best = max(best, window)
+      return best
+expected:
+  columns:
+  - value
+  rows:
+  - - 9
+  - - 16
+  - - 5
+  - - 0
+  - - -3
+  - - 9
+compare:
+  mode: ordered
+explanation: חישוב מחדש של כל חלון הוא `O(n * k)`. עדכון הדרגתי (הוספת חדש, הורדת ישן) הוא `O(n)`. שימו
+  לב ל-`best = window` ההתחלתי ולא 0, כי כל הסכומים יכולים להיות שליליים. אותו דפוס חי ב-`ROWS BETWEEN
+  k PRECEDING AND CURRENT ROW` בחלונות SQL.
+interviewer_checks: בודקים שהמועמד אינו מאתחל את המקסימום ל-0 בטעות, ומקשר לחלון בשפת SQL.
+lessons:
+- m60-l5
+verified: '2026-12-21'
+status: ready

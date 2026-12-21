@@ -1,0 +1,47 @@
+id: alg-010
+lang: python
+title_he: האם הטקסט פלינדרום, בלי פיסוק
+difficulty: medium
+topics:
+- two-pointers
+- string-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def is_palindrome(s):
+      ...
+python_epilogue: |
+  result = [is_palindrome(s) for s in ("A man, a plan, a canal: Panama", "race a car", "", "אבא", "ab ba!", "abc")]
+prompt: כתבו `is_palindrome(s)` שמחזירה `True` אם הטקסט נקרא אותו דבר משני הכיוונים כשמתעלמים מתווים שאינם
+  אותיות או ספרות, ומתעלמים מהבדלי אותיות גדולות וקטנות. מחרוזת ריקה היא פלינדרום. הפונקציה צריכה לעבוד
+  גם על עברית.
+hints:
+- '`ch.isalnum()` בודק אות או ספרה, גם בעברית, ו-`lower()` מאחד אותיות לטיניות.'
+- אפשר לבנות רשימה מסוננת ולהשוות לעותק הפוך.
+- אפשר גם עם שני מצביעים בלי עותק, אבל חייבים לדלג על תווים שאינם אותיות.
+solution: |
+  def is_palindrome(s):
+      chars = [ch.lower() for ch in s if ch.isalnum()]
+      return chars == chars[::-1]
+expected:
+  columns:
+  - value
+  rows:
+  - - true
+  - - false
+  - - true
+  - - true
+  - - true
+  - - false
+compare:
+  mode: ordered
+explanation: 'סינון ו-`lower()` ואחריהם השוואה לעותק הפוך הם `O(n)` זמן ו-`O(n)` זיכרון. גרסת שני מצביעים
+  משתמשת ב-`O(1)` זיכרון נוסף ודורשת דילוג על תווים לא רלוונטיים. מקרי קצה: ריק, תווים מיוחדים בלבד, ותווים
+  בעברית.'
+interviewer_checks: בודקים שהמועמד מבחין בין הגרסאות ומציין את העלות של כל אחת, וטיפול ב-Unicode.
+lessons:
+- m60-l2
+verified: '2026-12-21'
+status: ready
