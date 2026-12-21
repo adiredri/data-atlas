@@ -2,7 +2,6 @@ import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { installProgressBridge, startStudyTimer } from './lib/bridge';
 import { startResumeSync } from './lib/resume';
-import { startResetSync } from './lib/reset';
 
 /*
   Progress, spaced repetition, weak spots and "continue where I left off".
@@ -18,7 +17,14 @@ import { startResetSync } from './lib/reset';
 installProgressBridge();
 startStudyTimer();
 startResumeSync();
-startResetSync();
+// resets are rare: the code that tells the account loads on the first one (or at once when a retry is waiting in storage)
+const loadReset = () => import('./lib/reset');
+window.addEventListener('atlas:progress-reset', (e) => void loadReset().then((m) => (m.startResetSync(), m.onReset(e))));
+try {
+  if (localStorage.getItem('atlas.progress.unmark.v1')) void loadReset().then((m) => m.startResetSync());
+} catch {
+  /* storage blocked: nothing waits */
+}
 
 const crumbs = (label?: string) => () => [{ label: 'ההתקדמות שלי', to: '/progress' }, ...(label ? [{ label }] : [])];
 

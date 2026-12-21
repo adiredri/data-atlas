@@ -5,7 +5,7 @@ import { queue, usePendingCount, useLocalProgress } from '@/platform/progress/st
 import type { ProgressSummary } from '@/platform/types';
 import { deriveFromEvents, levelsFromXp } from './derive';
 import type { LessonResult } from './readability';
-import { SERVER_CHANGED } from './reset';
+import { SERVER_CHANGED } from './events';
 import { effectiveStreak } from './summary';
 import type { LessonStateRow, SkillRow, SrsRow, WeakRow, WeeklyRow } from './types';
 

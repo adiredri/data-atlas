@@ -1,8 +1,10 @@
 import { supabase } from '@/platform/client';
 import { getAuth } from '@/platform/auth/store';
 import { notifyProgress, queue } from '@/platform/progress/store';
+import { SERVER_CHANGED } from './events';
 
 /**
+ * (This file is loaded on demand: manifest.ts waits for the first reset, or for a retry list left in storage.)
  * Takes back lesson completions in the account (content2 UI3). The lesson store announces `atlas:progress-reset` with the lessons that
  * were completed. Here: (1) the completion events still waiting in this browser are dropped, so they are never sent, and (2) the
  * account is asked to take back what it already has (rpc `unmark_lessons`, backend migration 11). Lessons whose call failed (offline)
@@ -10,7 +12,6 @@ import { notifyProgress, queue } from '@/platform/progress/store';
  */
 
 const KEY = 'atlas.progress.unmark.v1';
-export const SERVER_CHANGED = 'atlas:progress-server-changed';
 const BATCH = 200;
 
 function read(): string[] {
@@ -59,7 +60,7 @@ export async function flushUnmarks(): Promise<void> {
   }
 }
 
-function onReset(e: Event) {
+export function onReset(e: Event) {
   const lessons = (e as CustomEvent<{ lessons?: string[] }>).detail?.lessons ?? [];
   if (lessons.length === 0) return;
   const set = new Set(lessons);
@@ -80,7 +81,6 @@ let started = false;
 export function startResetSync(): void {
   if (started || typeof window === 'undefined') return;
   started = true;
-  window.addEventListener('atlas:progress-reset', onReset);
   window.addEventListener('atlas:progress', onCompleted);
   window.addEventListener('online', () => void flushUnmarks());
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && void flushUnmarks());

@@ -6,8 +6,10 @@ vi.mock('@/platform/auth/store', () => ({ getAuth: () => auth }));
 
 import { queue } from '@/platform/progress/store';
 import { progress } from '@/features/lesson/progress';
-import { flushUnmarks, startResetSync } from './reset';
+import { flushUnmarks, onReset, startResetSync } from './reset';
 
+// manifest.ts wires this listener (it loads reset.ts on the first reset); the test does the same
+window.addEventListener('atlas:progress-reset', onReset);
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 beforeEach(() => {
