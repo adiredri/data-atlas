@@ -1,0 +1,25 @@
+id: risk-mitigation
+en: Risk mitigation
+he: הפחתת סיכון
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- mitigation
+- risk reduction
+- צמצום סיכון
+short: 'פעולה שמקטינה את ההסתברות או את ההשפעה של סיכון, כמו בדיקה אוטומטית או שמירה של נתון ביומי. היא אחת מארבע התגובות: להימנע, לצמצם, להעביר או לקבל.'
+long: null
+lessons: []
+see:
+- risk-register
+- risk-assessment
+- risk-exposure
+- escalation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

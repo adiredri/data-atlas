@@ -1,0 +1,25 @@
+id: sprint-goal
+en: Sprint goal
+he: מטרת ספרינט
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- sprint objective
+- מטרת הספרינט
+short: משפט אחד שמתאר את התוצאה שהצוות מתחייב אליה בספרינט. כשמגיעה בקשה באמצע ספרינט, שואלים אם היא משרתת את המטרה ומה יוחלף בגללה.
+long: null
+lessons: []
+see:
+- sprint
+- sprint-planning
+- scope-creep
+- product-owner
+- definition-of-done
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

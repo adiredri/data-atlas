@@ -1,0 +1,25 @@
+id: risk-exposure
+en: Risk exposure
+he: חשיפה לסיכון
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- risk score
+- exposure score
+- ציון חשיפה
+short: ציון שמשלב את הסבירות שסיכון יתממש עם עוצמת הנזק שלו, בדרך כלל הסתברות כפול השפעה. משמש לדירוג רשימת הסיכונים ולהשוואת עלות מענה למה שהוא מוריד.
+long: null
+lessons: []
+see:
+- risk-register
+- risk-assessment
+- risk-mitigation
+- raid-log
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

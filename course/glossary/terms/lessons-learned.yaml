@@ -1,0 +1,24 @@
+id: lessons-learned
+en: Lessons learned
+he: לקחים
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- lessons learned review
+- סדנת לקחים
+- לקחים מהפרויקט
+short: סיכום מובנה של מה עבד, מה לא ומה נעשה אחרת, בסגירת פרויקט או אחרי אירוע. שונה מרטרוספקטיבה, שהיא ישיבה קבועה של הצוות על דרך העבודה שלו.
+long: null
+lessons: []
+see:
+- retrospective
+- postmortem
+- raid-log
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
