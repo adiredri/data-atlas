@@ -1,0 +1,33 @@
+id: data-processing-agreement
+en: Data processing agreement (DPA)
+he: הסכם עיבוד נתונים (DPA)
+kind: term
+domains:
+- security
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- DPA
+- data processing agreement
+- data processing addendum
+- הסכם עיבוד נתונים
+- נספח DPA
+short: הסכם שמחייב ספק לעבד נתונים אישיים רק לפי הוראות הלקוח, וקובע אבטחה, תתי-מעבדים, דיווח על אירועים, ביקורת ומחיקה בסיום. בשונה מהסכם שיתוף נתונים, הספק אינו רשאי להשתמש בנתונים למטרות שלו.
+long: null
+lessons:
+- m68-l1
+see:
+- data-controller
+- data-processor
+- data-sharing-agreement
+- gdpr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'צוות הכספים רצה להעלות את `agent_commission_summary` לכלי דוחות בענן. **חן אביטל** (ממונת הגנת הפרטיות) עצרה עד שיהיה DPA, ו**שירה אלון** (יועצת משפטית) הוסיפה לו רשימת תתי-מעבדים, דיווח על אירוע בתוך 48 שעות ומחיקה בסיום. רק אחרי ש**ניר בן־עמי** (רכש) החתים את הספק נפתחה הגישה.'
+example_cast:
+- hen-avital
+- shira-alon
+- nir-ben-ami
