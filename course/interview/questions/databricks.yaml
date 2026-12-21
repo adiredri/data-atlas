@@ -1,7 +1,7 @@
 - id: iq-dbx-01
   round: databricks
   level: 2
-  roles: [engineer, bi_de, architect]
+  roles: [engineer, bi_de, architect, ai_engineer]
   q: מה זה lakehouse, ומה Databricks מוסיפה על Spark ו-Delta?
   model_answer: 'lakehouse משלב את הזולות והגמישות של data lake עם ניהול טבלאות מחסן: טרנזקציות, סכימה, ביצועים ו-BI, מעל קבצים בפורמט פתוח (Delta). Databricks היא פלטפורמה מנוהלת שמעל Spark ו-Delta: קלאסטרים וסרברלס, Unity Catalog לממשל, Workflows לתזמון, SQL warehouses, Photon, ו-notebooks. הערך הוא פלטפורמה אחת לנדסת נתונים, אנליטיקה ו-ML.'
   rubric: [הגדרת lakehouse, מה הפלטפורמה מוסיפה, פורמט פתוח]
@@ -12,7 +12,7 @@
 - id: iq-dbx-02
   round: databricks
   level: 3
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: מה בדיוק Delta Lake מוסיף לקבצי Parquet?
   model_answer: יומן טרנזקציות (_delta_log) שמעל קבצי Parquet. הוא נותן ACID, בידוד בין קוראים וכותבים, time travel, אכיפת סכימה ושינויי סכימה מבוקרים, ופעולות MERGE, UPDATE ו-DELETE. הנתונים עצמם נשארים Parquet, ולכן כלים אחרים יכולים לקרוא אותם, אבל רק קורא שמבין את היומן רואה מצב עקבי.
   rubric: [יומן טרנזקציות, ACID ו-time travel, פעולות עדכון, Parquet נשאר]
@@ -23,7 +23,7 @@
 - id: iq-dbx-03
   round: databricks
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מה ההבדל בין OPTIMIZE, Z-ORDER, Liquid Clustering ו-VACUUM?
   model_answer: OPTIMIZE דוחס קבצים קטנים לגדולים. Z-ORDER מסדר נתונים בקבצים לפי עמודות כדי לדלג על קבצים (data skipping). Liquid Clustering מחליף חלוקה ו-Z-ORDER בהקבצה גמישה שאפשר לשנות בלי לכתוב מחדש הכול. VACUUM מוחק קבצים ישנים שאינם בשימוש אחרי תקופת השמירה, וכך מקטין אחסון אך מגביל time travel. פעולות אלו משפיעות על ביצועים, ולא על תוכן.
   rubric: [הבחנה בין ארבע הפעולות, דילוג על קבצים, VACUUM ו-time travel]
@@ -34,7 +34,7 @@
 - id: iq-dbx-04
   round: databricks
   level: 4
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: איך בוחרים בין partitioning ל-Liquid Clustering?
   model_answer: 'partitioning יוצר תיקיה לכל ערך ומתאים רק לעמודה עם קרדינליות נמוכה וטבלה גדולה מאוד, אחרת מקבלים אלפי קבצים קטנים. Liquid Clustering מתאים כמעט תמיד כברירת מחדל: גמיש, מתאים לעמודות עם קרדינליות גבוהה ואפשר לשנות מפתחות. מחלקים ידנית רק בדרישה ברורה, כמו מחיקה לפי תקופה. בכל מקרה מודדים לפי דפוס השאילתות בפועל.'
   rubric: [בעיית קבצים קטנים, קרדינליות, שינוי מפתחות, מדידה לפי שאילתות]
@@ -45,7 +45,7 @@
 - id: iq-dbx-05
   round: databricks
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מה זה time travel ב-Delta, ומה הגבולות שלו?
   model_answer: 'אפשר לקרוא או לשחזר גרסה קודמת של טבלה לפי מספר גרסה או חותמת זמן, בזכות יומן הטרנזקציות והקבצים שעדיין קיימים. זה שימושי לתיקון טעות, ביקורת ושחזור שאילתה. הגבולות: אחרי VACUUM או אחרי תקופת שמירת היומן אי אפשר לחזור, והוא לא תחליף לגיבוי או לארכיון. גם התנגשות עם דרישות מחיקה (פרטיות) דורשת תשומת לב.'
   rubric: [קריאה וחזרה לגרסה, תלות ב-VACUUM ושמירה, לא תחליף לגיבוי, קשר לפרטיות]
@@ -56,7 +56,7 @@
 - id: iq-dbx-06
   round: databricks
   level: 3
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: מה זה MERGE ב-Delta, ואיך כותבים אותו בצורה בטוחה לעדכון אינקרמנטלי?
   model_answer: MERGE משווה טבלת יעד לטבלת מקור לפי מפתח, ומבצע INSERT, UPDATE או DELETE לפי תנאים בפעולה אטומית אחת. בטוח כשהמפתח ייחודי במקור (אחרת נקבל שגיאה או תוצאה לא צפויה), כשמגבילים את עדכון השורה לגרסה חדשה יותר (תנאי על חותמת), ומגבילים את סריקת היעד לפי עמודת חלוקה. הרצה חוזרת צריכה לתת את אותה תוצאה.
   rubric: [מפתח ייחודי במקור, עדכון רק אם חדש, הגבלת סריקה, אידמפוטנטיות]
@@ -67,7 +67,7 @@
 - id: iq-dbx-07
   round: databricks
   level: 4
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: מה זה Change Data Feed ומתי משתמשים בו?
   model_answer: 'Change Data Feed רושם בטבלת Delta אילו שורות נוספו, עודכנו (לפני ואחרי) ונמחקו בכל גרסה, ומאפשר לצרכן לקרוא רק את השינויים. מתאים להזנת שכבה מתקדמת בלי לסרוק את כל הטבלה, ולהעברת מחיקות הלאה. מחירו אחסון נוסף ופעולה שצריך להפעיל מראש על הטבלה. חלופה: עמודת watermark, אך היא לא רואה מחיקות.'
   rubric: [מה נרשם, שימוש בצריכה אינקרמנטלית, מחיקות, מחיר אחסון]
@@ -77,7 +77,7 @@
 - id: iq-dbx-08
   round: databricks
   level: 3
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: מה זה Unity Catalog ומה ההיררכיה שלו?
   model_answer: 'Unity Catalog הוא שכבת הממשל המרכזית של Databricks: מטא-דאטה, הרשאות, lineage וביקורת לכל הנתונים וה-AI בכל סביבות העבודה. ההיררכיה: metastore, catalog, schema, ואז טבלאות, views, volumes ופונקציות. ההרשאות מוגדרות ברמת אובייקט וניתנות לקבוצות, עם ירושה מלמעלה למטה. הוא נותן מקום אחד לכללים במקום הרשאות מפוזרות בכל workspace.'
   rubric: [ממשל מרכזי, היררכיית שלוש רמות, הרשאות וירושה, lineage וביקורת]
@@ -88,7 +88,7 @@
 - id: iq-dbx-09
   round: databricks
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מה ההבדל בין managed table ל-external table, ובין table ל-volume?
   model_answer: managed table שומרת את הנתונים במיקום שמנוהל על ידי Unity Catalog, ומחיקת הטבלה מוחקת גם נתונים. external table מצביעה למיקום שבשליטתכם ומחיקתה משאירה את הקבצים. volume הוא מיקום לקבצים לא טבלאיים (CSV, תמונות, מודלים) עם אותו ממשל. בוחרים external כשכלים אחרים כותבים לאותו מקום, ו-managed כברירת מחדל.
   rubric: [מחיקת טבלה והנתונים, מתי external, volume לקבצים]
@@ -99,7 +99,7 @@
 - id: iq-dbx-10
   round: databricks
   level: 3
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: מה זה serverless compute ב-Databricks, ומה השיקולים בו?
   model_answer: 'serverless נותן קלאסטר מנוהל שמתחיל תוך שניות ומתאים את עצמו, בלי ניהול סוגי מכונות. יתרונות: פשטות, אין זמן סרק, ושדרוגים אוטומטיים. שיקולים: פחות שליטה בקונפיגורציה וספריות, מחיר ליחידת חישוב שונה מקלאסטר מוקצה, ומגבלות על חלק מהתכונות. ב-Free Edition זה הסוג היחיד, ולכן בונים עבודות קצרות ולא מסתמכים על קלאסטר שנשאר חם.'
   rubric: [מה serverless נותן, שליטה פחות, עלות לפי שימוש, הקשר ל-Free Edition]
@@ -110,7 +110,7 @@
 - id: iq-dbx-11
   round: databricks
   level: 3
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: איך מתזמנים ומנהלים עבודות ב-Databricks Workflows (Jobs)?
   model_answer: עבודה מורכבת ממשימות עם תלויות (DAG), כל משימה היא notebook, סקריפט Python, SQL או pipeline. מגדירים טריגר (cron, הגעת קובץ, תלות בעבודה אחרת), ניסיונות חוזרים, התראות, פרמטרים ו-timeout. ההגדרות ב-Asset Bundles כקוד, כך שהן בגרסאות. חשוב להפריד בין תזמון לבין לוגיקה, וליצור משימות אידמפוטנטיות שאפשר להריץ שוב.
   rubric: [משימות ותלויות, טריגרים ו-retries, הגדרה כקוד, אידמפוטנטיות]
@@ -121,7 +121,7 @@
 - id: iq-dbx-12
   round: databricks
   level: 4
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: איך עובדים עם Databricks Asset Bundles ומה היתרון על הגדרה ב-UI?
   model_answer: 'Bundle הוא קובץ YAML שמגדיר עבודות, pipelines וקבצים, ומאפשר validate, deploy ו-run מה-CLI או מ-CI לסביבות שונות (dev, prod) עם משתנים לכל target. היתרון: שכפול, ביקורת קוד, deploy חוזר ובדוק, ומניעת שינויי UI שלא תועדו. מגבלה: יש לנהל סדר פריסה, הרשאות וזהות פריסה, ולהימנע ממצב שבו אנשים עורכים ידנית אחרי הפריסה.'
   rubric: [הגדרה כקוד, targets לסביבות, CI ו-deploy, סיכון עריכה ידנית]
@@ -132,7 +132,7 @@
 - id: iq-dbx-13
   round: databricks
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מה זה Auto Loader ומה היתרון שלו על קריאה רגילה של תיקיה?
   model_answer: Auto Loader מזהה קבצים חדשים באחסון בצורה אינקרמנטלית ומעבד כל קובץ פעם אחת, באמצעות checkpoint ורשימת קבצים או התראות אחסון. הוא מטפל בסכימה (inference, evolution ו-rescued data) ועומד בנפח של מיליוני קבצים. קריאה רגילה של תיקיה מבצעת רשימה מלאה בכל הרצה ואינה זוכרת מה כבר נקלט.
   rubric: [עיבוד פעם אחת, שימוש ב-checkpoint, סכימה ו-rescued data, סקיילינג]
@@ -143,7 +143,7 @@
 - id: iq-dbx-14
   round: databricks
   level: 4
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: איך מתמודדים עם שינוי סכימה במקור שנטען ב-Auto Loader?
   model_answer: 'מגדירים מצב schemaEvolution: להוסיף עמודות חדשות אוטומטית או להיכשל, ושומרים נתונים שלא מתאימים בעמודת rescued data במקום לאבד אותם. ב-Bronze שומרים נאמן למקור, ומבצעים אכיפה בשכבה הבאה לפי חוזה. שינויים שוברים (שינוי טיפוס, שם עמודה) מזהים בבדיקת חוזה ומתריעים לבעל המקור.'
   rubric: [הוספת עמודות מול כשל, עמודת rescued data, אכיפה ב-Silver, התראה לבעל המקור]
@@ -154,7 +154,7 @@
 - id: iq-dbx-15
   round: databricks
   level: 4
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מה זה Lakeflow Spark Declarative Pipelines (DLT), ומה הוא נותן?
   model_answer: 'מגדירים טבלאות וה-SQL או Python שמחשב אותן, וה-pipeline מנהל את סדר הריצה, ה-checkpoints, הטיפול בשגיאות, העדכון האינקרמנטלי והציפיות (expectations) על איכות. יתרונות: פחות קוד תשתית, lineage אוטומטי ואכיפת איכות מובנית. חסרונות: פחות שליטה בלוגיקה מורכבת, מודל הרצה ייעודי, ותלות בפלטפורמה. לא מתאים לצעד חריג שדורש שליטה מלאה.'
   rubric: [הצהרה מול הכתבה, ציפיות איכות, חסרונות ומגבלות, מתי לא]
@@ -165,7 +165,7 @@
 - id: iq-dbx-16
   round: databricks
   level: 4
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: איך מטפלים ב-SCD2 ו-CDC ב-pipeline הצהרתי עם AUTO CDC?
   model_answer: 'מצהירים על מקור שינויים, מפתח, עמודת sequence_by לקביעת הסדר וסוג SCD, וה-pipeline מיישם את ההכנסה, העדכון והמחיקה, כולל אירועים שמגיעים בלי סדר ו-SCD2 עם תאריכי תוקף. נקודות חשובות: sequence_by חייב להיות דטרמיניסטי ובלי שוויון, ושחזור היסטוריה מצריך full refresh מבוקר. עדיין צריך בדיקות על התוצאה ועל מחיקות אמיתיות.'
   rubric: [מפתח וסדר, sequence_by דטרמיניסטי, SCD1 ו-SCD2, בדיקת תוצאה]
@@ -176,7 +176,7 @@
 - id: iq-dbx-17
   round: databricks
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מה זה Photon ומתי הוא לא עוזר?
   model_answer: Photon הוא מנוע ביצוע וקטורי שנכתב ב-C++ ומחליף חלקים מביצוע Spark עבור SQL ו-DataFrame, ומאיץ במיוחד סריקות, צירופים וצבירות על Delta ו-Parquet. הוא פחות עוזר ל-UDF בפייתון, לקבצים קטנים מאוד, או כשהצוואר בקבוק הוא I/O או skew. מדדים אותו בהשוואה, כי הוא משנה גם את מחיר היחידה.
   rubric: [מה Photon מאיץ, מתי אינו עוזר, מדידה ועלות]
@@ -187,7 +187,7 @@
 - id: iq-dbx-18
   round: databricks
   level: 4
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: איך מזהים ומטפלים ב-data skew ב-Spark?
   model_answer: 'מזהים ב-Spark UI: משימה אחת שאורכת הרבה יותר, גודל shuffle לא שווה. טיפול: AQE עם skew join, broadcast לטבלה קטנה, salting של מפתח חם, סינון או הפרדת המפתחות החמים (למשל null) לעיבוד נפרד. בודקים קודם אם המפתח החם הוא באג נתונים (כמו מזהה ברירת מחדל) ולא אילוץ אמיתי.'
   rubric: [זיהוי ב-UI, 'AQE, broadcast ו-salting', בדיקת מקור הנתון]
@@ -198,7 +198,7 @@
 - id: iq-dbx-19
   round: databricks
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מה ההבדל בין transformation ל-action, ולמה Spark עצלן?
   model_answer: 'transformation (filter, select, join) רק בונה תכנית מבלי להריץ, ו-action (count, write, collect) מפעיל חישוב. העצלות מאפשרת ל-Catalyst לייעל את כל התכנית יחד: להזיז סינון קרוב למקור, לבחור צירוף ולדלג על עמודות. המחיר: שגיאות מתגלות רק בהרצה, וחישוב חוזר אם לא שומרים תוצאה בשימוש חוזר.'
   rubric: [הגדרות, מאפשר אופטימיזציה, 'מחיר: חישוב חוזר ושגיאות מאוחרות']
@@ -209,7 +209,7 @@
 - id: iq-dbx-20
   round: databricks
   level: 4
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: איך קוראים תכנית ביצוע (explain / Spark UI) ומה מחפשים?
   model_answer: 'מחפשים: סוג הצירוף (broadcast מול sort-merge), שלבי exchange (shuffle) ומספרם, האם סינון ובחירת עמודות הוזזו למקור (pushdown), כמה שורות וקבצים נסרקו, ושלבים עם spill או משימות לא מאוזנות. משווים בין תכנית לפני ואחרי שינוי, ומתמקדים בשלב הדומיננטי בזמן במקום להתעסק בכל הקודים.'
   rubric: [שלבי shuffle, סוג join ו-pushdown, כמות נסרקת, spill וחוסר איזון]
@@ -220,7 +220,7 @@
 - id: iq-dbx-21
   round: databricks
   level: 3
-  roles: [engineer, bi_de]
+  roles: [engineer, bi_de, ai_engineer]
   q: למה collect הוא מסוכן ומה עושים במקומו?
   model_answer: 'collect מעביר את כל הנתונים המבוזרים לזיכרון של ה-driver, ולכן על טבלה גדולה גורם ל-OOM וקריסה, ומבטל את היתרון של עיבוד מבוזר. במקום זה: מסננים ומצמצמים לפני, משתמשים ב-limit או take לדגימה, כותבים לטבלה, או מבצעים את החישוב בתוך Spark (agg, join) ומביאים רק תוצאה קטנה.'
   rubric: [driver כצוואר בקבוק, קריסת OOM, חלופות]
@@ -231,7 +231,7 @@
 - id: iq-dbx-22
   round: databricks
   level: 3
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: איך מנהלים עלויות ב-Databricks ומה system tables נותנות?
   model_answer: עלות נמדדת ב-DBU לפי סוג חישוב ושעות, בנוסף לעלות הענן. system tables (billing) מציגות שימוש לפי workspace, עבודה ותגית, כך שאפשר לבנות דוח עלות לפי צוות או pipeline. מורידים עלות עם serverless לעבודות קצרות, כיבוי אוטומטי, גודל קלאסטר מתאים, תגיות, והגבלות תקציב והתראות. מודדים עלות לריצה ולא רק סך חודשי.
   rubric: [DBU ועלות ענן, system tables ותגיות, אמצעי הפחתה, עלות לריצה]
@@ -253,7 +253,7 @@
 - id: iq-dbx-24
   round: databricks
   level: 4
-  roles: [architect, ai_architect]
+  roles: [architect, ai_architect, ai_engineer]
   q: מה ארכיטקטורת Mosaic AI ו-Vector Search על Databricks לבניית RAG?
   model_answer: 'מכינים מסמכים לטבלת Delta, מחלקים (chunking) ומחשבים embeddings, ו-Vector Search יוצר אינדקס שמסונכרן אוטומטית עם הטבלה. בזמן שאילתה מאחזרים מקטעים, בונים prompt, ומריצים מודל דרך Model Serving. הממשל נשאר ב-Unity Catalog (הרשאות, lineage), והערכה ו-tracking מתבצעים ב-MLflow. היתרון: הנתונים לא יוצאים לשירות נפרד.'
   rubric: [chunking ו-embedding, אינדקס מסונכרן, הגשה עם Model Serving, ממשל והערכה]
