@@ -1,0 +1,30 @@
+id: tpm-interview-round
+en: TPM interview round
+he: סבב ראיון TPM
+kind: term
+domains:
+- roles
+- product-management
+tier: 3
+icon: null
+aliases:
+- TPM interview
+- ראיון TPM
+- סבב TPM
+short: 'סבב הראיונות של מנהל תוכניות טכנולוגי: תרחיש ביצוע, עומק טכני, שאלות בשיטת STAR, קונפליקטים עם בעלי עניין ומדדים וסיכונים. הוא בודק שיקול דעת והשפעה בלי סמכות, לא רק ידע.'
+long: null
+lessons:
+- m73-l10
+see:
+- technical-program-manager
+- star-method
+- program-manager
+- steering-committee
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'לקראת המודעה "Technical Program Manager, פלטפורמת דאטה ו-AI", בנתה **הילה פרץ** (HR) יחד עם **אלון דגן** (PMO) סבב של ארבע שיחות: תרחיש ביצוע על מעבר בין ארבעה צוותים, עומק טכני על הג׳וב של העמלות, סיפור STAR על קונפליקט ושאלות על מדדים וסיכונים. המועמדים קיבלו מראש את הנושאים, כדי שההחלטה תתבסס על שיקול דעת ולא על שינון.'
+example_cast:
+- hila-peretz
+- alon-dagan
