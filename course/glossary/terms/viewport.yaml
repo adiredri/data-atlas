@@ -1,0 +1,30 @@
+id: viewport
+en: Viewport
+he: viewport
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- view port
+- visible area
+- meta viewport
+- אזור תצוגה
+short: האזור הנראה של העמוד בדפדפן. תגית meta בראש העמוד קובעת לטלפון שרוחב הדף הוא רוחב המסך, אחרת הוא מציג אתר דסקטופ מוקטן.
+long: null
+lessons:
+- m81-l3
+see:
+- responsive-design
+- mobile-first
+- html
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי השקת הפורטל **משה ביטון** (מנהל סוכנויות) שלח צילום מסך של דף מוקטן בטלפון. התברר שתגית ה-viewport חסרה, ולקח ל**ברק יוסף** (מפתח Frontend) שלוש דקות להוסיף אותה, ול**גלי צור** (מהנדסת בדיקות) להוסיף בדיקה בכל מכשיר. התקלה נבחנה בתחקיר קצר, והבדיקה נרשמה ברטרו.
+example_cast:
+- moshe-biton
+- barak-yosef
+- gali-tzur

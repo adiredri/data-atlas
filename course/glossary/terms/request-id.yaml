@@ -1,0 +1,28 @@
+id: request-id
+en: Request ID
+he: מזהה בקשה
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- correlation id
+- x-request-id
+- מזהה מתאם
+short: מזהה ייחודי שמוצמד לכל בקשה ועובר בין השירותים והלוגים. כשמשתמש מדווח על בעיה, מחפשים לפיו ומוצאים את כל מה שקרה.
+long: null
+lessons:
+- m81-l5
+see:
+- middleware
+- devtools
+- http-status-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בשגיאה בפורטל מוצג קוד קצר ש**משה ביטון** (מנהל סוכנויות) יכול לשלוח לתמיכה. לפיו **דניאל עופר** (מהנדס תשתיות ואמינות) מוצא בלוגים את כל השרשרת, מהדפדפן ועד בסיס הנתונים, בדקה. הנוהל נרשם ב-runbook של התמיכה, והוא נבדק בתרגיל תקלה של הצוות.
+example_cast:
+- moshe-biton
+- daniel-ofer

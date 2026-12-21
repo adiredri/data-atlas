@@ -1,0 +1,29 @@
+id: filter-bar
+en: Filter bar
+he: סרגל סינון
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- filters
+- filter toolbar
+- filter panel
+- search and filter
+short: 'שורת בקרות מעל רשימה או טבלה שמצמצמת מה שמוצג: חיפוש טקסט, בחירות ומיון. לכל סינון מתאימה בקרה אחרת, לפי מספר הערכים ואופיים.'
+long: null
+lessons:
+- m81-l2
+see:
+- listbox
+- combobox
+- multi-select
+- segmented-control
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: 'בפורטל הוחלט בסדנת עיצוב שסרגל הסינון יהיה ממורכז ומרווח: חיפוש חופשי לשם סוכנות, בחירה מרובה לתחום, בקרה מפוצלת לסטטוס ורשימה למיון. ב-Data Atlas **אדיר** ביקש בדיוק את הסידור הזה בספריית המושגים.'
+example_cast:
+- adir

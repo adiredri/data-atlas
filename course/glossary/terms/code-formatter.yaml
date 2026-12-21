@@ -1,0 +1,29 @@
+id: code-formatter
+en: Code formatter
+he: מעצב קוד
+kind: term
+domains:
+- software-development
+- devops
+tier: 3
+icon: null
+aliases:
+- prettier
+- formatter
+- auto-format
+- black formatter
+short: כלי שמסדר את הקוד אוטומטית לפי כללים קבועים, כך שאין ויכוחים על רווחים ושורות. הוא רץ בשמירה או לפני מיזוג.
+long: null
+lessons:
+- m81-l6
+see:
+- linting
+- hot-reload
+- code-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-pipeline של הפורטל בדיקת פורמט רצה בכל בקשת מיזוג. **רעות אלפסי** (ראשת צוות טכני) הציגה את זה ב-code review ככלל שמוריד את מספר ההערות על סגנון, ומשאיר את הדיון על הלוגיקה.
+example_cast:
+- reut-alfasi

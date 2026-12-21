@@ -1,0 +1,30 @@
+id: cors
+en: CORS
+he: CORS
+kind: term
+domains:
+- software-development
+- security
+tier: 2
+icon: null
+aliases:
+- Cross-Origin Resource Sharing
+- preflight
+- access-control-allow-origin
+- cross origin
+short: מנגנון שבו שרת מצהיר באילו אתרים מותר לקרוא לו מהדפדפן, באמצעות כותרות כמו Access-Control-Allow-Origin. לפני בקשות מסוימות הדפדפן שולח בקשת OPTIONS לבדיקה.
+long: null
+lessons:
+- m81-l5
+see:
+- same-origin-policy
+- http-method
+- middleware
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: שגיאת CORS הפריעה לפורטל חצי יום, עד ש**ליהי פלד** (מפתחת Backend) הוסיפה ל-API כותרת שמתירה את כתובת הפורטל בלבד. **עדי וקנין** (מהנדס אבטחה) עצר הצעה להתיר כל אתר, והסביר שכוכבית פותחת את ה-API לכולם. הכלל נכנס לרשימת הבדיקות של הפריסה אחרי תחקיר קצר בסטנד-אפ.
+example_cast:
+- lihi-peled
+- adi-vaknin

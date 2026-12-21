@@ -1,0 +1,27 @@
+id: code-splitting
+en: Code splitting
+he: פיצול קוד
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- code split
+- chunk splitting
+- route-based splitting
+short: פיצול הקוד לכמה חלקים שנטענים רק כשצריך אותם, למשל לפי עמוד. כך הכניסה הראשונה מהירה, ועמודים כבדים נטענים כשנכנסים אליהם.
+long: null
+lessons:
+- m81-l4
+see:
+- lazy-loading
+- bundler
+- web-vitals
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: עורך הקוד של הזירה ב-Data Atlas כבד, ולכן הוא נטען רק כשנכנסים לתרגיל. **ברק יוסף** (מפתח Frontend) הוסיף טעינה מוקדמת כשהעכבר עומד על הקישור, כדי שהמעבר לא ירגיש איטי. בסקירת הספרינט הוצגה ירידה של מאות קילובייטים בטעינה הראשונה, והנושא נסגר.
+example_cast:
+- barak-yosef

@@ -1,0 +1,29 @@
+id: multi-select
+en: Multi-select
+he: בחירה מרובה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- multiselect
+- tag input
+- choose many
+- בחירה מרובת ערכים
+short: בקרה שמאפשרת לבחור כמה ערכים יחד ומציגה אותם כתגיות שאפשר להסיר. מתאימה לסינון לפי כמה קטגוריות באותו זמן.
+long: null
+lessons:
+- m81-l2
+see:
+- combobox
+- chip
+- filter-bar
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בספרייה של Data Atlas אפשר לסנן מושגים לפי כמה תחומים יחד, והבחירה מוצגת כתגיות. **אדיר** ביקש שאפשר יהיה לבחור גם מהמקלדת, וזה נכנס להגדרת הסיום של הסינון. הדרישה נרשמה בישיבת הליטוש, ו**עדי וקנין** (מהנדס אבטחה) בדק אותה בסקירת הספרינט.
+example_cast:
+- adir
+- adi-vaknin

@@ -1,0 +1,29 @@
+id: focus-ring
+en: Focus ring
+he: טבעת פוקוס
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- focus outline
+- focus indicator
+- focus-visible
+- מסגרת פוקוס
+short: קו שמקיף את הרכיב שנמצא במוקד המקלדת, כדי שמי שלא משתמש בעכבר יידע איפה הוא. אסור להסתיר אותו בלי תחליף.
+long: null
+lessons:
+- m81-l3
+see:
+- accessibility
+- wcag
+- aria
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: 'במהלך בדיקת נגישות, **עדי וקנין** (מהנדס אבטחה) גילה שבפורטל כל הכפתורים הוסרו להם הקווים סביבם כדי שייראו נקי. התיקון: טבעת בעובי 2 פיקסלים שמופיעה רק בניווט במקלדת, **ברק יוסף** (מפתח Frontend) הוסיף אותה לכל הרכיבים. בסקירת הספרינט הוצגה הטבעת, והכלל נכנס לרשימת הבדיקה של כל מסך.'
+example_cast:
+- adi-vaknin
+- barak-yosef

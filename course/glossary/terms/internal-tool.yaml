@@ -1,0 +1,30 @@
+id: internal-tool
+en: Internal tool
+he: כלי פנימי
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- internal app
+- back office tool
+- internal portal
+- מערכת פנימית
+short: אפליקציה שבנויה לעובדי הארגון ולא ללקוחות, כמו פורטל או לוח ניהול. נתפסת כפשוטה, אבל נדרשות בה הרשאות, תיעוד ותחזוקה כמו מוצר.
+long: null
+lessons:
+- m81-l1
+see:
+- admin-panel
+- dashboard
+- backend-as-a-service
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: פורטל העמלות הוא כלי פנימי שהתחיל בעמוד אחד של **ליהי פלד** (מפתחת Backend). אחרי שמנהלי סוכנויות התחילו להשתמש בו, **מיכל רון** (מנהלת מוצר) הפכה אותו למוצר עם בעלים, מדדים ושעת קבלת קהל שבועית לתמיכה. ההחלטה התקבלה בוועדת ההיגוי, ו**רון אברהמי** (סמנכ"ל תפעול) אישר את הבעלות.
+example_cast:
+- lihi-peled
+- michal-ron
+- ron-avrahami

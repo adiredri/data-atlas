@@ -1,0 +1,29 @@
+id: staging-environment
+en: Staging environment
+he: סביבת staging
+kind: term
+domains:
+- software-development
+- devops
+tier: 1
+icon: null
+aliases:
+- pre-production
+- pre-prod
+- סביבת בדיקות
+short: סביבה שמחקה את הייצור, ובה בודקים שינוי אחרון לפני שחרור למשתמשים אמיתיים. נתוניה מדומים או מוסתרים, והיא נפרדת מהייצור.
+long: null
+lessons:
+- m81-l6
+see:
+- feature-flag
+- smoke-test
+- end-to-end-test
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כל שינוי בפורטל עובר קודם לסביבת staging עם נתוני עמלות מוסווים. **גלי צור** (מהנדסת בדיקות) מריצה שם בדיקות מקצה לקצה, ו**משה ביטון** (מנהל סוכנויות) מקבל קישור כדי לאשר את המסך לפני השחרור. הנוהל נרשם ב-runbook של השחרור ונבדק בסקירת הספרינט.
+example_cast:
+- gali-tzur
+- moshe-biton
