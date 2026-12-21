@@ -88,13 +88,13 @@ describe('resets', () => {
     expect(progress.lesson('c')).toEqual({ reached: 0 });
   });
 
-  it('resetAll starts everything over but keeps the reading level and the role', () => {
+  it('resetting every lesson starts everything over but keeps the reading level and the role', () => {
     progress.setBeginner(true);
     progress.setTrack('engineer');
     progress.reach('a', 5);
     progress.complete('a');
     progress.complete('b');
-    progress.resetAll();
+    progress.resetLessons(Object.keys(progress.get().lessons));
     expect(Object.values(progress.get().lessons).every((l) => !l.completed && l.reached === 0)).toBe(true);
     expect(progress.get().beginner).toBe(true);
     expect(progress.get().track).toBe('engineer');

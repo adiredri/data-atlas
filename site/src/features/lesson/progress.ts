@@ -156,10 +156,6 @@ export const progress = {
     announceReset(touched.filter((id) => before[id]?.completed));
     return { at, before };
   },
-  /** Everything: every lesson the learner has touched starts over. The reading level and the chosen role stay. */
-  resetAll(): ResetSnapshot {
-    return this.resetLessons(Object.keys(state.lessons), 'all');
-  },
   /** Undo of a reset: the lessons come back as they were. Completed ones count as completed now, and the account hears about it. */
   restore(snap: ResetSnapshot) {
     const now = new Date().toISOString();

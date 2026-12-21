@@ -64,8 +64,8 @@ export function onReset(e: Event) {
   const lessons = (e as CustomEvent<{ lessons?: string[] }>).detail?.lessons ?? [];
   if (lessons.length === 0) return;
   const set = new Set(lessons);
-  const dropped = queue.drop((ev) => ev.kind === 'lesson_completed' && ev.ref_id !== null && set.has(ev.ref_id));
-  if (dropped) notifyProgress();
+  const waiting = queue.all().filter((ev) => ev.kind === 'lesson_completed' && ev.ref_id !== null && set.has(ev.ref_id));
+  if (waiting.length) (queue.ack(waiting.map((ev) => ev.client_event_id)), notifyProgress());
   for (const id of lessons) pending.add(id);
   write([...pending]);
   void flushUnmarks();
