@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PRESETS, layoutDiagram, lineDiff, parseDiagram } from './diagram-from-text';
+import { PRESETS, layoutDiagram, lineDiff, parseDiagram } from './diagram';
 
 describe('diagram-from-text', () => {
   it('parses nodes, labels, chains and edge labels', () => {
