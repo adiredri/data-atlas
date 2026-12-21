@@ -1,0 +1,50 @@
+id: py-205
+lang: python
+title_he: 'merge_asof: שער לפי היום האחרון שידוע'
+difficulty: hard
+topics:
+- pandas
+- as-of-join
+- merge
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"date": pd.to_datetime(["2026-11-01", "2026-11-03", "2026-11-07"]), "currency": ["EUR", "EUR", "EUR"], "amount": [100.0, 100.0, 100.0]})
+  fx = pd.DataFrame({"date": pd.to_datetime(["2026-10-30", "2026-11-02", "2026-11-06"]), "currency": ["EUR", "EUR", "EUR"], "rate": [1.10, 1.12, 1.15]})
+starter: |
+  # tx ו-fx מוגדרים כבר וממוינים לפי תאריך
+  result = None
+prompt: לכל תנועה חברו את השער האחרון שתאריכו קטן או שווה לתאריך התנועה, באותו מטבע. החזירו `date` (מחרוזת),
+  `amount_usd` (מעוגל לשתי ספרות).
+hints:
+- '`merge_asof` דורש מיון לפי מפתח הזמן.'
+- '`by="currency"` ו-`direction="backward"` (ברירת המחדל).'
+- 'אחרי המיזוג: `amount * rate`.'
+solution: |
+  j = pd.merge_asof(tx, fx, on="date", by="currency")
+  result = pd.DataFrame({"date": j["date"].dt.strftime("%Y-%m-%d"), "amount_usd": (j["amount"] * j["rate"]).round(2)})
+expected:
+  columns:
+  - date
+  - amount_usd
+  rows:
+  - - '2026-11-01'
+    - 110.0
+  - - '2026-11-03'
+    - 112.0
+  - - '2026-11-07'
+    - 115.0
+compare:
+  mode: ordered
+explanation: join רגיל לפי תאריך היה מפספס סופי שבוע. `merge_asof` לוקח את הרשומה האחרונה שידועה, כמו
+  `as_of_rates` בפרויקט.
+interviewer_checks: מה קורה כשאין שער קודם כלל.
+spark_note: 'ב-Spark: join עם תנאי טווח ואז `row_number` על התאריך הקרוב.'
+lessons:
+- m33-l4
+verified: '2026-12-21'
+status: ready

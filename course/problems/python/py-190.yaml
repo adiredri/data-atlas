@@ -1,0 +1,58 @@
+id: py-190
+lang: python
+title_he: קטגוריה מסודרת של tiers
+difficulty: medium
+topics:
+- pandas
+- categorical-dtype
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  agents = pd.DataFrame({"agent_id": ["A1", "A2", "A3", "A4", "A5"],
+                         "tier": ["Gold", "Bronze", "Platinum", "Silver", "Gold"]})
+starter: |
+  # agents מוגדר כבר
+  result = None
+prompt: מיינו את הסוכנים לפי הסדר העסקי Bronze, Silver, Gold, Platinum (לא לפי האלף-בית), ובתוך tier לפי
+  `agent_id`. החזירו `agent_id` ו-`tier`.
+hints:
+- טיפוס קטגוריאלי יכול להיות מסודר.
+- 'כך: `pd.Categorical(..., categories=[...], ordered=True)`.'
+- '`sort_values(["tier", "agent_id"])` אחרי ההמרה.'
+solution: |
+  order = ["Bronze", "Silver", "Gold", "Platinum"]
+  agents["tier"] = pd.Categorical(agents["tier"], categories=order, ordered=True)
+  result = agents.sort_values(["tier", "agent_id"])
+expected:
+  columns:
+  - agent_id
+  - tier
+  rows:
+  - - A2
+    - Bronze
+  - - A4
+    - Silver
+  - - A1
+    - Gold
+  - - A5
+    - Gold
+  - - A3
+    - Platinum
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: order_only
+  message_he: הערכים נכונים אבל הסדר לא. בדקו שהקטגוריות מוגדרות בסדר העסקי.
+explanation: מיון טקסט הוא אלפביתי. קטגוריה מסודרת שומרת את הסדר העסקי ומאפשרת גם השוואות כמו `tier >=
+  "Gold"`.
+interviewer_checks: בודקים אם המועמד מגדיר סדר במקום להוסיף עמודת מספרים ידנית.
+spark_note: ב-Spark ממפים עם `F.when` או join לטבלת ממד עם עמודת סדר.
+lessons:
+- m33-l10
+verified: '2026-12-21'
+status: ready

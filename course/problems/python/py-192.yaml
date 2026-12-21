@@ -1,0 +1,48 @@
+id: py-192
+lang: python
+title_he: 'זיכרון: להמיר עמודה חוזרת לקטגוריה'
+difficulty: medium
+topics:
+- pandas
+- pandas-memory-usage
+- categorical-dtype
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  status = pd.Series(["Active", "Lapsed", "Cancelled", "Active"] * 2500, name="policy_status")
+starter: |
+  # status היא עמודה של 10,000 שורות
+  result = None
+prompt: המירו את `status` לקטגוריה. החזירו ב-`result` מילון עם `categories` (כמה ערכים ייחודיים), `rows`
+  (כמה שורות) ו-`smaller` (האם הקטגוריה תופסת פחות זיכרון מהמקור, כולל `deep=True`).
+hints:
+- 'כך: `astype("category")`'
+- '`memory_usage(deep=True)` מחזיר את גודל העמודה בבתים.'
+- השוו את שתי התוצאות והחזירו `bool`.
+solution: |
+  cat = status.astype("category")
+  result = {"categories": int(cat.cat.categories.size), "rows": int(len(cat)),
+            "smaller": bool(cat.memory_usage(deep=True) < status.memory_usage(deep=True))}
+expected:
+  columns:
+  - categories
+  - rows
+  - smaller
+  rows:
+  - - 3
+    - 10000
+    - true
+compare:
+  mode: unordered
+explanation: קטגוריה שומרת כל ערך ייחודי פעם אחת ועוד קוד קטן לכל שורה. כשמספר הערכים הייחודיים קטן ביחס
+  לשורות, החיסכון גדול. כשכל הערכים ייחודיים, זה עלול אפילו להזיק.
+interviewer_checks: האם המועמד יודע מתי קטגוריה לא עוזרת.
+spark_note: 'ב-Spark זה קורה בשכבת הקובץ: Parquet משתמש ב-dictionary encoding.'
+lessons:
+- m33-l10
+verified: '2026-12-21'
+status: ready

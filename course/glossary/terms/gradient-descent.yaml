@@ -1,0 +1,29 @@
+id: gradient-descent
+en: Gradient descent
+he: ירידה במדרון
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- gradient descent
+- SGD
+- ירידת גרדיאנט
+short: שיטת אופטימיזציה שמזיזה את משקלי המודל בצעדים קטנים נגד כיוון הנגזרת של ה-loss. גודל הצעד נקרא learning rate.
+long: null
+lessons:
+- m16-l7
+see:
+- autograd
+- training-loop
+- model-training
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שי כהן** (מהנדס ML) ראה שה-loss של מודל ה-chargeback קופץ ל-`nan` ב-epoch השלישי. בסטנד-אפ היומי **דנה
+  מזרחי** (מדענית נתונים) הקטינה את ה-learning rate מ-0.1 ל-0.001, והירידה במדרון התייצבה.'
+example_cast:
+- shai-cohen
+- dana-mizrahi
