@@ -55,6 +55,10 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 - Alike cards: `IconCard` (icon centred on top, title, text) in a `CardRow` (equal size; `cols={3}` for קל/בינוני/קשה); numbers: `StatCard` (centred). A section title inside a container: `SectionHead` (G9, G11).
 - Tags are square-cornered `Chip`s; secondary actions in a container use `Button variant="outline"`; no hand-made round pills (G10).
 
+## Shell chrome (content2 UI2)
+- The desktop top bar spans the whole width and starts with `ShellBrand` (brand title + sidebar button); the sidebar sits under it. The sidebar button never moves, so do not add a second one in the sidebar. Sidebar row sizes come from `sb-rows` (continuous in the window height, floor = tile + hairline); a link in a column uses `w-full shrink-0`, never `flex-1` (it zeroes the height).
+- The floating "חסר לי כאן" button (`GapFab`) rests on a screen edge (`features/prefs/fabPosition.ts`), is clamped to the free area between the top bar, sidebar and tab bar, and is reset from the accessibility panel. A new fixed control must not sit in the corner it defaults to.
+
 ## Components
 Reuse `site/src/ui` (Button, Cards, Chip, Menu, Modal, Sheet, Tabs, Status, Typography) and the `/ui` gallery. Add a new primitive there with a gallery entry, not inline in a feature.
 
