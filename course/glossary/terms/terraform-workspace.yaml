@@ -1,0 +1,29 @@
+id: terraform-workspace
+en: Terraform workspace
+he: workspace ב-Terraform
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- workspace
+- terraform workspaces
+- terraform workspace new
+short: מופע state נפרד לאותו קוד ולאותו backend. `terraform workspace new` יוצר אחד חדש. מתאים לעותקים זמניים, פחות להפרדה בין dev ל-prod, כי הקוד, ה-backend וההרשאות זהים.
+long: null
+lessons:
+- m65-l3
+see:
+- terraform-state
+- terraform-backend
+- environment-promotion
+- blast-radius
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) הציע workspace נפרד לכל סביבה כדי לחסוך תיקיות. **יעל דיין** (CISO) התנגדה בסקירת התכנון: כל ה-workspaces חולקים את אותו backend ואותן הרשאות, ולכן מי שיכול להריץ apply ב-dev יכול גם ב-prod. הוחלט להשתמש ב-workspace רק לסביבות זמניות של פיתוח, ולהפריד את prod בתיקייה ובחשבון נפרדים.'
+example_cast:
+- eitan-koren
+- yael-dayan
