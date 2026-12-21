@@ -1,0 +1,32 @@
+id: power-automate
+en: Power Automate
+he: Power Automate
+kind: tool
+domains:
+- product-management
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- Microsoft Power Automate
+- Flow
+- פאואר אוטומייט
+short: 'שירות האוטומציה של Microsoft Power Platform: זרימות ענן שמופעלות באירוע, זרימות שולחן עבודה (RPA) לממשקים בלי API, ומדיניות DLP שמנהל מערכת מגדיר כדי למנוע ערבוב בין מחברים עסקיים ללא עסקיים.'
+long: null
+lessons:
+- m74-l6
+see:
+- n8n
+- make-automation
+- low-code
+- sharepoint
+- microsoft-copilot
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**קרן חזן** (חשבת עמלות) ביקשה לאוטמט שליחת מייל לסוכן כשתשלום עולה על ה-hold. **הגית ניסים** (מנהלת IT) בנתה בעזרתה ב-Power Automate זרימה שמופעלת מרשימה ב-SharePoint, אבל מדיניות ה-DLP חסמה מחבר לשירות חיצוני שלא אושר. **יעל דיין** (CISO) אישרה חלופה שכולה בתוך Microsoft 365.'
+example_cast:
+- keren-hazan
+- hagit-nissim
+- yael-dayan
