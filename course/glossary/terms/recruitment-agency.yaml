@@ -1,0 +1,29 @@
+id: recruitment-agency
+en: Recruitment agency
+he: חברת השמה
+kind: term
+domains:
+- hi-tech-career
+- business
+tier: 2
+icon: null
+aliases:
+- headhunter
+- recruiter agency
+- מגייס חיצוני
+short: חברה חיצונית שמוצאת ומציגה מועמדים תמורת עמלה, לרוב אחוז מהשכר השנתי של מי שגויס. חשוב לשאול מה העמלה ואיך משלמים אם העובד עוזב מוקדם.
+long: null
+example: אחרי שלושה חודשים בלי מועמד לתפקיד מהנדס פלטפורמה, פנתה **הילה פרץ** (משאבי אנוש) לחברת השמה. **נועה שפירא** (סמנכ"לית כספים) אישרה עמלה של 15% מהשכר השנתי רק אחרי שהוסכם שאם העובד יעזוב בשלושת החודשים הראשונים, החברה תחזיר חלק ממנה.
+example_cast:
+- hila-peretz
+- noa-shapira
+lessons:
+- m40-l6
+see:
+- hiring-loop
+- referral-bonus
+- hiring-plan
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

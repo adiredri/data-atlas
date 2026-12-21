@@ -1,0 +1,29 @@
+id: employer-cost
+en: Employer cost
+he: עלות מעביד
+kind: term
+domains:
+- hi-tech-career
+- finance
+tier: 2
+icon: null
+aliases:
+- cost to company
+- ctc
+short: 'מה שהעובד עולה לחברה בפועל: שכר ברוטו, הפרשות לפנסיה ולפיצויים, קרן השתלמות, ביטוח לאומי, ציוד והוצאות נלוות. הוא גבוה מהברוטו, ולכן תקציב גיוס מחושב לפיו.'
+long: null
+example: בתוכנית הגיוס של **עידו מלכה** (ראש תחום הדאטה) חישב **אבי טל** (בקר כספים) שמהנדס דאטה בשכר ברוטו של 30,000 ₪ עולה לחברה הרבה יותר, כולל הפרשות, קרן השתלמות וציוד. **נועה שפירא** (סמנכ"לית כספים) אישרה את התקן רק אחרי שראתה את עלות המעביד המלאה.
+example_cast:
+- ido-malka
+- avi-tal
+- noa-shapira
+lessons:
+- m18-l4
+see:
+- gross-vs-net
+- headcount
+- hiring-plan
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

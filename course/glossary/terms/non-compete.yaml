@@ -1,0 +1,26 @@
+id: non-compete
+en: Non-compete clause
+he: סעיף אי-תחרות
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- אי תחרות
+short: סעיף בחוזה שאוסר על עובד לעבוד אצל מתחרה או להקים עסק מתחרה אחרי העזיבה. בישראל בתי הדין לעבודה נוטים לאכוף אותו רק כשיש אינטרס לגיטימי מוגן, כמו סוד מסחרי או הכשרה מיוחדת, וגם אז בהיקף וזמן סבירים. בדיקה עם עורך דין חובה.
+long: null
+example: בהסכם של **ליהי פלד** (מהנדסת backend) נכתב שלא תעבוד אצל מתחרה במשך שנה. היא שאלה את **שירה אלון** (יועצת משפטית) אם הסעיף בר אכיפה, ושירה הסבירה שבית הדין בודק אם יש אינטרס לגיטימי להגן עליו, ושהוא לא נאכף אוטומטית.
+example_cast:
+- lihi-peled
+- shira-alon
+lessons: []
+see:
+- nda
+- ip-assignment
+- garden-leave
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

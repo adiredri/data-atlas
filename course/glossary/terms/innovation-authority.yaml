@@ -1,0 +1,30 @@
+id: innovation-authority
+en: Israel Innovation Authority
+he: רשות החדשנות
+kind: term
+domains:
+- hi-tech-career
+- funding
+- business
+tier: 2
+icon: null
+aliases:
+- iia
+- chief scientist
+- המדען הראשי
+short: גוף ממשלתי ישראלי שמעניק מענקים למחקר ופיתוח בחברות. החברה מחזירה תמלוגים מהמכירות, ויש מגבלות על העברת הידע שמומן אל מחוץ לישראל, ולכן חשוב לדעת מה מותר.
+long: null
+example: בתוכנית של **תמר גולדמן** (CTO) הוגשה בקשת מענק למחקר ופיתוח של מנוע העמלות. **שירה אלון** (יועצת משפטית) הדגישה בסקירה הרבעונית שלפני העברת קוד לחברת בת בחו"ל צריך להתייעץ עם יועץ, כי יש מגבלות על ידע שמומן במענק.
+example_cast:
+- tamar-goldman
+- shira-alon
+lessons:
+- m40-l3
+see:
+- rd-center
+- startup
+- funding-round
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
