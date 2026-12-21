@@ -1,0 +1,30 @@
+id: multiindex
+en: MultiIndex
+he: אינדקס רב-שכבתי (MultiIndex)
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- hierarchical index
+- אינדקס היררכי
+short: אינדקס של pandas עם כמה רמות, למשל חודש ובתוכו סוכן. נוצר בדרך כלל מ-`groupby` לפי כמה עמודות, ו-`reset_index`
+  מחזיר אותו לעמודות רגילות.
+long: null
+lessons:
+- m33-l3
+see:
+- pandas
+- group-by
+- pandas-pivot-table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מאיה אורן** (אנליסטית נתונים) קיבצה עמלות לפי `month` ו-`agent_id` וקיבלה MultiIndex, ו-**רותם אשכנזי**
+  (FP&A) לא מצאה את עמודת `month` בקובץ שייצאה. בסנכרון עם בעלי עניין הוחלט שכל ייצוא עובר `reset_index()` לפני
+  שמירה.'
+example_cast:
+- maya-oren
+- rotem-ashkenazi

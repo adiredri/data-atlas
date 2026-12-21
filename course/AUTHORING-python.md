@@ -25,15 +25,14 @@ The academy page `/python` lists them. They are hidden from the path map (order 
 | m35 order 115 | הנדסת תוכנה בפייתון | 1 pytest ו-fixtures, 2 pydantic, 3 חבילות ו-pyproject, 4 mypy ו-typing, 5 לוגים ותצפיתיות, 6 מבנה פרויקט, 7 idempotency ו-retry, 8 נקודות כניסה ו-CLI |
 
 Total about 49 lessons. Lesson ids `m30-l1`.. . A lesson `exercise` is `{kind: python, run: py-NNN}` when a
-problem fits, otherwise `{kind: repo, run: "python -m pytest ... -q"}` (always for PySpark, which does not run in
-the browser: show the pandas equivalent next to it, and give a repo exercise with a ready test).
+problem fits, otherwise `{kind: repo, run: "python -m pytest ... -q"}`. PySpark runs in the browser on mini-Spark: use
+`engine: spark` problems and the `spark-sandbox` widget (`course/AUTHORING-pyspark.md`).
 **Update (ADR 0032):** PySpark now runs in the browser on mini-Spark. PySpark lessons and problems follow
 `course/AUTHORING-pyspark.md` (`engine: spark`, widget `spark-sandbox`); the repo exercise stays for the parts mini-Spark
 does not simulate.
 
 Widgets: `widget: py-play` (runnable editor) or `widget: py-pandas` (same, pandas loaded). The starter code is the
-**first Python code block of section 5 (שחק עם זה)**. Keep it short, runnable, and printing something. Lessons
-about PySpark have no widget (Spark does not run in the browser); use a static comparison table instead.
+**first Python code block of section 5 (שחק עם זה)**. Keep it short, runnable, and printing something.
 
 Every lesson anchors in real repo code through `code_refs` (the repo has about 5,000 lines of Python in
 `src/commissions_pipeline`). A language lesson uses a real function as its running example, not a toy.
@@ -95,5 +94,5 @@ Rules of thumb:
   looks for. `topics` are glossary term ids. `lessons` link the lesson(s) that teach it.
 - Hebrew in `title_he`, `prompt`, `hints`, `explanation`, and in code comments inside `starter`.
 
-Id ranges: py-001..py-040 (WS-I, language and basics), py-041..py-080, py-081..py-120 (content threads), infra-001..infra-020 (Python for infrastructure, m38: SQLAlchemy on in-memory sqlite, httpx with `MockTransport`, coroutines driven by hand with `send`/`throw`; no network, no threads, no `asyncio.run`; prefix `infra-` is whitelisted in `common.schema.json`, `schema_check.py` and `ChallengeSummary.tsx`), lib-001..lib-020 (Polars, PyArrow, DuckDB and Delta log of module m37; one heavy library per problem because Polars, PyArrow and DuckDB are 9-18 MB each in the browser; return `.to_dicts()`, `.to_pylist()` or lists, never Polars or Arrow objects; write DuckDB code that runs on both 1.5.1 in the browser and 2.0.1 in CI, with `fetchall()` only), np-001..np-025 (NumPy module m36; return ndarray results as `.tolist()` or a list of dicts, use explicit `dtype=np.int64` because Pyodide is wasm32, avoid NumPy 2.5-only calls such as `np.sort(descending=True)`: CI runs NumPy 2.4 at most). Target mix
+Id ranges: py-001..py-040 (WS-I, language and basics), py-041..py-080, py-081..py-120 (content threads), py-186..py-211 (pandas 3 for m33, plus py-211 for m34), infra-001..infra-020 (Python for infrastructure, m38: SQLAlchemy on in-memory sqlite, httpx with `MockTransport`, coroutines driven by hand with `send`/`throw`; no network, no threads, no `asyncio.run`; prefix `infra-` is whitelisted in `common.schema.json`, `schema_check.py` and `ChallengeSummary.tsx`), lib-001..lib-020 (Polars, PyArrow, DuckDB and Delta log of module m37; one heavy library per problem because Polars, PyArrow and DuckDB are 9-18 MB each in the browser; return `.to_dicts()`, `.to_pylist()` or lists, never Polars or Arrow objects; write DuckDB code that runs on both 1.5.1 in the browser and 2.0.1 in CI, with `fetchall()` only), np-001..np-025 (NumPy module m36; return ndarray results as `.tolist()` or a list of dicts, use explicit `dtype=np.int64` because Pyodide is wasm32, avoid NumPy 2.5-only calls such as `np.sort(descending=True)`: CI runs NumPy 2.4 at most). Target mix
 per 40: about 15 easy, 17 medium, 8 hard; about a third marked `interview: true`.
