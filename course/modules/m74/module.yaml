@@ -1,0 +1,22 @@
+id: m74
+order: 37
+stage: career
+coverage: theory
+title_he: כלים מקצועיים לניהול ולמסירה
+title_en: Professional tools for management and delivery
+summary: 'שבעה שיעורים על ארגז הכלים של מנהל טכנולוגי: ניהול עבודה, תיעוד, תרשימים כקוד, כלי מסירה, כלי BI, אוטומציה ו-AI, ואיך בוחרים כלי בלי להתאהב בו. בלי התקנות ובלי חשבונות בתשלום.'
+lessons:
+- m74-l1
+- m74-l2
+- m74-l3
+- m74-l4
+- m74-l5
+- m74-l6
+- m74-l7
+roles:
+  analyst: 1
+  analytics_engineer: 1
+  engineer: 1
+  platform: 1
+  architect: 2
+  head: 2

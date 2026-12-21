@@ -1,0 +1,11 @@
+# Term claims of thread T5. Only this thread creates these terms (see course/content2/README.md).
+thread: T5
+scope: 'TPM case study lessons (m76): terms that only the cases introduce'
+modules: [m76]
+terms:
+  - {id: legacy-replacement, en: Legacy system replacement, he: החלפת מערכת ותיקה, domain: operations}
+  - {id: data-migration-reconciliation, en: Data migration reconciliation, he: התאמת נתונים במעבר מערכת, domain: operations}
+  - {id: strangler-migration, en: Incremental migration, he: מעבר הדרגתי, domain: operations}
+  - {id: change-fatigue, en: Change fatigue, he: עייפות משינויים, domain: product-management}
+  - {id: cross-team-dependency, en: Cross-team dependency, he: תלות בין צוותים, domain: product-management}
+  - {id: data-ai-operating-model, en: Data and AI operating model, he: מודל תפעול לדאטה ו-AI, domain: strategy}

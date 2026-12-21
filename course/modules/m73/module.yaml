@@ -1,0 +1,25 @@
+id: m73
+order: 36
+stage: career
+coverage: theory
+title_he: ניהול פרויקטים טכנולוגיים מתקדם
+title_en: 'Advanced technology project management: control, procurement, go-live and governance'
+summary: 'עשרה שיעורים למי שמנהל פרויקט טכנולוגי גדול: בקרת עלות ולוחות זמנים עם EVM, רכש וחוזים, עלייה לאוויר, ממשל IT, תיק פרויקטים ו-PMO, חדשנות, ניהול פרויקטי דאטה ו-AI ותוכנה, והתמחויות וקריירה של TPM.'
+lessons:
+- m73-l1
+- m73-l2
+- m73-l3
+- m73-l4
+- m73-l5
+- m73-l6
+- m73-l7
+- m73-l8
+- m73-l9
+- m73-l10
+roles:
+  analyst: 1
+  analytics_engineer: 1
+  engineer: 1
+  platform: 1
+  architect: 2
+  head: 3
