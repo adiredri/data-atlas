@@ -1,0 +1,25 @@
+id: github-projects
+en: GitHub Projects
+he: GitHub Projects
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- Projects
+- GitHub Projects v2
+- github_projects
+- project board
+short: לוח תכנון ב-GitHub שמחבר issues ו-pull requests (גם מכמה מאגרים) לתצוגות טבלה, לוח קנבן ו-roadmap, עם שדות מותאמים ואוטומציות. כלי קל משקל, לא תחליף ל-PMO.
+long: null
+lessons:
+- m55-l4
+see:
+- kanban
+- wip-limit
+- github-issue
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

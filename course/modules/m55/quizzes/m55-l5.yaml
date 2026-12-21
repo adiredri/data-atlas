@@ -1,38 +1,50 @@
 lesson: m55-l5
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: מתי fork הוא הבחירה הנכונה ולא ענף במאגר עצמו?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: תמיד, כי fork בטוח יותר מענף.
+    correct: false
+    explain: לא נכון. בצוות עם הרשאת כתיבה ענף פשוט יותר, ו-CI רץ בהרשאות הרגילות.
+  - text: כשאין לכם הרשאת כתיבה למאגר, כמו בתרומה לפרויקט קוד פתוח.
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון. fork הוא הדרך להציע שינוי בלי הרשאה, והבעלים מחליט אם לקבל.
+  - text: כשרוצים לשנות את ההיסטוריה של המאגר המקורי.
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
-    correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: לא נכון. fork אינו משנה את המקור. רק מיזוג של הבעלים משנה אותו.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: אחרי `gh repo fork --clone`, מה ה-remote בשם `origin` ומה `upstream`?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: origin הוא המאגר המקורי ו-upstream הוא ה-fork שלכם.
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: זה הפוך. origin הוא ה-fork שלכם, שאליו אתם דוחפים.
+  - text: שניהם מצביעים על המאגר המקורי.
+    correct: false
+    explain: לא נכון. אחד מהם הוא ה-fork, כדי שתוכלו לדחוף אליו.
+  - text: origin הוא ה-fork שלכם ו-upstream הוא המאגר המקורי שממנו מושכים עדכונים.
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
-    correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: נכון. זו המוסכמה, ולכן דוחפים ל-origin ומושכים מ-upstream.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: workflow עם הטריגר `pull_request` רץ על pull request מ-fork. מה הוא מקבל?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: את כל סודות המאגר.
+    correct: false
+    explain: לא נכון. סודות לא מועברים ל-workflow שמופעל מ-fork, פרט ל-GITHUB_TOKEN.
+  - text: אסימון לקריאה בלבד וללא סודות, ולכן ההרצה בטוחה גם על קוד זר.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. זו ההגנה המובנית, והיא הסיבה לבחור pull_request ולא pull_request_target.
+  - text: הרשאת כתיבה לענף main.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: לא נכון. לתורם חיצוני אין כתיבה, וה-workflow לא מקבל אותה.
+- id: q4
+  q: מה הופך workflow עם `pull_request_target` למסוכן?
+  options:
+  - text: הוא רץ רק בלילה.
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: לא נכון. התזמון אינו קשור לסיכון.
+  - text: הוא רץ עם סודות והרשאות של המאגר הבסיסי, ואם הוא מריץ קוד מ-PR, תוקף שולט בריצה.
+    correct: true
+    explain: נכון. checkout של head והרצת בדיקות בהקשר הזה היא pwn request.
+  - text: הוא לא יכול להוסיף labels.
+    correct: false
+    explain: לא נכון. הוספת labels היא שימוש לגיטימי בו, בתנאי שלא מריצים קוד של ה-PR.

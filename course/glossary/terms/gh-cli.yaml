@@ -1,0 +1,25 @@
+id: gh-cli
+en: GitHub CLI (gh)
+he: כלי שורת הפקודה gh
+kind: tool
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- gh
+- GitHub CLI
+- gh_cli
+- כלי gh
+short: 'כלי שורת הפקודה הרשמי של GitHub: gh auth login מתחבר, gh pr create פותח pull request, ו-gh api קורא ל-REST API. שימושי גם בתוך workflows.'
+long: null
+lessons:
+- m55-l2
+see:
+- github
+- pull-request
+- personal-access-token
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

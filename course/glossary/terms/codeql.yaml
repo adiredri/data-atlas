@@ -1,0 +1,23 @@
+id: codeql
+en: CodeQL
+he: CodeQL
+kind: tool
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- CodeQL
+- codeql
+- code ql
+short: 'מנוע הניתוח של GitHub לקוד: בונה מסד נתונים מהקוד ומריץ עליו שאילתות לאיתור פגיעויות. תומך בכמה שפות וגם בניתוח של קבצי workflow.'
+long: null
+lessons:
+- m55-l8
+see:
+- code-scanning
+- vulnerability-scanning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
