@@ -1,0 +1,23 @@
+id: prince2
+en: PRINCE2
+he: PRINCE2
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- PRojects IN Controlled Environments
+- PRINCE2 7
+short: שיטה מובנית לניהול פרויקטים שמקורה בבריטניה, עם עקרונות, פרקטיקות, תהליכים וועדת פרויקט. המהדורה השביעית יצאה בספטמבר 2023 וכוללת רכיב של אנשים.
+long: null
+lessons:
+- m57-l2
+see:
+- pmbok
+- business-case
+- stage-gate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

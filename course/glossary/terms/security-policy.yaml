@@ -1,0 +1,25 @@
+id: security-policy
+en: Security policy (SECURITY.md)
+he: מדיניות אבטחה
+kind: term
+domains:
+- security
+tier: 3
+icon: null
+aliases:
+- SECURITY.md
+- security policy
+- security_policy
+- private vulnerability reporting
+short: קובץ SECURITY.md שמסביר איך מדווחים על פגיעות ואילו גרסאות נתמכות. יחד עם דיווח פרטי על פגיעויות אפשר לקבל דיווח בלי לחשוף אותו בציבור.
+long: null
+lessons:
+- m55-l8
+see:
+- vulnerability-scanning
+- secret-scanning
+- dependabot
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,24 @@
+id: sprint-review
+en: Sprint review
+he: סקירת ספרינט
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- sprint demo
+- review meeting
+short: אירוע בסוף הספרינט שבו הצוות ובעלי עניין בודקים את התוסף ומתאימים את רשימת המשימות לפי המשוב. נקודת המבט היא המוצר, בניגוד לרטרוספקטיבה שבוחנת את דרך העבודה.
+long: null
+lessons:
+- m57-l3
+see:
+- sprint
+- retrospective
+- sprint-planning
+- definition-of-done
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

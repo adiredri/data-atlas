@@ -1,0 +1,27 @@
+id: repository-roles
+en: Repository roles
+he: תפקידי הרשאה ב-repo
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- repository permissions
+- repo roles
+- repository_roles
+- read triage write maintain admin
+- הרשאות במאגר
+short: 'הסולם של הרשאות במאגר ב-GitHub: Read, Triage, Write, Maintain ו-Admin. כל תפקיד מוסיף יכולות, והעיקרון הוא לתת את הנמוך שמספיק למשימה.'
+long: library/repository-roles.md
+lessons:
+- m55-l1
+see:
+- github-team
+- least-privilege
+- rbac
+- branch-protection
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

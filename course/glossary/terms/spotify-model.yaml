@@ -1,0 +1,23 @@
+id: spotify-model
+en: Spotify model
+he: מודל Spotify
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- squads tribes chapters guilds
+- spotify squad model
+short: 'תיאור משנת 2012 של אופן הארגון ב-Spotify: squads, tribes, chapters ו-guilds. תמונת מצב של חברה אחת ולא מסגרת. הלקח הוא עצמאות צוותים ולא שמות.'
+long: null
+lessons:
+- m57-l5
+see:
+- team-topologies
+- cross-functional-team
+- agile
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
