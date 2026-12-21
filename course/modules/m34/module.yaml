@@ -1,6 +1,7 @@
 id: m34
 order: 114
 stage: processing
+academy: python
 coverage: part
 title_he: PySpark לצד pandas
 title_en: PySpark alongside pandas

@@ -1,6 +1,7 @@
 id: m50
 order: 130
 stage: entry
+academy: git
 coverage: full
 title_he: עולם Git ו-GitHub
 title_en: The world of Git and GitHub
