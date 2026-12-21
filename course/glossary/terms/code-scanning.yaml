@@ -1,0 +1,26 @@
+id: code-scanning
+en: Code scanning
+he: סריקת קוד
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- code scanning
+- SAST on GitHub
+- code_scanning
+- סריקת קוד
+short: סריקה סטטית של קוד ב-GitHub שמדווחת על פגיעויות בלשונית Security, מ-CodeQL או מכלי אחר בפורמט SARIF. חינמית למאגרים ציבוריים, ובפרטיים דורשת רישיון Code Security.
+long: library/code-scanning.md
+lessons:
+- m55-l8
+see:
+- codeql
+- vulnerability-scanning
+- secret-scanning
+- dependabot
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

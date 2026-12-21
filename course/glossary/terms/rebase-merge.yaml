@@ -1,0 +1,24 @@
+id: rebase-merge
+en: Rebase merge
+he: מיזוג rebase
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- rebase and merge
+- rebase merge
+- rebase_merge
+short: שיטת מיזוג ב-GitHub שמציבה את ה-commits של הענף מחדש על main בקו ישר, עם SHAs חדשים ובלי commit מיזוג. מתאימה כשכל commit נקי ובעל משמעות.
+long: null
+lessons:
+- m55-l6
+see:
+- squash-merge
+- merge-commit
+- rebase
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
