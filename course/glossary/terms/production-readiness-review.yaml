@@ -1,0 +1,31 @@
+id: production-readiness-review
+en: Production readiness review (PRR)
+he: סקירת מוכנות לייצור
+kind: term
+domains:
+- operations
+- devops
+tier: 2
+icon: null
+aliases:
+- PRR
+- Operational readiness review
+- ORR
+- סקירת מוכנות תפעולית
+short: 'בדיקה שיטתית של ההיבטים התפעוליים של שירות לפני שמקבלים עליו אחריות: ארכיטקטורה, ניטור, תגובה לחירום, כושר, ניהול שינויים וביצועים.'
+example: '**דניאל עופר** (SRE) עובר עם צוות הנתונים על רשימת PRR של `commissions_pipeline`: התראה על ריצה שנמשכת מעל 45 דקות, runbook, כוננות ונוהל שינויים. הוא מגלה שאין התראה על מקור ה-CRM, ו**מתן ברק** (מהנדס נתונים) מוסיף אותה לפני שהשירות עובר לתפעול.'
+example_cast:
+- daniel-ofer
+- matan-barak
+long: null
+lessons:
+- m73-l3
+see:
+- go-no-go
+- runbook
+- on-call
+- uat
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

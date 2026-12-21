@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) הציע לצוות האתר להוסיף חיפוש סמנטי למילון בהרחבת pgvector על מסד ה-Postgres שכבר קיים, ולא לפתוח שירות נוסף. **ברק יוסף** (מהנדס Frontend) אהב שאין עוד רכיב לתחזק, ושניהם יכולים לשאול את שני המאגרים באותה שאילתה.'
+example_cast:
+- ori-segev
+- barak-yosef

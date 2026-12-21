@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דנה מזרחי** (מדענית נתונים) השוותה 30 הרצות ב-Weights & Biases בלוח אחד. **איתן קורן** (מהנדס פלטפורמה) הזכיר שהכלי הסטנדרטי הוא MLflow בתוך Databricks, ושכדי להשתמש בשירות חיצוני נדרשת בדיקה של מה יוצא מהארגון.'
+example_cast:
+- dana-mizrahi
+- eitan-koren

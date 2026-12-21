@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שני אזולאי** (Data Steward) חיפשה בקטלוג “תשלומים שבוטלו אחרי המכירה” ומצאה את `fact_chargebacks`, אף שהשם לא מכיל אף אחת מהמילים. **מאיה אורן** (אנליסטית נתונים) השתמשה באותה דרך כדי למצוא דוחות דומים לאלה שכבר בנתה.'
+example_cast:
+- shani-azulay
+- maya-oren

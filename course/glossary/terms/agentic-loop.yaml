@@ -21,3 +21,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) צפה בסוכן שמתקן בדיקה שנכשלה על `dim_agent`. הסוכן תכנן, הריץ `pytest`, קרא שהשדה `is_current` חסר, תיקן והריץ שוב, ורק בסיבוב הרביעי הבדיקות עברו והלולאה הסתיימה. מתן הגדיר מראש תקרת צעדים, כדי שלולאה שנתקעת תיעצר מעצמה.'
+example_cast:
+- matan-barak

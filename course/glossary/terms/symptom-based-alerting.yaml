@@ -1,0 +1,32 @@
+id: symptom-based-alerting
+en: Symptom-based alerting
+he: התראות לפי סימפטום
+kind: term
+domains:
+- devops
+- operations
+tier: 2
+icon: null
+aliases:
+- symptom based alerting
+- alert on symptoms
+- symptoms not causes
+- symptom_based_alerting
+short: מתריעים על מה שהמשתמש מרגיש (דוח שמתאחר, שיעור שגיאות גבוה) ולא על סיבה אפשרית (CPU גבוה). סיבות נשארות בדשבורד ובמסמך האבחון.
+long: library/symptom-based-alerting.md
+lessons:
+- m80-l3
+see:
+- alerting
+- alert-fatigue
+- slo-burn-rate
+- alert-routing
+- runbook
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**חגית ניסים** (מנהלת IT) ביקשה בסטנד-אפ שיעירו אותה כשכל משימה נכשלת. **דניאל עופר** (DevOps/SRE) הציע להעיר רק כשמקור קריטי מאחר מעבר ל-`freshness_sla_hours`, ולשלוח את שאר הכשלים במייל בשבע בבוקר. במשך ארבעה לילות רצופים איש לא הועיר, והדוח של 08:00 היה מוכן בכל אחד מהם.'
+example_cast:
+- hagit-nissim
+- daniel-ofer

@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דנה מזרחי** (מדענית נתונים) בנתה ב-Streamlit כלי בן 40 שורות שמציג סוכן ותשלום עצור עם שני כפתורים: “מוצדק” ו“דרוש בירור”. **קרן חזן** (חשבת עמלות) השתמשה בו כדי לתייג, והתוויות נשמרו לטבלה לאימון.'
+example_cast:
+- dana-mizrahi
+- keren-hazan

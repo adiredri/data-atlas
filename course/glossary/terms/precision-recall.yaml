@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**קרן חזן** (חשבת עמלות) בדקה 20 סוכנים שסומנו וראתה ש-13 מהם באמת בעייתיים, כלומר precision של 65 אחוזים. מתוך 25 הבעייתיים ברבעון נמצאו 13, ולכן ה-recall הוא 52 אחוזים, ו-**דנה מזרחי** (מדענית נתונים) הסבירה שהעלאת האחד מורידה את השני.'
+example_cast:
+- keren-hazan
+- dana-mizrahi

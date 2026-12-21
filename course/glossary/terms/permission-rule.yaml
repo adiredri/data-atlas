@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הגדיר בהגדרות הריפו שפקודת `git push --force` חסומה, `pytest` מותרת, ואת `databricks bundle deploy` משאירים לאישור ידני. **עדי וקנין** (מהנדס אבטחה) בדק שכלל החסימה גובר על כל היתר, כך שאין דרך לעקוף אותו בטעות.'
+example_cast:
+- eitan-koren
+- adi-vaknin

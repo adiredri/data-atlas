@@ -1,0 +1,29 @@
+id: proof-of-value
+en: Proof of value (PoV)
+he: הוכחת ערך
+kind: term
+domains:
+- strategy
+- product-management
+tier: 2
+icon: null
+aliases:
+- PoV
+- proof of business value
+short: ניסוי שמראה שהפתרון שווה את העלות, במספר שהעסק מכיר כמו דקות שנחסכו או טעויות שנמנעו, ולא רק שהוא עובד טכנית. אחרי POC מוצלח הוא מכריע אם עוברים לפיילוט.
+long: null
+lessons:
+- m73-l6
+see:
+- poc
+- pilot-project
+- business-case
+- pilot-to-production
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-POC של דשבורד החיובים החוזרים הוכיח שאפשר לחבר את `fact_chargebacks` לדוח ההתאמה. ה-PoV מדד שהסגירה החודשית של **אבי טל** (בקר כספים) מתקצרת מיומיים לחצי יום, וזה המספר ש**נועה שפירא** (CFO) ביקשה לפני שאישרה את הפיילוט.
+example_cast:
+- avi-tal
+- noa-shapira

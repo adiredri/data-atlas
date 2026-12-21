@@ -20,3 +20,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הריצה שני סשנים של Claude Code במקביל, אחד על ה-backfill ואחד על התיעוד, באמצעות `git worktree add ../backfill-fix`. כל סשן עבד בתיקייה ובענף משלו ולא דרך על קבצים של השני.'
+example_cast:
+- hadas-levin

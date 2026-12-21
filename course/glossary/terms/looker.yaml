@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נגה ששון** (מהנדסת אנליטיקה) בדקה את Looker, שבו מגדירים ב-LookML את `net_commission` פעם אחת ושומרים ב-Git. **יובל נבון** (אנליסט עסקי) אהב שהגדרה אחת משרתת את כל הדוחות, והשאלה שנשארה פתוחה היא הרישוי והאירוח.'
+example_cast:
+- noga-sasson
+- yuval-navon

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הריץ Claude Code במצב אוטומטי לעדכון חבילות בריפו של הפלטפורמה. המסווג חסם `git push --force` ופריסה, ואיתן אישר רק את הדחיפה הרגילה, כי מיזוג ל-`main` מפעיל פריסה אמיתית ל-Databricks. **עדי וקנין** (מהנדס אבטחה) ביקש לתעד את החסימות לביקורת.'
+example_cast:
+- eitan-koren
+- adi-vaknin

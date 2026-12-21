@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**דנה מזרחי** (מדענית נתונים) הראתה ל-**אבי טל** (בקר כספים) שהסוכן שסומן קיבל +0.31 מ-`chargebacks_90d` ו-0.05 מינוס מוותק. אבי ראה מה דחף את הציון למעלה, והבין שההחלטה נשענת על ההחזרים.'
+example_cast:
+- dana-mizrahi
+- avi-tal

@@ -709,9 +709,12 @@
 }
 
 /*
-  Route transitions (U4). src/app/transition.ts sets html[data-vt] to forward | back | fade around a link click and the
-  browser animates the old and new page. Only the main column moves: the sidebar and bars keep their place, so the
-  shell never flickers. RTL: "forward" enters from the left (the end side), "back" from the right.
+  Route transitions (U4, content2 UI4). src/app/transition.ts sets html[data-vt] to forward | back | fade | area around a
+  navigation the site starts, and the browser animates the old and new page. Only the main column moves, and only with
+  opacity and transform (no layout work, no shift): the sidebar and bars keep their place, so the shell never flickers.
+  RTL: "forward" enters from the left (the end side), "back" from the right, "area" (path to arena) rises a little.
+  120 ms out, 200 ms in: fast enough that a click never feels held up. html[data-nav=pending] is a thin bar that shows
+  only when the next page's code takes longer than ~120 ms to arrive.
 */
 html[data-vt] #main-content {
   view-transition-name: page;
@@ -720,19 +723,26 @@ html[data-vt]::view-transition-group(root) {
   animation: none;
 }
 html[data-vt]::view-transition-old(page) {
-  animation: vt-out 140ms var(--ease) both;
+  animation: vt-out 120ms var(--ease) both;
 }
 html[data-vt]::view-transition-new(page) {
-  animation: vt-in 260ms var(--ease) both;
+  animation: vt-in 200ms var(--ease) both;
 }
 html[data-vt='forward'] {
   --vt-x: -8px;
+  --vt-y: 0px;
 }
 html[data-vt='back'] {
   --vt-x: 8px;
+  --vt-y: 0px;
 }
 html[data-vt='fade'] {
   --vt-x: 0px;
+  --vt-y: 0px;
+}
+html[data-vt='area'] {
+  --vt-x: 0px;
+  --vt-y: 6px;
 }
 @keyframes vt-out {
   to {
@@ -742,7 +752,26 @@ html[data-vt='fade'] {
 @keyframes vt-in {
   from {
     opacity: 0;
-    transform: translateX(var(--vt-x, 0));
+    transform: translate(var(--vt-x, 0px), var(--vt-y, 0px));
+  }
+}
+html[data-nav='pending']::after {
+  content: '';
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--pri);
+  z-index: 90;
+  pointer-events: none;
+  animation: nav-pulse 700ms var(--ease) infinite alternate;
+}
+@keyframes nav-pulse {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -750,6 +779,9 @@ html[data-vt='fade'] {
   html[data-vt]::view-transition-old(*),
   html[data-vt]::view-transition-new(*) {
     animation: none !important;
+  }
+  html[data-nav='pending']::after {
+    animation: none;
   }
 }
 

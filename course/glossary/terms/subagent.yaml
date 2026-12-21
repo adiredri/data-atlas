@@ -21,3 +21,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) ביקשה מתת-סוכן לקרוא בלבד ולמצוא כל שימוש ב-`pay_period` בקוד. הוא חזר עם סיכום של שמונה שורות במקום 200 שורות grep, וההקשר של הסשן הראשי נשאר נקי.'
+example_cast:
+- hadas-levin

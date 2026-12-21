@@ -24,7 +24,7 @@ import { AreaPlaceholder, NotFound } from './pages/Placeholders';
 import { PageErrorBoundary } from './PageErrorBoundary';
 import { matchRoute, normalizePath, resolveBarTitle, resolveTitle } from './router';
 import { useBarTitleOverride } from './barTitle';
-import { transitionKind, withTransition } from './transition';
+import { announceCommit, navigateWithTransition, setRoutePreparer, useAnimatedNavigate } from './transition';
 
 const SITE = 'אטלס הדאטה';
 
@@ -32,21 +32,31 @@ const SITE = 'אטלס הדאטה';
 const loadPalette = () => import('@/ui/CommandPalette');
 const CommandPalette = lazy(() => loadPalette().then((m) => ({ default: m.CommandPalette })));
 
+/**
+ * Fetches a page's code and the data it names ahead of the click, so the click renders at once instead of showing the
+ * skeleton, and resolves to the address the click should really go to (see RouteDef.resolve).
+ */
+async function prepareRoute(to: string, hops = 0): Promise<string> {
+  const m = matchRoute(normalizePath(to.split(/[?#]/)[0] ?? ''), registry.routes);
+  if (!m) return to;
+  await Promise.allSettled([m.def.component.preload(), m.def.warm?.(to)]);
+  const next = m.def.resolve?.(to);
+  return next && next !== to && hops < 2 ? prepareRoute(next, hops + 1) : to;
+}
+setRoutePreparer(prepareRoute);
+
 /** Router-aware link for the UI library: client-side navigation, and an external-looking `to` is refused. */
-function RouterLink({ to, onClick, onPointerEnter, onFocus, ...rest }: LinkProps) {
+function RouterLink({ to, onClick, onPointerEnter, onFocus, onTouchStart, ...rest }: LinkProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const target = isInternalPath(to) ? to : '/';
-
-  /** Fetches the page's code ahead of the click, so the click renders at once instead of showing the skeleton. */
-  const prefetch = () => matchRoute(normalizePath((target.split(/[?#]/)[0] ?? '')), registry.routes)?.def.component.preload();
 
   const click = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
     const plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && (!rest.target || rest.target === '_self') && !rest.download;
     if (e.defaultPrevented || !plain || (target.split(/[?#]/)[0] ?? '') === pathname) return;
     e.preventDefault();
-    withTransition(transitionKind(pathname, target), () => navigate(target));
+    navigateWithTransition(pathname, target, (t) => void navigate(t));
   };
 
   return (
@@ -55,12 +65,16 @@ function RouterLink({ to, onClick, onPointerEnter, onFocus, ...rest }: LinkProps
       {...rest}
       onClick={click}
       onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') prefetch();
+        if (e.pointerType === 'mouse') void prepareRoute(target);
         onPointerEnter?.(e);
       }}
       onFocus={(e) => {
-        prefetch();
+        void prepareRoute(target);
         onFocus?.(e);
+      }}
+      onTouchStart={(e) => {
+        void prepareRoute(target);
+        onTouchStart?.(e);
       }}
     />
   );
@@ -69,7 +83,7 @@ const renderLink = (props: LinkProps) => <RouterLink {...props} />;
 
 /** Reserved by the shell until the accounts workstream provides the real ones through its manifest. */
 function DefaultAccountMenu() {
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   return (
     <IconButton label="התחברות" variant="secondary" onClick={() => navigate('/login')}>
       <LogIn />
@@ -80,7 +94,7 @@ function DefaultAccountMenu() {
 function Shell() {
   const { pathname, search } = useLocation();
   const auth = useAuth();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const path = normalizePath(pathname);
   const matched = useMemo(() => matchRoute(path, registry.routes), [path]);
   const area = AREA_BY_PATH.get(path);
@@ -94,6 +108,9 @@ function Shell() {
   }, []);
   const [scrolled, setScrolled] = useState(false);
   const first = useRef(true);
+
+  // a view transition takes its "after" picture once the new page is in the DOM (see transition.ts)
+  useEffect(() => announceCommit(), [pathname, search]);
 
   const providers = useMemo(() => [navProvider, ...registry.providers], []);
   const AccountMenu = registry.slots.accountMenu ?? DefaultAccountMenu;
@@ -201,7 +218,15 @@ function Shell() {
         <Suspense fallback={<SkeletonBlock lines={4} />}>{page}</Suspense>
       </main>
     ) : (
-      <Suspense fallback={<div className="min-h-dvh bg-bg" />}>{page}</Suspense>
+      <Suspense
+        fallback={
+          <div role="status" aria-label="טוען" className="grid min-h-dvh place-items-center bg-bg">
+            <BrandMark className="size-10 animate-pulse" />
+          </div>
+        }
+      >
+        {page}
+      </Suspense>
     );
   }
 

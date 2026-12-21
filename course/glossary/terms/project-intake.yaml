@@ -1,0 +1,31 @@
+id: project-intake
+en: Project intake
+he: קליטת פרויקטים
+kind: term
+domains:
+- product-management
+- business
+tier: 3
+icon: null
+aliases:
+- Intake process
+- Demand intake
+- Project request
+- תהליך קליטה
+short: 'שער אחיד שבו כל רעיון לפרויקט נכנס עם טופס קצר: בעיה, בעלים עסקי, ערך, מאמץ גס ותלויות. הוא מונע שהפרויקט שזוכה יהיה של מי שצועק חזק.'
+example: '**אלון דגן** (PMO) קיבל בשבוע אחד שש בקשות חדשות לתחום הדאטה, ומקבל לדירוג רק את אלה שמילאו טופס קליטה: בעיה, בעלים עסקי, ערך משוער ומאמץ גס. שתיים חזרו לתיקון כי לא היה להן בעלים. **ליאור פרץ** (מנהל מוצר דאטה) הוסיף לכל בקשה את רשימת הצרכנים.'
+example_cast:
+- alon-dagan
+- lior-peretz
+long: null
+lessons:
+- m73-l5
+see:
+- portfolio-prioritization
+- demand-management
+- business-case
+- project-portfolio
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

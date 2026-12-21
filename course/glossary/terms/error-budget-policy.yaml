@@ -1,0 +1,32 @@
+id: error-budget-policy
+en: Error budget policy
+he: מדיניות תקציב שגיאות
+kind: term
+domains:
+- operations
+- devops
+tier: 2
+icon: null
+aliases:
+- error_budget_policy
+- error budget policy
+- מדיניות תקציב
+- budget policy
+short: 'הסכם כתוב בין מוצר להנדסה שמגדיר מה עושים כשתקציב השגיאות מצטמצם או נגמר: האטת שחרורים, עדיפות לעבודת אמינות או הקפאה. התקציב הופך מדד להחלטה.'
+long: library/error-budget-policy.md
+lessons:
+- m80-l3
+see:
+- error-budget
+- slo
+- slo-burn-rate
+- sre
+- dora-metrics
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאור פרץ** (מנהל מוצר דאטה) ו**דניאל עופר** (DevOps/SRE) חתמו על מסמך של עמוד אחד: אם דוח העמלות מפספס את היעד יותר מיום וחצי בחודש, שבועיים של עבודה על יציבות לפני כל תכונה חדשה. כשזה קרה במרץ, הוצג המסמך בסנכרון עם בעלי העניין והדוח החדש נדחה בשבועיים.'
+example_cast:
+- lior-peretz
+- daniel-ofer

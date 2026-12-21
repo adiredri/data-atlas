@@ -1,0 +1,28 @@
+id: data-value-case
+en: Data value case
+he: תיק ערך לדאטה
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- data business case
+short: מסמך קצר שמגדיר איזו החלטה או תהליך ישתנו, מה בסיס המדידה היום, מה השינוי הצפוי, מי בעל הערך, מה העלות ומה תנאי הסגירה. ערך מתממש רק כשהחלטה משתנה.
+long: null
+lessons:
+- m73-l7
+see:
+- business-case
+- roi
+- data-product
+- unit-economics
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני בניית דשבורד החיובים החוזרים **ליאור פרץ** (מנהל מוצר דאטה) כותב עם **אבי טל** (בקר כספים) תיק ערך. הבסיס הוא 48 ימי עבודה בשנה של התאמה ידנית, והצפי הוא ירידה לחצי יום בסגירה. אם אחרי שתי סגירות עדיין מתאימים ידנית, הדשבורד יוצא משימוש.
+example_cast:
+- lior-peretz
+- avi-tal
