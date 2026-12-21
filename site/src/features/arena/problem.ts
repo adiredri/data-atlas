@@ -1,5 +1,7 @@
 import type { GitCheck } from '@/engines/git/check';
+import type { CloudCheck } from '@/engines/cloud/grade';
 import type { TerminalSetup } from '@/engines/terminal/types';
+import type { CloudKind, CloudSetup } from '@/engines/cloud/types';
 import type { Cell, CheckSpec, CompareOptions, DatasetSpec, Diagnostic, DiagnosticWhen, SqlEngineKind } from '@/engines';
 
 /**
@@ -18,7 +20,7 @@ interface RawTable {
 
 export interface RawProblem {
   id: string;
-  lang: 'sql' | 'python' | 'git' | 'design';
+  lang: 'sql' | 'python' | 'git' | 'cloud' | 'design';
   title_he: string;
   difficulty: Difficulty;
   topics: string[];
@@ -38,6 +40,10 @@ export interface RawProblem {
   /** git: setup script (one command per line, `@origin` acts as a teammate) and the checks on the final repository */
   git_setup?: string;
   git_checks?: GitCheck[];
+  /** cloud: the simulator (iam, cidr, cost, iac, k8s, ci), its starting files and the checks on the final analysis */
+  cloud_kind?: CloudKind;
+  cloud_setup?: CloudSetup;
+  cloud_checks?: CloudCheck[];
   /** github: same idea on top of the git engine; `github_setup` may use `@repo commissions` and `@actor <user>` */
   github_setup?: string;
   github_checks?: GitCheck[];
@@ -55,7 +61,7 @@ export interface RawProblem {
   lessons?: string[];
 }
 
-export type ArenaLang = 'sql' | 'python' | 'git';
+export type ArenaLang = 'sql' | 'python' | 'git' | 'cloud';
 
 /** What a problem list shows (see `loadArenaList`). */
 export type ArenaSummary = Pick<ArenaProblem, 'id' | 'lang' | 'number' | 'title' | 'difficulty' | 'topics' | 'interview' | 'lessons'>;
@@ -83,8 +89,8 @@ export interface ArenaProblem {
   gitChecks: GitCheck[];
   /** true for `github-NNN` problems: graded with `gradeGithub`, shown with the GitHub panels */
   github: boolean;
-  /** set for `term-NNN` problems: the mini-terminal (module m58) starts from it; `gitChecks` holds the terminal checks */
-  terminalSetup?: TerminalSetup;
+  /** the problem as the build wrote it (a cloud problem reads its `cloud_*` fields from here, so the shared code stays small) */
+  raw: RawProblem;
   hints: string[];
   solution: string;
   explanation: string;
@@ -155,11 +161,11 @@ export function problemNumber(id: string): number {
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
-  if (raw.lang !== 'sql' && raw.lang !== 'python' && raw.lang !== 'git') throw new Error(`${raw.id}: the arena only runs sql, python and git problems`);
-  if (raw.lang !== 'git' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
-  const github = !!raw.github_checks;
-  const rawChecks = raw.terminal_checks ?? (github ? raw.github_checks : raw.git_checks);
-  if (raw.lang === 'git' && (!rawChecks || rawChecks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks`);
+  if (!(raw.lang in LANG_LABEL)) throw new Error(`${raw.id}: unsupported lang`);
+  if (raw.lang !== 'git' && raw.lang !== 'cloud' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
+  const github = raw.lang === 'git' && !!raw.github_checks;
+  const rawChecks = github ? raw.github_checks : raw.git_checks ?? raw.terminal_checks;
+  if (raw.lang === 'git' && (!rawChecks || rawChecks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks (or github_checks)`);
   const datasetName = raw.dataset ?? raw.setup?.dataset ?? null;
   const inlineRaw = raw.inline_dataset ?? (raw.setup?.tables ? { tables: raw.setup.tables } : null);
   const expected = raw.expected ?? { columns: [], rows: [] };
@@ -167,7 +173,7 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
   const diagnostics: Diagnostic[] = (raw.diagnostics ?? []).map((d) => ({ when: toDiagnosticWhen(d.when, first), message_he: d.message_he }));
   return {
     id: raw.id,
-    lang: raw.lang,
+    lang: raw.lang as ArenaLang,
     number: problemNumber(raw.id),
     title: raw.title_he,
     difficulty: raw.difficulty,
@@ -183,7 +189,7 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     gitSetup: (github ? raw.github_setup : raw.git_setup) ?? '',
     gitChecks: rawChecks ?? [],
     github,
-    terminalSetup: raw.terminal_setup,
+    raw,
     hints: raw.hints,
     solution: raw.solution.trim(),
     explanation: raw.explanation,
@@ -198,7 +204,7 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
   };
 }
 
-export const LANG_LABEL = { sql: 'SQL', python: 'Python', git: 'Git' } as const satisfies Record<ArenaLang, string>;
+export const LANG_LABEL = { sql: 'SQL', python: 'Python', git: 'Git', cloud: 'Cloud' } as const satisfies Record<ArenaLang, string>;
 
 /** Minutes allowed in interview mode. */
 export const INTERVIEW_MINUTES: Record<Difficulty, number> = { easy: 10, medium: 20, hard: 30 };

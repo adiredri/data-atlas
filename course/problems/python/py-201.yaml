@@ -1,0 +1,48 @@
+id: py-201
+lang: python
+title_he: 'resample שבועי: כמה פוליסות נפתחו'
+difficulty: medium
+topics:
+- pandas
+- pandas-resample
+- date-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  policies = pd.DataFrame({"start": pd.to_datetime(["2026-11-02", "2026-11-03", "2026-11-16", "2026-11-22"])})
+starter: |
+  # policies מוגדר כבר
+  result = None
+prompt: ספרו פוליסות לפי שבוע שמסתיים ביום ראשון (`W-SUN`), כולל שבועות בלי פוליסות. החזירו `week_end`
+  (מחרוזת `YYYY-MM-DD`) ו-`policies`.
+hints:
+- 'כך: `resample("W-SUN", on="start").size()`'
+- '`size` סופר שורות, וגם שבוע ריק מקבל 0.'
+- '`strftime("%Y-%m-%d")` על האינדקס.'
+solution: |
+  weekly = policies.resample("W-SUN", on="start").size()
+  result = pd.DataFrame({"week_end": weekly.index.strftime("%Y-%m-%d"), "policies": weekly.values})
+expected:
+  columns:
+  - week_end
+  - policies
+  rows:
+  - - '2026-11-08'
+    - 2
+  - - '2026-11-15'
+    - 0
+  - - '2026-11-22'
+    - 2
+compare:
+  mode: ordered
+explanation: העוגן של השבוע (`W-SUN`) קובע אילו ימים נכנסים. כשמשווים לדוח אחר חשוב להסכים על אותו שבוע.
+interviewer_checks: האם המועמד שואל איך מוגדר שבוע אצל העסק.
+spark_note: 'ב-Spark: `F.date_trunc("week", ...)` מתחיל ביום שני. צריך להתאים את ההגדרה.'
+lessons:
+- m33-l5
+verified: '2026-12-21'
+status: ready

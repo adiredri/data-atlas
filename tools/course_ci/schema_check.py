@@ -97,7 +97,7 @@ def check(c: Content) -> None:
                 )
             _check_rows(c, d.path, d.data)
             if isinstance(d.data.get("name"), str) and re.match(
-                r"^(sql|py|np|lib|infra|alg|design|git|github|term)-[0-9]{3}$", d.data["name"]
+                r"^(sql|py|np|lib|infra|alg|design|git|github|cloud|term)-[0-9]{3}$", d.data["name"]
             ):
                 c.error(
                     "schema",
@@ -113,7 +113,7 @@ def check(c: Content) -> None:
                 c.error(
                     "schema", d.path, f"file name must be <id>.yaml (id is {d.data.get('id')!r})"
                 )
-            lang_dir = {"sql": "sql", "python": "python", "design": "design", "git": "git"}.get(
+            lang_dir = {"sql": "sql", "python": "python", "design": "design", "git": "git", "cloud": "cloud"}.get(
                 d.data.get("lang")
             )
             if lang_dir and d.path.parent.name != lang_dir:
@@ -129,6 +129,7 @@ def check(c: Content) -> None:
                 "python": ("py-", "np-", "lib-", "infra-", "alg-"),  # np-: NumPy (m36); lib-: Polars/PyArrow/DuckDB (m37); infra-: infrastructure (m38); alg-: algorithms (m60)
                 "design": ("design-",),
                 "git": ("git-", "github-", "term-"),  # term-: the mini-terminal set of module m58
+                "cloud": ("cloud-",),
             }.get(d.data.get("lang"))
             if prefix and not str(d.data.get("id", "")).startswith(prefix):
                 c.error(

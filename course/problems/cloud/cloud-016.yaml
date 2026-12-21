@@ -1,0 +1,114 @@
+id: cloud-016
+lang: cloud
+title_he: התחייבות במקום תשלום לפי שימוש
+difficulty: easy
+topics:
+- finops
+- cost-optimization
+- reserved-instances
+interview: false
+roles:
+- engineer
+- platform
+- architect
+- head
+prompt: 'בסביבת הייצור רצות 24/7 שלוש מכונות `vm.medium` ומסד נתונים `db.medium`, כולם בתמחור לפי שימוש (on-demand), והחשבון עובר את התקציב (330 דולר). צמצמו את העלות **בלי** להקטין כמויות ובלי להפחית שעות: מעבירים את העומס היציב לתמחור מוזל.'
+hints:
+- משאב שרץ כל החודש ויהיה כאן שנה הוא מועמד להתחייבות (reserved).
+- שנו את `pricing` ל-`reserved-1y` במכונות, ואם צריך גם במסד הנתונים.
+- 'אל תשנו `qty` או `hours`: הבדיקה מוודאת שהקיבולת נשארת.'
+cloud_kind: cost
+cloud_setup:
+  files:
+  - name: estimate.json
+    content: |
+      {
+        "items": [
+          {
+            "sku": "vm.medium",
+            "qty": 3,
+            "hours": 730,
+            "pricing": "on-demand",
+            "env": "prod",
+            "tags": {
+              "owner": "data-platform"
+            }
+          },
+          {
+            "sku": "db.medium",
+            "qty": 1,
+            "hours": 730,
+            "pricing": "on-demand",
+            "env": "prod",
+            "tags": {
+              "owner": "data-platform"
+            }
+          },
+          {
+            "sku": "storage.hot",
+            "gb": 1000,
+            "tags": {
+              "owner": "data-platform"
+            }
+          }
+        ]
+      }
+  budget_usd: 330
+  required_tags:
+  - owner
+solution: |
+  {
+    "items": [
+      {
+        "sku": "vm.medium",
+        "qty": 3,
+        "hours": 730,
+        "pricing": "reserved-1y",
+        "env": "prod",
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "db.medium",
+        "qty": 1,
+        "hours": 730,
+        "pricing": "reserved-1y",
+        "env": "prod",
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "storage.hot",
+        "gb": 1000,
+        "tags": {
+          "owner": "data-platform"
+        }
+      }
+    ]
+  }
+cloud_checks:
+- type: fact
+  path: underBudget
+  equals: true
+  hint_he: העלות עדיין מעל התקציב.
+- type: fact
+  path:
+  - qty
+  - vm.medium
+  equals: 3
+  hint_he: צריכות להישאר שלוש מכונות.
+- type: fact
+  path: minHours
+  gte: 730
+  hint_he: 'הייצור רץ כל החודש: אל תקצרו שעות.'
+- type: fact
+  path: itemCount
+  equals: 3
+  hint_he: אין למחוק פריטים.
+explanation: התחייבות לשנה או לשלוש (Reserved Instances, Savings Plans) מורידה 30% עד 60% מהמחיר, בתמורה לתשלום גם כשלא משתמשים. היא מתאימה לעומס יציב וצפוי בלבד. כדאי להתחייב לאחר שבדקתם שימוש בפועל לפחות כמה חודשים, ולכסות רק חלק מהעומס (למשל 70%) ולא את כולו.
+lessons:
+- m77-l7
+verified: '2026-12-21'
+status: ready

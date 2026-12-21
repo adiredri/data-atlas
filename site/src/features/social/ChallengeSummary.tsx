@@ -25,8 +25,8 @@ export function EntryBadge({ e }: { e: EntryRow }) {
   return <Badge tone={e.passed ? 'ok' : 'neutral'}>{e.passed ? `פתר · ${e.attempts} ניסיונות${e.solve_ms !== null ? ` · ${clock(e.solve_ms)}` : ''}` : 'לא פתר'}</Badge>;
 }
 
-/** The academy a problem belongs to, for its colour tile (the ids run `sql-041`, `py-007`, `np-003`, `lib-003`, `infra-004`, `alg-003`, `git-003`, `term-012`; `g` and `t` are the git-arena series). */
-const academyOf = (id: string, lang: string | undefined) => (/^[gt]/.test(id) ? 'git' : lang === 'python' || /^(py|np|lib|infra|alg)/.test(id) ? 'python' : 'sql');
+/** The academy a problem belongs to, for its colour tile (the ids run `sql-041`, `py-007`, `np-003`, `lib-003`, `infra-004`, `alg-003`, `git-003`, `cloud-001`, `term-012`; `g` and `t` are the git-arena series). */
+const academyOf = (id: string, lang: string | undefined) => (/^[gt]/.test(id) ? 'git' : /^c/.test(id) ? 'cloud' : lang === 'python' || /^(py|np|lib|infra|alg)/.test(id) ? 'python' : 'sql');
 
 /** Whole days until the weekly challenge closes (the week runs Sunday to Saturday). */
 function daysLeft(weekStart: string | null, now: number): number | null {

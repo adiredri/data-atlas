@@ -1,0 +1,104 @@
+id: cloud-001
+lang: cloud
+title_he: קריאה בלבד מהדלי הגולמי
+difficulty: easy
+topics:
+- iam
+- least-privilege
+- aws-iam
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: תפקיד הצינור של הפלטפורמה צריך רק לקרוא קבצים מהדלי `commissions-raw` ולרשום את תוכנו. כרגע המדיניות נותנת לו את כל פעולות S3 על כל הדליים. הצרו אותה כך שקריאה מהדלי הגולמי תהיה מותרת, ושמחיקה, כתיבה וקריאה מדלי אחר ייחסמו.
+hints:
+- הפעולות הדרושות הן `s3:GetObject` (קריאת קובץ) ו-`s3:ListBucket` (רשימת קבצים).
+- רשימת הקבצים חלה על הדלי עצמו, וקריאת קובץ חלה על `דלי/*`. צריך את שני ה-ARN.
+- 'מחליפים את `s3:*` ברשימה של שתי פעולות, ואת `Resource: "*"` בשני ה-ARN של הדלי הגולמי.'
+cloud_kind: iam
+cloud_setup:
+  files:
+  - name: policy.json
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "Everything",
+            "Effect": "Allow",
+            "Action": "s3:*",
+            "Resource": "*"
+          }
+        ]
+      }
+  requests:
+  - id: read
+    label_he: לקרוא קובץ מהדלי הגולמי
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-raw/2026/12/payments.csv
+  - id: list
+    label_he: לרשום קבצים בדלי הגולמי
+    action: s3:ListBucket
+    resource: arn:aws:s3:::commissions-raw
+  - id: delete
+    label_he: למחוק קובץ מהדלי הגולמי
+    action: s3:DeleteObject
+    resource: arn:aws:s3:::commissions-raw/2026/12/payments.csv
+  - id: write
+    label_he: לכתוב קובץ לדלי המעובד
+    action: s3:PutObject
+    resource: arn:aws:s3:::commissions-curated/agents/part-0001.parquet
+  - id: other
+    label_he: לקרוא מדלי של משאבי אנוש
+    action: s3:GetObject
+    resource: arn:aws:s3:::hr-private/salaries.csv
+solution: |
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadRaw",
+        "Effect": "Allow",
+        "Action": [
+          "s3:GetObject",
+          "s3:ListBucket"
+        ],
+        "Resource": [
+          "arn:aws:s3:::commissions-raw",
+          "arn:aws:s3:::commissions-raw/*"
+        ]
+      }
+    ]
+  }
+cloud_checks:
+- type: decision
+  request: read
+  expect: allow
+  hint_he: קריאה מהדלי הגולמי חייבת להיות מותרת.
+- type: decision
+  request: list
+  expect: allow
+  hint_he: רשימת הקבצים בדלי הגולמי חייבת להיות מותרת.
+- type: decision
+  request: delete
+  expect: deny
+  hint_he: מחיקה צריכה להיחסם.
+- type: decision
+  request: write
+  expect: deny
+  hint_he: כתיבה לדלי המעובד לא נדרשת לתפקיד הזה.
+- type: decision
+  request: other
+  expect: deny
+  hint_he: דלי של משאבי אנוש לא שייך לצינור.
+- type: no_finding
+  min_severity: medium
+  hint_he: 'נשארו הרשאות רחבות מדי: בדקו Action ו-Resource.'
+explanation: 'עיקרון ההרשאה המינימלית: נותנים רק את הפעולות שצריך, רק על המשאבים שצריך. `s3:*` על `*` הופך תקלה קטנה (קוד שמוחק קובץ בטעות) למחיקת כל הנתונים. שימו לב שקריאת קובץ ורשימת קבצים חלות על שני ARN שונים: הדלי והאובייקטים שבתוכו.'
+interviewer_checks: 'מראיינים שואלים איך מגיעים להרשאות מינימליות בפועל: מתחילים צר ומרחיבים לפי שגיאות, או מנתחים לוגים של גישה.'
+lessons:
+- m77-l3
+- m78-l2
+verified: '2026-12-21'
+status: ready

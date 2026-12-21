@@ -1,5 +1,5 @@
 /**
- * The mini-terminal: a small Unix-like shell over a virtual filesystem that lives in memory (ADR 0033).
+ * The mini-terminal: a small Unix-like shell over a virtual filesystem that lives in memory (ADR 0034).
  * Everything here is plain JSON so a whole session can be saved, replayed and graded.
  */
 

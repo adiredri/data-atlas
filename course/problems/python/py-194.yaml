@@ -1,0 +1,50 @@
+id: py-194
+lang: python
+title_he: 'MultiIndex: לחתוך רמה עם xs'
+difficulty: hard
+topics:
+- pandas
+- multiindex
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"month": ["2026-10", "2026-10", "2026-11", "2026-11", "2026-11"],
+                     "agent_id": ["A1", "A2", "A1", "A2", "A3"],
+                     "amount": [10.0, 20.0, 30.0, 40.0, 50.0]})
+  totals = tx.set_index(["month", "agent_id"]).sort_index()
+starter: |
+  # totals מוגדר כבר עם אינדקס (month, agent_id)
+  result = None
+prompt: קחו את כל שורות `2026-11` מתוך `totals` בלי להפוך את האינדקס לעמודות קודם, והחזירו טבלה עם `agent_id`
+  ו-`amount`.
+hints:
+- '`xs` בוחר ערך אחד מרמה של האינדקס.'
+- 'כך: `totals.xs("2026-11", level="month")`'
+- אחרי `xs` הרמה `month` נעלמת. נשאר `reset_index()`.
+solution: |
+  result = totals.xs("2026-11", level="month").reset_index()
+expected:
+  columns:
+  - agent_id
+  - amount
+  rows:
+  - - A1
+    - 30.0
+  - - A2
+    - 40.0
+  - - A3
+    - 50.0
+compare:
+  mode: unordered
+explanation: '`xs` הוא הדרך הקצרה לבחור לפי רמה פנימית. `loc` עובד היטב על הרמה החיצונית, ו-`xs` על כל
+  רמה.'
+interviewer_checks: האם המועמד מכיר את `level=`.
+spark_note: 'ב-Spark אין אינדקס: `filter(F.col("month") == "2026-11")`.'
+lessons:
+- m33-l3
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,116 @@
+id: cloud-031
+lang: cloud
+title_he: פוד שמקבל תנועה לפני שהוא מוכן
+difficulty: medium
+topics:
+- kubernetes
+- kubernetes-manifest
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: ה-API לוקח כ-10 שניות להתחמם, אבל Kubernetes שולח אליו תנועה מיד כי אין בדיקות בריאות. הוסיפו `readinessProbe` (האם לשלוח תנועה) ו-`livenessProbe` (האם להפעיל מחדש) על הנתיב `/health` בפורט 8080.
+hints:
+- '`readinessProbe` שולטת בכניסת הפוד ל-Service. `livenessProbe` שולטת בהפעלה מחדש.'
+- 'שתיהן מסוג `httpGet` עם `path: /health` ו-`port: 8080`.'
+- מומלץ `initialDelaySeconds` (5 ל-readiness, 15 ל-liveness) כדי לא להרוג פוד שמתחמם.
+cloud_kind: k8s
+cloud_setup:
+  files:
+  - name: deployment.yaml
+    content: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: commissions-api
+        namespace: data
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: commissions-api
+        template:
+          metadata:
+            labels:
+              app: commissions-api
+          spec:
+            containers:
+              - name: api
+                image: ghcr.io/example/commissions-api:1.4.2
+                ports:
+                  - containerPort: 8080
+                resources:
+                  requests:
+                    cpu: 250m
+                    memory: 256Mi
+                  limits:
+                    cpu: 500m
+                    memory: 512Mi
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+solution: |
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    name: commissions-api
+    namespace: data
+  spec:
+    replicas: 2
+    selector:
+      matchLabels:
+        app: commissions-api
+    template:
+      metadata:
+        labels:
+          app: commissions-api
+      spec:
+        containers:
+          - name: api
+            image: ghcr.io/example/commissions-api:1.4.2
+            ports:
+              - containerPort: 8080
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 512Mi
+            readinessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 5
+            livenessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 15
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 10001
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+cloud_checks:
+- type: no_finding
+  rule: k8s-no-readiness
+  min_severity: info
+  hint_he: חסרה readinessProbe.
+- type: no_finding
+  rule: k8s-no-liveness
+  min_severity: info
+  hint_he: חסרה livenessProbe.
+- type: fact
+  path: workloads
+  equals: 1
+  hint_he: צריך להישאר Deployment אחד.
+explanation: 'readiness ו-liveness שונות מהותית: כישלון ב-readiness מוציא את הפוד מה-Service בלי להרוג אותו (מתאים לעומס זמני או לחימום), וכישלון ב-liveness הורג ומפעיל מחדש. טעות נפוצה היא `liveness` שבודקת תלות חיצונית (מסד נתונים): תקלה במסד מפעילה מחדש את כל הצי ומחמירה את התקלה. יש גם `startupProbe` לאפליקציות איטיות.'
+lessons:
+- m59-l6
+- m59-l7
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,82 @@
+id: cloud-014
+lang: cloud
+title_he: רשת קטנה מדי לפלטפורמת נתונים
+difficulty: hard
+topics:
+- vnet
+- networking
+- private-endpoint
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: לפלטפורמת Databricks ב-Azure צריך שתי תתי-רשתות (`host` ו-`container`) שבכל אחת לפחות 250 כתובות שמישות, ועוד תת-רשת `endpoints` עם לפחות 20 כתובות. הרשת הנוכחית היא `10.40.0.0/23` (512 כתובות) ואינה מספיקה. הגדילו אותה למינימום הדרוש (לא יותר מ-/21, כלומר 2048 כתובות) וסדרו את שלוש תתי-הרשתות בתוכה.
+hints:
+- 250 כתובות שמישות מצריכות /24 (251 שמישות ב-Azure). שתי תתי-רשתות כאלה לבדן תופסות 512 כתובות.
+- ל-endpoints מספיק /27 (27 שמישות). הרשת צריכה לפחות /22.
+- שנו את `vnet` ל-`10.40.0.0/22`, והציבו `host` ב-`10.40.0.0/24`, `container` ב-`10.40.1.0/24`, `endpoints` ב-`10.40.2.0/27`.
+cloud_kind: cidr
+cloud_setup:
+  files:
+  - name: network.json
+    content: |
+      {
+        "vnet": "10.40.0.0/23",
+        "subnets": [
+          {
+            "name": "host",
+            "cidr": "10.40.0.0/24"
+          },
+          {
+            "name": "container",
+            "cidr": "10.40.1.0/24"
+          }
+        ]
+      }
+  provider: azure
+  requirements:
+  - name: host
+    hosts: 250
+  - name: container
+    hosts: 250
+  - name: endpoints
+    hosts: 20
+solution: |
+  {
+    "vnet": "10.40.0.0/22",
+    "subnets": [
+      {
+        "name": "host",
+        "cidr": "10.40.0.0/24"
+      },
+      {
+        "name": "container",
+        "cidr": "10.40.1.0/24"
+      },
+      {
+        "name": "endpoints",
+        "cidr": "10.40.2.0/27"
+      }
+    ]
+  }
+cloud_checks:
+- type: no_finding
+  min_severity: medium
+  hint_he: עדיין חסרה תת-רשת, אחת קטנה מדי, או שהיא יוצאת מהרשת.
+- type: fact
+  path: vnetSize
+  gte: 1024
+  lte: 2048
+  hint_he: הרשת צריכה להיות בין /22 ל-/21.
+- type: fact
+  path: subnetCount
+  equals: 3
+  hint_he: צריכות להיות שלוש תתי-רשתות.
+explanation: 'פלטפורמות נתונים מנוהלות צורכות הרבה כתובות: כל צומת צורך כתובת, ולכן גודל תת-הרשת קובע את גודל האשכול המקסימלי. תכננו לפי העומס המקסימלי, כי הרחבת רשת קיימת לרוב דורשת בנייה מחדש. מצד שני, /16 לכל פרויקט מבזבז את מרחב ה-10.0.0.0/8 מהר מאוד.'
+lessons:
+- m77-l4
+- m78-l3
+- m58-l9
+verified: '2026-12-21'
+status: ready

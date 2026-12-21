@@ -1,0 +1,144 @@
+id: cloud-034
+lang: cloud
+title_he: הקשחת קונטיינר
+difficulty: hard
+topics:
+- kubernetes
+- kubernetes-manifest
+- zero-trust
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'הקונטיינר רץ כ-root, במצב `privileged`, עם מערכת קבצים ניתנת לכתיבה ועם אפשרות להסלמת הרשאות. הקשיחו אותו: `runAsNonRoot: true` עם `runAsUser: 10001`, `privileged: false` (או להסיר), `allowPrivilegeEscalation: false` ו-`readOnlyRootFilesystem: true`. האפליקציה כותבת קבצים זמניים אל `/tmp`, ולכן צרפו `emptyDir` בשם `tmp` וחברו אותו ל-`/tmp`.'
+hints:
+- כל ההגדרות האלה נמצאות בבלוק `securityContext` של הקונטיינר.
+- מערכת קבצים לקריאה בלבד שוברת כתיבה ל-`/tmp`, ולכן מוסיפים volume מסוג `emptyDir` ו-`volumeMounts` על `/tmp`.
+- ה-volume מוגדר ברמת הפוד (`spec.template.spec.volumes`) וה-mount ברמת הקונטיינר, ושניהם בשם `tmp`.
+cloud_kind: k8s
+cloud_setup:
+  files:
+  - name: deployment.yaml
+    content: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: commissions-api
+        namespace: data
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: commissions-api
+        template:
+          metadata:
+            labels:
+              app: commissions-api
+          spec:
+            containers:
+              - name: api
+                image: ghcr.io/example/commissions-api:1.4.2
+                ports:
+                  - containerPort: 8080
+                resources:
+                  requests:
+                    cpu: 250m
+                    memory: 256Mi
+                  limits:
+                    cpu: 500m
+                    memory: 512Mi
+                readinessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 5
+                livenessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 15
+                securityContext:
+                  privileged: true
+                  runAsUser: 0
+solution: |
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    name: commissions-api
+    namespace: data
+  spec:
+    replicas: 2
+    selector:
+      matchLabels:
+        app: commissions-api
+    template:
+      metadata:
+        labels:
+          app: commissions-api
+      spec:
+        containers:
+          - name: api
+            image: ghcr.io/example/commissions-api:1.4.2
+            ports:
+              - containerPort: 8080
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 512Mi
+            readinessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 5
+            livenessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 15
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 10001
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+            volumeMounts:
+              - name: tmp
+                mountPath: /tmp
+        volumes:
+          - name: tmp
+            emptyDir: {}
+cloud_checks:
+- type: no_finding
+  rule: k8s-privileged
+  min_severity: info
+  hint_he: הקונטיינר עדיין privileged.
+- type: no_finding
+  rule: k8s-run-as-root
+  min_severity: info
+  hint_he: הקונטיינר עדיין עלול לרוץ כ-root.
+- type: no_finding
+  rule: k8s-privilege-escalation
+  min_severity: info
+  hint_he: 'חסר allowPrivilegeEscalation: false.'
+- type: no_finding
+  rule: k8s-writable-rootfs
+  min_severity: info
+  hint_he: מערכת הקבצים עדיין ניתנת לכתיבה.
+- type: no_finding
+  rule: k8s-missing-volume
+  min_severity: info
+  hint_he: ה-volumeMount מצביע על volume שלא הוגדר.
+- type: file_contains
+  file: deployment.yaml
+  text: 'mountPath: /tmp'
+  hint_he: חסר mount של /tmp.
+explanation: 'קונטיינר הוא לא מכונה וירטואלית: הוא חולק גרעין עם המארח. לכן הקונטיינר שרץ כ-root או כ-privileged יכול, בפרצה מסוימת, להשתלט על הצומת כולו. הסט הזה (non-root, בלי הסלמה, rootfs לקריאה בלבד, ללא capabilities) הוא ה"מינימום" ש-Pod Security Standards ברמת restricted דורשים.'
+interviewer_checks: 'שאלה על אבטחת קונטיינרים: מה זה privileged, למה לא לרוץ כ-root, ואיך אוכפים את זה אוטומטית (Pod Security Admission, Kyverno, OPA Gatekeeper).'
+lessons:
+- m59-l6
+- m59-l7
+verified: '2026-12-21'
+status: ready

@@ -48,6 +48,7 @@ import { GitPractice } from '@/features/git/GitPractice';
 import { useSqlRunner, verdict, type RunOutput } from './useSqlRunner';
 import type { CheckOutcome } from '@/engines';
 
+const CloudPractice = lazy(() => import('@/features/cloud/CloudPractice').then((m) => ({ default: m.CloudPractice })));
 const TerminalPractice = lazy(() => import('@/features/terminal/TerminalPractice'));
 
 /** the statement pane's share of the page, in percent: where it starts, and how far a drag may take it */
@@ -139,7 +140,9 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
 
   const getDataset = useCallback(() => loadProblemDataset(problem), [problem]);
   const isPy = problem.lang === 'python';
-  const isGit = problem.lang === 'git';
+  const isCloud = problem.lang === 'cloud';
+  // git and cloud problems run on their own simulator instead of the SQL or Python runner
+  const isGit = problem.lang === 'git' || isCloud;
   const sqlEngine = problem.engine === 'spark' ? 'sqlite' : problem.engine;
   const sqlRunner = useSqlRunner(sqlEngine, problem.id, getDataset, problem.lang === 'sql');
   const pyRunner = usePythonRunner(problem, isPy);
@@ -221,7 +224,7 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
     setOutcome(o);
     if (!r.error_he) {
       recordAttempt(problem.id, meta, o.ok, elapsed(), revealed);
-      if (problem.lang !== 'git')
+      if (problem.lang === 'sql' || problem.lang === 'python')
         emitSubmit({
           id: problem.id,
           passed: o.ok,
@@ -289,7 +292,11 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   const questionBody = (
     <>
       <RichText text={problem.prompt} className="text-base leading-relaxed @ultra:text-md" />
-      {isGit ? (
+      {isCloud ? (
+        <Callout kind="tip" title="איך זה עובד">
+          זו הדמיה בדפדפן, בלי חשבון ובלי עלות. עורכים את הקבצים, והטבלה והממצאים מתחת לעורך מתעדכנים תוך כדי. כשזה נראה נכון לוחצים "בדוק תשובה": הבדיקה בוחנת את הקבצים הסופיים, לא את הדרך שבה הגעתם אליהם.
+        </Callout>
+      ) : isGit ? (
         <Callout kind="tip" title="איך זה עובד">
           מתחילים מריפו במצב שמתואר בשאלה. מקלידים פקודות Git בטרמינל (אפשר גם <code>echo "טקסט" &gt; קובץ</code> כדי לערוך קבצים), ואז לוחצים "בדוק תשובה". הבדיקה בוחנת את הריפו שיצא, לא את הפקודות
           שכתבתם, אז כל דרך נכונה מתקבלת. אפשר לטעות ולהתחיל מחדש בלי נזק.
@@ -407,14 +414,16 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   // the draggable splitters are for a desktop page; the phone keeps its stacked layout
   const resizable = device !== 'phone' && !isGit;
   const rootPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  const editorSection = isGit ? (
-    problem.terminalSetup ? (
-      <Suspense fallback={<SkeletonBlock lines={8} />}>
-        <TerminalPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
-      </Suspense>
-    ) : (
-      <GitPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
-    )
+  const editorSection = isCloud ? (
+    <Suspense fallback={<SkeletonBlock lines={6} />}>
+      <CloudPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
+    </Suspense>
+  ) : problem.raw.terminal_checks ? (
+    <Suspense fallback={<SkeletonBlock lines={8} />}>
+      <TerminalPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
+    </Suspense>
+  ) : isGit ? (
+    <GitPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
   ) : (
     <section aria-label="עורך ותוצאה" className={cn('flex min-w-0 flex-col gap-3', embedded ? '@q-sm:min-h-0 @q-sm:flex-1' : '@pane:sticky @pane:top-sticky @pane:h-pane-h')}>
       {loadingLine}

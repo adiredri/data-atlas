@@ -1,0 +1,30 @@
+id: categorical-dtype
+en: Categorical dtype
+he: טיפוס קטגוריאלי
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- category
+- קטגוריה ב-pandas
+short: טיפוס של pandas ששומר כל ערך ייחודי פעם אחת, ובשורות שומר רק קוד מספרי. חוסך זיכרון בעמודות עם מעט ערכים,
+  ומאפשר לקבוע סדר בין הערכים.
+long: null
+lessons:
+- m33-l10
+see:
+- pandas
+- pandas-memory-usage
+- arrow-backed-dtype
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יונתן רוזן** (אנליסט נתונים) מיין סוכנים לפי `tier` וקיבל `Bronze`, `Gold`, `Platinum`, `Silver` לפי
+  האלף-בית. **נגה ששון** (מהנדסת אנליטיקה) הגדירה בסקירת הספרינט קטגוריה מסודרת מ-Bronze עד Platinum, והדוח למנהלי
+  הסוכנויות יצא בסדר העסקי.'
+example_cast:
+- yonatan-rosen
+- noga-sasson

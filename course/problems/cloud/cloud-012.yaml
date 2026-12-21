@@ -1,0 +1,85 @@
+id: cloud-012
+lang: cloud
+title_he: חלוקה לחמש תתי-רשתות ב-AWS
+difficulty: medium
+topics:
+- vnet
+- networking
+- nat
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ב-VPC של AWS בטווח `10.30.0.0/22` צריך חמש תתי-רשתות: `web` (250 מארחים), `app` (120), `db` (55), `cache` (25) ו-`mgmt` (10). ב-AWS נשמרות 5 כתובות בכל תת-רשת. מלאו את `subnets` כך שכולן ייכנסו בלי חפיפה ועם מספיק כתובות. הכי קל לסדר מהגדולה לקטנה.'
+hints:
+- כתובות שמישות = 2^(32 - קידומת) פחות 5. עבור 250 מארחים צריך /24 (251).
+- 'הגדלים: web /24, app /25, db /26, cache /27, mgmt /28.'
+- 'מציבים מהגדול לקטן כדי לשמור על יישור: `10.30.0.0/24`, `10.30.1.0/25`, `10.30.1.128/26`, `10.30.1.192/27`, `10.30.2.0/28`.'
+cloud_kind: cidr
+cloud_setup:
+  files:
+  - name: network.json
+    content: |
+      {
+        "vnet": "10.30.0.0/22",
+        "subnets": []
+      }
+  provider: aws
+  requirements:
+  - name: web
+    hosts: 250
+  - name: app
+    hosts: 120
+  - name: db
+    hosts: 55
+  - name: cache
+    hosts: 25
+  - name: mgmt
+    hosts: 10
+solution: |
+  {
+    "vnet": "10.30.0.0/22",
+    "subnets": [
+      {
+        "name": "web",
+        "cidr": "10.30.0.0/24"
+      },
+      {
+        "name": "app",
+        "cidr": "10.30.1.0/25"
+      },
+      {
+        "name": "db",
+        "cidr": "10.30.1.128/26"
+      },
+      {
+        "name": "cache",
+        "cidr": "10.30.1.192/27"
+      },
+      {
+        "name": "mgmt",
+        "cidr": "10.30.2.0/28"
+      }
+    ]
+  }
+cloud_checks:
+- type: no_finding
+  min_severity: medium
+  hint_he: חסרה תת-רשת, אחת קטנה מדי, או שיש חפיפה.
+- type: fact
+  path: subnetCount
+  equals: 5
+  hint_he: צריכות להיות חמש תתי-רשתות.
+- type: fact
+  path: freeAddresses
+  gte: 400
+  hint_he: 'חילוק יעיל משאיר מקום לצמיחה: לפחות 400 כתובות פנויות ב-/22.'
+explanation: 'שיטת VLSM (חלוקה באורך משתנה): מציבים קודם את הגדולים, כי בלוקים גדולים חייבים להתחיל בכתובת מיושרת, והקטנים נכנסים לחורים. סדר הפוך משאיר חורים שאי אפשר למלא.'
+interviewer_checks: 'שאלת תכנון שכיחה: חלוקה לתת-רשתות עם מרווח צמיחה, וכמה כתובות הספק שומר.'
+lessons:
+- m77-l4
+- m78-l3
+- m58-l9
+verified: '2026-12-21'
+status: ready

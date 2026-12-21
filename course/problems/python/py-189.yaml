@@ -1,0 +1,57 @@
+id: py-189
+lang: python
+title_he: 'Int64: מספר שלם עם ערכים חסרים'
+difficulty: medium
+topics:
+- pandas
+- nullable-dtypes
+- nan
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  policies = pd.DataFrame({"policy_id": ["P1", "P2", "P3", "P4"], "policy_year": [1.0, None, 3.0, 2.0]})
+starter: |
+  # policies מוגדר כבר
+  result = None
+prompt: המירו את `policy_year` ל-`Int64` (I גדולה), הוסיפו `is_renewal` שהוא `True` כש-`policy_year` גדול
+  מ-1, ועבור ערך חסר הוא נשאר חסר. החזירו את הטבלה עם שלוש העמודות, ו-`policy_year` חסר מוצג כ-null.
+hints:
+- '`astype("Int64")` שומר על שלמים ועל חסרים.'
+- השוואה על `Int64` מחזירה `boolean` שיכול להכיל `<NA>`.
+- 'כך: `policies.assign(policy_year=..).assign(is_renewal=lambda d: d["policy_year"] > 1)`'
+solution: |
+  out = policies.assign(policy_year=policies["policy_year"].astype("Int64"))
+  result = out.assign(is_renewal=out["policy_year"] > 1)
+expected:
+  columns:
+  - policy_id
+  - policy_year
+  - is_renewal
+  rows:
+  - - P1
+    - 1
+    - false
+  - - P2
+    - null
+    - null
+  - - P3
+    - 3
+    - true
+  - - P4
+    - 2
+    - true
+compare:
+  mode: unordered
+explanation: '`int64` רגיל לא יכול להכיל חסרים, ולכן pandas ממיר ל-float. `Int64` שומר על שלמים, והשוואה
+  על `<NA>` נשארת `<NA>` ולא `False`.'
+interviewer_checks: האם המועמד מבדיל בין "לא ידוע" ל-`False`.
+spark_note: ב-Spark עמודות מספריות תומכות null מטבען, והשוואה עם null נותנת null.
+lessons:
+- m33-l10
+- m33-l6
+verified: '2026-12-21'
+status: ready

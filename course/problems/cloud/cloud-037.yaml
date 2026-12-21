@@ -1,0 +1,77 @@
+id: cloud-037
+lang: cloud
+title_he: הרשאות רחבות ופעולה של צד שלישי
+difficulty: medium
+topics:
+- ci-cd
+- github-actions
+- dependency-pinning
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ה-workflow משתמש בפעולה של צד שלישי (`release-drafter/release-drafter@v6`) שמוצמדת לתג, ולטוקן אין הגדרת הרשאות. הגדירו `permissions: contents: read` ברמת ה-workflow, ונעלו את הפעולה של הצד השלישי ל-SHA מלא של 40 תווים (השתמשו ב-`b4ffde65f46336ab88eb53be808477a3936bae11`).'
+hints:
+- בלי `permissions` הטוקן מקבל את ברירת המחדל של הארגון, שעלולה לכלול כתיבה.
+- תג כמו `v6` אפשר להזיז. SHA מלא של commit אי אפשר.
+- 'הוסיפו `permissions:` עם `contents: read` מתחת ל-`on:`, והחליפו את `v6` ב-SHA.'
+cloud_kind: ci
+cloud_setup:
+  files:
+  - name: workflow.yml
+    content: |
+      name: Release notes
+      on:
+        pull_request:
+      jobs:
+        notes:
+          runs-on: ubuntu-latest
+          timeout-minutes: 5
+          steps:
+            - uses: actions/checkout@v4
+            - uses: release-drafter/release-drafter@v6
+            - run: echo ok
+solution: |
+  name: Release notes
+  on:
+    pull_request:
+  permissions:
+    contents: read
+  jobs:
+    notes:
+      runs-on: ubuntu-latest
+      timeout-minutes: 5
+      steps:
+        - uses: actions/checkout@v4
+        - uses: release-drafter/release-drafter@b4ffde65f46336ab88eb53be808477a3936bae11
+        - run: echo ok
+cloud_checks:
+- type: no_finding
+  rule: ci-no-permissions
+  min_severity: info
+  hint_he: חסרות הרשאות מפורשות.
+- type: no_finding
+  rule: ci-action-not-sha
+  min_severity: info
+  hint_he: פעולה עדיין מוצמדת לתג.
+- type: no_finding
+  rule: ci-write-all
+  min_severity: info
+  hint_he: יש הרשאת כתיבה רחבה.
+- type: fact
+  path: pinnedActions
+  equals: 1
+  hint_he: פעולה אחת צריכה להיות נעולה ל-SHA.
+- type: file_contains
+  file: workflow.yml
+  text: contents:\s*read
+  regex: true
+  hint_he: 'צריך contents: read.'
+explanation: 'עקרון ההרשאה המינימלית חל גם על הטוקן של ה-CI. פעולה של צד שלישי רצה עם הגישה של ה-job, ולכן נעילה ל-SHA היא הגנה מפני תקיפת שרשרת אספקה: כך התקפה על ה-tag `v6` לא תגיע אליכם. כלים כמו Dependabot יודעים לעדכן SHA ולהשאיר הערה עם הגרסה.'
+lessons:
+- m79-l2
+- m79-l5
+- m55-l7
+verified: '2026-12-21'
+status: ready

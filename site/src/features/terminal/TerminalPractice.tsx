@@ -23,7 +23,7 @@ export default function TerminalPractice({
   onCode: (code: string) => void;
   onSubmitted: (passed: boolean) => void;
 }) {
-  const setup = useMemo(() => problem.terminalSetup ?? {}, [problem.terminalSetup]);
+  const setup = useMemo(() => problem.raw.terminal_setup ?? {}, [problem.raw]);
   const [initial] = useState(() => scriptLines(code));
   const lab = useShellLab(setup, initial);
   const [verdict, setVerdict] = useState<TerminalVerdict | null>(null);

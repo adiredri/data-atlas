@@ -1,0 +1,156 @@
+id: cloud-032
+lang: cloud
+title_he: שירות שלא מוצא את הפודים
+difficulty: medium
+topics:
+- kubernetes
+- kubernetes-manifest
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ה-Service של ה-API מוגדר, אבל לא מגיעה אליו תנועה: ה-selector שלו מחפש `app: commissions-svc` ו-`targetPort` מצביע על 9090, בעוד הפודים מסומנים `app: commissions-api` והקונטיינר מאזין לפורט 8080. תקנו את שני הדברים.'
+hints:
+- Service מוצא פודים לפי ה-selector. בלי התאמה אין לו נקודות קצה (endpoints).
+- ה-`targetPort` הוא הפורט שהקונטיינר מאזין לו, כלומר `containerPort`.
+- 'ה-selector: `app: commissions-api`, ה-targetPort: `8080`.'
+cloud_kind: k8s
+cloud_setup:
+  files:
+  - name: service.yaml
+    content: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: commissions-api
+        namespace: data
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: commissions-api
+        template:
+          metadata:
+            labels:
+              app: commissions-api
+          spec:
+            containers:
+              - name: api
+                image: ghcr.io/example/commissions-api:1.4.2
+                ports:
+                  - containerPort: 8080
+                resources:
+                  requests:
+                    cpu: 250m
+                    memory: 256Mi
+                  limits:
+                    cpu: 500m
+                    memory: 512Mi
+                readinessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 5
+                livenessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 15
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+      ---
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: commissions-api
+        namespace: data
+      spec:
+        selector:
+          app: commissions-svc
+        ports:
+          - port: 80
+            targetPort: 9090
+solution: |
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    name: commissions-api
+    namespace: data
+  spec:
+    replicas: 2
+    selector:
+      matchLabels:
+        app: commissions-api
+    template:
+      metadata:
+        labels:
+          app: commissions-api
+      spec:
+        containers:
+          - name: api
+            image: ghcr.io/example/commissions-api:1.4.2
+            ports:
+              - containerPort: 8080
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 512Mi
+            readinessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 5
+            livenessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 15
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 10001
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+  ---
+  apiVersion: v1
+  kind: Service
+  metadata:
+    name: commissions-api
+    namespace: data
+  spec:
+    selector:
+      app: commissions-api
+    ports:
+      - port: 80
+        targetPort: 8080
+cloud_checks:
+- type: no_finding
+  rule: k8s-service-no-endpoints
+  min_severity: info
+  hint_he: ה-Service לא מוצא אף פוד.
+- type: no_finding
+  rule: k8s-service-port-mismatch
+  min_severity: info
+  hint_he: ה-targetPort לא קיים בקונטיינרים.
+- type: fact
+  path:
+  - kinds
+  - Service
+  equals: 1
+  hint_he: צריך Service אחד.
+- type: fact
+  path: workloads
+  equals: 1
+  hint_he: צריך להישאר Deployment אחד.
+explanation: 'שירות הוא כתובת יציבה מול פודים שמשתנים כל הזמן. כשהוא "לא עובד" בודקים לפי סדר: האם יש endpoints (selector), האם ה-targetPort תואם את הפורט בקונטיינר, והאם הפוד מוכן (readiness), כי פוד לא מוכן אינו נכנס ל-endpoints. הפקודה `kubectl get endpoints` מראה את זה מיד.'
+lessons:
+- m59-l6
+- m59-l7
+verified: '2026-12-21'
+status: ready

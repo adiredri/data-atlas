@@ -1,0 +1,120 @@
+id: cloud-035
+lang: cloud
+title_he: הרשאות מנהל לצינור נתונים
+difficulty: hard
+topics:
+- kubernetes
+- rbac
+- least-privilege
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'חשבון השירות של הצינור (`pipeline-runner`) מקבל `cluster-admin` על כל האשכול, דרך `ClusterRole` עם כוכביות. הוא צריך רק, ב-namespace בשם `data`: לקרוא פודים ואת הלוגים שלהם, וליצור ולרשום Jobs. החליפו את `ClusterRole` ו-`ClusterRoleBinding` ב-`Role` ו-`RoleBinding` מצומצמים ב-namespace `data`.'
+hints:
+- '`Role` חל על namespace אחד, `ClusterRole` על כל האשכול.'
+- 'הכללים: `pods` ו-`pods/log` עם `get` ו-`list`; `jobs` מקבוצת `batch` עם `create`, `get` ו-`list`.'
+- '`RoleBinding` מפנה ל-`Role` בשם `job-runner` עם `kind: Role`, ולא ל-`cluster-admin`.'
+cloud_kind: k8s
+cloud_setup:
+  files:
+  - name: rbac.yaml
+    content: |
+      apiVersion: v1
+      kind: ServiceAccount
+      metadata:
+        name: pipeline-runner
+        namespace: data
+      ---
+      apiVersion: rbac.authorization.k8s.io/v1
+      kind: ClusterRole
+      metadata:
+        name: runner-everything
+      rules:
+        - apiGroups: ["*"]
+          resources: ["*"]
+          verbs: ["*"]
+      ---
+      apiVersion: rbac.authorization.k8s.io/v1
+      kind: ClusterRoleBinding
+      metadata:
+        name: runner-admin
+      subjects:
+        - kind: ServiceAccount
+          name: pipeline-runner
+          namespace: data
+      roleRef:
+        kind: ClusterRole
+        name: cluster-admin
+        apiGroup: rbac.authorization.k8s.io
+solution: |
+  apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    name: pipeline-runner
+    namespace: data
+  ---
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: Role
+  metadata:
+    name: job-runner
+    namespace: data
+  rules:
+    - apiGroups: [""]
+      resources: ["pods", "pods/log"]
+      verbs: ["get", "list"]
+    - apiGroups: ["batch"]
+      resources: ["jobs"]
+      verbs: ["create", "get", "list"]
+  ---
+  apiVersion: rbac.authorization.k8s.io/v1
+  kind: RoleBinding
+  metadata:
+    name: pipeline-runner-binding
+    namespace: data
+  subjects:
+    - kind: ServiceAccount
+      name: pipeline-runner
+      namespace: data
+  roleRef:
+    kind: Role
+    name: job-runner
+    apiGroup: rbac.authorization.k8s.io
+cloud_checks:
+- type: no_finding
+  rule: k8s-rbac-cluster-admin
+  min_severity: info
+  hint_he: עדיין יש הצמדה ל-cluster-admin.
+- type: no_finding
+  rule: k8s-rbac-wildcard
+  min_severity: info
+  hint_he: עדיין יש כלל עם כוכבית.
+- type: no_finding
+  rule: k8s-rbac-missing-role
+  min_severity: info
+  hint_he: ההצמדה מפנה ל-Role שלא קיים.
+- type: no_finding
+  rule: k8s-rbac-missing-sa
+  min_severity: info
+  hint_he: ההצמדה מפנה ל-ServiceAccount שלא קיים.
+- type: fact
+  path:
+  - kinds
+  - Role
+  equals: 1
+  hint_he: צריך Role אחד.
+- type: fact
+  path:
+  - kinds
+  - ClusterRoleBinding
+  exists: false
+  hint_he: לא צריך ClusterRoleBinding.
+explanation: 'RBAC מורכב מארבע חתיכות: מי (subject), מה מותר (Role), ואיפה (namespace או האשכול), והצמדה (Binding) בין שניהם. cluster-admin שמור למנהלים אנושיים בלבד ולרוב בתנאים (just-in-time). כלי הבדיקה `kubectl auth can-i --as=...` מאפשר לוודא מה בפועל מותר.'
+interviewer_checks: 'שאלה נפוצה: ההבדל בין Role ל-ClusterRole, ולמה לא נותנים cluster-admin לחשבון שירות.'
+lessons:
+- m59-l6
+- m59-l7
+- m77-l3
+verified: '2026-12-21'
+status: ready

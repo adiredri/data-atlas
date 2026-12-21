@@ -1,0 +1,90 @@
+id: cloud-003
+lang: cloud
+title_he: כל אנליסט רואה רק את התיקייה שלו
+difficulty: medium
+topics:
+- iam
+- least-privilege
+- policy-evaluation-logic
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'בדלי `commissions-sandbox` לכל אנליסט יש תיקייה בשם המשתמש שלו: `analysts/<שם משתמש>/`. המדיניות הנוכחית נותנת לכולם גישה לכל התיקיות. השתמשו במשתנה מדיניות `${aws:username}` כדי שכל אחד יקרא רק מהתיקייה שלו, בלי לכתוב מדיניות נפרדת לכל אדם.'
+hints:
+- משתנה מדיניות נכתב בתוך המחרוזת של ה-Resource, כמו בתבנית טקסט.
+- ה-Resource צריך להיות `arn:aws:s3:::commissions-sandbox/analysts/${aws:username}/*`.
+- 'כדי שמשתנים יעבדו חובה `"Version": "2012-10-17"` (כבר מוגדר בקובץ).'
+cloud_kind: iam
+cloud_setup:
+  files:
+  - name: policy.json
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "Sandbox",
+            "Effect": "Allow",
+            "Action": [
+              "s3:GetObject",
+              "s3:PutObject"
+            ],
+            "Resource": "arn:aws:s3:::commissions-sandbox/analysts/*"
+          }
+        ]
+      }
+  requests:
+  - id: own
+    label_he: דנה קוראת מהתיקייה שלה
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-sandbox/analysts/dana/q4.csv
+    context:
+      aws:username: dana
+  - id: other
+    label_he: דנה קוראת מהתיקייה של יוסי
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-sandbox/analysts/yossi/q4.csv
+    context:
+      aws:username: dana
+  - id: own2
+    label_he: יוסי כותב לתיקייה שלו
+    action: s3:PutObject
+    resource: arn:aws:s3:::commissions-sandbox/analysts/yossi/draft.csv
+    context:
+      aws:username: yossi
+solution: |
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "Sandbox",
+        "Effect": "Allow",
+        "Action": [
+          "s3:GetObject",
+          "s3:PutObject"
+        ],
+        "Resource": "arn:aws:s3:::commissions-sandbox/analysts/${aws:username}/*"
+      }
+    ]
+  }
+cloud_checks:
+- type: decision
+  request: own
+  expect: allow
+  hint_he: דנה צריכה לקרוא מהתיקייה שלה.
+- type: decision
+  request: own2
+  expect: allow
+  hint_he: יוסי צריך לכתוב לתיקייה שלו.
+- type: decision
+  request: other
+  expect: deny
+  hint_he: אסור לראות תיקייה של מישהו אחר.
+explanation: משתני מדיניות מחליפים את `${aws:username}` בערך של מי ששולח את הבקשה, ולכן מדיניות אחת משרתת מאה אנליסטים. בלי `Version` של 2012-10-17 המשתנה נשאר כטקסט רגיל והמדיניות לא תתאים לאף אחד. זה גם הבסיס ל-ABAC (הרשאות לפי תגיות).
+lessons:
+- m77-l3
+- m78-l2
+verified: '2026-12-21'
+status: ready

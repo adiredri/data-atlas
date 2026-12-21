@@ -12,6 +12,7 @@ on:
       - "course/problems/git/**"
       - "course/problems/python/**"
       - "requirements-course-python.txt"
+      - "course/problems/cloud/**"
       - ".github/workflows/engines.yml"
   push:
     branches: [main]
@@ -22,6 +23,7 @@ on:
       - "course/problems/git/**"
       - "course/problems/python/**"
       - "requirements-course-python.txt"
+      - "course/problems/cloud/**"
       - ".github/workflows/engines.yml"
 
 jobs:
