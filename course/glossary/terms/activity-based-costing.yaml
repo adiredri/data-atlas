@@ -1,0 +1,28 @@
+id: activity-based-costing
+en: Activity-based costing
+he: תמחיר מבוסס פעילויות
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- activity_based_costing
+- ABC
+- תמחיר מבוסס פעילויות
+- תמחיר פעילויות
+short: שיטת תמחיר שמחלקת עלויות עקיפות לפי הפעילויות שגורמות להן, ולא לפי נתח אחיד. חושפת אילו מוצרים ולקוחות באמת יקרים לתפעול.
+long: null
+lessons: []
+see:
+- cost-to-serve
+- cost-center
+- showback-chargeback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) חילקה את עלות הענן לפי הפעילות: 40% לריצת הלילה, 25% לעיבוד תשלומים, 20% לדוחות והשאר לפיתוח. **רותם אשכנזי** (FP&A) גילתה שדוחות מותאמים לסוכנות אחת צורכים יותר ממה שהיא משלמת על הרישיון.'
+example_cast:
+- tali-regev
+- rotem-ashkenazi

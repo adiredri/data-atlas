@@ -1,0 +1,27 @@
+id: sales-cycle-length
+en: Sales cycle length
+he: אורך מחזור מכירה
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- sales_cycle_length
+- אורך מחזור מכירה
+- sales cycle
+short: הזמן הממוצע מהמגע הראשון עם לקוח ועד סגירת העסקה. מחזור ארוך מקשה על התחזית ומאריך את ההחזר.
+long: null
+lessons: []
+see:
+- win-rate
+- pipeline-coverage
+- cac-payback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: גיוס סוכנות גדולה ארך בממוצע 94 יום, בעוד סוכנות קטנה נסגרת ב-21. **סיוון עמר** (Account Executive) הראתה ל**רותם אשכנזי** (FP&A) שהפער משנה את התחזית של הרבעון.
+example_cast:
+- sivan-amar
+- rotem-ashkenazi

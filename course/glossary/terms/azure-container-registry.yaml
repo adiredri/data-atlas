@@ -1,0 +1,29 @@
+id: azure-container-registry
+en: Azure Container Registry
+he: Azure Container Registry
+kind: tool
+domains:
+- cloud
+- devops
+tier: 3
+icon: null
+aliases:
+- azure_container_registry
+- ACR
+short: 'מאגר פרטי של Azure לתמונות קונטיינר ו-Helm charts, עם הרשאות Entra וסריקה אופציונלית. מקבילות: Amazon ECR ו-GCP Artifact Registry.'
+long: null
+lessons:
+- m78-l5
+see:
+- docker
+- container
+- azure-kubernetes-service
+- managed-identity
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס נתונים) דחף תמונה של שירות ה-API למאגר פרטי במקום ל-Docker Hub הציבורי. **אדי וקנין** (מהנדס אבטחה) הגדיר ש-AKS ימשוך אותה עם managed identity, בלי סיסמה שמורה.'
+example_cast:
+- matan-barak
+- adi-vaknin

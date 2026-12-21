@@ -1,0 +1,61 @@
+id: git-059
+lang: git
+title_he: לבטל rebase שהסתיים, עם ORIG_HEAD
+difficulty: medium
+topics:
+- rebase
+- reflog
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c feature
+  echo "x" > flag.py
+  git add flag.py
+  git commit -m "Add chargeback flag"
+  echo "y" > cb.md
+  git add cb.md
+  git commit -m "Add chargeback docs"
+  git switch main
+  echo "z" > main.py
+  git add main.py
+  git commit -m "Main moves on"
+  git switch feature
+  git rebase main
+prompt: עשיתם `rebase` של `feature` על `main`, ורק אז התברר שמדיניות הצוות היא מיזוג ולא rebase. החזירו את `feature` למצב שהיה לפני ה-rebase (מעל `Start` ולא מעל `Main moves on`), בלי לשחזר ידנית.
+hints:
+- לפני פעולות מסוכנות Git שומר את הנקודה הקודמת בשם `ORIG_HEAD`.
+- אפשר גם `git reflog` ולמצוא את `HEAD@{n}` שלפני ה-rebase.
+- 'הפקודה: `git reset --hard ORIG_HEAD`.'
+solution: |
+  git reset --hard ORIG_HEAD
+git_checks:
+- type: log
+  ref: feature
+  messages:
+  - Add chargeback docs
+  - Add chargeback flag
+  - Start
+  hint_he: feature צריך לחזור למצב שלפני ה-rebase.
+- type: log
+  ref: main
+  messages:
+  - Main moves on
+  - Start
+  hint_he: main לא אמור להשתנות.
+- type: head_branch
+  name: feature
+  hint_he: צריך להישאר על feature.
+explanation: '`rebase` לא מוחק את הקומיטים המקוריים, הוא יוצר עותקים. ה-reflog ו-`ORIG_HEAD` שומרים את הנקודה הקודמת, ולכן "לבטל rebase" הוא פשוט להצביע שוב על הקצה הישן. הערה: `ORIG_HEAD` נדרס בפעולה הבאה שמשתמשת בו, ולכן עדיף לעשות את זה מיד.'
+lessons:
+- m56-l6
+verified: '2026-12-21'
+status: ready

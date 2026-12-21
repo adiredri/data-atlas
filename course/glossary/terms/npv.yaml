@@ -1,0 +1,28 @@
+id: npv
+en: Net present value (NPV)
+he: ערך נוכחי נקי (NPV)
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- NPV
+- net present value
+- ערך נוכחי נקי
+- ערך נוכחי נקי (NPV)
+short: סכום תזרימי המזומנים העתידיים של פרויקט אחרי היוון לערך של היום, פחות ההשקעה הראשונית. חיובי אומר שהפרויקט יוצר ערך מעבר לתשואה הנדרשת.
+long: null
+lessons: []
+see:
+- discounted-cash-flow
+- time-value-of-money
+- roi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בבקשת תקציב להחלפת מנוע החישוב של העמלות הציגה **רותם אשכנזי** (FP&A) NPV של 2.3 מיליון ₪ על פני חמש שנים בשיעור היוון של 10%. ו**רון אברהמי** (COO) שאל מה קורה אם החיסכון בטיפול ידני קטן בשליש, והיא הריצה את החישוב מחדש בישיבה.
+example_cast:
+- rotem-ashkenazi
+- ron-avrahami

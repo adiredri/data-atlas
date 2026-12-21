@@ -1,0 +1,26 @@
+id: amortization
+en: Amortization
+he: הפחתה
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- הפחתה
+- amortisation
+short: פריסת עלות נכס בלתי מוחשי (רישיון, תוכנה שפותחה בחברה, פטנט) לאורך חייו, כמו פחת אבל לנכסים שאין להם גוף. משמש גם לפריסת הלוואה לתשלומים.
+long: null
+lessons: []
+see:
+- depreciation
+- capex-opex
+- goodwill
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: פיתוח פורטל הסוכנים הוכר כנכס בלתי מוחשי של 1.5 מיליון ₪. **אבי טל** (Controller) קבע הפחתה על פני שלוש שנים, ו**נגה ששון** (Analytics Engineer) קיבלה ממנו את התכנית כדי שהעלות תופיע בדוח הרווחיות לפי מוצר.
+example_cast:
+- avi-tal
+- noga-sasson

@@ -1,0 +1,29 @@
+id: embedded-value
+en: Embedded value
+he: ערך משובץ (Embedded Value)
+kind: term
+domains:
+- insurance
+- finance
+tier: 3
+icon: null
+aliases:
+- embedded_value
+- EV
+- ערך משובץ
+- ערך משובץ (Embedded Value)
+short: 'שווי העסק הקיים של חברת ביטוח חיים: ההון בנכסיה ועוד הערך הנוכחי של הרווחים העתידיים מהפוליסות שכבר נמכרו. לא כולל עסקים חדשים.'
+long: null
+lessons: []
+see:
+- life-insurance
+- discounted-cash-flow
+- valuation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בדיקת רכישה של תיק פוליסות חיים הראתה ערך משובץ של 38 מיליון ₪, מתוכם 11 הון נזיל והשאר רווחים צפויים. **נועה שפירא** (CFO) ו**שירה אלון** (Legal Counsel) בדקו שהנתונים נשענים על הנחות שיעור ביטולים סבירות.
+example_cast:
+- noa-shapira
+- shira-alon

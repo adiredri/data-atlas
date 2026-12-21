@@ -1,0 +1,30 @@
+id: git-object-model
+en: Git object model
+he: מודל האובייקטים של Git
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- Git objects
+- object model
+- אובייקטים ב-Git
+short: 'ארבעה סוגי אובייקטים ש-Git שומר במסד תוכן-ממוען: blob (תוכן של קובץ), tree (תיקייה), commit (תמונת מצב עם הורים והודעה) ו-tag מחתום. כל אובייקט מזוהה בגיבוב של תוכנו, ולכן אובייקט אינו משתנה לעולם.'
+long: null
+lessons:
+- m56-l1
+see:
+- git-blob
+- git-tree-object
+- commit
+- git-ref
+- hash-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאת בן־דוד** (ארכיטקטית נתונים) הראתה בסקירת תכנון שבשינוי של תו אחד ב-`agents.yaml` נוצרים blob חדש, עץ חדש וקומיט חדש, ואילו שאר הקבצים נשארים אותם אובייקטים בדיוק. **מתן ברק** (מהנדס דאטה) הבין מכך למה שכפול של ריפו גדול נשאר מהיר כשמעט השתנה.'
+example_cast:
+- liat-ben-david
+- matan-barak

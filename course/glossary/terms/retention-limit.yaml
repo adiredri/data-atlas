@@ -1,0 +1,28 @@
+id: retention-limit
+en: Retention limit
+he: גבול שיעור שמירה
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- retention_limit
+- גבול שיעור שמירה
+- net retention
+- שיעור שמירה
+short: הסכום המרבי שהמבטחת מוכנה לשאת בעצמה על סיכון בודד, בלי ביטוח משנה. מה שמעליו מועבר למבטחת משנה.
+long: null
+lessons: []
+see:
+- excess-of-loss
+- reinsurance-treaty
+- risk-based-capital
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ועדת הסיכונים קבעה גבול שמירה של 1.5 מיליון ₪ לפוליסה בודדת. **נועה שפירא** (CFO) ביקשה לבדוק שכל הפוליסות הגדולות בטבלת `dim_policy` מדווחות מעל הסף, ו**מתן ברק** (Data Engineer) כתב שאילתה שמתריעה על חריגות.
+example_cast:
+- noa-shapira
+- matan-barak
