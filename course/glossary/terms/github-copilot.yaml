@@ -1,0 +1,32 @@
+id: github-copilot
+en: GitHub Copilot
+he: GitHub Copilot
+kind: tool
+domains:
+- architecture
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- Copilot
+- קופיילוט של GitHub
+- Copilot for GitHub
+short: 'עוזר AI לכתיבת קוד של GitHub, שמשולב בעורך ובממשק האתר: השלמות קוד, צ''אט ועבודה על משימות במאגר. התוכניות והמכסות שלו משתנות לעיתים קרובות, ולכן בודקים אותן במקור לפני כל החלטת רכש.'
+long: null
+lessons:
+- m74-l6
+see:
+- microsoft-copilot
+- claude-code
+- code-review
+- github
+- human-in-the-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת נתונים) מקבלת מ-Copilot הצעה להשלמת פונקציה שמחשבת backfill, אבל מוודאת שהיא מכבדת את ה-idempotency שבפלטפורמה לפני שהיא שומרת אותה. **גלי צור** (QA) מוסיפה בדיקה שנכשלת על ההצעה, כי הקוד שנוצר טיפל בתאריך אחד בלבד. ב-code review **מתן ברק** מסמן שהקוד נוצר בעזרת כלי AI, והאחריות נשארת על מי שמיזג.'
+example_cast:
+- hadas-levin
+- gali-tzur
+- matan-barak
