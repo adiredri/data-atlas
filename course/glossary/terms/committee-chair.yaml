@@ -10,7 +10,8 @@ aliases:
 - committee chairman
 short: יושב ראש של ועדה בדירקטוריון, כמו ועדת ביקורת או ועדת שכר, שמוביל את עבודתה.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - internal-audit
 in_project: false

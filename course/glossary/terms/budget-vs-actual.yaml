@@ -12,7 +12,8 @@ aliases:
 - BvA
 short: דוח שמציב זה לצד זה את התקציב המאושר ואת הנתונים בפועל בכל סעיף, עם הפער בשקלים ובאחוזים. הכלי הבסיסי של בקרה תקציבית.
 long: null
-lessons: []
+lessons:
+- m72-l3
 see:
 - variance-analysis
 - forecast-vs-budget

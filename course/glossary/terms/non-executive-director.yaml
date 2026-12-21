@@ -10,7 +10,8 @@ aliases:
 - NED
 short: דירקטור שאינו עובד בחברה ומפקח על הנהלתה בלי לעסוק בניהול היומיומי.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - board-of-directors
 - chair-of-the-board

@@ -11,7 +11,8 @@ aliases:
 - Audit committee
 short: ועדה של הדירקטוריון שמפקחת על הדיווח הכספי, הבקרה הפנימית, הביקורת הפנימית והחיצונית ועל ניהול הסיכונים. חבריה בעיקר דירקטורים בלתי תלויים.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - external-audit
 - internal-control

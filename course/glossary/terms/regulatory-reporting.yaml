@@ -11,7 +11,8 @@ aliases:
 - Regulatory reporting
 short: 'דוחות שהחברה מחויבת להגיש לרשויות פיקוח, בפורמט ובמועד קבועים: דוחות כספיים, הון, תלונות וסיכונים. עבור נתונים זה דורש מקור יחיד ומסלול ביקורת.'
 long: null
-lessons: []
+lessons:
+- m72-l8
 see:
 - materiality
 - audit-trail

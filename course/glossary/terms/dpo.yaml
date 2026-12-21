@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'אחראי על עמידה בחוקי פרטיות (GDPR וחוק הגנת הפרטיות הישראלי): איזה מידע מותר לשמור, כמה זמן ומי רשאי לראות.'
 long: null
-lessons: []
+lessons:
+- m72-l8
 see: []
 in_project: false
 used_by_site: false

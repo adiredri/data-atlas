@@ -11,7 +11,8 @@ aliases:
 - Three lines of defense
 short: 'מודל לחלוקת אחריות על סיכון: קו ראשון (הנהלה ותפעול) מנהל סיכונים, קו שני (סיכונים וציות) מפקח, קו שלישי (ביקורת פנים) נותן ביטחון עצמאי.'
 long: null
-lessons: []
+lessons:
+- m72-l8
 see:
 - internal-control
 - enterprise-risk-management

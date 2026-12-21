@@ -12,7 +12,8 @@ aliases:
 - continuous forecast
 short: תחזית שמתעדכנת כל חודש או רבעון ונשארת תמיד באורך קבוע קדימה (לדוגמה 12 חודשים), במקום תחזית שנתית אחת שמתיישנת.
 long: null
-lessons: []
+lessons:
+- m72-l3
 see:
 - forecast
 - forecast-vs-budget

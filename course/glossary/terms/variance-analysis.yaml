@@ -12,7 +12,8 @@ aliases:
 - variance report
 short: 'השוואה בין מה שתוכנן למה שקרה בפועל, וחיפוש הסיבה לכל פער מהותי: מחיר, כמות, שיעור או תזמון.'
 long: null
-lessons: []
+lessons:
+- m72-l3
 see:
 - budget-vs-actual
 - forecast-vs-budget

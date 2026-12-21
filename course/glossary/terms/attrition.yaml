@@ -10,7 +10,8 @@ aliases:
 - employee attrition
 short: 'נשירת עובדים: עזיבה של עובדים שלא מוחלפים מיד, בדרך כלל נמדדת באחוז שנתי.'
 long: null
-lessons: []
+lessons:
+- m72-l7
 see:
 - employee-turnover
 - engagement-survey
