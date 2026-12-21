@@ -1,0 +1,22 @@
+id: agent-distribution
+en: Agent distribution
+he: הפצה דרך סוכנים
+kind: term
+domains:
+- go-to-market
+tier: 1
+icon: null
+aliases: []
+short: הפצת מוצרי ביטוח דרך רשת של סוכנים עצמאיים או שכירים שמקבלים עמלה על מכירה.
+long: null
+lessons: []
+see:
+- distribution-channel
+- commission
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: החברה מוכרת 80% מהפוליסות דרך סוכנים, ולכן **משה ביטון** מנהל עם הסוכנויות הסכמי עמלה לפי דרגה. מערכת העמלות של הפלטפורמה מחשבת את התשלום בכל ריצה של 20:00.
+example_cast:
+- moshe-biton

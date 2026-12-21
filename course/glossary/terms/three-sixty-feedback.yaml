@@ -1,0 +1,27 @@
+id: three-sixty-feedback
+en: 360-degree feedback
+he: משוב 360 מעלות
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- 360 feedback
+- 360 degree feedback
+short: משוב על עובד שנאסף ממנהל, עמיתים, כפיפים ולפעמים לקוחות פנימיים, כדי לקבל תמונה רחבה יותר.
+long: null
+lessons: []
+see:
+- performance-review
+- sbi-feedback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) אספה עבור **תומר פישר** (מנהל פרויקט) משוב מהצוות, מ-**נועה שפירא** ומ-**משה ביטון** (מנהל סוכנויות). נמצא פער: הצוות חשב שהוא ברור בתכנון, אבל בעלי העניין לא הבינו את ה-RAID log.'
+example_cast:
+- hila-peretz
+- tomer-fisher
+- noa-shapira
+- moshe-biton

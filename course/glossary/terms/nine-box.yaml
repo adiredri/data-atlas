@@ -1,0 +1,26 @@
+id: nine-box
+en: Nine-box grid
+he: מטריצת תשעת התאים
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- 9-box
+- 9 box grid
+short: מטריצה של שלוש על שלוש שממפה עובדים לפי ביצועים ופוטנציאל ועוזרת להחליט על פיתוח, קידום ושימור.
+long: null
+lessons: []
+see:
+- performance-review
+- high-potential
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) הכינה לקראת מחזור הביצועים מטריצת תשעה תאים של צוות הדאטה. **עידו מלכה** (Head of Data) הזיז את **נגה ששון** (מהנדסת אנליטיקה) לתא של ביצועים גבוהים ופוטנציאל גבוה והחליט להציע לה תוכנית הנהגה.'
+example_cast:
+- hila-peretz
+- ido-malka
+- noga-sasson

@@ -1,0 +1,23 @@
+id: competitive-battlecard
+en: Competitive battlecard
+he: כרטיס קרב תחרותי
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- battlecard
+short: 'דף קצר על מתחרה: חוזקות, חולשות, איך לנצח אותו וקושי שהוא יוצר לנו.'
+long: null
+lessons: []
+see:
+- win-loss-analysis
+- brand-positioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**סיוון עמר** כתבה כרטיס קרב מול מתחרה שמציע דוחות לסוכנים: לנו יש עדכון יומי ופירוט חישוב. בשיחת מכירה ביום חמישי השתמשה בו כדי להסביר את ההבדל.'
+example_cast:
+- sivan-amar

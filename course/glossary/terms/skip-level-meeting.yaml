@@ -1,0 +1,26 @@
+id: skip-level-meeting
+en: Skip-level meeting
+he: פגישת דילוג דרג
+kind: term
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- skip level
+short: פגישה של בכיר עם עובדים שאינם כפופים אליו ישירות, כדי לשמוע מבלי לעבור דרך המנהל הישיר.
+long: null
+lessons: []
+see:
+- one-on-one
+- manager-of-managers
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תמר גולדמן** (CTO) קבעה פגישת skip-level עם **מתן ברק** ועם **הדס לוין**, בלי **עידו מלכה**. היא שמעה על חסמי פריסה וגם על רצון ללמוד Spark לעומק.'
+example_cast:
+- tamar-goldman
+- matan-barak
+- hadas-levin
+- ido-malka

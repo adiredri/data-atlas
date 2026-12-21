@@ -1,0 +1,23 @@
+id: non-executive-director
+en: Non-executive director
+he: דירקטור לא מבצעי
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- NED
+short: דירקטור שאינו עובד בחברה ומפקח על הנהלתה בלי לעסוק בניהול היומיומי.
+long: null
+lessons: []
+see:
+- board-of-directors
+- chair-of-the-board
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: דירקטורית לא מבצעית עם רקע בסייבר שאלה את **יעל דיין** (CISO) איך מתבצעת בקרת גישה לנתוני סוכנים. בתשובה הציגה יעל את תהליך הסקירה החצי-שנתי.
+example_cast:
+- yael-dayan

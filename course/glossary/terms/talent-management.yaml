@@ -1,0 +1,23 @@
+id: talent-management
+en: Talent management
+he: ניהול כישרונות
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases: []
+short: כלל הפעולות שהארגון עושה כדי למשוך, לפתח ולשמר אנשים מוכשרים, מגיוס ועד קידום.
+long: null
+lessons: []
+see:
+- succession-planning
+- high-potential
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) הציגה למועצת הנהגת התחום תמונה: גיוס שני מהנדסי דאטה, תוכנית פיתוח ל-**מתן ברק** ושימור אנליסטית בכירה שקיבלה הצעה בחוץ. ההנהלה אישרה תקציב ליישום.'
+example_cast:
+- hila-peretz
+- matan-barak

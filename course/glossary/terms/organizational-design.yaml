@@ -1,0 +1,24 @@
+id: organizational-design
+en: Organizational design
+he: תכנון ארגוני
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- org design
+short: 'תכנון מבנה הארגון: יחידות, שכבות, תחומי אחריות וקווי דיווח כך שיתמכו באסטרטגיה.'
+long: null
+lessons: []
+see:
+- centralized-vs-decentralized
+- span-of-control
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רון אברהמי** (COO) ו-**הילה פרץ** (HR) בחנו אם צוות הדאטה צריך להיות ב-IT או תחת ה-CTO. אחרי שלוש הצעות החליטו ההנהלה על שיוך ל-CTO, כדי לקצר את הדרך להחלטות הנדסיות.'
+example_cast:
+- ron-avrahami
+- hila-peretz
