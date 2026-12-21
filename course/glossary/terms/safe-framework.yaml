@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**אלון דגן** (PMO) בדק אם SAFe מתאים לשלושה צוותים. **אורלי שרעבי** (מנהלת תכנית) הראתה שהמסגרת נבנתה לעשרות צוותים, עם רכבת שחרורים ותכנון משותף, ושלשלושה היא כבדה מדי. הוחלט לקחת רק את תכנון ה-PI המשותף.'
+example_cast:
+- alon-dagan
+- orly-sharabi

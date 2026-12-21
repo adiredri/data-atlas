@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: סוכן בדרגת Silver מכר פוליסה שנתית, והעמלה על המכירה החדשה הייתה 1,000 ש"ח. כשהפוליסה חודשה, `renewal_commission` היה 500, כי חידוש משלם 50% משיעור השנה הראשונה. **קרן חזן** (חשבת עמלות) הראתה זאת ל**משה ביטון** (מנהל סוכנויות) בסנכרון, ומשה הסביר לסוכן.
+example_cast:
+- keren-hazan
+- moshe-biton

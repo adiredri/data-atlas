@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עידו מלכה** (ראש תחום הדאטה) דירג את הארגון ברמה 3 מתוך 5: הנתונים אמינים אבל ההגדרות לא תמיד מתועדות. **שני אזולאי** (Data Steward) הוסיפה שבשתי יחידות עדיין מורידים Excel ידנית. ועדת ממשל נתונים קבעה את הצעד הבא: שמות בעלים לכל טבלת Gold עד סוף הרבעון.'
+example_cast:
+- ido-malka
+- shani-azulay

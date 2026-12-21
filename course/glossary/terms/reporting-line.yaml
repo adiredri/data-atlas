@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) מדווח ל**עידו מלכה**: הוא מאשר לו חופשה ומעריך את ביצועיו. קו מקצועי לענייני ארכיטקטורה עובר ל**ליאת בן־דוד** (ארכיטקטית נתונים). כשביקש חופשה באמצע ספרינט, שני הקווים עודכנו.'
+example_cast:
+- matan-barak
+- ido-malka
+- liat-ben-david

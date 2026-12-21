@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רון אברהמי** (COO) ביקש שתשלומים יצאו בזמן, ו**דניאל עופר** (DevOps/SRE) תרגם זאת ל-SLO: 97% מהריצות מסתיימות עד 06:00. בחודש של 30 ריצות מותר לפספס אחת, והתראה נשלחת רק כשהתקציב הזה כמעט נגמר.'
+example_cast:
+- ron-avrahami
+- daniel-ofer

@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דניאל עופר** (DevOps/SRE) מדד את ה-SLI: אחוז הריצות הלילה שהסתיימו עד 06:00, 28 מתוך 30 בחודש, כלומר 93%. **עינב להב** (Scrum Master) ביקשה לראות אילו שתי ריצות איחרו. הנתון חזר לצוות כמדד אמיתי ולא כהרגשה.'
+example_cast:
+- daniel-ofer
+- einav-lahav

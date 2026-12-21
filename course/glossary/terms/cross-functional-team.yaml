@@ -17,3 +17,9 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: צוות "דוח הסוכן" כולל את **מיכל רון** (מנהלת מוצר), **ברק יוסף** (מהנדס פרונט), **מתן ברק** (מהנדס דאטה) ו**אלעד דרור** (מעצב מוצר). הם עובדים בסטנד-אפ משותף, ושאלה על עמודה נפתרת בשיחה אחת ולא בשלוש העברות בין צוותים.
+example_cast:
+- michal-ron
+- barak-yosef
+- matan-barak
+- elad-dror
