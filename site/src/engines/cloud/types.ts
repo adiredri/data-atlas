@@ -1,5 +1,5 @@
 /**
- * The cloud simulator (ADR 0032). Everything here is plain data: a session is a few text files, and `analyze`
+ * The cloud simulator (ADR 0033). Everything here is plain data: a session is a few text files, and `analyze`
  * turns them into findings, facts and a view for the UI. Nothing calls a real cloud, nothing needs an account.
  */
 

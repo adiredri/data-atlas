@@ -11,7 +11,8 @@ aliases:
 - Porter five forces
 short: 'מסגרת של מייקל פורטר שבוחנת תחרות בענף דרך חמישה כוחות: מתחרים קיימים, מתחרים חדשים, תחליפים, כוח הספקים וכוח הלקוחות.'
 long: null
-lessons: []
+lessons:
+- m67-l3
 see:
 - swot
 - competitive-advantage

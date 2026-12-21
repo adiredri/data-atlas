@@ -1,6 +1,6 @@
 # Authoring cloud simulator content (widgets and `cloud-NNN` problems)
 
-Engine: `site/src/engines/cloud` (ADR 0032). It is a **simulation in the browser**: no cloud account, no network call, no cost. It teaches the
+Engine: `site/src/engines/cloud` (ADR 0033). It is a **simulation in the browser**: no cloud account, no network call, no cost. It teaches the
 concepts (how a policy is decided, how a subnet plan is cut, what a plan will do), not a vendor tool. Say so in a lesson that uses it.
 
 Lessons of the cloud and DevOps track (m77 to m80, threads Q1 to Q4) **embed the widgets below** with `widget: <id>` in their front matter,

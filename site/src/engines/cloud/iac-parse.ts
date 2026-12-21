@@ -1,7 +1,7 @@
 import { isObject } from './types';
 
 /**
- * Two small readers for infrastructure-as-code files, enough for what the course teaches (ADR 0032, simulated parse):
+ * Two small readers for infrastructure-as-code files, enough for what the course teaches (ADR 0033, simulated parse):
  * a subset of Terraform's HCL (resource, data, variable, locals, output, provider, terraform and module blocks, attributes,
  * lists, objects, strings with interpolation, function calls kept as "unknown") and a subset of Bicep (param, var, resource,
  * module, output, decorators skipped, object and array literals, interpolation). Operators, `for` loops, conditionals and

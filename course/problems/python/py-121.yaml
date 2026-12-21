@@ -1,0 +1,70 @@
+id: py-121
+lang: python
+engine: spark
+title_he: סכום עמלות לכל סוכן עם DataFrame
+difficulty: easy
+topics:
+- dataframe
+- group-by
+- spark-session
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  commissions = spark.createDataFrame(
+      [
+          ("A-100", "2026-11", 1200.0),
+          ("A-100", "2026-12", 800.0),
+          ("A-200", "2026-11", 450.0),
+          ("A-300", "2026-12", 0.0),
+          ("A-200", "2026-12", 300.0),
+      ],
+      "agent_id string, month string, amount double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # spark ו-commissions מוגדרים כבר
+  result = commissions
+prompt: |-
+  ב-`commissions` (DataFrame) יש שורה לכל עמלה חודשית: `agent_id`, `month`, `amount`. החזירו DataFrame עם שורה לכל סוכן שקיבל **סכום חיובי**: העמודות `agent_id` ו-`total` (סכום העמלות), מהגבוה לנמוך.
+
+    ב-Spark אין `result = ...` של טבלה בזיכרון: DataFrame הוא תכנית חישוב עצלה, והבדיקה אוספת אותו בסוף.
+hints:
+- משתמשים ב-groupBy("agent_id") ואחריו agg עם פונקציה מ-pyspark.sql.functions, ובעזרת alias נותנים שם
+  לעמודה.
+- הסינון של הסכום החיובי יכול לבוא אחרי הקיבוץ (על העמודה total) או לפני (על amount). שתי הדרכים נותנות
+  אותה תוצאה כאן.
+- סידור יורד מבקשים עם F.col("total").desc() בתוך orderBy, ושמים את התוצאה ב-result.
+solution: |
+  from pyspark.sql import functions as F
+
+  result = (
+      commissions.groupBy("agent_id")
+      .agg(F.sum("amount").alias("total"))
+      .filter(F.col("total") > 0)
+      .orderBy(F.col("total").desc())
+  )
+expected:
+  columns:
+  - agent_id
+  - total
+  rows:
+  - - A-100
+    - 2000.0
+  - - A-200
+    - 750.0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'זה הצורה הבסיסית של כל עבודת Spark: DataFrame נכנס, סדרת טרנספורמציות (groupBy, agg, filter,
+  orderBy) ו-DataFrame יוצא. שום דבר לא רץ עד הפעולה האחרונה (כאן: אוסף התוצאה לבדיקה), וזה חישוב עצל.
+  שימו לב ש-`orderBy` מפורש כי ל-Spark אין סדר שורות מובטח אחרי groupBy.'
+spark_note: הסימולציה מריצה את אותו קוד על DuckDB. ב-Databricks אותה תוצאה יוצאת מאשכול, ובין `groupBy`
+  ל-`agg` Spark מבצע shuffle שלא רואים כאן.
+lessons:
+- m34-l1
+- m34-l2
+verified: '2026-12-21'
+status: ready

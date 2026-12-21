@@ -11,7 +11,8 @@ aliases:
 - Kotter's 8 steps
 short: מודל לניהול שינוי בשמונה שלבים, מיצירת תחושת דחיפות ועד ביסוס השינוי בתרבות הארגונית.
 long: null
-lessons: []
+lessons:
+- m67-l6
 see:
 - change-management
 - adkar

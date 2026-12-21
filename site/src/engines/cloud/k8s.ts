@@ -2,7 +2,7 @@ import { asArray, finding, isObject, type Analysis, type CloudSession, type Find
 import { parseYamlDocs, YamlError } from './yaml';
 
 /**
- * Kubernetes manifest validator (simulated, ADR 0032). It does not talk to a cluster and does not know every API: it checks the
+ * Kubernetes manifest validator (simulated, ADR 0033). It does not talk to a cluster and does not know every API: it checks the
  * things reviewers check by eye: names and labels, selectors that match, images that are pinned, resource requests and limits,
  * probes, security context, secrets in env vars, Services that find their pods, Ingress and HPA targets, and RBAC that is too wide.
  */

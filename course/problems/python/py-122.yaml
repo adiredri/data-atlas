@@ -1,0 +1,73 @@
+id: py-122
+lang: python
+engine: spark
+title_he: הפוליסה האחרונה לכל סוכן עם row_number
+difficulty: medium
+topics:
+- window-function
+- deduplication
+- dataframe
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  policies = spark.createDataFrame(
+      [
+          ("P-1", "A-100", "2026-01-10", "active"),
+          ("P-2", "A-100", "2026-03-05", "lapsed"),
+          ("P-3", "A-100", "2026-03-05", "active"),
+          ("P-4", "A-200", "2026-02-01", "active"),
+          ("P-5", "A-300", "2025-12-30", "cancelled"),
+      ],
+      "policy_id string, agent_id string, start_date string, status string",
+  )
+starter: |
+  from pyspark.sql import Window, functions as F
+
+  # policies מוגדר כבר
+  result = policies
+prompt: 'ב-`policies` יש כמה פוליסות לכל סוכן. החזירו **פוליסה אחת לכל סוכן**: זו עם `start_date` המאוחר
+  ביותר. אם יש שתי פוליסות עם אותו תאריך, בחרו את זו שה-`policy_id` שלה **גדול יותר** (סדר אלפביתי). העמודות:
+  `agent_id`, `policy_id`, `start_date`.'
+hints:
+- חלון מגדירים עם Window.partitionBy("agent_id").orderBy(...). בתוך orderBy אפשר לתת כמה עמודות, וכל אחת
+  עם .desc().
+- row_number().over(w) נותן 1 לשורה הראשונה בכל קבוצה לפי הסדר של החלון, ואז מסננים לשורות עם הערך 1.
+- אחרי הסינון בחרו רק את שלוש העמודות שביקשו, כדי ש-rn לא יישאר בתוצאה.
+solution: |
+  from pyspark.sql import Window, functions as F
+
+  w = Window.partitionBy("agent_id").orderBy(F.col("start_date").desc(), F.col("policy_id").desc())
+  result = (
+      policies.withColumn("rn", F.row_number().over(w))
+      .filter(F.col("rn") == 1)
+      .select("agent_id", "policy_id", "start_date")
+  )
+expected:
+  columns:
+  - agent_id
+  - policy_id
+  - start_date
+  rows:
+  - - A-200
+    - P-4
+    - '2026-02-01'
+  - - A-100
+    - P-3
+    - '2026-03-05'
+  - - A-300
+    - P-5
+    - '2025-12-30'
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'דפוס ה-"שורה אחרונה לכל קבוצה" הוא אחת משאלות הראיונות הנפוצות. `row_number` על חלון עם
+  `partitionBy` ו-`orderBy` מוסיף מספר סידורי בכל קבוצה, וסינון על 1 משאיר שורה אחת. ה-tie-breaker על
+  `policy_id` הוא מה שהופך את התוצאה לדטרמיניסטית: בלעדיו, שתי פוליסות עם אותו תאריך היו נבחרות באקראי.'
+spark_note: ב-Spark החלון גורם ל-shuffle לפי `agent_id` ולמיון בתוך כל חלוקה. בסימולציה אפשר לראות זאת
+  ב-`explain()` (תכנית מדומה).
+lessons:
+- m34-l3
+verified: '2026-12-21'
+status: ready

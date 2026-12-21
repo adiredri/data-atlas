@@ -97,7 +97,7 @@ def check(c: Content) -> None:
                 )
             _check_rows(c, d.path, d.data)
             if isinstance(d.data.get("name"), str) and re.match(
-                r"^(sql|py|np|lib|design|git|github|cloud)-[0-9]{3}$", d.data["name"]
+                r"^(sql|py|np|lib|infra|design|git|github|cloud)-[0-9]{3}$", d.data["name"]
             ):
                 c.error(
                     "schema",
@@ -126,7 +126,7 @@ def check(c: Content) -> None:
                 _check_rows(c, d.path, d.data["inline_dataset"])
             prefix = {
                 "sql": ("sql-",),
-                "python": ("py-", "np-", "lib-"),  # np-: NumPy (m36); lib-: Polars, PyArrow, DuckDB (m37)
+                "python": ("py-", "np-", "lib-", "infra-"),  # np-: NumPy (m36); lib-: Polars/PyArrow/DuckDB (m37); infra-: infrastructure (m38)
                 "design": ("design-",),
                 "git": ("git-", "github-"),
                 "cloud": ("cloud-",),

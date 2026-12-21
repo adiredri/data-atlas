@@ -14,7 +14,7 @@ import {
 } from './iac-parse';
 
 /**
- * Infrastructure-as-code checker (Terraform HCL and Bicep, simulated, ADR 0032). It reads the file, builds the list of resources,
+ * Infrastructure-as-code checker (Terraform HCL and Bicep, simulated, ADR 0033). It reads the file, builds the list of resources,
  * compares it with a `state.json` ("what exists now") to print a plan like `terraform plan` / `az deployment what-if`, and runs a set of
  * security and hygiene rules. Which attribute change forces a replacement is a small table, NOT the provider's real schema.
  */

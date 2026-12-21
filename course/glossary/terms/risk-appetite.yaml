@@ -11,7 +11,8 @@ aliases:
 - Risk appetite
 short: כמות וסוג הסיכון שהארגון מוכן לקחת כדי להשיג יעדיו, בהצהרה שהדירקטוריון מאשר. קובעת גבולות לתהליכי ההחלטה.
 long: null
-lessons: []
+lessons:
+- m68-l4
 see:
 - risk-tolerance
 - enterprise-risk-management

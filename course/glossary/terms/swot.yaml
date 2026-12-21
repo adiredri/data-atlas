@@ -11,7 +11,8 @@ aliases:
 - SWOT
 short: 'ניתוח של ארבעה ריבועים: חוזקות וחולשות (פנימיות), הזדמנויות ואיומים (חיצוניים). משמש לפתיחת דיון אסטרטגי, לא להחלטה בפני עצמו.'
 long: null
-lessons: []
+lessons:
+- m67-l3
 see:
 - pestel
 - porters-five-forces

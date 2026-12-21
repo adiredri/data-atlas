@@ -7,5 +7,20 @@
     ],
     "cdn": "https://cdn.jsdelivr.net/pyodide/v{version}/full/",
     "version": "314.0.8"
+  },
+  "wheels": {
+    "pyodidePackages": [
+      "duckdb",
+      "pandas",
+      "numpy",
+      "more-itertools",
+      "wcwidth",
+      "typing-extensions"
+    ],
+    "files": {
+      "sqlframe-4.12.0-py3-none-any.whl": "0a76b3419f4781238e857f9043e2bb4ba92d2a02e0a969b0c4a7942fe4686cec",
+      "sqlglot-30.40.0-py3-none-any.whl": "508b8a662e360206b1c5559fba2576f081603a54248db888b623f4d8f89b5617",
+      "prettytable-3.19.0-py3-none-any.whl": "66d0eaf75f21198e92ce09e59a12c140be76c78b8a89252e7e87ac8994f96383"
+    }
   }
 }

@@ -1,0 +1,76 @@
+id: py-124
+lang: python
+engine: spark
+title_he: 'נירמול שם סוכן: UDF מול פונקציות מובנות'
+difficulty: medium
+topics:
+- udf
+- user-defined-function
+- dataframe
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  agents = spark.createDataFrame(
+      [(1, "  dana  levi "), (2, "YOSSI  COHEN"), (3, None), (4, "noa")],
+      "id int, raw_name string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+  from pyspark.sql.types import StringType
+
+  # agents מוגדר כבר
+  result = agents
+prompt: |-
+  בעמודה `raw_name` יש שמות מלוכלכים: רווחים בקצוות, רווחים כפולים ואותיות גדולות וקטנות לא אחידות. החזירו `id` ועמודה `name` מנורמלת: בלי רווחים מיותרים, ו**כל מילה מתחילה באות גדולה** (`"  dana  levi "` הופך ל-`"Dana Levi"`). `null` נשאר `null`.
+
+    כתבו את זה פעם אחת עם UDF של Python ופעם עם פונקציות מובנות, ובדקו שהתוצאה זהה. ב-`result` שימו את הגרסה המובנית.
+hints:
+- UDF מגדירים עם F.udf(פונקציה, StringType()). הפונקציה מקבלת ערך Python רגיל, ולכן צריך לטפל בה ב-None.
+- הגרסה המובנית שולבת F.trim, F.regexp_replace(col, r"\s+", " ") ו-F.initcap, בלי קוד Python בכלל.
+- ב-result שמים את ה-DataFrame של הגרסה המובנית, עם select("id", ...alias("name")).
+solution: |
+  from pyspark.sql import functions as F
+  from pyspark.sql.types import StringType
+
+  def clean(s):
+      if s is None:
+          return None
+      return " ".join(w.capitalize() for w in s.split())
+
+  clean_udf = F.udf(clean, StringType())
+  with_udf = agents.select("id", clean_udf("raw_name").alias("name"))
+
+  builtin = agents.select(
+      "id",
+      F.initcap(F.trim(F.regexp_replace("raw_name", r"\s+", " "))).alias("name"),
+  )
+  assert sorted(with_udf.collect()) == sorted(builtin.collect())
+  result = builtin
+expected:
+  columns:
+  - id
+  - name
+  rows:
+  - - 1
+    - Dana Levi
+  - - 2
+    - Yossi Cohen
+  - - 3
+    - null
+  - - 4
+    - Noa
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'שתי הגרסאות נותנות אותה תוצאה, אבל הן שונות מהותית ב-Spark אמיתי: UDF רץ בתהליך Python נפרד,
+  כל שורה עוברת סריאליזציה, ו-Catalyst לא יכול לאופטימיזציה סביב הקוד. פונקציות מובנות רצות בתוך ה-JVM
+  ומשתתפות בתכנית. לכן הכלל הוא להעדיף פונקציה מובנית, ו-UDF רק כשאין. null ב-UDF מגיע כ-None, ולכן שכחת
+  הטיפול בו היא באג נפוץ.'
+spark_note: בסימולציה ה-UDF רץ בתוך התהליך (DuckDB קורא לפונקציית Python), ולכן אין עלות סריאליזציה שאפשר
+  למדוד. ההבדל בביצועים נלמד בלי להרגיש אותו כאן, ומודגם במעבדת Databricks.
+lessons:
+- m34-l5
+verified: '2026-12-21'
+status: ready

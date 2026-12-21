@@ -1,0 +1,31 @@
+id: standard-contractual-clauses
+en: Standard contractual clauses (SCC)
+he: סעיפי חוזה סטנדרטיים (SCC)
+kind: term
+domains:
+- security
+- corporate-governance
+tier: 3
+icon: null
+aliases:
+- SCC
+- SCCs
+- standard clauses
+- סעיפים חוזיים סטנדרטיים
+short: נוסח חוזי שאישר האיחוד האירופי להעברת נתונים אישיים אל מחוץ לאיחוד, כשאין החלטת התאמה. צדדים חותמים עליו כחלק מההסכם עם הספק.
+example: ספק כלי הניטור שהוצע ל**תמר גולדמן** (CTO) מאחסן לוגים בארה"ב. **שירה אלון** (יועצת משפטית) דרשה לצרף את הסעיפים הסטנדרטיים להסכם ולרשום את מיקום האחסון, כך שאפשר היה להסביר לסוכנים באירופה לאן מועבר המידע שלהם.
+example_cast:
+- tamar-goldman
+- shira-alon
+long: null
+lessons:
+- m68-l2
+see:
+- gdpr
+- data-residency
+- data-sharing-agreement
+- data-processor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

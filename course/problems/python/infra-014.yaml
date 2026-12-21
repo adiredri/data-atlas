@@ -1,0 +1,98 @@
+id: infra-014
+lang: python
+title_he: ניסיון חוזר רק על תקלות זמניות
+difficulty: medium
+topics:
+- retry
+- exponential-backoff
+- transient-error
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  class TransientError(Exception):
+      """תקלה שכדאי לנסות שוב: timeout, 429, 503."""
+
+
+  class PermanentError(Exception):
+      """תקלה שניסיון חוזר לא יתקן: בקשה לא תקינה, 404."""
+
+
+  def make_source(failures, error):
+      """מקור שנכשל `failures` פעמים ואז מצליח (או נכשל תמיד כש-failures הוא None)."""
+      state = {"calls": 0}
+
+      def call():
+          state["calls"] += 1
+          if failures is None or state["calls"] <= failures:
+              raise error("boom")
+          return "ok"
+
+      return call, state
+starter: |
+  def call_with_retries(fn, attempts, sleep):
+      # תקלה זמנית: מחכים 1, 2, 4... שניות ומנסים שוב. קבועה: זורקים מיד
+      ...
+python_epilogue: |
+  cases = [
+      ("מצליח בניסיון שלישי", make_source(2, TransientError)),
+      ("תקלה קבועה", make_source(1, PermanentError)),
+      ("תקלה זמנית שלא נגמרת", make_source(None, TransientError)),
+  ]
+  result = []
+  for name, (fn, state) in cases:
+      slept = []
+      try:
+          outcome = call_with_retries(fn, attempts=3, sleep=slept.append)
+      except (TransientError, PermanentError) as e:
+          outcome = type(e).__name__
+      result.append({"case": name, "calls": state["calls"], "slept": sum(slept), "outcome": outcome})
+prompt: כתבו `call_with_retries(fn, attempts, sleep)`. `fn` נקראת עד `attempts` פעמים. על `TransientError`
+  ממתינים `1`, ואחר כך `2`, ואחר כך `4` שניות (בעזרת `sleep`) ומנסים שוב. על `PermanentError` זורקים מיד
+  בלי ניסיון נוסף. אם הניסיון האחרון נכשל, זורקים את השגיאה שלו, ובלי המתנה אחריו.
+hints:
+- לולאה על `range(1, attempts + 1)` עם `try/except TransientError`, ו-`PermanentError` פשוט עובר החוצה.
+- ההמתנה אחרי כישלון בניסיון `n` היא `2 ** (n - 1)`, ורק אם `n < attempts`.
+- בניסיון האחרון שנכשל עושים `raise` ולא `sleep`.
+solution: |
+  def call_with_retries(fn, attempts, sleep):
+      for attempt in range(1, attempts + 1):
+          try:
+              return fn()
+          except TransientError:
+              if attempt == attempts:
+                  raise
+              sleep(2 ** (attempt - 1))
+expected:
+  columns:
+  - case
+  - calls
+  - slept
+  - outcome
+  rows:
+  - - מצליח בניסיון שלישי
+    - 3
+    - 3
+    - ok
+  - - תקלה קבועה
+    - 1
+    - 0
+    - PermanentError
+  - - תקלה זמנית שלא נגמרת
+    - 3
+    - 3
+    - TransientError
+compare:
+  mode: ordered
+explanation: ניסיון חוזר מועיל רק על תקלות שעוברות מעצמן. תקלה קבועה (כמו בקשה לא תקינה) נכשלת בכל ניסיון,
+  ולכן היא נזרקת מיד ולא מבזבזת זמן ומכסה. התקלה הזמנית שלא נגמרת נקראת 3 פעמים עם המתנות של 1 ו-2 בלבד,
+  כי אחרי הניסיון האחרון אין טעם לחכות. אותו מבנה, עם jitter וסיווג לפי סטטוס HTTP, נמצא ב-`with_retries`
+  של `fx_rates.py` בפרויקט.
+interviewer_checks: בודקים שהמועמד מפריד תקלה זמנית מקבועה, לא ממתין אחרי הניסיון האחרון, ומציין שהניסיון
+  החוזר דורש פעולה אידמפוטנטית.
+lessons:
+- m38-l5
+verified: '2026-12-21'
+status: ready

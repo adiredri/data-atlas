@@ -1,0 +1,32 @@
+id: data-breach-notification
+en: Data breach notification
+he: דיווח על אירוע אבטחה
+kind: term
+domains:
+- security
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- breach notification
+- 72 hours
+- דיווח על אירוע סייבר
+- דיווח לרשות
+short: החובה לדווח לרגולטור, ובמקרים מסוימים לנפגעים, על אירוע שבו נחשפו נתונים אישיים. בתקנות האירופיות יש מועד של 72 שעות מרגע שהארגון נודע לו.
+example: בתרגיל אירוע של **יעל דיין** (CISO) התגלה שקובץ עם פרטי סוכנים נשלח בטעות לכתובת חיצונית. **חן אביטל** (ממונת הגנת הפרטיות) פתחה שעון של 72 שעות, **שירה אלון** (יועצת משפטית) ניסחה את הדיווח, והחברה תיעדה מה נעשה בכל שעה.
+example_cast:
+- yael-dayan
+- hen-avital
+- shira-alon
+long: null
+lessons:
+- m68-l5
+see:
+- gdpr
+- incident-commander
+- data-incident
+- israeli-privacy-law
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

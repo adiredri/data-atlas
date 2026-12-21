@@ -11,7 +11,8 @@ aliases:
 - Process owner
 short: אדם שאחראי על התהליך מקצה לקצה, על התוצאה שלו ועל שיפורו, גם אם התהליך חוצה כמה יחידות.
 long: null
-lessons: []
+lessons:
+- m67-l1
 see:
 - business-process-management
 - raci

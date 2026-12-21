@@ -1,0 +1,81 @@
+id: infra-004
+lang: python
+title_he: טעינת אצווה בטרנזקציה אחת
+difficulty: medium
+topics:
+- sqlalchemy-core
+- transaction
+- rollback
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  from sqlalchemy import Column, Float, MetaData, String, Table, create_engine, func, insert, select
+  from sqlalchemy.exc import IntegrityError
+
+  engine = create_engine("sqlite://")
+  metadata = MetaData()
+  payments = Table(
+      "payments",
+      metadata,
+      Column("payment_id", String, primary_key=True),
+      Column("agent_id", String, nullable=False),
+      Column("net", Float, nullable=False),
+  )
+  metadata.create_all(engine)
+starter: |
+  def load_batch(rows):
+      # rows: רשימת מילונים לטבלה payments. הכל או כלום, והנתונים נשמרים בסיום
+      ...
+python_epilogue: |
+  good = [
+      {"payment_id": "P-1", "agent_id": "A-1", "net": 100.0},
+      {"payment_id": "P-2", "agent_id": "A-2", "net": 50.0},
+  ]
+  bad = [
+      {"payment_id": "P-3", "agent_id": "A-1", "net": 70.0},
+      {"payment_id": "P-1", "agent_id": "A-9", "net": 10.0},  # מפתח כפול
+  ]
+  load_batch(good)
+  try:
+      load_batch(bad)
+  except IntegrityError:
+      pass
+  with engine.connect() as conn:
+      rows = conn.execute(select(func.count()).select_from(payments)).scalar_one()
+      p3 = conn.execute(select(func.count()).where(payments.c.payment_id == "P-3")).scalar_one()
+  result = {"rows": rows, "p3_saved": p3 > 0}
+prompt: 'כתבו `load_batch(rows)` שמכניסה את כל השורות לטבלה `payments` בטרנזקציה אחת: או שכולן נכנסות,
+  או שאף אחת. אחרי שהפונקציה חוזרת בהצלחה הנתונים חייבים להישאר בבסיס הנתונים. הקוד בתחתית טוען אצווה
+  תקינה ואחריה אצווה עם מפתח כפול, ובודק מה נשאר.'
+hints:
+- '`with engine.begin() as conn:` פותח טרנזקציה, מבצע commit ביציאה תקינה ו-rollback כשיש חריגה.'
+- הכנסה של רשימת מילונים אחת נעשית עם `conn.execute(insert(payments), rows)`.
+- '`engine.connect()` בלי `conn.commit()` מבטל את השינויים בסגירה, ולכן הנתונים לא יישמרו.'
+solution: |
+  def load_batch(rows):
+      with engine.begin() as conn:
+          conn.execute(insert(payments), rows)
+expected:
+  columns:
+  - rows
+  - p3_saved
+  rows:
+  - - 2
+    - false
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: '`engine.begin()` נותן בלוק טרנזקציה: commit בסיום תקין ו-rollback אוטומטי כשחריגה יוצאת
+  מהבלוק. לכן האצווה השנייה, שהשורה השנייה בה כפולה, לא משאירה את `P-3` ו-`rows` נשאר 2. הטעות הנפוצה
+  היא `engine.connect()` בלי `commit`: ב-SQLAlchemy 2.0 הטרנזקציה נפתחת לבד ומתבטלת בסגירה, והאצווה התקינה
+  נעלמת בשקט.'
+interviewer_checks: בודקים שהמועמד יודע להבדיל בין `begin()` ל-`connect()`, מבין שבאצווה אטומית כשל אחד
+  מבטל את הכול, ושואל מתי כדאי לפצל לאצוות קטנות יותר.
+lessons:
+- m38-l1
+- m38-l3
+verified: '2026-12-21'
+status: ready

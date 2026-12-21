@@ -1,4 +1,4 @@
-# 0032. Cloud simulator engine: one JSON session, six kinds, graded on the final state
+# 0033. Cloud simulator engine: one JSON session, six kinds, graded on the final state
 
 - **Status:** Accepted
 - **Date:** 2026-12-21

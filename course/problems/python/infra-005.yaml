@@ -1,0 +1,106 @@
+id: infra-005
+lang: python
+title_he: שאילתת ORM עם join וסינון
+difficulty: medium
+topics:
+- sqlalchemy-orm
+- sqlalchemy-session
+- orm
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  from sqlalchemy import ForeignKey, create_engine, event, select
+  from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, selectinload
+
+
+  class Base(DeclarativeBase):
+      pass
+
+
+  class Agent(Base):
+      __tablename__ = "agents"
+      agent_id: Mapped[str] = mapped_column(primary_key=True)
+      name: Mapped[str]
+      tier: Mapped[str]
+      payments: Mapped[list["Payment"]] = relationship(back_populates="agent")
+
+
+  class Payment(Base):
+      __tablename__ = "payments"
+      payment_id: Mapped[str] = mapped_column(primary_key=True)
+      agent_id: Mapped[str] = mapped_column(ForeignKey("agents.agent_id"))
+      net: Mapped[float]
+      agent: Mapped["Agent"] = relationship(back_populates="payments")
+
+
+  engine = create_engine("sqlite://")
+  Base.metadata.create_all(engine)
+  with Session(engine) as seed:
+      seed.add_all(
+          [
+              Agent(agent_id="A-1", name="dana", tier="Gold"),
+              Agent(agent_id="A-2", name="omri", tier="Silver"),
+              Agent(agent_id="A-3", name="maya", tier="Gold"),
+              Payment(payment_id="P-1", agent_id="A-1", net=250.0),
+              Payment(payment_id="P-2", agent_id="A-1", net=40.0),
+              Payment(payment_id="P-3", agent_id="A-2", net=300.0),
+              Payment(payment_id="P-4", agent_id="A-3", net=120.0),
+              Payment(payment_id="P-5", agent_id="A-3", net=90.0),
+              Payment(payment_id="P-6", agent_id="A-3", net=500.0),
+          ]
+      )
+      seed.commit()
+starter: |
+  # Agent, Payment ו-engine מוגדרים למעלה
+  with Session(engine) as session:
+      stmt = ...
+      result = ...
+prompt: החזירו את התשלומים של סוכנים בדרגה `Gold` עם `net` גדול מ-100, ממוינים לפי `payment_id`. כל שורה
+  בתוצאה היא מילון עם `payment_id`, `net` ו-`agent_name` (שם הסוכן). בנו את השאילתה עם `select(Payment)`,
+  `join` והמודלים, ולא עם SQL כמחרוזת.
+hints:
+- '`select(Payment).join(Payment.agent)` מחבר לפי הקשר שהוגדר במודל, בלי לכתוב תנאי join ידנית.'
+- 'אפשר לסנן על עמודות משני המודלים: `.where(Agent.tier == "Gold", Payment.net > 100)`.'
+- '`session.scalars(stmt)` מחזירה אובייקטים של `Payment`, ו-`p.agent.name` זמין כי הסוכן כבר נטען או ייטען
+  בשאילתה נוספת.'
+solution: |
+  stmt = (
+      select(Payment)
+      .join(Payment.agent)
+      .where(Agent.tier == "Gold", Payment.net > 100)
+      .order_by(Payment.payment_id)
+  )
+  with Session(engine) as session:
+      result = [
+          {"payment_id": p.payment_id, "net": p.net, "agent_name": p.agent.name}
+          for p in session.scalars(stmt)
+      ]
+expected:
+  columns:
+  - payment_id
+  - net
+  - agent_name
+  rows:
+  - - P-1
+    - 250.0
+    - dana
+  - - P-4
+    - 120.0
+    - maya
+  - - P-6
+    - 500.0
+    - maya
+compare:
+  mode: ordered
+explanation: 'ב-ORM של SQLAlchemy 2.0 כותבים `select(Model)` ומקבלים אובייקטים. ה-join לפי הקשר (`Payment.agent`)
+  חוסך תנאי ידני. שימו לב: `p.agent.name` בלולאה מפעיל שאילתה נוספת לכל תשלום אם הסוכן לא נטען מראש. כאן
+  זה זניח, אבל בסקריפט על אלפי שורות זה בדיוק ה-N+1 שמופיע בבעיה הבאה.'
+interviewer_checks: בודקים שהמועמד משתמש ב-API של 2.0 (`select` ו-`session.scalars`) ולא ב-`session.query`
+  הישן, ושהוא מזהה את הסיכון של טעינה עצלה בתוך לולאה.
+lessons:
+- m38-l2
+verified: '2026-12-21'
+status: ready

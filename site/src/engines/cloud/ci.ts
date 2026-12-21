@@ -2,7 +2,7 @@ import { asArray, finding, isObject, type Analysis, type CloudSession, type Find
 import { parseYaml, YamlError } from './yaml';
 
 /**
- * CI pipeline checker for GitHub Actions workflow files (simulated, ADR 0032). Azure Pipelines and GitLab CI have different
+ * CI pipeline checker for GitHub Actions workflow files (simulated, ADR 0033). Azure Pipelines and GitLab CI have different
  * keys but the same ideas, and the lessons map them. It reads the YAML, builds the job graph and flags the mistakes that cause
  * real incidents: script injection, secrets in the file, unpinned third-party actions, over-wide token permissions,
  * `pull_request_target` that runs untrusted code, broken `needs`, and deploys without protection.

@@ -10,6 +10,8 @@ on:
       - "site/src/platform/tutor/**"
       - "site/api/**"
       - "course/problems/git/**"
+      - "course/problems/python/**"
+      - "requirements-course-python.txt"
       - "course/problems/cloud/**"
       - ".github/workflows/engines.yml"
   push:
@@ -19,6 +21,8 @@ on:
       - "site/src/platform/tutor/**"
       - "site/api/**"
       - "course/problems/git/**"
+      - "course/problems/python/**"
+      - "requirements-course-python.txt"
       - "course/problems/cloud/**"
       - ".github/workflows/engines.yml"
 

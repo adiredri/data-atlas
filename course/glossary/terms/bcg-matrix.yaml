@@ -11,7 +11,8 @@ aliases:
 - Growth-share matrix
 short: 'מטריצה שמסווגת קווי עסק לפי צמיחת השוק ונתח השוק היחסי: כוכבים, פרות מזומנים, סימני שאלה וכלבים. עוזרת להחליט איפה להשקיע.'
 long: null
-lessons: []
+lessons:
+- m67-l3
 see:
 - portfolio-strategy
 - market-share

@@ -1,0 +1,65 @@
+id: infra-009
+lang: python
+title_he: תקציב חיבורים למסד הנתונים
+difficulty: medium
+topics:
+- connection-pool
+- capacity-planning
+- postgresql
+interview: false
+roles:
+- platform
+- architect
+python_prelude: |
+  db_max_connections = 100
+  reserved = 10  # מנהל מערכת, ניטור ו-migration
+
+  services = [
+      {"name": "ingest-api", "replicas": 3, "pool_size": 10, "max_overflow": 5},
+      {"name": "portal", "replicas": 4, "pool_size": 8, "max_overflow": 2},
+      {"name": "reporting", "replicas": 2, "pool_size": 15, "max_overflow": 10},
+  ]
+starter: |
+  # worst_case של שירות = replicas * (pool_size + max_overflow)
+  result = {}
+prompt: בכל רפליקה של שירות יש בריכה אחת. חשבו את המקרה הגרוע לכל שירות (`replicas * (pool_size + max_overflow)`)
+  ואת הסכום הכולל. החזירו מילון עם `worst_case` (סכום כולל), `budget` (`db_max_connections - reserved`),
+  `over_by` (כמה מעל התקציב, ו-0 אם בתוכו) ו-`biggest` (שם השירות עם המקרה הגרוע הגדול ביותר).
+hints:
+- 'חשבו לכל שירות בנפרד: `s["replicas"] * (s["pool_size"] + s["max_overflow"])`.'
+- התקציב הוא `db_max_connections - reserved`, והחריגה היא `max(0, worst_case - budget)`.
+- '`max(services, key=...)` נותן את השירות הגדול ביותר לפי המקרה הגרוע.'
+solution: |
+  worst = {s["name"]: s["replicas"] * (s["pool_size"] + s["max_overflow"]) for s in services}
+  budget = db_max_connections - reserved
+  total = sum(worst.values())
+  result = {
+      "worst_case": total,
+      "budget": budget,
+      "over_by": max(0, total - budget),
+      "biggest": max(worst, key=worst.get),
+  }
+expected:
+  columns:
+  - worst_case
+  - budget
+  - over_by
+  - biggest
+  rows:
+  - - 135
+    - 90
+    - 45
+    - reporting
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: 'לכל רפליקה בריכה משלה, ולכן תקרת החיבורים של שירות היא מכפלה ולא גודל הבריכה. המקרה הגרוע
+  כאן הוא 45 ועוד 40 ועוד 50, כלומר 135, מול תקציב של 90. מי שמגדיל רפליקות בלי לחשב מגיע ל-`too many
+  connections` בשיא העומס. הפתרונות: להקטין בריכות, להוסיף מרכז חיבורים (pooler) כמו PgBouncer, או להגדיל
+  את תקרת המסד.'
+interviewer_checks: בודקים שהמועמד מחשב תקרה ולא ממוצע, זוכר שיש חיבורים שמורים, ומציע מה עושים כשהתקציב
+  חרג.
+lessons:
+- m38-l3
+verified: '2026-12-21'
+status: ready
