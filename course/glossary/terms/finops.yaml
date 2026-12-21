@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases:
 - cloud financial management
+- FinOps practitioner
+- מומחה FinOps
 short: 'ניהול עלויות ענן כמשמעת עבודה: תיוג, שיוך עלות לצוות או לצינור, מדידה לאורך זמן ואופטימיזציה.'
 long: library/finops.md
 lessons:
