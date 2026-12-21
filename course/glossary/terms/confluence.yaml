@@ -1,0 +1,29 @@
+id: confluence
+en: Confluence
+he: Confluence
+kind: tool
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- קונפלואנס
+- Atlassian Confluence
+short: 'אתר תיעוד ושיתוף ידע של Atlassian: דפים מאורגנים ב-spaces, תבניות, הרשאות, חיפוש וקישור הדוק ל-Jira. מתאים ליידע ארגוני שנכתב ונקרא על ידי הרבה אנשים, ופחות לתיעוד שחייב להתעדכן יחד עם הקוד.'
+long: null
+lessons:
+- m74-l2
+see:
+- jira
+- sharepoint
+- notion
+- adr
+- runbook
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת מסמכים ישנים מצאה **ליאת בן־דוד** (ארכיטקטית נתונים) דף Confluence מ-2024 שמגדיר עמלה נטו בדרך שונה מ-`docs/data_dictionary.md` במאגר. **שני אזולאי** (data steward) הציגה את שניהם בוועדת ממשל הנתונים, וההחלטה הייתה שההגדרה חיה במקום אחד בלבד, במאגר. הדף הישן קיבל באנר שמפנה אליו ובעל מוגדר לבדיקה כל רבעון.
+example_cast:
+- liat-ben-david
+- shani-azulay
