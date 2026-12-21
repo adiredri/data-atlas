@@ -1,0 +1,24 @@
+id: dismissal-hearing
+en: Pre-dismissal hearing
+he: שימוע לפני פיטורים
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- hearing
+- shimua
+- שימוע
+short: הליך שבו המעסיק מזמן עובד בכתב לשמוע את טענותיו לפני שמחליט לפטר אותו, ובו העובד רשאי להביא נציג. אי קיום שימוע נאות עלול לגרור פיצוי, גם אם הפיטורים עצמם מוצדקים.
+long: null
+lessons: []
+see:
+- severance-pay
+- notice-period
+- performance-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,23 @@
+id: ote
+en: On-target earnings (OTE)
+he: הכנסה צפויה ביעד (OTE)
+kind: term
+domains:
+- hi-tech-career
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- on target earnings
+short: 'בתפקידי מכירות: השכר הכולל אם עומדים בדיוק ביעד. הוא מורכב משכר בסיס ועמלות, והחלק המשתנה מגיע רק אם עומדים ביעד.'
+long: null
+lessons:
+- m44-l5
+see:
+- total-compensation
+- annual-bonus
+- commission
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

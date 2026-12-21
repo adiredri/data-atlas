@@ -1,0 +1,23 @@
+id: tech-lead-manager
+en: Tech lead manager (TLM)
+he: מוביל טכני ומנהל (TLM)
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 3
+icon: null
+aliases:
+- tlm
+short: תפקיד שמשלב הובלה טכנית של צוות קטן וניהול ישיר של האנשים בו. מתאים לצוותים של כמה אנשים, ומסוכן כשהעומס על שני הצדדים גדל.
+long: null
+lessons:
+- m18-l4
+see:
+- tech-lead
+- engineering-manager
+- individual-contributor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

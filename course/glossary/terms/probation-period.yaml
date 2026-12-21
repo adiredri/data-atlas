@@ -1,0 +1,23 @@
+id: probation-period
+en: Probation period
+he: תקופת ניסיון
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 1
+icon: null
+aliases:
+- probation
+short: 'התקופה הראשונה בעבודה, בדרך כלל שלושה עד שישה חודשים, שבה שני הצדדים בודקים התאמה. בישראל אין חוק שמגדיר תקופת ניסיון: היא נקבעת בחוזה, וגם בה חלים דיני העבודה, ולכן קוראים מה כתוב.'
+long: null
+lessons:
+- m44-l5
+see:
+- offer-letter
+- notice-period
+- cliff
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

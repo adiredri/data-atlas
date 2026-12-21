@@ -1,0 +1,24 @@
+id: annual-bonus
+en: Annual bonus
+he: בונוס שנתי
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 1
+icon: null
+aliases:
+- bonus
+- performance bonus
+short: תשלום שנתי, לרוב משכורת אחת או כמה משכורות, שתלוי בביצועי העובד והחברה. חשוב לשאול אם הוא מובטח בחוזה או תלוי בהחלטת ההנהלה.
+long: null
+lessons:
+- m44-l5
+see:
+- total-compensation
+- performance-review
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,23 @@
+id: individual-contributor
+en: Individual contributor (IC)
+he: תורם אישי (IC)
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 1
+icon: null
+aliases:
+- ic
+short: עובד שתרומתו באה דרך העבודה המקצועית ולא דרך ניהול אנשים. בהייטק קיים מסלול IC שמגיע עד דרגות בכירות כמו staff ו-principal, בנוסף למסלול הניהולי.
+long: null
+lessons:
+- m18-l4
+see:
+- career-ladder
+- staff-engineer
+- engineering-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

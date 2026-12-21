@@ -1,0 +1,25 @@
+id: remote-work
+en: Remote work
+he: עבודה מרחוק
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 1
+icon: null
+aliases:
+- work from home
+- wfh
+- fully remote
+short: 'עבודה שלא מתבצעת במשרד: מהבית או ממקום אחר, כשהחברה תומכת בכך בכלים ובנוהלים. דורשת תקשורת ברורה, מסמכים כתובים ותיאום שעות פעילות.'
+long: null
+lessons:
+- m41-l4
+see:
+- hybrid-work
+- async-communication
+- one-on-one
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

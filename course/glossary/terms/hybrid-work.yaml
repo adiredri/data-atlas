@@ -1,0 +1,23 @@
+id: hybrid-work
+en: Hybrid work
+he: עבודה היברידית
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 1
+icon: null
+aliases:
+- hybrid working
+short: שילוב של ימים במשרד וימים מהבית, לפי מדיניות החברה או הצוות. בחוזה כדאי לבדוק כמה ימים חובה, ואם התנאי יכול להשתנות.
+long: null
+lessons:
+- m41-l4
+see:
+- remote-work
+- async-communication
+- probation-period
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

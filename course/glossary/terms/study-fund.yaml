@@ -1,0 +1,23 @@
+id: study-fund
+en: Study fund (Keren Hishtalmut)
+he: קרן השתלמות
+kind: term
+domains:
+- hi-tech-career
+- finance
+tier: 1
+icon: null
+aliases:
+- keren hishtalmut
+short: חיסכון ישראלי שמופרש מהמשכורת וגם על ידי המעסיק, ושמותר למשוך ממנו פטור ממס אחרי שש שנים לפחות. בהייטק אפשר לבקש אותו במשא ומתן, בשיעורים משתנים, ולכן בודקים את התנאים בהסכם.
+long: null
+lessons:
+- m44-l5
+see:
+- total-compensation
+- gross-vs-net
+- employer-cost
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

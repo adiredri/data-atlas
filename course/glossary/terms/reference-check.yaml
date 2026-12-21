@@ -1,0 +1,23 @@
+id: reference-check
+en: Reference check
+he: בדיקת מלצים
+kind: term
+domains:
+- hi-tech-career
+- business
+tier: 1
+icon: null
+aliases:
+- references
+short: שיחה עם אנשים שעבדו עם המועמד, בדרך כלל אחרי ראיון מוצלח ולפני ההצעה. המטרה היא לאמת הישגים, סגנון עבודה ויחס לעמיתים.
+long: null
+lessons:
+- m18-l4
+see:
+- hiring-loop
+- offer-letter
+- hiring-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,23 @@
+id: distinguished-engineer
+en: Distinguished engineer (Fellow)
+he: מהנדס מכובד (Distinguished / Fellow)
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 3
+icon: null
+aliases:
+- fellow
+- distinguished
+short: הדרגה הבכירה ביותר במסלול ה-IC בחברות גדולות. אנשים בה משפיעים על כיוון טכנולוגי של הארגון כולו ולא על צוות אחד, ויש מעט מאוד כאלה.
+long: null
+lessons: []
+see:
+- staff-engineer
+- individual-contributor
+- career-ladder
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

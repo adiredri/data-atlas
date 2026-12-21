@@ -1,0 +1,24 @@
+id: big-tech
+en: Big tech
+he: חברות הטכנולוגיה הגדולות (Big Tech)
+kind: term
+domains:
+- hi-tech-career
+- business
+tier: 2
+icon: null
+aliases:
+- faang
+- maang
+short: החברות הגדולות והמבוססות בתחום, שמציעות לרוב שכר גבוה, דרגות מוגדרות ואופציות סחירות, אבל גם תהליכים רשמיים והיקף אחריות צר יותר מבסטארטאפ.
+long: null
+lessons:
+- m40-l3
+see:
+- rd-center
+- scale-up
+- startup
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

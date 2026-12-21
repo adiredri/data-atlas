@@ -1,0 +1,25 @@
+id: hiring-loop
+en: Hiring loop
+he: סבב ראיונות
+kind: term
+domains:
+- hi-tech-career
+- business
+tier: 1
+icon: null
+aliases:
+- interview loop
+- hiring process
+- interview process
+short: 'סדרת השלבים שעוברים מועמדים: סינון עם מגייס, ראיון טלפוני, מטלה או ראיון טכני, ראיון התנהגותי וראיון עם מנהל. אחריהם ישיבת סיכום שמחליטה.'
+long: null
+lessons:
+- m18-l4
+see:
+- technical-screen
+- behavioral-interview
+- take-home-assignment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

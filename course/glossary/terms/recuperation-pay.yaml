@@ -1,0 +1,24 @@
+id: recuperation-pay
+en: Recuperation pay (Dmei Havra'a)
+he: דמי הבראה
+kind: term
+domains:
+- hi-tech-career
+- finance
+tier: 2
+icon: null
+aliases:
+- dmei havraa
+- הבראה
+short: תשלום שנתי שמגיע לעובדים בישראל בהתאם לוותק, ומחושב לפי מספר ימי הבראה כפול תעריף יומי שנקבע בצו הרחבה. בהייטק לעיתים הוא כלול בשכר הגלובלי, ולכן שואלים.
+long: null
+lessons:
+- m44-l5
+see:
+- total-compensation
+- gross-vs-net
+- offer-letter
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

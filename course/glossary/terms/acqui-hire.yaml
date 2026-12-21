@@ -1,0 +1,21 @@
+id: acqui-hire
+en: Acqui-hire
+he: רכישה לצורך גיוס צוות
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases: []
+short: רכישה שמטרתה העיקרית היא לקבל את הצוות ולא את המוצר. המוצר לרוב נסגר, והעובדים מקבלים הצעות שימור במקום תמורה על מניות.
+long: null
+lessons: []
+see:
+- acquisition
+- exit
+- startup
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

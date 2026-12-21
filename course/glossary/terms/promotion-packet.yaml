@@ -1,0 +1,24 @@
+id: promotion-packet
+en: Promotion packet
+he: תיק קידום
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- promo packet
+- promotion case
+short: 'מסמך שמסכם למה עובד ראוי לדרגה הבאה: השפעה, דוגמאות עם מספרים, משוב מעמיתים והשוואה לדרישות הדרגה. את רובו כותבים העובד ומנהלו יחד.'
+long: null
+lessons:
+- m18-l4
+see:
+- promotion
+- performance-review
+- career-ladder
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

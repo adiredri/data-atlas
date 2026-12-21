@@ -1,0 +1,22 @@
+id: secondary-sale
+en: Secondary sale
+he: מכירה שניונית של מניות
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases:
+- secondary
+short: מכירה של מניות קיימות, לרוב על ידי מייסדים ועובדים, לאחר סבב גיוס. החברה לא מקבלת כסף חדש, והמוכרים מקבלים נזילות לפני אקזיט.
+long: null
+lessons: []
+see:
+- exit
+- lock-up-period
+- equity-compensation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

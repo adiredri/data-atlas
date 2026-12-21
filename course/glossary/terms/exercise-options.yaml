@@ -1,0 +1,23 @@
+id: exercise-options
+en: Exercising options
+he: מימוש אופציות
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 2
+icon: null
+aliases:
+- exercise
+- options exercise
+short: ההחלטה לקנות בפועל את המניות לפי מחיר המימוש. מי שעוזב חברה מקבל בדרך כלל חלון זמן קצר לממש, וצריך לדעת מראש מה המחיר ומה המס.
+long: null
+lessons: []
+see:
+- strike-price
+- equity-compensation
+- section-102
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

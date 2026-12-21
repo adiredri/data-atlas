@@ -1,0 +1,25 @@
+id: backlog-refinement
+en: Backlog refinement
+he: ליטוש בקלוג
+kind: term
+domains:
+- hi-tech-career
+- product-management
+tier: 1
+icon: null
+aliases:
+- grooming
+- backlog grooming
+- refinement
+short: פגישה סדירה שבה הצוות מפרק משימות לגדלים סבירים, מבהיר את הדרישות ומעריך מאמץ, כדי שבתכנון הספרינט הבא אפשר יהיה לבחור משימות מוכנות.
+long: null
+lessons:
+- m41-l4
+see:
+- backlog
+- sprint-planning
+- definition-of-done
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

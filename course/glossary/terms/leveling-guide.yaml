@@ -1,0 +1,25 @@
+id: leveling-guide
+en: Leveling guide
+he: מדריך דרגות
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- level guide
+- levelling guide
+- engineering ladder
+short: 'מסמך שמתאר לכל דרגה מה מצפים ממנה: היקף העבודה, עצמאות, השפעה ויכולת הובלה. הוא מאפשר לקבוע שכר וקידום בצורה עקבית.'
+long: null
+lessons:
+- m18-l4
+see:
+- career-ladder
+- promotion
+- performance-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

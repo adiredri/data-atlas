@@ -1,0 +1,21 @@
+id: down-round
+en: Down round
+he: סבב במחיר נמוך
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases: []
+short: סבב גיוס שבו שווי החברה נמוך מהשווי בסבב הקודם. זה קורה כשהצמיחה איטית מהצפוי או כשהשוק מתקרר, ופוגע במחירי המימוש של אופציות שהוענקו קודם.
+long: null
+lessons: []
+see:
+- funding-round
+- startup
+- burn-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

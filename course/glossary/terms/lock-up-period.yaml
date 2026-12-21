@@ -1,0 +1,22 @@
+id: lock-up-period
+en: Lock-up period
+he: תקופת חסימה (Lock-up)
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases:
+- lockup
+short: תקופה שבה אסור למכור מניות, בדרך כלל אחרי הנפקה (למשל 180 יום), או אחרי מענק לפי סעיף 102. מטרתה למנוע שהעובדים והמשקיעים ימכרו בבת אחת.
+long: null
+lessons: []
+see:
+- exit
+- secondary-sale
+- section-102
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

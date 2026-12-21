@@ -1,0 +1,24 @@
+id: scope-and-impact
+en: Scope and impact
+he: היקף והשפעה
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- scope
+- impact
+short: 'שתי שאלות שקובעות רמה בהייטק: כמה גדול התחום שעליו עובדים (תכנית, צוות, כמה צוותים), ומה ההשפעה בפועל על העסק, על הלקוחות או על העמיתים.'
+long: null
+lessons:
+- m41-l6
+see:
+- leveling-guide
+- promotion-packet
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

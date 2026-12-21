@@ -1,0 +1,24 @@
+id: notice-period
+en: Notice period
+he: הודעה מוקדמת
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 1
+icon: null
+aliases:
+- notice
+- prior notice
+short: הזמן שבין ההודעה על סיום העבודה ליום האחרון, וחל על עובד ועל מעסיק כאחד. לפי חוק הודעה מוקדמת לפיטורים ולהתפטרות, לעובד חודשי מגיע יום לכל חודש עבודה בששת החודשים הראשונים, אחר כך יותר, ואחרי שנה חודש. בחוזים של בכירים התקופה ארוכה יותר, ולכן קוראים את החוזה.
+long: null
+lessons:
+- m44-l5
+see:
+- probation-period
+- garden-leave
+- severance-pay
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

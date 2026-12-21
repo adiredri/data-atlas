@@ -1,0 +1,24 @@
+id: async-communication
+en: Asynchronous communication
+he: תקשורת א-סינכרונית
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- async
+- asynchronous
+short: 'תקשורת שלא דורשת תגובה מיידית: מסמכים, הערות, הודעות מסודרות. מאפשרת לעבוד באזורי זמן שונים ולחשוב לפני שעונים, אבל דורשת לכתוב בבהירות.'
+long: null
+lessons:
+- m41-l4
+see:
+- remote-work
+- hybrid-work
+- design-doc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

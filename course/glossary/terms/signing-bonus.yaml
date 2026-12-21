@@ -1,0 +1,23 @@
+id: signing-bonus
+en: Signing bonus
+he: בונוס חתימה
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 3
+icon: null
+aliases:
+- sign-on bonus
+short: תשלום חד-פעמי למי שמסכים להצטרף. משמש כדי לפצות על בונוס שמפסידים בחברה הקודמת, ולרוב מגיע עם סעיף שמחייב להחזיר אותו אם עוזבים תוך זמן קצר.
+long: null
+lessons:
+- m44-l5
+see:
+- total-compensation
+- offer-letter
+- notice-period
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
