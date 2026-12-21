@@ -1,0 +1,26 @@
+id: github-organization
+en: GitHub organization
+he: ארגון ב-GitHub
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- GitHub org
+- organization
+- github_organization
+- ארגון GitHub
+short: חשבון משותף ב-GitHub שמחזיק מאגרים ומנהל אנשים בצוותים, עם בעלים (owners), הרשאות ברירת מחדל ומדיניות אחידה. בניגוד לחשבון אישי, הבעלות היא של הארגון ולא של אדם.
+long: null
+lessons:
+- m55-l1
+see:
+- github
+- github-team
+- repository-roles
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

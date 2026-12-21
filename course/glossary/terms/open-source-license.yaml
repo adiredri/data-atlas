@@ -1,0 +1,28 @@
+id: open-source-license
+en: Open-source license
+he: רישיון קוד פתוח
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- license
+- MIT
+- Apache-2.0
+- GPL
+- SPDX
+- open_source_license
+- רישיון
+- רישיון קוד פתוח
+short: 'רישיון שמגדיר מה מותר לעשות עם קוד. בלי רישיון כל הזכויות שמורות. MIT ו-Apache-2.0 מתירניים, ו-GPL הוא copyleft: נגזרות מופצות חייבות להישאר פתוחות.'
+long: null
+lessons:
+- m55-l9
+see:
+- github-release
+- github
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
