@@ -1,0 +1,49 @@
+id: git-035
+lang: git
+title_he: שכחתי קובץ בקומיט ויש טעות בהודעה
+difficulty: easy
+topics:
+- commit
+- staging-area
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "Commissions" > README.md
+  git add README.md
+  git commit -m "Start"
+  echo "rate = 0.05" > calc.py
+  git add calc.py
+  git commit -m "Add rate calcualtion"
+  echo "def test_rate(): pass" > test_calc.py
+prompt: הקומיט האחרון (`Add rate calcualtion`) כולל את `calc.py` בלבד, ושכחתם להוסיף את `test_calc.py`. בנוסף, יש בהודעה טעות כתיב. תקנו את הקומיט האחרון כך שיכלול את שני הקבצים ויקבל את ההודעה `Add rate calculation`, בלי ליצור קומיט נוסף.
+hints:
+- קודם הוסיפו את הקובץ החסר ל-staging.
+- '`git commit --amend` מחליף את הקומיט האחרון.'
+- עם `-m` נותנים הודעה חדשה.
+solution: |
+  git add test_calc.py
+  git commit --amend -m "Add rate calculation"
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Add rate calculation
+  - Start
+  hint_he: צריך שיהיו שני קומיטים בלבד, והאחרון בהודעה המתוקנת.
+- type: file
+  path: test_calc.py
+  at: head
+  hint_he: test_calc.py צריך להיות בקומיט האחרון.
+- type: clean
+  hint_he: לא אמורים להישאר קבצים לא שמורים.
+explanation: '`--amend` לא "עורך" קומיט: הוא יוצר קומיט חדש במקום הישן, עם אותו הורה, ומזיז את הענף. לכן המזהה משתנה, ומי שכבר משך את הקומיט הישן יצטרך להתמודד עם זה. עושים את זה רק לפני ששיתפתם.'
+lessons:
+- m56-l2
+verified: '2026-12-21'
+status: ready

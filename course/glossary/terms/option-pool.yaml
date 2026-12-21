@@ -1,0 +1,28 @@
+id: option-pool
+en: Option pool
+he: מאגר אופציות
+kind: term
+domains:
+- funding
+tier: 3
+icon: null
+aliases:
+- option_pool
+- מאגר אופציות
+- ESOP pool
+- employee option pool
+short: חלק מהון החברה ששמור מראש להקצאת אופציות לעובדים עתידיים. בדרך כלל חלק מהגיוס מכוון להגדיל אותו, והוא מדלל את המייסדים.
+long: null
+lessons: []
+see:
+- cap-table
+- equity-compensation
+- dilution
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) ו**נועה שפירא** (CFO) הכינו תכנית תמריצים שמפרישה מאגר של 120 אלף אופציות לגיוס מהנדסי דאטה בשנה הקרובה. הן בדקו כמה אחוזים מההון זה מייצג, כדי שהדירקטוריון יאשר.'
+example_cast:
+- hila-peretz
+- noa-shapira

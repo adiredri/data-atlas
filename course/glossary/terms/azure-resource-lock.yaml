@@ -1,0 +1,29 @@
+id: azure-resource-lock
+en: Azure resource lock
+he: נעילת משאב ב-Azure
+kind: term
+domains:
+- corporate-governance
+- cloud
+tier: 3
+icon: null
+aliases:
+- azure_resource_lock
+- resource lock
+- CanNotDelete
+short: 'נעילה על משאב, קבוצה או מנוי ב-Azure: CanNotDelete מונעת מחיקה, ו-ReadOnly מונעת גם שינוי. היא חלה גם על בעלי הרשאת Owner.'
+long: null
+lessons:
+- m78-l1
+see:
+- resource-group
+- azure-policy
+- rbac
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי שמישהו כמעט מחק את חשבון האחסון של ה-lakehouse בניקוי סביבה, **איתן קורן** (מהנדס פלטפורמה) הוסיף עליו נעילת `CanNotDelete`. **דניאל עופר** (DevOps) בדק בתחקיר שניסיון מחיקה מהפורטל נכשל גם עם הרשאת Owner, והאירוע נסגר בלי איבוד נתונים.
+example_cast:
+- eitan-koren
+- daniel-ofer

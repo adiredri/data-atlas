@@ -23,7 +23,7 @@ Each thread of the content2 release may create only the glossary terms listed in
 | Group | Files | Terms |
 |---|---|---|
 | TPM academy (m73-m76, role pages) | T1 45, T2 23, T3 21, T4 11, T5 6, T6 5 | 111 |
-| Cloud and DevOps (m77-m80, simulator, role pages) | Q1 21, Q2 27, Q3 21, Q4 24, Q5 4, Q6 5 | 102 |
+| Cloud and DevOps (m77-m80, simulator, role pages) | Q1 21, Q2 27, Q3 21, Q4 24, Q5 4, Q6 2 | 99 |
 
 Threads: T1 m73 lessons 1-5, T2 m73 lessons 6-10, T3 m74, T4 m75 (20 templates), T5 m76 (12 cases), T6 TPM role pages, interview round and leftovers; Q1 m77, Q2 m78, Q3 m79, Q4 m80, Q5 cloud simulator, Q6 cloud and DevOps role pages and leftovers.
 
@@ -102,3 +102,6 @@ Candidates that already exist or are claimed by another thread. A lesson thread 
 | Q4 | on-call-rotation | on-call |
 | Q4 | capacity-planning | capacity-planning |
 | Q6 | platform-engineer | platform-engineer |
+| Q6 | devops-engineer | devops-sre (alias) |
+| Q6 | site-reliability-engineer | devops-sre (alias) |
+| Q6 | finops-practitioner | finops (alias) |

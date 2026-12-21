@@ -158,19 +158,20 @@ function pickMessage(c: Commit, revert: boolean): string {
 }
 
 /** Applies one commit onto HEAD. Returns the printed text; sets r.op when it stops on a conflict. */
-function applyOne(c: Ctx, id: string, revert: boolean, mainline: number, queue: string[], noCommit: boolean): { out: string; stopped: boolean } {
+function applyOne(c: Ctx, id: string, revert: boolean, mainline: number, queue: string[], noCommit: boolean, carry = false): { out: string; stopped: boolean } {
   const r = c.r;
   const cm = commitOf(r, id);
   if (cm.parents.length > 1 && !mainline) throw new GitError(`error: commit ${id} is a merge but no -m option was given.\nfatal: ${revert ? 'revert' : 'cherry-pick'} failed`);
   const parent = cm.parents[(mainline || 1) - 1] ?? null;
   const parentTree = treeOf(r, parent);
   const head = needHead(r);
-  const ours = treeOf(r, head);
+  // after a `-n` pick or revert of the same command, the changes made so far are in the index and count as "ours"
+  const ours = carry ? { ...r.index } : treeOf(r, head);
   const base = revert ? cm.tree : parentTree;
   const theirs = revert ? parentTree : cm.tree;
   const label = revert ? `parent of ${short(id)} (${subject(cm)})` : `${short(id)} (${subject(cm)})`;
   const merged = mergeTrees(base, ours, theirs, { ours: 'HEAD', theirs: label });
-  assertNoLocalChanges(r, ours, changedPaths(ours, merged.tree), revert ? 'revert' : 'cherry-pick', merged.tree);
+  if (!carry) assertNoLocalChanges(r, ours, changedPaths(ours, merged.tree), revert ? 'revert' : 'cherry-pick', merged.tree);
   applyMerge(r, ours, merged);
   const message = pickMessage(cm, revert);
   const conflictPaths = Object.keys(merged.conflicts);
@@ -207,7 +208,7 @@ export function pickMany(c: Ctx, ids: string[], o: { revert: boolean; mainline: 
 function runQueue(c: Ctx, ids: string[], o: { revert: boolean; mainline: number; noCommit: boolean }): string {
   const out: string[] = [];
   for (let i = 0; i < ids.length; i++) {
-    const res = applyOne(c, ids[i] as string, o.revert, o.mainline, ids.slice(i + 1), o.noCommit);
+    const res = applyOne(c, ids[i] as string, o.revert, o.mainline, ids.slice(i + 1), o.noCommit, o.noCommit && i > 0);
     if (res.out) out.push(res.out);
     if (res.stopped) break;
   }

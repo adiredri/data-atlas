@@ -1,0 +1,28 @@
+id: first-contact-resolution-rate
+en: First contact resolution rate
+he: שיעור פתרון בפנייה ראשונה
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- first_contact_resolution_rate
+- FCR
+- שיעור פתרון בפנייה ראשונה
+- first contact resolution
+short: אחוז הפניות שנפתרו כבר בפנייה הראשונה של הלקוח, בלי הפניות חוזרות או העברות. מדד מרכזי באיכות שירות.
+long: null
+lessons: []
+see:
+- csat
+- ces
+- cost-per-claim
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בחודש האחרון נפתרו 71% מהפניות של סוכנים על חישוב עמלה בפנייה אחת. **הילה פרידמן** (Support Agent) ו**גלי צור** (QA Engineer) הוסיפו למאגר הידע שלושה מדריכים, והמדד עלה ל-78%.
+example_cast:
+- hila-friedman
+- gali-tzur

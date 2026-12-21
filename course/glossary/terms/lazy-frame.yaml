@@ -1,0 +1,32 @@
+id: lazy-frame
+en: LazyFrame
+he: LazyFrame
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- lazyframe
+- pl.LazyFrame
+- polars lazy
+- lazy_frame
+- מסגרת עצלה
+short: אובייקט ב-Polars שמחזיק תוכנית שאילתה ולא נתונים. החישוב קורה רק ב-`collect()` או ב-`sink_*`, אחרי
+  שהמנוע ביצע אופטימיזציה לכל התוכנית.
+long: library/lazy-frame.md
+example: '**הדס לוין** (מהנדסת דאטה) החליפה בדוח הלילי את `read_parquet` ב-`scan_parquet`, עם `filter` על `pay_period` ו-`collect()` אחד בסוף. בסטנד-אפ היומי היא סיפרה שהקריאה ירדה מכל קובץ התשלומים לחודש אחד, ושטעות בשם עמודה התגלתה רק ב-`collect()` ולא בשורת ה-`filter`.'
+example_cast:
+- hadas-levin
+lessons:
+- m37-l3
+see:
+- polars
+- lazy-evaluation
+- query-plan
+- predicate-pushdown
+- projection-pushdown
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

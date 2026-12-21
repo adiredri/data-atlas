@@ -1,0 +1,27 @@
+id: goodwill
+en: Goodwill
+he: מוניטין (גודוויל)
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- מוניטין
+- מוניטין (גודוויל)
+- purchased goodwill
+short: ההפרש בין מחיר הרכישה של חברה לשווי ההוגן של נכסיה המזוהים. נרשם כנכס במאזן של הרוכש ובודקים אותו מדי שנה לירידת ערך.
+long: null
+lessons: []
+see:
+- amortization
+- balance-sheet
+- acquisition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי רכישת סוכנות בעלות של 9 מיליון ₪ שנכסיה המזוהים שווים 6 מיליון ₪, נרשמו 3 מיליון ₪ מוניטין במאזן. **נועה שפירא** (CFO) הסבירה ל**אדיר** (CEO) שאם הסוכנות לא תעמוד ביעדים, יידרשו לרשום ירידת ערך.
+example_cast:
+- noa-shapira
+- adir

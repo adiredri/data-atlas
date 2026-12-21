@@ -1,0 +1,27 @@
+id: time-value-of-money
+en: Time value of money
+he: ערך הזמן של הכסף
+kind: term
+domains:
+- finance
+tier: 1
+icon: null
+aliases:
+- time_value_of_money
+- ערך הזמן של הכסף
+- TVM
+short: העיקרון ששקל היום שווה יותר משקל בעוד שנה, כי אפשר להשקיע אותו או כי יש סיכון שלא יתקבל. הבסיס לכל חישובי ההיוון.
+long: null
+lessons: []
+see:
+- npv
+- discounted-cash-flow
+- payback-period
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'סוכן ביקש לקבל את עמלות השנה מראש בתשלום אחד, ו**קרן חזן** (חשבת עמלות) העבירה את השאלה ל**נועה שפירא** (CFO). נועה הסבירה ששקל שיוצא היום עולה לחברה יותר משקל שיוצא לאורך השנה, ולכן הסכימה רק בהנחה: 100 אלף ₪ שהיו משולמים בהדרגה יהוונו לכ-94 אלף ₪ אם ישולמו מראש.'
+example_cast:
+- keren-hazan
+- noa-shapira

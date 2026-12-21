@@ -1,0 +1,28 @@
+id: discounted-cash-flow
+en: Discounted cash flow (DCF)
+he: תזרים מזומנים מהוון (DCF)
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- DCF
+- discounted cash flow
+- תזרים מהוון
+- היוון תזרימים
+short: שיטת הערכה שמחשבת מה שווה נכס או חברה היום לפי תזרימי המזומנים הצפויים שלו, מהוונים בשיעור שמשקף את הסיכון. הבסיס ל-NPV ולהערכות שווי.
+long: null
+lessons: []
+see:
+- npv
+- wacc
+- valuation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כדי להעריך אם לרכוש סוכנות קטנה, בנתה **רותם אשכנזי** (FP&A) מודל DCF על בסיס העמלות ההיסטוריות שלה, עם תחזית נטישה של 8% בשנה. **נועה שפירא** (CFO) ביקשה לראות את הרגישות לשיעור ההיוון לפני שהמספר ילך לדירקטוריון.
+example_cast:
+- rotem-ashkenazi
+- noa-shapira

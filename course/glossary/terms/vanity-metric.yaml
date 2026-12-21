@@ -1,0 +1,26 @@
+id: vanity-metric
+en: Vanity metric
+he: מדד ראווה
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- vanity_metric
+- מדד ראווה
+- מדד יהירות
+short: מדד שנראה טוב ועולה בקלות, אבל לא קושר להחלטות או לתוצאות עסקיות, כמו מספר הצפיות. מסוכן כי הוא מעודד לשפר את המספר ולא את העסק.
+long: null
+lessons: []
+see:
+- goodharts-law
+- north-star-metric
+- metric-definition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בדשבורד של הפורטל הופיע מספר ההתחברויות החודשי, שעלה ב-40%. **מאיה אורן** (Data Analyst) הוכיחה שהוא נובע מעוגיות שנמחקות, והציעה להחליפו במספר הסוכנים שפתחו דוח.
+example_cast:
+- maya-oren

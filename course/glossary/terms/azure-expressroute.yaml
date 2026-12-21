@@ -1,0 +1,27 @@
+id: azure-expressroute
+en: Azure ExpressRoute
+he: Azure ExpressRoute
+kind: tool
+domains:
+- cloud
+tier: 3
+icon: null
+aliases:
+- azure_expressroute
+- ExpressRoute
+short: 'קו פרטי ייעודי בין הרשת של הארגון ל-Azure דרך ספק קישוריות, שאינו עובר באינטרנט הציבורי. מקבילות: AWS Direct Connect ו-GCP Cloud Interconnect. חלופה זולה יותר היא VPN.'
+long: null
+lessons:
+- m78-l3
+see:
+- vpn-gateway
+- azure-virtual-network
+- vpc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**חגית ניסים** (מנהלת IT) בדקה אם צריך ExpressRoute כדי לחבר את מרכז הנתונים של מערכת העמלות הישנה ל-Azure. **איתן קורן** (מהנדס פלטפורמה) הראה שהנפח היומי הוא 12 ג׳יגה-בייט בלבד, והציע להסתפק ב-VPN עד שהנפח יגדל.'
+example_cast:
+- hagit-nissim
+- eitan-koren

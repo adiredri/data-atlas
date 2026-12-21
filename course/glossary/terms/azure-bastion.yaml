@@ -1,0 +1,27 @@
+id: azure-bastion
+en: Azure Bastion
+he: Azure Bastion
+kind: tool
+domains:
+- security
+- cloud
+tier: 3
+icon: null
+aliases:
+- azure_bastion
+short: 'שירות מנוהל של Azure לחיבור RDP ו-SSH למכונות וירטואליות דרך הדפדפן, בלי כתובת ציבורית ובלי לפתוח פורט ניהול לאינטרנט. מקבילות: AWS Systems Manager Session Manager ו-GCP IAP TCP forwarding.'
+long: null
+lessons:
+- m78-l3
+see:
+- bastion-host
+- azure-virtual-machines
+- azure-virtual-network
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שגיא אמסלם** (Helpdesk) היה צריך להתחבר פעם בחודש למכונת Windows של כלי הדיווח. **אדי וקנין** (מהנדס אבטחה) קבע שבמקום פורט RDP פתוח ההתחברות תהיה דרך Azure Bastion מהדפדפן, עם כניסת Entra ויומן ביקורת.'
+example_cast:
+- sagi-amsalem
+- adi-vaknin

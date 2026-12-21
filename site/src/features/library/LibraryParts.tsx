@@ -70,8 +70,9 @@ export function LibraryRail({
   activeExtra,
   onSubmitQuery,
 }: {
-  query: string;
-  onQuery: (q: string) => void;
+  /** the search box on top of the rail; leave both out when the page has its own (the library's filter bar) */
+  query?: string;
+  onQuery?: (q: string) => void;
   categories: CategoryRow[];
   activeId: string;
   onPick: (id: string) => void;
@@ -153,19 +154,21 @@ export function LibraryRail({
       ) : null}
       <div className={cn('scroll-start min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain', collapsed && 'lg:hidden')}>
         <div className="ism-fade grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-2 p-2">
-          <form role="search" onSubmit={(e) => (e.preventDefault(), onSubmitQuery?.())} className="grid">
-          <label className="focus-ring-within flex h-9 items-center gap-1.5 rounded-md bg-fill px-2.5 text-sm text-t2">
-            <Search aria-hidden="true" className="size-4 shrink-0" />
-            <span className="sr-only">חיפוש במילון</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => onQuery(e.target.value)}
-              placeholder="חיפוש בספרייה"
-              className="min-w-0 flex-1 border-0 bg-transparent text-sm text-t1 outline-none placeholder:text-t3"
-            />
-          </label>
-          </form>
+          {onQuery && (
+            <form role="search" onSubmit={(e) => (e.preventDefault(), onSubmitQuery?.())} className="grid">
+              <label className="focus-ring-within flex h-9 items-center gap-1.5 rounded-md bg-fill px-2.5 text-sm text-t2">
+                <Search aria-hidden="true" className="size-4 shrink-0" />
+                <span className="sr-only">חיפוש במילון</span>
+                <input
+                  type="search"
+                  value={query ?? ''}
+                  onChange={(e) => onQuery(e.target.value)}
+                  placeholder="חיפוש בספרייה"
+                  className="min-w-0 flex-1 border-0 bg-transparent text-sm text-t1 outline-none placeholder:text-t3"
+                />
+              </label>
+            </form>
+          )}
           <h2 className="m-0 mt-2 px-2 text-xs font-semibold text-t2">מילון</h2>
           <ul className="piano-list m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0">
             {categories.map((c, i) => {

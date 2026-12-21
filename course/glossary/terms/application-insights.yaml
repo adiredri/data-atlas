@@ -1,0 +1,29 @@
+id: application-insights
+en: Application Insights
+he: Application Insights
+kind: tool
+domains:
+- cloud
+- devops
+tier: 2
+icon: null
+aliases:
+- application_insights
+- App Insights
+short: 'חלק מ-Azure Monitor שמנטר יישומים: זמני תגובה, שגיאות, תלויות ועקבות בין שירותים. הגרסה הנוכחית שומרת את הנתונים ב-Log Analytics workspace.'
+long: null
+lessons:
+- m78-l7
+see:
+- azure-monitor
+- log-analytics-workspace
+- application-performance-monitoring
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ברק יוסף** (מהנדס frontend) הוסיף Application Insights לפורטל הסוכנים וגילה שדף הדוחות איטי רק לסוכנים בדרום. **דניאל עופר** (DevOps) הראה בעקבות הבקשה שהקריאה ל-API של התשלומים לוקחת 4 שניות, והטיפול עבר ל**ליהי פלד** (מהנדסת backend).'
+example_cast:
+- barak-yosef
+- daniel-ofer
+- lihi-peled

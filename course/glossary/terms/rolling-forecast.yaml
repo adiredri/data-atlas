@@ -1,0 +1,26 @@
+id: rolling-forecast
+en: Rolling forecast
+he: תחזית מתגלגלת
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- rolling_forecast
+- תחזית מתגלגלת
+- continuous forecast
+short: תחזית שמתעדכנת כל חודש או רבעון ונשארת תמיד באורך קבוע קדימה (לדוגמה 12 חודשים), במקום תחזית שנתית אחת שמתיישנת.
+long: null
+lessons: []
+see:
+- forecast
+- forecast-vs-budget
+- variance-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רותם אשכנזי** (FP&A) מעדכנת בכל תחילת חודש תחזית של 12 חודשים קדימה, ומזינה אותה מהטבלה `agent_commission_summary`. כשהמכירות של רבעון שני חרגו ב-7%, התחזית התגלגלה מיד וה-QBR הציג מספרים חדשים, בלי לחכות לתקציב של השנה הבאה.'
+example_cast:
+- rotem-ashkenazi

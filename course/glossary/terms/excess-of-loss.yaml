@@ -1,0 +1,28 @@
+id: excess-of-loss
+en: Excess of loss
+he: עודף נזק (Excess of Loss)
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- excess_of_loss
+- XoL
+- עודף נזק
+- עודף נזק (Excess of Loss)
+- non-proportional reinsurance
+short: ביטוח משנה שבו מבטחת המשנה משלמת רק את החלק של תביעה (או צבר תביעות) שעולה על סכום שנקבע, עד תקרה. מגן מפני תביעות גדולות.
+long: null
+lessons: []
+see:
+- reinsurance-treaty
+- retention-limit
+- catastrophe-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ההסכם של החברה מכסה תביעה בודדת מעל 2 מיליון ₪ עד 10 מיליון. כשהתקבלה תביעה של 3.4 מיליון, החברה שילמה 2 מיליון ומבטחת המשנה 1.4, ו**קרן חזן** (חשבת עמלות) רשמה את ההחזר המצופה.
+example_cast:
+- keren-hazan

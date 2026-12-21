@@ -1,0 +1,53 @@
+id: git-060
+lang: git
+title_he: ניקוי מאגר בלי לאבד את הטיוטה
+difficulty: hard
+topics:
+- git-garbage-collection
+- reflog
+interview: false
+roles:
+- engineer
+- platform
+- architect
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  echo "half done" > fix.py
+  git add fix.py
+  git commit -m "Draft fix"
+  git reset --hard HEAD~1
+prompt: 'רוצים לנקות את המאגר מקומיטים שאין להם מצביע, אבל הקומיט `Draft fix` (שאיפסתם ממנו) עדיין נחוץ. תנו לו תג `keep-draft`, ואז סיימו את הניקוי המלא: מחיקת רשומות reflog (`git reflog expire --expire=now --expire-unreachable=now --all`) ו-`git gc --prune=now`. בסוף התג חייב להצביע על קומיט שקיים.'
+hints:
+- 'קודם תג, אחר כך ניקוי: אחרי הניקוי כבר אי אפשר להציל.'
+- 'הפקודה: `git tag keep-draft HEAD@{1}`.'
+- אז שתי פקודות הניקוי.
+solution: |
+  git tag keep-draft HEAD@{1}
+  git reflog expire --expire=now --expire-unreachable=now --all
+  git gc --prune=now
+git_checks:
+- type: tag
+  name: keep-draft
+  points_to: Draft fix
+  hint_he: התג צריך להצביע על Draft fix, והקומיט צריך לשרוד את הניקוי.
+- type: used
+  command: gc --prune=now
+  hint_he: צריך להריץ gc --prune=now.
+- type: used
+  command: reflog expire
+  hint_he: צריך לנקות גם את ה-reflog.
+- type: log
+  ref: main
+  messages:
+  - Start
+  hint_he: main לא אמור להשתנות.
+explanation: 'ל-`gc` יש שתי שכבות הגנה: ה-reflog (שמחזיק קומיטים שהיו נגישים) וחלון הזמן של `prune` (שבועיים). מי שמוחק את שתיהן יחד מאבד לצמיתות כל מה שאין לו שם. תג או ענף הם הדרך היחידה להבטיח ששרד.'
+lessons:
+- m56-l6
+verified: '2026-12-21'
+status: ready

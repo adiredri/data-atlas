@@ -1,0 +1,30 @@
+id: azure-private-link
+en: Azure Private Link
+he: Azure Private Link
+kind: tool
+domains:
+- security
+- cloud
+tier: 2
+icon: null
+aliases:
+- azure_private_link
+- Private Link
+short: 'שירות ב-Azure שנותן למשאב PaaS, כמו חשבון אחסון או Key Vault, כתובת פרטית בתוך ה-VNet, כך שהתעבורה אליו לא יוצאת לאינטרנט. מקבילות: AWS PrivateLink ו-GCP Private Service Connect.'
+long: null
+lessons:
+- m78-l3
+see:
+- private-endpoint
+- azure-virtual-network
+- storage-account
+- azure-key-vault
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יעל דיין** (CISO) דרשה שחשבון האחסון של ה-lakehouse לא יהיה נגיש מהאינטרנט. **איתן קורן** (מהנדס פלטפורמה) הוסיף private endpoint בתת-רשת הנתונים, ו**אדי וקנין** (מהנדס אבטחה) וידא בסריקה שהכתובת הציבורית של החשבון נחסמה.'
+example_cast:
+- yael-dayan
+- eitan-koren
+- adi-vaknin

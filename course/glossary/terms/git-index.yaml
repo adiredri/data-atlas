@@ -1,0 +1,29 @@
+id: git-index
+en: Git index
+he: האינדקס של Git
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- index
+- git index
+- האינדקס
+- staging index
+short: 'קובץ ב-`.git` שמחזיק את תמונת המצב שתיכנס לקומיט הבא: רשימת קבצים עם המזהים של התוכן שלהם. הוא האזור שבין עץ העבודה לבין הקומיט, ולכן קוראים לו גם staging area.'
+long: null
+lessons:
+- m56-l1
+see:
+- staging-area
+- git-blob
+- commit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גלי צור** (בודקת תוכנה) הריצה `git add -p` כדי להכניס לקומיט רק את הבדיקה החדשה ולא את שורת הדיבוג שהוסיפה. **מתן ברק** (מהנדס דאטה) הסביר ב-review שהאינדקס מחזיק גרסה אחת של הקובץ, ושהגרסה שבדיסק עדיין שונה ממנה.'
+example_cast:
+- gali-tzur
+- matan-barak

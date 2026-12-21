@@ -1,0 +1,29 @@
+id: azure-virtual-machines
+en: Azure Virtual Machines
+he: מכונות וירטואליות ב-Azure
+kind: tool
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- azure_virtual_machines
+- Azure VM
+short: 'שירות המכונות הווירטואליות של Azure (IaaS): בוחרים גודל, דיסק ומערכת הפעלה ואחראים לעדכונים. מקבילות: EC2 ב-AWS ו-Compute Engine ב-GCP.'
+long: null
+lessons:
+- m78-l5
+see:
+- virtual-machine
+- azure-app-service
+- azure-functions
+- rightsizing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גיל נחום** (מפתח BI) הסביר שהוא זקוק ל-Windows עם תוסף ישן שאין לו גרסה מנוהלת. **איתן קורן** (מהנדס פלטפורמה) הקים לו מכונה בגודל קטן עם כיבוי אוטומטי בלילה, ו**טלי רגב** (FinOps) הוסיפה לה תגית בעלים.'
+example_cast:
+- gil-nahum
+- eitan-koren
+- tali-regev

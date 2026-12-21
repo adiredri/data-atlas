@@ -1,0 +1,29 @@
+id: docker-image
+en: Docker image
+he: תמונת Docker (image)
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- image של Docker
+- container image
+- docker_image
+short: 'תבנית לקריאה בלבד שממנה מריצים קונטיינרים: אוסף שכבות וקובץ הגדרות, שמזוהה לפי digest של תוכנו. image אינו משתנה, ושינוי בו יוצר image חדש.'
+long: null
+lessons:
+- m59-l1
+see:
+- container
+- docker
+- image-layer
+- base-image
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) בנה ב-`docker/Dockerfile` image אחד עם Java 17, Python 3.11 ו-Spark, ו**מתן ברק** (מהנדס נתונים) הוריד אותו למחשב הנייד בבוקר שאחרי הסטנד-אפ היומי. הוא הריץ את `pytest tests/unit` וקיבל אותה תוצאה ירוקה כמו ב-CI, בלי להתקין Java בעצמו.'
+example_cast:
+- eitan-koren
+- matan-barak
