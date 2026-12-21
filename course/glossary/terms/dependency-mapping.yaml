@@ -1,0 +1,26 @@
+id: dependency-mapping
+en: Dependency mapping
+he: מיפוי תלויות
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- dependency map
+- dependency matrix
+- מפת תלויות
+short: ציור של מה תלוי במה בין משימות, צוותים, מערכות וספקים, עם בעלים ותאריך 'צריך עד' לכל תלות חיצונית.
+long: library/dependency-mapping.md
+lessons:
+- m57-l11
+see:
+- task-dependency
+- raid-log
+- escalation
+- critical-chain
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

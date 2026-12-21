@@ -1,0 +1,26 @@
+id: communication-plan
+en: Communication plan
+he: תוכנית תקשורת
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- comms plan
+- stakeholder communication plan
+- תוכנית תקשורת בפרויקט
+short: טבלה שמגדירה לכל קבוצת בעלי עניין מה מדווחים לה, באיזה ערוץ, באיזו תדירות, מי אחראי ואיך מקבלים משוב.
+long: library/communication-plan.md
+lessons:
+- m57-l12
+see:
+- stakeholder-map
+- status-report
+- steering-committee
+- raci
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

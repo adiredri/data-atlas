@@ -1,0 +1,26 @@
+id: reference-class-forecasting
+en: Reference class forecasting
+he: חיזוי לפי מחלקת ייחוס
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- outside view
+- המבט מבחוץ
+- planning fallacy mitigation
+short: שיטת חיזוי שמתחילה מהתפלגות התוצאות של פרויקטים דומים מהעבר (המבט מבחוץ) ורק אחר כך מתאימה לפרויקט הנוכחי. מצמצמת אופטימיות יתר.
+long: library/reference-class-forecasting.md
+lessons:
+- m57-l9
+see:
+- three-point-estimate
+- monte-carlo-forecast
+- cone-of-uncertainty
+- velocity
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

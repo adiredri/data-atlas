@@ -1,0 +1,27 @@
+id: roadmap-types
+en: Now-next-later roadmap
+he: מפת דרכים עכשיו-הבא-אחר כך
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- now next later
+- now-next-later
+- outcome roadmap
+- מפת דרכים בלי תאריכים
+short: 'מפת דרכים שמסדרת עבודה לפי רמת ודאות ולא לפי תאריכים: מה בביצוע (עכשיו), מה בתכנון (הבא) ומה כיוון בלבד (אחר כך).'
+long: library/roadmap-types.md
+lessons:
+- m57-l10
+see:
+- roadmap
+- okr
+- prioritization
+- milestone
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

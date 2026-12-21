@@ -1,0 +1,26 @@
+id: user-story-estimation
+en: Relative estimation
+he: אומדן יחסי
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- relative sizing
+- story point estimation
+- הערכה יחסית
+short: הערכת גודל של עבודה בהשוואה למשימה ידועה (עוגן) ולא בשעות. בדרך כלל בסולם פיבונאצ'י או במידות חולצה, ונמדדת בנקודות סיפור.
+long: library/user-story-estimation.md
+lessons:
+- m57-l9
+see:
+- story-points
+- t-shirt-sizing
+- planning-poker
+- velocity-forecast
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
