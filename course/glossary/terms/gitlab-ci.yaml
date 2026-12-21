@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'צוות של חברה שנרכשה מביא איתו GitLab CI עם קובץ `.gitlab-ci.yml`. **איתן קורן** (מהנדס פלטפורמה) מתרגם אותו בסקירת התכנון ל-GitHub Actions, כי הרעיון זהה: stages, jobs ובדיקות, וצריך רק להחליף את התחביר.'
+example_cast:
+- nadav-eshel
+- eitan-koren

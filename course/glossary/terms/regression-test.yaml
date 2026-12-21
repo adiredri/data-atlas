@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**קרן חזן** (חשבת עמלות) מצאה שסוכן עם פוליסה שבוטלה ביום ה-91 קיבל חיוב מלא, אף שחלון ה-chargeback הוא 90 יום. אחרי התיקון **גלי צור** (QA) הוסיפה בדיקת רגרסיה שנכשלת אם הבאג חוזר.'
+example_cast:
+- gali-tzur
+- keren-hazan

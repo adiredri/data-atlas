@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: '**נדב אשל** (מנהל הנדסה) התלונן שכל צוות חדש מבלה יומיים בהקמת סביבה. **איתן קורן** (מהנדס פלטפורמה) בנה פורטל פנימי שבו מפתח בוחר תבנית שירות, מקבל repo, CI וסביבת dev בלחיצות, ויכול לראות את מצב השירות שלו.'
+example_cast:
+- eitan-koren
+- nadav-eshel

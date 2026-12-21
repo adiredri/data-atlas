@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ברק יוסף** (מהנדס Frontend) בנה את מסך השוואת הסוכנים והסתיר אותו מאחורי דגל תכונה. **מיכל רון** (מנהלת מוצר) הדליקה אותו ל-10% מהמשתמשים בדמו לחברת ביטוח, וכשמצאו באג כיבתה אותו בדקה אחת בלי פריסה חדשה.'
+example_cast:
+- barak-yosef
+- michal-ron

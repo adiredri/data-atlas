@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: באמצע עבודה על טעינה מאחרת קיבלה **הדס לוין** (מהנדסת דאטה) תקלה דחופה בייצור. היא הריצה `git stash`, עברה לענף התיקון, ואחרי המיזוג של **מתן ברק** (מהנדס דאטה) החזירה את הקוד הלא גמור עם `git stash pop`.
+example_cast:
+- hadas-levin
+- matan-barak

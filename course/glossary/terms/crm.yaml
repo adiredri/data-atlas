@@ -20,3 +20,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**סיוון עמר** (Account executive) מעדכנת ב-CRM את הדרגה של סוכן מ-Silver ל-Gold אחרי שסגר מכסה. השינוי מגיע לדאטה כאירוע CDC, ו**מתן ברק** (מהנדס דאטה) רואה אותו ב-`dim_agent` עם `effective_start_date` חדש.'
+example_cast:
+- sivan-amar
+- matan-barak

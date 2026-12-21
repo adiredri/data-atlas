@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) שינתה שני קבצים, אבל רצתה לשמור commit רק על `silver_job.py`. היא הריצה `git add silver_job.py`, ו**רעות אלפסי** (Tech lead) הסבירה שרק מה שבאזור ההכנה ייכנס ל-commit הבא.'
+example_cast:
+- hadas-levin
+- reut-alfasi

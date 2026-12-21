@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: צוות הקצה האחורי של **נדב אשל** (מנהל הנדסה) כבר מגדיר בענן אחר את הרשתות שלו ב-CloudFormation. **איתן קורן** (מהנדס פלטפורמה) קרא את התבניות לפני סקירת התכנון כדי להבין מה אפשר ללמוד מהם בשביל ה-Terraform של Azure.
+example_cast:
+- eitan-koren
+- nadav-eshel
