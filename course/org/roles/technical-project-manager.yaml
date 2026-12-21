@@ -39,4 +39,5 @@ questions:
 - q: איך מדווחים שפרויקט טכני בסיכון בלי לעורר פאניקה?
   hint: עובדות, השפעה, אפשרויות ותוכנית תיקון עם מועד החלטה.
 repo_hint: 'בפרויקט: `resources/commissions_job.yml` מראה את התלויות בין המשימות, ו-ADR 0013 מתעד את התזמון.'
+term: technical-project-manager
 status: ready

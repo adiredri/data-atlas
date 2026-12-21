@@ -1,0 +1,26 @@
+id: vp-it-infrastructure
+en: VP IT infrastructure
+he: סגן נשיא לתשתיות IT
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל תשתיות
+short: 'אחראי על התשתית שמריצה את החברה: רשתות, שרתים, ענן, מחשבים ואבטחת תשתית. כשהתשתית נופלת, הכול נעצר, כולל צינור הדאטה.'
+long: null
+lessons:
+- m72-l11
+see:
+- cio
+- it-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ניסים בוזגלו** (סגן נשיא לתשתיות) תיאם חלון תחזוקה ברשת ביום חמישי. **דניאל עופר** (DevOps) ראה שהוא חופף לריצת 20:00, והחלון הוזז ל-22:00 אחרי שהנתונים כבר נטענו.'
+example_cast:
+- nissim-buzaglo
+- daniel-ofer

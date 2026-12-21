@@ -1,0 +1,27 @@
+id: vp-people
+en: VP people
+he: סגן נשיא לאנשים ותרבות
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- VP HR
+short: 'מוביל את צוות ה-HR התפעולי: גיוס, שכר, קליטה ותקשורת עובדים. אחראי שתהליכי האנשים פועלים מהראיון הראשון ועד היציאה.'
+long: null
+lessons:
+- m72-l11
+see:
+- chro
+- attrition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טל מימון** (סגנית נשיא לאנשים) ביקשה לוח אחד של כל המשרות הפתוחות. **הילה פרץ** (גיוס) מצאה ש-3 מהנדסי דאטה ממתינים לראיון טכני כבר שבועיים, ו**עידו מלכה** (ראש תחום דאטה) קבע להם חלון ראיונות קבוע.'
+example_cast:
+- tal-maimon
+- hila-peretz
+- ido-malka

@@ -1,0 +1,27 @@
+id: vp-customer-service
+en: VP customer service
+he: סגן נשיא לשירות לקוחות
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל שירות
+short: 'מוביל את מוקדי השירות והתמיכה לסוכנים וללקוחות: זמני מענה, איכות ופתרון בפנייה הראשונה. עומד בקו הראשון של כל בעיית נתונים שמגיעה לאנשים.'
+long: null
+lessons:
+- m72-l11
+see:
+- chief-customer-officer
+- support-agent
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דפנה אלבז** (סגנית נשיא לשירות) ראתה ש-30 אחוז מהפניות בשבוע התשלום הן על עמלה קטנה מהצפוי. **הילה פרידמן** (נציגת תמיכה) ביקשה להציג בדף הסוכן את סיבת הקיזוז, ו**קרן חזן** (חשבת עמלות) אישרה אילו קודים מותר להציג.'
+example_cast:
+- dafna-elbaz
+- hila-friedman
+- keren-hazan

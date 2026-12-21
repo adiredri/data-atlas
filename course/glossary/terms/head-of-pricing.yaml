@@ -1,0 +1,29 @@
+id: head-of-pricing
+en: Head of pricing
+he: ראש תחום תמחור
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- ראשת תמחור
+- ראש/ת תמחור
+short: אחראי על מחירי הפרמיה ושיעורי העמלה, יחד עם האקטוארים והחיתום. מחפש מחיר שהוא גם תחרותי וגם רווחי.
+long: null
+lessons:
+- m72-l9
+see:
+- chief-actuary
+- chief-underwriting-officer
+- general-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מורן חיימוביץ** (ראשת תמחור) רצתה להעלות את שיעור עמלת החידוש ביחס לעמלת השנה הראשונה, שעומד היום על 50 אחוז. **הדס לוין** (מהנדסת דאטה) הריצה את התרחיש על שנת פוליסות אחת, ו**אורית גרוס** (אקטוארית ראשית) ביקשה לראות את ההשפעה על כל דרג סוכנים לפני אישור.'
+example_cast:
+- moran-haimovich
+- hadas-levin
+- orit-gross

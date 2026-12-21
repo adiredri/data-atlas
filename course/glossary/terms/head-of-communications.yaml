@@ -1,0 +1,27 @@
+id: head-of-communications
+en: Head of communications
+he: ראש תחום תקשורת ויחסי ציבור
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- ראשת תקשורת
+- ראש/ת תקשורת
+short: 'אחראי על המסרים של החברה כלפי חוץ ופנים: עיתונות, משבר, תקשורת עובדים ומותג. באירוע נתונים הוא מתרגם את העובדות לשפה שאנשים מבינים.'
+long: null
+lessons:
+- m72-l11
+see:
+- crisis-management
+- clo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי שתשלום עמלות התעכב ביום, **רוני אביטל** (ראשת תקשורת) ביקשה משפט ראשון עם עובדה מאומתת אחת. **דניאל עופר** (DevOps) אישר שהריצה של 20:00 הושלמה ב-23:40, וההודעה לסוכנים יצאה עם השעה הזו ולא עם הערכה.
+example_cast:
+- roni-avital
+- daniel-ofer
