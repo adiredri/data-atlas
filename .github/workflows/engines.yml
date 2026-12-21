@@ -10,6 +10,8 @@ on:
       - "site/src/platform/tutor/**"
       - "site/api/**"
       - "course/problems/git/**"
+      - "course/problems/python/**"
+      - "requirements-course-python.txt"
       - ".github/workflows/engines.yml"
   push:
     branches: [main]
@@ -18,6 +20,8 @@ on:
       - "site/src/platform/tutor/**"
       - "site/api/**"
       - "course/problems/git/**"
+      - "course/problems/python/**"
+      - "requirements-course-python.txt"
       - ".github/workflows/engines.yml"
 
 jobs:

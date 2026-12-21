@@ -13,6 +13,9 @@ const verdict = check(problem.check, res);     // { ok, kind, message_he }
 
 const py = createPythonEngine();               // nothing downloads until ready() or run()
 const out = await py.run('import pandas as pd\npd.DataFrame({"a": [1]})');   // out.table is checker-ready
+
+// PySpark (mini-Spark, ADR 0032): loads sqlframe + DuckDB on first use, gives the code a `spark` session
+await py.run('result = spark.range(3)', { spark: true, capture: { variable: 'result' } });
 ```
 
 Development
@@ -21,3 +24,8 @@ Development
   Pyodide for offline work. Wheels come from the Pyodide CDN at build time, or from `PYODIDE_WHEEL_CACHE`.
 - Workers (`workers/*.mjs`) are plain JS bundled by esbuild into static files; the page-side API is TypeScript
   with no runtime dependencies.
+- **mini-Spark** (`spark/`): `atlas_spark.py` is the whole engine (browser and content CI), `loader.mjs` starts it in a
+  Pyodide instance, `problems.test.ts` runs every `engine: spark` problem on real Pyodide (needs the Pyodide CDN and PyPI,
+  or `PYODIDE_INDEX_URL` + `SPARK_WHEEL_CACHE` offline). The pinned wheel pack (`assets.config.json`, `wheels`) is
+  downloaded by `prepare-assets` into `public/engines/wheels/`; `--skip spark` leaves it out. Authoring:
+  `course/AUTHORING-pyspark.md`.

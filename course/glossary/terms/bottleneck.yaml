@@ -11,7 +11,8 @@ aliases:
 - Constraint
 short: השלב בתהליך עם הקיבולת הנמוכה ביותר, שמגביל את התפוקה של כל התהליך. שיפור שלב אחר לא יעזור.
 long: null
-lessons: []
+lessons:
+- m67-l1
 see:
 - theory-of-constraints
 - value-stream-mapping

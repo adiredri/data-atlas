@@ -1,0 +1,112 @@
+id: infra-020
+lang: python
+title_he: 'ביטול קורוטינה: CancelledError וניקוי'
+difficulty: hard
+topics:
+- async-cancellation
+- coroutine
+- asyncio
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  import asyncio
+
+
+  class Checkpoint:
+      def __await__(self):
+          yield
+
+
+  logs = {}
+
+
+  async def sync_agents():
+      log = logs.setdefault("sync_agents", [])
+      try:
+          for i in range(1, 100):
+              await Checkpoint()
+      except asyncio.CancelledError:
+          log.append("rollback")
+          raise
+      finally:
+          log.append("closed connection")
+
+
+  async def quick():
+      logs.setdefault("quick", [])
+      await Checkpoint()
+      await Checkpoint()
+
+
+  async def stubborn():
+      log = logs.setdefault("stubborn", [])
+      while True:
+          try:
+              await Checkpoint()
+          except asyncio.CancelledError:
+              log.append("ignored cancel")
+starter: |
+  def run_with_budget(coro, max_steps):
+      # החזירו "finished", "cancelled" או "ignored-cancel"
+      ...
+python_epilogue: |
+  result = []
+  for name, factory, budget in [("sync_agents", sync_agents, 3), ("quick", quick, 10), ("stubborn", stubborn, 2)]:
+      status = run_with_budget(factory(), budget)
+      result.append({"coroutine": name, "status": status, "cleanup": "closed connection" in logs.get(name, [])})
+prompt: 'כתבו `run_with_budget(coro, max_steps)`: מריצים את הקורוטינה צעד אחר צעד עם `coro.send(None)`.
+  אם היא הסתיימה בתוך התקציב החזירו `"finished"`. אחרי `max_steps` צעדים מבטלים אותה עם `coro.throw(asyncio.CancelledError())`:
+  אם הביטול יצא החוצה מהקורוטינה החזירו `"cancelled"`. אם הקורוטינה בלעה אותו והמשיכה לרוץ, סגרו אותה
+  עם `coro.close()` והחזירו `"ignored-cancel"`.'
+hints:
+- לולאה שסופרת צעדים וקוראת ל-`coro.send(None)`. ב-`except StopIteration` מחזירים `"finished"`.
+- 'כשהתקציב נגמר: `try: coro.throw(asyncio.CancelledError())`. `except asyncio.CancelledError` אומר שהקורוטינה
+  שיתפה פעולה.'
+- 'אם `throw` חזרה בלי חריגה, הקורוטינה בלעה את הביטול וממשיכה לרוץ: קראו ל-`coro.close()` והחזירו `"ignored-cancel"`.'
+solution: |
+  def run_with_budget(coro, max_steps):
+      steps = 0
+      try:
+          while True:
+              coro.send(None)
+              steps += 1
+              if steps >= max_steps:
+                  try:
+                      coro.throw(asyncio.CancelledError())
+                  except asyncio.CancelledError:
+                      return "cancelled"
+                  coro.close()
+                  return "ignored-cancel"
+      except StopIteration:
+          return "finished"
+expected:
+  columns:
+  - coroutine
+  - status
+  - cleanup
+  rows:
+  - - sync_agents
+    - cancelled
+    - true
+  - - quick
+    - finished
+    - false
+  - - stubborn
+    - ignored-cancel
+    - false
+compare:
+  mode: ordered
+explanation: 'ביטול ב-asyncio הוא חריגה (`CancelledError`) שנזרקת בתוך הקורוטינה, בנקודת ה-`await` שבה
+  היא עומדת. לכן בלוק `finally` רץ וסוגר חיבורים, ו-`except CancelledError` מותר רק אם עושים בו `raise`
+  מחדש. קורוטינה שבולעת את הביטול (`stubborn`) לא נעצרת והופכת לבעיה: משימה שאי אפשר לעצור. `CancelledError`
+  יורשת מ-`BaseException` ולא מ-`Exception`, ולכן `except Exception` לא תופס אותה, וזה המקום הנכון לסיים
+  בו.'
+interviewer_checks: בודקים שהמועמד יודע שביטול הוא חריגה, שחובה לזרוק אותה שוב אחרי ניקוי, ומכיר את `asyncio.timeout`
+  ו-`TaskGroup` כמנגנונים שמבוססים עליה.
+lessons:
+- m38-l7
+verified: '2026-12-21'
+status: ready

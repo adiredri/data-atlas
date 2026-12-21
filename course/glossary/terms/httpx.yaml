@@ -1,0 +1,32 @@
+id: httpx
+en: httpx
+he: httpx
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- httpx client
+- httpx.Client
+- לקוח HTTP בפייתון
+short: ספריית HTTP מודרנית לפייתון עם ממשק סינכרוני ואסינכרוני אחד, `timeout` ברירת מחדל, קישור לחיבורים
+  (`Client`) ותמיכה בהדמיית שרת בבדיקות (`MockTransport`). המשך טבעי של `requests` לקוד חדש.
+long: null
+lessons:
+- m38-l4
+see:
+- http-pagination
+- tenacity
+- rest-api
+- timeout
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) כתב לקוח לשירות שערי המטבע של הכספים עם `httpx.Client(timeout=10)`
+  ו-`base_url`. **גלי צור** (בודקת תוכנה) כתבה בדיקות עם `MockTransport` שמחזירות 429 ו-503, ולכן אפשר
+  היה לבדוק את הטיפול בשגיאות בלי לפנות לשרת אמיתי.'
+example_cast:
+- matan-barak
+- gali-tzur

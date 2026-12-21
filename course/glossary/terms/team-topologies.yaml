@@ -15,6 +15,7 @@ short: 'ספר ורעיון שמתארים ארבעה סוגי צוותים: מ�
 long: null
 lessons:
 - m18-l3
+- m67-l5
 see:
 - data-mesh
 - head-of-data

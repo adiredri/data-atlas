@@ -1,0 +1,81 @@
+id: infra-019
+lang: python
+title_he: 'לולאת אירועים ביד: הרצה לסירוגין'
+difficulty: hard
+topics:
+- event-loop
+- coroutine
+- asyncio
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  from collections import deque
+
+
+  class Checkpoint:
+      """await Checkpoint() מחזיר את השליטה ללולאה, כמו await asyncio.sleep(0)."""
+
+      def __await__(self):
+          yield
+
+
+  log = []
+
+
+  async def worker(name, steps):
+      for i in range(1, steps + 1):
+          log.append(f"{name}:{i}")
+          await Checkpoint()
+      log.append(f"{name}:done")
+starter: |
+  def run_all(coros):
+      # מריצים כל קורוטינה עד ה-await הבא שלה, ועוברים לבאה בתור
+      ...
+python_epilogue: |
+  run_all([worker("fx", 2), worker("crm", 3), worker("pay", 1)])
+  result = log
+prompt: 'זו לולאת האירועים בקטן: קורוטינה היא אובייקט שאפשר להריץ עד ה-`await` הבא שלו ולחדש אחר כך. כתבו
+  `run_all(coros)` שמריצה את הקורוטינות בסבב: לוקחת אחת מראש התור, מריצה אותה צעד אחד עם `coro.send(None)`,
+  ואם היא עוד לא סיימה מחזירה אותה לסוף התור. קורוטינה שהסתיימה (`StopIteration`) יוצאת מהתור. השתמשו
+  ב-`deque`.'
+hints:
+- '`queue = deque(coros)` ולולאה `while queue:` שלוקחת `coro = queue.popleft()`.'
+- '`coro.send(None)` מריצה עד ה-`await Checkpoint()` הבא. כשהקורוטינה מסתיימת היא זורקת `StopIteration`.'
+- אם לא הייתה `StopIteration`, מחזירים את הקורוטינה ל-`queue.append(coro)`.
+solution: |
+  def run_all(coros):
+      queue = deque(coros)
+      while queue:
+          coro = queue.popleft()
+          try:
+              coro.send(None)
+          except StopIteration:
+              continue
+          queue.append(coro)
+expected:
+  columns:
+  - value
+  rows:
+  - - fx:1
+  - - crm:1
+  - - pay:1
+  - - fx:2
+  - - crm:2
+  - - pay:done
+  - - fx:done
+  - - crm:3
+  - - crm:done
+compare:
+  mode: ordered
+explanation: 'זה בדיוק מה שלולאת האירועים של asyncio עושה, בלי הרשת והטיימרים: ממשים סבב של קורוטינות,
+  וכל `await` שמחזיר שליטה הוא נקודת מעבר. הפלט מראה ששלוש העבודות מתקדמות לסירוגין בתהליכון אחד, וש-`fx`
+  מסיימת לפני `crm` כי היא קצרה יותר. זו גם הסיבה שקורוטינה שמריצה חישוב כבד בלי `await` חוסמת את כולם.'
+interviewer_checks: בודקים שהמועמד מבין שקורוטינה היא רצף שאפשר להשהות ולחדש, שהלולאה יחידה ותהליכון יחיד,
+  ושחוסם אחד חוסם את כולם.
+lessons:
+- m38-l7
+verified: '2026-12-21'
+status: ready

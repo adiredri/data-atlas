@@ -3,11 +3,15 @@
 // Pyodide's files come from `indexURL`: the pinned jsDelivr path in production (the CSP in
 // vercel.json allows exactly that), or engines/pyodide/ when the build self-hosts them
 // (offline development, tests).
-import { serve, workerBase } from './common.mjs';
+import { fetchBytes, serve, workerBase } from './common.mjs';
 import RESULT_TABLE_PY from './result_table.py';
+import ATLAS_SPARK_PY from '../spark/atlas_spark.py';
+import { loadSpark, SPARK_SESSION_SNIPPET } from '../spark/loader.mjs';
 
 /** @type {any} */
 let py = null;
+/** mini-Spark (sqlframe over DuckDB + atlas_spark.py) is loaded on first use only: ~3 MB of wheels plus DuckDB. */
+let sparkReady = false;
 /** Files written for the previous run, removed before the next one. */
 let writtenFiles = [];
 /** Output collectors for the current run. */
@@ -31,6 +35,23 @@ def __atlas_table(x):
         })
     return None
 `;
+
+/** True when the code (or the caller) wants PySpark. */
+function wantsSpark(code, spark) {
+  return spark === true || /^\s*(from|import)\s+pyspark\b/m.test(code ?? '');
+}
+
+async function ensureSpark(progress) {
+  if (sparkReady) return;
+  const base = workerBase();
+  await loadSpark(py, {
+    readIndex: async () => JSON.parse(new TextDecoder().decode(await fetchBytes(`${base}wheels/index.json`))),
+    readWheel: (file) => fetchBytes(`${base}wheels/${file}`),
+    source: ATLAS_SPARK_PY,
+    progress,
+  });
+  sparkReady = true;
+}
 
 function safeName(name) {
   if (!/^[\w][\w .-]*(\/[\w][\w .-]*)*$/.test(name) || name.includes('..')) {
@@ -85,7 +106,8 @@ serve({
 
   /** Load the wheels the code needs. Separate from `run` so the page can give downloads a long
    *  budget and the code itself a strict one. */
-  async prepare({ code, packages }, progress) {
+  async prepare({ code, packages, spark }, progress) {
+    if (wantsSpark(code, spark)) await ensureSpark(progress);
     if (packages?.length) {
       progress({ phase: 'packages', label: packages.join(', ') });
       await py.loadPackage(packages);
@@ -101,7 +123,7 @@ serve({
    * defines the input, the epilogue calls what the learner wrote and sets `result`). `capture` then turns the
    * variable `result` into a table with workers/result_table.py, the same code the content CI runs.
    */
-  async run({ code, files, prelude, epilogue, capture }) {
+  async run({ code, files, prelude, epilogue, capture, spark }) {
     const t0 = performance.now();
     out = [];
     err = [];
@@ -112,6 +134,8 @@ serve({
       let result = null;
       let table = null;
       try {
+        // Spark problems and widgets: a fresh session called `spark` (like a Databricks notebook), before the prelude.
+        if (sparkReady && wantsSpark([prelude, code].join('\n'), spark)) await py.runPythonAsync(SPARK_SESSION_SNIPPET, { globals });
         if (prelude) await py.runPythonAsync(prelude, { globals });
         const value = await py.runPythonAsync(code, { globals });
         if (epilogue) await py.runPythonAsync(epilogue, { globals });

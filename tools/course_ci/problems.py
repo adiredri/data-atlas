@@ -41,19 +41,23 @@ ARENA_BUNDLED = {
 # Installable in the browser only from a self-hosted wheel pack (the CSP blocks PyPI). Not built yet:
 # a thread that ships the pack moves a name from here into ARENA_BUNDLED and adds it to CI requirements.
 ARENA_WHEELPACK = {
-    "pandera", "sqlframe", "sqlglot", "typer", "structlog", "tenacity", "pydantic_settings", "dotenv",
+    "pandera", "typer", "structlog", "tenacity", "pydantic_settings", "dotenv",
 }  # fmt: skip
 # Never runnable in the browser: read-only code in lessons, never in a problem.
 ARENA_NEVER = {
-    "pyspark": "PySpark is not runnable in the browser; use `spark_note` (or the mini-Spark engine, ADR 0030)",
+    "pyspark": "PySpark runs only through the mini-Spark engine: set `engine: spark` on the problem (ADR 0032)",
+    "sqlframe": "sqlframe is internal to the mini-Spark engine: write `from pyspark.sql import ...` and set `engine: spark`",
+    "sqlglot": "sqlglot is internal to the mini-Spark engine",
     "deltalake": "deltalake (delta-rs) has no WebAssembly wheel",
     "great_expectations": "great_expectations is too heavy for the browser (about 12 s import)",
     "chispa": "chispa needs pyspark",
 }  # fmt: skip
 
 
-def check_imports(*sources: str | None) -> list[str]:
-    """Top-level imports of the problem's code that are outside the arena policy (empty = fine)."""
+def check_imports(*sources: str | None, engine: str | None = None) -> list[str]:
+    """Top-level imports of the problem's code that are outside the arena policy (empty = fine).
+
+    `engine="spark"` (mini-Spark, ADR 0032) additionally allows `pyspark`, which the engine provides itself."""
     problems: list[str] = []
     seen: set[str] = set()
     for src in sources:
@@ -74,6 +78,8 @@ def check_imports(*sources: str | None) -> list[str]:
                 top = full.split(".")[0]
                 if top in seen or top in sys.stdlib_module_names or top in ARENA_BUNDLED:
                     continue
+                if top == "pyspark" and engine == "spark":
+                    continue
                 seen.add(top)
                 if top in ARENA_NEVER:
                     problems.append(f"imports {top!r}: {ARENA_NEVER[top]}")
@@ -88,12 +94,24 @@ def check_imports(*sources: str | None) -> list[str]:
 
 # One source of truth with the browser: the Pyodide worker bundles this same file as text.
 RESULT_TABLE_PY = Path(__file__).resolve().parents[2] / "site/src/engines/workers/result_table.py"
+# The mini-Spark adapter (ADR 0032), also bundled as text into the browser worker.
+ATLAS_SPARK_PY = Path(__file__).resolve().parents[2] / "site/src/engines/spark/atlas_spark.py"
+# Row order of a Spark result is undefined until `orderBy`; the engines (DuckDB 2.0 here, 1.5 in the browser) differ.
+_ORDERING_CALLS = ("orderBy", "sort(", "sortWithinPartitions")
+_NONDETERMINISTIC = ("rand(", "randn(", "current_date", "current_timestamp", "monotonically_increasing_id", "uuid(", "now(", "sample(")
 
 _RUNNER = r"""
 import json, sys
 src = json.load(sys.stdin)
 ns = {"__name__": "__problem__"}
 exec(compile(src["helper"], "result_table.py", "exec"), ns)
+if src.get("spark"):
+    import types
+    mod = types.ModuleType("atlas_spark")
+    sys.modules["atlas_spark"] = mod
+    exec(compile(src["spark"], "atlas_spark.py", "exec"), mod.__dict__)
+    mod.install()
+    ns["spark"] = mod.session()
 exec(compile(src["prelude"], "<prelude>", "exec"), ns)
 exec(compile(src["code"], "<solution>", "exec"), ns)
 if src["epilogue"]:
@@ -183,9 +201,14 @@ def run_sql(dataset: dict | None, sql: str, engine: str) -> ResultSet:
         con.close()
 
 
-def run_python(prelude: str | None, code: str, columns: list[str], epilogue: str | None = None) -> ResultSet:
+def run_python(
+    prelude: str | None, code: str, columns: list[str], epilogue: str | None = None, spark: bool = False
+) -> ResultSet:
+    """Run a Python problem. `spark=True` loads the mini-Spark engine (site/src/engines/spark/atlas_spark.py) first,
+    so `pyspark` imports resolve to it and `spark` is a fresh session, exactly as in the browser."""
     payload = json.dumps(
         {
+            "spark": ATLAS_SPARK_PY.read_text(encoding="utf-8") if spark else "",
             "helper": RESULT_TABLE_PY.read_text(encoding="utf-8"),
             "prelude": prelude or "",
             "code": code,
@@ -318,6 +341,22 @@ def _check_git(c: Content, d, p: dict) -> None:
         c.error("problems", d.path, "the solution has no commands")
 
 
+def _check_spark(p: dict) -> list[str]:
+    """Rules that only apply to mini-Spark problems (course/AUTHORING-pyspark.md)."""
+    msgs: list[str] = []
+    code = "\n".join(str(p.get(k) or "") for k in ("python_prelude", "solution", "python_epilogue"))
+    mode = (p.get("compare") or {}).get("mode") or (p.get("expected") or {}).get("compare") or "unordered"
+    if mode == "ordered" and not any(call in code for call in _ORDERING_CALLS) and "ORDER BY" not in code.upper():
+        msgs.append(
+            "compare mode `ordered` needs an explicit orderBy/sort in the solution: Spark does not define row order "
+            "and the browser's DuckDB differs from CI's"
+        )
+    for token in _NONDETERMINISTIC:
+        if token in code:
+            msgs.append(f"{token!r} makes the result differ between runs; mini-Spark problems must be deterministic")
+    return msgs
+
+
 def check(c: Content) -> None:
     for pid, d in c.problems.items():
         p = d.data
@@ -344,13 +383,25 @@ def check(c: Content) -> None:
                     continue
                 res = run_sql(dataset_for(c, p), p["solution"], p.get("engine", "sqlite"))
             else:
-                bad = check_imports(p.get("python_prelude"), p["solution"], p.get("python_epilogue"))
+                eng = p.get("engine")
+                if eng not in (None, "spark"):
+                    c.error("problems", d.path, f"python problems accept `engine: spark` only, got {eng!r}")
+                    continue
+                bad = check_imports(
+                    p.get("python_prelude"), p["solution"], p.get("python_epilogue"), engine=eng
+                )
+                if eng == "spark":
+                    bad += _check_spark(p)
                 for msg in bad:
                     c.error("problems", d.path, msg)
                 if bad:
                     continue
                 res = run_python(
-                    p.get("python_prelude"), p["solution"], exp["columns"], p.get("python_epilogue")
+                    p.get("python_prelude"),
+                    p["solution"],
+                    exp["columns"],
+                    p.get("python_epilogue"),
+                    spark=eng == "spark",
                 )
         except Exception as e:  # noqa: BLE001 - any failure of the solution is the finding
             engine = p.get("engine", "python")

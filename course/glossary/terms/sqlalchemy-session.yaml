@@ -1,0 +1,32 @@
+id: sqlalchemy-session
+en: SQLAlchemy session
+he: Session ב-SQLAlchemy
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- session
+- unit of work
+- יחידת עבודה
+short: 'האובייקט שמנהל שיחה עם בסיס הנתונים ב-ORM: עוקב אחרי אובייקטים שנטענו או נוספו, מזהה שינויים ושולח
+  אותם ב-`flush` או ב-`commit`. סשן אחד שייך לפעולה לוגית אחת ולא משתפים אותו בין תהליכונים.'
+long: null
+lessons:
+- m38-l2
+see:
+- sqlalchemy-orm
+- transaction
+- commit
+- rollback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת הספרינט **הדס לוין** (מהנדסת דאטה) הראתה שפונקציית העדכון קוראת ל-`session.commit()` בתוך
+  הלולאה, ולכן קריסה באמצע השאירה חצי מהסוכנים מעודכנים. **ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה להעביר
+  את ה-`commit` לקוד הקורא, כדי שכל העדכון ישמר כיחידה אחת או לא ישמר.
+example_cast:
+- hadas-levin
+- liat-ben-david

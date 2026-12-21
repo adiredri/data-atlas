@@ -1,0 +1,76 @@
+id: infra-016
+lang: python
+title_he: איזה כלי למקביליות לכל עבודה
+difficulty: easy
+topics:
+- io-bound-vs-cpu-bound
+- thread-pool
+- process-pool
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  jobs = [
+      {"name": "הורדת 400 קבצי CSV מ-API", "bound": "io", "tasks": 400, "async_client": True, "releases_gil": False},
+      {"name": "קריאה אחת מ-API", "bound": "io", "tasks": 1, "async_client": True, "releases_gil": False},
+      {"name": "דחיסת 12 קבצים בקוד פייתון", "bound": "cpu", "tasks": 12, "async_client": False, "releases_gil": False},
+      {"name": "חישוב סטטיסטיקה עם numpy על 12 מערכים", "bound": "cpu", "tasks": 12, "async_client": False, "releases_gil": True},
+      {"name": "10 שאילתות למסד נתונים עם דרייבר סינכרוני", "bound": "io", "tasks": 10, "async_client": False, "releases_gil": False},
+      {"name": "20 קריאות ל-API עם לקוח אסינכרוני", "bound": "io", "tasks": 20, "async_client": True, "releases_gil": False},
+      {"name": "ניתוח טקסט בפייתון על 8 קבצים", "bound": "cpu", "tasks": 8, "async_client": False, "releases_gil": False},
+  ]
+starter: |
+  def choose(job):
+      # החזירו: "sync", "thread-pool", "process-pool" או "asyncio"
+      ...
+python_epilogue: |
+  result = [{"job": j["name"], "choice": choose(j)} for j in jobs]
+prompt: 'כתבו `choose(job)` לפי הכללים הבאים, בסדר הזה. (1) משימה אחת בלבד: `"sync"`. (2) עבודת CPU (`bound
+  == "cpu"`): `"thread-pool"` אם הספרייה משחררת את ה-GIL (`releases_gil`), אחרת `"process-pool"`. (3)
+  עבודת I/O: `"asyncio"` אם יש לקוח אסינכרוני ו-`tasks` הוא לפחות 50, אחרת `"thread-pool"`.'
+hints:
+- בדקו את הכללים בסדר שניתן, ו-`return` מהכלל הראשון שמתאים.
+- כלל 2 תלוי בשדה אחד (`releases_gil`), וכלל 3 בשני תנאים ביחד.
+- עבודת I/O עם לקוח אסינכרוני אבל רק 20 משימות נופלת ל-`thread-pool`, כי הסף הוא 50.
+solution: |
+  def choose(job):
+      if job["tasks"] == 1:
+          return "sync"
+      if job["bound"] == "cpu":
+          return "thread-pool" if job["releases_gil"] else "process-pool"
+      if job["async_client"] and job["tasks"] >= 50:
+          return "asyncio"
+      return "thread-pool"
+expected:
+  columns:
+  - job
+  - choice
+  rows:
+  - - הורדת 400 קבצי CSV מ-API
+    - asyncio
+  - - קריאה אחת מ-API
+    - sync
+  - - דחיסת 12 קבצים בקוד פייתון
+    - process-pool
+  - - חישוב סטטיסטיקה עם numpy על 12 מערכים
+    - thread-pool
+  - - 10 שאילתות למסד נתונים עם דרייבר סינכרוני
+    - thread-pool
+  - - 20 קריאות ל-API עם לקוח אסינכרוני
+    - thread-pool
+  - - ניתוח טקסט בפייתון על 8 קבצים
+    - process-pool
+compare:
+  mode: ordered
+explanation: ה-GIL מונע משני תהליכונים להריץ בייטקוד פייתון בו זמנית, ולכן threads עוזרים כשהקוד מחכה
+  (I/O) או שהספרייה משחררת את ה-GIL (numpy, חלק מ-pyarrow), ולא עוזרים לחישוב טהור בפייתון. עבודת CPU
+  טהורה צריכה תהליכים נפרדים, עם עלות של הפעלה והעברת נתונים. מאות חיבורים פתוחים הם המקום של asyncio,
+  כי קורוטינה זולה בהרבה מתהליכון. הכללים כאן מפושטים בכוונה, ובפרויקט אמיתי מודדים לפני שמחליטים.
+interviewer_checks: בודקים שהמועמד מסביר ל-I/O מול CPU ולמה ה-GIL קובע, ואומר שמודדים לפני אופטימיזציה
+  ושאפשר להתחיל מ-`ThreadPoolExecutor` כברירת מחדל ל-I/O.
+lessons:
+- m38-l6
+verified: '2026-12-21'
+status: ready

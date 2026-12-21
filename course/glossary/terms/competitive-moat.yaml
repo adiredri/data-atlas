@@ -11,7 +11,8 @@ aliases:
 - Economic moat
 short: 'יתרון שקשה להעתיק ומגן על הרווחיות לאורך זמן: מותג, עלויות מעבר, אפקט רשת, יתרון בעלות או נתונים ייחודיים.'
 long: null
-lessons: []
+lessons:
+- m67-l3
 see:
 - competitive-advantage
 - switching-costs

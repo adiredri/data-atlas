@@ -1,0 +1,32 @@
+id: data-subject-rights
+en: Data subject rights
+he: זכויות נושא המידע
+kind: term
+domains:
+- security
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- DSAR
+- data subject access request
+- זכות עיון
+- זכות תיקון
+- בקשת עיון
+short: 'הזכויות של אדם על נתוני עצמו: לעיין בהם, לתקן, במקרים מסוימים למחוק או להגביל עיבוד. הארגון חייב להשיב בתוך זמן קצוב.'
+example: סוכן ביטוח פנה בכתב וביקש לעיין בכל מה ששמור עליו. **חן אביטל** (ממונת הגנת הפרטיות) פתחה בקשה, **מתן ברק** (מהנדס נתונים) הריץ שאילתה שמאתרת את כל הטבלאות שמכילות את `agent_id` שלו, והתשובה נשלחה בתוך המועד שנקבע בנוהל.
+example_cast:
+- hen-avital
+- matan-barak
+long: null
+lessons:
+- m68-l2
+see:
+- right-to-be-forgotten
+- gdpr
+- israeli-privacy-law
+- consent-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
