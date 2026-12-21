@@ -26,9 +26,10 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**דנה מזרחי** (מדענית נתונים) חישבה מאפיינים לסיכון חיוב-חוזר על 12 קבצי נתונים בקוד פייתון,
-  ולקח 18 דקות. אחרי שעברה ל-`ProcessPoolExecutor(max_workers=4)` הריצה ירדה ל-6 דקות, וכש-**שי כהן**
-  (מהנדס למידת מכונה) ניסה לשלוח lambda קיבל `PicklingError` והעביר אותה לפונקציה ברמת מודול.'
+example: '**דנה מזרחי** (מדענית נתונים) חישבה מאפיינים לסיכון חיוב-חוזר על 12 קבצי
+  נתונים בקוד פייתון, ולקח 18 דקות. אחרי שעברה ל-`ProcessPoolExecutor(max_workers=4)`
+  הריצה ירדה ל-6 דקות, וכש-**שי כהן** (מהנדס ML) ניסה לשלוח lambda קיבל `PicklingError`
+  והעביר אותה לפונקציה ברמת מודול.'
 example_cast:
 - dana-mizrahi
 - shai-cohen

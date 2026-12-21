@@ -5,17 +5,25 @@ kind: term
 domains:
 - architecture
 - ingestion
-tier: 3
+tier: 2
 icon: null
 aliases:
 - transactional outbox
-short: השירות כותב את השינוי ואת האירוע לטבלה אחת באותה טרנזקציה, ותהליך נפרד מפרסם את האירועים. מונע אובדן או כפילות בין מסד להודעה.
+- תיבת יוצאים טרנזקציונית
+- outbox
+- תיבת יוצאים
+- transactional-outbox
+short: 'תבנית שפותרת את בעיית הכתיבה הכפולה: במקום לכתוב למסד נתונים ואחר כך לשלוח הודעה לברוקר, כותבים את השינוי ואת האירוע באותה טרנזקציה, והאירוע נשמר בטבלת outbox שתהליך נפרד קורא ומפרסם. הפרסום הוא "לפחות פעם אחת", ולכן הצרכנים חייבים לסבול כפילויות.'
 long: null
 lessons:
 - m29-l4
+- m52-l4
 see:
 - cdc
 - at-least-once-delivery
+- saga
+- idempotency
+- exactly-once
 in_project: false
 used_by_site: false
 status: ready

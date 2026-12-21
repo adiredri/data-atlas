@@ -1,0 +1,89 @@
+id: cloud-004
+lang: cloud
+title_he: גישה רק מרשת המשרד
+difficulty: medium
+topics:
+- iam
+- least-privilege
+- aws-iam
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'דוחות העמלות רגישים: אפשר לקרוא אותם רק מהרשת של המשרד (`203.0.113.0/24`). הוסיפו תנאי להצהרה כך שבקשה מכתובת אחרת תידחה. הבקשות הבודקות מגיעות עם `aws:SourceIp` בהקשר שלהן.'
+hints:
+- 'תנאים נכתבים בבלוק `Condition` בתוך ההצהרה, בצורה `אופרטור: { מפתח: ערך }`.'
+- האופרטור המתאים לכתובות הוא `IpAddress`, והמפתח `aws:SourceIp`.
+- 'הצורה המלאה: `"Condition": {"IpAddress": {"aws:SourceIp": "203.0.113.0/24"}}`.'
+cloud_kind: iam
+cloud_setup:
+  files:
+  - name: policy.json
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ReadReports",
+            "Effect": "Allow",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::commissions-reports/*"
+          }
+        ]
+      }
+  requests:
+  - id: office
+    label_he: קריאה מהמשרד
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-reports/q4.pdf
+    context:
+      aws:SourceIp: 203.0.113.40
+  - id: home
+    label_he: קריאה מהבית
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-reports/q4.pdf
+    context:
+      aws:SourceIp: 198.51.100.9
+  - id: office-edge
+    label_he: קריאה מכתובת קצה של הרשת
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-reports/q3.pdf
+    context:
+      aws:SourceIp: 203.0.113.255
+solution: |
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadReports",
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::commissions-reports/*",
+        "Condition": {
+          "IpAddress": {
+            "aws:SourceIp": "203.0.113.0/24"
+          }
+        }
+      }
+    ]
+  }
+cloud_checks:
+- type: decision
+  request: office
+  expect: allow
+  hint_he: קריאה מהמשרד צריכה לעבוד.
+- type: decision
+  request: office-edge
+  expect: allow
+  hint_he: כל הכתובות בטווח /24 שייכות לרשת.
+- type: decision
+  request: home
+  expect: deny
+  hint_he: קריאה מכתובת חיצונית צריכה להיחסם.
+explanation: 'תנאי הוא "אם" שמצורף להצהרה: ה-Allow חל רק כשהתנאי מתקיים. כל התנאים בהצהרה חייבים להתקיים (AND), וכמה ערכים לאותו מפתח מספיק שאחד מהם יתאים (OR). בסימולטור כתובות מנותחות כ-CIDR, כמו בתשתית אמיתית.'
+lessons:
+- m77-l3
+- m78-l2
+verified: '2026-12-21'
+status: ready

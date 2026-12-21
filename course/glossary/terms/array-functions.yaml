@@ -1,0 +1,28 @@
+id: array-functions
+en: Array functions
+he: פונקציות מערך ב-Spark
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- explode
+- collect_set
+short: 'פונקציות על עמודה שמכילה מערך: `split`, `explode`, `collect_list`, `collect_set`, `array_contains`,
+  `size`, `sort_array`. `explode` הופך כל איבר לשורה.'
+long: null
+lessons:
+- m39-l5
+see:
+- spark-functions
+- group-by
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מאיה אורן** (אנליסטית נתונים) ביקשה שורה לכל תגית של פוליסה. **נגה ששון** (מהנדסת אנליטיקה)
+  בחרה `explode_outer` ולא `explode`, כדי שפוליסות בלי תגיות לא ייעלמו מהספירה.'
+example_cast:
+- maya-oren
+- noga-sasson

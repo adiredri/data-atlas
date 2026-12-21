@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
-example: '**הדס לוין** (מהנדסת דאטה) הגדירה ל-state בצירוף מוצע תפוגה של 90 יום, כלומר חלון ה-chargeback, כך ש-state ישן יימחק. **דניאל עופר** (מהנדס DevOps) שאל מה קורה לחיוב שמגיע אחרי 91 יום, והתשובה הייתה שהוא כבר לא ב-state וייחשב כחדש.'
+example: '**הדס לוין** (מהנדסת דאטה) הגדירה ל-state בצירוף מוצע תפוגה של 90 יום, כלומר חלון ה-chargeback, כך ש-state ישן יימחק. **דניאל עופר** (DevOps/SRE) שאל מה קורה לחיוב שמגיע אחרי 91 יום, והתשובה הייתה שהוא כבר לא ב-state וייחשב כחדש.'
 example_cast:
 - hadas-levin
 - daniel-ofer

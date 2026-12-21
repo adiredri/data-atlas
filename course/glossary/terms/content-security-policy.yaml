@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
-example: באתר Data Atlas מוגדרת ב-`vercel.json` כותרת CSP שמתירה סקריפטים רק מהאתר עצמו ומ-Pyodide. **עדי וקנין** (מהנדס אבטחה) בדק שסקריפט מוזרק ממקור חיצוני נחסם, ו**ברק יוסף** (מהנדס Frontend) הוסיף את ההגדרה לרשימת הבדיקות לפני כל פריסה.
+example: באתר Data Atlas מוגדרת ב-`vercel.json` כותרת CSP שמתירה סקריפטים רק מהאתר עצמו ומ-Pyodide. **עדי וקנין** (מהנדס אבטחה) בדק שסקריפט מוזרק ממקור חיצוני נחסם, ו**ברק יוסף** (מפתח Frontend) הוסיף את ההגדרה לרשימת הבדיקות לפני כל פריסה.
 example_cast:
 - adi-vaknin
 - barak-yosef

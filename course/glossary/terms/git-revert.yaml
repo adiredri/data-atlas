@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: ב-`main` כבר נמצא commit שגרם לטעות בחישוב ה-override. **דניאל עופר** (DevOps) הריץ `git revert` כדי ליצור commit שמבטל אותו, כי `main` משותף וכבר נמשך על ידי עשרה אנשים, ו**מתן ברק** (מהנדס דאטה) תיקן אחר כך את הבאג כראוי.
+example: ב-`main` כבר נמצא commit שגרם לטעות בחישוב ה-override. **דניאל עופר** (DevOps/SRE) הריץ `git revert` כדי ליצור commit שמבטל אותו, כי `main` משותף וכבר נמשך על ידי עשרה אנשים, ו**מתן ברק** (מהנדס דאטה) תיקן אחר כך את הבאג כראוי.
 example_cast:
 - daniel-ofer
 - matan-barak

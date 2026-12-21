@@ -6,8 +6,7 @@ domains:
 - orchestration
 tier: 2
 icon: null
-aliases:
-- sensors
+aliases: []
 short: משימה שממתינה לתנאי חיצוני, כמו הגעת קובץ, ורק אז מאפשרת לתלויות להמשיך.
 long: null
 lessons:

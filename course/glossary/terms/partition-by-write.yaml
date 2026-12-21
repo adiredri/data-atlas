@@ -1,0 +1,30 @@
+id: partition-by-write
+en: partitionBy on write
+he: partitionBy בכתיבה
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- partitionBy
+- write.partitionBy
+short: כתיבה שמחלקת את הקבצים לתיקיות לפי ערך של עמודה, למשל `pay_period=2026-11`. מאפשרת לדלג על מחיצות
+  בקריאה, אבל עמודה עם הרבה ערכים יוצרת המון קבצים קטנים.
+long: null
+example: '**מתן ברק** (מהנדס דאטה) הציע לחלק את `fact_payments` לפי `agent_id`, ו**ליאת
+  בן־דוד** (ארכיטקטית דאטה) ספרה בסקירת הארכיטקטורה כמה מאות תיקיות קטנות ייווצרו.
+  הם נשארו עם חלוקה לפי `pay_period`, שזה גם המסנן שאנשי הכספים משתמשים בו.'
+example_cast:
+- matan-barak
+- liat-ben-david
+lessons:
+- m39-l7
+see:
+- partitioning
+- partition-pruning
+- small-files-problem
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'

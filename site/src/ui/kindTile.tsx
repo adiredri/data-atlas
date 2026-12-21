@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   CircleDashed,
   Clock,
+  Cloud,
   Code2,
   Database,
   FileCode2,
@@ -63,6 +64,7 @@ export const KINDS = {
     sql: K(Database, 'orange', 'SQL'),
     python: K(FileCode2, 'green', 'Python'),
     git: K(GitBranch, 'navy', 'Git'),
+    cloud: K(Cloud, 'blue', 'ענן'),
   },
   /** a table by its medallion layer */
   layer: {

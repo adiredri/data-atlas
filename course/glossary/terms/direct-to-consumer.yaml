@@ -14,7 +14,7 @@ long: null
 lessons: []
 see:
 - distribution-channel
-- b2b-vs-b2c
+- b2b-b2c
 in_project: false
 used_by_site: false
 status: ready

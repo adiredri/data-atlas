@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
-example: '**נגה ששון** (מהנדסת אנליטיקה) הריצה `dbt docs generate` בפרויקט הניסיון, וקיבלה אתר שבו כל עמודה בטבלת `agent_commission_summary` מתועדת עם בדיקות ושושלת. **שני אזולאי** (דאטה סטיוארדית) השתמשה בו בישיבת ממשל כדי לשאול מי הבעלים של כל הגדרה.'
+example: '**נגה ששון** (מהנדסת אנליטיקה) הריצה `dbt docs generate` בפרויקט הניסיון, וקיבלה אתר שבו כל עמודה בטבלת `agent_commission_summary` מתועדת עם בדיקות ושושלת. **שני אזולאי** (Data Steward) השתמשה בו בישיבת ממשל כדי לשאול מי הבעלים של כל הגדרה.'
 example_cast:
 - noga-sasson
 - shani-azulay

@@ -17,7 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**יורם אליהו** (ביקורת פנימית) בדק דגימה של עשרה תשלומי עמלות מהחודש וביקש לראות לכל אחד את הדרך מהנחיתה ועד `fact_payments`. **אבי טל** (בקר) הציג את `reconciliation_report` כראיה, ויורם רשם ממצא אחד קטן על תיעוד חסר באחד המקורות.'
+example: '**יורם אליהו** (מבקר פנים) בדק דגימה של עשרה תשלומי עמלות מהחודש וביקש לראות לכל אחד את הדרך מהנחיתה ועד `fact_payments`. **אבי טל** (Controller) הציג את `reconciliation_report` כראיה, ויורם רשם ממצא אחד קטן על תיעוד חסר באחד המקורות.'
 example_cast:
 - yoram-eliyahu
 - avi-tal

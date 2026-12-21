@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) כתב שרת MCP קטן שחושף כלי `get_pipeline_health` על הטבלה `pipeline_health`. **דניאל עופר** (מהנדס SRE) שואל עכשיו מכל אפליקציית AI תואמת אם הריצה של הלילה בריאה, בלי לכתוב אינטגרציה נפרדת לכל אחת.'
+example: '**איתן קורן** (מהנדס פלטפורמה) כתב שרת MCP קטן שחושף כלי `get_pipeline_health` על הטבלה `pipeline_health`. **דניאל עופר** (DevOps/SRE) שואל עכשיו מכל אפליקציית AI תואמת אם הריצה של הלילה בריאה, בלי לכתוב אינטגרציה נפרדת לכל אחת.'
 example_cast:
 - eitan-koren
 - daniel-ofer

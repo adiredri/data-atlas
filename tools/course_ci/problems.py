@@ -9,6 +9,9 @@ the problem declares.
   git     -> structure only here (known check types, their parameters, topics, lessons). The solution is
              run on the Git simulator and graded by the checks in site/src/engines/git/problems.test.ts
              (engines.yml), because the simulator is TypeScript.
+  cloud   -> structure only here (kind, check types and their parameters, request ids, files, topics, lessons,
+             a non-empty solution). The solution is run on the cloud simulator and graded by the checks in
+             site/src/engines/cloud/problems.test.ts (engines.yml), because the simulator is TypeScript.
   design  -> not executed (graded by rubric)
 
 The result is judged by tools/course_ci/checker.py, a port of the site's checker, so CI and the
@@ -38,10 +41,7 @@ ARENA_BUNDLED = {
     "numpy", "pandas", "polars", "pyarrow", "duckdb", "sqlalchemy", "pydantic", "pytest", "scipy",
     "requests", "httpx", "yaml", "fastapi", "pyiceberg", "click", "rich",
     "idna",  # needed beside httpx: its Pyodide lock entry lists no dependencies
-}  # fmt: skip
-# Installable in the browser only from a self-hosted wheel pack (the CSP blocks PyPI). Not built yet:
-# a thread that ships the pack moves a name from here into ARENA_BUNDLED and adds it to CI requirements.
-ARENA_WHEELPACK = {
+    # self-hosted tooling wheel pack (site/src/engines/scripts/assets.config.json "tooling"), loaded on first import
     "pandera", "typer", "structlog", "tenacity", "pydantic_settings", "dotenv",
 }  # fmt: skip
 # Never runnable in the browser: read-only code in lessons, never in a problem.
@@ -84,10 +84,6 @@ def check_imports(*sources: str | None, engine: str | None = None) -> list[str]:
                 seen.add(top)
                 if top in ARENA_NEVER:
                     problems.append(f"imports {top!r}: {ARENA_NEVER[top]}")
-                elif top in ARENA_WHEELPACK:
-                    problems.append(
-                        f"imports {top!r}, which needs the self-hosted wheel pack (not built yet, see ADR 0030)"
-                    )
                 else:
                     problems.append(f"imports {top!r}, which is not on the arena allowlist (ADR 0030)")
     return problems
@@ -342,6 +338,48 @@ def _check_git(c: Content, d, p: dict) -> None:
         c.error("problems", d.path, "the solution has no commands")
 
 
+CLOUD_KINDS = {"iam", "cidr", "cost", "iac", "k8s", "ci"}
+# Required parameters per check type; mirrors CLOUD_CHECK_PARAMS in site/src/engines/cloud/grade.ts.
+CLOUD_CHECK_PARAMS: dict[str, list[str]] = {
+    "no_finding": [],
+    "has_finding": ["rule"],
+    "decision": ["request", "expect"],
+    "fact": ["path"],
+    "resource_attr": ["resource", "attr"],
+    "file_contains": ["file", "text"],
+}
+
+
+def _check_cloud(c: Content, d, p: dict) -> None:
+    for t in p.get("topics") or []:
+        if t not in c.terms:
+            c.error("problems", d.path, f"topic {t!r} is not a glossary term")
+    for lid in p.get("lessons") or []:
+        if lid not in c.lessons:
+            c.error("problems", d.path, f"lessons: {lid!r} is not a lesson")
+    if p.get("cloud_kind") not in CLOUD_KINDS:
+        c.error("problems", d.path, f"cloud_kind must be one of {sorted(CLOUD_KINDS)}")
+    setup = p.get("cloud_setup") if isinstance(p.get("cloud_setup"), dict) else {}
+    files = [f for f in setup.get("files") or [] if isinstance(f, dict)]
+    names = {f.get("name") for f in files}
+    if not any(not f.get("readonly") for f in files):
+        c.error("problems", d.path, "cloud_setup needs at least one editable file")
+    requests = {r.get("id") for r in setup.get("requests") or [] if isinstance(r, dict)}
+    for i, chk in enumerate(p.get("cloud_checks") or []):
+        if not isinstance(chk, dict):
+            continue
+        typ = chk.get("type")
+        for key in CLOUD_CHECK_PARAMS.get(typ, []):
+            if key not in chk:
+                c.error("problems", d.path, f"cloud_checks[{i}] ({typ}) needs `{key}`")
+        if typ == "decision" and chk.get("request") not in requests:
+            c.error("problems", d.path, f"cloud_checks[{i}] asks about request {chk.get('request')!r}, which cloud_setup.requests does not define")
+        if typ == "file_contains" and chk.get("file") not in names:
+            c.error("problems", d.path, f"cloud_checks[{i}] names file {chk.get('file')!r}, which cloud_setup.files does not contain")
+    if not str(p.get("solution") or "").strip():
+        c.error("problems", d.path, "the solution is empty")
+
+
 def _check_spark(p: dict) -> list[str]:
     """Rules that only apply to mini-Spark problems (course/AUTHORING-pyspark.md)."""
     msgs: list[str] = []
@@ -361,6 +399,9 @@ def _check_spark(p: dict) -> list[str]:
 def check(c: Content) -> None:
     for pid, d in c.problems.items():
         p = d.data
+        if isinstance(p, dict) and p.get("lang") == "cloud":
+            _check_cloud(c, d, p)
+            continue
         if isinstance(p, dict) and p.get("lang") == "git":
             _check_git(c, d, p)
             continue

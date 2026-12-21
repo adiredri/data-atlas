@@ -7,7 +7,6 @@ domains:
 tier: 1
 icon: null
 aliases:
-- Claude
 - claude.ai
 - קלוד
 short: אפליקציית השיחה של Claude, באתר, בדסקטופ ובטלפון. מתאימה לשאלות, ניתוח וכתיבה, ולעבודה עם מסמכים
@@ -22,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**רותם אשכנזי** (FP&A) העלתה לשיחה ב-Claude, בתוך Project של סגירת חודש, תקציר מוסווה של `reconciliation_report` וביקשה טיוטת הסבר לסטיות. **חן אביטל** (ממונה הגנת הפרטיות) קבע כלל: מעלים רק נתונים שיצאו מ-`commissions_serving`, כך שמסכות ה-PII כבר הוחלו.'
+example: '**רותם אשכנזי** (FP&A) העלתה לשיחה ב-Claude, בתוך Project של סגירת חודש, תקציר מוסווה של `reconciliation_report` וביקשה טיוטת הסבר לסטיות. **חן אביטל** (ממונת הגנת הפרטיות) קבעה כלל: מעלים רק נתונים שיצאו מ-`commissions_serving`, כך שמסכות ה-PII כבר הוחלו.'
 example_cast:
 - rotem-ashkenazi
 - hen-avital

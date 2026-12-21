@@ -1,0 +1,65 @@
+id: py-164
+lang: python
+engine: spark
+title_he: 'לדמות MERGE: עדכון והוספה'
+difficulty: hard
+topics:
+- delta-merge-api
+- upsert
+interview: true
+roles:
+- engineer
+- analytics_engineer
+- platform
+python_prelude: |
+  target = spark.createDataFrame(
+      [("p1", 500.0, "Pending"), ("p2", 75.0, "Paid"), ("p3", 10.0, "Paid")],
+      "payment_id string, amount double, status string",
+  )
+  source = spark.createDataFrame(
+      [("p1", 500.0, "Paid"), ("p4", 60.0, "Pending")],
+      "payment_id string, amount double, status string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # target ו-source מוגדרים כבר
+  result = target.unionByName(source)
+prompt: 'ב-`target` יש תשלומים, וב-`source` אצווה חדשה עם אותה סכמה. החזירו את הטבלה אחרי upsert לפי `payment_id`:
+  מפתח קיים מקבל את הערכים מהמקור, מפתח חדש נוסף, ושאר השורות ביעד נשארות. העמודות: `payment_id`, `amount`,
+  `status`.'
+hints:
+- שורות יעד שמפתחן לא במקור נשארות כמו שהן, ו-left_anti מוצא אותן.
+- כל שורות המקור נכנסות לתוצאה, הן מעדכנות והן מוסיפות.
+- union של שתי הקבוצות הוא התוצאה.
+solution: |
+  result = target.join(source.select("payment_id"), "payment_id", "left_anti").unionByName(source)
+expected:
+  columns:
+  - payment_id
+  - amount
+  - status
+  rows:
+  - - p2
+    - 75.0
+    - Paid
+  - - p3
+    - 10.0
+    - Paid
+  - - p1
+    - 500.0
+    - Paid
+  - - p4
+    - 60.0
+    - Pending
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'זה מה ש-`upsert_delta` בפרויקט עושה בטבלת Delta, עם `whenMatchedUpdateAll` ו-`whenNotMatchedInsertAll`.
+  ההבדל: `MERGE` משנה רק את הקבצים הנדרשים וכותב גרסה חדשה אטומית, וכאן אנחנו בונים טבלה שלמה בזיכרון.'
+spark_note: ה-`MERGE` של Delta לא קיים בסימולציה. ב-Databricks הוא רץ עם `DeltaTable.merge(...)`, ואם
+  שתי שורות מקור מתאימות לאותה שורת יעד הוא נכשל.
+lessons:
+- m39-l7
+verified: '2026-12-21'
+status: ready

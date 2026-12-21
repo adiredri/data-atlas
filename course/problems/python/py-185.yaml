@@ -1,0 +1,58 @@
+id: py-185
+lang: python
+engine: spark
+title_he: שני מדדים במעבר אחד
+difficulty: easy
+topics:
+- aggregate-function
+- spark-ui
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  rows = spark.createDataFrame(
+      [("A-100", "Paid", 100.0), ("A-100", "Pending", 40.0), ("A-100", "Paid", 10.0), ("A-200", "Paid", 7.0)],
+      "agent_id string, status string, amount double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # rows מוגדר כבר
+  result = rows.groupBy("agent_id").agg(F.sum("amount").alias("paid"))
+prompt: החזירו לכל `agent_id` את `paid` (סך `amount` עם `status = "Paid"`) ו-`pending` (סך עם `"Pending"`),
+  **ב-`groupBy` אחד** בלי join ובלי שתי שאילתות. ריק ב-סכום יוצג כ-`0.0`.
+hints:
+- F.when בתוך F.sum סוכם רק את השורות שעומדות בתנאי.
+- שורות שלא עומדות בתנאי נותנות ריק, ו-sum מתעלמת מהן.
+- כדי לקבל 0.0 ולא ריק עוטפים ב-F.coalesce, או נותנים otherwise(0.0).
+solution: |
+  from pyspark.sql import functions as F
+
+  result = rows.groupBy("agent_id").agg(
+      F.sum(F.when(F.col("status") == "Paid", F.col("amount")).otherwise(0.0)).alias("paid"),
+      F.sum(F.when(F.col("status") == "Pending", F.col("amount")).otherwise(0.0)).alias("pending"),
+  )
+expected:
+  columns:
+  - agent_id
+  - paid
+  - pending
+  rows:
+  - - A-100
+    - 110.0
+    - 40.0
+  - - A-200
+    - 7.0
+    - 0.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: סיכום מותנה עושה את שני המדדים בקריאה אחת ו-shuffle אחד. שתי שאילתות נפרדות ו-join ביניהן
+  היו קוראות את הטבלה פעמיים.
+spark_note: ב-serverless ב-Databricks אין תמיכה מלאה ב-`cache`, ולכן עוד יותר חשוב לכתוב שאילתה אחת במקום
+  לקרוא אותה טבלה פעמיים.
+lessons:
+- m39-l10
+verified: '2026-12-21'
+status: ready

@@ -24,7 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) שינה את `cd-databricks.yml` כך שמיזוג ל-main פורס ל-dev, ורק תג v* פורס ל-prod אחרי אישור סביבה. **דניאל עופר** (DevOps / SRE) בדק שהפריסה לא רצה פעמיים במקביל, ושניהם סגרו את הנושא בסקירת תכנון קצרה.'
+example: '**איתן קורן** (מהנדס פלטפורמה) שינה את `cd-databricks.yml` כך שמיזוג ל-main פורס ל-dev, ורק תג v* פורס ל-prod אחרי אישור סביבה. **דניאל עופר** (DevOps/SRE) בדק שהפריסה לא רצה פעמיים במקביל, ושניהם סגרו את הנושא בסקירת תכנון קצרה.'
 example_cast:
 - eitan-koren
 - daniel-ofer

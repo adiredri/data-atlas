@@ -14,7 +14,7 @@ short: 'פלטפורמת אירוח לאתרים וליישומי Frontend: כל
   נפרס לייצור. באתר: האירוח הציבורי של הקורס.'
 long: null
 lessons:
-- m50-l12
+- m81-l6
 see:
 - serverless-function
 - ci-cd
@@ -22,7 +22,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-15'
-example: אתר ה-Data Atlas נפרס ל-Vercel רק כשהודעת ה-commit על `main` כוללת את תג ה-deploy, כי יש מגבלת פריסות. **ברק יוסף** (מהנדס Frontend) בדק ב-PR את כתובת התצוגה המקדימה, ו**איתן קורן** (מהנדס פלטפורמה) שמר שהתג יופיע רק בפריסה לייצור.
+example: אתר ה-Data Atlas נפרס ל-Vercel רק כשהודעת ה-commit על `main` כוללת את תג ה-deploy, כי יש מגבלת פריסות. **ברק יוסף** (מפתח Frontend) בדק ב-PR את כתובת התצוגה המקדימה, ו**איתן קורן** (מהנדס פלטפורמה) שמר שהתג יופיע רק בפריסה לייצור.
 example_cast:
 - barak-yosef
 - eitan-koren

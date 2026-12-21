@@ -1,0 +1,25 @@
+id: spark-pivot
+en: Spark pivot
+he: pivot ב-Spark
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases: []
+short: 'פעולה שהופכת ערכים של עמודה לעמודות, למשל סוג עסקה לשלוש עמודות סכום: `groupBy(..).pivot("kind",
+  ["A","B"]).agg(..)`. רשימת ערכים מפורשת קובעת את הסכמה.'
+long: null
+lessons:
+- m39-l3
+see:
+- pivot
+- spark-agg
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-`agent_commission_summary` חסרה לחודש אחד העמודה `override_commission`. **מתן ברק** (מהנדס
+  דאטה) מצא ש-`pivot` נקרא בלי רשימת ערכים, ובאותו חודש לא היו עסקאות override.
+example_cast:
+- matan-barak

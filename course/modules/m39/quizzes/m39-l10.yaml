@@ -1,38 +1,38 @@
 lesson: m39-l10
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: מה אומר `Exchange hashpartitioning` בתוכנית?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: הנתונים מועברים בין מחיצות.
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון, זה shuffle.
+  - text: הנתונים נשמרים בזיכרון.
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
+    explain: זה לא cache.
+  - text: טבלה קטנה נשלחת לכל המבצעים.
     correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: זה `BroadcastExchange`.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: איפה רואים skew בפועל ב-Databricks serverless?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: ב-Spark UI
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: הוא לא זמין ב-serverless.
+  - text: ב-query profile
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
+    explain: נכון, שם מוצגים השלבים וזמניהם.
+  - text: בקוד בלבד
     correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: skew תלוי בנתונים.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: למה `collect` על טבלה גדולה מסוכן?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: הוא מוחק את הטבלה.
+    correct: false
+    explain: הוא רק קורא.
+  - text: כל השורות מגיעות ל-driver ויכולות למלא את הזיכרון.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון, וזה מה שגורם לקריסה.
+  - text: הוא אסור ב-PySpark.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
-    correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: הוא מותר, אבל צריך תוצאה קטנה.

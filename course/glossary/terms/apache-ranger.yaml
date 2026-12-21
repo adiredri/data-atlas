@@ -18,7 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) בדק אם Apache Ranger יכול לנהל הרשאות בפרויקט, ו**ליאת בן־דוד** (ארכיטקטית נתונים) אמרה שהוא נועד ל-Hadoop. כל המדיניות כבר מנוהלת ב-Unity Catalog, ולכן לא נוסף כלי שני.'
+example: '**איתן קורן** (מהנדס פלטפורמה) בדק אם Apache Ranger יכול לנהל הרשאות בפרויקט, ו**ליאת בן־דוד** (ארכיטקטית דאטה) אמרה שהוא נועד ל-Hadoop. כל המדיניות כבר מנוהלת ב-Unity Catalog, ולכן לא נוסף כלי שני.'
 example_cast:
 - liat-ben-david
 - eitan-koren

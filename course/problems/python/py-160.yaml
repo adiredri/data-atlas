@@ -1,0 +1,71 @@
+id: py-160
+lang: python
+engine: spark
+title_he: החלק של כל סוכן מתוך הסוכנות
+difficulty: easy
+topics:
+- window-function
+interview: false
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  agents = spark.createDataFrame(
+      [("G-1", "A-100", 300.0), ("G-1", "A-200", 700.0), ("G-2", "A-300", 50.0),
+       ("G-2", "A-400", 25.0), ("G-2", "A-500", 25.0)],
+      "agency_id string, agent_id string, net double",
+  )
+starter: |
+  from pyspark.sql import Window, functions as F
+
+  # agents מוגדר כבר
+  result = agents
+prompt: 'ב-`agents` יש נטו לכל סוכן עם הסוכנות שלו. הוסיפו `share`: החלק של הסוכן מתוך סך הנטו **של הסוכנות
+  שלו**, מעוגל ל-2 ספרות. העמודות: `agency_id`, `agent_id`, `net`, `share`.'
+hints:
+- חלון בלי orderBy מחשב את הפונקציה על כל הקבוצה, ולכן F.sum נותן את סך הסוכנות בכל שורה.
+- מחלקים את net בסכום ומעגלים עם F.round.
+- אין צורך ב-groupBy ובצירוף חזרה.
+solution: |
+  from pyspark.sql import Window, functions as F
+
+  w = Window.partitionBy("agency_id")
+  result = agents.withColumn("share", F.round(F.col("net") / F.sum("net").over(w), 2))
+expected:
+  columns:
+  - agency_id
+  - agent_id
+  - net
+  - share
+  rows:
+  - - G-1
+    - A-100
+    - 300.0
+    - 0.3
+  - - G-1
+    - A-200
+    - 700.0
+    - 0.7
+  - - G-2
+    - A-300
+    - 50.0
+    - 0.5
+  - - G-2
+    - A-400
+    - 25.0
+    - 0.25
+  - - G-2
+    - A-500
+    - 25.0
+    - 0.25
+compare:
+  mode: unordered
+diagnostics: []
+explanation: פונקציית סכום על חלון בלי `orderBy` מחזירה את סך הקבוצה לכל שורה, בלי לאבד את השורות. זה
+  שונה מ-`groupBy`, שמשאיר שורה אחת לקבוצה.
+spark_note: אותה תוצאה אפשרית עם `groupBy` ו-`join`, אבל בחלון יש shuffle אחד במקום שניים בדרך כלל. את
+  זה בודקים בתוכנית הביצוע, לא מניחים.
+lessons:
+- m39-l6
+verified: '2026-12-21'
+status: ready

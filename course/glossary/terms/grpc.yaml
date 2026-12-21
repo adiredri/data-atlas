@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
-example: '**ליהי פלד** (מהנדסת Backend) בנתה את התקשורת בין שירות העמלות לשירות החיובים ב-gRPC עם Protobuf. **רעות אלפסי** (Tech lead) ציינה בסקירה שהחוזה כתוב בקובץ `.proto`, ולכן צוות הדאטה יכול לקרוא אותו ולהבין איזה אירוע יגיע.'
+example: '**ליהי פלד** (מפתחת Backend) בנתה את התקשורת בין שירות העמלות לשירות החיובים ב-gRPC עם Protobuf. **רעות אלפסי** (Tech Lead) ציינה בסקירה שהחוזה כתוב בקובץ `.proto`, ולכן צוות הדאטה יכול לקרוא אותו ולהבין איזה אירוע יגיע.'
 example_cast:
 - lihi-peled
 - reut-alfasi

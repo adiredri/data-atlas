@@ -1,38 +1,50 @@
 lesson: m39-l1
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: עמודת CSV `amount` נקראה בלי סכמה. איזה טיפוס היא תקבל ומה המשמעות?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: '`decimal`, כי זה סכום.'
+    correct: false
+    explain: Spark לא יודע שזה סכום. את הטיפוס קובעים במפורש.
+  - text: טקסט, ולכן השוואות ומיון יהיו לקסיקוגרפיים עד שממירים.
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון. CSV אינו נושא טיפוסים, ולכן בלי סכמה או הסקה הכול מגיע כטקסט.
+  - text: '`double`, כי Spark מזהה אוטומטית שאלה מספרים.'
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
-    correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: ב-CSV אין הסקה אוטומטית כברירת מחדל. צריך לבקש `inferSchema` או לספק סכמה.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: מה קורה ב-Databricks serverless כשמריצים `F.col("amount").cast("double")` על הערך `"abc"`?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: מתקבל `null` בשקט.
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: זה ההתנהגות כשמצב ANSI כבוי. ב-serverless הוא פעיל.
+  - text: מתקבלת שגיאת `CAST_INVALID_INPUT`, ו-`try_cast` הוא הדרך לקבל `null`.
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
+    explain: נכון. מצב ANSI מעלה שגיאה על המרה לא תקינה, ו-`try_cast` נועד למי שרוצה להמשיך.
+  - text: השורה נמחקת מה-DataFrame.
     correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: '`cast` לא מוחק שורות. הוא מחשב ערך או נכשל.'
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: מתי שווה להגדיר `StructType` במקום מחרוזת DDL?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: תמיד, כי DDL לא נתמך ב-`createDataFrame`.
+    correct: false
+    explain: מחרוזת DDL נתמכת ונפוצה.
+  - text: רק כשקוראים Parquet.
+    correct: false
+    explain: ב-Parquet הסכמה כבר בתוך הקובץ, ולכן לרוב לא מגדירים כלל.
+  - text: כשצריך עמודה מקוננת או `nullable` מפורש לכל שדה.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. StructType מאפשר שליטה מלאה, ומחרוזת DDL מספיקה למקרים פשוטים.
+- id: q4
+  q: למה הפלטפורמה קוראת כל קובץ CSV עם `inferSchema=False`?
+  options:
+  - text: כדי לחסוך מקום באחסון.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: טקסט לא חוסך מקום. הסיבה היא נאמנות למקור.
+  - text: כדי ש-Bronze ישמור את מה שהגיע כמו שהוא, וההמרה תיעשה ב-Silver מול חוזה.
+    correct: true
+    explain: נכון. כך אפשר לבנות את Silver מחדש מ-Bronze כשמתגלה באג.
+  - text: כי `inferSchema` אינו קיים ב-Spark.
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: הוא קיים, אבל הוא עולה סריקה נוספת ואינו יציב.

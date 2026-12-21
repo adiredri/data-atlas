@@ -1,0 +1,83 @@
+id: py-135
+lang: python
+engine: spark
+title_he: שינוי שמות עמודות לדוח
+difficulty: easy
+topics:
+- spark-with-column-renamed
+- spark-functions
+- gold-layer
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  txns = spark.createDataFrame(
+      [
+          ("T1", "A-100", "New Business", 1000.0, -100.0),
+          ("T2", "A-100", "Renewal", 200.0, None),
+          ("T3", "A-200", "Override", 90.0, -700.0),
+          ("T4", "A-300", "New Business", None, -50.0),
+          ("T5", "A-200", "Renewal", 250.0, 0.0),
+      ],
+      "tx_id string, agent_id string, kind string, gross double, chargeback double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # txns מוגדר כבר
+  result = txns
+prompt: 'כדי להעביר לצוות הכספים, החזירו את `txns` עם שלוש עמודות בלבד, בשמות אלה: `transaction_id`, `agent`,
+  `gross_amount` (מקורן `tx_id`, `agent_id`, `gross`).'
+hints:
+- withColumnRenamed(ישן, חדש) משנה שם אחד בכל קריאה.
+- אפשר גם select עם alias לכל עמודה.
+- 'הצורה: result = txns.select(F.col("tx_id").alias("transaction_id"), F.col("agent_id").alias("agent"),
+  F.col("gross").alias("gross_amount"))'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = (
+      txns.select("tx_id", "agent_id", "gross")
+      .withColumnRenamed("tx_id", "transaction_id")
+      .withColumnRenamed("agent_id", "agent")
+      .withColumnRenamed("gross", "gross_amount")
+  )
+expected:
+  columns:
+  - transaction_id
+  - agent
+  - gross_amount
+  rows:
+  - - T1
+    - A-100
+    - 1000.0
+  - - T2
+    - A-100
+    - 200.0
+  - - T3
+    - A-200
+    - 90.0
+  - - T4
+    - A-300
+    - null
+  - - T5
+    - A-200
+    - 250.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: columns_missing
+    names:
+    - gross_amount
+  message_he: 'אין עמודה `gross_amount`. בדקו את איות השם הישן: `withColumnRenamed` לא מתלונן כשהוא לא
+    קיים.'
+explanation: '`withColumnRenamed` שקט כשהשם הישן לא קיים: הוא מחזיר את ה-DataFrame כמו שהוא. שגיאת הקלדה
+  בשם לא תעלה שגיאה, ולכן לפעמים עדיף `select` עם `alias`, ששם שגוי בו נכשל מיד.'
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Databricks `df.withColumnsRenamed({...})`
+  משנה כמה שמות יחד.
+lessons:
+- m39-l2
+verified: '2026-12-21'
+status: ready

@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**רעות אלפסי** (Tech lead) הוסיפה למאגר תבנית PR עם שלוש שאלות: מה השתנה, איך בדקת, והאם צריך שורה ב-`CHANGELOG`. **עינב להב** (Scrum master) ראתה בסקירת הספרינט שה-PR מגיעים עם הסבר, ושסוקרים לא שואלים כל פעם מאפס.'
+example: '**רעות אלפסי** (Tech Lead) הוסיפה למאגר תבנית PR עם שלוש שאלות: מה השתנה, איך בדקת, והאם צריך שורה ב-`CHANGELOG`. **עינב להב** (Scrum Master) ראתה בסקירת הספרינט שה-PR מגיעים עם הסבר, ושסוקרים לא שואלים כל פעם מאפס.'
 example_cast:
 - einav-lahav
 - reut-alfasi

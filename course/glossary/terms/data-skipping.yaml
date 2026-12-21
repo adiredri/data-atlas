@@ -9,7 +9,6 @@ tier: 3
 icon: null
 aliases:
 - file skipping
-- statistics
 - data_skipping
 short: המנוע שומר סטטיסטיקות (מינימום ומקסימום) לכל קובץ, ומדלג על קבצים שבוודאות לא מכילים את הערכים
   המבוקשים בשאילתה.

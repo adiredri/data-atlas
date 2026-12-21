@@ -66,7 +66,7 @@ export function SolutionPanel({
   canCopy = true,
   lang = 'sql',
 }: {
-  lang?: 'sql' | 'python' | 'git';
+  lang?: 'sql' | 'python' | 'git' | 'cloud';
   solution: string;
   explanation: string;
   interviewerChecks: string | null;
@@ -118,9 +118,9 @@ export function SolutionPanel({
   return (
     <div className="grid gap-3">
       <CodePanel
-        filename={lang === 'python' ? 'solution.py' : lang === 'git' ? 'solution.sh' : 'solution.sql'}
+        filename={lang === 'python' ? 'solution.py' : lang === 'git' ? 'solution.sh' : lang === 'cloud' ? 'solution.txt' : 'solution.sql'}
         value={solution}
-        lang={lang === 'git' ? 'text' : lang}
+        lang={lang === 'git' || lang === 'cloud' ? 'text' : lang}
         readOnly
         {...(canCopy
           ? {

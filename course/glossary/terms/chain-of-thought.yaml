@@ -10,7 +10,6 @@ icon: null
 aliases:
 - cot
 - reasoning
-- extended thinking
 short: מבקשים מהמודל להסביר שלבי חשיבה לפני התשובה, או נותנים לו מרחב חשיבה, מה שמשפר תוצאות במשימות מורכבות.
 long: null
 lessons: []

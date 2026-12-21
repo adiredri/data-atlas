@@ -19,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ניר בן־עמי** (מנהל רכש) הכין לוועדת ההיגוי השוואה שכללה את Google Cloud Dataflow, שמריץ Apache Beam ב-GCP. **טלי רגב** (אחראית FinOps) שאלה על העלות, ו-**איתן קורן** (מהנדס פלטפורמה) ענה שהחברה אינה ב-GCP, ולכן ה-Dataflow נשאר בהשוואה כדוגמה בלבד.'
+example: '**ניר בן־עמי** (מנהל רכש) הכין לוועדת ההיגוי השוואה שכללה את Google Cloud Dataflow, שמריץ Apache Beam ב-GCP. **טלי רגב** (FinOps) שאלה על העלות, ו-**איתן קורן** (מהנדס פלטפורמה) ענה שהחברה אינה ב-GCP, ולכן ה-Dataflow נשאר בהשוואה כדוגמה בלבד.'
 example_cast:
 - nir-ben-ami
 - tali-regev

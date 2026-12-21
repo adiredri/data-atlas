@@ -1,0 +1,27 @@
+id: when-otherwise
+en: when and otherwise
+he: when ו-otherwise
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- F.when
+short: 'הדרך לכתוב תנאי על עמודה: `F.when(תנאי, ערך).when(...).otherwise(ערך)`, כמו `CASE WHEN` ב-SQL.
+  התנאי הראשון שמתקיים מנצח, ובלי `otherwise` התוצאה היא null.'
+long: null
+lessons:
+- m39-l2
+see:
+- spark-functions
+- spark-column-expression
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**קרן חזן** (חשבת עמלות) שאלה למה סוכן עם נטו של מינוס 620 מופיע כ-`Paid`. **נגה ששון** (מהנדסת
+  אנליטיקה) מצאה ש-`when` של "נטו שלילי" נכתב לפני התנאי של "נטו מתחת למינוס 500", והפכה את הסדר כך שהמחמיר ראשון.'
+example_cast:
+- keren-hazan
+- noga-sasson

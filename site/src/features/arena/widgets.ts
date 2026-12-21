@@ -55,6 +55,11 @@ export function pyWidget(id: string | undefined | null): PyWidget | null {
  * Lesson widgets of the Git module (m50): `git-sandbox` is an empty folder, the others start from a prepared repository
  * (see engines/git/scenarios.ts). The starter commands come from the first code block of the lesson's "play" section.
  */
+/** Lesson widgets of the cloud simulator (`cloud-iam`, `cloud-cidr`, ...; the list is `SCENARIOS` in engines/cloud/scenarios.ts). */
+export function isCloudWidget(id: string | undefined | null): boolean {
+  return Boolean(id && /^cloud-[a-z0-9-]+$/.test(id));
+}
+
 export function isGitWidget(id: string | undefined | null): boolean {
   return Boolean(id && /^git-sandbox(-|$)/.test(id));
 }

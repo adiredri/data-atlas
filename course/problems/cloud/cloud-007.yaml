@@ -1,0 +1,109 @@
+id: cloud-007
+lang: cloud
+title_he: 'מדיניות דלי: רק תפקיד אחד ורק ב-TLS'
+difficulty: hard
+topics:
+- iam
+- least-privilege
+- explicit-deny
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: הקובץ `bucket-policy.json` הוא **מדיניות משאב** שמוצמדת לדלי עצמו. כרגע היא נותנת לתפקיד `etl-role` קריאה מהדלי. הוסיפו הצהרת `Deny` שחוסמת כל בקשה שלא מגיעה בחיבור מוצפן (`aws:SecureTransport` שווה `false`), גם מהתפקיד המורשה. תפקיד אחר צריך להישאר חסום כמו קודם.
+hints:
+- מדיניות משאב כוללת `Principal` שמציין מי הבקשה.
+- 'התנאי: `"Condition": {"Bool": {"aws:SecureTransport": "false"}}` בהצהרת Deny.'
+- 'ל-Deny מגדירים `"Principal": "*"` ו-Resource על הדלי ועל האובייקטים שבו.'
+cloud_kind: iam
+cloud_setup:
+  files:
+  - name: bucket-policy.json
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "EtlRead",
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::111122223333:role/etl-role"
+            },
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::commissions-raw/*"
+          }
+        ]
+      }
+    role: resource
+  requests:
+  - id: tls
+    label_he: התפקיד קורא בחיבור מוצפן
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-raw/a.csv
+    principal: arn:aws:iam::111122223333:role/etl-role
+    context:
+      aws:SecureTransport: true
+  - id: plain
+    label_he: התפקיד קורא ב-HTTP רגיל
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-raw/a.csv
+    principal: arn:aws:iam::111122223333:role/etl-role
+    context:
+      aws:SecureTransport: false
+  - id: stranger
+    label_he: תפקיד אחר קורא בחיבור מוצפן
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-raw/a.csv
+    principal: arn:aws:iam::111122223333:role/intern-role
+    context:
+      aws:SecureTransport: true
+solution: |
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "EtlRead",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::111122223333:role/etl-role"
+        },
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::commissions-raw/*"
+      },
+      {
+        "Sid": "DenyInsecure",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:*",
+        "Resource": [
+          "arn:aws:s3:::commissions-raw",
+          "arn:aws:s3:::commissions-raw/*"
+        ],
+        "Condition": {
+          "Bool": {
+            "aws:SecureTransport": "false"
+          }
+        }
+      }
+    ]
+  }
+cloud_checks:
+- type: decision
+  request: tls
+  expect: allow
+  hint_he: התפקיד המורשה בחיבור מוצפן צריך לעבוד.
+- type: decision
+  request: plain
+  expect: explicit-deny
+  hint_he: חיבור לא מוצפן צריך להיחסם ב-Deny מפורש.
+- type: decision
+  request: stranger
+  expect: implicit-deny
+  hint_he: תפקיד שלא הוזכר נדחה כברירת מחדל.
+explanation: 'מדיניות משאב עונה על השאלה "מי רשאי לגשת אליי", ומדיניות זהות על "מה רשאי מי שאני". באותו חשבון מספיק Allow באחת מהן. תבנית ה-Deny על `aws:SecureTransport` שווה false היא תבנית ההקשחה הנפוצה ביותר לדליים: היא מבטלת HTTP בלי קשר למי שמבקש.'
+lessons:
+- m77-l3
+- m78-l2
+verified: '2026-12-21'
+status: ready

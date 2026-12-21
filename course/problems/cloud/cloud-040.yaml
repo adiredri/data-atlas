@@ -1,0 +1,116 @@
+id: cloud-040
+lang: cloud
+title_he: פריסה שרצה בלי בדיקות ובלי הגנה
+difficulty: hard
+topics:
+- ci-cd
+- github-actions
+- continuous-deployment
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ה-job `deploy` יוצא לייצור במקביל לבדיקות, בלי אישור ובלי הגבלה. הפכו אותו לבטוח: שיחכה ל-`test` ול-`scan` (`needs`), ירוץ מול ה-environment בשם `production`, יוגבל בהרצה אחת בכל רגע (`concurrency: deploy-production`) ויקבל `timeout-minutes: 15`. הקפידו שלא ייווצר מעגל תלויות.'
+hints:
+- '`needs` הופך jobs לשרשרת: deploy ירוץ רק אם שני האחרים עברו.'
+- '`environment: production` מאפשר חוקי הגנה, כמו אישור ידני וסודות נפרדים.'
+- '`concurrency` עם קבוצה קבועה מונע שתי פריסות במקביל. הוסיפו גם `timeout-minutes`.'
+cloud_kind: ci
+cloud_setup:
+  files:
+  - name: workflow.yml
+    content: |
+      name: Deploy
+      on:
+        push:
+          branches: [main]
+      permissions:
+        contents: read
+      jobs:
+        test:
+          runs-on: ubuntu-latest
+          timeout-minutes: 10
+          steps:
+            - uses: actions/checkout@v4
+            - run: pytest -q
+        scan:
+          runs-on: ubuntu-latest
+          timeout-minutes: 10
+          steps:
+            - uses: actions/checkout@v4
+            - run: ./scripts/scan.sh
+        deploy:
+          runs-on: ubuntu-latest
+          steps:
+            - uses: actions/checkout@v4
+            - run: ./scripts/deploy.sh
+              env:
+                TARGET: prod
+solution: |
+  name: Deploy
+  on:
+    push:
+      branches: [main]
+  permissions:
+    contents: read
+  jobs:
+    test:
+      runs-on: ubuntu-latest
+      timeout-minutes: 10
+      steps:
+        - uses: actions/checkout@v4
+        - run: pytest -q
+    scan:
+      runs-on: ubuntu-latest
+      timeout-minutes: 10
+      steps:
+        - uses: actions/checkout@v4
+        - run: ./scripts/scan.sh
+    deploy:
+      needs: [test, scan]
+      runs-on: ubuntu-latest
+      timeout-minutes: 15
+      environment: production
+      concurrency: deploy-production
+      steps:
+        - uses: actions/checkout@v4
+        - run: ./scripts/deploy.sh
+          env:
+            TARGET: prod
+cloud_checks:
+- type: no_finding
+  rule: ci-deploy-no-environment
+  min_severity: info
+  hint_he: הפריסה בלי environment.
+- type: no_finding
+  rule: ci-deploy-no-concurrency
+  min_severity: info
+  hint_he: הפריסה בלי concurrency.
+- type: no_finding
+  rule: ci-no-timeout
+  min_severity: info
+  hint_he: חסר timeout-minutes.
+- type: no_finding
+  rule: ci-needs-cycle
+  min_severity: info
+  hint_he: יש מעגל תלויות.
+- type: fact
+  path: order
+  equals:
+  - test
+  - scan
+  - deploy
+  hint_he: deploy צריך לבוא אחרי test ו-scan.
+- type: fact
+  path: jobs
+  equals: 3
+  hint_he: צריכים להישאר שלושה jobs.
+explanation: 'צינור פריסה טוב הוא שער: בדיקות וסריקה לפני, אישור ו-environment בצד הפריסה, וסריאליות כדי שפריסות לא יתנגשו. `environment` הוא גם המקום לסודות של ייצור, שלא נחשפים ל-jobs אחרים. אפשר להוסיף `concurrency` עם `cancel-in-progress: false` כדי שפריסה בעיצומה לא תבוטל באמצע.'
+interviewer_checks: 'שאלה נפוצה: איך מתכננים צינור פריסה בטוח, ומה תפקיד environments ו-approvals.'
+lessons:
+- m79-l2
+- m79-l5
+- m65-l4
+verified: '2026-12-21'
+status: ready

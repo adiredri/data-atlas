@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: בסקירת תכנון נבחנה האפשרות לשתף את חוקי האימות בין ה-portal לצינור כ-submodule. **מתן ברק** (מהנדס דאטה) הריץ ניסוי ושכח `git submodule update` אחרי `pull`, והצינור רץ על חוקים ישנים. **רעות אלפסי** (Tech lead) הסיקה שהנעילה נוחה אבל דורשת נוהל.
+example: בסקירת תכנון נבחנה האפשרות לשתף את חוקי האימות בין ה-portal לצינור כ-submodule. **מתן ברק** (מהנדס דאטה) הריץ ניסוי ושכח `git submodule update` אחרי `pull`, והצינור רץ על חוקים ישנים. **רעות אלפסי** (Tech Lead) הסיקה שהנעילה נוחה אבל דורשת נוהל.
 example_cast:
 - matan-barak
 - reut-alfasi

@@ -8,7 +8,6 @@ domains:
 tier: 2
 icon: null
 aliases:
-- single source of truth
 - רשומה מועדפת
 short: הרשומה המאוחדת והמהימנה ביותר על ישות אחת, אחרי שמאחדים נתונים מכמה מקורות.
 long: null

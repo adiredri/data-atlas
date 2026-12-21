@@ -1,0 +1,75 @@
+id: py-172
+lang: python
+engine: spark
+title_he: UDF עם שני קלטים
+difficulty: medium
+topics:
+- python-udf
+- udf
+interview: false
+roles:
+- engineer
+python_prelude: |
+  rows = spark.createDataFrame(
+      [("A-100", 1000.0, -200.0), ("A-200", 500.0, None), ("A-300", None, -10.0)],
+      "agent_id string, gross double, chargeback double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+  from pyspark.sql.types import DoubleType
+
+
+  def net_of(gross, chargeback):
+      return gross + chargeback
+
+
+  # rows מוגדר כבר
+  result = rows
+prompt: 'כתבו UDF בשם `net_of` שמקבל `gross` ו-`chargeback` ומחזיר את הנטו. `chargeback` הוא מספר שלילי
+  או ריק, וריק נחשב 0. אם `gross` ריק, הנטו ריק. הוסיפו `net` (מסוג double). העמודות: `agent_id`, `gross`,
+  `chargeback`, `net`.'
+hints:
+- 'מגדירים פונקציה עם שני פרמטרים, ומפעילים את ה-UDF על שתי עמודות: net_udf("gross", "chargeback").'
+- מטפלים ב-None לכל אחד מהשניים בנפרד.
+- טיפוס ההחזרה הוא DoubleType(). בלי טיפוס מקבלים מחרוזת.
+solution: |
+  from pyspark.sql import functions as F
+  from pyspark.sql.types import DoubleType
+
+
+  def net_of(gross, chargeback):
+      if gross is None:
+          return None
+      return gross + (chargeback or 0.0)
+
+
+  result = rows.withColumn("net", F.udf(net_of, DoubleType())("gross", "chargeback"))
+expected:
+  columns:
+  - agent_id
+  - gross
+  - chargeback
+  - net
+  rows:
+  - - A-100
+    - 1000.0
+    - -200.0
+    - 800.0
+  - - A-200
+    - 500.0
+    - null
+    - 500.0
+  - - A-300
+    - null
+    - -10.0
+    - null
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'התרגיל מראה את המלכודת: `None + float` זורק. בפונקציה מובנית `gross + coalesce(chargeback,
+  0)` התנהגות הריק ברורה בלי קוד פייתון. כדאי לכתוב את אותה לוגיקה בשתי הדרכים ולהשוות.'
+spark_note: 'אותה שאלה בראיון: מתי UDF מוצדק? כשאין פונקציה מובנית וה-logic באמת מורכב, למשל ספריית פענוח.'
+lessons:
+- m39-l8
+verified: '2026-12-21'
+status: ready

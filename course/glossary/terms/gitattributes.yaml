@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**יונתן רוזן** (אנליסט) שמר מחברת עם פלט של 4 MB, ו-**נגה ששון** (מהנדסת אנליטיקה) הוסיפה ל-`.gitattributes` את השורה `*.ipynb filter=nbstripout`. מאז ה-diff של המחברות קריא, וסקירת הקוד לא נתקעת על JSON ענק.'
+example: '**יונתן רוזן** (אנליסט נתונים) שמר מחברת עם פלט של 4 MB, ו-**נגה ששון** (מהנדסת אנליטיקה) הוסיפה ל-`.gitattributes` את השורה `*.ipynb filter=nbstripout`. מאז ה-diff של המחברות קריא, וסקירת הקוד לא נתקעת על JSON ענק.'
 example_cast:
 - yonatan-rosen
 - noga-sasson

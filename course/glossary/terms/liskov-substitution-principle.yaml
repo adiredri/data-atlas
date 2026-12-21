@@ -21,7 +21,7 @@ status: ready
 in_project: false
 verified: '2026-12-21'
 used_by_site: false
-example: '**עומרי קפלן** (מהנדס backend) יצר `ReadOnlyAgentRepository` שיורש מ-`AgentRepository` וזורק שגיאה ב-`save`. **גלי צור** (מהנדסת QA) גילתה שדוח ההתאמות נכשל בחצות, כי הוא קרא ל-`save` על כל מופע. הוחלט להפריד ממשק קריאה מממשק כתיבה.'
+example: '**עומרי קפלן** (מפתח Backend) יצר `ReadOnlyAgentRepository` שיורש מ-`AgentRepository` וזורק שגיאה ב-`save`. **גלי צור** (מהנדסת QA) גילתה שדוח ההתאמות נכשל בחצות, כי הוא קרא ל-`save` על כל מופע. הוחלט להפריד ממשק קריאה מממשק כתיבה.'
 example_cast:
 - omri-kaplan
 - gali-tzur

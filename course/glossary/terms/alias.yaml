@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**גיל נחום** (מפתח BI) כתב בשאילתת הדשבורד `SUM(net_commission) AS net_total`, כדי שהעמודה בדוח תיקרא `net_total` ולא `sum(net_commission)`. **יונתן רוזן** (אנליסט) שאל בסטנד-אפ אם השם החדש שינה משהו בטבלה, וגיל הסביר שהכינוי חי רק בתוצאה של השאילתה ושב-`agent_commission_summary` העמודה נשארה כמו שהיתה.'
+example: '**גיל נחום** (מפתח BI) כתב בשאילתת הדשבורד `SUM(net_commission) AS net_total`, כדי שהעמודה בדוח תיקרא `net_total` ולא `sum(net_commission)`. **יונתן רוזן** (אנליסט נתונים) שאל בסטנד-אפ אם השם החדש שינה משהו בטבלה, וגיל הסביר שהכינוי חי רק בתוצאה של השאילתה ושב-`agent_commission_summary` העמודה נשארה כמו שהיתה.'
 example_cast:
 - gil-nahum
 - yonatan-rosen

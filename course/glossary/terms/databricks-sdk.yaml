@@ -25,7 +25,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**דניאל עופר** (SRE) כתב סקריפט קצר שפותח `WorkspaceClient()` עם `DATABRICKS_HOST` ו-`DATABRICKS_TOKEN`, עובר על הריצות של `commissions_pipeline` ומתריע אם ריצת 20:00 לא הסתיימה עד 21:00. אחרי תחקיר תקלה הוחלט שהסקריפט יחליף את הבדיקה הידנית של הבוקר, ו**הדס לוין** (מהנדסת דאטה) הוסיפה לו את ה-job של ה-backfill.'
+example: '**דניאל עופר** (DevOps/SRE) כתב סקריפט קצר שפותח `WorkspaceClient()` עם `DATABRICKS_HOST` ו-`DATABRICKS_TOKEN`, עובר על הריצות של `commissions_pipeline` ומתריע אם ריצת 20:00 לא הסתיימה עד 21:00. אחרי תחקיר תקלה הוחלט שהסקריפט יחליף את הבדיקה הידנית של הבוקר, ו**הדס לוין** (מהנדסת דאטה) הוסיפה לו את ה-job של ה-backfill.'
 example_cast:
 - daniel-ofer
 - hadas-levin

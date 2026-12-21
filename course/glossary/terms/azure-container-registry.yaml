@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**מתן ברק** (מהנדס נתונים) דחף תמונה של שירות ה-API למאגר פרטי במקום ל-Docker Hub הציבורי. **אדי וקנין** (מהנדס אבטחה) הגדיר ש-AKS ימשוך אותה עם managed identity, בלי סיסמה שמורה.'
+example: '**מתן ברק** (מהנדס דאטה) דחף תמונה של שירות ה-API למאגר פרטי במקום ל-Docker Hub הציבורי. **עדי וקנין** (מהנדס אבטחה) הגדיר ש-AKS ימשוך אותה עם managed identity, בלי סיסמה שמורה.'
 example_cast:
 - matan-barak
 - adi-vaknin

@@ -1,0 +1,127 @@
+id: cloud-029
+lang: cloud
+title_he: ה-selector לא מתאים לפוד
+difficulty: easy
+topics:
+- kubernetes
+- kubernetes-manifest
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'ה-Deployment של ה-API נדחה: ה-`selector` שלו מחפש פודים עם התווית `app: commissions-service`, אבל תבנית הפוד מסמנת אותם `app: commissions-api`. תקנו כך שהם יתאימו, בלי לשנות את תווית הפוד.'
+hints:
+- ה-Deployment מנהל רק פודים שה-selector שלו מתאים להם.
+- השדה `spec.selector.matchLabels` צריך להיות זהה לתוויות בתבנית (`spec.template.metadata.labels`).
+- 'שנו את `app: commissions-service` ל-`app: commissions-api`.'
+cloud_kind: k8s
+cloud_setup:
+  files:
+  - name: deployment.yaml
+    content: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: commissions-api
+        namespace: data
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: commissions-service
+        template:
+          metadata:
+            labels:
+              app: commissions-api
+          spec:
+            containers:
+              - name: api
+                image: ghcr.io/example/commissions-api:1.4.2
+                ports:
+                  - containerPort: 8080
+                resources:
+                  requests:
+                    cpu: 250m
+                    memory: 256Mi
+                  limits:
+                    cpu: 500m
+                    memory: 512Mi
+                readinessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 5
+                livenessProbe:
+                  httpGet:
+                    path: /health
+                    port: 8080
+                  initialDelaySeconds: 15
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+solution: |
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    name: commissions-api
+    namespace: data
+  spec:
+    replicas: 2
+    selector:
+      matchLabels:
+        app: commissions-api
+    template:
+      metadata:
+        labels:
+          app: commissions-api
+      spec:
+        containers:
+          - name: api
+            image: ghcr.io/example/commissions-api:1.4.2
+            ports:
+              - containerPort: 8080
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 512Mi
+            readinessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 5
+            livenessProbe:
+              httpGet:
+                path: /health
+                port: 8080
+              initialDelaySeconds: 15
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 10001
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+cloud_checks:
+- type: no_finding
+  rule: k8s-selector-mismatch
+  min_severity: info
+  hint_he: ה-selector עדיין לא תואם את תוויות הפוד.
+- type: fact
+  path: workloads
+  equals: 1
+  hint_he: צריך להישאר Deployment אחד.
+- type: file_contains
+  file: deployment.yaml
+  text: 'matchLabels:\s*\n\s*app: commissions-api'
+  regex: true
+  hint_he: 'ה-selector צריך לבחור app: commissions-api.'
+explanation: ה-selector הוא הקשר בין בקר (Deployment) לפודים שהוא מנהל. אם אין התאמה, ה-API Server דוחה את האובייקט. השדה הוא בלתי-ניתן-לשינוי אחרי יצירה, ולכן תיקון במערכת חיה דורש מחיקה ויצירה מחדש. תוויות הן המנגנון הכללי שבו Kubernetes מחבר אובייקטים זה לזה.
+lessons:
+- m59-l6
+- m59-l7
+verified: '2026-12-21'
+status: ready

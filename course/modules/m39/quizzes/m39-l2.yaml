@@ -1,38 +1,50 @@
 lesson: m39-l2
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: מה התוצאה של `F.col("a") + F.col("b")` כאשר `b` חסר?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: '`null`, כי ערך חסר בחשבון מדביק את התוצאה.'
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון. לכן ממלאים עם `coalesce` לפני החיבור.
+  - text: הערך של `a`, כי Spark מתעלם מ-null.
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
+    explain: זה נכון לצבירות כמו `sum`, לא לחיבור בין עמודות.
+  - text: '0.'
     correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: Spark לא מחליף null באפס בעצמו.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: איזה תחביר נכון לסינון שורות שבהן `x > 0` וגם `y` קיים?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: '`df.filter(F.col("x") > 0 and F.col("y").isNotNull())`'
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: '`and` של Python לא עובד על ביטויים ומעלה שגיאה.'
+  - text: '`df.filter(F.col("x") > 0 & F.col("y").isNotNull())`'
+    correct: false
+    explain: '`&` קושר חזק יותר מ-`>`, ולכן זה מחושב אחרת ממה שהתכוונתם.'
+  - text: '`df.filter((F.col("x") > 0) & F.col("y").isNotNull())`'
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
-    correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: נכון. מחברים ב-`&` ועוטפים כל תנאי בסוגריים.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: מה קורה עם `withColumnRenamed("agnt_id", "agent")` כשאין עמודה `agnt_id`?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: נוצרת עמודה ריקה בשם `agent`.
+    correct: false
+    explain: שינוי שם אינו יוצר עמודות.
+  - text: כלום. ה-DataFrame חוזר כמו שהוא, בלי שגיאה.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון, ולכן שגיאת הקלדה עוברת בשקט. בודקים את `columns`.
+  - text: נזרקת שגיאת `AnalysisException`.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: זו ההתנהגות של `select` על שם שלא קיים, לא של שינוי שם.
+- id: q4
+  q: למה `F.when(F.col("n") < 0, "a").when(F.col("n") < -500, "b")` שגוי?
+  options:
+  - text: 'כי התנאי השני לעולם לא ייבדק: כל ערך שמתאים לו כבר נתפס בראשון.'
+    correct: true
+    explain: נכון. התנאי המחמיר צריך לבוא קודם.
+  - text: כי `when` לא ניתן לשרשור.
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: אפשר לשרשר, והסדר קובע.
+  - text: כי חסר `otherwise`, ולכן הקוד לא ירוץ.
+    correct: false
+    explain: בלי `otherwise` הקוד ירוץ ויתן `null` למה שלא התאים.

@@ -7,12 +7,11 @@ domains:
 tier: 2
 icon: null
 aliases:
-- career ladder
 - קידום בדרגה
 short: מעבר לדרגה או תפקיד בכיר יותר. סולם קריירה ברור מגדיר מה נדרש בכל דרגה, ממהנדס לארכיטקט.
 long: null
 lessons:
-- m16-l2
+- m18-l4
 see:
 - performance-review
 - career-ladder
