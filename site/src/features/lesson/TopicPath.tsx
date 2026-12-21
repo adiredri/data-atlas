@@ -10,6 +10,7 @@ import { useBarTitle } from '@/app/barTitle';
 import { kindItem } from '@/ui/kindTile';
 import { MapRail, type MapStop } from './MapRail';
 import type { ProgressState } from './progress';
+import { ResetButton } from './ResetProgress';
 
 /** The topics of the path's filter bar: the core path and the three academies (a module belongs to one by its `academy` field). */
 export type Topic = 'all' | 'sql' | 'python' | 'git';
@@ -168,6 +169,8 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
               לתרגילים בזירה
             </Button>
           </AppLink>
+          <ResetButton scope={{ name: `הפרק ${sel.title_he}`, lessonIds: sel.lessons.map((l) => l.id) }} label="איפוס הפרק" variant="quiet" />
+          <ResetButton scope={{ name: ACADEMY_NAME[topic], lessonIds: all.map((l) => l.id) }} label="איפוס האקדמיה" variant="quiet" />
         </ActionsBar>
       </div>
     </RailPane>
