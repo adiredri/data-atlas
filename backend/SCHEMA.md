@@ -95,6 +95,8 @@ Changing any of these numbers is a migration that replaces `private.apply_progre
 private memory of where the learner stopped and what they answered, so another device restores the same spot. Write only with
 `rpc('save_resume', {p_kind, p_ref, p_state})` (insert or replace); read with `select`, newest first by `updated_at`. At most 800 positions per user.
 
+**Taking completions back (UI3, migration 11):** `rpc('unmark_lessons', {p_lessons: text[]})` (≤ 600 ids, own rows only, no-op for lessons not completed) puts `lesson_state` back to `in_progress`, deletes the `lesson_completed` events and feed rows (and a `module_completed` row of a module that lost a lesson), and reverses what the first completion earned: 10 points (summary and weekly stats), one lesson, 3 XP per skill listed in that event. Quiz counts, SRS cards and weak spots stay. Completing the lesson again earns the reward again. The position in `resume_state` is reset by the client through `save_resume`, with a `resetAt` tombstone so old copies cannot restore a completion.
+
 **Display preferences and the gaps notebook (WS-Q):**
 - `user_preferences(user_id, preferences jsonb ≤ 2000 bytes, updated_at)`: one private row per user (theme, text size and the other
   accessibility settings). Upsert with `from('user_preferences').upsert({user_id, preferences})`. It is not in `profile_details` on

@@ -1,0 +1,29 @@
+id: image-layer
+en: Image layer
+he: שכבת image
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- שכבה
+- layer
+- docker layer
+- image_layer
+short: ההפרש במערכת הקבצים שנוצר מפקודה אחת בבניית image. שכבות נשמרות פעם אחת, משותפות בין images, ונבנות מחדש רק כשהפקודה או הקבצים שלה השתנו.
+long: null
+lessons:
+- m59-l1
+see:
+- docker-image
+- base-image
+- multi-stage-build
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת נתונים) שינתה שורה אחת ב-`run_gold.py`, ובבנייה מחדש נבנתה רק שכבת `COPY . .` האחרונה, בעוד ההתקנה של pyspark נשארה מה-cache. בסטנד-אפ **איתן קורן** (מהנדס פלטפורמה) הסביר שזה בזכות הסדר ב-`Dockerfile`: קודם `requirements-dev.txt` ורק אחריו הקוד.'
+example_cast:
+- hadas-levin
+- eitan-koren

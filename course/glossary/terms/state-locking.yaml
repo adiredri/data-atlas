@@ -1,0 +1,30 @@
+id: state-locking
+en: State locking
+he: נעילת state
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- state lock
+- terraform lock
+- force-unlock
+- lock info
+short: מנגנון שמונע משתי ריצות של Terraform לשנות את אותו state בו זמנית. ריצה שנייה נכשלת עם שגיאה על נעילה במקום להשחית את הקובץ. ה-backend קובע איך הנעילה עובדת.
+long: null
+lessons:
+- m65-l2
+see:
+- terraform-state
+- terraform-backend
+- idempotency
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בבוקר נכשל שלב ה-plan ב-CI עם הודעה על נעילה שנוצרה על ידי ריצת apply שעדיין רצה. **איתן קורן** (מהנדס פלטפורמה) לא הפעיל force-unlock: הוא חיכה שה-apply יסתיים, ואז הריץ שוב. **דניאל עופר** (SRE) הוסיף להנחיות ה-runbook שמשחררים נעילה ידנית רק אחרי שמוודאים שאף ריצה לא פעילה.'
+example_cast:
+- eitan-koren
+- daniel-ofer
