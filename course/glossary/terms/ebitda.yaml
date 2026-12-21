@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: בסקירה הרבעונית הציגה **נועה שפירא** (CFO) EBITDA של 14 מיליון ש"ח. **אדיר** (המנכ״ל) שאל כמה מההוצאות הן דאטה וענן, ו**טלי רגב** (FinOps) ענתה שעלות הענן היא 1.3% מההוצאות התפעוליות. נועה הוסיפה שורה נפרדת לדוח.
+example_cast:
+- noa-shapira
+- adir
+- tali-regev

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: חודש אחרי ההשקה של הדשבורד על `payment_run_summary` בדק **גיל נחום** (מפתח BI) שרק שלושה מתוך 12 אנשי הכספים נכנסו אליו. **רותם אשכנזי** (FP&A) אמרה בסנכרון שהקובץ הישן מכיל עמודה שחסרה בדשבורד. גיל הוסיף אותה בספרינט הבא, והכניסות עלו.
+example_cast:
+- gil-nahum
+- rotem-ashkenazi

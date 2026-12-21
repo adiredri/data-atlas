@@ -22,3 +22,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: בסקירת הספרינט הדגים הצוות את עמודת הקיזוז בדוח. **משה ביטון** (מנהל סוכנויות) אמר שהיא מה שהסוכנים חיכו לו. **אבי טל** (בקר) ביקש להוסיף עמודה של תאריך הביטול, ו**עינב להב** (Scrum Master) רשמה אותה ב-backlog לספרינט הבא.
+example_cast:
+- moshe-biton
+- avi-tal
+- einav-lahav

@@ -17,3 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: אחרי 30 דקות בלי תשובה מצוות מערכת הפוליסות על קובץ שלא הגיע, העלה **דניאל עופר** (DevOps/SRE) את הנושא ל**נדב אשל** (מנהל הנדסה), כפי שמוגדר במטריצת ההסלמה. נדב העלה אותו ל-CTO אחרי שעה נוספת. כך הקובץ הגיע לפני ריצת 20:00.
+example_cast:
+- daniel-ofer
+- nadav-eshel

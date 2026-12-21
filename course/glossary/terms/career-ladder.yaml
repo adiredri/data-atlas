@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הילה פרץ** (משאבי אנוש) ו**עידו מלכה** הגדירו סולם עם ארבע דרגות: מהנדס דאטה, בכיר, ראשי ורמת Staff. ב-1:1 שאל **מתן ברק** מה נדרש כדי להגיע לבכיר, ועידו הראה: לכתוב ADR ולהוביל סקירת תכנון אחת. מתן קבע יעד לעוד שני רבעונים.'
+example_cast:
+- hila-peretz
+- ido-malka
+- matan-barak

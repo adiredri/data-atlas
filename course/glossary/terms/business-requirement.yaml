@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מיכל רון** (מנהלת מוצר) כתבה דרישה עסקית אחת: "סוכן צריך לדעת למה התשלום שלו קטן מהצפוי עד יום העסקים הבא". בדרישה לא הופיעה טבלה ולא כלי. **מתן ברק** (מהנדס דאטה) גזר ממנה דרישה טכנית: `chargeback_deductions` יוצג בעמודה נפרדת עד 08:00.'
+example_cast:
+- michal-ron
+- matan-barak

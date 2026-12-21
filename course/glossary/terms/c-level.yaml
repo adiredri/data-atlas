@@ -19,3 +19,9 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: לקראת הסקירה הרבעונית התלבט **עידו מלכה** (ראש תחום הדאטה) מה לשלוח להנהלה. **אדיר** (המנכ״ל) רוצה מספר אחד, **נועה שפירא** (CFO) רוצה עלות, ו**תמר גולדמן** (CTO) רוצה זמינות. עידו הכין ארבע שורות, אחת לכל איש הנהלה והאחרונה על האימוץ.
+example_cast:
+- ido-malka
+- adir
+- noa-shapira
+- tamar-goldman
