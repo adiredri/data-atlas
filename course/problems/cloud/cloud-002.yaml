@@ -1,0 +1,92 @@
+id: cloud-002
+lang: cloud
+title_he: חסימה מפורשת של מחיקה
+difficulty: easy
+topics:
+- iam
+- least-privilege
+- explicit-deny
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: צוות הנתונים צריך לקרוא ולכתוב בדליים של הפלטפורמה (כל מה ששמו מתחיל ב-`commissions-`), אבל אסור שמישהו ימחק שם קבצים, גם אם בעתיד יוסיפו למדיניות הרשאה רחבה. הוסיפו הצהרת `Deny` על מחיקה, כך שמחיקה תיחסם **במפורש**, והקריאה והכתיבה ימשיכו לעבוד.
+hints:
+- '`Deny` תמיד מנצח `Allow`, בלי קשר לסדר ההצהרות.'
+- 'הוסיפו הצהרה חדשה עם `"Effect": "Deny"` ו-`"Action": "s3:DeleteObject"`.'
+- ה-Resource של ה-Deny הוא `arn:aws:s3:::commissions-*/*`.
+cloud_kind: iam
+cloud_setup:
+  files:
+  - name: policy.json
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ReadWrite",
+            "Effect": "Allow",
+            "Action": [
+              "s3:GetObject",
+              "s3:PutObject",
+              "s3:DeleteObject"
+            ],
+            "Resource": "arn:aws:s3:::commissions-*/*"
+          }
+        ]
+      }
+  requests:
+  - id: read
+    label_he: לקרוא קובץ
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-raw/a.csv
+  - id: write
+    label_he: לכתוב קובץ
+    action: s3:PutObject
+    resource: arn:aws:s3:::commissions-curated/b.parquet
+  - id: delete
+    label_he: למחוק קובץ
+    action: s3:DeleteObject
+    resource: arn:aws:s3:::commissions-curated/b.parquet
+solution: |
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadWrite",
+        "Effect": "Allow",
+        "Action": [
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject"
+        ],
+        "Resource": "arn:aws:s3:::commissions-*/*"
+      },
+      {
+        "Sid": "NoDelete",
+        "Effect": "Deny",
+        "Action": "s3:DeleteObject",
+        "Resource": "arn:aws:s3:::commissions-*/*"
+      }
+    ]
+  }
+cloud_checks:
+- type: decision
+  request: read
+  expect: allow
+  hint_he: הקריאה צריכה להישאר מותרת.
+- type: decision
+  request: write
+  expect: allow
+  hint_he: הכתיבה צריכה להישאר מותרת.
+- type: decision
+  request: delete
+  expect: explicit-deny
+  hint_he: המחיקה צריכה להיחסם בהצהרת Deny מפורשת, ולא רק להיות חסרה.
+explanation: 'ב-IAM סדר ההערכה קבוע: Deny מפורש מנצח, אחר כך Allow, ואם אין כלום ההחלטה היא "נדחה כברירת מחדל". Deny מפורש הוא רשת ביטחון: הוא ממשיך לחסום גם כשמישהו מוסיף Allow רחב יותר מאוחר יותר או מצרף למשתמש מדיניות נוספת.'
+lessons:
+- m77-l3
+- m78-l2
+verified: '2026-12-21'
+status: ready

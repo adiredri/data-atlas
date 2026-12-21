@@ -1,0 +1,110 @@
+id: cloud-025
+lang: cloud
+title_he: 'מסד חדש: הצפנה, תגים ופלט סודי'
+difficulty: hard
+topics:
+- terraform
+- infrastructure-as-code
+- infrastructure-plan
+- secret-management
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'מוסיפים מסד נתונים חדש לדוחות. הסריקה מוצאת ארבע בעיות: אין הצפנה במנוחה, חסר תג `cost_center` (נדרשים `owner`, `env` ו-`cost_center`), והפלט `db_password_out` יודפס בלוגים. תקנו הכול כך שלא יישארו ממצאים ברמה בינונית ומעלה. נתון שהמסד חדש (לא קיים ב-state), ולכן אין סיכון של החלפה.'
+hints:
+- 'הצפנה: `storage_encrypted = true`. חייבים אותה בעת היצירה, כי אי אפשר להצפין מסד קיים במקום.'
+- 'שלושת התגים בבלוק `tags`: `owner`, `env`, `cost_center`.'
+- בפלט הרגיש מוסיפים `sensitive = true` (או מוחקים אותו, כי הסיסמה ממילא ידועה למי שסיפק אותה).
+cloud_kind: iac
+cloud_setup:
+  files:
+  - name: main.tf
+    content: |
+      variable "db_password" {
+        type      = string
+        sensitive = true
+      }
+
+      resource "aws_db_instance" "reports" {
+        identifier        = "commissions-reports"
+        engine            = "postgres"
+        instance_class    = "db.t3.small"
+        storage_encrypted = false
+        password          = var.db_password
+
+        tags = {
+          owner = "data-platform"
+          env   = "prod"
+        }
+      }
+
+      output "db_endpoint" {
+        value = aws_db_instance.reports.endpoint
+      }
+
+      output "db_password_out" {
+        value = var.db_password
+      }
+  - name: state.json
+    content: |
+      {
+        "resources": []
+      }
+    readonly: true
+  required_tags:
+  - owner
+  - env
+  - cost_center
+solution: |
+  variable "db_password" {
+    type      = string
+    sensitive = true
+  }
+
+  resource "aws_db_instance" "reports" {
+    identifier        = "commissions-reports"
+    engine            = "postgres"
+    instance_class    = "db.t3.small"
+    storage_encrypted = true
+    password          = var.db_password
+
+    tags = {
+      owner       = "data-platform"
+      env         = "prod"
+      cost_center = "4410"
+    }
+  }
+
+  output "db_endpoint" {
+    value = aws_db_instance.reports.endpoint
+  }
+
+  output "db_password_out" {
+    value = var.db_password
+    sensitive = true
+  }
+cloud_checks:
+- type: no_finding
+  min_severity: medium
+  hint_he: 'נשארו ממצאים בינוניים ומעלה: הצפנה, תגים או פלט רגיש.'
+- type: fact
+  path:
+  - plan
+  - add
+  equals: 1
+  hint_he: התוכנית צריכה ליצור משאב חדש אחד.
+- type: resource_attr
+  resource: aws_db_instance.reports
+  attr: storage_encrypted
+  equals: true
+  hint_he: storage_encrypted צריך להיות true.
+explanation: 'הצפנה במנוחה מוגדרת ביצירה: הצפנה של מסד קיים דורשת snapshot ושחזור למסד חדש, כלומר החלפה. לכן קובעים אותה כברירת מחדל בתבניות. תגים מאפשרים ייחוס עלות ובעלות, ופלט רגיש (sensitive) מונע הדפסה בלוגים של הצינור, אבל הערך עדיין נשמר ב-state ולכן יש להגן עליו.'
+interviewer_checks: מראיינים שואלים אילו בדיקות אוטומטיות מריצים על Terraform בצינור (tflint, checkov, tfsec, OPA) ומה חוסמים אוטומטית.
+lessons:
+- m65-l1
+- m65-l4
+- m79-l5
+verified: '2026-12-21'
+status: ready

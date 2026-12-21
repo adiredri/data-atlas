@@ -1,0 +1,89 @@
+id: cloud-018
+lang: cloud
+title_he: אחסון חם לנתונים שלא קוראים
+difficulty: medium
+topics:
+- finops
+- cost-optimization
+- cost-optimization
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'כל 20 טרה-בייט של הנתונים (20,000 GB) יושבים באחסון חם, ועולים יותר מדי (תקציב: 150 דולר). לפי סיווג הנתונים: 2,000 GB פעילים כל יום, 8,000 GB נשאלים פעם בחודש, ו-10,000 GB נשמרים לצורכי רגולציה ונקראים כמעט אף פעם. פצלו לשלוש שכבות אחסון, כך שהסך נשאר 20,000 GB.'
+hints:
+- 'יש שלוש שכבות: `storage.hot`, `storage.cool` ו-`storage.archive`.'
+- הנתונים הפעילים נשארים חמים, החודשיים עוברים ל-cool, והרגולטוריים ל-archive.
+- 'שלושה פריטים: hot 2000, cool 8000, archive 10000.'
+cloud_kind: cost
+cloud_setup:
+  files:
+  - name: estimate.json
+    content: |
+      {
+        "items": [
+          {
+            "sku": "storage.hot",
+            "gb": 20000,
+            "tags": {
+              "owner": "data-platform"
+            }
+          }
+        ]
+      }
+  budget_usd: 150
+  required_tags:
+  - owner
+solution: |
+  {
+    "items": [
+      {
+        "sku": "storage.hot",
+        "gb": 2000,
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "storage.cool",
+        "gb": 8000,
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "storage.archive",
+        "gb": 10000,
+        "tags": {
+          "owner": "data-platform"
+        }
+      }
+    ]
+  }
+cloud_checks:
+- type: fact
+  path: gbTotal
+  equals: 20000
+  hint_he: הסך הכול צריך להישאר 20,000 GB.
+- type: fact
+  path:
+  - gb
+  - storage.hot
+  gte: 2000
+  hint_he: הנתונים הפעילים (2,000 GB) חייבים להישאר חמים.
+- type: fact
+  path:
+  - gb
+  - storage.archive
+  gte: 10000
+  hint_he: נתוני הרגולציה צריכים לעבור לארכיון.
+- type: fact
+  path: underBudget
+  equals: true
+  hint_he: עדיין מעל התקציב.
+explanation: 'שכבות אחסון מחליפות מחיר אחסון בעלות גישה: אחסון קר וארכיון זולים לשמירה, אבל גבוהים בקריאה, ולארכיון יש זמן שליפה ותקופת שמירה מינימלית. לכן הסיווג (כמה נקרא? כמה זמן?) חשוב יותר מהמחיר. מדיניות מחזור חיים (lifecycle) מעבירה נתונים בין שכבות אוטומטית לפי גיל.'
+lessons:
+- m77-l7
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,130 @@
+id: cloud-006
+lang: cloud
+title_he: הרשאה שגבול ההרשאות חותך
+difficulty: hard
+topics:
+- iam
+- least-privilege
+- policy-evaluation-logic
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'לתפקיד טעינת הנתונים מצורף **גבול הרשאות** (קובץ `boundary.json`, לקריאה בלבד) שמתיר רק קריאה וכתיבה בדליים `commissions-*`. המדיניות של התפקיד נותנת רק קריאה מהדלי הגולמי, ולכן הכתיבה לדלי המעובד נכשלת. תקנו את המדיניות כך שהכתיבה לדלי המעובד תעבוד, בלי לתת למחוק ובלי לתת גישה לדלי אחר. שימו לב: גם אם תכתבו `s3:*`, מחיקה תישאר חסומה בגלל הגבול.'
+hints:
+- בקשה עוברת רק אם יש Allow גם במדיניות וגם בגבול ההרשאות.
+- הוסיפו `s3:PutObject` על `arn:aws:s3:::commissions-curated/*`.
+- אל תשתמשו ב-`s3:*` ואל תוסיפו `*` ב-Resource. הבדיקה מחפשת הרשאות רחבות מדי גם כשהגבול חוסם אותן.
+cloud_kind: iam
+cloud_setup:
+  files:
+  - name: policy.json
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ReadRaw",
+            "Effect": "Allow",
+            "Action": [
+              "s3:GetObject",
+              "s3:ListBucket"
+            ],
+            "Resource": [
+              "arn:aws:s3:::commissions-raw",
+              "arn:aws:s3:::commissions-raw/*"
+            ]
+          }
+        ]
+      }
+  - name: boundary.json
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "OnlyCommissionsBuckets",
+            "Effect": "Allow",
+            "Action": [
+              "s3:GetObject",
+              "s3:PutObject",
+              "s3:ListBucket"
+            ],
+            "Resource": [
+              "arn:aws:s3:::commissions-*",
+              "arn:aws:s3:::commissions-*/*"
+            ]
+          }
+        ]
+      }
+    readonly: true
+    role: boundary
+  requests:
+  - id: read
+    label_he: לקרוא מהדלי הגולמי
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-raw/a.csv
+  - id: write
+    label_he: לכתוב לדלי המעובד
+    action: s3:PutObject
+    resource: arn:aws:s3:::commissions-curated/b.parquet
+  - id: delete
+    label_he: למחוק מהדלי המעובד
+    action: s3:DeleteObject
+    resource: arn:aws:s3:::commissions-curated/b.parquet
+  - id: other
+    label_he: לכתוב לדלי של משאבי אנוש
+    action: s3:PutObject
+    resource: arn:aws:s3:::hr-private/x.csv
+solution: |
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadRaw",
+        "Effect": "Allow",
+        "Action": [
+          "s3:GetObject",
+          "s3:ListBucket"
+        ],
+        "Resource": [
+          "arn:aws:s3:::commissions-raw",
+          "arn:aws:s3:::commissions-raw/*"
+        ]
+      },
+      {
+        "Sid": "WriteCurated",
+        "Effect": "Allow",
+        "Action": "s3:PutObject",
+        "Resource": "arn:aws:s3:::commissions-curated/*"
+      }
+    ]
+  }
+cloud_checks:
+- type: decision
+  request: read
+  expect: allow
+  hint_he: הקריאה מהדלי הגולמי צריכה להמשיך לעבוד.
+- type: decision
+  request: write
+  expect: allow
+  hint_he: הכתיבה לדלי המעובד צריכה לעבוד.
+- type: decision
+  request: delete
+  expect: deny
+  hint_he: מחיקה צריכה להישאר חסומה.
+- type: decision
+  request: other
+  expect: deny
+  hint_he: דלי של משאבי אנוש צריך להישאר חסום.
+- type: no_finding
+  min_severity: medium
+  hint_he: המדיניות רחבה מדי, גם אם הגבול חוסם חלק מהבקשות. צמצמו Action ו-Resource.
+explanation: 'גבול הרשאות (או SCP ברמת הארגון) לא נותן הרשאות, הוא רק חותך. התוצאה היא החיתוך בין המדיניות לגבול. לכן מדיניות מצומצמת היא עדיין חובה: גבול הוא רשת ביטחון, והוא עלול להשתנות או להתבטל. אבחון נפוץ של "למה זה נדחה?" מתחיל בבדיקה של כל שלוש השכבות: Deny, גבול ו-Allow.'
+interviewer_checks: 'שאלה קלאסית: מה ההבדל בין מדיניות זהות, מדיניות משאב, גבול הרשאות ו-SCP, ומי מנצח כשהם סותרים.'
+lessons:
+- m77-l3
+- m78-l2
+verified: '2026-12-21'
+status: ready

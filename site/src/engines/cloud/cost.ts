@@ -68,6 +68,9 @@ export function analyzeCost(session: CloudSession): Analysis {
   const budget = session.setup.budget_usd ?? (typeof doc.budget_usd === 'number' ? doc.budget_usd : null);
   const byCategory: Record<string, number> = {};
   const perSku: Record<string, number> = {};
+  const qtyBy: Record<string, number> = {};
+  const gbBy: Record<string, number> = {};
+  let minHours: number | null = null;
   let total = 0;
   let ok = true;
   (doc.items as unknown[]).forEach((raw, i) => {
@@ -100,6 +103,9 @@ export function analyzeCost(session: CloudSession): Analysis {
     total += monthly;
     byCategory[sku.category] = round((byCategory[sku.category] ?? 0) + monthly);
     perSku[raw.sku] = round((perSku[raw.sku] ?? 0) + monthly);
+    qtyBy[raw.sku] = (qtyBy[raw.sku] ?? 0) + qty;
+    if (sku.unit === 'hour') minHours = minHours === null ? hours : Math.min(minHours, hours);
+    if (sku.unit === 'gb-month') gbBy[raw.sku] = (gbBy[raw.sku] ?? 0) + amount * qty;
     rows.push({ sku: raw.sku, label: sku.label, qty, unit: sku.unit, amount, pricing, monthly });
     const tags = isObject(raw.tags) ? raw.tags : {};
     if (!('owner' in tags) && session.setup.required_tags?.includes('owner')) findings.push(finding('cost-missing-owner-tag', 'medium', `לפריט ${raw.sku} אין תג owner, ואי אפשר לשייך את העלות לצוות`, { file: name, subject: raw.sku }));
@@ -116,7 +122,7 @@ export function analyzeCost(session: CloudSession): Analysis {
     kind: 'cost',
     parsed: ok,
     findings,
-    facts: { total, budget, byCategory, perSku, itemCount: rows.length, underBudget: budget === null ? null : total <= budget },
+    facts: { total, budget, byCategory, perSku, qty: qtyBy, gb: gbBy, gbTotal: Object.values(gbBy).reduce((a, b) => a + b, 0), minHours, itemCount: rows.length, underBudget: budget === null ? null : total <= budget },
     view: { kind: 'cost', rows, total, budget },
   };
 }

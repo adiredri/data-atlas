@@ -1,0 +1,116 @@
+id: cloud-017
+lang: cloud
+title_he: סביבת dev שדולקת כל הלילה
+difficulty: medium
+topics:
+- finops
+- cost-optimization
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: סביבת הפיתוח (שתי מכונות `vm.large`, מכונה `vm.medium` ומסד `db.medium`) רצה 730 שעות בחודש, כלומר גם בלילות ובסופי שבוע, והחשבון עובר את התקציב של 400 דולר. הפעילות של הצוות היא כ-10 שעות ביום, 22 ימי עבודה בחודש. התאימו את שעות ההפעלה, בלי להסיר פריטים.
+hints:
+- 10 שעות ביום כפול 22 ימים הן 220 שעות בחודש.
+- שנו את `hours` בכל ארבעת הפריטים מ-730 ל-220.
+- 'הכלל: אם איש לא משתמש, לא משלמים. מכבים אוטומטית בלילה, והפעלה בבוקר.'
+cloud_kind: cost
+cloud_setup:
+  files:
+  - name: estimate.json
+    content: |
+      {
+        "items": [
+          {
+            "sku": "vm.large",
+            "qty": 2,
+            "hours": 730,
+            "env": "dev",
+            "tags": {
+              "owner": "data-platform"
+            }
+          },
+          {
+            "sku": "vm.medium",
+            "qty": 1,
+            "hours": 730,
+            "env": "dev",
+            "tags": {
+              "owner": "data-platform"
+            }
+          },
+          {
+            "sku": "db.medium",
+            "qty": 1,
+            "hours": 730,
+            "env": "dev",
+            "tags": {
+              "owner": "data-platform"
+            }
+          }
+        ]
+      }
+  budget_usd: 400
+  required_tags:
+  - owner
+solution: |
+  {
+    "items": [
+      {
+        "sku": "vm.large",
+        "qty": 2,
+        "hours": 220,
+        "env": "dev",
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "vm.medium",
+        "qty": 1,
+        "hours": 220,
+        "env": "dev",
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "db.medium",
+        "qty": 1,
+        "hours": 220,
+        "env": "dev",
+        "tags": {
+          "owner": "data-platform"
+        }
+      }
+    ]
+  }
+cloud_checks:
+- type: no_finding
+  rule: cost-always-on-dev
+  min_severity: info
+  hint_he: עדיין יש פריט dev שרץ כמעט כל החודש.
+- type: fact
+  path: underBudget
+  equals: true
+  hint_he: העלות עדיין מעל התקציב.
+- type: fact
+  path: itemCount
+  equals: 3
+  hint_he: צריכים להישאר שלושה פריטים.
+- type: fact
+  path:
+  - qty
+  - vm.large
+  equals: 2
+  hint_he: צריכות להישאר שתי מכונות גדולות.
+- type: fact
+  path: minHours
+  gte: 150
+  hint_he: אל תורידו מתחת לשעות העבודה בפועל (לפחות 150).
+explanation: 'סביבות שאינן ייצור הן הצד הקל ביותר לחיסכון: כיבוי אוטומטי בלילות ובסופי שבוע חוסך כ-70% מעלות המחשוב. במסד נתונים מנוהל לרוב אפשר לעצור את המופע, ולפעמים צריך לבדוק שהאחסון נשאר חייב גם כשעוצרים. האוטומציה (לוח זמנים בצינור, תג `auto-shutdown`) חשובה יותר מהחלטה חד-פעמית.'
+lessons:
+- m77-l7
+verified: '2026-12-21'
+status: ready

@@ -208,8 +208,7 @@ function computePlan(model: Model, state: StateRes[]): Array<{ address: string; 
       if (/\.\d+$/.test(k) && r.attrs.has(k.replace(/\.\d+$/, ''))) continue;
       if (want === undefined && have === undefined) continue;
       if (!same(want, have)) {
-        const leaf = k.split('.').pop() as string;
-        const force = forces.has(k) || forces.has(leaf);
+        const force = forces.has(k);
         if (force && want !== undefined && have !== undefined) forced = true;
         changes.push(`${force && want !== undefined && have !== undefined ? '!' : '~'} ${k}: ${have === undefined ? '(לא קיים)' : JSON.stringify(have)} → ${want === undefined ? '(יוסר)' : JSON.stringify(want)}`);
       }

@@ -1,0 +1,85 @@
+id: cloud-009
+lang: cloud
+title_he: כתובות CIDR שבורות
+difficulty: easy
+topics:
+- vnet
+- networking
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'בקובץ התכנון של רשת הפלטפורמה יש שלוש תתי-רשתות, ושלוש מהן כתובות לא תקינות: אחת עם מספר גדול מ-255, אחת עם קידומת שגדולה מ-32, ואחת שכתובתה אינה תחילת הבלוק (`10.1.2.77/24`). תקנו אותן כך שכל תת-רשת תהיה בלוק תקין בתוך `10.1.0.0/16`, בלי חפיפות.'
+hints:
+- CIDR נכתב `כתובת/קידומת`. ארבעת המספרים בין 0 ל-255, והקידומת בין 0 ל-32.
+- בבלוק /24 האוקטט האחרון חייב להיות 0, כי הוא כולו חלק מהכתובת של המארח.
+- לדוגמה `10.1.1.0/24`, `10.1.2.0/24`, `10.1.3.0/24`.
+cloud_kind: cidr
+cloud_setup:
+  files:
+  - name: network.json
+    content: |
+      {
+        "vnet": "10.1.0.0/16",
+        "subnets": [
+          {
+            "name": "ingest",
+            "cidr": "10.1.1.0/24"
+          },
+          {
+            "name": "compute",
+            "cidr": "10.1.300.0/24"
+          },
+          {
+            "name": "storage",
+            "cidr": "10.1.2.0/33"
+          },
+          {
+            "name": "ops",
+            "cidr": "10.1.2.77/24"
+          }
+        ]
+      }
+  provider: azure
+solution: |
+  {
+    "vnet": "10.1.0.0/16",
+    "subnets": [
+      {
+        "name": "ingest",
+        "cidr": "10.1.1.0/24"
+      },
+      {
+        "name": "compute",
+        "cidr": "10.1.3.0/24"
+      },
+      {
+        "name": "storage",
+        "cidr": "10.1.4.0/24"
+      },
+      {
+        "name": "ops",
+        "cidr": "10.1.2.0/24"
+      }
+    ]
+  }
+cloud_checks:
+- type: no_finding
+  min_severity: medium
+  hint_he: נשארו כתובות לא תקינות או חפיפות.
+- type: fact
+  path: subnetCount
+  equals: 4
+  hint_he: צריכות להישאר ארבע תתי-רשתות.
+- type: fact
+  path: overlaps
+  equals: 0
+  hint_he: אסור שתהיינה חפיפות.
+explanation: CIDR מחלק את 32 הביטים של כתובת IPv4 לחלק של הרשת (הקידומת) ולחלק של המארחים. בלוק /24 מכיל 256 כתובות והן כולן שייכות לרשת אחת, ולכן כתובת עם ביטים של מארח (`.77`) היא כתובת של מכשיר ולא של רשת. ספקי ענן דוחים אותה, או מתקנים אותה בשקט וזה יוצר בלבול.
+lessons:
+- m77-l4
+- m78-l3
+- m58-l9
+verified: '2026-12-21'
+status: ready
