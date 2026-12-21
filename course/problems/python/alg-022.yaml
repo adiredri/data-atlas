@@ -1,0 +1,67 @@
+id: alg-022
+lang: python
+title_he: 'lower_bound: המקום הראשון שאינו קטן מ-x'
+difficulty: medium
+topics:
+- binary-search
+- time-complexity
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def lower_bound(sorted_values, x):
+      ...
+python_epilogue: |
+  data = [1, 3, 3, 3, 7, 9]
+  queries = [0, 1, 3, 4, 7, 9, 10]
+  result = [{"x": q, "index": lower_bound(data, q)} for q in queries] + [{"x": -1, "index": lower_bound([], -1)}]
+prompt: ברשימה ממוינת בסדר עולה, כתבו `lower_bound(sorted_values, x)` שמחזירה את האינדקס הראשון שבו הערך
+  גדול או שווה ל-`x`, או את אורך הרשימה אם כל הערכים קטנים מ-`x`. כתבו חיפוש בינארי ידני, בלי `bisect`,
+  בזמן `O(log n)`.
+hints:
+- שמרו טווח חצי פתוח `[lo, hi)` שבו התשובה נמצאת תמיד.
+- 'אם `sorted_values[mid] < x` התשובה מימין: `lo = mid + 1`. אחרת `hi = mid`.'
+- כשמסיימים `lo == hi` וזו התשובה.
+solution: |
+  def lower_bound(sorted_values, x):
+      lo, hi = 0, len(sorted_values)
+      while lo < hi:
+          mid = (lo + hi) // 2
+          if sorted_values[mid] < x:
+              lo = mid + 1
+          else:
+              hi = mid
+      return lo
+expected:
+  columns:
+  - x
+  - index
+  rows:
+  - - 0
+    - 0
+  - - 1
+    - 0
+  - - 3
+    - 1
+  - - 4
+    - 4
+  - - 7
+    - 4
+  - - 9
+    - 5
+  - - 10
+    - 6
+  - - -1
+    - 0
+compare:
+  mode: ordered
+explanation: 'האינבריאנט: כל מה שלפני `lo` קטן מ-`x`, וכל מה שמ-`hi` והלאה גדול או שווה. כל איטרציה מקטינה
+  את הטווח בחצי, ולכן `O(log n)`. הצורה `[lo, hi)` מונעת את שגיאת "אחד פחות או יותר", והיא גם מחזירה אורך
+  הרשימה כשאין ערך מתאים. ב-Python `mid = (lo + hi) // 2` בטוח מגלישה, כי למספרים שלמים אין תקרה.'
+interviewer_checks: בודקים שהמועמד מנסח אינבריאנט ובוחר טווח אחיד, ושהוא יודע להשתמש ב-`lower_bound` כדי
+  לפתור "ספירת ערכים בטווח".
+lessons:
+- m60-l4
+verified: '2026-12-21'
+status: ready

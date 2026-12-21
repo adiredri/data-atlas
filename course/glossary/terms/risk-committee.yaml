@@ -11,7 +11,8 @@ aliases:
 - Risk committee
 short: ועדה של הדירקטוריון שמפקחת על מערך ניהול הסיכונים, תיאבון הסיכון והחשיפות המהותיות. מקבלת דיווח מסמנכ"ל הסיכונים.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - enterprise-risk-management
 - risk-appetite

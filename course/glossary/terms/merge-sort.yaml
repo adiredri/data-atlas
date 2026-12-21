@@ -1,0 +1,33 @@
+id: merge-sort
+en: Merge sort
+he: מיון מיזוג
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- merge sort
+- mergesort
+- external merge sort
+- מיון חיצוני
+short: אלגוריתם מיון שמחלק את הרצף לחצאים, ממיין כל חצי וממזג שני חצאים ממוינים בסריקה אחת. תמיד O(n log n), יציב,
+  וצריך O(n) זיכרון נוסף.
+long: null
+lessons:
+- m60-l4
+see:
+- quicksort
+- sort-merge-join
+- two-pointers
+- time-complexity
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) ביקשה סידור של התשלומים לפי תאריך ואז לפי סוכן, כך שבתוך כל סוכן התאריכים יישארו
+  בסדר. **קרן חזן** (חשבת עמלות) שאלה למה זה עובד, והדס הסבירה ש-`sorted` של Python יציב: איברים שווים נשארים בסדר
+  המקורי, והמיון עצמו הוא בן משפחת מיון המיזוג.'
+example_cast:
+- hadas-levin
+- keren-hazan

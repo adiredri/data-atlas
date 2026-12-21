@@ -1,0 +1,51 @@
+id: alg-013
+lang: python
+title_he: התשלום הראשון שלא חוזר
+difficulty: easy
+topics:
+- hash-table
+- python-dict
+- collections-module
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def first_unique(payment_ids):
+      ...
+python_epilogue: |
+  cases = [["a", "b", "a", "c", "b"], ["x", "x"], [], ["q"], ["m", "n", "m", "n", "o"]]
+  result = [str(first_unique(c)) for c in cases]
+prompt: כתבו `first_unique(payment_ids)` שמחזירה את הערך הראשון ברשימה שמופיע בה בדיוק פעם אחת, לפי סדר
+  הרשימה, או `None` אם אין כזה. הפתרון צריך לעבור על הקלט פעמיים לכל היותר (`O(n)`). התוצאות מוצגות כטקסט.
+hints:
+- ספירה של כל ערך נעשית בעזרת מילון או `Counter`.
+- מעבר ראשון בונה את הספירה.
+- מעבר שני, לפי סדר הרשימה, מחזיר את הערך הראשון שספירתו 1.
+solution: |
+  from collections import Counter
+
+  def first_unique(payment_ids):
+      counts = Counter(payment_ids)
+      for x in payment_ids:
+          if counts[x] == 1:
+              return x
+      return None
+expected:
+  columns:
+  - value
+  rows:
+  - - c
+  - - None
+  - - None
+  - - q
+  - - o
+compare:
+  mode: ordered
+explanation: 'ספירה ב-`Counter` עולה `O(n)` ומעבר שני עולה `O(n)`, וזה עדיין `O(n)`. הסדר נשמר כי המעבר
+  השני הולך על הרשימה המקורית ולא על המילון. זו הדוגמה הקלאסית לדפוס "שני מעברים: ספירה ואז בחירה".'
+interviewer_checks: בודקים שהמועמד לא משתמש ב-`list.count` בתוך לולאה (`O(n^2)`), ושהוא שומר על הסדר המקורי.
+lessons:
+- m60-l3
+verified: '2026-12-21'
+status: ready

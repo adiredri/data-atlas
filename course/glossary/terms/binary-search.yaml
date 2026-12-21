@@ -1,0 +1,33 @@
+id: binary-search
+en: Binary search
+he: חיפוש בינארי
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- binary search
+- bisect
+- חיפוש בשיטת חצייה
+- חיפוש חצייה
+short: חיפוש ברצף ממוין שמחלק את טווח החיפוש לחצי בכל צעד, ולכן עולה O(log n). הוא דורש סדר, וב-Python עושים אותו
+  עם `bisect`.
+long: null
+lessons:
+- m60-l4
+see:
+- sorting-key
+- b-tree
+- two-pointers
+- index
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גיל נחום** (מפתח BI) צריך לשייך כל עמלה לדרגת בונוס לפי סף: Bronze עד 5,000, Silver עד 20,000, Gold
+  עד 50,000 ומעליו Platinum. במקום שרשרת של `if` על כל אחת מ-400,000 השורות, **נגה ששון** (מהנדסת אנליטיקה) הציעה
+  רשימה ממוינת של ספים וקריאה אחת ל-`bisect`.'
+example_cast:
+- gil-nahum
+- noga-sasson

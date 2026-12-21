@@ -10,7 +10,8 @@ aliases:
 - attribution model
 short: ייחוס הצלחה שיווקית לפעולות שהשפיעו עליה, כמו קמפיין, מייל או כנס, כדי לדעת על מה להשקיע.
 long: null
-lessons: []
+lessons:
+- m72-l6
 see:
 - attribution
 - funnel-analysis

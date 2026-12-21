@@ -1,0 +1,67 @@
+id: alg-043
+lang: python
+title_he: חציון רץ בעזרת שתי ערימות
+difficulty: hard
+topics:
+- heap-data-structure
+- priority-queue
+- time-complexity
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import heapq
+starter: |
+  def running_median(stream):
+      ...
+python_epilogue: |
+  cases = [[5, 15, 1, 3], [2], [], [1, 2, 3, 4, 5, 6], [7, 7, 7], [10, -10, 0]]
+  result = [str(running_median(c)) for c in cases]
+prompt: 'כתבו `running_median(stream)` שמחזירה רשימה: אחרי כל איבר חדש בזרם, החציון של כל מה שנראה עד
+  כה. עבור מספר זוגי של איברים החציון הוא ממוצע שני האמצעיים (לדוגמה `2.5`). כל איבר צריך להיות `O(log
+  n)`. אסור למיין את כל הקדמה בכל צעד.'
+hints:
+- ערימת מקסימום לחצי התחתון (שומרים שליליים ב-`heapq`) וערימת מינימום לחצי העליון.
+- הגדלים שונים לכל היותר ב-1, והתחתונה גדולה או שווה לעליונה.
+- 'אחרי כל הוספה מאזנים: אם הפרש הגדלים גדול מ-1, מעבירים את הראש.'
+solution: |
+  def running_median(stream):
+      low = []   # max-heap by negation
+      high = []  # min-heap
+      out = []
+      for x in stream:
+          if not low or x <= -low[0]:
+              heapq.heappush(low, -x)
+          else:
+              heapq.heappush(high, x)
+          if len(low) > len(high) + 1:
+              heapq.heappush(high, -heapq.heappop(low))
+          elif len(high) > len(low):
+              heapq.heappush(low, -heapq.heappop(high))
+          if len(low) > len(high):
+              out.append(float(-low[0]))
+          else:
+              out.append((-low[0] + high[0]) / 2)
+      return out
+expected:
+  columns:
+  - value
+  rows:
+  - - '[5.0, 10.0, 5.0, 4.0]'
+  - - '[2.0]'
+  - - '[]'
+  - - '[1.0, 1.5, 2.0, 2.5, 3.0, 3.5]'
+  - - '[7.0, 7.0, 7.0]'
+  - - '[10.0, 0.0, 0.0]'
+compare:
+  mode: ordered
+explanation: 'שתי הערימות מחזיקות את החצי התחתון והעליון של הנתונים, כך שהחציון תמיד בראש אחת מהן או ממוצע
+  של שני הראשים. כל הוספה `O(log n)` והקריאה `O(1)`. מיון מחדש בכל צעד הוא `O(n log n)` לצעד, כלומר `O(n^2
+  log n)` כולו. ב-`heapq` אין ערימת מקסימום, ולכן שומרים את הערכים בשלילה. בהקשר נתונים: חציון של זמני
+  עיבוד בזרם בלי לשמור את כל ההיסטוריה (או, בקירוב, כשאי אפשר לשמור, sketch).'
+interviewer_checks: בודקים שהמועמד מנסח את שני האינבריאנטים (גדלים והפרדה) ומסביר למה לא ממיינים מחדש.
+lessons:
+- m60-l7
+verified: '2026-12-21'
+status: ready

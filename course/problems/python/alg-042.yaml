@@ -1,0 +1,60 @@
+id: alg-042
+lang: python
+title_he: מיזוג K רשימות ממוינות
+difficulty: medium
+topics:
+- heap-data-structure
+- merge-sort
+- priority-queue
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import heapq
+starter: |
+  def merge_k(lists):
+      ...
+python_epilogue: |
+  cases = [[[1, 4, 7], [2, 5], [3, 6, 9]], [[], [1], []], [], [[2, 2], [2]], [[5, 6, 7]]]
+  result = [str(merge_k(c)) for c in cases]
+prompt: 'כתבו `merge_k(lists)` שממזגת `k` רשימות ממוינות בסדר עולה לרשימה ממוינת אחת, ב-`O(N log k)` כש-`N`
+  הוא מספר האיברים הכולל. אסור להשתמש ב-`sorted` על הכל ואסור ב-`heapq.merge`: ממשו בעצמכם עם ערימה של
+  האיבר הנוכחי מכל רשימה.'
+hints:
+- ערימה של שלשות `(ערך, אינדקס רשימה, אינדקס איבר)`.
+- מוציאים את הקטן, מוסיפים לפלט, ודוחפים את האיבר הבא מאותה רשימה.
+- רשימות ריקות לא נכנסות לערימה בהתחלה.
+solution: |
+  def merge_k(lists):
+      heap = []
+      for li, lst in enumerate(lists):
+          if lst:
+              heap.append((lst[0], li, 0))
+      heapq.heapify(heap)
+      out = []
+      while heap:
+          value, li, ei = heapq.heappop(heap)
+          out.append(value)
+          if ei + 1 < len(lists[li]):
+              heapq.heappush(heap, (lists[li][ei + 1], li, ei + 1))
+      return out
+expected:
+  columns:
+  - value
+  rows:
+  - - '[1, 2, 3, 4, 5, 6, 7, 9]'
+  - - '[1]'
+  - - '[]'
+  - - '[2, 2, 2]'
+  - - '[5, 6, 7]'
+compare:
+  mode: ordered
+explanation: בערימה יש לכל היותר `k` איברים, ולכן כל פעולה `log k` ובסך הכל `O(N log k)`. מיזוג זוגי רקורסיבי
+  נותן אותה סיבוכיות. זו הבעיה של קריאת `k` קבצי פלט ממוינים (למשל חלקים של מיון חיצוני) בלי לטעון אותם
+  לזיכרון. האינדקס בשלשה מונע השוואה בין אובייקטים שלא ניתנים להשוואה כשהערכים שווים.
+interviewer_checks: בודקים שהמועמד מציין את `O(N log k)` ולא `O(N log N)`, ושהוא מטפל ברשימות ריקות.
+lessons:
+- m60-l7
+verified: '2026-12-21'
+status: ready

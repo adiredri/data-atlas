@@ -1,0 +1,49 @@
+id: alg-006
+lang: python
+title_he: סיבוב מערך ב-k צעדים
+difficulty: easy
+topics:
+- time-complexity
+- python-list
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def rotate_right(a, k):
+      ...
+python_epilogue: |
+  cases = [([1, 2, 3, 4, 5], 2), ([1, 2, 3], 7), ([], 3), ([9], 100), ([1, 2, 3], 0)]
+  result = [str(rotate_right(list(a), k)) for a, k in cases]
+prompt: כתבו `rotate_right(a, k)` שמחזירה רשימה חדשה שבה כל איבר זז `k` מקומות ימינה, והאיברים שיוצאים
+  מהסוף חוזרים להתחלה. `k` יכול להיות גדול מאורך הרשימה, ויכול להיות אפס. הרשימה יכולה להיות ריקה. התוצאות
+  מוצגות כטקסט.
+hints:
+- '`k` גדול מהאורך שקול ל-`k % len(a)`.'
+- רשימה ריקה גורמת לחלוקה באפס ב-`k % len(a)`, ולכן בודקים אותה קודם.
+- '`a[-k:] + a[:-k]` עובד כש-`k` אינו אפס.'
+solution: |
+  def rotate_right(a, k):
+      if not a:
+          return []
+      k %= len(a)
+      return a[-k:] + a[:-k] if k else a[:]
+expected:
+  columns:
+  - value
+  rows:
+  - - '[4, 5, 1, 2, 3]'
+  - - '[3, 1, 2]'
+  - - '[]'
+  - - '[9]'
+  - - '[1, 2, 3]'
+compare:
+  mode: ordered
+explanation: 'שלושה מקרי קצה בפונקציה קצרה: רשימה ריקה (חלוקה באפס), `k` גדול מהאורך (שארית), ו-`k = 0`
+  (החיתוך `a[-0:]` מחזיר את כל הרשימה, ולכן צריך טיפול מפורש). זה מקרה מצוין לראות איך בדיקות קצה מבדילות
+  פתרון נכון מפתרון שנראה נכון.'
+interviewer_checks: בודקים שהמועמד מזכיר את מקרי הקצה לפני שמישהו שואל, ושהחיתוך עם 0 מחזיר את כל הרשימה.
+lessons:
+- m60-l2
+verified: '2026-12-21'
+status: ready

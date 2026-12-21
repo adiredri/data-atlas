@@ -37,6 +37,7 @@ PY_TIMEOUT_S = 20
 ARENA_BUNDLED = {
     "numpy", "pandas", "polars", "pyarrow", "duckdb", "sqlalchemy", "pydantic", "pytest", "scipy",
     "requests", "httpx", "yaml", "fastapi", "pyiceberg", "click", "rich",
+    "idna",  # needed beside httpx: its Pyodide lock entry lists no dependencies
     # self-hosted tooling wheel pack (site/src/engines/scripts/assets.config.json "tooling"), loaded on first import
     "pandera", "typer", "structlog", "tenacity", "pydantic_settings", "dotenv",
 }  # fmt: skip

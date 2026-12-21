@@ -11,7 +11,8 @@ aliases:
 - operating profit
 short: רווח לפני ריבית, מס, פחת והפחתות. מדד נפוץ לרווחיות תפעולית וליחס שוויים של חברות.
 long: null
-lessons: []
+lessons:
+- m72-l3
 see:
 - profit-and-loss
 - revenue

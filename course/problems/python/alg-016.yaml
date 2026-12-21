@@ -1,0 +1,66 @@
+id: alg-016
+lang: python
+title_he: להשאיר את הרשומה האחרונה לכל מפתח
+difficulty: medium
+topics:
+- deduplication
+- hash-table
+- python-dict
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def latest_per_key(rows):
+      ...
+python_epilogue: |
+  rows = [
+      {"policy": "P1", "ts": 1, "status": "new"},
+      {"policy": "P2", "ts": 2, "status": "new"},
+      {"policy": "P1", "ts": 5, "status": "active"},
+      {"policy": "P2", "ts": 2, "status": "dup"},
+      {"policy": "P3", "ts": 4, "status": "new"},
+      {"policy": "P1", "ts": 3, "status": "paused"},
+  ]
+  result = latest_per_key(rows)
+prompt: כל רשומה היא מילון עם `policy`, `ts` ו-`status`. כתבו `latest_per_key(rows)` שמחזירה לכל פוליסה
+  את הרשומה עם `ts` הגבוה ביותר. בשוויון ב-`ts` נבחרת הרשומה שהופיעה בקלט מאוחר יותר. הפלט ממוין לפי `policy`
+  עולה.
+hints:
+- מילון מפוליסה לרשומה הטובה ביותר עד כה.
+- מחליפים את הרשומה כשה-`ts` החדש גדול או שווה לקיים (שווה כי המאוחר ניצח).
+- בסוף מחזירים את הערכים ממוינים לפי מפתח.
+solution: |
+  def latest_per_key(rows):
+      best = {}
+      for r in rows:
+          cur = best.get(r["policy"])
+          if cur is None or r["ts"] >= cur["ts"]:
+              best[r["policy"]] = r
+      return [best[k] for k in sorted(best)]
+expected:
+  columns:
+  - policy
+  - ts
+  - status
+  rows:
+  - - P1
+    - 5
+    - active
+  - - P2
+    - 2
+    - dup
+  - - P3
+    - 4
+    - new
+compare:
+  mode: ordered
+explanation: 'מעבר אחד עם מילון הוא `O(n)` זמן ו-`O(k)` זיכרון עבור `k` מפתחות. זה בדיוק מה ש-`ROW_NUMBER()
+  OVER (PARTITION BY key ORDER BY ts DESC)` עושה, רק שהיא ממיינת כל חלוקה. הכלל שבשוויון המאוחר מנצח חייב
+  להיות מפורש: בלעדיו התוצאה תלויה בסדר הקלט.'
+interviewer_checks: בודקים שהמועמד מגדיר את כלל השוויון במפורש ומקשר את הדפוס ל-`ROW_NUMBER` ול-`dropDuplicates`
+  עם מיון.
+lessons:
+- m60-l3
+verified: '2026-12-21'
+status: ready

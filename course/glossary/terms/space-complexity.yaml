@@ -1,0 +1,33 @@
+id: space-complexity
+en: Space complexity
+he: סיבוכיות מקום
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- space complexity
+- סיבוכיות זיכרון
+- memory complexity
+- auxiliary space
+short: כמה זיכרון נוסף אלגוריתם צריך כפונקציה של גודל הקלט n, מעבר לקלט עצמו. O(1) פירושו זיכרון קבוע, ו-O(n) פירושו
+  זיכרון שגדל עם הקלט.
+long: null
+lessons:
+- m60-l1
+see:
+- big-o
+- time-complexity
+- out-of-memory
+- generator
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסטנד-אפ היומי סיפרה **הדס לוין** (מהנדסת דאטה) שסקריפט הבדיקה שלה נופל על `MemoryError` כשהיא טוענת היסטוריה
+  של 12 מיליון שורות תשלום לרשימה לפני סיכום. **איתן קורן** (מהנדס פלטפורמה) הציע לקרוא בקבצים של 50,000 שורות ולשמור
+  רק סכום מצטבר, כך שהזיכרון נשאר קבוע ולא תלוי בגודל ההיסטוריה.
+example_cast:
+- hadas-levin
+- eitan-koren

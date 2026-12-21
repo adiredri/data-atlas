@@ -11,7 +11,8 @@ aliases:
 - dotted line manager
 short: דיווח לבכיר נוסף בצד הדיווח הרשמי, למטרות מקצועיות או לפרויקט ספציפי.
 long: null
-lessons: []
+lessons:
+- m72-l11
 see:
 - raci
 - matrix-organization

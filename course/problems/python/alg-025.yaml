@@ -1,0 +1,71 @@
+id: alg-025
+lang: python
+title_he: האיבר ה-k הכי קטן עם quickselect
+difficulty: hard
+topics:
+- quicksort
+- time-complexity
+- recursion
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def kth_smallest(values, k):
+      ...
+python_epilogue: |
+  data = [7, 2, 9, 4, 4, 1, 8]
+  result = [{"k": k, "value": kth_smallest(data, k)} for k in range(1, 8)]
+prompt: 'כתבו `kth_smallest(values, k)` שמחזירה את האיבר ה-`k` הכי קטן (`k` מתחיל מ-1) בלי למיין את כל
+  הרשימה, בעזרת quickselect: בחרו pivot, חלקו לשלוש קבוצות (קטנים, שווים, גדולים) והמשיכו רק בקבוצה שמכילה
+  את התשובה. כדי שהתוצאה תהיה דטרמיניסטית, ה-pivot הוא האיבר האמצעי באינדקס `len(a) // 2`. אל תשנו את
+  הרשימה המקורית.'
+hints:
+- 'שלוש קבוצות: `lows`, `eq`, `highs`. התשובה בקבוצה לפי `k` ביחס לגדלים.'
+- אם `k <= len(lows)` ממשיכים ב-`lows`.
+- אם `k <= len(lows) + len(eq)` התשובה היא ה-pivot. אחרת ממשיכים ב-`highs` עם `k` מופחת.
+solution: |
+  def kth_smallest(values, k):
+      a = list(values)
+      while True:
+          pivot = a[len(a) // 2]
+          lows = [x for x in a if x < pivot]
+          eq = [x for x in a if x == pivot]
+          highs = [x for x in a if x > pivot]
+          if k <= len(lows):
+              a = lows
+          elif k <= len(lows) + len(eq):
+              return pivot
+          else:
+              k -= len(lows) + len(eq)
+              a = highs
+expected:
+  columns:
+  - k
+  - value
+  rows:
+  - - 1
+    - 1
+  - - 2
+    - 2
+  - - 3
+    - 4
+  - - 4
+    - 4
+  - - 5
+    - 7
+  - - 6
+    - 8
+  - - 7
+    - 9
+compare:
+  mode: ordered
+explanation: בממוצע כל סיבוב מקטין את הרשימה בערך בחצי, ולכן `n + n/2 + ...` הוא `O(n)` בממוצע. במקרה
+  הגרוע (pivot גרוע שוב ושוב) זה `O(n^2)`, ולכן במערכת אמיתית בוחרים pivot אקראי או "חציון החציונים".
+  חלוקה לשלוש קבוצות מטפלת בכפילויות ומבטיחה שהלולאה תמיד מתקדמת. ל-top-K קבוע קטן ערימה עדיפה, וכשצריך
+  חציון בלי מיון quickselect מתאים.
+interviewer_checks: בודקים שהמועמד מבדיל בין ממוצע למקרה גרוע, מטפל בכפילויות, ויודע מתי עדיף לבחור בערימה.
+lessons:
+- m60-l4
+verified: '2026-12-21'
+status: ready
