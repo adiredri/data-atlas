@@ -1,0 +1,48 @@
+// The tooling wheel pack (ADR 0030): pandera, typer, structlog, tenacity and pydantic-settings are not in Pyodide, and the
+// CSP blocks PyPI, so the build serves them from our own origin (engines/wheels-tooling/). Shared by
+// workers/python.worker.mjs (browser) and tooling/pack.test.ts (Node), so the tests take the same steps as the page.
+// Nothing here loads until a learner's code imports one of the modules.
+
+export const TOOLING_MODULES = ['pandera', 'typer', 'structlog', 'tenacity', 'pydantic_settings', 'dotenv'];
+
+/** Which of the pack's modules does the code import? (top-level `import x` / `from x...`, at any indentation) */
+export function toolingImports(code) {
+  const found = new Set();
+  for (const m of String(code ?? '').matchAll(/^[ \t]*(?:from|import)[ \t]+([A-Za-z_]\w*)/gm)) {
+    if (TOOLING_MODULES.includes(m[1])) found.add(m[1]);
+  }
+  return [...found];
+}
+
+/**
+ * @param {any} py Pyodide instance
+ * @param {string[]} modules  result of toolingImports()
+ * @param {{
+ *   readIndex: () => Promise<{ wheels: string[], needs?: Record<string, string[]> }>,
+ *   readWheel: (file: string) => Promise<Uint8Array>,
+ *   progress?: (p: { phase: string, label?: string }) => void,
+ * }} io
+ * @param {{ unpacked: boolean, loaded: Set<string> }} state  kept by the caller for the life of the Pyodide instance
+ */
+export async function loadTooling(py, modules, io, state) {
+  const pending = modules.filter((m) => !state.loaded.has(m));
+  if (!pending.length) return;
+  const progress = io.progress ?? (() => {});
+  const index = await io.readIndex();
+  const needs = [...new Set(pending.flatMap((m) => index.needs?.[m] ?? []))];
+  if (needs.length) {
+    progress({ phase: 'packages', label: needs.join(', ') });
+    await py.loadPackage(needs);
+  }
+  if (!state.unpacked) {
+    for (const file of index.wheels) {
+      progress({ phase: 'download', label: file });
+      const bytes = await io.readWheel(file);
+      // unpackArchive wants a plain Uint8Array (a Node Buffer is rejected)
+      py.unpackArchive(new Uint8Array(bytes), 'wheel');
+    }
+    py.runPython('import importlib; importlib.invalidate_caches()');
+    state.unpacked = true;
+  }
+  for (const m of pending) state.loaded.add(m);
+}

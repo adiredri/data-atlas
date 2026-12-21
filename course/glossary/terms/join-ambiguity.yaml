@@ -1,0 +1,26 @@
+id: join-ambiguity
+en: Ambiguous join columns
+he: עמודות דו-משמעיות ב-join
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases: []
+short: אחרי join עם תנאי, אם לשני הצדדים יש עמודה באותו שם, פנייה לשם החשוף נכשלת ב-`AMBIGUOUS_REFERENCE`.
+  מפנים דרך ה-DataFrame, עם alias, או עושים join לפי שם העמודה.
+long: null
+lessons:
+- m39-l4
+see:
+- join
+- self-join
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גיל נחום** (מפתח BI) ניסה לבחור `agent_id` אחרי join בין תשלומים לתקרות וקיבל `AMBIGUOUS_REFERENCE`.
+  **הדס לוין** (מהנדסת דאטה) הראתה לו לפנות דרך `payments["agent_id"]`, או לעשות את ה-join לפי שם העמודה.'
+example_cast:
+- gil-nahum
+- hadas-levin

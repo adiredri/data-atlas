@@ -1,0 +1,28 @@
+id: spark-functions
+en: pyspark.sql.functions
+he: הפונקציות המובנות של Spark
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- F.col
+- F.lit
+short: 'המודול שמייבאים בדרך כלל כ-`F`, ובו הפונקציות שרצות בתוך המנוע: `col`, `lit`, `sum`, `when` ועוד.
+  הן מהירות בהרבה מ-UDF כי המנוע יכול לייעל אותן.'
+long: null
+lessons:
+- m39-l2
+see:
+- builtin-function
+- udf
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) החליפה UDF שניקתה שמות סוכנים ב-`F.initcap(F.trim(...))`. **מתן ברק**
+  (מהנדס דאטה) מדד לפני ואחרי ועדכן את הצוות בסטנד-אפ.'
+example_cast:
+- hadas-levin
+- matan-barak

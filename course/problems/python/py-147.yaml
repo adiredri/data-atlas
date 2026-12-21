@@ -1,0 +1,84 @@
+id: py-147
+lang: python
+engine: spark
+title_he: full outer join בלי לאבד מפתחות
+difficulty: hard
+topics:
+- join
+- spark-coalesce-function
+- reconciliation
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  calc = spark.createDataFrame([("A-100", 500.0), ("A-200", 300.0), ("A-300", 90.0)], "agent_id string, calc_amount double")
+  paid = spark.createDataFrame([("A-100", 500.0), ("A-200", 250.0), ("A-400", 40.0)], "agent_id string, paid_amount double")
+starter: |
+  from pyspark.sql import functions as F
+
+  # calc ו-paid מוגדרים כבר
+  result = calc
+prompt: 'ב-`calc` הסכום שחושב וב-`paid` הסכום ששולם. החזירו לכל `agent_id` שמופיע **באחד** מהם: `agent_id`,
+  `calc_amount`, `paid_amount`, `status`: `"only_calc"`, `"only_paid"`, `"break"` (שניהם אבל שונים) או
+  `"matched"`. כתבו את ה-join עם תנאי ו-`coalesce` של המפתח.'
+hints:
+- תנו לעמודת המפתח בכל צד שם משלה לפני ה-join, ואז coalesce.
+- c = calc.withColumnRenamed("agent_id", "calc_agent"), ו-join עם how="full" על התנאי.
+- F.coalesce("calc_agent", "paid_agent").alias("agent_id") ואחר כך when על isNull של כל צד.
+solution: |
+  from pyspark.sql import functions as F
+
+  c = calc.withColumnRenamed("agent_id", "calc_agent")
+  p = paid.withColumnRenamed("agent_id", "paid_agent")
+  result = c.join(p, c["calc_agent"] == p["paid_agent"], "full").select(
+      F.coalesce("calc_agent", "paid_agent").alias("agent_id"),
+      "calc_amount",
+      "paid_amount",
+      F.when(F.col("paid_amount").isNull(), "only_calc")
+      .when(F.col("calc_amount").isNull(), "only_paid")
+      .when(F.col("calc_amount") != F.col("paid_amount"), "break")
+      .otherwise("matched")
+      .alias("status"),
+  )
+expected:
+  columns:
+  - agent_id
+  - calc_amount
+  - paid_amount
+  - status
+  rows:
+  - - A-100
+    - 500.0
+    - 500.0
+    - matched
+  - - A-200
+    - 300.0
+    - 250.0
+    - break
+  - - A-300
+    - 90.0
+    - null
+    - only_calc
+  - - A-400
+    - null
+    - 40.0
+    - only_paid
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    lt: 4
+  message_he: 'חסרים סוכנים: צריך `full`, כך שמופיעים גם אלה שקיימים רק בצד אחד.'
+explanation: 'זה לב דוח ההתאמה: צריך לראות גם את מה שחושב ולא שולם וגם את מה ששולם בלי חישוב, ו-`inner`
+  או `left` מסתירים את אחד מהם. ה-`coalesce` על המפתח מחזיר מזהה גם לשורות שקיימות רק בצד אחד, וסדר התנאים
+  ב-`when` בודק חוסר לפני השוואה.'
+interviewer_checks: בודקים full outer עם coalesce של המפתח, וטיפול ב-null לפני השוואה.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. `join(other, "agent_id", "full")` ממזג את המפתח
+  אוטומטית, אבל התנאי המפורש עם `coalesce` מראה בבירור מאיפה מגיע המפתח, והוא חובה כששמות המפתח שונים
+  בשני הצדדים.
+lessons:
+- m39-l4
+verified: '2026-12-21'
+status: ready

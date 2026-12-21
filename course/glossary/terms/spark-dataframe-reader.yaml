@@ -1,0 +1,28 @@
+id: spark-dataframe-reader
+en: DataFrameReader
+he: קורא ה-DataFrame
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- spark.read
+short: האובייקט `spark.read`, שדרכו בוחרים פורמט, אפשרויות וסכמה ואז קוראים קבצים או טבלאות ל-DataFrame,
+  למשל `spark.read.option("header", True).csv(path)`.
+long: null
+lessons:
+- m39-l1
+see:
+- struct-type
+- bronze-layer
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עומרי קפלן** (מפתח צד שרת) שאל למה הטעינה של `agents.csv` קוראת את כל העמודות כטקסט. **מתן
+  ברק** (מהנדס דאטה) הראה ב-`bronze_ingest.py` את `spark.read.option("inferSchema", False)`: ב-Bronze
+  הכול נשמר כמו שהגיע, וההמרה נעשית ב-Silver.'
+example_cast:
+- omri-kaplan
+- matan-barak

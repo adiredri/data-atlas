@@ -1,0 +1,75 @@
+id: py-137
+lang: python
+engine: spark
+title_he: שרשרת טרנספורמציות ועמודה זמנית
+difficulty: medium
+topics:
+- spark-column-expression
+- transformation-vs-action
+- spark-functions
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  txns = spark.createDataFrame(
+      [
+          ("T1", "A-100", "New Business", 1000.0, -100.0),
+          ("T2", "A-100", "Renewal", 200.0, None),
+          ("T3", "A-200", "Override", 90.0, -700.0),
+          ("T4", "A-300", "New Business", None, -50.0),
+          ("T5", "A-200", "Renewal", 250.0, 0.0),
+      ],
+      "tx_id string, agent_id string, kind string, gross double, chargeback double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # txns מוגדר כבר
+  result = txns
+prompt: חשבו `net` (חסר הוא 0), סמנו `rank_group` = `"top"` כשהנטו לפחות 200 ו-`"rest"` אחרת, סננו נטו
+  חיובי, והחזירו `tx_id`, `net`, `rank_group` ממוין מהגבוה לנמוך.
+hints:
+- 'בנו את השלבים בשרשרת אחת: withColumn, withColumn, filter, select, orderBy.'
+- 'הצורה: F.when(F.col("net") >= 200, "top").otherwise("rest").'
+- orderBy(F.col("net").desc()) בסוף.
+solution: |
+  from pyspark.sql import functions as F
+
+  net = F.coalesce("gross", F.lit(0.0)) + F.coalesce("chargeback", F.lit(0.0))
+  result = (
+      txns.withColumn("net", net)
+      .withColumn("rank_group", F.when(F.col("net") >= 200, "top").otherwise("rest"))
+      .filter(F.col("net") > 0)
+      .select("tx_id", "net", "rank_group")
+      .orderBy(F.col("net").desc())
+  )
+expected:
+  columns:
+  - tx_id
+  - net
+  - rank_group
+  rows:
+  - - T1
+    - 900.0
+    - top
+  - - T5
+    - 250.0
+    - top
+  - - T2
+    - 200.0
+    - top
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: order_only
+  message_he: הערכים נכונים אבל הסדר לא. מיינו מהגבוה לנמוך עם `desc`.
+explanation: כל שורה בשרשרת היא טרנספורמציה עצלה. עד הפעולה (האיסוף) לא רץ כלום, ולכן אפשר לפצל לשלבים
+  קריאים בלי מחיר ביצועים.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Spark UI רואים שהשלבים מתמזגים לשלב אחד כשאין
+  shuffle ביניהם. המיון דורש shuffle.
+lessons:
+- m39-l2
+verified: '2026-12-21'
+status: ready

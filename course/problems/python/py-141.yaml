@@ -1,0 +1,76 @@
+id: py-141
+lang: python
+engine: spark
+title_he: ספירה ייחודית מול ספירה רגילה
+difficulty: medium
+topics:
+- spark-distinct
+- spark-agg
+- 'null'
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  txns = spark.createDataFrame(
+      [
+          ("A-100", "2026-11", "New Business", 1000.0, "POL-1"),
+          ("A-100", "2026-11", "Renewal", 200.0, "POL-2"),
+          ("A-100", "2026-12", "Renewal", 150.0, "POL-2"),
+          ("A-200", "2026-11", "Override", 90.0, "POL-1"),
+          ("A-200", "2026-12", "New Business", 700.0, "POL-3"),
+          ("A-200", "2026-12", "New Business", 300.0, "POL-3"),
+          ("A-300", "2026-12", "Renewal", -40.0, None),
+      ],
+      "agent_id string, pay_period string, kind string, amount double, policy_id string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # txns מוגדר כבר
+  result = txns
+prompt: לכל `agent_id` החזירו `rows` (כל השורות), `with_policy` (שורות שיש להן `policy_id`) ו-`policies`
+  (כמה פוליסות שונות).
+hints:
+- F.count(F.lit(1)) סופר שורות, F.count("policy_id") סופר ערכים שאינם null.
+- F.countDistinct("policy_id") סופר ערכים שונים, בלי null.
+- 'הצורה: result = txns.groupBy("agent_id").agg(F.count(F.lit(1)).alias("rows"), F.count("policy_id").alias("with_policy"),
+  F.countDistinct("policy_id").alias("policies"))'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = txns.groupBy("agent_id").agg(
+      F.count(F.lit(1)).alias("rows"),
+      F.count("policy_id").alias("with_policy"),
+      F.countDistinct("policy_id").alias("policies"),
+  )
+expected:
+  columns:
+  - agent_id
+  - rows
+  - with_policy
+  - policies
+  rows:
+  - - A-100
+    - 3
+    - 3
+    - 2
+  - - A-200
+    - 3
+    - 3
+    - 2
+  - - A-300
+    - 1
+    - 0
+    - 0
+compare:
+  mode: unordered
+explanation: 'שלוש ספירות, שלוש משמעויות: כל השורות, ערכים קיימים, וערכים שונים. ב-A-300 `policy_id` הוא
+  null, ולכן `rows` הוא 1 ושתי האחרות 0.'
+interviewer_checks: בודקים שהמועמד יודע ש-count של עמודה מדלג על null.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Databricks `approx_count_distinct` מהיר בהרבה
+  על נפחים גדולים, במחיר שגיאה קטנה.
+lessons:
+- m39-l3
+verified: '2026-12-21'
+status: ready

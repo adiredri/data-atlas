@@ -9,7 +9,7 @@ icon: null
 aliases:
 - azure_app_service
 - App Service
-short: 'שירות PaaS ב-Azure להרצת אפליקציות ווב ו-API בלי לנהל שרתים: מעלים קוד או קונטיינר, והפלטפורמה מטפלת בעדכוני מערכת ובסקיילינג. מקבילות: Elastic Beanstalk ו-App Runner ב-AWS, App Engine ו-Cloud Run ב-GCP.'
+short: 'שירות PaaS ב-Azure להרצת אפליקציות ווב ו-API בלי לנהל שרתים: מעלים קוד או קונטיינר, והפלטפורמה מטפלת בעדכוני מערכת ובסקיילינג. מקבילות: Elastic Beanstalk ב-AWS, App Engine ו-Cloud Run ב-GCP.'
 long: null
 lessons:
 - m78-l5

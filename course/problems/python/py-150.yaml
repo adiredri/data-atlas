@@ -1,0 +1,65 @@
+id: py-150
+lang: python
+engine: spark
+title_he: תאריך מתוך שם קובץ
+difficulty: medium
+topics:
+- spark-string-functions
+- spark-functions
+- bronze-layer
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  files = spark.createDataFrame(
+      [
+          ("/landing/payments/ingest_date=2026-11-03/part-1.csv",),
+          ("/landing/agents/ingest_month=2026-12/agents.csv",),
+          ("/landing/manual/fix.csv",),
+      ],
+      "source_file string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # files מוגדר כבר
+  result = files
+prompt: ב-`files` יש `source_file`, נתיב שמכיל `ingest_date=YYYY-MM-DD` או `ingest_month=YYYY-MM`. החזירו
+  `source_file` ו-`landed_month` (`YYYY-MM`). נתיב בלי תבנית כזו מקבל מחרוזת ריקה.
+hints:
+- F.regexp_extract(col, pattern, group) מחזיר את הקבוצה, ומחרוזת ריקה כשאין התאמה.
+- 'התבנית צריכה להתאים גם date וגם month: ingest_(?:month|date)=.'
+- 'הצורה: F.regexp_extract("source_file", r"ingest_(?:month|date)=(\d{4}-\d{2})", 1)'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = files.select(
+      "source_file",
+      F.regexp_extract("source_file", r"ingest_(?:month|date)=(\d{4}-\d{2})", 1).alias("landed_month"),
+  )
+expected:
+  columns:
+  - source_file
+  - landed_month
+  rows:
+  - - /landing/payments/ingest_date=2026-11-03/part-1.csv
+    - 2026-11
+  - - /landing/agents/ingest_month=2026-12/agents.csv
+    - 2026-12
+  - - /landing/manual/fix.csv
+    - ''
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: has_nulls
+  message_he: 'כאן אין `null`: `regexp_extract` מחזיר מחרוזת ריקה כשאין התאמה.'
+explanation: 'זו בדיוק הלוגיקה של `landed_month` בפלטפורמה: החודש שבו השורה הגיעה נקבע לפי נתיב הקובץ.
+  `regexp_extract` מחזיר מחרוזת ריקה ולא null כשאין התאמה, ולכן בודקים את זה במפורש.'
+spark_note: 'הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ביטוי רגולרי שגוי לא מעלה שגיאה: כל השורות
+  פשוט מקבלות מחרוזת ריקה.'
+lessons:
+- m39-l5
+verified: '2026-12-21'
+status: ready

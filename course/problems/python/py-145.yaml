@@ -1,0 +1,51 @@
+id: py-145
+lang: python
+engine: spark
+title_he: תשלומים בלי סוכן
+difficulty: easy
+topics:
+- anti-join
+- join
+- spark-column-expression
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  agents = spark.createDataFrame(
+      [("A-100", "Dana", "G1"), ("A-200", "Yossi", "G2"), ("A-300", "Noa", "G1"), ("A-400", "Eli", None)],
+      "agent_id string, name string, agency_id string",
+  )
+  payments = spark.createDataFrame(
+      [("P1", "A-100", 1200.0), ("P2", "A-100", 300.0), ("P3", "A-200", 450.0), ("P4", "A-999", 80.0)],
+      "payment_id string, agent_id string, amount double",
+  )
+starter: |
+  # agents ו-payments מוגדרים כבר
+  result = payments
+prompt: 'החזירו את התשלומים ששייכים לסוכן שלא קיים ב-`agents`: `payment_id`, `agent_id`.'
+hints:
+- יש סוג join שמחזיר רק שורות שאין להן התאמה בצד הימני.
+- 'הצורה: left_anti.'
+- 'הצורה: result = payments.join(agents, "agent_id", "left_anti").select("payment_id", "agent_id")'
+solution: |
+  result = payments.join(agents, on="agent_id", how="left_anti").select("payment_id", "agent_id")
+expected:
+  columns:
+  - payment_id
+  - agent_id
+  rows:
+  - - P4
+    - A-999
+compare:
+  mode: unordered
+explanation: '`left_anti` הוא הדרך הבטוחה ל"מה אין בצד השני". `NOT IN` ב-SQL נשבר כשיש `null` ברשימה,
+  ו-`left_anti` לא.'
+interviewer_checks: בודקים שהמועמד מכיר anti join ולא בונה אותו בעזרת left join ו-filter על null בלי לשים
+  לב לערכי null אמיתיים.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ה-join מחזיר רק עמודות מהצד השמאלי, ולכן אין
+  בעיית עמודות כפולות.
+lessons:
+- m39-l4
+verified: '2026-12-21'
+status: ready

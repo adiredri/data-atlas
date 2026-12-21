@@ -9,7 +9,7 @@ icon: null
 aliases:
 - azure_container_apps
 - Container Apps
-short: 'שירות של Azure להרצת קונטיינרים בלי לנהל Kubernetes: סקיילינג אוטומטי לפי עומס או אירועים, כולל כיבוי לאפס. מקבילות: ECS Fargate ו-App Runner ב-AWS, Cloud Run ב-GCP.'
+short: 'שירות של Azure להרצת קונטיינרים בלי לנהל Kubernetes: סקיילינג אוטומטי לפי עומס או אירועים, כולל כיבוי לאפס. מקבילות: ECS Fargate ו-ECS Express Mode ב-AWS, Cloud Run ב-GCP.'
 long: null
 lessons:
 - m78-l5

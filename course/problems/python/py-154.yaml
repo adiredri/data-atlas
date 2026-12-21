@@ -1,0 +1,59 @@
+id: py-154
+lang: python
+engine: spark
+title_he: מערך של מוצרים לכל סוכן
+difficulty: medium
+topics:
+- array-functions
+- spark-agg
+- group-by
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  sales = spark.createDataFrame(
+      [("A-100", "life"), ("A-100", "health"), ("A-100", "life"), ("A-200", "auto"), ("A-200", "auto")],
+      "agent_id string, product string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # sales מוגדר כבר
+  result = sales
+prompt: 'ב-`sales` יש `agent_id` ו-`product`, עם כפילויות. לכל סוכן החזירו `products`: המוצרים השונים
+  ממוינים ומופרדים ב-`|`, ו-`n` = מספר המוצרים השונים.'
+hints:
+- collect_set אוסף ערכים ייחודיים למערך, אבל בלי סדר מובטח.
+- F.sort_array ממיין את המערך, ו-F.array_join מחבר לטקסט.
+- 'הצורה: result = sales.groupBy("agent_id").agg(F.sort_array(F.collect_set("product")).alias("p")).select("agent_id",
+  F.array_join("p", "|").alias("products"), F.size("p").alias("n"))'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = (
+      sales.groupBy("agent_id")
+      .agg(F.sort_array(F.collect_set("product")).alias("p"))
+      .select("agent_id", F.array_join("p", "|").alias("products"), F.size("p").alias("n"))
+  )
+expected:
+  columns:
+  - agent_id
+  - products
+  - n
+  rows:
+  - - A-100
+    - health|life
+    - 2
+  - - A-200
+    - auto
+    - 1
+compare:
+  mode: unordered
+explanation: '`collect_set` לא מבטיח סדר, ולכן ממיינים לפני שמשווים או מציגים. `collect_list` שומר כפילויות.'
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. `collect_list` על קבוצה ענקית מביא את כל הערכים
+  למחיצה אחת ויכול להכשיל את הזיכרון.
+lessons:
+- m39-l5
+verified: '2026-12-21'
+status: ready

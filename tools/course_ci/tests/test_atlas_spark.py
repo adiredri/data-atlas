@@ -134,6 +134,15 @@ def test_explode_outer_over_an_expression(atlas, spark):
     assert [(r.id, r.t) for r in rows] == [(1, "a"), (1, "b"), (2, None)]
 
 
+def test_fillna_after_lowercase_pivot_does_not_duplicate_columns(atlas, spark):
+    from pyspark.sql import functions as F
+
+    sales = spark.createDataFrame([(1, "new", 10), (2, "renewal", 5)], "id int, kind string, amt int")
+    wide = sales.groupBy("id").pivot("kind", ["new", "renewal"]).agg(F.sum("amt")).fillna(0)
+    assert wide.columns == ["id", "new", "renewal"]
+    assert sorted(tuple(r) for r in wide.collect()) == [(1, 10, 0), (2, 0, 5)]
+
+
 def test_pivot_columns_keep_their_spelling(atlas, spark):
     from pyspark.sql import functions as F
 

@@ -29,3 +29,7 @@ Development
   or `PYODIDE_INDEX_URL` + `SPARK_WHEEL_CACHE` offline). The pinned wheel pack (`assets.config.json`, `wheels`) is
   downloaded by `prepare-assets` into `public/engines/wheels/`; `--skip spark` leaves it out. Authoring:
   `course/AUTHORING-pyspark.md`.
+- **Tooling wheel pack** (`tooling/`): pandera, typer, structlog, tenacity and pydantic-settings, which Pyodide does not
+  ship. `loader.mjs` detects the import, loads the Pyodide packages that module needs and unpacks the pinned wheels
+  (`assets.config.json`, `tooling`), served from `public/engines/wheels-tooling/` (`--skip tooling` leaves them out).
+  `pack.test.ts` runs every lesson widget that imports one of them on real Pyodide.

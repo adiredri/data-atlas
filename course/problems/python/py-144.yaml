@@ -1,0 +1,69 @@
+id: py-144
+lang: python
+engine: spark
+title_he: left join והשלמת אפסים
+difficulty: easy
+topics:
+- join
+- left-join
+- spark-coalesce-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  agents = spark.createDataFrame(
+      [("A-100", "Dana", "G1"), ("A-200", "Yossi", "G2"), ("A-300", "Noa", "G1"), ("A-400", "Eli", None)],
+      "agent_id string, name string, agency_id string",
+  )
+  payments = spark.createDataFrame(
+      [("P1", "A-100", 1200.0), ("P2", "A-100", 300.0), ("P3", "A-200", 450.0), ("P4", "A-999", 80.0)],
+      "payment_id string, agent_id string, amount double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # agents ו-payments מוגדרים כבר
+  result = agents
+prompt: החזירו שורה לכל סוכן ב-`agents` עם `agent_id` ו-`total` (סכום התשלומים שלו, וסוכן בלי תשלום מקבל
+  0).
+hints:
+- קודם מסכמים את payments לפי agent_id, ואז עושים left join מ-agents.
+- אחרי ה-join יש null אצל מי שאין לו תשלום.
+- 'הצורה: result = agents.join(payments.groupBy("agent_id").agg(F.sum("amount").alias("total")), "agent_id",
+  "left").select("agent_id", F.coalesce("total", F.lit(0.0)).alias("total"))'
+solution: |
+  from pyspark.sql import functions as F
+
+  totals = payments.groupBy("agent_id").agg(F.sum("amount").alias("total"))
+  result = agents.join(totals, on="agent_id", how="left").select(
+      "agent_id", F.coalesce("total", F.lit(0.0)).alias("total")
+  )
+expected:
+  columns:
+  - agent_id
+  - total
+  rows:
+  - - A-100
+    - 1500.0
+  - - A-200
+    - 450.0
+  - - A-300
+    - 0.0
+  - - A-400
+    - 0.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    lt: 4
+  message_he: 'חסרים סוכנים: `inner` מוחק את מי שאין לו תשלום.'
+explanation: 'מסכמים לפני ה-join: כך כל סוכן נשאר בשורה אחת ואין ניפוח. `left` שומר את כל הסוכנים, ו-`coalesce`
+  הופך את החוסר ל-0.'
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. כשצד אחד קטן, Spark יכול להפיץ אותו (broadcast)
+  ולחסוך shuffle.
+lessons:
+- m39-l4
+verified: '2026-12-21'
+status: ready
