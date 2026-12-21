@@ -1,0 +1,59 @@
+id: git-031
+lang: git
+title_he: ענף חדש עם פקודת הצנרת update-ref
+difficulty: easy
+topics:
+- git-ref
+- plumbing-vs-porcelain
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "Commissions" > README.md
+  git add README.md
+  git commit -m "Start"
+  echo "RATE = 0.05" > rates.py
+  git add rates.py
+  git commit -m "Add rates"
+  echo "TIERS = 4" > tiers.py
+  git add tiers.py
+  git commit -m "Add tiers"
+prompt: 'ענף הוא רק קובץ קטן שמכיל מזהה של קומיט. צרו את הענף `rates-only` כך שיצביע על הקומיט `Add rates` (הקומיט שלפני האחרון), בלי `git branch`, `git switch -c` או `git checkout -b`: השתמשו בפקודת הצנרת `git update-ref`. הישארו על `main`.'
+hints:
+- השם המלא של ענף הוא `refs/heads/<name>`.
+- '`git update-ref <ref> <commit>` מציב מזהה בתוך ref. את הקומיט אפשר לתת כ-`HEAD~1`.'
+- בדקו אחרי זה עם `git log --oneline rates-only`.
+solution: |
+  git update-ref refs/heads/rates-only HEAD~1
+git_checks:
+- type: branch_exists
+  name: rates-only
+  hint_he: הענף rates-only צריך להיווצר.
+- type: log
+  ref: rates-only
+  messages:
+  - Add rates
+  - Start
+  hint_he: הענף צריך להצביע על הקומיט Add rates.
+- type: head_branch
+  name: main
+  hint_he: צריך להישאר על main.
+- type: used
+  command: git update-ref
+  hint_he: צריך להשתמש ב-update-ref.
+- type: not_used
+  command: git branch
+  hint_he: בלי git branch, זו כל הנקודה.
+- type: not_used
+  command: git switch
+  hint_he: בלי git switch.
+explanation: ענף הוא קובץ בשם `refs/heads/<שם>` שמכיל מזהה של קומיט. `git branch` הוא פקודת משתמש (porcelain) שעוטפת את הפקודה הנמוכה `update-ref` (plumbing) ומוסיפה בדיקות ורישום ב-reflog. מי שמבין את זה מבין למה מחיקת ענף לא מוחקת קומיטים.
+lessons:
+- m56-l1
+verified: '2026-12-21'
+status: ready

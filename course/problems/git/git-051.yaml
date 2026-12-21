@@ -1,0 +1,61 @@
+id: git-051
+lang: git
+title_he: להביא קובץ אחד מענף אחר בלי למזג
+difficulty: easy
+topics:
+- git-branch
+- staging-area
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "Commissions" > README.md
+  git add README.md
+  git commit -m "Start"
+  git switch -c feature
+  echo "chart = 1" > dashboard.py
+  git add dashboard.py
+  git commit -m "Add dashboard"
+  echo "x = 1" > experiment.py
+  git add experiment.py
+  git commit -m "Add experimental code"
+  git switch main
+prompt: ב-`feature` יש שני קומיטים, ואתם צריכים רק את `dashboard.py`. הביאו אותו ל-`main` בקומיט אחד בשם `Take dashboard from feature`, בלי למזג את הענף ובלי `experiment.py`.
+hints:
+- '`git restore --source=feature <קובץ>` מעתיק קובץ מענף.'
+- הוסיפו `--staged --worktree` או הוסיפו אחר כך `git add`.
+- ואז commit.
+solution: |
+  git restore --source=feature dashboard.py
+  git add dashboard.py
+  git commit -m "Take dashboard from feature"
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Take dashboard from feature
+  - Start
+  hint_he: על main צריך קומיט אחד חדש.
+- type: file
+  path: dashboard.py
+  at: head
+  hint_he: dashboard.py צריך להיות ב-HEAD.
+- type: file
+  path: experiment.py
+  at: head
+  exists: false
+  hint_he: experiment.py לא אמור להגיע.
+- type: parents
+  ref: main
+  count: 1
+  hint_he: לא אמור להיות קומיט מיזוג.
+explanation: כשצריך קובץ ולא היסטוריה, `restore --source` עדיף על מיזוג או cherry-pick. הקומיט החדש הוא קומיט רגיל על `main`, ולכן ההיסטוריה של הקובץ לא עוברת, וכדאי לציין בהודעה מאיפה הוא בא.
+lessons:
+- m56-l3
+verified: '2026-12-21'
+status: ready
