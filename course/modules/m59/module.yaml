@@ -1,0 +1,22 @@
+id: m59
+order: 134
+stage: entry
+coverage: theory
+title_he: 'קונטיינרים: Docker, Compose ו-Kubernetes'
+title_en: 'Containers: Docker, Compose and Kubernetes'
+summary: 'מה זה קונטיינר ולמה כל ג׳וב דאטה רץ בו: Dockerfile למשימת דאטה, שכבות ו-registry, Compose לכמה שירותים, אבטחה, ו-Kubernetes בקצרה (pod, deployment, job, cronjob), כולל מתי מריצים Spark על K8s. אין Docker בדפדפן, ולכן התרגול הוא קריאה ותיקון של קבצים.'
+lessons:
+- m59-l1
+- m59-l2
+- m59-l3
+- m59-l4
+- m59-l5
+- m59-l6
+- m59-l7
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 3
+  architect: 2
+  head: 0

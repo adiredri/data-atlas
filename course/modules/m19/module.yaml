@@ -13,6 +13,9 @@ lessons:
   - m19-l4
   - m19-l5
   - m19-l6
+  - m19-l7
+  - m19-l8
+  - m19-l9
 roles:
   analyst: 2
   analytics_engineer: 2

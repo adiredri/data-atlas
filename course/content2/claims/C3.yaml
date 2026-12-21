@@ -1,0 +1,21 @@
+# Term claims of thread C3. Only this thread creates these terms (see course/content2/README.md).
+thread: C3
+scope: "Modern data libraries (m37)"
+modules: [m37]
+terms:
+  - {id: pyarrow, en: PyArrow, he: PyArrow, domain: processing}
+  - {id: arrow-table, en: Arrow table, he: טבלת Arrow, domain: processing}
+  - {id: record-batch, en: Record batch, he: Record Batch, domain: processing}
+  - {id: zero-copy, en: Zero-copy, he: zero-copy, domain: processing}
+  - {id: arrow-schema, en: Arrow schema, he: סכמת Arrow, domain: processing}
+  - {id: polars-expression, en: Polars expression, he: ביטוי ב-Polars, domain: processing}
+  - {id: lazy-frame, en: LazyFrame, he: LazyFrame, domain: processing}
+  - {id: polars-streaming, en: Polars streaming engine, he: מנוע streaming של Polars, domain: processing}
+  - {id: duckdb-python, en: DuckDB Python API, he: ה-API של DuckDB בפייתון, domain: processing}
+  - {id: duckdb-relation, en: DuckDB relation, he: DuckDB relation, domain: processing}
+  - {id: delta-rs, en: delta-rs, he: delta-rs, domain: storage}
+  - {id: parquet-row-group, en: Parquet row group, he: קבוצת שורות ב-Parquet, domain: storage}
+  - {id: columnar-memory-layout, en: Columnar memory layout, he: פריסת זיכרון עמודתית, domain: storage}
+  - {id: out-of-core-processing, en: Out-of-core processing, he: עיבוד מחוץ לזיכרון, domain: processing}
+  - {id: single-node-analytics, en: Single-node analytics, he: אנליטיקה על מכונה אחת, domain: processing}
+  - {id: adbc, en: Arrow Database Connectivity (ADBC), he: ADBC, domain: processing}

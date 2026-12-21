@@ -1,0 +1,21 @@
+id: m61
+order: 136
+stage: processing
+coverage: theory
+title_he: 'תכנון תוכנה נקי: OOP, SOLID ודפוסי עיצוב'
+title_en: 'Clean software design: OOP, SOLID and design patterns'
+summary: 'איך לשפוט ולכתוב קוד שאפשר לתחזק: מחלקות והורשה מול הרכבה, עקרונות SOLID, דפוסי factory, strategy, adapter ו-repository, קוד נקי וחוב טכני. בלי לחזור על מה שכבר נלמד ב-m35.'
+lessons:
+- m61-l1
+- m61-l2
+- m61-l3
+- m61-l4
+- m61-l5
+- m61-l6
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 1

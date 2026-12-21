@@ -1,0 +1,18 @@
+# Term claims of thread C6. Only this thread creates these terms (see course/content2/README.md).
+thread: C6
+scope: "Upgrades: pandas 3 (m33), PyTorch (m16), BI bridge (m13)"
+modules: [m33, m16, m13]
+terms:
+  - {id: arrow-backed-dtype, en: Arrow-backed dtype, he: טיפוס מבוסס Arrow, domain: processing}
+  - {id: multiindex, en: MultiIndex, he: אינדקס רב-שכבתי (MultiIndex), domain: processing}
+  - {id: categorical-dtype, en: Categorical dtype, he: טיפוס קטגוריאלי, domain: processing}
+  - {id: nullable-dtypes, en: Nullable dtypes, he: טיפוסים תומכי null, domain: processing}
+  - {id: method-chaining, en: Method chaining, he: שרשור מתודות, domain: processing}
+  - {id: pandas-memory-usage, en: pandas memory usage, he: צריכת זיכרון ב-pandas, domain: processing}
+  - {id: pandas-resample, en: pandas resample, he: דגימה מחדש בזמן (resample), domain: processing}
+  - {id: pandas-pivot-table, en: pandas pivot table, he: טבלת ציר ב-pandas, domain: processing}
+  - {id: groupby-transform, en: groupby transform, he: transform בתוך groupby, domain: processing}
+  - {id: pandas-eval-query, en: pandas eval and query, he: eval ו-query ב-pandas, domain: processing}
+  - {id: autograd, en: Automatic differentiation (autograd), he: גזירה אוטומטית (autograd), domain: ml-ai}
+  - {id: training-loop, en: Training loop, he: לולאת אימון, domain: ml-ai}
+  - {id: gradient-descent, en: Gradient descent, he: ירידה במדרון, domain: ml-ai}

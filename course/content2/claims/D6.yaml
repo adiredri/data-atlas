@@ -1,0 +1,28 @@
+# Term claims of thread D6. Only this thread creates these terms (see course/content2/README.md).
+thread: D6
+scope: "Professional Python tooling (m62) and data quality in code (m63)"
+modules: [m62, m63]
+terms:
+  - {id: python-virtual-environment, en: Python virtual environment, he: סביבה וירטואלית בפייתון, domain: devops}
+  - {id: typer, en: Typer, he: Typer, domain: languages}
+  - {id: click-library, en: Click, he: Click, domain: languages}
+  - {id: structlog, en: structlog, he: structlog, domain: languages}
+  - {id: pydantic-settings, en: pydantic-settings, he: pydantic-settings, domain: languages}
+  - {id: language-map, en: Programming language map, he: מפת שפות תכנות, domain: languages}
+  - {id: expectation-suite, en: Expectation suite, he: חבילת ציפיות, domain: quality}
+  - {id: dataframe-schema, en: DataFrame schema, he: סכמת DataFrame, domain: quality}
+  - {id: dq-checkpoint, en: Data quality checkpoint, he: נקודת בדיקה לאיכות נתונים, domain: quality}
+  - {id: contract-enforcement, en: Contract enforcement, he: אכיפת חוזה, domain: quality}
+  - {id: schema-validation-code, en: Schema validation in code, he: אימות סכמה בקוד, domain: quality}
+  - {id: statistical-check, en: Statistical check, he: בדיקה סטטיסטית, domain: quality}
+  - {id: python-packaging, en: Python packaging, he: אריזת פרויקט פייתון, domain: languages}
+  - {id: src-layout, en: src layout, he: מבנה תיקיות src, domain: languages}
+  - {id: dependency-resolver, en: Dependency resolver, he: פותר תלויות, domain: devops}
+  - {id: ruff-formatter, en: ruff format, he: מעצב הקוד של ruff, domain: languages}
+  - {id: cli-subcommand, en: CLI subcommand, he: תת-פקודה בשורת פקודה, domain: languages}
+  - {id: log-processor, en: Log processor, he: מעבד לוגים, domain: processing}
+  - {id: twelve-factor-config, en: Configuration from the environment, he: קונפיגורציה מהסביבה, domain: devops}
+  - {id: data-validation-rule, en: Data validation rule, he: כלל אימות נתונים, domain: quality}
+  - {id: dataframe-model, en: DataFrame model, he: מודל DataFrame, domain: quality}
+  - {id: lazy-validation, en: Lazy validation, he: אימות עצל, domain: quality}
+  - {id: schema-coercion, en: Schema coercion, he: המרת טיפוסים לפי סכמה, domain: quality}

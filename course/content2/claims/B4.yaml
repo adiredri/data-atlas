@@ -1,0 +1,24 @@
+# Term claims of thread B4. Only this thread creates these terms (see course/content2/README.md).
+thread: B4
+scope: "Project management lessons 8-14 (m57)"
+modules: [m57]
+terms:
+  - {id: change-control, en: Change control, he: בקרת שינויים, domain: product-management}
+  - {id: project-charter, en: Project charter, he: אמנת פרויקט, domain: product-management}
+  - {id: three-point-estimate, en: Three-point estimate, he: אומדן שלוש נקודות, domain: product-management}
+  - {id: reference-class-forecasting, en: Reference class forecasting, he: חיזוי לפי מחלקת ייחוס, domain: product-management}
+  - {id: monte-carlo-forecast, en: Monte Carlo forecast, he: תחזית מונטה קרלו, domain: product-management}
+  - {id: cone-of-uncertainty, en: Cone of uncertainty, he: חרוט אי-הוודאות, domain: product-management}
+  - {id: planning-poker, en: Planning poker, he: פוקר תכנון, domain: product-management}
+  - {id: communication-plan, en: Communication plan, he: תוכנית תקשורת, domain: product-management}
+  - {id: jira, en: Jira, he: Jira, domain: product-management}
+  - {id: retrospective-formats, en: Retrospective formats, he: תבניות רטרוספקטיבה, domain: product-management}
+  - {id: user-story-estimation, en: Relative estimation, he: אומדן יחסי, domain: product-management}
+  - {id: velocity-forecast, en: Velocity-based forecast, he: תחזית לפי velocity, domain: product-management}
+  - {id: critical-chain, en: Critical chain method, he: שיטת השרשרת הקריטית, domain: product-management}
+  - {id: dependency-mapping, en: Dependency mapping, he: מיפוי תלויות, domain: product-management}
+  - {id: milestone, en: Milestone, he: אבן דרך, domain: product-management}
+  - {id: roadmap-types, en: Now-next-later roadmap, he: מפת דרכים עכשיו-הבא-אחר כך, domain: product-management}
+  - {id: project-sponsor, en: Project sponsor, he: נותן חסות לפרויקט, domain: product-management}
+  - {id: benefits-realization, en: Benefits realization, he: מימוש תועלות, domain: product-management}
+  - {id: issue-log, en: Issue log, he: יומן בעיות, domain: product-management}

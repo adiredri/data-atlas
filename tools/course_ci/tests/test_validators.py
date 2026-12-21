@@ -334,3 +334,17 @@ def test_coverage_counts_adr_and_table_links(sandbox):
         and "docs/adr/0009-jobs-vs-lakeflow-declarative-pipelines.md" not in r["unlinked"]
     )
     assert json.dumps(r)  # serialisable for --coverage-json
+
+
+def test_python_arena_import_policy():
+    from tools.course_ci.problems import check_imports
+
+    assert check_imports("import json\nimport pandas as pd\nfrom numpy import array\nimport duckdb") == []
+    assert check_imports("from polars import col", "import scipy.stats") == []
+    assert check_imports(None, "") == []
+    wheel = check_imports("import pandera as pa")
+    assert len(wheel) == 1 and "wheel pack" in wheel[0]
+    assert "PySpark" in check_imports("from pyspark.sql import functions as F")[0]
+    assert "allowlist" in check_imports("import torch")[0]
+    assert check_imports("from . import x") == []
+    assert len(check_imports("import torch\nimport torch.nn")) == 1  # reported once per package

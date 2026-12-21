@@ -1,0 +1,24 @@
+id: m37
+order: 117
+stage: processing
+coverage: theory
+title_he: 'ספריות דאטה מודרניות: Polars, PyArrow, DuckDB ו-delta-rs'
+title_en: 'Modern data libraries: Polars, PyArrow, DuckDB and delta-rs'
+summary: 'מעבר ממחשבה על pandas בלבד לארגז כלים מודרני: Polars עם ביטויים וחישוב עצל, PyArrow לטבלאות וסכמות ו-zero-copy, DuckDB מתוך פייתון, קריאה וכתיבה של Delta בלי Spark, ועץ החלטה לפי גודל הנתונים.'
+lessons:
+- m37-l1
+- m37-l2
+- m37-l3
+- m37-l4
+- m37-l5
+- m37-l6
+- m37-l7
+- m37-l8
+- m37-l9
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 2
+  architect: 2
+  head: 0

@@ -1,0 +1,23 @@
+id: m67
+order: 30
+stage: career
+coverage: theory
+title_he: תפעול, אסטרטגיה ומנהיגות
+title_en: Operations, strategy and leadership
+summary: 'שמונה שיעורים על איך ארגון עובד ומתנהל: תהליכים ו-SLA, תפעול בביטוח, מודלים מרכזיים באסטרטגיה, ניהול אנשים וביצועים, בניית ארגון, ניהול שינוי, דירקטוריון ומשקיעים, ומבט של מנכ"ל.'
+lessons:
+- m67-l1
+- m67-l2
+- m67-l3
+- m67-l4
+- m67-l5
+- m67-l6
+- m67-l7
+- m67-l8
+roles:
+  analyst: 1
+  analytics_engineer: 1
+  engineer: 1
+  platform: 1
+  architect: 2
+  head: 3

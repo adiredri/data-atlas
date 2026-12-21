@@ -1,0 +1,16 @@
+# Term claims of thread R2. Only this thread creates these terms (see course/content2/README.md).
+thread: R2
+scope: "Operations/strategy/leadership (m67) and law, regulation and risk (m68) lessons"
+modules: [m67, m68]
+terms:
+  - {id: data-controller, en: Data controller, he: בעל מאגר (Data Controller), domain: security}
+  - {id: data-processor, en: Data processor, he: מעבד מידע (Data Processor), domain: security}
+  - {id: data-subject-rights, en: Data subject rights, he: זכויות נושא המידע, domain: security}
+  - {id: privacy-by-design, en: Privacy by design, he: פרטיות כברירת מחדל ובתכנון, domain: security}
+  - {id: standard-contractual-clauses, en: Standard contractual clauses, he: סעיפי חוזה סטנדרטיים (SCC), domain: security}
+  - {id: data-breach-notification, en: Data breach notification, he: דיווח על אירוע אבטחה, domain: security}
+  - {id: indemnification, en: Indemnification, he: שיפוי, domain: corporate-governance}
+  - {id: limitation-of-liability, en: Limitation of liability, he: הגבלת אחריות, domain: corporate-governance}
+  - {id: force-majeure, en: Force majeure, he: כוח עליון, domain: corporate-governance}
+  - {id: cyber-insurance, en: Cyber insurance, he: ביטוח סייבר, domain: insurance}
+  - {id: crisis-management, en: Crisis management, he: ניהול משברים, domain: operations}

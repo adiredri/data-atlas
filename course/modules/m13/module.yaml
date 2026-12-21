@@ -11,6 +11,7 @@ lessons:
   - m13-l2
   - m13-l3
   - m13-l4
+  - m13-l5
 roles:
   analyst: 3
   analytics_engineer: 3

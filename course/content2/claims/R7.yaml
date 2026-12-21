@@ -1,0 +1,7 @@
+# Term claims of thread R7. Only this thread creates these terms (see course/content2/README.md).
+thread: R7
+scope: "Book of executives lessons (m72)"
+modules: [m72]
+terms:
+  - {id: executive-presentation, en: Executive presentation, he: מצגת הנהלה, domain: executive-roles}
+  - {id: pyramid-principle, en: Pyramid principle, he: עקרון הפירמידה, domain: executive-roles}

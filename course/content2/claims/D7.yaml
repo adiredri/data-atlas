@@ -1,0 +1,28 @@
+# Term claims of thread D7. Only this thread creates these terms (see course/content2/README.md).
+thread: D7
+scope: "Integration and cloud in code (m64) and Terraform (m65)"
+modules: [m64, m65]
+terms:
+  - {id: boto3, en: boto3, he: boto3, domain: cloud}
+  - {id: azure-identity, en: azure-identity, he: azure-identity, domain: cloud}
+  - {id: azure-sdk-python, en: Azure SDK for Python, he: Azure SDK לפייתון, domain: cloud}
+  - {id: databricks-sdk, en: Databricks SDK, he: Databricks SDK, domain: cloud}
+  - {id: confluent-kafka, en: confluent-kafka, he: confluent-kafka, domain: streaming}
+  - {id: kafka-offset-commit, en: Kafka offset commit, he: commit של offset ב-Kafka, domain: streaming}
+  - {id: pyiceberg, en: PyIceberg, he: PyIceberg, domain: storage}
+  - {id: fastapi, en: FastAPI, he: FastAPI, domain: languages}
+  - {id: openapi-docs, en: Generated OpenAPI docs, he: תיעוד OpenAPI אוטומטי, domain: architecture}
+  - {id: terraform-state, en: Terraform state, he: state ב-Terraform, domain: devops}
+  - {id: terraform-module, en: Terraform module, he: module ב-Terraform, domain: devops}
+  - {id: terraform-provider, en: Terraform provider, he: provider ב-Terraform, domain: devops}
+  - {id: state-locking, en: State locking, he: נעילת state, domain: devops}
+  - {id: terraform-workspace, en: Terraform workspace, he: workspace ב-Terraform, domain: devops}
+  - {id: boto3-session, en: boto3 session, he: Session ב-boto3, domain: cloud}
+  - {id: s3-pagination, en: S3 pagination, he: עימוד ב-S3, domain: cloud}
+  - {id: managed-identity-auth, en: DefaultAzureCredential, he: DefaultAzureCredential, domain: cloud}
+  - {id: kafka-producer, en: Kafka producer, he: Producer ב-Kafka, domain: streaming}
+  - {id: kafka-consumer, en: Kafka consumer, he: Consumer ב-Kafka, domain: streaming}
+  - {id: iceberg-catalog, en: Iceberg catalog, he: קטלוג Iceberg, domain: storage}
+  - {id: fastapi-dependency, en: FastAPI dependency, he: Dependency ב-FastAPI, domain: languages}
+  - {id: terraform-import, en: Terraform import, he: terraform import, domain: devops}
+  - {id: terraform-backend, en: Terraform backend, he: Backend ב-Terraform, domain: devops}

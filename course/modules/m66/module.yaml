@@ -1,0 +1,22 @@
+id: m66
+order: 29
+stage: career
+coverage: theory
+title_he: כספים וכלכלת עסק למנהלים
+title_en: Finance and business economics for managers
+summary: 'מה שכל מי שמדבר עם סמנכ"ל כספים צריך לדעת: דוח רווח והפסד, מאזן ותזרים, כלכלת יחידה (CAC, LTV, מרווח גולמי), תקצוב ותחזית, כספים בביטוח (יחס משולב והודעות לבורסה), מודל עסקי למוצר דאטה.'
+lessons:
+- m66-l1
+- m66-l2
+- m66-l3
+- m66-l4
+- m66-l5
+- m66-l6
+- m66-l7
+roles:
+  analyst: 2
+  analytics_engineer: 1
+  engineer: 1
+  platform: 1
+  architect: 2
+  head: 3

@@ -1,0 +1,22 @@
+id: m38
+order: 118
+stage: processing
+coverage: theory
+title_he: 'פייתון לתשתית: SQLAlchemy, API במקביליות ו-asyncio'
+title_en: 'Python for infrastructure: SQLAlchemy, API clients and concurrency'
+summary: 'הצד של פייתון שמחבר מערכות: SQLAlchemy Core ו-ORM, חיבורים ו-pooling, לקוחות HTTP עם עימוד, rate limit וניסיון חוזר, והבדל בין threading, multiprocessing ו-asyncio ובין מגבלת I/O למגבלת CPU.'
+lessons:
+- m38-l1
+- m38-l2
+- m38-l3
+- m38-l4
+- m38-l5
+- m38-l6
+- m38-l7
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 3
+  platform: 3
+  architect: 1
+  head: 0

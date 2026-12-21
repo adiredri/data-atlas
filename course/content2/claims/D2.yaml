@@ -1,0 +1,17 @@
+# Term claims of thread D2. Only this thread creates these terms (see course/content2/README.md).
+thread: D2
+scope: "Containers (m59)"
+modules: [m59]
+terms:
+  - {id: docker-image, en: Docker image, he: תמונת Docker (image), domain: devops}
+  - {id: image-layer, en: Image layer, he: שכבת image, domain: devops}
+  - {id: docker-compose, en: Docker Compose, he: Docker Compose, domain: devops}
+  - {id: docker-volume, en: Docker volume, he: Volume ב-Docker, domain: devops}
+  - {id: multi-stage-build, en: Multi-stage build, he: בנייה רב-שלבית, domain: devops}
+  - {id: base-image, en: Base image, he: image בסיס, domain: devops}
+  - {id: kubernetes-pod, en: Kubernetes pod, he: Pod ב-Kubernetes, domain: devops}
+  - {id: kubernetes-deployment, en: Kubernetes deployment, he: Deployment ב-Kubernetes, domain: devops}
+  - {id: kubernetes-service, en: Kubernetes service, he: Service ב-Kubernetes, domain: devops}
+  - {id: kubernetes-job, en: Kubernetes job, he: Job ב-Kubernetes, domain: devops}
+  - {id: kubernetes-cronjob, en: Kubernetes CronJob, he: CronJob ב-Kubernetes, domain: devops}
+  - {id: image-scanning, en: Image vulnerability scanning, he: סריקת פגיעויות ב-image, domain: security}

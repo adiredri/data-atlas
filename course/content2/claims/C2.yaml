@@ -1,0 +1,19 @@
+# Term claims of thread C2. Only this thread creates these terms (see course/content2/README.md).
+thread: C2
+scope: "PySpark lessons 6-10 (m39)"
+modules: [m39]
+terms:
+  - {id: spark-write-mode, en: Spark write mode, he: מצב כתיבה ב-Spark, domain: processing}
+  - {id: dynamic-partition-overwrite, en: Dynamic partition overwrite, he: דריסת מחיצות דינמית, domain: processing}
+  - {id: partition-by-write, en: partitionBy on write, he: partitionBy בכתיבה, domain: processing}
+  - {id: delta-merge-api, en: Delta MERGE API, he: Delta MERGE בקוד, domain: storage}
+  - {id: python-udf, en: Python UDF, he: UDF בפייתון, domain: processing}
+  - {id: arrow-optimization, en: Arrow optimization, he: אופטימיזציית Arrow, domain: processing}
+  - {id: chispa, en: chispa, he: chispa, domain: processing}
+  - {id: spark-test-fixture, en: Spark test fixture, he: תשתית בדיקות ל-Spark, domain: processing}
+  - {id: unit-vs-integration-test, en: Unit versus integration test, he: בדיקת יחידה מול בדיקת אינטגרציה, domain: quality}
+  - {id: spark-ui, en: Spark UI, he: ממשק Spark UI, domain: processing}
+  - {id: physical-plan, en: Physical plan, he: תוכנית פיזית, domain: processing}
+  - {id: spark-stage-and-task, en: Stage and task, he: שלב ומשימה ב-Spark, domain: processing}
+  - {id: spark-bucketing, en: Bucketing, he: Bucketing, domain: processing}
+  - {id: delta-merge-condition, en: Delta MERGE condition, he: תנאי MERGE, domain: storage}

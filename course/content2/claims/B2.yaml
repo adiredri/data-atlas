@@ -1,0 +1,32 @@
+# Term claims of thread B2. Only this thread creates these terms (see course/content2/README.md).
+thread: B2
+scope: "GitHub as a platform lessons (m55)"
+modules: [m55]
+terms:
+  - {id: github-organization, en: GitHub organization, he: ארגון ב-GitHub, domain: devops}
+  - {id: github-team, en: GitHub team, he: צוות ב-GitHub, domain: devops}
+  - {id: repository-roles, en: Repository roles, he: תפקידי הרשאה ב-repo, domain: devops}
+  - {id: github-issue, en: GitHub issue, he: Issue ב-GitHub, domain: devops}
+  - {id: issue-template, en: Issue template, he: תבנית issue, domain: devops}
+  - {id: github-projects, en: GitHub Projects, he: GitHub Projects, domain: devops}
+  - {id: github-discussions, en: GitHub Discussions, he: GitHub Discussions, domain: devops}
+  - {id: github-pages, en: GitHub Pages, he: GitHub Pages, domain: devops}
+  - {id: fork-workflow, en: Fork workflow, he: תהליך עבודה עם fork, domain: devops}
+  - {id: upstream-remote, en: Upstream remote, he: remote בשם upstream, domain: devops}
+  - {id: ssh-key, en: SSH key, he: מפתח SSH, domain: security}
+  - {id: personal-access-token, en: Personal access token (PAT), he: אסימון גישה אישי (PAT), domain: security}
+  - {id: fine-grained-token, en: Fine-grained token, he: אסימון בהרשאות מדויקות, domain: security}
+  - {id: gh-cli, en: GitHub CLI (gh), he: כלי שורת הפקודה gh, domain: devops}
+  - {id: github-app, en: GitHub App, he: GitHub App, domain: devops}
+  - {id: deploy-key, en: Deploy key, he: מפתח פריסה, domain: security}
+  - {id: environment-secrets, en: Environment secrets, he: סודות סביבה, domain: security}
+  - {id: matrix-build, en: Matrix build, he: בנייה במטריצה, domain: devops}
+  - {id: actions-cache, en: Actions cache, he: מטמון ב-Actions, domain: devops}
+  - {id: rebase-merge, en: Rebase merge, he: מיזוג rebase, domain: devops}
+  - {id: suggested-changes, en: Suggested changes, he: שינויים מוצעים, domain: devops}
+  - {id: code-scanning, en: Code scanning, he: סריקת קוד, domain: security}
+  - {id: codeql, en: CodeQL, he: CodeQL, domain: security}
+  - {id: signed-commits, en: Signed commits, he: commits חתומים, domain: security}
+  - {id: security-policy, en: Security policy (SECURITY.md), he: מדיניות אבטחה, domain: security}
+  - {id: github-packages, en: GitHub Packages, he: GitHub Packages, domain: devops}
+  - {id: open-source-license, en: Open-source license, he: רישיון קוד פתוח, domain: devops}

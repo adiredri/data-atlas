@@ -1,0 +1,27 @@
+id: m72
+order: 35
+stage: career
+coverage: theory
+title_he: 'ספר הסמנכ"לים: מי יושב בהנהלה ומה הם רוצים מהדאטה'
+title_en: 'The book of executives: who sits in management and what they want from data'
+summary: 'שנים עשר שיעורים על שכבת ההנהלה: C-suite, VP ו-Director, דירקטוריון וועדות, ומה כל תפקיד רוצה מהדאטה. מנכ"ל ויו"ר, CFO ו-FP&A, COO, CTO ו-CIO ו-CISO, CPO ו-CMO, CHRO, משפט וציות וסיכונים, הנהלה בביטוח, CDO ו-CAIO, שכבת ה-VP, ואיך מציגים דאטה להנהלה.'
+lessons:
+- m72-l1
+- m72-l2
+- m72-l3
+- m72-l4
+- m72-l5
+- m72-l6
+- m72-l7
+- m72-l8
+- m72-l9
+- m72-l10
+- m72-l11
+- m72-l12
+roles:
+  analyst: 1
+  analytics_engineer: 0
+  engineer: 0
+  platform: 0
+  architect: 2
+  head: 3

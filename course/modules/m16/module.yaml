@@ -12,6 +12,7 @@ lessons:
 - m16-l4
 - m16-l5
 - m16-l6
+- m16-l7
 roles:
   analyst: 0
   analytics_engineer: 1

@@ -1,0 +1,25 @@
+id: m39
+order: 119
+stage: processing
+coverage: part
+title_he: PySpark בעבודה היומיומית
+title_en: PySpark in daily work
+summary: 'עשרה שיעורים על ה-API ש-Data Engineer כותב כל יום: DataFrame וסכמה, select ו-withColumn, סיכומים, join, פונקציות מובנות, חלונות, כתיבה וחלוקה, UDF, בדיקות וקריאת explain. כל שיעור על מנוע mini-Spark בדפדפן, עם מעבדה אמיתית ב-Databricks Free Edition כל שלושה שיעורים.'
+lessons:
+- m39-l1
+- m39-l2
+- m39-l3
+- m39-l4
+- m39-l5
+- m39-l6
+- m39-l7
+- m39-l8
+- m39-l9
+- m39-l10
+roles:
+  analyst: 0
+  analytics_engineer: 2
+  engineer: 3
+  platform: 2
+  architect: 2
+  head: 0

@@ -1,0 +1,25 @@
+# Term claims of thread R4. Only this thread creates these terms (see course/content2/README.md).
+thread: R4
+scope: "AI roles (m70) and MLOps, LLMOps (m71) lessons"
+modules: [m70, m71]
+terms:
+  - {id: eu-ai-act, en: EU AI Act, he: חוק ה-AI האירופי, domain: corporate-governance}
+  - {id: bias-audit, en: Bias audit, he: ביקורת הטיה, domain: ml-ai}
+  - {id: fairness-metric, en: Fairness metric, he: מדד הוגנות, domain: ml-ai}
+  - {id: red-teaming, en: Red teaming, he: צוות אדום (Red Teaming), domain: security}
+  - {id: ai-guardrails, en: AI guardrails, he: מעקות בטיחות ל-AI, domain: ai-architecture}
+  - {id: ml-engineer-role, en: Machine learning engineer, he: מהנדס למידת מכונה, domain: roles}
+  - {id: ai-product-manager, en: AI product manager, he: מנהל מוצר AI, domain: roles}
+  - {id: ai-governance-officer, en: AI governance officer, he: אחראי ממשל AI, domain: roles}
+  - {id: model-lifecycle, en: Model lifecycle, he: מחזור חיי מודל, domain: ml-ai}
+  - {id: model-serving-contract, en: Model serving contract, he: חוזה שירות מודל, domain: ml-ai}
+  - {id: outcome-drift, en: Outcome drift, he: דריפט בתוצאה, domain: ml-ai}
+  - {id: offline-vs-online-evaluation, en: Offline versus online evaluation, he: הערכה לא מקוונת ומקוונת, domain: ml-ai}
+  - {id: eval-harness, en: Evaluation harness, he: תשתית הערכה, domain: ai-architecture}
+  - {id: agent-permissions, en: Agent permissions, he: הרשאות סוכן, domain: ai-architecture}
+  - {id: prompt-vs-rag-vs-finetune, en: Prompting versus RAG versus fine-tuning, he: פרומפט מול RAG מול כוונון, domain: ai-architecture}
+  - {id: transparency-requirement, en: AI transparency requirement, he: דרישת שקיפות ב-AI, domain: corporate-governance}
+  - {id: high-risk-ai-system, en: High-risk AI system, he: מערכת AI בסיכון גבוה, domain: corporate-governance}
+  - {id: ai-cost-management, en: AI cost management, he: ניהול עלות AI, domain: ai-architecture}
+  - {id: ai-career-path, en: AI career path, he: מסלול קריירה ב-AI, domain: roles}
+  - {id: data-scientist-role, en: Data scientist role, he: תפקיד מדען נתונים, domain: roles}

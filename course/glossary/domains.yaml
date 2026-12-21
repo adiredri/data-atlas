@@ -88,3 +88,39 @@
   he: ביטוח
   en: Insurance
   stage: cross
+- id: finance
+  he: כספים וחשבונאות
+  en: Finance and accounting
+  stage: cross
+- id: strategy
+  he: אסטרטגיה
+  en: Strategy
+  stage: cross
+- id: operations
+  he: תפעול ותהליכים
+  en: Operations and processes
+  stage: cross
+- id: leadership
+  he: מנהיגות וניהול אנשים
+  en: Leadership and people management
+  stage: career
+- id: corporate-governance
+  he: ממשל תאגידי, סיכונים וציות
+  en: Corporate governance, risk and compliance
+  stage: cross
+- id: kpis
+  he: מדדים ו-KPIs עסקיים
+  en: Business metrics and KPIs
+  stage: cross
+- id: go-to-market
+  he: שיווק, מכירות ולקוח
+  en: Go-to-market, sales and customers
+  stage: cross
+- id: executive-roles
+  he: תפקידי הנהלה ומבנה ארגוני
+  en: Executive roles and organisation structure
+  stage: career
+- id: funding
+  he: גיוס הון ומשקיעים
+  en: Funding and investors
+  stage: cross

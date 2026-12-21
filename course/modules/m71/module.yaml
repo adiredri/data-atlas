@@ -1,0 +1,22 @@
+id: m71
+order: 34
+stage: career
+coverage: theory
+title_he: MLOps, LLMOps ואחריות
+title_en: MLOps, LLMOps and responsibility
+summary: 'מה קורה אחרי שמודל כבר עובד: חוזה מאחורי הפריסה, ניטור ודריפט, הערכות ל-LLM, סוכנים וכלים (MCP), prompting מול RAG מול fine-tuning, AI אחראי ורגולציה (EU AI Act), וניהול מוצר AI.'
+lessons:
+- m71-l1
+- m71-l2
+- m71-l3
+- m71-l4
+- m71-l5
+- m71-l6
+- m71-l7
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 1

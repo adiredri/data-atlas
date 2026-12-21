@@ -1,0 +1,26 @@
+# Term claims of thread B3. Only this thread creates these terms (see course/content2/README.md).
+thread: B3
+scope: "Project management lessons 1-7 (m57)"
+modules: [m57]
+terms:
+  - {id: project-portfolio, en: Project portfolio, he: תיק פרויקטים, domain: product-management}
+  - {id: programme-management, en: Programme management, he: ניהול תכנית, domain: product-management}
+  - {id: waterfall-model, en: Waterfall model, he: מודל מפל המים, domain: product-management}
+  - {id: gantt-chart, en: Gantt chart, he: תרשים גנט, domain: product-management}
+  - {id: critical-path, en: Critical path, he: נתיב קריטי, domain: product-management}
+  - {id: wbs, en: Work breakdown structure (WBS), he: פירוק עבודה (WBS), domain: product-management}
+  - {id: pmbok, en: PMBOK, he: PMBOK, domain: product-management}
+  - {id: prince2, en: PRINCE2, he: PRINCE2, domain: product-management}
+  - {id: stage-gate, en: Stage-gate process, he: תהליך שערים, domain: product-management}
+  - {id: agile-manifesto, en: Agile manifesto, he: המניפסט האג'ילי, domain: product-management}
+  - {id: sprint-review, en: Sprint review, he: סקירת ספרינט, domain: product-management}
+  - {id: sprint-retrospective, en: Sprint retrospective, he: רטרוספקטיבת ספרינט, domain: product-management}
+  - {id: burndown-chart, en: Burndown chart, he: תרשים Burndown, domain: product-management}
+  - {id: cumulative-flow-diagram, en: Cumulative flow diagram, he: תרשים זרימה מצטבר, domain: product-management}
+  - {id: littles-law, en: Little's law, he: חוק ליטל, domain: product-management}
+  - {id: safe-framework, en: Scaled Agile Framework (SAFe), he: SAFe, domain: product-management}
+  - {id: less-framework, en: Large-Scale Scrum (LeSS), he: LeSS, domain: product-management}
+  - {id: scrum-of-scrums, en: Scrum of scrums, he: Scrum of Scrums, domain: product-management}
+  - {id: spotify-model, en: Spotify model, he: מודל Spotify, domain: product-management}
+  - {id: hybrid-methodology, en: Hybrid methodology, he: שיטה היברידית, domain: product-management}
+  - {id: program-increment, en: Program increment, he: Program Increment, domain: product-management}

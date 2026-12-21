@@ -1,0 +1,23 @@
+# Term claims of thread B1. Only this thread creates these terms (see course/content2/README.md).
+thread: B1
+scope: "NumPy lessons (m36)"
+modules: [m36]
+terms:
+  - {id: ndarray, en: NumPy ndarray, he: מערך NumPy (ndarray), domain: processing}
+  - {id: numpy-dtype, en: NumPy dtype, he: טיפוס נתונים ב-NumPy (dtype), domain: processing}
+  - {id: array-strides, en: Array strides, he: צעדי זיכרון (strides), domain: processing}
+  - {id: broadcasting, en: Broadcasting, he: שידור (Broadcasting), domain: processing}
+  - {id: view-vs-copy, en: View versus copy, he: view מול עותק, domain: processing}
+  - {id: fancy-indexing, en: Fancy indexing, he: אינדוקס מתוחכם, domain: processing}
+  - {id: masked-array, en: Masked array, he: מערך ממוסך, domain: processing}
+  - {id: structured-array, en: Structured array, he: מערך מובנה, domain: processing}
+  - {id: dtype-promotion, en: Dtype promotion, he: קידום טיפוסים, domain: processing}
+  - {id: ufunc, en: Universal function (ufunc), he: פונקציה אוניברסלית (ufunc), domain: processing}
+  - {id: nan-handling, en: NaN handling, he: טיפול ב-NaN, domain: processing}
+  - {id: datetime64, en: datetime64, he: טיפוס זמן datetime64, domain: processing}
+  - {id: memory-layout, en: Memory layout (C and Fortran order), he: פריסת זיכרון, domain: processing}
+  - {id: array-reshape, en: Array reshape, he: שינוי צורת מערך, domain: processing}
+  - {id: axis-reduction, en: Axis reduction, he: צמצום לפי ציר, domain: processing}
+  - {id: float-precision, en: Floating-point precision, he: דיוק נקודה צפה, domain: processing}
+  - {id: einsum, en: einsum, he: סכימת איינשטיין (einsum), domain: processing}
+  - {id: tensor, en: Tensor, he: טנזור, domain: ml-ai}

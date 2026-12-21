@@ -1,0 +1,22 @@
+# Term claims of thread D4. Only this thread creates these terms (see course/content2/README.md).
+thread: D4
+scope: "Python for infrastructure (m38)"
+modules: [m38]
+terms:
+  - {id: sqlalchemy-core, en: SQLAlchemy Core, he: SQLAlchemy Core, domain: languages}
+  - {id: sqlalchemy-orm, en: SQLAlchemy ORM, he: SQLAlchemy ORM, domain: languages}
+  - {id: sqlalchemy-session, en: SQLAlchemy session, he: Session ב-SQLAlchemy, domain: languages}
+  - {id: connection-pool, en: Connection pool, he: מאגר חיבורים, domain: processing}
+  - {id: pool-pre-ping, en: Pool pre-ping, he: בדיקת חיבור לפני שימוש, domain: processing}
+  - {id: httpx, en: httpx, he: httpx, domain: languages}
+  - {id: http-pagination, en: HTTP pagination, he: עימוד ב-API, domain: ingestion}
+  - {id: tenacity, en: tenacity, he: tenacity, domain: languages}
+  - {id: gil, en: Global interpreter lock (GIL), he: נעילת המפרש הגלובלית (GIL), domain: languages}
+  - {id: thread-pool, en: Thread pool, he: בריכת תהליכונים, domain: processing}
+  - {id: process-pool, en: Process pool, he: בריכת תהליכים, domain: processing}
+  - {id: asyncio, en: asyncio, he: asyncio, domain: languages}
+  - {id: coroutine, en: Coroutine, he: קורוטינה, domain: languages}
+  - {id: event-loop, en: Event loop, he: לולאת אירועים, domain: languages}
+  - {id: io-bound-vs-cpu-bound, en: I/O-bound versus CPU-bound, he: מוגבל ב-I/O מול מוגבל ב-CPU, domain: processing}
+  - {id: semaphore, en: Semaphore, he: סמפור, domain: processing}
+  - {id: async-cancellation, en: Async cancellation, he: ביטול משימה אסינכרונית, domain: languages}

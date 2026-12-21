@@ -1,0 +1,21 @@
+id: m56
+order: 132
+stage: entry
+coverage: theory
+title_he: Git מתקדם ופנימי
+title_en: Advanced and internal Git
+summary: 'מה קורה מתחת למכסה של Git: אובייקטים (blob, tree, commit) ו-refs, worktree, submodule מול subtree, hooks ו-pre-commit, ניקוי היסטוריה עם filter-repo, וגם monorepo, sparse-checkout ו-LFS.'
+lessons:
+- m56-l1
+- m56-l2
+- m56-l3
+- m56-l4
+- m56-l5
+- m56-l6
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 3
+  architect: 1
+  head: 0

@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Foundations for the content2 release (X0, content and tooling only, ADR 0030): 23 module skeletons (`m36`-`m39`, `m49`, `m55`-`m72`, 175 lesson placeholders with `status: draft`, plus placeholders `m13-l5`, `m16-l7`, `m19-l7` to `m19-l9`); 14 new skills in `course/roles/roles.yaml` with weights for all eight roles; nine glossary domains (finance, strategy, operations, leadership, corporate-governance, kpis, go-to-market, executive-roles, funding); 26 term claim files in `course/content2/claims/` (716 term ids) with a new `claims` check (`tools/course_ci/claims.py`, `course/schema/claims.schema.json`); and an import allowlist for Python arena problems (polars, pyarrow, duckdb, sqlalchemy, pydantic, pytest, scipy and others now allowed; pyspark, deltalake, great_expectations rejected; self-hosted-wheel packages rejected until the pack exists). `requirements-course-python.txt` pins the Pyodide versions of polars, pyarrow, sqlalchemy, pydantic and scipy. The mini-Spark engine decision (sqlframe over DuckDB) and the Pyodide package measurements are in the ADR. No site code, screens, files renamed or removed.
+
 ## [0.10.0] - 2026-12-20
 
 Content only: three new modules on how modern systems are built (m51 build a system end to end, m52 architectures by system type, m53 analysing an existing system), 20 lessons, 10 design cases, 30 interview questions, lab 53, 8 library entries and 74 new glossary terms. No site code or screen changes; the only screen difference is content counts.
