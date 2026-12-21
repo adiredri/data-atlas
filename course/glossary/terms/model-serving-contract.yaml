@@ -1,0 +1,30 @@
+id: model-serving-contract
+en: Model serving contract
+he: חוזה שירות מודל
+kind: term
+domains:
+- ml-ai
+- quality
+tier: 2
+icon: null
+aliases:
+- serving contract
+- model API contract
+- חוזה מודל
+short: 'הסכם כתוב בין מי שמפעיל מודל לבין מי שצורך אותו: סכמת קלט ופלט, גרסה, זמן תגובה ושיעור כשל מותרים, מה קורה כשערך חסר או כשהמודל איטי, מי הבעלים ואיך משנים בלי לשבור. הוא ה-data contract של עולם ה-ML.'
+long: null
+lessons:
+- m71-l1
+see:
+- data-contract
+- model-serving
+- model-registry
+- training-serving-skew
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בחוזה של ציון הסיכון כתבו **שי כהן** (מהנדס ML) ו-**גיל נחום** (מפתח BI) שהפלט הוא `risk_score` בין 0 ל-1 ו-`model_version`, שעדכון גרסה מוכרז שבועיים מראש, ושציון חסר מוצג בדשבורד כ"לא חושב" ולא כאפס. אחרי חודש ההרצה הלילית יצרה NULL לסוכנים חדשים והדשבורד לא נשבר.
+example_cast:
+- shai-cohen
+- gil-nahum
