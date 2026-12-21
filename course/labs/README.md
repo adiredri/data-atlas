@@ -23,3 +23,4 @@
 - כל הנתונים במעבדות הם **בדויים**. המספרים ב-README ובשיעורים אומרים משהו על התהליך ועל הנתונים המדומים בלבד.
 - שום מעבדה לא מוסיפה שירות בתשלום. הקוד של מעבדות 14, 16 ו-17 רץ מקומית, ו-Terraform של מעבדה 15 לא מופעל.
 מעבדת מודול 81 (בניית תוכנת אינטרנט: צד קדמי וצד אחורי) נמצאת ב-`course/labs/web/`, ופקודת הבדיקה היא `python -m pytest course/labs/web/test_lab81.py -q`. היא בנויה מספריית הסטנדרט בלבד ובודקת, בין היתר, ניגודיות WCAG, debounce, מטמון HTTP, JWT, CORS ו-N+1.
+מעבדת מודול 39 (PySpark על Databricks Free Edition, קריאה בלבד) נמצאת ב-`course/labs/pyspark/`, ופקודת הבדיקה היא `python -m pytest course/labs/pyspark/test_lab39.py -q`.
