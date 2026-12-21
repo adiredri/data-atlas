@@ -1,0 +1,33 @@
+id: python-packaging
+en: Python packaging
+he: אריזת פרויקט פייתון
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- packaging
+- pyproject packaging
+- build backend
+- אריזה
+short: 'הפיכת קוד פייתון לחבילה שאפשר להתקין: `pyproject.toml` מתאר שם, גרסה, תלויות ונקודות כניסה, וכלי
+  בנייה מייצר ממנו wheel. כך אותו קוד מותקן בדיוק אותו דבר בכל סביבה.'
+long: null
+lessons:
+- m62-l1
+see:
+- python-wheel
+- pyproject-toml
+- src-layout
+- entry-point
+- dependency-management
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר בסקירת תכנון שהפרויקט לא מעתיק קבצים לסביבת העבודה, אלא
+  בונה wheel מ-`pyproject.toml` ומתקין אותו בכל פריסה. 11 נקודות הכניסה ב-`[project.scripts]` הופכות לפקודות
+  שאפשר להריץ אחרי ההתקנה. **מתן ברק** (מהנדס דאטה) הוסיף שאותה פקודה רצה גם על המחשב אחרי `pip install
+  -e .`.'
+example_cast:
+- eitan-koren
+- matan-barak
