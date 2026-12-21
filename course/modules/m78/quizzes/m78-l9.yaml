@@ -41,7 +41,7 @@ questions:
   options:
   - text: ללמוד ל-DP-203, כי המדריך קיים.
     correct: false
-    explain: לפי הודעת Microsoft שמצוטטת, DP-203 פרשה ב-31.3.2025.
+    explain: לפי Microsoft Learn, DP-203 פרשה ב-31.3.2025.
   - text: לבדוק בעמוד הבחינות של Microsoft, שם DP-700 על Fabric היא ההחלפה המוצעת.
     correct: true
     explain: נכון. מדריכים ישנים מטעים, ולכן תמיד בודקים את הקוד העדכני במקור.
