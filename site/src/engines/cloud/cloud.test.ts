@@ -187,7 +187,14 @@ describe('iac bicep', () => {
     expect(run(src()).facts.plan).toMatchObject({ add: 0, change: 0, destroy: 0 });
     expect(run(src('    minimumTlsVersion: \'TLS1_0\'\n')).facts.plan).toMatchObject({ change: 1 });
     expect(rules(run(src('    minimumTlsVersion: \'TLS1_0\'\n')))).toContain('iac-weak-tls');
-    expect(run(src('', 'northeurope')).facts.plan).toMatchObject({ replace: 1 });
+    // Azure refuses a new region for an existing account, and a new name is a second account
+    const moved = run(src('', 'northeurope'));
+    expect(moved.facts.plan).toMatchObject({ replace: 0, change: 1, destroy: 0 });
+    expect(rules(moved)).toContain('iac-azure-immutable');
+    const renamed = run(src().replace("'stx'", "'sty'"));
+    expect(renamed.facts.plan).toMatchObject({ create: 1, replace: 0, destroy: 0 });
+    // incremental mode: a resource that is not in the file stays
+    expect(run("param location string = 'westeurope'\n").facts.plan).toMatchObject({ destroy: 0, none: 1 });
     expect(rules(run(src().replace('allowBlobPublicAccess: false', 'allowBlobPublicAccess: true')))).toContain('iac-public-storage');
   });
   it('rejects broken syntax', () => {

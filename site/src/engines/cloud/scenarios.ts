@@ -68,6 +68,7 @@ resource "aws_s3_bucket" "raw" {
 
 resource "aws_db_instance" "meta" {
   identifier        = "commissions-meta"
+  db_name           = "commissions"
   engine            = "postgres"
   instance_class    = "db.t3.medium"
   storage_encrypted = true
@@ -82,7 +83,7 @@ resource "aws_db_instance" "meta" {
 const TF_STATE = j({
   resources: [
     { address: 'aws_s3_bucket.raw', type: 'aws_s3_bucket', attrs: { bucket: 'commissions-raw-dev', acl: 'private', 'tags.owner': 'data-platform', 'tags.env': 'dev' } },
-    { address: 'aws_db_instance.meta', type: 'aws_db_instance', attrs: { identifier: 'commissions-meta', engine: 'postgres', instance_class: 'db.t3.small', storage_encrypted: true, 'tags.owner': 'data-platform' } },
+    { address: 'aws_db_instance.meta', type: 'aws_db_instance', attrs: { identifier: 'commissions-meta', db_name: 'commissions', engine: 'postgres', instance_class: 'db.t3.small', storage_encrypted: true, 'tags.owner': 'data-platform' } },
   ],
 });
 
@@ -238,7 +239,7 @@ export const SCENARIOS: CloudScenario[] = [
     kind: 'iam',
     title_he: 'מדיניות הרשאות של צינור הנתונים',
     hint_he: 'מדיניות בסגנון AWS IAM, מפושטת. ארבע בקשות נבדקות מול המדיניות, וכל שינוי בקובץ מחשב אותן מחדש.',
-    try_he: ['הוסיפו לפעולות s3:DeleteObject ואו שתראו איך הבקשה r2 מתחלפת ל"מותרת". ואז שאלו: האם באמת צריך?', 'החליפו את הפעולה ב-s3:* וראו אילו אזהרות מופיעות.', 'הוסיפו הצהרת Deny על כל המחיקות ובדקו מי מנצח.'],
+    try_he: ['הוסיפו לפעולות את s3:DeleteObject וראו איך הבקשה r2 מתחלפת ל"מותרת". ואז שאלו: האם באמת צריך?', 'החליפו את הפעולה ב-s3:* וראו אילו אזהרות מופיעות.', 'הוסיפו הצהרת Deny על כל המחיקות ובדקו מי מנצח.'],
     setup: { files: [{ name: 'policy.json', content: j(IAM_BASE) }], requests: IAM_REQUESTS },
   },
   {
@@ -334,15 +335,15 @@ export const SCENARIOS: CloudScenario[] = [
     kind: 'iac',
     title_he: 'Terraform: מה ישתנה אם אריץ apply?',
     hint_he: 'קוד Terraform מול מצב קיים (state.json). בודקים מה ייווצר, ישתנה או יימחק, וסורקים בעיות אבטחה. הקריאה היא סימולציה של תחביר HCL.',
-    try_he: ['שנו את acl ל-public-read וראו את הממצא.', 'שנו את identifier של מסד הנתונים וראו שהתוכנית הופכת ל"החלפה" (מחיקה ויצירה מחדש).', 'כתבו סיסמה ישר בקוד וראו את האזהרה.'],
+    try_he: ['שנו את acl ל-public-read וראו את הממצא.', 'שנו את db_name של מסד הנתונים וראו שהתוכנית הופכת ל"החלפה" (מחיקה ויצירה מחדש).', 'כתבו סיסמה ישר בקוד וראו את האזהרה.'],
     setup: { files: [{ name: 'main.tf', content: TF }, { name: 'state.json', content: TF_STATE, readonly: true }], required_tags: ['owner', 'env'] },
   },
   {
     id: 'cloud-iac-bicep',
     kind: 'iac',
     title_he: 'Bicep: what-if על חשבון אחסון',
-    hint_he: 'אותו רעיון ב-Azure: קובץ Bicep מול המצב הקיים. גם כאן ההחלפה של שדה מסוים (name, location, kind) מוחקת ויוצרת מחדש.',
-    try_he: ['שנו את location ל-northeurope וראו שהתוכנית הופכת להחלפה.', 'הפכו את allowBlobPublicAccess ל-true.'],
+    hint_he: 'אותו רעיון ב-Azure: קובץ Bicep מול המצב הקיים. בניגוד ל-Terraform, Azure לא מוחק ויוצר מחדש: שם חדש יוצר משאב נוסף, ושינוי אזור נדחה.',
+    try_he: ['שנו את location ל-northeurope וראו את הממצא: הפריסה תיכשל.', 'שנו את name וראו שנוצר חשבון נוסף והישן נשאר.', 'הפכו את allowBlobPublicAccess ל-true.'],
     setup: { files: [{ name: 'main.bicep', content: BICEP }, { name: 'state.json', content: BICEP_STATE, readonly: true }], required_tags: ['owner', 'env'] },
   },
   {

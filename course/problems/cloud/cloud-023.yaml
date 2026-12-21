@@ -12,10 +12,10 @@ roles:
 - engineer
 - platform
 - architect
-prompt: 'ביקשתם להגדיל את מסד הנתונים ל-`db.t3.medium`, ובדרך שיניתם גם את ה-`identifier` ל-`commissions-meta-v2` "לסדר". התוכנית מציגה **החלפה**: מחיקה של המסד הקיים ויצירה של חדש, כלומר אובדן נתונים. תקנו את הקוד כך שהתוכנית תהיה שינוי במקום (in-place) בלבד: רק גודל המכונה משתנה.'
+prompt: 'ביקשתם להגדיל את מסד הנתונים ל-`db.t3.medium`, ובדרך שיניתם גם את `db_name` ל-`commissions_v2` "לסדר". התוכנית מציגה **החלפה**: מחיקה של המסד הקיים ויצירה של חדש, כלומר אובדן נתונים. תקנו את הקוד כך שהתוכנית תהיה שינוי במקום (in-place) בלבד: רק גודל המכונה משתנה.'
 hints:
-- שדות מסוימים (כמו `identifier`) אי אפשר לשנות על משאב קיים, ולכן Terraform מוחק ויוצר מחדש.
-- החזירו את `identifier` ל-`commissions-meta`.
+- שדות מסוימים (כמו `db_name`) אי אפשר לשנות על משאב קיים, ולכן Terraform מוחק ויוצר מחדש.
+- החזירו את `db_name` ל-`commissions`.
 - 'משאירים רק את `instance_class = "db.t3.medium"`: אחד לשינוי, אפס למחיקה.'
 cloud_kind: iac
 cloud_setup:
@@ -23,7 +23,8 @@ cloud_setup:
   - name: main.tf
     content: |
       resource "aws_db_instance" "meta" {
-        identifier        = "commissions-meta-v2"
+        identifier        = "commissions-meta"
+        db_name           = "commissions_v2"
         engine            = "postgres"
         instance_class    = "db.t3.medium"
         storage_encrypted = true
@@ -41,6 +42,7 @@ cloud_setup:
             "type": "aws_db_instance",
             "attrs": {
               "identifier": "commissions-meta",
+              "db_name": "commissions",
               "engine": "postgres",
               "instance_class": "db.t3.small",
               "storage_encrypted": true,
@@ -53,6 +55,7 @@ cloud_setup:
 solution: |
   resource "aws_db_instance" "meta" {
     identifier        = "commissions-meta"
+    db_name           = "commissions"
     engine            = "postgres"
     instance_class    = "db.t3.medium"
     storage_encrypted = true

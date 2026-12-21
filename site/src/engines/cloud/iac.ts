@@ -146,13 +146,17 @@ function buildBicep(src: string): Model {
 
 /* ------------------------------------------------------------------ the plan */
 
-const GENERIC_FORCES_NEW = ['name', 'location', 'identifier', 'bucket', 'cidr_block', 'availability_zone', 'resource_group_name', 'account_kind', 'kind'];
+const GENERIC_FORCES_NEW = ['name', 'location', 'bucket', 'cidr_block', 'availability_zone', 'resource_group_name', 'account_kind', 'kind'];
 const FORCES_NEW: Record<string, string[]> = {
-  aws_db_instance: ['engine', 'identifier', 'storage_encrypted', 'availability_zone'],
+  aws_db_instance: ['engine', 'db_name', 'username', 'storage_encrypted', 'availability_zone'],
   aws_instance: ['ami', 'subnet_id', 'availability_zone'],
   azurerm_storage_account: ['account_tier', 'account_kind', 'name', 'location', 'resource_group_name'],
-  'Microsoft.Storage/storageAccounts': ['name', 'location', 'kind'],
 };
+/**
+ * Azure Resource Manager never deletes and recreates: a new `name` creates a second resource next to the old one, a
+ * change of one of these is refused, and in the default incremental mode what is missing from the file is left alone.
+ */
+const ARM_IMMUTABLE = new Set(['location', 'kind']);
 const STATEFUL = new Set([
   'aws_db_instance',
   'aws_s3_bucket',
@@ -187,7 +191,7 @@ function readState(file: CloudFile | undefined, text: string | undefined, findin
   }
 }
 
-function computePlan(model: Model, state: StateRes[]): Array<{ address: string; type: string; action: Action; changes: string[]; forced: boolean; line?: number }> {
+function computePlan(model: Model, state: StateRes[], bicep: boolean): Array<{ address: string; type: string; action: Action; changes: string[]; forced: boolean; line?: number }> {
   const out: Array<{ address: string; type: string; action: Action; changes: string[]; forced: boolean; line?: number }> = [];
   const existing = new Map(state.map((s) => [s.address, s]));
   for (const r of model.resources) {
@@ -198,7 +202,11 @@ function computePlan(model: Model, state: StateRes[]): Array<{ address: string; 
     }
     const changes: string[] = [];
     let forced = false;
-    const forces = new Set([...GENERIC_FORCES_NEW, ...(FORCES_NEW[r.type] ?? [])]);
+    if (bicep && !isUnknown(r.attrs.get('name')) && r.attrs.has('name') && 'name' in cur.attrs && !same(r.attrs.get('name'), cur.attrs.name)) {
+      out.push({ address: r.address, type: r.type, action: 'create', changes: [`+ name: ${JSON.stringify(r.attrs.get('name'))} (${JSON.stringify(cur.attrs.name)} הקיים נשאר כמו שהוא)`], forced: false, line: r.line });
+      continue;
+    }
+    const forces = bicep ? ARM_IMMUTABLE : new Set([...GENERIC_FORCES_NEW, ...(FORCES_NEW[r.type] ?? [])]);
     const keys = new Set([...r.attrs.keys(), ...Object.keys(cur.attrs)]);
     for (const k of [...keys].sort()) {
       if (r.ignore.some((i) => k === i || k.startsWith(i + '.'))) continue;
@@ -214,10 +222,10 @@ function computePlan(model: Model, state: StateRes[]): Array<{ address: string; 
         changes.push(`${force && want !== undefined && have !== undefined ? '!' : '~'} ${k}: ${have === undefined ? '(לא קיים)' : JSON.stringify(have)} → ${want === undefined ? '(יוסר)' : JSON.stringify(want)}`);
       }
     }
-    out.push({ address: r.address, type: r.type, action: changes.length === 0 ? 'none' : forced ? 'replace' : 'update', changes, forced, line: r.line });
+    out.push({ address: r.address, type: r.type, action: changes.length === 0 ? 'none' : forced && !bicep ? 'replace' : 'update', changes, forced, line: r.line });
   }
   const have = new Set(model.resources.map((r) => r.address));
-  for (const s of state) if (!have.has(s.address)) out.push({ address: s.address, type: s.type ?? s.address.split('.')[0] ?? '', action: 'destroy', changes: [], forced: false });
+  for (const s of state) if (!have.has(s.address)) out.push({ address: s.address, type: s.type ?? s.address.split('.')[0] ?? '', action: bicep ? 'none' : 'destroy', changes: bicep ? ['לא מופיע בקובץ: פריסה במצב incremental לא נוגעת בו'] : [], forced: false });
   return out;
 }
 
@@ -322,6 +330,7 @@ function lint(model: Model, plan: ReturnType<typeof computePlan>, session: Cloud
   }
   for (const p of model.unpinnedProviders) findings.push(finding('iac-unpinned-provider', 'low', `לספק ${p} אין אילוץ גרסה (version) ב-required_providers`, { file, subject: p }));
   for (const p of plan) {
+    if (p.action === 'update' && p.forced) findings.push(finding('iac-azure-immutable', 'high', `Azure ידחה את הפריסה: אי אפשר לשנות location או kind של ${p.address} הקיים`, { file, subject: p.address, ...(p.line ? { line: p.line } : {}) }));
     if ((p.action === 'destroy' || p.action === 'replace') && STATEFUL.has(p.type)) findings.push(finding('iac-plan-destroys-stateful', 'high', `התוכנית ${p.action === 'replace' ? 'מחליפה (מוחקת ויוצרת מחדש)' : 'מוחקת'} את ${p.address}, משאב ששומר נתונים`, { file, subject: p.address }));
     const r = model.resources.find((x) => x.address === p.address);
     if ((p.action === 'destroy' || p.action === 'replace') && r?.preventDestroy) findings.push(finding('iac-prevent-destroy', 'high', `${p.address} מוגן ב-prevent_destroy אבל התוכנית מוחקת אותו, ו-apply ייכשל`, { file, subject: p.address }));
@@ -348,7 +357,7 @@ export function analyzeIac(session: CloudSession): Analysis {
     return fail(e);
   }
   const state = readState(stateFile, stateFile ? (session.files[stateFile.name] ?? stateFile.content) : undefined, findings);
-  const plan = computePlan(model, state);
+  const plan = computePlan(model, state, language === 'bicep');
   lint(model, plan, session, name, findings);
   const count = (a: Action) => plan.filter((p) => p.action === a).length;
   const add = count('create') + count('replace');
