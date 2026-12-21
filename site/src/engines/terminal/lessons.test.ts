@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { createSession, execute, scriptLines, terminalScenarioFor } from './index';
 
 /** The steps of every m58 lesson widget must run in the simulator (no unknown command, no crash). */
-const dir = join(process.cwd(), '..', 'course', 'modules', 'm58');
+const dir = join(__dirname, '../../../../course/modules/m58');
 const lessons = readdirSync(dir).filter((f) => /^m58-l\d+\.md$/.test(f));
 
 describe('m58 lesson widgets', () => {
