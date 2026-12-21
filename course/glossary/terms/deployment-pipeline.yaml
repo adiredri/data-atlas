@@ -1,0 +1,29 @@
+id: deployment-pipeline
+en: Deployment pipeline
+he: צינור פריסה
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- CD pipeline
+- deployment_pipeline
+- release pipeline
+- צנרת פריסה
+short: שרשרת שלבים אוטומטית שכל שינוי עובר עד הייצור, כשכל שלב יכול לעצור אותו.
+long: null
+lessons:
+- m79-l2
+see:
+- ci-cd
+- pipeline-as-code
+- continuous-delivery
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: שינוי ב-`dim_agent` נעצר בשלב בדיקות היחידה ולא הגיע לפריסה. **הדס לוין** (מהנדסת דאטה) תיקנה את הבדיקה, ו-**מתן ברק** (מהנדס דאטה) אישר את ה-PR אחרי שבדיקת העשן עברה.
+example_cast:
+- hadas-levin
+- matan-barak

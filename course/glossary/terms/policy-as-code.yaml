@@ -1,0 +1,29 @@
+id: policy-as-code
+en: Policy as code
+he: מדיניות כקוד
+kind: term
+domains:
+- corporate-governance
+- security
+- devops
+tier: 3
+icon: null
+aliases:
+- PaC
+- policy_as_code
+short: כללי אבטחה, עלות וציות שנכתבים בקוד, נבדקים אוטומטית ונאכפים, במקום מסמך שצריך לזכור.
+long: null
+lessons:
+- m79-l6
+see:
+- open-policy-agent
+- infrastructure-as-code
+- shift-left
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) ביקשה שכל משאב ישא תג מחלקה. **איתן קורן** (מהנדס פלטפורמה) כתב כלל שעוצר `terraform plan` בלי התג, ומשאב בלי תג לא נוצר יותר.'
+example_cast:
+- tali-regev
+- eitan-koren

@@ -1,0 +1,27 @@
+id: flux-cd
+en: Flux
+he: Flux
+kind: tool
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- Flux CD
+- FluxCD
+- flux_cd
+short: ערכת בקרים ל-GitOps שרצים בתוך אשכול Kubernetes ומחילים את מה שכתוב ב-Git.
+long: null
+lessons:
+- m79-l4
+see:
+- gitops
+- argo-cd
+- helm-chart
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בסקירת תכנון השוותה **ליאת בן־דוד** (ארכיטקטית דאטה) בין Flux ל-Argo CD לפריסת שירותי הנתונים בעתיד. ההחלטה: לא עוד כלי עד שיש אשכול ממשי, והסיבה נרשמה ב-ADR.'
+example_cast:
+- liat-ben-david

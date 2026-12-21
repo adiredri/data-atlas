@@ -1,0 +1,28 @@
+id: deployment-frequency
+en: Deployment frequency
+he: תדירות פריסה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- deploy frequency
+- deployment_frequency
+- תדירות שחרור
+short: כמה פעמים שינוי מגיע לייצור בפרק זמן. אחד ממדדי DORA, ומודד קצב מסירה ולא איכות.
+long: null
+lessons:
+- m79-l1
+see:
+- dora-metrics
+- lead-time-for-changes
+- change-failure-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-QBR הציג **עידו מלכה** (Head of Data) שהצוות פרס 9 פעמים בחודש, לעומת 3 ברבעון הקודם. **נועה שפירא** (CFO) שאלה אם גם מספר התקלות עלה, והוא הראה את שני המדדים יחד.
+example_cast:
+- ido-malka
+- noa-shapira

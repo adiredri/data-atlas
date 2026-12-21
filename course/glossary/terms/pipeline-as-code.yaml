@@ -1,0 +1,28 @@
+id: pipeline-as-code
+en: Pipeline as code
+he: Pipeline כקוד
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- pipeline_as_code
+- pipelines as code
+- צינור כקוד
+short: הגדרת שלבי הבנייה, הבדיקה והפריסה בקבצים שנשמרים במאגר, עוברים סקירה ונשמרים בהיסטוריה.
+long: null
+lessons:
+- m79-l2
+see:
+- deployment-pipeline
+- github-actions
+- infrastructure-as-code
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) שינה את `cd-databricks.yml` כדי להוסיף שלב אימות, ופתח PR. **תמר גולדמן** (CTO) ראתה בסקירה שהשינוי נוגע בסודות הפריסה וביקשה הסבר לפני אישור.'
+example_cast:
+- eitan-koren
+- tamar-goldman
