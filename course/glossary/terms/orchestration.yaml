@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) הציג בסקירת הספרינט את ה-job `commissions_pipeline`: הוא מתחיל ב-20:00 רק אחרי שארבעת המקורות נחתו, וכל משימה מחכה לקודמת. כשקובץ ה-CRM איחר, החיישן המתין ושלח התראה במקום להריץ על נתונים חסרים. בתכנון הספרינט הוסיפה **עינב להב** (Scrum Master) כרטיס שמחבר גם את שערי המטבע כתלות.'
+example_cast:
+- matan-barak
+- einav-lahav

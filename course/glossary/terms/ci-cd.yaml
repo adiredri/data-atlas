@@ -24,3 +24,8 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גלי צור** (QA) פתחה Pull Request שמשנה את חישוב ה-override מ-10% ל-12%, וה-CI האדום הראה מיד שבדיקת היחידה `test_override_rate` נכשלה. **ליאת בן־דוד** אישרה רק אחרי שהבדיקה עודכנה בכוונה ושני מבקרים עברו על הקוד. אחרי המיזוג ל-`main` רץ CD אוטומטית ופרס את ה-Bundle ל-Databricks, ו**דניאל עופר** וידא ברשימת ה-jobs שהגרסה החדשה נטענה.'
+example_cast:
+- gali-tzur
+- liat-ben-david
+- daniel-ofer
