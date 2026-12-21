@@ -13,7 +13,8 @@ aliases:
 - יחס כושר פירעון כלכלי
 short: ההון העצמי הכשיר של מבטחת חלקי ההון הנדרש ממנה לפי הרגולציה. ערך מעל 100% אומר שיש לה כרית מעבר למינימום הנדרש.
 long: null
-lessons: []
+lessons:
+- m66-l5
 see:
 - risk-based-capital
 - solvency-ii

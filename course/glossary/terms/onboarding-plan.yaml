@@ -1,0 +1,26 @@
+id: onboarding-plan
+en: Onboarding plan
+he: תוכנית קליטה
+kind: term
+domains:
+- leadership
+tier: 1
+icon: null
+aliases:
+- 30-60-90 plan
+short: 'תוכנית מובנית ל-30, 60 ו-90 הימים הראשונים של עובד חדש: היכרות, גישות, משימות ראשונות ויעדים.'
+long: null
+lessons: []
+see:
+- one-on-one
+- hiring-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) הכינה עבור **מאיה אורן** (אנליסטית) תוכנית קליטה: ביום הראשון גישה דרך **שגיא אמסלם** (Helpdesk), בשבוע הראשון היכרות עם `commissions_serving`, ובחודש הראשון שאילתה אמיתית ראשונה. **עידו מלכה** בדק אותה ב-1:1 שבועי.'
+example_cast:
+- hila-peretz
+- maya-oren
+- sagi-amsalem
+- ido-malka

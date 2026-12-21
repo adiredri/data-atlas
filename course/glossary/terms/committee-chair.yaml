@@ -1,0 +1,22 @@
+id: committee-chair
+en: Committee chair
+he: יושב ראש ועדה
+kind: role
+domains:
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- committee chairman
+short: יושב ראש של ועדה בדירקטוריון, כמו ועדת ביקורת או ועדת שכר, שמוביל את עבודתה.
+long: null
+lessons: []
+see:
+- internal-audit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: יושב ראש ועדת הביקורת ביקש מ-**יורם אליהו** (ביקורת פנים) דוח ממצאים על בקרת העמלות. הוא העלה אותו לדיון בדירקטוריון.
+example_cast:
+- yoram-eliyahu

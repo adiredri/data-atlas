@@ -1,0 +1,26 @@
+id: data-product-business-model
+en: Data product business model
+he: מודל עסקי למוצר דאטה
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases: []
+short: התשובה לשאלות מי הלקוח של מוצר דאטה, מי משלם, על מה וכמה, מול עלות ההפקה והשירות. מודל יכול להיות פנימי (הצגת עלות או חיוב לצוותים) או חיצוני (מנוי או תשלום לפי שימוש).
+long: null
+lessons:
+- m66-l7
+see:
+- data-product
+- unit-economics
+- showback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאור פרץ** (מנהל מוצר הנתונים) הציג ל**אמיר חדד** (מנהל המוצר הראשי) מודל של חמש שורות לדוחות הסוכנים: לקוח, מי משלם, מחיר 80 ₪ בחודש, עלות שירות 6 ₪ לסוכן ויעד אימוץ של 50 אחוז. **נועה שפירא** (CFO) אישרה פיילוט של חודשיים לפני השקה מלאה.'
+example_cast:
+- lior-peretz
+- amir-haddad
+- noa-shapira

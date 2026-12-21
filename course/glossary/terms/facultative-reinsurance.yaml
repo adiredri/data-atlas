@@ -13,7 +13,8 @@ aliases:
 - fac
 short: ביטוח משנה שנסגר לסיכון בודד, אחרי שמבטחת המשנה בוחנת אותו ומחליטה אם לקבל. משמש לסיכונים חריגים וגדולים שההסכם הכללי לא מכסה.
 long: null
-lessons: []
+lessons:
+- m19-l9
 see:
 - reinsurance-treaty
 - underwriting

@@ -1,0 +1,22 @@
+id: vice-chair
+en: Vice chair
+he: סגן יושב ראש
+kind: role
+domains:
+- executive-roles
+tier: 3
+icon: null
+aliases: []
+short: 'סגן יושב ראש הדירקטוריון: מחליף את היו"ר כשאינו נוכח ותומך בו בתפקידו.'
+long: null
+lessons: []
+see:
+- chair-of-the-board
+- board-of-directors
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בישיבה שבה לא הגיע יו"ר הדירקטוריון, ניהל סגן היו"ר את הדיון על תקציב הפלטפורמה. **אדיר** הציג את הנתונים וקיבל אישור.
+example_cast:
+- adir

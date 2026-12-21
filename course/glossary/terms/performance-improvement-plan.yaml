@@ -1,0 +1,25 @@
+id: performance-improvement-plan
+en: Performance improvement plan
+he: תוכנית לשיפור ביצועים
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- PIP
+short: תוכנית רשמית עם יעדים ולוח זמנים לעובד שביצועיו נמוכים, שמטרתה לתת הזדמנות הוגנת להשתפר.
+long: null
+lessons: []
+see:
+- performance-review
+- one-on-one
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'אחרי שלושה חודשים של איחורים, קבע **נדב אשל** (מנהל הנדסה) עם **הילה פרץ** (HR) תוכנית שיפור ל-**עומרי קפלן** (מפתח backend): שלושה יעדים מדידים, פגישה שבועית וסקירה בעוד 60 יום. התוכנית כללה גם מה הארגון נותן לו בתמורה.'
+example_cast:
+- nadav-eshel
+- hila-peretz
+- omri-kaplan

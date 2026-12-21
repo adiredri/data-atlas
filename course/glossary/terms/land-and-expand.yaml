@@ -1,0 +1,23 @@
+id: land-and-expand
+en: Land and expand
+he: להיכנס ולהתרחב
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases: []
+short: אסטרטגיה שבה נכנסים ללקוח עם שימוש קטן ומתרחבים לאורך זמן לעוד צוותים או מוצרים.
+long: null
+lessons: []
+see:
+- upsell-cross-sell
+- freemium
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**סיוון עמר** התחילה בסוכנות אחת עם דוח עמלות בלבד. אחרי שלושה חודשים **ירדן מור** הציעה להם גם דשבורד ביצועים, והסוכנות הרחיבה לכל הסניפים.'
+example_cast:
+- sivan-amar
+- yarden-mor

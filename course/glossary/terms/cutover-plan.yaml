@@ -1,0 +1,32 @@
+id: cutover-plan
+en: Cutover plan
+he: תוכנית מעבר (Cutover)
+kind: term
+domains:
+- processing
+- operations
+tier: 2
+icon: null
+aliases:
+- cut-over plan
+- cutover runbook
+- תוכנית מעבר
+short: 'מסמך שמפרט בדקות איך עוברים ממערכת ישנה לחדשה: ציר זמן עם בעלים, תנאי קדם, נקודות go או no-go, אימות, נקודת אל-חזור, תוכנית חזרה וליווי צמוד.'
+long: null
+lessons:
+- m69-l8
+see:
+- cutover
+- rollback-plan
+- hypercare
+- go-no-go
+- dress-rehearsal
+- deployment-plan
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אלון דגן** (PMO) ביקש לראות את תוכנית המעבר לפני שמסכימים על החלון: ציר זמן בדקות, בעלים לכל צעד, שלוש נקודות go או no-go ונקודת אל-חזור בתשע בערב, לפני שליחת קובץ התשלומים. **איתן קורן** (מהנדס פלטפורמה) תרגל אותה בחזרה גנרלית ומצא שהטעינה נמשכת חמש שעות ולא ארבע. החלון הוארך והתוכנית עודכנה.'
+example_cast:
+- alon-dagan
+- eitan-koren

@@ -12,7 +12,8 @@ aliases:
 - EBIT margin
 short: הרווח התפעולי כאחוז מההכנסות. מראה כמה מכל שקל הכנסה נשאר אחרי העלויות התפעוליות.
 long: null
-lessons: []
+lessons:
+- m66-l1
 see:
 - ebit
 - net-margin
