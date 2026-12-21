@@ -1,0 +1,98 @@
+id: cloud-005
+lang: cloud
+title_he: מחיקה רק עם אימות דו-שלבי
+difficulty: medium
+topics:
+- iam
+- least-privilege
+- mfa
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'מנהלי הנתונים רשאים לקרוא ולמחוק דוחות, אבל מחיקה רגישה: היא מותרת רק למי שהתחבר עם אימות דו-שלבי (MFA). הוסיפו תנאי על ההרשאה למחוק, בלי לפגוע בקריאה (שלא דורשת MFA).'
+hints:
+- 'צריך לפצל לשתי הצהרות: קריאה בלי תנאי, ומחיקה עם תנאי.'
+- המפתח הוא `aws:MultiFactorAuthPresent` והאופרטור `Bool`.
+- '`"Condition": {"Bool": {"aws:MultiFactorAuthPresent": "true"}}` על ההצהרה של `s3:DeleteObject`.'
+cloud_kind: iam
+cloud_setup:
+  files:
+  - name: policy.json
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "ReadAndDelete",
+            "Effect": "Allow",
+            "Action": [
+              "s3:GetObject",
+              "s3:DeleteObject"
+            ],
+            "Resource": "arn:aws:s3:::commissions-reports/*"
+          }
+        ]
+      }
+  requests:
+  - id: read
+    label_he: קריאה בלי MFA
+    action: s3:GetObject
+    resource: arn:aws:s3:::commissions-reports/q4.pdf
+    context:
+      aws:MultiFactorAuthPresent: false
+  - id: del-mfa
+    label_he: מחיקה עם MFA
+    action: s3:DeleteObject
+    resource: arn:aws:s3:::commissions-reports/q4.pdf
+    context:
+      aws:MultiFactorAuthPresent: true
+  - id: del-nomfa
+    label_he: מחיקה בלי MFA
+    action: s3:DeleteObject
+    resource: arn:aws:s3:::commissions-reports/q4.pdf
+    context:
+      aws:MultiFactorAuthPresent: false
+solution: |
+  {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "Read",
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::commissions-reports/*"
+      },
+      {
+        "Sid": "DeleteWithMfa",
+        "Effect": "Allow",
+        "Action": "s3:DeleteObject",
+        "Resource": "arn:aws:s3:::commissions-reports/*",
+        "Condition": {
+          "Bool": {
+            "aws:MultiFactorAuthPresent": "true"
+          }
+        }
+      }
+    ]
+  }
+cloud_checks:
+- type: decision
+  request: read
+  expect: allow
+  hint_he: קריאה צריכה לעבוד גם בלי MFA.
+- type: decision
+  request: del-mfa
+  expect: allow
+  hint_he: מחיקה עם MFA צריכה לעבוד.
+- type: decision
+  request: del-nomfa
+  expect: deny
+  hint_he: מחיקה בלי MFA צריכה להיחסם.
+explanation: 'תנאי חל על כל ההצהרה, ולכן כדי לדרוש MFA רק למחיקה מפצלים את ההרשאות: פעולות רגילות בהצהרה אחת, פעולות רגישות בהצהרה נפרדת עם תנאי. טעות נפוצה היא `Bool` מול `"false"`: בקשה בלי MFA בכלל לא מכילה את המפתח, ולכן תנאי שדורש `true` נכשל כמו שצריך.'
+lessons:
+- m77-l3
+- m78-l2
+verified: '2026-12-21'
+status: ready

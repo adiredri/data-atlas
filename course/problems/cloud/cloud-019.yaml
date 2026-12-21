@@ -1,0 +1,115 @@
+id: cloud-019
+lang: cloud
+title_he: Spot למקום הנכון בלבד
+difficulty: medium
+topics:
+- finops
+- cost-optimization
+- spot-instances
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'מישהו הגדיר את מסד הנתונים (`db.medium`) בתמחור `spot`, כי זה הכי זול, ואת עבודת העיבוד הלילית (שתי מכונות `vm.large`, 200 שעות בחודש) בתמחור רגיל. הפכו את ההגדרה: Spot מתאים לעבודה שאפשר להפסיק ולהריץ מחדש, ולא למסד נתונים. הקפידו לרדת מתחת ל-300 דולר, ולהשאיר את כל הפריטים והכמויות.'
+hints:
+- מכונת Spot יכולה להיעלם בהתראה קצרה. מסד נתונים שומר מצב, ולכן לא מתאים לה.
+- עבודת העיבוד הלילית ניתנת להרצה מחדש, ולכן `spot` מתאים לה.
+- מסד הנתונים והמכונות היציבות מקבלים `reserved-1y`.
+cloud_kind: cost
+cloud_setup:
+  files:
+  - name: estimate.json
+    content: |
+      {
+        "items": [
+          {
+            "sku": "db.medium",
+            "pricing": "spot",
+            "env": "prod",
+            "tags": {
+              "owner": "data-platform"
+            }
+          },
+          {
+            "sku": "vm.large",
+            "qty": 2,
+            "hours": 200,
+            "pricing": "on-demand",
+            "env": "prod",
+            "tags": {
+              "owner": "data-platform"
+            }
+          },
+          {
+            "sku": "vm.medium",
+            "qty": 2,
+            "hours": 730,
+            "pricing": "on-demand",
+            "env": "prod",
+            "tags": {
+              "owner": "data-platform"
+            }
+          }
+        ]
+      }
+  budget_usd: 300
+  required_tags:
+  - owner
+solution: |
+  {
+    "items": [
+      {
+        "sku": "db.medium",
+        "pricing": "reserved-1y",
+        "env": "prod",
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "vm.large",
+        "qty": 2,
+        "hours": 200,
+        "pricing": "spot",
+        "env": "prod",
+        "tags": {
+          "owner": "data-platform"
+        }
+      },
+      {
+        "sku": "vm.medium",
+        "qty": 2,
+        "hours": 730,
+        "pricing": "reserved-1y",
+        "env": "prod",
+        "tags": {
+          "owner": "data-platform"
+        }
+      }
+    ]
+  }
+cloud_checks:
+- type: no_finding
+  rule: cost-spot-stateful
+  min_severity: info
+  hint_he: מסד נתונים לא יכול להיות ב-Spot.
+- type: file_contains
+  file: estimate.json
+  text: '"pricing":\s*"spot"'
+  regex: true
+  hint_he: עבודת העיבוד הלילית צריכה לעבור ל-Spot.
+- type: fact
+  path: underBudget
+  equals: true
+  hint_he: העלות עדיין מעל 300 דולר.
+- type: fact
+  path: itemCount
+  equals: 3
+  hint_he: צריכים להישאר שלושה פריטים.
+explanation: Spot (או Preemptible) נותן הנחה גדולה, ובתמורה הספק רשאי לקחת את המכונה בחזרה בהתראה של דקות. לכן הוא מתאים לעבודות חסרות מצב, ניתנות לחידוש (batch, בדיקות, אימון), שנכתבו עם נקודות שמירה (checkpoints). מסד נתונים, תור הודעות או שירות שחייב להיות זמין אינם מועמדים.
+interviewer_checks: מראיינים שואלים איך בוחרים בין on-demand, reserved ו-spot לפי סוג העומס, ומה קורה בזמן הפסקה של Spot.
+lessons:
+- m77-l7
+verified: '2026-12-21'
+status: ready

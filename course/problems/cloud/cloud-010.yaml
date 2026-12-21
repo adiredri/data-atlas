@@ -1,0 +1,98 @@
+id: cloud-010
+lang: cloud
+title_he: גודל תת-רשת לפי מספר מכונות
+difficulty: easy
+topics:
+- vnet
+- networking
+- private-endpoint
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'כרגע כל תתי-הרשתות בתכנון הן `/28` (11 כתובות שמישות ב-Azure, כי 5 כתובות שמורות). צריך: `app` עם 100 מכונות, `db` עם 25 ו-`mgmt` עם 10. שנו את הקידומות כך שכולן יכילו מספיק כתובות, בלי לבזבז: בחרו את הבלוק הקטן ביותר שמספיק לכל אחת.'
+hints:
+- כתובות שמישות = 2^(32 - קידומת) פחות 5 (ב-Azure).
+- 'ל-100 מכונות: /25 נותן 128-5=123. ל-25 מכונות: /27 נותן 32-5=27. ל-10: /28 נותן 11.'
+- הכתובות צריכות להישאר ללא חפיפה, למשל `10.2.0.0/25`, `10.2.0.128/27`, `10.2.0.160/28`.
+cloud_kind: cidr
+cloud_setup:
+  files:
+  - name: network.json
+    content: |
+      {
+        "vnet": "10.2.0.0/16",
+        "subnets": [
+          {
+            "name": "app",
+            "cidr": "10.2.0.0/28"
+          },
+          {
+            "name": "db",
+            "cidr": "10.2.0.16/28"
+          },
+          {
+            "name": "mgmt",
+            "cidr": "10.2.0.32/28"
+          }
+        ]
+      }
+  provider: azure
+  requirements:
+  - name: app
+    hosts: 100
+  - name: db
+    hosts: 25
+  - name: mgmt
+    hosts: 10
+solution: |
+  {
+    "vnet": "10.2.0.0/16",
+    "subnets": [
+      {
+        "name": "app",
+        "cidr": "10.2.0.0/25"
+      },
+      {
+        "name": "db",
+        "cidr": "10.2.0.128/27"
+      },
+      {
+        "name": "mgmt",
+        "cidr": "10.2.0.160/28"
+      }
+    ]
+  }
+cloud_checks:
+- type: no_finding
+  min_severity: medium
+  hint_he: תת-רשת קטנה מדי, או חפיפה.
+- type: fact
+  path:
+  - usable
+  - app
+  gte: 100
+  lte: 250
+  hint_he: app צריכה לפחות 100 כתובות שמישות, ולא יותר מ-250.
+- type: fact
+  path:
+  - usable
+  - db
+  gte: 25
+  lte: 60
+  hint_he: db צריכה 25 עד 60 כתובות שמישות.
+- type: fact
+  path:
+  - usable
+  - mgmt
+  gte: 10
+  lte: 30
+  hint_he: mgmt צריכה 10 עד 30 כתובות שמישות.
+explanation: 'ספקי ענן שומרים כתובות בכל תת-רשת (כתובת הרשת, שער, DNS ושידור), ולכן בלוק /28 של 16 כתובות נותן רק 11 שמישות. מתכננים עם מרווח צמיחה, אבל בלי להגזים: תת-רשת גדולה מדי צורכת מהמרחב המשותף, ולא מחזירים אותו בקלות כשהרשת כבר בשימוש.'
+lessons:
+- m77-l4
+- m78-l3
+- m58-l9
+verified: '2026-12-21'
+status: ready

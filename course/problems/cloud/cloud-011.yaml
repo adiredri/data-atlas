@@ -1,0 +1,87 @@
+id: cloud-011
+lang: cloud
+title_he: חפיפה ותת-רשת מחוץ לרשת
+difficulty: medium
+topics:
+- vnet
+- networking
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: בתכנון של רשת `10.3.0.0/16` תת-הרשת `etl` חופפת ל-`warehouse`, ותת-הרשת `bi` נמצאת מחוץ לרשת בכלל. הזיזו אותן לכתובות פנויות בתוך הרשת, בלי לשנות שמות ובלי לשנות את הגדלים (`etl` /24, `warehouse` /23, `bi` /24).
+hints:
+- 'חפיפה: שני בלוקים שיש להם כתובות משותפות. בלוק /23 מכיל שני בלוקי /24 רצופים.'
+- '`warehouse` בכתובת `10.3.0.0/23` תופסת את `10.3.0.0` עד `10.3.1.255`. `etl` צריכה כתובת אחרי זה.'
+- לדוגמה `etl` ב-`10.3.2.0/24` ו-`bi` ב-`10.3.3.0/24`.
+cloud_kind: cidr
+cloud_setup:
+  files:
+  - name: network.json
+    content: |
+      {
+        "vnet": "10.3.0.0/16",
+        "subnets": [
+          {
+            "name": "warehouse",
+            "cidr": "10.3.0.0/23"
+          },
+          {
+            "name": "etl",
+            "cidr": "10.3.1.0/24"
+          },
+          {
+            "name": "bi",
+            "cidr": "10.4.0.0/24"
+          }
+        ]
+      }
+  provider: azure
+solution: |
+  {
+    "vnet": "10.3.0.0/16",
+    "subnets": [
+      {
+        "name": "warehouse",
+        "cidr": "10.3.0.0/23"
+      },
+      {
+        "name": "etl",
+        "cidr": "10.3.2.0/24"
+      },
+      {
+        "name": "bi",
+        "cidr": "10.3.3.0/24"
+      }
+    ]
+  }
+cloud_checks:
+- type: no_finding
+  min_severity: medium
+  hint_he: עדיין יש חפיפה או תת-רשת מחוץ לרשת.
+- type: fact
+  path:
+  - prefixes
+  - warehouse
+  equals: 23
+  hint_he: warehouse צריכה להישאר /23.
+- type: fact
+  path:
+  - prefixes
+  - etl
+  equals: 24
+  hint_he: etl צריכה להישאר /24.
+- type: fact
+  path:
+  - prefixes
+  - bi
+  equals: 24
+  hint_he: bi צריכה להישאר /24.
+explanation: 'חפיפה בתוך רשת אחת גורמת לניתוב לא ברור, והספקים דוחים אותה בזמן הפריסה, לפעמים באמצע פריסה ארוכה. הכלל: בלוק של קידומת /n מתחיל תמיד בכתובת שמתחלקת בגודל הבלוק (/24 כל 256, /23 כל 512, וכן הלאה).'
+lessons:
+- m77-l4
+- m78-l3
+- m58-l9
+verified: '2026-12-21'
+status: ready

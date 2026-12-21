@@ -1,0 +1,63 @@
+id: cloud-021
+lang: cloud
+title_he: שגיאת תחביר וסיסמה בקוד
+difficulty: easy
+topics:
+- terraform
+- secret-management
+- infrastructure-as-code
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'קובץ ה-Terraform של מסד הנתונים לא נקרא: חסר בו סוגר מסולסל. בנוסף, הסיסמה של מסד הנתונים כתובה בו כטקסט. תקנו את התחביר והחליפו את הסיסמה במשתנה `db_password` שלא מוגדר לו ערך ברירת מחדל (הערך יסופק בזמן הפריסה, מחוץ לקוד).'
+hints:
+- השגיאה מציינת את השורה. בלוק שנפתח ב-`{` חייב להיסגר ב-`}`.
+- מוסיפים בלוק `variable "db_password" {}` (בלי default) ובמקום המחרוזת כותבים `var.db_password`.
+- ב-Terraform מסמנים את המשתנה גם `sensitive = true` כדי שלא יודפס בלוגים.
+cloud_kind: iac
+cloud_setup:
+  files:
+  - name: main.tf
+    content: |
+      resource "aws_db_instance" "meta" {
+        identifier        = "commissions-meta"
+        engine            = "postgres"
+        instance_class    = "db.t3.medium"
+        storage_encrypted = true
+        password          = "S3cr3t-Pass!"
+  required_tags: []
+solution: |
+  variable "db_password" {
+    type      = string
+    sensitive = true
+  }
+
+  resource "aws_db_instance" "meta" {
+    identifier        = "commissions-meta"
+    engine            = "postgres"
+    instance_class    = "db.t3.medium"
+    storage_encrypted = true
+    password          = var.db_password
+  }
+cloud_checks:
+- type: no_finding
+  rule: iac-hardcoded-secret
+  min_severity: info
+  hint_he: הסיסמה עדיין כתובה בקוד.
+- type: resource_attr
+  resource: aws_db_instance.meta
+  attr: engine
+  equals: postgres
+  hint_he: המסד צריך להישאר postgres.
+- type: file_contains
+  file: main.tf
+  text: var.db_password
+  hint_he: הסיסמה צריכה לבוא מ-var.db_password.
+explanation: 'סוד בקוד נשמר ב-Git לתמיד, גם אחרי מחיקה (בהיסטוריה). הדרך הנכונה: משתנה רגיש שמסופק מבחוץ (משתנה סביבה `TF_VAR_...`, סודות של צינור ה-CI, או קריאה ישירה מ-Key Vault / Secrets Manager). שימו לב שהערך נשמר גם בקובץ ה-state, ולכן גם הוא חייב להיות מוצפן ומוגבל.'
+lessons:
+- m65-l1
+- m65-l4
+verified: '2026-12-21'
+status: ready

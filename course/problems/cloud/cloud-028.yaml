@@ -1,0 +1,96 @@
+id: cloud-028
+lang: cloud
+title_he: RDP פתוח, TLS ישן ותגים חסרים
+difficulty: hard
+topics:
+- bicep
+- network-security-group
+- resource-tagging
+interview: false
+roles:
+- engineer
+- platform
+- architect
+prompt: 'בקובץ ה-Bicep של שרת הקפיצה יש שלוש בעיות: כלל ה-NSG מאפשר RDP (פורט 3389) מכל האינטרנט (`Internet`), חשבון האחסון מקבל TLS בגרסה ישנה (`TLS1_0`), ובו חסרים התגים `owner` ו-`env`. תקנו הכול: RDP רק מ-`10.0.0.0/8`, TLS 1.2, והתגים (`owner: data-platform`, `env: prod`) על חשבון האחסון. אל תשנו את שמות המשאבים.'
+hints:
+- בכלל האבטחה השדה הוא `sourceAddressPrefix`. במקום `Internet` כתבו `10.0.0.0/8`.
+- גרסת ה-TLS נקבעת ב-`minimumTlsVersion`, והערך התקין הוא `TLS1_2`.
+- 'מוסיפים בלוק `tags: { owner: ..., env: ... }` ישירות בתוך המשאב (לא בתוך properties).'
+cloud_kind: iac
+cloud_setup:
+  files:
+  - name: main.bicep
+    content: "param location string = 'westeurope'\n\nresource nsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {\n  name: 'nsg-jump'\n  location: location\n  tags: {\n    owner: 'data-platform'\n    env: 'prod'\n  }\n  properties: {\n    securityRules: [\n      {\n        name: 'allow-rdp'\n        properties: {\n          priority: 100\n          direction: 'Inbound'\n          access: 'Allow'\n          protocol: 'Tcp'\n          sourceAddressPrefix: 'Internet'\n          sourcePortRange: '*'\n          destinationAddressPrefix: '*'\n          destinationPortRange: '3389'\n        }\n      }\n    ]\n  }\n}\n\nresource lake 'Microsoft.Storage/storageAccounts@2023-05-01' = {\n  name: 'stjump'\n  location: location\n  kind: 'StorageV2'\n  sku: {\n    name: 'Standard_LRS'\n  }\n  \n  properties: {\n    minimumTlsVersion: 'TLS1_0'\n  }\n}\n"
+  - name: state.json
+    content: |
+      {
+        "resources": []
+      }
+    readonly: true
+  required_tags:
+  - owner
+  - env
+solution: |
+  param location string = 'westeurope'
+
+  resource nsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+    name: 'nsg-jump'
+    location: location
+    tags: {
+      owner: 'data-platform'
+      env: 'prod'
+    }
+    properties: {
+      securityRules: [
+        {
+          name: 'allow-rdp'
+          properties: {
+            priority: 100
+            direction: 'Inbound'
+            access: 'Allow'
+            protocol: 'Tcp'
+            sourceAddressPrefix: '10.0.0.0/8'
+            sourcePortRange: '*'
+            destinationAddressPrefix: '*'
+            destinationPortRange: '3389'
+          }
+        }
+      ]
+    }
+  }
+
+  resource lake 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+    name: 'stjump'
+    location: location
+    kind: 'StorageV2'
+    sku: {
+      name: 'Standard_LRS'
+    }
+    tags: {
+      owner: 'data-platform'
+      env: 'prod'
+    }
+    properties: {
+      minimumTlsVersion: 'TLS1_2'
+    }
+  }
+cloud_checks:
+- type: no_finding
+  min_severity: medium
+  hint_he: 'נשארו ממצאים בינוניים ומעלה: RDP פתוח, TLS ישן או תגים חסרים.'
+- type: resource_attr
+  resource: nsg
+  attr: properties.securityRules.0.name
+  equals: allow-rdp
+  hint_he: שם הכלל צריך להישאר allow-rdp.
+- type: resource_attr
+  resource: lake
+  attr: tags.env
+  equals: prod
+  hint_he: התג env של חשבון האחסון צריך להיות prod.
+explanation: 'כלל NSG עם מקור `Internet` ופורט ניהול הוא הממצא הנפוץ ביותר בביקורות ענן. את הבעיות האלה לא מוצאים בקריאה: מריצים סורק (PSRule, Checkov, Azure Policy) בצינור, כך שפריסה כזו אפילו לא תגיע לסביבה. גם תגים חובה כדאי לאכוף כמדיניות ולא כבקשה.'
+lessons:
+- m78-l8
+- m77-l3
+verified: '2026-12-21'
+status: ready

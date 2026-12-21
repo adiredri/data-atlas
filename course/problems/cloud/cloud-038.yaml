@@ -1,0 +1,83 @@
+id: cloud-038
+lang: cloud
+title_he: טוקן שנכתב בקובץ ה-workflow
+difficulty: medium
+topics:
+- ci-cd
+- github-actions
+- secret-management
+interview: true
+roles:
+- engineer
+- platform
+- architect
+prompt: 'מישהו הדביק טוקן אמיתי לתוך שלב ה-`Upload`. הוציאו אותו מהקובץ: המשתנה `REGISTRY_TOKEN` צריך לקרוא מ-`secrets.REGISTRY_TOKEN`. השאירו את `REGISTRY_URL` כמו שהוא.'
+hints:
+- כל מי שיכול לקרוא את המאגר (ובהיסטוריה שלו) רואה את הטוקן.
+- בסודות של GitHub מגדירים את הערך, ובקובץ מפנים אליו בתחביר `${{ secrets.NAME }}`.
+- הערך של `REGISTRY_TOKEN` צריך להיות `${{ secrets.REGISTRY_TOKEN }}`.
+cloud_kind: ci
+cloud_setup:
+  files:
+  - name: workflow.yml
+    content: |
+      name: Publish package
+      on:
+        push:
+          tags: ['v*']
+      permissions:
+        contents: read
+      jobs:
+        publish:
+          runs-on: ubuntu-latest
+          timeout-minutes: 10
+          environment: release
+          concurrency: publish
+          steps:
+            - uses: actions/checkout@v4
+            - name: Upload
+              env:
+                REGISTRY_TOKEN: ghp_1234567890abcdefghijABCDEFGHIJ1234
+                REGISTRY_URL: https://registry.example.com
+              run: ./scripts/upload.sh
+solution: |
+  name: Publish package
+  on:
+    push:
+      tags: ['v*']
+  permissions:
+    contents: read
+  jobs:
+    publish:
+      runs-on: ubuntu-latest
+      timeout-minutes: 10
+      environment: release
+      concurrency: publish
+      steps:
+        - uses: actions/checkout@v4
+        - name: Upload
+          env:
+            REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+            REGISTRY_URL: https://registry.example.com
+          run: ./scripts/upload.sh
+cloud_checks:
+- type: no_finding
+  rule: ci-hardcoded-secret
+  min_severity: info
+  hint_he: עדיין יש סוד כתוב בקובץ.
+- type: fact
+  path: secretsUsed
+  includes: REGISTRY_TOKEN
+  hint_he: צריך להפנות ל-secrets.REGISTRY_TOKEN.
+- type: file_contains
+  file: workflow.yml
+  text: 'REGISTRY_URL: https://registry.example.com'
+  hint_he: REGISTRY_URL צריך להישאר.
+explanation: 'סוד שנכנס ל-git נחשב דלוף גם אחרי מחיקה, כי הוא נשאר בהיסטוריה ובעותקים. התגובה הנכונה היא קודם לבטל (rotate) את הטוקן, ורק אחר כך לנקות. מניעה: secret scanning ו-push protection של GitHub, ו-OIDC שמחליף טוקנים ארוכי טווח בטוקנים קצרי חיים מול הענן.'
+interviewer_checks: 'שאלה נפוצה: מה עושים כשסוד נדלף ל-git, ומה היתרון של OIDC על פני סוד סטטי.'
+lessons:
+- m79-l2
+- m79-l5
+- m55-l8
+verified: '2026-12-21'
+status: ready
