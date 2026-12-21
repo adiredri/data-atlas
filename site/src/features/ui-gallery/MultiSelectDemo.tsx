@@ -26,7 +26,7 @@ export function MultiSelectDemo() {
         ['בטלפון', 'בגיליון סינון משתמשים בצורה inline: אותה רשימה, בלי חלונית צפה, והתגיות מעליה.'],
       ]}
     >
-      <div className="grid max-w-md gap-4">
+      <div className="grid min-w-0 max-w-md grid-cols-[minmax(0,1fr)] gap-4">
         <MultiSelect label="תחום" placeholder="כל התחומים" searchLabel="חיפוש תחום" options={OPTIONS} value={value} onChange={setValue} />
         <MultiSelect inline label="תחום (inline)" placeholder="כל התחומים" searchLabel="חיפוש תחום" options={OPTIONS} value={value} onChange={setValue} />
       </div>

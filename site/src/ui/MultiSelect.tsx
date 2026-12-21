@@ -82,7 +82,14 @@ function Panel({
   }, [shown]);
   const at = Math.min(active, Math.max(0, shown.length - 1));
   useEffect(() => {
-    list.current?.querySelector('[data-active=true]')?.scrollIntoView?.({ block: 'nearest' });
+    // scroll the list itself, never the page or a clipping frame around it (scrollIntoView moves every ancestor)
+    const box = list.current;
+    const row = box?.querySelector('[data-active=true]');
+    if (!box || !row) return;
+    const b = box.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (r.top < b.top) box.scrollTop -= b.top - r.top;
+    else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom;
   }, [at, q]);
   // the page may take a moment to hand the new value back (the filters live in the address): two quick picks must both count
   const live = useRef(value);
