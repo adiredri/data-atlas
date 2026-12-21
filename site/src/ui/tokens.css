@@ -290,7 +290,7 @@
   --spacing-ctl: 2.25rem;
   --spacing-ctl-sm: 2rem;
   --spacing-sidebar: 15rem;
-  --spacing-tabbar: 3.5rem;
+  --spacing-tabbar: 4.5rem; /* the phone tab bar's real height (h-16 pill + pb-2): a bar that sticks above it must not slide under the pill */
   --spacing-topbar: 3.5rem;
   --spacing-sticky: calc(var(--spacing-topbar) + 0.75rem); /* where a sticky pane stops under the top bar */
   --spacing-editor: 15rem; /* the editor's default body height on a wide problem page (about 8 lines), so it is not a 4-line strip over an empty result */

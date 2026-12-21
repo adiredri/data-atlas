@@ -44,5 +44,30 @@ export async function loadTooling(py, modules, io, state) {
     py.runPython('import importlib; importlib.invalidate_caches()');
     state.unpacked = true;
   }
+  if (pending.includes('pandera')) py.runPython(IMPORT_PANDERA);
   for (const m of pending) state.loaded.add(m);
+}
+
+/**
+ * While it is imported, pandera asks importlib for pyspark's version. After a Spark exercise in the same tab `pyspark` is our
+ * shim (spark/atlas_spark.py), which is not an installed package, so that question raises. The first import therefore runs here
+ * with the shim out of sight; afterwards the learner's own import finds pandera already loaded.
+ */
+const IMPORT_PANDERA = `
+def __import_pandera():
+    import sys
+    hidden = {k: sys.modules.pop(k) for k in list(sys.modules) if k.split(".")[0] == "pyspark"}
+    try:
+        import pandera.pandas
+    finally:
+        sys.modules.update(hidden)
+__import_pandera()
+del __import_pandera
+`;
+
+const TIMEZONE_USE = /\bzoneinfo\b|\btz_(?:convert|localize)\b|\btz\s*=|["'](?:Africa|America|Asia|Atlantic|Australia|Europe|Pacific)\/\w/;
+
+/** Does the code name a time zone? The browser has no system zone database, so Pyodide's `tzdata` package must be loaded for it. */
+export function needsTimezones(code) {
+  return TIMEZONE_USE.test(String(code ?? ''));
 }

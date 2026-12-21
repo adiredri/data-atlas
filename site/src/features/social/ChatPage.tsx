@@ -232,7 +232,7 @@ function Conversation({ f, friendId, window: win = false }: { f: Friends; friend
         })}
         <div ref={end} />
       </div>
-      <div className={cn('border-t border-bd p-2', win && 'lg:ps-14')}><Composer compact onSend={send} placeholder={`הודעה ל${displayName(friend)}`} /></div>
+      <div data-fab-avoid className="border-t border-bd p-2"><Composer compact onSend={send} placeholder={`הודעה ל${displayName(friend)}`} /></div>
     </div>
   );
 }

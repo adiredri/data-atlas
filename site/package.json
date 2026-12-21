@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.10.0",
   "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./src/main.tsx"
+  ],
   "description": "אטלס הדאטה: the Hebrew-first (RTL) learning site for adiredri/data-atlas",
   "scripts": {
     "dev": "vite",

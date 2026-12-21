@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { prepareWheels, type WheelsConfig } from '../scripts/wheels.mjs';
-import { loadTooling, TOOLING_MODULES, toolingImports } from './loader.mjs';
+import { loadTooling, TOOLING_MODULES, needsTimezones, toolingImports } from './loader.mjs';
 
 /**
  * Every lesson widget that imports a library from the tooling wheel pack (pandera, typer, structlog, tenacity,
@@ -55,6 +55,13 @@ describe('toolingImports', () => {
   });
 });
 
+describe('needsTimezones', () => {
+  it('sees the ways a snippet names a zone, and leaves ordinary code alone', () => {
+    for (const c of ['s.dt.tz_convert("Asia/Jerusalem")', 'from zoneinfo import ZoneInfo', "pd.Timestamp('2026-01-01', tz='UTC')"]) expect(needsTimezones(c)).toBe(true);
+    for (const c of ['import pandas as pd', 'path = "data/asia/x.csv"', 'hertz = 3', undefined]) expect(needsTimezones(c)).toBe(false);
+  });
+});
+
 describe.skipIf(!enabled)('tooling wheel pack on Pyodide', () => {
   let py: PyLike;
   const state = { unpacked: false, loaded: new Set<string>() };
@@ -91,6 +98,27 @@ describe.skipIf(!enabled)('tooling wheel pack on Pyodide', () => {
       await py.runPythonAsync('import pandera.pandas, typer, structlog, tenacity, pydantic_settings, dotenv');
     },
     120_000,
+  );
+
+  it(
+    'pandera loads after a Spark exercise put the pyspark shim in the same tab, and the shim stays',
+    async () => {
+      const before = await py.runPythonAsync(`
+import sys, types
+for k in [k for k in sys.modules if k.split(".")[0] == "pandera"]: del sys.modules[k]
+sys.modules["pyspark"] = types.ModuleType("pyspark")
+try:
+    import pandera.pandas
+    before = "ok"
+except ValueError as e:
+    before = "raises"
+for k in [k for k in sys.modules if k.split(".")[0] == "pandera"]: del sys.modules[k]
+before`);
+      expect(before).toBe('raises');
+      await loadTooling(py, ['pandera'], io, { unpacked: true, loaded: new Set() });
+      expect(await py.runPythonAsync('import pandera.pandas as pa\nok = pa.DataFrameSchema is not None and "pyspark" in sys.modules\ndel sys.modules["pyspark"]\nok')).toBe(true);
+    },
+    60_000,
   );
 
   for (const lesson of lessons) {

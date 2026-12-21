@@ -386,6 +386,9 @@ function run(s: Session, line: string, allowMeta: boolean): RunResult {
   return res;
 }
 
+/** where the left side of a pipe is kept for the length of one command */
+const STDIN_FILE = '.stdin';
+
 function runLine(s: Session, line: string, allowMeta: boolean): RunResult {
   let toks: Tok[];
   try {
@@ -412,7 +415,21 @@ function runLine(s: Session, line: string, allowMeta: boolean): RunResult {
         redirect = { op: t.v, file: f.v };
         i += 2;
       } else if (t.v === '|') {
-        return { out: 'shell: pipes (|) are not available here. Run the commands one at a time.', ok: false };
+        // the one pipe the lessons need: `echo "text" | git hash-object --stdin`
+        const right = toks.slice(i + 1).map((x) => x.v);
+        if (redirect || !/^(echo|printf|cat)$/.test(words[0] ?? '') || right.join(' ') !== 'git hash-object --stdin')
+          return { out: 'shell: pipes (|) are not available here, except: echo "text" | git hash-object --stdin. Run the commands one at a time.', ok: false };
+        try {
+          const file = { op: '>' as const, file: STDIN_FILE };
+          runSimple(s, words, file, allowMeta);
+          outs.push(gitCommand({ s, r: s.repo }, ['hash-object', STDIN_FILE]));
+          return { out: outs.join('\n'), ok: true };
+        } catch (e) {
+          if (e instanceof GitError) return { out: [...outs, e.message].join('\n'), ok: false };
+          throw e;
+        } finally {
+          delete s.repo.worktree[STDIN_FILE];
+        }
       } else {
         nextOp = t.v;
         i++;

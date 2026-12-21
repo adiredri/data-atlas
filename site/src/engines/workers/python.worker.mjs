@@ -7,7 +7,7 @@ import { fetchBytes, serve, workerBase } from './common.mjs';
 import RESULT_TABLE_PY from './result_table.py';
 import ATLAS_SPARK_PY from '../spark/atlas_spark.py';
 import { loadSpark, SPARK_SESSION_SNIPPET } from '../spark/loader.mjs';
-import { loadTooling, toolingImports } from '../tooling/loader.mjs';
+import { loadTooling, needsTimezones, toolingImports } from '../tooling/loader.mjs';
 
 /** @type {any} */
 let py = null;
@@ -130,6 +130,7 @@ serve({
     // Detect `import pandas` etc. and load the wheels listed in the lock file.
     progress({ phase: 'packages', label: 'imports' });
     await py.loadPackagesFromImports(code);
+    if (needsTimezones(code)) await py.loadPackage(['tzdata']);
     return { ok: true };
   },
 

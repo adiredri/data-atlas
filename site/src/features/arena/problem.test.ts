@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { normalizeProblem, problemNumber, toDiagnosticWhen, toDatasetSpec } from './problem';
 import { RAW_17 } from './fixtures';
@@ -127,5 +129,15 @@ describe('problemNumber', () => {
   it('reads the number from the id', () => {
     expect(problemNumber('sql-042')).toBe(42);
     expect(problemNumber('weird')).toBe(0);
+  });
+
+  it('gives every arena problem of a language its own number, with the main series first', () => {
+    const root = join(__dirname, '../../../../course/problems');
+    for (const [dir, main] of [['python', 'py'], ['git', 'git'], ['sql', 'sql']] as const) {
+      const ids = readdirSync(join(root, dir)).filter((f) => f.endsWith('.yaml')).map((f) => f.replace('.yaml', ''));
+      const numbers = ids.map(problemNumber);
+      expect(new Set(numbers).size, `${dir}: two problems share a number (add the new series to SERIES_START)`).toBe(ids.length);
+      expect(ids[numbers.indexOf(Math.min(...numbers))]).toBe(`${main}-001`);
+    }
   });
 });

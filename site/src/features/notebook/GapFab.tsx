@@ -18,9 +18,13 @@ function shown(selector: string): DOMRect | null {
   return r.width > 0 && r.height > 0 ? r : null;
 }
 
+/** an action bar this close to the bottom of the window is in the button's corner */
+const BAR_ZONE = 96;
+
 /**
  * The box the button may sit in: under the top bar, above the phone tab bar and the device's safe area, and beside the desktop sidebar,
- * so it never covers another control.
+ * so it never covers another control. A page's own action bar at the bottom (Previous / Next of a lesson, a message box) is marked
+ * `data-fab-avoid`, and the button rests above it.
  */
 function readBounds(): FabBounds {
   const vw = document.documentElement.clientWidth;
@@ -32,6 +36,10 @@ function readBounds(): FabBounds {
   if (bar) b.top = Math.max(b.top, bar.bottom + GUTTER);
   const tabs = shown('[data-chrome="tabbar"]');
   if (tabs) b.bottom = Math.min(b.bottom, tabs.top - GUTTER);
+  for (const el of document.querySelectorAll('[data-fab-avoid]')) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0 && r.top < vh && r.bottom > vh - BAR_ZONE) b.bottom = Math.min(b.bottom, r.top - GUTTER);
+  }
   const side = shown('[data-chrome="sidebar"]');
   if (side) {
     if (side.left + side.width / 2 < vw / 2) b.left = Math.max(b.left, side.right + GUTTER);
@@ -80,10 +88,21 @@ export function GapFab({ onOpen }: { onOpen: () => void }) {
     // a late-mounted bar or sidebar (route change, reading mode) is found on the next frame after a click or key
     const again = () => requestAnimationFrame(measure);
     document.addEventListener('click', again, true);
+    // a page that arrives later (route change, lazy chunk) brings or removes its own action bar
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    const later = () => {
+      clearTimeout(wait);
+      wait = setTimeout(measure, 80);
+    };
+    const main = document.querySelector('#main-content');
+    const mo = main ? new MutationObserver(later) : null;
+    if (main) mo?.observe(main, { childList: true, subtree: true });
     return () => {
       window.removeEventListener('resize', measure);
       document.removeEventListener('click', again, true);
       ro?.disconnect();
+      mo?.disconnect();
+      clearTimeout(wait);
     };
   }, [measure]);
 
