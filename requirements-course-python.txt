@@ -7,4 +7,5 @@ polars==1.33.1
 pyarrow==22.0.0
 sqlalchemy==2.0.48
 pydantic==2.12.5
-scipy==1.18.0
+# Pyodide ships scipy 1.18.0, but CI runs Python 3.11 and 1.18 needs 3.12: 1.17.1 is the nearest version here.
+scipy==1.17.1
