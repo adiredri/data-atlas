@@ -1,0 +1,32 @@
+id: pmp
+en: Project Management Professional (PMP)
+he: תעודת PMP
+kind: term
+domains:
+- roles
+- product-management
+tier: 3
+icon: null
+aliases:
+- PMP
+- PMI PMP
+- Project Management Professional
+- הסמכת PMP
+short: הסמכה בינלאומית של PMI בניהול פרויקטים, שדורשת ניסיון מוכח והכשרה וכוללת בחינה. היא נותנת שפה משותפת ואות בשוק, אבל בתפקידי TPM בחברות טכנולוגיה ניסיון שאפשר להדגים שוקל יותר.
+long: null
+lessons:
+- m73-l10
+see:
+- pmbok
+- prince2
+- technical-program-manager
+- project-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תומר פישר** (מנהל פרויקט) החליט לעשות הסמכת PMP כדי לדבר באותה שפה עם הספקים של **ניר בן־עמי** (רכש), שבמכרזים שלהם מבקשים מנהלי פרויקט מוסמכים. בשיחת 1:1 אמרה **הילה פרץ** (HR) שההסמכה תיכנס לתוכנית הקריירה שלו, אבל מה שיקבע את קידומו הוא ההובלה של מעבר ארבעת המקורות.'
+example_cast:
+- tomer-fisher
+- nir-ben-ami
+- hila-peretz
