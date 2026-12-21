@@ -24,3 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הגדיר ב-`databricks.yml` את ה-jobs `source_systems_daily` ו-`commissions_pipeline` כקוד. אחרי שמיזוג ל-`main` רץ, `bundle deploy` יצר אותם מחדש ב-workspace, ו**מתן ברק** (מהנדס דאטה) לא היה צריך ללחוץ ב-UI.'
+example_cast:
+- eitan-koren
+- matan-barak

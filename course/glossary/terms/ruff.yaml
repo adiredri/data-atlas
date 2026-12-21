@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ה-job `lint` ב-CI מריץ `ruff check` על כל התיקיות. **הדס לוין** (מהנדסת דאטה) קיבלה ב-PR שגיאה על import לא בשימוש, ו**רעות אלפסי** (Tech lead) הראתה שאפשר להריץ את אותה בדיקה בעורך לפני commit, בפחות משנייה.
+example_cast:
+- reut-alfasi
+- hadas-levin

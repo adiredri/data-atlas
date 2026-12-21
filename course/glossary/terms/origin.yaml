@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הריצה `git clone` וקיבלה אוטומטית remote בשם `origin` שמצביע על GitHub. **מתן ברק** (מהנדס דאטה) הסביר שכשהיא כותבת `git push origin feat/x` היא דוחפת לשם, ולא לעותק אחר.'
+example_cast:
+- hadas-levin
+- matan-barak

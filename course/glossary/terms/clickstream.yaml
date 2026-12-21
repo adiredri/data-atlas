@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**אמיר חדד** (CPO) רצה לדעת אילו מסכים של ה-portal הסוכנים עוזבים לפני שהם רואים את העמלה. **מאיה אורן** (אנליסטית) קיבלה זרם של אירועי צפייה ולחיצה, בערך 3 מיליון ביום, וסיננה אותם לפי מזהה סשן כדי לבנות משפך אחד.'
+example_cast:
+- amir-haddad
+- maya-oren

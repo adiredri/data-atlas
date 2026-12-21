@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עומרי קפלן** (מהנדס Backend) ביצע rebase לענף ורצה לדחוף אותו אחרי שכבר הועלה. **רעות אלפסי** (Tech lead) ביקשה להשתמש ב-`--force-with-lease`, והדחיפה נדחתה כי עמית כבר הוסיף commit לאותו ענף, כך שעבודתו לא נדרסה.'
+example_cast:
+- reut-alfasi
+- omri-kaplan

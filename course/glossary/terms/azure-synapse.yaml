@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-QBR האחרון **תמר גולדמן** (CTO) שאלה אם צריך לעבור מ-Synapse של המחסן הישן ל-Fabric. **ליאת בן־דוד** (ארכיטקטית נתונים) הציגה ב-ADR עתידי שהפרויקט הנוכחי לא תלוי באף אחד מהם, ושההחלטה תיפול כשמחסן הנתונים הישן ייסגר.
+example_cast:
+- liat-ben-david
+- tamar-goldman

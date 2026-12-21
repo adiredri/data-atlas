@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: אחרי הגרסה החדשה של הפלטפורמה **איתן קורן** (מהנדס פלטפורמה) פרסם Release ב-GitHub עם הערות השחרור של אותה גרסה. **נועה שפירא** (CFO) קראה בעמוד אחד מה השתנה בחישוב העמלות, בלי לפתוח קוד.
+example_cast:
+- eitan-koren
+- noa-shapira

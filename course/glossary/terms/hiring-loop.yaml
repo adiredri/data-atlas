@@ -1,0 +1,31 @@
+id: hiring-loop
+en: Hiring loop
+he: סבב ראיונות
+kind: term
+domains:
+- hi-tech-career
+- business
+tier: 1
+icon: null
+aliases:
+- interview loop
+- hiring process
+- interview process
+short: 'סדרת השלבים שעוברים מועמדים: סינון עם מגייס, ראיון טלפוני, מטלה או ראיון טכני, ראיון התנהגותי וראיון עם מנהל. אחריהם ישיבת סיכום שמחליטה.'
+long: null
+example: 'בגיוס מהנדס דאטה נוסף עבר מועמד סבב ראיונות של ארבעה שלבים: סינון אצל **הילה פרץ** (משאבי אנוש), ראיון טכני עם **מתן ברק** (מהנדס דאטה), ראיון ארכיטקטורה עם **ליאת בן־דוד** (ארכיטקטית נתונים) ושיחה אחרונה עם **עידו מלכה** (ראש תחום הדאטה). אחר כך נערכה ישיבת סיכום.'
+example_cast:
+- hila-peretz
+- matan-barak
+- liat-ben-david
+- ido-malka
+lessons:
+- m18-l4
+see:
+- technical-screen
+- behavioral-interview
+- take-home-assignment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

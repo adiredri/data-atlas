@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נדב אשל** (מנהל הנדסה) שקל לאחד את הקוד של שירות העמלות, ה-portal והצינור במאגר אחד. **רעות אלפסי** (Tech lead) הסכימה על שינויים חוצי רכיבים, אבל ביקשה path filters ב-CI כדי שתיקון בטקסט ב-portal לא יריץ את בדיקות Spark.'
+example_cast:
+- reut-alfasi
+- nadav-eshel

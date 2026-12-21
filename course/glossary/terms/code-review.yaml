@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עומרי קפלן** (מהנדס Backend) שלח PR שמשנה את שם העמודה `agent_id` במערכת הפוליסות. **רעות אלפסי** (Tech lead) שמה לב בסקירה שהשינוי ישבור את הצוות של הדאטה, ובקשה להוסיף אותם כמבקרים לפני המיזוג.'
+example_cast:
+- reut-alfasi
+- omri-kaplan

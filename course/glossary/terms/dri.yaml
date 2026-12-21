@@ -1,0 +1,26 @@
+id: dri
+en: Directly responsible individual (DRI)
+he: אחראי ישיר יחיד (DRI)
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- directly responsible individual
+short: אדם אחד ששמו כתוב כאחראי על תוצאה. אפשר לעבוד בצוות, אבל כשיש שאלה או בעיה יודעים אל מי פונים, ואין תחושה שכולם אחראים ולכן אף אחד לא.
+long: null
+example: בפרויקט העברת העמלות לענן הוגדרה **אורלי שרעבי** (מנהלת תוכניות) כ-DRI. בישיבת הפתיחה נרשם שמה ליד כל אבן דרך בלוח, ובכל שאלה על סטטוס פנו אליה ולא לחמישה אנשים.
+example_cast:
+- orly-sharabi
+lessons:
+- m41-l2
+see:
+- raci
+- decision-rights
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

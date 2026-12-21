@@ -1,0 +1,27 @@
+id: strike-price
+en: Strike price (exercise price)
+he: מחיר מימוש
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 2
+icon: null
+aliases:
+- exercise price
+- strike
+short: המחיר שבו בעל האופציה רשאי לקנות מניה אחת, והוא נקבע ביום המענק. הרווח הוא ההפרש בין שווי המניה בעת המימוש לבין מחיר המימוש.
+long: null
+example: '**מתן ברק** (מהנדס דאטה) קיבל 8,000 אופציות במחיר מימוש של 2 ₪ למניה, כפי שנכתב במכתב ההצעה. אם שווי המניה יעלה ל-5 ₪, הרווח לפני מס יהיה 3 ₪ למניה, 24,000 ₪ בסך הכל, ואם יישאר 2 ₪ האופציות לא שוות דבר.'
+example_cast:
+- matan-barak
+lessons:
+- m40-l3
+see:
+- equity-compensation
+- exercise-options
+- fully-diluted
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
