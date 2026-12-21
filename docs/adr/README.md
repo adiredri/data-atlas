@@ -26,6 +26,7 @@ ADRs 0001-0014 (the data platform) are in [atlas-platform](https://github.com/ad
 | [0030](0030-content2-foundations.md) | Content2 foundations: skeletons, term claims, arena package policy, mini-Spark engine | Accepted |
 | [0031](0031-tpm-and-cloud-devops-skeletons.md) | TPM academy and cloud/DevOps track: skeletons, role tracks, term claims | Accepted |
 | [0032](0032-mini-spark-engine.md) | Mini-Spark engine: how PySpark runs in the browser and in the content CI | Accepted |
+| [0033](0033-github-simulator.md) | GitHub simulator on top of the Git engine (was 0031 until the duplicate was resolved) | Accepted |
 
 Note: two ADRs carry the number 0016 because two threads picked the free number at the same time (see lesson m45-l4). Both stay as they are, since ADRs are never renumbered and lessons link to both files. Numbering is shared with atlas-platform; the next free number is in `CLAUDE.md`.
 
