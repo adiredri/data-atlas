@@ -1,0 +1,67 @@
+id: np-015
+lang: python
+title_he: חלק כל תא מסך השורה
+difficulty: medium
+topics:
+- axis-reduction
+- broadcasting
+- ufunc
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  sales = np.array([
+      [120.0, 80.0, 50.0],
+      [40.0, 60.0, 100.0],
+      [0.0, 0.0, 0.0],
+  ])
+starter: |
+  # sales: סוכנים בשורות, מוצרים בעמודות
+  result = ...
+prompt: לכל סוכן (שורה) חשבו איזה חלק (בין 0 ל-1) כל מוצר מהמכירות שלו, מעוגל ל-4 ספרות. סוכן בלי מכירות
+  (שורת אפסים) יקבל אפסים ולא `NaN`. החזירו רשימת מילונים עם `agent` ו-`p0`, `p1`, `p2`.
+hints:
+- מחלקים כל שורה בסכום שלה, ולכן הסכום צריך להישאר ציר.
+- '`sales.sum(axis=1, keepdims=True)` נותן `(3, 1)`. חלוקה באפס צריכה טיפול.'
+- 'הפתרון המלא: `np.divide(sales, tot, out=np.zeros_like(sales), where=tot != 0)`'
+solution: |
+  tot = sales.sum(axis=1, keepdims=True)
+  shares = np.divide(sales, tot, out=np.zeros_like(sales), where=tot != 0)
+  shares = np.round(shares, 4)
+  result = [
+      {"agent": i, "p0": float(r[0]), "p1": float(r[1]), "p2": float(r[2])}
+      for i, r in enumerate(shares)
+  ]
+expected:
+  columns:
+  - agent
+  - p0
+  - p1
+  - p2
+  rows:
+  - - 0
+    - 0.48
+    - 0.32
+    - 0.2
+  - - 1
+    - 0.2
+    - 0.3
+    - 0.5
+  - - 2
+    - 0.0
+    - 0.0
+    - 0.0
+compare:
+  mode: ordered
+explanation: '`keepdims=True` משאיר את הציר שצומצם כממד בגודל 1, ולכן `(3, 3)` מול `(3, 1)` עובד ב-broadcasting
+  וכל שורה מחולקת בסכום שלה. ב-`axis=0` היה מתקבל סכום עמודות, וחלוקה שגויה. שורת אפסים נותנת `0 / 0 =
+  nan`, ולכן `np.divide` עם `where` ו-`out` מונעת את החלוקה ומשאירה אפס. זו דוגמה ל-ufunc עם `out` ו-`where`.'
+interviewer_checks: בודקים שהמועמד בוחר את הציר הנכון, משתמש ב-`keepdims`, ומטפל בחלוקה באפס במפורש.
+lessons:
+- m36-l5
+- m36-l3
+verified: '2026-12-21'
+status: ready

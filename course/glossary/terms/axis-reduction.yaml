@@ -1,0 +1,25 @@
+id: axis-reduction
+en: Axis reduction
+he: צמצום לפי ציר
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- reduction
+- axis
+- numpy axis
+short: חישוב של סכום, ממוצע, מקסימום וכדומה לאורך ציר אחד של מערך. הציר שמציינים הוא הציר שנעלם מהצורה. `keepdims=True` משאיר אותו כממד בגודל 1.
+long: library/axis-reduction.md
+lessons:
+- m36-l5
+see:
+- ndarray
+- ufunc
+- broadcasting
+- group-by
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

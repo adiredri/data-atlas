@@ -1,0 +1,58 @@
+id: np-012
+lang: python
+title_he: שיעור עמלה לפי קוד דרגה
+difficulty: medium
+topics:
+- fancy-indexing
+- ndarray
+- vectorization
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  premium = np.array([1000.0, 800.0, 1500.0, 600.0, 400.0, 2000.0])
+  tier_code = np.array([0, 2, 1, -1, 2, 0])   # -1 = דרגה לא ידועה
+  rates = np.array([0.05, 0.08, 0.10])         # שיעור לכל דרגה (0, 1, 2)
+starter: |
+  # tier_code: -1 הוא דרגה לא ידועה, ושיעורה 0
+  result = ...
+prompt: 'חשבו עמלה לכל פוליסה: `premium * rate של הדרגה`. דרגה `-1` (לא ידועה) מקבלת שיעור 0. בלי לולאה.
+  החזירו את העמלות מעוגלות לשתי ספרות, כרשימה.'
+hints:
+- 'טבלת חיפוש: `rates[tier_code]` נותנת שיעור לכל פוליסה.'
+- אבל אינדקס `-1` ב-NumPy הוא "האיבר האחרון", ולכן הדרגה הלא ידועה תקבל שיעור של דרגה 2.
+- 'הפתרון המלא: `r = np.where(tier_code >= 0, rates[np.clip(tier_code, 0, None)], 0.0)`'
+solution: |
+  r = np.where(tier_code >= 0, rates[np.clip(tier_code, 0, None)], 0.0)
+  result = np.round(premium * r, 2).tolist()
+expected:
+  columns:
+  - value
+  rows:
+  - - 50.0
+  - - 80.0
+  - - 120.0
+  - - 0.0
+  - - 40.0
+  - - 100.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - 60.0
+  message_he: 'הדרגה הלא ידועה (`-1`) קיבלה שיעור של הדרגה האחרונה. אינדקס שלילי ב-NumPy נספר מהסוף: טפלו
+    בו בנפרד.'
+explanation: '`rates[tier_code]` הוא אינדקס מתוחכם שעובד כטבלת חיפוש, אבל אינדקס שלילי נספר מהסוף, ולכן
+  `-1` מחזיר בשקט את השיעור האחרון (0.10) ויוצר עמלה שגויה. הפתרון הוא לחסום את האינדקס (`clip`) ולהחליף
+  את התוצאה ב-`where` איפה שהקוד לא תקין. אותה מלכודת קיימת ב-as-of join (`searchsorted - 1`).'
+interviewer_checks: בודקים שהמועמד מכיר את האינדקס השלילי כמלכודת, חוסם ומטפל בקוד לא ידוע בכוונה, ולא
+  מסתמך על כך שהנתונים תקינים.
+lessons:
+- m36-l4
+verified: '2026-12-21'
+status: ready

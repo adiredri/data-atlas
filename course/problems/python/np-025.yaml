@@ -1,0 +1,82 @@
+id: np-025
+lang: python
+title_he: הקטנת טיפוסים בבטחה
+difficulty: hard
+topics:
+- numpy-dtype
+- float-precision
+- ndarray
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  columns = {
+      "policy_id": np.array([1, 2, 3, 70000], dtype=np.int64),
+      "age": np.array([25, 40, 67, 99], dtype=np.int64),
+      "premium": np.array([1200.5, 800.25, 450.0, 99.75], dtype=np.float64),
+      "ratio": np.array([0.1, 0.2, 0.3, 0.4], dtype=np.float64),
+  }
+starter: |
+  def downcast(col):
+      ...
+python_epilogue: |
+  result = []
+  for name, col in columns.items():
+      small = downcast(col)
+      result.append({"column": name, "dtype": str(small.dtype), "nbytes": int(small.nbytes)})
+prompt: 'כתבו `downcast(col)` שמחזירה את העמודה בטיפוס הקטן ביותר שמחזיק את הערכים **בדיוק**. שלמים: הקטן
+  מבין `int8`, `int16`, `int32`, `int64` שהטווח שלו מכיל את כל הערכים. עשרוניים: `float32` רק אם המרה
+  אליו וחזרה ל-`float64` מחזירה בדיוק את אותם ערכים, אחרת נשארים ב-`float64`. הקוד שאחריה מדווח טיפוס
+  וגודל.'
+hints:
+- לשלמים השוו את המינימום והמקסימום ל-`np.iinfo(dtype).min` ו-`.max`.
+- 'לעשרוניים: `col.astype(np.float32).astype(np.float64)` ואז `np.array_equal` עם המקור.'
+- עברו על רשימת הטיפוסים מהקטן לגדול והחזירו את הראשון שמתאים.
+solution: |
+  def downcast(col):
+      if np.issubdtype(col.dtype, np.integer):
+          lo, hi = int(col.min()), int(col.max())
+          for name in ("int8", "int16", "int32", "int64"):
+              info = np.iinfo(name)
+              if info.min <= lo and hi <= info.max:
+                  return col.astype(name)
+          return col
+      small = col.astype(np.float32)
+      if np.array_equal(small.astype(np.float64), col):
+          return small
+      return col
+expected:
+  columns:
+  - column
+  - dtype
+  - nbytes
+  rows:
+  - - policy_id
+    - int32
+    - 16
+  - - age
+    - int8
+    - 4
+  - - premium
+    - float32
+    - 16
+  - - ratio
+    - float64
+    - 32
+compare:
+  mode: ordered
+explanation: 'הקטנת טיפוס חוסכת זיכרון, אבל רק בטוחה אם היא לא משנה אף ערך. לשלמים בודקים את הטווח עם
+  `np.iinfo`, כולל הגבולות (127, ו-128 לא נכנס ב-`int8`). לעשרוניים, `float32` מדויק לשבע ספרות בערך:
+  `0.1` אינו מיוצג בדיוק, ולכן ההמרה משנה אותו, אבל `1200.5` ו-`800.25` הם שברים בינאריים ומתאימים. הבדיקה
+  של הלוך-חזור היא מה ש-`astype(..., casting="same_value")` של NumPy 2.4 עושה. המחיר: בדיקה אחת לכל עמודה,
+  והעמודה החדשה היא עותק.'
+interviewer_checks: בודקים שהמועמד בודק טווח ולא מנחש, מבין שהמרה עשרונית חייבת להיבדק בהלוך-חזור, ומציין
+  שהקטנה היא עותק ושיש עלות בדיוק.
+lessons:
+- m36-l8
+- m36-l1
+verified: '2026-12-21'
+status: ready

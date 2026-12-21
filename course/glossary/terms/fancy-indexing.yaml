@@ -1,0 +1,24 @@
+id: fancy-indexing
+en: Fancy indexing
+he: אינדוקס מתוחכם
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- advanced indexing
+- boolean indexing
+- מסכה בוליאנית
+short: בחירת איברים ממערך לפי רשימה או מערך של אינדקסים שלמים, או לפי מסכה בוליאנית. מחזיר עותק ולא view.
+long: library/fancy-indexing.md
+lessons:
+- m36-l4
+see:
+- ndarray
+- view-vs-copy
+- broadcasting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

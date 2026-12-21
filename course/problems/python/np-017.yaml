@@ -1,0 +1,56 @@
+id: np-017
+lang: python
+title_he: ממוצע פרמיה על ערכים חוקיים
+difficulty: easy
+topics:
+- nan-handling
+- nan
+- ndarray
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  premium = np.array([1200.0, np.nan, 300.0, np.inf, 450.0, np.nan, 50.0])
+starter: |
+  # premium: float64, כולל NaN ו-inf
+  result = ...
+prompt: 'החזירו מילון עם: `valid_mean` (ממוצע הערכים החוקיים בלבד, כלומר לא `NaN` ולא אינסוף), `valid_count`,
+  `nan_count` ו-`inf_count`.'
+hints:
+- '`np.isfinite` בודק גם `NaN` וגם אינסוף.'
+- 'ספירה: `np.isnan(x).sum()`, ו-`np.isinf(x).sum()`.'
+- '`ok = np.isfinite(premium)` ואז `premium[ok].mean()`.'
+solution: |
+  ok = np.isfinite(premium)
+  result = {
+      "valid_mean": float(premium[ok].mean()),
+      "valid_count": int(ok.sum()),
+      "nan_count": int(np.isnan(premium).sum()),
+      "inf_count": int(np.isinf(premium).sum()),
+  }
+expected:
+  columns:
+  - valid_mean
+  - valid_count
+  - nan_count
+  - inf_count
+  rows:
+  - - 500.0
+    - 4
+    - 2
+    - 1
+compare:
+  mode: ordered
+explanation: '`np.nanmean` מדלגת על `NaN` אבל לא על אינסוף, ולכן הממוצע היה `inf`. `np.isfinite` מסנן
+  את שני סוגי הערכים הלא חוקיים. הספירה בנפרד חשובה, כי ערכים חסרים הם נתון על איכות הנתונים ולא רק משהו
+  להשליך. ושימו לב ש-`premium == np.nan` תמיד `False`.'
+interviewer_checks: בודקים שהמועמד מבדיל בין `NaN` לאינסוף, משתמש ב-`isfinite`, ומדווח על כמות הערכים
+  שנפסלו.
+lessons:
+- m36-l6
+verified: '2026-12-21'
+status: ready

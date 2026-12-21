@@ -1,0 +1,27 @@
+id: ndarray
+en: NumPy ndarray
+he: מערך NumPy (ndarray)
+kind: term
+domains:
+- processing
+- languages
+tier: 1
+icon: null
+aliases:
+- ndarray
+- numpy array
+- מערך numpy
+short: מערך רב-ממדי של איברים מאותו טיפוס, ששמור בבלוק זיכרון רציף אחד, עם צורה (shape) וצעדי זיכרון (strides). הבסיס של כל חישוב מספרי בפייתון.
+long: library/ndarray.md
+lessons:
+- m36-l1
+see:
+- numpy
+- numpy-dtype
+- array-strides
+- vectorization
+- pandas
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

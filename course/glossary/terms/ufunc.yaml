@@ -1,0 +1,23 @@
+id: ufunc
+en: Universal function (ufunc)
+he: פונקציה אוניברסלית (ufunc)
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- universal function
+- numpy ufunc
+short: פונקציה של NumPy שפועלת איבר-איבר על מערכים, עם broadcasting, בקוד מהודר. כוללת שיטות reduce, accumulate, outer ו-at, ופרמטרים `out` ו-`where`.
+long: library/ufunc.md
+lessons:
+- m36-l3
+see:
+- ndarray
+- broadcasting
+- vectorization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

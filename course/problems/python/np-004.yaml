@@ -1,0 +1,58 @@
+id: np-004
+lang: python
+title_he: הגבלת עמלות בלי לשנות את הקלט
+difficulty: easy
+topics:
+- view-vs-copy
+- ndarray
+- idempotency
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  amounts = np.array([120.0, 5400.0, 80.0, 1000.0, 2500.0])
+starter: |
+  def cap(a, limit):
+      ...
+python_epilogue: |
+  original = amounts.copy()
+  capped = cap(amounts, 1000.0)
+  result = {
+      "capped_sum": float(capped.sum()),
+      "original_max": float(amounts.max()),
+      "is_copy": not np.shares_memory(capped, amounts),
+  }
+prompt: כתבו `cap(a, limit)` שמחזירה מערך חדש שבו כל ערך גדול מ-`limit` הוחלף ב-`limit`. הפונקציה **אסור
+  שתשנה** את המערך שקיבלה. הקוד שאחריה (מוצג למטה) בודק זאת.
+hints:
+- השמה כמו `a[a > limit] = limit` כותבת למערך של מי שקרא לפונקציה.
+- אפשר להעתיק קודם (`a.copy()`) או להשתמש בפונקציה שמחזירה מערך חדש.
+- '`np.minimum(a, limit)` מחזירה מערך חדש ושומרת על הקלט.'
+solution: |
+  def cap(a, limit):
+      return np.minimum(a, limit)
+expected:
+  columns:
+  - capped_sum
+  - original_max
+  - is_copy
+  rows:
+  - - 3200.0
+    - 5400.0
+    - true
+compare:
+  mode: ordered
+explanation: 'חיתוך ו-`+=` על מערך שהתקבל כארגומנט משנים את המערך של הקורא, כי הארגומנט הוא הפניה לאותו
+  זיכרון. `np.minimum` מחזירה מערך חדש, ולכן הקלט נשאר שלם. הכלל: פונקציה לא משנה קלט שלא ביקשו ממנה לשנות.
+  הבדיקה `np.shares_memory` מוכיחה שהתוצאה עצמאית.'
+interviewer_checks: בודקים שהמועמד מזהה שמערך מועבר כהפניה, מציע `copy` או `np.minimum`, ומחבר את זה לעיקרון
+  של אי-שינוי קלט.
+spark_note: 'ב-Spark DataFrame אינו ניתן לשינוי: כל טרנספורמציה מחזירה DataFrame חדש, ולכן הבעיה לא קיימת
+  שם.'
+lessons:
+- m36-l2
+verified: '2026-12-21'
+status: ready

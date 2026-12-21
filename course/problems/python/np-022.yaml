@@ -1,0 +1,60 @@
+id: np-022
+lang: python
+title_he: האירוע הראשון לכל מזהה
+difficulty: hard
+topics:
+- deduplication
+- ndarray
+- datetime64
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  event_id = np.array(["e1", "e2", "e1", "e3", "e2", "e1"])
+  watermark = np.array(["2026-12-02", "2026-12-01", "2026-12-01", "2026-12-03", "2026-12-01", "2026-12-03"], dtype="datetime64[D]")
+  source_file = np.array(["f2", "f1", "f1", "f1", "f2", "f2"])
+  amount = np.array([10, 20, 30, 40, 50, 60], dtype=np.int64)
+starter: |
+  # שישה אירועים, חלקם כפולים לפי event_id
+  result = ...
+prompt: 'לכל `event_id` השאירו שורה אחת: זו עם ה-`watermark` המוקדם ביותר, ובשוויון זו עם `source_file`
+  הקטן יותר (לפי סדר אלפביתי). החזירו את השורות שנשארו בסדר המקורי שלהן, כרשימת מילונים עם `event_id`
+  ו-`amount`. בלי לולאה.'
+hints:
+- 'מיינו קודם לפי העדיפות: מפתח עיקרי `watermark`, משני `source_file`.'
+- '`np.lexsort((secondary, primary))` ממיין לפי המפתח **האחרון** כעיקרי.'
+- אחרי המיון `np.unique(event_id[order], return_index=True)` נותן את ההופעה הראשונה של כל מזהה. מיינו
+  את האינדקסים שנבחרו לפי הסדר המקורי.
+solution: |
+  order = np.lexsort((source_file, watermark))
+  _, first = np.unique(event_id[order], return_index=True)
+  keep = np.sort(order[first])
+  result = [{"event_id": e, "amount": int(a)} for e, a in zip(event_id[keep].tolist(), amount[keep].tolist())]
+expected:
+  columns:
+  - event_id
+  - amount
+  rows:
+  - - e2
+    - 20
+  - - e1
+    - 30
+  - - e3
+    - 40
+compare:
+  mode: ordered
+explanation: זו גרסת NumPy של `dedup` בפרויקט (חלון עם `row_number() = 1`). ממיינים לפי העדיפות עם `lexsort`,
+  שבו המפתח האחרון הוא העיקרי. `np.unique(..., return_index=True)` מחזיר את ההופעה הראשונה של כל ערך במערך
+  שנתון, ולכן אחרי מיון לפי עדיפות זו השורה המנצחת. `order[first]` ממפה בחזרה לאינדקסים המקוריים, ו-`np.sort`
+  מחזיר את הסדר המקורי. סדר המפתחות ב-`lexsort` הוא מלכודת נפוצה.
+interviewer_checks: בודקים שהמועמד מבין שהמפתח האחרון ב-`lexsort` הוא העיקרי, משתמש ב-`unique` עם `return_index`
+  על מערך ממוין, ומחזיר לסדר המקורי.
+spark_note: 'ב-Spark: `Window.partitionBy("event_id").orderBy("watermark", "source_file")` עם `row_number()`
+  ואחר כך `filter("_rn = 1")`, כמו `dedup` בפרויקט.'
+lessons:
+- m36-l7
+verified: '2026-12-21'
+status: ready

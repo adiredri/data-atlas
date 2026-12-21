@@ -1,0 +1,54 @@
+id: np-001
+lang: python
+title_he: סכומים בסנטים בלי לאבד סנט
+difficulty: easy
+topics:
+- numpy-dtype
+- float-precision
+- ndarray
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  prices = np.array([19.99, 5.25, 120.0, 0.29, 1.15, 33.33])
+starter: |
+  # prices מוגדר כבר (דולרים, float64)
+  result = ...
+prompt: '`prices` הוא מערך של מחירים בדולרים. המירו אותם לסנטים כמספרים שלמים (`int64`) בלי לאבד סנט,
+  והחזירו ב-`result` רשימה רגילה (`.tolist()`).'
+hints:
+- כפל ב-100 נותן מספר עשרוני, והמרה ל-`int64` צריכה להיות מספר שלם.
+- '`astype` חותך את החלק העשרוני ולא מעגל. `19.99 * 100` הוא בעצם `1998.9999999999998`.'
+- 'עגלו קודם: `np.round(prices * 100).astype(np.int64).tolist()`.'
+solution: |
+  result = np.round(prices * 100).astype(np.int64).tolist()
+expected:
+  columns:
+  - value
+  rows:
+  - - 1999
+  - - 525
+  - - 12000
+  - - 29
+  - - 115
+  - - 3333
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - 1998
+  message_he: 'קיבלתם 1998 במקום 1999: `astype` חותך. עגלו עם `np.round` לפני ההמרה לשלמים.'
+explanation: '`astype(np.int64)` חותך ולא מעגל, ובנקודה צפה `19.99 * 100` הוא `1998.9999999999998`, כך
+  שחיתוך נותן 1998 סנט ולא 1999. מעגלים עם `np.round` לפני ההמרה. הטעות שקטה: אין שגיאה ואין אזהרה, רק
+  סכום שנמוך בסנט, ולכן היא נתפסת רק בבדיקה מול הכספים.'
+interviewer_checks: בודקים שהמועמד מכיר את שגיאת הייצוג של נקודה צפה, מבדיל בין חיתוך לעיגול, ומציין טיפוס
+  מפורש (`int64`) לסנטים.
+lessons:
+- m36-l1
+verified: '2026-12-21'
+status: ready
