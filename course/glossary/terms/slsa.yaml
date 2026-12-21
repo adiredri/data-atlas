@@ -1,0 +1,27 @@
+id: slsa
+en: SLSA framework
+he: מסגרת SLSA
+kind: term
+domains:
+- security
+tier: 3
+icon: null
+aliases:
+- SLSA
+- Supply-chain Levels for Software Artifacts
+short: מסגרת שמדרגת את אמינות תהליך הבנייה ברמות, על פי provenance והגנה על הבונה.
+long: null
+lessons:
+- m79-l6
+see:
+- supply-chain-security
+- sbom
+- build-artifact
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כשלקוח מוסדי ביקש הוכחה שה-wheel נבנה מהקוד שנסקר, **לירון שמיר** (קצינת ציות) שאלה על SLSA. **איתן קורן** (מהנדס פלטפורמה) ענה שהיום אין provenance חתום, ורשם זאת כפער ברשימת הסיכונים.
+example_cast:
+- liron-shamir
+- eitan-koren

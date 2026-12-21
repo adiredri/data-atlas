@@ -1,0 +1,28 @@
+id: dark-launch
+en: Dark launch
+he: השקה חשוכה
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- dark launching
+- dark_launch
+- השקה אפלה
+short: הקוד החדש מקבל קלט אמיתי ומחשב תוצאות בייצור, אבל אף משתמש לא רואה אותן ואין לו תופעות לוואי.
+long: null
+lessons:
+- m79-l3
+see:
+- shadow-mode
+- feature-flag
+- progressive-delivery
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני החלפת חישוב ה-chargeback הריץ **שי כהן** (מהנדס ML) את הנוסחה החדשה לצד הישנה וכתב לסכמה צדדית. **קרן חזן** (חשבת עמלות) מצאה 12 סוכנים עם הפרש, ואיש לא קיבל תשלום שונה.
+example_cast:
+- shai-cohen
+- keren-hazan

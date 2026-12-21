@@ -1,0 +1,29 @@
+id: lead-time-for-changes
+en: Lead time for changes
+he: זמן אספקה לשינוי
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- change lead time
+- lead time
+- lead_time_for_changes
+- זמן הולכה לשינוי
+short: הזמן מ-commit ועד שהשינוי רץ בייצור. אחד ממדדי DORA.
+long: null
+lessons:
+- m79-l1
+see:
+- dora-metrics
+- deployment-frequency
+- deployment-pipeline
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ברטרו של הספרינט **עינב להב** (Scrum master) שמה על הלוח שתיקון בחישוב ה-override חיכה 6 ימים בין ה-commit לפריסה. **נגה ששון** (מהנדסת אנליטיקה) הסבירה שרובם היו המתנה לסקירה, והצוות קבע זמן תגובה של יום.
+example_cast:
+- einav-lahav
+- noga-sasson
