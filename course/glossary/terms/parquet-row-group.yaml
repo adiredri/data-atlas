@@ -1,0 +1,32 @@
+id: parquet-row-group
+en: Parquet row group
+he: קבוצת שורות ב-Parquet
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- row group
+- row_group
+- rowgroup
+- parquet row_group
+short: 'חלק אופקי של קובץ Parquet: מספר שורות (אלפים עד מיליונים) שמאוחסנות יחד לכל עמודה, עם סטטיסטיקות
+  מינימום ומקסימום שמאפשרות לדלג עליה.'
+long: library/parquet-row-group.md
+example: '**הדס לוין** (מהנדסת דאטה) כתבה קובץ היסטוריה ממוין לפי `pay_period` עם row groups של 500 אלף שורות. שאילתה על חודש אחד קראה 2 מתוך 36 row groups, כי הסטטיסטיקות של מינימום ומקסימום אפשרו לדלג על השאר, ו**קרן חזן** (חשבת עמלות) קיבלה את הדוח תוך שניות.'
+example_cast:
+- hadas-levin
+- keren-hazan
+lessons:
+- m37-l5
+see:
+- apache-parquet
+- data-skipping
+- predicate-pushdown
+- columnar-storage
+- statistics
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
