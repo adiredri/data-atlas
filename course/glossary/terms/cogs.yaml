@@ -1,0 +1,28 @@
+id: cogs
+en: Cost of goods sold (COGS)
+he: עלות המכר
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- COGS
+- cost of goods sold
+- עלות המכר
+- cost of sales
+short: 'העלויות הישירות של מה שנמכר: חומרים, ייצור או מתן השירות. ההכנסות פחות עלות המכר נותנות את הרווח הגולמי.'
+long: null
+lessons: []
+see:
+- gross-margin
+- profit-and-loss
+- cost-to-serve
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בפורטל הסוכנים הוגדרה עלות המכר כעלות הענן שמריצה את החישוב, ועלות התמיכה הישירה. **נגה ששון** (Analytics Engineer) הציעה להוסיף עמודה שתחשב אותה לכל פוליסה, ו**נועה שפירא** (CFO) ביקשה שעלות שכר המפתחים לא תיכלל בה.
+example_cast:
+- noga-sasson
+- noa-shapira

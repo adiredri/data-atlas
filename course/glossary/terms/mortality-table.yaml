@@ -1,0 +1,27 @@
+id: mortality-table
+en: Mortality table
+he: לוח תמותה
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- mortality_table
+- לוח תמותה
+- life table
+- לוחות תמותה
+short: טבלה שמציגה לכל גיל את ההסתברות שאדם ימות בשנה הקרובה. הבסיס לתמחור ביטוח חיים ופנסיה ולחישוב ההתחייבויות.
+long: null
+lessons: []
+see:
+- life-insurance
+- actuary
+- technical-reserves
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: האקטואר של החברה עדכן את לוח התמותה שמשמש לתמחור פוליסות ביטוח חיים. **ליאת בן־דוד** (Data Architect) הוסיפה את הלוח כטבלת ייחוס מנוהלת, כדי שכל חישוב יהיה ניתן לחזרה לפי גרסה.
+example_cast:
+- liat-ben-david

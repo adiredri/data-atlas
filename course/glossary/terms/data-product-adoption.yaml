@@ -1,0 +1,28 @@
+id: data-product-adoption
+en: Data product adoption rate
+he: שיעור אימוץ מוצר דאטה
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- data_product_adoption
+- שיעור אימוץ מוצר דאטה
+- data product adoption
+- adoption rate of data products
+short: אחוז הצרכנים הפוטנציאליים של מוצר דאטה (דוח, טבלה, API) שמשתמשים בו בפועל בקביעות. מדד ההצלחה האמיתי של צוות דאטה.
+long: null
+lessons: []
+see:
+- adoption-rate
+- data-democratization
+- dashboard
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לטבלה `agent_leaderboard` יש 140 סוכנים וחמישה צרכנים בכספים, אבל רק 38 סוכנים פתחו אותה בחודש. **ליאור פרץ** (Data Product Manager) הציג את האימוץ של 27% בסנכרון עם בעלי העניין, ו**משה ביטון** (Agency Manager) הבטיח להציג אותה בכנס הסוכנים.
+example_cast:
+- lior-peretz
+- moshe-biton

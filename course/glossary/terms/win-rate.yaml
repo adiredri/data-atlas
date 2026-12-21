@@ -1,0 +1,28 @@
+id: win-rate
+en: Win rate
+he: שיעור זכייה
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- win_rate
+- שיעור זכייה
+- close rate
+- שיעור סגירה
+short: אחוז ההזדמנויות המכירה שנסגרו בהצלחה מתוך אלו שנסגרו, בניצחון או בהפסד. מדד ליעילות המכירה.
+long: null
+lessons: []
+see:
+- pipeline-coverage
+- conversion-rate
+- sales-cycle-length
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: מתוך 40 הצעות לסוכנויות חדשות ברבעון נסגרו 14, כלומר שיעור זכייה של 35%. **סיוון עמר** (Account Executive) בדקה עם **אורן סבג** (Marketing Manager) למה מקורות שמגיעים מהמלצות סוכנים נסגרים בכפול.
+example_cast:
+- sivan-amar
+- oren-sabag

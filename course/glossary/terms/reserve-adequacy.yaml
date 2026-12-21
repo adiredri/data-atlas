@@ -1,0 +1,28 @@
+id: reserve-adequacy
+en: Reserve adequacy
+he: נאותות רזרבות
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- reserve_adequacy
+- נאותות רזרבות
+- reserve sufficiency
+- reserve adequacy test
+short: בדיקה אם הרזרבות שהפרישה המבטחת מספיקות לכסות את ההתחייבויות העתידיות שלה לתביעות. האקטואר נותן עליה חוות דעת.
+long: null
+lessons: []
+see:
+- technical-reserves
+- ibnr
+- chain-ladder
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפי חוות דעת האקטואר, הרזרבות לשנת האירוע האחרונה נמוכות ב-2.8 מיליון ₪ מהצפי. **נועה שפירא** (CFO) ביקשה להגדיל את ההפרשה לפני הסגירה, ו**אדיר** (CEO) שאל איך הפער נוצר.
+example_cast:
+- noa-shapira
+- adir

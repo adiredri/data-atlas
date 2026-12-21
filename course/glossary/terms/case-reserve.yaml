@@ -1,0 +1,27 @@
+id: case-reserve
+en: Case reserve
+he: רזרבה לתביעה בודדת
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- case_reserve
+- רזרבה לתביעה בודדת
+- case reserves
+- רזרבת תביעה
+short: הסכום שמבטחת מפרישה לתביעה מסוימת שדווחה אך טרם שולמה במלואה, לפי מה שידוע על המקרה. מתעדכן כשמגיע מידע חדש.
+long: null
+lessons: []
+see:
+- ibnr
+- technical-reserves
+- claims
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סוכן דיווח על תביעה גדולה, והמטפל קבע לה רזרבה של 300 אלף ₪ לפי הערכת הנזק. אחרי חוות דעת נוספת עלתה הרזרבה ל-420 אלף, ו**אבי טל** (Controller) ראה את השינוי בדוח הרזרבות החודשי.
+example_cast:
+- avi-tal

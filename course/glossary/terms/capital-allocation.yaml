@@ -1,0 +1,26 @@
+id: capital-allocation
+en: Capital allocation
+he: הקצאת הון
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- capital_allocation
+- הקצאת הון
+short: 'ההחלטה היכן להשקיע את הכסף של החברה: פרויקטים פנימיים, רכישות, החזר חוב או חלוקה לבעלים. מבחן ההנהלה הבכיר.'
+long: null
+lessons: []
+see:
+- roic
+- npv
+- project-portfolio
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בוועדת ההיגוי עמדו מול **נועה שפירא** (CFO) ארבע בקשות בסך 6 מיליון ₪ מול תקציב של 3.5. **אלון דגן** (PMO) דירג אותן לפי ROIC ולפי סיכון, ושתי הבקשות החזקות, מחסן נתונים ואוטומציית התאמות, קיבלו מימון.
+example_cast:
+- noa-shapira
+- alon-dagan

@@ -1,0 +1,26 @@
+id: dilution
+en: Dilution
+he: דילול
+kind: term
+domains:
+- funding
+tier: 2
+icon: null
+aliases:
+- dilution
+- דילול
+- equity dilution
+short: ירידה באחוז ההחזקה של בעל מניות כשהחברה מנפיקה מניות חדשות, למשל בגיוס או בהקצאת אופציות. הערך יכול לעלות גם אם האחוז קטן.
+long: null
+lessons: []
+see:
+- cap-table
+- down-round
+- fully-diluted
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סטארט-אפ שגייס 5 מיליון דולר הוציא מניות חדשות, ומי שהחזיק 10% ירד ל-8%. **הילה פרץ** (HR) הסבירה לעובד חדש שבהצעה שלו כבר מחושב הדילול הצפוי בסבב הבא.
+example_cast:
+- hila-peretz
