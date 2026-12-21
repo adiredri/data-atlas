@@ -1,0 +1,29 @@
+id: typer
+en: Typer
+he: Typer
+kind: tool
+domains:
+- languages
+tier: 3
+icon: null
+aliases:
+- typer-cli
+short: 'ספריית פייתון לבניית כלי שורת פקודה לפי הערות הטיפוסים של פונקציה: הארגומנטים והאפשרויות נגזרים
+  מהחתימה, והעזרה נבנית אוטומטית. בפרויקט אין Typer, הפקודות כתובות ב-argparse.'
+long: null
+lessons:
+- m62-l4
+see:
+- argparse
+- click-library
+- cli-subcommand
+- command-line
+- pydantic
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) הראה בסקירת קוד איך שני הארגומנטים `--silver-dir` ו-`--dq-log-path`
+  של `dq/gate.py` היו נכתבים ב-Typer כפרמטרים בחתימת הפונקציה, עם עזרה שנוצרת לבד. **רעות אלפסי** (ראש
+  צוות טכני) שאלה אם זה שווה תלות חדשה ל-11 נקודות כניסה שכבר עובדות, והוחלט להשאיר את `argparse`.'
+example_cast:
+- matan-barak
+- reut-alfasi

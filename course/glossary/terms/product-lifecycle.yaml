@@ -1,0 +1,26 @@
+id: product-lifecycle
+en: Product lifecycle
+he: מחזור חיי מוצר
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- מחזור חיי מוצר
+- PLC
+short: 'השלבים שעוברים מוצרים בשוק: הצגה, צמיחה, בגרות ודעיכה. כל שלב דורש אסטרטגיה אחרת בתמחור, שיווק והשקעה.'
+long: null
+lessons: []
+see:
+- portfolio-strategy
+- growth-strategy
+- market-positioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מיכל רון** (מנהלת מוצר) ו**תהל מנשה** (סמנכ"לית מוצר) זיהו שדוח העמלות הישן נמצא בשלב דעיכה: רק 18% מהסוכנים פותחים אותו. הוחלט לא לשפר אותו, אלא להעביר אותם לפורטל החדש ולסגור אותו בסוף הרבעון.'
+example_cast:
+- michal-ron
+- tahel-menashe

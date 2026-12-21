@@ -1,0 +1,65 @@
+id: git-045
+lang: git
+title_he: להעביר עבודה לא גמורה (גם קובץ חדש) לענף אחר עם stash
+difficulty: medium
+topics:
+- git-stash
+- git-branch
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "rate = 0.05" > calc.py
+  git add calc.py
+  git commit -m "Start"
+  git switch -c release
+  echo "steps" > checklist.md
+  git add checklist.md
+  git commit -m "Add release checklist"
+  git switch main
+  echo "rate = 0.07" > calc.py
+  echo "my draft" > notes.txt
+prompt: 'התחלתם לעבוד על `main`: שיניתם את `calc.py` ויצרתם קובץ חדש `notes.txt`. ההחלטה השתנתה, והעבודה שייכת לענף `release`. העבירו אותה לשם: שני השינויים צריכים להיות ב-`release` בעץ העבודה (בלי קומיט), ו-`main` נקי. הקובץ החדש הוא לא מנוהל (untracked), ולכן `stash` רגיל משאיר אותו מאחור.'
+hints:
+- '`git stash -u` שומר גם קבצים לא מנוהלים.'
+- עברו ל-`release` ושחזרו שם עם `git stash pop`.
+- בדקו עם `git status` שהשינוי וגם הקובץ החדש הגיעו.
+solution: |
+  git stash -u
+  git switch release
+  git stash pop
+git_checks:
+- type: head_branch
+  name: release
+  hint_he: צריך לסיים על release.
+- type: file
+  path: calc.py
+  at: worktree
+  content: rate = 0.07
+  hint_he: calc.py צריך להישאר עם 0.07 בעץ העבודה.
+- type: file
+  path: notes.txt
+  at: worktree
+  content: my draft
+  hint_he: הקובץ notes.txt צריך להיות בעץ העבודה.
+- type: stash_count
+  n: 0
+  hint_he: ה-stash צריך להתרוקן.
+- type: log
+  ref: main
+  messages:
+  - Start
+  hint_he: main לא אמור להשתנות.
+- type: used
+  command: stash -u
+  hint_he: צריך git stash -u כדי לכלול את הקובץ החדש.
+explanation: ברירת המחדל של `stash` שומרת רק קבצים מנוהלים. `-u` (`--include-untracked`) כולל גם קבצים חדשים. בלי זה, הקובץ החדש נשאר בעץ וחוסם מעבר בין ענפים כשיש בהם קובץ באותו שם.
+lessons:
+- m56-l2
+verified: '2026-12-21'
+status: ready

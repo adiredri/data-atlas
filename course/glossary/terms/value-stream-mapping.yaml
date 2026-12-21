@@ -1,0 +1,26 @@
+id: value-stream-mapping
+en: Value stream mapping
+he: מיפוי זרם ערך
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- VSM
+- מיפוי זרם הערך
+short: מיפוי כל שלבי התהליך מהבקשה עד המסירה ללקוח, עם זמני עבודה והמתנה בכל שלב. חושף איפה הזמן הולך לאיבוד.
+long: null
+lessons: []
+see:
+- lean
+- bottleneck
+- sipoc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אלון דגן** (PMO) מיפה את הדרך מבקשת שדה חדש בדוח ועד הפריסה. עבודה בפועל לקחה 3 ימים, והמתנה לאישורים 12 ימים. **תמר גולדמן** (CTO) החליטה לבטל את אישור הביניים של ועדת השינויים לבקשות קטנות.'
+example_cast:
+- alon-dagan
+- tamar-goldman

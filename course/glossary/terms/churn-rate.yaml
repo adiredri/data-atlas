@@ -1,0 +1,27 @@
+id: churn-rate
+en: Churn rate
+he: שיעור נטישה
+kind: term
+domains:
+- kpis
+tier: 1
+icon: null
+aliases:
+- churn_rate
+- שיעור נטישה
+- customer churn rate
+short: אחוז הלקוחות (או ההכנסה) שנעלמו בתקופה מסוימת מתוך אלה שהיו בתחילתה. הפך ל-1 פחות שימור.
+long: null
+lessons: []
+see:
+- churn
+- logo-churn
+- revenue-churn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: שיעור הנטישה החודשי של סוכנים מתחת לשלוש עסקאות בחודש הוא 6%, והוא כמעט 1% בדרגת Platinum. **דנה מזרחי** (Data Scientist) מאמנת מודל שמזהה מי בסיכון, ו**ירדן מור** (Customer Success) מתקשרת אליהם.
+example_cast:
+- dana-mizrahi
+- yarden-mor

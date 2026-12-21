@@ -1,0 +1,27 @@
+id: sox
+en: Sarbanes-Oxley (SOX)
+he: חוק סרביינס-אוקסלי (SOX)
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- SOX
+- Sarbanes Oxley
+- סרביינס אוקסלי
+short: חוק אמריקאי משנת 2002 שמחייב חברות ציבוריות לבקרות על הדיווח הכספי ולאישור ההנהלה והמבקרים. משפיע גם על חברות זרות הנסחרות בארה"ב.
+long: null
+lessons: []
+see:
+- internal-control
+- external-audit
+- coso
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסדנת ביקורת הסביר **יורם אליהו** (ביקורת פנים) שבחברות הכפופות ל-SOX כל שינוי בלוגיקת חישוב עמלות חייב להיות מתועד ומאושר. **גלי צור** (בודקת איכות) הוסיפה בדיקה שמחברת כל שינוי בקוד לכרטיס.
+example_cast:
+- yoram-eliyahu
+- gali-tzur

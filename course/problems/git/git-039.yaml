@@ -1,0 +1,67 @@
+id: git-039
+lang: git
+title_he: להעביר שני קומיטים מתוך ארבעה עם cherry-pick של טווח
+difficulty: medium
+topics:
+- cherry-pick
+- git-branch
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git branch release/2.1
+  git switch -c feature
+  echo "RATES = 1" > fx.py
+  git add fx.py
+  git commit -m "Add fx table"
+  echo "round = 2" > fx_round.py
+  git add fx_round.py
+  git commit -m "Fix fx rounding"
+  echo "cache = 1" > fx_cache.py
+  git add fx_cache.py
+  git commit -m "Add fx cache"
+  echo "docs" > fx_docs.md
+  git add fx_docs.md
+  git commit -m "Add fx docs"
+prompt: ב-`release/2.1` צריכים רק את שני הקומיטים הראשונים של `feature` (`Add fx table` ו-`Fix fx rounding`), בלי המטמון ובלי התיעוד. העבירו אותם בפקודה אחת, כך ש-`feature` נשאר כמו שהוא, וסיימו על הענף `release/2.1`.
+hints:
+- עברו ל-`release/2.1`.
+- '`git cherry-pick A..B` מעביר את הקומיטים שאחרי A ועד B (כולל B).'
+- 'כאן: מ-`feature~4` (זה `Start`) עד `feature~2`.'
+solution: |
+  git switch release/2.1
+  git cherry-pick feature~4..feature~2
+git_checks:
+- type: head_branch
+  name: release/2.1
+  hint_he: צריך לסיים על release/2.1.
+- type: log
+  ref: release/2.1
+  messages:
+  - Fix fx rounding
+  - Add fx table
+  - Start
+  hint_he: release/2.1 צריך להכיל את שני הקומיטים בלבד מעל Start.
+- type: log
+  ref: feature
+  messages:
+  - Add fx docs
+  - Add fx cache
+  - Fix fx rounding
+  - Add fx table
+  - Start
+  hint_he: feature לא אמור להשתנות.
+explanation: 'cherry-pick מעתיק קומיטים: לכל קומיט שנבחר נוצר קומיט חדש עם אותה הודעה, אותו שינוי ומזהה אחר. בטווח הקצה השמאלי לא נכלל, וזה מקור לטעויות בספירה: תמיד בדקו עם `git log A..B` לפני.'
+lessons:
+- m56-l2
+- m56-l3
+verified: '2026-12-21'
+status: ready

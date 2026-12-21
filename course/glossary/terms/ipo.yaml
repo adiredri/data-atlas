@@ -1,0 +1,29 @@
+id: ipo
+en: Initial public offering (IPO)
+he: הנפקה לציבור (IPO)
+kind: term
+domains:
+- funding
+tier: 2
+icon: null
+aliases:
+- IPO
+- initial public offering
+- הנפקה לציבור
+- הנפקה לציבור (IPO)
+- הנפקה
+short: הפעם הראשונה שחברה מציעה את מניותיה לציבור בבורסה. מביאה הון חדש ומאפשרת למשקיעים ולעובדים לממש, אבל מחייבת דיווח ושקיפות.
+long: null
+lessons: []
+see:
+- exit
+- lock-up-period
+- unicorn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בשוק נשמע שאחד מספקי הדאטה של החברה שוקל הנפקה. **נועה שפירא** (CFO) הסבירה ל**אדיר** (CEO) שההנפקה תחשוף את דוחות הספק, ולכן יהיה קל יותר לבדוק את יציבותו.
+example_cast:
+- noa-shapira
+- adir

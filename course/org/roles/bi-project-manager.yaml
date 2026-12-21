@@ -41,3 +41,4 @@ questions:
 insurance: בחברת ביטוח הפרויקט הטיפוסי הוא דשבורד עמלות לסוכנים או תמונת מצב לדירקטוריון. הקושי העיקרי הוא ההתאמה בין הדשבורד לדוח הסגירה החודשי.
 repo_hint: 'בפרויקט: תיקיית `sql/dashboard` והוויוז ב-`commissions_serving`.'
 status: ready
+term: bi-project-manager

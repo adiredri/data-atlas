@@ -1,0 +1,32 @@
+id: dataframe-model
+en: DataFrame model
+he: מודל DataFrame
+kind: term
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- DataFrameModel
+- SchemaModel
+- pandera model
+- class-based schema
+short: דרך להגדיר סכמת DataFrame כמחלקה עם הערות טיפוסים, כמו `DataFrameModel` ב-Pandera. נקראת כמו dataclass,
+  ואפשר להשתמש באותה מחלקה כהערת טיפוס בחתימת פונקציה.
+long: null
+lessons:
+- m63-l1
+see:
+- dataframe-schema
+- pandera
+- dataclass
+- type-hint
+- pydantic
+status: ready
+verified: '2026-12-21'
+example: '**רעות אלפסי** (ראש צוות טכני) ביקשה בסקירת קוד שפונקציית הטרנספורמציה תצהיר בחתימה איזה DataFrame
+  היא מקבלת. **גלי צור** (מהנדסת QA) כתבה מחלקה `Payments(pa.DataFrameModel)` עם תשע העמודות של החוזה,
+  וה-IDE מציג מעכשיו מה צפוי בקלט.'
+example_cast:
+- reut-alfasi
+- gali-tzur

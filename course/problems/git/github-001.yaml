@@ -37,6 +37,7 @@ github_checks:
   hint_he: בקשו ביקורת מ-Dana.
 explanation: 'pull request הוא בקשה למזג ענף לענף אחר, ולכן הענף חייב קודם להיות בשרת (`push`). תוויות ומבקשי ביקורת הם מטא-דאטה של ה-PR ולא חלק מהקוד: הם עוזרים לצוות לסנן ולדעת מי אחראי. אפשר להגדיר את כולם כבר ביצירה, כך שלא נשכח.'
 interviewer_checks: 'שאלו: מה ההבדל בין push לבין pull request? מי אמור לאשר ולמה לא מאשרים PR של עצמכם?'
-lessons: []
+lessons:
+- m55-l6
 verified: '2026-12-21'
 status: ready

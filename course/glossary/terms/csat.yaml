@@ -1,0 +1,28 @@
+id: csat
+en: Customer satisfaction score (CSAT)
+he: שביעות רצון לקוח (CSAT)
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- CSAT
+- customer satisfaction score
+- שביעות רצון לקוח
+- customer satisfaction
+short: אחוז הלקוחות שדירגו את החוויה כטובה או טובה מאוד בסקר קצר לאחר אינטראקציה. מדד לשביעות רצון מרגע מסוים.
+long: null
+lessons: []
+see:
+- ces
+- net-promoter-score-trend
+- first-contact-resolution-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-CSAT של מוקד התמיכה בסוכנים עומד על 84%, והירידה ל-79% בשבוע שאחרי שדרוג הפורטל הובילה את **הילה פרידמן** (Support Agent) לבדוק את הפניות. **ברק יוסף** (Frontend Engineer) תיקן שגיאה שחסמה הורדת דוחות.
+example_cast:
+- hila-friedman
+- barak-yosef

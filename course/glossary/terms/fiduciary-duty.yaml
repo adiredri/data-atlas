@@ -1,0 +1,26 @@
+id: fiduciary-duty
+en: Fiduciary duty
+he: חובת אמונים
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- חובת אמונים
+- Fiduciary duty
+short: 'חובה משפטית לפעול לטובת מי שסומך עליך, ולא לטובתך האישית: דירקטורים כלפי החברה, ויועצים כלפי לקוחות. כוללת נאמנות וחובת זהירות.'
+long: null
+lessons: []
+see:
+- duty-of-care
+- conflict-of-interest
+- independent-director
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נעמי לביא** (דירקטורית חיצונית) סירבה להצביע על רכישה של ספק שבו יש לה אחזקה. היועץ המשפטי **רונן שחר** הסביר שחובת האמונים מחייבת לדווח על האחזקה ולהימנע מההצבעה.'
+example_cast:
+- naomi-lavi
+- ronen-shachar

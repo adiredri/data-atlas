@@ -1,0 +1,29 @@
+id: chart-of-accounts
+en: Chart of accounts
+he: מערכת חשבונות (עץ חשבונות)
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- chart_of_accounts
+- מערכת חשבונות
+- עץ חשבונות
+- COA
+short: רשימת כל החשבונות שבהם החברה רושמת תנועות כספיות, מסודרת בקודים לפי נכסים, התחייבויות, הון, הכנסות והוצאות. השלד של הנהלת החשבונות.
+long: null
+lessons: []
+see:
+- general-ledger
+- double-entry-bookkeeping
+- business-glossary
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כשמיפו את הנתונים לפלטפורמה ביקש **יובל נבון** (Business Analyst) מ**אבי טל** (Controller) את עץ החשבונות. הם גילו ש-3 חשבונות של עמלות מופיעים בשני קודים, ו**שני אזולאי** (Data Steward) הוסיפה את ההגדרה למילון העסקי.
+example_cast:
+- yuval-navon
+- avi-tal
+- shani-azulay

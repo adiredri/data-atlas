@@ -1,0 +1,28 @@
+id: ebit
+en: EBIT
+he: רווח תפעולי (EBIT)
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- EBIT
+- operating profit
+- רווח תפעולי
+- earnings before interest and taxes
+short: 'רווח לפני ריבית ומסים: ההכנסות פחות כל העלויות התפעוליות, בלי השפעת המימון והמס. מאפשר להשוות את הביצועים של העסק עצמו בין חברות ושנים.'
+long: null
+lessons: []
+see:
+- ebitda
+- operating-margin
+- profit-and-loss
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'ב-QBR הראתה **רותם אשכנזי** (FP&A) שה-EBIT של פעילות הסוכנים עלה ב-6% למרות שהרווח הנקי ירד. ההסבר, כפי ש**נועה שפירא** (CFO) ניסחה אותו לדירקטוריון: הריבית על ההלוואה החדשה עברה לשורת המימון ולא נגעה בתפעול.'
+example_cast:
+- rotem-ashkenazi
+- noa-shapira

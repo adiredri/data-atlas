@@ -1,0 +1,26 @@
+id: risk-appetite
+en: Risk appetite
+he: תיאבון סיכון
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- תיאבון סיכון
+- Risk appetite
+short: כמות וסוג הסיכון שהארגון מוכן לקחת כדי להשיג יעדיו, בהצהרה שהדירקטוריון מאשר. קובעת גבולות לתהליכי ההחלטה.
+long: null
+lessons: []
+see:
+- risk-tolerance
+- enterprise-risk-management
+- key-risk-indicator
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'הדירקטוריון אישר שתיאבון הסיכון של החברה לטעויות תשלום עמלות הוא נמוך: לא יותר מ-0.1% מהסכום. **יותם קרני** (סמנכ"ל סיכונים) תרגם זאת לגבולות במערכת, ו**עידו מלכה** (ראש צוות הדאטה) בנה מדד התראה.'
+example_cast:
+- yotam-karni
+- ido-malka

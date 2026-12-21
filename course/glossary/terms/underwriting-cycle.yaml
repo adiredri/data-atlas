@@ -1,0 +1,29 @@
+id: underwriting-cycle
+en: Underwriting cycle
+he: מחזור החיתום
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- underwriting_cycle
+- מחזור החיתום
+- insurance cycle
+- soft market
+- hard market
+short: התנודה המחזורית בענף הביטוח בין שוק רך (פרמיות נמוכות ותחרות) לשוק קשה (פרמיות גבוהות וחיתום מחמיר). מושפעת מרווחיות וממחירי ביטוח משנה.
+long: null
+lessons: []
+see:
+- underwriting
+- combined-ratio
+- reinsurance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'ב-QBR הסביר **עידו מלכה** (Head of Data) לצוות העסקי שהנתונים מראים שוק רך: שיעור הנזק עולה והפרמיות לא. **נועה שפירא** (CFO) חיזקה שזה סימן להקשיח את תנאי החיתום.'
+example_cast:
+- ido-malka
+- noa-shapira

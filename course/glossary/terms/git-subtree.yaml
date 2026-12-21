@@ -1,0 +1,28 @@
+id: git-subtree
+en: Git subtree
+he: Git subtree
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- subtree
+- git-subtree
+- עץ משנה
+short: דרך לשלב ריפו אחר כתיקייה רגילה בתוך הריפו שלכם, עם ההיסטוריה שלו ובלי קובץ הגדרות נפרד. מי ששכפל לא צריך לדעת שזה ריפו נפרד, ובתמורה קשה יותר לדחוף שינויים חזרה.
+long: null
+lessons:
+- m56-l3
+see:
+- git-submodule
+- monorepo
+- polyrepo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נדב אשל** (מנהל הנדסה) העדיף subtree להטמעת ספריית תבניות הדוחות במאגר ה-portal, כי **ברק יוסף** (מהנדס פרונטאנד) לא רצה ללמד כל מפתח פקודות של submodule. בסקירת התכנון הוסכם שהספרייה מתעדכנת פעם ברבעון.'
+example_cast:
+- nadav-eshel
+- barak-yosef

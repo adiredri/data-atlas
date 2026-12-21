@@ -1,0 +1,28 @@
+id: bad-debt
+en: Bad debt
+he: חוב אבוד
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- bad_debt
+- חוב אבוד
+- חוב אבוד וספק
+short: חוב שלקוח לא צפוי לשלם. נרשם כהוצאה, בדרך כלל באמצעות הפרשה, ומבטא את סיכון האשראי של החברה.
+long: null
+lessons: []
+see:
+- accounts-receivable
+- provision-accounting
+- chargeback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סוכנות סגרה את העסק כשהיא חייבת לחברה 90 אלף ₪ עקב חזרות עמלה. **קרן חזן** (חשבת עמלות) ו**שירה אלון** (Legal Counsel) הגיעו למסקנה שהחוב לא ייגבה, ו**אבי טל** (Controller) רשם אותו כחוב אבוד.
+example_cast:
+- keren-hazan
+- shira-alon
+- avi-tal

@@ -1,0 +1,34 @@
+id: data-migration-reconciliation
+en: Data migration reconciliation
+he: התאמת נתונים במעבר מערכת
+kind: term
+domains:
+- operations
+- quality
+tier: 2
+icon: null
+aliases:
+- migration reconciliation
+- data migration validation
+- migration control totals
+- התאמת נתוני מעבר
+- בקרת סכומים במעבר
+- data_migration_reconciliation
+short: השוואה מתועדת בין נתוני המערכת הישנה לנתוני המערכת החדשה, לפי חשבון, תקופה וסכום, עם סף סטייה מוסכם ובעלים לכל הפרש. בקרת סכום כולל אחת אינה מספיקה, כי טעויות בחשבונות שונים יכולות לקזז זו את זו.
+long: null
+lessons:
+- m76-l1
+see:
+- reconciliation
+- reconciliation-total
+- parallel-run
+- data-quality
+- cutover
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בהרצה המקבילה של סגירת דצמבר **קרן חזן** (חשבת עמלות) השוותה את `reconciliation_report` החדש לקובץ האקסל לפי סוכן, ולא רק בסכום הכולל. נמצאו 4 פערים, ו**מתן ברק** (מהנדס נתונים) תיקן שניים מהם, ואילו השניים האחרים התבררו כטעות באקסל. הפערים, הסיבות והסף שנקבע מראש, פחות מ-0.5 אחוז, נרשמו בדוח ההתאמה.
+example_cast:
+- keren-hazan
+- matan-barak

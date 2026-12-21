@@ -1,0 +1,26 @@
+id: gemba-walk
+en: Gemba walk
+he: סיור גמבה
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- סיור גמבה
+- Gemba
+short: 'סיור של מנהלים במקום שבו העבודה מתבצעת, כדי לראות ולשמוע מהעובדים בלי מצגות. "גמבה" ביפנית: המקום האמיתי.'
+long: null
+lessons: []
+see:
+- lean
+- continuous-improvement
+- tone-at-the-top
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רון אברהמי** (COO) ישב שעה בין נציגי התמיכה של **דפנה אלבז** (סמנכ"לית שירות לקוחות) וראה שרוב הפניות נוגעות למועד תשלום העמלה, מידע שלא מופיע באפליקציה. הוא העביר את הממצא למוצר באותו שבוע.'
+example_cast:
+- ron-avrahami
+- dafna-elbaz

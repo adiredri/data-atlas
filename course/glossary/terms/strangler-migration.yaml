@@ -1,0 +1,37 @@
+id: strangler-migration
+en: Incremental migration
+he: מעבר הדרגתי
+kind: term
+domains:
+- operations
+- architecture
+tier: 2
+icon: null
+aliases:
+- strangler migration
+- incremental migration
+- migration in slices
+- phased cutover by capability
+- מעבר בחלקים
+- מעבר הדרגתי למערכת חדשה
+- strangler_migration
+short: דפוס מעבר שבו מעבירים יכולות מהמערכת הישנה לחדשה בחלקים קטנים, ומנתבים בכל שלב עוד חלק אל החדשה, עד שהישנה ריקה וניתן לכבות אותה. זה יישום של strangler fig על פרויקט העברה, ובכל שלב אפשר לחזור צעד אחד אחורה.
+long: null
+lessons:
+- m76-l3
+see:
+- strangler-fig
+- phased-rollout
+- big-bang-release
+- parallel-run
+- rollback
+- legacy-replacement
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נדב אשל** (מנהל הנדסה) ו**רעות אלפסי** (ראשת צוות טכנית) מעבירים את פורטל הסוכנים הישן לאפליקציה חדשה מסך אחרי מסך. נתב בקדמת המערכת שולח כל כתובת אל הישנה או אל החדשה, וכעבור ארבעה שבועות כבר שלושה מתוך תשעה מסכים בחדשה. **גלי צור** (QA) בודקת כל חיתוך לפני שמעבירים את הבא, ואם מסך נכשל, מחזירים רק אותו.'
+example_cast:
+- nadav-eshel
+- reut-alfasi
+- gali-tzur

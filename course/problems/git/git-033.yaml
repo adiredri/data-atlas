@@ -1,0 +1,52 @@
+id: git-033
+lang: git
+title_he: 'מי הוסיף את TIERED: חיפוש עם log -S'
+difficulty: medium
+topics:
+- git-bisect
+- commit
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "rate = 0.05" > calc.py
+  git add calc.py
+  git commit -m "Add calc"
+  echo "LEVEL = 1" > log.py
+  git add log.py
+  git commit -m "Add logging"
+  echo "TIERED = True" >> calc.py
+  git add calc.py
+  git commit -m "Switch to tiered rates"
+  echo "text" > docs.md
+  git add docs.md
+  git commit -m "Add docs"
+  echo "main()" > cli.py
+  git add cli.py
+  git commit -m "Add CLI"
+prompt: 'מישהו הוסיף את המחרוזת `TIERED` לקוד. בלי לפתוח כל קומיט: מצאו עם `git log -S` (חיפוש "מכוש" בהיסטוריה) את הקומיט שהוסיף אותה, וסמנו אותו בתג `tiered-added`.'
+hints:
+- '`git log -S"טקסט"` מציג רק קומיטים ששינו את מספר ההופעות של הטקסט.'
+- הוסיפו `--oneline` כדי לראות שורה לכל קומיט.
+- '`git tag tiered-added <קומיט>`, עם מזהה מהפלט.'
+solution: |
+  git log -S"TIERED" --oneline
+  git tag tiered-added HEAD~2
+git_checks:
+- type: tag
+  name: tiered-added
+  points_to: Switch to tiered rates
+  hint_he: התג צריך להצביע על הקומיט שהוסיף את TIERED.
+- type: used
+  command: log -S
+  hint_he: צריך להשתמש ב-log -S.
+explanation: '`log -S` (pickaxe) לא מחפש בהודעות אלא בתוכן: הוא מחזיר רק קומיטים שבהם מספר ההופעות של המחרוזת השתנה. זה מהיר יותר מ-bisect כשאתם יודעים מה לחפש, ואפשר לשלב עם `-p` כדי לראות את השינוי.'
+lessons:
+- m56-l2
+verified: '2026-12-21'
+status: ready

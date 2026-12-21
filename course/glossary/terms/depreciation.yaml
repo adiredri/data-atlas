@@ -1,0 +1,26 @@
+id: depreciation
+en: Depreciation
+he: פחת
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- פחת
+- depreciation expense
+short: פריסת עלות נכס מוחשי (שרתים, ציוד, רכב) לאורך חייו השימושיים, כך שכל שנה נושאת חלק מההוצאה. לא תזרים מזומנים, רק רישום חשבונאי.
+long: null
+lessons: []
+see:
+- amortization
+- capex-opex
+- ebitda
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'כשקנו שרתים לחדר השרתים, **אבי טל** (Controller) רשם פחת על פני חמש שנים: 240 אלף ₪ בשנה. **תמר גולדמן** (CTO) שאלה למה ההוצאה בדוח קטנה בהרבה מהתשלום בפועל, ואבי הסביר שהמזומן יצא בשנה אחת והפחת מפזר אותו.'
+example_cast:
+- avi-tal
+- tamar-goldman

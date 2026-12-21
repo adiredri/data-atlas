@@ -1,0 +1,29 @@
+id: accounts-receivable
+en: Accounts receivable
+he: חייבים (לקוחות)
+kind: term
+domains:
+- finance
+tier: 1
+icon: null
+aliases:
+- accounts_receivable
+- AR
+- חייבים
+- חייבים (לקוחות)
+- receivables
+short: כסף שלקוחות חייבים לחברה על מכירות שכבר בוצעו ועדיין לא שולמו. רשום כנכס שוטף במאזן.
+long: null
+lessons: []
+see:
+- dso
+- bad-debt
+- working-capital
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסוף החודש עמדו החייבים על 6.8 מיליון ₪, פרמיות שטרם נגבו וחזרות עמלה שסוכנויות חייבות, ומהם 1.1 מיליון ₪ מעל 60 יום. **קרן חזן** (חשבת עמלות) סימנה את הפערים בדוח `reconciliation_report`, ו**אבי טל** (Controller) החליט איזה חלק לבדוק לפני הסגירה.
+example_cast:
+- keren-hazan
+- avi-tal

@@ -1,0 +1,26 @@
+id: kaizen
+en: Kaizen
+he: קייזן (שיפור מתמיד)
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- שיפור מתמיד קטן
+- Kaizen
+short: פילוסופיה יפנית של שיפורים קטנים וקבועים שמבצעים כל העובדים, במקום קפיצות גדולות מדי פעם.
+long: null
+lessons: []
+see:
+- continuous-improvement
+- lean
+- poka-yoke
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסוף כל רטרו **עינב להב** (סקרום מאסטר) מבקשת מהצוות שיפור קטן אחד לשבוע הבא. **הדס לוין** (מהנדסת דאטה) הציעה לקצר את ריצת ה-backfill בכמה דקות, ובשלושה חודשים נחסכה כך שעת עבודה בכל ריצת לילה.
+example_cast:
+- einav-lahav
+- hadas-levin

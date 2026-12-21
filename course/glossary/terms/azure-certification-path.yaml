@@ -1,0 +1,28 @@
+id: azure-certification-path
+en: Azure certification path
+he: מסלול התעודות של Azure
+kind: term
+domains:
+- cloud
+- roles
+tier: 3
+icon: null
+aliases:
+- azure_certification_path
+- Azure certifications
+short: 'מפת התעודות של Microsoft ל-Azure בשלוש רמות: Fundamentals, Associate ו-Expert, לפי תפקיד. קודי הבחינות והסטטוס שלהן משתנים, ולכן בודקים אותם ב-Microsoft Learn לפני תכנון לימוד.'
+long: null
+lessons:
+- m78-l9
+see:
+- azure-databricks
+- azure-devops
+- microsoft-fabric
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (משאבי אנוש) ביקשה מ**עידו מלכה** (ראש תחום הנתונים) תוכנית לימוד למהנדסי הצוות. עידו קבע שכל הצוות יעבור את AZ-900 בתוך רבעון, ושבחירת התעודה הבאה תיעשה רק אחרי בדיקת הקוד בעמוד של Microsoft, כי חלק מהבחינות מתחלפות.'
+example_cast:
+- hila-peretz
+- ido-malka

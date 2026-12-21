@@ -1,0 +1,27 @@
+id: open-closed-principle
+en: Open-closed principle
+he: עקרון פתוח-סגור
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- OCP
+- open/closed
+short: 'מוסיפים התנהגות חדשה בלי לערוך קוד שכבר עובד: הקוד פתוח להרחבה וסגור לשינוי. בפועל זה אומר טבלה או רכיב מוזרק במקום שרשרת if.'
+lessons:
+- m61-l3
+see:
+- solid-principles
+- strategy-pattern
+- single-responsibility-principle
+- factory-pattern
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: 'כשנוספה דרגה חמישית לתוכנית העמלות, **נועה ששון** (מהנדסת אנליטיקה) גילתה ש-`if tier ==` מופיע בשלושה קבצים. **ליאור פרץ** (מנהל מוצר דאטה) אישר מעבר לטבלת כללים: הדרגה החדשה הייתה שורה אחת בטבלה, ושלושת הקבצים לא השתנו.'
+example_cast:
+- noga-sasson
+- lior-peretz

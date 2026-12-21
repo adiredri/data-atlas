@@ -1,0 +1,29 @@
+id: azure-identity
+en: azure-identity
+he: azure-identity
+kind: tool
+domains:
+- cloud
+- security
+tier: 2
+icon: null
+aliases:
+- azure.identity
+- azure_identity
+short: 'ספריית הפייתון של Azure לאימות מול Microsoft Entra ID: מחלקות credential שמחזירות אסימונים ל-SDK, כמו זהות מנוהלת, service principal או Azure CLI. אין סיסמה בקוד.'
+long: null
+lessons:
+- m64-l2
+see:
+- managed-identity
+- service-principal
+- azure-key-vault
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת אבטחה העיר **עדי וקנין** (מהנדס אבטחה) שכלי תחזוקה של האחסון מחזיק connection string עם מפתח חשבון. **איתן קורן** (מהנדס פלטפורמה) החליף אותו ב-`azure-identity`, והזהות המנוהלת של הריצה קיבלה את התפקיד `Storage Blob Data Contributor` על חשבון האחסון בלבד, בדומה להקצאת התפקיד בקובץ ה-Terraform של הפרויקט.
+example_cast:
+- adi-vaknin
+- eitan-koren

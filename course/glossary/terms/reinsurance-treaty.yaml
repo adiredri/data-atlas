@@ -1,0 +1,28 @@
+id: reinsurance-treaty
+en: Reinsurance treaty
+he: הסכם ביטוח משנה
+kind: term
+domains:
+- insurance
+tier: 2
+icon: null
+aliases:
+- reinsurance_treaty
+- הסכם ביטוח משנה
+- treaty reinsurance
+- treaty
+short: חוזה ביטוח משנה שמכסה אוטומטית מקבץ שלם של פוליסות לפי תנאים קבועים מראש. המבטחת הראשית לא צריכה לאשר כל סיכון בנפרד.
+long: null
+lessons: []
+see:
+- reinsurance
+- quota-share
+- excess-of-loss
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** (CFO) חתמה על הסכם ביטוח משנה שנתי שמכסה את כל תיק פוליסות הרכב. **ליאת בן־דוד** (Data Architect) דאגה שכל פוליסה בטבלת `dim_policy` תישא שדה שמציין לאיזה הסכם היא שייכת.'
+example_cast:
+- noa-shapira
+- liat-ben-david

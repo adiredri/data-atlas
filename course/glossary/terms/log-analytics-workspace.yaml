@@ -1,0 +1,29 @@
+id: log-analytics-workspace
+en: Log Analytics workspace
+he: סביבת Log Analytics
+kind: tool
+domains:
+- cloud
+- devops
+tier: 2
+icon: null
+aliases:
+- log_analytics_workspace
+- Log Analytics
+- KQL workspace
+short: 'מאגר הלוגים והמטריקות המרכזי של Azure Monitor, שמתשאלים בשפת KQL. אפשר להגדיר שמירה לפי טבלה. מקבילות: CloudWatch Logs ב-AWS ו-Cloud Logging ב-GCP.'
+long: null
+lessons:
+- m78-l7
+see:
+- azure-monitor
+- application-insights
+- log-aggregation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (DevOps) הפנה את לוגי הביקורת של סביבת Databricks ל-workspace אחד, והראה ל**אדי וקנין** (מהנדס אבטחה) שאילתת KQL שמחפשת התחברויות חריגות. השאילתה נשמרה והפכה להתראה.'
+example_cast:
+- daniel-ofer
+- adi-vaknin

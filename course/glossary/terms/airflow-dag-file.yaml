@@ -1,0 +1,28 @@
+id: airflow-dag-file
+en: Airflow DAG file
+he: קובץ DAG ב-Airflow
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- DAG file
+- dags folder
+- DAG parsing
+short: קובץ Python בתיקיית ה-DAGs ש-Airflow מייבא שוב ושוב כדי לגלות מה לתזמן. הקוד שברמה העליונה של הקובץ רץ בכל פענוח, ולכן הוא צריך להיות מהיר וללא תופעות לוואי.
+lessons:
+- m49-l1
+see:
+- apache-airflow
+- dag
+- taskflow-api
+- side-effect
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: בסביבת הניסוי של Airflow נעלם ה-DAG של הצינור מהרשימה במשך דקות. **דניאל עופר** (SRE) מצא ב-log שפענוח הקובץ נמשך 12 שניות, כי `import pyspark` ישב בראש הקובץ. **איתן קורן** (מהנדס פלטפורמה) העביר את הייבוא לתוך פונקציית המשימה, והפענוח ירד לפחות משנייה.
+example_cast:
+- daniel-ofer
+- eitan-koren

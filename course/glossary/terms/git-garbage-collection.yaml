@@ -1,0 +1,29 @@
+id: git-garbage-collection
+en: Git garbage collection
+he: איסוף זבל ב-Git
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- git gc
+- gc
+- prune
+- garbage collection ב-Git
+short: 'ניקוי של Git שאורז אובייקטים רופפים ל-packfile ומוחק אובייקטים שאין אליהם נתיב (ref או reflog), רק אחרי תקופת חסד. ברירות המחדל לפי תיעוד Git: רשומות reflog 90 יום, ואובייקטים שלא נגישים שבועיים.'
+long: null
+lessons:
+- m56-l6
+see:
+- git-packfile
+- reflog
+- git-filter-repo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (מהנדס SRE) איפס בטעות ענף בשרת הבנייה, ו-**איתן קורן** (מהנדס פלטפורמה) שחזר אותו מה-reflog לפני שה-`gc` הבא רץ. בתחקיר התקלה הוסכם שלא מריצים `gc --prune=now` בשרת משותף.'
+example_cast:
+- daniel-ofer
+- eitan-koren

@@ -1,0 +1,28 @@
+id: business-continuity
+en: Business continuity
+he: המשכיות עסקית
+kind: term
+domains:
+- operations
+tier: 1
+icon: null
+aliases:
+- BCP
+- המשכיות עסקית
+- תוכנית המשכיות
+short: 'היכולת של ארגון להמשיך בפעילות קריטית בזמן משבר או תקלה, והתוכנית שמגדירה איך: ספקים חלופיים, מקומות עבודה ותהליכי החלמה.'
+long: null
+lessons: []
+see:
+- business-impact-analysis
+- disaster-recovery
+- rto
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (SRE) ו**חגית ניסים** (מנהלת IT) תרגלו תרחיש של נפילת הענן ב-20:30, ערב תשלום עמלות. נקבע שאם הצינור לא עולה עד 22:00, **קרן חזן** (חשבת עמלות) תשלח לסוכנים הודעת עיכוב מוכנה מראש.'
+example_cast:
+- daniel-ofer
+- hagit-nissim
+- keren-hazan

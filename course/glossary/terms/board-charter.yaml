@@ -1,0 +1,27 @@
+id: board-charter
+en: Board charter
+he: אמנת דירקטוריון
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- אמנת דירקטוריון
+- Board charter
+- תקנון דירקטוריון
+short: מסמך שמגדיר את תפקידי הדירקטוריון, אחריותו, סדרי עבודתו, הוועדות והקשר להנהלה. מבהיר מה בסמכות הדירקטוריון ומה בסמכות ההנהלה.
+long: null
+lessons: []
+see:
+- governance-framework
+- board-evaluation
+- delegation-of-authority
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מירב סולומון** (מזכירת החברה) עדכנה את אמנת הדירקטוריון. נוסף סעיף שמחייב את ההנהלה להציג סיכוני נתונים ובינה מלאכותית פעמיים בשנה, ו**דורון אפשטיין** (יו"ר הדירקטוריון) הכניס אותו להצבעה.'
+example_cast:
+- meirav-solomon
+- doron-epstein

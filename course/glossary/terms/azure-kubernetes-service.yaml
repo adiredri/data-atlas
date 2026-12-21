@@ -1,0 +1,29 @@
+id: azure-kubernetes-service
+en: Azure Kubernetes Service (AKS)
+he: Azure Kubernetes Service
+kind: tool
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- AKS
+- azure_kubernetes_service
+- aks
+short: 'שירות Kubernetes מנוהל של Azure: Azure מפעילה את שכבת הבקרה, ואתם מנהלים את צמתי העבודה ואת היישומים. מקבילות: EKS ב-AWS ו-GKE ב-GCP.'
+long: null
+lessons:
+- m78-l5
+see:
+- kubernetes
+- azure-container-registry
+- azure-container-apps
+- container
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תמר גולדמן** (CTO) שאלה בסקירת ארכיטקטורה אם צריך AKS לפלטפורמת הנתונים. **ליאת בן־דוד** (ארכיטקטית נתונים) ענתה שה-jobs רצים ב-Databricks בלי קלאסטר משלנו, ושרק אם יתווספו שירותי API רבים כדאי יהיה לשקול אותו.'
+example_cast:
+- tamar-goldman
+- liat-ben-david

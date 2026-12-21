@@ -1,0 +1,26 @@
+id: strategic-partnership
+en: Strategic partnership
+he: שותפות אסטרטגית
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- ברית אסטרטגית
+- Strategic alliance
+short: שיתוף פעולה ארוך טווח בין שני ארגונים עצמאיים להשגת מטרה משותפת, בלי מיזוג. למשל שותפות הפצה, טכנולוגיה או נתונים.
+long: null
+lessons: []
+see:
+- joint-venture
+- build-buy-partner
+- vertical-integration
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**חיים אוחיון** (סמנכ"ל סוכנויות והפצה) סגר שותפות עם בנק שיציע פוליסות לווים. **אדיר** (מנכ"ל) ביקש הסכם שקוף שמגדיר מי מחזיק בנתוני הלקוחות ואיזה חלק מהעמלה מגיע לבנק.'
+example_cast:
+- haim-ohayon
+- adir
