@@ -1,0 +1,32 @@
+id: delta-merge-api
+en: Delta MERGE API
+he: Delta MERGE בקוד
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- DeltaTable merge
+- MERGE API
+- merge builder
+short: 'הממשק בקוד לפעולת `MERGE` על טבלת Delta: `DeltaTable.merge` עם `whenMatchedUpdateAll` ו-`whenNotMatchedInsertAll`.
+  מעדכן, מוסיף ומוחק בקומיט אטומי אחד.'
+long: null
+example: '**איתן קורן** (מהנדס פלטפורמה) ו**מתן ברק** (מהנדס דאטה) עברו בסקירת קוד על `upsert_delta`,
+  שבה `newer_col` מונע מאצווה ישנה לדרוס שורה חדשה. ה-Pull Request אושר אחרי שנוספה בדיקה שמריצה את אותה
+  אצווה פעמיים ומוודאת שמספר השורות לא משתנה.'
+example_cast:
+- eitan-koren
+- matan-barak
+lessons:
+- m39-l7
+see:
+- upsert
+- delta-merge-condition
+- delta-lake
+- idempotency
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'

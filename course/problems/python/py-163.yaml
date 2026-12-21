@@ -1,0 +1,67 @@
+id: py-163
+lang: python
+engine: spark
+title_he: להחליף רק את החודש שהגיע
+difficulty: hard
+topics:
+- dynamic-partition-overwrite
+- spark-write-mode
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  current = spark.createDataFrame(
+      [("A-100", "2026-10", 300.0), ("A-100", "2026-11", 500.0), ("A-200", "2026-11", 40.0),
+       ("A-100", "2026-12", 450.0)],
+      "agent_id string, pay_period string, net double",
+  )
+  batch = spark.createDataFrame(
+      [("A-100", "2026-11", 520.0), ("A-300", "2026-11", 15.0)],
+      "agent_id string, pay_period string, net double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # current ו-batch מוגדרים כבר
+  result = current.unionByName(batch)
+prompt: 'בטבלה `current` יש נתונים של שלושה חודשים. הגיעה אצווה `batch` עם תיקון של **חודש אחד בלבד**.
+  החזירו את הטבלה כפי שתיראה אחרי החלפה דינמית: כל חודש שמופיע באצווה מוחלף כולו, וחודשים אחרים נשארים
+  כמו שהם. אין לקודד את שם החודש ביד. העמודות: `agent_id`, `pay_period`, `net`.'
+hints:
+- קודם מוצאים אילו חודשים יש באצווה, ואז מסירים אותם מהטבלה הקיימת.
+- left_anti עם batch.select("pay_period").distinct() משאיר רק חודשים שאינם באצווה.
+- בסוף מחברים עם unionByName את השורות שנשארו ואת האצווה.
+solution: |
+  months = batch.select("pay_period").distinct()
+  result = current.join(months, "pay_period", "left_anti").select("agent_id", "pay_period", "net").unionByName(batch)
+expected:
+  columns:
+  - agent_id
+  - pay_period
+  - net
+  rows:
+  - - A-100
+    - 2026-10
+    - 300.0
+  - - A-100
+    - 2026-12
+    - 450.0
+  - - A-100
+    - 2026-11
+    - 520.0
+  - - A-300
+    - 2026-11
+    - 15.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'שימו לב ש-`A-200` של נובמבר נעלם: באצווה אין לו שורה, ומחליפים את החודש **כולו**. זה הכוח
+  והסיכון של דריסת מחיצות: אם האצווה חלקית, מוחקים נתונים. לעדכון לפי שורה צריך `MERGE`.'
+spark_note: ב-Spark אפשר להגדיר `partitionOverwriteMode=dynamic`. ב-Databricks מומלץ כיום `REPLACE WHERE`
+  או `REPLACE USING` על טבלת Delta, והדרך הישנה היא legacy. כאן אנחנו מדמים את הלוגיקה עם `join` ו-`union`.
+lessons:
+- m39-l7
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,67 @@
+id: py-171
+lang: python
+engine: spark
+title_he: מפה במקום UDF
+difficulty: medium
+topics:
+- python-udf
+- builtin-function
+interview: true
+roles:
+- engineer
+- platform
+python_prelude: |
+  rates = {"life": 0.1, "health": 0.07}
+  policies = spark.createDataFrame(
+      [("P-1", "life"), ("P-2", "health"), ("P-3", "car"), ("P-4", None)], "policy_id string, line string"
+  )
+starter: |
+  from itertools import chain
+
+  from pyspark.sql import functions as F
+
+  # policies ו-rates מוגדרים כבר
+  result = policies
+prompt: 'יש מילון `rates` בפייתון (קו מוצר לשיעור). במקום UDF שעושה `rates.get(line)`, בנו עמודת מפה עם
+  `F.create_map` והשתמשו בה. קו שאין במילון מקבל שיעור `0.0`. הוסיפו `rate`. העמודות: `policy_id`, `line`,
+  `rate`.'
+hints:
+- 'F.create_map מקבל רשימה שטוחה של lit: מפתח, ערך, מפתח, ערך.'
+- ניגשים לערך עם mapping[F.col("line")].
+- ערך שלא נמצא חוזר ריק, ולכן עוטפים ב-F.coalesce עם 0.0.
+solution: |
+  from itertools import chain
+
+  from pyspark.sql import functions as F
+
+  mapping = F.create_map(*[F.lit(x) for x in chain(*rates.items())])
+  result = policies.withColumn("rate", F.coalesce(mapping[F.col("line")], F.lit(0.0)))
+expected:
+  columns:
+  - policy_id
+  - line
+  - rate
+  rows:
+  - - P-1
+    - life
+    - 0.1
+  - - P-2
+    - health
+    - 0.07
+  - - P-3
+    - car
+    - 0.0
+  - - P-4
+    - null
+    - 0.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: מילון קטן לא צריך UDF. `create_map` הופך אותו לחלק מהתוכנית, בלי תהליך פייתון ובלי join.
+  לטבלה גדולה מדי למפה משתמשים ב-join.
+spark_note: למילון גדול, `join` עם טבלה קטנה וברמז broadcast הוא הפתרון הנכון, והוא גם מתועד כנתון בקטלוג
+  ולא כקוד.
+lessons:
+- m39-l8
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,70 @@
+id: py-161
+lang: python
+engine: spark
+title_he: מצב נוכחי מזרם CDC, בלי מחוקים
+difficulty: hard
+topics:
+- deduplication
+- window-function
+- cdc
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  changes = spark.createDataFrame(
+      [
+          ("A-100", "u", 12, "Suspended"),
+          ("A-100", "c", 10, "Active"),
+          ("A-200", "d", 25, None),
+          ("A-200", "c", 20, "Active"),
+          ("A-300", "c", 30, "Active"),
+          ("A-300", "u", 31, "Active"),
+      ],
+      "agent_id string, op string, lsn long, status string",
+  )
+starter: |
+  from pyspark.sql import Window, functions as F
+
+  # changes מוגדר כבר
+  result = changes
+prompt: 'ב-`changes` יש אירועי שינוי של סוכנים מה-CRM: `op` הוא `c` (יצירה), `u` (עדכון) או `d` (מחיקה),
+  ו-`lsn` קובע את הסדר. החזירו את **המצב הנוכחי** של כל סוכן שלא נמחק: השורה עם ה-`lsn` הגבוה ביותר, ורק
+  אם ה-`op` שלה אינו `d`. שימו לב שהשורות הגיעו לא לפי הסדר. העמודות: `agent_id`, `status`, `lsn`.'
+hints:
+- קודם בוחרים את האירוע האחרון לפי lsn, ורק אחר כך מסננים מחיקות.
+- אם מסננים את ה-d לפני הבחירה, סוכן שנמחק חוזר לחיים עם הגרסה הקודמת שלו.
+- row_number בחלון לפי agent_id עם orderBy יורד על lsn, ואז rn = 1 ו-op שונה מ-d.
+solution: |
+  from pyspark.sql import Window, functions as F
+
+  w = Window.partitionBy("agent_id").orderBy(F.col("lsn").desc())
+  result = (
+      changes.withColumn("rn", F.row_number().over(w))
+      .filter((F.col("rn") == 1) & (F.col("op") != "d"))
+      .select("agent_id", "status", "lsn")
+  )
+expected:
+  columns:
+  - agent_id
+  - status
+  - lsn
+  rows:
+  - - A-100
+    - Suspended
+    - 12
+  - - A-300
+    - Active
+    - 31
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'הסדר של שני הצעדים הוא כל התרגיל: קודם האחרון, אחר כך הסינון. אם מסננים מחיקות קודם, `A-200`
+  חוזר עם `lsn` 20 וסטטוס `Active`, וזו תקלה שקשה מאוד לגלות בדוחות.'
+spark_note: בפרויקט `dim_agent_crm` שומר את כל ההיסטוריה ב-SCD2 ומסמן מחיקה בגרסה אחרונה. ב-Lakeflow אפשר
+  להשיג את זה עם `AUTO CDC`.
+lessons:
+- m39-l6
+verified: '2026-12-21'
+status: ready
