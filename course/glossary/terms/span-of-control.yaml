@@ -1,0 +1,24 @@
+id: span-of-control
+en: Span of control
+he: טווח פיקוח
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- span of control
+short: מספר הכפופים הישירים שמנהל אחד מנהל, ומשפיע על רמת הפיקוח, מהירות ההחלטות ועומס המנהל.
+long: null
+lessons: []
+see:
+- one-on-one
+- manager-of-managers
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עידו מלכה** (Head of Data) הגיע ל-12 כפיפים ישירים והפסיק להספיק לעשות 1:1 שבועי. הוא החליט עם **הילה פרץ** (HR) למנות שני ראשי צוות, ולהוריד את הטווח לשמונה.'
+example_cast:
+- ido-malka
+- hila-peretz

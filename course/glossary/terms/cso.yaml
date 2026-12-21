@@ -1,0 +1,23 @@
+id: cso
+en: Chief strategy officer (CSO)
+he: סמנכ"ל אסטרטגיה (CSO)
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- CSO
+- chief strategy officer
+short: 'סמנכ"ל אסטרטגיה: אחראי על תוכנית האסטרטגיה, ניתוח שוק, יוזמות צמיחה ושותפויות ורכישות.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-CSO הציג בישיבת אסטרטגיה שנתית שלוש אפשרויות צמיחה, כולל כניסה לביטוח בריאות. הוא ביקש מ-**רותם אשכנזי** (FP&A) הערכה כלכלית ומ-**עידו מלכה** הערכת יכולות הדאטה הנדרשות.
+example_cast:
+- rotem-ashkenazi
+- ido-malka

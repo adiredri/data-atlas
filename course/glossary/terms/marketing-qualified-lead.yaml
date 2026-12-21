@@ -1,0 +1,24 @@
+id: marketing-qualified-lead
+en: Marketing qualified lead (MQL)
+he: ליד מוסמך שיווקית (MQL)
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- MQL
+short: ליד שעבר סף שהשיווק קבע ומוכן להעברה לצוות המכירות.
+long: null
+lessons: []
+see:
+- lead-scoring
+- sales-qualification
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורן סבג** קבע שליד הופך ל-MQL אחרי שהורד המדריך וצפה בדף התמחור. השבוע הועברו 22 MQL ל-**סיוון עמר**, והיא סימנה שאחד מהם לא רלוונטי.'
+example_cast:
+- oren-sabag
+- sivan-amar

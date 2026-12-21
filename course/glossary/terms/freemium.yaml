@@ -1,0 +1,23 @@
+id: freemium
+en: Freemium
+he: פרימיום (Freemium)
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases: []
+short: מודל שבו מציעים גרסה בסיסית בחינם ומחייבים על תכונות מתקדמות או שימוש גדול יותר.
+long: null
+lessons: []
+see:
+- pricing-strategy
+- land-and-expand
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אמיר חדד** (CPO) הציע להעניק לסוכן בודד גישה חינמית לדוח עמלות בסיסי, ולגבות על דוחות היסטוריה וייצוא. **נועה שפירא** חישבה שהמודל מכסה את העלות אם 12% מהמשתמשים משדרגים.'
+example_cast:
+- amir-haddad
+- noa-shapira

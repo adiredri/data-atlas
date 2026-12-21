@@ -1,0 +1,25 @@
+id: board-pack
+en: Board pack
+he: חבילת דירקטוריון (Board Pack)
+kind: term
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- board deck
+- board materials
+short: 'חבילת חומרים שהדירקטורים מקבלים לפני ישיבה: דוחות, החלטות לאישור וסיכום סיכונים.'
+long: null
+lessons: []
+see:
+- board-meeting
+- executive-summary
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני ישיבת הדירקטוריון הכין **עידו מלכה** עמוד על מדדי הדאטה ונתן אותו ל-**נועה שפירא**. החבילה נשלחה שבוע מראש ועם נספח על נקודת הסיכון של איכות הנתונים.
+example_cast:
+- ido-malka
+- noa-shapira

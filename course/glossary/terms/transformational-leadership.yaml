@@ -1,0 +1,22 @@
+id: transformational-leadership
+en: Transformational leadership
+he: מנהיגות מעצבת
+kind: term
+domains:
+- leadership
+tier: 3
+icon: null
+aliases: []
+short: סגנון ניהול שמניע אנשים דרך חזון משותף ושינוי של איך שהם רואים את העבודה, ולא רק דרך תגמול ובקרה.
+long: null
+lessons: []
+see:
+- executive-summary
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תמר גולדמן** (CTO) הציגה בפגישת ההנהלה חזון של "מקור אמת אחד לעמלות" והסבירה איך כל צוות תורם לו. אחרי ההצגה **נדב אשל** (מנהל הנדסה) ביקש מצוות ה-backend לתכנן ממשק נתונים חדש מיוזמתו, בלי שהתבקש.'
+example_cast:
+- tamar-goldman
+- nadav-eshel

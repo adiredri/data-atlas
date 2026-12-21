@@ -1,0 +1,25 @@
+id: chair-of-the-board
+en: Chair of the board
+he: יושב ראש הדירקטוריון
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- chairman
+- board chair
+short: 'יושב ראש הדירקטוריון: מוביל את ישיבות הדירקטוריון, מפקח על המנכ"ל ואחראי על תפקוד הדירקטוריון.'
+long: null
+lessons: []
+see:
+- board-of-directors
+- non-executive-director
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: יו"ר הדירקטוריון ביקש לפני הישיבה לראות את חבילת ה-**board pack** והעלה שאלה על סיכון האבטחה. **אדיר** הכין תשובה עם **יעל דיין** (CISO).
+example_cast:
+- adir
+- yael-dayan

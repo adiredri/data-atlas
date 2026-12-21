@@ -1,0 +1,24 @@
+id: b2b-vs-b2c
+en: B2B versus B2C
+he: B2B מול B2C
+kind: term
+domains:
+- go-to-market
+tier: 1
+icon: null
+aliases:
+- B2B
+- B2C
+short: מכירה לעסקים (B2B) מול מכירה לצרכנים פרטיים (B2C), עם הבדלים במחזור המכירה ובמסרים.
+long: null
+lessons: []
+see:
+- direct-to-consumer
+- market-segmentation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'הפורטל שלנו הוא B2B: **סיוון עמר** מוכרת לסוכנויות במחזור של חודשיים עם כמה מקבלי החלטות. הפוליסות עצמן נמכרות ב-B2C על ידי אותם סוכנים, ולכן האתגר מורכב.'
+example_cast:
+- sivan-amar
