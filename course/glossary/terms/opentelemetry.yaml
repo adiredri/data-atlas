@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דניאל עופר** (DevOps) הציע להוסיף ל-portal של הסוכנים OpenTelemetry כדי לאסוף לוגים, מדדים ו-traces בפורמט אחד. **איתן קורן** (מהנדס פלטפורמה) אהב שאפשר להחליף את כלי הניטור בלי לשנות את הקוד.'
+example_cast:
+- daniel-ofer
+- eitan-koren

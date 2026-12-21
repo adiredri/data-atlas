@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בסקירת התכנון **תמר גולדמן** (CTO) שאלה מה קורה אם מרכז נתונים אחד באזור יפול. **איתן קורן** (מהנדס פלטפורמה) ענה שסוג השכפול של ה-Storage Account נקבע במשתנה `storage_replication_type` ב-Terraform, ושהאזור עצמו מוגדר במקום אחד שאפשר לשנות.
+example_cast:
+- tamar-goldman
+- eitan-koren

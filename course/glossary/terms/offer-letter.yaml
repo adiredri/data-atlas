@@ -1,0 +1,32 @@
+id: offer-letter
+en: Offer letter
+he: מכתב הצעה
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 1
+icon: null
+aliases:
+- job offer
+- offer
+- counter-offer
+- הצעת עבודה
+- הצעה נגדית
+short: 'מסמך שבו החברה מציעה תפקיד: כותרת, מנהל, שכר, מענק, תאריך התחלה ותנאים. ההצעה נגדית (counter-offer) היא התגובה של המועמד או של המעסיק הנוכחי, ולפני שחותמים כדאי לעבור עליה סעיף סעיף.'
+long: null
+example: '**ליאת בן־דוד** (ארכיטקטית נתונים) קיבלה מכתב הצעה בן שלושה עמודים, וענתה בהצעה נגדית על רכיב המניות. **הילה פרץ** (משאבי אנוש) חזרה אליה עם נוסח מעודכן אחרי שהתייעצה עם **נועה שפירא** (סמנכ"לית כספים).'
+example_cast:
+- liat-ben-david
+- hila-peretz
+- noa-shapira
+lessons:
+- m44-l5
+see:
+- total-compensation
+- salary-negotiation
+- probation-period
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

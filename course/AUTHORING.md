@@ -223,8 +223,13 @@ Data for the org map lives outside lessons, as small YAML files checked by the `
 - Lessons may carry an optional `english:` block: items with Latin-only `phrase` and `example`, a Hebrew `he`, and an
   optional `repo_ref` written `path#symbol` with no whitespace. Interview fields (`q`, `model_answer`, `rubric`) must contain
   Hebrew letters: wrap an English sample answer as "תשובה לדוגמה, באנגלית: ...".
-- Modules m40 to m44 (orders 120 to 124) are this world. Orders 100 to 105 are the SQL academy, 110 to 115 Python,
-  125 the AI architect module. The path map hides every module with `order >= 100`; the org pages link to them.
+- Modules m40 to m44 (orders 120 to 124) are this world, 125 is the AI architect module; the org pages link to them.
+- Academies: a module belongs to an academy through `academy: sql | python | git` in its `module.yaml`. SQL (m20-m25) and Python
+  (m30-m39) modules are listed on their academy page and under the path's topic switch, not on the path map; Git (m50, m55, m56)
+  modules are on the path map and on the Git academy page. A module without `academy` is a path module, so a new module cannot
+  vanish. Arena problems reach an academy through their `lessons`: a problem of language X must hang on lessons of a module whose
+  academy is X (`site/src/features/lesson/routing.test.ts` checks this and that every module is reachable). Orders 100 to 119 are
+  only a convention (SQL 100-105, Python 110-119).
 
 The build adds the areas `org` (items `person:<id>`, `role:<id>`, `meeting:<id>`, `document:<id>`, `journey`),
 `templates` and `english`.

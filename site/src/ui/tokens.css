@@ -548,24 +548,15 @@
     background-color: transparent;
   }
 }
-/* Round 8 (G9): the main sidebar breathes on a tall window and tightens on a short one, so the last areas stay in reach. */
+/* The main sidebar breathes on a tall window and tightens on a short one, so the last areas stay in reach. Content2 UI2: the sizes follow the window
+   height continuously (no steps) and have a floor of one icon tile plus a hairline of air, so two icons never touch or overlap at any laptop size or
+   zoom; when even the floor does not fit, the list scrolls instead. */
 @utility sb-rows {
-  --sb-row: 3.25rem;
-  --sb-gap: 0.375rem;
-  --sb-nrow: 2.5rem;
-  --sb-head: 0.875rem;
-  @media (max-height: 56rem) {
-    --sb-row: 2.875rem;
-    --sb-gap: 0.125rem;
-    --sb-nrow: 2.375rem;
-    --sb-head: 0.5rem;
-  }
-  @media (max-height: 50rem) {
-    --sb-row: 2.375rem;
-    --sb-gap: 0;
-    --sb-nrow: 2rem;
-    --sb-head: 0.25rem;
-  }
+  --sb-tile: 2.25rem;
+  --sb-row: clamp(calc(var(--sb-tile) + 0.25rem), calc((100dvh - 12rem) / 16), 3.25rem);
+  --sb-gap: clamp(0.0625rem, calc((100dvh - 34rem) / 40), 0.375rem);
+  --sb-nrow: clamp(2rem, calc(var(--sb-row) - 0.5rem), 2.5rem);
+  --sb-head: clamp(0.25rem, calc((100dvh - 34rem) / 36), 0.875rem);
 }
 @utility scroll-start {
   &:dir(rtl) {
@@ -718,9 +709,12 @@
 }
 
 /*
-  Route transitions (U4). src/app/transition.ts sets html[data-vt] to forward | back | fade around a link click and the
-  browser animates the old and new page. Only the main column moves: the sidebar and bars keep their place, so the
-  shell never flickers. RTL: "forward" enters from the left (the end side), "back" from the right.
+  Route transitions (U4, content2 UI4). src/app/transition.ts sets html[data-vt] to forward | back | fade | area around a
+  navigation the site starts, and the browser animates the old and new page. Only the main column moves, and only with
+  opacity and transform (no layout work, no shift): the sidebar and bars keep their place, so the shell never flickers.
+  RTL: "forward" enters from the left (the end side), "back" from the right, "area" (path to arena) rises a little.
+  120 ms out, 200 ms in: fast enough that a click never feels held up. html[data-nav=pending] is a thin bar that shows
+  only when the next page's code takes longer than ~120 ms to arrive.
 */
 html[data-vt] #main-content {
   view-transition-name: page;
@@ -729,19 +723,26 @@ html[data-vt]::view-transition-group(root) {
   animation: none;
 }
 html[data-vt]::view-transition-old(page) {
-  animation: vt-out 140ms var(--ease) both;
+  animation: vt-out 120ms var(--ease) both;
 }
 html[data-vt]::view-transition-new(page) {
-  animation: vt-in 260ms var(--ease) both;
+  animation: vt-in 200ms var(--ease) both;
 }
 html[data-vt='forward'] {
   --vt-x: -8px;
+  --vt-y: 0px;
 }
 html[data-vt='back'] {
   --vt-x: 8px;
+  --vt-y: 0px;
 }
 html[data-vt='fade'] {
   --vt-x: 0px;
+  --vt-y: 0px;
+}
+html[data-vt='area'] {
+  --vt-x: 0px;
+  --vt-y: 6px;
 }
 @keyframes vt-out {
   to {
@@ -751,7 +752,26 @@ html[data-vt='fade'] {
 @keyframes vt-in {
   from {
     opacity: 0;
-    transform: translateX(var(--vt-x, 0));
+    transform: translate(var(--vt-x, 0px), var(--vt-y, 0px));
+  }
+}
+html[data-nav='pending']::after {
+  content: '';
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--pri);
+  z-index: 90;
+  pointer-events: none;
+  animation: nav-pulse 700ms var(--ease) infinite alternate;
+}
+@keyframes nav-pulse {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -759,6 +779,9 @@ html[data-vt='fade'] {
   html[data-vt]::view-transition-old(*),
   html[data-vt]::view-transition-new(*) {
     animation: none !important;
+  }
+  html[data-nav='pending']::after {
+    animation: none;
   }
 }
 

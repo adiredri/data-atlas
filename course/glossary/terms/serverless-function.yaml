@@ -27,3 +27,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-15'
+example: '**ברק יוסף** (מהנדס Frontend) הוסיף לאתר Data Atlas פונקציה שמחזירה את התקדמות המשתמש, והיא רצה כ-Edge Function של Supabase. **דניאל עופר** (DevOps) אהב שאין שרת לנטר, והחיוב נעשה רק לפי הפעלה.'
+example_cast:
+- barak-yosef
+- daniel-ofer

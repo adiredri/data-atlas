@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**גלי צור** (QA) כתבה fixture ב-`conftest.py` שמרים Spark session מקומי ויוצר טבלת `dim_agent` קטנה עם שלושה סוכנים. **מתן ברק** (מהנדס דאטה) משתמש בה בכל בדיקה שצריכה סוכנים, ואיש לא מעתיק את אותה הכנה.'
+example_cast:
+- gali-tzur
+- matan-barak

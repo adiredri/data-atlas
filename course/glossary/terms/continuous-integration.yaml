@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-19'
+example: כל PR של **מתן ברק** (מהנדס דאטה) מפעיל את `ci.yml` שמריץ `ruff`, `black` ו-`pytest`. כש**גלי צור** (QA) פתחה PR בערב, בדיקת היחידה נפלה אחרי 6 דקות, והיא תיקנה את הקלט הפגום לפני שמישהו אחר ראה את הענף.
+example_cast:
+- gali-tzur
+- matan-barak

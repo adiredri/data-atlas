@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: ב-`resources` מוגדרים ה-jobs והסכמות כקבצי YAML, וכל שינוי ב-schedule עובר PR. **ליאת בן־דוד** (ארכיטקטית נתונים) אישרה את הזזת הצינור ל-20:00, **איתן קורן** (מהנדס פלטפורמה) מיזג, והפריסה האוטומטית עדכנה את ה-job בלי שמישהו ילחץ ב-UI.
+example_cast:
+- liat-ben-david
+- eitan-koren

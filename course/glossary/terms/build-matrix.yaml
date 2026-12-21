@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: הצוות רצה לוודא שהחבילה עובדת גם ב-Python 3.10 וגם ב-3.11, ו**איתן קורן** (מהנדס פלטפורמה) הגדיר מטריצה של שני ערכים ב-job אחד. **רעות אלפסי** (Tech lead) ציינה שכל הרצה נוספת עולה דקות CI, ולכן הוסכם שה-job המלא רץ רק על PR ל-`main`.
+example_cast:
+- eitan-koren
+- reut-alfasi

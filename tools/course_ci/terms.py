@@ -45,6 +45,7 @@ def check_glossary(c: Content) -> None:
                 c.error("glossary", d.path, f"lessons: {lid!r} is not a lesson")
         if data.get("status") == "ready" and data.get("tier") is None:
             c.error("glossary", d.path, "ready term needs a tier")
+        _check_example(c, d.path, data)
     # a term is a stub until completed: report how many (info for the coverage of the glossary)
     stubs = sorted(
         t for t, d in c.terms.items() if isinstance(d.data, dict) and d.data.get("status") == "stub"
@@ -55,6 +56,46 @@ def check_glossary(c: Content) -> None:
             c.rel(c.root / "glossary"),
             f"{len(stubs)} stub term(s): {', '.join(stubs[:8])}{' ...' if len(stubs) > 8 else ''}",
         )
+
+
+def _check_example(c: Content, path, data: dict) -> None:
+    """`example` is a concrete scenario in the org (course/AUTHORING-examples.md); `example_cast` names who is in it."""
+    example, cast = data.get("example"), data.get("example_cast")
+    if cast is not None and not example:
+        c.error("glossary", path, "example_cast without example")
+    if not isinstance(example, str):
+        return
+    plain = re.sub(r"\s+", " ", example).strip()
+    if plain == re.sub(r"\s+", " ", str(data.get("short", ""))).strip():
+        c.error("glossary", path, "example repeats `short`; it must be a concrete scenario")
+    if example.count("**") % 2 or example.count("`") % 2:
+        c.error("glossary", path, "example has an unclosed ** or ` (markdown-lite supports **bold** and `code` only)")
+    if re.search(r"^\s*([#>*+-]|\d+\.)\s", example, re.M) or "](" in example or "<" in example:
+        c.error("glossary", path, "example is markdown-lite: no headings, lists, links or HTML, one paragraph")
+    sentences = len(re.findall(r"[.!?]\s|[.!?]$", plain))
+    if sentences < 2 or sentences > 5:
+        c.warn("glossary", path, f"example should be 2-4 sentences (counted {sentences})")
+    if c.org_people is not None and isinstance(c.org_people.data, list):
+        people = {p.get("id") for p in c.org_people.data if isinstance(p, dict)}
+        for pid in cast or []:
+            if pid not in people:
+                c.error("glossary", path, f"example_cast: {pid!r} is not a person in org/people.yaml")
+
+
+def _report_missing_examples(c: Content) -> None:
+    ready = {t: d.data for t, d in c.terms.items() if isinstance(d.data, dict)}
+    missing = sorted(t for t, v in ready.items() if not v.get("example"))
+    if not missing:
+        return
+    gate = c.require_examples
+    must = [t for t in missing if gate == "all" or (gate == "tier12" and ready[t].get("tier") in (1, 2))]
+    where = c.rel(c.root / "glossary")
+    head = ", ".join(missing[:6]) + (" ..." if len(missing) > 6 else "")
+    msg = f"{len(missing)} of {len(ready)} term(s) have no `example` (tier 1-2: {sum(ready[t].get('tier') in (1, 2) for t in missing)}): {head}"
+    if must:
+        c.error("glossary", where, f"{len(must)} term(s) still need an `example` ({gate}): {', '.join(must[:8])}{' ...' if len(must) > 8 else ''}")
+    else:
+        c.warn("glossary", where, msg)
 
 
 def check_lesson_links(c: Content) -> None:
@@ -135,5 +176,7 @@ def check_lessons(c: Content) -> None:
 
 def check(c: Content) -> None:
     check_glossary(c)
+    if c.terms:
+        _report_missing_examples(c)
     check_lesson_links(c)
     check_lessons(c)

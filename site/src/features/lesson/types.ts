@@ -2,6 +2,8 @@
 
 export type RoleKey = 'analyst' | 'analytics_engineer' | 'engineer' | 'platform' | 'architect' | 'head';
 export type RoleWeights = Record<RoleKey, number>;
+/** The academies (module.yaml `academy`): a module of an academy is listed on its page and under the path's topic switch. */
+export type Academy = 'sql' | 'python' | 'git';
 export type Stage = 'entry' | 'source' | 'ingestion' | 'storage' | 'processing' | 'serving' | 'career';
 
 export interface ManifestFile {
@@ -34,6 +36,7 @@ export interface ModuleData {
   id: string;
   order: number;
   stage: Stage;
+  academy?: Academy;
   coverage: 'full' | 'part' | 'theory';
   title_he: string;
   title_en: string;

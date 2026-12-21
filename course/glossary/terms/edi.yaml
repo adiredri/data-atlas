@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: סוכנות שותפה שולחת תביעות בקובץ EDI בפורמט X12. **יובל נבון** (אנליסט עסקי) מיפה את הקטעים לשדות, ו**מתן ברק** (מהנדס דאטה) בנה parser ייעודי שממיר כל מסמך לשורה בטבלת Bronze לפני שהצינור של 20:00 מתחיל.
+example_cast:
+- yuval-navon
+- matan-barak

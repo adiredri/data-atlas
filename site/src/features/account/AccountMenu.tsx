@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useAnimatedNavigate } from '@/app/transition';
 import { Monitor, Moon, Sun, Accessibility, ChartNoAxesColumn, CircleHelp, Keyboard, LogIn, LogOut, NotebookPen, UserPlus, UserRound, Users } from 'lucide-react';
 import { Avatar, IconButton, Menu, cn, useDevice, type MenuEntry } from '@/ui';
 import { avatarUrl, loadRoleTarget } from '@/platform/profile';
@@ -19,7 +19,7 @@ const PrefsForm = lazy(() => import('@/features/prefs/PrefsForm').then((m) => ({
  * It also mounts the accessibility panel, so the panel opens from the menu and from Alt+Shift+A.
  */
 export default function AccountMenu() {
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const device = useDevice();
   const auth = useAuth();
   const pending = usePendingCount();

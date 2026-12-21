@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { NotebookPen, TextQuote } from 'lucide-react';
-import { cn, useDevice } from '@/ui';
+import { TextQuote } from 'lucide-react';
+import { useDevice } from '@/ui';
 import { registerShortcuts } from '@/features/prefs/shortcuts';
 import { captureContext, type GapContext } from './context';
 import { openGapEvent, type OpenGapDetail } from './events';
@@ -12,7 +12,8 @@ interface Pill {
   start: number;
 }
 
-// the composer (form, dialog) loads on first open, not with the shell (initial JS budget)
+// the composer (form, dialog) loads on first open and the draggable button right after the first paint, not with the shell (initial JS budget)
+const GapFab = lazy(() => import('./GapFab').then((m) => ({ default: m.GapFab })));
 const GapComposer = lazy(() => import('./GapComposer').then((m) => ({ default: m.GapComposer })));
 
 const SELECTION_ROOT = '#main-content';
@@ -88,23 +89,11 @@ export default function GapOverlay() {
 
   return (
     <>
-      {!hideFab && <div className="pointer-events-none fixed bottom-0 inset-x-0 z-20 flex justify-end px-3 pb-4 safe-ps safe-pe">
-        {/* a small round icon in the corner; the label slides out on hover or focus, so it never sits on top of a card */}
-        <button
-          type="button"
-          onClick={() => openWith({}, window.getSelection())}
-          aria-keyshortcuts="Alt+Shift+G"
-          aria-label="חסר לי כאן"
-          title="חסר לי כאן (Alt+Shift+G)"
-          className={cn(
-            'group motion-press pointer-events-auto inline-flex h-ctl items-center gap-0 overflow-hidden rounded-full border border-bd bg-glass px-2.5 text-sm font-semibold text-t1 shadow-2',
-            'backdrop-blur-glass transition-[gap,background-color] hover:gap-2 hover:bg-s2 focus-visible:gap-2 active:scale-(--press-scale)',
-          )}
-        >
-          <NotebookPen className="size-4 shrink-0 text-pri-ink" aria-hidden="true" />
-          <span aria-hidden="true" className="max-w-0 whitespace-nowrap opacity-0 transition-[max-width,opacity] group-hover:max-w-32 group-hover:opacity-100 group-focus-visible:max-w-32 group-focus-visible:opacity-100">חסר לי כאן</span>
-        </button>
-      </div>}
+      {!hideFab && (
+        <Suspense fallback={null}>
+          <GapFab onOpen={() => openWith({}, window.getSelection())} />
+        </Suspense>
+      )}
 
       {pill && !open && (
         <button

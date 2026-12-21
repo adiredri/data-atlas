@@ -11,12 +11,19 @@ import { kindItem } from '@/ui/kindTile';
 import { MapRail, type MapStop } from './MapRail';
 import type { ProgressState } from './progress';
 
-/** The topics of the path's filter bar: the core path and the three academies (SQL m20-25, Python m30-35, Git m50). */
+/** The topics of the path's filter bar: the core path and the three academies (a module belongs to one by its `academy` field). */
 export type Topic = 'all' | 'sql' | 'python' | 'git';
-export const TOPIC_MODULES: Record<Exclude<Topic, 'all'>, RegExp> = { sql: /^m2[0-5]$/, python: /^m3[0-5]$/, git: /^m50$/ };
 export const TOPIC_LABEL: Record<Topic, string> = { all: 'הכול', sql: 'SQL', python: 'Python', git: 'Git' };
 const ACADEMY_NAME: Record<Exclude<Topic, 'all'>, string> = { sql: 'אקדמיית SQL', python: 'אקדמיית Python', git: 'אקדמיית Git' };
 const ARENA_QUERY: Record<Exclude<Topic, 'all'>, string> = { sql: '', python: '?l=py', git: '?l=git' };
+
+/** The arena link of a chapter: its language and, in the SQL and Python academies, the chapter; `go=1` opens the first open exercise at once. */
+function arenaHref(topic: Exclude<Topic, 'all'>, chapter: PathModule): string {
+  const q = new URLSearchParams(ARENA_QUERY[topic]);
+  if (chapter.academy === topic && topic !== 'git') q.set('m', chapter.id);
+  q.set('go', '1');
+  return `/arena?${q.toString()}`;
+}
 
 /** The "תחום" field of the path's filter bar: one segmented switch between the core map and an academy. */
 export function TopicField({ value, onChange }: { value: Topic; onChange: (t: Topic) => void }) {
@@ -47,7 +54,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
   const chapters: PathModule[] = useMemo(
     () =>
       modules
-        .filter((m) => TOPIC_MODULES[topic].test(m.id))
+        .filter((m) => m.academy === topic)
         .sort((a, b) => a.order - b.order)
         .map((m) => ({
           id: m.id,
@@ -56,6 +63,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
           title_he: m.title_he,
           title_en: m.title_en,
           summary: m.summary,
+          academy: m.academy,
           built: true,
           order: m.order,
           lessons: m.lesson_index,
@@ -155,7 +163,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
               </Button>
             </AppLink>
           )}
-          <AppLink to={`/arena${ARENA_QUERY[topic]}`} className="no-underline">
+          <AppLink to={arenaHref(topic, sel)} className="no-underline">
             <Button variant="outline" tabIndex={-1} icon={<Target className="size-4" aria-hidden="true" />}>
               לתרגילים בזירה
             </Button>

@@ -1,7 +1,8 @@
 import { BookOpenText, Contrast, Eye, Link2, Monitor, Moon, Move, RotateCcw, Rows3, Sun, Type } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { AppLink, Button } from '@/ui';
+import { AppLink, Button, useDevice } from '@/ui';
 import { Choice } from './Choice';
+import { resetFabPos, useSavedFabPos } from './fabPosition';
 import { isDefaultPrefs, type ThemeChoice } from './prefs';
 import { TextSize } from './TextSize';
 import { resetPrefs, setPref, usePrefs } from './store';
@@ -25,6 +26,8 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 /** All appearance and accessibility choices. Every change applies immediately and is saved on the device and the account. */
 export function PrefsForm({ onNavigate, inPage = false }: { onNavigate?: () => void; /** on the profile and settings page itself the link to that page is left out */ inPage?: boolean }) {
   const p = usePrefs();
+  const fabMoved = useSavedFabPos() !== null;
+  const desktop = useDevice() === 'desktop';
   return (
     <div className="grid gap-5">
       <Group title="ערכת נושא">
@@ -51,6 +54,17 @@ export function PrefsForm({ onNavigate, inPage = false }: { onNavigate?: () => v
           <Toggle icon={<Link2 />} label="הדגשת קישורים וטבעת פוקוס עבה" hint="קישורים עם קו תחתון, והמקום בו אתה נמצא במקלדת בולט" checked={p.links === 'strong'} onCheckedChange={(v) => setPref('links', v ? 'strong' : 'normal')} />
         </div>
       </Group>
+
+      {desktop && (
+        <Group title="הכפתור הצף">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="m-0 min-w-0 flex-1 text-sm text-t2">«חסר לי כאן» נגרר לכל קצה מסך (או עם מקשי החיצים כשהוא בפוקוס) והמיקום נשמר במכשיר הזה.</p>
+            <Button variant="secondary" icon={<RotateCcw className="size-4" />} onClick={resetFabPos} disabled={!fabMoved}>
+              איפוס מיקום
+            </Button>
+          </div>
+        </Group>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Button variant="secondary" icon={<RotateCcw className="size-4" />} onClick={resetPrefs} disabled={isDefaultPrefs(p)}>

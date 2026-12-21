@@ -1,6 +1,7 @@
 id: m37
 order: 117
 stage: processing
+academy: python
 coverage: theory
 title_he: 'ספריות דאטה מודרניות: Polars, PyArrow, DuckDB ו-delta-rs'
 title_en: 'Modern data libraries: Polars, PyArrow, DuckDB and delta-rs'

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**טלי רגב** (FinOps) זיהתה שאשכול ה-Spark של צוות המודלים רץ 24/7 כבר שמונה חודשים. **איתן קורן** (מהנדס פלטפורמה) אישר שהעומס יציב, והיא הציעה הזמנה לשנה בהנחה, אבל רק על חצי מהמכונות כדי להשאיר גמישות.'
+example_cast:
+- tali-regev
+- eitan-koren

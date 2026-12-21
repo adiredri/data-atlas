@@ -1,0 +1,33 @@
+id: employee-vs-contractor
+en: Employee versus contractor
+he: שכיר מול עצמאי
+kind: term
+domains:
+- hi-tech-career
+- leadership
+tier: 2
+icon: null
+aliases:
+- freelancer
+- contractor
+- independent contractor
+- עצמאי
+- פרילנסר
+short: שכיר מקבל משכורת וזכויות סוציאליות מהמעסיק, ומתחת לניהול שלו. עצמאי מוציא חשבונית, נושא בעצמו במסים ובהפרשות, וקובע בעצמו איך לעבוד. הבחנה בין השניים נקבעת לפי יחסי העבודה בפועל ולא רק לפי הכתוב בחוזה.
+long: null
+example: '**אורלי שרעבי** (מנהלת תוכניות) הציעה להעסיק פרילנסר לפרויקט של חודשיים. **הילה פרץ** (משאבי אנוש) הסבירה שאם הוא יעבוד בשעות קבועות, תחת ניהול של **נדב אשל** (מנהל הנדסה), ייתכן שייחשב בפועל לעובד, ולכן ההסכם נבדק מראש מול **שירה אלון** (יועצת משפטית).'
+example_cast:
+- orly-sharabi
+- hila-peretz
+- nadav-eshel
+- shira-alon
+lessons:
+- m40-l6
+see:
+- employer-cost
+- offer-letter
+- ip-assignment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

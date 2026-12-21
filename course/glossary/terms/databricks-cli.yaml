@@ -17,3 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בריצת לילה שנכשלה **דניאל עופר** (DevOps) פתח terminal והריץ `databricks jobs list` כדי לראות איזה job נתקע. **איתן קורן** (מהנדס פלטפורמה) משתמש באותו כלי גם בפריסות, כך שאין הבדל בין מה שרואים בטרמינל למה שה-CI עושה.
+example_cast:
+- eitan-koren
+- daniel-ofer

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) מיזגה את `main` לענף שלה וקיבלה קונפליקט בקובץ תצורה. **רעות אלפסי** (Tech lead) הסבירה שבמיזוג `ours` הוא הענף שהיא עומדת עליו ו-`theirs` הוא `main`, ולכן בחרה לקחת את `theirs` לשורה אחת.'
+example_cast:
+- hadas-levin
+- reut-alfasi

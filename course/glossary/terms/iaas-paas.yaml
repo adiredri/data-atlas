@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**תמר גולדמן** (CTO) שאלה מי אחראי על עדכוני מערכת ההפעלה בכל חלק בארכיטקטורה. **איתן קורן** (מהנדס פלטפורמה) ענה: ב-VM זו אחריותו, ב-Databricks כ-PaaS זו אחריות הספק, ובמערכת הכספים ב-SaaS היא של ספק הכספים.'
+example_cast:
+- tamar-goldman
+- eitan-koren

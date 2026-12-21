@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עדי וקנין** (מהנדס אבטחה) שם לב שמישהו פתח ידנית בפורטל גישה ציבורית ל-Storage Account. `terraform plan` ש-**איתן קורן** (מהנדס פלטפורמה) הריץ למחרת הראה סטייה בין הקוד לבין המצב בפועל, והגישה נסגרה דרך הקוד ולא בפורטל.'
+example_cast:
+- eitan-koren
+- adi-vaknin
