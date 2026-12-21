@@ -146,6 +146,7 @@ export interface LessonIndexItem {
 export interface ModuleDoc {
   id: string;
   order: number;
+  academy?: 'sql' | 'python' | 'git';
   title_he: string;
   title_en: string;
   summary: string;

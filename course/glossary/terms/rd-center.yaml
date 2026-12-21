@@ -1,0 +1,27 @@
+id: rd-center
+en: R&D center
+he: מרכז פיתוח
+kind: term
+domains:
+- hi-tech-career
+- business
+tier: 2
+icon: null
+aliases:
+- development center
+- rnd center
+short: אתר פיתוח שחברה בינלאומית מפעילה בישראל, בדרך כלל כדי לגייס מהנדסים מקומיים. הוא יכול להיות קטן או ענק, והתפקידים בו קרובים לפיתוח אך הניהול והמוצר לעיתים יושבים בחו"ל.
+long: null
+example: מועמד לתפקיד מהנדס דאטה השווה בין חברה ישראלית לבין מרכז פיתוח של תאגיד. **הילה פרץ** (משאבי אנוש) הסבירה לו שבמרכז פיתוח המוצר נקבע לעיתים במטה בחו"ל, ושכדאי לשאול כמה החלטות מקבל הצוות המקומי בעצמו.
+example_cast:
+- hila-peretz
+lessons:
+- m40-l1
+see:
+- big-tech
+- innovation-authority
+- vp-rnd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

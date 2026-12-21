@@ -186,11 +186,26 @@ def build_modules(c: Content) -> list[dict]:
     return mods
 
 
+def _cast(c: Content, ids: list[str]) -> list[dict]:
+    """The people of a term's example as the term sheet shows them: name and Hebrew role title."""
+    people = {p["id"]: p for p in (c.org_people.data if c.org_people else [])}
+    out = []
+    for pid in ids:
+        p = people.get(pid)
+        if p:
+            role = c.org_roles.get(p["role"])
+            out.append({"id": pid, "name": p["name_he"], "role": (role.data.get("he") if role else None) or p["role"]})
+    return out
+
+
 def build_glossary(c: Content, sha: str) -> tuple[list[dict], list[dict]]:
     terms, library = [], []
     for tid in sorted(c.terms):
         d = c.terms[tid].data
-        terms.append({**d, "has_long": bool(d.get("long"))})
+        item = {**d, "has_long": bool(d.get("long"))}
+        if d.get("example_cast"):
+            item["example_people"] = _cast(c, d["example_cast"])
+        terms.append(item)
         if d.get("long"):
             md = (c.root / d["long"]).read_text(encoding="utf8")
             library.append({"id": tid, "html": render_markdown(md, _ctx(c, None, sha))})

@@ -1,0 +1,25 @@
+id: down-round
+en: Down round
+he: סבב במחיר נמוך
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 3
+icon: null
+aliases: []
+short: סבב גיוס שבו שווי החברה נמוך מהשווי בסבב הקודם. זה קורה כשהצמיחה איטית מהצפוי או כשהשוק מתקרר, ופוגע במחירי המימוש של אופציות שהוענקו קודם.
+long: null
+example: בתרחיש תכנון לקראת סבב הגיוס הבא הציגה **נועה שפירא** (סמנכ"לית כספים) מצב שבו הצמיחה מתעכבת והסבב נסגר ב-20% פחות מהקודם. בוועדת ההיגוי סיכמו מראש איך מסבירים לעובדים שאופציות שהוענקו בשנה שעברה שוות פחות, ו**אדיר** (מנכ"ל) ביקש להציג את זה כבר בישיבת הכל-עובדים הבאה.
+example_cast:
+- noa-shapira
+- adir
+lessons: []
+see:
+- funding-round
+- startup
+- burn-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

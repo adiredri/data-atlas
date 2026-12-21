@@ -8,20 +8,18 @@ import { loadModules, loadSqlProblems, type ModuleDoc } from '../arena/content';
 import { useAsync } from '../arena/useAsync';
 import { useProgress } from '../arena/progress';
 import type { ArenaSummary } from '../arena/problem';
+import type { Academy } from '../lesson/types';
 
 /** From 1024px the academy is a window-tall side menu (chapters, lessons) beside the chapter's containers; below it each chapter opens in place. */
 const MASTER_DETAIL = '(min-width: 64rem)';
-
-/** The six SQL levels are modules m20 to m25 of the content. */
-export const SQL_MODULE = /^m2[0-5]$/;
 
 /** What differs between the academies that share this page (SQL, Python). */
 export interface AcademyConfig {
   id: string;
   title: string;
   intro: string;
-  /** which modules belong to the academy */
-  modules: RegExp;
+  /** the academy's modules are the ones whose module.yaml says `academy: <this>` */
+  academy: Academy;
   loadProblems: () => Promise<ArenaSummary[]>;
   /** the arena's language switch value for the "all problems" link */
   arenaQuery: string;
@@ -34,7 +32,7 @@ export const SQL_ACADEMY: AcademyConfig = {
   id: 'sql',
   title: 'אקדמיית SQL',
   intro: 'מ-SELECT ראשון ועד רמת Data Engineer, בשש רמות. כל שיעור מסביר רעיון אחד על הטבלאות של פרויקט העמלות, ונותן תרגילים שנבדקים אוטומטית.',
-  modules: SQL_MODULE,
+  academy: 'sql',
   loadProblems: loadSqlProblems,
   arenaQuery: '',
   unit: 'רמה',
@@ -50,7 +48,7 @@ export function shortTitle(t: string): string {
 async function loadAcademy(cfg: AcademyConfig): Promise<{ modules: ModuleDoc[]; problems: ArenaSummary[] }> {
   const [modules, problems] = await Promise.all([loadModules(), cfg.loadProblems().catch(() => [] as ArenaSummary[])]);
   return {
-    modules: modules.filter((m) => cfg.modules.test(m.id)).sort((a, b) => a.order - b.order),
+    modules: modules.filter((m) => m.academy === cfg.academy).sort((a, b) => a.order - b.order),
     problems,
   };
 }

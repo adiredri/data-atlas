@@ -1,0 +1,28 @@
+id: referral-bonus
+en: Referral bonus
+he: בונוס גיוס חבר
+kind: term
+domains:
+- hi-tech-career
+- business
+tier: 2
+icon: null
+aliases:
+- employee referral
+- referral
+short: בונוס לעובד שהמליץ על מועמד שגויס ונשאר זמן מינימלי בחברה. הדרך הזולה והנפוצה ביותר לקבל מועמדים טובים בהייטק.
+long: null
+example: '**מתן ברק** (מהנדס דאטה) המליץ על חבר לתפקיד מהנדס דאטה. אחרי שהחבר עבר את סבב הראיונות וסיים שלושה חודשים בחברה, **הילה פרץ** (משאבי אנוש) שילמה למתן בונוס הפניה של 10,000 ₪ לפי נוהל החברה.'
+example_cast:
+- matan-barak
+- hila-peretz
+lessons:
+- m18-l4
+see:
+- hiring-loop
+- recruitment-agency
+- hiring-plan
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,6 +1,7 @@
 id: m24
 order: 104
 stage: serving
+academy: sql
 coverage: part
 title_he: 'אקדמיית SQL, רמה 5: ביצועים ובקנה מידה'
 title_en: 'SQL Academy, level 5: performance and scale'
