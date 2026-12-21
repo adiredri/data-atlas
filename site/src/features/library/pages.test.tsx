@@ -150,6 +150,25 @@ describe('TermPage', () => {
     expect(await screen.findByRole('link', { name: 'איך דימנשן זוכר את העבר' })).toHaveAttribute('href', '/lesson/m05-l3');
   });
 
+  it('draws a labelled example with its cast, and nothing for an entry without one', async () => {
+    const withExample: GlossaryTerm = {
+      ...TERMS[1]!,
+      example: 'בסטנד-אפ הראה **מתן ברק** שה-`dim_agent` מכילה שתי שורות לסוכן אחד.',
+      example_people: [{ id: 'matan-barak', name: 'מתן ברק', role: 'מהנדס/ת דאטה' }],
+    };
+    vi.mocked(data.loadTerm).mockImplementation(async (id) => (id === 'orchestration' ? withExample : TERMS.find((t) => t.id === id)));
+    const { unmount } = render(<Wrap path="/term/orchestration"><LibraryRoute params={{ id: 'orchestration' }} /></Wrap>);
+    const box = await screen.findByRole('region', { name: 'דוגמה מהארגון' });
+    expect(within(box).getByText('מתן ברק', { selector: 'strong *, strong' })).toBeInTheDocument();
+    expect(within(box).getByText('dim_agent', { selector: 'code' })).toBeInTheDocument();
+    expect(within(box).getByRole('list', { name: 'מי בדוגמה' })).toHaveTextContent('מתן ברק · מהנדס/ת דאטה');
+    unmount();
+
+    render(<Wrap path="/term/delta-lake"><LibraryRoute params={{ id: 'delta-lake' }} /></Wrap>);
+    await screen.findByRole('heading', { level: 1, name: /Delta Lake/ });
+    expect(screen.queryByRole('region', { name: 'דוגמה מהארגון' })).toBeNull();
+  });
+
   it('shows a friendly message for an entry that does not exist', async () => {
     render(<Wrap path="/term/nope"><LibraryRoute params={{ id: 'nope' }} /></Wrap>);
     expect(await screen.findByText('הערך הזה לא נמצא במילון')).toBeInTheDocument();

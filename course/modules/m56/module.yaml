@@ -1,6 +1,7 @@
 id: m56
 order: 132
 stage: entry
+academy: git
 coverage: theory
 title_he: Git מתקדם ופנימי
 title_en: Advanced and internal Git

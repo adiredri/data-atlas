@@ -1,6 +1,7 @@
 id: m30
 order: 110
 stage: processing
+academy: python
 coverage: part
 title_he: בסיס השפה
 title_en: Python basics

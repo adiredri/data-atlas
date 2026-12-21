@@ -1,6 +1,7 @@
 id: m36
 order: 116
 stage: processing
+academy: python
 coverage: theory
 title_he: 'NumPy: מערכים וחישוב וקטורי'
 title_en: 'NumPy: arrays and vectorised computing'
