@@ -28,6 +28,11 @@ export interface LessonState {
   revealed?: boolean;
   /** rubric items the learner ticked */
   rubric?: number[];
+  /**
+   * When the learner last reset this lesson or took back its completion. Devices merge by union, so this is the tombstone that stops an
+   * older copy (another device, the account) from bringing a completion back: see mergeLessonState.
+   */
+  resetAt?: string;
 }
 
 export interface ProgressState {
@@ -71,6 +76,17 @@ function announce(type: ProgressEventType, lesson: string, data?: Record<string,
   window.dispatchEvent(new CustomEvent('atlas:progress', { detail }));
 }
 
+export interface ResetSnapshot {
+  at: string;
+  before: Record<string, LessonState>;
+}
+
+/** Tells the account layer which completed lessons were taken back (it removes them from the queue and from the server). */
+function announceReset(lessons: string[]) {
+  if (typeof window === 'undefined' || lessons.length === 0) return;
+  window.dispatchEvent(new CustomEvent('atlas:progress-reset', { detail: { lessons } }));
+}
+
 export const progress = {
   get: () => state,
   subscribe(l: () => void) {
@@ -107,10 +123,54 @@ export const progress = {
     this.patch(id, { completed: new Date().toISOString() });
     announce('lesson_completed', id);
   },
-  uncomplete(id: string) {
-    const rest = { ...this.lesson(id) };
-    delete rest.completed;
-    commit({ ...state, lessons: { ...state.lessons, [id]: rest } });
+  /** Takes back the "completed" mark of one lesson; the position and the answers stay. */
+  uncomplete(id: string): ResetSnapshot {
+    return this.resetLessons([id], 'completion');
+  },
+  /**
+   * The ONLY ways a lesson becomes completed are `complete()` (the learner pressed "mark as done") and `restore()` (the learner pressed
+   * undo after a reset). Opening a lesson, scrolling, answering, or moving between parts never calls either.
+   *
+   * Resets: `mode 'all'` starts the lessons over (position, answers, mark), `'completion'` only removes the mark. Returns what was
+   * there, so the caller can offer undo. Lessons that had nothing are skipped. The account is told through `atlas:progress-reset`.
+   */
+  resetLessons(ids: readonly string[], mode: 'all' | 'completion' = 'all'): ResetSnapshot {
+    const at = new Date().toISOString();
+    const before: Record<string, LessonState> = {};
+    const lessons = { ...state.lessons };
+    for (const id of new Set(ids)) {
+      const cur = lessons[id];
+      if (!cur) continue;
+      if (mode === 'completion' && !cur.completed) continue;
+      before[id] = cur;
+      if (mode === 'all') lessons[id] = { reached: 0, resetAt: at };
+      else {
+        const rest = { ...cur, resetAt: at };
+        delete rest.completed;
+        lessons[id] = rest;
+      }
+    }
+    const touched = Object.keys(before);
+    if (touched.length === 0) return { at, before };
+    commit({ ...state, lessons });
+    announceReset(touched.filter((id) => before[id]?.completed));
+    return { at, before };
+  },
+  /** Undo of a reset: the lessons come back as they were. Completed ones count as completed now, and the account hears about it. */
+  restore(snap: ResetSnapshot) {
+    const now = new Date().toISOString();
+    const lessons = { ...state.lessons };
+    const back: string[] = [];
+    for (const [id, was] of Object.entries(snap.before)) {
+      const next: LessonState = { ...was, resetAt: snap.at };
+      if (was.completed) {
+        next.completed = now;
+        back.push(id);
+      }
+      lessons[id] = next;
+    }
+    commit({ ...state, lessons });
+    for (const id of back) announce('lesson_completed', id);
   },
   bug(id: string, picked: number[], solved: boolean) {
     this.patch(id, { bug: { picked, solved } });
