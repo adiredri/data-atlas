@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) הציע סוכן ש-Anthropic מריצה כשירות, עם ארגז חול בענן, לבדיקת PR-ים. **איתן קורן** (מהנדס פלטפורמה) שאל איזה גישה יהיו לו לרשת ולסודות, ו-**יעל דיין** (מנהלת אבטחת המידע) דרשה להגדיר את זה במפורש לפני כל אישור.'
+example_cast:
+- ori-segev
+- eitan-koren
+- yael-dayan

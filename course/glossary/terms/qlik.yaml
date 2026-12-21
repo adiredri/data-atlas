@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: צוות הביקורת של **יורם אליהו** (מבקר פנים) עובד ב-Qlik. **גיל נחום** (מפתח BI) חיבר אותו לתצוגות של `commissions_serving` כדי שהמבקרים לא יעבדו מהעתק, ושהמסכות על עמודות רגישות ימשיכו לחול.
+example_cast:
+- yoram-eliyahu
+- gil-nahum

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רעות אלפסי** (מובילה טכנית) יצרה קובץ כללים לתיקיית `sql/` על קונבנציות SQL, שנטען רק כשהסוכן עורך קובץ שנמצא מתחת ל-`sql/`. **נגה ששון** (מהנדסת אנליטיקה) ראתה שעבודה על קוד Python כבר לא נושאת את הכללים האלה, והסוכן קיבל פחות הקשר מיותר.'
+example_cast:
+- reut-alfasi
+- noga-sasson

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שני אזולאי** (Data Steward) ו-**קרן חזן** (חשבת עמלות) כתבו 60 שאלות על כללי העמלות, ולכל אחת צירפו את התשובה הנכונה והמקור, למשל ש-renewal משלם 50 אחוזים משיעור שנה ראשונה. הסט רץ בכל שינוי בעוזר, ורק כך אפשר לדעת אם גרסה חדשה באמת טובה יותר.'
+example_cast:
+- shani-azulay
+- keren-hazan

@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יונתן רוזן** (אנליסט נתונים) הגיע ממקום שבו עבדו ב-Tableau. **גיל נחום** (מפתח BI) הראה לו שאותה שאילתה מ-`sql/dashboard` אפשר לחבר גם אליו, אבל בארגון הדוחות הקיימים נבנו בכלי אחר.'
+example_cast:
+- yonatan-rosen
+- gil-nahum

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) מריץ את סשני Claude Code בארגז חול שמגביל אותם לתיקיית הריפו ולכמה דומיינים, ואינו מאפשר קריאת מפתחות ב-`~/.ssh`. **עדי וקנין** (מהנדס אבטחה) הדגיש שזו הגנה שאינה תלויה בכך שהמודל מציית.'
+example_cast:
+- eitan-koren
+- adi-vaknin

@@ -22,3 +22,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) המיר כל סעיף ב-ADR-ים לווקטור. כששאל “למה לא מסכות ברמת טבלה” המערכת החזירה את ADR 0010 על `row filters` ו-`column masks`, אף שאף מילה בשאלה לא הופיעה בו כמו שהיא.'
+example_cast:
+- ori-segev

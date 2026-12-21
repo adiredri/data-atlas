@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**מיכל רון** (מנהלת מוצר) רצתה שסוכן יראה את מגמת העמלות שלו בתוך הפורטל ולא יעבור לכלי BI נפרד. **ברק יוסף** (מהנדס Frontend) הטמיע את התרשים, ו-**יעל דיין** (מנהלת אבטחת המידע) התנתה את האישור בכך שהסינון לפי מזהה הסוכן נעשה בשרת ולא בדפדפן.'
+example_cast:
+- michal-ron
+- barak-yosef
+- yael-dayan

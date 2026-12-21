@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) תכנן להפעיל את מודל הסיכון כשירות עם גרסאות, כך ש-**קרן חזן** (חשבת עמלות) תוכל לשאול מסוכן ספציפי בזמן שיחה. הוא רשם בסקירה שצריך גם קנה מידה וניטור, ושהסביבה היום היא Free Edition, ולכן זה נשאר תכנון.'
+example_cast:
+- shai-cohen
+- keren-hazan

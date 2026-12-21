@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בתדריך לשלושה סשנים קבעה **רעות אלפסי** (מובילה טכנית) שסשן אחד אחראי על `src/commissions_pipeline/aggregations/`, שני על `tests/`, והשלישי על התיעוד. **הדס לוין** (מהנדסת דאטה) שמה לב שבשבוע הראשון בלי ההפרדה שני סשנים ערכו את אותו קובץ, והיה צריך לפתור התנגשות ידנית.
+example_cast:
+- reut-alfasi
+- hadas-levin

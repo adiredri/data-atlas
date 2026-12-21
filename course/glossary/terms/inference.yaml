@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) מדד שהסקה של דירוג הסיכון ל-5,000 סוכנים לוקחת 40 שניות. **טלי רגב** (FinOps) שאלה כמה זה עולה לכל הרצה, והוא ענה שבהסקה המחיר נקבע לפי גודל המודל ומספר הקריאות, ולא לפי האימון שכבר נעשה.'
+example_cast:
+- shai-cohen
+- tali-regev
