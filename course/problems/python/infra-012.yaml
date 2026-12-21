@@ -1,0 +1,79 @@
+id: infra-012
+lang: python
+title_he: כיבוד Retry-After אחרי 429
+difficulty: hard
+topics:
+- rate-limiting
+- http-status-code
+- httpx
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  import httpx
+
+  attempts = []
+  slept = []
+
+
+  def handler(request: httpx.Request) -> httpx.Response:
+      attempts.append(1)
+      if len(attempts) == 1:
+          return httpx.Response(429, headers={"Retry-After": "2"})
+      if len(attempts) == 2:
+          return httpx.Response(429, headers={"Retry-After": "1"})
+      return httpx.Response(200, json={"items": ["P-001"]})
+
+
+  client = httpx.Client(transport=httpx.MockTransport(handler), base_url="https://api.example.test")
+starter: |
+  def get_json(client, url, sleep, max_attempts=5):
+      # אם מגיע 429, ממתינים Retry-After שניות (sleep) ומנסים שוב
+      ...
+python_epilogue: |
+  data = get_json(client, "/payments", sleep=slept.append)
+  result = {"ok": data == {"items": ["P-001"]}, "attempts": len(attempts), "slept_seconds": sum(slept)}
+prompt: כתבו `get_json(client, url, sleep, max_attempts=5)`. כשהתשובה היא `429`, קראו את הכותרת `Retry-After`
+  (מספר שניות), המתינו כך עם `sleep(שניות)`, ונסו שוב עד `max_attempts` ניסיונות. סטטוס אחר שאינו הצלחה
+  צריך להיזרק מיד עם `raise_for_status()`. אחרי ניסיונות מוצו בלי הצלחה זרקו `RuntimeError`.
+hints:
+- 'בכל סיבוב: `resp = client.get(url)`, ואם `resp.status_code == 429` עוברים לטיפול בהמתנה.'
+- '`float(resp.headers["Retry-After"])` נותן את מספר השניות. קראו ל-`sleep` שהתקבל כפרמטר ולא ל-`time.sleep`.'
+- בכל מקרה אחר קראו ל-`resp.raise_for_status()` ואז `return resp.json()`.
+solution: |
+  def get_json(client, url, sleep, max_attempts=5):
+      for attempt in range(1, max_attempts + 1):
+          resp = client.get(url)
+          if resp.status_code == 429:
+              if attempt == max_attempts:
+                  break
+              sleep(float(resp.headers.get("Retry-After", "1")))
+              continue
+          resp.raise_for_status()
+          return resp.json()
+      raise RuntimeError("rate limited: gave up")
+expected:
+  columns:
+  - ok
+  - attempts
+  - slept_seconds
+  rows:
+  - - true
+    - 3
+    - 3.0
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: '`429 Too Many Requests` הוא סימן שהשרת מבקש להאט, והכותרת `Retry-After` אומרת בדיוק כמה.
+  לכבד אותה עדיף על ניחוש של backoff, וגם מונע מאה לקוחות מלחזור ברגע אחד. `sleep` מגיע כפרמטר כדי שאפשר
+  יהיה לבדוק את הקוד בלי להמתין באמת: כאן ההמתנות הן 2 ועוד 1 שניות. שגיאות אחרות (למשל 404 או 400) לא
+  נבלעות בלולאה, כי ניסיון חוזר לא יתקן אותן.'
+interviewer_checks: 'בודקים שהמועמד קורא את `Retry-After`, מגביל מספר ניסיונות, ולא מנסה שוב על שגיאות
+  קבועות. בונוס: מזכיר ש-`Retry-After` יכול להיות גם תאריך HTTP.'
+lessons:
+- m38-l4
+- m38-l5
+verified: '2026-12-21'
+status: ready
