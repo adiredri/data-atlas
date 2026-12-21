@@ -10,7 +10,7 @@ aliases:
 - bucketBy
 - bucketed table
 short: חלוקה קבועה של שורות למספר ידוע של דליים לפי גיבוב של עמודה, כדי לחסוך shuffle ב-join חוזר. טכניקה
-  של טבלאות Spark ו-Hive, ובטבלאות Delta ב-Databricks ההמלצה היא liquid clustering.
+  של טבלאות Spark ו-Hive, ולא של Delta. שם הכלי המקביל ב-Databricks הוא liquid clustering.
 long: null
 example: '**מתן ברק** (מהנדס דאטה) הציע bucketing לפי `agent_id` כדי לזרז join חוזר
   בדוח הסוכנים. **ליאת בן־דוד** (ארכיטקטית דאטה) רשמה ב-ADR שבטבלאות Delta בפרויקט

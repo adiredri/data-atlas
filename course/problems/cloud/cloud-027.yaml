@@ -1,6 +1,6 @@
 id: cloud-027
 lang: cloud
-title_he: שינוי אזור מחליף את חשבון האחסון
+title_he: שינוי אזור של חשבון אחסון קיים
 difficulty: medium
 topics:
 - bicep
@@ -11,9 +11,9 @@ roles:
 - engineer
 - platform
 - architect
-prompt: ביקשו לעבור לאחסון עמיד גיאוגרפית (`Standard_GRS`), ובמקביל מישהו "תיקן" את האזור ל-`northeurope`. ה-what-if מראה החלפה של חשבון האחסון, וכל הנתונים שבו יאבדו. השאירו את האזור במקומו (`westeurope`) ושנו רק את סוג ההעתקה, כך שהתוכנית תהיה שינוי במקום.
+prompt: ביקשו לעבור לאחסון עמיד גיאוגרפית (`Standard_GRS`), ובמקביל מישהו "תיקן" את האזור ל-`northeurope`. הבדיקה מתריעה ש-Azure ידחה את הפריסה, כי חשבון קיים לא עובר אזור. השאירו את האזור במקומו (`westeurope`) ושנו רק את סוג ההעתקה, כך שהתוכנית תהיה שינוי במקום.
 hints:
-- שינוי של `location` מחייב מחיקה ויצירה מחדש, כי אי אפשר להעביר משאב בין אזורים.
+- אי אפשר לשנות `location` של חשבון קיים. Azure מחזיר שגיאה, ולא מוחק ויוצר מחדש.
 - החזירו את `location` ל-`westeurope`.
 - 'שנו את `sku.name` ל-`Standard_GRS`: זה שינוי במקום.'
 cloud_kind: iac
@@ -83,12 +83,10 @@ solution: |
     }
   }
 cloud_checks:
-- type: fact
-  path:
-  - plan
-  - replace
-  equals: 0
-  hint_he: התוכנית עדיין מחליפה את החשבון.
+- type: no_finding
+  rule: iac-azure-immutable
+  min_severity: info
+  hint_he: Azure עדיין ידחה את הפריסה בגלל שינוי האזור.
 - type: fact
   path:
   - plan
@@ -105,7 +103,7 @@ cloud_checks:
   attr: location
   equals: westeurope
   hint_he: האזור צריך להישאר westeurope.
-explanation: 'מה שניתן לשנות במקום ומה מחייב החלפה תלוי במשאב ובספק: אזור, שם וסוג חשבון כמעט תמיד מחליפים. תיעוד הספק אומר, ובסימולטור יש רק רשימה מצומצמת. הנוהג הבטוח: להריץ what-if בצינור ולדרוש אישור אנושי כשיש מחיקה.'
+explanation: 'כאן Bicep ו-Terraform נפרדים. Terraform יתכנן מחיקה ויצירה מחדש כששדה כמו האזור משתנה. Azure Resource Manager לא עושה את זה: שינוי אזור של חשבון קיים נדחה בשגיאה, ושם חדש יוצר חשבון שני ליד הישן. כדי לעבור אזור באמת יוצרים חשבון חדש בשם חדש, מעתיקים את הנתונים, מעבירים את הצרכנים ורק אז מוחקים את הישן. הנוהג הבטוח: להריץ what-if בצינור ולדרוש אישור אנושי.'
 lessons:
 - m78-l8
 - m77-l2

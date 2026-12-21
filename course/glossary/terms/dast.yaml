@@ -1,0 +1,26 @@
+id: dast
+en: Dynamic application security testing (DAST)
+he: בדיקת אבטחה דינמית
+kind: term
+domains:
+- security
+tier: 3
+icon: null
+aliases:
+- dynamic scanning
+- בדיקה דינמית
+short: בדיקת מערכת רצה מבחוץ, בשליחת בקשות, כדי למצוא חולשות שמופיעות רק בזמן ריצה.
+long: null
+lessons:
+- m79-l6
+see:
+- sast
+- devsecops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני עלייה של פורטל הסוכנים הריץ **איתי שלום** (אנליסט אבטחת מידע) בדיקה דינמית מול סביבת test ומצא כותרת אבטחה חסרה. **ברק יוסף** (מהנדס Frontend) תיקן אותה לפני הפריסה.
+example_cast:
+- itay-shalom
+- barak-yosef

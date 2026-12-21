@@ -1,0 +1,28 @@
+id: vp-delivery
+en: VP delivery
+he: סגן נשיא לביצוע ומסירה
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל ביצוע
+- VP PMO
+short: 'אחראי שפרויקטים מסתיימים: PMO, מנהלי תוכניות ותהליכי מסירה. מרכז לוח אחד של מה שהחברה מבטיחה להנהלה וללקוחות.'
+long: null
+lessons:
+- m72-l11
+see:
+- pmo
+- programme-management
+- coo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נטע גולן** (סגנית נשיא לביצוע) ראתה בלוח האחד שלושה פרויקטים שתלויים באותו מהנדס. היא ביקשה מ**אורלי שרעבי** (מנהלת תוכנית) להציג לוועדת ההיגוי שתי חלופות סדר, והוועדה דחתה את השלישי ברבעון.'
+example_cast:
+- neta-golan
+- orly-sharabi

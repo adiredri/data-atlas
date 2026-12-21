@@ -1,0 +1,28 @@
+id: audit-committee-chair
+en: Audit committee chair
+he: יושב ראש ועדת הביקורת
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- יושבת ראש ועדת הביקורת
+short: 'דירקטור שמוביל את ועדת הביקורת: מפקח על הדוחות הכספיים, הבקרות הפנימיות והביקורת. מבקר הפנים ורואה החשבון המבקר מדווחים אליו ישירות.'
+long: null
+lessons:
+- m72-l1
+see:
+- audit-committee
+- internal-audit
+- committee-chair
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עמוס רבינוביץ** (יושב ראש ועדת הביקורת) שאל בישיבת הוועדה למה נשארו 3 פערים פתוחים ב-`reconciliation_report` של החודש. **אבי טל** (חשב) הציג לכל פער בעלים ותאריך, ו**יורם אליהו** (מבקר פנים) קיבל משימה לבדוק את הראיות לפני הישיבה הבאה.'
+example_cast:
+- amos-rabinovich
+- avi-tal
+- yoram-eliyahu

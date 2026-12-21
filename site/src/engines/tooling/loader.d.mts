@@ -1,6 +1,6 @@
 export const TOOLING_MODULES: string[];
 export function toolingImports(code: string | null | undefined): string[];
-export function needsTimezones(code: string | null | undefined): boolean;
+export function needsTzdata(code: string | null | undefined): boolean;
 export function loadTooling(
   py: unknown,
   modules: string[],

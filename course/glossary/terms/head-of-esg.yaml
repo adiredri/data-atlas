@@ -1,0 +1,28 @@
+id: head-of-esg
+en: Head of ESG
+he: ראש תחום קיימות וממשל (ESG)
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- ראשת ESG
+- Head of Sustainability
+short: אחראי על דיווח וביצועי קיימות, חברה וממשל תאגידי. אוסף נתונים מכל הארגון לדוח שמשקיעים ורגולטורים קוראים.
+long: null
+lessons:
+- m72-l11
+see:
+- esg
+- cfo
+- cro
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מורית שלו** (ראשת ESG) ביקשה נתון על צריכת הענן לדוח השנתי. **טלי רגב** (FinOps) נתנה עלות ושימוש לפי תג, ואמרה בגלוי שאין להם נתון פליטות ישיר, ולכן בדוח נכתב שזו הערכה ומה שיטת החישוב.'
+example_cast:
+- morit-shalev
+- tali-regev

@@ -36,4 +36,5 @@ questions:
   hint: 'מציגים את הרשומה: מכירה, ביטול בתוך חלון 90 יום, חישוב ההחזר והסכום נטו, ואיך הוא יתאזן בתשלום הבא.'
 insurance: בחברת ביטוח שמוכרת דרך סוכנים כל טעות בעמלה פוגעת באמון ובשימור, ולכן הדוח לסוכן הוא מוצר בפני עצמו.
 repo_hint: 'בפרויקט: הטבלה `agent_commission_summary` והכללים ב-`governance/policies.py`.'
+term: vp-agency-distribution
 status: ready

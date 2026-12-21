@@ -96,7 +96,9 @@ export function analyzeCost(session: CloudSession): Analysis {
       findings.push(finding('cost-no-discount', 'medium', `ל-${raw.sku} אין תמחור ${pricing} במחירון`, { file: name, subject: raw.sku }));
     }
     const hours = typeof raw.hours === 'number' ? raw.hours : HOURS_PER_MONTH;
-    const amount = sku.unit === 'hour' ? hours : sku.unit === 'month' ? 1 : typeof raw.gb === 'number' ? raw.gb : typeof raw.million === 'number' ? raw.million : 0;
+    // a commitment is paid for every hour of the month, used or not
+    const committed = sku.discountable && (pricing === 'reserved-1y' || pricing === 'reserved-3y');
+    const amount = sku.unit === 'hour' ? (committed ? Math.max(hours, HOURS_PER_MONTH) : hours) : sku.unit === 'month' ? 1 : typeof raw.gb === 'number' ? raw.gb : typeof raw.million === 'number' ? raw.million : 0;
     const factor = sku.discountable && pricing !== 'on-demand' ? PRICING_FACTOR[pricing] : 1;
     const billable = Math.max(0, amount - (sku.free ?? 0));
     const monthly = round(billable * sku.price * factor * qty);

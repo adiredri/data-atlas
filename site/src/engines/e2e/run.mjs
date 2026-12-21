@@ -263,6 +263,11 @@ if (only.has('python')) {
     eq(r.error_he, null, r.error_raw ?? '');
     eq(r.table, { columns: ['agent', 'n'], rows: [['a', 1], ['b', 2]] });
   });
+  await test('python: named time zones work (tzdata is loaded on demand)', async () => {
+    const r = await evaluate(() => window.py.run('import pandas as pd\nstr(pd.Timestamp("2026-11-30T22:30:00Z").tz_convert("Asia/Jerusalem").date())'));
+    eq(r.error_he, null, r.error_raw ?? '');
+    eq(r.result, "'2026-12-01'");
+  });
   await test('python: files are visible to the code', async () => {
     const r = await evaluate(() => window.py.run('import pandas as pd\nint(pd.read_csv("pay.csv").n.sum())', { files: { 'pay.csv': 'agent,n\na,5\nb,7\n' } }));
     eq(r.error_he, null, r.error_raw ?? '');

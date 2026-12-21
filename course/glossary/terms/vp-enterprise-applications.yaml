@@ -1,0 +1,27 @@
+id: vp-enterprise-applications
+en: VP enterprise applications
+he: סגן נשיא למערכות ארגוניות
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל מערכות ארגוניות
+short: 'אחראי על מערכות הליבה העסקיות: ERP, CRM, מערכת העמלות ומערכת הפוליסות. מערכות המקור של הדאטה הן המשרד שלו.'
+long: null
+lessons:
+- m72-l11
+see:
+- erp
+- crm
+- cio
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילית שחם** (סגנית נשיא למערכות ארגוניות) תכננה להחליף את מערכת הפוליסות. **ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה ממנה 6 חודשי הרצה מקבילה, כדי שאפשר יהיה להשוות את טבלת הפוליסות הישנה לחדשה לפני שמכבים מקור.'
+example_cast:
+- hilit-shacham
+- liat-ben-david

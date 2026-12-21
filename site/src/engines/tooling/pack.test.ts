@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { prepareWheels, type WheelsConfig } from '../scripts/wheels.mjs';
-import { loadTooling, TOOLING_MODULES, needsTimezones, toolingImports } from './loader.mjs';
+import { loadTooling, needsTzdata, TOOLING_MODULES, toolingImports } from './loader.mjs';
 
 /**
  * Every lesson widget that imports a library from the tooling wheel pack (pandera, typer, structlog, tenacity,
@@ -55,10 +55,12 @@ describe('toolingImports', () => {
   });
 });
 
-describe('needsTimezones', () => {
-  it('sees the ways a snippet names a zone, and leaves ordinary code alone', () => {
-    for (const c of ['s.dt.tz_convert("Asia/Jerusalem")', 'from zoneinfo import ZoneInfo', "pd.Timestamp('2026-01-01', tz='UTC')"]) expect(needsTimezones(c)).toBe(true);
-    for (const c of ['import pandas as pd', 'path = "data/asia/x.csv"', 'hertz = 3', undefined]) expect(needsTimezones(c)).toBe(false);
+describe('needsTzdata', () => {
+  it('is true only for code that uses named time zones', () => {
+    expect(needsTzdata('from zoneinfo import ZoneInfo')).toBe(true);
+    expect(needsTzdata('s.dt.tz_convert("Asia/Jerusalem")')).toBe(true);
+    expect(needsTzdata('pd.Timestamp("2026-11-30", tz="Asia/Jerusalem")')).toBe(true);
+    expect(needsTzdata('import pandas as pd\npd.to_datetime(x, utc=True)')).toBe(false);
   });
 });
 
@@ -119,6 +121,17 @@ before`);
       expect(await py.runPythonAsync('import pandera.pandas as pa\nok = pa.DataFrameSchema is not None and "pyspark" in sys.modules\ndel sys.modules["pyspark"]\nok')).toBe(true);
     },
     60_000,
+  );
+
+  it(
+    'named time zones work once needsTzdata() loads the package (py-206)',
+    async () => {
+      const code = 'import pandas as pd\nstr(pd.Timestamp("2026-11-30T22:30:00Z").tz_convert("Asia/Jerusalem").date())';
+      await py.loadPackagesFromImports(code);
+      if (needsTzdata(code)) await py.loadPackage(['tzdata']);
+      expect(await py.runPythonAsync(code)).toBe('2026-12-01');
+    },
+    120_000,
   );
 
   for (const lesson of lessons) {

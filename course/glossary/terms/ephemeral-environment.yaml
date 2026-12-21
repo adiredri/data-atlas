@@ -1,0 +1,28 @@
+id: ephemeral-environment
+en: Ephemeral environment
+he: סביבה זמנית
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- ephemeral_environment
+- preview environment
+- סביבה ארעית
+short: סביבה שנוצרת אוטומטית לשינוי אחד, בדרך כלל ל-PR, ונמחקת בסגירתו.
+long: null
+lessons:
+- m79-l8
+see:
+- environment-promotion
+- deployment-pipeline
+- immutable-infrastructure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: שני מהנדסים חיכו לאותה סביבת test. **עינב להב** (Scrum master) העלתה את זה בסטנד-אפ, ו-**איתן קורן** (מהנדס פלטפורמה) הציע סביבה זמנית לכל PR עם סכמה בקידומת `pr_123` שנמחקת אחרי המיזוג.
+example_cast:
+- einav-lahav
+- eitan-koren

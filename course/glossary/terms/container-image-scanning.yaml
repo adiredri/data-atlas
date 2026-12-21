@@ -1,0 +1,28 @@
+id: container-image-scanning
+en: Container image scanning
+he: סריקת אימג'ים
+kind: term
+domains:
+- security
+- devops
+tier: 3
+icon: null
+aliases:
+- container_image_scanning
+- סריקת תמונות
+short: בדיקת החבילות והספריות שבתוך תמונת קונטיינר מול מאגרי חולשות, כולל תמונת הבסיס.
+long: null
+lessons:
+- m79-l6
+see:
+- docker-image
+- software-composition-analysis
+- sbom
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סריקה של התמונה שנבנית מ-`docker/Dockerfile` העלתה חולשה בחבילה מתמונת הבסיס. **דניאל עופר** (DevOps) בנה מחדש עם תמונה מעודכנת, ו-**עדי וקנין** (מהנדס אבטחה) סגר את הממצא.
+example_cast:
+- daniel-ofer
+- adi-vaknin

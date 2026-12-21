@@ -1,7 +1,7 @@
 - id: iq-cloud-01
   round: cloud
   level: 3
-  roles: [architect, platform, engineer, head]
+  roles: [architect, platform, engineer, head, ai_engineer]
   q: "איך הייתם ממפים את הארכיטקטורה של הפרויקט ל-Azure?"
   model_answer: "אחסון הקבצים ב-ADLS Gen2 עם מבנה לפי שכבות. קליטה בקבצים דרך Azure Data Factory או Auto Loader, ובזרם דרך Event Hubs. עיבוד ב-Databricks, והגשה ב-Databricks SQL או Fabric, בהתאם לצרכנים. אבטחה עם Entra ID, Key Vault לסודות ורשת פרטית. תשתית כ-Terraform, וניטור עלות עם תגיות. ההחלטה בין Databricks ל-Fabric נגזרת מכישורי הצוות ומהחוזים הקיימים."
   rubric:
@@ -40,7 +40,7 @@
 - id: iq-cloud-04
   round: cloud
   level: 3
-  roles: [ai_architect, architect, platform, head]
+  roles: [ai_architect, architect, platform, head, ai_engineer]
   q: "חברת ביטוח ישראלית רוצה להשתמש במודל שפה. איך בוחרים בין API של ספק, מודל מנוהל בענן ומודל שמתארח אצלנו?"
   model_answer: "מתחילים בדרישות: איזה מידע נשלח (PII, מידע רפואי), איפה מותר לעבד אותו (data residency ורגולציה), מה ה-latency והנפח, ומה התקציב. API של ספק מהיר להתחלה ובעל המודלים החזקים ביותר, אבל דורש הסכמי פרטיות וללא שימוש בנתונים לאימון. שירות מנוהל בענן של החברה מוסיף שליטה באזור, ברשת ובהרשאות. אירוח עצמי נותן שליטה מלאה במחיר של תפעול, GPU ואיכות נמוכה יותר בדרך כלל. מתכננים שכבת הפשטה כדי שאפשר יהיה להחליף ספק, ובודקים כל אפשרות מול אותו סט הערכה."
   rubric:
@@ -54,7 +54,7 @@
 - id: iq-cloud-05
   round: cloud
   level: 3
-  roles: [engineer, platform, architect]
+  roles: [engineer, platform, architect, ai_engineer]
   q: "מה ההבדל בין IaaS, PaaS ו-SaaS, ואיפה כל שירות נתונים מתמקם?"
   model_answer: "IaaS נותן מכונות ורשת ואתם מנהלים הכול מעליהן. PaaS נותן פלטפורמה מנוהלת (בסיס נתונים, Spark מנוהל) ואתם מנהלים נתונים וקוד. SaaS נותן יישום מוכן (Power BI, Fabric ברמה מסוימת). ככל שעולים בשכבות מקבלים פחות תפעול ופחות שליטה. בנתונים נוטים ל-PaaS כדי לחסוך תפעול, ומשאירים IaaS למקרים שבהם צריך שליטה."
   rubric: ["הגדרת שלוש הרמות", "דוגמה לכל רמה", "הפשרה בין תפעול לשליטה"]

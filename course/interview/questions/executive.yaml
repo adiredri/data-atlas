@@ -1,4 +1,4 @@
-# Interview round `executive` (m72: executive conversations): seed questions from R0, E1 extends the bank. Roles omitted means every role may be asked.
+# Interview round `executive` (m72: executive conversations): extended by E1a. Roles omitted means every role may be asked.
 - id: iq-exec-01
   round: executive
   level: 2
@@ -17,6 +17,9 @@
   terms:
   - ceo
   - strategy-document
+  lessons:
+  - m72-l2
+  - m72-l12
   verified: '2026-12-21'
 - id: iq-exec-02
   round: executive
@@ -35,6 +38,8 @@
   - executives
   terms:
   - risk-register
+  lessons:
+  - m72-l12
   verified: '2026-12-21'
 - id: iq-exec-03
   round: executive
@@ -55,6 +60,8 @@
   terms:
   - budget
   - cfo
+  lessons:
+  - m72-l3
   verified: '2026-12-21'
 - id: iq-exec-04
   round: executive
@@ -73,6 +80,9 @@
   terms:
   - coo
   - kpi
+  lessons:
+  - m72-l4
+  - m72-l8
   verified: '2026-12-21'
 - id: iq-exec-05
   round: executive
@@ -91,4 +101,334 @@
   - executives
   terms:
   - strategy-document
+  lessons:
+  - m72-l12
+  verified: '2026-12-21'
+- id: iq-exec-06
+  round: executive
+  level: 2
+  q: מה המנכ"ל ויו"ר הדירקטוריון רוצים מהדאטה, ובמה זה שונה?
+  model_answer: 'המנכ"ל רוצה להחליט מהר ולדעת מה זז ולמה. היו"ר מוביל פיקוח: סיכונים, אמינות הדיווח והתקדמות מול האסטרטגיה. לאותו נתון שואלים שאלות שונות, ולכן מציגים רמה שונה.'
+  rubric:
+  - הבחנה בין ניהול לפיקוח
+  - דוגמה
+  - התאמת רמה
+  follow_ups:
+  - מה זה board pack?
+  - מי מחליט מה נכנס?
+  skills: &id001
+  - executives
+  terms:
+  - board-pack
+  - chair-of-the-board
+  - chief-of-staff
+  lessons:
+  - m72-l2
+  verified: '2026-12-21'
+- id: iq-exec-07
+  round: executive
+  level: 2
+  q: מה צריך להיות בשקף אחד למנכ"ל?
+  model_answer: כותרת שהיא המסקנה, מספר אחד או שניים עם השוואה, מה השתנה, ההמלצה ומה מבקשים. בלי תרשימים מיותרים. הנספח מוכן לשאלות.
+  rubric:
+  - כותרת שהיא מסקנה
+  - מספר והשוואה
+  - בקשה
+  follow_ups:
+  - מה זה עיקרון הפירמידה?
+  - מה משאירים לנספח?
+  skills: *id001
+  terms:
+  - pyramid-principle
+  - executive-presentation
+  lessons:
+  - m72-l12
+  verified: '2026-12-21'
+- id: iq-exec-08
+  round: executive
+  level: 3
+  q: איך CFO ו-FP&A שונים בשיחה עם דאטה?
+  model_answer: ה-CFO מגדיר וחותם ומחפש אמינות; FP&A בונה תקציב ותחזיות וצריך נתונים מסוכמים ועקביים. ל-CFO מביאים הגדרות והסבר פערים, ל-FP&A נגישות ומועדים.
+  rubric:
+  - הבחנה
+  - צרכים
+  - התאמת מענה
+  follow_ups:
+  - מה זה תחזית מתגלגלת?
+  - מה תעשה כשהם מגדירים אחרת?
+  skills: *id001
+  terms:
+  - cfo
+  - fpa
+  - controller
+  lessons:
+  - m72-l3
+  verified: '2026-12-21'
+- id: iq-exec-09
+  round: executive
+  level: 3
+  q: מה ה-COO ירצה ממך בשבוע של עומס?
+  model_answer: תמונה יומית קצרה של תהליכים תקועים, צווארי בקבוק ומה דורש החלטה, עם בעלים ולוח. לא דשבורד חדש באמצע משבר; קודם נתון אמין שקיים.
+  rubric:
+  - תפעולי ומיידי
+  - בעלים
+  - לא לבנות חדש בלחץ
+  follow_ups:
+  - איזה מדד תציג?
+  - איך מטפלים בנתון שגוי?
+  skills: *id001
+  terms:
+  - coo
+  - pmo
+  lessons:
+  - m72-l4
+  verified: '2026-12-21'
+- id: iq-exec-10
+  round: executive
+  level: 3
+  q: מה ההבדל בין CTO, CIO ו-CISO כשצוות דאטה מבקש משאבים?
+  model_answer: CTO בונה את הטכנולוגיה של המוצר, CIO את מערכות המידע הפנימיות ו-CISO את האבטחה. לכל אחד סדר עדיפויות אחר, ולכן ממפים מראש מי מאשר מה ומתאמים. התארים משתנים בין ארגונים.
+  rubric:
+  - שלוש אחריות
+  - התאמת בקשה
+  - זהירות בתארים
+  follow_ups:
+  - מי מכריע בהתנגשות?
+  - איפה יושב צוות הדאטה?
+  skills: *id001
+  terms:
+  - cto
+  - cio
+  - ciso
+  lessons:
+  - m72-l5
+  verified: '2026-12-21'
+- id: iq-exec-11
+  round: executive
+  level: 4
+  q: ה-CMO מבקש להוכיח שקמפיין הביא לקוחות. מה אתה אומר?
+  model_answer: מסכימים מראש על מדד ושיטה, משווים לקבוצת ביקורת כשאפשר, ומזהירים ממדדי ראווה. ייחוס הוא הערכה ולא הוכחה, ומציגים טווח והנחות.
+  rubric:
+  - מדד ושיטה מוסכמים
+  - מגבלת הייחוס
+  - לא מדדי ראווה
+  follow_ups:
+  - מה זה מודל ייחוס?
+  - מה אם אין קבוצת ביקורת?
+  skills: *id001
+  terms:
+  - cmo
+  - marketing-attribution
+  - vanity-metric
+  lessons:
+  - m72-l6
+  verified: '2026-12-21'
+- id: iq-exec-12
+  round: executive
+  level: 4
+  q: איך מדברים עם CHRO על נתוני עובדים?
+  model_answer: 'מתחילים במטרה ובפרטיות: אגרגציה, סף מינימום לתאים, הרשאות מצומצמות והימנעות ממדדים אישיים מיותרים. מוודאים שמדד נטישה מוגדר ושומרים על אמון.'
+  rubric:
+  - מטרה ופרטיות
+  - אגרגציה
+  - הגדרות
+  follow_ups:
+  - מה זה eNPS?
+  - האם לחזות נטישה של אדם?
+  skills: *id001
+  terms:
+  - chro
+  - attrition
+  - enps
+  lessons:
+  - m72-l7
+  verified: '2026-12-21'
+- id: iq-exec-13
+  round: executive
+  level: 4
+  q: היועץ המשפטי הראשי אומר "לא" לפרויקט AI. איך ממשיכים?
+  model_answer: 'שואלים מה הסיכון הספציפי, מציעים צמצום: נתונים אנונימיים, פיקוח אנושי, פיילוט קטן. אם עדיין לא, מתעדים ומביאים להחלטה מפורשת עם התועלת והסיכון.'
+  rubric:
+  - זיהוי הסיכון
+  - צמצום
+  - הסלמה מסודרת
+  follow_ups:
+  - מי בעל ההחלטה?
+  - מה מתעדים?
+  skills: *id001
+  terms:
+  - clo
+  - cro
+  - dpo
+  lessons:
+  - m72-l8
+  verified: '2026-12-21'
+- id: iq-exec-14
+  round: executive
+  level: 3
+  q: מה CRO שואל את מוביל הדאטה?
+  model_answer: מה קורה אם הנתון שגוי, כמה מהר נדע, מה הבקרה ומי הבעלים. מביאים מדדי סיכון ולא רק זמינות, וגם מה לא מנוטר עדיין.
+  rubric:
+  - שאלות על כשל וגילוי
+  - בקרה ובעלים
+  - כנות על פערים
+  follow_ups:
+  - מה זה KRI?
+  - מה תיאבון הסיכון?
+  skills: *id001
+  terms:
+  - cro
+  - key-risk-indicator
+  - risk-appetite
+  lessons:
+  - m72-l8
+  verified: '2026-12-21'
+- id: iq-exec-15
+  round: executive
+  level: 4
+  q: אקטואר ראשי מבקש נתונים היסטוריים שנדרסו. מה עושים?
+  model_answer: אומרים בגלוי מה קיים ומה אבד, בודקים מקורות וגיבויים, מציעים קירוב עם סימון, ומתקנים קדימה עם היסטוריה (SCD2). לא ממציאים נתון.
+  rubric:
+  - כנות
+  - שחזור אפשרי
+  - מניעה קדימה
+  follow_ups:
+  - איך משנים את המודל?
+  - מה זה מדיניות שמירה?
+  skills: *id001
+  terms:
+  - chief-actuary
+  - scd2
+  lessons:
+  - m72-l9
+  verified: '2026-12-21'
+- id: iq-exec-16
+  round: executive
+  level: 4
+  q: מה מפריד בין סגן נשיא למנהל בכיר בראיון איתו?
+  model_answer: סגן נשיא מדבר על תוצאות, תקציב וסיכון ברבעון ובשנה, מנהל בכיר על ביצוע ותלויות. מתאימים את רמת הפירוט ואת אופק הזמן.
+  rubric:
+  - היקף ואופק
+  - התאמת שפה
+  - דוגמה
+  follow_ups:
+  - מתי סגן נשיא מכריע?
+  - איך תדע למי לפנות?
+  skills: *id001
+  terms:
+  - vice-president
+  - director-level
+  lessons:
+  - m72-l11
+  verified: '2026-12-21'
+- id: iq-exec-17
+  round: executive
+  level: 5
+  q: איך מתקדמים כשה-CDO, ה-CAIO ו-Head of Data חופפים?
+  model_answer: 'ממפים החלטות: מי בעלים של אסטרטגיה, פלטפורמה, ממשל ו-AI, בטבלת אחריות. כשאין בעלים, מעלים להנהלה במקום לבנות במקביל. התפקידים משתנים מאוד בין ארגונים.'
+  rubric:
+  - מיפוי החלטות
+  - הסלמה
+  - זהירות לגבי תואר
+  follow_ups:
+  - איפה תרצה לשבת?
+  - מה זה RACI?
+  skills: *id001
+  terms:
+  - caio
+  - head-of-data
+  lessons:
+  - m72-l10
+  verified: '2026-12-21'
+- id: iq-exec-18
+  round: executive
+  level: 3
+  q: מה אומרים להנהלה כשמספר ששלחת לדוח מנכ"ל היה שגוי?
+  model_answer: 'מיד: מה שגוי, מה הנכון, על מה השפיע, מה עשינו ומתי תגיע התשובה המלאה. בלי האשמות. אחר כך בקרה שתמנע את זה.'
+  rubric:
+  - דיווח מהיר
+  - עובדות והשפעה
+  - מניעה
+  follow_ups:
+  - מי מדבר עם המשקיעים?
+  - מתי מתעדכנים?
+  skills: *id001
+  terms:
+  - executive-presentation
+  - crisis-management
+  lessons:
+  - m72-l12
+  verified: '2026-12-21'
+- id: iq-exec-19
+  round: executive
+  level: 4
+  q: איך עונים על שאלה קשה שאין לך תשובה עליה מול ההנהלה?
+  model_answer: אומרים "אין לי את המספר כרגע", מה כן ידוע, ומתי חוזרים, ועומדים בזה. לא מנחשים. רושמים את השאלה.
+  rubric:
+  - כנות
+  - מה ידוע
+  - התחייבות ומעקב
+  follow_ups:
+  - ומה אם לוחצים?
+  - איך מתכוננים לשאלות?
+  skills: *id001
+  terms:
+  - executive-presentation
+  lessons:
+  - m72-l12
+  verified: '2026-12-21'
+- id: iq-exec-20
+  round: executive
+  level: 3
+  q: איך מציגים עץ של אפשרויות להנהלה בלי להעמיס?
+  model_answer: שלוש אפשרויות לכל היותר, כל אחת עם עלות, תועלת, סיכון וזמן, והמלצה ברורה. מסבירים מה מפסידים בכל אחת. מוכנים לפירוט אם מבקשים.
+  rubric:
+  - מספר מוגבל
+  - פשרות
+  - המלצה
+  follow_ups:
+  - מה אם אף אחת לא טובה?
+  - איך מטפלים בהחלטה נדחית?
+  skills: *id001
+  terms:
+  - pyramid-principle
+  lessons:
+  - m72-l12
+  verified: '2026-12-21'
+- id: iq-exec-21
+  round: executive
+  level: 5
+  q: איך תבנה אמון עם סמנכ"לים בחצי שנה הראשונה?
+  model_answer: שומעים לפני שמציעים, בוחרים בעיה אחת כואבת עם תוצאה מהירה, עומדים בהבטחות, מדווחים גם רע מוקדם ומסבירים בשפה שלהם. מפגשים קבועים ולא רק כשצריך תקציב.
+  rubric:
+  - הקשבה ותוצאה מוקדמת
+  - אמינות
+  - קצב קבוע
+  follow_ups:
+  - מה אם אחד מתנגד?
+  - איך מודדים אמון?
+  skills: *id001
+  terms:
+  - stakeholder
+  lessons:
+  - m72-l11
+  - m72-l1
+  verified: '2026-12-21'
+- id: iq-exec-22
+  round: executive
+  level: 4
+  q: כיצד ועדת הנהלה מחליטה, ומה עליך להכין?
+  model_answer: מגיעים עם החלטה מוגדרת, מי מאשר, מסמך קצר מראש ושיחה מקדימה עם בעלי השפעה. בישיבה מבקשים החלטה ולא עדכון. בסוף מתעדים מי עושה מה.
+  rubric:
+  - הגדרת ההחלטה
+  - שיחה מוקדמת
+  - תיעוד
+  follow_ups:
+  - מה אם דוחים?
+  - מי נוכח?
+  skills: *id001
+  terms:
+  - executive-committee
+  lessons:
+  - m72-l1
   verified: '2026-12-21'

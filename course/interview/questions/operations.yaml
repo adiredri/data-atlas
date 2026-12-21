@@ -1,4 +1,4 @@
-# Interview round `operations` (m67: operations, strategy and leadership): seed questions from R0, E1 extends the bank. Roles omitted means every role may be asked.
+# Interview round `operations` (m67: operations, strategy and leadership): extended by E1a. Roles omitted means every role may be asked.
 - id: iq-opsl-01
   round: operations
   level: 2
@@ -17,6 +17,9 @@
   terms:
   - okr
   - kpi
+  lessons:
+  - m67-l4
+  - m67-l8
   verified: '2026-12-21'
 - id: iq-opsl-02
   round: operations
@@ -36,6 +39,8 @@
   terms:
   - stakeholder
   - okr
+  lessons:
+  - m67-l1
   verified: '2026-12-21'
 - id: iq-opsl-03
   round: operations
@@ -55,6 +60,8 @@
   terms:
   - change-management
   - kpi
+  lessons:
+  - m67-l1
   verified: '2026-12-21'
 - id: iq-opsl-04
   round: operations
@@ -74,6 +81,9 @@
   terms:
   - strategy-document
   - annual-operating-plan
+  lessons:
+  - m67-l3
+  - m67-l5
   verified: '2026-12-21'
 - id: iq-opsl-05
   round: operations
@@ -92,4 +102,370 @@
   - ops-leadership
   terms:
   - change-management
+  lessons:
+  - m67-l6
+  verified: '2026-12-21'
+- id: iq-opsl-06
+  round: operations
+  level: 2
+  q: מה זה SLA לעומת SLO, ואיך תגדיר SLA לדוח עמלות?
+  model_answer: 'SLA הוא התחייבות ללקוח עם תוצאה אם לא עומדים, ו-SLO היעד הפנימי שמאפשר לעמוד בה. לדוח עמלות: מוכן עד שעה קבועה ביום העסקים, עם שיעור עמידה, מה נחשב כשל ומה מדווחים. ה-SLO נקבע מחמיר יותר מה-SLA.'
+  rubric:
+  - הבחנה נכונה
+  - מדד וזמן ברורים
+  - פער בין היעדים
+  follow_ups:
+  - מה עושים אחרי הפרה?
+  - מי רשאי לשנות?
+  skills: &id001
+  - ops-leadership
+  terms:
+  - sla
+  - slo
+  lessons:
+  - m67-l1
+  verified: '2026-12-21'
+- id: iq-opsl-07
+  round: operations
+  level: 2
+  q: איך ממפים תהליך עם SIPOC?
+  model_answer: מגדירים ספקים, קלטים, התהליך בכמה שלבים, תוצרים ולקוחות. זה נותן גבולות ומזהה מי תלוי במי לפני שצוללים. הוא לא מחליף תרשים מפורט.
+  rubric:
+  - חמשת הרכיבים
+  - שימוש לגבולות
+  - מגבלה
+  follow_ups:
+  - מתי עוברים ל-BPMN?
+  - מי ממלא את זה?
+  skills: *id001
+  terms:
+  - sipoc
+  - process-owner
+  lessons:
+  - m67-l1
+  verified: '2026-12-21'
+- id: iq-opsl-08
+  round: operations
+  level: 3
+  q: איך מוצאים צוואר בקבוק בתהליך סגירת החודש?
+  model_answer: מודדים תפוקה וזמן המתנה בכל שלב, ולא רק זמן עבודה. צוואר הבקבוק הוא השלב שקובע את הקצב, ולעיתים זו המתנה לאישור. משפרים אותו קודם, ובודקים שלא עבר לשלב אחר.
+  rubric:
+  - מדידת המתנה
+  - התמקדות בשלב המגביל
+  - בדיקה אחרי
+  follow_ups:
+  - למה שיפור במקום אחר לא עוזר?
+  - איך מקצרים אישור?
+  skills: *id001
+  terms:
+  - bottleneck
+  - throughput
+  lessons:
+  - m67-l1
+  verified: '2026-12-21'
+- id: iq-opsl-09
+  round: operations
+  level: 3
+  q: מה זה SOP טוב ומתי נהלים מזיקים?
+  model_answer: נוהל טוב קצר, מתאר צעדים והחלטות, מה עושים כשנכשל ומי בעלים, ומתעדכן אחרי שימוש. נהלים מזיקים כשהם ארוכים, לא מעודכנים ומחליפים שיקול דעת. בודקים אותם ע"י הרצה של מי שלא כתב.
+  rubric:
+  - קצר ועם בעלים
+  - טיפול בכשל
+  - בדיקה ע"י אחר
+  follow_ups:
+  - איך מעדכנים?
+  - מה הופך לאוטומציה?
+  skills: *id001
+  terms:
+  - standard-operating-procedure
+  - runbook
+  lessons:
+  - m67-l1
+  verified: '2026-12-21'
+- id: iq-opsl-10
+  round: operations
+  level: 3
+  q: איך נתוני תביעות עוזרים בתפעול בביטוח, ומה הסיכון?
+  model_answer: מזהים זמני טיפול, תקיעות, עומס על מטפלים ואחוז סגירה אוטומטית. הסיכון הוא להאיץ על חשבון איכות ולפגוע בלקוח או לפספס הונאה. מודדים מהירות יחד עם טעויות ותלונות.
+  rubric:
+  - מדדים תפעוליים
+  - איזון איכות
+  - הגנה על הלקוח
+  follow_ups:
+  - מה זה STP?
+  - מה זה שיבוב?
+  skills: *id001
+  terms:
+  - stp-rate
+  - claims-adjuster
+  - subrogation
+  lessons:
+  - m67-l2
+  verified: '2026-12-21'
+- id: iq-opsl-11
+  round: operations
+  level: 2
+  q: איך עובד ניתוח SWOT ולמה הוא לעיתים חסר ערך?
+  model_answer: 'ממפים חוזקות, חולשות, הזדמנויות ואיומים. הוא חסר ערך כשנשאר רשימה: כדי להועיל צריך לגזור פעולות, למשל איך חוזקה מנצלת הזדמנות, ולבסס טענות בנתונים.'
+  rubric:
+  - הגדרה
+  - מעבר לפעולה
+  - ביסוס בנתונים
+  follow_ups:
+  - מה עדיף בשוק?
+  - איך מתעדפים פריטים?
+  skills: *id001
+  terms:
+  - swot
+  lessons:
+  - m67-l3
+  verified: '2026-12-21'
+- id: iq-opsl-12
+  round: operations
+  level: 3
+  q: מתי משתמשים בחמשת הכוחות של פורטר?
+  model_answer: 'כשבוחנים כמה אטרקטיבי ענף או שוק: מתחרים, נכנסים חדשים, תחליפים, כוח קונים וכוח ספקים. הוא מסביר לחץ על מחיר ורווח, אבל הוא תמונה סטטית ולא תוכנית.'
+  rubric:
+  - חמשת הכוחות
+  - שימוש נכון
+  - מגבלה
+  follow_ups:
+  - איך זה נראה בביטוח?
+  - מה זה חפיר תחרותי?
+  skills: *id001
+  terms:
+  - porters-five-forces
+  - competitive-moat
+  lessons:
+  - m67-l3
+  verified: '2026-12-21'
+- id: iq-opsl-13
+  round: operations
+  level: 3
+  q: איך תסביר ל-CEO איך הפלטפורמה יוצרת חפיר תחרותי?
+  model_answer: נתונים בלבד לא מגנים. החפיר נוצר כשהנתונים משפרים מוצר, השירות מושך יותר שימוש, והמעגל קשה לשחזור, למשל תמחור טוב יותר או זמני סגירה שסוכנים בוחרים בגללם. אומרים בכנות מה מתחרה יכול להעתיק.
+  rubric:
+  - מנגנון ולא סיסמה
+  - דוגמה
+  - כנות
+  follow_ups:
+  - מה יקרה אם ספק ימכור את אותו דבר?
+  - איזה מדד יוכיח?
+  skills: *id001
+  terms:
+  - competitive-moat
+  - vision-and-mission
+  lessons:
+  - m67-l3
+  verified: '2026-12-21'
+- id: iq-opsl-14
+  round: operations
+  level: 2
+  q: איך בונים בטחון פסיכולוגי בצוות?
+  model_answer: 'המנהל מודה בטעויות, שואל שאלות, מגיב לדיווח על תקלה בסקרנות ולא בהאשמה, ומוודא שגם השקטים מדברים. זה לא ויתור על סטנדרטים: משלבים ציפיות גבוהות עם בטיחות לדבר.'
+  rubric:
+  - התנהגות מנהל
+  - תגובה לתקלה
+  - סטנדרטים נשארים
+  follow_ups:
+  - איך מודדים את זה?
+  - מה אם מישהו מנצל?
+  skills: *id001
+  terms:
+  - psychological-safety
+  lessons:
+  - m67-l4
+  verified: '2026-12-21'
+- id: iq-opsl-15
+  round: operations
+  level: 3
+  q: איך נותנים משוב למהנדס מוכשר שפוגע בצוות?
+  model_answer: בשיחה פרטית ומהר, עם דוגמאות ספציפיות והשפעה, שואלים איך הוא רואה זאת, מגדירים התנהגות מצופה ותאריך מעקב. מתעדים. כישרון לא מבטל את ההשפעה, ואם אין שינוי ממשיכים בתהליך מסודר עם משאבי אנוש.
+  rubric:
+  - דוגמאות והשפעה
+  - ציפייה ומעקב
+  - עקביות
+  follow_ups:
+  - איך שומרים עליו?
+  - מתי מערבים HR?
+  skills: *id001
+  terms:
+  - performance-review
+  - one-on-one
+  lessons:
+  - m67-l4
+  verified: '2026-12-21'
+- id: iq-opsl-16
+  round: operations
+  level: 3
+  q: מה מבדיל ארגון פונקציונלי, מטריציוני וצוותים לפי מוצר?
+  model_answer: 'פונקציונלי מקבץ מומחיות, מוצרי מקבץ אחריות מקצה לקצה, ומטריצה משלבת עם שני קווי דיווח. לכל אחד מחיר: תורים, כפילות או עמימות. בוחרים לפי התלות העיקרית ולא לפי אופנה.'
+  rubric:
+  - שלושה מבנים
+  - מחיר לכל אחד
+  - בחירה לפי הקשר
+  follow_ups:
+  - איפה יושב צוות הדאטה?
+  - מה זה Team Topologies?
+  skills: *id001
+  terms:
+  - matrix-organization
+  - team-topologies
+  lessons:
+  - m67-l5
+  verified: '2026-12-21'
+- id: iq-opsl-17
+  round: operations
+  level: 4
+  q: איך בונים תוכנית גיוס לשנה לצוות דאטה?
+  model_answer: 'גוזרים מהיעדים ומהעומס: אילו יכולות חסרות, מה אפשר בהדרכה ובאוטומציה, ומה חייבים לגייס. מתאימים לתקציב, מתעדפים לפי תלויות, ומחשבים זמן קליטה. מציגים מה לא יקרה אם לא מאשרים.'
+  rubric:
+  - קישור ליעדים
+  - חלופות לגיוס
+  - זמן קליטה וסיכון
+  follow_ups:
+  - איך מחליטים על בכיר מול זוטר?
+  - מה היחס מנהל לעובדים?
+  skills: *id001
+  terms:
+  - hiring-plan
+  - span-of-control
+  lessons:
+  - m67-l5
+  verified: '2026-12-21'
+- id: iq-opsl-18
+  round: operations
+  level: 3
+  q: מה הם שלבי Kotter, ואיפה שינוי ארגוני נופל?
+  model_answer: דחיפות, קואליציה, חזון, תקשורת, הסרת חסמים, ניצחונות מוקדמים, ביסוס והטמעה בתרבות. נופל לרוב כשמדלגים על דחיפות ועל ניצחונות, או מכריזים על סוף מוקדם מדי.
+  rubric:
+  - תיאור שלבים
+  - נקודת כשל
+  - דוגמה
+  follow_ups:
+  - מה ההבדל מ-ADKAR?
+  - איך מזהים עייפות שינוי?
+  skills: *id001
+  terms:
+  - kotter-model
+  - change-management
+  - change-fatigue
+  lessons:
+  - m67-l6
+  verified: '2026-12-21'
+- id: iq-opsl-19
+  round: operations
+  level: 3
+  q: איך משתמשים ב-ADKAR כשמהנדסים מתנגדים לכלי חדש?
+  model_answer: 'מודעות, רצון, ידע, יכולת וחיזוק: בודקים איפה נתקעים. אם חסר רצון, לא עוזר עוד הדרכה. מקשיבים להתנגדות, כי לעיתים היא מצביעה על בעיה אמיתית בכלי.'
+  rubric:
+  - זיהוי השלב
+  - פתרון מותאם
+  - הקשבה להתנגדות
+  follow_ups:
+  - מי מחליט אם נשארים עם הישן?
+  - איך מודדים אימוץ?
+  skills: *id001
+  terms:
+  - adkar
+  - adoption
+  - phased-rollout
+  lessons:
+  - m67-l6
+  verified: '2026-12-21'
+- id: iq-opsl-20
+  round: operations
+  level: 4
+  q: מה מביאים לישיבת דירקטוריון ומה לא?
+  model_answer: מביאים החלטות, סיכונים מהותיים, מגמות מול התוכנית ומה אתם צריכים מהם. לא מביאים פרטים תפעוליים ולא בשורות חדשות רעות בלי הכנה מוקדמת של היושב ראש או המנכ"ל.
+  rubric:
+  - מיקוד בהחלטות
+  - הכנה מוקדמת
+  - התאמה לקהל
+  follow_ups:
+  - מה זה ועדת ביקורת?
+  - איך מציגים אי-ודאות?
+  skills: *id001
+  terms:
+  - board-meeting
+  - audit-committee
+  lessons:
+  - m67-l7
+  verified: '2026-12-21'
+- id: iq-opsl-21
+  round: operations
+  level: 4
+  q: איך תסביר burn rate ו-runway למי שמבקש להוסיף אנשים?
+  model_answer: burn rate הוא הכסף שהולך בחודש ו-runway כמה חודשים נשארו. כל גיוס מעלה את ה-burn ומקצר את ה-runway, ולכן מציגים את התאריך לפני ואחרי ואת אבן הדרך שהכסף אמור לקנות.
+  rubric:
+  - הגדרות
+  - השפעת גיוס
+  - אבן דרך
+  follow_ups:
+  - מה אם ה-runway קצר?
+  - מה זה cap table?
+  skills: *id001
+  terms:
+  - burn-rate
+  - runway
+  lessons:
+  - m67-l7
+  verified: '2026-12-21'
+- id: iq-opsl-22
+  round: operations
+  level: 4
+  q: איך OKR מתורגם מהמנכ"ל לצוות בלי להיות העתק מכני?
+  model_answer: ההנהלה מגדירה תוצאות, והצוות מציע איך הוא תורם עם תוצאות משלו, כולל דברים שלא נגזרים מלמעלה כמו חוב טכני. בודקים התנגשויות בין צוותים מוקדם.
+  rubric:
+  - מטרה ותוצאה
+  - תרומת הצוות
+  - תיאום
+  follow_ups:
+  - כמה OKR יש לצוות?
+  - מה קורה ב-70 אחוז?
+  skills: *id001
+  terms:
+  - okr
+  - okr-cascade
+  lessons:
+  - m67-l8
+  - m67-l4
+  verified: '2026-12-21'
+- id: iq-opsl-23
+  round: operations
+  level: 4
+  q: איך מקצים הון בין יוזמות כשאין מספיק?
+  model_answer: 'מגדירים קריטריונים קבועים: ערך, סיכון, תלות, זמן להחזר ותאימות לאסטרטגיה, ושומרים חלק לדבר קטן וניסיוני. מחליטים גם מה מפסיקים. מתעדים את ההנחות כדי לבדוק אחרי.'
+  rubric:
+  - קריטריונים
+  - הפסקה מפורשת
+  - בדיקה אחרי
+  follow_ups:
+  - מה עם פרויקט של בכיר?
+  - איך מטפלים בעלות שקועה?
+  skills: *id001
+  terms:
+  - capital-allocation
+  - annual-operating-plan
+  lessons:
+  - m67-l8
+  verified: '2026-12-21'
+- id: iq-opsl-24
+  round: operations
+  level: 4
+  q: איך בונים מודל תפעול יעד לצוות דאטה?
+  model_answer: מגדירים מה הצוות עושה ומה לא, איך עבודה נכנסת, בעלות על מוצרים, תמיכה ואחריות, ואיך מודדים. משווים להיום ומתכננים שלבים עם בעלים. מודל שלא משפיע על מי מחליט על מה הוא רק תרשים.
+  rubric:
+  - תכולה וכניסת עבודה
+  - פער מול היום
+  - שלבים ובעלים
+  follow_ups:
+  - איך מטפלים בעבודה אד-הוק?
+  - מי מחליט על עדיפות?
+  skills: *id001
+  terms:
+  - target-operating-model
+  - delegation-of-authority
+  lessons:
+  - m67-l5
   verified: '2026-12-21'

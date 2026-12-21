@@ -1,0 +1,27 @@
+id: vp-quality
+en: VP quality
+he: סגן נשיא לאיכות
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל איכות
+- VP QA
+short: 'אחראי על איכות התוכנה והתהליך: אסטרטגיית בדיקות, אוטומציה ובקרת שחרורים. מוודא שאפשר לסמוך על מה שעולה לייצור.'
+long: null
+lessons:
+- m72-l11
+see:
+- qa-engineer
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רונית בר** (סגנית נשיא לאיכות) שאלה אילו בדיקות נתונים רצות אוטומטית. **גלי צור** (בודקת QA) הראתה שבדיקת ה-override של 10 אחוז נעשית ידנית, והיא עברה ל-`tests/unit` ורצה בכל pull request.'
+example_cast:
+- ronit-bar
+- gali-tzur

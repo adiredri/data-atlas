@@ -1,0 +1,27 @@
+id: sast
+en: Static application security testing (SAST)
+he: בדיקת אבטחה סטטית
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- static analysis security
+- ניתוח סטטי לאבטחה
+short: ניתוח קוד המקור בלי להריץ אותו כדי למצוא דפוסים פגיעים, כמו SQL שמורכב ממחרוזות.
+long: null
+lessons:
+- m79-l6
+see:
+- dast
+- software-composition-analysis
+- devsecops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסריקה על ה-PR סומנה שורה ב-`policies.py` שמרכיבה SQL ממחרוזת. **עדי וקנין** (מהנדס אבטחה) בדק ומצא שהקלט פנימי בלבד, ו-**איתן קורן** (מהנדס פלטפורמה) תיעד את החריגה עם תאריך בדיקה.
+example_cast:
+- adi-vaknin
+- eitan-koren

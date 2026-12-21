@@ -62,7 +62,8 @@ compare:
 diagnostics: []
 explanation: 'הרמז `broadcast` שולח את הטבלה הקטנה לכל המבצעים ולכן אין shuffle של הגדולה. בלי לקרוא את
   התוכנית לא יודעים מה Spark בחר: זה הרגל שכדאי לבנות לפני שמאשימים "Spark איטי".'
-spark_note: התוכנית כאן מדומה. ב-Databricks קוראים את אותו דבר ב-`explain()` או ב-query profile. ב-serverless
+spark_note: התוכנית כאן מדומה, ובה broadcast נבחר רק עם רמז. Spark אמיתי משדר לבד טבלה
+  מתחת לסף (ברירת מחדל 10MB), והרמז נחוץ כשהוא לא יודע שהיא קטנה. ב-Databricks קוראים את אותו דבר ב-`explain()` או ב-query profile. ב-serverless
   אין Spark UI.
 lessons:
 - m39-l10

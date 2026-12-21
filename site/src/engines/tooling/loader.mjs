@@ -15,6 +15,15 @@ export function toolingImports(code) {
 }
 
 /**
+ * Does the code use named time zones? Python's zoneinfo (and pandas on top of it) reads them from the `tzdata` package,
+ * which nothing imports by name, so loadPackagesFromImports() never loads it and `tz_convert("Asia/Jerusalem")` fails with
+ * ZoneInfoNotFoundError. The worker loads the package when this is true.
+ */
+export function needsTzdata(code) {
+  return /\b(?:zoneinfo|ZoneInfo|tz_convert|tz_localize)\b|\btz\s*=/.test(String(code ?? ''));
+}
+
+/**
  * @param {any} py Pyodide instance
  * @param {string[]} modules  result of toolingImports()
  * @param {{
@@ -64,10 +73,3 @@ def __import_pandera():
 __import_pandera()
 del __import_pandera
 `;
-
-const TIMEZONE_USE = /\bzoneinfo\b|\btz_(?:convert|localize)\b|\btz\s*=|["'](?:Africa|America|Asia|Atlantic|Australia|Europe|Pacific)\/\w/;
-
-/** Does the code name a time zone? The browser has no system zone database, so Pyodide's `tzdata` package must be loaded for it. */
-export function needsTimezones(code) {
-  return TIMEZONE_USE.test(String(code ?? ''));
-}

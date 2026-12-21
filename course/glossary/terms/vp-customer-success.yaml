@@ -1,0 +1,27 @@
+id: vp-customer-success
+en: VP customer success
+he: סגן נשיא להצלחת לקוחות
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל הצלחת לקוחות
+short: אחראי שלקוחות וסוכנים נשארים ומקבלים ערך מהמוצר. מוביל צוותי קליטה, שימור ופנייה לפני נטישה.
+long: null
+lessons:
+- m72-l11
+see:
+- customer-success
+- churn-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ענת זמיר** (סגנית נשיא להצלחת לקוחות) ביקשה רשימה של סוכנים חדשים שלא נכנסו לפורטל 30 יום. **מאיה אורן** (אנליסטית) בנתה אותה מהנתונים המוסתרים, ו**ירדן מור** (הצלחת לקוחות) התקשר ל-14 מהם לפני ישיבת השימור.'
+example_cast:
+- anat-zamir
+- maya-oren
+- yarden-mor

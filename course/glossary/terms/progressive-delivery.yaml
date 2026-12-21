@@ -1,0 +1,28 @@
+id: progressive-delivery
+en: Progressive delivery
+he: אספקה הדרגתית
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- progressive_delivery
+- staged rollout
+- אספקה מדורגת
+short: שחרור שמגדיל את החשיפה בשלבים, ומחליט לפי מדדים אם לקדם או להחזיר.
+long: null
+lessons:
+- m79-l3
+see:
+- canary-release
+- feature-flag
+- blue-green-deployment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: באתר Data Atlas הציעה **מיכל רון** (מנהלת מוצר) להפעיל מסך חדש קודם לעשרה אחוזים. **ברק יוסף** (מהנדס Frontend) הגדיר שאם שיעור השגיאות עולה מעל 1 אחוז המתג נכבה.
+example_cast:
+- michal-ron
+- barak-yosef

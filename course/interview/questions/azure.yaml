@@ -1,7 +1,7 @@
 - id: iq-azure-01
   round: azure
   level: 2
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: מהם מרכיבי הליבה של פלטפורמת נתונים ב-Azure ואיך הם מתמפים לרכיבי Databricks?
   model_answer: 'אחסון: ADLS Gen2 (אחסון אובייקטים עם namespace היררכי). עיבוד: Azure Databricks או Synapse/Fabric. קליטה ותזמור: Data Factory ו-Event Hubs לזרמים. זהות: Microsoft Entra ID. סודות: Key Vault. ממשל: Purview. ניטור: Azure Monitor. ב-Databricks אותם תפקידים: Delta ב-ADLS, Spark, Workflows, Unity Catalog, וכולי. מכירים את המיפוי כי בראיון מבקשים לחבר רכיבים לפלטפורמה.'
   rubric: [אחסון ועיבוד, קליטה וזרמים, זהות וסודות, ממשל וניטור]
@@ -12,7 +12,7 @@
 - id: iq-azure-02
   round: azure
   level: 3
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: למה ADLS Gen2 ולא Blob רגיל ללייקהאוס?
   model_answer: 'ADLS Gen2 הוא Blob Storage עם namespace היררכי: תיקיות אמיתיות, פעולות שינוי שם ומחיקה אטומיות בתיקיה (קריטי ליומני טרנזקציות), הרשאות ברמת תיקיה וקובץ (ACL) וביצועים טובים לעומסי אנליטיקה. Blob רגיל מדמה תיקיות על ידי שמות, ושינוי שם של תיקיה גדולה הוא פעולה יקרה. לכן Delta ו-Spark ממליצים על ADLS Gen2.'
   rubric: [namespace היררכי, פעולות אטומיות, ACL ברמת תיקיה]
@@ -23,7 +23,7 @@
 - id: iq-azure-03
   round: azure
   level: 3
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: מה ההבדל בין service principal ל-managed identity, ובמה מעדיפים?
   model_answer: service principal הוא זהות אפליקציה ב-Entra ID עם סוד או אישור שצריך לנהל ולסובב. managed identity היא זהות שהפלטפורמה מנהלת ומסובבת בעצמה ומוצמדת למשאב (למשל workspace או Function), בלי סוד בקוד. מעדיפים managed identity בכל מקום שנתמך, ו-service principal עם federation כש-CI חיצוני צריך גישה.
   rubric: [סוד מול זהות מנוהלת, סיבוב אוטומטי, 'חריג: CI חיצוני']
@@ -34,7 +34,7 @@
 - id: iq-azure-04
   round: azure
   level: 3
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: איך מאחסנים סודות ב-Azure ואיך Databricks ניגש אליהם?
   model_answer: סודות נשמרים ב-Key Vault עם הרשאות מינימליות וביקורת. Databricks משתמש ב-secret scope שמגובה ב-Key Vault, וניגש דרך dbutils.secrets בלי שהערך מוצג בבהירות. עדיף להימנע לגמרי מסודות באמצעות זהות מנוהלת או Unity Catalog credentials. מסובבים סודות בקביעות ולא שומרים אותם ב-notebook או ב-repo.
   rubric: [שימוש ב-Key Vault, שימוש ב-secret scope, מזעור סודות, סיבוב]
@@ -45,7 +45,7 @@
 - id: iq-azure-05
   round: azure
   level: 4
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: איך מבודדים רשת של פלטפורמת נתונים ב-Azure (VNet, Private Endpoint)?
   model_answer: 'פורסים את ה-workspace בתוך VNet ללא כתובות ציבוריות, ומחברים שירותי PaaS (אחסון, Key Vault) דרך Private Endpoint כך שהתעבורה נשארת ברשת הפרטית. מוסיפים כללי NSG לתעבורה יוצאת כדי למנוע הדלפה, ו-DNS פרטי. שומרים מבנה של hub-and-spoke כשיש הרבה סביבות. המחיר: מורכבות, עלות, ותפעול רשת שדורש בעלים.'
   rubric: [פריסה ב-VNet, חיבור דרך Private Endpoint, בקרת תעבורה יוצאת, מחיר מורכבות]
@@ -56,7 +56,7 @@
 - id: iq-azure-06
   round: azure
   level: 3
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: מה ההבדל בין Event Hubs ל-Kafka, ואיך הם מתחברים?
   model_answer: Event Hubs הוא שירות הודעות מנוהל של Azure, עם מודל דומה (partitions, consumer groups, retention) וגם נקודת קצה תואמת פרוטוקול Kafka, כך שאפשר להשתמש בלקוחות Kafka. Kafka עצמו נותן שליטה מלאה ורכיבים כמו Connect ו-Schema Registry, ודורש תפעול. בוחרים Event Hubs להקטנת תפעול, ו-Kafka (או Confluent) כשצריך את האקוסיסטם המלא.
   rubric: [דמיון במודל, תאימות לפרוטוקול, תפעול מול שליטה]
@@ -67,7 +67,7 @@
 - id: iq-azure-07
   round: azure
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מתי Azure Data Factory ומתי Databricks Workflows?
   model_answer: 'Data Factory טוב להעברת נתונים בין מקורות רבים (connectors מוכנים), ולתזמור בין שירותים שונים עם ממשק גרפי. Databricks Workflows טוב לתזמור לוגיקת Spark ו-SQL בתוך הפלטפורמה, בקוד ועם תלות הדוקה בנתונים. לעיתים משתמשים בשניהם: ADF לקליטה מהמקורות, ו-Workflows לעיבוד. מזהים כפל תזמורים כסיכון: מקור אחד לאמת לתלויות.'
   rubric: [חוזקות כל כלי, שילוב בין השניים, סיכון כפל תזמורים]
@@ -89,7 +89,7 @@
 - id: iq-azure-09
   round: azure
   level: 3
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: 'איך מנטרים פלטפורמת נתונים ב-Azure: Azure Monitor ו-Log Analytics?'
   model_answer: Azure Monitor אוסף מדדים ויומנים מהשירותים, ו-Log Analytics מאפשר לשאול אותם ב-KQL ולהגדיר התראות. אוספים diagnostic logs מ-Databricks, ADF ו-Storage, ומחברים התראות לערוץ הצוות. משלימים עם ניטור ברמת הנתונים (freshness, איכות) כי ניטור תשתית לא יראה נתון שגוי.
   rubric: [מדדים ויומנים, KQL והתראות, ניטור נתונים בנפרד]
@@ -100,7 +100,7 @@
 - id: iq-azure-10
   round: azure
   level: 3
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: 'איך מנהלים עלות ב-Azure: תגיות, תקציבים ו-reservations?'
   model_answer: תגיות (עלות לפי צוות או פרויקט) מאפשרות הקצאת עלות, ו-Cost Management מציג ומתריע על תקציבים. להתחייבות לטווח ארוך משתמשים ב-reserved instances או savings plan עבור עומס יציב, וב-spot לעומס שמסוגל להיפסק. מכבים אוטומטית סביבות פיתוח ובודקים egress בין אזורים. כל מדד מתחיל בתגית עקבית.
   rubric: [תגיות ותקציבים, reservations ו-spot, כיבוי אוטומטי, עלות egress]
@@ -122,7 +122,7 @@
 - id: iq-azure-12
   round: azure
   level: 3
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: 'מה Infrastructure as Code ל-Azure: Terraform, Bicep ו-ARM?'
   model_answer: 'ARM templates הם JSON מקורי של Azure, ו-Bicep היא שפה קריאה יותר שמתקמפלת אליהם. Terraform הוא כלי חוצה עננים עם state משלו. בוחרים Bicep כשעובדים רק ב-Azure, ו-Terraform כשיש רב-ענן או Databricks provider. בכל מקרה: state מנוהל בבטחה, סקירת שינויים (plan) לפני החלה, הפרדה בין תשתית לעומסי עבודה.'
   rubric: [שלוש האפשרויות, קריטריוני בחירה, state ו-plan]
@@ -133,7 +133,7 @@
 - id: iq-azure-13
   round: azure
   level: 4
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: איך עוברים מ-Azure Data Factory ל-pipeline מבוסס קוד בלי להפיל פרודקשן?
   model_answer: 'עושים הרצה מקבילה: ה-pipeline החדש כותב ליעד נפרד ומשווים תוצאות (התאמה לאגורה) לאורך כמה מחזורים. מעבירים צרכנים בהדרגה, ומשאירים את הישן במצב קריאה עד שהאמון יציב. מתעדים הבדלי התנהגות (טיפול ב-null, אזורי זמן) ויש תוכנית rollback ברורה. ההחלטה לכבות את הישן מתקבלת לפי קריטריוני יציאה מוגדרים.'
   rubric: [הרצה מקבילה והשוואה, מעבר הדרגתי, rollback וקריטריוני יציאה]
@@ -144,7 +144,7 @@
 - id: iq-azure-14
   round: azure
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: איך Purview משתלב בממשל ב-Azure ומה היחס שלו ל-Unity Catalog?
   model_answer: 'Purview הוא שירות ממשל רחב: סריקת מקורות רבים, קטלוג, סיווג ו-lineage חוצה מערכות. Unity Catalog הוא ממשל בתוך Databricks, עם הרשאות ואכיפה ברמת הנתונים. הם משלימים: Purview נותן תמונה ארגונית, ו-Unity Catalog אוכף ומספק lineage מדויק בפלטפורמה. חשוב להגדיר מי מקור האמת למה, כדי שלא תהיה סתירה בין הקטלוגים.'
   rubric: [תפקיד כל אחד, הצלבה והשלמה, מקור אמת מוגדר]
@@ -166,7 +166,7 @@
 - id: iq-azure-16
   round: azure
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מה Azure Functions ומתי הוא מתאים לצינור נתונים?
   model_answer: 'Azure Functions הוא חישוב serverless מונע אירועים: קוד קטן שרץ בהפעלה (HTTP, הודעה, קובץ, טיימר). מתאים לקליטה קלה, קריאה ל-API, התראות וגלגול אירועים. לא מתאים לעיבוד נתונים כבד או ארוך, כי יש מגבלות זמן וזיכרון. מעבדים נפח ב-Spark, ומשתמשים ב-Functions כדבק.'
   rubric: [מודל אירועים, שימוש מתאים, מגבלות]
@@ -177,7 +177,7 @@
 - id: iq-azure-17
   round: azure
   level: 4
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: איך נראית CI/CD ב-Azure DevOps או GitHub Actions לפריסת Databricks?
   model_answer: PR מפעיל lint, בדיקות יחידה ו-bundle validate. מיזוג ל-main פורס ל-dev עם זהות פריסה ייעודית (service principal עם federation), ואז קידום מבוקר ל-prod באישור ידני או לפי תג. סודות ב-environments עם הרשאות מוגבלות, ובדיקת עשן אחרי הפריסה. שומרים על אותו artefact לכל הסביבות.
   rubric: [בדיקות ב-PR, פריסה לפי סביבה, זהות ללא סוד, בדיקת עשן]

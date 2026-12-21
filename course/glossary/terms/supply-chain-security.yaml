@@ -1,0 +1,28 @@
+id: supply-chain-security
+en: Software supply chain security
+he: אבטחת שרשרת האספקה של תוכנה
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- software supply chain
+- supply_chain_security
+- אבטחת שרשרת אספקה
+short: 'הגנה על כל מה שנכנס לתוצר: קוד, ספריות, כלי בנייה ופעולות CI, מהמקור ועד הפריסה.'
+long: null
+lessons:
+- m79-l6
+see:
+- sbom
+- slsa
+- software-composition-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יעל דיין** (CISO) שאלה בסקירת תכנון מאיפה מגיע `setup-cli@main`. **איתן קורן** (מהנדס פלטפורמה) התחייב לנעוץ את כל הפעולות ל-commit ולעדכן אותן דרך PR.'
+example_cast:
+- yael-dayan
+- eitan-koren

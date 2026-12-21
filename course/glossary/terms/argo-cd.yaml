@@ -1,0 +1,27 @@
+id: argo-cd
+en: Argo CD
+he: Argo CD
+kind: tool
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- ArgoCD
+- argo_cd
+short: כלי GitOps ל-Kubernetes שמשווה את האשכול להגדרות ב-Git, מציג מה מסונכרן ומה לא, ויכול לתקן אוטומטית.
+long: null
+lessons:
+- m79-l4
+see:
+- gitops
+- flux-cd
+- helm-chart
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בהערכת כלים לשירות ה-API של פורטל הסוכנים, **נדב אשל** (מנהל הנדסה) שאל אם Argo CD מצדיק את עצמו. **ליהי פלד** (מהנדסת Backend) ענתה שיש שירות אחד ואשכול אחד, ולכן נשארו עם פריסה מה-CI.
+example_cast:
+- nadav-eshel
+- lihi-peled

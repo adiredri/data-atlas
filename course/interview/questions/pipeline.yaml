@@ -87,7 +87,7 @@
 - id: iq-pipe-07
   round: pipeline
   level: 4
-  roles: [engineer, architect, platform, bi_de]
+  roles: [engineer, architect, platform, bi_de, ai_engineer]
   q: "מה זה CDC, ומתי עדיף על טעינה מלאה?"
   model_answer: "CDC (Change Data Capture) מעבד רק שינויים: הוספות, עדכונים ומחיקות, בדרך כלל מתוך ה-transaction log של המקור. הוא עדיף כשהטבלה גדולה, כשצריך זמן קצר מהשינוי עד ההגשה, או כשמחיקות חשובות. טעינה מלאה פשוטה ויציבה יותר כשהטבלה קטנה או שהמקור לא חושף שינויים. החסרונות של CDC: סדר אירועים, מחיקות (tombstones), וצורך להתמודד עם איחורים ועם החלפת סכמה."
   rubric:
@@ -100,7 +100,7 @@
 - id: iq-pipe-08
   round: pipeline
   level: 4
-  roles: [architect, engineer, head]
+  roles: [architect, engineer, head, ai_engineer]
   q: "הנתונים גדלים פי 1000. מה נשבר קודם?"
   model_answer: "תשובה כנה שמראה הבנה: קודם כל בדיקת DQ שמריצה count נפרד לכל כלל, ויש לאחד אותה למעבר אגרגציה אחד. אחר כך פעולות שעושות collect() של מפתחות אל ה-driver, כמו במיזוג SCD2, ויש להפוך אותן ל-MERGE אחד עם staging. ה-manifest כטבלה אחת שנקראת בדרייבר, ויש לעבור ל-Auto Loader. טבלאות Gold שמחושבות מחדש במלואן, ויש לעבור לעדכון אינקרמנטלי לפי תקופה שהשתנתה. ולבסוף partitioning, שכדאי להחליף ב-Liquid Clustering, עם OPTIMIZE ו-VACUUM מתוזמנים."
   rubric:
@@ -114,7 +114,7 @@
 - id: iq-pipe-09
   round: pipeline
   level: 3
-  roles: [ai_architect, architect, engineer]
+  roles: [ai_architect, architect, engineer, ai_engineer]
   q: "איך בונים pipeline שמכין מסמכים ל-RAG (חלוקה, embeddings, אינדקס) וגם נשאר מעודכן כשהמסמכים משתנים?"
   model_answer: "קוראים מסמכים מהמקור עם מזהה וגרסה, מחלקים למקטעים (chunking) ומחשבים hash לכל מקטע. רק מקטעים חדשים או ששונו מקבלים embedding, ומקטעים של מסמך שנמחק מוסרים מהאינדקס, כך ההרצה אידמפוטנטית וזולה. שומרים לכל מקטע מטא-דאטה: מקור, גרסה, הרשאות ותאריך. שינוי של מודל ה-embedding או של אסטרטגיית החלוקה מחייב בניית אינדקס חדש במקביל ומעבר אליו רק אחרי בדיקת איכות. מנטרים רעננות האינדקס וכמות מקטעים שנכשלו."
   rubric:
@@ -128,7 +128,7 @@
 - id: iq-pipe-10
   round: pipeline
   level: 3
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: מה זה idempotent pipeline ואיך בודקים שהוא כזה?
   model_answer: הרצה חוזרת עם אותם קלטים נותנת אותה תוצאה, בלי כפילויות ובלי שינויים נוספים. משיגים באמצעות MERGE או דריסת חלוקה לפי מפתח או תאריך ולא INSERT עיוור, ופרמטר תאריך עסקי במקום "היום". בודקים בהרצה כפולה על אותו קלט והשוואת ספירות וסכומים, וגם בהרצה אחרי נפילה באמצע.
   rubric: [הגדרה, מנגנון כתיבה, בדיקה בהרצה כפולה]
@@ -139,7 +139,7 @@
 - id: iq-pipe-11
   round: pipeline
   level: 4
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: איך מריצים backfill בטוח של שישה חודשים אחורה בפרודקשן?
   model_answer: עושים בחלקים (חלון לכל פעם) במקום הכול ביחד, ממקבלים רק כשהכתיבה אידמפוטנטית, ומבודדים כדי שלא יתנגש עם הריצה היומית (נעילה או concurrency). בודקים בדגימה לפני, מעקב אחר התקדמות וניתן להפסיק ולהמשיך. אחרי הסיום מוודאים התאמה מול סכומי בקרה ומודיעים לצרכנים שערכים היסטוריים עודכנו.
   rubric: [חלקים, בידוד מהריצה השוטפת, בדיקה והמשכיות, התאמה והודעה]
@@ -150,7 +150,7 @@
 - id: iq-pipe-12
   round: pipeline
   level: 3
-  roles: [engineer]
+  roles: [engineer, ai_engineer]
   q: מה זה watermark בעיבוד אינקרמנטלי, ומה הסיכון בו?
   model_answer: 'עמודת watermark (למשל max updated_at שנטען) קובעת מאיפה ממשיכים בריצה הבאה. הסיכון: שורות שמגיעות באיחור עם חותמת ישנה לא ייקלטו, וחותמות זהות באותה שנייה עלולות להיפספס. פותרים עם חפיפה (lookback window), מפתח ייחודי ו-MERGE, והתאמה תקופתית מול המקור.'
   rubric: [הגדרה, איחורים וחפיפה, MERGE והתאמה]
@@ -161,7 +161,7 @@
 - id: iq-pipe-13
   round: pipeline
   level: 4
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: איך מעבדים נתוני CDC עם מחיקות וסדר מבולגן?
   model_answer: 'שומרים את יומן השינויים כמות שהוא (Bronze), ובשכבה הבאה מחשבים מצב: לכל מפתח לוקחים את האירוע האחרון לפי sequence דטרמיניסטי (LSN או חותמת), ומיישמים INSERT, UPDATE ו-DELETE. מחיקה אמיתית או סימון (tombstone) לפי הצורך. בודקים מול ספירת המקור, ובונים מחדש מהיומן כשיש תקלה.'
   rubric: [שמירת היומן, סדר לפי sequence, מחיקות, בנייה מחדש]
@@ -172,7 +172,7 @@
 - id: iq-pipe-14
   round: pipeline
   level: 4
-  roles: [engineer, platform]
+  roles: [engineer, platform, ai_engineer]
   q: איך מתכננים טיפול בכשלים וניסיונות חוזרים בתזמור?
   model_answer: מבדילים כשל זמני (רשת, מכסת API) שמטפלים בו ב-retry עם exponential backoff וגבול, מכשל קבוע (באג או נתון שגוי) שנכשל מהר ומתריע. ללא ניסיון חוזר על פעולות שאינן אידמפוטנטיות. מגדירים timeout, התראה אחרי כשל סופי, ומסלול לטיפול ידני. שומרים הקשר (run id) לאיתור.
   rubric: [זמני מול קבוע, backoff וגבול, אידמפוטנטיות, התראה]
@@ -183,7 +183,7 @@
 - id: iq-pipe-15
   round: pipeline
   level: 4
-  roles: [engineer, architect]
+  roles: [engineer, architect, ai_engineer]
   q: איך מגדירים SLA ו-SLO לצינור נתונים?
   model_answer: SLI הוא מדד (טריות הנתון בשעת הבוקר), SLO הוא יעד (95% מהימים הנתון זמין עד 8:00), ו-SLA הוא התחייבות מול צרכן עם השלכות. מגדירים עם הצרכנים, מודדים אוטומטית ומתריעים לפני החריגה. תקציב טעות (error budget) מאפשר להחליט מתי להאט שינויים ולהשקיע ביציבות.
   rubric: ['SLI, SLO ו-SLA', מדידה והתראה, שימוש ב-error budget]

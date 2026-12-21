@@ -1,0 +1,26 @@
+id: vp-product
+en: VP product
+he: סגן נשיא למוצר
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- סמנכ"ל מוצר
+short: מנהל את מנהלי המוצר ואת מפת הדרכים. מחליט מה בונים, ובודק שהשימוש במוצר מראה שההחלטה הייתה נכונה.
+long: null
+lessons:
+- m72-l11
+see:
+- cpo
+- product-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תהל מנשה** (סגנית נשיא למוצר) פתחה את ישיבת התעדוף בשאלה איזה מספר ישתנה אם בונים את התכונה. **מיכל רון** (מנהלת מוצר) ביקשה דשבורד סוכן, והציגה מדד: ירידה של 20 אחוז בפניות תמיכה על עמלות.'
+example_cast:
+- tahel-menashe
+- michal-ron
