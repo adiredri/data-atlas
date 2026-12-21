@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { CheckCheck, CircleCheck, CircleX } from 'lucide-react';
 import { Button, Callout } from '@/ui';
 import { grade, type CloudVerdict } from '@/engines/cloud';
-import type { ArenaProblem } from '@/features/arena/problem';
+import type { ArenaProblem, RawProblem } from '@/features/arena/problem';
 import { CloudWorkbench } from './CloudWorkbench';
 import { parseDraft, useCloudLab } from './useCloudLab';
 
@@ -22,8 +22,8 @@ export function CloudPractice({
   onCode: (code: string) => void;
   onSubmitted: (passed: boolean) => void;
 }) {
-  const kind = problem.cloudKind;
-  const setup = problem.cloudSetup;
+  const kind = problem.raw.cloud_kind;
+  const setup = problem.raw.cloud_setup;
   if (!kind || !setup) return null;
   return <Inner key={problem.id} problem={problem} kind={kind} setup={setup} code={code} onCode={onCode} onSubmitted={onSubmitted} />;
 }
@@ -37,8 +37,8 @@ function Inner({
   onSubmitted,
 }: {
   problem: ArenaProblem;
-  kind: NonNullable<ArenaProblem['cloudKind']>;
-  setup: NonNullable<ArenaProblem['cloudSetup']>;
+  kind: NonNullable<RawProblem['cloud_kind']>;
+  setup: NonNullable<RawProblem['cloud_setup']>;
   code: string;
   onCode: (c: string) => void;
   onSubmitted: (passed: boolean) => void;
@@ -54,7 +54,7 @@ function Inner({
   };
   const files = lab.session.files;
   const check = () => {
-    const v = grade(lab.session, problem.cloudChecks);
+    const v = grade(lab.session, (problem.raw.cloud_checks ?? []));
     setVerdict(v);
     setStale(false);
     onSubmitted(v.passed);

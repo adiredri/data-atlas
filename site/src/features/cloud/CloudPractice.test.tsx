@@ -10,12 +10,14 @@ const POLICY = (action: string) => JSON.stringify({ Version: '2012-10-17', State
 const PROBLEM = {
   id: 'cloud-901',
   lang: 'cloud',
-  cloudKind: 'iam',
-  cloudSetup: {
-    files: [{ name: 'policy.json', content: POLICY('s3:*') }],
-    requests: [{ id: 'r1', label_he: 'מחיקה', action: 's3:DeleteObject', resource: 'arn:aws:s3:::commissions-reports/a.csv' }],
+  raw: {
+    cloud_kind: 'iam',
+    cloud_setup: {
+      files: [{ name: 'policy.json', content: POLICY('s3:*') }],
+      requests: [{ id: 'r1', label_he: 'מחיקה', action: 's3:DeleteObject', resource: 'arn:aws:s3:::commissions-reports/a.csv' }],
+    },
+    cloud_checks: [{ type: 'decision', request: 'r1', expect: 'deny', hint_he: 'המחיקה צריכה להידחות.' }],
   },
-  cloudChecks: [{ type: 'decision', request: 'r1', expect: 'deny', hint_he: 'המחיקה צריכה להידחות.' }],
 } as unknown as ArenaProblem;
 
 function Harness({ onSubmitted }: { onSubmitted: (ok: boolean) => void }) {

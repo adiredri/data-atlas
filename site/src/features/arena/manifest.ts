@@ -3,6 +3,7 @@ import type { FeatureManifest } from '@/app/features';
 import type { SearchResult } from '@/ui';
 import { rank } from '@/ui';
 import { loadArenaList, loadArenaProblems, peekArenaList } from './content';
+import { LANG_LABEL } from './problem';
 
 const problemSearch = {
   id: 'arena-problems',
@@ -19,7 +20,7 @@ const problemSearch = {
     const items = problems.map((p) => ({
       id: `problem-${p.id}`,
       title: `${p.number}. ${p.title}`,
-      subtitle: p.lang === 'python' ? 'שאלת Python' : p.lang === 'git' ? 'שאלת Git' : p.lang === 'cloud' ? 'שאלת ענן' : 'שאלת SQL',
+      subtitle: `שאלת ${LANG_LABEL[p.lang]}`,
       to: `/arena/${p.id}`,
       keywords: [p.id, ...p.topics],
     }));

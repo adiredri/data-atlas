@@ -83,10 +83,8 @@ export interface ArenaProblem {
   gitChecks: GitCheck[];
   /** true for `github-NNN` problems: graded with `gradeGithub`, shown with the GitHub panels */
   github: boolean;
-  /** cloud problems only */
-  cloudKind: CloudKind | null;
-  cloudSetup: CloudSetup | null;
-  cloudChecks: CloudCheck[];
+  /** the problem as the build wrote it (a cloud problem reads its `cloud_*` fields from here, so the shared code stays small) */
+  raw: RawProblem;
   hints: string[];
   solution: string;
   explanation: string;
@@ -157,12 +155,11 @@ export function problemNumber(id: string): number {
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
-  if (raw.lang !== 'sql' && raw.lang !== 'python' && raw.lang !== 'git' && raw.lang !== 'cloud') throw new Error(`${raw.id}: the arena only runs sql, python, git and cloud problems`);
+  if (!(raw.lang in LANG_LABEL)) throw new Error(`${raw.id}: the arena only runs sql, python, git and cloud problems`);
   if (raw.lang !== 'git' && raw.lang !== 'cloud' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
   const github = raw.lang === 'git' && !!raw.github_checks;
   const rawChecks = github ? raw.github_checks : raw.git_checks;
   if (raw.lang === 'git' && (!rawChecks || rawChecks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks (or github_checks)`);
-  if (raw.lang === 'cloud' && (!raw.cloud_kind || !raw.cloud_setup || !raw.cloud_checks || raw.cloud_checks.length === 0)) throw new Error(`${raw.id}: a cloud problem needs cloud_kind, cloud_setup and cloud_checks`);
   const datasetName = raw.dataset ?? raw.setup?.dataset ?? null;
   const inlineRaw = raw.inline_dataset ?? (raw.setup?.tables ? { tables: raw.setup.tables } : null);
   const expected = raw.expected ?? { columns: [], rows: [] };
@@ -170,7 +167,7 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
   const diagnostics: Diagnostic[] = (raw.diagnostics ?? []).map((d) => ({ when: toDiagnosticWhen(d.when, first), message_he: d.message_he }));
   return {
     id: raw.id,
-    lang: raw.lang,
+    lang: raw.lang as ArenaLang,
     number: problemNumber(raw.id),
     title: raw.title_he,
     difficulty: raw.difficulty,
@@ -186,9 +183,7 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     gitSetup: (github ? raw.github_setup : raw.git_setup) ?? '',
     gitChecks: rawChecks ?? [],
     github,
-    cloudKind: raw.cloud_kind ?? null,
-    cloudSetup: raw.cloud_setup ?? null,
-    cloudChecks: raw.cloud_checks ?? [],
+    raw,
     hints: raw.hints,
     solution: raw.solution.trim(),
     explanation: raw.explanation,

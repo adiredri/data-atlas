@@ -60,7 +60,7 @@ export async function loadAreaItem<T>(area: string, id: string): Promise<T | nul
 }
 
 function isArena(p: RawProblem): boolean {
-  return p.lang === 'sql' || p.lang === 'python' || p.lang === 'git' || p.lang === 'cloud';
+  return p.lang in LANG_ORDER;
 }
 
 /** Every arena problem (SQL and Python), sorted by language and number. Design problems belong to another page. */
@@ -90,7 +90,7 @@ export function loadArenaList(): Promise<ArenaSummary[]> {
     if (!m.areas['problems-index']) return loadArenaProblems();
     const raw = await loadAreaItems<RawSummary>('problems-index');
     const list: ArenaSummary[] = raw
-      .filter((p): p is RawSummary & { lang: ArenaSummary['lang'] } => p.lang === 'sql' || p.lang === 'python' || p.lang === 'git' || p.lang === 'cloud')
+      .filter((p): p is RawSummary & { lang: ArenaSummary['lang'] } => p.lang in LANG_ORDER)
       .map((p) => ({ id: p.id, lang: p.lang, number: problemNumber(p.id), title: p.title_he, difficulty: p.difficulty, topics: p.topics, interview: p.interview, lessons: p.lessons ?? [] }))
       .sort((a, b) => (a.lang === b.lang ? a.number - b.number : LANG_ORDER[a.lang] - LANG_ORDER[b.lang]));
     loadedList = list;
