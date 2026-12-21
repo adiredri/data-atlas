@@ -1,0 +1,27 @@
+id: outsourcing
+en: Outsourcing
+he: מיקור חוץ
+kind: term
+domains:
+- operations
+tier: 1
+icon: null
+aliases:
+- מיקור חוץ
+- Outsourcing
+short: העברת פעילות או שירות לספק חיצוני במקום לבצע אותם בתוך הארגון. מקטינה עלות או מאפשרת התמקדות, אך יוצרת תלות וצריכה ניהול.
+long: null
+lessons: []
+see:
+- insourcing
+- offshoring
+- vendor-lock-in
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**חגית ניסים** (מנהלת IT) ו**שלומי דהן** (מנהל רכש ראשי) החליטו על מיקור חוץ למוקד התמיכה בשעות הלילה. ה-SLA נקבע על מענה בתוך 15 דקות, ו**ניר בן־עמי** (רכש) הוסיף סעיף ביקורת רבעונית על איכות השירות.'
+example_cast:
+- hagit-nissim
+- shlomi-dahan
+- nir-ben-ami

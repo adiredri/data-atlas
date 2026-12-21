@@ -1,0 +1,26 @@
+id: strategic-alignment
+en: Strategic alignment
+he: התאמה אסטרטגית
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- יישור אסטרטגי
+- Strategy alignment
+short: מצב שבו תוכניות, תקציבים ומדדים של כל יחידה מתואמים ליעדים האסטרטגיים של הארגון. כשהיישור חסר, כל צוות מייעל משהו אחר.
+long: null
+lessons: []
+see:
+- okr
+- balanced-scorecard
+- strategic-initiative
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עומר הלוי** (ראש המטה) בדק בסקירה השנתית איזו יוזמה בכל צוות משרתת את יעד הצמיחה. מתוך 14 יוזמות של צוות הדאטה, שלוש לא קשורות לאף יעד. **עידו מלכה** (ראש צוות הדאטה) העביר אותן לסוף התור.'
+example_cast:
+- omer-halevi
+- ido-malka

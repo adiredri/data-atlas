@@ -1,0 +1,26 @@
+id: key-risk-indicator
+en: Key risk indicator (KRI)
+he: מדד סיכון מרכזי (KRI)
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- KRI
+- מדד סיכון
+short: מדד שמתריע שסיכון מתגבר לפני שהוא מתממש, עם ספי אזהרה. נבדל ממדד ביצוע כי הוא מסתכל קדימה.
+long: null
+lessons: []
+see:
+- risk-appetite
+- risk-tolerance
+- enterprise-risk-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יותם קרני** (סמנכ"ל סיכונים) קבע KRI: אחוז הרשומות בהסגר ב-`silver/_quarantine/payments`. אם הוא עובר 1% מופיעה התראה צהובה ל-**שני אזולאי** (דאטה סטיוארד), ומעל 3% נפתחת ישיבת סיכונים.'
+example_cast:
+- yotam-karni
+- shani-azulay

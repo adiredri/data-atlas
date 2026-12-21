@@ -1,0 +1,26 @@
+id: compliance-program
+en: Compliance program
+he: תוכנית אכיפה פנימית
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- תוכנית אכיפה פנימית
+- Compliance program
+short: 'מערך שמטרתו למנוע, לגלות ולטפל בהפרות חוק ונהלים: מדיניות, הדרכה, ניטור, ערוץ דיווח ותגובה. מונהל לרוב על ידי קצין ציות.'
+long: null
+lessons: []
+see:
+- three-lines-model
+- ethics-hotline
+- regulatory-reporting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אילנה בלום** (קצינת ציות ראשית) הציגה לוועדת הביקורת תוכנית ציות שנתית: הדרכה לכל העובדים, בדיקת ספקים ובדיקות מדגמיות. **לירון שמיר** (קצינת ציות) ביצעה את הבדיקות ודיווחה על 3 ליקויים.'
+example_cast:
+- ilana-blum
+- liron-shamir

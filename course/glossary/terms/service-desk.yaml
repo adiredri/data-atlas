@@ -1,0 +1,27 @@
+id: service-desk
+en: Service desk
+he: מוקד שירות
+kind: term
+domains:
+- operations
+tier: 1
+icon: null
+aliases:
+- Service desk
+- מוקד שירות
+- IT service desk
+short: 'נקודת הקשר המרכזית בין משתמשים ל-IT: מקבלת בקשות ותקלות, מתעדת כרטיסים ומטפלת או מעבירה לגורם המתאים.'
+long: null
+lessons: []
+see:
+- escalation-matrix
+- incident
+- sla
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שגיא אמסלם** (נציג Helpdesk) קיבל כרטיס שסוכן לא רואה את הדוח. הוא פתח כרטיס, בדק הרשאות, וכשהבעיה נבעה מסיווג שגוי העביר ל-**שני אזולאי** (דאטה סטיוארד). SLA לפנייה כזו הוא 4 שעות.'
+example_cast:
+- sagi-amsalem
+- shani-azulay

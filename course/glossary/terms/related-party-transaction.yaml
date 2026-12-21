@@ -1,0 +1,26 @@
+id: related-party-transaction
+en: Related-party transaction
+he: עסקה עם בעל עניין
+kind: term
+domains:
+- corporate-governance
+tier: 3
+icon: null
+aliases:
+- עסקה עם בעל עניין
+- Related party
+short: עסקה בין החברה לבין בעל שליטה, דירקטור, נושא משרה או גורם הקשור אליהם. דורשת בדרך כלל אישור מיוחד ושקיפות בדוחות.
+long: null
+lessons: []
+see:
+- conflict-of-interest
+- audit-committee
+- fiduciary-duty
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: החברה תכננה לשכור ייעוץ מחברה שבבעלות קרוב של דירקטור. **עמוס רבינוביץ** (יו"ר ועדת הביקורת) הציב את העסקה לדיון בוועדה, ו**מירב סולומון** (מזכירת החברה) רשמה אותה לדוח.
+example_cast:
+- amos-rabinovich
+- meirav-solomon

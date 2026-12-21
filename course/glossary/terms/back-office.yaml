@@ -1,0 +1,26 @@
+id: back-office
+en: Back office
+he: משרד אחורי (Back Office)
+kind: term
+domains:
+- operations
+tier: 1
+icon: null
+aliases:
+- Back office
+- משרד אחורי
+short: 'הפעילויות שתומכות בעסק בלי מגע ישיר עם לקוחות: חשבונאות, תשלומים, תפעול, ציות ו-IT.'
+long: null
+lessons: []
+see:
+- front-office
+- shared-services
+- target-operating-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מוטי שגיא** (סמנכ"ל כספים) הסביר לצוות החדש שהמשרד האחורי מבצע את תשלום העמלות, הצלבות, חיובים חוזרים ודיווח. **קרן חזן** (חשבת עמלות) הראתה איך כל תשלום עובר בדיקה לפני שהסוכן רואה אותו.'
+example_cast:
+- moti-sagi
+- keren-hazan

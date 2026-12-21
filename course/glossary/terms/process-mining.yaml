@@ -1,0 +1,26 @@
+id: process-mining
+en: Process mining
+he: כריית תהליכים
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- Process mining
+- כריית תהליכים
+short: ניתוח יומני אירועים של מערכות כדי לשחזר את התהליך האמיתי, כולל מסלולים עוקפים, לולאות וצווארי בקבוק, בניגוד לתהליך המתועד.
+long: null
+lessons: []
+see:
+- value-stream-mapping
+- bottleneck
+- audit-trail
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יובל נבון** (אנליסט עסקי) ניתח יומני אירועים של תהליך אישור עמלה חריגה והראה ש-22% מהבקשות חוזרות לתיקון ולא עוברות ישר. **אבי טל** (חשב) ביקש להוסיף בדיקה לפני שליחה לאישור.'
+example_cast:
+- yuval-navon
+- avi-tal

@@ -1,0 +1,26 @@
+id: shared-services
+en: Shared services
+he: שירותים משותפים
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- מרכז שירותים משותף
+- Shared service center
+short: איחוד פעילויות תומכות, כמו כספים, משאבי אנוש ו-IT, ליחידה אחת שמשרתת את כל הארגון. מצמצם כפילויות ומשפר סטנדרטיזציה.
+long: null
+lessons: []
+see:
+- cost-leadership
+- back-office
+- target-operating-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מוטי שגיא** (סמנכ"ל כספים) איחד את משלמי הספקים של שלושה קווי עסק למרכז שירותים משותף אחד. **קרן חזן** (חשבת עמלות) קיבלה תהליך אחיד, והזמן הממוצע לסגירת קובץ הצלבה ירד מיומיים ליום אחד.'
+example_cast:
+- moti-sagi
+- keren-hazan

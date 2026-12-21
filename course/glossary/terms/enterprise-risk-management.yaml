@@ -1,0 +1,26 @@
+id: enterprise-risk-management
+en: Enterprise risk management (ERM)
+he: ניהול סיכונים ארגוני (ERM)
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- ERM
+- ניהול סיכונים ארגוני
+short: תהליך אחיד לזיהוי, הערכה, טיפול וניטור סיכונים בכל הארגון, מקושר לאסטרטגיה. מאפשר לראות את התמונה הכוללת ולא סיכונים בבדידות.
+long: null
+lessons: []
+see:
+- risk-appetite
+- risk-register
+- three-lines-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יותם קרני** (סמנכ"ל סיכונים) איחד את מרשם הסיכונים של כל היחידות לדוח אחד לוועדת הסיכונים. סיכון של כשל במערכת העמלות עלה לשלישי בדירוג, ו**תמר גולדמן** (CTO) קיבלה בעלות על התוכנית.'
+example_cast:
+- yotam-karni
+- tamar-goldman
