@@ -1,0 +1,33 @@
+id: thread-pool
+en: Thread pool
+he: בריכת תהליכונים
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- ThreadPoolExecutor
+- thread pool executor
+- worker threads
+- בריכת threads
+short: 'מספר קבוע של תהליכונים שמריצים משימות מתור (ב-`concurrent.futures`: `ThreadPoolExecutor`). מתאימה
+  לעבודת I/O כמו קריאות API וקבצים, כי תהליכון שממתין משחרר את ה-GIL, ולא מקצרת חישוב טהור בפייתון.'
+long: null
+lessons:
+- m38-l6
+see:
+- gil
+- process-pool
+- io-bound-vs-cpu-bound
+- semaphore
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) הורידה 400 קבצי CSV אחד אחרי אחד, והמשימה לקחה 40 דקות. היא עטפה
+  את ההורדה ב-`ThreadPoolExecutor(max_workers=16)`, והזמן ירד ל-4 דקות, ו-**ירדן מור** (הצלחת לקוחות)
+  קיבלה את הדוח לפני הפגישה עם הסוכנים.'
+example_cast:
+- hadas-levin
+- yarden-mor

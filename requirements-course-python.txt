@@ -9,3 +9,5 @@ sqlalchemy==2.0.48
 pydantic==2.12.5
 # Pyodide ships scipy 1.18.0, but CI runs Python 3.11 and 1.18 needs 3.12: 1.17.1 is the nearest version here.
 scipy==1.17.1
+# Python for infrastructure (m38, infra-010..012): httpx with MockTransport; the Pyodide version was not checked.
+httpx==0.29.0

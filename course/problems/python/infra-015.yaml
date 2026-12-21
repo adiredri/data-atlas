@@ -1,0 +1,73 @@
+id: infra-015
+lang: python
+title_he: ניסיון חוזר עם מפתח אידמפוטנטיות
+difficulty: hard
+topics:
+- idempotency-key
+- retry
+- timeout
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  class PaymentsAPI:
+      """שרת מדומה: מבצע את החיוב אבל התשובה הראשונה אובדת (timeout)."""
+
+      def __init__(self):
+          self.calls = 0
+          self.charges = {}
+
+      def post_charge(self, idempotency_key, agent_id, amount):
+          self.calls += 1
+          if idempotency_key not in self.charges:
+              self.charges[idempotency_key] = (agent_id, amount)
+          if self.calls == 1:
+              raise TimeoutError("response lost")
+          return {"charge": idempotency_key}
+
+
+  api = PaymentsAPI()
+starter: |
+  def charge_with_retry(api, payment_ref, agent_id, amount, attempts=3):
+      # החיוב חייב להירשם פעם אחת, גם אם צריך לנסות שוב
+      ...
+python_epilogue: |
+  charge_with_retry(api, "run-2026-12-21/A-102", "A-102", 250.0)
+  result = {"calls": api.calls, "charges_recorded": len(api.charges)}
+prompt: השרת מבצע חיוב ושומר אותו לפי `idempotency_key`, אבל בקריאה הראשונה התשובה אובדת וחוזרת `TimeoutError`.
+  כתבו `charge_with_retry` שמנסה שוב עד `attempts` פעמים, וגורמת לכך שהחיוב יירשם פעם אחת בלבד. המפתח
+  נגזר מ-`payment_ref`, והוא חייב להיות אותו מפתח בכל הניסיונות.
+hints:
+- המפתח צריך להיקבע פעם אחת לפני הלולאה, ולא בכל ניסיון מחדש.
+- 'אפשר להשתמש ב-`payment_ref` עצמו כמפתח: הוא מזהה את החיוב הלוגי ולא את הניסיון.'
+- תפסו `TimeoutError` בלבד, נסו שוב עד `attempts`, ובניסיון האחרון זרקו את השגיאה.
+solution: |
+  def charge_with_retry(api, payment_ref, agent_id, amount, attempts=3):
+      key = payment_ref
+      for attempt in range(1, attempts + 1):
+          try:
+              return api.post_charge(key, agent_id, amount)
+          except TimeoutError:
+              if attempt == attempts:
+                  raise
+expected:
+  columns:
+  - calls
+  - charges_recorded
+  rows:
+  - - 2
+    - 1
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: 'timeout לא אומר שהפעולה נכשלה: כאן השרת כבר רשם את החיוב והתשובה אבדה בדרך. ניסיון חוזר
+  בלי מפתח היה יוצר חיוב כפול. מפתח אידמפוטנטיות קבוע לכל החיוב הלוגי (לא לכל ניסיון) מאפשר לשרת לזהות
+  שזו אותה פעולה ולהחזיר את התוצאה הקיימת. מפתח שנוצר מחדש בכל ניסיון, כמו UUID חדש, מנצח את כל המטרה.'
+interviewer_checks: בודקים שהמועמד מבין ש-timeout הוא מצב לא ידוע ולא כישלון, שהמפתח הוא של החיוב הלוגי,
+  ושהוא יודע מה השרת צריך לעשות עם המפתח (לשמור ולהחזיר את אותה תוצאה).
+lessons:
+- m38-l5
+verified: '2026-12-21'
+status: ready

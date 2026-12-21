@@ -1,0 +1,97 @@
+id: infra-018
+lang: python
+title_he: מה אפשר לשלוח לבריכת תהליכים
+difficulty: medium
+topics:
+- process-pool
+- gil
+- serialization
+interview: true
+roles:
+- engineer
+- platform
+python_prelude: |
+  import math
+  import pickle
+  import threading
+  from datetime import date
+  from decimal import Decimal
+  from functools import partial
+
+
+  def make_adder(n):
+      def add(x):
+          return x + n
+
+      return add
+
+
+  objects = {
+      "dict": {"agent": "A-1", "net": 100.5},
+      "date": date(2026, 12, 21),
+      "decimal": Decimal("19.99"),
+      "builtin function (len)": len,
+      "math.sqrt": math.sqrt,
+      "partial(math.pow, 2)": partial(math.pow, 2),
+      "lambda": lambda x: x * 2,
+      "inner function": make_adder(3),
+      "threading.Lock": threading.Lock(),
+      "generator": (i for i in range(3)),
+  }
+starter: |
+  def picklable(obj):
+      # True אם אפשר לסדר את האובייקט ב-pickle (כך נשלח בין תהליכים)
+      ...
+python_epilogue: |
+  result = [{"object": name, "picklable": picklable(o)} for name, o in objects.items()]
+prompt: '`ProcessPoolExecutor` שולחת ארגומנטים ותוצאות בין תהליכים בעזרת `pickle`. כתבו `picklable(obj)`
+  שמחזירה `True` אם `pickle.dumps(obj)` מצליחה ו-`False` אחרת (בלי להסתמך על סוג חריגה מסוים). הקוד בתחתית
+  מריץ אותה על רשימת אובייקטים נפוצים.'
+hints:
+- נסו `pickle.dumps(obj)` בתוך `try`.
+- החריגה יכולה להיות `PicklingError`, `TypeError` או `AttributeError`, ולכן תפסו `Exception`.
+- החזירו `True` אחרי ה-`dumps` המוצלח ו-`False` ב-`except`.
+solution: |
+  def picklable(obj):
+      try:
+          pickle.dumps(obj)
+      except Exception:
+          return False
+      return True
+expected:
+  columns:
+  - object
+  - picklable
+  rows:
+  - - dict
+    - true
+  - - date
+    - true
+  - - decimal
+    - true
+  - - builtin function (len)
+    - true
+  - - math.sqrt
+    - true
+  - - partial(math.pow, 2)
+    - true
+  - - lambda
+    - false
+  - - inner function
+    - false
+  - - threading.Lock
+    - false
+  - - generator
+    - false
+compare:
+  mode: ordered
+explanation: 'בריבוי תהליכים כל ארגומנט עובר סידור (pickle) ושחזור בצד השני, ולכן מה שלא ניתן לסדר לא
+  יכול לעבור: lambda, פונקציה פנימית (closure), נעילה, חיבור פתוח, גנרטור. פונקציות ברמת מודול מסודרות
+  לפי שם, ולכן הן עוברות. מכאן הכלל המעשי: ל-`ProcessPoolExecutor` שולחים פונקציה ברמת מודול ונתונים פשוטים,
+  ושמים לב לעלות הסידור על נתונים גדולים.'
+interviewer_checks: בודקים שהמועמד יודע שתהליכים לא חולקים זיכרון ושהכול עובר pickle, מכיר את המגבלות
+  על lambda ו-closure, ומזכיר את עלות ההעברה.
+lessons:
+- m38-l6
+verified: '2026-12-21'
+status: ready

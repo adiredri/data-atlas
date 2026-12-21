@@ -1,0 +1,32 @@
+id: sqlalchemy-core
+en: SQLAlchemy Core
+he: SQLAlchemy Core
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- sqlalchemy_core
+- sqlalchemy expression language
+- ליבת SQLAlchemy
+short: 'השכבה הבסיסית של SQLAlchemy: בונים שאילתות SQL מאובייקטים של טבלאות ועמודות (`select`, `insert`)
+  ומריצים אותן דרך חיבור, בלי מיפוי למחלקות. הערכים נשלחים כפרמטרים מקושרים, ולכן זה בטוח מ-SQL injection.'
+long: null
+lessons:
+- m38-l1
+see:
+- sqlalchemy-orm
+- sql-injection
+- transaction
+- sql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) כתב כלי עזר שקורא מהמסד של מערכת הכספים את החיובים שנסגרו, לפני בדיקת
+  התאמה. במקום f-string הוא בנה את השאילתה כ-`select(charges).where(charges.c.agent_id == agent_id)`,
+  ובסקירת הקוד **עדי וקנין** (מהנדס אבטחה) אישר שאין בו הדבקת טקסט לשאילתה.'
+example_cast:
+- matan-barak
+- adi-vaknin
