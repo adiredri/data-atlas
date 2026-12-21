@@ -1,0 +1,30 @@
+id: system-integration-testing
+en: System integration testing
+he: בדיקות אינטגרציה בין מערכות
+kind: term
+domains:
+- quality
+- devops
+tier: 2
+icon: null
+aliases:
+- SIT
+- system integration test
+- בדיקות SIT
+short: 'בדיקה שמערכות שונות עובדות יחד נכון דרך הממשקים שביניהן: חוזים, תזמון, אימות, כשלים, כפילויות ואיחורים. היא באה אחרי בדיקות המערכת ולפני UAT.'
+long: null
+lessons:
+- m69-l7
+see:
+- integration-test
+- uat
+- end-to-end-test
+- contract-testing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני השחרור **גלי צור** (בודקת תוכנה) הריצה את הסימולטור ליום אחד עם `--skip crm_cdc`, ובדקה שהצינור ממשיך בלי ה-CRM, שאירוע שנמסר פעמיים נשמר פעם אחת ושהשורה הקטועה מופרדת. **מתן ברק** (מהנדס נתונים) הוסיף את שלושת התרחישים לחבילת הרגרסיה. בדיקות היחידה לא יכלו לתפוס אף אחד מהם, כי הם נולדים רק כשהמערכות מחוברות.
+example_cast:
+- gali-tzur
+- matan-barak

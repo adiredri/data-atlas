@@ -1,0 +1,23 @@
+id: general-manager
+en: General manager (GM)
+he: מנהל קו עסק (GM)
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- GM
+short: מנהל קו עסקים או יחידה עצמאית שאחראי על הרווח וההפסד שלה ופועל כמעט כמנכ"ל קטן.
+long: null
+lessons: []
+see:
+- pnl-owner
+- business-unit-head
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-GM של קו ביטוח הרכב אחראי על המכירות, התפעול והרווחיות של הקו, ומציג את התוצאות ב-QBR ל-**אדיר**. הוא מבקש מצוות הדאטה דוחות תפעוליים משלו.
+example_cast:
+- adir

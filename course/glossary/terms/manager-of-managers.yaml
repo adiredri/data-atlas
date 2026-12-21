@@ -1,0 +1,24 @@
+id: manager-of-managers
+en: Manager of managers
+he: מנהל מנהלים
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- manager of managers
+short: מנהל שכפופים אליו מנהלים אחרים, והוא משפיע דרכם ולא ישירות על העבודה.
+long: null
+lessons: []
+see:
+- span-of-control
+- leadership-pipeline
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נדב אשל** מנהל את **רעות אלפסי** (tech lead) ועוד שני ראשי צוות. בפגישה השבועית הוא אינו שואל על קוד, אלא על איך הם מובילים את הצוות שלהם ועל מי ממליץ לקידום.'
+example_cast:
+- nadav-eshel
+- reut-alfasi

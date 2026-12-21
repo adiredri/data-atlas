@@ -1,0 +1,24 @@
+id: radical-candor
+en: Radical candor
+he: כנות רדיקלית
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases: []
+short: גישת משוב שמשלבת אכפתיות אישית ישירה עם אמירת האמת בבירור, ונמנעת מאכזריות או מהססנות.
+long: null
+lessons: []
+see:
+- sbi-feedback
+- psychological-safety
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עידו מלכה** אמר ל-**גיל נחום** (מפתח BI) בפה מלא שהדשבורד איטי מדי למשתמשים, ובאותה שיחה הציע לו לעבוד עם **נגה ששון** על ה-view. גיל יצא עם משימה ברורה והבין שמדובר בהשקעה בו, לא בביקורת.'
+example_cast:
+- ido-malka
+- gil-nahum
+- noga-sasson

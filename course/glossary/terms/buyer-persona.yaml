@@ -1,0 +1,24 @@
+id: buyer-persona
+en: Buyer persona
+he: פרסונת קונה
+kind: term
+domains:
+- go-to-market
+tier: 1
+icon: null
+aliases:
+- persona
+short: 'תיאור מייצג של לקוח אידיאלי מבוסס מחקר: מטרות, כאבים, התנהגות וערוצים מועדפים.'
+long: null
+lessons: []
+see:
+- ideal-customer-profile
+- market-segmentation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שיר עמית** (UX researcher) ו-**אורן סבג** כתבו פרסונה "סוכן עצמאי, 45, מוכר ביטוח רכב": רוצה לדעת מתי ישולם לו ולא מסתדר עם טבלאות. הצוות השתמש בה כדי לתכנן את הדשבורד.'
+example_cast:
+- shir-amit
+- oren-sabag

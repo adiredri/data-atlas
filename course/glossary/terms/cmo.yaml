@@ -1,0 +1,25 @@
+id: cmo
+en: Chief marketing officer (CMO)
+he: סמנכ"ל שיווק (CMO)
+kind: role
+domains:
+- executive-roles
+tier: 1
+icon: null
+aliases:
+- CMO
+- chief marketing officer
+short: 'סמנכ"ל שיווק: אחראי על מותג, ביקוש, תקשורת שיווקית ומדידת התוצאות של השיווק.'
+long: null
+lessons: []
+see:
+- marketing-attribution
+- brand-positioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'ה-CMO אישר ל-**אורן סבג** תקציב של קמפיין לסוכנים חדשים ודרש מדד אחד: עלות לליד מוסמך. בסקירה הרבעונית הציגה **מאיה אורן** את התפלגות הלידים מכל ערוץ.'
+example_cast:
+- oren-sabag
+- maya-oren
