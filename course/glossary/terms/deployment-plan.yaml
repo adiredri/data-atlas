@@ -1,0 +1,32 @@
+id: deployment-plan
+en: Deployment plan
+he: תוכנית פריסה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- Release plan
+- Rollout plan
+- Deployment runbook
+- תוכנית עלייה לגרסה
+short: 'מסמך שמפרט איך מעלים גרסה חדשה לסביבה: תנאי קדם, שלבים עם אחראי וזמן, בדיקות אימות, תנאי עצירה ותקשורת. הוא נכתב לפני הפריסה ולא בזמנה.'
+example: 'לפני הפצת גרסה 1.0 של הפלטפורמה לייצור כתב **איתן קורן** (מהנדס פלטפורמה) תוכנית פריסה: בדיקת `bundle validate`, תגית גרסה שמפעילה את `deploy-prod`, אישור בסביבת `prod`, והרצת בדיקת עשן אחרי הפריסה. **דניאל עופר** (SRE) הוסיף תנאי עצירה, ו**גלי צור** (QA) חתמה על רשימת האימות.'
+example_cast:
+- eitan-koren
+- daniel-ofer
+- gali-tzur
+long: null
+lessons:
+- m75-l15
+see:
+- ci-cd
+- runbook
+- smoke-test
+- rollback
+- release-notes
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
