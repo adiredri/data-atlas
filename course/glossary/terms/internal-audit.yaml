@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: בודק בעצמאות את הבקרות והתהליכים בחברה ומדווח להנהלה ולוועדת ביקורת.
 long: null
-lessons: []
+lessons:
+- m68-l4
 see: []
 in_project: false
 used_by_site: false
