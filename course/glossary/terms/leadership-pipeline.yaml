@@ -1,0 +1,24 @@
+id: leadership-pipeline
+en: Leadership pipeline
+he: צינור המנהיגות
+kind: term
+domains:
+- leadership
+tier: 3
+icon: null
+aliases:
+- Leadership pipeline
+short: מודל של מעברים בין דרגות ניהול (מעובד למנהל, למנהל מנהלים ולמנהל תחום) עם כישורים שונים בכל דרג.
+long: null
+lessons: []
+see:
+- manager-of-managers
+- succession-planning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עידו מלכה** הסביר ל-**ליאת בן־דוד** שמעבר ממובילת טכנולוגיה למנהלת דורש להפסיק לפתור בעצמה את הבעיות ולהתחיל להצמיח אחרים. הם קבעו לה שלב ביניים של ניהול פרויקט.'
+example_cast:
+- ido-malka
+- liat-ben-david

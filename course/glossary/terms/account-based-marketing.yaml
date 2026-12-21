@@ -1,0 +1,24 @@
+id: account-based-marketing
+en: Account-based marketing
+he: שיווק מבוסס חשבונות
+kind: term
+domains:
+- go-to-market
+tier: 3
+icon: null
+aliases:
+- ABM
+short: שיווק שמתמקד בחשבונות יעד נבחרים, עם מסרים ופעילות מותאמים אישית לכל אחד, ולא בקהל רחב.
+long: null
+lessons: []
+see:
+- ideal-customer-profile
+- inbound-marketing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורן סבג** בחר 15 סוכנויות גדולות מהרשימה של **סיוון עמר**, והכין לכל אחת דוח דוגמה על נתוני העמלות שלה. שלוש מהן קבעו פגישה בתוך שבועיים.'
+example_cast:
+- oren-sabag
+- sivan-amar

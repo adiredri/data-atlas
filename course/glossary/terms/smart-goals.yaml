@@ -1,0 +1,24 @@
+id: smart-goals
+en: SMART goals
+he: יעדי SMART
+kind: term
+domains:
+- leadership
+tier: 1
+icon: null
+aliases:
+- SMART
+short: יעדים שהם ספציפיים, מדידים, ברי השגה, רלוונטיים ותחומים בזמן, כך שברור מתי הם הושגו.
+long: null
+lessons: []
+see:
+- okr
+- one-on-one
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'ב-1:1 הגדירו **עידו מלכה** ו-**הדס לוין** (מהנדסת דאטה) יעד: "להוריד את זמן ה-backfill של `fact_payments` מ-40 ל-20 דקות עד סוף הרבעון". הוא ספציפי, מדיד ותחום בזמן, והבדיקה נעשית בסקירת הספרינט.'
+example_cast:
+- ido-malka
+- hadas-levin

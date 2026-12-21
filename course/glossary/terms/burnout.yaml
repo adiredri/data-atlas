@@ -1,0 +1,24 @@
+id: burnout
+en: Burnout
+he: שחיקה
+kind: term
+domains:
+- leadership
+tier: 1
+icon: null
+aliases: []
+short: 'שחיקה: תשישות מתמשכת, ציניות וירידה בתחושת היעילות כתוצאה מעומס עבודה כרוני.'
+long: null
+lessons: []
+see:
+- on-call
+- engagement-survey
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (DevOps) היה on-call שלושה שבועות ברציפות ופספס שתי ארוחות ערב עם המשפחה. **נדב אשל** (מנהל הנדסה) החליט בסקירה השבועית לחלק את התורנות לצוות רחב יותר ולהעלות את הנושא ל-**הילה פרץ**.'
+example_cast:
+- daniel-ofer
+- nadav-eshel
+- hila-peretz

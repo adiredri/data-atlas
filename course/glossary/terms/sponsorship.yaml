@@ -1,0 +1,23 @@
+id: sponsorship
+en: Sponsorship
+he: חסות מקצועית
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases: []
+short: 'חסות מקצועית: בכיר שמשתמש בהשפעתו כדי לקדם מישהו, להמליץ עליו ולפתוח לו דלתות, מעבר לייעוץ שמעניק מנטור.'
+long: null
+lessons: []
+see:
+- mentoring
+- succession-planning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תמר גולדמן** (CTO) המליצה על **ליאת בן־דוד** כנציגה בפורום הארכיטקטורה של הארגון, ושיבצה אותה להציג את הנושא להנהלה. מנטור היה עוזר לליאת להתכונן, אבל תמר היא שגרמה להזמנה.'
+example_cast:
+- tamar-goldman
+- liat-ben-david

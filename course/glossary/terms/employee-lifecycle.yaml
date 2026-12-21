@@ -1,0 +1,23 @@
+id: employee-lifecycle
+en: Employee lifecycle
+he: מחזור חיי עובד
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- employee life cycle
+short: 'השלבים שעובד עובר בארגון: משיכה, גיוס, קליטה, פיתוח, שימור ועזיבה.'
+long: null
+lessons: []
+see:
+- onboarding-plan
+- attrition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) מיפתה את מחזור החיים של מהנדס דאטה: ראיון, onboarding תוך 30 יום, סקירה שנתית ושיחת יציאה. היא גילתה שרוב העזיבות מתרחשות בין החודש ה-14 ל-18 והציעה תוכנית פיתוח ספציפית לשלב הזה.'
+example_cast:
+- hila-peretz
