@@ -93,6 +93,23 @@ const NEGATED: Record<string, string> = {
   NotIpAddress: 'IpAddress',
 };
 
+const OPERATORS = new Set([
+  ...['StringEquals', 'StringEqualsIgnoreCase', 'StringLike', 'ArnLike', 'ArnEquals', 'Bool', 'IpAddress', 'Null', 'DateLessThan', 'DateGreaterThan'],
+  ...['NumericEquals', 'NumericLessThan', 'NumericLessThanEquals', 'NumericGreaterThan', 'NumericGreaterThanEquals'],
+  ...Object.keys(NEGATED),
+]);
+
+/** Why a Condition cannot be evaluated, or null. Without this a misspelt operator would silently disable a Deny. */
+function conditionError(cond: unknown): string | null {
+  if (cond === undefined || cond === null) return null;
+  if (!isObject(cond)) return 'Condition חייב להיות אובייקט';
+  for (const [op, keys] of Object.entries(cond)) {
+    if (!OPERATORS.has(op.replace(/^(ForAnyValue|ForAllValues):/, '').replace(/IfExists$/, ''))) return `אופרטור תנאי לא מוכר: ${op}`;
+    if (!isObject(keys)) return `Condition.${op} חייב להיות אובייקט של מפתחות`;
+  }
+  return null;
+}
+
 /** Do all the conditions of a statement hold for this request? (operators are ANDed, values of one key are ORed) */
 export function conditionHolds(cond: unknown, ctx: Ctx): boolean {
   if (cond === undefined || cond === null) return true;
@@ -183,7 +200,7 @@ export function loadPolicies(session: CloudSession, findings: Finding[]): Loaded
     const sts = asArray(doc.Statement as Statement | Statement[]);
     const ok: Statement[] = [];
     sts.forEach((st, i) => {
-      const where = st.Sid ? `"${st.Sid}"` : `#${i + 1}`;
+      const where = isObject(st) && st.Sid ? `"${st.Sid}"` : `#${i + 1}`;
       if (!isObject(st)) {
         findings.push(finding('iam-invalid-statement', 'error', `הצהרה ${where} ב-${f.name} אינה אובייקט`, { file: f.name }));
         return;
@@ -198,6 +215,11 @@ export function loadPolicies(session: CloudSession, findings: Finding[]): Loaded
       }
       if (st.Resource === undefined && st.NotResource === undefined && (f.role ?? 'identity') !== 'resource') {
         findings.push(finding('iam-invalid-statement', 'error', `בהצהרה ${where} חסר Resource`, { file: f.name, subject: String(st.Sid ?? i) }));
+        return;
+      }
+      const badCondition = conditionError(st.Condition);
+      if (badCondition) {
+        findings.push(finding('iam-invalid-condition', 'error', `בהצהרה ${where} ב-${f.name}: ${badCondition}`, { file: f.name, subject: String(st.Sid ?? i) }));
         return;
       }
       ok.push(st);

@@ -50,7 +50,7 @@ compare:
 diagnostics: []
 explanation: סיכום מותנה עושה את שני המדדים בקריאה אחת ו-shuffle אחד. שתי שאילתות נפרדות ו-join ביניהן
   היו קוראות את הטבלה פעמיים.
-spark_note: ב-serverless ב-Databricks אין תמיכה מלאה ב-`cache`, ולכן עוד יותר חשוב לכתוב שאילתה אחת במקום
+spark_note: ב-serverless ב-Databricks התמיכה ב-`cache` חלקית ותלויה בגרסת הסביבה, ולכן עוד יותר חשוב לכתוב שאילתה אחת במקום
   לקרוא אותה טבלה פעמיים.
 lessons:
 - m39-l10
