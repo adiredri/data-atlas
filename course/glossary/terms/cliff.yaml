@@ -1,0 +1,28 @@
+id: cliff
+en: Vesting cliff
+he: תקופת הבשלה ראשונה (Cliff)
+kind: term
+domains:
+- hi-tech-career
+- funding
+tier: 2
+icon: null
+aliases:
+- cliff period
+- קליף
+short: תקופה בתחילת העבודה, לרוב שנה, שבה שום דבר לא מבשיל. מי שעוזב לפניה מאבד את כל המענק, ובסיומה מבשיל בבת אחת רבע מהמענק, ואחר כך ההבשלה ממשיכה במרווחים קבועים.
+long: null
+example: '**ליהי פלד** (מהנדסת backend) הצטרפה עם מענק על ארבע שנים וקליף של שנה. כשחשבה לעזוב אחרי עשרה חודשים בדקה ב-1:1 עם **עינב להב** (סקרום מאסטר) מה יקרה, ולמדה שלפני סוף השנה הראשונה כל המענק נעלם, ואחריה מבשילים בבת אחת 25 אחוז.'
+example_cast:
+- lihi-peled
+- einav-lahav
+lessons:
+- m40-l3
+see:
+- equity-compensation
+- probation-period
+- exit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
