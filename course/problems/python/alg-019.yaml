@@ -1,0 +1,58 @@
+id: alg-019
+lang: python
+title_he: דלי יציב לפי מזהה
+difficulty: medium
+topics:
+- hash-function
+- hash-table
+- idempotency
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import zlib
+starter: |
+  def bucket(key, n_buckets):
+      ...
+python_epilogue: |
+  keys = ["AG-1001", "AG-1002", "AG-1003", "AG-1004", "AG-1005", "AG-1006"]
+  result = [{"key": k, "bucket": bucket(k, 4)} for k in keys]
+prompt: 'כתבו `bucket(key, n_buckets)` שמחזירה מספר דלי בין 0 ל-`n_buckets - 1` לפי המפתח, בצורה יציבה:
+  אותו מפתח נותן תמיד אותו דלי, גם בריצה אחרת ובמכונה אחרת. אסור להשתמש ב-`hash()` של פייתון, כי הוא מוסיף
+  "מלח" אקראי למחרוזות בכל הרצה. השתמשו ב-`zlib.crc32` על הקידוד `utf-8` (המודול `zlib` כבר מיובא).'
+hints:
+- '`hash("abc")` שונה בין ריצות. `zlib.crc32` על בתים קבוע תמיד.'
+- מקודדים את המחרוזת ל-`bytes` עם `key.encode("utf-8")`.
+- משתמשים בשארית `% n_buckets`.
+solution: |
+  def bucket(key, n_buckets):
+      return zlib.crc32(key.encode("utf-8")) % n_buckets
+expected:
+  columns:
+  - key
+  - bucket
+  rows:
+  - - AG-1001
+    - 3
+  - - AG-1002
+    - 1
+  - - AG-1003
+    - 3
+  - - AG-1004
+    - 0
+  - - AG-1005
+    - 2
+  - - AG-1006
+    - 0
+compare:
+  mode: ordered
+explanation: חלוקה לדליים לפי פונקציית גיבוב יציבה היא הבסיס של חלוקה (`partition`), דגימה דטרמיניסטית
+  ושל `bucketBy` ב-Spark. חשוב שהפונקציה תהיה דטרמיניסטית בין תהליכים, אחרת ריצה חוזרת תחלק אחרת ותשבור
+  אידמפוטנטיות. `crc32` אינו קריפטוגרפי ואינו מתאים לאבטחה, אבל הוא מצוין לחלוקה. שארית על מספר דלים שאינו
+  חזקה של 2 נותנת פיזור כמעט אחיד.
+interviewer_checks: בודקים שהמועמד יודע ש-`hash()` של מחרוזות אינו יציב בין תהליכים, ובוחר פונקציה דטרמיניסטית.
+lessons:
+- m60-l3
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,50 @@
+id: alg-015
+lang: python
+title_he: קיבוץ שמות מקור לפי אותיות
+difficulty: medium
+topics:
+- hash-table
+- python-dict
+- python-tuple
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def group_anagrams(words):
+      ...
+python_epilogue: |
+  words = ["eat", "tea", "tan", "ate", "nat", "bat"]
+  result = [str(g) for g in group_anagrams(words)]
+prompt: כתבו `group_anagrams(words)` שמקבצת מילים שמורכבות מאותן אותיות (אנגרמות). מחזירים רשימה של קבוצות,
+  כל קבוצה כרשימה של מילים לפי סדר ההופעה בקלט, והקבוצות ממוינות לפי המילה הראשונה בכל אחת. התוצאות מוצגות
+  כטקסט.
+hints:
+- שתי מילים הן אנגרמות אם המחרוזת הממוינת של האותיות שלהן זהה.
+- משתמשים במחרוזת הממוינת כמפתח במילון שערכיו רשימות.
+- בסוף ממיינים את הקבוצות לפי האיבר הראשון.
+solution: |
+  def group_anagrams(words):
+      groups = {}
+      for w in words:
+          key = "".join(sorted(w))
+          groups.setdefault(key, []).append(w)
+      return sorted(groups.values(), key=lambda g: g[0])
+expected:
+  columns:
+  - value
+  rows:
+  - - '[''bat'']'
+  - - '[''eat'', ''tea'', ''ate'']'
+  - - '[''tan'', ''nat'']'
+compare:
+  mode: ordered
+explanation: 'לכל מילה באורך `L` המיון עולה `O(L log L)`, ולכן הכל `O(n * L log L)`. אפשר לשפר ל-`O(n
+  * L)` אם המפתח הוא ספירת אותיות כ-`tuple` במקום מחרוזת ממוינת. עיקרון: מפתח קנוני הופך בעיית השוואה
+  בין זוגות לבעיית קיבוץ אחת, וזה אותו רעיון כמו מפתח עסקי ב-`GROUP BY`.'
+interviewer_checks: בודקים שהמועמד מגיע למפתח קנוני, ושהוא מבין למה רשימה אינה מפתח חוקי במילון (לא ניתנת
+  לגיבוב).
+lessons:
+- m60-l3
+verified: '2026-12-21'
+status: ready

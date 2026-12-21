@@ -1,0 +1,34 @@
+id: dfs
+en: Depth-first search (DFS)
+he: חיפוש לעומק (DFS)
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- DFS
+- depth first search
+- depth-first search
+- חיפוש לעומק
+- cycle detection
+short: סריקת גרף שהולכת במסלול אחד עד הסוף ורק אז חוזרת אחורה ובוחרת מסלול אחר, באמצעות רקורסיה או מחסנית. מתאימה
+  למציאת מעגלים, רכיבים קשורים ומיון טופולוגי.
+long: null
+lessons:
+- m60-l9
+see:
+- bfs
+- recursion
+- stack-data-structure
+- topological-sort
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) הוסיף לצינור ה-CI בדיקה שמחפשת מעגל בתלויות `depends_on` של משימות ה-job
+  לפני פריסה. היא מבצעת חיפוש לעומק ומסמנת משימה "בתהליך": אם מגיעים שוב למשימה מסומנת, יש מעגל. **ליאת בן־דוד**
+  (אדריכלית נתונים) ביקשה שהודעת השגיאה תציג את המסלול המלא של המעגל.'
+example_cast:
+- eitan-koren
+- liat-ben-david

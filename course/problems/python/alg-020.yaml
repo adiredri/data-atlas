@@ -1,0 +1,65 @@
+id: alg-020
+lang: python
+title_he: מיון לפי כמה מפתחות
+difficulty: easy
+topics:
+- sorting-key
+- python-list
+- python-tuple
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def rank_agents(agents):
+      ...
+python_epilogue: |
+  agents = [
+      {"id": "ag3", "tier": 2, "premium": 900},
+      {"id": "ag1", "tier": 3, "premium": 400},
+      {"id": "ag2", "tier": 2, "premium": 900},
+      {"id": "ag4", "tier": 3, "premium": 700},
+      {"id": "ag5", "tier": 1, "premium": 1500},
+  ]
+  result = rank_agents(agents)
+prompt: 'כל סוכן הוא מילון עם `id`, `tier` ו-`premium`. כתבו `rank_agents(agents)` שמחזירה רשימה חדשה
+  ממוינת: קודם לפי `tier` יורד, בשוויון לפי `premium` יורד, ובשוויון נוסף לפי `id` עולה.'
+hints:
+- '`sorted` מקבלת `key`, ומפתח יכול להיות `tuple`.'
+- להפוך כיוון של מספר מקבלים עם מינוס.
+- המפתח הוא `(-tier, -premium, id)`.
+solution: |
+  def rank_agents(agents):
+      return sorted(agents, key=lambda a: (-a["tier"], -a["premium"], a["id"]))
+expected:
+  columns:
+  - id
+  - tier
+  - premium
+  rows:
+  - - ag4
+    - 3
+    - 700
+  - - ag1
+    - 3
+    - 400
+  - - ag2
+    - 2
+    - 900
+  - - ag3
+    - 2
+    - 900
+  - - ag5
+    - 1
+    - 1500
+compare:
+  mode: ordered
+explanation: 'המיון `O(n log n)`, והוא יציב ולכן אפשר גם למיין בכמה מעברים מהמפתח האחרון אל הראשון. מפתח
+  `tuple` משווה איבר איבר, וזה מה ש-`ORDER BY a DESC, b DESC, c` עושה. מינוס עובד רק למספרים: למחרוזת
+  יורדת צריך מעבר נפרד עם `reverse=True`.'
+interviewer_checks: בודקים שהמועמד יודע על יציבות המיון ועל הטריק של מפתח מורכב, ושהוא מכיר את המגבלה
+  של מינוס על מחרוזות.
+lessons:
+- m60-l4
+verified: '2026-12-21'
+status: ready

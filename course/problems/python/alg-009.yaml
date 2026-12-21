@@ -1,0 +1,55 @@
+id: alg-009
+lang: python
+title_he: חודש הנחיתה מתוך מסלול
+difficulty: medium
+topics:
+- regex
+- string-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def month_of(path):
+      ...
+python_epilogue: |
+  paths = [
+      "raw/payments/ingest_date=2026-12-21/part-0.csv",
+      "raw/agents/ingest_month=2024-03/x.csv",
+      "raw/payments/other/part.csv",
+      "raw/payments/ingest_date=2026-1-5/x.csv",
+      "a/ingest_date=2025-07-04/ingest_date=2026-01-01/y",
+  ]
+  result = [str(month_of(p)) for p in paths]
+prompt: מסלולי הנחיתה מכילים תיקייה `ingest_date=YYYY-MM-DD` או `ingest_month=YYYY-MM`. כתבו `month_of(path)`
+  שמחזירה את החודש בפורמט `YYYY-MM` של ההתאמה הראשונה, או `None` אם אין התאמה תקינה (תאריך עם ספרה אחת
+  לחודש אינו תקין). התוצאות מוצגות כטקסט.
+hints:
+- ביטוי רגולרי כמו `ingest_(?:month|date)=(\d{4}-\d{2})` תופס שבע תווים של חודש.
+- '`re.search` מחזיר `None` כשאין התאמה, וצריך לבדוק לפני `group`.'
+- התאמה ראשונה היא ברירת המחדל של `search`.
+solution: |
+  import re
+
+  def month_of(path):
+      m = re.search(r"ingest_(?:month|date)=(\d{4}-\d{2})", path)
+      return m.group(1) if m else None
+expected:
+  columns:
+  - value
+  rows:
+  - - 2026-12
+  - - 2024-03
+  - - None
+  - - None
+  - - 2025-07
+compare:
+  mode: ordered
+explanation: הקוד האמיתי ב-`landed_month` משתמש באותה תבנית עם `regexp_extract`. הבדיקה של `m` לפני `group(1)`
+  מונעת `AttributeError`, והתבנית עם `\d{4}-\d{2}` דוחה תאריך כמו `2026-1-5`. הטעות הנפוצה היא `str.find`,
+  ששמרנו ל-`-1` ומחזיר זבל במקום להיכשל.
+interviewer_checks: בודקים שהמועמד מטפל במקרה של אי-התאמה ולא סומך על חיתוך מחרוזת עם אינדקס.
+lessons:
+- m60-l2
+verified: '2026-12-21'
+status: ready

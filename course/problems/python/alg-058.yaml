@@ -1,0 +1,90 @@
+id: alg-058
+lang: python
+title_he: 'בדיקת תקינות של SCD2: חפיפות ופערים'
+difficulty: hard
+topics:
+- scd2
+- interval-merging
+- sorting-key
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def scd2_issues(rows):
+      ...
+python_epilogue: |
+  OPEN = "9999-12-31"
+  rows = [
+      {"key": "A", "valid_from": "2024-01-01", "valid_to": "2024-03-01"},
+      {"key": "A", "valid_from": "2024-03-01", "valid_to": "2024-06-01"},
+      {"key": "A", "valid_from": "2024-06-01", "valid_to": OPEN},
+      {"key": "B", "valid_from": "2024-01-01", "valid_to": "2024-04-01"},
+      {"key": "B", "valid_from": "2024-03-15", "valid_to": OPEN},
+      {"key": "C", "valid_from": "2024-02-01", "valid_to": "2024-03-01"},
+      {"key": "C", "valid_from": "2024-03-10", "valid_to": OPEN},
+      {"key": "D", "valid_from": "2024-05-01", "valid_to": "2024-05-01"},
+      {"key": "E", "valid_from": "2024-01-01", "valid_to": OPEN},
+      {"key": "E", "valid_from": "2024-02-01", "valid_to": OPEN},
+  ]
+  result = scd2_issues(rows)
+prompt: 'טבלת SCD2 שומרת לכל מפתח היסטוריה של גרסאות, וכל גרסה בתוקף בטווח חצי פתוח `[valid_from, valid_to)`
+  (תאריכי ISO כמחרוזות שאפשר להשוות). גרסה פתוחה מסומנת ב-`valid_to = "9999-12-31"`. כתבו `scd2_issues(rows)`
+  שמחזירה רשימת בעיות כמילונים `{"key", "issue", "at"}` ממוינת לפי `key`, אחר כך `at` ואז `issue`, עם
+  שלושה סוגי בעיה: `"bad_range"` כש-`valid_from >= valid_to` (`at` הוא `valid_from`), `"overlap"` כשגרסה
+  מתחילה לפני שהקודמת הסתיימה (`at` הוא ה-`valid_from` של השנייה), ו-`"gap"` כשיש רווח בין סוף גרסה לתחילת
+  הבאה (`at` הוא ה-`valid_to` של הקודמת). בודקים זוגות עוקבים אחרי מיון לפי `valid_from` בכל מפתח, וגרסה
+  שהטווח שלה שגוי אינה משתתפת בבדיקת הזוגות.'
+hints:
+- מקבצים לפי מפתח וממיינים כל קבוצה לפי `valid_from`.
+- 'בין שתי גרסאות תקינות עוקבות: `next.from < prev.to` הוא overlap, `next.from > prev.to` הוא gap.'
+- בסוף ממיינים את כל הבעיות לפי `(key, at)`.
+solution: |
+  def scd2_issues(rows):
+      by_key = {}
+      for r in rows:
+          by_key.setdefault(r["key"], []).append(r)
+      issues = []
+      for key, versions in by_key.items():
+          good = []
+          for v in sorted(versions, key=lambda v: v["valid_from"]):
+              if v["valid_from"] >= v["valid_to"]:
+                  issues.append({"key": key, "issue": "bad_range", "at": v["valid_from"]})
+              else:
+                  good.append(v)
+          for prev, nxt in zip(good, good[1:]):
+              if nxt["valid_from"] < prev["valid_to"]:
+                  issues.append({"key": key, "issue": "overlap", "at": nxt["valid_from"]})
+              elif nxt["valid_from"] > prev["valid_to"]:
+                  issues.append({"key": key, "issue": "gap", "at": prev["valid_to"]})
+      return sorted(issues, key=lambda i: (i["key"], i["at"], i["issue"]))
+expected:
+  columns:
+  - key
+  - issue
+  - at
+  rows:
+  - - B
+    - overlap
+    - '2024-03-15'
+  - - C
+    - gap
+    - '2024-03-01'
+  - - D
+    - bad_range
+    - '2024-05-01'
+  - - E
+    - overlap
+    - '2024-02-01'
+compare:
+  mode: ordered
+explanation: 'מיון לפי מפתח ולפי התחלה אחר כך מעבר על זוגות עוקבים הוא `O(n log n)`. הטווח חצי פתוח מאפשר
+  לגרסה אחת להסתיים בדיוק כשהבאה מתחילה בלי חפיפה. בדיקת השוואה של מחרוזות ISO עובדת כי הסדר הלקסיקוגרפי
+  שווה לסדר הכרונולוגי. זו בדיקת האיכות הסטנדרטית של `scd2_merge`: בדיוק גרסה פתוחה אחת לכל מפתח, בלי
+  חפיפות ובלי פערים. כאן "שתי גרסאות פתוחות" נתפסות כחפיפה.'
+interviewer_checks: בודקים שהמועמד מגדיר טווח חצי פתוח, ממיין לפני בדיקת זוגות, ומקשר לביקורת איכות על
+  SCD2.
+lessons:
+- m60-l10
+verified: '2026-12-21'
+status: ready

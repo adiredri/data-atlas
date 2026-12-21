@@ -1,0 +1,103 @@
+id: alg-037
+lang: python
+title_he: תור בעזרת שתי מחסניות
+difficulty: medium
+topics:
+- queue-data-structure
+- stack-data-structure
+- amortized-analysis
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  class QueueFromStacks:
+      def __init__(self):
+          ...
+
+      def push(self, x):
+          ...
+
+      def pop(self):
+          ...
+
+      def peek(self):
+          ...
+
+      def empty(self):
+          ...
+python_epilogue: |
+  q = QueueFromStacks()
+  steps = []
+  for x in [1, 2, 3]:
+      q.push(x)
+  steps.append(("pop", q.pop()))
+  q.push(4)
+  steps.append(("peek", q.peek()))
+  steps.append(("pop", q.pop()))
+  steps.append(("pop", q.pop()))
+  steps.append(("empty", q.empty()))
+  steps.append(("pop", q.pop()))
+  steps.append(("empty", q.empty()))
+  result = [{"op": op, "value": str(v)} for op, v in steps]
+prompt: ממשו תור (FIFO) בעזרת שתי רשימות המשמשות כמחסניות (רק `append` ו-`pop()` מהסוף). המחלקה `QueueFromStacks`
+  תומכת ב-`push(x)` (הוספה לסוף התור), `pop()` (הוצאה מהחזית), `peek()` (קריאה בלי הוצאה) ו-`empty()`.
+  כל פעולה צריכה להיות `O(1)` אמורטייזד. הקריאה ל-`pop` על תור ריק אינה נבדקת.
+hints:
+- מחסנית `inbox` לקבלת איברים חדשים ומחסנית `outbox` להוצאה.
+- כשה-`outbox` ריקה והוצאה נדרשת, מעבירים אליה את כל ה-`inbox` (הסדר מתהפך).
+- מעבירים רק כשה-`outbox` ריקה, אחרת הסדר נשבר.
+solution: |
+  class QueueFromStacks:
+      def __init__(self):
+          self.inbox = []
+          self.outbox = []
+
+      def push(self, x):
+          self.inbox.append(x)
+
+      def _shift(self):
+          if not self.outbox:
+              while self.inbox:
+                  self.outbox.append(self.inbox.pop())
+
+      def pop(self):
+          self._shift()
+          return self.outbox.pop()
+
+      def peek(self):
+          self._shift()
+          return self.outbox[-1]
+
+      def empty(self):
+          return not self.inbox and not self.outbox
+expected:
+  columns:
+  - op
+  - value
+  rows:
+  - - pop
+    - '1'
+  - - peek
+    - '2'
+  - - pop
+    - '2'
+  - - pop
+    - '3'
+  - - empty
+    - 'False'
+  - - pop
+    - '4'
+  - - empty
+    - 'True'
+compare:
+  mode: ordered
+explanation: פעולת `pop` בודדת יכולה לעלות `O(n)` כשעוברים איברים, אבל כל איבר עובר בין המחסניות פעם אחת
+  בלבד, ולכן העלות הממוצעת לפעולה `O(1)` (אמורטייזד). הטעות הנפוצה היא להעביר גם כשה-`outbox` אינה ריקה.
+  תור מלא ללא שתי מחסניות הוא `collections.deque`, אבל התרגיל מראה למה העלות הממוצעת קבועה.
+interviewer_checks: בודקים שהמועמד מסביר את הניתוח האמורטייזד ולא רק את המקרה הגרוע, ויודע להציע `deque`
+  כפתרון מעשי.
+lessons:
+- m60-l6
+verified: '2026-12-21'
+status: ready

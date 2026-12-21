@@ -1,0 +1,72 @@
+id: alg-005
+lang: python
+title_he: סכומי טווחים בשאילתה אחת
+difficulty: easy
+topics:
+- big-o
+- time-complexity
+- python-list
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def range_sums(values, queries):
+      ...
+python_epilogue: |
+  net = [120, -30, 55, 0, 210, -80, 15]
+  queries = [(0, 0), (1, 4), (2, 6), (3, 3), (0, 6)]
+  result = [{"l": l, "r": r, "sum": s} for (l, r), s in zip(queries, range_sums(net, queries))]
+prompt: יש רשימה של ערכים יומיים נטו ורשימת שאילתות `(l, r)` של טווחים כולל שני הקצוות. כתבו `range_sums(values,
+  queries)` שמחזירה רשימת סכומים, אחד לכל שאילתה, כך שכל שאילתה נענית ב-`O(1)` אחרי בנייה אחת של `O(n)`.
+hints:
+- בנו `prefix` שבו `prefix[i]` הוא סכום i האיברים הראשונים, כך ש-`prefix[0] = 0`.
+- סכום הטווח מ-l עד r כולל הוא `prefix[r + 1] - prefix[l]`.
+- אל תשכחו להוסיף 1 לקצה הימני.
+solution: |
+  def range_sums(values, queries):
+      prefix = [0]
+      for x in values:
+          prefix.append(prefix[-1] + x)
+      return [prefix[r + 1] - prefix[l] for l, r in queries]
+expected:
+  columns:
+  - l
+  - r
+  - sum
+  rows:
+  - - 0
+    - 0
+    - 120
+  - - 1
+    - 4
+    - 235
+  - - 2
+    - 6
+    - 200
+  - - 3
+    - 3
+    - 0
+  - - 0
+    - 6
+    - 290
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - 1
+    - 4
+    - 205
+  message_he: 'סכום הטווח 1 עד 4 יצא 205 במקום 235: חיסרתם `prefix[l]` מול `prefix[r]` בלי `+1`, ולכן
+    האיבר האחרון חסר.'
+explanation: בלי סכומים מצטברים כל שאילתה עוברת על הטווח, וסך העלות `O(n·q)`. עם `prefix`, הבנייה `O(n)`
+  וכל שאילתה `O(1)`, כלומר `O(n + q)`. הטעות הנפוצה היא `prefix[r] - prefix[l]` שמפספסת את האיבר האחרון.
+  בראיון מציינים שהדפוס הזה חוזר ב-`SUM() OVER` ובמערכים דו-ממדיים.
+interviewer_checks: בודקים שהמועמד כותב את הנוסחה הנכונה ללא התנסות בניסוי וטעייה, ומציין את העלות הכוללת
+  ואת הזיכרון הנוסף.
+lessons:
+- m60-l2
+verified: '2026-12-21'
+status: ready
