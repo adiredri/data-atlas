@@ -1,0 +1,30 @@
+id: polars-streaming
+en: Polars streaming engine
+he: מנוע streaming של Polars
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- polars streaming
+- engine=streaming
+- polars_streaming
+- streaming collect
+short: מנוע הרצה ב-Polars שמעבד את התוכנית בקבוצות שורות קטנות ולא בבת אחת, ולכן יכול לעבוד על נתונים
+  גדולים מהזיכרון. מפעילים אותו עם `collect(engine="streaming")`.
+long: library/polars-streaming.md
+example: דוח היסטוריה של 40 גיגה הפיל מכונת CI עם 16 גיגה זיכרון, ו**איתן קורן** (מהנדס פלטפורמה) עבר ל-`collect(engine="streaming")` שמעבד בחלקים. הריצה הסתיימה בלי לגלוש. בסקירת התקלה הוא כתב ב-runbook לבדוק את הזיכרון במדידה לפני כל מעבר, ולא להניח שכל פעולה רצה בזרם.
+example_cast:
+- eitan-koren
+lessons:
+- m37-l3
+see:
+- lazy-frame
+- out-of-core-processing
+- polars
+- spill-to-disk
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

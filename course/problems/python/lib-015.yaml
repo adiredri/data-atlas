@@ -1,0 +1,119 @@
+id: lib-015
+lang: python
+title_he: 'עמלה לפי הדרגה שהייתה בתוקף: ASOF'
+difficulty: hard
+topics:
+- as-of-join
+- scd2
+- duckdb-python
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  import duckdb
+
+  con = duckdb.connect()
+  con.execute("""
+      CREATE TABLE tier_history AS
+      SELECT agent_id, tier, CAST(effective_start_date AS DATE) AS effective_start_date FROM (VALUES
+          ('A01', 'silver', '2026-01-01'),
+          ('A01', 'gold',   '2026-07-01'),
+          ('A02', 'silver', '2026-01-01'),
+          ('A04', 'bronze', '2026-09-01')
+      ) AS t(agent_id, tier, effective_start_date)
+  """)
+  con.execute("""
+      CREATE TABLE sales AS
+      SELECT sale_id, agent_id, CAST(sale_date AS DATE) AS sale_date, premium FROM (VALUES
+          (1, 'A01', '2026-03-10', 1000.0),
+          (2, 'A01', '2026-08-05', 1000.0),
+          (3, 'A02', '2026-08-05', 2000.0),
+          (4, 'A03', '2026-08-05', 1000.0),
+          (5, 'A04', '2026-08-31', 1000.0),
+          (6, 'A01', '2026-07-01', 1000.0)
+      ) AS t(sale_id, agent_id, sale_date, premium)
+  """)
+starter: |
+  # sales(sale_id, agent_id, sale_date, premium), tier_history(agent_id, tier, effective_start_date)
+  query = """
+  SELECT sale_id FROM sales
+  """
+python_epilogue: |
+  rel = con.sql(query)
+  cols = rel.columns
+  result = [dict(zip(cols, row)) for row in rel.fetchall()]
+prompt: לכל מכירה מצאו את הדרגה (`tier`) שהייתה בתוקף ביום המכירה (הגרסה האחרונה שהתחילה בתאריך המכירה
+  או לפניו, לאותו סוכן), וחשבו `commission = round(premium * rate, 2)` כש-`bronze` 5%, `silver` 7%, `gold`
+  9%. מכירה בלי דרגה בתוקף נשארת בתוצאה עם `tier` ריק ו-`commission` 0.0. החזירו `sale_id`, `tier`, `commission`
+  ממוינת לפי `sale_id`.
+hints:
+- 'חיבור as-of ב-DuckDB: `ASOF JOIN ... ON a.key = b.key AND a.ts >= b.ts`, ו-`ASOF LEFT JOIN` שומר שורות
+  בלי התאמה.'
+- שורה בלי התאמה נותנת `NULL` ל-`tier`, ולכן `coalesce(..., 0.0)` על העמלה. התאריך על הגבול נכלל (`>=`).
+- 'הצורה: `SELECT s.sale_id, h.tier, coalesce(round(s.premium * CASE h.tier WHEN ''bronze'' THEN 0.05
+  WHEN ''silver'' THEN 0.07 WHEN ''gold'' THEN 0.09 END, 2), 0.0) AS commission FROM sales s ASOF LEFT
+  JOIN tier_history h ON s.agent_id = h.agent_id AND s.sale_date >= h.effective_start_date ORDER BY s.sale_id`'
+solution: |
+  query = """
+  SELECT
+      s.sale_id,
+      h.tier,
+      coalesce(round(s.premium * CASE h.tier
+          WHEN 'bronze' THEN 0.05 WHEN 'silver' THEN 0.07 WHEN 'gold' THEN 0.09 END, 2), 0.0) AS commission
+  FROM sales s
+  ASOF LEFT JOIN tier_history h
+    ON s.agent_id = h.agent_id AND s.sale_date >= h.effective_start_date
+  ORDER BY s.sale_id
+  """
+expected:
+  columns:
+  - sale_id
+  - tier
+  - commission
+  rows:
+  - - 1
+    - silver
+    - 70.0
+  - - 2
+    - gold
+    - 90.0
+  - - 3
+    - silver
+    - 140.0
+  - - 4
+    - null
+    - 0.0
+  - - 5
+    - null
+    - 0.0
+  - - 6
+    - gold
+    - 90.0
+compare:
+  mode: ordered
+  ignore_column_order: true
+diagnostics:
+- when:
+    type: row_count
+    lt: 6
+  message_he: 'חסרות מכירות: `ASOF JOIN` רגיל הוא inner ומאבד מכירה בלי דרגה בתוקף (סוכן בלי היסטוריה,
+    או מכירה לפני הדרגה הראשונה). השתמשו ב-`ASOF LEFT JOIN`.'
+- when:
+    type: cell
+    key_col: sale_id
+    key: 6
+    col: tier
+    equals: silver
+  message_he: 'מכירה בדיוק בתאריך תחילת הדרגה צריכה לקבל את הדרגה החדשה: ההשוואה היא `>=` ולא `>`.'
+explanation: '`ASOF JOIN` מחבר כל שורה לשורה הקרובה ביותר בזמן שלא אחרי התאריך שלה, בקבוצה (כאן לפי סוכן).
+  זו בדיוק השאלה על היסטוריית SCD2: מה הייתה הדרגה ביום המכירה, ולא מה היא היום. בלי `LEFT` מכירה בלי
+  דרגה בתוקף נעלמת מהדוח בשקט, ובדוח עמלות זו שורה שלא תשולם. תאריך תחילה שווה לתאריך המכירה נכלל (`>=`).
+  ב-Spark אין `ASOF JOIN` מובנה, והתחליף הוא חלון עם `last` או חיבור ו-`row_number`.'
+interviewer_checks: בודקים שהמועמד מבין חיבור as-of מול חיבור שוויון, בוחר `LEFT` כדי לא לאבד שורות, ומטפל
+  בגבול ובמקרה של היעדר היסטוריה.
+lessons:
+- m37-l6
+verified: '2026-12-21'
+status: ready
