@@ -43,3 +43,21 @@ export async function freezeSticky(page: Page, { hideFixed = false } = {}) {
   // set through the CSSOM: the page's CSP (correctly) refuses injected <style> elements
   await page.evaluate(() => document.querySelectorAll<HTMLElement>('.sticky').forEach((e) => e.style.setProperty('position', 'static', 'important')));
 }
+
+/**
+ * The home page shows a challenge and a concept of the day that are picked from the arena list and the glossary, so every
+ * content PR changes their text, wrapping and the page height. Swap the text for fixed one-line strings: the layout is
+ * what the baseline checks, not the words, and the baselines then stop drifting whenever problems or terms are added.
+ */
+export async function pinDailyContent(page: Page) {
+  await page.waitForSelector('#main-content a[href^="/arena/"], #main-content a[href^="/term/"]');
+  await page.evaluate(() => {
+    document.querySelectorAll<HTMLElement>('#main-content a[href^="/arena/"], #main-content a[href^="/term/"]').forEach((link) => {
+      link.querySelectorAll<HTMLElement>('b').forEach((b) => (b.textContent = 'כותרת קבועה'));
+      // the term blurb is a span of plain text; the challenge difficulty tag is a span that holds elements, so it stays
+      link.querySelectorAll<HTMLElement>('span').forEach((span) => {
+        if (!span.children.length && span.textContent && span.parentElement?.tagName !== 'SPAN') span.textContent = 'תיאור קבוע קצר';
+      });
+    });
+  });
+}
