@@ -1,0 +1,27 @@
+id: sparse-checkout
+en: Sparse checkout
+he: Sparse checkout
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- sparse checkout
+- git sparse-checkout
+short: 'כתיבה לדיסק של חלק מהקבצים בלבד: Git מחזיק את כל ההיסטוריה אבל מוציא לעץ העבודה רק את התיקיות שבחרתם. שימושי ב-monorepo גדול, ומשתלב היטב עם partial clone.'
+long: null
+lessons:
+- m56-l5
+see:
+- partial-clone
+- monorepo
+- git-worktree
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בתרחיש שבו האתר והפלטפורמה היו במאגר אחד, **ברק יוסף** (מהנדס פרונטאנד) היה צריך רק את `site/`, והגדיר `git sparse-checkout set site`. עץ העבודה שלו ירד לשבריר מהגודל, ו-**איתן קורן** (מהנדס פלטפורמה) הציע לעשות אותו דבר ב-CI כדי לקצר את ה-checkout.
+example_cast:
+- barak-yosef
+- eitan-koren

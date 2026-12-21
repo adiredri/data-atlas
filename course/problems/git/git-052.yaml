@@ -1,0 +1,59 @@
+id: git-052
+lang: git
+title_he: ענף תיקון מתוך תג
+difficulty: easy
+topics:
+- git-tag
+- git-branch
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  echo "1.0" > version.py
+  git add version.py
+  git commit -m "Release 1.0"
+  git tag v1.0
+  echo "x" > next.py
+  git add next.py
+  git commit -m "Add next feature"
+prompt: נמצאה שגיאת כתיב בגרסה `v1.0`. צרו ענף `hotfix/1.0.1` שמתחיל בדיוק מהתג `v1.0` (לא מ-`main`), עברו אליו, והוסיפו שם קומיט `Fix typo` (שינוי בקובץ `version.py`).
+hints:
+- '`git switch -c <ענף> <נקודת התחלה>` יוצר ענף מכל קומיט או תג.'
+- שנו את `version.py` עם `echo`.
+- הוסיפו ל-staging וקומיט.
+solution: |
+  git switch -c hotfix/1.0.1 v1.0
+  echo "1.0.1" > version.py
+  git add version.py
+  git commit -m "Fix typo"
+git_checks:
+- type: head_branch
+  name: hotfix/1.0.1
+  hint_he: צריך להיות על הענף החדש.
+- type: log
+  ref: hotfix/1.0.1
+  messages:
+  - Fix typo
+  - Release 1.0
+  - Start
+  hint_he: הענף צריך להתחיל מהתג, בלי Add next feature.
+- type: log
+  ref: main
+  messages:
+  - Add next feature
+  - Release 1.0
+  - Start
+  hint_he: main לא אמור להשתנות.
+explanation: תג הוא נקודת התחלה מצוינת לענף תיקון, כי הוא מבטיח שבונים בדיוק על מה ששוחרר. ככה מתקנים גרסה ישנה בלי להכניס שינויים שעוד לא מוכנים.
+lessons:
+- m56-l3
+verified: '2026-12-21'
+status: ready

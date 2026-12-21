@@ -1,38 +1,50 @@
 lesson: m56-l4
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: משכפלים מאגר חדש עם `git clone`. האם ה-hooks שהמפתח הקודם הוסיף ל-`.git/hooks` יפעלו?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: כן, כי הם חלק מההיסטוריה של המאגר.
+    correct: false
+    explain: לא נכון. התיקייה `.git` אינה חלק מ-commit, ולכן היא לא עוברת ב-clone.
+  - text: לא. hooks שבתיקייה `.git` לא עוברים ב-clone, ולכן משתמשים ב-`core.hooksPath` או במסגרת pre-commit.
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון. תיקייה שנשמרת במאגר ומוגדרת ב-`core.hooksPath` נוסעת עם הקוד, אבל כל clone צריך להריץ את פקודת ההגדרה.
+  - text: רק hooks של pre-push יעברו.
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
-    correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: לא נכון. אף סוג של hook לא עובר ב-clone, כי כולם יושבים ב-`.git/hooks`.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: מפתח מריץ `git commit --no-verify` על commit עם סוד בקוד. מה עוצר את זה מלהגיע ל-main?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: שום דבר, כי ה-hook הוא האכיפה היחידה.
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: לא נכון. אכיפה אמיתית נעשית בשרת, ולכן hook מקומי אף פעם לא צריך להיות המנגנון היחיד.
+  - text: Git עצמו חוסם סודות בכל commit.
+    correct: false
+    explain: לא נכון. Git לא יודע מה סוד. הבדיקה נעשית בכלים שמותקנים או בשרת.
+  - text: בדיקת CI על ה-PR, הגנה על הענף עם בדיקות נדרשות, ו-push protection או secret scanning ב-GitHub.
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
-    correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: נכון. שכבות בצד השרת אי אפשר לעקוף מהמחשב המקומי, ולכן הן האכיפה, וה-hook הוא משוב מהיר.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: 'ב-`.pre-commit-config.yaml` כתוב `rev: main`. מה הבעיה?'
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: pre-commit לא תומך בענף main.
+    correct: false
+    explain: לא נכון. אפשר לכתוב כך, אבל זה לא מומלץ ומקבלים אזהרה.
+  - text: הכלי יעבוד רק באינטרנט.
+    correct: false
+    explain: לא נכון. pre-commit שומר מטמון מקומי, והבעיה היא אחרת.
+  - text: ענף זז, ו-pre-commit לא מעדכן אותו אחרי ההתקנה הראשונה, ולכן לכל מפתח תהיה גרסה אחרת של הכלי.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. מצמידים לתגית או ל-SHA ומעדכנים בכוונה עם `pre-commit autoupdate`.
+- id: q4
+  q: סקריפט `deploy.sh` נשבר ב-bash עם הודעה על `\r`, אחרי שמפתח עם Windows עשה clone. איזו שורה ב-`.gitattributes` מונעת את זה?
+  options:
+  - text: '`*.sh text eol=lf`'
+    correct: true
+    explain: נכון. היא מכריחה סוף שורה LF בקבצי shell בכל מערכת, גם כשהמשתמש מפעיל autocrlf.
+  - text: '`*.sh -diff`'
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: לא נכון. זה רק מבטל הצגת diff, ולא משנה סוף שורה.
+  - text: '`*.sh export-ignore`'
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: לא נכון. זה מוציא את הקובץ מארכיון `git archive`, ולא קשור לסוף שורה.
