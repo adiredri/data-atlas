@@ -1,0 +1,24 @@
+id: fetch-api
+en: Fetch API
+he: Fetch API
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- ajax
+- XMLHttpRequest
+- xhr
+short: ממשק בדפדפן לשליחת בקשות HTTP מהקוד ולקבלת תשובה, בדרך כלל JSON. הוא מחזיר הבטחה, וצריך לבדוק בעצמו את קוד הסטטוס.
+long: null
+lessons:
+- m81-l5
+see:
+- http-request-response
+- rest-api
+- debounce
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

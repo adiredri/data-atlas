@@ -1,0 +1,24 @@
+id: media-query
+en: Media query
+he: media query
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- media queries
+- '@media'
+- css media
+short: כלל CSS שפועל רק בתנאי, למשל כשרוחב המסך קטן מ-768 פיקסלים או כשהמשתמש ביקש להפחית תנועה. הבסיס לעיצוב רספונסיבי.
+long: null
+lessons:
+- m81-l3
+see:
+- responsive-design
+- breakpoint
+- container-query
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

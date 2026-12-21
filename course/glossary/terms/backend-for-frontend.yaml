@@ -1,0 +1,24 @@
+id: backend-for-frontend
+en: Backend for frontend (BFF)
+he: Backend ללקוח ספציפי
+kind: term
+domains:
+- software-development
+- architecture
+tier: 3
+icon: null
+aliases:
+- BFF
+- backend-for-frontend
+- frontend gateway
+short: שכבת שרת קטנה שנבנית עבור לקוח אחד, כמו האפליקציה, ומאחדת כמה קריאות לשירותים אחרים לתשובה אחת במבנה שהמסך צריך.
+long: null
+lessons:
+- m81-l6
+see:
+- api-gateway
+- fetch-api
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

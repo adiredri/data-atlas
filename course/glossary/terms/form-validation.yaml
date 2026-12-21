@@ -1,0 +1,24 @@
+id: form-validation
+en: Form validation
+he: ולידציית טופס
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- input validation
+- client-side validation
+- ולידציה
+short: בדיקה שהקלט תקין לפני שמקבלים אותו, כמו שדה חובה או טווח מספרים. בדפדפן היא נוחות למשתמש, ובשרת היא ההגנה האמיתית.
+long: null
+lessons:
+- m81-l2
+see:
+- text-input
+- json-schema
+- http-status-code
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

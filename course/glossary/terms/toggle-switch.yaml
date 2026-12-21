@@ -1,0 +1,24 @@
+id: toggle-switch
+en: Toggle switch
+he: מתג
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- toggle
+- switch
+- on-off switch
+short: בקרה של פעיל או כבוי שהשפעתה מיידית, בלי כפתור שמירה. מתאימה להגדרה כמו התראות, לא לבחירה שמחכה לשליחת טופס.
+long: null
+lessons:
+- m81-l2
+see:
+- checkbox
+- optimistic-ui
+- form-control
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,23 @@
+id: mobile-first
+en: Mobile first
+he: מובייל תחילה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- mobile-first design
+- mobile first css
+short: גישה שמתחילה מהמסך הקטן ומוסיפה מורכבות במסכים גדולים. היא מכריחה להחליט מה באמת חשוב לפני שיש מקום לכל דבר.
+long: null
+lessons:
+- m81-l3
+see:
+- responsive-design
+- viewport
+- breakpoint
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

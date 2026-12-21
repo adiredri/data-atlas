@@ -1,0 +1,26 @@
+id: ui-vs-ux
+en: UI vs UX
+he: UI מול UX
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- UI
+- UX
+- user interface
+- user experience
+- ממשק מול חוויה
+short: 'UI הוא מה שרואים ולוחצים: כפתורים, צבעים ופריסה. UX הוא החוויה כולה: האם המשימה פשוטה, מהירה ולא מתסכלת, גם אם הממשק יפה.'
+long: null
+lessons:
+- m81-l1
+see:
+- user-flow
+- wireframe
+- design-system
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

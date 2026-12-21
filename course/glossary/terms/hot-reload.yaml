@@ -1,0 +1,25 @@
+id: hot-reload
+en: Hot reload
+he: טעינה חמה
+kind: term
+domains:
+- software-development
+- devops
+tier: 3
+icon: null
+aliases:
+- HMR
+- hot module replacement
+- live reload
+short: יכולת של שרת הפיתוח להחליף קוד בדפדפן ברגע השמירה, בלי לרענן ובלי לאבד מצב. מקצרת את הלולאה בין שינוי לתוצאה.
+long: null
+lessons:
+- m81-l4
+see:
+- vite
+- bundler
+- devtools
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

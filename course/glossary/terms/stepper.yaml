@@ -1,0 +1,25 @@
+id: stepper
+en: Stepper (wizard)
+he: אשף שלבים
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- wizard
+- multi-step form
+- step indicator
+- אשף
+short: תהליך מפוצל לשלבים עם סימון כמה שלבים נשארו. מתאים למשימה ארוכה שאפשר לשמור בה טיוטה ולחזור אליה.
+long: null
+lessons:
+- m81-l2
+see:
+- form-control
+- user-flow
+- form-validation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

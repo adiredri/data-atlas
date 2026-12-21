@@ -1,0 +1,25 @@
+id: command-palette
+en: Command palette
+he: פלטת פקודות
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- command menu
+- quick switcher
+- omnibar
+- cmd k
+short: חלון חיפוש שנפתח במקש, ומאפשר לקפוץ לכל מסך או לבצע פעולה בהקלדה. פופולרי בכלים למפתחים ובמוצרים עם הרבה מסכים.
+long: null
+lessons:
+- m81-l1
+see:
+- combobox
+- accessibility
+- top-bar
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

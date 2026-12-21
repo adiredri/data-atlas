@@ -1,0 +1,24 @@
+id: storybook
+en: Storybook
+he: Storybook
+kind: tool
+domains:
+- software-development
+- devops
+tier: 3
+icon: null
+aliases:
+- component workshop
+- storybook js
+short: כלי שמציג כל רכיב ממשק לבדו עם מצביו השונים, בלי להריץ את כל האפליקציה. משמש לפיתוח, לבדיקות ולתיעוד מערכת העיצוב.
+long: null
+lessons:
+- m81-l6
+see:
+- design-system
+- ui-component
+- design-handoff
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

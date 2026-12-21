@@ -1,0 +1,25 @@
+id: flexbox
+en: Flexbox
+he: פריסת Flexbox
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- flex
+- flex layout
+- css flexbox
+- display flex
+short: שיטת פריסה ב-CSS לסידור רכיבים בשורה או בעמודה, עם יישור, מרווחים והתכווצות אוטומטית. מתאימה לפריסה בכיוון אחד.
+long: null
+lessons:
+- m81-l3
+see:
+- css-grid
+- css
+- responsive-design
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

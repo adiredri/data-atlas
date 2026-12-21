@@ -1,0 +1,24 @@
+id: infinite-scroll
+en: Infinite scroll
+he: גלילה אינסופית
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- endless scroll
+- lazy list
+- load more on scroll
+short: רשימה שנטענת בהדרגה בזמן הגלילה במקום עמודים נפרדים. נוחה לפיד, אבל מקשה למצוא מקום חזרה ולהגיע לכותרת התחתונה.
+long: null
+lessons:
+- m81-l2
+see:
+- pagination
+- data-table
+- lazy-loading
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

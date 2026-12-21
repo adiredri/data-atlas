@@ -1,0 +1,25 @@
+id: refresh-token
+en: Refresh token
+he: אסימון רענון
+kind: term
+domains:
+- software-development
+- security
+tier: 3
+icon: null
+aliases:
+- refresh tokens
+- token rotation
+- access token refresh
+short: אסימון ארוך טווח שמשמש להנפקת אסימון גישה קצר טווח חדש, בלי שהמשתמש יכנס שוב. אם הוא נגנב, אפשר לבטל אותו בשרת.
+long: null
+lessons:
+- m81-l5
+see:
+- jwt
+- web-session
+- oauth
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

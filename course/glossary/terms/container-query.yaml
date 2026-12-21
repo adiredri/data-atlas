@@ -1,0 +1,23 @@
+id: container-query
+en: Container query
+he: container query
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- container queries
+- css container
+short: כלל CSS שמתאים רכיב לרוחב של המכולה שלו ולא של המסך. כך אותו כרטיס מתנהג נכון גם בעמודה צרה וגם בעמוד רחב.
+long: null
+lessons:
+- m81-l3
+see:
+- media-query
+- ui-card
+- responsive-design
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

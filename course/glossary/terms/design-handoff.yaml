@@ -1,0 +1,25 @@
+id: design-handoff
+en: Design handoff
+he: העברת עיצוב לפיתוח
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- handoff
+- design to dev
+- dev handoff
+- מסירת עיצוב
+short: 'המעבר של עיצוב ממעצב למפתח: מסכים, מצבים, מידות, אסימונים והתנהגות. טוב כשיש שיחה ומסמך, ולא רק קובץ עיצוב.'
+long: null
+lessons:
+- m81-l6
+see:
+- design-system
+- wireframe
+- storybook
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

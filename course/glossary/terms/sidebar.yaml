@@ -1,0 +1,27 @@
+id: sidebar
+en: Sidebar
+he: סרגל צד
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- side bar
+- side menu
+- nav drawer
+- תפריט צד
+- navigation rail
+short: עמודה בצד המסך עם הקישורים הראשיים של האפליקציה. אפשר לפתוח ולסגור אותה, ובמסך צר היא הופכת למגירה או לתפריט המבורגר.
+long: null
+lessons:
+- m81-l1
+see:
+- top-bar
+- inner-sidebar
+- hamburger-menu
+- responsive-design
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

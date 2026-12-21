@@ -1,0 +1,25 @@
+id: dropdown-menu
+en: Dropdown menu
+he: תפריט נפתח
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- dropdown
+- drop-down
+- menu button
+- תפריט פעולות
+short: רשימת פעולות שנפתחת מכפתור, למשל ייצוא, הדפסה ומחיקה. שונה מרשימת בחירה (select) שמציגה ערך שנבחר ונשמר בטופס.
+long: null
+lessons:
+- m81-l1
+see:
+- listbox
+- popover
+- combobox
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

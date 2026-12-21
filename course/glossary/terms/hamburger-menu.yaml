@@ -1,0 +1,25 @@
+id: hamburger-menu
+en: Hamburger menu
+he: תפריט המבורגר
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- hamburger
+- burger menu
+- menu icon
+- שלושה קווים
+short: אייקון של שלושה קווים שפותח את התפריט הראשי במסך צר. חוסך מקום, אבל מסתיר את הניווט, ולכן במסך רחב עדיף סרגל גלוי.
+long: null
+lessons:
+- m81-l1
+see:
+- drawer-sheet
+- sidebar
+- mobile-first
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

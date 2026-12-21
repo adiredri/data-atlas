@@ -1,0 +1,24 @@
+id: listbox
+en: Listbox
+he: תיבת רשימה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- select box
+- list box
+- רשימת בחירה
+short: בקרה שמציגה רשימת אפשרויות ובוחרת מהן אחת או כמה. מתאימה כשיש בין ארבע לכמה עשרות אפשרויות מוכרות מראש.
+long: null
+lessons:
+- m81-l2
+see:
+- combobox
+- multi-select
+- form-control
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

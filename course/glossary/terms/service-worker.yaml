@@ -1,0 +1,24 @@
+id: service-worker
+en: Service worker
+he: Service Worker
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- serviceworker
+- sw.js
+- offline worker
+short: סקריפט שרץ ברקע בדפדפן ויכול ליירט בקשות, לשמור קבצים ולעבוד גם בלי חיבור. בסיס לאפליקציות offline, אבל מסוכן כי הוא יכול להגיש גרסה ישנה.
+long: null
+lessons:
+- m81-l4
+see:
+- browser-cache
+- single-page-application
+- web-vitals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

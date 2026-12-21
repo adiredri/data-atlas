@@ -1,0 +1,26 @@
+id: web-session
+en: Web session
+he: סשן אינטרנטי
+kind: term
+domains:
+- software-development
+- security
+tier: 2
+icon: null
+aliases:
+- session cookie
+- login session
+- server session
+- user session
+short: המנגנון שמזהה משתמש בין בקשות, כי HTTP לא זוכר. השרת שומר סשן ומחזיר לדפדפן מזהה בעוגייה, או שהמידע נחתם ונשלח כ-JWT.
+long: null
+lessons:
+- m81-l5
+see:
+- cookie
+- jwt
+- refresh-token
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,25 @@
+id: css
+en: CSS
+he: CSS
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- Cascading Style Sheets
+- stylesheet
+- style sheet
+- css3
+short: 'שפת העיצוב של עמודי אינטרנט: צבעים, גדלים, פריסה וטיפוגרפיה. כללים שכתובים בה חלים על רכיבי HTML לפי בוחרים וסדר עדיפות.'
+long: null
+lessons:
+- m81-l3
+see:
+- html
+- flexbox
+- design-token
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

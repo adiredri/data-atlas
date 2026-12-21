@@ -1,0 +1,26 @@
+id: rtl
+en: RTL (right to left)
+he: כתיבה מימין לשמאל
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- RTL
+- right-to-left
+- bidi
+- bidirectional text
+- dir rtl
+short: 'כיוון כתיבה של עברית וערבית. בממשק הוא הופך את סדר הרכיבים: סרגל הצד מימין, החצים מתהפכים, ומספרים וקוד נשארים משמאל לימין.'
+long: null
+lessons:
+- m81-l3
+see:
+- localization
+- internationalization
+- flexbox
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

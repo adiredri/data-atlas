@@ -1,0 +1,27 @@
+id: bundler
+en: Bundler
+he: bundler
+kind: term
+domains:
+- software-development
+- devops
+tier: 2
+icon: null
+aliases:
+- module bundler
+- build tool
+- webpack
+- rollup
+- esbuild
+short: כלי שאוסף מאות קבצי קוד וספריות לכמה קבצים מוקטנים שהדפדפן טוען. הוא גם מוחק קוד שלא בשימוש ומפצל לפי עמודים.
+long: null
+lessons:
+- m81-l4
+see:
+- vite
+- tree-shaking
+- code-splitting
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

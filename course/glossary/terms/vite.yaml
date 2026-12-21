@@ -1,0 +1,25 @@
+id: vite
+en: Vite
+he: Vite
+kind: tool
+domains:
+- software-development
+- devops
+tier: 2
+icon: null
+aliases:
+- vitejs
+- vite dev server
+- vite build
+short: כלי בנייה ושרת פיתוח לאתרים. בפיתוח הוא טוען קבצים לפי הצורך, ולכן מתחיל מהר, ולפריסה הוא אורז את הקוד לקבצים סטטיים.
+long: null
+lessons:
+- m81-l4
+see:
+- bundler
+- hot-reload
+- react
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

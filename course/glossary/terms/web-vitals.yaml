@@ -1,0 +1,26 @@
+id: web-vitals
+en: Core Web Vitals
+he: מדדי Web Vitals
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- CWV
+- LCP
+- INP
+- CLS
+- web vitals
+- Largest Contentful Paint
+short: 'שלושה מדדים של גוגל לחוויית דף: LCP למהירות הצגת התוכן, INP לתגובה ללחיצה ו-CLS ליציבות הפריסה. ערכים טובים הם 2.5 שניות, 200 אלפיות שנייה ו-0.1.'
+long: null
+lessons:
+- m81-l4
+see:
+- skeleton-loader
+- lazy-loading
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

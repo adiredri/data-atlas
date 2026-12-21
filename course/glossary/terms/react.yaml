@@ -1,0 +1,24 @@
+id: react
+en: React
+he: React
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- ReactJS
+- react.js
+- react library
+short: ספריית JavaScript לבניית ממשקים מרכיבים. היא מציירת מחדש רק מה שהשתנה כשהמצב משתנה, והיא הבסיס לרוב אתרי האפליקציה היום.
+long: null
+lessons:
+- m81-l4
+see:
+- ui-component
+- virtual-dom
+- vite
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

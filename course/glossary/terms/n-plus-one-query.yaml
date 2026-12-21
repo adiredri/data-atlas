@@ -1,0 +1,24 @@
+id: n-plus-one-query
+en: N+1 query problem
+he: בעיית N+1
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- N+1
+- n plus one
+- n+1 queries
+- N+1 selects
+short: 'דפוס שבו קוד שולף רשימה בשאילתה אחת ואז שאילתה נוספת לכל פריט, כך ש-100 שורות הופכות ל-101 שאילתות. הפתרון: join או טעינה מרוכזת.'
+long: null
+lessons:
+- m81-l6
+see:
+- orm
+- api-endpoint
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

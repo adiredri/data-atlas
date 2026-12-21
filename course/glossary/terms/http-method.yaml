@@ -1,0 +1,28 @@
+id: http-method
+en: HTTP method
+he: שיטת HTTP
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- HTTP verb
+- GET
+- POST
+- PUT
+- PATCH
+- DELETE
+- http verbs
+short: 'המילה שמתארת מה רוצים לעשות במשאב: GET לקריאה, POST ליצירה, PUT או PATCH לעדכון ו-DELETE למחיקה. GET לא אמור לשנות נתונים.'
+long: null
+lessons:
+- m81-l5
+see:
+- http
+- rest-api
+- idempotency-key
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

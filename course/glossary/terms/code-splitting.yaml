@@ -1,0 +1,24 @@
+id: code-splitting
+en: Code splitting
+he: פיצול קוד
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- code split
+- chunk splitting
+- route-based splitting
+short: פיצול הקוד לכמה חלקים שנטענים רק כשצריך אותם, למשל לפי עמוד. כך הכניסה הראשונה מהירה, ועמודים כבדים נטענים כשנכנסים אליהם.
+long: null
+lessons:
+- m81-l4
+see:
+- lazy-loading
+- bundler
+- web-vitals
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

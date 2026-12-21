@@ -1,0 +1,25 @@
+id: http-request-response
+en: Request and response
+he: בקשה ותגובה
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- http request
+- http response
+- request/response
+- headers and body
+short: בקשה כוללת שיטה, כתובת, כותרות וגוף. תגובה כוללת קוד סטטוס, כותרות וגוף. כל תקלה באינטרנט אפשר לתאר דרך שתי ההודעות האלה.
+long: null
+lessons:
+- m81-l5
+see:
+- http
+- http-status-code
+- fetch-api
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

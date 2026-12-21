@@ -1,0 +1,25 @@
+id: css-variable
+en: CSS variable
+he: משתנה CSS
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- custom property
+- css custom properties
+- css variables
+- var()
+short: ערך בעל שם שמוגדר ב-CSS ונקרא עם var(). בניגוד למשתנה בזמן הבנייה, אפשר לשנות אותו בזמן ריצה, ולכן הוא מאפשר ערכות נושא.
+long: null
+lessons:
+- m81-l3
+see:
+- design-token
+- dark-mode
+- css
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

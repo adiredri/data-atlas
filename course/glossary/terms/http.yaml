@@ -1,0 +1,25 @@
+id: http
+en: HTTP
+he: HTTP
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- HyperText Transfer Protocol
+- http protocol
+- hypertext transfer protocol
+short: 'הפרוטוקול שבו דפדפן ושרת מדברים: הדפדפן שולח בקשה עם שיטה וכתובת, והשרת מחזיר תשובה עם קוד סטטוס וגוף. הוא חסר מצב, כלומר כל בקשה עומדת בפני עצמה.'
+long: null
+lessons:
+- m81-l5
+see:
+- http-method
+- http-request-response
+- http-status-code
+- tls-https
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

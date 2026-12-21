@@ -1,0 +1,24 @@
+id: popover
+en: Popover
+he: חלון צף
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- popup
+- flyout
+- floating panel
+short: חלון קטן שצמוד לרכיב ונפתח בלחיצה, ומציג מידע או פעולות נוספות. בניגוד לחלון מודאלי הוא לא חוסם את העמוד, ונסגר בלחיצה בחוץ.
+long: null
+lessons:
+- m81-l1
+see:
+- tooltip
+- z-index
+- stacking-context
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

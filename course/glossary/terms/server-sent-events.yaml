@@ -1,0 +1,25 @@
+id: server-sent-events
+en: Server-sent events
+he: אירועים מהשרת
+kind: term
+domains:
+- software-development
+- architecture
+tier: 3
+icon: null
+aliases:
+- SSE
+- event stream
+- server push
+short: ערוץ חד-כיווני שבו השרת שולח עדכונים לדפדפן דרך חיבור HTTP פתוח. פשוט יותר מ-WebSocket כשצריך רק לשדר מהשרת.
+long: null
+lessons:
+- m81-l6
+see:
+- realtime
+- long-polling
+- background-job
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

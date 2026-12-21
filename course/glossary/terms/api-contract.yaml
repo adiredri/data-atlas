@@ -1,0 +1,25 @@
+id: api-contract
+en: API contract
+he: חוזה API
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- API spec
+- interface contract
+- api agreement
+- חוזה ממשק
+short: 'הסכם כתוב בין מי שבונה את ה-API למי שצורך אותו: נקודות קצה, שדות, סוגים וקודי שגיאה. שינוי שמפר אותו שובר את הלקוחות.'
+long: null
+lessons:
+- m81-l6
+see:
+- openapi
+- api-first
+- json-schema
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

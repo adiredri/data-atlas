@@ -1,0 +1,24 @@
+id: checkbox
+en: Checkbox
+he: תיבת סימון
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- check box
+- tick box
+- checkmark input
+short: רכיב עם שני מצבים (מסומן, לא מסומן) או שלושה כשיש גם מצב חלקי. מתאים לבחירות עצמאיות שאפשר לסמן כמה מהן יחד.
+long: null
+lessons:
+- m81-l2
+see:
+- radio-button
+- toggle-switch
+- data-table
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

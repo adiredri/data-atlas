@@ -1,0 +1,25 @@
+id: chip
+en: Chip
+he: צ'יפ
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- pill
+- badge
+- label chip
+- תגית
+short: תווית קטנה בצורת גלולה שמייצגת ערך, סינון שנבחר או סטטוס. אפשר להסיר אותה בלחיצה או רק להציג אותה.
+long: null
+lessons:
+- m81-l2
+see:
+- multi-select
+- accessibility
+- ui-card
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

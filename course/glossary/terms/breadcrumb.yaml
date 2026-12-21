@@ -1,0 +1,24 @@
+id: breadcrumb
+en: Breadcrumb
+he: פירורי לחם
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- breadcrumbs
+- breadcrumb trail
+- נתיב ניווט
+short: שורת קישורים שמראה איפה המשתמש נמצא בהיררכיה, למשל סוכנויות > סוכנות צפון > דוח מרץ. כל פירור הוא קישור חזרה לרמה גבוהה יותר.
+long: null
+lessons:
+- m81-l1
+see:
+- top-bar
+- client-side-routing
+- sidebar
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

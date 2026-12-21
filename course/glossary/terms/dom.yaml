@@ -1,0 +1,25 @@
+id: dom
+en: DOM
+he: עץ ה-DOM
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- Document Object Model
+- document object model
+- dom tree
+- מודל אובייקטי של המסמך
+short: ייצוג העמוד בדפדפן כעץ של אובייקטים שאפשר לקרוא ולשנות בקוד. כל שינוי ב-DOM מעדכן מה שהמשתמש רואה.
+long: null
+lessons:
+- m81-l4
+see:
+- virtual-dom
+- html
+- devtools
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

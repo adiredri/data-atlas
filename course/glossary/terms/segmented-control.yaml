@@ -1,0 +1,24 @@
+id: segmented-control
+en: Segmented control
+he: בקרה מפוצלת
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- segmented buttons
+- button group
+- pill switch
+short: שורת כפתורים צמודים שנבחר ביניהם אחד, כמו בורר תצוגה. מתאימה לשני עד ארבעה מצבים שמשנים את התצוגה באותו עמוד.
+long: null
+lessons:
+- m81-l2
+see:
+- ui-tabs
+- radio-button
+- filter-bar
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

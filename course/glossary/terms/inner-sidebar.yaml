@@ -1,0 +1,25 @@
+id: inner-sidebar
+en: Inner sidebar
+he: סרגל צד פנימי
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- secondary sidebar
+- side panel
+- inner side menu
+- תפריט צד פנימי
+short: 'סרגל נוסף בתוך עמוד אחד, לצד התוכן: רשימת סינונים, פרקים של מסמך או פריטים לבחירה. הוא שייך למסך, לא לאפליקציה כולה.'
+long: null
+lessons:
+- m81-l1
+see:
+- sidebar
+- filter-bar
+- split-pane
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

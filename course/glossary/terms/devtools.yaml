@@ -1,0 +1,25 @@
+id: devtools
+en: Browser DevTools
+he: כלי מפתחים בדפדפן
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- developer tools
+- chrome devtools
+- inspect element
+- F12
+short: 'כלים מובנים בדפדפן לבדיקת העמוד: עץ ה-DOM, CSS, בקשות רשת, קונסולה וביצועים. הכלי הראשון שבודקים בו כשמשהו שבור.'
+long: null
+lessons:
+- m81-l4
+see:
+- dom
+- http-status-code
+- fetch-api
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

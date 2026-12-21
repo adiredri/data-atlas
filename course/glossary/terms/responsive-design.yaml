@@ -1,0 +1,25 @@
+id: responsive-design
+en: Responsive design
+he: עיצוב רספונסיבי
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- responsive
+- responsive layout
+- adaptive layout
+- רספונסיביות
+short: עיצוב שמתאים את עצמו לגודל המסך, מטלפון עד מסך רחב, באותו קוד. משתמש בפריסות גמישות ובנקודות שבירה.
+long: null
+lessons:
+- m81-l3
+see:
+- breakpoint
+- mobile-first
+- media-query
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'

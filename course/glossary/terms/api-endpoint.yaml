@@ -1,0 +1,24 @@
+id: api-endpoint
+en: API endpoint
+he: נקודת קצה ב-API
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- api route
+- route handler
+- נקודת קצה
+short: 'כתובת ושיטה ב-API שמבצעות פעולה אחת, למשל GET /agencies/12/statements. לכל נקודת קצה יש חוזה: מה היא מקבלת ומה היא מחזירה.'
+long: null
+lessons:
+- m81-l5
+see:
+- rest-api
+- api-contract
+- http-method
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
