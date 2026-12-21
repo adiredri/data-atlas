@@ -1,0 +1,30 @@
+id: lazy-validation
+en: Lazy validation
+he: אימות עצל
+kind: term
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- lazy=True
+- collect all errors
+- אימות שאוסף כשלים
+short: מצב אימות שאוסף את כל הכשלים ומדווח עליהם יחד, במקום לעצור בראשון. ב-Pandera מפעילים אותו עם `validate(df,
+  lazy=True)`. חוסך מחזורי תיקון והרצה חוזרים.
+long: null
+lessons:
+- m63-l1
+see:
+- pandera
+- dataframe-schema
+- schema-coercion
+- data-validation-rule
+status: ready
+verified: '2026-12-21'
+example: אחרי שבדיקת סכמה על אצווה של `payments` נכשלה, **הדס לוין** (מהנדסת דאטה) תיקנה כשל אחד והריצה
+  שוב, ורק אז גילתה כשל שני, ואז שלישי. **גלי צור** (מהנדסת QA) הפעילה `lazy=True`, וקיבלה בהרצה אחת טבלה
+  עם כל 3 הכשלים לפי עמודה ומספר שורה.
+example_cast:
+- hadas-levin
+- gali-tzur

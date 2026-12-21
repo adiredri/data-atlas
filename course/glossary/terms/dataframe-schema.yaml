@@ -1,0 +1,31 @@
+id: dataframe-schema
+en: DataFrame schema
+he: סכמת DataFrame
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- DataFrameSchema
+- pandera schema
+- סכמה
+short: הגדרה בקוד של העמודות, הטיפוסים והאילוצים שטבלת DataFrame צריכה לעמוד בהם, כמו `DataFrameSchema`
+  ב-Pandera. הבדיקה נכשלת קרוב לסיבה, ואפשר לגזור אותה מחוזה נתונים.
+long: null
+lessons:
+- m63-l1
+see:
+- pandera
+- dataframe-model
+- lazy-validation
+- schema-coercion
+- data-contract
+status: ready
+verified: '2026-12-21'
+example: '**גלי צור** (מהנדסת QA) שמה לב שהבדיקה של המחולל ב-`tests/unit/test_contracts.py` משווה רק שמות
+  עמודות, ולכן שורה עם `payment_status = "Zinc"` עוברת. היא כתבה סכמת DataFrame לטבלת `payments` עם בדיקת
+  `isin` על הסטטוס ו-`payment_id` ייחודי, והסכמה נכשלה על שורה אחת. **מתן ברק** (מהנדס דאטה) תיקן את המחולל.'
+example_cast:
+- gali-tzur
+- matan-barak
