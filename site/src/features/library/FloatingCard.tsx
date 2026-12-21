@@ -80,12 +80,15 @@ export function FloatingCard({
       window.removeEventListener('resize', put);
     };
   }, [anchor, ref]);
+  // the arrow is placed from the card's start edge (CSS logical), so in a right-to-left page it is measured from the right
+  const rtl = typeof document !== 'undefined' && getComputedStyle(document.documentElement).direction === 'rtl';
+  const arrow = place ? (rtl ? w - place.arrow : place.arrow) : 0;
   const style: CSSProperties & Record<string, string | number> = {
     left: place?.left ?? 0,
     top: place?.top ?? 0,
     width: w,
     visibility: place ? 'visible' : 'hidden',
-    '--arrow-x': `${place?.arrow ?? 0}px`,
+    '--arrow-x': `${arrow}px`,
   };
   return createPortal(
     <div

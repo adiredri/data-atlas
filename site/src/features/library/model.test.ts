@@ -124,3 +124,18 @@ describe('splitTitle', () => {
     expect(splitTitle('(x)', '')).toEqual({ main: '(x)' });
   });
 });
+
+describe('domain glyphs', () => {
+  it('every glossary domain of the course has its own glyph (none falls back to the compass)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const { DOMAIN_GLYPH, glyphFor } = await import('./EntryMark');
+    const yaml = readFileSync(resolve(process.cwd(), '../course/glossary/domains.yaml'), 'utf8');
+    const ids = [...yaml.matchAll(/^- id: (\S+)/gm)].map((m) => m[1]!);
+    expect(ids.length).toBeGreaterThan(30);
+    for (const id of ids) {
+      expect(DOMAIN_GLYPH[id], id).toBeDefined();
+      if (id !== 'foundations') expect(glyphFor({ domains: [id], kind: 'term' }), id).not.toBe(DOMAIN_GLYPH['foundations']);
+    }
+  });
+});

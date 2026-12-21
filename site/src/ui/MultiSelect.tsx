@@ -63,28 +63,52 @@ function Panel({
   autoFocus?: boolean;
 }) {
   const [q, setQ] = useState('');
-  const [active, setActive] = useState(0);
+  const [active, setActiveState] = useState(0);
+  // read by the key handler too: two quick key presses must not both see the old position
+  const activeRef = useRef(0);
+  const setActive = (n: number) => {
+    activeRef.current = n;
+    setActiveState(n);
+  };
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
   const shown = useMemo(() => {
     const n = NORM(q);
     return n ? options.filter((o) => NORM(o.label).includes(n)) : options;
   }, [options, q]);
+  const shownRef = useRef(shown);
+  useEffect(() => {
+    shownRef.current = shown;
+  }, [shown]);
   const at = Math.min(active, Math.max(0, shown.length - 1));
   useEffect(() => {
     list.current?.querySelector('[data-active=true]')?.scrollIntoView?.({ block: 'nearest' });
   }, [at, q]);
-  const toggle = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
+  // the page may take a moment to hand the new value back (the filters live in the address): two quick picks must both count
+  const live = useRef(value);
+  useEffect(() => {
+    live.current = value;
+  }, [value]);
+  const commit = (next: string[]) => {
+    live.current = next;
+    onChange(next);
+  };
+  const toggle = (v: string) => commit(live.current.includes(v) ? live.current.filter((x) => x !== v) : [...live.current, v]);
   const key = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowDown') (e.preventDefault(), setActive(Math.min(at + 1, shown.length - 1)));
-    else if (e.key === 'ArrowUp') (e.preventDefault(), setActive(Math.max(at - 1, 0)));
-    else if (e.key === 'Home') (e.preventDefault(), setActive(0));
-    else if (e.key === 'End') (e.preventDefault(), setActive(shown.length - 1));
+    const at = Math.min(activeRef.current, Math.max(0, shownRef.current.length - 1));
+    const move = (to: number) => {
+      e.preventDefault();
+      setActive(to);
+    };
+    if (e.key === 'ArrowDown') move(Math.min(at + 1, shownRef.current.length - 1));
+    else if (e.key === 'ArrowUp') move(Math.max(at - 1, 0));
+    else if (e.key === 'Home') move(0);
+    else if (e.key === 'End') move(shownRef.current.length - 1);
     else if (e.key === 'Enter') {
       e.preventDefault();
-      const o = shown[at];
+      const o = shownRef.current[at];
       if (o) toggle(o.value);
-    } else if (e.key === 'Backspace' && q === '' && value.length > 0) onChange(value.slice(0, -1));
+    } else if (e.key === 'Backspace' && q === '' && live.current.length > 0) commit(live.current.slice(0, -1));
   };
   return (
     <div className="grid min-w-0 gap-2">
@@ -133,7 +157,7 @@ function Panel({
                 on && 'font-semibold',
               )}
             >
-              <span aria-hidden="true" className={cn('grid size-4 shrink-0 place-items-center rounded-[0.25rem] border', on ? 'border-transparent bg-pri text-on-pri' : 'border-bd bg-s1')}>
+              <span aria-hidden="true" className={cn('grid size-4 shrink-0 place-items-center rounded-full border', on ? 'border-transparent bg-pri text-on-pri' : 'border-bd bg-s1')}>
                 {on && <Check className="size-3" strokeWidth={3} />}
               </span>
               <span className="min-w-0 flex-1 truncate">

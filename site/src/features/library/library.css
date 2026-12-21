@@ -75,22 +75,34 @@
 .term-pop::after {
   content: '';
   position: absolute;
-  left: var(--arrow-x, 50%);
+  /* --arrow-x is the distance from the card's start edge to the middle of the word; the square is 0.75rem wide */
+  inset-inline-start: calc(var(--arrow-x, 50%) - 0.375rem);
   width: 0.75rem;
   height: 0.75rem;
   background: var(--s1);
   border: var(--bw) solid var(--bd);
-  transform: translateX(-50%) rotate(45deg);
+  transform: rotate(45deg);
 }
+/* the card is above the word: the point is the square's bottom corner (its bottom and right edges show); under the word: its top corner (top and left) */
 .term-pop[data-below='false']::after {
   bottom: -0.4rem;
   border-top: 0;
-  border-left: 0;
 }
 .term-pop[data-below='true']::after {
   top: -0.4rem;
   border-bottom: 0;
-  border-right: 0;
+}
+.term-pop:dir(ltr)[data-below='false']::after {
+  border-inline-start: 0;
+}
+.term-pop:dir(rtl)[data-below='false']::after {
+  border-inline-end: 0;
+}
+.term-pop:dir(ltr)[data-below='true']::after {
+  border-inline-end: 0;
+}
+.term-pop:dir(rtl)[data-below='true']::after {
+  border-inline-start: 0;
 }
 
 /* the draggable divider between the list and the entry in the split view */
