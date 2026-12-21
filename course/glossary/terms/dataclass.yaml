@@ -19,3 +19,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'ב-`config.py` מוגדר `LakehousePaths` כ-dataclass קפוא, עם שדה `root` שנלקח מ-`LAKEHOUSE_ROOT`. **מתן ברק** הסביר בסקירת הקוד שה-frozen מונע שינוי נתיב באמצע ריצה, ו**גלי צור** הוסיפה בדיקה שיוצרת אותו עם שורש זמני ומוודאת שנתיבי Bronze, Silver ו-Gold נגזרים ממנו.'
+example_cast:
+- matan-barak
+- gali-tzur

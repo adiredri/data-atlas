@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'התבנית של **הדס לוין** עם קבוצה בשם `month` בסגנון של Python עברה בבדיקות ב-Python ונכשלה ב-Spark SQL. **גלי צור** גילתה ש-Spark משתמש בתחביר של Java, שבו קבוצה בשם נכתבת בלי האות P אחרי סימן השאלה. היא הוסיפה בדיקה שמריצה את התבנית בשני המנועים.'
+example_cast:
+- hadas-levin
+- gali-tzur

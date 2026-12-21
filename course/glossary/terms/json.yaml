@@ -24,3 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'שער התשלומים הוסיף ללא הודעה שדה חדש בתוך האירוע. **הדס לוין** ראתה שהטקסט הגולמי נכנס ל-Bronze בלי בעיה ושרק Silver התעלם מהשדה, כי הוא לא מופיע בחוזה. **ליהי פלד** אישרה בליטוש ה-backlog שהשדה יתווסף לחוזה `payment_events.yaml` כשיהיה לו צרכן.'
+example_cast:
+- hadas-levin
+- lihi-peled

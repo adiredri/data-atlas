@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ליאור פרץ** פרסם את `agent_commission_summary` כמוצר נתונים: בעלים אחד, חוזה, תיעוד, ו-SLA של זמינות עד 20:30. **רותם אשכנזי** התחילה לבנות עליו את תחזית הרבעון, ובסנכרון עם בעלי עניין היא שאלה למי מדווחים כשהטבלה לא מוכנה בזמן. ליאור ענה שבעל המוצר מקבל את ההתראה, לא היא.'
+example_cast:
+- lior-peretz
+- rotem-ashkenazi

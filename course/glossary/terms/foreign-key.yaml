@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בטבלאות Delta אין אכיפה של מפתח זר, ולכן כל `agent_id` ב-`fact_payments` יכול להצביע על סוכן שלא קיים. **שני אזולאי** ביקשה בסקירת איכות הנתונים בדיקה שמחפשת תשלומים בלי סוכן ב-`dim_agent`. **אבי טל** אמר שחמישה תשלומים כאלה היו מסבכים לו את הסגירה, ולכן הבדיקה צריכה לרוץ לפני שהוא מתחיל.'
+example_cast:
+- shani-azulay
+- avi-tal

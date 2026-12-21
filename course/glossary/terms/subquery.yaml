@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ליאור פרץ** רצה את הסוכנים שהעמלה הנקייה שלהם מעל הממוצע של כולם. **יונתן רוזן** כתב תת-שאילתה `(SELECT AVG(net_commission) FROM agent_commission_summary)` והשווה אליה כל שורה. התוצאה היתה רשימה של 112 סוכנים, והיא נכנסה לסקירת הספרינט.'
+example_cast:
+- lior-peretz
+- yonatan-rosen

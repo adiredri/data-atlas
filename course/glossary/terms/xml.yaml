@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'שותף ביטוח משנה שולח קובץ XML חודשי עם הנתונים בתוך תגיות מקוננות. **הדס לוין** מצאה שהוא גדול פי שלושה מקובץ CSV מקביל, ו**שני אזולאי** ביקשה לתעד כל תגית. הוחלט שההמרה לטבלה תיעשה ב-Silver, והקובץ המקורי יישמר כמות שהוא.'
+example_cast:
+- hadas-levin
+- shani-azulay

@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'ב-ADR 0009 נבחר Job כתוב ביד כנתיב ראשי, ו-Lakeflow Declarative Pipeline רק לצדו. **תמר גולדמן** שאלה את **עידו מלכה** למה לא לבחור במה שכותב פחות קוד. הוא ענה שה-Job נותן שליטה מלאה ובדיקות, וש-Lakeflow חוסך קוד אבל מגביל, ושההחלטה תיבדק שוב כשהצוות יצבור ניסיון.'
+example_cast:
+- tamar-goldman
+- ido-malka

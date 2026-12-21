@@ -19,3 +19,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'במחברת של **מאיה אורן** הפונקציה `tag_agent(agent, tags=[])` הוסיפה תוויות לרשימה אחת שהיתה משותפת לכל הקריאות. **יונתן רוזן** שם לב בסטנד-אפ שסוכן חדש מופיע עם התוויות של שלושה סוכנים קודמים. מאיה החליפה את ברירת המחדל ב-`None` ויצרה רשימה חדשה בתוך הפונקציה.'
+example_cast:
+- maya-oren
+- yonatan-rosen

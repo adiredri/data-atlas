@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בוועדת ממשל נתונים שאלה **שני אזולאי** מה בדיוק מחזיקה העמודה `net_commission`. **נועה שפירא** קבעה שזה `gross_commission + chargeback_deductions`, מספר עשרוני שמשקף מה הסוכן חייב לקבל, ושכל דוח חייב להשתמש בה ולא לחשב מחדש. ההגדרה נכנסה למילון העמודות.'
+example_cast:
+- shani-azulay
+- noa-shapira

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בביקורת פנימית ביקש **יורם אליהו** (ביקורת פנימית) לדעת מה היתה יתרת סוכן ב-31 במרץ. **רעות אלפסי** הראתה שמנוע העמלות שומר כל אירוע, `CommissionCalculated` ו-`ChargebackApplied`, ושמשחזרים את היתרה על ידי השמעה מחדש עד התאריך המבוקש. אין צורך בגיבוי של היתרה, כי היא נגזרת מההיסטוריה.'
+example_cast:
+- yoram-eliyahu
+- reut-alfasi
