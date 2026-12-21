@@ -1,0 +1,26 @@
+id: shareholder-rights
+en: Shareholder rights
+he: זכויות בעלי מניות
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- זכויות בעלי מניות
+- Shareholder rights
+short: הזכויות של בעלי המניות, כמו הצבעה באסיפה, קבלת מידע, דיבידנד, ותביעות. חברה ציבורית חייבת לכבד אותן בשוויון.
+long: null
+lessons: []
+see:
+- fiduciary-duty
+- board-evaluation
+- independent-director
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גלית ממן** (ראש קשרי משקיעים) הכינה את האסיפה הכללית: שולחת הזמנה בזמן, מפרסמת את סדר היום ועונה על שאלות. **מירב סולומון** (מזכירת החברה) ספרה את הצבעות בעלי המניות.'
+example_cast:
+- galit-maman
+- meirav-solomon

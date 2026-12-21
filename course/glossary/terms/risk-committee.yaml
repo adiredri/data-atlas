@@ -1,0 +1,26 @@
+id: risk-committee
+en: Risk committee
+he: ועדת סיכונים
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- ועדת סיכונים
+- Risk committee
+short: ועדה של הדירקטוריון שמפקחת על מערך ניהול הסיכונים, תיאבון הסיכון והחשיפות המהותיות. מקבלת דיווח מסמנכ"ל הסיכונים.
+long: null
+lessons: []
+see:
+- enterprise-risk-management
+- risk-appetite
+- audit-committee
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יותם קרני** (סמנכ"ל סיכונים) הציג לוועדה את שלושת הסיכונים המרכזיים: כשל תשלום עמלות, דליפת מידע על סוכנים וחשיפה לביטוח משנה. **יעל דיין** (CISO) הציגה את תוכנית האבטחה.'
+example_cast:
+- yotam-karni
+- yael-dayan

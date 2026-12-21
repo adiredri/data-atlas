@@ -1,0 +1,25 @@
+id: just-in-time
+en: Just-in-time
+he: בדיוק בזמן (JIT)
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- JIT
+- בדיוק בזמן
+short: שיטה לאספקה וייצור של דבר רק כשהוא נדרש, בכמות הנדרשת, כדי לצמצם מלאי. בנתונים אומר להכין נתונים כשיש מי שצורך אותם.
+long: null
+lessons: []
+see:
+- lean
+- supply-chain
+- takt-time
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נגה ששון** (מהנדסת אנליטיקה) החליטה לא לחשב מראש 30 דוחות שרוב הימים אף אחד לא פותח. הדוחות מחושבים לפי דרישה, בגישת JIT, וזמן העיבוד בלילה ירד ב-18%.'
+example_cast:
+- noga-sasson

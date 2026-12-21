@@ -1,0 +1,28 @@
+id: corporate-social-responsibility
+en: Corporate social responsibility
+he: אחריות תאגידית
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- CSR
+- אחריות תאגידית
+- אחריות חברתית
+short: מחויבות של חברה לתרום לחברה ולסביבה מעבר לחובה החוקית, כמו התנדבות, תרומות ושיטות עסק הוגנות.
+long: null
+lessons: []
+see:
+- esg
+- code-of-conduct
+- tone-at-the-top
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רוני אביטל** (ראש תקשורת) הכריזה על תוכנית שבה עובדי הדאטה מלמדים מיומנויות נתונים בבית ספר מקומי. **טל מימון** (סמנכ"ל אנשים) קבעה שעה בחודש לכל עובד, ו**אדיר** (מנכ"ל) הצטרף לאירוע הראשון.'
+example_cast:
+- roni-avital
+- tal-maimon
+- adir

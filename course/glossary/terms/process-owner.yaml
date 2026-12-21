@@ -1,0 +1,26 @@
+id: process-owner
+en: Process owner
+he: בעל תהליך
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- בעל תהליך
+- Process owner
+short: אדם שאחראי על התהליך מקצה לקצה, על התוצאה שלו ועל שיפורו, גם אם התהליך חוצה כמה יחידות.
+long: null
+lessons: []
+see:
+- business-process-management
+- raci
+- standard-operating-procedure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסגירת החודש **אבי טל** (חשב) מונה כבעל התהליך, אף שהוא תלוי בצוות הדאטה, ב-IT ובסוכנויות. כשהצלבה נתקעה, **קרן חזן** (חשבת עמלות) ידעה למי לפנות, והפעלה הוסלמה ישר אליו.
+example_cast:
+- avi-tal
+- keren-hazan

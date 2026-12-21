@@ -1,0 +1,26 @@
+id: vertical-integration
+en: Vertical integration
+he: אינטגרציה אנכית
+kind: term
+domains:
+- strategy
+tier: 3
+icon: null
+aliases:
+- אינטגרציה אנכית
+- Vertical integration
+short: מצב שבו חברה שולטת בכמה שלבים בשרשרת הערך, למשל מייצרת ומפיצה בעצמה. מורידה תלות בספקים אבל מעלה השקעה וסיכון.
+long: null
+lessons: []
+see:
+- strategic-partnership
+- supply-chain
+- build-buy-partner
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יניב רוזנטל** (סמנכ"ל פיתוח תאגידי) בחן רכישת סוכנות הפצה, כדי שהחברה תשלוט גם בביטוח וגם במכירתו. **חיים אוחיון** (סמנכ"ל סוכנויות והפצה) התנגד, כי סוכנים עצמאיים שעובדים עם כמה חברות עלולים לעזוב.'
+example_cast:
+- yaniv-rosenthal
+- haim-ohayon

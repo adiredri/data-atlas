@@ -1,0 +1,25 @@
+id: dmaic
+en: DMAIC
+he: DMAIC
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- DMAIC
+short: 'חמשת השלבים של פרויקט שש סיגמא: Define, Measure, Analyze, Improve, Control. מוביל מהגדרת הבעיה ועד הבטחה שהשיפור נשמר.'
+long: null
+lessons: []
+see:
+- six-sigma
+- root-cause-analysis
+- continuous-improvement
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רונית בר** (סמנכ"לית איכות) הובילה DMAIC על איחורי תשלום. בשלב המדידה נמצא שה-`payment_on_time_rate` הוא 93%, בניתוח התברר שאיחורים נובעים מתיקון ידני, ובשלב הבקרה הוסף התראה ל-**דניאל עופר** (DevOps) כשהשיעור יורד מתחת ל-95%.'
+example_cast:
+- ronit-bar
+- daniel-ofer
