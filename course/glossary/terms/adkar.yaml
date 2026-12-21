@@ -1,0 +1,24 @@
+id: adkar
+en: ADKAR
+he: מודל ADKAR
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases: []
+short: 'מודל לניהול שינוי ברמת הפרט בחמישה שלבים: מודעות, רצון, ידע, יכולת וחיזוק.'
+long: null
+lessons:
+- m67-l6
+see:
+- change-management
+- kotter-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני השקת ה-self-service, **ליאור פרץ** (מנהל מוצר דאטה) בדק איפה כל קבוצת משתמשים עומדת. אנליסטים כמו **מאיה אורן** היו ב"רצון", ולכן ערך להם סדנת הדרכה, בעוד סוכנויות היו עדיין ב"מודעות".
+example_cast:
+- lior-peretz
+- maya-oren

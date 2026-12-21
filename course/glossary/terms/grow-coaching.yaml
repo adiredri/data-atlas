@@ -1,0 +1,24 @@
+id: grow-coaching
+en: GROW coaching model
+he: מודל האימון GROW
+kind: term
+domains:
+- leadership
+tier: 3
+icon: null
+aliases:
+- GROW model
+short: 'מודל אימון בארבעה שלבים: מטרה (Goal), מצב קיים (Reality), אפשרויות (Options) ומחויבות לפעולה (Will).'
+long: null
+lessons: []
+see:
+- one-on-one
+- mentoring
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-1:1 שאל **עידו מלכה** (Head of Data) את **שני אזולאי** (Steward) מה המטרה שלה לרבעון, מה המצב כיום ומה האפשרויות. היא בחרה להוביל את ועדת הממשל הקרובה והוא רשם אותה ל-follow-up בעוד שבועיים.
+example_cast:
+- ido-malka
+- shani-azulay

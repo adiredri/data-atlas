@@ -1,0 +1,25 @@
+id: sbi-feedback
+en: SBI feedback
+he: משוב SBI
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases:
+- Situation Behavior Impact
+short: מבנה למשוב שמתאר מצב (Situation), התנהגות (Behavior) והשפעה (Impact), במקום שיפוט כללי על האדם.
+long: null
+lessons: []
+see:
+- radical-candor
+- three-sixty-feedback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאת בן־דוד** אמרה ל-**מתן ברק** (מהנדס דאטה): "בסקירת התכנון של יום ג'' (מצב), עשית merge ל-`silver.policies` בלי להזכיר את שינוי ה-schema (התנהגות), ולכן **איתן קורן** גילה זאת ב-deploy (השפעה)". מתן הבין מה לשפר ולא הרגיש שיפוט כללי.'
+example_cast:
+- liat-ben-david
+- matan-barak
+- eitan-koren

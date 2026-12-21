@@ -1,0 +1,25 @@
+id: psychological-safety
+en: Psychological safety
+he: ביטחון פסיכולוגי
+kind: term
+domains:
+- leadership
+tier: 1
+icon: null
+aliases:
+- psychological safety
+short: אמונה משותפת בצוות שאפשר לשאול, להודות בטעות ולהעלות ספק בלי חשש מענישה או מבוכה.
+long: null
+lessons:
+- m67-l4
+see:
+- postmortem
+- retrospective
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בתחקיר התקלה אחרי הלילה שבו ה-run נכשל, **הדס לוין** (מהנדסת דאטה) סיפרה שהיא שכחה להריץ את בדיקת ה-schema. **דניאל עופר** (DevOps) בנה איתה ציר זמן ללא האשמות והפעולה שנקבעה הייתה בדיקה אוטומטית ב-CI.
+example_cast:
+- hadas-levin
+- daniel-ofer

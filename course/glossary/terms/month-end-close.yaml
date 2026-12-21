@@ -13,7 +13,8 @@ aliases:
 - סגירה חודשית
 short: התהליך שבו מסיימים את הרישומים של החודש, מצליבים, מתקנים ומפרסמים דוחות סופיים. אחריו הנתונים נעולים לשינוי.
 long: null
-lessons: []
+lessons:
+- m66-l2
 see:
 - reconciliation
 - accrual-accounting

@@ -13,7 +13,8 @@ aliases:
 - בסיס מצטבר
 short: שיטה שרושמת הכנסה והוצאה כשהן נוצרות, לא כשהכסף עובר בפועל. ההפך מרישום לפי מזומן.
 long: null
-lessons: []
+lessons:
+- m66-l1
 see:
 - revenue-recognition
 - provision-accounting

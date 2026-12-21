@@ -1,0 +1,32 @@
+id: eu-ai-act
+en: EU AI Act
+he: חוק ה-AI האירופי
+kind: term
+domains:
+- corporate-governance
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- AI Act
+- Artificial Intelligence Act
+- Regulation (EU) 2024/1689
+- תקנת ה-AI האירופית
+short: 'תקנה של האיחוד האירופי (2024/1689) שמסדירה AI לפי רמת סיכון: שימושים אסורים, חובות כבדות על מערכות בסיכון גבוה, חובות שקיפות ודרישות למודלים כלליים. היא חלה גם על מי שמפעיל מערכת מחוץ לאיחוד כשהתוצר שלה משמש באיחוד. מועדי ההחלה מדורגים ונדחו בתיקון, ולכן בודקים את הנוסח העדכני לפני שמתכננים.'
+long: null
+lessons:
+- m71-l6
+see:
+- high-risk-ai-system
+- transparency-requirement
+- ai-governance
+- model-risk
+- israeli-privacy-law
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שירה אלון** (יועצת משפטית) ו-**אילת ברנס** (CAIO) עברו בוועדת ממשל ה-AI על שלושה שימושים מתוכננים. הן קבעו שרק אחד מהם, תמחור פוליסות בריאות לפי פרופיל לקוח, עשוי להיכנס לקטגוריית הסיכון הגבוה אם החברה תמכור לאיחוד. העוזר שמסביר עמלות לסוכנים נשאר שימוש פנימי עם הודעת שקיפות, והסיווג נרשם ביומן סיכוני ה-AI עם תאריך לבדיקה חוזרת.'
+example_cast:
+- shira-alon
+- eilat-baranes

@@ -7,7 +7,7 @@
   practice: אקדמיית SQL וזירת התרגול
   link: /arena
   skills: [sql]
-  depth: {bi_de: 3, analyst: 3, analytics_engineer: 3, engineer: 3, platform: 1, architect: 3, head: 1, ai_architect: 1, tpm: 1, cloud_devops: 1}
+  depth: {bi_de: 3, analyst: 3, analytics_engineer: 3, engineer: 3, platform: 1, architect: 3, head: 1, ai_architect: 1, tpm: 1, cloud_devops: 1, data_steward: 2, systems_analyst: 3, ai_engineer: 2, product_manager: 2, business_ops: 1, legal_risk: 0, executive: 0}
 - id: python
   he: Python
   en: Python
@@ -15,7 +15,7 @@
   practice: אקדמיית Python וזירת התרגול
   link: /arena
   skills: [python]
-  depth: {bi_de: 3, analyst: 1, analytics_engineer: 2, engineer: 3, platform: 3, architect: 2, head: 1, ai_architect: 2, tpm: 0, cloud_devops: 2}
+  depth: {bi_de: 3, analyst: 1, analytics_engineer: 2, engineer: 3, platform: 3, architect: 2, head: 1, ai_architect: 2, tpm: 0, cloud_devops: 2, data_steward: 0, systems_analyst: 1, ai_engineer: 3, product_manager: 1, business_ops: 0, legal_risk: 0, executive: 0}
 - id: modeling
   he: מידול נתונים
   en: Data modeling
@@ -23,7 +23,7 @@
   practice: מודול 5 ושאלות מידול
   link: /path/m05
   skills: [modeling]
-  depth: {bi_de: 3, analyst: 2, analytics_engineer: 3, engineer: 3, platform: 1, architect: 3, head: 2, ai_architect: 1, tpm: 1, cloud_devops: 0}
+  depth: {bi_de: 3, analyst: 2, analytics_engineer: 3, engineer: 3, platform: 1, architect: 3, head: 2, ai_architect: 1, tpm: 1, cloud_devops: 0, data_steward: 3, systems_analyst: 3, ai_engineer: 1, product_manager: 2, business_ops: 0, legal_risk: 0, executive: 0}
 - id: pipeline
   he: תכנון pipeline
   en: Pipeline design
@@ -31,7 +31,7 @@
   practice: מודולים 2, 6, 8 ו-14
   link: /path/m06
   skills: [ingestion, incremental, orchestration]
-  depth: {bi_de: 3, analyst: 0, analytics_engineer: 2, engineer: 3, platform: 2, architect: 3, head: 2, ai_architect: 2, tpm: 1, cloud_devops: 2}
+  depth: {bi_de: 3, analyst: 0, analytics_engineer: 2, engineer: 3, platform: 2, architect: 3, head: 2, ai_architect: 2, tpm: 1, cloud_devops: 2, data_steward: 1, systems_analyst: 1, ai_engineer: 3, product_manager: 1, business_ops: 0, legal_risk: 0, executive: 0}
 - id: system-design
   he: System design
   en: System design
@@ -39,7 +39,7 @@
   practice: מודול 15 ומקרי תכנון
   link: /path/m15
   skills: [architecture]
-  depth: {bi_de: 2, analyst: 0, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 3, ai_architect: 3, tpm: 2, cloud_devops: 3}
+  depth: {bi_de: 2, analyst: 0, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 3, ai_architect: 3, tpm: 2, cloud_devops: 3, data_steward: 1, systems_analyst: 2, ai_engineer: 3, product_manager: 2, business_ops: 0, legal_risk: 0, executive: 1}
 - id: spark
   he: Spark ו-Lakehouse
   en: Spark and lakehouse
@@ -47,7 +47,7 @@
   practice: מודולים 3 ו-4
   link: /path/m04
   skills: [spark, lakehouse]
-  depth: {bi_de: 2, analyst: 0, analytics_engineer: 1, engineer: 3, platform: 2, architect: 2, head: 1, ai_architect: 1, tpm: 0, cloud_devops: 1}
+  depth: {bi_de: 2, analyst: 0, analytics_engineer: 1, engineer: 3, platform: 2, architect: 2, head: 1, ai_architect: 1, tpm: 0, cloud_devops: 1, data_steward: 0, systems_analyst: 0, ai_engineer: 2, product_manager: 0, business_ops: 0, legal_risk: 0, executive: 0}
 - id: quality
   he: איכות וממשל
   en: Quality and governance
@@ -55,7 +55,7 @@
   practice: מודולים 7 ו-10
   link: /path/m07
   skills: [data-quality, governance]
-  depth: {bi_de: 3, analyst: 1, analytics_engineer: 3, engineer: 2, platform: 2, architect: 3, head: 3, ai_architect: 2, tpm: 1, cloud_devops: 1}
+  depth: {bi_de: 3, analyst: 1, analytics_engineer: 3, engineer: 2, platform: 2, architect: 3, head: 3, ai_architect: 2, tpm: 1, cloud_devops: 1, data_steward: 3, systems_analyst: 2, ai_engineer: 2, product_manager: 2, business_ops: 0, legal_risk: 1, executive: 0}
 - id: devops
   he: תפעול ו-DevOps
   en: Operations and DevOps
@@ -63,7 +63,7 @@
   practice: מודולים 11 ו-12
   link: /path/m11
   skills: [devops, observability]
-  depth: {bi_de: 2, analyst: 0, analytics_engineer: 2, engineer: 2, platform: 3, architect: 2, head: 2, ai_architect: 1, tpm: 2, cloud_devops: 3}
+  depth: {bi_de: 2, analyst: 0, analytics_engineer: 2, engineer: 2, platform: 3, architect: 2, head: 2, ai_architect: 1, tpm: 2, cloud_devops: 3, data_steward: 0, systems_analyst: 0, ai_engineer: 3, product_manager: 0, business_ops: 0, legal_risk: 0, executive: 0}
 - id: cloud
   he: ענן
   en: Cloud
@@ -71,7 +71,7 @@
   practice: מודול 15
   link: /path/m15
   skills: [architecture]
-  depth: {bi_de: 1, analyst: 0, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 2, ai_architect: 2, tpm: 2, cloud_devops: 3}
+  depth: {bi_de: 1, analyst: 0, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 2, ai_architect: 2, tpm: 2, cloud_devops: 3, data_steward: 0, systems_analyst: 1, ai_engineer: 2, product_manager: 1, business_ops: 0, legal_risk: 0, executive: 1}
 - id: streaming
   he: Streaming ואירועים
   en: Streaming and events
@@ -79,7 +79,7 @@
   practice: מודולים 14 ו-29
   link: /path/m14
   skills: [streaming, streaming-deep]
-  depth: {bi_de: 1, analyst: 0, analytics_engineer: 0, engineer: 3, platform: 2, architect: 3, head: 1, ai_architect: 1, tpm: 0, cloud_devops: 1}
+  depth: {bi_de: 1, analyst: 0, analytics_engineer: 0, engineer: 3, platform: 2, architect: 3, head: 1, ai_architect: 1, tpm: 0, cloud_devops: 1, data_steward: 0, systems_analyst: 0, ai_engineer: 1, product_manager: 0, business_ops: 0, legal_risk: 0, executive: 0}
 - id: governance
   he: ממשל, אבטחה ופרטיות
   en: Governance, security and privacy
@@ -87,7 +87,7 @@
   practice: מודול 10
   link: /path/m10
   skills: [governance]
-  depth: {bi_de: 1, analyst: 1, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 3, ai_architect: 2, tpm: 2, cloud_devops: 2}
+  depth: {bi_de: 1, analyst: 1, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 3, ai_architect: 2, tpm: 2, cloud_devops: 2, data_steward: 3, systems_analyst: 2, ai_engineer: 2, product_manager: 2, business_ops: 1, legal_risk: 3, executive: 1}
 - id: databricks
   he: Databricks ו-Delta
   en: Databricks and Delta
@@ -95,7 +95,7 @@
   practice: מודולים 3, 4 ו-11
   link: /path/m03
   skills: [lakehouse, spark]
-  depth: {bi_de: 2, analyst: 0, analytics_engineer: 1, engineer: 3, platform: 3, architect: 2, head: 1, ai_architect: 1, tpm: 0, cloud_devops: 2}
+  depth: {bi_de: 2, analyst: 0, analytics_engineer: 1, engineer: 3, platform: 3, architect: 2, head: 1, ai_architect: 1, tpm: 0, cloud_devops: 2, data_steward: 1, systems_analyst: 0, ai_engineer: 2, product_manager: 0, business_ops: 0, legal_risk: 0, executive: 0}
 - id: azure
   he: Azure לעומק
   en: Azure in depth
@@ -103,7 +103,7 @@
   practice: מודול 15
   link: /path/m15
   skills: [architecture]
-  depth: {bi_de: 1, analyst: 0, analytics_engineer: 0, engineer: 2, platform: 3, architect: 3, head: 2, ai_architect: 2, tpm: 1, cloud_devops: 3}
+  depth: {bi_de: 1, analyst: 0, analytics_engineer: 0, engineer: 2, platform: 3, architect: 3, head: 2, ai_architect: 2, tpm: 1, cloud_devops: 3, data_steward: 0, systems_analyst: 1, ai_engineer: 2, product_manager: 0, business_ops: 0, legal_risk: 0, executive: 0}
 - id: behavioral
   he: התנהגותי
   en: Behavioral
@@ -111,7 +111,7 @@
   practice: סיפורי הפרויקט בחדר הראיונות ומודול 17
   link: /interview/stories
   skills: [career]
-  depth: {bi_de: 3, analyst: 3, analytics_engineer: 3, engineer: 3, platform: 3, architect: 3, head: 3, ai_architect: 3, tpm: 3, cloud_devops: 1}
+  depth: {bi_de: 3, analyst: 3, analytics_engineer: 3, engineer: 3, platform: 3, architect: 3, head: 3, ai_architect: 3, tpm: 3, cloud_devops: 1, data_steward: 2, systems_analyst: 2, ai_engineer: 2, product_manager: 3, business_ops: 2, legal_risk: 2, executive: 3}
 - id: management
   he: ראיון ניהולי
   en: Management interview
@@ -120,7 +120,7 @@
   link: /path/m19
   skills: [tech-org, pm-docs]
   extra: true
-  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 1, platform: 1, architect: 2, head: 3, ai_architect: 1, tpm: 3, cloud_devops: 1}
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 1, platform: 1, architect: 2, head: 3, ai_architect: 1, tpm: 3, cloud_devops: 1, data_steward: 2, systems_analyst: 2, ai_engineer: 1, product_manager: 3, business_ops: 3, legal_risk: 2, executive: 3}
 - id: stakeholders
   he: ראיון בעלי עניין
   en: Stakeholder interview
@@ -129,7 +129,7 @@
   link: /path/m20
   skills: [product, finance]
   extra: true
-  depth: {bi_de: 0, analyst: 1, analytics_engineer: 1, engineer: 1, platform: 1, architect: 2, head: 3, ai_architect: 2, tpm: 3, cloud_devops: 1}
+  depth: {bi_de: 0, analyst: 1, analytics_engineer: 1, engineer: 1, platform: 1, architect: 2, head: 3, ai_architect: 2, tpm: 3, cloud_devops: 1, data_steward: 2, systems_analyst: 3, ai_engineer: 1, product_manager: 3, business_ops: 3, legal_risk: 2, executive: 3}
 - id: ai-design
   he: מקרה תכנון ל-AI
   en: AI design case
@@ -138,7 +138,7 @@
   link: /path/m23
   skills: [ml-ai, ai-architect]
   extra: true
-  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 1, platform: 1, architect: 2, head: 2, ai_architect: 3, tpm: 1, cloud_devops: 0}
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 1, platform: 1, architect: 2, head: 2, ai_architect: 3, tpm: 1, cloud_devops: 0, data_steward: 1, systems_analyst: 1, ai_engineer: 3, product_manager: 2, business_ops: 0, legal_risk: 1, executive: 2}
 - id: insurance
   he: תחום הביטוח
   en: Insurance domain
@@ -147,7 +147,7 @@
   link: /path/m19
   skills: [insurance]
   extra: true
-  depth: {bi_de: 2, analyst: 2, analytics_engineer: 2, engineer: 2, platform: 1, architect: 2, head: 3, ai_architect: 1, tpm: 2, cloud_devops: 0}
+  depth: {bi_de: 2, analyst: 2, analytics_engineer: 2, engineer: 2, platform: 1, architect: 2, head: 3, ai_architect: 1, tpm: 2, cloud_devops: 0, data_steward: 2, systems_analyst: 2, ai_engineer: 1, product_manager: 3, business_ops: 3, legal_risk: 3, executive: 3}
 - id: head-of-data
   he: ראש נתונים
   en: Head of Data
@@ -156,7 +156,7 @@
   link: /path/m18
   skills: [head-of-data]
   extra: true
-  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 0, platform: 0, architect: 1, head: 3, ai_architect: 1, tpm: 2, cloud_devops: 0}
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 0, platform: 0, architect: 1, head: 3, ai_architect: 1, tpm: 2, cloud_devops: 0, data_steward: 1, systems_analyst: 0, ai_engineer: 0, product_manager: 1, business_ops: 2, legal_risk: 1, executive: 3}
 - id: web
   he: בניית תוכנת אינטרנט
   en: Building web software
@@ -165,7 +165,7 @@
   link: /path/m81
   skills: [web-dev]
   extra: true
-  depth: {bi_de: 1, analyst: 1, analytics_engineer: 2, engineer: 2, platform: 2, architect: 2, head: 1, ai_architect: 1, tpm: 1, cloud_devops: 2}
+  depth: {bi_de: 1, analyst: 1, analytics_engineer: 2, engineer: 2, platform: 2, architect: 2, head: 1, ai_architect: 1, tpm: 1, cloud_devops: 2, data_steward: 0, systems_analyst: 2, ai_engineer: 2, product_manager: 2, business_ops: 0, legal_risk: 0, executive: 0}
 - id: tpm
   he: ראיון TPM
   en: TPM interview
@@ -174,7 +174,7 @@
   link: /path/m73
   skills: [tpm, project-management]
   extra: true
-  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 1, platform: 1, architect: 2, head: 2, ai_architect: 1, tpm: 3, cloud_devops: 1}
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 1, platform: 1, architect: 2, head: 2, ai_architect: 1, tpm: 3, cloud_devops: 1, data_steward: 1, systems_analyst: 2, ai_engineer: 1, product_manager: 2, business_ops: 2, legal_risk: 1, executive: 2}
 - id: cloud-devops
   he: ענן ו-DevOps בפועל
   en: Cloud and DevOps in practice
@@ -183,4 +183,58 @@
   link: /path/m77
   skills: [cloud, devops, observability]
   extra: true
-  depth: {bi_de: 1, analyst: 0, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 2, ai_architect: 1, tpm: 2, cloud_devops: 3}
+  depth: {bi_de: 1, analyst: 0, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 2, ai_architect: 1, tpm: 2, cloud_devops: 3, data_steward: 0, systems_analyst: 0, ai_engineer: 3, product_manager: 0, business_ops: 0, legal_risk: 0, executive: 0}
+- id: sysanalysis
+  he: "ניתוח מערכות ואפיון"
+  en: "Systems analysis and specification"
+  asks: "איסוף דרישות, BPMN ו-UML, מודל נתונים, ממשקים, קריטריוני קבלה, UAT ושיחה עם בעלי עניין"
+  practice: "מודולים 51 ו-69"
+  link: /path/m69
+  skills: [systems-analysis, systems]
+  extra: true
+  depth: {bi_de: 2, analyst: 2, analytics_engineer: 1, engineer: 1, platform: 0, architect: 2, head: 1, ai_architect: 1, tpm: 3, cloud_devops: 0, data_steward: 1, systems_analyst: 3, ai_engineer: 1, product_manager: 3, business_ops: 1, legal_risk: 0, executive: 0}
+- id: finance
+  he: "כספים ועסקים"
+  en: "Finance and business economics"
+  asks: "תקציב, תחזית, P&L, תזרים, תמחור, ROI, עלות לעומת ערך ושפה פיננסית עם סמנכ\"ל כספים"
+  practice: "מודול 66"
+  link: /path/m66
+  skills: [finance]
+  extra: true
+  depth: {bi_de: 0, analyst: 1, analytics_engineer: 0, engineer: 0, platform: 0, architect: 1, head: 3, ai_architect: 1, tpm: 3, cloud_devops: 0, data_steward: 0, systems_analyst: 1, ai_engineer: 0, product_manager: 2, business_ops: 3, legal_risk: 2, executive: 3}
+- id: operations
+  he: "תפעול, אסטרטגיה ומנהיגות"
+  en: "Operations, strategy and leadership"
+  asks: "מדדי תפעול, OKR, תעדוף, ניהול שינוי, בנייה והובלה של צוות ותקשורת עם הנהלה"
+  practice: "מודול 67"
+  link: /path/m67
+  skills: [ops-leadership]
+  extra: true
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 0, platform: 1, architect: 1, head: 3, ai_architect: 1, tpm: 3, cloud_devops: 1, data_steward: 1, systems_analyst: 1, ai_engineer: 0, product_manager: 2, business_ops: 3, legal_risk: 2, executive: 3}
+- id: lawrisk
+  he: "משפט, רגולציה וסיכונים"
+  en: "Law, regulation and risk"
+  asks: "פרטיות, חוזים, רגולציה בביטוח, ניהול סיכונים, ציות, ביקורת ואחריות על נתונים ו-AI"
+  practice: "מודול 68"
+  link: /path/m68
+  skills: [law-risk]
+  extra: true
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 0, platform: 1, architect: 2, head: 3, ai_architect: 2, tpm: 2, cloud_devops: 1, data_steward: 3, systems_analyst: 1, ai_engineer: 2, product_manager: 1, business_ops: 1, legal_risk: 3, executive: 2}
+- id: mlops
+  he: "MLOps ו-AI אחראי"
+  en: "MLOps and responsible AI"
+  asks: "מחזור חיי מודל, הערכה, ניטור סטיות, הגשה, ממשל ל-AI, הטיה, פרטיות ובקרה אנושית"
+  practice: "מודולים 70 ו-71"
+  link: /path/m71
+  skills: [ai-roles, ml-ai]
+  extra: true
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 2, platform: 3, architect: 2, head: 2, ai_architect: 3, tpm: 1, cloud_devops: 2, data_steward: 0, systems_analyst: 0, ai_engineer: 3, product_manager: 1, business_ops: 0, legal_risk: 1, executive: 1}
+- id: executive
+  he: "שיחה עם ההנהלה"
+  en: "Executive conversations"
+  asks: "להסביר דאטה ו-AI בשפת הנהלה: מצגת ללוח המנהלים, בקשת תקציב, trade-offs ושאלות קשות מסמנכ\"לים"
+  practice: "מודול 72"
+  link: /path/m72
+  skills: [executives]
+  extra: true
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 0, platform: 0, architect: 1, head: 3, ai_architect: 2, tpm: 3, cloud_devops: 1, data_steward: 0, systems_analyst: 0, ai_engineer: 0, product_manager: 2, business_ops: 3, legal_risk: 2, executive: 3}

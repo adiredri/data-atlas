@@ -1,0 +1,24 @@
+id: growth-mindset
+en: Growth mindset
+he: חשיבה צמיחתית
+kind: term
+domains:
+- leadership
+tier: 1
+icon: null
+aliases:
+- fixed vs growth mindset
+short: אמונה שיכולות אפשר לפתח בעזרת מאמץ ולמידה, בניגוד לאמונה שהן קבועות מלידה.
+long: null
+lessons: []
+see:
+- mentoring
+- one-on-one
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מאיה אורן** (אנליסטית) אמרה שהיא "לא טובה ב-Python", ו-**עידו מלכה** ענה: "עדיין". היא קיבלה מסלול תרגול שבועי וכעבור חודשיים כתבה בעצמה את ה-transformation הראשון שלה.'
+example_cast:
+- maya-oren
+- ido-malka

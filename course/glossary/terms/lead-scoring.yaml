@@ -1,0 +1,24 @@
+id: lead-scoring
+en: Lead scoring
+he: דירוג לידים
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases: []
+short: מתן ציון לכל ליד לפי התאמה ופעילות, כדי להקדים את מי שסביר שיקנה.
+long: null
+lessons: []
+see:
+- marketing-qualified-lead
+- ideal-customer-profile
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורן סבג** ו-**דנה מזרחי** (Data scientist) בנו ציון שמעלה נקודות על סוכנות עם 50 סוכנים ופתיחת שלושה מיילים. סוכנות עם ציון מעל 70 עברה אוטומטית ל-**סיוון עמר**.'
+example_cast:
+- oren-sabag
+- dana-mizrahi
+- sivan-amar

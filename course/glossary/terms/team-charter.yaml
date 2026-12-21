@@ -1,0 +1,23 @@
+id: team-charter
+en: Team charter
+he: אמנת צוות
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases: []
+short: 'מסמך קצר שהצוות כותב יחד: מטרה, תחומי אחריות, כללי עבודה, ערוצי תקשורת ואופן קבלת החלטות.'
+long: null
+lessons: []
+see:
+- organizational-culture
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בפתיחת צוות הדאטה החדש כתבו **ליאור פרץ**, **מתן ברק** ו-**עינב להב** אמנת צוות. הוחלט שהסטנד-אפ ב-09:30, שה-merge דורש סקירה אחת, ושתקלה בלילה מטופלת לפני כל משימה אחרת.
+example_cast:
+- lior-peretz
+- matan-barak
+- einav-lahav

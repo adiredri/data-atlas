@@ -1,0 +1,31 @@
+id: interface-control-document
+en: Interface control document
+he: מסמך בקרת ממשקים
+kind: term
+domains:
+- architecture
+- governance
+tier: 3
+icon: null
+aliases:
+- ICD
+- interface control doc
+- interface specification
+- מסמך ממשק
+short: 'מסמך שמתעד ממשק בין שתי מערכות או שני צוותים: הצדדים והבעלים, הפרוטוקול, הפורמט, ה-SLA, הטיפול בשגיאות, הגרסאות ונוהל שינוי. הוא בסיס לבקרת שינויים בממשק.'
+long: null
+lessons:
+- m69-l6
+see:
+- api-contract
+- data-contract
+- openapi
+- change-request
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נדב אשל** (מנהל הנדסה) ביקש מסמך בקרת ממשק של עמוד לכל מקור: בעלים, פורמט, תדירות, `freshness_sla_hours` ומי מאשר שינוי. כשספק שערי החליפין רצה לשנות שם שדה, **איתן קורן** (מהנדס פלטפורמה) הצביע על סעיף ההודעה של 30 יום, והשינוי עבר דרך בקשת שינוי. בלי המסמך הצרכנים היו מגלים אותו בבוקר שאחרי.'
+example_cast:
+- nadav-eshel
+- eitan-koren

@@ -1,0 +1,22 @@
+id: pricing-strategy
+en: Pricing strategy
+he: אסטרטגיית תמחור
+kind: term
+domains:
+- go-to-market
+tier: 1
+icon: null
+aliases: []
+short: 'הגישה שבה החברה קובעת מחירים: לפי עלות, לפי תחרות או לפי הערך שהלקוח מקבל, ואיך מחירים משתנים בין לקוחות.'
+long: null
+lessons: []
+see:
+- value-based-pricing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אמיר חדד** (CPO) ו-**נועה שפירא** (CFO) דנו בתמחור שכבת Platinum לסוכנים: מחיר קבוע או אחוז מהמכירות. בישיבת ההנהלה הוחלט על מודל משולב, והניתוח נשען על `agent_commission_summary`.'
+example_cast:
+- amir-haddad
+- noa-shapira

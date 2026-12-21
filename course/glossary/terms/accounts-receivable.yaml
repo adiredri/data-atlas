@@ -14,7 +14,8 @@ aliases:
 - receivables
 short: כסף שלקוחות חייבים לחברה על מכירות שכבר בוצעו ועדיין לא שולמו. רשום כנכס שוטף במאזן.
 long: null
-lessons: []
+lessons:
+- m66-l2
 see:
 - dso
 - bad-debt

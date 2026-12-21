@@ -1,0 +1,25 @@
+id: succession-planning
+en: Succession planning
+he: תכנון ירושה
+kind: term
+domains:
+- leadership
+tier: 2
+icon: null
+aliases: []
+short: הכנה מראש של מחליפים לתפקידי מפתח כדי שהארגון ימשיך לתפקד אם בעל התפקיד עוזב.
+long: null
+lessons: []
+see:
+- talent-management
+- leadership-pipeline
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** (CFO) ביקשה לדעת מי מחליף את **אבי טל** (Controller) אם יעזוב באמצע הסגירה החודשית. **הילה פרץ** (HR) הוסיפה את **קרן חזן** (חשבת עמלות) לרשימת המחליפים הפוטנציאליים ותכננה לה חצי שנת חפיפה.'
+example_cast:
+- noa-shapira
+- avi-tal
+- hila-peretz
+- keren-hazan

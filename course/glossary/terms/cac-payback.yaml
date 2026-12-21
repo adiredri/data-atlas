@@ -13,7 +13,8 @@ aliases:
 - CAC payback
 short: כמה חודשים של רווח גולמי מלקוח חדש נדרשים כדי להחזיר את עלות הרכישה שלו. כל חודש בתקופה מוסיף לחץ על המזומן.
 long: null
-lessons: []
+lessons:
+- m66-l3
 see:
 - cac
 - payback-period

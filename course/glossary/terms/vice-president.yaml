@@ -1,0 +1,23 @@
+id: vice-president
+en: Vice president (VP)
+he: סגן נשיא (VP)
+kind: role
+domains:
+- executive-roles
+tier: 1
+icon: null
+aliases:
+- VP
+short: דרג ניהול בכיר שמתחת להנהלה, שאחראי על תחום מקצועי או עסקי ומנהל מנהלים.
+long: null
+lessons: []
+see:
+- director-level
+- senior-vice-president
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורלי שרעבי** (מנהלת תוכנית) הציגה בוועדת ההיגוי את תוכנית ההטמעה, וה-VP של התפעול נדרש לאשר את הקצאת האנשים. דרג ה-VP מתווך בין ההנהלה לבין מנהלי הצוותים.'
+example_cast:
+- orly-sharabi

@@ -13,7 +13,8 @@ aliases:
 - proportional reinsurance
 short: סוג ביטוח משנה שבו מבטחת המשנה לוקחת אחוז קבוע מכל פוליסה, מהפרמיה ומהתביעות. האחוז זהה לכל התיק.
 long: null
-lessons: []
+lessons:
+- m19-l9
 see:
 - reinsurance-treaty
 - ceding-commission
