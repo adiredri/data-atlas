@@ -12,6 +12,7 @@ import { buildColumns } from './pathMap';
 import { PathDesktop } from './PathDesktop';
 import { LessonList, RoleMenu, StageTimeline, visOf } from './PathMapView';
 import { progress, useProgress, type ProgressState } from './progress';
+import { ResetButton } from './ResetProgress';
 import { TOPIC_LABEL, TopicDesktop, type Topic } from './TopicPath';
 
 export function moduleDone(m: PathModule, p: ProgressState): { done: number; total: number } {
@@ -146,6 +147,7 @@ export default function PathPage({ params }: { params: { module?: string } }) {
             </Button>
           </AppLink>
         )}
+        <ResetButton scope={{ name: `הפרק ${sel.title_he}`, lessonIds: sel.lessons.map((l) => l.id) }} label="איפוס הפרק" variant="quiet" className="w-full" />
       </div>
     );
   }

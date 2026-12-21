@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inRoleModules, moduleOfLesson, roleModules, applyFilters, compareBy, DEFAULT_FILTERS, domainCounts, englishInitial, filtersFromParams, filtersToParams, hebrewInitial, letterCounts, matchScore, haystack, popularityRank, prepare, uiDomain } from './model';
+import { inRoleModules, moduleOfLesson, roleModules, applyFilters, compareBy, DEFAULT_FILTERS, domainCounts, englishInitial, filtersFromParams, filtersToParams, hebrewInitial, letterCounts, matchScore, haystack, popularityRank, prepare, splitTitle, uiDomain } from './model';
 import type { GlossaryTerm } from './types';
 
 const t = (o: Partial<GlossaryTerm> & { id: string }): GlossaryTerm => ({
@@ -110,5 +110,32 @@ describe('domain colours', () => {
     expect(uiDomain('career')).toBe('cross');
     expect(uiDomain(undefined)).toBe('cross');
     expect(uiDomain('storage')).toBe('storage');
+  });
+});
+
+describe('splitTitle', () => {
+  it('moves a closing bracket note out of the title', () => {
+    expect(splitTitle('BASE (זמינות בסיסית, מצב רך, עקביות בסופו של דבר)', 'base-consistency')).toEqual({ main: 'BASE', note: 'זמינות בסיסית, מצב רך, עקביות בסופו של דבר' });
+    expect(splitTitle('אחזור משלים יצירה (Retrieval-Augmented Generation)', 'RAG')).toEqual({ main: 'אחזור משלים יצירה', note: 'Retrieval-Augmented Generation' });
+  });
+  it('drops a note that only repeats the English name, and leaves a title without one alone', () => {
+    expect(splitTitle('יחס (ratio)', 'Ratio')).toEqual({ main: 'יחס' });
+    expect(splitTitle('ממד משתנה לאט, סוג 2', 'SCD Type 2')).toEqual({ main: 'ממד משתנה לאט, סוג 2' });
+    expect(splitTitle('(x)', '')).toEqual({ main: '(x)' });
+  });
+});
+
+describe('domain glyphs', () => {
+  it('every glossary domain of the course has its own glyph (none falls back to the compass)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const { DOMAIN_GLYPH, glyphFor } = await import('./EntryMark');
+    const yaml = readFileSync(resolve(process.cwd(), '../course/glossary/domains.yaml'), 'utf8');
+    const ids = [...yaml.matchAll(/^- id: (\S+)/gm)].map((m) => m[1]!);
+    expect(ids.length).toBeGreaterThan(30);
+    for (const id of ids) {
+      expect(DOMAIN_GLYPH[id], id).toBeDefined();
+      if (id !== 'foundations') expect(glyphFor({ domains: [id], kind: 'term' }), id).not.toBe(DOMAIN_GLYPH['foundations']);
+    }
   });
 });

@@ -1,0 +1,42 @@
+id: release-manager
+division: delivery
+en: Release Manager
+he: מנהל/ת שחרורים
+summary: 'אחראי שגרסאות יוצאות לייצור בצורה מתוכננת: לוח שחרורים, בדיקות מוכנות, אישורים, הודעות וניטור אחרי העלייה. הוא שומר על הכלל שאין הפתעות בפריסה.'
+day:
+- בדיקת מצב ה-release candidate מול QA.
+- ישיבת go/no-go עם המפתחים והבעלים העסקי.
+- פריסה בחלון השחרור לפי רשימת בדיקה.
+- ניטור שעות ראשונות אחרי העלייה ומוכנות ל-rollback.
+- כתיבת release notes והפצתם.
+day_hours:
+- 08:30
+- '10:00'
+- '12:00'
+- '14:30'
+- '16:30'
+tools:
+- GitHub Actions
+- Jira
+- Azure DevOps
+- ServiceNow
+works_with:
+- devops-sre
+- qa-engineer
+- tech-lead
+- engineering-manager
+- platform-engineer
+- project-manager
+data_meets: נפגש עם הדאטה כשהשחרור כולל שינוי סכמה או חוזה שמשפיע על צינורות הנתונים. הוא דורש מהדאטה לאשר מראש שהשחרור לא שובר את ההרצה של 20:00.
+conflicts:
+- שחרור שיוצא ביום שבו הדאטה רץ בלי תיאום.
+- שינוי סכמה שמגיע בלי הודעה לצוות הדאטה.
+- לחץ עסקי לדלג על בדיקות לפני עלייה.
+questions:
+- q: איך מחליטים אם לשחרר בחמישי אחר הצהריים?
+  hint: 'מנהלים סיכון: יכולת rollback, זמינות אנשים בסוף השבוע, ומה הנזק אם משהו נשבר.'
+- q: מה ההבדל בין rollback ל-roll forward?
+  hint: rollback חוזר לגרסה הקודמת, roll forward מתקן קדימה. תלוי אם שינוי הסכמה הפיך.
+repo_hint: 'בפרויקט: `.github/workflows/cd-databricks.yml` מגדיר איך מיזוג ל-main הופך לפריסה.'
+status: ready
+term: release-manager
