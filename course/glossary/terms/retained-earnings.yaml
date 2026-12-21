@@ -12,7 +12,8 @@ aliases:
 - עודפי רווח
 short: הרווחים הנצברים שהחברה שמרה אצלה ולא חילקה לבעלים. סעיף בהון העצמי שגדל עם כל רווח ופוחת בחלוקת דיבידנד.
 long: null
-lessons: []
+lessons:
+- m66-l2
 see:
 - balance-sheet
 - net-margin

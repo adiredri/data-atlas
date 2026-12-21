@@ -12,7 +12,8 @@ aliases:
 - net working capital
 short: ההפרש בין הנכסים השוטפים (מזומן, חייבים) להתחייבויות השוטפות (זכאים, הלוואות קצרות). מראה אם לחברה יש מספיק נזילות לתפעול היומיומי.
 long: null
-lessons: []
+lessons:
+- m66-l2
 see:
 - current-ratio
 - cash-flow

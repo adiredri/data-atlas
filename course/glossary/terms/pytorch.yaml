@@ -11,7 +11,8 @@ aliases:
 short: מסגרת ללמידה עמוקה, נפוצה במחקר ובמודלי שפה. רלוונטית ל-Data Engineer כשמזינים אימון או משרתים
   מודלים.
 long: null
-lessons: []
+lessons:
+- m16-l7
 see:
 - machine-learning
 - llm

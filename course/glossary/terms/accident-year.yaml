@@ -13,7 +13,8 @@ aliases:
 - loss year
 short: קיבוץ של תביעות לפי השנה שבה קרה הנזק, בלי קשר למתי נפתחה התביעה או נחתמה הפוליסה. בסיס לניתוח משולשי התפתחות.
 long: null
-lessons: []
+lessons:
+- m19-l7
 see:
 - underwriting-year
 - loss-triangle

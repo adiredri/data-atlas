@@ -14,7 +14,8 @@ aliases:
 - payables
 short: כסף שהחברה חייבת לספקים על סחורה או שירות שכבר קיבלה ועדיין לא שילמה. רשום כהתחייבות שוטפת במאזן.
 long: null
-lessons: []
+lessons:
+- m66-l2
 see:
 - accounts-receivable
 - days-payable-outstanding

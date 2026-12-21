@@ -12,7 +12,8 @@ aliases:
 - TVM
 short: העיקרון ששקל היום שווה יותר משקל בעוד שנה, כי אפשר להשקיע אותו או כי יש סיכון שלא יתקבל. הבסיס לכל חישובי ההיוון.
 long: null
-lessons: []
+lessons:
+- m66-l6
 see:
 - npv
 - discounted-cash-flow

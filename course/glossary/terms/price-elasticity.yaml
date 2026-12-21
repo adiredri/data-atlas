@@ -1,0 +1,24 @@
+id: price-elasticity
+en: Price elasticity
+he: גמישות מחיר
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases: []
+short: 'כמה הביקוש משתנה כשהמחיר משתנה: שינוי אחוזי בכמות חלקי שינוי אחוזי במחיר. מתחת ל-1 בערך מוחלט הביקוש לא גמיש, והעלאת מחיר מגדילה הכנסה.'
+long: null
+lessons:
+- m66-l7
+see:
+- unit-economics
+- data-product-adoption
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאור פרץ** (מנהל מוצר הנתונים) בדק פיילוט של תוסף אנליטי לסוכנים: העלאה מ-80 ל-100 ₪ הורידה את המנויים מ-1,000 ל-900. **רותם אשכנזי** (FP&A) חישבה גמישות של מינוס 0.4 וההכנסה עלתה מ-80,000 ל-90,000 ₪, ולכן הוחלט להישאר ב-100 ₪.'
+example_cast:
+- lior-peretz
+- rotem-ashkenazi
