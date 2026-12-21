@@ -22,3 +22,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: '**דניאל עופר** (מהנדס SRE) פותח בבוקר את הדף שמבוסס על `sql/dashboard/04_pipeline_health.sql` ורואה מקור אחד במצב STALE, כי הקובץ של 19:30 לא הגיע. הוא העביר ל-**מתן ברק** (מהנדס דאטה), שפתח את הבדיקה לפני שאנליסט שאל למה המספרים ישנים.'
+example_cast:
+- daniel-ofer
+- matan-barak

@@ -1,0 +1,35 @@
+id: severity-levels
+en: Incident severity levels
+he: רמות חומרה של אירוע
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- severity
+- SEV1
+- SEV2
+- sev levels
+- severity_levels
+- incident severity
+- P1 P2 P3
+short: סולם קבוע מראש (למשל SEV1 עד SEV4) שמגדיר כמה חמור אירוע לפי ההשפעה על משתמשים ועל העסק. החומרה קובעת מי מוזעק, באיזה קצב מעדכנים והאם כותבים תחקיר.
+long: library/severity-levels.md
+lessons:
+- m80-l4
+see:
+- incident
+- escalation-policy
+- incident-commander
+- status-page
+- postmortem
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (DevOps/SRE) ו**קרן חזן** (חשבת עמלות) כתבו יחד טבלה: SEV2 הוא כל מצב שבו הדוח לא יהיה מוכן עד 08:00 בימי סגירה, ו-SEV1 הוא רק כשעמלות שגויות כבר יצאו לתשלום. **עידו מלכה** (ראש תחום הדאטה) אישר אותה בישיבת ועדת הממשל. מאז אין מי שמעיר את קרן בשביל איחור של עשר דקות.'
+example_cast:
+- daniel-ofer
+- keren-hazan
+- ido-malka

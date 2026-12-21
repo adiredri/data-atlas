@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רותם אשכנזי** (FP&A) מספרת שפעם עבדה עם קוביית OLAP: סוכנות כפול חודש כפול מוצר, עם פירוט בלחיצה. היום **גיל נחום** (מפתח BI) נותן את אותה חוויה במודל סמנטי של Power BI, בלי לבנות קובייה מראש.'
+example_cast:
+- rotem-ashkenazi
+- gil-nahum

@@ -1,0 +1,32 @@
+id: three-pillars-of-observability
+en: Three pillars of observability
+he: שלושת עמודי התווך של observability
+kind: term
+domains:
+- devops
+- quality
+tier: 2
+icon: null
+aliases:
+- three pillars
+- logs metrics traces
+- שלושת העמודים
+- three_pillars_of_observability
+short: 'המודל שלפיו רואים מערכת דרך שלושה סוגי טלמטריה: לוגים (מה קרה), מדדים (כמה ומתי) ו-traces (איך בקשה אחת עברה בין רכיבים). נקודת פתיחה טובה, אבל לא תחליף לשאלות הנכונות.'
+long: library/three-pillars-of-observability.md
+lessons:
+- m80-l1
+see:
+- observability-logs
+- logging
+- distributed-tracing
+- opentelemetry
+- data-observability
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בתחקיר על ריצת יום שלישי שנמשכה 52 דקות במקום 31, **דניאל עופר** (DevOps/SRE) פתח שלושה מקורות: את משך הריצה ב-`pipeline_health`, את שורת הניסיון החוזר של `check_sources` בהיסטוריית הריצה, ואת רשימת המשימות לפי זמן. **תמר גולדמן** (CTO) שאלה איזה מהם מספיק לבדו. התשובה הייתה שאף אחד: המדד אמר שהריצה איטית, הלוג אמר למה, והרשימה הראתה איפה.'
+example_cast:
+- daniel-ofer
+- tamar-goldman

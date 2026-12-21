@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רותם אשכנזי** (FP&A) מייצאת לאקסל פעם בחודש את חמישים הסוכנים העליונים מ-`agent_leaderboard` ומוסיפה עמודות ידניות. **מתן ברק** (מהנדס דאטה) הציע לחבר את הגיליון ישירות עם Power Query, כך שלא יהיה צורך בייצוא חוזר, והיא קבעה שהעמודות הידניות יישארו במקומן.'
+example_cast:
+- rotem-ashkenazi
+- matan-barak

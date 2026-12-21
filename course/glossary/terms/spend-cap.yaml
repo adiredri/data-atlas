@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הריץ סוכן ב-CI עם `--max-turns 20` ו-`--max-budget-usd 5`. הסוכן נתקע בלולאה על בדיקה שנכשלת, נעצר בתקרה, ו-**טלי רגב** (FinOps) לא ראתה חריגה בחשבון.'
+example_cast:
+- eitan-koren
+- tali-regev

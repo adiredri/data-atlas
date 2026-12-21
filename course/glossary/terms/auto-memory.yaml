@@ -19,3 +19,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) תיקנה את Claude Code פעם אחת: הבדיקות נמצאות ב-`tests/unit` ורצים עם `export PYTHONPATH=src`. בסשן הבא הוא כבר ידע, כי רשם לעצמו הערה, והיא עברה על הקובץ ומחקה שורה לא מדויקת, בנפרד מ-`CLAUDE.md` שהצוות כותב.'
+example_cast:
+- hadas-levin

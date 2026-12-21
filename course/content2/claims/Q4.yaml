@@ -27,3 +27,4 @@ terms:
   - {id: semantic-conventions, en: Semantic conventions, he: מוסכמות סמנטיות ב-OpenTelemetry, domain: devops}
   - {id: error-budget-policy, en: Error budget policy, he: מדיניות תקציב שגיאות, domain: operations}
   - {id: game-day, en: Game day, he: יום תרגול כשלים, domain: operations}
+  - {id: slo-burn-rate, en: SLO burn rate, he: קצב שריפת תקציב שגיאות, domain: operations}

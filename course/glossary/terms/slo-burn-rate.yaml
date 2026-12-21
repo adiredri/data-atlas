@@ -1,0 +1,32 @@
+id: slo-burn-rate
+en: SLO burn rate
+he: קצב שריפת תקציב שגיאות
+kind: term
+domains:
+- operations
+- devops
+tier: 2
+icon: null
+aliases:
+- slo_burn_rate
+- error budget burn rate
+- burn rate alert
+- multi-window burn rate
+- קצב שריפה
+short: כמה מהר תקציב השגיאות נצרך יחסית לקצב שבו הוא מתוכנן להיצרך. קצב 1 אומר שהתקציב נגמר בדיוק בסוף התקופה, וקצב 14.4 אומר שחלק גדול ממנו ייעלם בשעה. מבוסס על ה-SRE Workbook.
+long: library/slo-burn-rate.md
+lessons:
+- m80-l3
+see:
+- error-budget
+- slo
+- sli
+- alerting
+- error-budget-policy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (DevOps/SRE) החליף את ההתראה ''שיעור שגיאות מעל 5 אחוזים'' בשתיים: קצב שריפה של 14.4 בשעה שמעיר את התורן, וקצב של 3 ביום שפותח כרטיס. בשבועיים הראשונים ירד מספר ההתראות משלושים לשלוש, ושתיים מהן היו אמיתיות. הוא הציג את התוצאה בתחקיר השבועי.'
+example_cast:
+- daniel-ofer

@@ -1,0 +1,30 @@
+id: portfolio-prioritization
+en: Portfolio prioritization
+he: תעדוף תיק פרויקטים
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- Project prioritization
+- Portfolio scoring
+- תעדוף יוזמות
+short: דירוג גלוי של יוזמות לפי קריטריונים ומשקלים שנקבעו מראש, מול קיבולת נטו, כאשר דרישות חובה נכנסות לפני הניקוד ו-"לא עכשיו" נרשמת כהחלטה.
+example: ברבעון הקרוב ביקשו שש יוזמות 25 חודשי אדם, והקיבולת של הצוות היא 16. **אלון דגן** (PMO) ו**עידו מלכה** (ראש תחום הדאטה) מכניסים קודם את הדוח הרגולטורי ומדרגים את השאר לפי ציון מול מאמץ. חידוש הדשבורדים והמיזם הבינה המלאכותית נרשמים כ"לא עכשיו" עם סיבה.
+example_cast:
+- alon-dagan
+- ido-malka
+long: null
+lessons:
+- m73-l5
+see:
+- project-portfolio
+- project-intake
+- capacity-planning
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

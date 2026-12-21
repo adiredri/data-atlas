@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) השווה במסמך ADR בין SageMaker ל-MLflow שכבר פועל בתוך Databricks, לאימון ולפריסה של מודל סיכון ההחזרים. **ליאת בן־דוד** (ארכיטקטית נתונים) הכריעה להישאר ב-Databricks, כי הנתונים כבר שם, והעברה לענן אחר מוסיפה עלות והרשאות נוספות שצריך לנהל.'
+example_cast:
+- shai-cohen
+- liat-ben-david

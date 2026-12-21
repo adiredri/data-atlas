@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) השתמש במודל לדרג תשובות לפי מחוון, ו-**שני אזולאי** (Data Steward) דירגה ידנית 30 תשובות כדי לכייל אותו. ההסכמה עלתה ל-87 אחוזים, ורק אז הוא רץ אוטומטית על כל שינוי בעוזר.'
+example_cast:
+- ori-segev
+- shani-azulay

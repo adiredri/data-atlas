@@ -1,0 +1,28 @@
+id: statement-of-work
+en: Statement of work (SOW)
+he: הצהרת עבודה
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- SOW
+- Work order
+short: 'נספח לחוזה שמפרט עבודה ספציפית: היקף, תוצרים, אבני דרך, קריטריוני קבלה, מחיר, הנחות ואחריות הלקוח.'
+example: ב-SOW של שלב הגילוי עם ספק איכות הנתונים כתבו **ניר בן־עמי** (רכש) ו**שירה אלון** (יועצת משפטית) ארבעה תוצרים, קריטריון קבלה לכל אחד ומחיר של 60 אלף שקל. **ליאת בן־דוד** (ארכיטקטית נתונים) הוסיפה שהספק יעבוד על העתק של `silver_transform`. כשהספק ביקש להוסיף מקור חמישי, זה נחשב שינוי היקף.
+example_cast:
+- nir-ben-ami
+- shira-alon
+- liat-ben-david
+long: null
+lessons:
+- m73-l2
+see:
+- master-service-agreement
+- acceptance-criteria
+- sla
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
