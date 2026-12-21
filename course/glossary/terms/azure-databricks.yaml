@@ -19,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) הסביר ל-**תמר גולדמן** (מנהלת טכנולוגיה) שהפרויקט רץ ב-Databricks Free Edition, ושבפריסה ארגונית הוא היה רץ כ-Azure Databricks עם ADLS ו-Entra ID. **תמר** שאלה מי מנהל את ההרשאות, ו-**איתן** ענה שהצוות שלו, בהתאם לעיקרון שנקבע ב-ADR 0010.'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר ל-**תמר גולדמן** (CTO) שהפרויקט רץ ב-Databricks Free Edition, ושבפריסה ארגונית הוא היה רץ כ-Azure Databricks עם ADLS ו-Entra ID. **תמר** שאלה מי מנהל את ההרשאות, ו-**איתן** ענה שהצוות שלו, בהתאם לעיקרון שנקבע ב-ADR 0010.'
 example_cast:
 - eitan-koren
 - tamar-goldman

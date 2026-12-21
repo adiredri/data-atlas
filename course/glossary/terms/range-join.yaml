@@ -13,7 +13,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
-example: '**רותם אשכנזי** (אנליסטית תכנון פיננסי) רצתה לשייך כל תשלום לדרגה שהייתה לסוכן ביום התשלום, והצטרפה בתנאי `payment_date BETWEEN effective_start_date AND effective_end_date` מול `dim_agent`. **הדס לוין** (מהנדסת דאטה) ציינה שחיבור כזה איטי יותר מחיבור שוויון, ולכן כדאי לשמור את הצד של `dim_agent` קטן.'
+example: '**רותם אשכנזי** (FP&A) רצתה לשייך כל תשלום לדרגה שהייתה לסוכן ביום התשלום, והצטרפה בתנאי `payment_date BETWEEN effective_start_date AND effective_end_date` מול `dim_agent`. **הדס לוין** (מהנדסת דאטה) ציינה שחיבור כזה איטי יותר מחיבור שוויון, ולכן כדאי לשמור את הצד של `dim_agent` קטן.'
 example_cast:
 - rotem-ashkenazi
 - hadas-levin

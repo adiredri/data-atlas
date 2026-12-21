@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
-example: '**שני אזולאי** (דאטה סטיוארד) הראתה בסקירת תכנון שהמילה סוכן מתארת שלושה דברים: מוכר פוליסות ב-Policy Admin, איש קשר ב-CRM ומקבל תשלום אצל הכספים. **ליאת בן־דוד** הגדירה שלושה הקשרים נפרדים, ובמקום לכפות הגדרה אחת בנו `agent_golden_record` שמתרגם ביניהם ורושם כל אי-התאמה ב-`agent_master_conflicts`.'
+example: '**שני אזולאי** (Data Steward) הראתה בסקירת תכנון שהמילה סוכן מתארת שלושה דברים: מוכר פוליסות ב-Policy Admin, איש קשר ב-CRM ומקבל תשלום אצל הכספים. **ליאת בן־דוד** הגדירה שלושה הקשרים נפרדים, ובמקום לכפות הגדרה אחת בנו `agent_golden_record` שמתרגם ביניהם ורושם כל אי-התאמה ב-`agent_master_conflicts`.'
 example_cast:
 - shani-azulay
 - liat-ben-david

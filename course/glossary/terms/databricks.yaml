@@ -23,7 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: בסקירת התכנון הראשונה **תמר גולדמן** (CTO) שאלה למה לא בונים על אשכול Spark עצמאי. **ליאת בן־דוד** (ארכיטקטית נתונים) ענתה שה-Databricks Free Edition נותן Spark, Delta ו-Unity Catalog מנוהלים באותה פלטפורמה, והתשובה נכנסה ל-ADR 0004.
+example: בסקירת התכנון הראשונה **תמר גולדמן** (CTO) שאלה למה לא בונים על אשכול Spark עצמאי. **ליאת בן־דוד** (ארכיטקטית דאטה) ענתה שה-Databricks Free Edition נותן Spark, Delta ו-Unity Catalog מנוהלים באותה פלטפורמה, והתשובה נכנסה ל-ADR 0004.
 example_cast:
 - tamar-goldman
 - liat-ben-david

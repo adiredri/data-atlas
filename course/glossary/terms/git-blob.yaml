@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**הדס לוין** (מהנדסת דאטה) העתיקה את `rates.csv` לשם חדש בלי לשנות שורה. **רעות אלפסי** (Tech lead) הראתה בסקירת קוד ש-`git ls-tree` מציג לשני השמות אותו מזהה blob, ולכן הריפו לא גדל בבייט אחד.'
+example: '**הדס לוין** (מהנדסת דאטה) העתיקה את `rates.csv` לשם חדש בלי לשנות שורה. **רעות אלפסי** (Tech Lead) הראתה בסקירת קוד ש-`git ls-tree` מציג לשני השמות אותו מזהה blob, ולכן הריפו לא גדל בבייט אחד.'
 example_cast:
 - hadas-levin
 - reut-alfasi

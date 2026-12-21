@@ -1,0 +1,77 @@
+id: py-157
+lang: python
+engine: spark
+title_he: שתי העמלות הגבוהות לכל סוכן, כולל תיקו
+difficulty: medium
+topics:
+- window-function
+- ranking
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  commissions = spark.createDataFrame(
+      [
+          ("A-100", "P-1", 900.0),
+          ("A-100", "P-2", 900.0),
+          ("A-100", "P-3", 400.0),
+          ("A-100", "P-4", 100.0),
+          ("A-200", "P-5", 50.0),
+          ("A-200", "P-6", 75.0),
+      ],
+      "agent_id string, policy_id string, amount double",
+  )
+starter: |
+  from pyspark.sql import Window, functions as F
+
+  # commissions מוגדר כבר
+  result = commissions
+prompt: 'ב-`commissions` יש עמלות לפי סוכן ופוליסה. החזירו לכל סוכן את כל השורות ששייכות **לשני הסכומים
+  הגבוהים ביותר** שלו, גם אם יש תיקו. העמודות: `agent_id`, `policy_id`, `amount`.'
+hints:
+- rank משאיר חורים אחרי תיקו ו-dense_rank לא, ולכן לשני סכומים שונים מתאים dense_rank.
+- החלון מחולק לפי agent_id וממוין לפי amount בסדר יורד.
+- מסננים לדירוג קטן או שווה ל-2 ומסירים את עמודת הדירוג.
+solution: |
+  from pyspark.sql import Window, functions as F
+
+  w = Window.partitionBy("agent_id").orderBy(F.col("amount").desc())
+  result = (
+      commissions.withColumn("r", F.dense_rank().over(w))
+      .filter("r <= 2")
+      .select("agent_id", "policy_id", "amount")
+  )
+expected:
+  columns:
+  - agent_id
+  - policy_id
+  - amount
+  rows:
+  - - A-100
+    - P-1
+    - 900.0
+  - - A-100
+    - P-2
+    - 900.0
+  - - A-100
+    - P-3
+    - 400.0
+  - - A-200
+    - P-6
+    - 75.0
+  - - A-200
+    - P-5
+    - 50.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: '`row_number` היה חותך את התיקו באקראי, ו-`rank` היה נותן ל-400 את המקום 3 ולכן משמיט אותו.
+  `dense_rank` סופר ערכים שונים, וזה מה שהשאלה מבקשת. בראיון כדאי לשאול קודם מה עושים בתיקו, ורק אחר כך
+  לבחור פונקציה.'
+spark_note: ב-Spark חלון עם `partitionBy` מעביר את כל שורות הסוכן לאותה מחיצה. סוכן עם המון שורות הוא
+  מקור ל-data skew.
+lessons:
+- m39-l6
+verified: '2026-12-21'
+status: ready

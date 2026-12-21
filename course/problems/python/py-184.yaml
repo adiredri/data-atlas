@@ -1,0 +1,64 @@
+id: py-184
+lang: python
+engine: spark
+title_he: 'salting: לפצל מפתח מוטה'
+difficulty: hard
+topics:
+- data-skew
+- shuffle
+- spark-stage-and-task
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  events = spark.createDataFrame(
+      [("A-100", i, 10.0) for i in range(1, 8)] + [("A-200", 8, 5.0)],
+      "agent_id string, payment_no long, amount double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # events מוגדר כבר
+  step1 = events
+  result = events.groupBy("agent_id").agg(F.sum("amount").alias("total"))
+prompt: 'כדי לפזר מפתח מוטה מוסיפים לו מלח. בנו עמודה `salt = payment_no % 3`, סכמו קודם לפי `agent_id`
+  ו-`salt` (`partial`), ואחר כך סכמו שוב לפי `agent_id` בלבד. החזירו את התוצאה של **השלב הראשון** בשם
+  `step1` ואת הסופית בשם `result`: `agent_id`, `total`, `buckets` (מספר הדליים של אותו סוכן).'
+hints:
+- F.col("payment_no") % 3 הוא המלח.
+- 'השלב הראשון: groupBy("agent_id", "salt").agg(F.sum("amount").alias("partial")).'
+- 'השלב השני: groupBy("agent_id") עם F.sum("partial") ו-F.count("*").'
+solution: |
+  from pyspark.sql import functions as F
+
+  step1 = (
+      events.withColumn("salt", F.col("payment_no") % 3)
+      .groupBy("agent_id", "salt")
+      .agg(F.sum("amount").alias("partial"))
+  )
+  result = step1.groupBy("agent_id").agg(F.sum("partial").alias("total"), F.count("*").alias("buckets"))
+expected:
+  columns:
+  - agent_id
+  - total
+  - buckets
+  rows:
+  - - A-200
+    - 5.0
+    - 1
+  - - A-100
+    - 70.0
+    - 3
+compare:
+  mode: unordered
+diagnostics: []
+explanation: אחרי המלח העבודה של `A-100` מתחלקת לשלוש קבוצות, ולכן לשלוש משימות. הסיכום הסופי עובד על
+  מעט שורות. המחיר הוא שלב נוסף, ולכן משתמשים בזה רק כשיש skew אמיתי.
+spark_note: ב-Spark 3 ומעלה AQE יודע לפצל מחיצות מוטות ב-join לבד, וב-Databricks הוא פעיל כברירת מחדל.
+  salting הוא הכלי כשזה לא מספיק.
+lessons:
+- m39-l10
+verified: '2026-12-21'
+status: ready

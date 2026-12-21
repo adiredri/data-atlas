@@ -1,0 +1,61 @@
+id: py-175
+lang: python
+engine: spark
+title_he: שוויון בין שני DataFrame
+difficulty: hard
+topics:
+- chispa
+- spark-test-fixture
+interview: true
+roles:
+- engineer
+- platform
+- analytics_engineer
+python_prelude: |
+  schema = "agent_id string, net double"
+  a = spark.createDataFrame([("x", 1.0), ("x", 1.0), ("y", 2.0)], schema)
+  cases = [
+      ("same_reordered", spark.createDataFrame([("y", 2.0), ("x", 1.0), ("x", 1.0)], schema)),
+      ("missing_duplicate", spark.createDataFrame([("x", 1.0), ("y", 2.0)], schema)),
+      ("extra_duplicate", spark.createDataFrame([("x", 1.0), ("x", 1.0), ("x", 1.0), ("y", 2.0)], schema)),
+      ("changed_value", spark.createDataFrame([("x", 1.0), ("x", 1.0), ("y", 2.5)], schema)),
+  ]
+python_epilogue: |
+  result = [(name, same_rows(a, df)) for name, df in cases]
+starter: |
+  # a ו-cases מוגדרים כבר
+  def same_rows(actual, expected):
+      return actual.subtract(expected).count() == 0
+prompt: כתבו `same_rows(actual, expected)` שמחזירה `True` אם לשני ה-DataFrame אותן שורות, **בלי חשיבות
+  לסדר אבל עם חשיבות למספר הכפילויות**. זו בדיקה כמו ש-`chispa` עושה עם `ignore_row_order`.
+hints:
+- השוואה עם subtract לא שומרת על כפילויות, ו-exceptAll כן.
+- 'בודקים את שני הכיוונים: actual.exceptAll(expected) ו-expected.exceptAll(actual).'
+- שתי התוצאות צריכות להיות ריקות, ואפשר לבדוק עם count() == 0.
+solution: |
+  def same_rows(actual, expected):
+      return actual.exceptAll(expected).count() == 0 and expected.exceptAll(actual).count() == 0
+expected:
+  columns:
+  - case
+  - same
+  rows:
+  - - same_reordered
+    - true
+  - - missing_duplicate
+    - false
+  - - extra_duplicate
+    - false
+  - - changed_value
+    - false
+compare:
+  mode: unordered
+diagnostics: []
+explanation: '`subtract` מסיר כפילויות, ולכן `missing_duplicate` נראה זהה. בנתוני כספים שורה כפולה היא
+  תשלום כפול, ובדיקה חייבת לתפוס אותה. בדיקה טובה בודקת גם שורות חסרות וגם שורות מיותרות.'
+spark_note: ב-`chispa` משתמשים ב-`assert_df_equality(actual, expected, ignore_row_order=True)`, שזורקת
+  שגיאה עם פירוט השורות השונות. כאן אין את הספרייה, ולכן בונים את הלוגיקה.
+lessons:
+- m39-l9
+verified: '2026-12-21'
+status: ready

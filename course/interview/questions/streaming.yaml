@@ -39,7 +39,7 @@
   model_answer: 'at-most-once: הודעה עלולה ללכת לאיבוד אך לא תכפיל. at-least-once: לא הולך לאיבוד אבל יכולות להיות כפילויות בניסיון חוזר. exactly-once: כל הודעה משפיעה פעם אחת על התוצאה. בפועל מגיעים לזה על ידי at-least-once בצירוף כתיבה אידמפוטנטית או טרנזקציונית, כלומר אפקט פעם אחת ולא העברה פעם אחת. הערבות נשברת בגבול המערכת: כתיבה למערכת חיצונית שאינה אידמפוטנטית.'
   rubric: [שלוש הערבויות, exactly-once כאפקט ולא כהעברה, גבול המערכת]
   skills: [streaming]
-  terms: [at-most-once-delivery, at-least-once-delivery, exactly-once-semantics, idempotency]
+  terms: [at-most-once-delivery, at-least-once-delivery, exactly-once, idempotency]
   lessons: [m14-l2]
   verified: '2026-12-17'
 - id: iq-strm-05

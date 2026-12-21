@@ -11,14 +11,17 @@ aliases:
 - ניתוח נקודת איזון
 - break-even point
 - נקודת איזון
-short: חישוב כמה צריך למכור כדי שההכנסות יכסו את כל העלויות, כך שהרווח הוא אפס. נקודת האיזון היא העלויות הקבועות חלקי מרווח התרומה ליחידה.
+- break-even
+short: 'הנקודה שבה ההכנסות שוות לכל העלויות והרווח הוא אפס: מתחתיה מפסידים ומעליה מרוויחים. מחשבים אותה כעלויות הקבועות חלקי מרווח התרומה ליחידה.'
 long: null
 lessons:
 - m66-l3
+- m43-l4
 see:
-- break-even
 - contribution-margin
 - fixed-vs-variable-costs
+- budget
+- roi
 in_project: false
 used_by_site: false
 status: ready

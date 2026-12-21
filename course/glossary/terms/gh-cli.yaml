@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**איתן קורן** (מהנדס פלטפורמה) כתב סקריפט שמשתמש ב-`gh pr list --label release` כדי לאסוף את כל ה-PR של הגרסה. **עינב להב** (Scrum master) קיבלה את הרשימה לפני סקירת הספרינט, ולא היה צריך לעבור עליהם ב-UI.'
+example: '**איתן קורן** (מהנדס פלטפורמה) כתב סקריפט שמשתמש ב-`gh pr list --label release` כדי לאסוף את כל ה-PR של הגרסה. **עינב להב** (Scrum Master) קיבלה את הרשימה לפני סקירת הספרינט, ולא היה צריך לעבור עליהם ב-UI.'
 example_cast:
 - eitan-koren
 - einav-lahav

@@ -19,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
-example: '**ליהי פלד** (מהנדסת Backend) הסבירה בסקירה שהשער הוא ה-producer: הוא כותב את האירועים, ובעתיד לנושא ב-Kafka, ומחליט לאיזו מחיצה ללכת ואיזה אישור לחכות לו. **הדס לוין** (מהנדסת דאטה) הוסיפה שהיום ה-producer כותב קבצי JSON Lines.'
+example: '**ליהי פלד** (מפתחת Backend) הסבירה בסקירה שהשער הוא ה-producer: הוא כותב את האירועים, ובעתיד לנושא ב-Kafka, ומחליט לאיזו מחיצה ללכת ואיזה אישור לחכות לו. **הדס לוין** (מהנדסת דאטה) הוסיפה שהיום ה-producer כותב קבצי JSON Lines.'
 example_cast:
 - lihi-peled
 - hadas-levin

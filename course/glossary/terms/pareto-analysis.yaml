@@ -21,6 +21,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**שני אזולאי** (דאטה סטיוארד) מיינה את בעיות איכות הנתונים של חודש. שלושה סוגי שגיאות מתוך 14 ייצרו 78% מהרשומות ב-`silver/_quarantine/payments`, ולכן הצוות טיפל בהן קודם.'
+example: '**שני אזולאי** (Data Steward) מיינה את בעיות איכות הנתונים של חודש. שלושה סוגי שגיאות מתוך 14 ייצרו 78% מהרשומות ב-`silver/_quarantine/payments`, ולכן הצוות טיפל בהן קודם.'
 example_cast:
 - shani-azulay

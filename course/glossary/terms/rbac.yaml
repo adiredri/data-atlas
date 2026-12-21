@@ -9,7 +9,6 @@ tier: 1
 icon: null
 aliases:
 - access control
-- least privilege
 - GRANT
 - הרשאות
 short: 'הרשאות ניתנות לקבוצות ותפקידים ולא לאנשים, ולפי עיקרון המינימום הנדרש (least privilege). בפרויקט: GRANT לקבוצת analysts בלבד על schema ה-serving.'
@@ -23,7 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) נתן את ההרשאה על `commissions_serving` לקבוצה `commissions_analysts` ולא ל**מאיה אורן** (אנליסטית) אישית. כשמאיה עברה צוות, הוא הסיר אותה מהקבוצה, והגישה נעלמה ללא שינוי ב-GRANT.'
+example: '**איתן קורן** (מהנדס פלטפורמה) נתן את ההרשאה על `commissions_serving` לקבוצה `commissions_analysts` ולא ל**מאיה אורן** (אנליסטית נתונים) אישית. כשמאיה עברה צוות, הוא הסיר אותה מהקבוצה, והגישה נעלמה ללא שינוי ב-GRANT.'
 example_cast:
 - eitan-koren
 - maya-oren

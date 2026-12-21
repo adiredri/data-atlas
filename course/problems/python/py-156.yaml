@@ -1,0 +1,72 @@
+id: py-156
+lang: python
+engine: spark
+title_he: הגרסה האחרונה של כל תשלום, עם שובר שוויון
+difficulty: medium
+topics:
+- window-function
+- deduplication
+- idempotency
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  payments = spark.createDataFrame(
+      [
+          ("p1", 500.0, "2026-12-01T19:30", "f_01.csv"),
+          ("p1", 520.0, "2026-12-02T19:30", "f_02.csv"),
+          ("p2", 75.0, "2026-12-01T19:30", "f_01.csv"),
+          ("p2", 80.0, "2026-12-01T19:30", "f_03.csv"),
+          ("p3", 10.0, "2026-12-03T19:30", "f_03.csv"),
+      ],
+      "payment_id string, amount double, ingested_at string, source_file string",
+  )
+starter: |
+  from pyspark.sql import Window, functions as F
+
+  # payments מוגדר כבר
+  result = payments
+prompt: 'ב-`payments` אותו `payment_id` הגיע יותר מפעם אחת. השאירו **שורה אחת לכל `payment_id`**: זו עם
+  `ingested_at` המאוחר ביותר, ואם שני הזמנים זהים, זו ששם הקובץ (`source_file`) שלה גדול יותר. החזירו
+  את העמודות `payment_id`, `amount`, `source_file`.'
+hints:
+- מגדירים חלון עם partitionBy על payment_id ו-orderBy יורד על שתי עמודות.
+- row_number().over(w) נותן 1 לשורה הראשונה בכל קבוצה, ומסננים אליה.
+- dropDuplicates לבדו לא מבטיח איזו שורה תישאר, ולכן צריך חלון עם סדר מפורש.
+solution: |
+  from pyspark.sql import Window, functions as F
+
+  w = Window.partitionBy("payment_id").orderBy(F.col("ingested_at").desc(), F.col("source_file").desc())
+  result = (
+      payments.withColumn("rn", F.row_number().over(w))
+      .filter("rn = 1")
+      .select("payment_id", "amount", "source_file")
+  )
+expected:
+  columns:
+  - payment_id
+  - amount
+  - source_file
+  rows:
+  - - p1
+    - 520.0
+    - f_02.csv
+  - - p3
+    - 10.0
+    - f_03.csv
+  - - p2
+    - 80.0
+    - f_03.csv
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'זה בדיוק הדפוס של `conform_and_dedup` בפרויקט: חלון לפי המפתח הראשי, מיון יורד לפי זמן הקליטה
+  ושובר שוויון לפי שם הקובץ. בלי שובר השוויון, `p2` היה נבחר באקראי ושתי ריצות היו יכולות להחזיר תשובה
+  שונה.'
+spark_note: ב-Spark אמיתי `dropDuplicates(["payment_id"])` משאיר שורה כלשהי מכל קבוצה, ולא בהכרח את האחרונה.
+  חלון כזה גורם ל-shuffle לפי `payment_id`.
+lessons:
+- m39-l6
+verified: '2026-12-21'
+status: ready

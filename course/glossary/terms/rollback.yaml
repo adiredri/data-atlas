@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: אחרי פריסה מאוחרת התברר שטבלת `gold_agent_summary` קיבלה סכומים כפולים. **הדס לוין** (מהנדסת דאטה) החזירה אותה בעזרת Delta time travel לגרסה של הערב הקודם, ו**דניאל עופר** (DevOps) הפעיל מחדש את הגרסה הישנה של ה-job.
+example: אחרי פריסה מאוחרת התברר שטבלת `gold_agent_summary` קיבלה סכומים כפולים. **הדס לוין** (מהנדסת דאטה) החזירה אותה בעזרת Delta time travel לגרסה של הערב הקודם, ו**דניאל עופר** (DevOps/SRE) הפעיל מחדש את הגרסה הישנה של ה-job.
 example_cast:
 - daniel-ofer
 - hadas-levin

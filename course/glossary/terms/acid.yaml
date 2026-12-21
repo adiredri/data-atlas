@@ -7,9 +7,7 @@ domains:
 - storage
 tier: 1
 icon: null
-aliases:
-- טרנזקציה
-- transaction
+aliases: []
 short: 'ארבע ערבויות של טרנזקציה: Atomicity (הכול או כלום), Consistency (עקביות), Isolation (בידוד), Durability (עמידות). Delta Lake מביא אותן לקבצים באגם.'
 long: library/acid.md
 lessons:
@@ -21,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: 'בריצת 20:00 נפל ה-MERGE אל `fact_payments` אחרי שעיבד חצי מהקובץ. בסטנד-אפ שאלה **קרן חזן** (רואת חשבון עמלות) אם דוח ההתאמות מכיל עכשיו חצי תשלומים, ו**הדס לוין** (מהנדסת דאטה) הראתה בהיסטוריית Delta שגרסת הטבלה לא השתנתה, כי הטרנזקציה לא נשמרה בכלל. בריצה החוזרת כל התשלומים נכנסו פעם אחת.'
+example: בריצת 20:00 נפל ה-MERGE אל `fact_payments` אחרי שעיבד חצי מהקובץ. בסטנד-אפ שאלה **קרן חזן** (חשבת עמלות) אם דוח ההתאמות מכיל עכשיו חצי תשלומים, ו**הדס לוין** (מהנדסת דאטה) הראתה בהיסטוריית Delta שגרסת הטבלה לא השתנתה, כי הטרנזקציה לא נשמרה בכלל. בריצה החוזרת כל התשלומים נכנסו פעם אחת.
 example_cast:
 - keren-hazan
 - hadas-levin

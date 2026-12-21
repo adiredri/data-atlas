@@ -1,0 +1,89 @@
+id: py-152
+lang: python
+engine: spark
+title_he: 'חלון ה-chargeback: 90 יום'
+difficulty: medium
+topics:
+- spark-date-functions
+- chargeback
+- spark-functions
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  cancels = spark.createDataFrame(
+      [
+          ("POL-1", "2026-01-15", "2026-03-01"),
+          ("POL-2", "2026-01-15", "2026-04-15"),
+          ("POL-3", "2026-01-15", "2026-04-16"),
+          ("POL-4", "2026-06-30", "2026-07-02"),
+      ],
+      "policy_id string, start_date string, cancel_date string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # cancels מוגדר כבר
+  result = cancels
+prompt: ב-`cancels` יש `policy_id`, `start_date` ו-`cancel_date` (טקסט `YYYY-MM-DD`). החזירו `policy_id`,
+  `pay_period` (חודש הביטול, `yyyy-MM`), `days` (ימים בין ההתחלה לביטול) ו-`in_window` (אמת אם הביטול
+  בתוך 90 יום, כולל 90).
+hints:
+- קודם המירו לתאריכים עם F.to_date.
+- F.datediff(end, start) מחזיר ימים, ו-F.date_format(col, "yyyy-MM") את החודש.
+- 'הצורה: result = cancels.select("policy_id", F.date_format(F.to_date("cancel_date"), "yyyy-MM").alias("pay_period"),
+  F.datediff(F.to_date("cancel_date"), F.to_date("start_date")).alias("days"), (F.datediff(F.to_date("cancel_date"),
+  F.to_date("start_date")) <= 90).alias("in_window"))'
+solution: |
+  from pyspark.sql import functions as F
+
+  days = F.datediff(F.to_date("cancel_date"), F.to_date("start_date"))
+  result = cancels.select(
+      "policy_id",
+      F.date_format(F.to_date("cancel_date"), "yyyy-MM").alias("pay_period"),
+      days.alias("days"),
+      (days <= 90).alias("in_window"),
+  )
+expected:
+  columns:
+  - policy_id
+  - pay_period
+  - days
+  - in_window
+  rows:
+  - - POL-1
+    - 2026-03
+    - 45
+    - true
+  - - POL-2
+    - 2026-04
+    - 90
+    - true
+  - - POL-3
+    - 2026-04
+    - 91
+    - false
+  - - POL-4
+    - 2026-07
+    - 2
+    - true
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: cell
+    key_col: policy_id
+    key: POL-2
+    col: in_window
+    equals: false
+  message_he: 'POL-2 בדיוק 90 יום: "בתוך 90 יום" כולל את הגבול.'
+explanation: סדר הארגומנטים ב-`datediff` הוא (סוף, התחלה). כאן POL-2 בדיוק ביום ה-90 ולכן בתוך החלון,
+  ו-POL-3 ביום ה-91 מחוץ לו. כלל גבול כזה חייב להיקבע מול העסק.
+interviewer_checks: בודקים את גבול ה-90 ואת סדר הארגומנטים.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Databricks אזור הזמן של ה-session משפיע על
+  המרות של timestamp, אבל לא על `date`.
+lessons:
+- m39-l5
+verified: '2026-12-21'
+status: ready

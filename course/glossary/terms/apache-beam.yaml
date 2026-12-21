@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**תמר גולדמן** (מנהלת טכנולוגיה) שאלה בסקירת ארכיטקטורה אם כדאי לכתוב את הלוגיקה בצורה שתרוץ על כמה מנועים. **ליאת בן־דוד** (ארכיטקטית דאטה) הציגה את Apache Beam, מודל אחד ל-batch ול-streaming שרץ על Dataflow או Flink, והסבירה ש-`commissions_pipeline` כבר רץ כ-PySpark ב-Databricks, ולכן לא כדאי להוסיף שכבה נוספת רק בשביל ניידות תיאורטית.'
+example: '**תמר גולדמן** (CTO) שאלה בסקירת ארכיטקטורה אם כדאי לכתוב את הלוגיקה בצורה שתרוץ על כמה מנועים. **ליאת בן־דוד** (ארכיטקטית דאטה) הציגה את Apache Beam, מודל אחד ל-batch ול-streaming שרץ על Dataflow או Flink, והסבירה ש-`commissions_pipeline` כבר רץ כ-PySpark ב-Databricks, ולכן לא כדאי להוסיף שכבה נוספת רק בשביל ניידות תיאורטית.'
 example_cast:
 - tamar-goldman
 - liat-ben-david

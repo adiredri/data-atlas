@@ -18,7 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ברק יוסף** (מהנדס Frontend) מריץ `npm ci` לפני בנייה של אתר ה-Data Atlas, כדי להתקין בדיוק את הגרסאות שב-`package-lock.json`. **גלי צור** (QA) ראתה שה-CI עושה את אותו הדבר, ולכן אין הבדל בין המחשב שלה לבין הריצה.'
+example: '**ברק יוסף** (מפתח Frontend) מריץ `npm ci` לפני בנייה של אתר ה-Data Atlas, כדי להתקין בדיוק את הגרסאות שב-`package-lock.json`. **גלי צור** (מהנדסת QA) ראתה שה-CI עושה את אותו הדבר, ולכן אין הבדל בין המחשב שלה לבין הריצה.'
 example_cast:
 - barak-yosef
 - gali-tzur

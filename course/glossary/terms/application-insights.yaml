@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**ברק יוסף** (מהנדס frontend) הוסיף Application Insights לפורטל הסוכנים וגילה שדף הדוחות איטי רק לסוכנים בדרום. **דניאל עופר** (DevOps) הראה בעקבות הבקשה שהקריאה ל-API של התשלומים לוקחת 4 שניות, והטיפול עבר ל**ליהי פלד** (מהנדסת backend).'
+example: '**ברק יוסף** (מפתח Frontend) הוסיף Application Insights לפורטל הסוכנים וגילה שדף הדוחות איטי רק לסוכנים בדרום. **דניאל עופר** (DevOps/SRE) הראה בעקבות הבקשה שהקריאה ל-API של התשלומים לוקחת 4 שניות, והטיפול עבר ל**ליהי פלד** (מפתחת Backend).'
 example_cast:
 - barak-yosef
 - daniel-ofer

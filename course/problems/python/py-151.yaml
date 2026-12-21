@@ -1,0 +1,62 @@
+id: py-151
+lang: python
+engine: spark
+title_he: ניקוי והרכבת שמות
+difficulty: easy
+topics:
+- spark-string-functions
+- spark-functions
+- 'null'
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  people = spark.createDataFrame(
+      [(1, "  dana ", "LEVI"), (2, "yossi", None), (3, None, "  cohen  ")],
+      "id int, first_name string, last_name string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # people מוגדר כבר
+  result = people
+prompt: 'ב-`people` יש `first_name` ו-`last_name` עם רווחים ואותיות לא אחידות, ולעתים `null`. החזירו `id`
+  ו-`full_name`: כל חלק בלי רווחים בקצוות, ראשית גדולה, מחוברים ברווח אחד. אם חלק חסר הוא מדולג, בלי רווח
+  מיותר.'
+hints:
+- concat מחזיר null כשאחד מהחלקים null, ו-concat_ws מדלג עליו.
+- F.initcap(F.trim("first_name")) מנקה חלק אחד.
+- 'הצורה: F.concat_ws(" ", F.initcap(F.trim("first_name")), F.initcap(F.trim("last_name")))'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = people.select(
+      "id",
+      F.concat_ws(" ", F.initcap(F.trim("first_name")), F.initcap(F.trim("last_name"))).alias("full_name"),
+  )
+expected:
+  columns:
+  - id
+  - full_name
+  rows:
+  - - 1
+    - Dana Levi
+  - - 2
+    - Yossi
+  - - 3
+    - Cohen
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: has_nulls
+  message_he: 'יש `null`: `concat` נכשל על חלק חסר. השתמשו ב-`concat_ws`.'
+explanation: '`concat_ws` מדלג על null ולא מוסיף מפריד מיותר, ו-`concat` מחזיר null על כל חלק חסר. כך
+  נבנה `agent_name` בסיכום העמלות.'
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. `initcap` מתייחס לרווחים כגבול מילה. שמות עם
+  מקף או אפוסטרוף דורשים טיפול נוסף.
+lessons:
+- m39-l5
+verified: '2026-12-21'
+status: ready

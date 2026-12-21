@@ -7,11 +7,14 @@ import { fetchBytes, serve, workerBase } from './common.mjs';
 import RESULT_TABLE_PY from './result_table.py';
 import ATLAS_SPARK_PY from '../spark/atlas_spark.py';
 import { loadSpark, SPARK_SESSION_SNIPPET } from '../spark/loader.mjs';
+import { loadTooling, toolingImports } from '../tooling/loader.mjs';
 
 /** @type {any} */
 let py = null;
 /** mini-Spark (sqlframe over DuckDB + atlas_spark.py) is loaded on first use only: ~3 MB of wheels plus DuckDB. */
 let sparkReady = false;
+/** Wheel pack for pandera, typer, structlog, tenacity, pydantic-settings: loaded on first import only. */
+const tooling = { unpacked: false, loaded: new Set() };
 /** Files written for the previous run, removed before the next one. */
 let writtenFiles = [];
 /** Output collectors for the current run. */
@@ -51,6 +54,17 @@ async function ensureSpark(progress) {
     progress,
   });
   sparkReady = true;
+}
+
+async function ensureTooling(code, progress) {
+  const modules = toolingImports(code);
+  if (!modules.length) return;
+  const base = workerBase();
+  await loadTooling(py, modules, {
+    readIndex: async () => JSON.parse(new TextDecoder().decode(await fetchBytes(`${base}wheels-tooling/index.json`))),
+    readWheel: (file) => fetchBytes(`${base}wheels-tooling/${file}`),
+    progress,
+  }, tooling);
 }
 
 function safeName(name) {
@@ -108,6 +122,7 @@ serve({
    *  budget and the code itself a strict one. */
   async prepare({ code, packages, spark }, progress) {
     if (wantsSpark(code, spark)) await ensureSpark(progress);
+    await ensureTooling(code, progress);
     if (packages?.length) {
       progress({ phase: 'packages', label: packages.join(', ') });
       await py.loadPackage(packages);

@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**הדס לוין** (מהנדסת דאטה) הריצה `git fetch` לפני שהתחילה לעבוד וראתה ש-`origin/main` התקדם ב-4 commits. **רעות אלפסי** (Tech lead) המליצה לא למשוך בעיוור: קודם בודקים מה השתנה ורק אז ממזגים, כדי שהעבודה המקומית לא תתערבב.'
+example: '**הדס לוין** (מהנדסת דאטה) הריצה `git fetch` לפני שהתחילה לעבוד וראתה ש-`origin/main` התקדם ב-4 commits. **רעות אלפסי** (Tech Lead) המליצה לא למשוך בעיוור: קודם בודקים מה השתנה ורק אז ממזגים, כדי שהעבודה המקומית לא תתערבב.'
 example_cast:
 - hadas-levin
 - reut-alfasi

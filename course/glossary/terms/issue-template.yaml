@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**גלי צור** (QA) יצרה תבנית issue לבאגים עם שדות חובה: שלבי שחזור, תוצאה צפויה וסביבה. **עינב להב** (Scrum master) ראתה שבסקירת הספרינט פחות issues חוזרים לבעליהם עם שאלה מה בעצם קרה.'
+example: '**גלי צור** (מהנדסת QA) יצרה תבנית issue לבאגים עם שדות חובה: שלבי שחזור, תוצאה צפויה וסביבה. **עינב להב** (Scrum Master) ראתה שבסקירת הספרינט פחות issues חוזרים לבעליהם עם שאלה מה בעצם קרה.'
 example_cast:
 - einav-lahav
 - gali-tzur

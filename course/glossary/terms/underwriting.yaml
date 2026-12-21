@@ -7,8 +7,7 @@ domains:
 - insurance
 tier: 2
 icon: null
-aliases:
-- risk assessment
+aliases: []
 short: התהליך שבו חברת ביטוח מעריכה סיכון ומחליטה אם לבטח ובאילו תנאים.
 long: null
 lessons:

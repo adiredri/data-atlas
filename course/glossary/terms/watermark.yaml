@@ -8,7 +8,6 @@ domains:
 tier: 2
 icon: null
 aliases:
-- high watermark
 - סימן מים
 short: הערך האחרון שעובד. בהרצה הבאה קוראים רק מה שאחריו. ב-Streaming זה גם הגבול של כמה זמן מחכים לאירועים
   מאחרים.

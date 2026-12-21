@@ -23,9 +23,9 @@ see:
 - data-type
 status: ready
 verified: '2026-12-21'
-example: מכיוון ש-Bronze מחזיק הכול כמחרוזות, **מתן ברק** (מהנדס דאטה) הפעיל `coerce=True` בסכמה של `payments`.
-  **שני אזולאי** (אחראית נתונים) ביקשה לדווח גם כמה ערכים הומרו, כי בריצה הראשונה 3 מתוך 400 ערכים ב-`net_payment_amount`
-  נכשלו בהמרה, אחד מהם `12x`.
+example: מכיוון ש-Bronze מחזיק הכול כמחרוזות, **מתן ברק** (מהנדס דאטה) הפעיל `coerce=True`
+  בסכמה של `payments`. **שני אזולאי** (Data Steward) ביקשה לדווח גם כמה ערכים הומרו,
+  כי בריצה הראשונה 3 מתוך 400 ערכים ב-`net_payment_amount` נכשלו בהמרה, אחד מהם `12x`.
 example_cast:
 - matan-barak
 - shani-azulay

@@ -12,7 +12,7 @@ aliases:
 short: אוסף נתונים קשורים שמטפלים בו כיחידה אחת, למשל כל התשלומים של חודש או קובץ הסוכנים של ה-CRM.
 long: null
 lessons:
-- m45-l7
+- m-1-l1
 see:
 - data
 - table

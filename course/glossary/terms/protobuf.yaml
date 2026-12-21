@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ליהי פלד** (מהנדסת Backend) שאלה אם כדאי לשלוח את האירועים ב-Protobuf, בפורמט בינארי קומפקטי עם סכמה בקובץ proto. **הדס לוין** (מהנדסת דאטה) ענתה ש-Bronze שומר כל שורה כטקסט גולמי כדי שאפשר יהיה לקרוא ולבדוק אותה, ושהפענוח נעשה ב-Silver לפי ה-data contract, ולכן JSON Lines נשאר.'
+example: '**ליהי פלד** (מפתחת Backend) שאלה אם כדאי לשלוח את האירועים ב-Protobuf, בפורמט בינארי קומפקטי עם סכמה בקובץ proto. **הדס לוין** (מהנדסת דאטה) ענתה ש-Bronze שומר כל שורה כטקסט גולמי כדי שאפשר יהיה לקרוא ולבדוק אותה, ושהפענוח נעשה ב-Silver לפי ה-data contract, ולכן JSON Lines נשאר.'
 example_cast:
 - lihi-peled
 - hadas-levin

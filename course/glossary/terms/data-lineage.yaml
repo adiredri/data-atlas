@@ -22,7 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**אבי טל** (בקר) שאל בסקירה מאיפה מגיע `net_amount` בדוח ההתאמה. **ליאת בן־דוד** (ארכיטקטית נתונים) הראתה את הדרך מקבצי הנחיתה דרך Bronze ו-Silver עד Gold, והבקר חתם בלי שאלות נוספות.'
+example: '**אבי טל** (Controller) שאל בסקירה מאיפה מגיע `net_amount` בדוח ההתאמה. **ליאת בן־דוד** (ארכיטקטית דאטה) הראתה את הדרך מקבצי הנחיתה דרך Bronze ו-Silver עד Gold, והבקר חתם בלי שאלות נוספות.'
 example_cast:
 - liat-ben-david
 - avi-tal

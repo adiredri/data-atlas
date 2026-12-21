@@ -9,7 +9,7 @@ icon: null
 aliases:
 - RACI vs DACI
 - DACI
-short: 'השוואה בין שני מסגרות תפקידים: RACI מחלק אחריות וביצוע, ו-DACI מוסיף מקבל החלטה אחד (Driver, Approver, Contributors, Informed).'
+short: 'השוואה בין שתי מסגרות תפקידים: RACI מחלק אחריות וביצוע, ו-DACI מוסיף מקבל החלטה אחד (Driver, Approver, Contributors, Informed).'
 long: null
 lessons: []
 see:

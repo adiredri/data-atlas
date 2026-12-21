@@ -24,9 +24,9 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: שירות הסנכרון הפסיק להגיב לכמה שניות בכל ריצה, כי פונקציה אחת קראה ל-`time.sleep(5)` בתוך קורוטינה.
-  **דניאל עופר** (מהנדס DevOps) זיהה את זה בלוג של לולאת האירועים (מצב debug), ו-**מתן ברק** (מהנדס דאטה)
-  החליף ב-`await asyncio.sleep(5)`.
+example: שירות הסנכרון הפסיק להגיב לכמה שניות בכל ריצה, כי פונקציה אחת קראה ל-`time.sleep(5)`
+  בתוך קורוטינה. **דניאל עופר** (DevOps/SRE) זיהה את זה בלוג של לולאת האירועים (מצב
+  debug), ו-**מתן ברק** (מהנדס דאטה) החליף ב-`await asyncio.sleep(5)`.
 example_cast:
 - daniel-ofer
 - matan-barak

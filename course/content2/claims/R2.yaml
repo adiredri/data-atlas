@@ -3,7 +3,8 @@ thread: R2
 scope: "Operations/strategy/leadership (m67) and law, regulation and risk (m68) lessons"
 modules: [m67, m68]
 terms:
-  - {id: data-controller, en: Data controller, he: בעל מאגר (Data Controller), domain: security}
+  - {id: data-controller, en: Data controller, he: בעל שליטה במאגר (Data Controller), domain: security}
+  - {id: data-processing-agreement, en: Data processing agreement (DPA), he: הסכם עיבוד נתונים (DPA), domain: security}
   - {id: data-processor, en: Data processor, he: מעבד מידע (Data Processor), domain: security}
   - {id: data-subject-rights, en: Data subject rights, he: זכויות נושא המידע, domain: security}
   - {id: privacy-by-design, en: Privacy by design, he: פרטיות כברירת מחדל ובתכנון, domain: security}

@@ -1,0 +1,30 @@
+id: delta-merge-condition
+en: Delta MERGE condition
+he: תנאי MERGE
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- merge condition
+- merge predicate
+short: התנאי ב-`ON` שקובע אילו שורות מקור ויעד הן אותה רשומה, בתוספת תנאים לכל ענף. תנאי רחב מדי גורם
+  לכמה שורות מקור להתאים לאותה שורה ולכישלון.
+long: null
+example: '**הדס לוין** (מהנדסת דאטה) קיבלה שגיאה כי שתי שורות לאותו `payment_id` התאימו
+  ליעד, כשהספק שלח אירוע פעמיים. בסקירת איכות הנתונים **שני אזולאי** (Data Steward)
+  ביקשה dedup לפי המפתח לפני ה-`MERGE`, ושורת ה-source נבחרת לפי זמן הקליטה.'
+example_cast:
+- hadas-levin
+- shani-azulay
+lessons:
+- m39-l7
+see:
+- delta-merge-api
+- deduplication
+- upsert
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'

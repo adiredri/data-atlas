@@ -8,7 +8,6 @@ domains:
 tier: 3
 icon: null
 aliases:
-- delta sharing
 - secure sharing
 - data_sharing
 short: 'מתן גישה לקריאה לנתונים לצד חיצוני בלי להעתיק אותם. דוגמאות: Delta Sharing, Snowflake Secure Sharing.'

@@ -19,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-19'
-example: '**ברק יוסף** (מהנדס Frontend) תיקן טקסט בעמוד התיעוד, והריצה הפעילה גם את בדיקות Spark. **רעות אלפסי** (Tech lead) הוסיפה ל-workflow `paths` שמגביל את הבדיקות האלה לשינויים ב-`src` וב-`tests`, וחסכה כ-6 דקות ב-PR של תיעוד.'
+example: '**ברק יוסף** (מפתח Frontend) תיקן טקסט בעמוד התיעוד, והריצה הפעילה גם את בדיקות Spark. **רעות אלפסי** (Tech Lead) הוסיפה ל-workflow `paths` שמגביל את הבדיקות האלה לשינויים ב-`src` וב-`tests`, וחסכה כ-6 דקות ב-PR של תיעוד.'
 example_cast:
 - reut-alfasi
 - barak-yosef

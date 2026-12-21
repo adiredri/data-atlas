@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: 'בסקירת התכנון **איתן קורן** (מהנדס פלטפורמה) תרגם את עבודת הצינור ל-`CronJob` עם `schedule: "0 20 * * *"` ו-`timeZone: Asia/Jerusalem`. **דניאל עופר** (מהנדס SRE) שם לב שבלי `concurrencyPolicy: Forbid` ריצה מאוחרת תחפוף לריצת הערב הבא, ושהעבודה חייבת להיות אידמפוטנטית כי CronJob עלול להפעיל אותה פעמיים.'
+example: 'בסקירת התכנון **איתן קורן** (מהנדס פלטפורמה) תרגם את עבודת הצינור ל-`CronJob` עם `schedule: "0 20 * * *"` ו-`timeZone: Asia/Jerusalem`. **דניאל עופר** (DevOps/SRE) שם לב שבלי `concurrencyPolicy: Forbid` ריצה מאוחרת תחפוף לריצת הערב הבא, ושהעבודה חייבת להיות אידמפוטנטית כי CronJob עלול להפעיל אותה פעמיים.'
 example_cast:
 - eitan-koren
 - daniel-ofer

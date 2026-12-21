@@ -1,0 +1,30 @@
+id: spark-write-mode
+en: Spark write mode
+he: מצב כתיבה ב-Spark
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- write mode
+- mode overwrite
+- SaveMode
+short: 'ההגדרה בכתיבה שקובעת מה קורה כשהיעד כבר קיים: `error` נכשל, `append` מוסיף, `overwrite` מחליף
+  ו-`ignore` לא עושה כלום. הבחירה קובעת אם ריצה חוזרת בטוחה.'
+long: null
+example: '**הדס לוין** (מהנדסת דאטה) הריצה מחדש את job הסיכום של `2026-11` אחרי תקלה, וגילתה שקוד ניסיוני
+  כתב ב-`append` והסכומים הוכפלו. בישיבת ה-daily היא החליפה ל-`overwrite` והוסיפה בדיקה שמריצה את הכתיבה
+  פעמיים.'
+example_cast:
+- hadas-levin
+lessons:
+- m39-l7
+see:
+- idempotency
+- partition-by-write
+- delta-lake
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'

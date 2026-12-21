@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: מישהו יצר ב-Azure Portal את חשבון האחסון של סביבת הבדיקה, ו**איתן קורן** (מהנדס פלטפורמה) רצה לנהל אותו בקוד בלי למחוק נתונים. הוא כתב בלוק `import` עם מזהה המשאב ובלוק resource תואם, ו-`plan` הראה `1 to import, 0 to add`. **ליאת בן־דוד** (אדריכלית דאטה) אישרה בסקירה, וה-apply רשם את המשאב ב-state.
+example: מישהו יצר ב-Azure Portal את חשבון האחסון של סביבת הבדיקה, ו**איתן קורן** (מהנדס פלטפורמה) רצה לנהל אותו בקוד בלי למחוק נתונים. הוא כתב בלוק `import` עם מזהה המשאב ובלוק resource תואם, ו-`plan` הראה `1 to import, 0 to add`. **ליאת בן־דוד** (ארכיטקטית דאטה) אישרה בסקירה, וה-apply רשם את המשאב ב-state.
 example_cast:
 - eitan-koren
 - liat-ben-david

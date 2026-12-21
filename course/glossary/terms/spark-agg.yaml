@@ -1,0 +1,28 @@
+id: spark-agg
+en: agg and groupBy
+he: agg ו-groupBy ב-Spark
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- groupBy agg
+short: '`df.groupBy(מפתחות).agg(צבירות)` מקבץ שורות לפי מפתח ומחשב לכל קבוצה ערך אחד לכל צבירה. זהו ה-`GROUP
+  BY` של ה-DataFrame.'
+long: null
+lessons:
+- m39-l3
+see:
+- group-by
+- spark-functions
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רותם אשכנזי** (FP&A) ביקשה את סכום העמלות לכל סוכן וחודש. **נגה ששון**
+  (מהנדסת אנליטיקה) כתבה `groupBy("agent_id", "pay_period").agg(...)` עם `alias` לכל
+  צבירה, והדוח התקבל כבר בסקירת הספרינט.'
+example_cast:
+- rotem-ashkenazi
+- noga-sasson

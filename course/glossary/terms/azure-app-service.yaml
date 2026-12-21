@@ -9,7 +9,7 @@ icon: null
 aliases:
 - azure_app_service
 - App Service
-short: 'שירות PaaS ב-Azure להרצת אפליקציות ווב ו-API בלי לנהל שרתים: מעלים קוד או קונטיינר, והפלטפורמה מטפלת בעדכוני מערכת ובסקיילינג. מקבילות: Elastic Beanstalk ו-App Runner ב-AWS, App Engine ו-Cloud Run ב-GCP.'
+short: 'שירות PaaS ב-Azure להרצת אפליקציות ווב ו-API בלי לנהל שרתים: מעלים קוד או קונטיינר, והפלטפורמה מטפלת בעדכוני מערכת ובסקיילינג. מקבילות: Elastic Beanstalk ב-AWS, App Engine ו-Cloud Run ב-GCP.'
 long: null
 lessons:
 - m78-l5
@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**ברק יוסף** (מהנדס frontend) צריך מקום להריץ את פורטל הסוכנים בסביבת בדיקות. **דניאל עופר** (DevOps) הציע App Service במקום מכונה וירטואלית, כדי שעדכוני מערכת ההפעלה יהיו באחריות Azure וברק יעלה גרסה רק מה-pipeline.'
+example: '**ברק יוסף** (מפתח Frontend) צריך מקום להריץ את פורטל הסוכנים בסביבת בדיקות. **דניאל עופר** (DevOps/SRE) הציע App Service במקום מכונה וירטואלית, כדי שעדכוני מערכת ההפעלה יהיו באחריות Azure וברק יעלה גרסה רק מה-pipeline.'
 example_cast:
 - barak-yosef
 - daniel-ofer

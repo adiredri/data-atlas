@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: בקובץ `CODEOWNERS` הוגדר שכל שינוי ב-`docs/adr` מחייב את **ליאת בן־דוד** (ארכיטקטית נתונים), ושינוי ב-`resources` מחייב את צוות הפלטפורמה. **רעות אלפסי** (Tech lead) אהבה שאין צורך לזכור את מי לשייך ב-PR, כי GitHub מוסיף אותם לבד.
+example: בקובץ `CODEOWNERS` הוגדר שכל שינוי ב-`docs/adr` מחייב את **ליאת בן־דוד** (ארכיטקטית דאטה), ושינוי ב-`resources` מחייב את צוות הפלטפורמה. **רעות אלפסי** (Tech Lead) אהבה שאין צורך לזכור את מי לשייך ב-PR, כי GitHub מוסיף אותם לבד.
 example_cast:
 - liat-ben-david
 - reut-alfasi

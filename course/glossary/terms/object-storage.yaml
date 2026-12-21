@@ -10,7 +10,6 @@ icon: null
 aliases:
 - blob storage
 - S3 bucket
-- container
 - object_storage
 short: 'אחסון ענן של קבצים כ"אובייקטים" במפתח שטוח, זול וכמעט בלי הגבלת גודל. דוגמאות: ADLS, S3, GCS. הבסיס של כל data lake.'
 long: library/object-storage.md

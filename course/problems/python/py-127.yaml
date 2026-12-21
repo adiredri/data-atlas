@@ -1,0 +1,63 @@
+id: py-127
+lang: python
+engine: spark
+title_he: שורות שלא ניתן להמיר
+difficulty: medium
+topics:
+- spark-cast
+- quarantine
+- spark-column-expression
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  raw = spark.createDataFrame(
+      [("P1", "100.0"), ("P2", "abc"), ("P3", None), ("P4", "12,5"), ("P5", "-3")],
+      "payment_id string, amount string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # raw: payment_id, amount (string)
+  result = raw
+prompt: 'ב-`raw` יש `payment_id` ו-`amount` כטקסט, וחלק מהערכים אינם מספר. החזירו את השורות **שאי אפשר
+  להמיר** ל-`double`: העמודות `payment_id` ו-`amount` (הטקסט המקורי). ערך חסר (`null`) אינו "לא תקין":
+  אל תכללו אותו. שימו לב ש-`cast` רגיל זורק שגיאה על ערך כזה.'
+hints:
+- יש פונקציה שמחזירה null במקום לזרוק שגיאה כשההמרה נכשלת.
+- אפשר להשתמש בה דרך F.expr("try_cast(amount as double)").
+- 'שורה פסולה היא כזו שבה amount אינו null וגם ההמרה נתנה null: filter(F.col("amount").isNotNull() & F.expr("try_cast(amount
+  as double)").isNull())'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = raw.filter(F.col("amount").isNotNull() & F.expr("try_cast(amount as double)").isNull())
+expected:
+  columns:
+  - payment_id
+  - amount
+  rows:
+  - - P2
+    - abc
+  - - P4
+    - 12,5
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - P3
+    - null
+  message_he: P3 חסר מהמקור ואינו "לא תקין". הוסיפו תנאי `isNotNull`.
+explanation: '`try_cast` מחזיר null כשההמרה נכשלת, ולכן צריך להפריד בין "חסר מהמקור" לבין "לא תקין": בלי
+  התנאי `isNotNull` השורה של P3 הייתה נכנסת להסגר בלי סיבה. ערכים כמו `12,5` הם הדוגמה הקלאסית לפורמט
+  אזורי.'
+interviewer_checks: בודקים שהמועמד מבדיל בין ערך חסר לערך לא תקין, ושהוא לא "מתקן" את הבעיה על ידי מחיקה.
+spark_note: 'הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. כך בונים הסגר (quarantine) ב-Silver: השורות
+  הפסולות נשמרות בצד עם הטקסט המקורי, ולא נזרקות בשקט.'
+lessons:
+- m39-l1
+verified: '2026-12-21'
+status: ready
