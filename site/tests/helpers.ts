@@ -61,9 +61,9 @@ export async function pinDailyContent(page: Page) {
         link.querySelectorAll<HTMLElement>('b').forEach((b) => {
           if (b.textContent !== FIXED_TITLE) b.textContent = FIXED_TITLE;
         });
-        // the term blurb is a span of plain text; the challenge difficulty tag is a span that holds elements, so it stays
-        link.querySelectorAll<HTMLElement>('span').forEach((span) => {
-          if (!span.children.length && span.parentElement?.tagName !== 'SPAN' && span.textContent !== FIXED_BLURB && span.textContent) span.textContent = FIXED_BLURB;
+        // the term blurb is the clamped span; IsoNode may split its text into child elements, so replace the whole content
+        link.querySelectorAll<HTMLElement>('span[class*="line-clamp"]').forEach((span) => {
+          if (span.textContent !== FIXED_BLURB) span.textContent = FIXED_BLURB;
         });
       });
     };
