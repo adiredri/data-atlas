@@ -16,3 +16,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורלי שרעבי** (מנהלת תוכנית) ניהלה את תוכנית "חיוב-חוזר אוטומטי" שכללה את צוות הנתונים, את צוות ה-Backend ואת הפורטל. בוועדת ההיגוי הציגה תלות אחת: הפורטל לא יכול לעלות עד שצוות הנתונים של **תומר פישר** (מנהל פרויקט) מסיים את `chargeback_exposure`.'
+example_cast:
+- orly-sharabi
+- tomer-fisher

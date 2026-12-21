@@ -23,3 +23,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: 'ב-`cd-infra.yml` ההרשאה `id-token: write` מאפשרת ל-GitHub לקבל אסימון קצר ל-Azure בלי סוד שמור. **איתן קורן** (מהנדס פלטפורמה) מחק את הסוד הישן, ו**עדי וקנין** (מהנדס אבטחה) אישר שאין עוד מה לדלוף.'
+example_cast:
+- eitan-koren
+- adi-vaknin

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ברק יוסף** (מהנדס Frontend) רצה לאפשר כניסה לאתר דרך חשבון GitHub, בלי לבקש סיסמה. **עדי וקנין** (מהנדס אבטחה) אישר רק בקשת הרשאה לקריאת הפרופיל, כדי שהאתר לא יקבל גישה למאגרים של המשתמש.'
+example_cast:
+- barak-yosef
+- adi-vaknin

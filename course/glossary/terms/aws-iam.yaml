@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בהערכת מעבר אפשרי לענן נוסף שאלה **תמר גולדמן** (CTO) איך מגדירים בו הרשאות. **איתן קורן** (מהנדס פלטפורמה) הציג תפקיד IAM שמאפשר לשירות לקרוא מדלי אחד בלבד, ואמר שבפרויקט היום ההרשאות מוגדרות ב-Databricks ו-Azure, כך שזו רק השוואה.
+example_cast:
+- tamar-goldman
+- eitan-koren

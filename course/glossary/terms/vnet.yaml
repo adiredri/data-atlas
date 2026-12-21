@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**איתן קורן** (מהנדס פלטפורמה) הציג בסקירת תכנון רשת וירטואלית שבה סביבת Databricks ואחסון הנתונים מתקשרים בכתובות פרטיות, כתוספת עתידית ל-Terraform. **יעל דיין** (CISO) אישרה בתנאי שאין כתובת ציבורית על אף מכונה.'
+example_cast:
+- eitan-koren
+- yael-dayan

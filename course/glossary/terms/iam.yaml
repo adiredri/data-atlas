@@ -21,3 +21,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**איתן קורן** (מהנדס פלטפורמה) הגדיר שלוש קבוצות בפרויקט: `data-engineers`, `commissions_analysts` ו-`pii_readers`. **חגית ניסים** (מנהלת IT) מוסיפה אנשים לקבוצות לפי בקשה מאושרת, ולא משנה הרשאות ידנית על כל משתמש.'
+example_cast:
+- eitan-koren
+- hagit-nissim
