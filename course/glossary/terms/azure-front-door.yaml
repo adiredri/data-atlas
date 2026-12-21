@@ -1,0 +1,27 @@
+id: azure-front-door
+en: Azure Front Door
+he: Azure Front Door
+kind: tool
+domains:
+- cloud
+tier: 3
+icon: null
+aliases:
+- azure_front_door
+- Front Door
+short: 'שער גלובלי של Azure לאפליקציות ווב: מנתב משתמשים לאזור הקרוב והבריא ביותר, עם CDN, TLS ו-WAF. מקבילות: CloudFront עם Global Accelerator ב-AWS, ו-Application Load Balancer חיצוני גלובלי ב-GCP.'
+long: null
+lessons:
+- m78-l3
+see:
+- azure-application-gateway
+- content-delivery-network
+- load-balancer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ברק יוסף** (מהנדס frontend) רצה שפורטל הסוכנים ייטען מהר גם לסוכנים בחוץ לארץ. **דניאל עופר** (DevOps) הציב Front Door לפני שני אזורי הפורטל, כך שבנפילה של אזור אחד התעבורה עברה לשני בלי שינוי כתובת.'
+example_cast:
+- barak-yosef
+- daniel-ofer

@@ -1,0 +1,27 @@
+id: azure-application-gateway
+en: Azure Application Gateway
+he: Azure Application Gateway
+kind: tool
+domains:
+- cloud
+tier: 3
+icon: null
+aliases:
+- azure_application_gateway
+- App Gateway
+short: 'מאזן עומסים אזורי של Azure ברמת HTTP, עם ניתוב לפי נתיב או שם מארח, סיום TLS ו-WAF. לרמת TCP משמש Azure Load Balancer. מקבילות: Application Load Balancer ב-AWS וב-GCP.'
+long: null
+lessons:
+- m78-l3
+see:
+- azure-front-door
+- load-balancer
+- azure-virtual-network
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (DevOps) הציב Application Gateway לפני שני שירותים באותו VNet: הנתיב `/api` מנותב לשירות התשלומים והנתיב `/portal` לפורטל. **אדי וקנין** (מהנדס אבטחה) הפעיל עליו WAF, בתחילה במצב זיהוי בלבד.'
+example_cast:
+- daniel-ofer
+- adi-vaknin

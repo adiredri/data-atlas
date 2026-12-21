@@ -1,38 +1,62 @@
 lesson: m78-l8
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: מה משותף לפורטל, ל-CLI, ל-Bicep ול-Terraform כשהם משנים משאבים ב-Azure?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: כולם שולחים בקשות ל-Azure Resource Manager, שמאמת הרשאות ומדיניות ומבצע.
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון. לכן ה-Activity log מראה את כל השינויים ו-Azure Policy חלה על כולם.
+  - text: כולם שומרים state בקובץ מקומי.
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
+    explain: רק Terraform משתמש בקובץ state. Bicep נשען על המצב שאצל Azure.
+  - text: כולם עוקפים את ההרשאות כשהם מופעלים כמנהל.
     correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: ההרשאות נבדקות בכל בקשה, לפי הזהות שהכלי משתמש בה.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: מה ההבדל המרכזי בין Bicep ל-Terraform בניהול המצב?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: ב-Terraform המצב אצל Azure, וב-Bicep בקובץ state.
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: זה הפוך. דווקא Terraform הוא שמחזיק קובץ state.
+  - text: שניהם דורשים קובץ state.
+    correct: false
+    explain: רק Terraform. Bicep לא מחזיק קובץ state.
+  - text: ב-Bicep המצב הוא מה ש-Azure מחזיקה, וב-Terraform יש קובץ state שצריך לנהל ולנעול.
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
-    correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: נכון. זה מחיר של גמישות Terraform, ויתרון הפשטות של Bicep.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: צוות שהפלטפורמה שלו כוללת Azure, Databricks ו-GitHub. איזה כלי IaC טבעי יותר, ולמה?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: Terraform, כי אותה שפה ו-providers פורסים את כל הספקים.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. Bicep מכסה רק את Azure.
+  - text: Bicep, כי הוא פורס גם Databricks ו-GitHub.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: Bicep ייעודי למשאבי Azure בלבד.
+  - text: אף כלי, צריך לעשות הכול בפורטל.
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: הקלקות בפורטל אינן ניתנות לסקירה ולשחזור.
+- id: q4
+  q: בפרויקט ה-job של Databricks ו-חשבון האחסון נפרסים בכלים שונים. למה?
+  options:
+  - text: כי Terraform לא יודע לפרוס קוד.
+    correct: false
+    explain: הסיבה אינה יכולת הכלי. זו הפרדת שכבות.
+  - text: כי תשתית ועומס עבודה משתנים בקצבים שונים, ואחראים להם אנשים שונים.
+    correct: true
+    explain: נכון. כך שינוי ב-job אינו נוגע בתשתית, והפריסות נפרדות.
+  - text: כי Databricks אוסר פריסה דרך Terraform.
+    correct: false
+    explain: אין איסור כזה.
+- id: q5
+  q: מה הבעיה בפריסת Terraform עם auto-approve על כל pull request?
+  options:
+  - text: הפריסה איטית מדי.
+    correct: false
+    explain: המהירות אינה הבעיה.
+  - text: כל מי שפותח PR משנה תשתית אמיתית בלי בדיקה ואישור אנושי.
+    correct: true
+    explain: נכון. plan על PR, ו-apply רק ממיזוג דרך environment עם אישור, הם התהליך הנכון.
+  - text: Terraform לא תומך ב-auto-approve.
+    correct: false
+    explain: הוא תומך, ולכן זה מסוכן.
