@@ -50,14 +50,25 @@ export async function freezeSticky(page: Page, { hideFixed = false } = {}) {
  * what the baseline checks, not the words, and the baselines then stop drifting whenever problems or terms are added.
  */
 export async function pinDailyContent(page: Page) {
-  await page.waitForSelector('#main-content a[href^="/arena/"], #main-content a[href^="/term/"]');
+  // the challenge and the concept load from two separate files, so their panels appear at different moments: wait for both
+  await page.waitForSelector('#main-content a[href^="/arena/"]');
+  await page.waitForSelector('#main-content a[href^="/term/"]');
   await page.evaluate(() => {
-    document.querySelectorAll<HTMLElement>('#main-content a[href^="/arena/"], #main-content a[href^="/term/"]').forEach((link) => {
-      link.querySelectorAll<HTMLElement>('b').forEach((b) => (b.textContent = 'כותרת קבועה'));
-      // the term blurb is a span of plain text; the challenge difficulty tag is a span that holds elements, so it stays
-      link.querySelectorAll<HTMLElement>('span').forEach((span) => {
-        if (!span.children.length && span.textContent && span.parentElement?.tagName !== 'SPAN') span.textContent = 'תיאור קבוע קצר';
+    const FIXED_TITLE = 'כותרת קבועה';
+    const FIXED_BLURB = 'תיאור קבוע קצר';
+    const pin = () => {
+      document.querySelectorAll<HTMLElement>('#main-content a[href^="/arena/"], #main-content a[href^="/term/"]').forEach((link) => {
+        link.querySelectorAll<HTMLElement>('b').forEach((b) => {
+          if (b.textContent !== FIXED_TITLE) b.textContent = FIXED_TITLE;
+        });
+        // the term blurb is a span of plain text; the challenge difficulty tag is a span that holds elements, so it stays
+        link.querySelectorAll<HTMLElement>('span').forEach((span) => {
+          if (!span.children.length && span.parentElement?.tagName !== 'SPAN' && span.textContent !== FIXED_BLURB && span.textContent) span.textContent = FIXED_BLURB;
+        });
       });
-    });
+    };
+    pin();
+    // anything that renders later (a slide, a re-render) is pinned too, so the shot never races the data
+    new MutationObserver(pin).observe(document.querySelector('#main-content')!, { subtree: true, childList: true, characterData: true });
   });
 }
