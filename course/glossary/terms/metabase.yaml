@@ -17,7 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**סיוון עמר** (מנהלת קשר עם סוכנויות) רצתה דוח מהיר לצוות המכירות של שישה אנשים. **יונתן רוזן** (אנליסט נתונים) הרים Metabase בשעה אחת, חיבר אותו לתצוגה `commissions_serving` ונתן לה דף חיפוש, בלי כלי רישוי יקר.'
+example: '**סיוון עמר** (Account Executive) רצתה דוח מהיר לצוות המכירות של שישה אנשים. **יונתן רוזן** (אנליסט נתונים) הרים Metabase בשעה אחת, חיבר אותו לתצוגה `commissions_serving` ונתן לה דף חיפוש, בלי כלי רישוי יקר.'
 example_cast:
 - sivan-amar
 - yonatan-rosen

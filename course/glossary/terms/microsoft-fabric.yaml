@@ -9,7 +9,6 @@ tier: 2
 icon: null
 aliases:
 - fabric
-- OneLake
 - microsoft_fabric
 short: פלטפורמת SaaS של Microsoft שמאחדת Lakehouse, מחסן, Data Factory ו-Power BI.
 long: library/microsoft-fabric.md

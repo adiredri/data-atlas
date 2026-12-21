@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**שיר עמית** (חוקרת UX) עבדה על fork וביקשה לעדכן אותו. **ברק יוסף** (מהנדס Frontend) הוסיף לה remote בשם `upstream` למאגר המקורי, ואחרי `git fetch upstream` ו-rebase ה-fork חזר להיות מעודכן.'
+example: '**שיר עמית** (חוקרת משתמשים) עבדה על fork וביקשה לעדכן אותו. **ברק יוסף** (מפתח Frontend) הוסיף לה remote בשם `upstream` למאגר המקורי, ואחרי `git fetch upstream` ו-rebase ה-fork חזר להיות מעודכן.'
 example_cast:
 - barak-yosef
 - shir-amit

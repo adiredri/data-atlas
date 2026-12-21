@@ -24,4 +24,3 @@ verified: '2026-12-15'
 example: 'שני מיזוגים ל-`main` באותה דקה הפעילו שני פריסות ל-Databricks שנגעו באותה סביבה. **איתן קורן** (מהנדס פלטפורמה) הוסיף ל-`cd-databricks.yml` קבוצה בשם `databricks-${{ github.ref }}` עם `cancel-in-progress: false`, כך שפריסה חדשה ממתינה לקודמת ולא קוטעת אותה.'
 example_cast:
 - eitan-koren
-- reut-alfasi

@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '`ci.yml` מופעל על `pull_request` ל-`main` וגם על `push` ל-`main`, ו-`cd-databricks.yml` גם בהפעלה ידנית עם `workflow_dispatch`. **איתן קורן** (מהנדס פלטפורמה) ו**רעות אלפסי** (Tech lead) החליטו שפריסה לייצור מתחילה רק מתג גרסה.'
+example: '`ci.yml` מופעל על `pull_request` ל-`main` וגם על `push` ל-`main`, ו-`cd-databricks.yml` גם בהפעלה ידנית עם `workflow_dispatch`. **איתן קורן** (מהנדס פלטפורמה) ו**רעות אלפסי** (Tech Lead) החליטו שפריסה לייצור מתחילה רק מתג גרסה.'
 example_cast:
 - eitan-koren
 - reut-alfasi

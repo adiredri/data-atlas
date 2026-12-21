@@ -7,7 +7,6 @@ domains:
 tier: 2
 icon: null
 aliases:
-- features
 - feature creation
 short: יצירת עמודות חדשות מהנתונים הגולמיים שהמודל יכול ללמוד מהן, כמו סכום עמלות ב-30 הימים האחרונים.
 long: null

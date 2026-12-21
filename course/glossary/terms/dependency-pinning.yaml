@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: בריצת ה-CI של לילה יצאה גרסה חדשה של `pytest` ושברה שלוש בדיקות. **רעות אלפסי** (Tech lead) ביקשה לנעול את `pytest==8.2.0` ב-`requirements-dev.txt`, ו**מתן ברק** (מהנדס דאטה) הבטיח שדרוגים יהיו PR נפרד עם בדיקות.
+example: בריצת ה-CI של לילה יצאה גרסה חדשה של `pytest` ושברה שלוש בדיקות. **רעות אלפסי** (Tech Lead) ביקשה לנעול את `pytest==8.2.0` ב-`requirements-dev.txt`, ו**מתן ברק** (מהנדס דאטה) הבטיח שדרוגים יהיו PR נפרד עם בדיקות.
 example_cast:
 - matan-barak
 - reut-alfasi

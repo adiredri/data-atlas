@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
-example: אחרי חודש שבו עבד ב-Terraform ל-Azure, **איתן קורן** (מהנדס פלטפורמה) הציג בסקירת התכנון גם גרסת Bicep של אותו Key Vault ב-12 שורות. **ליאת בן־דוד** (ארכיטקטית נתונים) נשארה עם Terraform כי הפרויקט עשוי לרוץ בעתיד גם על ענן אחר.
+example: אחרי חודש שבו עבד ב-Terraform ל-Azure, **איתן קורן** (מהנדס פלטפורמה) הציג בסקירת התכנון גם גרסת Bicep של אותו Key Vault ב-12 שורות. **ליאת בן־דוד** (ארכיטקטית דאטה) נשארה עם Terraform כי הפרויקט עשוי לרוץ בעתיד גם על ענן אחר.
 example_cast:
 - eitan-koren
 - liat-ben-david

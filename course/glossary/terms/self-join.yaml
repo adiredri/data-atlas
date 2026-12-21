@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ירדן מור** ביקש לראות לכל סוכן את שם הסוכן שמעליו בשרשרת. **מאיה אורן** צירפה את `dim_agent` לעצמה: `a` לסוכן ו-`u` ל-upline, לפי `a.upline_agent_id = u.agent_id`. בלי שני הכינויים השאילתה לא היתה יודעת לאיזו מהשורות מתייחס כל שם.'
+example: '**ירדן מור** ביקשה לראות לכל סוכן את שם הסוכן שמעליו בשרשרת. **מאיה אורן** צירפה את `dim_agent` לעצמה: `a` לסוכן ו-`u` ל-upline, לפי `a.upline_agent_id = u.agent_id`. בלי שני הכינויים השאילתה לא היתה יודעת לאיזו מהשורות מתייחס כל שם.'
 example_cast:
 - yarden-mor
 - maya-oren

@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
-example: '**ליהי פלד** (מהנדסת Backend) רצתה להסיר שדה מה-API של שירות העמלות. בדיקת החוזה של צוות הדאטה, שמצפה לשדה `commission_amount`, נכשלה ב-CI של הקצה האחורי, ו**רעות אלפסי** (Tech lead) עצרה את השינוי עד שיתאמו.'
+example: '**ליהי פלד** (מפתחת Backend) רצתה להסיר שדה מה-API של שירות העמלות. בדיקת החוזה של צוות הדאטה, שמצפה לשדה `commission_amount`, נכשלה ב-CI של הקצה האחורי, ו**רעות אלפסי** (Tech Lead) עצרה את השינוי עד שיתאמו.'
 example_cast:
 - reut-alfasi
 - lihi-peled

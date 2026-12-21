@@ -12,9 +12,9 @@ aliases:
 short: חלוקה קבועה של שורות למספר ידוע של דליים לפי גיבוב של עמודה, כדי לחסוך shuffle ב-join חוזר. טכניקה
   של טבלאות Spark ו-Hive, ובטבלאות Delta ב-Databricks ההמלצה היא liquid clustering.
 long: null
-example: '**מתן ברק** (מהנדס דאטה) הציע bucketing לפי `agent_id` כדי לזרז join חוזר בדוח הסוכנים. **ליאת
-  בן־דוד** (ארכיטקטית) רשמה ב-ADR שבטבלאות Delta בפרויקט לא משתמשים בו, ובמקומו בודקים liquid clustering
-  אם יתגלה צוואר בקבוק.'
+example: '**מתן ברק** (מהנדס דאטה) הציע bucketing לפי `agent_id` כדי לזרז join חוזר
+  בדוח הסוכנים. **ליאת בן־דוד** (ארכיטקטית דאטה) רשמה ב-ADR שבטבלאות Delta בפרויקט
+  לא משתמשים בו, ובמקומו בודקים liquid clustering אם יתגלה צוואר בקבוק.'
 example_cast:
 - matan-barak
 - liat-ben-david

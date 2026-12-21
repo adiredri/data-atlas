@@ -8,10 +8,7 @@ domains:
 tier: 1
 icon: null
 aliases:
-- pull request
 - PR
-- merge
-- ענף
 - git_branch
 short: branch הוא קו עבודה נפרד, commit הוא נקודת שמירה, ו-Pull Request הוא בקשה למזג שינויים שעוברת בדיקה
   וסקירה. כך הפרויקט הזה נבנה.
@@ -25,7 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: כל שינוי בפרויקט מתחיל בענף, נשמר ב-commit, ועובר ל-`main` רק ב-Pull Request. **גלי צור** (QA) בדקה את הענף של **מתן ברק** (מהנדס דאטה) לפני המיזוג, והיא הוסיפה בדיקה אחת שחסרה לתרחיש של סוכן בלי אזור.
+example: כל שינוי בפרויקט מתחיל בענף, נשמר ב-commit, ועובר ל-`main` רק ב-Pull Request. **גלי צור** (מהנדסת QA) בדקה את הענף של **מתן ברק** (מהנדס דאטה) לפני המיזוג, והיא הוסיפה בדיקה אחת שחסרה לתרחיש של סוכן בלי אזור.
 example_cast:
 - matan-barak
 - gali-tzur

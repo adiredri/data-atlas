@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**יובל נבון** (אנליסט עסקי) לא הבין מה מייצגת העמודה `net_amount` ב-`fact_payments`. **שני אזולאי** (דאטה סטיוארד) הפנתה אותו ל-`data_dictionary.md`, שמפרט שם, סוג, משמעות ובעלים, ולא הייתה צריכה להסביר בעל פה.'
+example: '**יובל נבון** (אנליסט עסקי) לא הבין מה מייצגת העמודה `net_amount` ב-`fact_payments`. **שני אזולאי** (Data Steward) הפנתה אותו ל-`data_dictionary.md`, שמפרט שם, סוג, משמעות ובעלים, ולא הייתה צריכה להסביר בעל פה.'
 example_cast:
 - shani-azulay
 - yuval-navon

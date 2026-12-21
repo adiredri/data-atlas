@@ -3,7 +3,6 @@ thread: D6
 scope: "Professional Python tooling (m62) and data quality in code (m63)"
 modules: [m62, m63]
 terms:
-  - {id: python-virtual-environment, en: Python virtual environment, he: סביבה וירטואלית בפייתון, domain: devops}
   - {id: typer, en: Typer, he: Typer, domain: languages}
   - {id: click-library, en: Click, he: Click, domain: languages}
   - {id: structlog, en: structlog, he: structlog, domain: languages}

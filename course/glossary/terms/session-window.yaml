@@ -11,7 +11,7 @@ aliases:
 short: חלון שנסגר אחרי תקופת חוסר פעילות. מתאים לקיבוץ פעולות של משתמש אחד לביקור אחד.
 long: null
 lessons:
-- m35-l1
+- m14-l4
 see:
 - tumbling-window
 - watermark

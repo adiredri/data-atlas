@@ -13,7 +13,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
-example: '**מתן ברק** (מהנדס דאטה) מריץ `pip install -e .` פעם אחת ושינוי בקוד ב-`src/commissions_pipeline` נכנס לבדיקות המקומיות מיד. **רעות אלפסי** (Tech lead) ביקשה ממי שמצטרף לצוות להתחיל ככה, כדי שלא יתקינו מחדש אחרי כל תיקון קטן.'
+example: '**מתן ברק** (מהנדס דאטה) מריץ `pip install -e .` פעם אחת ושינוי בקוד ב-`src/commissions_pipeline` נכנס לבדיקות המקומיות מיד. **רעות אלפסי** (Tech Lead) ביקשה ממי שמצטרף לצוות להתחיל ככה, כדי שלא יתקינו מחדש אחרי כל תיקון קטן.'
 example_cast:
 - matan-barak
 - reut-alfasi

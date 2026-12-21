@@ -26,9 +26,10 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: בערב הסנכרון **מתן ברק** (מהנדס דאטה) משך נתוני סוכנים מ-600 נקודות קצה, ולקח זמן רב עם threads.
-  הוא עבר ל-`httpx.AsyncClient` עם `asyncio.gather` ומגבלה של 50 בקשות במקביל, ו-**דניאל עופר** (מהנדס
-  DevOps) ביקש להוסיף timeout לכל בקשה כדי שבקשה תקועה לא תחזיק את הריצה.
+example: בערב הסנכרון **מתן ברק** (מהנדס דאטה) משך נתוני סוכנים מ-600 נקודות קצה,
+  ולקח זמן רב עם threads. הוא עבר ל-`httpx.AsyncClient` עם `asyncio.gather` ומגבלה
+  של 50 בקשות במקביל, ו-**דניאל עופר** (DevOps/SRE) ביקש להוסיף timeout לכל בקשה כדי
+  שבקשה תקועה לא תחזיק את הריצה.
 example_cast:
 - matan-barak
 - daniel-ofer

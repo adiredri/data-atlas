@@ -24,7 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: ב-API של סיכומי העמלות עטפה **נגה ששון** (מהנדסת אנליטיקה) את החיבור למחסן בפונקציה `get_warehouse` ואת בדיקת המפתח ב-`require_key`. **גלי צור** (QA) החליפה את `get_warehouse` בבדיקות במחסן מדומה דרך `dependency_overrides`, וכך הבדיקות רצות בלי Databricks. בסקירת הקוד נקבע שכל נתיב חדש חייב להשתמש ב-`require_key`.
+example: ב-API של סיכומי העמלות עטפה **נגה ששון** (מהנדסת אנליטיקה) את החיבור למחסן בפונקציה `get_warehouse` ואת בדיקת המפתח ב-`require_key`. **גלי צור** (מהנדסת QA) החליפה את `get_warehouse` בבדיקות במחסן מדומה דרך `dependency_overrides`, וכך הבדיקות רצות בלי Databricks. בסקירת הקוד נקבע שכל נתיב חדש חייב להשתמש ב-`require_key`.
 example_cast:
 - noga-sasson
 - gali-tzur

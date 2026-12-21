@@ -8,8 +8,6 @@ domains:
 tier: 2
 icon: null
 aliases:
-- RPO
-- RTO
 - DR
 - backup
 - disaster_recovery

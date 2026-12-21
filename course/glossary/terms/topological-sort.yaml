@@ -26,9 +26,10 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**מתן ברק** (מהנדס דאטה) הוסיף משימה `dq_gate` ל-job של 20:00 והצהיר עליה `depends_on: silver_transform`.
-  **עינב להב** (Scrum master) שאלה בסנכרון הצוות מי קובע את הסדר, ומתן הסביר ש-Lakeflow מסדר את המשימות טופולוגית:
-  משימה רצה רק אחרי כל התלויות שלה, ומשימות בלי תלות הדדית רצות במקביל.'
+example: '**מתן ברק** (מהנדס דאטה) הוסיף משימה `dq_gate` ל-job של 20:00 והצהיר עליה
+  `depends_on: silver_transform`. **עינב להב** (Scrum Master) שאלה בסנכרון הצוות מי
+  קובע את הסדר, ומתן הסביר ש-Lakeflow מסדר את המשימות טופולוגית: משימה רצה רק אחרי
+  כל התלויות שלה, ומשימות בלי תלות הדדית רצות במקביל.'
 example_cast:
 - matan-barak
 - einav-lahav

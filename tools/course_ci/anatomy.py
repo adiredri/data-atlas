@@ -11,6 +11,9 @@ from .common import SCHEMA_DIR, Content
 
 _H2 = re.compile(r"^##[ \t]+(.+?)[ \t]*$")
 _FENCE = re.compile(r"^(```|~~~)")
+# The site turns a paragraph that opens with exactly this into the "explain simpler" button
+# (site/src/features/lesson/Prose.tsx); any other wording silently loses the button.
+SIMPLER = "**תסביר יותר פשוט.**"
 
 
 @lru_cache(maxsize=1)
@@ -61,6 +64,8 @@ def check(c: Content) -> None:
             c.error(
                 "anatomy", les.path, "text before the first H2 section; put it inside a section"
             )
+        if les.front.get("status") == "ready" and not re.search(rf"^{re.escape(SIMPLER)}", les.body, re.M):
+            c.error("anatomy", les.path, f"no paragraph opens with {SIMPLER}")
         for (h, text, off), s in zip(secs, spec):
             if not s["data_driven"] and len(text) < 40:
                 c.error(

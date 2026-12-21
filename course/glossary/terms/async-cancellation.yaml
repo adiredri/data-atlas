@@ -26,9 +26,10 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: ריצת סנכרון שנתקעה על שרת איטי נחתכה אחרי 30 שניות בעזרת `asyncio.timeout`, אבל החיבור למסד נשאר
-  פתוח. **דניאל עופר** (מהנדס DevOps) מצא ב-post-mortem שהקוד תפס את `CancelledError` ולא זרק אותה שוב,
-  ו-**רעות אלפסי** (ראש צוות טכני) הוסיפה את הכלל לרשימת הבדיקות של הסקירה.
+example: ריצת סנכרון שנתקעה על שרת איטי נחתכה אחרי 30 שניות בעזרת `asyncio.timeout`,
+  אבל החיבור למסד נשאר פתוח. **דניאל עופר** (DevOps/SRE) מצא ב-post-mortem שהקוד תפס
+  את `CancelledError` ולא זרק אותה שוב, ו-**רעות אלפסי** (Tech Lead) הוסיפה את הכלל
+  לרשימת הבדיקות של הסקירה.
 example_cast:
 - daniel-ofer
 - reut-alfasi

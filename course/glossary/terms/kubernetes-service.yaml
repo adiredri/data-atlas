@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**ליהי פלד** (מהנדסת Backend) הגדירה `Service` בשם `agent-portal` מול שלושת ה-Pods של הפורטל, כך ש-**ברק יוסף** (מפתח Frontend) פונה לשם אחד גם כשה-Pods מתחלפים. כשהבקשות נכשלו התברר שה-`selector` כתוב `portal-web` בעוד ה-Pods מסומנים `portal`, והתיקון נכנס בסקירת הקוד.'
+example: '**ליהי פלד** (מפתחת Backend) הגדירה `Service` בשם `agent-portal` מול שלושת ה-Pods של הפורטל, כך ש-**ברק יוסף** (מפתח Frontend) פונה לשם אחד גם כשה-Pods מתחלפים. כשהבקשות נכשלו התברר שה-`selector` כתוב `portal-web` בעוד ה-Pods מסומנים `portal`, והתיקון נכנס בסקירת הקוד.'
 example_cast:
 - lihi-peled
 - barak-yosef

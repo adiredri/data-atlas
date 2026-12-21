@@ -7,7 +7,6 @@ domains:
 tier: 1
 icon: null
 aliases:
-- orchestrator
 - תזמור
 - workflow
 short: 'ניהול הסדר, התזמון והתלויות בין משימות ב-pipeline: מה רץ, מתי, אחרי מה, ומה קורה כשמשהו נכשל.'

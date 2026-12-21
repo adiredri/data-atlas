@@ -23,7 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: 'בליטוש ה-backlog כתב **ליאור פרץ** (מנהל מוצרי דאטה) לסיפור של עמודה חדשה ב-Gold שלושה תנאים: `pytest tests/unit -q` ירוק, `ruff check` נקי, ו-`reconciliation_report` של מרץ בלי פערים. **הדס לוין** (מהנדסת דאטה) העבירה אותם ל-Claude Code, והוא המשיך לעבוד עד שכל שלושת התנאים התקיימו, במקום לעצור כשהקוד נראה לו גמור.'
+example: 'בליטוש ה-backlog כתב **ליאור פרץ** (מנהל מוצר דאטה) לסיפור של עמודה חדשה ב-Gold שלושה תנאים: `pytest tests/unit -q` ירוק, `ruff check` נקי, ו-`reconciliation_report` של מרץ בלי פערים. **הדס לוין** (מהנדסת דאטה) העבירה אותם ל-Claude Code, והוא המשיך לעבוד עד שכל שלושת התנאים התקיימו, במקום לעצור כשהקוד נראה לו גמור.'
 example_cast:
 - lior-peretz
 - hadas-levin

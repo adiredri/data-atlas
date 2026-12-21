@@ -15,13 +15,13 @@ lessons:
 - m01-l3
 see:
 - deduplication
-- exactly-once-semantics
+- exactly-once
 - idempotency
 status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
-example: שער התשלומים מבטיח שכל אירוע יישלח לפחות פעם אחת, ולכן אותו `event_id` הגיע ביום אחד פעמיים. **ליהי פלד** (מהנדסת Backend) אישרה שזו ההתנהגות המתוכננת. **מתן ברק** (מהנדס דאטה) הסביר ש-Silver משאיר שורה אחת לכל `event_id`, כך שהכפילות לא מגיעה ל-`fact_premium_collections`.
+example: שער התשלומים מבטיח שכל אירוע יישלח לפחות פעם אחת, ולכן אותו `event_id` הגיע ביום אחד פעמיים. **ליהי פלד** (מפתחת Backend) אישרה שזו ההתנהגות המתוכננת. **מתן ברק** (מהנדס דאטה) הסביר ש-Silver משאיר שורה אחת לכל `event_id`, כך שהכפילות לא מגיעה ל-`fact_premium_collections`.
 example_cast:
 - lihi-peled
 - matan-barak

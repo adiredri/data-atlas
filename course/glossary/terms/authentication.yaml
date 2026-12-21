@@ -16,7 +16,7 @@ aliases:
 short: 'בדיקה שהמשתמש הוא מי שהוא טוען שהוא, בדרך כלל בשם משתמש וסיסמה, קוד חד-פעמי או התחברות חיצונית. שונה מהרשאה, שבודקת מה מותר לו לעשות. באתר: Supabase Auth.'
 long: library/authentication.md
 lessons:
-- m45-l7
+- m10-l5
 see:
 - authorization
 - jwt
@@ -25,7 +25,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-15'
-example: '**ברק יוסף** (מהנדס Frontend) הוסיף לאתר Data Atlas כניסה עם שם משתמש וסיסמה דרך Supabase Auth. **עדי וקנין** (מהנדס אבטחה) בדק בסקירה שהסיסמה לא נשמרת בטקסט גלוי ושאחרי כניסה מוצלחת מתקבל אסימון, ורק אז נפתח מסך ההתקדמות.'
+example: '**ברק יוסף** (מפתח Frontend) הוסיף לאתר Data Atlas כניסה עם שם משתמש וסיסמה דרך Supabase Auth. **עדי וקנין** (מהנדס אבטחה) בדק בסקירה שהסיסמה לא נשמרת בטקסט גלוי ושאחרי כניסה מוצלחת מתקבל אסימון, ורק אז נפתח מסך ההתקדמות.'
 example_cast:
 - barak-yosef
 - adi-vaknin

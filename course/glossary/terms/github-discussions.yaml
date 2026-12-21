@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**עינב להב** (Scrum master) פתחה ב-Discussions שאלה לצוות: האם לשנות את שעת הסטנד-אפ. **מיכל רון** (מנהלת מוצר) הוסיפה תשובה, ואחרי שהוחלט, **עינב** פתחה issue עם בעלים ויעד לשינוי שנקבע.'
+example: '**עינב להב** (Scrum Master) פתחה ב-Discussions שאלה לצוות: האם לשנות את שעת הסטנד-אפ. **מיכל רון** (מנהלת מוצר) הוסיפה תשובה, ואחרי שהוחלט, **עינב** פתחה issue עם בעלים ויעד לשינוי שנקבע.'
 example_cast:
 - einav-lahav
 - michal-ron

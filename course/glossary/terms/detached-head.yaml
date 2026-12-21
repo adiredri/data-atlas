@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**הדס לוין** (מהנדסת דאטה) עשתה checkout ל-tag של הגרסה הקודמת כדי לבדוק איך נראה הקוד, ו-Git הודיע `detached HEAD`. היא תיקנה שם שגיאת הקלדה ושמרה commit, ו**רעות אלפסי** (Tech lead) הזכירה לה לפתוח ענף חדש לפני שהיא עוברת הלאה, אחרת ה-commit ייעלם.'
+example: '**הדס לוין** (מהנדסת דאטה) עשתה checkout ל-tag של הגרסה הקודמת כדי לבדוק איך נראה הקוד, ו-Git הודיע `detached HEAD`. היא תיקנה שם שגיאת הקלדה ושמרה commit, ו**רעות אלפסי** (Tech Lead) הזכירה לה לפתוח ענף חדש לפני שהיא עוברת הלאה, אחרת ה-commit ייעלם.'
 example_cast:
 - hadas-levin
 - reut-alfasi

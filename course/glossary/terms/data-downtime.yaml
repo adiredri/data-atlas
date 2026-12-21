@@ -6,8 +6,7 @@ domains:
 - quality
 tier: 2
 icon: null
-aliases:
-- data incident
+aliases: []
 short: פרק זמן שבו הנתונים חסרים, שגויים או לא עדכניים, והעסק לא יכול לסמוך עליהם. המדד המרכזי של data observability.
 long: null
 lessons:

@@ -19,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ברק יוסף** (מהנדס Frontend) צריך נקודת קצה קטנה ל-portal של הסוכנים שמחזירה את מצב העמלה האחרון. **דניאל עופר** (DevOps) הציע להריץ אותה כ-Azure Function עם טריגר HTTP, ולכן אין שרת שצריך לעדכן ולנטר.'
+example: '**ברק יוסף** (מפתח Frontend) צריך נקודת קצה קטנה ל-portal של הסוכנים שמחזירה את מצב העמלה האחרון. **דניאל עופר** (DevOps/SRE) הציע להריץ אותה כ-Azure Function עם טריגר HTTP, ולכן אין שרת שצריך לעדכן ולנטר.'
 example_cast:
 - barak-yosef
 - daniel-ofer
