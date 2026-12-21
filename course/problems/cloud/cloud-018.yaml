@@ -5,7 +5,7 @@ difficulty: medium
 topics:
 - finops
 - cost-optimization
-- cost-optimization
+- reserved-instances
 interview: false
 roles:
 - engineer

@@ -26,7 +26,8 @@
         "sql",
         "python",
         "design",
-        "git"
+        "git",
+        "cloud"
       ]
     },
     "title_he": {
@@ -254,6 +255,46 @@
         }
       }
     },
+    "cloud_kind": {
+      "description": "cloud: which simulator the problem uses (see course/AUTHORING-cloud.md).",
+      "enum": ["iam", "cidr", "cost", "iac", "k8s", "ci"]
+    },
+    "cloud_setup": {
+      "description": "cloud: the starting files (`files`: name, content, optional readonly and role) and the kind's inputs (requests, provider, requirements, peers, budget_usd, required_tags, require_sha_pinning).",
+      "type": "object",
+      "required": ["files"],
+      "properties": {
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "content"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "content": { "type": "string" },
+              "readonly": { "type": "boolean" },
+              "role": { "enum": ["identity", "boundary", "resource"] }
+            }
+          }
+        }
+      }
+    },
+    "cloud_checks": {
+      "description": "cloud: checks on the files the learner ends up with, graded on the final analysis (all must pass). See course/AUTHORING-cloud.md for every type.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "hint_he"],
+        "properties": {
+          "type": {
+            "enum": ["no_finding", "has_finding", "decision", "fact", "resource_attr", "file_contains"]
+          },
+          "hint_he": { "$ref": "common.schema.json#/$defs/hebrewText" }
+        }
+      }
+    },
     "python_epilogue": {
       "description": "python: code run after the learner's code, in the same namespace. It calls what the learner defined and sets `result` (for function-writing problems).",
       "type": "string"
@@ -363,6 +404,22 @@
         "required": [
           "git_setup",
           "git_checks"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "cloud"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "cloud_kind",
+          "cloud_setup",
+          "cloud_checks"
         ]
       }
     },
