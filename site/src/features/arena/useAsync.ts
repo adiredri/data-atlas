@@ -4,9 +4,9 @@ export type Async<T> = { status: 'loading' } | { status: 'failed' } | { status: 
 
 /**
  * Runs `load` whenever `key` changes and exposes the result as a value, never by setting state in the effect body:
- * a result that belongs to an older key counts as "loading".
+ * a result that belongs to an older key counts as "loading" unless `peek` already knows the data.
  */
-export function useAsync<T>(key: string, load: () => Promise<T>): Async<T> {
+export function useAsync<T>(key: string, load: () => Promise<T>, peek?: () => T | null): Async<T> {
   const [settled, setSettled] = useState<{ key: string; value?: T; failed?: boolean } | null>(null);
   useEffect(() => {
     let live = true;
@@ -20,7 +20,12 @@ export function useAsync<T>(key: string, load: () => Promise<T>): Async<T> {
     // `load` is expected to be a function of `key`
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  if (!settled || settled.key !== key) return { status: 'loading' };
+  if (!settled || settled.key !== key) {
+    // data that is already in memory (a page opened after its link was hovered) shows at once, in the first render, so a
+    // view transition's "after" picture is the page and not a skeleton
+    const known = peek?.();
+    return known ? { status: 'ready', value: known } : { status: 'loading' };
+  }
   if (settled.failed) return { status: 'failed' };
   return { status: 'ready', value: settled.value as T };
 }

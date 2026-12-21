@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import { useAnimatedNavigate } from "@/app/transition";
 import { BrandMark, Ltr, isInternalPath } from "@/ui";
 import { useAuth } from "@/platform/auth/store";
 import { AuthPanel, type AuthTab } from "./AuthPanel";
@@ -33,7 +34,7 @@ export function WelcomeView({
 }: {
   initialTab?: AuthTab;
 }) {
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const [params] = useSearchParams();
   const auth = useAuth();
   const [tab, setTab] = useState<AuthTab>(
