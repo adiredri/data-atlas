@@ -1,0 +1,28 @@
+id: base-image
+en: Base image
+he: image בסיס
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- בסיס image
+- parent image
+- base_image
+short: ה-image שבו מתחילה הבנייה (`FROM`). הוא קובע את מערכת ההפעלה, את גרסת השפה, את הגודל ואת הפגיעויות המוכרות שעוברות בירושה.
+long: null
+lessons:
+- m59-l1
+see:
+- docker-image
+- image-layer
+- image-scanning
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת אבטחה **עדי וקנין** (מהנדס אבטחה) שאל איזה Debian יושב מתחת ל-image של הפיתוח. **איתן קורן** (מהנדס פלטפורמה) ענה `python:3.11-slim-bookworm`, בכוונה ולא `3.11-slim`, כי התג הצף עלול לעבור ל-Debian 13 שבו Java 17 כבר לא זמינה. ההחלטה נרשמה כהערה בראש ה-`Dockerfile`, ויבדקו אותה שוב לפני אוקטובר 2027.
+example_cast:
+- adi-vaknin
+- eitan-koren
