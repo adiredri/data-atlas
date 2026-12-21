@@ -14,7 +14,12 @@ aliases:
 short: 'חלק אופקי של קובץ Parquet: מספר שורות (אלפים עד מיליונים) שמאוחסנות יחד לכל עמודה, עם סטטיסטיקות
   מינימום ומקסימום שמאפשרות לדלג עליה.'
 long: library/parquet-row-group.md
-lessons: []
+example: '**הדס לוין** (מהנדסת דאטה) כתבה קובץ היסטוריה ממוין לפי `pay_period` עם row groups של 500 אלף שורות. שאילתה על חודש אחד קראה 2 מתוך 36 row groups, כי הסטטיסטיקות של מינימום ומקסימום אפשרו לדלג על השאר, ו**קרן חזן** (חשבת עמלות) קיבלה את הדוח תוך שניות.'
+example_cast:
+- hadas-levin
+- keren-hazan
+lessons:
+- m37-l5
 see:
 - apache-parquet
 - data-skipping

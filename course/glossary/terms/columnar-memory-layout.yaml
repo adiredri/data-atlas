@@ -14,7 +14,12 @@ aliases:
 short: 'הדרך שבה Arrow מסדרת עמודה בזיכרון: מאגר נתונים רציף, ומאגר נפרד (validity bitmap) שמסמן אילו
   ערכים הם null, ובטקסט גם מאגר היסטים.'
 long: library/columnar-memory-layout.md
-lessons: []
+example: 'בסטנד-אפ היומי **הדס לוין** (מהנדסת דאטה) שאלה למה סכום של עמודה אחת בקובץ של 30 עמודות כל כך מהיר. **מתן ברק** (מהנדס דאטה) צייר על הלוח: כל עמודה שמורה ברצף אחד בזיכרון, ולכן סכום `net` עובר על רצף אחד ולא נוגע ב-29 העמודות האחרות.'
+example_cast:
+- hadas-levin
+- matan-barak
+lessons:
+- m37-l4
 see:
 - columnar-storage
 - memory-layout

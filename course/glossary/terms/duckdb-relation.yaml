@@ -14,7 +14,12 @@ aliases:
 short: אובייקט שמייצג שאילתה של DuckDB שעדיין לא רצה. אפשר לשרשר עליו `filter`, `aggregate` ו-`order`,
   והוא רץ רק כשמבקשים תוצאה.
 long: library/duckdb-relation.md
-lessons: []
+example: '**גיל נחום** (מפתח BI) שרשר `.filter(...).aggregate(...).order(...)` והדפיס את התוצאה, אבל קיבל תיאור של תוכנית ולא שורות, כי השאילתה לא רצה עד `fetchall()`. **נגה ששון** (מהנדסת אנליטיקה) הוסיפה שבגרסה 2.0 כל `fetchall()` מריץ אותה מחדש, ולכן שומרים את התוצאה במשתנה.'
+example_cast:
+- gil-nahum
+- noga-sasson
+lessons:
+- m37-l6
 see:
 - duckdb-python
 - lazy-evaluation

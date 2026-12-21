@@ -14,7 +14,12 @@ aliases:
 short: 'החבילה `duckdb` בפייתון: מריצה SQL אנליטי בתוך התהליך, קוראת DataFrame, טבלת Arrow ו-Polars לפי
   שם משתנה, ומחזירה תוצאה כרשימה, DataFrame או Arrow.'
 long: library/duckdb-python.md
-lessons: []
+example: '**נגה ששון** (מהנדסת אנליטיקה) כתבה במחברת `duckdb.sql("... FROM payments")` על DataFrame שכבר היה בזיכרון, ושלפה את השורה האחרונה לכל סוכן עם `QUALIFY`. **רותם אשכנזי** (FP&A) הצליחה לקרוא את השאילתה בעצמה ובאותו יום ביקשה לשנות את עמודת המיון.'
+example_cast:
+- noga-sasson
+- rotem-ashkenazi
+lessons:
+- m37-l6
 see:
 - duckdb
 - duckdb-relation

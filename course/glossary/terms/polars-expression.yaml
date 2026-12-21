@@ -14,7 +14,12 @@ aliases:
 short: 'תיאור של חישוב על עמודות ב-Polars, כמו `pl.col("net").sum()`. הוא לא מחשב כלום בעצמו: מוכנס להקשר
   כמו `select` או `agg`, ושם רץ.'
 long: library/polars-expression.md
-lessons: []
+example: 'במחברת ניסוי על נתוני `agent_commission_summary`, **נגה ששון** (מהנדסת אנליטיקה) כתבה את חישוב ה-`net` כביטוי אחד: `pl.col("gross") + pl.col("chargebacks")`. **מתן ברק** (מהנדס דאטה) הדגיש בסקירת הקוד שהביטוי לא רץ בעצמו. הוא נבנה פעם אחת, מתחבר ל-`with_columns` ול-`group_by` באותה שאילתה, ומחושב במעבר אחד על הנתונים.'
+example_cast:
+- noga-sasson
+- matan-barak
+lessons:
+- m37-l2
 see:
 - polars
 - lazy-frame

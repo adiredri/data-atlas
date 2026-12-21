@@ -14,7 +14,12 @@ aliases:
 short: אוסף של עמודות בעלות אותו אורך וסכמה אחת, שכל אחת מהן נשמרת בזיכרון בפורמט Arrow ויכולה להיות מחולקת
   ל-chunks.
 long: library/arrow-table.md
-lessons: []
+example: '**הדס לוין** (מהנדסת דאטה) העבירה ל**גיל נחום** (מפתח BI) טבלת Arrow של 2.4 מיליון שורות במקום DataFrame. הסכמה והטיפוסים נשמרו, וגיל המיר ל-pandas רק את שלוש העמודות שהדוח צריך ולא את כל הטבלה, כך שהזיכרון בדוח נשאר קטן.'
+example_cast:
+- hadas-levin
+- gil-nahum
+lessons:
+- m37-l4
 see:
 - pyarrow
 - record-batch

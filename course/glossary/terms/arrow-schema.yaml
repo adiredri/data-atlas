@@ -14,7 +14,12 @@ aliases:
 short: רשימה מסודרת של שדות (שם, טיפוס, האם מותר null) שמגדירה את מבנה הטבלה, כולל טיפוסים מדויקים כמו
   `decimal128(12, 2)` ו-`timestamp('us', tz='UTC')`.
 long: library/arrow-schema.md
-lessons: []
+example: בסקירת איכות נתונים **שני אזולאי** (דאטה סטיוארדית) ביקשה שכל קובץ שמגיע יבדק מול סכמה מפורשת. **מתן ברק** (מהנדס דאטה) הוסיף בדיקה `table.schema.equals(expected)` על `payments`, והיא תפסה קובץ שבו `net` הגיע כ-`float64` במקום `decimal128(12, 2)`.
+example_cast:
+- shani-azulay
+- matan-barak
+lessons:
+- m37-l4
 see:
 - schema
 - data-type

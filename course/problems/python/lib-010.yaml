@@ -1,0 +1,74 @@
+id: lib-010
+lang: python
+title_he: סיכום זרם של record batches
+difficulty: medium
+topics:
+- record-batch
+- pyarrow
+- out-of-core-processing
+interview: false
+roles:
+- engineer
+- platform
+python_prelude: |
+  import pyarrow as pa
+  import pyarrow.compute as pc
+
+  def batches():
+      """A single-pass stream of record batches (a generator cannot be read twice)."""
+      yield pa.RecordBatch.from_pydict({"net": [100.0, 250.0, None, 80.0]})
+      yield pa.RecordBatch.from_pydict({"net": [None, None, 40.0, 10.0]})
+      yield pa.RecordBatch.from_pydict({"net": [500.0, 20.0]})
+starter: |
+  def stream_stats(stream):
+      # stream: iterator של pa.RecordBatch עם עמודה net. אפשר לעבור עליו פעם אחת בלבד
+      ...
+python_epilogue: |
+  result = stream_stats(batches())
+prompt: 'כתבו `stream_stats(stream)` שעוברת על הזרם פעם אחת ומחזירה מילון עם `total` (סכום `net` בלי ה-`null`),
+  `rows` (מספר השורות הכולל) ו-`nulls` (כמה ערכים חסרים). אל תאחדו את הזרם לטבלה אחת: מעבדים כל batch
+  וממשיכים.'
+hints:
+- 'הזרם הוא generator: אחרי שעברתם עליו אין לו מה להחזיר. כל שלושת המדדים נצברים באותה לולאה.'
+- 'לכל batch: `pc.sum(b.column("net")).as_py()` (או `None` אם הכול חסר), `b.num_rows`, `b.column("net").null_count`.'
+- אתחלו `total = 0.0`, `rows = 0`, `nulls = 0`, ובלולאה `s = pc.sum(col).as_py()` ו-`total += s or 0.0`.
+solution: |
+  def stream_stats(stream):
+      total, rows, nulls = 0.0, 0, 0
+      for batch in stream:
+          col = batch.column("net")
+          s = pc.sum(col).as_py()
+          total += s or 0.0
+          rows += batch.num_rows
+          nulls += col.null_count
+      return {"total": total, "rows": rows, "nulls": nulls}
+expected:
+  columns:
+  - total
+  - rows
+  - nulls
+  rows:
+  - - 1000.0
+    - 10
+    - 3
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: total
+    key: 1000.0
+    col: rows
+    equals: 7
+  message_he: '`rows` צריך לספור את כל השורות, כולל אלה עם `null`. השתמשו ב-`batch.num_rows` ולא במספר
+    הערכים התקפים.'
+explanation: 'הזרם נצרך בלולאה אחת ובכל רגע מוחזק batch אחד בלבד, וזה מה שמאפשר לסכם קובץ גדול מהזיכרון.
+  שלושה מקרי קצה: batch שכולו `null` נותן `pc.sum(...) == None` (ולכן `or 0.0`), `rows` הוא `num_rows`
+  ולא מספר הערכים התקפים, ו-generator אי אפשר לקרוא פעמיים, ולכן אסור להריץ שלוש לולאות נפרדות. אותה צורה
+  (צבירה חלקית ל-batch) היא הבסיס ל-`iter_batches` של Parquet.'
+interviewer_checks: בודקים שהמועמד צובר בלולאה אחת, מטפל ב-batch ריק או כולו `null`, ולא טוען את כל הזרם
+  לזיכרון.
+lessons:
+- m37-l5
+verified: '2026-12-21'
+status: ready

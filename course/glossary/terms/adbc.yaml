@@ -14,7 +14,12 @@ aliases:
 short: תקן לחיבור למסדי נתונים שמעביר תוצאות ישירות כטבלאות Arrow, בלי להפוך אותן לשורות בדרך, בניגוד
   ל-ODBC ול-JDBC.
 long: library/adbc.md
-lessons: []
+example: '**איתן קורן** (מהנדס פלטפורמה) חיבר בדיקות CI למסד נתונים דרך ADBC, ותוצאה של 2 מיליון שורות הגיעה כטבלת Arrow ולא כ-2 מיליון tuples. בסקירת תכנון **ליאת בן־דוד** (ארכיטקטית דאטה) רשמה שהמסד חייב נהג ADBC, ואם אין, נשארים עם ODBC.'
+example_cast:
+- eitan-koren
+- liat-ben-david
+lessons:
+- m37-l6
 see:
 - apache-arrow
 - duckdb

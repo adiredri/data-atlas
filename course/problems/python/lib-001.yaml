@@ -1,0 +1,73 @@
+id: lib-001
+lang: python
+title_he: נטו לכל סוכן ב-Polars
+difficulty: easy
+topics:
+- polars-expression
+- group-by
+- 'null'
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import polars as pl
+
+  payments = pl.DataFrame({
+      "agent_id": ["A01", "A01", "A02", "A02", "A03", "A03", "A04"],
+      "pay_period": ["2026-01", "2026-02", "2026-01", "2026-02", "2026-01", "2026-02", "2026-02"],
+      "amt": [1000.0, -150.0, 500.0, -100.0, 300.0, None, None],
+  })
+starter: |
+  # payments: טבלת Polars (agent_id, pay_period, amt), חלק מהסכומים חסרים
+  result = ...
+prompt: חשבו את הסכום (`net`) של `amt` לכל סוכן. ערך חסר (`null`) אינו נספר, וסוכן שכל הערכים שלו חסרים
+  מקבל 0.0 ולא נעלם. החזירו רשימת מילונים ממוינת לפי `agent_id`, עם `agent_id` ו-`net`.
+hints:
+- '`group_by` ב-Polars אינו שומר סדר, ולכן ממיינים בסוף.'
+- '`pl.col("amt").sum()` מדלג על `null`, וסכום של עמודה שכולה `null` הוא 0.0.'
+- 'הצורה: `payments.group_by("agent_id").agg(pl.col("amt").sum().alias("net")).sort("agent_id").to_dicts()`'
+solution: |
+  result = (
+      payments.group_by("agent_id")
+      .agg(pl.col("amt").sum().alias("net"))
+      .sort("agent_id")
+      .to_dicts()
+  )
+expected:
+  columns:
+  - agent_id
+  - net
+  rows:
+  - - A01
+    - 850.0
+  - - A02
+    - 400.0
+  - - A03
+    - 300.0
+  - - A04
+    - 0.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: missing_row
+    row:
+    - A04
+    - 0.0
+  message_he: 'סוכן שכל הערכים שלו חסרים לא צריך להיעלם: הסכום שלו הוא 0.0. בדקו אם סיננתם `null` לפני
+    הקיבוץ.'
+- when:
+    type: order_only
+  message_he: הערכים נכונים אבל הסדר לא. `group_by` לא שומר סדר, ולכן ממיינים לפי `agent_id`.
+explanation: הסכום ב-Polars מדלג על `null`, וסכום של עמודה שכולה `null` הוא 0.0 (לא `null`), ולכן אין
+  צורך ב-`fill_null`. הבלבול הנפוץ הוא `drop_nulls()` על כל הטבלה, שמסיר את סוכן A04 לגמרי ושובר דוח שמצפה
+  לשורה לכל סוכן. `group_by` אינו שומר סדר (אפשר `maintain_order=True`, אבל מיון מפורש הוא הכי ברור),
+  וכך גם נראה אותו הדבר בכל הגרסאות.
+interviewer_checks: בודקים שהמועמד מבין את ההבדל בין `null` ל-NaN בסכום, לא מסנן שורות בלי סיבה, ומתייחס
+  לסדר של `group_by`.
+lessons:
+- m37-l2
+verified: '2026-12-21'
+status: ready
