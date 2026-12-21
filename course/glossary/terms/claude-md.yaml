@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רעות אלפסי** (מובילה טכנית) שומרת ב-`CLAUDE.md` של הפלטפורמה את הפקודות (`ruff`, `pytest tests/unit -q`) ואת הכללים: לא משנים לוחות זמנים ו-`dynamic_version: true` נשאר. הקובץ קצר, ובכל סשן חדש **מתן ברק** (מהנדס דאטה) מקבל סוכן שכבר יודע את הגבולות.'
+example_cast:
+- reut-alfasi
+- matan-barak

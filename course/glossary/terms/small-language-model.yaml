@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) הראה ש-10,000 פניות מסווגות על מודל קטן בדיוק של 91 אחוזים, שמספיק לתיוג ראשוני. **טלי רגב** (FinOps) חישבה שזה חוסך את רוב העלות של מודל גדול על המשימה הזו.'
+example_cast:
+- shai-cohen
+- tali-regev

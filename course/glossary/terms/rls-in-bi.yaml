@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**משה ביטון** (מנהל סוכנויות) רואה בדוח רק את הסוכנויות שלו, כי התצוגה מסננת לפי הטבלה `agency_access`. **גיל נחום** (מפתח BI) הוסיף מנהל חדש בשורת INSERT אחת, בלי לשנות את הדוח, כפי שמתואר ב-ADR 0010.'
+example_cast:
+- moshe-biton
+- gil-nahum

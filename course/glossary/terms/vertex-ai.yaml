@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) בנה טבלת מיפוי: SageMaker, Azure Machine Learning ו-Vertex AI. **ניר בן־עמי** (מנהל רכש) ביקש לצרף אותה למסמך הספקים, וזו הטבלה שמראה שאין לארגון עומסי עבודה בענן של גוגל.'
+example_cast:
+- shai-cohen
+- nir-ben-ami

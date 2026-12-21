@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רעות אלפסי** (מובילה טכנית) כתבה skill ב-`SKILL.md` לשחרור: איך כותבים שורת CHANGELOG, איך נותנים תג `platform-vX.Y.Z` ואיך מדווחים. **הדס לוין** (מהנדסת דאטה) מפעילה אותו רק כשמשחררים, והוא לא תופס מקום בהקשר בשאר הימים.'
+example_cast:
+- reut-alfasi
+- hadas-levin

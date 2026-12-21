@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**דנה מזרחי** (מדענית נתונים) העבירה את המודל מרגרסיה לוגיסטית ל-XGBoost, וה-AUC עלה מ-0.77 ל-0.81 על הנתונים הטבלאיים. **שי כהן** (מהנדס ML) קבע שזה המודל שיעלה לפריסה.'
+example_cast:
+- dana-mizrahi
+- shai-cohen

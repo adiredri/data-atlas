@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נגה ששון** (מהנדסת אנליטיקה) שולחת את דגל הסיכון מ-`chargeback_exposure` חזרה ל-CRM של **סיוון עמר** (מנהלת קשר עם סוכנויות), כך שמנהלי הקשר רואים אותו ליד כרטיס הסוכנות. הם פועלים בלי לפתוח דשבורד, והסנכרון רץ אחרי ריצת 20:00.'
+example_cast:
+- noga-sasson
+- sivan-amar

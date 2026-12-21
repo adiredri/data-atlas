@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עינב להב** (Scrum Master) כתבה בראש לוח הספרינט את רשימת הסיום: CI ירוק, `reconciliation_report` לא נפגע, ADR אם ההחלטה קשה להפוך, ושורה ב-`CHANGELOG.md` תחת `Unreleased`. **גלי צור** (מהנדסת QA) סימנה בכל PR מה חסר מהרשימה לפני שהוא נחשב גמור.'
+example_cast:
+- einav-lahav
+- gali-tzur

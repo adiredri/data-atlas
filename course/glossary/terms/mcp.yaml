@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) חיבר את Claude ל-Databricks ול-GitHub באמצעות MCP במקום שתי אינטגרציות מותאמות. **תמר גולדמן** (מנהלת הטכנולוגיה) ביקשה להבין מה קורה כשמוסיפים כלי שלישי, והוא ענה שמוסיפים עוד שרת ולא משנים את הסוכן.'
+example_cast:
+- ori-segev
+- tamar-goldman
