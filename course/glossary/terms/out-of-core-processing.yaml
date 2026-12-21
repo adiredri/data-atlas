@@ -1,0 +1,32 @@
+id: out-of-core-processing
+en: Out-of-core processing
+he: עיבוד מחוץ לזיכרון
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- out of core
+- out-of-core
+- external memory
+- עיבוד חיצוני
+- out_of_core_processing
+short: עיבוד של נתונים שגדולים מהזיכרון הפנוי, בכך שקוראים אותם בחלקים, וכותבים תוצאות ביניים לדיסק לפי
+  הצורך.
+long: library/out-of-core-processing.md
+example: '**מאיה אורן** (אנליסטית דאטה) ביקשה סיכום על קובץ אירועים של 120 גיגה, ו**מתן ברק** (מהנדס דאטה) הריץ אותו על מחשב עם 32 גיגה. הוא הסביר לה שהעיבוד הוא out-of-core: הכלי קורא חלק, מסכם וגולש לדיסק, ולכן איטי יותר מעיבוד בזיכרון אבל לא נופל. הדוח הגיע תוך שעתיים, בלי להמתין לאשכול.'
+example_cast:
+- maya-oren
+- matan-barak
+lessons:
+- m37-l3
+see:
+- spill-to-disk
+- out-of-memory
+- polars-streaming
+- duckdb
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
