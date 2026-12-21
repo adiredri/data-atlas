@@ -1,0 +1,30 @@
+id: drawer-sheet
+en: Drawer (sheet)
+he: מגירה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- drawer
+- bottom sheet
+- side sheet
+- sheet
+- גיליון תחתון
+short: פאנל שמחליק מצד המסך או מתחתיתו, בלי להסתיר את העמוד כולו. נפוץ בטלפון כתחליף לחלון מודאלי או לסרגל צד.
+long: null
+lessons:
+- m81-l1
+see:
+- modal-dialog
+- hamburger-menu
+- sidebar
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בטלפון, סרגל הצד של הפורטל הופך למגירה שנפתחת מצד ימין. **אלעד דרור** (מעצב מוצר) עיצב אותה כך שאפשר לסגור אותה גם בהחלקה, ולזה **ברק יוסף** (מפתח Frontend) הקדיש שני ימי עבודה בספרינט אחד.
+example_cast:
+- elad-dror
+- barak-yosef

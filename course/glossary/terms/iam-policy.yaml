@@ -1,0 +1,30 @@
+id: iam-policy
+en: IAM policy
+he: מדיניות הרשאות
+kind: term
+domains:
+- security
+- cloud
+tier: 2
+icon: null
+aliases:
+- iam_policy
+- policy document
+- מדיניות IAM
+- מסמך הרשאות
+short: מסמך שמגדיר אילו פעולות מותרות או אסורות לזהות, על אילו משאבים ובאילו תנאים. ב-AWS הוא JSON עם Allow ו-Deny, וב-Azure המקבילה היא הגדרת תפקיד והקצאה.
+long: null
+lessons:
+- m77-l3
+see:
+- iam
+- aws-iam
+- rbac
+- least-privilege
+- permission-boundary
+status: ready
+verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) סוקר pull request ורואה במדיניות של תפקיד הצינור `Action: "*"` על `Resource: "*"`. הוא מבקש להחליף אותה בקריאה מהקונטיינר `raw` וכתיבה ל-`lakehouse` בלבד. **איתן קורן** (מהנדס פלטפורמה) מתקן, והמדיניות המצומצמת נכנסת לפני המיזוג.'
+example_cast:
+- adi-vaknin
+- eitan-koren

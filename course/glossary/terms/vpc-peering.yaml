@@ -1,0 +1,29 @@
+id: vpc-peering
+en: VPC peering
+he: חיבור בין רשתות וירטואליות
+kind: term
+domains:
+- cloud
+- foundations
+tier: 3
+icon: null
+aliases:
+- vpc_peering
+- vnet peering
+- network peering
+- peering
+short: 'חיבור פרטי בין שתי רשתות וירטואליות, בלי מעבר דרך האינטרנט. דורש טווחי כתובות שלא חופפים, ואינו טרנזיטיבי: אם A מחובר ל-B ו-B ל-C, A עדיין לא רואה את C.'
+long: null
+lessons:
+- m77-l4
+see:
+- vpc
+- vpn-gateway
+- route-table
+- private-endpoint
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) מחבר את רשת הנתונים לרשת של צוות ה-backend, כדי שהעבודות יקראו ממסד נתונים פנימי של **עומרי קפלן** (מהנדס backend) בכתובת פרטית. הוא מגלה שרשת שלישית שמחוברת רק לרשת ה-backend עדיין אינה נגישה לעבודות, כי החיבור אינו טרנזיטיבי, ומוסיף חיבור נפרד.'
+example_cast:
+- eitan-koren
+- omri-kaplan

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ליאת בן־דוד** (ארכיטקטית דאטה) שאלה בסקירה למה Spark בחר סדר צירוף מסוים. **מתן ברק** (מהנדס דאטה) הסביר שהאופטימייזר מבוסס העלות מעריך כל תוכנית לפי סטטיסטיקות על הטבלאות, ולכן אחרי `ANALYZE TABLE` על `fact_payments` הוא בחר סדר אחר. השאילתה ירדה בכמה דקות.'
+example_cast:
+- liat-ben-david
+- matan-barak

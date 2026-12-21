@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רותם אשכנזי** ביקשה חישוב של פער בין חודשים, אבל `pay_period` נשמר כמחרוזת בפורמט `YYYY-MM`. **נגה ששון** המירה אותה לתאריך בתצוגה, ואחר כך החישוב עבד בלי טריקים של חיתוך טקסט. הם סיכמו בליטוש ה-backlog שכל שדה חדש מקבל טיפוס מתאים כבר בחוזה.'
+example_cast:
+- rotem-ashkenazi
+- noga-sasson

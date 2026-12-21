@@ -1,0 +1,28 @@
+id: dark-mode
+en: Dark mode
+he: מצב כהה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- dark theme
+- night mode
+- theme switching
+- ערכת נושא כהה
+short: ערכת צבעים כהה לממשק, שמפחיתה בהירות ומתאימה לסביבה חשוכה. דורשת בדיקת ניגודיות מחדש, כי צבעים בהירים לא תמיד נראים טוב על רקע כהה.
+long: null
+lessons:
+- m81-l3
+see:
+- design-token
+- css-variable
+- wcag
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: ב-Data Atlas אפשר לעבור בין בהיר, כהה ואוטומטי לפי המערכת. **עדי וקנין** (מהנדס אבטחה) בדק את הניגודיות בכל המסכים בשתי הערכות, ומצא שלושה צבעי טקסט שלא עברו בכהה. ממצאי הבדיקה נרשמו כסיפור תיקון בישיבת ליטוש ה-backlog והושלמו בספרינט הבא.
+example_cast:
+- adi-vaknin

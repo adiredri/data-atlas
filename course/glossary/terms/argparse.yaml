@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: 'מחולל הנתונים הסינתטיים מקבל `--num-agents` ו-`--num-policies` ו-`--output-dir` דרך argparse. **מתן ברק** הסביר ל**איתן קורן** בסטנד-אפ שאותם פרמטרים נכנסים ל-`commissions_job.yml`, כלומר 300 סוכנים ו-15,000 פוליסות בריצת ההזרעה, וכך אין צורך לגעת בקוד כדי לשנות גודל.'
+example_cast:
+- matan-barak
+- eitan-koren

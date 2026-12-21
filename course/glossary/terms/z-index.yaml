@@ -1,0 +1,29 @@
+id: z-index
+en: z-index
+he: שכבות תצוגה
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- z index
+- zindex
+- stacking order
+- z_index
+short: מאפיין CSS שקובע איזה רכיב מופיע מעל איזה כשהם חופפים. מספר גבוה מציג מעל, אבל הוא פועל רק בתוך הקשר שכבות אחד.
+long: null
+lessons:
+- m81-l3
+see:
+- stacking-context
+- popover
+- design-token
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: חלון הפירוט של הפורטל נחתך מאחורי סרגל הסינון כי לשניהם היה z-index של 10. **ברק יוסף** (מפתח Frontend) הגדיר סולם שכבות קבוע במערכת העיצוב (תוכן, סרגל, חלון צף, חלון מודאלי), ו**גלי צור** (מהנדסת בדיקות) הוסיפה בדיקה שמוודאת את הסדר. הסולם נכנס למערכת העיצוב אחרי סקירת הספרינט.
+example_cast:
+- barak-yosef
+- gali-tzur

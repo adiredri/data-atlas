@@ -1,0 +1,28 @@
+id: http-caching
+en: HTTP caching
+he: מטמון HTTP
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- cache-control
+- cache headers
+- http cache control
+- max-age
+short: שליטה במטמון דרך כותרות כמו Cache-Control, שאומרות כמה זמן אפשר לשמור תשובה ובאילו תנאים. מורידה עומס מהשרת ומזרזת טעינה.
+long: null
+lessons:
+- m81-l5
+see:
+- etag
+- browser-cache
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: תשובת רשימת התחומים משתנה פעם ביום, ולכן **עומרי קפלן** (מפתח Backend) הגדיר לה Cache-Control של שעה. דוחות עמלות אישיים לא נשמרים במטמון משותף, אחרי הערה של **עדי וקנין** (מהנדס אבטחה) שזה היה חושף נתונים בין משתמשים. ההחלטה נרשמה במסמך ה-ADR, ו**עדי וקנין** חתם עליה בסקירת התכנון.
+example_cast:
+- omri-kaplan
+- adi-vaknin

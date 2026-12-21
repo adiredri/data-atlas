@@ -1,0 +1,28 @@
+id: optimistic-ui
+en: Optimistic UI
+he: ממשק אופטימי
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- optimistic update
+- optimistic updates
+- optimistic rendering
+short: הצגת תוצאה של פעולה מיד, לפני שהשרת אישר אותה, ותיקון אם נכשלה. נותנת תחושת מהירות, ודורשת תכנון של כשל.
+long: null
+lessons:
+- m81-l2
+see:
+- toast-notification
+- fetch-api
+- ui-state
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כשמסמנים עמלה כנבדקת, הסימון מופיע מיד, ואם השרת מסרב, הוא חוזר אחורה עם הודעה. **ברק יוסף** (מפתח Frontend) כתב את זה רק לפעולות שנכשלות לעתים נדירות, ושמר דף אישור לפעולות כספיות. ההחלטה נרשמה בסקירת התכנון, ו**קרן חזן** (חשבת עמלות) אישרה את הדף האחרון.
+example_cast:
+- barak-yosef
+- keren-hazan

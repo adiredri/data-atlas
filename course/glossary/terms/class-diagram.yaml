@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: 'בסדנת דרישות צייר **יובל נבון** תרשים מחלקות עם `Agent`, `Policy` ו-`CommissionTransaction`. **עומרי קפלן** הוסיף את הקשר שחסר לו: סוכן יכול להיות upline של סוכן אחר, ומשם נולד ה-override של 10%. התרשים עבר כמו שהוא לתיעוד של מנוע העמלות.'
+example_cast:
+- yuval-navon
+- omri-kaplan

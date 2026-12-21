@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נגה ששון** (מהנדסת אנליטיקה) הציגה בסקירת הספרינט איך `agent_commission_summary` הייתה מוגדרת כ-asset שתלוי ב-`fact_commission_transactions`, ב-`fact_chargebacks` וב-`dim_agent`, ושהכלי היה גוזר לבד שצריך להריץ אותם קודם. **מתן ברק** (מהנדס דאטה) העיר שב-Lakeflow Jobs הסדר נכתב ידנית ב-`depends_on`, וההבדל הוא בעיקר מי מחזיק את הידע על התלויות.'
+example_cast:
+- noga-sasson
+- matan-barak

@@ -1,0 +1,29 @@
+id: tls-https
+en: HTTPS and TLS
+he: HTTPS ו-TLS
+kind: term
+domains:
+- software-development
+- security
+tier: 1
+icon: null
+aliases:
+- HTTPS
+- SSL
+- ssl certificate
+- הצפנת תעבורה
+short: 'HTTPS הוא HTTP מוצפן באמצעות TLS: אף אחד באמצע לא רואה ולא משנה את התוכן, והדפדפן מוודא שהאתר הוא מי שהוא אומר. נדרש לכל אתר עם כניסה.'
+long: null
+lessons:
+- m81-l5
+see:
+- reverse-proxy
+- cookie
+- web-server
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: תעודת ה-HTTPS של הפורטל מתחדשת אוטומטית אחת ל-90 יום. לפני כן היא פגה בסוף שבוע, והפורטל לא נפתח לסוכנים, ולכן **דניאל עופר** (מהנדס תשתיות ואמינות) הוסיף התראה שבועיים לפני הפקיעה. התקלה נבחנה בתחקיר, והמעקב נוסף ל-runbook ולסקירת התכנון.
+example_cast:
+- daniel-ofer

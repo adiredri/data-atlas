@@ -1,0 +1,28 @@
+id: floating-action-button
+en: Floating action button (FAB)
+he: כפתור צף
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- FAB
+- floating button
+- fab_button
+- כפתור פעולה צף
+short: כפתור עגול שמרחף מעל התוכן בפינה אחת ומציע את הפעולה הראשית. כדי שלא יסתיר תוכן כדאי לאפשר להזיז אותו.
+long: null
+lessons:
+- m81-l1
+see:
+- z-index
+- rtl
+- accessibility
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: ב-Data Atlas יש כפתור צף בפינה שבו **אדיר** מדווח על מושג חסר. הוא הסתיר פעם כפתור אחר, ולכן הוחלט שאפשר לגרור אותו, לשמור את מיקומו, ושברירת המחדל תהיה בפינה השמאלית התחתונה בעברית. ההחלטה התקבלה בסקירת הספרינט ונרשמה במערכת העיצוב.
+example_cast:
+- adir

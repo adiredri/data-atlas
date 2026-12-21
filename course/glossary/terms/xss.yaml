@@ -1,0 +1,29 @@
+id: xss
+en: Cross-site scripting (XSS)
+he: XSS
+kind: term
+domains:
+- software-development
+- security
+tier: 2
+icon: null
+aliases:
+- XSS
+- cross site scripting
+- script injection
+short: 'תקיפה שבה קוד זדוני שהוזן לאתר רץ בדפדפן של משתמש אחר. ההגנה: לקדד כל טקסט שמוצג, לא להכניס HTML גולמי, ולהוסיף מדיניות CSP.'
+long: null
+lessons:
+- m81-l5
+see:
+- csrf
+- cookie
+- same-origin-policy
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בבדיקת חדירות, שדה הערות בפורטל הציג קוד שהוזן על ידי מישהו אחר. **איתי שלום** (אנליסט אבטחת מידע) מצוות אבטחת המידע כתב דוח, ו**ברק יוסף** (מפתח Frontend) הפסיק להשתמש בהכנסת HTML גולמי והחליף אותה בטקסט מקודד. הדוח הוצג בסקירת התכנון, והתיקון נכנס לספרינט הקרוב.
+example_cast:
+- itay-shalom
+- barak-yosef

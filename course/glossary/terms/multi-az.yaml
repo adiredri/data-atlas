@@ -1,0 +1,30 @@
+id: multi-az
+en: Multi-AZ deployment
+he: פריסה רב-אזורית
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases:
+- multi-az
+- multi az
+- multi_az
+- פריסה על פני אזורי זמינות
+short: פריסה של משאב או שירות על פני שני אזורי זמינות או יותר באותו אזור, כך שכשל באתר אחד לא מפיל אותו. בדרך כלל עם העתקה סינכרונית, בלי אובדן נתונים.
+long: null
+lessons:
+- m77-l2
+see:
+- region-availability-zone
+- high-availability
+- multi-region
+- disaster-recovery
+- fault-tolerance
+status: ready
+verified: '2026-12-21'
+example: בתחקיר תקלה שואלת **ליאת בן־דוד** (ארכיטקטית נתונים) מה היה קורה אילו אתר אחד באזור נופל ב-20:00. **דניאל עופר** (SRE) מראה שבסיס הנתונים של פורטל הסוכנים רץ באזור זמינות אחד, ולכן הכתיבה הייתה נעצרת. הוא מעביר אותו לפריסה על שני אזורי זמינות עם העתקה סינכרונית, ואין בכך אובדן נתונים.
+example_cast:
+- liat-ben-david
+- daniel-ofer

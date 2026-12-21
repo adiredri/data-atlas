@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'בישיבת ועדת ממשל נתונים שאלה **שני אזולאי** (דאטה סטיוארדית) מי הבעלים של `reconciliation_report`. **עידו מלכה** (ראש תחום הדאטה) רשם אותו כנכס עם בעלים טכני, צרכן ותלויות: `fact_payments` ו-`fact_commission_transactions`. מאז כל שינוי בטבלה עובר דרך הבעלים הרשום, וצרכן כמו **קרן חזן** (חשבת עמלות) יודעת למי לפנות.'
+example_cast:
+- shani-azulay
+- ido-malka
+- keren-hazan

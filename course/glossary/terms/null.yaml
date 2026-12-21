@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**קרן חזן** שאלה כמה סוכנים עדיין פעילים. **יונתן רוזן** כתב קודם `WHERE termination_date = NULL` וקיבל אפס שורות, כי השוואה ל-NULL לא מחזירה אמת. אחרי שהחליף ב-`IS NULL` יצאו 276 סוכנים שאין להם תאריך סיום, והוא הסביר שהעמודה ריקה במכוון.'
+example_cast:
+- keren-hazan
+- yonatan-rosen

@@ -1,0 +1,92 @@
+id: lib-014
+lang: python
+title_he: התשלום האחרון לכל סוכן עם QUALIFY
+difficulty: medium
+topics:
+- qualify
+- window-function
+- duckdb-python
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  import duckdb
+
+  con = duckdb.connect()
+  con.execute("""
+      CREATE TABLE payments AS
+      SELECT * FROM (VALUES
+          (1, 'A01', '2026-01', 1000.0),
+          (2, 'A01', '2026-02', 800.0),
+          (3, 'A01', '2026-02', 900.0),
+          (4, 'A02', '2026-01', 500.0),
+          (5, 'A03', '2026-02', 300.0),
+          (6, 'A03', '2026-02', 300.0)
+      ) AS t(payment_id, agent_id, pay_period, amt)
+  """)
+starter: |
+  # הטבלה: payments(payment_id, agent_id, pay_period, amt)
+  query = """
+  SELECT * FROM payments
+  """
+python_epilogue: |
+  rel = con.sql(query)
+  cols = rel.columns
+  result = [dict(zip(cols, row)) for row in rel.fetchall()]
+prompt: 'כתבו ב-`query` שאילתה שמחזירה שורה אחת לכל סוכן: התשלום של התקופה (`pay_period`) האחרונה. בתיקו
+  על התקופה בוחרים את `amt` הגבוה, ואם עדיין תיקו, את `payment_id` הנמוך. החזירו את כל העמודות של הטבלה.
+  השתמשו ב-`QUALIFY`, בלי שאילתת משנה.'
+hints:
+- '`QUALIFY` מסנן לפי תוצאה של פונקציית חלון, אחרי `WHERE` ו-`GROUP BY`.'
+- ל-"שורה אחת בדיוק לכל סוכן" צריך `row_number()` ולא `rank()`, שנותן אותו מספר לשורות תיקו.
+- 'הצורה: `SELECT * FROM payments QUALIFY row_number() OVER (PARTITION BY agent_id ORDER BY pay_period
+  DESC, amt DESC, payment_id ASC) = 1`'
+solution: |
+  query = """
+  SELECT * FROM payments
+  QUALIFY row_number() OVER (
+      PARTITION BY agent_id
+      ORDER BY pay_period DESC, amt DESC, payment_id ASC
+  ) = 1
+  """
+expected:
+  columns:
+  - payment_id
+  - agent_id
+  - pay_period
+  - amt
+  rows:
+  - - 4
+    - A02
+    - 2026-01
+    - 500.0
+  - - 5
+    - A03
+    - 2026-02
+    - 300.0
+  - - 3
+    - A01
+    - 2026-02
+    - 900.0
+compare:
+  mode: unordered
+  ignore_column_order: true
+diagnostics:
+- when:
+    type: row_count
+    gt: 3
+  message_he: 'יותר משורה אחת לסוכן: `rank()` נותן אותו מספר לשורות תיקו. השתמשו ב-`row_number()` ובמיון
+    שובר שוויון מלא.'
+explanation: '`QUALIFY` הוא ל-פונקציות חלון מה ש-`HAVING` הוא לצבירה: הוא מסנן את התוצאה של החלון בלי
+  עטיפה בשאילתת משנה. הבחירה בין `row_number` ל-`rank` היא ההחלטה האמיתית: `rank` משאיר את כל שורות התיקו
+  (כאן שני תשלומים זהים של סוכן A03), ו-`row_number` עם שובר שוויון מלא מחזיר שורה אחת דטרמיניסטית. זו
+  שאלת ראיון קלאסית של dedupe, וב-Spark מקבילה לה `row_number` בחלון ואחריו `filter`, כי Spark אינה תומכת
+  ב-`QUALIFY`.'
+interviewer_checks: בודקים שהמועמד מבדיל בין `row_number` ל-`rank`, מגדיר שובר שוויון מלא, ויודע ש-`QUALIFY`
+  אינו קיים בכל הדיאלקטים.
+lessons:
+- m37-l6
+verified: '2026-12-21'
+status: ready

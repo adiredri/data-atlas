@@ -19,3 +19,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'ב-`check_sources.py` מחושב `run_date` ריק לפי `ZoneInfo("Asia/Jerusalem")`, ולא לפי UTC. **גלי צור** הריצה ב-00:30 שעון ישראל בדיקה ידנית וקיבלה את התאריך הנכון, ו**דניאל עופר** הסביר שבשעה כזו UTC עדיין מראה את היום הקודם והיה מחפש את הקבצים של אתמול.'
+example_cast:
+- gali-tzur
+- daniel-ofer

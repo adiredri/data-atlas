@@ -1,0 +1,28 @@
+id: cloud-native
+en: Cloud native
+he: Cloud native, מותאם לענן
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases:
+- cloud-native
+- cloud native architecture
+- ענן-נייטיב
+short: 'גישה לבניית מערכות שנולדו בענן: שירותים מנוהלים, אלסטיות, זהויות לשירות והגדרה כקוד. ההפך מהעברה כמו שהיא של מערכת ישנה (lift and shift).'
+long: null
+lessons:
+- m77-l1
+see:
+- shared-responsibility-model
+- serverless
+- infrastructure-as-code
+- cloud-computing
+status: ready
+verified: '2026-12-21'
+example: '**ליאת בן־דוד** (ארכיטקטית נתונים) מציגה בסקירת תכנון שני מסלולים לשירות הקליטה הבא: להעביר את השרת הישן כמו שהוא למכונה וירטואלית, או לבנות אותו מחדש על אחסון אובייקטים ופונקציה לכל אירוע. **תמר גולדמן** (מנהלת טכנולוגיה) שואלת מי יעדכן את מערכת ההפעלה בשלוש בלילה, ובמסלול הראשון התשובה היא "אנחנו". הצוות בוחר בבנייה מחדש לשירות החדש, ומשאיר את הישן עד שיוחלף.'
+example_cast:
+- liat-ben-david
+- tamar-goldman

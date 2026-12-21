@@ -1,0 +1,30 @@
+id: content-delivery-network
+en: Content delivery network (CDN)
+he: רשת הפצת תוכן
+kind: term
+domains:
+- cloud
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- CDN
+- content_delivery_network
+- edge cache
+- רשת להפצת תוכן
+short: רשת שרתים מבוזרת שמגישה תוכן סטטי מנקודה קרובה למשתמש. מקצרת זמן תגובה, מורידה עומס מהמקור ומפחיתה עלות יציאת נתונים.
+long: null
+lessons:
+- m77-l4
+see:
+- latency
+- egress-cost
+- load-balancer
+- api-gateway
+status: ready
+verified: '2026-12-21'
+example: '**ברק יוסף** (מהנדס frontend) מציב CDN לפני אתר הלימוד Data Atlas, כך שקבצי ה-JavaScript וה-CSS מוגשים מנקודה קרובה לגולש. **טלי רגב** (FinOps) רואה בדוח החודשי ירידה בתעבורה היוצאת מהמקור, ו**מיכל רון** (מנהלת מוצר) מדווחת שהעמוד נטען מהר יותר בנייד.'
+example_cast:
+- barak-yosef
+- tali-regev
+- michal-ron

@@ -1,0 +1,29 @@
+id: html
+en: HTML
+he: HTML
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- HyperText Markup Language
+- html5
+- markup
+short: 'שפת התיאור של מבנה עמוד אינטרנט: כותרות, פסקאות, קישורים, טפסים וכפתורים. הדפדפן הופך אותה לעץ רכיבים שאפשר לעצב ולשנות.'
+long: null
+lessons:
+- m81-l3
+see:
+- css
+- dom
+- semantic-html
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: העמוד הראשון של הפורטל הוא קובץ HTML אחד עם כותרת, טבלה וטופס. **ליהי פלד** (מפתחת Backend) בנתה אותו בשעה, כדי להראות ל**ליאור פרץ** (מנהל מוצר דאטה) שהנתונים מגיעים, ורק אחר כך **ברק יוסף** (מפתח Frontend) עיצב אותו. הדגמה כזו הוצגה בסקירת הספרינט, ומשם התקדמו לעיצוב מלא.
+example_cast:
+- lihi-peled
+- lior-peretz
+- barak-yosef

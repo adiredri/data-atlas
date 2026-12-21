@@ -1,0 +1,29 @@
+id: api-first
+en: API-first design
+he: תכנון API תחילה
+kind: term
+domains:
+- software-development
+- architecture
+tier: 3
+icon: null
+aliases:
+- API first
+- contract-first
+- design-first api
+short: גישה שבה מתכננים וכותבים את חוזה ה-API לפני המימוש, כך שצוותי חזית וצוותי שרת עובדים במקביל מול אותו מסמך.
+long: null
+lessons:
+- m81-l6
+see:
+- api-contract
+- openapi
+- staging-environment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ברבעון הקודם הפורטל נבנה בלי חוזה, והחזית חיכתה לשרת שבועיים. בפרויקט הנוכחי נכתב קובץ OpenAPI בשבוע הראשון, ו**ברק יוסף** (מפתח Frontend) בנה מול שרת מדומה בזמן ש**עומרי קפלן** (מפתח Backend) כתב את הלוגיקה. בסקירת הספרינט הצוות הציג את ההפרש, והחוזה הפך לשלב הראשון בכל סיפור.
+example_cast:
+- barak-yosef
+- omri-kaplan

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'ה-CRM לא מסר קובץ ביום שלישי. **דניאל עופר** סיפר בסטנד-אפ שמשימת התנאי `crm_delivered` ראתה את זה ודילגה על הקליטה של ה-CRM, ו-Silver ו-Gold המשיכו לרוץ כי הוגדר להם `run_if: NONE_FAILED`. **עינב להב** שאלה מה צריך לעשות, והתשובה היתה שום דבר: מקור אופציונלי חסר לא עוצר את היום, וביום הבא ההיסטוריה מתמלאת.'
+example_cast:
+- daniel-ofer
+- einav-lahav

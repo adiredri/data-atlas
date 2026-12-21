@@ -1,0 +1,30 @@
+id: block-storage
+en: Block storage
+he: אחסון בלוקים
+kind: term
+domains:
+- cloud
+- storage
+tier: 2
+icon: null
+aliases:
+- block_storage
+- block storage
+- ebs
+- managed disk
+- דיסק מנוהל
+short: 'אחסון ברמת בלוקים שמתנהג כמו דיסק קשיח וירטואלי: מהיר, עם השהיה נמוכה, ומחובר בדרך כלל למכונה אחת. מתאים לדיסק של מכונה או לבסיס נתונים.'
+long: null
+lessons:
+- m77-l5
+see:
+- object-storage
+- file-storage
+- virtual-machine
+- storage-redundancy
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (SRE) מקים מכונה וירטואלית לבסיס נתונים של כלי הניטור, וצמוד אליה דיסק בלוקים כי נדרשת השהיה נמוכה. הדיסק מחובר למכונה אחת בלבד, ולכן הוא מגדיר snapshot לילי לאחסון אובייקטים. **עדי וקנין** (מהנדס אבטחה) בודק שהדיסק מוצפן.'
+example_cast:
+- daniel-ofer
+- adi-vaknin

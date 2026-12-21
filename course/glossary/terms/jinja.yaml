@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בניסוי לשכבת ההגשה הראתה **נגה ששון** תבנית Jinja שרצה על ארבע הדרגות, Bronze, Silver, Gold ו-Platinum, ויצרה עמודת `SUM(CASE ...)` לכל דרגה. **ליאת בן־דוד** שאלה בסקירת תכנון אם זה שווה תלות בכלי חדש, ונגה ענתה שהתבנית חוסכת ארבע שורות זהות וכל דרגה חדשה תיכנס בעריכה אחת.'
+example_cast:
+- noga-sasson
+- liat-ben-david

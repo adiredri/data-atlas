@@ -21,3 +21,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) קיבלה מה-CRM שינוי בפרטי סוכן. אם הסוכן כבר קיים הוא מתעדכן, ואחרת הוא נוסף. **מתן ברק** (מהנדס דאטה) אמר שב-Delta זה נעשה ב-MERGE על `agent_id`, ושבמסדי נתונים אחרים אותה פעולה נקראת INSERT ON CONFLICT.'
+example_cast:
+- hadas-levin
+- matan-barak

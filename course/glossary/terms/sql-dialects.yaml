@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אבי טל** העביר שאילתה ממערכת הכספים ל-Databricks וקיבל שגיאה על `SELECT TOP 10`. **גיל נחום** תרגם ל-`LIMIT 10`, ושינה גם את `ISNULL` ל-`COALESCE`, כי שני המנועים מדברים SQL אבל לא באותו ניב. הם רשמו את התרגומים בדף קצר ליד הדשבורד.'
+example_cast:
+- avi-tal
+- gil-nahum

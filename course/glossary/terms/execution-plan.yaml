@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'שאילתה בדשבורד של **גיל נחום** נמשכה 40 שניות. **איתן קורן** הריץ `EXPLAIN` ומצא סריקה של 36 חודשי עסקאות, למרות שהדשבורד מבקש חודש אחד. אחרי שהסינון עבר ל-`pay_period` נחתכה הסריקה לחלק קטן, והשאילתה ירדה לשניות.'
+example_cast:
+- gil-nahum
+- eitan-koren

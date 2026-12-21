@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הציג את Redpanda כפלטפורמה שתואמת Kafka בלי JVM, שקל יותר לתפעל. **תמר גולדמן** (מנהלת טכנולוגיה) שאלה על ניסיון בארגון, והוא ענה שאין, ולכן האפשרות נרשמה בהשוואה ולא יותר.'
+example_cast:
+- eitan-koren
+- tamar-goldman
