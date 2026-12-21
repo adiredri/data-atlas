@@ -1,0 +1,71 @@
+id: py-132
+lang: python
+engine: spark
+title_he: עמלה נטו עם ערכים חסרים
+difficulty: easy
+topics:
+- spark-column-expression
+- spark-functions
+- 'null'
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  txns = spark.createDataFrame(
+      [
+          ("T1", "A-100", "New Business", 1000.0, -100.0),
+          ("T2", "A-100", "Renewal", 200.0, None),
+          ("T3", "A-200", "Override", 90.0, -700.0),
+          ("T4", "A-300", "New Business", None, -50.0),
+          ("T5", "A-200", "Renewal", 250.0, 0.0),
+      ],
+      "tx_id string, agent_id string, kind string, gross double, chargeback double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # txns מוגדר כבר
+  result = txns
+prompt: ב-`txns` יש `tx_id`, `gross` ו-`chargeback` (שלילי או `null`). החזירו `tx_id` ו-`net` = `gross
+  + chargeback`, כאשר ערך חסר נחשב 0.
+hints:
+- חיבור עם null נותן null, ולכן צריך להחליף את הערך החסר לפני החיבור.
+- F.coalesce(F.col("gross"), F.lit(0.0)) מחזיר את הראשון שאינו null.
+- 'הצורה: result = txns.select("tx_id", (F.coalesce("gross", F.lit(0.0)) + F.coalesce("chargeback", F.lit(0.0))).alias("net"))'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = txns.select(
+      "tx_id",
+      (F.coalesce("gross", F.lit(0.0)) + F.coalesce("chargeback", F.lit(0.0))).alias("net"),
+  )
+expected:
+  columns:
+  - tx_id
+  - net
+  rows:
+  - - T1
+    - 900.0
+  - - T2
+    - 200.0
+  - - T3
+    - -610.0
+  - - T4
+    - -50.0
+  - - T5
+    - 250.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: has_nulls
+  message_he: יש `null` בתוצאה. `null` בחיבור מדביק את כל הסכום, ולכן ממלאים עם `coalesce`.
+explanation: ב-Spark, כמו ב-SQL, `null + 100` הוא `null`. אם לא ממלאים, T2 ו-T4 "נעלמות" מהסכום בהמשך,
+  ואף אחד לא מקבל שגיאה.
+spark_note: 'הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. אותו כלל ב-`transform` של סיכום העמלות: `fillna`
+  לפני חישוב הנטו.'
+lessons:
+- m39-l2
+verified: '2026-12-21'
+status: ready

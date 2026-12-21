@@ -1,0 +1,63 @@
+id: py-131
+lang: python
+engine: spark
+title_he: 'סכמה מול חוזה: עמודות חסרות ומיותרות'
+difficulty: hard
+topics:
+- spark-schema
+- data-contract
+- schema-drift
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  contract = [("payment_id", "string"), ("agent_id", "string"), ("amount", "double"), ("pay_date", "date")]
+  incoming = spark.createDataFrame(
+      [("P1", "A-100", "10.0", "web")],
+      "payment_id string, agent_id string, amount string, channel string",
+  )
+starter: |
+  # contract: רשימת (שם, טיפוס). incoming: DataFrame
+  result = []
+prompt: ב-`incoming` הגיעה אצווה. ברשימה `contract` רשומות העמודות והטיפוסים שהמקור התחייב אליהם. החזירו
+  רשימת מילונים עם `column` ו-`problem`, כאשר `problem` הוא `missing` (בחוזה ולא בנתונים), `unexpected`
+  (בנתונים ולא בחוזה) או `wrong_type`. עמודות תקינות לא מופיעות.
+hints:
+- בנו מילון מ-incoming.dtypes, ואז עברו על החוזה.
+- עמודה היא missing כשהשם לא במילון, ו-wrong_type כשהשם קיים אבל הטיפוס שונה.
+- לאחר מכן עברו על incoming.columns וסמנו unexpected את מה שלא בחוזה.
+solution: |
+  actual = dict(incoming.dtypes)
+  expected_cols = dict(contract)
+  result = []
+  for name, typ in contract:
+      if name not in actual:
+          result.append({"column": name, "problem": "missing"})
+      elif actual[name] != typ:
+          result.append({"column": name, "problem": "wrong_type"})
+  for name in incoming.columns:
+      if name not in expected_cols:
+          result.append({"column": name, "problem": "unexpected"})
+expected:
+  columns:
+  - column
+  - problem
+  rows:
+  - - amount
+    - wrong_type
+  - - pay_date
+    - missing
+  - - channel
+    - unexpected
+compare:
+  mode: unordered
+explanation: 'כך עובדת בדיקת schema drift: עמודה חובה חסרה עוצרת את הריצה, ועמודה נוספת מתועדת כאזהרה.
+  ההשוואה היא על מטא־נתון בלבד, לפני שמחשבים משהו.'
+interviewer_checks: בודקים שהמועמד מפריד בין שלושת סוגי הסטיה ומחליט איזה מהם עוצר את הריצה.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Spark `dtypes` מחזיר שמות כמו `bigint` ו-`timestamp`.
+  בפלטפורמה עושה את אותה בדיקה `drift_report`.
+lessons:
+- m39-l1
+verified: '2026-12-21'
+status: ready

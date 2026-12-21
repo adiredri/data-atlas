@@ -24,7 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) הסביר בסקירת ספרינט שכל התזמון של הפרויקט יושב ב-`resources/commissions_job.yml`: ארבע משימות קליטה, Silver, Gold, תזמון ב-19:30 וב-20:00, retries והתראות. כל שינוי ב-job עובר Pull Request ו-CI לפני פריסה, ולכן **דניאל עופר** (מהנדס DevOps) יודע שמה שרץ בלילה הוא מה שנמצא ב-Git.'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר בסקירת ספרינט שכל התזמון של הפרויקט יושב ב-`resources/commissions_job.yml`: ארבע משימות קליטה, Silver, Gold, תזמון ב-19:30 וב-20:00, retries והתראות. כל שינוי ב-job עובר Pull Request ו-CI לפני פריסה, ולכן **דניאל עופר** (DevOps/SRE) יודע שמה שרץ בלילה הוא מה שנמצא ב-Git.'
 example_cast:
 - eitan-koren
 - daniel-ofer

@@ -24,7 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: הצרכן של `payment_events` קרס ב-20:40 אחרי שכתב 300 אירועים ולפני ה-commit. **דניאל עופר** (SRE) הראה בתחקיר שאחרי ההפעלה מחדש הצרכן קרא את 300 האירועים שוב, ושרק ה-MERGE של `event_id` מנע כפילות. **הדס לוין** (מהנדסת דאטה) קיבלה משימה לעבור ל-commit ידני אחרי הכתיבה, ולתעד את זה ב-runbook.
+example: הצרכן של `payment_events` קרס ב-20:40 אחרי שכתב 300 אירועים ולפני ה-commit. **דניאל עופר** (DevOps/SRE) הראה בתחקיר שאחרי ההפעלה מחדש הצרכן קרא את 300 האירועים שוב, ושרק ה-MERGE של `event_id` מנע כפילות. **הדס לוין** (מהנדסת דאטה) קיבלה משימה לעבור ל-commit ידני אחרי הכתיבה, ולתעד את זה ב-runbook.
 example_cast:
 - daniel-ofer
 - hadas-levin

@@ -813,6 +813,9 @@ def _pivot_keeps_case(df):
     expression = df.expression.copy()
     if len(names) != len(expression.expressions):
         return df
+    # plain lower-case names need no quoting, and quoting them makes sqlframe's withColumn/fillna append a duplicate
+    if all(n == n.lower() and n.isidentifier() for n in names):
+        return df
     projections = []
     for projection, name in zip(expression.expressions, names):
         inner = projection.this if isinstance(projection, exp.Alias) else projection

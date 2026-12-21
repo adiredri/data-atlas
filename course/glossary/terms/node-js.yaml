@@ -8,7 +8,7 @@ tier: 2
 icon: nodedotjs
 aliases:
 - nodejs
-short: סביבת הרצה של ג'אווה סקריפט מחוץ לדפדפן, נפוצה בשרתים ובכלי פיתוח.
+short: סביבת הרצה של JavaScript מחוץ לדפדפן, נפוצה בשרתים ובכלי פיתוח.
 long: null
 lessons: []
 see:

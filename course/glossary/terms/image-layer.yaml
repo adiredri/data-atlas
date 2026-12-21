@@ -23,7 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**הדס לוין** (מהנדסת נתונים) שינתה שורה אחת ב-`run_gold.py`, ובבנייה מחדש נבנתה רק שכבת `COPY . .` האחרונה, בעוד ההתקנה של pyspark נשארה מה-cache. בסטנד-אפ **איתן קורן** (מהנדס פלטפורמה) הסביר שזה בזכות הסדר ב-`Dockerfile`: קודם `requirements-dev.txt` ורק אחריו הקוד.'
+example: '**הדס לוין** (מהנדסת דאטה) שינתה שורה אחת ב-`run_gold.py`, ובבנייה מחדש נבנתה רק שכבת `COPY . .` האחרונה, בעוד ההתקנה של pyspark נשארה מה-cache. בסטנד-אפ **איתן קורן** (מהנדס פלטפורמה) הסביר שזה בזכות הסדר ב-`Dockerfile`: קודם `requirements-dev.txt` ורק אחריו הקוד.'
 example_cast:
 - hadas-levin
 - eitan-koren

@@ -63,5 +63,6 @@ def test_real_claim_files_cover_the_planned_threads():
     folder = REPO_ROOT / "course" / "content2" / "claims"
     counts = {p.stem: len(yaml.safe_load(p.read_text(encoding="utf8"))["terms"]) for p in folder.glob("*.yaml")}
     # the management glossary threads have exact targets (Content 2 plan, X0 item 3)
-    assert (counts["G1"], counts["G2"], counts["G3"]) == (130, 120, 110)
+    # G3 was 110; b2b-vs-b2c was later merged into the existing b2b-b2c entry
+    assert (counts["G1"], counts["G2"], counts["G3"]) == (130, 120, 109)
     assert {"B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4", "C5", "C6", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "R1", "R2", "R3", "R4", "R6", "R7"} <= set(counts)

@@ -1,0 +1,62 @@
+id: py-153
+lang: python
+engine: spark
+title_he: מפצלים רשימת תגיות
+difficulty: medium
+topics:
+- array-functions
+- spark-string-functions
+- spark-functions
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  policies = spark.createDataFrame(
+      [("POL-1", "life,vip"), ("POL-2", "health"), ("POL-3", None)],
+      "policy_id string, tags string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # policies מוגדר כבר
+  result = policies
+prompt: 'ב-`policies` יש `policy_id` ו-`tags`, מחרוזת מופרדת בפסיקים (לעתים ריקה או `null`). החזירו שורה
+  לכל `policy_id` ותגית: `policy_id`, `tag`. מדיניות בלי תגיות תופיע עם `tag` שהוא `null`.'
+hints:
+- F.split(col, ",") הופך מחרוזת למערך.
+- F.explode מוציא שורה לכל איבר, אבל משמיט את השורה כשהמערך null. יש גרסה ששומרת אותה.
+- 'הצורה: result = policies.withColumn("parts", F.split("tags", ",")).select("policy_id", F.explode_outer("parts").alias("tag"))'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = policies.withColumn("parts", F.split("tags", ",")).select("policy_id", F.explode_outer("parts").alias("tag"))
+expected:
+  columns:
+  - policy_id
+  - tag
+  rows:
+  - - POL-1
+    - life
+  - - POL-1
+    - vip
+  - - POL-2
+    - health
+  - - POL-3
+    - null
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    lt: 4
+  message_he: 'חסרה שורה: `explode` משמיט שורות עם `null`. נסו `explode_outer`.'
+explanation: '`explode` משמיט שורה כשהמערך ריק או null, ו-`explode_outer` שומר אותה עם null. ב-`explode`
+  POL-3 הייתה נעלמת בלי שום שגיאה.'
+interviewer_checks: בודקים את ההבדל בין explode ל-explode_outer.
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. `explode` מכפיל שורות, ולכן הוא יכול לנפח join
+  או צבירה שבאים אחריו.
+lessons:
+- m39-l5
+verified: '2026-12-21'
+status: ready

@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: בתחקיר תקלה **דניאל עופר** (DevOps) כתב בציר הזמן שהפריסה שנכשלה היא `a3f9c21`. **מתן ברק** (מהנדס דאטה) פתח `git show a3f9c21` וראה בדיוק איזה שינוי ב-`silver_job.py` הכניס את הבעיה, בלי לנחש לפי שם הענף.
+example: בתחקיר תקלה **דניאל עופר** (DevOps/SRE) כתב בציר הזמן שהפריסה שנכשלה היא `a3f9c21`. **מתן ברק** (מהנדס דאטה) פתח `git show a3f9c21` וראה בדיוק איזה שינוי ב-`silver_job.py` הכניס את הבעיה, בלי לנחש לפי שם הענף.
 example_cast:
 - matan-barak
 - daniel-ofer

@@ -1,0 +1,66 @@
+id: py-182
+lang: python
+engine: spark
+title_he: להקדים את הסיכום ל-join
+difficulty: medium
+topics:
+- physical-plan
+- join
+- aggregate-function
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  payments = spark.createDataFrame(
+      [("P-1", 100.0), ("P-1", 100.0), ("P-2", 50.0)], "policy_id string, amount double"
+  )
+  claims = spark.createDataFrame([("P-1", 10.0), ("P-1", 20.0)], "policy_id string, claim double")
+starter: |
+  from pyspark.sql import functions as F
+
+  # payments ו-claims מוגדרים כבר
+  result = (
+      payments.join(claims, "policy_id", "left")
+      .groupBy("policy_id")
+      .agg(F.sum("amount").alias("paid"), F.sum("claim").alias("claimed"))
+  )
+prompt: ב-`policies` יש כמה תשלומים לכל פוליסה וגם כמה תביעות. חיבור ישיר של שני הטבלאות לפוליסה מכפיל
+  שורות ומנפח את הסכומים. החזירו לכל `policy_id` את `paid` (סך התשלומים) ו-`claimed` (סך התביעות), בלי
+  ניפוח. פוליסה בלי תביעות מקבלת `0`.
+hints:
+- מסכמים כל טבלה בנפרד לפי policy_id לפני ה-join.
+- אחרי שלכל טבלה שורה אחת לפוליסה, ה-join לא מכפיל.
+- left join ואחריו coalesce עם 0.0 לתביעות.
+solution: |
+  from pyspark.sql import functions as F
+
+  paid = payments.groupBy("policy_id").agg(F.sum("amount").alias("paid"))
+  claimed = claims.groupBy("policy_id").agg(F.sum("claim").alias("claimed"))
+  result = paid.join(claimed, "policy_id", "left").select(
+      "policy_id", "paid", F.coalesce("claimed", F.lit(0.0)).alias("claimed")
+  )
+expected:
+  columns:
+  - policy_id
+  - paid
+  - claimed
+  rows:
+  - - P-1
+    - 200.0
+    - 30.0
+  - - P-2
+    - 50.0
+    - 0.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'הניפוח נקרא fan-out: שתי שורות תשלום ושתי תביעות נותנות ארבע שורות, והסכום מוכפל. סיכום
+  לפני ה-join מתקן את התוצאה וגם מקטין את מה ש-shuffle צריך להזיז. זה באג שהתוכנית לא תראה לכם, ורק בדיקת
+  סכומים תמצא.'
+spark_note: ב-Spark, סיכום חלקי לפני shuffle מקטין את הנפח. זה מופיע בתוכנית כ-HashAggregate חלקי לפני
+  ה-Exchange.
+lessons:
+- m39-l10
+verified: '2026-12-21'
+status: ready

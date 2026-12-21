@@ -1,0 +1,60 @@
+id: py-167
+lang: python
+engine: spark
+title_he: שתי שורות מקור לאותו מפתח
+difficulty: medium
+topics:
+- delta-merge-api
+- deduplication
+- window-function
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  source = spark.createDataFrame(
+      [("P-1", "active", 1), ("P-1", "lapsed", 3), ("P-1", "active", 2), ("P-2", "cancelled", 5)],
+      "policy_id string, status string, seq long",
+  )
+starter: |
+  from pyspark.sql import Window, functions as F
+
+  # source מוגדר כבר
+  result = source
+prompt: 'אצווה `source` מכילה יותר משורה אחת לחלק מהמפתחות, ו-`MERGE` היה נכשל עליה. החזירו אצווה נקייה:
+  שורה אחת לכל `policy_id`, עם ה-`seq` הגבוה ביותר. העמודות: `policy_id`, `status`, `seq`.'
+hints:
+- MERGE נכשל כשכמה שורות מקור מתאימות לאותה שורת יעד, כי לא ברור איזו לבחור.
+- row_number בחלון לפי policy_id עם orderBy יורד על seq.
+- מסננים rn = 1 ומשאירים שלוש עמודות.
+solution: |
+  from pyspark.sql import Window, functions as F
+
+  w = Window.partitionBy("policy_id").orderBy(F.col("seq").desc())
+  result = (
+      source.withColumn("rn", F.row_number().over(w))
+      .filter("rn = 1")
+      .select("policy_id", "status", "seq")
+  )
+expected:
+  columns:
+  - policy_id
+  - status
+  - seq
+  rows:
+  - - P-2
+    - cancelled
+    - 5
+  - - P-1
+    - lapsed
+    - 3
+compare:
+  mode: unordered
+diagnostics: []
+explanation: ניקוי המקור לפני `MERGE` הוא חלק מהחוזה. אם לא מנקים, הפעולה נכשלת, וזה עדיף על עדכון אקראי.
+spark_note: ב-Databricks הודעת השגיאה מציינת שכמה שורות מקור ניסו לעדכן את אותה שורת יעד. הפתרון הוא תמיד
+  dedup מפורש, ולא `dropDuplicates` שבוחר שורה כלשהי.
+lessons:
+- m39-l7
+verified: '2026-12-21'
+status: ready

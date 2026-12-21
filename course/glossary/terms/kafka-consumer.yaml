@@ -24,7 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: הצרכן של `payment_events` רץ בקבוצה `silver-payments`. כשהוסיפו מופע שני, **הדס לוין** (מהנדסת דאטה) ראתה ש-Kafka חילק ביניהם את ה-partitions, ושהמופע החדש התחיל מההתחלה כי `auto.offset.reset` היה `earliest` והקבוצה חדשה. **דניאל עופר** (SRE) ביקש להוסיף התראה על פיגור הצרכן.
+example: הצרכן של `payment_events` רץ בקבוצה `silver-payments`. כשהוסיפו מופע שני, **הדס לוין** (מהנדסת דאטה) ראתה ש-Kafka חילק ביניהם את ה-partitions, ושהמופע החדש התחיל מההתחלה כי `auto.offset.reset` היה `earliest` והקבוצה חדשה. **דניאל עופר** (DevOps/SRE) ביקש להוסיף התראה על פיגור הצרכן.
 example_cast:
 - hadas-levin
 - daniel-ofer

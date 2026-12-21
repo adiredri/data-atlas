@@ -1,0 +1,86 @@
+id: py-159
+lang: python
+engine: spark
+title_he: שינוי מחודש לחודש עם lag
+difficulty: medium
+topics:
+- window-function
+- running-total
+interview: true
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  monthly = spark.createDataFrame(
+      [
+          ("A-100", "2026-10", 300.0),
+          ("A-100", "2026-11", 500.0),
+          ("A-100", "2026-12", 450.0),
+          ("A-200", "2026-11", 40.0),
+          ("A-200", "2026-12", 10.0),
+      ],
+      "agent_id string, month string, net double",
+  )
+starter: |
+  from pyspark.sql import Window, functions as F
+
+  # monthly מוגדר כבר
+  result = monthly
+prompt: 'ב-`monthly` נטו לכל סוכן. הוסיפו `prev_net` (הנטו של החודש הקודם של אותו סוכן, ריק בחודש הראשון)
+  ו-`change` (ההפרש `net - prev_net`, ריק כשאין חודש קודם). העמודות: `agent_id`, `month`, `net`, `prev_net`,
+  `change`.'
+hints:
+- F.lag מביאה ערך משורה קודמת לפי הסדר של החלון.
+- החלון מחולק לפי סוכן וממוין לפי חודש, אחרת lag עלולה לקחת חודש של סוכן אחר.
+- חיסור עם ערך ריק נותן ריק, ולכן לא צריך when בשביל החודש הראשון.
+solution: |
+  from pyspark.sql import Window, functions as F
+
+  w = Window.partitionBy("agent_id").orderBy("month")
+  result = monthly.withColumn("prev_net", F.lag("net").over(w)).withColumn(
+      "change", F.col("net") - F.col("prev_net")
+  )
+expected:
+  columns:
+  - agent_id
+  - month
+  - net
+  - prev_net
+  - change
+  rows:
+  - - A-200
+    - 2026-11
+    - 40.0
+    - null
+    - null
+  - - A-200
+    - 2026-12
+    - 10.0
+    - 40.0
+    - -30.0
+  - - A-100
+    - 2026-10
+    - 300.0
+    - null
+    - null
+  - - A-100
+    - 2026-11
+    - 500.0
+    - 300.0
+    - 200.0
+  - - A-100
+    - 2026-12
+    - 450.0
+    - 500.0
+    - -50.0
+compare:
+  mode: unordered
+diagnostics: []
+explanation: '`lag` ו-`lead` הם הדרך להשוות שורה לשכנתה בלי self join. חשוב לדעת מה קורה בקצה: בחודש הראשון
+  אין שורה קודמת, והתוצאה ריקה, ולא אפס. אפס היה אומר "לא היה שינוי", וזה שקר.'
+spark_note: אם חסר חודש, `lag` מחזירה את החודש הקודם שקיים ולא את החודש הקלנדרי הקודם. כשזה חשוב, משלימים
+  קודם לוח חודשים מלא.
+lessons:
+- m39-l6
+verified: '2026-12-21'
+status: ready

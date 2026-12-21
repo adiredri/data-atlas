@@ -1,0 +1,30 @@
+id: unit-vs-integration-test
+en: Unit versus integration test
+he: בדיקת יחידה מול בדיקת אינטגרציה
+kind: term
+domains:
+- quality
+tier: 1
+icon: null
+aliases:
+- unit vs integration
+- test levels
+short: בדיקת יחידה בודקת פונקציה אחת על נתונים קטנים ומהירה. בדיקת אינטגרציה בודקת כמה חלקים יחד, למשל
+  כתיבה וקריאה מטבלה, ואיטית ויקרה יותר.
+long: null
+example: '**נגה ששון** (מהנדסת אנליטיקה) בדקה את לוגיקת הנטו בשלוש שורות בזיכרון, ו-**מתן ברק** (מהנדס
+  דאטה) כתב בדיקת אינטגרציה שמריצה Bronze עד Gold על נתונים מלאכותיים. ב-retrospective הסכימו שכלל חדש
+  נבדק קודם ביחידה, ורק הזרימה כולה באינטגרציה.'
+example_cast:
+- noga-sasson
+- matan-barak
+lessons:
+- m39-l9
+see:
+- unit-test
+- integration-test
+- spark-test-fixture
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'

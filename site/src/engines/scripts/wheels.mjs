@@ -1,5 +1,6 @@
-// The Spark wheel pack (ADR 0030, 0032): a few pure-Python wheels that Pyodide does not ship
-// (sqlframe, sqlglot, prettytable). The browser's CSP blocks PyPI, so the build downloads the pinned
+// Wheel packs (ADR 0030, 0032): a few pure-Python wheels that Pyodide does not ship, one pack for mini-Spark
+// (sqlframe, sqlglot, prettytable) and one for the tooling lessons (pandera, typer, structlog, tenacity,
+// pydantic-settings). The browser's CSP blocks PyPI, so the build downloads the pinned
 // files once, verifies their sha256 against assets.config.json and serves them from our own origin
 // (engines/wheels/). Used by prepare-assets.mjs and by spark/problems.test.ts.
 import { createHash } from 'node:crypto';
@@ -43,7 +44,7 @@ async function pypiUrl(file) {
  * Put the pinned wheels into `dest` (created if needed) and write `dest/index.json`.
  * Wheels come from `cacheDir` when present there (offline builds), else from PyPI. Every file is checked
  * against the pinned sha256.
- * @param {{ pyodidePackages: string[], files: Record<string,string> }} cfg  the "wheels" section of assets.config.json
+ * @param {{ pyodidePackages: string[], needs?: Record<string,string[]>, files: Record<string,string> }} cfg  the "wheels" or "tooling" section of assets.config.json
  * @param {string} dest
  * @param {{ cacheDir?: string, log?: (m: string) => void }} [opts]
  * @returns {Promise<{ files: Record<string, number>, index: object }>}
@@ -71,7 +72,7 @@ export async function prepareWheels(cfg, dest, opts = {}) {
     await writeFile(target, buf);
     sizes[file] = buf.length;
   }
-  const index = { pyodidePackages: cfg.pyodidePackages, wheels: Object.keys(cfg.files) };
+  const index = { pyodidePackages: cfg.pyodidePackages, wheels: Object.keys(cfg.files), ...(cfg.needs ? { needs: cfg.needs } : {}) };
   await writeFile(path.join(dest, 'index.json'), JSON.stringify(index));
   return { files: sizes, index };
 }

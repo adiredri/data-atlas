@@ -56,7 +56,7 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     // runs real Pyodide in Node: part of the engines workflow (npm test in src/engines), not of this jsdom run
-    exclude: ['**/node_modules/**', 'src/engines/spark/**'],
+    exclude: ['**/node_modules/**', 'src/engines/spark/**', 'src/engines/tooling/pack.test.ts'],
     css: false,
   },
 });

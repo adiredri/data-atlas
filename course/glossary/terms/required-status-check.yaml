@@ -21,7 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**איתן קורן** (מהנדס פלטפורמה) קבע שה-jobs בשם `lint` ו-`test` ב-`ci.yml` הם בדיקות נדרשות על `main`. כשה-`test` של **רעות אלפסי** (Tech lead) נכשל בגלל כיסוי 78%, GitHub חסם את כפתור המיזוג עד שתוקן.'
+example: '**איתן קורן** (מהנדס פלטפורמה) קבע שה-jobs בשם `lint` ו-`test` ב-`ci.yml` הם בדיקות נדרשות על `main`. כשה-`test` של **רעות אלפסי** (Tech Lead) נכשל בגלל כיסוי 78%, GitHub חסם את כפתור המיזוג עד שתוקן.'
 example_cast:
 - reut-alfasi
 - eitan-koren

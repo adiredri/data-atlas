@@ -1,0 +1,26 @@
+id: spark-select-expr
+en: selectExpr
+he: selectExpr
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- F.expr
+short: גרסה של `select` שמקבלת מחרוזות SQL, כמו `df.selectExpr("amount * 2 AS double_amount")`. נוחה למי
+  שמגיע מ-SQL, אבל שגיאה בשם מתגלה רק בזמן ריצה.
+long: null
+lessons:
+- m39-l2
+see:
+- spark-functions
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יונתן רוזן** (אנליסט נתונים) העתיק ביטוי `CASE` מה-SQL של הדוח ל-`selectExpr`. **מאיה אורן**
+  (אנליסטית נתונים) ביקשה בסקירה להוסיף `AS` עם שם ברור, כדי שהעמודה לא תיקרא בשם של כל הביטוי.'
+example_cast:
+- yonatan-rosen
+- maya-oren

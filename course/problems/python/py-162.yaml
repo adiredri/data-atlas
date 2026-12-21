@@ -1,0 +1,60 @@
+id: py-162
+lang: python
+engine: spark
+title_he: כתיבה שאפשר להריץ פעמיים
+difficulty: medium
+topics:
+- spark-write-mode
+- idempotency
+- partition-by-write
+interview: true
+roles:
+- engineer
+- platform
+python_prelude: |
+  import os
+  import tempfile
+
+  out_dir = os.path.join(tempfile.mkdtemp(), "summary")
+  summary = spark.createDataFrame(
+      [("A-100", "2026-11", 500.0), ("A-200", "2026-11", 40.0), ("A-100", "2026-12", 450.0)],
+      "agent_id string, pay_period string, net double",
+  )
+python_epilogue: |
+  save(summary, out_dir)
+  save(summary, out_dir)
+  result = spark.read.parquet(out_dir).groupBy("pay_period").count()
+starter: |
+  # summary ו-out_dir מוגדרים כבר
+  def save(df, path):
+      df.write.mode("append").parquet(path)
+prompt: כתבו פונקציה `save(df, path)` שכותבת את `df` כ-Parquet, מחולק לפי `pay_period`. הבדיקה קוראת לה
+  **פעמיים** עם אותם נתונים (כמו ניסיון חוזר של job), ואחר כך סופרת שורות לכל `pay_period`. בריצה חוזרת
+  לא אמורות להיווצר כפילויות.
+hints:
+- מצב append מוסיף את אותן שורות שוב בכל ריצה.
+- מצב overwrite מחליף את התוכן, ולכן ריצה חוזרת נותנת אותה תוצאה.
+- השרשרת היא df.write.mode("overwrite").partitionBy("pay_period").parquet(path).
+solution: |
+  def save(df, path):
+      df.write.mode("overwrite").partitionBy("pay_period").parquet(path)
+expected:
+  columns:
+  - pay_period
+  - count
+  rows:
+  - - 2026-12
+    - 1
+  - - 2026-11
+    - 2
+compare:
+  mode: unordered
+diagnostics: []
+explanation: ב-job שרץ בתזמון, ניסיון חוזר הוא אירוע רגיל. כתיבה ב-`append` בלי מפתח מכפילה את הנתונים,
+  וב-`overwrite` (או ב-`MERGE`) ריצה חוזרת לא משנה את התוצאה. זה מה שנקרא אידמפוטנטיות.
+spark_note: 'בטבלת Delta כתיבת `overwrite` היא קומיט אטומי: קוראים רואים או את הגרסה הישנה או את החדשה.
+  בתיקיית Parquet רגילה אין את ההבטחה הזאת.'
+lessons:
+- m39-l7
+verified: '2026-12-21'
+status: ready

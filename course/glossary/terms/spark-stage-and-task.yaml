@@ -1,0 +1,31 @@
+id: spark-stage-and-task
+en: Stage and task
+he: שלב ומשימה ב-Spark
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- stage and task
+- spark stage
+- spark task
+short: Job מתחלק לשלבים בנקודות shuffle, וכל שלב מתחלק למשימות, אחת לכל מחיצה. משימה אחת ארוכה מהשאר היא
+  סימן ל-skew.
+long: null
+example: '**הדס לוין** (מהנדסת דאטה) ראתה ב-query profile שמשימה אחת בדוח הסוכנים נמשכה הרבה יותר מהאחרות,
+  כי סוכנות אחת החזיקה את רוב השורות. בישיבת ה-daily היא הציעה לבדוק חלוקה לפי מפתח אחר לפני שמגדילים
+  משאבים.'
+example_cast:
+- hadas-levin
+lessons:
+- m39-l6
+see:
+- driver-executor
+- shuffle
+- data-skew
+- dag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

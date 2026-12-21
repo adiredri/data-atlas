@@ -8,7 +8,6 @@ terms:
   - {id: fairness-metric, en: Fairness metric, he: מדד הוגנות, domain: ml-ai}
   - {id: red-teaming, en: Red teaming, he: צוות אדום (Red Teaming), domain: security}
   - {id: ai-guardrails, en: AI guardrails, he: מעקות בטיחות ל-AI, domain: ai-architecture}
-  - {id: ml-engineer-role, en: Machine learning engineer, he: מהנדס למידת מכונה, domain: roles}
   - {id: ai-product-manager, en: AI product manager, he: מנהל מוצר AI, domain: roles}
   - {id: ai-governance-officer, en: AI governance officer, he: אחראי ממשל AI, domain: roles}
   - {id: model-lifecycle, en: Model lifecycle, he: מחזור חיי מודל, domain: ml-ai}
@@ -22,4 +21,3 @@ terms:
   - {id: high-risk-ai-system, en: High-risk AI system, he: מערכת AI בסיכון גבוה, domain: corporate-governance}
   - {id: ai-cost-management, en: AI cost management, he: ניהול עלות AI, domain: ai-architecture}
   - {id: ai-career-path, en: AI career path, he: מסלול קריירה ב-AI, domain: roles}
-  - {id: data-scientist-role, en: Data scientist role, he: תפקיד מדען נתונים, domain: roles}

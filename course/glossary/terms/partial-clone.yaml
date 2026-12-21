@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: '**גיל נחום** (מפתח BI) שכפל את מאגר הדוחות ב-VPN איטי עם `git clone --filter=blob:none`, וההורדה ירדה מדקות לשניות. **דניאל עופר** (מהנדס SRE) הזהיר שבלי חיבור לשרת לא ניתן לקרוא קבצים שעוד לא נטענו.'
+example: '**גיל נחום** (מפתח BI) שכפל את מאגר הדוחות ב-VPN איטי עם `git clone --filter=blob:none`, וההורדה ירדה מדקות לשניות. **דניאל עופר** (DevOps/SRE) הזהיר שבלי חיבור לשרת לא ניתן לקרוא קבצים שעוד לא נטענו.'
 example_cast:
 - gil-nahum
 - daniel-ofer

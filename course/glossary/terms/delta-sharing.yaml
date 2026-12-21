@@ -18,7 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: סוכנות שותפה ביקשה לקבל את `agent_leaderboard` בלי להעתיק קבצים. **ליאת בן־דוד** (ארכיטקטית נתונים) הציעה Delta Sharing, שמשתף את הטבלה ישירות, ו**רון אברהמי** (COO) אישר כשהוסכם שהשיתוף לא כולל עמודות PII.
+example: סוכנות שותפה ביקשה לקבל את `agent_leaderboard` בלי להעתיק קבצים. **ליאת בן־דוד** (ארכיטקטית דאטה) הציעה Delta Sharing, שמשתף את הטבלה ישירות, ו**רון אברהמי** (COO) אישר כשהוסכם שהשיתוף לא כולל עמודות PII.
 example_cast:
 - liat-ben-david
 - ron-avrahami

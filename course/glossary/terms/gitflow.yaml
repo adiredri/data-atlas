@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: צוות הקצה האחורי של **נדב אשל** (מנהל הנדסה) מתחזק שלוש גרסאות פעילות של ה-API, ולכן משתמש ב-GitFlow עם `develop` ו-`release`. **רעות אלפסי** (Tech lead) אמרה בסקירת התכנון שצוות הדאטה, עם גרסה אחת בייצור, מסתדר עם ענף `main` בלבד.
+example: צוות הקצה האחורי של **נדב אשל** (מנהל הנדסה) מתחזק שלוש גרסאות פעילות של ה-API, ולכן משתמש ב-GitFlow עם `develop` ו-`release`. **רעות אלפסי** (Tech Lead) אמרה בסקירת התכנון שצוות הדאטה, עם גרסה אחת בייצור, מסתדר עם ענף `main` בלבד.
 example_cast:
 - reut-alfasi
 - nadav-eshel

@@ -1,0 +1,29 @@
+id: spark-cast
+en: Column cast
+he: המרת טיפוס עמודה (cast)
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- cast
+short: פעולה שמשנה את טיפוס הערכים בעמודה, למשל `col("amount").cast("double")`. במצב ANSI ערך שאי אפשר
+  להמיר מעלה שגיאה, ו-`try_cast` מחזיר null במקומה.
+long: null
+lessons:
+- m39-l1
+see:
+- casting
+- quarantine
+- spark-schema
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ריצת הלילה נפלה על `CAST_INVALID_INPUT` בעמודה `net_payment_amount`. **דניאל
+  עופר** (DevOps/SRE) קיבל את ההתראה, ו-**מתן ברק** (מהנדס דאטה) מצא ערך `12,5` מהמקור
+  וכתב בדיקה שמעבירה שורות כאלה להסגר.
+example_cast:
+- daniel-ofer
+- matan-barak

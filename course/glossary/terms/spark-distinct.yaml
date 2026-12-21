@@ -1,0 +1,27 @@
+id: spark-distinct
+en: distinct and dropDuplicates
+he: distinct ו-dropDuplicates
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- dropDuplicates
+short: '`distinct()` משאירה שורות שונות לפי כל העמודות, ו-`dropDuplicates([מפתח])` משאירה שורה אחת לכל
+  מפתח, בלי להבטיח איזו.'
+long: null
+lessons:
+- m39-l3
+see:
+- deduplication
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שני אזולאי** (Data Steward) ראתה שסוכן אחד מופיע פעמיים ב-Bronze. **מתן
+  ברק** (מהנדס דאטה) ניקה ב-Silver עם `dropDuplicates(["agent_id"])` כמו ב-`dim_agent`,
+  והעיר שכשיש גרסאות שונות בוחרים בחלון מפורש.'
+example_cast:
+- shani-azulay
+- matan-barak

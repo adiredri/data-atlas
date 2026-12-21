@@ -1,0 +1,71 @@
+id: py-155
+lang: python
+engine: spark
+title_he: חלון של 12 חודשים אחורה
+difficulty: hard
+topics:
+- spark-date-functions
+- spark-agg
+- spark-functions
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  monthly = spark.createDataFrame(
+      [
+          ("A-100", "2025-12", 100.0),
+          ("A-100", "2026-01", 200.0),
+          ("A-100", "2026-12", 50.0),
+          ("A-200", "2025-11", 900.0),
+          ("A-200", "2026-06", 10.0),
+          ("A-300", "2025-10", 5.0),
+      ],
+      "agent_id string, pay_period string, net double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # monthly מוגדר כבר
+  result = monthly
+prompt: 'ב-`monthly` יש `agent_id`, `pay_period` (`yyyy-MM`) ו-`net`. החזירו לכל `agent_id` את `ttm_net`:
+  סכום הנטו ב-12 החודשים שמסתיימים בחודש המאוחר ביותר בכל הנתונים (כולל אותו). סוכן בלי שורות בחלון לא
+  מופיע.'
+hints:
+- 'קודם מוצאים את החודש המאוחר ביותר: monthly.agg(F.max("pay_period")).first()[0].'
+- את תחילת החלון מחשבים עם add_months של -11 ומעצבים בחזרה ל-yyyy-MM.
+- start = F.date_format(F.add_months(F.to_date(F.lit(max_period + "-01")), -11), "yyyy-MM"), ואז filter(F.col("pay_period")
+  >= start) וצבירה.
+solution: |
+  from pyspark.sql import functions as F
+
+  max_period = monthly.agg(F.max("pay_period")).first()[0]
+  start = F.date_format(F.add_months(F.to_date(F.lit(max_period + "-01")), -11), "yyyy-MM")
+  result = monthly.filter(F.col("pay_period") >= start).groupBy("agent_id").agg(F.sum("net").alias("ttm_net"))
+expected:
+  columns:
+  - agent_id
+  - ttm_net
+  rows:
+  - - A-100
+    - 250.0
+  - - A-200
+    - 10.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - A-200
+    - 910.0
+  message_he: 'החלון ארוך מדי: `2025-11` לא כלול. התחלה היא 11 חודשים לפני החודש האחרון.'
+explanation: חלון של 12 חודשים הוא החודש האחרון ו-11 שלפניו, ולא 12 אחורה. ההשוואה על מחרוזת `yyyy-MM`
+  עובדת כי הפורמט ממוין לקסיקוגרפית. כך מחושב החלון בטבלת המובילים בפלטפורמה.
+interviewer_checks: בודקים גבול של 11 לעומת 12 חודשים, ושהמועמד יודע ש-first הוא פעולה.
+spark_note: 'הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. `first()` הוא פעולה: היא מריצה עבודה ומביאה
+  ערך ל-driver, ולכן משתמשים בה רק לערך קטן.'
+lessons:
+- m39-l5
+verified: '2026-12-21'
+status: ready

@@ -19,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ליאור פרץ** (מנהל מוצר נתונים) ו**מיכל רון** (מנהלת מוצר) ניקדו שני פריטים. פריט א'': Reach 40, Impact 2, Confidence 80%, Effort 3 ולכן 21.3. פריט ב'': Reach 10, Impact 3, Confidence 50%, Effort 1, כלומר 15. פריט א'' קודם, ומיכל ביקשה לרשום את ההנחות.'
+example: '**ליאור פרץ** (מנהל מוצר דאטה) ו**מיכל רון** (מנהלת מוצר) ניקדו שני פריטים. פריט א'': Reach 40, Impact 2, Confidence 80%, Effort 3 ולכן 21.3. פריט ב'': Reach 10, Impact 3, Confidence 50%, Effort 1, כלומר 15. פריט א'' קודם, ומיכל ביקשה לרשום את ההנחות.'
 example_cast:
 - lior-peretz
 - michal-ron

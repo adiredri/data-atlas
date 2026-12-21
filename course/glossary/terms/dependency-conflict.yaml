@@ -21,7 +21,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
-example: ב-deploy הראשון ל-Databricks `seed_landing_data` נפל עם `numpy.dtype size changed`. **מתן ברק** (מהנדס דאטה) גילה שה-wheel הצהיר `numpy>=1.24`, ו-pip שדרג את numpy שכבר מותקן ב-serverless ושבר את pandas. **ליאת בן־דוד** (ארכיטקטית נתונים) תיעדה את ההחלטה להסיר את גבול הגרסה ב-ADR 0011.
+example: ב-deploy הראשון ל-Databricks `seed_landing_data` נפל עם `numpy.dtype size changed`. **מתן ברק** (מהנדס דאטה) גילה שה-wheel הצהיר `numpy>=1.24`, ו-pip שדרג את numpy שכבר מותקן ב-serverless ושבר את pandas. **ליאת בן־דוד** (ארכיטקטית דאטה) תיעדה את ההחלטה להסיר את גבול הגרסה ב-ADR 0011.
 example_cast:
 - matan-barak
 - liat-ben-david

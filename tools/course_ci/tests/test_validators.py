@@ -64,6 +64,11 @@ def test_anatomy_requires_all_ten_sections(sandbox):
     assert any("Missing" in e and "מצא את הבאג" in e for e in sandbox.errors("anatomy"))
 
 
+def test_anatomy_requires_the_simpler_marker_the_site_looks_for(sandbox):
+    sandbox.replace(LESSON, "**תסביר יותר פשוט.**", "**הסבר פשוט יותר.**")
+    assert any("תסביר יותר פשוט" in e for e in sandbox.errors("anatomy"))
+
+
 def test_anatomy_rejects_wrong_order(sandbox):
     text = sandbox.read(LESSON)
     a, b = "## מונחים", "## בתוך הקוד"
@@ -342,8 +347,8 @@ def test_python_arena_import_policy():
     assert check_imports("import json\nimport pandas as pd\nfrom numpy import array\nimport duckdb") == []
     assert check_imports("from polars import col", "import scipy.stats") == []
     assert check_imports(None, "") == []
-    wheel = check_imports("import pandera as pa")
-    assert len(wheel) == 1 and "wheel pack" in wheel[0]
+    # the self-hosted tooling wheel pack (ADR 0030) makes these importable in the browser
+    assert check_imports("import pandera.pandas as pa\nimport typer, structlog", "from tenacity import retry\nimport pydantic_settings") == []
     assert "PySpark" in check_imports("from pyspark.sql import functions as F")[0]
     assert "allowlist" in check_imports("import torch")[0]
     assert check_imports("from . import x") == []

@@ -4,19 +4,26 @@ he: תוכנית ביצוע
 kind: term
 domains:
 - processing
+- languages
 tier: 1
 icon: null
 aliases:
 - execution plan
 - explain
 - explain plan
+- execution-plan
+- תוכנית הרצה
+- תוכנית שאילתה
 short: 'הדרך שבה המנוע מחליט להריץ שאילתה: באיזה סדר לצרף, איזה אינדקס להשתמש ואילו שלבים לדלג. מציגים אותה עם EXPLAIN.'
 long: library/query-plan.md
 lessons:
 - m04-l2
+- m24-l1
+- m34-l2
 see:
 - catalyst-optimizer
 - predicate-pushdown
+- aqe
 in_project: false
 used_by_site: false
 status: ready

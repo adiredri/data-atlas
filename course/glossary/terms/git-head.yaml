@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**גיל נחום** (מפתח BI) שאל למה `git log` מראה `HEAD -> feat/dashboard`. **רעות אלפסי** (Tech lead) הסבירה שזה המצביע על המקום שהוא נמצא בו, וכשהוא יחליף ענף HEAD יזוז אתו.'
+example: '**גיל נחום** (מפתח BI) שאל למה `git log` מראה `HEAD -> feat/dashboard`. **רעות אלפסי** (Tech Lead) הסבירה שזה המצביע על המקום שהוא נמצא בו, וכשהוא יחליף ענף HEAD יזוז אתו.'
 example_cast:
 - reut-alfasi
 - gil-nahum

@@ -18,7 +18,7 @@ database, not only in the UI, because the anon key ships in the browser bundle.
    every schema change is a reviewed SQL migration.
 
 ## Decision
-**Platform.** A new Supabase project `data-atlas` (org `opsgiqhmoxesvsoleeap`, eu-central-1, free plan), separate from MyBiz.
+**Platform.** A new Supabase project `data-atlas` (org `opsgiqhmoxesvsoleeap`, eu-central-1, free plan), separate from every other project.
 Schema changes ship only as migrations in `backend/supabase/migrations/`.
 
 **Username-only auth.** GoTrue needs an email, so every account gets a *synthetic, random* alias

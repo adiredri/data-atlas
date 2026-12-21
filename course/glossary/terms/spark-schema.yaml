@@ -1,0 +1,29 @@
+id: spark-schema
+en: Spark schema
+he: סכמה ב-Spark
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- printSchema
+short: 'תיאור העמודות של DataFrame: שמות, טיפוסים והאם מותר בהן ערך חסר. Spark מכיר אותה עוד לפני שהוא
+  מריץ את החישוב, ולכן עמודה שלא קיימת נכשלת מיד.'
+long: null
+lessons:
+- m39-l1
+see:
+- struct-type
+- schema-drift
+- data-contract
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אצוות CRM הגיעה עם `amount` כטקסט. **שני אזולאי** (Data Steward) ראתה ב-`printSchema`
+  שהטיפוס הוא `string` ולא `double`, ו-**מתן ברק** (מהנדס דאטה) תיקן את ההמרה ב-Silver
+  לפני שהצוות בנה עליה דוח.
+example_cast:
+- shani-azulay
+- matan-barak

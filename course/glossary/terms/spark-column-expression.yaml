@@ -1,0 +1,27 @@
+id: spark-column-expression
+en: Column expression
+he: ביטוי עמודה ב-Spark
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- Column
+short: תיאור של חישוב על עמודה, כמו `F.col("amount") * 2`. הוא לא מחזיק נתונים ולא מחשב כלום עד שמריצים
+  פעולה על ה-DataFrame שמשתמש בו.
+long: null
+lessons:
+- m39-l2
+see:
+- spark-functions
+- dataframe
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נגה ששון** (מהנדסת אנליטיקה) שמרה את ביטוי הנטו במשתנה `net` והשתמשה בו בשני דוחות. **הדס
+  לוין** (מהנדסת דאטה) הסבירה בסקירת הקוד שזה רק תיאור של החישוב, ולכן שינוי של כלל העמלה נעשה במקום אחד.'
+example_cast:
+- noga-sasson
+- hadas-levin

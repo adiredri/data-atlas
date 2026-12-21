@@ -19,7 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**רעות אלפסי** (Tech lead) ביקשה להשתמש בקידומות `feat:` ו-`fix:` בהודעות ה-commit. **איתן קורן** (מהנדס פלטפורמה) חיבר כלי שבונה מהן את ה-CHANGELOG של כל גרסה, ואיש לא כותב אותו ביד.'
+example: '**רעות אלפסי** (Tech Lead) ביקשה להשתמש בקידומות `feat:` ו-`fix:` בהודעות ה-commit. **איתן קורן** (מהנדס פלטפורמה) חיבר כלי שבונה מהן את ה-CHANGELOG של כל גרסה, ואיש לא כותב אותו ביד.'
 example_cast:
 - reut-alfasi
 - eitan-koren

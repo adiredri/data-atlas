@@ -22,7 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
-example: 'ב-PR של שירות ה-API הוסיפה **גלי צור** (בודקת תוכנה) הערה שה-Deployment חסר `readinessProbe`, וש-`selector` מחפש `app: commissions-service` בזמן שהפוד מסומן `commissions-api`. **דניאל עופר** (DevOps/SRE) תיקן את שניהם, והסימולטור הראה 0 ממצאים ברמת `high`. רק אז המניפסט מוזג לתיקיית `deploy/`.'
+example: 'ב-PR של שירות ה-API הוסיפה **גלי צור** (מהנדסת QA) הערה שה-Deployment חסר `readinessProbe`, וש-`selector` מחפש `app: commissions-service` בזמן שהפוד מסומן `commissions-api`. **דניאל עופר** (DevOps/SRE) תיקן את שניהם, והסימולטור הראה 0 ממצאים ברמת `high`. רק אז המניפסט מוזג לתיקיית `deploy/`.'
 example_cast:
 - gali-tzur
 - daniel-ofer

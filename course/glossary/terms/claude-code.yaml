@@ -22,7 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: '**ברק יוסף** (מהנדס Frontend) פתח בטרמינל את ריפו אתר הלימוד וביקש תיקון לכפתור שלא הגיב. Claude Code קרא את `CLAUDE.md`, תיקן והריץ `npm run lint && npm run typecheck`, ו-**גלי צור** (מהנדסת QA) בדקה את ה-PR לפני המיזוג כמו כל שינוי אחר.'
+example: '**ברק יוסף** (מפתח Frontend) פתח בטרמינל את ריפו אתר הלימוד וביקש תיקון לכפתור שלא הגיב. Claude Code קרא את `CLAUDE.md`, תיקן והריץ `npm run lint && npm run typecheck`, ו-**גלי צור** (מהנדסת QA) בדקה את ה-PR לפני המיזוג כמו כל שינוי אחר.'
 example_cast:
 - barak-yosef
 - gali-tzur

@@ -12,7 +12,7 @@ aliases:
 short: שימוש במודל מאומן כדי לקבל תוצאה על קלט חדש, בניגוד לאימון. עלות והשהיית ההסקה קובעות את התמחור והחוויה.
 long: null
 lessons:
-- m13-l3
+- m16-l5
 see:
 - latency
 - model-serving

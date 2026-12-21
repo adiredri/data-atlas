@@ -1,0 +1,57 @@
+id: py-179
+lang: python
+engine: spark
+title_he: איזה מקרה נשבר בפונקציה
+difficulty: hard
+topics:
+- spark-test-fixture
+- chispa
+interview: false
+roles:
+- engineer
+- analytics_engineer
+python_prelude: |
+  cases = spark.createDataFrame(
+      [("c1", 0.10, "new", 0.10), ("c2", 0.10, "renewal", 0.05), ("c3", 0.20, None, 0.20), ("c4", 0.0, "renewal", 0.0)],
+      "case_id string, first_year_rate double, kind string, expected_rate double",
+  )
+python_epilogue: |
+  result = renewal_rate(cases).filter(F.abs(F.col("rate") - F.col("expected_rate")) > 1e-9).select("case_id").union(
+      spark.createDataFrame([("checked",)], "case_id string")
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+
+  def renewal_rate(df):
+      return df.withColumn("rate", F.col("first_year_rate") * F.lit(0.5))
+prompt: הפונקציה `renewal_rate` אמורה לתת לחידוש **חצי משיעור השנה הראשונה**. ב-`cases` יש לכל מקרה את
+  `first_year_rate`, `kind` (`new` או `renewal`) ו-`expected_rate`. תקנו את הפונקציה כך שתחזיר בדיוק את
+  המצופה, כולל `kind` ריק שנחשב `new`.
+hints:
+- F.when עם התנאי על kind == "renewal" ואחרת first_year_rate.
+- כש-kind ריק ההשוואה מחזירה ריק, ו-when עובר ל-otherwise.
+- הפונקציה מחזירה DataFrame עם עמודה בשם rate.
+solution: |
+  from pyspark.sql import functions as F
+
+
+  def renewal_rate(df):
+      rate = F.when(F.col("kind") == "renewal", F.col("first_year_rate") * 0.5).otherwise(F.col("first_year_rate"))
+      return df.withColumn("rate", rate)
+expected:
+  columns:
+  - case_id
+  rows:
+  - - checked
+compare:
+  mode: unordered
+diagnostics: []
+explanation: 'טבלת מקרים עם עמודת `expected` היא דרך קצרה לכסות קצוות: ריק, אפס, שני הסוגים. אם הבדיקה
+  נופלת, שם המקרה אומר איזה כלל נשבר.'
+spark_note: ב-pytest אותה טבלה נכתבת כ-`parametrize` או כ-DataFrame אחד, כמו כאן. השנייה מהירה יותר כי
+  היא ריצת Spark אחת.
+lessons:
+- m39-l9
+verified: '2026-12-21'
+status: ready

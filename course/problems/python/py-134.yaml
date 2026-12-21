@@ -1,0 +1,75 @@
+id: py-134
+lang: python
+engine: spark
+title_he: אותה לוגיקה עם selectExpr
+difficulty: medium
+topics:
+- spark-select-expr
+- when-otherwise
+- spark-functions
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  txns = spark.createDataFrame(
+      [
+          ("T1", "A-100", "New Business", 1000.0, -100.0),
+          ("T2", "A-100", "Renewal", 200.0, None),
+          ("T3", "A-200", "Override", 90.0, -700.0),
+          ("T4", "A-300", "New Business", None, -50.0),
+          ("T5", "A-200", "Renewal", 250.0, 0.0),
+      ],
+      "tx_id string, agent_id string, kind string, gross double, chargeback double",
+  )
+starter: |
+  # txns מוגדר כבר
+  result = txns
+prompt: 'החזירו מ-`txns` את `tx_id`, את `kind` ואת `rate` לפי סוג העסקה: `New Business` הוא `0.12`, `Renewal`
+  הוא `0.06`, `Override` הוא `0.1`. השתמשו ב-`selectExpr` עם `CASE`.'
+hints:
+- selectExpr מקבל מחרוזות SQL, ולכן אפשר לכתוב בה CASE WHEN ... END.
+- אפשר לתת שם עם AS בתוך המחרוזת.
+- 'הצורה: result = txns.selectExpr("tx_id", "kind", "CASE kind WHEN ''New Business'' THEN 0.12 WHEN ''Renewal''
+  THEN 0.06 WHEN ''Override'' THEN 0.1 END AS rate")'
+solution: |
+  result = txns.selectExpr(
+      "tx_id",
+      "kind",
+      "CASE kind WHEN 'New Business' THEN 0.12 WHEN 'Renewal' THEN 0.06 WHEN 'Override' THEN 0.1 END AS rate",
+  )
+expected:
+  columns:
+  - tx_id
+  - kind
+  - rate
+  rows:
+  - - T1
+    - New Business
+    - 0.12
+  - - T2
+    - Renewal
+    - 0.06
+  - - T3
+    - Override
+    - 0.1
+  - - T4
+    - New Business
+    - 0.12
+  - - T5
+    - Renewal
+    - 0.06
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: has_nulls
+  message_he: 'יש `null`: אחד מסוגי העסקה לא טופל ב-CASE.'
+explanation: '`selectExpr` ו-`F.expr` מאפשרים לכתוב SQL בתוך DataFrame. זה שימושי למי שמגיע מ-SQL, אבל
+  שם עמודה שגוי יתגלה רק כשהשורה רצה, ואין עזרה של IDE.'
+spark_note: הסימולציה מריצה את הקוד על DuckDB, בלי אשכול. ב-Databricks Free Edition אפשר לכתוב את אותו
+  CASE גם ב-SQL מלא.
+lessons:
+- m39-l2
+verified: '2026-12-21'
+status: ready

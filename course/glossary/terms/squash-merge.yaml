@@ -20,7 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
-example: ב-PR של **הדס לוין** (מהנדסת דאטה) היו שמונה commits של ניסוי ותיקון. **רעות אלפסי** (Tech lead) מיזגה אותו כ-squash, וב-`main` נכנס commit אחד עם הסבר ברור.
+example: ב-PR של **הדס לוין** (מהנדסת דאטה) היו שמונה commits של ניסוי ותיקון. **רעות אלפסי** (Tech Lead) מיזגה אותו כ-squash, וב-`main` נכנס commit אחד עם הסבר ברור.
 example_cast:
 - reut-alfasi
 - hadas-levin
