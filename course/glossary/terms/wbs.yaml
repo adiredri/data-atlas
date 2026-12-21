@@ -1,0 +1,23 @@
+id: wbs
+en: Work breakdown structure (WBS)
+he: פירוק עבודה (WBS)
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- work breakdown structure
+- פירוק עבודה
+short: עץ שמפרק את התוצר הכולל לחבילות עבודה קטנות שאפשר לאמוד, להקצות ולבדוק. כלל ה-100% קובע שהעץ מכסה את כל ההיקף ולא יותר.
+long: null
+lessons:
+- m57-l2
+see:
+- gantt-chart
+- critical-path
+- scope-creep
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

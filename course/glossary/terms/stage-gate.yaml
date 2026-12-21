@@ -1,0 +1,24 @@
+id: stage-gate
+en: Stage-gate process
+he: תהליך שערים
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- stage gate
+- gate review
+- שער אישור שלב
+short: חלוקת פרויקט לשלבים, ובסוף כל שלב ועדה מחליטה אם ממשיכים, עוצרים, ממתינים או חוזרים. השער הוא החלטה אמיתית, לא חותמת.
+long: null
+lessons:
+- m57-l2
+see:
+- waterfall
+- design-review
+- approval-gate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

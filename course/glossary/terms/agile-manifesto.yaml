@@ -1,0 +1,23 @@
+id: agile-manifesto
+en: Agile manifesto
+he: המניפסט האג'ילי
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- manifesto for agile software development
+- מניפסט אג'ייל
+short: ארבעה ערכים ושנים עשר עקרונות שנוסחו בפברואר 2001 על ידי שבעה עשר אנשי תוכנה. מעריכים יותר אנשים, תוכנה עובדת, שיתוף פעולה ותגובה לשינוי, בלי לבטל את מה שבצד השני.
+long: null
+lessons:
+- m57-l3
+see:
+- agile
+- scrum
+- kanban
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

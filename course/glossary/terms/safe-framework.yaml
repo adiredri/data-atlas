@@ -1,0 +1,23 @@
+id: safe-framework
+en: Scaled Agile Framework (SAFe)
+he: מסגרת SAFe
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- Scaled Agile Framework
+short: מסגרת מקיפה לארגונים גדולים, עם רכבות שחרורים אג'יליות, תכנון מחזורי משותף ושכבת ניהול תיק. הגרסה האחרונה שאומתה היא 6.0 (מרץ 2023). נחשבת לפעמים לכבדה.
+long: null
+lessons:
+- m57-l5
+see:
+- program-increment
+- less-framework
+- scrum-of-scrums
+- release-train
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
