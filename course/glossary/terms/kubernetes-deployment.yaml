@@ -1,0 +1,30 @@
+id: kubernetes-deployment
+en: Kubernetes deployment
+he: Deployment ב-Kubernetes
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- deployment
+- k8s deployment
+- kubernetes_deployment
+short: 'אובייקט שמנהל קבוצת Pods זהים לשירות שרץ ברציפות: מספר עותקים, החלפה של עותק שנפל ועדכון מדורג עם אפשרות חזרה לגרסה קודמת.'
+long: null
+lessons:
+- m59-l6
+see:
+- kubernetes
+- kubernetes-pod
+- kubernetes-service
+- rolling-deployment
+- rollback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בעדכון גרסה של פורטל הסוכנים **עומרי קפלן** (מהנדס Backend) החליף את ה-image ב-`Deployment`, ו-Kubernetes החליף את שלושת העותקים אחד אחרי השני בלי הפסקה. כשבדיקת הבריאות של הגרסה החדשה נכשלה, **דניאל עופר** (מהנדס SRE) הריץ `kubectl rollout undo` וחזר לגרסה הקודמת תוך דקה.
+example_cast:
+- omri-kaplan
+- daniel-ofer

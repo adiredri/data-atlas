@@ -21,3 +21,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ניר בן־עמי** (מנהל רכש) הכין השוואה של Confluent Cloud, ש-**איתן קורן** (מהנדס פלטפורמה) הסביר שהוא Kafka מנוהל עם Schema Registry ו-ksqlDB. **טלי רגב** (אחראית FinOps) שאלה כמה יעלה, ו-**איתן** אמר שאין לו מחיר מדויק, ולכן ההשוואה נשארה איכותית עד שיוחלט אם בכלל עוברים לזרם.'
+example_cast:
+- nir-ben-ami
+- eitan-koren
+- tali-regev

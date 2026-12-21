@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) הסביר בסנכרון עם **יובל נבון** (אנליסט עסקי) שבין Bronze ל-Silver הטרנספורמציה היא המרת טיפוסים לפי ה-data contract, ובין Silver ל-Gold היא חישוב `net_commission`. **יובל** כתב את כללי המיפוי במסמך, ו-**מתן** מימש אותם בקוד.'
+example_cast:
+- matan-barak
+- yuval-navon

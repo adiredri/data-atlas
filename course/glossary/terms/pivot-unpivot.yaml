@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-`agent_commission_summary` מקבלת כל סוכן בכל תקופה שלוש עמודות עמלה, `new_business_commission`, `renewal_commission` ו-`override_commission`, כי **נגה ששון** (מהנדסת אנליטיקה) עושה pivot על `transaction_type`. **מאיה אורן** (אנליסטית נתונים) ביקשה לצייר גרף מוערם, ו-**נגה** הפכה את שלוש העמודות בחזרה לשורות עם unpivot.
+example_cast:
+- noga-sasson
+- maya-oren

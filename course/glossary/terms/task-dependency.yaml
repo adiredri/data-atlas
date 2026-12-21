@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גלי צור** (בודקת QA) שאלה בסקירה מה קורה אם Silver מתחילה לפני שהקליטה הסתיימה. **מתן ברק** (מהנדס דאטה) הראה ב-`commissions_job.yml` שכל משימת Silver כוללת `depends_on` על ארבע הקליטות ו-`run_if: NONE_FAILED`, ולכן סדר ההרצה מוגדר בקוד.'
+example_cast:
+- gali-tzur
+- matan-barak

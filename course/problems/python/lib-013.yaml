@@ -1,0 +1,74 @@
+id: lib-013
+lang: python
+title_he: שרשרת relation של DuckDB
+difficulty: medium
+topics:
+- duckdb-relation
+- duckdb-python
+- lazy-evaluation
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import duckdb
+
+  con = duckdb.connect()
+  con.execute("""
+      CREATE TABLE payments AS
+      SELECT * FROM (VALUES
+          ('A02', 'commission', 500.0),
+          ('A01', 'commission', 1000.0),
+          ('A01', 'chargeback', -150.0),
+          ('A03', 'chargeback', -40.0),
+          ('A01', 'commission', 200.0)
+      ) AS t(agent_id, ttype, amt)
+  """)
+starter: |
+  # הגדירו rel: relation שעדיין לא רץ (בלי fetchall בתוך ההגדרה)
+  rel = ...
+python_epilogue: |
+  is_relation = isinstance(rel, duckdb.DuckDBPyRelation)
+  result = [dict(zip(("agent_id", "gross"), row), is_relation=is_relation) for row in rel.fetchall()]
+prompt: 'בנו `rel` עם ה-API של relation: מהטבלה `payments` השאירו רק `ttype = ''commission''`, חשבו `gross`
+  (סכום `amt`) לכל `agent_id`, ומיינו לפי `agent_id`. אל תקראו ל-`fetchall()` בהגדרה: הבדיקה קוראת לו
+  בעצמה.'
+hints:
+- '`con.table("payments")` מחזירה relation על הטבלה.'
+- 'שלושה שלבים בשרשרת: `.filter(...)`, `.aggregate(...)` ו-`.order(...)`, כולם מקבלים ביטוי SQL כמחרוזת.'
+- 'הצורה: `con.table("payments").filter("ttype = ''commission''").aggregate("agent_id, sum(amt) AS gross").order("agent_id")`'
+solution: |
+  rel = (
+      con.table("payments")
+      .filter("ttype = 'commission'")
+      .aggregate("agent_id, sum(amt) AS gross")
+      .order("agent_id")
+  )
+expected:
+  columns:
+  - agent_id
+  - gross
+  - is_relation
+  rows:
+  - - A01
+    - 1200.0
+    - true
+  - - A02
+    - 500.0
+    - true
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: order_only
+  message_he: הערכים נכונים אבל הסדר לא מובטח. בלי `.order("agent_id")` DuckDB לא מבטיחה סדר.
+explanation: 'relation הוא שאילתה שעוד לא רצה: כל `filter`, `aggregate` ו-`order` מוסיף שלב לתוכנית, והחישוב
+  קורה בבקשת תוצאה. אין סדר מובטח בלי `order`, וצבירה לא שומרת סדר קלט. בגרסה 2.0 relation לא שומר תוצאה
+  בין קריאות וכל `fetchall()` מריץ אותו מחדש, ולכן שומרים את התוצאה במשתנה כשצריך אותה כמה פעמים. הצורה
+  הזו נוחה לבנייה דינמית של שאילתה בקוד, כשכתיבת מחרוזת SQL שלמה לא נוחה.'
+interviewer_checks: בודקים שהמועמד מבין שה-relation עצל, מכיר את `filter`, `aggregate`, `order`, ויודע
+  שאין סדר בלי מיון מפורש.
+lessons:
+- m37-l6
+verified: '2026-12-21'
+status: ready

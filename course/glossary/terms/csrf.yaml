@@ -1,0 +1,28 @@
+id: csrf
+en: Cross-site request forgery (CSRF)
+he: CSRF
+kind: term
+domains:
+- software-development
+- security
+tier: 3
+icon: null
+aliases:
+- CSRF
+- XSRF
+- cross site request forgery
+short: תקיפה שבה אתר זדוני גורם לדפדפן של משתמש מחובר לשלוח בקשה לאתר אחר, והעוגייה נשלחת אוטומטית. מתגוננים עם SameSite ואסימון לכל טופס.
+long: null
+lessons:
+- m81-l5
+see:
+- cookie
+- xss
+- web-session
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בפורטל הוגדרה עוגיית סשן עם SameSite, ופעולות שמשנות נתונים דורשות אסימון נוסף. **עומרי קפלן** (מפתח Backend) הדגים לצוות איך קישור בדוא״ל יכול היה לאשר עמלה בשם מנהל מחובר, אילולא ההגנה. ההדגמה נערכה בסקירת התכנון, והסעיף נוסף לרשימת האבטחה של כל נקודת קצה.
+example_cast:
+- omri-kaplan

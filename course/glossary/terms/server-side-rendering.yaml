@@ -1,0 +1,28 @@
+id: server-side-rendering
+en: Server-side rendering (SSR)
+he: רינדור בצד השרת
+kind: term
+domains:
+- software-development
+- architecture
+tier: 2
+icon: null
+aliases:
+- SSR
+- server rendering
+- server-rendered pages
+short: שיטה שבה השרת בונה את ה-HTML של העמוד לפני ששולח אותו. המשתמש רואה תוכן מהר יותר, ומנועי חיפוש קוראים אותו בקלות.
+long: null
+lessons:
+- m81-l4
+see:
+- static-site-generation
+- hydration
+- single-page-application
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לדף ציבורי של הפורטל, שבו מנהלי סוכנויות מחפשים מידע לפני כניסה, נשקל SSR כדי שגוגל יראה את התוכן. **רעות אלפסי** (ראשת צוות טכני) חישבה שהעלות היא שרת שרץ כל הזמן, ובפגישת הארכיטקטורה הוחלט להשאיר את הדף כסטטי.
+example_cast:
+- reut-alfasi

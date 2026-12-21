@@ -1,0 +1,21 @@
+id: m81
+order: 44
+stage: serving
+coverage: theory
+title_he: 'בניית תוכנת אינטרנט: צד קדמי וצד אחורי'
+title_en: 'Building web software: front end and back end'
+summary: 'השפה והכללים של מי שבונה אתרים ואפליקציות: חלקי המסך והחלונות הצפים, טפסים ומסננים, CSS ונגישות, הצד הקדמי בדפדפן, הצד האחורי עם HTTP, אימות והגנות, ונתונים, חוזי API ושחרור. כולל מעבדה בפייתון ודוגמאות מהאתר ומהארגון שסביב הפלטפורמה.'
+lessons:
+- m81-l1
+- m81-l2
+- m81-l3
+- m81-l4
+- m81-l5
+- m81-l6
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 2
+  platform: 2
+  architect: 2
+  head: 1

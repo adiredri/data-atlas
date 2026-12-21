@@ -23,3 +23,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר ל-**תמר גולדמן** (מנהלת טכנולוגיה) שאם החברה תעבור ל-Azure, הדרך הטבעית לקבל זרם אירועים היא Azure Event Hubs, שתומך גם בפרוטוקול של Kafka. **ליהי פלד** (מהנדסת Backend) הוסיפה שהשער יוכל לשלוח אליו בלי שינוי בצד שלו, וההערה נרשמה ב-ADR 0004 כשיקול עתידי.'
+example_cast:
+- eitan-koren
+- tamar-goldman
+- lihi-peled

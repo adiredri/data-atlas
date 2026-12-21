@@ -1,0 +1,28 @@
+id: single-page-application
+en: Single-page application (SPA)
+he: אפליקציית עמוד יחיד
+kind: term
+domains:
+- software-development
+- architecture
+tier: 1
+icon: null
+aliases:
+- SPA
+- single page app
+- client-rendered app
+short: אתר שנטען פעם אחת ואחר כך מחליף מסכים בקוד בדפדפן, בלי לבקש עמוד חדש מהשרת. מהיר בשימוש, אבל דורש טעינה ראשונית ודאגה ל-SEO.
+long: null
+lessons:
+- m81-l4
+see:
+- server-side-rendering
+- client-side-routing
+- static-site-generation
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: 'Data Atlas הוא SPA: אחרי הכניסה הראשונה מעבר בין מודול לשיעור לא טוען עמוד מחדש, ורק מביא את התוכן מקובץ JSON. **ברק יוסף** (מפתח Frontend) הסביר בסקירת התכנון הראשונה של האתר שבגלל זה אפשר לפרוס אותו כקבצים סטטיים, בלי שרת משלו.'
+example_cast:
+- barak-yosef

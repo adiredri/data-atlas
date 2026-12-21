@@ -1,0 +1,32 @@
+id: pyarrow
+en: PyArrow
+he: PyArrow
+kind: tool
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- pyarrow lib
+- arrow python
+- pa
+- pyarrow library
+short: 'ספריית הפייתון של Apache Arrow: טבלאות, מערכים וסכמות בזיכרון בפורמט עמודתי משותף, וגם קריאה וכתיבה
+  של Parquet ופונקציות חישוב בסיסיות.'
+long: library/pyarrow.md
+example: בסקירת תכנון **ליאת בן־דוד** (ארכיטקטית דאטה) הגדירה את חוזה התשלומים כסכמת PyArrow, עם `net` כ-`decimal128(12, 2)`. **אבי טל** (בקר) שאל למה לא `float`, והיא הראתה שבסכום של 15 אלף שורות מופיעים הפרשי סנט שמסבכים את `reconciliation_report`.
+example_cast:
+- liat-ben-david
+- avi-tal
+lessons:
+- m37-l4
+see:
+- apache-arrow
+- arrow-table
+- arrow-schema
+- apache-parquet
+- pandas
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

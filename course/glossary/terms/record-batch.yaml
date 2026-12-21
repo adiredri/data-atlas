@@ -1,0 +1,31 @@
+id: record-batch
+en: Record batch
+he: Record Batch
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- recordbatch
+- pa.RecordBatch
+- record_batch
+- אצוות רשומות
+short: 'קבוצה של עמודות באורך זהה וסכמה אחת, ללא chunks: היחידה שבה Arrow מעבירה נתונים בזרם, למשל כשקוראים
+  קובץ Parquet בחלקים.'
+long: library/record-batch.md
+example: '**איתן קורן** (מהנדס פלטפורמה) סיכם קובץ של 40 גיגה בלי לטעון אותו: `iter_batches(batch_size=500_000)` החזיר record batch אחד בכל פעם, והוא צבר סכום חלקי וזרק את החלק. הזיכרון נשאר סביב 200 מגה, ו**אבי טל** (בקר) קיבל את הסכום לפני סגירת החודש.'
+example_cast:
+- eitan-koren
+- avi-tal
+lessons:
+- m37-l5
+see:
+- arrow-table
+- pyarrow
+- zero-copy
+- parquet-row-group
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

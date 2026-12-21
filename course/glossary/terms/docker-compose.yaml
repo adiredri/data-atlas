@@ -1,0 +1,30 @@
+id: docker-compose
+en: Docker Compose
+he: Docker Compose
+kind: tool
+domains:
+- devops
+tier: 2
+icon: docker
+aliases:
+- compose
+- docker compose
+- docker-compose.yml
+- docker_compose
+short: 'כלי שמתאר ומפעיל כמה קונטיינרים כאפליקציה אחת מקובץ YAML: שירותים, רשת, volumes וסדר הפעלה. מתאים לפיתוח, לבדיקות ולמארח יחיד.'
+long: null
+lessons:
+- m59-l4
+see:
+- docker
+- container
+- docker-volume
+- kubernetes
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גלי צור** (מהנדסת בדיקות) הצטרפה לצוות והריצה `docker compose -f docker/docker-compose.yml run --rm pipeline bash`. תוך דקות היא הריצה את `pytest tests/unit` עם אותם Java ו-Python שמוגדרים ל-CI, ו**עינב להב** (Scrum Master) הוסיפה לרשימת ההצטרפות של הצוות את הפקודה הזו כמשימה של היום הראשון.'
+example_cast:
+- gali-tzur
+- einav-lahav
