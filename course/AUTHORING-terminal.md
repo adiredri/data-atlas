@@ -1,6 +1,6 @@
 # Writing terminal problems and lesson widgets
 
-The mini-terminal (`site/src/engines/terminal`, ADR 0034) is a small shell that runs on a simulated Linux filesystem in the browser. It has no dependencies, loads as a lazy chunk and never touches the real machine, the network or the clock. It is built for the m58 module (command line, Linux and networks). It is **a teaching model, not Linux**: every lesson that uses it says so, and so should every new problem prompt that leans on a detail.
+The mini-terminal (`site/src/engines/terminal`, ADR 0035) is a small shell that runs on a simulated Linux filesystem in the browser. It has no dependencies, loads as a lazy chunk and never touches the real machine, the network or the clock. It is built for the m58 module (command line, Linux and networks). It is **a teaching model, not Linux**: every lesson that uses it says so, and so should every new problem prompt that leans on a detail.
 
 ## A problem file
 `course/problems/git/term-NNN.yaml`, `lang: git` (the Git arena shows them; a separate `shell` language is a possible follow-up), id `term-NNN`. In the arena the problem number is 200 + NNN. Two fields replace the Git ones (use one pair, never both):

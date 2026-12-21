@@ -1,4 +1,4 @@
-# 0034. Mini-terminal: a simulated shell on a JSON file system
+# 0035. Mini-terminal: a simulated shell on a JSON file system
 
 - **Status:** Accepted
 - **Date:** 2026-12-21
