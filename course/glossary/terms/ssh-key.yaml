@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) יצר זוג מפתחות SSH ורשם את הציבורי ב-GitHub, וכך הוא דוחף ל-main בלי להקליד סיסמה. **עדי וקנין** (מהנדס אבטחה) הזכיר שהפרטי נשאר במחשב בלבד, ושמפתח למחשב ישן מסירים כשהמחשב מוחלף.'
+example_cast:
+- adi-vaknin
+- matan-barak

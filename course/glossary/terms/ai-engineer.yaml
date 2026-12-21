@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) תכנן בסקירת תכנון עוזר שעונה לצוות התמיכה מתוך ה-runbooks, ומהנדס ה-AI בצוות חיבר אליו אחזור (RAG) ובדיקת הערכה של 40 שאלות מוכרות. **דניאל עופר** (DevOps / SRE) דרש שכל תשובה תצביע על runbook מסוים, כדי שבשיחת on-call אפשר יהיה לבדוק אותה.'
+example_cast:
+- ori-segev
+- daniel-ofer

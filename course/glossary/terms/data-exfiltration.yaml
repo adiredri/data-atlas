@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**איתי שלום** (אנליסט אבטחת מידע) ראה שאנליסט הוריד באותה שעה 20 קבצי CSV של סוכנים, והעביר את הממצא ל**יעל דיין** (CISO). יעל קבעה שהורדות גדולות מצריכות אישור, והצוות הגביל את הייצוא ל-`commissions_serving` בלבד.'
+example_cast:
+- itay-shalom
+- yael-dayan

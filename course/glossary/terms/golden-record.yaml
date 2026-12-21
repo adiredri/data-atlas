@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) איחדה את הסוכן ממערכת הפוליסות וממערכת ה-CRM לרשומה אחת ב-`agent_golden_record`. **יובל נבון** (אנליסט עסקי) הציג בסקירה שכתובת האימייל של הסוכן שונה בשתי המערכות, ושהתנגשות כזו נכנסת לטבלת `agent_master_conflicts`.'
+example_cast:
+- hadas-levin
+- yuval-navon

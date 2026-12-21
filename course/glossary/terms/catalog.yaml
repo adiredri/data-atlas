@@ -24,3 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** (אנליסטית) חיפשה ב-Unity Catalog טבלת עמלות וראתה את הנתיב המלא של `commissions_serving.agent_commission_summary` עם בעלים ותיאור. **איתן קורן** (מהנדס פלטפורמה) הסביר שהמבנה הוא catalog.schema.table, ולכן אפשר להגיע לכל טבלה בלי לשאול בצ''אט.'
+example_cast:
+- eitan-koren
+- maya-oren

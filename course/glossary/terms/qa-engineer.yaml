@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גלי צור** (QA) כתבה לשינוי בעמודות של מערכת העמלות סט בדיקות רגרסיה שמשווה את ה-CSV לפני ואחרי. הבדיקה נתפסה פער בשורה אחת, ו**עומרי קפלן** (מהנדס Backend) תיקן אותו לפני שהשינוי הגיע לסביבת הבדיקות.'
+example_cast:
+- gali-tzur
+- omri-kaplan

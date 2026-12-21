@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**סיוון עמר** (Account Executive) סגרה השבוע סוכנות חדשה, ולפני החתימה שאלה בסנכרון עם בעלי עניין באיזה שיעור עמלה תיכנס הסוכנות ואיך נראית דרגת Bronze. **משה ביטון** (מנהל סוכנויות) הראה לה את טבלת הדרגות, כדי שההבטחה ללקוח תתאים למה ש`agents.yaml` ישלם בפועל מהריצה הראשונה.'
+example_cast:
+- sivan-amar
+- moshe-biton

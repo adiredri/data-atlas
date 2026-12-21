@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עדי וקנין** (מהנדס אבטחה) הוסיף ל-pipeline של ה-PR סריקת תלויות וסודות. **איתן קורן** (מהנדס פלטפורמה) שילב אותה ב-CI, וב-PR הראשון שנסרק נמצא מפתח בדיקה שנשכח בקובץ והוחלף בהפניה לכספת.'
+example_cast:
+- adi-vaknin
+- eitan-koren

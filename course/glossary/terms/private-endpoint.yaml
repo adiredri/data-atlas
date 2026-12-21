@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**יעל דיין** (CISO) דרשה שחשבון האחסון לא יהיה נגיש מהאינטרנט. **איתן קורן** (מהנדס פלטפורמה) הציע private endpoint שנותן לו כתובת פרטית ברשת הווירטואלית, והתעבורה מ-Databricks אליו לא יוצאת החוצה.'
+example_cast:
+- eitan-koren
+- yael-dayan
