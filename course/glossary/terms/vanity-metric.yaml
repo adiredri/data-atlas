@@ -12,7 +12,8 @@ aliases:
 - מדד יהירות
 short: מדד שנראה טוב ועולה בקלות, אבל לא קושר להחלטות או לתוצאות עסקיות, כמו מספר הצפיות. מסוכן כי הוא מעודד לשפר את המספר ולא את העסק.
 long: null
-lessons: []
+lessons:
+- m72-l6
 see:
 - goodharts-law
 - north-star-metric

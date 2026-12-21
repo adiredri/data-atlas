@@ -1,0 +1,33 @@
+id: linked-list
+en: Linked list
+he: רשימה מקושרת
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- linked list
+- singly linked list
+- doubly linked list
+- רשימה מקושרת כפולה
+short: סדרה של צמתים שכל אחד מחזיק ערך והפניה לצומת הבא. הוספה ומחיקה באמצע, אחרי שכבר הגעת לצומת, עולות O(1), אבל
+  גישה לפי מיקום עולה O(n).
+long: null
+lessons:
+- m60-l6
+see:
+- python-list
+- queue-data-structure
+- hash-table
+- collections-module
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ברק יוסף** (מהנדס Frontend) בנה מטמון של החיפושים האחרונים בפורטל הסוכנים, ו-**רעות אלפסי** (Tech Lead)
+  הסבירה בסקירת הקוד שמטמון LRU משלב מילון עם רשימה מקושרת כפולה: המילון מוצא צומת ב-O(1), והרשימה מזיזה אותו לראש
+  גם ב-O(1). כשהמטמון מגיע ל-500 פריטים, הצומת האחרון נזרק.'
+example_cast:
+- barak-yosef
+- reut-alfasi

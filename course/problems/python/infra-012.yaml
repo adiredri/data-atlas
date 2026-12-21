@@ -13,6 +13,7 @@ roles:
 - platform
 python_prelude: |
   import httpx
+  import idna  # noqa: F401  (בדפדפן חבילת httpx לא טוענת את idna לבד)
 
   attempts = []
   slept = []

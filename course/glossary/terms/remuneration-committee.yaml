@@ -11,7 +11,8 @@ aliases:
 - Compensation committee
 short: ועדה של הדירקטוריון שקובעת ומפקחת על מדיניות השכר והבונוסים של בכירים. מוודאת שהתגמול מותאם לביצועים ולסיכון.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - nomination-committee
 - independent-director

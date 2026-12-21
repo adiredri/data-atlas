@@ -1,0 +1,33 @@
+id: amortized-analysis
+en: Amortized analysis
+he: ניתוח משוערך
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- amortized
+- amortized O(1)
+- amortised analysis
+- עלות משוערכת
+short: חישוב עלות ממוצעת לפעולה על פני רצף שלם של פעולות, ולא עלות של פעולה בודדת. כך `list.append` הוא O(1) משוערך,
+  אף שפעם בכמה זמן הוא מעתיק את כל הרשימה.
+long: null
+lessons:
+- m60-l1
+see:
+- time-complexity
+- python-list
+- python-dict
+- hash-table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גלי צור** (מהנדסת QA) מדדה טעינה של מיליון שורות עמלה לרשימה ושמה לב שפעולת `append` בודדת אחת לקחה
+  הרבה יותר זמן מהאחרות. **רעות אלפסי** (Tech Lead) הסבירה בסקירת הקוד שהרשימה מקצה מקום מראש, ואחת לכמה זמן מעתיקה
+  הכול לאזור גדול יותר, ולכן העלות הממוצעת לפעולה נשארת קבועה.'
+example_cast:
+- gali-tzur
+- reut-alfasi

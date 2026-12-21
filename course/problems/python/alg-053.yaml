@@ -1,0 +1,75 @@
+id: alg-053
+lang: python
+title_he: סדר הרצה לפי תלויות
+difficulty: hard
+topics:
+- topological-sort
+- dag
+- priority-queue
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import heapq
+starter: |
+  def topological_order(deps):
+      ...
+python_epilogue: |
+  pipeline = {"report": ["gold"], "gold": ["silver", "fx"], "silver": ["bronze"], "bronze": [], "fx": []}
+  cyc = {"a": ["b"], "b": ["c"], "c": ["a"]}
+  tail = {"load": ["extract"], "extract": []}
+  loose = {"x": ["ghost"]}
+  cases = [pipeline, cyc, tail, loose, {}]
+  result = [str(topological_order(c)) for c in cases]
+prompt: המילון `deps` ממפה משימה לרשימת המשימות שחייבות לרוץ לפניה. כתבו `topological_order(deps)` שמחזירה
+  רשימת משימות בסדר חוקי (כל משימה אחרי כל התלויות שלה). אם יש כמה סדרים חוקיים, בוחרים בכל צעד את המשימה
+  הקטנה ביותר לפי השם (סדר לקסיקוגרפי), כדי שהתוצאה תהיה יחידה. אם יש מעגל מחזירים `None`. משימה שמופיעה
+  רק כתלות נחשבת גם היא משימה.
+hints:
+- 'אלגוריתם קאהן: בונים לכל משימה את מספר התלויות שלה שעוד לא רצו (`indegree`).'
+- ערימה של משימות עם `indegree` 0, מוציאים את הקטן ביותר.
+- אחרי כל משימה מורידים ב-1 את ה-`indegree` של התלויות בה, ומוסיפים לערימה את מי שהגיע ל-0. אם בסוף לא
+  כל המשימות רצו, יש מעגל.
+solution: |
+  def topological_order(deps):
+      nodes = set(deps)
+      for prereqs in deps.values():
+          nodes.update(prereqs)
+      indegree = {n: 0 for n in nodes}
+      dependents = {n: [] for n in nodes}
+      for task, prereqs in deps.items():
+          for p in set(prereqs):
+              indegree[task] += 1
+              dependents[p].append(task)
+      ready = [n for n in nodes if indegree[n] == 0]
+      heapq.heapify(ready)
+      order = []
+      while ready:
+          n = heapq.heappop(ready)
+          order.append(n)
+          for d in dependents[n]:
+              indegree[d] -= 1
+              if indegree[d] == 0:
+                  heapq.heappush(ready, d)
+      return order if len(order) == len(nodes) else None
+expected:
+  columns:
+  - value
+  rows:
+  - - '[''bronze'', ''fx'', ''silver'', ''gold'', ''report'']'
+  - - None
+  - - '[''extract'', ''load'']'
+  - - '[''ghost'', ''x'']'
+  - - '[]'
+compare:
+  mode: ordered
+explanation: 'האלגוריתם עובר על כל צומת וקשת פעם אחת, ועם ערימה `O((V + E) log V)` (בלי ערימה ובלי דרישת
+  סדר: `O(V + E)`). אם נשארו משימות אחרי שהתור התרוקן, הן חלק ממעגל או תלויות בו. זה בדיוק מה שמתזמן כמו
+  Airflow, `dbt` ו-Databricks Jobs עושה כשהוא פותר את `depends_on`. סדר קבוע בשוויון חשוב כדי שהרצה חוזרת
+  תהיה דטרמיניסטית.'
+interviewer_checks: בודקים שהמועמד מזהה מעגל בלי DFS נפרד, מטפל בתלויות שלא הוגדרו כמשימה, וקושר זאת ל-`depends_on`.
+lessons:
+- m60-l9
+verified: '2026-12-21'
+status: ready

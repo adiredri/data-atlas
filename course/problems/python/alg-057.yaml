@@ -1,0 +1,84 @@
+id: alg-057
+lang: python
+title_he: מיזוג טווחים חופפים
+difficulty: medium
+topics:
+- interval-merging
+- sorting-key
+- time-complexity
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def merge_intervals(intervals):
+      ...
+python_epilogue: |
+  cases = [
+      [[1, 3], [2, 6], [8, 10], [15, 18]],
+      [[1, 4], [4, 5]],
+      [[5, 7], [1, 2], [2, 3]],
+      [[1, 10], [2, 3], [4, 5]],
+      [],
+      [[3, 3]],
+  ]
+  result = []
+  for i, c in enumerate(cases):
+      for lo, hi in merge_intervals(c):
+          result.append({"case": i, "start": lo, "end": hi})
+prompt: כתבו `merge_intervals(intervals)` שמקבלת רשימת טווחים סגורים `[start, end]` (לא בהכרח ממוינת)
+  ומחזירה רשימה ממוינת של טווחים אחרי מיזוג כל הטווחים החופפים או הנוגעים זה בזה (`[1, 4]` ו-`[4, 5]`
+  נהפכים ל-`[1, 5]`). הזמן `O(n log n)`. אל תשנו את הקלט המקורי.
+hints:
+- קודם ממיינים לפי ההתחלה.
+- 'עוברים לפי הסדר: אם ההתחלה של הטווח הבא קטנה או שווה לסוף של האחרון שמוזג, מרחיבים את הסוף ל-`max`.'
+- אחרת פותחים טווח חדש.
+solution: |
+  def merge_intervals(intervals):
+      merged = []
+      for start, end in sorted(intervals):
+          if merged and start <= merged[-1][1]:
+              merged[-1][1] = max(merged[-1][1], end)
+          else:
+              merged.append([start, end])
+      return merged
+expected:
+  columns:
+  - case
+  - start
+  - end
+  rows:
+  - - 0
+    - 1
+    - 6
+  - - 0
+    - 8
+    - 10
+  - - 0
+    - 15
+    - 18
+  - - 1
+    - 1
+    - 5
+  - - 2
+    - 1
+    - 3
+  - - 2
+    - 5
+    - 7
+  - - 3
+    - 1
+    - 10
+  - - 5
+    - 3
+    - 3
+compare:
+  mode: ordered
+explanation: 'המיון הוא `O(n log n)` והמעבר `O(n)`. אחרי המיון מספיק להשוות רק לטווח האחרון שמוזג. הטעות
+  הנפוצה היא לשכוח `max` (טווח שמוכל בקודם, כמו `[2, 3]` בתוך `[1, 10]`). בהקשר נתונים: איחוד תקופות כיסוי
+  של פוליסות, או מיזוג חלונות זמן רציפים לסשן. `sorted` על רשימות מסדרת לפי האיבר הראשון ואז לפי השני.'
+interviewer_checks: בודקים שהמועמד ממיין תחילה, משתמש ב-`max` ומחליט אם טווחים נוגעים נחשבים חופפים.
+lessons:
+- m60-l10
+verified: '2026-12-21'
+status: ready

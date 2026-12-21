@@ -12,7 +12,8 @@ aliases:
 - סמנכל תפעול
 short: אחראי על ההפעלה היומיומית של החברה. בביטוח מנהל לרוב תהליכי שירות, תביעות וחיתום.
 long: null
-lessons: []
+lessons:
+- m72-l4
 see:
 - c-level
 - operations-dashboard

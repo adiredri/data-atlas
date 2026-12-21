@@ -1,0 +1,95 @@
+id: alg-041
+lang: python
+title_he: top-K סוכנים בכל סוכנות
+difficulty: medium
+topics:
+- top-k-problem
+- heap-data-structure
+- group-by
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import heapq
+starter: |
+  def top_k_per_agency(rows, k):
+      ...
+python_epilogue: |
+  rows = [
+      {"agency": "north", "agent": "n1", "premium": 500},
+      {"agency": "south", "agent": "s1", "premium": 900},
+      {"agency": "north", "agent": "n2", "premium": 800},
+      {"agency": "north", "agent": "n3", "premium": 800},
+      {"agency": "south", "agent": "s2", "premium": 100},
+      {"agency": "north", "agent": "n4", "premium": 650},
+      {"agency": "east", "agent": "e1", "premium": 300},
+  ]
+  result = top_k_per_agency(rows, 2)
+prompt: כל שורה היא סוכן עם `agency`, `agent` ו-`premium`. כתבו `top_k_per_agency(rows, k)` שמחזירה לכל
+  סוכנות את `k` הסוכנים עם הפרמיה הגבוהה ביותר, כרשימת מילונים `{"agency", "rank", "agent", "premium"}`
+  (`rank` מתחיל ב-1). בשוויון בפרמיה מקדימים לפי `agent` עולה. השורות ממוינות לפי `agency` עולה ואז לפי
+  `rank`. הפתרון צריך להשתמש בערימה לכל סוכנות.
+hints:
+- מילון מסוכנות לערימת מינימום בגודל `k`.
+- שומרים בערימה את הזוג `(premium, agent)`. בשוויון, מי שהמזהה שלו גדול יותר "גרוע" יותר, ולכן ההחלפה
+  דורשת השוואה מפורשת.
+- אחרי שהערימות מלאות, מוציאים אותן וממיינים לפי `(-premium, agent)` לפני מתן הדירוג.
+solution: |
+  def top_k_per_agency(rows, k):
+      heaps = {}
+      for r in rows:
+          h = heaps.setdefault(r["agency"], [])
+          item = (r["premium"], r["agent"])
+          if len(h) < k:
+              heapq.heappush(h, item)
+          else:
+              h_item = h[0]
+              better = item[0] > h_item[0] or (item[0] == h_item[0] and item[1] < h_item[1])
+              if better:
+                  heapq.heapreplace(h, item)
+      out = []
+      for agency in sorted(heaps):
+          ranked = sorted(heaps[agency], key=lambda t: (-t[0], t[1]))
+          for i, (premium, agent) in enumerate(ranked, 1):
+              out.append({"agency": agency, "rank": i, "agent": agent, "premium": premium})
+      return out
+expected:
+  columns:
+  - agency
+  - rank
+  - agent
+  - premium
+  rows:
+  - - east
+    - 1
+    - e1
+    - 300
+  - - north
+    - 1
+    - n2
+    - 800
+  - - north
+    - 2
+    - n3
+    - 800
+  - - south
+    - 1
+    - s1
+    - 900
+  - - south
+    - 2
+    - s2
+    - 100
+compare:
+  mode: ordered
+explanation: עם `g` סוכנויות ו-`n` שורות העלות `O(n log k)`. זה המקבילה של `ROW_NUMBER() OVER (PARTITION
+  BY agency ORDER BY premium DESC)` עם `WHERE rank <= k`, רק שהחלוקה כאן אינה ממיינת את כל הסוכנות. החלפת
+  ראש הערימה בשוויון דורשת השוואה מפורשת, כי הערימה מחזיקה את הקטן. ב-Spark דפוס זה הוא `window` עם `row_number`,
+  וההשוואה בין הערימה לבין חלון חשובה בראיון.
+interviewer_checks: בודקים שהמועמד מגדיר את כלל השוויון, מוציא ערימה נפרדת לכל קבוצה, ומקשר ל-`ROW_NUMBER`
+  ול-`PARTITION BY`.
+lessons:
+- m60-l7
+verified: '2026-12-21'
+status: ready

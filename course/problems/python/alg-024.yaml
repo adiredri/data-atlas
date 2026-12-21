@@ -1,0 +1,72 @@
+id: alg-024
+lang: python
+title_he: ספירת היפוכים עם מיון מיזוג
+difficulty: hard
+topics:
+- merge-sort
+- time-complexity
+- recursion
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def count_inversions(values):
+      ...
+python_epilogue: |
+  cases = [[1, 2, 3], [3, 2, 1], [2, 4, 1, 3, 5], [], [5], [1, 1, 1], [8, 4, 2, 1, 9]]
+  result = [count_inversions(c) for c in cases]
+prompt: היפוך הוא זוג אינדקסים `i < j` עם `values[i] > values[j]`. כתבו `count_inversions(values)` שמחזירה
+  את מספר ההיפוכים ב-`O(n log n)`, בעזרת שינוי של מיון מיזוג. בשוויון אין היפוך. הפתרון הנאיבי עם שתי
+  לולאות הוא `O(n^2)`.
+hints:
+- במיזוג של שני חצאים ממוינים, כשאיבר מהחצי הימני נבחר לפני איברים שנשארו בשמאלי, כל אחד מהם יוצר היפוך
+  איתו.
+- הפונקציה הרקורסיבית מחזירה גם את הרשימה הממוינת וגם את המספר.
+- בשוויון בוחרים משמאל (`<=`), כדי לא לספור אותו.
+solution: |
+  def count_inversions(values):
+      def sort_count(a):
+          if len(a) <= 1:
+              return a, 0
+          mid = len(a) // 2
+          left, cl = sort_count(a[:mid])
+          right, cr = sort_count(a[mid:])
+          merged, cross = [], 0
+          i = j = 0
+          while i < len(left) and j < len(right):
+              if left[i] <= right[j]:
+                  merged.append(left[i])
+                  i += 1
+              else:
+                  merged.append(right[j])
+                  cross += len(left) - i
+                  j += 1
+          merged.extend(left[i:])
+          merged.extend(right[j:])
+          return merged, cl + cr + cross
+
+      return sort_count(list(values))[1]
+expected:
+  columns:
+  - value
+  rows:
+  - - 0
+  - - 3
+  - - 3
+  - - 0
+  - - 0
+  - - 0
+  - - 6
+compare:
+  mode: ordered
+explanation: 'המיזוג עובר על שני החצאים פעם אחת, ולכן העומק `log n` כפול `O(n)` נותן `O(n log n)` זמן
+  ו-`O(n)` זיכרון. הרעיון: בזמן המיזוג, כשאיבר מימין קטן מאיבר משמאל, הוא קטן מכל מה שנשאר בשמאלי (כי
+  הוא ממוין), ולכן `len(left) - i` היפוכים בבת אחת. ספירת היפוכים היא מדד לכמה רשימה רחוקה מלהיות ממוינת,
+  ונפוצה בבדיקות איכות של סדר אירועים.'
+interviewer_checks: בודקים שהמועמד מסביר למה ספירה בזמן מיזוג נכונה, ושהוא מטפל בשוויון כך שאינו נספר
+  כהיפוך.
+lessons:
+- m60-l4
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,66 @@
+id: alg-048
+lang: python
+title_he: סריקה לפי רמות
+difficulty: medium
+topics:
+- binary-tree
+- bfs
+- queue-data-structure
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  from collections import deque
+starter: |
+  def level_order(tree):
+      ...
+python_epilogue: |
+  t = (1, (2, (4, None, None), (5, None, None)), (3, None, (6, None, None)))
+  result = [{"level": i, "values": str(v)} for i, v in enumerate(level_order(t))] + [{"level": -1, "values": str(level_order(None))}]
+prompt: 'עץ בינארי כשלשות `(value, left, right)`. כתבו `level_order(tree)` שמחזירה רשימה של רשימות: הערכים
+  בכל רמה משמאל לימין, מהשורש כלפי מטה. עץ ריק נותן רשימה ריקה. `deque` כבר מיובא.'
+hints:
+- סריקת BFS עם תור.
+- 'בכל סיבוב של הלולאה החיצונית מעבדים בדיוק `len(queue)` צמתים: זו רמה אחת.'
+- מוסיפים את ילדי הצומת לסוף התור (שמאלי לפני ימני).
+solution: |
+  def level_order(tree):
+      if tree is None:
+          return []
+      out = []
+      queue = deque([tree])
+      while queue:
+          level = []
+          for _ in range(len(queue)):
+              value, left, right = queue.popleft()
+              level.append(value)
+              if left is not None:
+                  queue.append(left)
+              if right is not None:
+                  queue.append(right)
+          out.append(level)
+      return out
+expected:
+  columns:
+  - level
+  - values
+  rows:
+  - - 0
+    - '[1]'
+  - - 1
+    - '[2, 3]'
+  - - 2
+    - '[4, 5, 6]'
+  - - -1
+    - '[]'
+compare:
+  mode: ordered
+explanation: 'BFS על עץ עולה `O(n)` זמן ו-`O(w)` זיכרון כש-`w` הרוחב המרבי. ה-`for` שבודק `len(queue)`
+  לפני שמוסיפים ילדים הוא הטריק שמפריד רמות. שימוש ב-`list.pop(0)` במקום `deque.popleft` הופך את זה ל-`O(n^2)`.
+  דוגמה מהשטח: רמות של היררכיית ניהול, מי דיווח למי ברמה ראשונה, שנייה וכו''.'
+interviewer_checks: בודקים שהמועמד משתמש ב-`deque` ולא ב-`list.pop(0)`, ויודע להפריד רמות.
+lessons:
+- m60-l8
+verified: '2026-12-21'
+status: ready

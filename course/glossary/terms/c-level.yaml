@@ -11,7 +11,8 @@ aliases:
 - csuite
 short: 'תפקידי ההנהלה הבכירה עם C בראשם: מנכ"ל (CEO), כספים (CFO), טכנולוגיה (CTO), נתונים (CDO) ועוד.'
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - ceo
 - cdo
