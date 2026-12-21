@@ -1,0 +1,31 @@
+id: schema-validation-code
+en: Schema validation in code
+he: אימות סכמה בקוד
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- schema validation
+- runtime schema validation
+- אימות סכמה
+short: 'בדיקת מבנה, טיפוסים ואילוצים של נתונים שכתובה כקוד ורצה בזרימה: סכמת Pandera על DataFrame, מודל
+  Pydantic לרשומה או בדיקות dbt. נכשלת קרוב לסיבה, ולא בדוח בסוף היום.'
+long: null
+lessons:
+- m63-l4
+see:
+- data-contract
+- pandera
+- pydantic
+- dbt-tests
+- schema-contract-enforcement
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) הסביר בסקירת קוד ש-`conform` מאמת בקוד את הטיפוסים של פיד `payments`:
+  ערך שלא מתפרש כמספר הופך ל-NULL ונתפס בבדיקת לא-NULL. **גלי צור** (מהנדסת QA) ביקשה להוסיף סכמה שבודקת
+  גם את תחום הערכים של `payment_status`, כדי שהכשל יופיע בבדיקה מקומית ולא רק בריצה של 20:00.'
+example_cast:
+- matan-barak
+- gali-tzur

@@ -1,0 +1,31 @@
+id: dq-checkpoint
+en: Data quality checkpoint
+he: נקודת בדיקה לאיכות נתונים
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- DQ checkpoint
+- quality checkpoint
+- checkpoint איכות
+short: 'נקודה בצנרת שמריצה אימות איכות ומחליטה מה עושים בתוצאה: ממשיכים, שולחים התראה או עוצרים. לא להתבלבל
+  ב-checkpoint של זרם נתונים, ששומר היכן הקריאה נעצרה.'
+long: null
+lessons:
+- m63-l3
+see:
+- great-expectations-checkpoint
+- checkpoint
+- dq-gate
+- expectation-suite
+- severity-levels
+status: ready
+verified: '2026-12-21'
+example: 'ב**סקירת איכות הנתונים** **קרן חזן** (חשבת עמלות) שאלה מי מחליט אם ריצה עם 1.25% שורות פגומות
+  ממשיכה. **מתן ברק** (מהנדס דאטה) הראה שנקודת הבדיקה של הפרויקט היא `run_checks`: התוצאה נכתבת ל-`_dq_log`,
+  ורק כשהשיעור עולה על הסף של 2% מ-ADR 0003 נזרקת `DataQualityError` והריצה נעצרת.'
+example_cast:
+- keren-hazan
+- matan-barak

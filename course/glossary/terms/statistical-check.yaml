@@ -1,0 +1,31 @@
+id: statistical-check
+en: Statistical check
+he: בדיקה סטטיסטית
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- aggregate check
+- distribution check
+- בדיקת קבוצה
+short: בדיקת איכות על מאפיין של קבוצת שורות, כמו שיעור ערכים חסרים, ממוצע או מספר שורות, ולא על שורה בודדת.
+  תופסת כשלים שמתפזרים על פני הנתונים, כמו מקור ששולח חצי מהקבצים.
+long: null
+lessons:
+- m63-l2
+see:
+- data-validation-rule
+- anomaly-detection
+- data-profiling
+- severity-levels
+- pandera
+status: ready
+verified: '2026-12-21'
+example: ב**סקירת איכות הנתונים** **הדס לוין** (מהנדסת דאטה) הראתה שמקור אחד שלח אתמול חצי ממספר השורות
+  הרגיל, וכל שורה בנפרד הייתה תקינה. בדיקה על שורה לא התריעה, ובדיקה סטטיסטית על מספר השורות ביחס לממוצע
+  של 7 הימים האחרונים הייתה נכשלת. **שני אזולאי** (אחראית נתונים) ביקשה להוסיף אותה עם סף שנקבע ממדידה.
+example_cast:
+- hadas-levin
+- shani-azulay
