@@ -1,0 +1,46 @@
+id: py-207
+lang: python
+title_he: 'מי שילם בלי פוליסה: anti-join'
+difficulty: medium
+topics:
+- pandas
+- merge
+- join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  payments = pd.DataFrame({"payment_id": ["M1", "M2", "M3", "M4"], "policy_id": ["P1", "P9", "P2", "P9"]})
+  policies = pd.DataFrame({"policy_id": ["P1", "P2", "P3"]})
+starter: |
+  # payments ו-policies מוגדרים כבר
+  result = None
+prompt: 'החזירו את התשלומים שה-`policy_id` שלהם לא קיים ב-`policies`. עמודות: `payment_id`, `policy_id`.'
+hints:
+- '`merge(how="left", indicator=True)` מוסיף עמודה `_merge`.'
+- שמרו רק `left_only`.
+- אפשר גם `~payments["policy_id"].isin(...)`.
+solution: |
+  j = payments.merge(policies, on="policy_id", how="left", indicator=True)
+  result = j.loc[j["_merge"] == "left_only", ["payment_id", "policy_id"]]
+expected:
+  columns:
+  - payment_id
+  - policy_id
+  rows:
+  - - M2
+    - P9
+  - - M4
+    - P9
+compare:
+  mode: unordered
+explanation: '`indicator=True` מראה מאיזה צד כל שורה באה. זו בדיקת התאמה זולה שכדאי להריץ לפני סיכום.'
+interviewer_checks: האם המועמד בודק מה קורה עם כפילויות בצד הימני.
+spark_note: 'ב-Spark: `payments.join(policies, "policy_id", "left_anti")`.'
+lessons:
+- m33-l4
+verified: '2026-12-21'
+status: ready

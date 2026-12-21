@@ -1,0 +1,55 @@
+id: py-211
+lang: python
+engine: spark
+title_he: 'חישוב עצל: שרשרת טרנספורמציות ופעולה אחת'
+difficulty: easy
+topics:
+- lazy-evaluation
+- dataframe
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = spark.createDataFrame(
+      [("A-1", 120.0, "paid"), ("A-2", -30.0, "paid"), ("A-1", 80.0, "held"), ("A-3", 50.0, "paid")],
+      "agent_id string, amount double, status string",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # spark ו-payments מוגדרים כבר
+  result = payments
+prompt: 'בנו שרשרת טרנספורמציות בלי לאסוף נתונים בדרך: רק תשלומים במצב `paid` עם `amount` חיובי, עם עמודה
+  `amount_ils` שהיא `amount` כפול 3.7. החזירו `agent_id` ו-`amount_ils` ב-`result`.'
+hints:
+- כל אחת מהפעולות filter, withColumn ו-select היא טרנספורמציה, ולכן שום דבר לא רץ עד הסוף.
+- אפשר לשלב את שני התנאים עם & כשכל תנאי בסוגריים.
+- הצורה היא filter, אחריו withColumn, ובסוף select של שתי העמודות.
+solution: |
+  from pyspark.sql import functions as F
+
+  result = (
+      payments.filter((F.col("status") == "paid") & (F.col("amount") > 0))
+      .withColumn("amount_ils", F.col("amount") * 3.7)
+      .select("agent_id", "amount_ils")
+  )
+expected:
+  columns:
+  - agent_id
+  - amount_ils
+  rows:
+  - - A-1
+    - 444.0
+  - - A-3
+    - 185.0
+compare:
+  mode: tolerance
+diagnostics: []
+explanation: טרנספורמציות רק מוסיפות לתכנית. הבדיקה היא הפעולה שמריצה אותה, ולכן סדר הכתיבה לא קובע מתי
+  הנתונים נקראים, ו-Spark יכול לסדר מחדש את השלבים.
+spark_note: באשכול אמיתי Spark היה דוחף את הסינון קרוב לקריאה (predicate pushdown). כאן לא מודדים זאת.
+lessons:
+- m34-l2
+verified: '2026-12-21'
+status: ready

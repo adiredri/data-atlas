@@ -1,0 +1,58 @@
+id: py-204
+lang: python
+title_he: חלון chargeback של 90 יום
+difficulty: medium
+topics:
+- pandas
+- date-function
+- chargeback
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  p = pd.DataFrame({"policy_id": ["P1", "P2", "P3", "P4"],
+                    "start": pd.to_datetime(["2026-01-10", "2026-03-01", "2026-05-20", "2026-07-01"]),
+                    "cancel": pd.to_datetime(["2026-04-10", "2026-03-15", None, "2026-10-15"])})
+starter: |
+  # p מוגדר כבר. cancel חסר פירושו שלא בוטלה
+  result = None
+prompt: 'סמנו `chargeback`: ביטול עד 90 יום מתאריך ההתחלה (כולל היום ה-90). פוליסה שלא בוטלה אינה chargeback.
+  החזירו `policy_id`, `days` (מספר ימים, חסר אם לא בוטלה), `chargeback`.'
+hints:
+- חיסור תאריכים נותן `Timedelta`.
+- 'כך: `(p["cancel"] - p["start"]).dt.days`'
+- השוואה עם חסר נותנת `False` ב-float.
+solution: |
+  days = (p["cancel"] - p["start"]).dt.days
+  result = pd.DataFrame({"policy_id": p["policy_id"], "days": days.astype("Int64"), "chargeback": days.le(90)})
+expected:
+  columns:
+  - policy_id
+  - days
+  - chargeback
+  rows:
+  - - P1
+    - 90
+    - true
+  - - P2
+    - 14
+    - true
+  - - P3
+    - null
+    - false
+  - - P4
+    - 106
+    - false
+compare:
+  mode: unordered
+explanation: הגבול "עד 90 יום כולל" הוא כלל עסקי, ולכן משתמשים ב-`le`. ביטול חסר לא נחשב chargeback, וזה
+  צריך להיות החלטה מפורשת.
+interviewer_checks: בודקים את יום ה-90 וה-91.
+spark_note: 'ב-Spark: `F.datediff("cancel", "start") <= 90`, ו-null נשאר null, ולכן מוסיפים `coalesce`.'
+lessons:
+- m33-l5
+verified: '2026-12-21'
+status: ready

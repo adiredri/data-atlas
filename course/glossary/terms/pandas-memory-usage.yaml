@@ -1,0 +1,30 @@
+id: pandas-memory-usage
+en: pandas memory usage
+he: צריכת זיכרון ב-pandas
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- memory_usage
+- downcast
+short: כמה זיכרון תופס DataFrame. `memory_usage(deep=True)` סופר גם את תוכן המחרוזות, וקטגוריות, טיפוסי Arrow והקטנת
+  טיפוסים מספריים מצמצמים אותו.
+long: null
+lessons:
+- m33-l10
+see:
+- pandas
+- categorical-dtype
+- arrow-backed-dtype
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) שאלה בוועדת ההיגוי למה צריך מכונה גדולה יותר למחברת החודשית. **מתן ברק** (מהנדס דאטה)
+  הריץ `memory_usage(deep=True)`, ראה ששתי עמודות טקסט הן רוב הנפח, קרא רק 6 עמודות עם `usecols`, והמחברת נשארה
+  על אותה מכונה.'
+example_cast:
+- tali-regev
+- matan-barak

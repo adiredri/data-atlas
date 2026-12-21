@@ -1,0 +1,38 @@
+lesson: m33-l10
+questions:
+- id: q1
+  q: מה קורה ב-pandas 3 כשכותבים `df[df.x > 0]["y"] = 1`?
+  options:
+  - text: הערך נכתב לטבלה המקורית.
+    correct: false
+    explain: 'ב-Copy-on-Write תוצאת הסינון מתנהגת כעותק, ולכן המקור לא משתנה.'
+  - text: המקור לא משתנה, ומופיעה אזהרה על chained assignment.
+    correct: true
+    explain: נכון. כותבים בצעד אחד עם `df.loc[mask, "y"] = 1`.
+  - text: הקוד נעצר בשגיאה ולא רץ.
+    correct: false
+    explain: הקוד רץ. הוא פשוט לא עושה את מה שהתכוונתם.
+- id: q2
+  q: למה קוד שבודק `dtype == object` עלול להישבר ב-pandas 3?
+  options:
+  - text: כי עמודות טקסט מקבלות כברירת מחדל את הטיפוס `str`.
+    correct: true
+    explain: נכון. הבדיקה הישנה כבר לא מזהה אותן.
+  - text: כי הטיפוס `object` הוסר לגמרי.
+    correct: false
+    explain: '`object` קיים, אבל הוא כבר לא ברירת המחדל לטקסט.'
+  - text: כי כל עמודה הופכת לקטגוריה.
+    correct: false
+    explain: קטגוריה נוצרת רק כשמבקשים אותה.
+- id: q3
+  q: מתי המרה ל-`category` תחסוך זיכרון?
+  options:
+  - text: כשכל ערך בעמודה ייחודי.
+    correct: false
+    explain: אז נשמרים גם כל הערכים וגם קוד לכל שורה, ואין חיסכון.
+  - text: כשיש מעט ערכים ייחודיים שחוזרים על עצמם הרבה.
+    correct: true
+    explain: נכון. שומרים כל ערך פעם אחת ועוד קוד קטן לכל שורה.
+  - text: תמיד, בכל עמודת טקסט.
+    correct: false
+    explain: תלוי ביחס בין ערכים ייחודיים לשורות, ולכן מודדים.
