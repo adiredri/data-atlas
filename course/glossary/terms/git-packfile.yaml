@@ -1,0 +1,29 @@
+id: git-packfile
+en: Packfile
+he: קובץ packfile
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- pack file
+- packfile
+- pack
+- קובץ pack
+short: קובץ יחיד ש-Git דוחס אליו אלפי אובייקטים ושומר אותם כהפרשים זה מזה. כך המאגר קטן בהרבה מאוסף קבצים נפרדים, וגם `fetch` ו-`push` שולחים קובץ כזה.
+long: null
+lessons:
+- m56-l5
+see:
+- git-garbage-collection
+- git-object-model
+- git-lfs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נדב אשל** (מנהל הנדסה) שאל למה מאגר של 900 MB ירד ל-210 MB אחרי `git gc`. **איתן קורן** (מהנדס פלטפורמה) הסביר ש-Git אסף את האובייקטים הרופפים ל-packfile אחד ושמר בו הפרשים במקום עותקים מלאים. המספרים הם הדגמה בלבד.'
+example_cast:
+- nadav-eshel
+- eitan-koren

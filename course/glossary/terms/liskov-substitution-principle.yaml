@@ -1,0 +1,27 @@
+id: liskov-substitution-principle
+en: Liskov substitution principle
+he: עקרון ההחלפה של ליסקוב
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- LSP
+- Liskov
+short: אפשר להחליף אובייקט באובייקט מתת-מחלקה שלו בלי שהקוד שמשתמש בו ישבר. תת-מחלקה שזורקת שגיאה על פעולה של האב מפרה את החוזה.
+lessons:
+- m61-l4
+see:
+- solid-principles
+- inheritance
+- composition-over-inheritance
+- unit-test
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: '**עומרי קפלן** (מהנדס backend) יצר `ReadOnlyAgentRepository` שיורש מ-`AgentRepository` וזורק שגיאה ב-`save`. **גלי צור** (מהנדסת QA) גילתה שדוח ההתאמות נכשל בחצות, כי הוא קרא ל-`save` על כל מופע. הוחלט להפריד ממשק קריאה מממשק כתיבה.'
+example_cast:
+- omri-kaplan
+- gali-tzur

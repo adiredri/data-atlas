@@ -1,0 +1,28 @@
+id: fx-exposure
+en: Foreign exchange exposure
+he: חשיפה למטבע חוץ
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- fx_exposure
+- חשיפה למטבע חוץ
+- currency risk
+- FX risk
+short: הסיכון שרווחים או עלויות ישתנו בגלל שער חליפין, כשחלק מההכנסות או ההוצאות במטבע שונה ממטבע הדיווח.
+long: null
+lessons: []
+see:
+- hedging
+- finops
+- budget
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: חשבונות הענן של הפלטפורמה בדולרים ושכר הצוות בשקלים. **טלי רגב** (FinOps) הראתה ש-10% התחזקות של הדולר מעלה את עלות הענן ב-70 אלף ₪ בשנה, ו**נועה שפירא** (CFO) שקלה גידור מול הבנק.
+example_cast:
+- tali-regev
+- noa-shapira

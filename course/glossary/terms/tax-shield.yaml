@@ -1,0 +1,27 @@
+id: tax-shield
+en: Tax shield
+he: מגן מס
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- tax_shield
+- מגן מס
+- מגן מס על ריבית
+short: הפחתה במס שנובעת מהוצאה שמותר לנכות, כמו פחת או ריבית. בפועל ההוצאה עולה לחברה פחות מסכומה.
+long: null
+lessons: []
+see:
+- depreciation
+- wacc
+- financial-leverage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** (CFO) הסבירה שהריבית על ההלוואה מוכרת לצורכי מס, ולכן עלותה אחרי המס נמוכה בכ-23% מהריבית הנקובה. **אבי טל** (Controller) הוסיף את מגן המס לחישוב ה-WACC שהוצג להנהלה.'
+example_cast:
+- noa-shapira
+- avi-tal

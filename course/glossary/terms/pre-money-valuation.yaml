@@ -1,0 +1,27 @@
+id: pre-money-valuation
+en: Pre-money valuation
+he: שווי לפני הכסף
+kind: term
+domains:
+- funding
+tier: 3
+icon: null
+aliases:
+- pre_money_valuation
+- pre-money
+- שווי לפני הכסף
+- שווי לפני הגיוס
+short: שווי החברה לפני שהכסף של המשקיע נכנס אליה. שווי אחרי הגיוס (post-money) הוא השווי הזה ועוד סכום ההשקעה.
+long: null
+lessons: []
+see:
+- valuation
+- dilution
+- term-sheet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: משקיע הציע 4 מיליון דולר בשווי של 16 מיליון לפני הכסף, כלומר 20 מיליון אחריו, והוא יחזיק 20%. **ניר בן־עמי** (Procurement) תיעד את המספרים לפני שהמליץ על הספק.
+example_cast:
+- nir-ben-ami

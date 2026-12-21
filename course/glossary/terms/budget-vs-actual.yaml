@@ -1,0 +1,27 @@
+id: budget-vs-actual
+en: Budget versus actual
+he: תקציב מול ביצוע
+kind: term
+domains:
+- finance
+tier: 1
+icon: null
+aliases:
+- budget_vs_actual
+- תקציב מול ביצוע
+- BvA
+short: דוח שמציב זה לצד זה את התקציב המאושר ואת הנתונים בפועל בכל סעיף, עם הפער בשקלים ובאחוזים. הכלי הבסיסי של בקרה תקציבית.
+long: null
+lessons: []
+see:
+- variance-analysis
+- forecast-vs-budget
+- budget
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כל חודש מגיש **רותם אשכנזי** (FP&A) לראשי התחומים דוח תקציב מול ביצוע שנבנה מ-`commissions_serving`. **גיל נחום** (BI Developer) הוסיף עמודה שצובעת באדום כל סעיף שחורג ביותר מ-5%, וכך סקירת הסטיות בישיבת הכספים התקצרה לרבע שעה.
+example_cast:
+- rotem-ashkenazi
+- gil-nahum

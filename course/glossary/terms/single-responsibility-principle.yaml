@@ -1,0 +1,27 @@
+id: single-responsibility-principle
+en: Single responsibility principle
+he: עקרון האחריות היחידה
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- SRP
+- single responsibility
+short: לכל מודול או מחלקה סיבה אחת להשתנות. פונקציה שקוראת, מנקה וכותבת תשתנה בכל פעם שאחד משלושת הצרכנים משנה דרישה.
+lessons:
+- m61-l3
+see:
+- solid-principles
+- separation-of-concerns
+- open-closed-principle
+- refactoring
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: '**שני אזולאי** (אחראית נתונים) ביקשה להעלות את סף הקוורנטין של `payments` מ-2% ל-3%, ו-**מתן ברק** גילה שהסף חי בתוך הפונקציה שגם כותבת ל-Delta ושולחת מייל. הוא פיצל אותה לשלוש, והשינוי של שני נגע בשורה אחת בקובץ אחד.'
+example_cast:
+- shani-azulay
+- matan-barak

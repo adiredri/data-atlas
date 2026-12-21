@@ -1,0 +1,28 @@
+id: debt-to-equity
+en: Debt-to-equity ratio
+he: יחס חוב להון
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- debt_to_equity
+- D/E
+- יחס חוב להון
+- debt-to-equity ratio
+short: סך החוב של החברה חלקי ההון העצמי שלה. מראה עד כמה היא ממומנת בהלוואות ולא בכסף של הבעלים.
+long: null
+lessons: []
+see:
+- financial-leverage
+- wacc
+- balance-sheet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפני אישור הלוואה לפרויקט הפלטפורמה בדק **אבי טל** (Controller) שיחס החוב להון יישאר מתחת ל-1.5, כנדרש בהסכם. **נועה שפירא** (CFO) הציגה את התוצאה בוועדת ההיגוי, וההלוואה אושרה בסכום קטן ב-20% מהמבוקש.
+example_cast:
+- avi-tal
+- noa-shapira

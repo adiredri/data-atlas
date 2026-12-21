@@ -1,0 +1,53 @@
+id: git-058
+lang: git
+title_he: 'קומיט אבוד בלי reflog: fsck מוצא אותו'
+difficulty: hard
+topics:
+- git-garbage-collection
+- reflog
+interview: true
+roles:
+- engineer
+- platform
+- architect
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  echo "half done" > fix.py
+  git add fix.py
+  git commit -m "Draft fix"
+  git reset --hard HEAD~1
+  git reflog expire --expire=now --all
+prompt: כתבתם קומיט (`Draft fix`) ואז איפסתם את הענף אחורה. בנוסף ניקיתם את ה-reflog, ולכן `git reflog` כבר לא עוזר. הקומיט עדיין בתוך מסד האובייקטים, אבל אף אחד לא מצביע אליו. מצאו אותו עם `git fsck --no-reflogs` (שורת `dangling commit`), והחזירו אותו כענף `rescue`.
+hints:
+- '`git fsck --no-reflogs` מדפיס קומיטים שאין מי שמצביע אליהם.'
+- העתיקו את המזהה משורת ה-`dangling commit`.
+- '`git branch rescue <המזהה>`.'
+solution: |
+  git fsck --no-reflogs
+  git branch rescue 633f106ee73f4e30605a5d6cd008d8d501f2ef6c
+git_checks:
+- type: log
+  ref: rescue
+  messages:
+  - Draft fix
+  - Start
+  hint_he: הענף rescue צריך להכיל את Draft fix.
+- type: log
+  ref: main
+  messages:
+  - Start
+  hint_he: main לא אמור להשתנות.
+- type: used
+  command: git fsck
+  hint_he: צריך להשתמש ב-fsck כדי למצוא את הקומיט.
+explanation: '`fsck` סורק את מסד האובייקטים ומדווח על אובייקטים "תלויים" (dangling). הם נשארים עד ש-`gc` מנקה אותם (ברירת מחדל: אחרי שבועיים), ולכן יש חלון זמן להציל. אחרי `gc --prune=now` אין דרך חזרה.'
+interviewer_checks: בודק את ההבנה של reachability ושל ההבדל בין reflog לבין מה ש-gc מוחק.
+lessons:
+- m56-l6
+verified: '2026-12-21'
+status: ready

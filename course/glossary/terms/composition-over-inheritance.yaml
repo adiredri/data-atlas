@@ -1,0 +1,27 @@
+id: composition-over-inheritance
+en: Composition over inheritance
+he: הרכבה במקום הורשה
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- has-a
+- favor composition
+short: עיקרון שמעדיף לבנות התנהגות מחלקים שמחברים זה לזה, ולא להרחיב מחלקת אב. כך אפשר להחליף חלק אחד בלי לגעת בשאר ולבדוק אותו לבד.
+lessons:
+- m61-l2
+see:
+- inheritance
+- object-oriented-programming
+- dependency-injection
+- strategy-pattern
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: '**הדס לוין** (מהנדסת דאטה) רצתה ש-`GoldJob` ינסה שוב אחרי כשל, והרעיון הראשון היה מחלקה `GoldJobWithRetry` שיורשת ממנו. **רעות אלפסי** הציעה להעביר ל-`GoldJob` אובייקט `retry_policy`, כך שאותה מדיניות משרתת גם את ה-Silver, ואין שרשרת של שלוש מחלקות.'
+example_cast:
+- hadas-levin
+- reut-alfasi

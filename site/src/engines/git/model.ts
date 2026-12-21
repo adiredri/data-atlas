@@ -100,6 +100,8 @@ export interface Repo {
   initialised: boolean;
   /** the simulated GitHub side (issues, protection rules, Actions runs); created on first use, see engines/github */
   hub?: Hub;
+  /** objects written by plumbing commands (`hash-object -w`, `write-tree`), see plumbing.ts */
+  written?: { blobs: Record<string, string>; trees: Record<string, Files> };
 }
 
 export interface Session {

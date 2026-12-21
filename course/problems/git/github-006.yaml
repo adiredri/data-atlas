@@ -34,6 +34,7 @@ github_checks:
   hint_he: הריצה האחרונה של Deploy צריכה להצליח.
 explanation: 'סודות נשמרים בשרת ולא בקוד, ולכן workflow שמשתמש בסוד שלא הוגדר נכשל גם כשהקוד תקין. אחרי שמוסיפים את הסוד לא צריך קומיט חדש: מריצים שוב (`rerun`) את אותה ריצה. אל תכתבו סוד אמיתי ב-`run:` או ב-`echo`; GitHub מצנזר אותו בלוג, אבל רק אם הוא הוגדר כסוד. בסביבות רגישות (production) כדאי להגדיר את הסוד ב-environment עם מאשרים.'
 interviewer_checks: שאלו איפה נכון לשמור סוד (repo, environment, organization), ומה ההבדל בין secrets ל-variables.
-lessons: []
+lessons:
+- m55-l7
 verified: '2026-12-21'
 status: ready

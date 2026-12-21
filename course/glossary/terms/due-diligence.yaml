@@ -1,0 +1,28 @@
+id: due-diligence
+en: Due diligence
+he: בדיקת נאותות
+kind: term
+domains:
+- funding
+tier: 2
+icon: null
+aliases:
+- due_diligence
+- בדיקת נאותות
+- DD
+short: 'בדיקה מעמיקה של חברה, ספק או עסקה לפני החלטה: כספים, משפט, טכנולוגיה, אבטחה. מטרתה לגלות סיכונים ולדייק את המחיר.'
+long: null
+lessons: []
+see:
+- vendor-management
+- vendor-scorecard
+- valuation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'לפני רכישת סוכנות קטנה ביצעו **שירה אלון** (Legal Counsel), **אבי טל** (Controller) ו**יעל דיין** (CISO) בדיקת נאותות: חוזים, דוחות ופרצות אבטחה. הממצא, שהנתונים של הסוכנות נשמרים ללא הצפנה, הוריד את המחיר.'
+example_cast:
+- shira-alon
+- avi-tal
+- yael-dayan

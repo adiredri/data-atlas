@@ -1,0 +1,27 @@
+id: dagster-resource
+en: Dagster resource
+he: Resource ב-Dagster
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- ConfigurableResource
+- Dagster resources
+short: אובייקט שמייצג תלות חיצונית של נכסים, כמו תיקיית נחיתה או חיבור למסד, ומוזרק לנכס לפי שם הפרמטר. מחליפים אותו בבדיקות בלי לשנות את קוד הנכס.
+lessons:
+- m49-l4
+see:
+- dagster
+- dagster-asset
+- dependency-injection
+- dagster-io-manager
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: '**גלי צור** (מהנדסת QA) רצתה לבדוק את `source_deliveries` בלי תיקיית נחיתה אמיתית. מכיוון שהתיקייה מוגדרת כ-resource בשם `landing`, היא החליפה אותו בגרסה מזויפת ב-`materialize`, וכתבה שלושה מקרים: מקור קריטי חסר, CRM חסר, הכול הגיע. **איתן קורן** הוסיף את הבדיקה ל-CI.'
+example_cast:
+- gali-tzur
+- eitan-koren

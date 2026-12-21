@@ -1,0 +1,28 @@
+id: gitattributes
+en: .gitattributes
+he: קובץ gitattributes
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- .gitattributes
+- gitattributes
+- git attributes
+short: 'קובץ בריפו שמגדיר איך Git מתייחס לקבצים לפי תבנית: סוף שורה, מסנני clean ו-smudge (כמו LFS או ניקוי פלט ממחברות), אופן השוואה ומיזוג. הוא נשמר בקומיט וחל על כל הצוות.'
+long: null
+lessons:
+- m56-l4
+see:
+- git-lfs
+- gitignore
+- monorepo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יונתן רוזן** (אנליסט) שמר מחברת עם פלט של 4 MB, ו-**נגה ששון** (מהנדסת אנליטיקה) הוסיפה ל-`.gitattributes` את השורה `*.ipynb filter=nbstripout`. מאז ה-diff של המחברות קריא, וסקירת הקוד לא נתקעת על JSON ענק.'
+example_cast:
+- yonatan-rosen
+- noga-sasson
