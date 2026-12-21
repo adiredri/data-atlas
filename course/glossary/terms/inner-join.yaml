@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הילה פרידמן** שאלה למה סוכן חדש לא מופיע בדשבורד שלה. **גיל נחום** גילה שהשאילתה צירפה את הסוכנים לתשלומים עם INNER JOIN, וסוכן בלי תשלום עדיין נעלם. הוא החליף ב-LEFT JOIN, והסוכן הופיע עם עמודת תשלום ריקה.'
+example_cast:
+- hila-friedman
+- gil-nahum

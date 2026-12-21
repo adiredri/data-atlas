@@ -1,0 +1,31 @@
+id: cost-allocation
+en: Cost allocation
+he: הקצאת עלויות
+kind: term
+domains:
+- cloud
+- business
+tier: 2
+icon: null
+aliases:
+- cost_allocation
+- cost attribution
+- cost tagging
+- שיוך עלויות
+short: שיוך כל עלות בחשבון הענן לבעלים, כמו צוות, מוצר או סביבה, באמצעות תגיות, מבנה חשבונות וחלוקה של עלויות משותפות. בלי הקצאה אי אפשר לדעת מי אחראי לחשבון.
+long: null
+lessons:
+- m77-l7
+see:
+- finops
+- cloud-cost-tags
+- showback-chargeback
+- unit-economics
+- budget
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) מציגה בסקירה החודשית דוח לפי התגיות `project`, `owner` ו-`environment`, ורואה ש-18% מהעלות אינם מתויגים. **איתן קורן** (מהנדס פלטפורמה) מוסיף מדיניות שמונעת יצירת משאב בלי תגית, ו**עידו מלכה** (ראש תחום הנתונים) מבקש שבחודש הבא כל צוות יקבל showback משלו.'
+example_cast:
+- tali-regev
+- eitan-koren
+- ido-malka

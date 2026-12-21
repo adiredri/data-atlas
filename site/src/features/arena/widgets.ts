@@ -55,3 +55,11 @@ export function pyWidget(id: string | undefined | null): PyWidget | null {
 export function isGitWidget(id: string | undefined | null): boolean {
   return Boolean(id && /^git-sandbox(-|$)/.test(id));
 }
+
+/**
+ * Lesson widgets of the GitHub module (m55): `github-pr`, `github-actions` and `github-protect`. Each starts a Git
+ * terminal on a repository with a simulated GitHub behind it (see engines/github/scenarios.ts).
+ */
+export function isGithubWidget(id: string | undefined | null): boolean {
+  return Boolean(id && /^github-(pr|actions|protect)$/.test(id));
+}

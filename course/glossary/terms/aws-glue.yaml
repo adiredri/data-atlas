@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר ל-**ניר בן־עמי** (מנהל רכש) בהכנה להשוואת ספקים ש-AWS Glue הוא שירות של AWS שמריץ Spark בלי אשכול וגם משמש כקטלוג. **ניר** שאל אם זה תחליף ל-Databricks, ו-**איתן** ענה שהוא נבחן רק אם החברה תעבור ל-AWS, ולכן הוא נרשם כאפשרות עתידית.'
+example_cast:
+- eitan-koren
+- nir-ben-ami

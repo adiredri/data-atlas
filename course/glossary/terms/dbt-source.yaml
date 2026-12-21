@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) הצהירה ב-YAML על הטבלה `fact_payments` כ-source, שלא נבנית ב-dbt, והוסיפה בדיקת רעננות של 24 שעות. **קרן חזן** (חשבת עמלות) ביקשה להתריע לה אם הטבלה לא התעדכנה לפני סגירת החודש, והבדיקה מכסה את זה.'
+example_cast:
+- noga-sasson
+- keren-hazan

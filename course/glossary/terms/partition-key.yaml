@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הציעה לבחור `policy_id` כמפתח המחיצה, כך שכל האירועים של פוליסה אחת יישארו בסדר. **ליהי פלד** (מהנדסת Backend) שאלה למה לא `agent_id`, והיא הסבירה שאז סוכן גדול יעמיס על מחיצה אחת.'
+example_cast:
+- hadas-levin
+- lihi-peled

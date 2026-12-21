@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**קרן חזן** שלחה קובץ מיפוי שיוצא מ-Excel, ו-**הדס לוין** ראתה שבדיקת הסכמה עצרה את הריצה כי "חסרה העמודה agent_id". Excel הוסיף לקובץ סימן BOM בתחילתו, ושם העמודה הראשונה נקרא עם תו נסתר. הדס קראה את הקובץ בקידוד `utf-8-sig` והריצה עברה.'
+example_cast:
+- keren-hazan
+- hadas-levin

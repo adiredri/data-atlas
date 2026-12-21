@@ -1,0 +1,29 @@
+id: vpn-gateway
+en: VPN gateway
+he: שער VPN
+kind: term
+domains:
+- cloud
+- foundations
+tier: 3
+icon: null
+aliases:
+- vpn_gateway
+- site-to-site vpn
+- vpn
+- מנהרת VPN
+short: שער שיוצר מנהרה מוצפנת בין הענן לרשת אחרת, בדרך כלל הרשת הארגונית. זול ומהיר להקמה, אבל עובר דרך האינטרנט. לחיבור ייעודי יש שירותים נפרדים.
+long: null
+lessons:
+- m77-l4
+see:
+- vpc
+- vpc-peering
+- route-table
+- zero-trust
+status: ready
+verified: '2026-12-21'
+example: '**חגית ניסים** (מנהלת IT) מקימה מנהרת VPN בין רשת המשרד לרשת בענן, כדי שאנליסטים יגיעו לכלי פנימי בלי כתובת ציבורית. בסקירת התכנון **ליאת בן־דוד** (ארכיטקטית נתונים) מזהה שטווח הכתובות של המשרד חופף לרשת בענן, ולכן המנהרה לא תעלה עד שמחליפים אחד הטווחים.'
+example_cast:
+- hagit-nissim
+- liat-ben-david

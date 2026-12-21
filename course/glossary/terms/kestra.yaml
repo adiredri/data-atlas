@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נגה ששון** (מהנדסת אנליטיקה) הראתה בסנכרון עם צוות הפיתוח דף תיעוד של Kestra, שמגדיר תהליכים ב-YAML. **מתן ברק** (מהנדס דאטה) השווה אותו ל-`resources/commissions_job.yml` ואמר שהרעיון דומה, רק שהפרויקט כבר משתמש במפרט של Databricks, ולכן אין סיבה להוסיף כלי נוסף.'
+example_cast:
+- noga-sasson
+- matan-barak

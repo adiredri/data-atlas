@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: 'נשארו 120 נקודות, וה-velocity הממוצע הוא 30, עם ספרינט טוב של 36 וגרוע של 24. **תומר פישר** (מנהל פרויקט) חישב טווח: מ-3.3 עד 5 ספרינטים. **אורלי שרעבי** (מנהלת תכנית) הציגה לוועדה "בין שישה לעשרה שבועות" ולא תאריך אחד.'
+example_cast:
+- tomer-fisher
+- orly-sharabi

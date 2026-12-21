@@ -21,3 +21,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**נגה ששון** (מהנדסת אנליטיקה) גילתה שהחישוב של `net_commission` מועתק בשלושה מודלים. היא כתבה macro אחד שמחזיר את הקטע, ו-**מתן ברק** (מהנדס דאטה) הסכים בסקירת קוד שמעכשיו תיקון בכלל אחד מספיק לכל שלושת המודלים. **אבי טל** (בקר) שאל איך מוודאים שהמספרים לא השתנו.'
+example_cast:
+- noga-sasson
+- matan-barak
+- avi-tal

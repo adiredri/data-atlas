@@ -21,3 +21,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מאיה אורן** עברה בצוות האנליסטים מ-SQL ל-Python והרגישה אבודה בפרויקט. **מתן ברק** הראה לה את `src/commissions_pipeline` ואת `config.py` עם חוקי העסק: 90 יום, 50% לחידוש ו-10% override. בשבוע שאחרי כבר שינתה בעצמה תיאור של עמודה ופתחה את ה-Pull Request הראשון שלה.'
+example_cast:
+- maya-oren
+- matan-barak

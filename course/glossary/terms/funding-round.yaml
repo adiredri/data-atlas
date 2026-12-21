@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ספק של כלי נתונים הודיע על סבב Series B של 40 מיליון דולר. **ניר בן־עמי** (רכש) הסביר ל**נועה שפירא** (CFO) שהגיוס מקטין את הסיכון שהספק ייסגר בשנה הקרובה, אבל סביר שהמחיר יעלה בחידוש. נועה ביקשה לנעול מחיר ל-24 חודשים.
+example_cast:
+- nir-ben-ami
+- noa-shapira

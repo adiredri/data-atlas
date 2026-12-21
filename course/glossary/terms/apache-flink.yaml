@@ -22,3 +22,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הציגה בסקירת הארכיטקטורה את Flink כמנוע שעובד על אירועים בזמן אמת, עם state ודיוק גבוה. **ליאת בן־דוד** (ארכיטקטית דאטה) שאלה אם נדרש זמן תגובה של שניות, ו-**ליאור פרץ** (מנהל מוצר דאטה) אישר שהעסק צריך את דוח העמלות פעם ביום, ולכן `commissions_pipeline` ב-20:00 מספיק.'
+example_cast:
+- hadas-levin
+- liat-ben-david
+- lior-peretz

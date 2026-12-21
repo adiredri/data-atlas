@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: 'לפני שהתחייבו לקליטה של מקור חדש, הגדירה **עינב להב** (Scrum Master) ספייק של יומיים: האם Auto Loader מצליח לקרוא את הקבצים. **הדס לוין** (מהנדסת דאטה) החזירה דף אחד: כן, אבל צריך תיקיית `_SUCCESS`. על בסיסו נכתבו הכרטיסים לספרינט.'
+example_cast:
+- einav-lahav
+- hadas-levin

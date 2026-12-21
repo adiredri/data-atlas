@@ -10,6 +10,7 @@ aliases:
 - RSU
 - stock options
 - options
+- ESOP
 short: חלק מהשכר בצורת מניות (RSU) או אופציות לרכישתן. מופיע בכל משא ומתן על הצעה.
 long: null
 lessons:
@@ -20,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בשיחת הצעה למהנדס דאטה בכיר הסבירה **הילה פרץ** (משאבי אנוש) שמתוך החבילה כ-30% הם RSU שמבשילים לאורך ארבע שנים, רבעון אחרי רבעון. **עידו מלכה** הוסיף שהחלק הזה לא נכנס למשכורת החודשית. המועמד ביקש לראות את התנאים בכתב לפני שהחליט.
+example_cast:
+- hila-peretz
+- ido-malka

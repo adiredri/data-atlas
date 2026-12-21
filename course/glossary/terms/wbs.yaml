@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: 'את התוצר "Silver למקור חדש" פירק **תומר פישר** (מנהל פרויקט) לשבע חבילות עבודה: חוזה, Bronze, parse, SCD2, בדיקות איכות, בדיקות ותיעוד. **מתן ברק** (מהנדס דאטה) אמד כל חבילה בנפרד. מי שהוסיף חבילה מחוץ לעץ גילה שהיא מחוץ להיקף.'
+example_cast:
+- tomer-fisher
+- matan-barak

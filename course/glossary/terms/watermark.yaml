@@ -24,3 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-Silver קוראים רק שורות מ-Bronze שה-`_bronze_ingested_at` שלהן חדש מהערך הגבוה ביותר שכבר נטען. **הדס לוין** (מהנדסת דאטה) הריצה שוב את השלב אחרי תקלה והוא קרא רק את מה שהגיע אחרי הנקודה, בלי לעבד שוב את כל ההיסטוריה. **מתן ברק** (מהנדס דאטה) רשם את זה ב-ADR 0006.
+example_cast:
+- hadas-levin
+- matan-barak

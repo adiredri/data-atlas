@@ -20,3 +20,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**איתן קורן** (מהנדס פלטפורמה) הגדיר `photon: true` ב-`resources/pipelines.yml` עבור `commissions_ldp`. **טלי רגב** (אחראית FinOps) שאלה אם זה משפיע על העלות, והוא הסביר ש-Photon מאיץ אופרטורים נתמכים של Spark בלי שינוי קוד, אבל פעולות כמו Python UDF חוזרות למנוע הרגיל.'
+example_cast:
+- eitan-koren
+- tali-regev

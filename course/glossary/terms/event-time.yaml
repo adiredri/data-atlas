@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: באירוע תשלום `occurred_at` הוא הזמן שבו החיוב קרה, ו-`_ingested_at` הוא מתי הוא נקלט. **הדס לוין** (מהנדסת דאטה) גילתה שאירוע מ-31 באוקטובר נקלט בנובמבר, ו-**קרן חזן** (חשבת עמלות) ביקשה שהחישוב יתבסס על זמן האירוע, כדי שהחיוב ישויך לחודש הנכון.
+example_cast:
+- hadas-levin
+- keren-hazan

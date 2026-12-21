@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בדשבורד של **גיל נחום** הופיעו עשרת הסוכנים המובילים, ובכל רענון **רון אברהמי** ראה אחרים. הסיבה היתה `LIMIT 10` בלי `ORDER BY`, ולכן המנוע החזיר עשר שורות כלשהן. אחרי שגיל הוסיף מיון לפי `net_commission` יורד, הרשימה נשארה יציבה.'
+example_cast:
+- gil-nahum
+- ron-avrahami

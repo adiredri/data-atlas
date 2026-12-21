@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר ל-**טלי רגב** (אחראית FinOps) שהמנוע של Databricks מעבד קבוצות של ערכים בבת אחת, ולא שורה אחרי שורה, ולכן הוא מנצל טוב יותר את המעבד. **טלי** שאלה אם זה משנה את החיוב, והוא ענה שהחיוב נשאר לפי זמן ריצה.'
+example_cast:
+- eitan-koren
+- tali-regev

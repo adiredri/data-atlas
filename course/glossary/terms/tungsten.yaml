@@ -19,3 +19,6 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**מתן ברק** (מהנדס דאטה) הסביר בהדרכת מהנדס חדש למה קוד DataFrame מהיר מקוד RDD. Tungsten מנהל זיכרון בפורמט בינארי מחוץ ל-heap ומייצר קוד, ולכן כל הקוד של `commissions_pipeline` כתוב ב-DataFrame.'
+example_cast:
+- matan-barak

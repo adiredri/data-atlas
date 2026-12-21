@@ -24,3 +24,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בפגישת 1:1 שאל **אדיר** (מנכ״ל) איך **מאיה אורן** הגיעה למספר שהוצג ב-QBR. היא פתחה חמש שורות SQL מעל `reconciliation_report`: סינון על חודש, `GROUP BY` לפי סטטוס וספירה. הוא הבין לבד שהמספר הוא ספירה של שורות `BREAK`, ושלא מסתתר מאחוריו חישוב אחר.'
+example_cast:
+- adir
+- maya-oren

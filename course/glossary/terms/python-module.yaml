@@ -18,3 +18,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יובל נבון** שאל איפה נמצא חלון החיוב החוזר. **מתן ברק** הראה לו את `config.py`, מודול שמחזיק את `CHARGEBACK_WINDOW_DAYS = 90`, ואמר שכל חלק בקוד מייבא את הערך משם. שינוי החלון יידרש בשורה אחת, ובשום מקום אחר לא יופיע המספר.'
+example_cast:
+- yuval-navon
+- matan-barak

@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: "בהגדרת snapshot לטבלת התעריפים בחרה **נגה ששון** (מהנדסת אנליטיקה) באסטרטגיית `timestamp` על העמודה `updated_at`, כי המקור מעדכן אותה בכל שינוי. **רותם אשכנזי** (FP&A) שאלה מה קורה אם המקור שוכח לעדכן אותה, ונגה ענתה שאז עוברים ל-`check` על עמודות התעריף עצמן. **עינב להב** (סקרם מאסטר) הוסיפה בתוכנית הספרינט כרטיס לבדיקת העמודה `updated_at` במקור."
+example_cast:
+- noga-sasson
+- rotem-ashkenazi
+- einav-lahav

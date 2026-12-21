@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'הצוות עובד בספרינטים של שבועיים: **ליאור פרץ** הוא בעל המוצר, **עינב להב** היא ה-Scrum Master, והטקסים קבועים: תכנון, סטנד-אפ, סקירה ורטרו. כשביקשו להוסיף פריט באמצע הספרינט, ליאור החליט מה יוצא כדי לפנות מקום.'
+example_cast:
+- lior-peretz
+- einav-lahav

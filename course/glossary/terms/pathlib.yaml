@@ -13,3 +13,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: 'בסקריפט של **שי כהן** נתיב נבנה עם לוכסנים מחוברים, והוא נכשל על מחשב Windows. **איתן קורן** החליף אותו ב-`Path` מהמודול `pathlib`, כך ש-`root / "bronze"` עובד בכל מערכת הפעלה. הוא אמר בסטנד-אפ שגם `scripts/run_pipeline.ps1` יהנה מהשינוי.'
+example_cast:
+- shai-cohen
+- eitan-koren

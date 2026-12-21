@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הסבירה בסקירה שהצרכן שומר offset של ההודעה האחרונה שעיבד, ולכן אחרי תקלה הוא יודע מאיפה להמשיך. בפרויקט תפקיד זה ממלא ה-checkpoint של הקבצים, ו-**דניאל עופר** (מהנדס DevOps) הוסיף אותו ל-runbook.'
+example_cast:
+- hadas-levin
+- daniel-ofer

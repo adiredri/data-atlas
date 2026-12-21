@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: מערכת הפוליסות חייבה פרמיה של 400 ש"ח, אבל הסליקה גבתה 380. `premium_collection_recon` סימן את ההפרש בבוקר, ו**הדס לוין** (מהנדסת דאטה) הראתה ל**אבי טל** (בקר) שמדובר בהנחה שנרשמה רק במערכת הסליקה. העמלה מחושבת על הפרמיה, ולכן ההפרש חשוב.
+example_cast:
+- hadas-levin
+- avi-tal
