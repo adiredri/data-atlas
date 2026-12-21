@@ -1,0 +1,26 @@
+id: workforce-planning
+en: Workforce planning
+he: תכנון כוח אדם
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- תכנון כוח אדם
+- Headcount planning
+short: הערכת כמות וסוג העובדים שהארגון יצטרך בעתיד, והשוואה למצב היום. כוללת גיוס, הכשרה, העברות וצמצום.
+long: null
+lessons: []
+see:
+- demand-forecasting
+- strategic-initiative
+- target-operating-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (משאבי אנוש) ו**טל מימון** (סמנכ"ל אנשים) הצליבו את תוכנית הצמיחה עם תוכנית הגיוס. נקבע לגייס שלושה מהנדסי דאטה, כשסוכן בינה מלאכותית אינו מחליף אנשים אלא חוסך להם זמן.'
+example_cast:
+- hila-peretz
+- tal-maimon

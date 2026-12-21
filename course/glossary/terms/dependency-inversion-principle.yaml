@@ -1,0 +1,27 @@
+id: dependency-inversion-principle
+en: Dependency inversion principle
+he: עקרון היפוך התלויות
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- DIP
+- dependency inversion
+short: 'ההחלטות החשובות לא תלויות בפרטים: שני הצדדים תלויים בהפשטה, והפרט מתחבר אליה. הלוגיקה של העמלות מכירה ממשק "שולח התראות", לא את Slack.'
+lessons:
+- m61-l4
+see:
+- solid-principles
+- dependency-injection
+- dependency-direction
+- adapter-pattern
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: 'קוד ההתראות בצינור קרא ישירות ל-API של Slack בכל כשל. כש-**יעל דיין** (CISO) ביקשה להעביר התראות מסוימות למייל, **דניאל עופר** (SRE) הגדיר ממשק `Notifier` קטן, ושני מימושים: Slack ודואר. הלוגיקה של הצינור לא השתנתה, ובבדיקות הוזרק מימוש שרושם הודעות.'
+example_cast:
+- yael-dayan
+- daniel-ofer

@@ -1,0 +1,30 @@
+id: azure-resource-manager
+en: Azure Resource Manager
+he: Azure Resource Manager
+kind: tool
+domains:
+- cloud
+- devops
+tier: 2
+icon: null
+aliases:
+- ARM
+- azure_resource_manager
+- Resource Manager
+short: 'שכבת הפריסה והניהול של Azure: כל בקשה, מהפורטל, מה-CLI, מ-Bicep או מ-Terraform, עוברת דרכה, והיא פורסת תבניות באופן דקלרטיבי. ב-AWS CloudFormation דומה רק בחלק מהתפקיד.'
+long: null
+lessons:
+- m78-l8
+see:
+- bicep
+- arm-template
+- terraform
+- infrastructure-as-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) הסביר ל**ליאור פרץ** (מנהל מוצר נתונים) שכל לחיצה בפורטל וכל `terraform apply` מגיעות לאותו מקום, ל-Resource Manager. לכן יומן הפעילות מראה את שתיהן, ואפשר לדעת מי שינה משאב ובאיזה כלי.'
+example_cast:
+- eitan-koren
+- lior-peretz

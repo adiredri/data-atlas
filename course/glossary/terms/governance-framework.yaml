@@ -1,0 +1,25 @@
+id: governance-framework
+en: Governance framework
+he: מסגרת ממשל
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- מסגרת ממשל
+- Governance framework
+short: מערך הכללים, התפקידים, הוועדות והתהליכים שבאמצעותם הארגון מקבל החלטות ומפקח על עצמו. מגדיר מי מחליט, מי מפקח ומי אחראי.
+long: null
+lessons: []
+see:
+- board-charter
+- delegation-of-authority
+- data-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מירב סולומון** (מזכירת החברה) ריכזה את כללי הממשל של החברה בחוברת אחת: כללי חתימה, ועדות ונהלי פרוטוקול. מאז כל החלטה חריגה בדירקטוריון כוללת סימוכין לסעיף בחוברת.'
+example_cast:
+- meirav-solomon

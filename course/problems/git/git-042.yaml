@@ -1,0 +1,70 @@
+id: git-042
+lang: git
+title_he: שלושה קומיטים שגויים, קומיט ביטול אחד
+difficulty: medium
+topics:
+- git-revert
+- commit
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  echo "ROUND = floor" > rounding.py
+  git add rounding.py
+  git commit -m "Change rounding to floor"
+  echo "RATE = 0.07" > rate.py
+  git add rate.py
+  git commit -m "Change rate to 0.07"
+  echo "TIERS = new" > tiers.py
+  git add tiers.py
+  git commit -m "Change tier names"
+prompt: שלושת הקומיטים האחרונים הם ניסוי שנכשל. בטלו את כולם בקומיט אחד בשם `Revert experiment`, בלי לשכתב היסטוריה (הקומיטים הישנים נשארים). בקומיט הביטול לא אמורים להישאר השלושה הקבצים שהוספו.
+hints:
+- '`git revert` מקבל גם טווח: `HEAD~3..HEAD`.'
+- כדי לא ליצור שלושה קומיטים, הוסיפו `--no-commit` (או `-n`).
+- אחר כך `git commit -m "Revert experiment"`.
+solution: |
+  git revert --no-commit HEAD~3..HEAD
+  git commit -m "Revert experiment"
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Revert experiment
+  - Change tier names
+  - Change rate to 0.07
+  - Change rounding to floor
+  - Start
+  hint_he: צריך קומיט ביטול אחד מעל ההיסטוריה הקיימת.
+- type: file
+  path: rounding.py
+  at: head
+  exists: false
+  hint_he: rounding.py צריך להיעלם.
+- type: file
+  path: rate.py
+  at: head
+  exists: false
+  hint_he: rate.py צריך להיעלם.
+- type: file
+  path: tiers.py
+  at: head
+  exists: false
+  hint_he: tiers.py צריך להיעלם.
+- type: not_used
+  command: git reset
+  hint_he: בלי reset.
+explanation: revert על טווח מבטל את הקומיטים מהחדש לישן, כדי שכל ביטול יתאים למצב שבו הוא נעשה. עם `--no-commit` מצטברים כל הביטולים לשינוי אחד, וכך ה-PR נקרא כמו "ביטול הניסוי" ולא כשלושה קומיטים נפרדים.
+lessons:
+- m56-l2
+- m56-l6
+verified: '2026-12-21'
+status: ready

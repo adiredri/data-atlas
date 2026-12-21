@@ -1,0 +1,28 @@
+id: azure-container-apps
+en: Azure Container Apps
+he: Azure Container Apps
+kind: tool
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- azure_container_apps
+- Container Apps
+short: 'שירות של Azure להרצת קונטיינרים בלי לנהל Kubernetes: סקיילינג אוטומטי לפי עומס או אירועים, כולל כיבוי לאפס. מקבילות: ECS Fargate ו-App Runner ב-AWS, Cloud Run ב-GCP.'
+long: null
+lessons:
+- m78-l5
+see:
+- azure-kubernetes-service
+- docker
+- container
+- serverless
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס נתונים) כתב שירות קטן ב-Docker שמציג API על `agent_commission_summary`. **איתן קורן** (מהנדס פלטפורמה) הציע להריץ אותו ב-Container Apps עם כיבוי לאפס מחוץ לשעות העבודה, במקום קלאסטר Kubernetes שאף אחד לא רוצה לתחזק.'
+example_cast:
+- matan-barak
+- eitan-koren

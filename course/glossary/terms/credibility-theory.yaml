@@ -1,0 +1,26 @@
+id: credibility-theory
+en: Credibility theory
+he: תורת האמינות
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- credibility_theory
+- תורת האמינות
+- credibility
+short: שיטה שמחליטה כמה משקל לתת לניסיון של מבוטח או קבוצה קטנה, ולכמה להסתמך על נתוני הענף, לפי כמות הנתונים. ככל שיש יותר נתונים, האמינות גבוהה.
+long: null
+lessons: []
+see:
+- experience-rating
+- glm-pricing
+- frequency-severity
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סוכנות קטנה עם 12 פוליסות חוותה שלוש תביעות גדולות בשנה. **דנה מזרחי** (Data Scientist) נתנה לניסיון שלה משקל של 15% בלבד, והשאר הסתמך על הממוצע, כדי שהמחיר לא יקפוץ בגלל מקרה חריג.
+example_cast:
+- dana-mizrahi

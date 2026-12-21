@@ -1,0 +1,58 @@
+id: git-043
+lang: git
+title_he: להחזיר קובץ אחד לגרסה ישנה בלי לגעת בשאר
+difficulty: easy
+topics:
+- commit
+- staging-area
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "rounding = half_up" > calc.py
+  git add calc.py
+  git commit -m "Add calc"
+  echo "rounding = floor" > calc.py
+  git add calc.py
+  git commit -m "Change rounding"
+  echo "text" > docs.md
+  git add docs.md
+  git commit -m "Add docs"
+prompt: ב-`calc.py` הערך הנכון הוא `half_up`, אבל הקומיט `Change rounding` החליף אותו ל-`floor`. החזירו רק את `calc.py` לגרסה שהייתה ב-`Add calc`, בקומיט חדש בשם `Restore half_up rounding`. אל תיגעו ב-`docs.md` ואל תזיזו את HEAD אחורה.
+hints:
+- '`git restore --source=<קומיט> <קובץ>` מחזיר קובץ בודד מקומיט.'
+- הקומיט הרצוי הוא `HEAD~2`.
+- אחר כך `git add` ו-commit.
+solution: |
+  git restore --source=HEAD~2 calc.py
+  git add calc.py
+  git commit -m "Restore half_up rounding"
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Restore half_up rounding
+  - Add docs
+  - Change rounding
+  - Add calc
+  hint_he: צריך קומיט חדש מעל ההיסטוריה, בלי לשכתב.
+- type: file
+  path: calc.py
+  at: head
+  content: rounding = half_up
+  hint_he: calc.py צריך להיות עם half_up.
+- type: file
+  path: docs.md
+  at: head
+  content: text
+  hint_he: docs.md לא אמור להשתנות.
+explanation: '`restore --source` מעתיק קובץ ממקום ישן לעץ העבודה בלי להזיז ענפים. זו הדרך הבטוחה לתקן קובץ אחד. `reset --hard` על קומיט ישן היה מחזיר את כל הקבצים ומוחק את `docs.md`.'
+lessons:
+- m56-l2
+verified: '2026-12-21'
+status: ready

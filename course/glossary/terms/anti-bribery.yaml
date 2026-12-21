@@ -1,0 +1,26 @@
+id: anti-bribery
+en: Anti-bribery and corruption
+he: מניעת שוחד ושחיתות
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- שוחד ושחיתות
+- Anti-corruption
+short: מדיניות ובקרות שמונעות מתן או קבלת שוחד, כולל הטבות, ארוחות ומתנות. חלה גם על מתווכים, סוכנים וספקים.
+long: null
+lessons: []
+see:
+- conflict-of-interest
+- code-of-conduct
+- whistleblower
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אילנה בלום** (קצינת ציות ראשית) קבעה שמתנות לסוכנים מוגבלות ל-200 שקלים וחייבות רישום. **חיים אוחיון** (סמנכ"ל סוכנויות והפצה) הוסיף את הכלל לחוזה החדש עם הסוכנויות.'
+example_cast:
+- ilana-blum
+- haim-ohayon

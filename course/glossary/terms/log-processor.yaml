@@ -1,0 +1,31 @@
+id: log-processor
+en: Log processor
+he: מעבד לוגים
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- structlog processor
+- processor chain
+- שרשרת מעבדים
+short: 'פונקציה בשרשרת שמקבלת אירוע לוג כמילון, משנה אותו (מוסיפה זמן, מסתירה שדה, מוסיפה הקשר) ומעבירה
+  הלאה. הסדר חשוב: המעבד האחרון הוא זה שמרנדר את הפלט.'
+long: null
+lessons:
+- m62-l5
+see:
+- structlog
+- structured-logging
+- logging
+- pii
+- data-masking
+status: ready
+verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) מצא בסקירת אבטחה שהודעת לוג כללה שם סוכן בטקסט חופשי. **מתן ברק**
+  (מהנדס דאטה) כתב מעבד `mask_pii` שמחליף את הערך של שדות מסומנים ב-`[masked]`, והציב אותו לפני מעבד ה-JSON,
+  כי אחרי הרינדור כבר אין מילון לשנות. בדיקה על 3 אירועים אימתה שהשם לא מופיע בפלט.'
+example_cast:
+- adi-vaknin
+- matan-barak

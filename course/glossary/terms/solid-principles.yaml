@@ -1,0 +1,28 @@
+id: solid-principles
+en: SOLID principles
+he: עקרונות SOLID
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- SOLID
+- SOLID design
+short: 'חמישה עקרונות לעיצוב מחלקות ומודולים שקל לשנות: אחריות יחידה, פתוח-סגור, החלפה של ליסקוב, הפרדת ממשקים והיפוך תלויות. הם כלי שיפוט בסקירת קוד, לא חוק.'
+lessons:
+- m61-l3
+see:
+- single-responsibility-principle
+- open-closed-principle
+- liskov-substitution-principle
+- interface-segregation-principle
+- dependency-inversion-principle
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: 'בסקירת עיצוב לפני שינוי ב-Silver פתחה **ליאת בן־דוד** (ארכיטקטית דאטה) רשימה של חמש שאלות. **תמר גולדמן** (מנהלת טכנולוגיה) שאלה איזו מהן נכשלת בקוד שמוצע, והתשובה הייתה "אחריות יחידה": הפונקציה קראה, ניקתה וגם שלחה התראה. התיקון נכנס לספרינט הבא.'
+example_cast:
+- liat-ben-david
+- tamar-goldman

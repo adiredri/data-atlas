@@ -1,38 +1,50 @@
 lesson: m64-l2
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: סקריפט עובד על המחשב שלכם ונכשל ב-CI עם "DefaultAzureCredential failed to retrieve a token". מה הסיבה הסבירה?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: על המחשב הצליח credential של Azure CLI כי אתם מחוברים, וב-CI אין אף מקור אימות זמין.
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון. השרשרת עוצרת בראשון שמצליח. ב-CI צריך להגדיר מקור, למשל OIDC או משתני סביבה של service principal.
+  - text: ה-SDK של Azure לא תומך בריצה ב-CI.
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
+    explain: ה-SDK רץ היטב ב-CI. הבעיה היא האימות ולא הסביבה.
+  - text: החבילה azure-storage-blob לא מותקנת ב-CI.
     correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: חבילה חסרה גורמת ל-ImportError ולא לשגיאה של אסימון.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: מה הסיכון בהסתמכות על DefaultAzureCredential בייצור?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: הוא איטי מדי ליצירת אסימונים.
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: המהירות אינה הבעיה. הבעיה היא שהתנהגות הבחירה אינה צפויה.
+  - text: אם הזהות המנוהלת נשברת, הקוד עלול ליפול בשקט למקור אחר עם הרשאות רחבות יותר.
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
+    explain: נכון. לכן מצמידים credential מפורש או מצמצמים את השרשרת, כדי שהכשל יהיה רועש.
+  - text: הוא לא עובד מול Azure Blob.
     correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: הוא עובד מול רוב שירותי Azure, כולל Blob.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: הסקריפט מזדהה בהצלחה אבל מקבל 403 בקריאת קובץ. מה הכי סביר?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: אסימון פג תוקף, וצריך להריץ שוב.
+    correct: false
+    explain: אסימון שפג מחזיר שגיאת אימות ולא 403 על הנתונים, וה-SDK מרענן אסימונים לבד.
+  - text: אין לזהות תפקיד ברמת הנתונים, כמו Storage Blob Data Reader, על החשבון או ה-container.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. אימות אינו הרשאה, ותפקיד ניהולי כמו Owner אינו כולל גישה לנתונים.
+  - text: צריך להחליף את החשבון למפתח חשבון.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: מפתח חשבון עוקף את הבעיה בסוד רחב. התיקון הנכון הוא תפקיד צר.
+- id: q4
+  q: מה ההבדל בין כתובת abfss לבין הכתובת ש-azure-storage-file-datalake מצפה לה?
+  options:
+  - text: אין הבדל, אפשר להעביר abfss ישירות ל-client.
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: abfss היא סכמה של Spark ו-Hadoop. ל-client של ה-SDK צריך כתובת https של נקודת הקצה dfs.
+  - text: ה-SDK מצפה לכתובת https://<חשבון>.dfs.core.windows.net, ו-abfss היא תבנית של Spark.
+    correct: true
+    explain: נכון. לכן שומרים את שם החשבון ובונים כל כתובת לפי הצורך.
+  - text: abfss משמשת רק ל-Blob רגיל ולא ל-ADLS.
+    correct: false
+    explain: הפוך. abfss היא הסכמה של ADLS Gen2 ב-Spark.

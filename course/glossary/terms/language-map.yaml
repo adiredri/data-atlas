@@ -1,0 +1,31 @@
+id: language-map
+en: Programming language map
+he: מפת שפות תכנות
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- language map
+- tech stack map
+- מפת שפות
+short: 'טבלה שמראה אילו שפות יש בפרויקט, כמה קוד בכל אחת ולאיזו מטרה: פייתון לצנרת, SQL לשאילתות, YAML
+  להגדרות, HCL לתשתית, Bash להרצה. עוזרת לבחור שפה לפי המשימה ולא לפי הרגל.'
+long: null
+lessons:
+- m62-l6
+see:
+- python
+- sql
+- yaml
+- terraform
+- bash
+status: ready
+verified: '2026-12-21'
+example: '**תמר גולדמן** (CTO) שאלה בסקירת ארכיטקטורה כמה שפות הצוות צריך לתחזק. **ליאת בן־דוד** (אדריכלית
+  נתונים) הציגה מפה: בפלטפורמה 74 קבצי פייתון, 23 קבצי YAML, 6 קבצי SQL, 4 קבצי HCL לתשתית וסקריפט Bash
+  אחד, וכל שפה משרתת מטרה אחרת.'
+example_cast:
+- tamar-goldman
+- liat-ben-david

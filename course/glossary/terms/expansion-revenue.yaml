@@ -1,0 +1,27 @@
+id: expansion-revenue
+en: Expansion revenue
+he: הכנסה מהרחבה
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- expansion_revenue
+- הכנסה מהרחבה
+- upsell revenue
+short: 'הכנסה נוספת מלקוחות קיימים: שדרוג, תוספות או שימוש גדול יותר. חלק מהשימור נטו (NRR).'
+long: null
+lessons: []
+see:
+- nrr
+- net-new-arr
+- revenue-churn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סוכנויות שעברו מ-Silver ל-Gold הוסיפו 410 אלף ₪ להכנסה השנתית, בלי לגייס אף לקוח חדש. **סיוון עמר** (Account Executive) קיבלה את הרשימה מ**מאיה אורן** (Data Analyst) והתחילה בשיחות עם הסוכנויות הבאות בתור.
+example_cast:
+- sivan-amar
+- maya-oren

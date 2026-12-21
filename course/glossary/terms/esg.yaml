@@ -1,0 +1,28 @@
+id: esg
+en: ESG
+he: ESG (סביבה, חברה, ממשל תאגידי)
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- ESG
+- סביבה חברה וממשל
+- ממשל תאגידי
+short: 'שלושה תחומים שמשקיעים ורגולטורים בוחנים: סביבה (פליטות, אנרגיה), חברה (עובדים, קהילה, לקוחות) וממשל (הדירקטוריון, אתיקה, שקיפות).'
+long: null
+lessons: []
+see:
+- corporate-social-responsibility
+- materiality
+- regulatory-reporting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מורית שלו** (ראש ESG) ביקשה מצוות ה-FinOps את פליטות הפחמן של הענן. **טלי רגב** (FinOps) הציגה אומדן מהחשבון החודשי, ו**גלית ממן** (ראש קשרי משקיעים) שילבה אותו בדוח השנתי למשקיעים.'
+example_cast:
+- morit-shalev
+- tali-regev
+- galit-maman

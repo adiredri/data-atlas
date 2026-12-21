@@ -1,0 +1,32 @@
+id: data-validation-rule
+en: Data validation rule
+he: כלל אימות נתונים
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- validation rule
+- data quality rule
+- DQ rule
+- כלל איכות
+short: כלל איכות עם שם, תיאור, חומרה וסף סבילות, שאפשר להריץ, לרשום ביומן ולהצביע עליו. ההבדל מפונקציית
+  בדיקה רגילה הוא המטא-דאטה שקובע מה עושים בכישלון.
+long: null
+lessons:
+- m63-l2
+see:
+- expectations
+- severity-levels
+- dq-gate
+- statistical-check
+- expectation-suite
+status: ready
+verified: '2026-12-21'
+example: ב-`dq/expectations.py` כל כלל הוא `Check` עם `name`, `description`, `severity` ו-`max_failure_ratio`.
+  **קרן חזן** (חשבת עמלות) קראה ביומן `_dq_log` איזה כלל נכשל בריצה של אתמול, ו**מתן ברק** (מהנדס דאטה)
+  מצא אותו לפי השם ושינה את החומרה שלו מ-`error` ל-`warn` אחרי סקירת איכות הנתונים.
+example_cast:
+- keren-hazan
+- matan-barak

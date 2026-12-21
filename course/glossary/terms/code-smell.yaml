@@ -1,0 +1,27 @@
+id: code-smell
+en: Code smell
+he: ריח קוד
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- smell
+- bad smell
+short: סימן בקוד שמעיד שייתכן שיש בעיה עיצובית, כמו פונקציה ארוכה, פרמטר בוליאני או קוד כפול. זה רמז לבדוק, לא כלל אוטומטי לשנות.
+lessons:
+- m61-l6
+see:
+- refactoring
+- clean-code
+- technical-debt
+- single-responsibility-principle
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: 'ב-review של פונקציית הקליטה כתבה **רעות אלפסי** (ראש צוות טכנית) שלושה ריחות: 180 שורות, ארבעה פרמטרים בוליאניים, ובלוק של עשר שורות שחוזר פעמיים. **הדס לוין** הסכימה על שניים והשאירה את השלישי, כי הכפילות נבעה משני חוקים עסקיים שונים.'
+example_cast:
+- reut-alfasi
+- hadas-levin

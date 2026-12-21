@@ -1,0 +1,26 @@
+id: bullwhip-effect
+en: Bullwhip effect
+he: אפקט השוט
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- אפקט השוט
+- Bullwhip
+short: תופעה שבה תנודות קטנות בביקוש הסופי מתגברות ככל שעולים בשרשרת האספקה, ומובילות להזמנות יתר ולמלאי מנופח.
+long: null
+lessons: []
+see:
+- supply-chain
+- demand-forecasting
+- just-in-time
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עמית זוהר** (ראש ביטוח משנה) הסביר שגידול קטן של 5% בתביעות מתגבר כשהמשנה והמבטח הראשי מגיבים כל אחד לפי הערכה משלו. **אורית גרוס** (אקטוארית ראשית) הציעה לשתף נתונים כדי להפחית את התנודות.'
+example_cast:
+- amit-zohar
+- orit-gross
