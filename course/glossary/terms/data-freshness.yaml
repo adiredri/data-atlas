@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**גיל נחום** (מפתח BI) התלונן שהדשבורד מציג נתונים מאתמול בבוקר. **דניאל עופר** (SRE) בדק את `pipeline_health` ומצא ש-`payment_events` עודכנה לפני 31 שעות, מעל היעד של 26 מהחוזה, ושמשימת הקליטה נתקעה בלי להיכשל. התראת העדכניות נשלחה, והבעיה נפתרה לפני שאיש עשה החלטה על סמך המספרים."
+example_cast:
+- gil-nahum
+- daniel-ofer
