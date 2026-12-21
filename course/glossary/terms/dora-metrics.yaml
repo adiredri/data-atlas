@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'ברטרו הציג **דניאל עופר** (DevOps/SRE) את מדדי DORA של צוות הדאטה: פריסה אחת בשבועיים, זמן עד שחרור של ארבעה ימים, 15% משינויים שנכשלו ו-40 דקות להתאוששות. **עינב להב** (Scrum Master) הדגישה שהמדדים נועדו להשוואה של הצוות לעצמו לאורך זמן. היעד הבא: פריסה שבועית.'
+example_cast:
+- daniel-ofer
+- einav-lahav

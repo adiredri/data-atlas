@@ -21,3 +21,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: לפני סגירת הרבעון קבעה **נועה שפירא** (CFO) שעמלה נטו היא `gross_commission` ועוד `chargeback_deductions`, ושמספר שאי אפשר להסביר בשתי שורות עדיין לא מספר. **עידו מלכה** הציג את ההגדרה בוועדת ממשל נתונים, ו**שני אזולאי** (Data Steward) רשמה אותה כהגדרה הרשמית.
+example_cast:
+- noa-shapira
+- ido-malka
+- shani-azulay

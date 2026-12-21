@@ -1,0 +1,42 @@
+id: github-001
+lang: git
+title_he: לפתוח pull request עם תווית ובקשת ביקורת
+difficulty: easy
+topics:
+- pull-request
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+github_setup: |
+  @repo commissions
+  git switch -c feature/rate-config
+  printf "RATE = 0.10\nROUNDING = 2\n\ndef commission(amount):\n    return round(amount * RATE, ROUNDING)\n" > src/commissions.py
+  git commit -am "Make rounding explicit"
+prompt: עבדתם מקומית על הענף `feature/rate-config` ויצרתם קומיט `Make rounding explicit`, אבל עוד לא העליתם אותו ל-GitHub. פתחו pull request מהענף אל `main` עם הכותרת `Make rounding explicit`, התווית `enhancement` ובקשת ביקורת מ-`Dana`.
+hints:
+- 'קודם צריך שהענף יהיה בשרת: `git push -u origin feature/rate-config`.'
+- '`gh pr create` פותח את ה-PR. הכותרת ב-`--title`, התווית ב-`--label`, והמבקר ב-`--reviewer`.'
+- אפשר להוסיף גם `--body` עם הסבר קצר. הכותרת חייבת להיות בדיוק `Make rounding explicit`.
+solution: |
+  git push -u origin feature/rate-config
+  gh pr create --title "Make rounding explicit" --body "Round commissions to 2 digits." --label enhancement --reviewer Dana
+github_checks:
+- type: pr_state
+  title: Make rounding explicit
+  state: open
+  hint_he: צריך pull request פתוח בשם Make rounding explicit.
+- type: pr_label
+  title: Make rounding explicit
+  label: enhancement
+  hint_he: הוסיפו את התווית enhancement.
+- type: pr_reviewer_requested
+  title: Make rounding explicit
+  user: Dana
+  hint_he: בקשו ביקורת מ-Dana.
+explanation: 'pull request הוא בקשה למזג ענף לענף אחר, ולכן הענף חייב קודם להיות בשרת (`push`). תוויות ומבקשי ביקורת הם מטא-דאטה של ה-PR ולא חלק מהקוד: הם עוזרים לצוות לסנן ולדעת מי אחראי. אפשר להגדיר את כולם כבר ביצירה, כך שלא נשכח.'
+interviewer_checks: 'שאלו: מה ההבדל בין push לבין pull request? מי אמור לאשר ולמה לא מאשרים PR של עצמכם?'
+lessons: []
+verified: '2026-12-21'
+status: ready

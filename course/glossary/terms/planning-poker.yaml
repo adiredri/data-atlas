@@ -24,3 +24,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: בתכנון הספרינט הערכה **עינב להב** (Scrum Master) סיפור על טעינת נתונים שמגיעים באיחור. **מתן ברק** הציג 3 ו**הדס לוין** 8. מתן לא ידע על מקרה הקצה ב-ADR 0008, והדיון שהתפתח חשף שההערכה הנכונה היא 5.
+example_cast:
+- einav-lahav
+- matan-barak
+- hadas-levin

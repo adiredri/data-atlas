@@ -6,17 +6,15 @@ import {
   currentBranch,
   emptyRepo,
   isAncestor,
-  mkCommit,
-  moveHead,
   parseRev,
   pushReflog,
   short,
-  subject,
-  commitOf,
   type Ctx,
   type Repo,
 } from './model';
 import type { Handler } from './cmd';
+import { pushBlock } from '../github/protect';
+import { actorOf } from '../github/hub';
 
 /** Network-flavoured commands. The "network" is the other Repo objects held by the session. */
 
@@ -250,6 +248,13 @@ export const push: Handler = (c, args) => {
       rejected = 'protected';
       continue;
     }
+    const blocked = pushBlock(rr.hub, dst, { deleting: !src, force: force || lease, actor: actorOf(c.s) });
+    if (blocked) {
+      lines.push(` ! [remote rejected] ${src || '(delete)'} -> ${dst} (protected branch hook declined)`);
+      errors.push(blocked);
+      rejected = 'protected';
+      continue;
+    }
     if (!src) {
       if (!rr.branches[dst]) throw new GitError(`error: unable to delete '${dst}': remote ref does not exist`);
       delete rr.branches[dst];
@@ -322,77 +327,7 @@ export const push: Handler = (c, args) => {
   return `${head}\n${lines.join('\n')}`;
 };
 
-// ---------------------------------------------------------------------------------------------------------------
-// a tiny `gh` (GitHub CLI) for the pull-request story
-
-export const gh: Handler = (c, args) => {
-  const r = c.r;
-  const name = r.remotes.origin ? 'origin' : Object.keys(r.remotes)[0];
-  if (!name) throw new GitError('error: no GitHub remote found: add one with git remote add origin <url>');
-  const rr = remoteRepo(c, name);
-  const [group, sub, ...rest] = args;
-  if (group !== 'pr') throw new GitError('gh: only `gh pr create|list|view|merge` is available in the simulator');
-  const p = parseArgs(rest, ['--title', '-t', '--base', '-B', '--head', '-H', '--body', '-b']);
-  if (sub === 'create') {
-    const base = opt(p, '--base', '-B') ?? 'main';
-    const head = opt(p, '--head', '-H') ?? currentBranch(r);
-    const title = opt(p, '--title', '-t');
-    if (!head) throw new GitError('error: no head branch: pass --head');
-    if (!title) throw new GitError('error: --title is required in the simulator (there is no editor)');
-    if (!rr.branches[head]) throw new GitError(`error: branch '${head}' is not on the remote yet. Push it first: git push -u ${name} ${head}`);
-    const n = rr.prs.length + 1;
-    rr.prs.push({ n, title, base, head, state: 'open' });
-    return `https://github.com/example/project/pull/${n}`;
-  }
-  if (sub === 'list') {
-    const open = rr.prs.filter((x) => x.state === 'open');
-    return open.length ? open.map((x) => `#${x.n}\t${x.title}\t${x.head}`).join('\n') : 'no open pull requests';
-  }
-  const n = Number(p.pos[0]);
-  const pr = rr.prs.find((x) => x.n === n);
-  if (sub === 'view') {
-    if (!pr) throw new GitError(`error: no pull request #${p.pos[0] ?? ''}`);
-    return `${pr.title} #${pr.n}\n${pr.state}\n${pr.head} -> ${pr.base}`;
-  }
-  if (sub === 'merge') {
-    if (!pr) throw new GitError(`error: no pull request #${p.pos[0] ?? ''}`);
-    if (pr.state !== 'open') throw new GitError(`error: pull request #${pr.n} is ${pr.state}`);
-    const headId0 = rr.branches[pr.head];
-    const baseId = rr.branches[pr.base];
-    if (!headId0 || !baseId) throw new GitError('error: branches of the pull request are missing');
-    const rc: Ctx = { s: c.s, r: rr };
-    const saved = rr.head;
-    rr.head = { branch: pr.base };
-    rr.index = { ...(rr.commits[baseId]?.tree ?? {}) };
-    rr.worktree = { ...rr.index };
-    try {
-      if (has(p, '--rebase', '-r')) throw new GitError('error: gh pr merge --rebase is not available in the simulator, use --merge or --squash');
-      if (has(p, '--squash', '-s')) {
-        mergeInto(rc, pr.head, headId0, { squash: true });
-        if (Object.keys(rr.conflicts).length) throw new GitError('CONFLICT');
-        const nc = mkCommit(rc, { parents: [baseId], tree: { ...rr.index }, message: `${pr.title} (#${pr.n})` });
-        moveHead(rr, nc.id, `squash merge: ${pr.title}`);
-      } else {
-        mergeInto(rc, pr.head, headId0, { noFf: true, message: `Merge pull request #${pr.n} from ${pr.head}` });
-      }
-    } catch (e) {
-      rr.head = saved;
-      rr.op = null;
-      rr.conflicts = {};
-      if (e instanceof GitError && /CONFLICT|conflict/.test(e.message)) throw new GitError('error: Pull request is not mergeable: it has conflicts with the base branch. Resolve them locally first.');
-      throw e;
-    }
-    if (rr.op) {
-      rr.op = null;
-      rr.conflicts = {};
-      rr.head = saved;
-      throw new GitError('error: Pull request is not mergeable: it has conflicts with the base branch. Resolve them locally first.');
-    }
-    pr.state = 'merged';
-    rr.head = saved;
-    return `Merged pull request #${pr.n} (${subject(commitOf(rr, rr.branches[pr.base] as string))})`;
-  }
-  throw new GitError('gh: only `gh pr create|list|view|merge` is available in the simulator');
-};
+// `gh` (the GitHub command line) lives in engines/github
+export { ghCommand as gh } from '../github/cli';
 
 export { ahead };

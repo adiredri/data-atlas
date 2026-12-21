@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בקשת מחיקה של סוכן הגיעה לפי חוק הגנת הפרטיות. **חן אביטל** (ממונה הגנת הפרטיות) אישרה, ו**מתן ברק** (מהנדס דאטה) הפעיל את המחיקה ב-Silver וב-Gold כפי שמתואר ב-ADR 0012. הפער הידוע שה-Bronze עדיין שומר את הטקסט הגולמי נרשם כסיכון פתוח.
+example_cast:
+- hen-avital
+- matan-barak

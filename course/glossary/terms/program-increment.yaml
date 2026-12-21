@@ -21,3 +21,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: בתכנון PI של עשרה שבועות הציגו צוות הדאטה וצוות הפורטל כל אחד את התכנית, ו**אורלי שרעבי** (מנהלת תכנית) סימנה תלויות ביניהם. **אלון דגן** (PMO) רשם סיכונים משותפים, ו**עינב להב** (Scrum Master) הכינה את ההדגמה. ה-PI הסתיים בהדגמה משותפת ובסקירת לקחים.
+example_cast:
+- orly-sharabi
+- alon-dagan
+- einav-lahav
