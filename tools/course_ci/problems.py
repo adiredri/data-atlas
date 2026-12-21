@@ -37,10 +37,7 @@ PY_TIMEOUT_S = 20
 ARENA_BUNDLED = {
     "numpy", "pandas", "polars", "pyarrow", "duckdb", "sqlalchemy", "pydantic", "pytest", "scipy",
     "requests", "httpx", "yaml", "fastapi", "pyiceberg", "click", "rich",
-}  # fmt: skip
-# Installable in the browser only from a self-hosted wheel pack (the CSP blocks PyPI). Not built yet:
-# a thread that ships the pack moves a name from here into ARENA_BUNDLED and adds it to CI requirements.
-ARENA_WHEELPACK = {
+    # self-hosted tooling wheel pack (site/src/engines/scripts/assets.config.json "tooling"), loaded on first import
     "pandera", "typer", "structlog", "tenacity", "pydantic_settings", "dotenv",
 }  # fmt: skip
 # Never runnable in the browser: read-only code in lessons, never in a problem.
@@ -83,10 +80,6 @@ def check_imports(*sources: str | None, engine: str | None = None) -> list[str]:
                 seen.add(top)
                 if top in ARENA_NEVER:
                     problems.append(f"imports {top!r}: {ARENA_NEVER[top]}")
-                elif top in ARENA_WHEELPACK:
-                    problems.append(
-                        f"imports {top!r}, which needs the self-hosted wheel pack (not built yet, see ADR 0030)"
-                    )
                 else:
                     problems.append(f"imports {top!r}, which is not on the arena allowlist (ADR 0030)")
     return problems

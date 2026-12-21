@@ -83,12 +83,12 @@ Rules of thumb:
 - Allowed libraries (enforced by `tools/course_ci/problems.py`, ADR 0030): the standard library plus the packages
   Pyodide ships and loads on demand from the imports: `numpy`, `pandas`, `polars`, `pyarrow`, `duckdb`,
   `sqlalchemy`, `pydantic`, `pytest`, `scipy`, `requests`, `httpx`, `yaml`, `fastapi`, `pyiceberg`, `click`, `rich`.
+  Also `pandera`, `typer`, `structlog`, `tenacity`, `pydantic_settings` and `dotenv`, which Pyodide does not ship: the
+  build serves them as a pinned wheel pack from our origin (about 1 MB, loaded on the first import).
   Load cost on a phone is real (polars 18 MB, pyarrow 18 MB, scipy 17 MB, pandas 8 MB, duckdb 9 MB): import only
   what the problem needs, and never ask for several heavy libraries in one problem.
 - Not runnable in a problem: `pyspark` (use `spark_note`, or the mini-Spark engine once it exists), `deltalake`
   (no WebAssembly wheel; delta-rs is a read-only code lesson), `great_expectations` (about 12 s to import).
-  `pandera`, `sqlframe`, `typer`, `structlog`, `tenacity` and `pydantic_settings` need the self-hosted wheel pack
-  (the site CSP blocks PyPI), so they are rejected until that pack ships.
 - `requests` and `httpx` exist but there is no network: use them only to build a request, never to send one.
 - 3 hints, from gentle to strong. Hint 3 may show the shape of the answer, not the answer.
 - `explanation` says why the solution is right and names the trap. `interviewer_checks` says what an interviewer
