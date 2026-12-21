@@ -1,0 +1,30 @@
+id: method-chaining
+en: Method chaining
+he: שרשור מתודות
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- chaining
+- fluent style
+- שרשור פקודות
+short: כתיבת טרנספורמציה כרצף אחד של מתודות, שכל אחת מקבלת את התוצאה של הקודמת. ב-pandas משתמשים ב-`assign`, `loc`
+  ו-`pipe` כדי לא ליצור משתני ביניים ולא לשנות את המקור.
+long: null
+lessons:
+- m33-l8
+see:
+- pandas
+- dataframe
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מאיה אורן** (אנליסטית נתונים) שלחה ל-**נגה ששון** (מהנדסת אנליטיקה) מחברת עם 9 משתנים בשם `df2` עד `df10`,
+  והסדר שבו הורצו התאים שינה את התוצאה. בסקירת הקוד הן כתבו אותה מחדש כשרשרת אחת של `assign`, `query` ו-`groupby`,
+  שנותנת אותו סכום בכל הרצה.'
+example_cast:
+- maya-oren
+- noga-sasson

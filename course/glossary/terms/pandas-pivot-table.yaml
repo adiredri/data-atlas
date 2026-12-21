@@ -1,0 +1,30 @@
+id: pandas-pivot-table
+en: pandas pivot table
+he: טבלת ציר ב-pandas
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- pivot_table
+- pivot
+- טבלת פיבוט
+short: '`pivot_table` הופכת ערכים של עמודה לכותרות ומסכמת את התאים עם פונקציה כמו `sum`. `margins=True` מוסיפה שורת
+  ועמודת סך הכול.'
+long: null
+lessons:
+- m33-l3
+see:
+- pandas
+- group-by
+- multiindex
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אבי טל** (בקר) ביקש לפני הסגירה החודשית טבלה של סוכנויות מול חודשים כמו ב-Excel. **יונתן רוזן** (אנליסט
+  נתונים) בנה אותה עם `pivot_table(aggfunc="sum", margins=True)`, ואבי השווה את תא הסך הכול ל-`reconciliation_report`.'
+example_cast:
+- avi-tal
+- yonatan-rosen

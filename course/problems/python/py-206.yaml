@@ -1,0 +1,49 @@
+id: py-206
+lang: python
+title_he: 'תאריך עסקי: מ-UTC לשעון ישראל'
+difficulty: medium
+topics:
+- pandas
+- timezone
+- date-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  events = pd.DataFrame({"event_id": ["E1", "E2", "E3"],
+                         "ts_utc": ["2026-11-30T21:30:00Z", "2026-11-30T22:30:00Z", "2026-06-30T21:30:00Z"]})
+starter: |
+  # events מוגדר כבר
+  result = None
+prompt: חשבו לכל אירוע את התאריך העסקי בישראל (`Asia/Jerusalem`). החזירו `event_id` ו-`business_date`
+  (מחרוזת).
+hints:
+- 'המירו ל-datetime עם אזור זמן: `pd.to_datetime(..., utc=True)`.'
+- 'כך: `dt.tz_convert("Asia/Jerusalem")`'
+- 'כך: `dt.strftime("%Y-%m-%d")`'
+solution: |
+  local = pd.to_datetime(events["ts_utc"], utc=True).dt.tz_convert("Asia/Jerusalem")
+  result = pd.DataFrame({"event_id": events["event_id"], "business_date": local.dt.strftime("%Y-%m-%d")})
+expected:
+  columns:
+  - event_id
+  - business_date
+  rows:
+  - - E1
+    - '2026-11-30'
+  - - E2
+    - '2026-12-01'
+  - - E3
+    - '2026-07-01'
+compare:
+  mode: unordered
+explanation: בחורף ישראל היא UTC+2 ובקיץ UTC+3, ולכן אין להוסיף מספר שעות קבוע. `tz_convert` מטפל בזה.
+interviewer_checks: האם המועמד יודע שיום עסקי אינו יום UTC.
+spark_note: 'ב-Spark: `F.from_utc_timestamp(col, "Asia/Jerusalem")`.'
+lessons:
+- m33-l5
+verified: '2026-12-21'
+status: ready

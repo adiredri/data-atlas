@@ -1,0 +1,30 @@
+id: pandas-resample
+en: pandas resample
+he: דגימה מחדש בזמן (resample)
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- resample
+- downsampling
+- upsampling
+short: קיבוץ סדרת זמן לפי תקופות קבועות, כמו יום, שבוע או סוף חודש (`ME`), בדרך כלל על אינדקס מסוג תאריך. תקופות
+  ריקות מופיעות בתוצאה.
+long: null
+lessons:
+- m33-l5
+see:
+- pandas
+- group-by
+- date-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**רותם אשכנזי** (FP&A) ביקשה מגמה שבועית של עמלות, אבל `groupby` על התאריך דילג על שבוע החגים והגרף נראה
+  רציף. **מאיה אורן** (אנליסטית נתונים) השתמשה ב-`resample("W")`, והשבוע הריק הופיע עם 0 ונכנס להסבר הסטייה.'
+example_cast:
+- rotem-ashkenazi
+- maya-oren

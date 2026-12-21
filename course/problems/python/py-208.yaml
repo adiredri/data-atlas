@@ -1,0 +1,52 @@
+id: py-208
+lang: python
+title_he: 'שרשור מתודות: מצינור עמוס לשרשרת אחת'
+difficulty: medium
+topics:
+- pandas
+- method-chaining
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  tx = pd.DataFrame({"agent_id": ["A1", "A2", "A1", "A3", "A2"], "status": ["paid", "paid", "held", "paid", "paid"],
+                     "amount": [100.0, 200.0, 50.0, 30.0, -20.0], "rate": [0.1, 0.1, 0.1, 0.2, 0.1]})
+starter: |
+  # tx מוגדר כבר. כתבו שרשרת אחת בלי משתני ביניים
+  result = None
+prompt: 'בשרשרת אחת: שמרו רק `paid`, הוסיפו `commission` = `amount * rate`, סכמו לפי `agent_id`, ומיינו
+  מהגדול לקטן. החזירו `agent_id`, `commission` (מעוגל לשתי ספרות).'
+hints:
+- 'כך: `query("status == ''paid''")`'
+- 'כך: `assign(commission=lambda d: ...)`'
+- '`groupby(..., as_index=False)` ואז `sort_values`.'
+solution: |
+  result = (tx.query("status == 'paid'")
+              .assign(commission=lambda d: d["amount"] * d["rate"])
+              .groupby("agent_id", as_index=False)["commission"].sum()
+              .assign(commission=lambda d: d["commission"].round(2))
+              .sort_values("commission", ascending=False))
+expected:
+  columns:
+  - agent_id
+  - commission
+  rows:
+  - - A2
+    - 18.0
+  - - A1
+    - 10.0
+  - - A3
+    - 6.0
+compare:
+  mode: ordered
+explanation: '`assign` עם lambda רואה את המצב הנוכחי בשרשרת. כך אין משתני ביניים ואין שינוי של הקלט.'
+interviewer_checks: קריאות, והאם אפשר לפרק שרשרת ארוכה כשמדבגים (`pipe`).
+spark_note: 'זה הסגנון הטבעי ב-Spark: `filter().withColumn().groupBy().agg()`.'
+lessons:
+- m33-l8
+verified: '2026-12-21'
+status: ready
