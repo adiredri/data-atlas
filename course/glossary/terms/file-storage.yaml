@@ -1,0 +1,32 @@
+id: file-storage
+en: File storage
+he: אחסון קבצים
+kind: term
+domains:
+- cloud
+- storage
+tier: 3
+icon: null
+aliases:
+- file_storage
+- file share
+- shared file system
+- smb
+- nfs
+- שיתוף קבצים
+short: מערכת קבצים משותפת בענן, עם תיקיות והרשאות, שמחוברת לכמה מכונות דרך SMB או NFS. מתאימה לאפליקציות שלא נכתבו לענן.
+long: null
+lessons:
+- m77-l5
+see:
+- object-storage
+- block-storage
+- file-system
+- storage-class
+status: ready
+verified: '2026-12-21'
+example: '**חגית ניסים** (מנהלת IT) מחברת שיתוף קבצים ענני בפרוטוקול SMB לצוות הכספים, כדי ש**קרן חזן** (חשבת עמלות) תמשיך להעלות קבצי Excel לתיקייה משותפת. **מתן ברק** (מהנדס נתונים) מעתיק אותם כל לילה לאחסון אובייקטים, ואינו קורא ישירות מהשיתוף.'
+example_cast:
+- hagit-nissim
+- keren-hazan
+- matan-barak

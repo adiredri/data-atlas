@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: '**יובל נבון** צייר תרשים מצבים לתשלום: Scheduled עובר ל-Paid, ל-Held או ל-Failed. **קרן חזן** שמה לב שחסר חץ מ-Held חזרה ל-Scheduled אחרי שהיתרה תוקנה, וגם מ-Failed ל-Scheduled לצורך ניסיון נוסף. התרשים עודכן לפני שנכתבה שורה אחת של קוד.'
+example_cast:
+- yuval-navon
+- keren-hazan

@@ -1,0 +1,29 @@
+id: permission-boundary
+en: Permission boundary
+he: גבול הרשאות
+kind: term
+domains:
+- security
+- cloud
+tier: 3
+icon: null
+aliases:
+- permission_boundary
+- permissions boundary
+- תקרת הרשאות
+short: תקרה על ההרשאות שזהות יכולה לקבל, גם אם מקצים לה מדיניות רחבה יותר. מאפשר להאציל יצירת תפקידים בלי לאפשר הסלמת הרשאות.
+long: null
+lessons:
+- m77-l3
+see:
+- iam-policy
+- least-privilege
+- iam-role
+- rbac
+status: ready
+verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) רוצה לתת לצוות הנתונים ליצור תפקידים בעצמו, בלי סיכון שמישהו ייצור תפקיד חזק ממנו. הוא מגדיר גבול הרשאות שמתיר רק גישה לקונטיינרים `raw` ו-`lakehouse`, ו**מתן ברק** (מהנדס נתונים) יוצר תפקיד לעבודת קליטה בלי לבקש אישור על כל שינוי. **יעל דיין** (מנהלת אבטחת מידע) מוסיפה את הגבול לבקרות הרבעוניות.'
+example_cast:
+- adi-vaknin
+- matan-barak
+- yael-dayan

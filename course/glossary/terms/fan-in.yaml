@@ -20,3 +20,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: 'ב-`commissions_pipeline` ארבע קליטות מקבילות מתכנסות למשימת Silver אחת. **הדס לוין** (מהנדסת דאטה) הוסיפה ל-Silver את התנאי `run_if: NONE_FAILED`, כדי שקליטת ה-CRM שדולגה כי המקור לא הגיע לא תבטל את שאר הריצה. **מתן ברק** (מהנדס דאטה) אישר את זה ב-code review.'
+example_cast:
+- hadas-levin
+- matan-barak

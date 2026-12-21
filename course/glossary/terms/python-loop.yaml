@@ -18,3 +18,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עדי וקנין** כתב לולאה שעוברת על ארבעת חוזי הנתונים ובודקת שלכל עמודה שמסומנת `pii:` יש מסכה. **איתי שלום** הריץ אותה על ה-serving views ומצא עמודה אחת בלי מסכה, שנוצרה בטבלה נגזרת. הלולאה נכנסה לבדיקות ה-CI כדי שהמקרה לא יחזור.'
+example_cast:
+- adi-vaknin
+- itay-shalom

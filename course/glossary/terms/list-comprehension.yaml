@@ -18,3 +18,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בקוד המאפיינים כתבה **דנה מזרחי** שש שורות לולאה כדי לאסוף את הסוכנים שמתאימים לסינון. **שי כהן** קיצר אותן לשורה אחת, `[a for a in agents if a["is_high_risk"]]`, ואמר בסקירת הקוד שזה קריא כל עוד יש תנאי אחד. כשהיא ניסתה להכניס שלוש לולאות מקוננות, הוא ביקש לחזור ללולאה רגילה.'
+example_cast:
+- dana-mizrahi
+- shai-cohen

@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** ניסה לשאול ישירות את הטבלה של אירועי התשלום ב-Bronze וראה עמודת טקסט ארוכה. **מתן ברק** הסביר שהאירוע מגיע כ-JSON מקונן, ושרק ב-Silver הוא נפרש לעמודות בשם `amount` ו-`billing_period` לפי החוזה. מאותו יום גיל שואל את Silver, ולא את הגולמי.'
+example_cast:
+- gil-nahum
+- matan-barak

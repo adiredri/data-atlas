@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'לסוכנים בלי סוכנים מתחתיהם אין עמלת override, ולכן אחרי LEFT JOIN העמודה יצאה NULL. **רותם אשכנזי** שמה לב שהסכום של `gross_commission` בגיליון שלה ריק לאותם סוכנים. **הדס לוין** הוסיפה `COALESCE(override_commission, 0)`, וסך העמלות חזר להתאים.'
+example_cast:
+- rotem-ashkenazi
+- hadas-levin

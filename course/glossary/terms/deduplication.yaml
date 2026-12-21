@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**קרן חזן** (חשבת עמלות) ראתה ב-`reconciliation_report` הפרש בדיוק בגובה תשלום אחד. **מתן ברק** (מהנדס דאטה) גילה שאירוע התשלום הגיע פעמיים משער התשלומים, ושמנגנון ה-Silver משאיר שורה אחת לכל מפתח לפי `ROW_NUMBER` ו-`_bronze_ingested_at` האחרון. אחרי הרצה חוזרת של השלב ההפרש נעלם, והבדיקה נוספה לטסטים.'
+example_cast:
+- keren-hazan
+- matan-barak

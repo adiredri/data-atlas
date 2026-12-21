@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הילה פרידמן** שאלה בכמה סוכנויות מדובר, כדי לתכנן סבב שיחות תמיכה. **יונתן רוזן** כתב `SELECT DISTINCT agency_id` על טבלת הסוכנים והחזיר 18 ערכים במקום אלפי שורות, אחד לכל סוכנות. אחר כך המשיך לרשימת שמות בלי חזרות.'
+example_cast:
+- hila-friedman
+- yonatan-rosen

@@ -17,3 +17,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נדב אשל** בחר ב-Kotlin לשירות התלושים החדש, כי רוב צוות הבקאנד מכיר את ה-JVM. **רעות אלפסי** הציגה בסקירת תכנון את סכמות האירועים שהשירות יפרסם, ו**מתן ברק** צריך רק לקרוא אותן. הקוד ב-Kotlin לא משנה את הדרך שבה הנתונים נקלטים.'
+example_cast:
+- nadav-eshel
+- reut-alfasi
+- matan-barak

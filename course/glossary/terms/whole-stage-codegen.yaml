@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) ראתה בתוכנית ההרצה כוכבית ליד כמה אופרטורים וביקשה הסבר. **מתן ברק** (מהנדס דאטה) הסביר ש-Spark אחד אותם לשלב אחד וייצר עבורם קוד Java יחיד, כך שאין קריאת פונקציה בין סינון, הקרנה וצבירה.'
+example_cast:
+- hadas-levin
+- matan-barak

@@ -1,0 +1,27 @@
+id: tree-shaking
+en: Tree shaking
+he: הסרת קוד לא בשימוש
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- dead code elimination
+- dead code removal
+short: תהליך בנייה שמסיר מהקוד הסופי פונקציות וייבואים שאף אחד לא משתמש בהם. הוא עובד כשהקוד נכתב כמודולים עם ייבוא מפורש.
+long: null
+lessons:
+- m81-l4
+see:
+- bundler
+- code-splitting
+- web-vitals
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: ספריית אייקונים שלמה נכנסה לפורטל בגלל ייבוא אחד, והוסיפה 300 קילובייט. **דניאל עופר** (מהנדס תשתיות ואמינות) מצא את זה בדוח ה-bundle, ו**ברק יוסף** (מפתח Frontend) עבר לייבא אייקון לפי שם, כדי שההסרה תעבוד. התיקון הוצג בסקירת הספרינט, ותקציב החבילה נשאר ב-pipeline.
+example_cast:
+- daniel-ofer
+- barak-yosef

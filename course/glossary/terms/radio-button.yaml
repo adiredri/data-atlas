@@ -1,0 +1,27 @@
+id: radio-button
+en: Radio button
+he: כפתור רדיו
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- radio
+- radio group
+- option button
+short: קבוצת אפשרויות שרק אחת מהן נבחרת. מתאימה לשתיים עד חמש אפשרויות שרוצים שיהיו גלויות כולן.
+long: null
+lessons:
+- m81-l2
+see:
+- checkbox
+- listbox
+- segmented-control
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בהגדרת התראות יש שלוש אפשרויות: מיידי, יומי ושבועי, ורק אחת נבחרת. **אלעד דרור** (מעצב מוצר) בחר ברדיו ולא ברשימה, כי שלושה ערכים עדיף שיהיו גלויים בלי לפתוח כלום. ההחלטה נרשמה בישיבת הליטוש ונבדקה בסקירת הספרינט.'
+example_cast:
+- elad-dror

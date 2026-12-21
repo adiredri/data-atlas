@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'כשפוליסה מבוטלת היה Policy Admin צריך לקרוא לשלושה שירותים: הודעה ללקוח, חיוב חוזר ודיווח לכספים. בסקירת תכנון הציע **עומרי קפלן** לפרסם אירוע אחד, `PolicyCancelled`, ושכל שירות יאזין לו. **תמר גולדמן** אישרה בתנאי שתהיה בדיקה שאפשר לשחזר מי הגיב לאיזה אירוע.'
+example_cast:
+- omri-kaplan
+- tamar-goldman

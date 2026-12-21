@@ -1,0 +1,26 @@
+id: virtual-dom
+en: Virtual DOM
+he: DOM וירטואלי
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- vdom
+- virtual dom diffing
+short: עותק קל של עץ הרכיבים בזיכרון. כשהמצב משתנה, הספרייה משווה בין הישן לחדש ומעדכנת את ה-DOM האמיתי רק במקומות שהשתנו.
+long: null
+lessons:
+- m81-l4
+see:
+- dom
+- react
+- ui-state
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כשמשתמש מקליד בשדה חיפוש, עדכון מלא של הטבלה היה מאט את הדף. בזכות ההשוואה רק שורות שהשתנו מצוירות מחדש, ו**ברק יוסף** (מפתח Frontend) עמד על כך שאין צורך באופטימיזציה ידנית לפני שמודדים. הדיון נערך בסקירת הקוד, והוסכם למדוד לפני כל אופטימיזציה.
+example_cast:
+- barak-yosef

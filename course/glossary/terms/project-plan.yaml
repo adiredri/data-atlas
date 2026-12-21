@@ -1,0 +1,30 @@
+id: project-plan
+en: Project plan
+he: תוכנית פרויקט
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- Project schedule
+- לוח זמנים של פרויקט
+short: המסמך שמפרק את הפרויקט למשימות, תלויות, אחראים ותאריכים, ומשמש קו בסיס שמודדים מולו התקדמות וסטיות.
+example: 'אחרי שהאמנה נחתמה, **תומר פישר** (מנהל פרויקט) בונה עם **מתן ברק** (מהנדס דאטה) ו**הדס לוין** (מהנדסת דאטה) תוכנית ל-11 שבועות: שמונה שבועות בנייה, שבועיים קבלה והרצה מקבילה, ושבוע עלייה. בישיבת תוכנית ספרינט הם מגלים שה-Gold תלוי ב-`silver_transform`, ולכן מזיזים את חיבור מקור המט״ח לשבוע 3, והתוכנית נשמרת כקו בסיס ב-`project-plan.md`.'
+example_cast:
+- tomer-fisher
+- matan-barak
+- hadas-levin
+long: null
+lessons:
+- m75-l3
+see:
+- wbs
+- gantt-chart
+- milestone
+- critical-path
+- project-charter
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,27 @@
+id: browser-cache
+en: Browser cache
+he: מטמון הדפדפן
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- web cache
+- client cache
+- http cache browser
+- מטמון דפדפן
+short: אחסון זמני של קבצים בדפדפן, כך שביקור חוזר לא מוריד אותם מחדש. כשמעדכנים קובץ צריך שם חדש או כללי תוקף, אחרת המשתמש רואה גרסה ישנה.
+long: null
+lessons:
+- m81-l4
+see:
+- http-caching
+- etag
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: אחרי עדכון של הפורטל, כמה סוכנים המשיכו לראות את הגרסה הישנה. **דניאל עופר** (מהנדס תשתיות ואמינות) הוסיף שם עם גיבוב לכל קובץ שנבנה, כך שקובץ חדש מקבל כתובת חדשה ואין צורך לנקות כלום. הנושא נסגר בתחקיר קצר אחרי התקלה, והכלל נכנס ל-runbook של הפריסה.
+example_cast:
+- daniel-ofer

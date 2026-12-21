@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יונתן רוזן** (אנליסט נתונים) ביקש בסנכרון עם הפלטפורמה לשאול SQL ישירות על קבצי Parquet שנשמרים באחסון ענן, בלי להרים אשכול. **איתן קורן** (מהנדס פלטפורמה) הסביר שב-Amazon Athena משלמים לפי כמות הנתונים שנסרקת, ולכן חשוב לחלק את הקבצים לפי תאריך. כאן הנתונים יושבים ב-Delta ב-Unity Catalog, ולכן **יונתן** קיבל גישה ל-SQL warehouse במקום.'
+example_cast:
+- yonatan-rosen
+- eitan-koren

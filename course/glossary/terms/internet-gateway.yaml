@@ -1,0 +1,29 @@
+id: internet-gateway
+en: Internet gateway
+he: שער אינטרנט
+kind: term
+domains:
+- cloud
+- foundations
+tier: 3
+icon: null
+aliases:
+- internet_gateway
+- igw
+- שער לאינטרנט
+short: רכיב שמחבר רשת וירטואלית לאינטרנט בשני כיוונים, עבור משאבים עם כתובת ציבורית. בלי ניתוב אליו, תת-רשת נשארת פרטית.
+long: null
+lessons:
+- m77-l4
+see:
+- vpc
+- nat-gateway
+- route-table
+- network-security-group
+status: ready
+verified: '2026-12-21'
+example: '**ברק יוסף** (מהנדס frontend) מעלה את פורטל הסוכנים לתת-רשת ציבורית שמחוברת לשער האינטרנט, מאחורי מאזן עומסים. **עדי וקנין** (מהנדס אבטחה) בודק שרק מאזן העומסים נמצא שם, ושהעבודות של **מתן ברק** (מהנדס נתונים) נשארות בתת-רשת פרטית ללא ניתוב לשער.'
+example_cast:
+- barak-yosef
+- adi-vaknin
+- matan-barak

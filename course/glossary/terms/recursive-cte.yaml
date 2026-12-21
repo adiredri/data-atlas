@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רון אברהמי** שאל כמה רמות עמוקה הרשת של סוכן בכיר. **יונתן רוזן** הריץ `WITH RECURSIVE` שהולך מ-`upline_agent_id` למטה רמה אחרי רמה, והמנוע עצר כשלא נמצאו עוד סוכנים. יצאו ארבע רמות, והמספר ישמש לחישוב ה-override של 10% בכל שלב.'
+example_cast:
+- ron-avrahami
+- yonatan-rosen

@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בסקירת הארכיטקטורה שאל **תמר גולדמן** (מנהלת טכנולוגיה) איפה אפשר להריץ Spark אם עוזבים את Databricks. **איתן קורן** (מהנדס פלטפורמה) ציין את Amazon EMR, שירות של AWS שמריץ Spark ו-Hadoop על אשכולות, והוסיף שאז הצוות היה אחראי בעצמו על גרסאות, הרשאות ועלות. ההערה נכנסה כחלופה ב-ADR 0004.
+example_cast:
+- tamar-goldman
+- eitan-koren

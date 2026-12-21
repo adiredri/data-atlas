@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) שמה לב ש-Spark שינה את תוכנית ההרצה באמצע, אחרי שהתברר שאחת הטבלאות בצירוף קטנה מהצפוי. **מתן ברק** (מהנדס דאטה) הסביר שמדובר ב-AQE: המנוע מאחד מחיצות קטנות ובוחר צירוף בשידור לפי הגדלים בפועל. היא לא נדרשה לשנות כלום בקוד של `agent_commission_summary`.'
+example_cast:
+- hadas-levin
+- matan-barak

@@ -1,0 +1,32 @@
+id: vpc
+en: Virtual private cloud (VPC)
+he: רשת וירטואלית פרטית בענן
+kind: term
+domains:
+- cloud
+- foundations
+tier: 2
+icon: null
+aliases:
+- VPC
+- VNet
+- virtual network
+- virtual_network
+- רשת וירטואלית
+short: רשת מבודדת שמגדירים בתוך הענן, עם טווח כתובות, תתי-רשתות וכללי ניתוב משלכם. ב-AWS קוראים לה VPC וב-Azure VNet.
+long: null
+lessons:
+- m77-l4
+see:
+- route-table
+- internet-gateway
+- nat-gateway
+- private-endpoint
+- network-security-group
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) מתכנן לסביבת הייצור רשת `10.20.0.0/16` עם שלוש תתי-רשתות: נתונים, אפליקציה ו-private endpoints. **חגית ניסים** (מנהלת IT) מאשרת שהטווח לא חופף לרשת המשרד, ו**יעל דיין** (מנהלת אבטחת מידע) מוסיפה כלל שחוסם גישה ציבורית לתת-רשת הנתונים.'
+example_cast:
+- eitan-koren
+- hagit-nissim
+- yael-dayan

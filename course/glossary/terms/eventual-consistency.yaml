@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'סוכן הועבר לסוכנות אחרת ב-CRM ב-16:00, אבל Policy Admin התעדכן רק למחרת. **שני אזולאי** ראתה בבוקר שורה על הסוכן ב-`agent_master_conflicts`, ו**יונתן רוזן** שאל אם צריך לתקן ידנית. שני אמרה שלא: אחרי ריצת הלילה הבאה שני המקורות מתיישרים, והקונפליקט נסגר מעצמו.'
+example_cast:
+- shani-azulay
+- yonatan-rosen

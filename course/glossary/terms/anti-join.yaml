@@ -25,3 +25,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בסקירת איכות הנתונים ביקשה **קרן חזן** רשימה של סוכנים שחושבה להם עמלה במרץ ולא קיבלו תשלום. **מתן ברק** כתב `LEFT JOIN` מ-`agent_commission_summary` אל `fact_payments` עם `WHERE payment_id IS NULL`, ויצאו שבעה סוכנים, בדיוק אלה שמסומנים `CALCULATED_BUT_NOT_PAID` בדוח ההתאמות.'
+example_cast:
+- keren-hazan
+- matan-barak

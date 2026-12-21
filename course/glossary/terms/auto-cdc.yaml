@@ -23,3 +23,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: בגרסת ה-pipeline ההצהרתית `commissions_ldp` הגדירה **הדס לוין** (מהנדסת דאטה) לכל טבלת עובדות ב-Silver זרם `create_auto_cdc_flow` עם מפתח ראשי ו-`sequence_by` לפי `_bronze_ingested_at`. **מתן ברק** (מהנדס דאטה) שאל מה קורה כשאותה שורה מגיעה פעמיים, והיא הראתה שהמנוע משאיר את הגרסה האחרונה בלי MERGE ידני. בסקירת התכנון הוחלט, לפי ADR 0009, להשאיר את הגרסה הזו להשוואה בלבד.
+example_cast:
+- hadas-levin
+- matan-barak

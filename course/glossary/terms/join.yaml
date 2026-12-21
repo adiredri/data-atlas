@@ -26,3 +26,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בדוח ההתאמות **הדס לוין** מצרפת את `agent_commission_summary` ל-`fact_payments` לפי `agent_id` ו-`pay_period`, ומשם מגיע הפער בין העמלה המחושבת לתשלום שנרשם. **קרן חזן** אמרה בסקירת איכות הנתונים שהצירוף הזה הוא מה שהופך שתי מערכות עצמאיות לבדיקה אחת.'
+example_cast:
+- hadas-levin
+- keren-hazan

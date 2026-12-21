@@ -1,0 +1,29 @@
+id: text-input
+en: Text input
+he: שדה טקסט
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- input
+- text field
+- textbox
+- text box
+- תיבת טקסט
+short: שדה להקלדה חופשית. סוג השדה (טקסט, מספר, אימייל, תאריך) קובע איזה מקלדת תופיע בטלפון ואילו בדיקות הדפדפן יעשה.
+long: null
+lessons:
+- m81-l2
+see:
+- form-validation
+- form-control
+- combobox
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בשדה אחוז העמלה הוגדר סוג מספר עם מינימום 0 ומקסימום 100. **מתן ברק** (מהנדס דאטה) ביקש שגם השרת יבדוק את הטווח, כי אפשר לעקוף את הדפדפן, ובפגישת ה-design review זה נרשם כעיקרון.
+example_cast:
+- matan-barak

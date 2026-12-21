@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הוסיפה ב-Gold חמש טרנספורמציות, והופתעה שה-job מסיים מיד כל אחת מהן. **מתן ברק** (מהנדס דאטה) הסביר שבלי `write` לא רץ שום דבר, ו-Spark ירוץ רק כשהטבלה נכתבת. כך האופטימייזר רואה את כל השאילתה ובונה תוכנית אחת.'
+example_cast:
+- hadas-levin
+- matan-barak
