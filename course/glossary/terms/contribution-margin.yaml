@@ -12,7 +12,8 @@ aliases:
 - CM
 short: ההכנסה ממוצר או מכירה פחות העלויות המשתנות שלו. הסכום שנשאר לכיסוי העלויות הקבועות וליצירת רווח.
 long: null
-lessons: []
+lessons:
+- m66-l3
 see:
 - break-even-analysis
 - fixed-vs-variable-costs

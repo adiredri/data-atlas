@@ -12,7 +12,8 @@ aliases:
 - sunk cost fallacy
 short: עלות שכבר הוצאה ואי אפשר להחזיר. לא צריכה להשפיע על החלטה על העתיד, והנטייה להמשיך בפרויקט רק בגללה נקראת כשל העלות השקועה.
 long: null
-lessons: []
+lessons:
+- m66-l6
 see:
 - opportunity-cost
 - sunset-decision

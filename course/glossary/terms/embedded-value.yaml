@@ -14,7 +14,8 @@ aliases:
 - ערך משובץ (Embedded Value)
 short: 'שווי העסק הקיים של חברת ביטוח חיים: ההון בנכסיה ועוד הערך הנוכחי של הרווחים העתידיים מהפוליסות שכבר נמכרו. לא כולל עסקים חדשים.'
 long: null
-lessons: []
+lessons:
+- m66-l5
 see:
 - life-insurance
 - discounted-cash-flow

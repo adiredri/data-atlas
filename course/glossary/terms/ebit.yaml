@@ -13,7 +13,8 @@ aliases:
 - earnings before interest and taxes
 short: 'רווח לפני ריבית ומסים: ההכנסות פחות כל העלויות התפעוליות, בלי השפעת המימון והמס. מאפשר להשוות את הביצועים של העסק עצמו בין חברות ושנים.'
 long: null
-lessons: []
+lessons:
+- m66-l1
 see:
 - ebitda
 - operating-margin

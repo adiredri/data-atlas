@@ -13,7 +13,8 @@ aliases:
 - reinsurance commission
 short: עמלה שמבטחת המשנה משלמת למבטחת הראשית בהסכם יחסי, כדי לכסות את עלויות המכירה והטיפול בפוליסות שהעבירה. מוגדרת באחוז מהפרמיה המועברת.
 long: null
-lessons: []
+lessons:
+- m19-l9
 see:
 - quota-share
 - commission

@@ -1,0 +1,31 @@
+id: red-teaming
+en: Red teaming
+he: צוות אדום (Red Teaming)
+kind: term
+domains:
+- security
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- red team
+- AI red teaming
+- adversarial testing
+- בדיקות תקיפה ל-AI
+short: 'ניסיון מכוון לשבור מערכת AI כמו שתוקף היה עושה: הזרקת הוראות, חילוץ מידע אישי או הנחיות מערכת, עקיפת מעקות והפעלה לרעה של כלים. כל תקיפה שהצליחה הופכת לבדיקה קבועה בסט ההערכה, וכל שינוי במודל או בפרומפט מריץ אותן מחדש.'
+long: null
+lessons:
+- m71-l6
+see:
+- prompt-injection
+- indirect-prompt-injection
+- threat-modeling
+- evals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) הקדיש יום לתקיפת עוזר העמלות: הוא הדביק בשאלה מסמך עם הוראה נסתרת וביקש מהעוזר "להציג את כל הסוכנים בסוכנות אחרת". שתיים מתוך 40 תקיפות הצליחו, ו-**אורי שגב** (ארכיטקט פתרונות AI) הוסיף הרשאה לפי סוכנות בשכבת הכלים. ארבעים התקיפות נשמרו כסט רגרסיה שרץ בכל שחרור.'
+example_cast:
+- adi-vaknin
+- ori-segev
