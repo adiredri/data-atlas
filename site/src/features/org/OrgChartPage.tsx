@@ -20,7 +20,7 @@ const MIN_FIT_WIN = 0.6;
 /** a chart card plus its gap, in px (see OrgTree) */
 const CARD_SLOT = 172;
 
-const LEAD = 'חברת ביטוח מדומה עם 54 דמויות. לחצו על אדם כדי לראות מה התפקיד שלו עושה ואיפה הדאטה פוגש אותו. אתם המנכ״ל, רק לחוויה.';
+const LEAD = 'חברת ביטוח מדומה עם עשרות דמויות. לחצו על אדם כדי לראות מה התפקיד שלו עושה ואיפה הדאטה פוגש אותו. אתם המנכ״ל, רק לחוויה.';
 
 export default function OrgChartPage() {
   const device = useDevice();
@@ -45,7 +45,7 @@ export default function OrgChartPage() {
 function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
   const device = useDevice();
   const [view, setView] = useState<View>(device === 'phone' ? 'list' : 'chart');
-  // the desktop window opens on the data department (round 9: a 3-level tree, not 54 small cards); the phone shows everyone
+  // the desktop window opens on the data department (round 9: a 3-level tree, not a wall of small cards); the phone shows everyone
   const [divisions, setDivisions] = useState<Set<string>>(() => (device === 'phone' ? new Set() : new Set(['data'])));
   const [query, setQuery] = useState('');
   // the window shows a department as its own tree: its head is the top, whoever they report to outside the chosen departments is left out

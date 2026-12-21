@@ -1,0 +1,29 @@
+id: kubernetes-cronjob
+en: Kubernetes CronJob
+he: CronJob ב-Kubernetes
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- cronjob
+- k8s cronjob
+- kubernetes_cronjob
+short: אובייקט שיוצר Job לפי לוח זמנים בתחביר cron, עם אזור זמן, מדיניות מקביליות ומועד אחרון להתחלה. העבודה צריכה להיות אידמפוטנטית.
+long: null
+lessons:
+- m59-l6
+see:
+- kubernetes
+- kubernetes-job
+- cron
+- idempotent-task
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בסקירת התכנון **איתן קורן** (מהנדס פלטפורמה) תרגם את עבודת הצינור ל-`CronJob` עם `schedule: "0 20 * * *"` ו-`timeZone: Asia/Jerusalem`. **דניאל עופר** (מהנדס SRE) שם לב שבלי `concurrencyPolicy: Forbid` ריצה מאוחרת תחפוף לריצת הערב הבא, ושהעבודה חייבת להיות אידמפוטנטית כי CronJob עלול להפעיל אותה פעמיים.'
+example_cast:
+- eitan-koren
+- daniel-ofer

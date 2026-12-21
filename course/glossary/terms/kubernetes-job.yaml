@@ -1,0 +1,29 @@
+id: kubernetes-job
+en: Kubernetes job
+he: Job ב-Kubernetes
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- job
+- k8s job
+- kubernetes_job
+short: אובייקט שמריץ עבודה עד סיום מוצלח, עם ניסיונות חוזרים (`backoffLimit`), הגבלת זמן וניקוי אחרי סיום.
+long: null
+lessons:
+- m59-l6
+see:
+- kubernetes
+- kubernetes-cronjob
+- kubernetes-pod
+- idempotent-task
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בפיילוט של צוות הנתונים **הדס לוין** (מהנדסת נתונים) הריצה backfill של שבוע כ-`Job` עם `backoffLimit: 3` ו-`activeDeadlineSeconds: 5400`, כמו מגבלות העבודה ב-Databricks. הניסיון השני הצליח, ו**קרן חזן** (חשבת עמלות) אישרה בסקירת איכות הנתונים שהסכומים תואמים.'
+example_cast:
+- hadas-levin
+- keren-hazan
