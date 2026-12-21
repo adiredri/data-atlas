@@ -1,10 +1,7 @@
 # Term claims of thread Q6. Only this thread creates these terms (see course/content2/README.md).
 thread: Q6
-scope: Cloud and DevOps role pages, interview round and leftover terms
+scope: Cloud and DevOps role pages, interview round and leftover terms (devops-engineer, site-reliability-engineer and finops-practitioner became aliases of devops-sre and finops)
 modules: [org]
 terms:
-  - {id: devops-engineer, en: DevOps engineer, he: מהנדס DevOps, domain: roles}
   - {id: cloud-engineer, en: Cloud engineer, he: מהנדס ענן, domain: roles}
-  - {id: site-reliability-engineer, en: Site reliability engineer, he: מהנדס אמינות אתרים, domain: roles}
   - {id: cloud-architect, en: Cloud architect, he: ארכיטקט ענן, domain: roles}
-  - {id: finops-practitioner, en: FinOps practitioner, he: מומחה FinOps, domain: roles}

@@ -1,0 +1,30 @@
+id: fastapi
+en: FastAPI
+he: FastAPI
+kind: tool
+domains:
+- languages
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- fast api
+- fastapi framework
+short: 'פריימוורק פייתון לבניית API: פונקציות עם type hints הופכות לנתיבים, Pydantic מאמת קלט ופלט, ותיעוד OpenAPI נוצר אוטומטית בכתובת `/docs`.'
+long: null
+lessons:
+- m64-l7
+see:
+- rest-api
+- pydantic
+- openapi
+- json-schema
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**גיל נחום** (מפתח BI) צריך סכום עמלה חודשי לכל סוכן בפורטל, בלי גישה ישירה לטבלאות. **נגה ששון** (מהנדסת אנליטיקה) בנתה ב-`FastAPI` נתיב קריאה בלבד מעל `agent_commission_summary`, עם מודל Pydantic לתשובה. בסקירת הספרינט הוצג דף ה-`/docs`, ו**יעל דיין** (CISO) ביקשה מפתח API לכל צרכן.'
+example_cast:
+- gil-nahum
+- noga-sasson
+- yael-dayan

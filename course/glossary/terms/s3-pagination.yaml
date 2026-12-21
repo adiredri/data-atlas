@@ -1,0 +1,30 @@
+id: s3-pagination
+en: S3 pagination
+he: עימוד ב-S3
+kind: term
+domains:
+- cloud
+- ingestion
+tier: 2
+icon: null
+aliases:
+- s3 paginator
+- list_objects_v2 paginator
+- ContinuationToken
+- NextContinuationToken
+short: קבלת רשימת אובייקטים ב-S3 בעמודים של עד 1,000 מפתחות, עם אסימון המשך. קריאה בודדת בלי להמשיך מחזירה רשימה קטועה בלי שום שגיאה, ולכן משתמשים ב-paginator.
+long: null
+lessons:
+- m64-l1
+see:
+- amazon-s3
+- pagination
+- boto3
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסגירת החודש גילתה **קרן חזן** (חשבת עמלות) שחסרים תשלומים של השותף. **מתן ברק** (מהנדס דאטה) מצא שהסקריפט ספר בכל לילה בדיוק 1,000 קבצים, כי קרא ל-`list_objects_v2` פעם אחת. הוא עבר ל-paginator והוסיף בדיקה עם 2,500 אובייקטים, ובסקירת איכות הנתונים השבועית נקבע שמספר הקבצים מושווה בכל ריצה למספר שהשותף מדווח.
+example_cast:
+- keren-hazan
+- matan-barak

@@ -1,0 +1,31 @@
+id: databricks-sdk
+en: Databricks SDK
+he: Databricks SDK
+kind: tool
+domains:
+- cloud
+- devops
+tier: 2
+icon: null
+aliases:
+- databricks sdk
+- databricks-sdk
+- WorkspaceClient
+- databricks.sdk
+short: 'ספריית פייתון רשמית ל-API של Databricks: `WorkspaceClient` מאמת לפי משתני סביבה או פרופיל, ומאפשר להריץ jobs, לרשום ריצות ולנהל קבצים מקוד. רשימות גדולות מתחלקות לעמודים אוטומטית.'
+long: null
+lessons:
+- m64-l3
+see:
+- databricks-cli
+- personal-access-token
+- service-principal
+- databricks-workflows
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (SRE) כתב סקריפט קצר שפותח `WorkspaceClient()` עם `DATABRICKS_HOST` ו-`DATABRICKS_TOKEN`, עובר על הריצות של `commissions_pipeline` ומתריע אם ריצת 20:00 לא הסתיימה עד 21:00. אחרי תחקיר תקלה הוחלט שהסקריפט יחליף את הבדיקה הידנית של הבוקר, ו**הדס לוין** (מהנדסת דאטה) הוסיפה לו את ה-job של ה-backfill.'
+example_cast:
+- daniel-ofer
+- hadas-levin

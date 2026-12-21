@@ -1,0 +1,30 @@
+id: docker-volume
+en: Docker volume
+he: Volume ב-Docker
+kind: term
+domains:
+- devops
+- storage
+tier: 2
+icon: null
+aliases:
+- volume
+- named volume
+- docker_volume
+short: אחסון שמנוהל על ידי Docker ושורד את מחיקת הקונטיינר. מתאים לנתונים שצריכים להישמר, בניגוד ל-bind mount שמחבר תיקייה מהמארח.
+long: null
+lessons:
+- m59-l3
+see:
+- container
+- docker-compose
+- docker
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת התכנון של פיילוט לכלי קליטה חדש **ליאת בן־דוד** (ארכיטקטית נתונים) שאלה איפה נשמר ה-checkpoint שלו. **דניאל עופר** (מהנדס SRE) הראה שבלי volume הוא נמחק עם הקונטיינר בכל פריסה, ו**איתן קורן** (מהנדס פלטפורמה) הוסיף volume בשם `checkpoints` וגיבוי לילי שלו.
+example_cast:
+- liat-ben-david
+- daniel-ofer
+- eitan-koren
