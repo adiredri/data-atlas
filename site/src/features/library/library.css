@@ -57,7 +57,7 @@
 
 /* the piano rows (.piano-list / .piano-row) moved to src/ui/tokens.css in round 7: ListRail uses them too */
 
-/* the small arrow of a term preview points at the middle of the word that opened it */
+/* the small arrow of a term preview points at the middle of the word that opened it; --arrow-x is physical pixels from the card's left edge */
 @keyframes term-pop {
   from {
     opacity: 0;
@@ -75,7 +75,7 @@
 .term-pop::after {
   content: '';
   position: absolute;
-  inset-inline-start: var(--arrow-x, 50%);
+  left: var(--arrow-x, 50%);
   width: 0.75rem;
   height: 0.75rem;
   background: var(--s1);
@@ -85,12 +85,12 @@
 .term-pop[data-below='false']::after {
   bottom: -0.4rem;
   border-top: 0;
-  border-inline-start: 0;
+  border-left: 0;
 }
 .term-pop[data-below='true']::after {
   top: -0.4rem;
   border-bottom: 0;
-  border-inline-end: 0;
+  border-right: 0;
 }
 
 /* the draggable divider between the list and the entry in the split view */

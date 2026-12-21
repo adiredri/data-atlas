@@ -76,29 +76,40 @@ describe('LibraryPage', () => {
     expect(screen.getByRole('link', { name: /Delta Lake/ })).toBeInTheDocument();
   });
 
-  it('picks several domains at once and shows them as removable chips', async () => {
+  it('picks several domains at once in the filter sheet and shows them as removable chips', async () => {
     render(<Wrap><LibraryPage /></Wrap>);
     await screen.findByText('3 ערכים');
-    fireEvent.click(screen.getByRole('button', { name: /^תחום/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^סינון/ }));
     const dialog = await screen.findByRole('dialog');
-    fireEvent.click(within(dialog).getByRole('button', { name: /אחסון/ }));
-    fireEvent.click(within(dialog).getByRole('button', { name: /תזמור/ }));
+    fireEvent.click(within(dialog).getByRole('option', { name: /אחסון/ }));
+    fireEvent.click(within(dialog).getByRole('option', { name: /תזמור/ }));
     expect(within(dialog).getByRole('button', { name: 'הצגת 3 ערכים' })).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole('button', { name: 'איפוס' }));
-    expect(await within(dialog).findByRole('button', { name: /אחסון/ })).toHaveAttribute('aria-pressed', 'false');
-    fireEvent.click(within(dialog).getByRole('button', { name: /אחסון/ }));
+    await waitFor(() => expect(within(dialog).getByRole('option', { name: /אחסון/ })).toHaveAttribute('aria-selected', 'false'));
+    fireEvent.click(within(dialog).getByRole('option', { name: /אחסון/ }));
     fireEvent.click(within(dialog).getByRole('button', { name: 'הצגת 2 ערכים' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     fireEvent.click(screen.getByRole('button', { name: 'הסר את התחום אחסון' }));
     expect(await screen.findByText('3 ערכים')).toBeInTheDocument();
   });
 
+  it('narrows the domain list with its search box (accent and final-letter folding like the library search)', async () => {
+    render(<Wrap><LibraryPage /></Wrap>);
+    await screen.findByText('3 ערכים');
+    fireEvent.click(screen.getByRole('button', { name: /^סינון/ }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByRole('combobox', { name: 'חיפוש תחום' }), { target: { value: 'אחס' } });
+    expect(within(within(dialog).getByRole('listbox', { name: 'תחום' })).getAllByRole('option')).toHaveLength(1);
+    fireEvent.keyDown(within(dialog).getByRole('combobox', { name: 'חיפוש תחום' }), { key: 'Enter' });
+    expect(within(dialog).getByRole('option', { name: /אחסון/ })).toHaveAttribute('aria-selected', 'true');
+  });
+
   it('filters by role: only entries taught in the important modules of the role', async () => {
     render(<Wrap><LibraryPage /></Wrap>);
     await screen.findByText('3 ערכים');
-    fireEvent.click(screen.getByRole('button', { name: /^תפקיד/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^סינון/ }));
     const dialog = await screen.findByRole('dialog');
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Data Engineer' }));
+    fireEvent.change(within(dialog).getByRole('combobox', { name: 'תפקיד' }), { target: { value: 'engineer' } });
     expect(within(dialog).getByRole('button', { name: 'הצגת 1 ערכים' })).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole('button', { name: 'הצגת 1 ערכים' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
@@ -107,10 +118,22 @@ describe('LibraryPage', () => {
     expect(await screen.findByText('3 ערכים')).toBeInTheDocument();
   });
 
+  it('filters by kind and tier from the sheet', async () => {
+    render(<Wrap><LibraryPage /></Wrap>);
+    await screen.findByText('3 ערכים');
+    fireEvent.click(screen.getByRole('button', { name: /^סינון/ }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByRole('combobox', { name: 'סוג ערך' }), { target: { value: 'tool' } });
+    expect(within(dialog).getByRole('button', { name: 'הצגת 1 ערכים' })).toBeInTheDocument();
+    fireEvent.change(within(dialog).getByRole('combobox', { name: 'סוג ערך' }), { target: { value: 'all' } });
+    fireEvent.click(within(dialog).getByRole('radio', { name: 'ליבה' }));
+    await waitFor(() => expect(within(dialog).getByRole('button', { name: /^הצגת \d+ ערכים/ })).toBeInTheDocument());
+  });
+
   it('dims letters that have no entries and filters on the Hebrew letter', async () => {
     render(<Wrap><LibraryPage /></Wrap>);
     await screen.findByText('3 ערכים');
-    fireEvent.click(screen.getByRole('button', { name: /^עוד סינון/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^סינון/ }));
     const strip = await screen.findByRole('group', { name: 'אותיות בעברית' });
     expect(within(strip).getByRole('button', { name: /^ב,/ })).toBeDisabled();
     fireEvent.click(within(strip).getByRole('button', { name: /^ת,/ }));
@@ -132,6 +155,32 @@ describe('LibraryPage', () => {
     expect(await within(panel).findByRole('heading', { level: 1 })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Delta Lake/ }));
     expect(await within(panel).findByRole('heading', { level: 1, name: /Delta Lake/ })).toBeInTheDocument();
+  });
+});
+
+describe('LibraryPage filter bar on a wide screen', () => {
+  it('has one fitting control per filter: search box, chosen box, segmented tier, selects, toggles, clear all', async () => {
+    localStorage.clear();
+    render(<Wrap path="/library?d=storage" device="desktop"><LibraryPage /></Wrap>);
+    await screen.findByText('2 מתוך 3 ערכים');
+    const bar = screen.getByRole('search', { name: 'סינון המילון' });
+    expect(within(bar).getByRole('searchbox', { name: 'חיפוש במילון' })).toBeInTheDocument();
+    const domain = within(bar).getByRole('group', { name: 'תחום' });
+    expect(within(domain).getByRole('button', { name: 'הסר את אחסון' })).toBeInTheDocument();
+    expect(within(bar).getByRole('radiogroup', { name: 'רמה' })).toBeInTheDocument();
+    for (const name of ['סוג ערך', 'מיון', 'תפקיד']) expect(within(bar).getByRole('combobox', { name })).toBeInTheDocument();
+    for (const name of ['שמורים', 'בפרויקט', 'עם לוגו']) expect(within(bar).getByRole('button', { name })).toHaveAttribute('aria-pressed', 'false');
+
+    // the chosen box: open it, pick a second domain, remove the first by its chip
+    fireEvent.click(within(domain).getByRole('button', { name: /^תחום/ }));
+    const list = await screen.findByRole('listbox', { name: 'תחום' });
+    fireEvent.click(within(list).getByRole('option', { name: /תזמור/ }));
+    await waitFor(() => expect(screen.getByText('3 ערכים')).toBeInTheDocument());
+    fireEvent.click(within(domain).getByRole('button', { name: 'הסר את אחסון' }));
+    await waitFor(() => expect(screen.getByText('1 מתוך 3 ערכים')).toBeInTheDocument());
+
+    fireEvent.click(within(bar).getByRole('button', { name: 'נקה הכול' }));
+    await waitFor(() => expect(screen.getByText('3 ערכים')).toBeInTheDocument());
   });
 });
 

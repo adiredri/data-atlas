@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { BookOpen, Briefcase, Layers, LayoutGrid, SearchX, SlidersHorizontal, Sparkles, Star, Bookmark, TriangleAlert, X } from 'lucide-react';
+import { BookOpen, Layers, LayoutGrid, SearchX, SlidersHorizontal, Sparkles, Star, Bookmark, TriangleAlert, X } from 'lucide-react';
 import { loadRoles } from '@/features/progress/lib/content';
 import {
   AppLink,
   Button,
   EmptyState,
-  IconButton,
-  IconExpand,
   IsoNode,
   ListToolbar,
   Modal,
@@ -19,10 +17,9 @@ import {
   useDevice,
 } from '@/ui';
 import { cn } from '@/ui/cn';
-import { FilterBar, ToggleChip } from '@/ui/FilterBar';
+import { FilterBar } from '@/ui/FilterBar';
 import { CardRow } from '@/ui/IconCard';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
-import { SwitchRow } from '@/ui/SwitchRow';
 import './library.css';
 import { loadDomains, loadGlossary } from './data';
 import { DOMAIN_GLYPH, EntryMark } from './EntryMark';
@@ -35,46 +32,24 @@ import {
   applyFilters,
   DEFAULT_FILTERS,
   domainCounts,
-  EN_LETTERS,
   filtersFromParams,
   filtersToParams,
-  HE_LETTERS,
   LETTER_RANGES,
   hasLogo,
+  KIND_LABEL,
   letterCounts,
   prepare,
   roleModules,
   TIER_LABEL,
   type Filters,
-  type Script,
 } from './model';
 import { TermView } from './TermPage';
 import type { GlossaryTerm } from './types';
 import { useAsync } from './useAsync';
+import { LibraryBarFilters, LibraryFilterSheet, SORT_LABEL } from './LibraryFilters';
 
 const PAGE = 80;
 const NO_ROLES = { id: 'roles' as const, skills: [], roles: [] };
-function Pill({ pressed, onClick, children, disabled }: { pressed: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      disabled={disabled}
-      onClick={onClick}
-      className={cn(
-        'min-h-touch shrink-0 rounded-full border px-3 text-sm font-semibold lg:min-h-ctl-sm',
-        'motion-spring transition-colors disabled:opacity-40',
-        pressed ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
-      )}
-    >
-      {children}
-    </button>
-  );
-}
-
-const triggerCls =
-  'motion-spring hover-lift flex h-touch min-w-0 flex-1 items-center gap-2 rounded-full border-0 bg-fill px-4 text-sm font-semibold text-t1 lg:h-ctl lg:max-w-48';
-
 /** A list of entries as one inset group, with the keys-of-a-piano hover on its rows. */
 function Group({
   label,
@@ -127,7 +102,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const params = useMemo(() => (behindSheet ? new URLSearchParams(libraryMemory.search) : live), [behindSheet, liveKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const filters = useMemo(() => filtersFromParams(params), [params]);
   const [shown, setShown] = useState({ key: '', n: PAGE });
-  const [sheet, setSheet] = useState<'domain' | 'role' | 'more' | null>(null);
+  const [sheet, setSheet] = useState(false);
   const [pick, setPick] = useState<{ key: string; id: string } | null>(libraryMemory.pick);
   const entryPane = useRef<HTMLDivElement>(null);
   const savedIds = useSaved();
@@ -180,7 +155,6 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const selected = (pick?.key === key ? pick.id : null) ?? sheetId ?? tools[0]?.id ?? concepts[0]?.id ?? null;
   const setSel = (id: string) => setPick({ key, id });
   const domLabel = (id: string) => domains.find((d) => d.id === id)?.he ?? id;
-  const moreCount = (filters.tier !== 'all' ? 1 : 0) + (filters.inProject ? 1 : 0) + (filters.letter ? 1 : 0) + (filters.sort !== 'popular' ? 1 : 0);
 
   const activeCategory = filters.domains.length === 1 ? (filters.domains[0] ?? 'all') : 'all';
   const dcounts = new Map<string, number>();
@@ -204,12 +178,17 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
     setBrowse(id === 'all' ? false : true);
     set({ domains: id === 'all' ? [] : [id] });
   };
-  const activeCount = [filters.letter !== '', filters.tier !== 'all', filters.role !== 'all', filters.saved, filters.inProject, filters.group === 'tools', filters.domains.length > 0, filters.q.trim() !== ''].filter(Boolean).length;
+  // what the sheet and the bar's badge count: every filter that is set (the search text is one on the bar; the sheet has none)
+  const setCount = [filters.letter !== '', filters.tier !== 'all', filters.kind !== 'all', filters.role !== 'all', filters.saved, filters.inProject, filters.group === 'tools', filters.domains.length > 0, filters.sort !== 'popular'].filter(Boolean).length;
+  const activeCount = setCount + (filters.q.trim() !== '' ? 1 : 0);
+  const domainOptions = domainCounts(items, filters, domains, roleMods, savedSet).map(([d, n]) => ({ value: d.id, label: d.he, count: n }));
   const summary = [
     filters.domains.length ? filters.domains.map(domLabel).join(', ') : '',
     filters.letter && (LETTER_RANGES.find((r) => r.id === filters.letter)?.label ?? filters.letter),
     filters.tier !== 'all' ? TIER_LABEL[filters.tier] : '',
+    filters.kind !== 'all' ? KIND_LABEL[filters.kind] : '',
     roleDef?.he ?? '',
+    filters.sort !== 'popular' ? `מיון: ${SORT_LABEL[filters.sort]}` : '',
     filters.saved ? 'שמורים' : '',
     filters.inProject ? 'בפרויקט' : '',
     filters.group === 'tools' ? 'עם לוגו' : '',
@@ -280,28 +259,9 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
           { value: 'concepts', label: 'מושגים' },
         ]}
       />
-      <button type="button" aria-haspopup="dialog" onClick={() => setSheet('domain')} className={triggerCls}>
-        <Layers className="size-4.5 shrink-0" aria-hidden="true" />
-        <span className="truncate">
-          תחום
-          {filters.domains.length > 0 ? ` · ${filters.domains.length}` : ''}
-        </span>
-        <IconExpand open={false} className="ms-auto size-4 text-t3" />
-      </button>
-      <button type="button" aria-haspopup="dialog" onClick={() => setSheet('role')} className={triggerCls}>
-        <Briefcase className="size-4.5 shrink-0" aria-hidden="true" />
-        <span className="truncate">תפקיד{filters.role !== 'all' ? ' · 1' : ''}</span>
-        <IconExpand open={false} className="ms-auto size-4 text-t3" />
-      </button>
-      <IconButton
-        label={moreCount > 0 ? `עוד סינון (${moreCount})` : 'עוד סינון'}
-        aria-haspopup="dialog"
-        variant="quiet"
-        onClick={() => setSheet('more')}
-        className="shrink-0 bg-fill"
-      >
-        <SlidersHorizontal />
-      </IconButton>
+      <Button variant="secondary" aria-haspopup="dialog" onClick={() => setSheet(true)} icon={<SlidersHorizontal className="size-4.5" aria-hidden="true" />} className="max-sm:w-full">
+        {setCount > 0 ? `סינון (${setCount})` : 'סינון'}
+      </Button>
     </>
   );
   const chips = (roleDef || filters.domains.length > 0) && (
@@ -342,66 +302,18 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
             contentLabel="המילון"
             bare={!home}
             contentClassName={home ? 'cq' : 'lg:overflow-hidden'}
-            menu={<LibraryRail query={filters.q} onQuery={(q) => set({ q })} categories={categories} activeId={activeCategory} onPick={pickCategory} extra={[NOTEBOOK_ROW]} />}
+            menu={<LibraryRail categories={categories} activeId={activeCategory} onPick={pickCategory} extra={[NOTEBOOK_ROW]} />}
             filters={
               <FilterBar
                 id="library"
+                layout="wrap"
                 label="סינון המילון"
                 count={activeCount}
                 summary={summary || undefined}
-                onClear={() => (setBrowse(false), setParams(filters.q ? filtersToParams({ ...DEFAULT_FILTERS, q: filters.q }) : {}, { replace: true }))}
+                onClear={() => (setBrowse(false), setParams({}, { replace: true }))}
                 end={<span role="status" className="px-1 text-sm text-t2 tabular-nums">{count}</span>}
               >
-                <>
-                  <div role="group" aria-label="אות" className="shrink-0">
-                    <SegmentedControl
-                      label="אות"
-                      value={filters.letter || 'all'}
-                      onValueChange={(v) => {
-                        const r = LETTER_RANGES.find((x) => x.id === v);
-                        set(r ? { script: r.script, letter: r.id } : { letter: '' });
-                      }}
-                      items={[
-                        { value: 'all', label: 'הכול' },
-                        ...LETTER_RANGES.map((r) => ({
-                          value: r.id,
-                          label: r.label,
-                        })),
-                      ]}
-                    />
-                  </div>
-                  <MiniSelect
-                    label="רמה"
-                    className="w-24"
-                    value={String(filters.tier)}
-                    onChange={(v) =>
-                      set({
-                        tier: v === 'all' ? 'all' : (Number(v) as 1 | 2 | 3),
-                      })
-                    }
-                    options={[['all', 'כל הרמות'], ...([1, 2, 3] as const).map((n) => [String(n), TIER_LABEL[n]] as [string, string])]}
-                  />
-                  {roles.roles.length > 0 && (
-                    <MiniSelect
-                      label="תפקיד"
-                      className="w-28"
-                      value={filters.role}
-                      onChange={(v) => set({ role: v })}
-                      options={[['all', 'כל התפקידים'], ...roles.roles.map((r) => [r.id, r.he] as [string, string])]}
-                    />
-                  )}
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <ToggleChip pressed={filters.saved} onPressedChange={(v) => set({ saved: v })} icon={<Bookmark />}>
-                      שמורים
-                    </ToggleChip>
-                    <ToggleChip pressed={filters.inProject} onPressedChange={(v) => set({ inProject: v })}>
-                      בפרויקט
-                    </ToggleChip>
-                    <ToggleChip pressed={filters.group === 'tools'} onPressedChange={(v) => set({ group: v ? 'tools' : 'all' })}>
-                      עם לוגו
-                    </ToggleChip>
-                  </div>
-                </>
+                <LibraryBarFilters filters={filters} set={set} domainOptions={domainOptions} roles={roles.roles} />
               </FilterBar>
             }
           >
@@ -465,38 +377,18 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
         </>
       )}
 
-      <Modal open={sheet === 'domain'} onOpenChange={(o) => !o && setSheet(null)} title="תחום" hideClose fit>
-        <DomainPicker
-          filters={filters}
-          set={set}
-          counts={domainCounts(items, filters, domains, roleMods, savedSet)}
-          count={visible.length}
-          onDone={() => setSheet(null)}
-        />
-      </Modal>
-      <Modal open={sheet === 'role'} onOpenChange={(o) => !o && setSheet(null)} title="תפקיד" hideClose fit>
-        <div className="grid gap-4 pb-1">
-          <SheetTop onReset={() => set({ role: 'all' })} />
-          <p className="px-1 text-sm text-t2">מראה את הערכים שמופיעים בשיעורים החשובים למסלול התפקיד.</p>
-          <div role="group" aria-label="תפקידים" className="flex flex-wrap gap-2">
-            {roles.roles.map((r) => (
-              <Pill key={r.id} pressed={filters.role === r.id} onClick={() => set({ role: filters.role === r.id ? 'all' : r.id })}>
-                {r.he}
-              </Pill>
-            ))}
-          </div>
-          <DoneButton count={visible.length} onDone={() => setSheet(null)} />
+      <Modal open={sheet} onOpenChange={setSheet} title="סינון" hideClose fit>
+        <div className="grid gap-4">
+          <SheetTop onReset={() => setParams(filters.q ? filtersToParams({ ...DEFAULT_FILTERS, q: filters.q }) : {}, { replace: true })} />
+          <LibraryFilterSheet
+            filters={filters}
+            set={set}
+            domainOptions={domainOptions}
+            roles={roles.roles}
+            letters={letterCounts(items, filters, filters.script, roleMods)}
+          />
+          <DoneButton count={visible.length} onDone={() => setSheet(false)} />
         </div>
-      </Modal>
-      <Modal open={sheet === 'more'} onOpenChange={(o) => !o && setSheet(null)} title="עוד סינון" hideClose fit>
-        <MorePicker
-          filters={filters}
-          set={set}
-          letters={letterCounts(items, filters, filters.script, roleMods)}
-          count={visible.length}
-          onDone={() => setSheet(null)}
-          reset={() => setParams({}, { replace: true })}
-        />
       </Modal>
     </Page>
   );
@@ -525,163 +417,6 @@ function DoneButton({ count, onDone }: { count: number; onDone: () => void }) {
     >
       הצגת {count} ערכים
     </button>
-  );
-}
-
-/** Several domains at once (board P-17, D-07): any entry in any chosen domain shows. */
-function DomainPicker({
-  filters,
-  set,
-  counts,
-  count,
-  onDone,
-  embedded,
-}: {
-  filters: Filters;
-  set: (p: Partial<Filters>) => void;
-  counts: ReturnType<typeof domainCounts>;
-  count: number;
-  onDone: () => void;
-  /** inside the desktop side menu: no reset row and no done button */
-  embedded?: boolean;
-}) {
-  const toggle = (id: string) =>
-    set({
-      domains: filters.domains.includes(id) ? filters.domains.filter((d) => d !== id) : [...filters.domains, id],
-    });
-  return (
-    <div className="grid gap-4 pb-1">
-      {!embedded && <SheetTop onReset={() => set({ domains: [] })} />}
-      <div role="group" aria-label="תחומים" className="flex max-h-72 flex-wrap gap-2 overflow-y-auto">
-        {counts.map(([d, n]) => (
-          <Pill key={d.id} pressed={filters.domains.includes(d.id)} disabled={n === 0 && !filters.domains.includes(d.id)} onClick={() => toggle(d.id)}>
-            {d.he} ({n})
-          </Pill>
-        ))}
-      </div>
-      {!embedded && <DoneButton count={count} onDone={onDone} />}
-    </div>
-  );
-}
-
-function MorePicker({
-  filters,
-  set,
-  letters,
-  count,
-  onDone,
-  reset,
-  embedded,
-}: {
-  filters: Filters;
-  set: (p: Partial<Filters>) => void;
-  letters: Map<string, number>;
-  count: number;
-  onDone: () => void;
-  reset: () => void;
-  embedded?: boolean;
-}) {
-  const list: string[] = filters.script === 'he' ? HE_LETTERS : EN_LETTERS;
-  return (
-    <div className="grid gap-5 pb-1">
-      {!embedded && <SheetTop onReset={reset} />}
-      <section className="grid gap-2">
-        <h3 className="px-1 text-sm font-semibold text-t2">מיון</h3>
-        <SegmentedControl
-          label="מיון"
-          value={filters.sort}
-          onValueChange={(v) => set({ sort: v as Filters['sort'] })}
-          items={[
-            { value: 'popular', label: 'פופולריות' },
-            { value: 'he', label: 'א-ב' },
-            { value: 'en', label: 'A-Z' },
-          ]}
-        />
-      </section>
-      <section className="grid gap-2">
-        <h3 className="px-1 text-sm font-semibold text-t2">רמה</h3>
-        <div role="group" aria-label="רמת ערך" className="flex flex-wrap gap-2">
-          {([1, 2, 3] as const).map((n) => (
-            <Pill key={n} pressed={filters.tier === n} onClick={() => set({ tier: filters.tier === n ? 'all' : n })}>
-              {TIER_LABEL[n]}
-            </Pill>
-          ))}
-        </div>
-      </section>
-      <div className="rounded-lg bg-fill-2 px-3 font-semibold">
-        <SwitchRow id="lib-in-project" label="רק מה שהפרויקט שלנו משתמש בו" checked={filters.inProject} onCheckedChange={(v) => set({ inProject: v })} />
-      </div>
-      <section className="grid gap-2">
-        <h3 className="px-1 text-sm font-semibold text-t2">אות</h3>
-        <SegmentedControl
-          label="אלפבית"
-          value={filters.script}
-          onValueChange={(v) => set({ script: v as Script, letter: '' })}
-          items={[
-            { value: 'he', label: 'עברית' },
-            { value: 'en', label: 'English' },
-          ]}
-        />
-        <div role="group" aria-label={filters.script === 'he' ? 'אותיות בעברית' : 'אותיות באנגלית'} className="flex flex-wrap gap-1.5">
-          {list.map((l) => {
-            const n = letters.get(l) ?? 0;
-            const on = filters.letter === l;
-            return (
-              <button
-                key={l}
-                type="button"
-                aria-pressed={on}
-                aria-label={`${l}, ${n} ערכים`}
-                disabled={n === 0 && !on}
-                onClick={() => set({ letter: on ? '' : l })}
-                className={cn(
-                  'grid min-h-touch min-w-touch place-items-center rounded-md border text-sm font-semibold lg:min-h-ctl-sm lg:min-w-ctl-sm',
-                  'motion-state transition-colors disabled:opacity-35',
-                  filters.script === 'en' && 'font-latin',
-                  on ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
-                )}
-              >
-                {l}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-      {!embedded && <DoneButton count={count} onDone={onDone} />}
-    </div>
-  );
-}
-
-/** A small native select for the filter bar: one short control, the same height as the chips beside it. */
-function MiniSelect({
-  label,
-  value,
-  onChange,
-  options,
-  className,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  options: Array<[string, string]>;
-  className?: string;
-}) {
-  return (
-    <select
-      aria-label={label}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className={cn(
-        'motion-state h-7 shrink-0 rounded-sm border border-bd bg-s1 ps-2 pe-6 text-sm font-medium text-t1 transition-colors hover:bg-fill-2',
-        className,
-      )}
-    >
-      {options.map(([v, l]) => (
-        <option key={v} value={v}>
-          {l}
-        </option>
-      ))}
-    </select>
   );
 }
 

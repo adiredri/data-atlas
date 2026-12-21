@@ -1,8 +1,9 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { AppLink, IsoNode } from '@/ui';
 import { LessonHtml } from '@/content/LessonHtml';
 import { backlinks, buildMatcher, findLinks, splitByLinks, type Matcher } from './autolink';
 import { loadGlossary } from './data';
+import { FloatingCard, type AnchorRect } from './FloatingCard';
 import { useAsync } from './useAsync';
 import type { GlossaryTerm } from './types';
 
@@ -78,10 +79,25 @@ export function autolinkHtml(html: string, links: TermLinks, selfId: string): st
   return doc.body.innerHTML;
 }
 
-/** Hover and keyboard-focus preview card: the entry's names and one-line definition. Touch just follows the link. */
+const PopoverBody = lazy(() => import('./TermPopover').then((m) => ({ default: m.TermPopoverBody })));
+
+interface Shown {
+  term: GlossaryTerm;
+  anchor: AnchorRect;
+  /** a tap on a touch screen: the card is a dialog with the lessons and the link to the entry, not a hover preview */
+  touch: boolean;
+}
+
+/**
+ * The card of a term link in the text. A mouse hover or keyboard focus shows the short preview (names and one line); a tap on a
+ * touch screen opens the same card as a lesson does (the entry, its lessons, a link to the full page) instead of leaving the
+ * page. The card is drawn through a portal (FloatingCard), so nothing on the page can hide it.
+ */
 function usePreview(byId: Map<string, GlossaryTerm> | undefined) {
-  const [shown, setShown] = useState<{ term: GlossaryTerm; x: number; y: number; below: boolean; arrow: number } | null>(null);
+  const [shown, setShown] = useState<Shown | null>(null);
   const timer = useRef<number | undefined>(undefined);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const lastPointer = useRef('mouse');
   const hide = () => {
     window.clearTimeout(timer.current);
     setShown(null);
@@ -89,46 +105,72 @@ function usePreview(byId: Map<string, GlossaryTerm> | undefined) {
   useEffect(() => {
     if (!shown) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && hide();
+    const onScroll = (e: Event) => {
+      if (!cardRef.current?.contains(e.target as Node)) hide();
+    };
+    const away = (e: globalThis.PointerEvent) => {
+      const t = e.target as Element | null;
+      if (!cardRef.current?.contains(t) && !t?.closest?.('a[data-term]')) hide();
+    };
     window.addEventListener('keydown', onKey);
-    window.addEventListener('scroll', hide, { passive: true, capture: true });
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    if (shown.touch) document.addEventListener('pointerdown', away);
     return () => {
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('scroll', hide, { capture: true });
+      window.removeEventListener('scroll', onScroll, { capture: true });
+      document.removeEventListener('pointerdown', away);
     };
   }, [shown]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  function open(target: EventTarget | null, delay: number) {
+  function open(target: EventTarget | null, delay: number, touch = false) {
     const a = (target as HTMLElement | null)?.closest?.('a[data-term]') as HTMLAnchorElement | null;
     const term = a && byId?.get(a.dataset.term ?? '');
     if (!a || !term) return;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       const r = a.getBoundingClientRect();
-      const below = r.top < 140;
-      const cx = r.left + r.width / 2;
-      const x = Math.min(Math.max(cx, 150), window.innerWidth - 150);
-      // the arrow's distance from the card's start edge (the right one, in RTL): the card is 288px wide and centred on x
-      setShown({ term, x, y: below ? r.bottom + 10 : r.top - 10, below, arrow: x + 144 - cx });
+      setShown({ term, anchor: { top: r.top, bottom: r.bottom, left: r.left, right: r.right }, touch });
     }, delay);
   }
   const handlers = {
+    onPointerDown: (e: PointerEvent) => {
+      lastPointer.current = e.pointerType;
+    },
     onPointerOver: (e: PointerEvent) => e.pointerType !== 'touch' && open(e.target, 250),
-    onPointerOut: (e: PointerEvent) => (e.target as HTMLElement).closest?.('a[data-term]') && hide(),
-    onFocus: (e: FocusEvent) => open(e.target, 0),
-    onBlur: () => hide(),
+    onPointerOut: (e: PointerEvent) => {
+      if (e.pointerType !== 'touch' && (e.target as HTMLElement).closest?.('a[data-term]')) hide();
+    },
+    onFocus: (e: FocusEvent) => lastPointer.current !== 'touch' && open(e.target, 0),
+    onBlur: () => {
+      if (!shown?.touch) hide();
+    },
+    // capture, so the router's own link handler never sees the tap that only opens the card
+    onClickCapture: (e: MouseEvent) => {
+      if (lastPointer.current !== 'touch') return;
+      const a = (e.target as HTMLElement).closest?.('a[data-term]') as HTMLAnchorElement | null;
+      if (!a || !byId?.has(a.dataset.term ?? '')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      open(a, 0, true);
+    },
   };
   const card = shown && (
-    <div
-      role="tooltip"
-      data-below={shown.below}
-      className="term-pop pointer-events-none fixed z-40 w-72 max-w-full rounded-lg border border-bd bg-s1 p-3 text-sm shadow-2"
-      style={{ left: shown.x, top: shown.y, transform: `translate(-50%, ${shown.below ? '0' : '-100%'})`, ['--arrow-x' as string]: `${shown.arrow}px` }}
-    >
-      <div className="font-semibold"><IsoNode>{shown.term.he}</IsoNode></div>
-      <div dir="ltr" className="font-latin text-xs text-t2">{shown.term.en}</div>
-      <p className="m-0 mt-1 text-t1"><IsoNode>{shown.term.short}</IsoNode></p>
-    </div>
+    shown.touch ? (
+      <FloatingCard role="dialog" label="הגדרת מונח" anchor={shown.anchor} width={360} interactive cardRef={cardRef} className="rounded-xl">
+        <div className="overflow-hidden rounded-xl">
+          <Suspense fallback={<div className="p-4 text-sm text-t2">טוען הגדרה…</div>}>
+            <PopoverBody id={shown.term.id} onClose={hide} />
+          </Suspense>
+        </div>
+      </FloatingCard>
+    ) : (
+      <FloatingCard role="tooltip" anchor={shown.anchor} cardRef={cardRef} className="p-3">
+        <div className="font-semibold"><IsoNode>{shown.term.he}</IsoNode></div>
+        <div dir="ltr" className="font-latin text-xs text-t2">{shown.term.en}</div>
+        <p className="m-0 mt-1 text-t1"><IsoNode>{shown.term.short}</IsoNode></p>
+      </FloatingCard>
+    )
   );
   return { handlers, card };
 }
