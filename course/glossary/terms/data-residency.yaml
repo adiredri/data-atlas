@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שירה אלון** (יועצת משפטית) קבעה שנתוני הסוכנים יישארו באזור Azure אחד, לפי חוזה עם סוכנות. **איתן קורן** (מהנדס פלטפורמה) בדק ב-Terraform שחשבון האחסון והסביבה נוצרים לפי אותו משתנה `location`.'
+example_cast:
+- shira-alon
+- eitan-koren

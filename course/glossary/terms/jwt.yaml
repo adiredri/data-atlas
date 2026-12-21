@@ -24,3 +24,7 @@ in_project: false
 used_by_site: true
 status: ready
 verified: '2026-12-15'
+example: אחרי כניסה לאתר Data Atlas Supabase מנפיקה למשתמש JWT עם מזהה ותוקף. **ברק יוסף** (מהנדס Frontend) שולח אותו בכל בקשה, ו**עדי וקנין** (מהנדס אבטחה) בדק ששרת לא סומך על שדות שנשלחו מהדפדפן אלא רק על האסימון החתום.
+example_cast:
+- barak-yosef
+- adi-vaknin

@@ -17,3 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**ליאת בן־דוד** (ארכיטקטית נתונים) הציעה לבחון Amundsen בקוד פתוח כדי לחפש טבלאות, ו**עידו מלכה** (ראש צוות הנתונים) שאל מי יתחזק אותו. הוחלט בסקירת התכנון להישאר עם Unity Catalog, כי הצוות הקטן לא יתחזק עוד שירות.'
+example_cast:
+- liat-ben-david
+- ido-malka

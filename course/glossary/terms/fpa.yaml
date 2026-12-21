@@ -16,3 +16,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רותם אשכנזי** (FP&A) קראה מ-`agent_commission_summary` שהעמלות ברבעון חרגו ב-6% מהתחזית, והסבירה ל**נועה שפירא** (CFO) שהסטייה באה מחידושים ולא ממכירות חדשות. הפירוט נכנס ל-QBR בשקף אחד, כדי שההנהלה תדע מה לשנות בתחזית.'
+example_cast:
+- rotem-ashkenazi
+- noa-shapira

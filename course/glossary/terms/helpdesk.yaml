@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שגיא אמסלם** (Helpdesk) קיבל פנייה מאנליסט חדש שלא רואה את `commissions_serving`, ובדק שהוא לא נוסף לקבוצה `commissions_analysts`. הוא העביר את הבקשה לאישור של **חגית ניסים** (מנהלת IT) והוסיף למשתמש הרשאה בתוך שעתיים.'
+example_cast:
+- sagi-amsalem
+- hagit-nissim

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שני אזולאי** (דאטה סטיוארד) מקבלת בכל שבוע את רשימת החריגים מ-`silver/_quarantine/payments` ושואלת את **קרן חזן** (חשבת עמלות) אם שדה חסר הוא טעות או נתון אמיתי. התשובה מעדכנת את ההגדרה בקטלוג, והבעיה חוזרת פחות.'
+example_cast:
+- shani-azulay
+- keren-hazan

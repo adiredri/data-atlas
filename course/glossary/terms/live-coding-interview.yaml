@@ -14,3 +14,7 @@ see:
 - behavioral-interview
 status: ready
 verified: '2026-12-15'
+example: בראיון ל-Data Engineer ביקש **מתן ברק** (מהנדס דאטה) מהמועמדת לכתוב MERGE שמעדכן `dim_agent` בלי כפילויות. היא פתרה, ואז שאלה מה קורה כשהקובץ מגיע פעמיים, ו**הילה פרץ** (HR) ציינה בסיכום ששאלת מקרה הקצה הייתה הסיבה שהמועמדת התקבלה.
+example_cast:
+- matan-barak
+- hila-peretz

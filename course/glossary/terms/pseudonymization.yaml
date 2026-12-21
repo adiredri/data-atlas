@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: ב-`policies.py` המזהה `customer_id` עובר `sha2(v, 256)` לפני שהוא מגיע לאנליסטים, כך שאפשר לחבר טבלאות לפיו בלי לראות מי הלקוח. **חן אביטל** (ממונת הגנת הפרטיות) הבהירה שזה עדיין מידע אישי לפי GDPR, ו**מתן ברק** (מהנדס דאטה) בדק שהפונקציה מוגדרת ב-`MASK_EXPRESSIONS`.
+example_cast:
+- hen-avital
+- matan-barak

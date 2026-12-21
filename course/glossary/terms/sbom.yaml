@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: כשפורסמה פגיעות בספרייה נפוצה, **עדי וקנין** (מהנדס אבטחה) חיפש ברשימת הרכיבים של כל מערכת ומצא שהיא בשימוש בשניים משלושה שירותים. **רעות אלפסי** (Tech Lead) תיעדה בסקירת ספרינט שני תיקונים, והשלישי לא נדרש.
+example_cast:
+- adi-vaknin
+- reut-alfasi

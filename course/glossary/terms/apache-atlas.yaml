@@ -17,3 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בהשוואה של כלי ממשל נשאלה **ליאת בן־דוד** (ארכיטקטית נתונים) על Apache Atlas, והסבירה ל**תמר גולדמן** (CTO) שהוא מתאים בעיקר לסביבת Hadoop. הפרויקט עובד על Databricks, ולכן הכלי יצא מהרשימה.
+example_cast:
+- liat-ben-david
+- tamar-goldman
