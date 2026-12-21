@@ -105,7 +105,6 @@ export const peekArenaList = (): ArenaSummary[] | null => loadedList ?? loadedAl
 
 export const loadSqlProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'sql');
 export const loadGitProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'git');
-export const loadCloudProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'cloud');
 export const loadPythonProblems = async (): Promise<ArenaSummary[]> => (await loadArenaList()).filter((p) => p.lang === 'python');
 
 /** Synchronous view of the problems if they are already loaded (the palette must not wait for the network). */

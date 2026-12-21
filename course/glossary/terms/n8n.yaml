@@ -1,0 +1,32 @@
+id: n8n
+en: n8n
+he: n8n
+kind: tool
+domains:
+- product-management
+- devops
+tier: 3
+icon: null
+aliases:
+- N8N
+- n8n.io
+- אן-תמניה
+short: פלטפורמת אוטומציה מבוססת צמתים שמחברת שירותים וממשקי API לתהליך חזותי. אפשר להריץ אותה בעצמנו, והרישיון שלה הוא Sustainable Use License, מסוג source-available ולא קוד פתוח מאושר OSI.
+long: null
+lessons:
+- m74-l6
+see:
+- make-automation
+- power-automate
+- workflow-as-code
+- webhook
+- open-source-license
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתי שלום** (אנליסט infosec) בנה ב-n8n זרימה שמקבלת webhook מכלי הסריקה, מעשירה את ההתראה בשם בעל המערכת ופותחת פנייה. **הדס לוין** (מהנדסת נתונים) שאלה אם זו ההחלטה הנכונה לעומת job ב-Databricks, ו**עדי וקנין** (מהנדס אבטחה) דרש לפני הפעלה שהסודות יישמרו בניהול סודות ולא בשדות הזרימה. הרישיון נבדק מול הרכש לפני ההטמעה.'
+example_cast:
+- itay-shalom
+- hadas-levin
+- adi-vaknin

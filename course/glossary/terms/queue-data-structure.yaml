@@ -1,0 +1,33 @@
+id: queue-data-structure
+en: Queue
+he: תור
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- queue
+- FIFO
+- deque
+- תור FIFO
+short: אוסף שמוסיפים לו בקצה אחד ושולפים ממנו מהקצה השני, והראשון שנכנס הוא הראשון שיוצא (FIFO). ב-Python משתמשים
+  ב-`collections.deque` ולא ברשימה.
+long: null
+lessons:
+- m60-l6
+see:
+- stack-data-structure
+- priority-queue
+- bfs
+- collections-module
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליהי פלד** (מהנדסת Backend) מקבלת אירועי תשלום משער התשלומים, ו-**דניאל עופר** (DevOps / SRE) דרש שהם
+  יטופלו בדיוק בסדר ההגעה. הם הוסיפו תור `deque` עם `append` בצד אחד ו-`popleft` בצד השני, כי `list.pop(0)` היה
+  מזיז את כל שאר האירועים בכל שליפה.'
+example_cast:
+- lihi-peled
+- daniel-ofer

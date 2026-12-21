@@ -11,7 +11,8 @@ aliases:
 - דירקטור חיצוני
 short: דירקטור שאין לו קשר מהותי לחברה או להנהלה, ולכן יכול לפקח באובייקטיביות. קיימת בדרך כלל חובה לכלול כמה כאלה בדירקטוריון.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - audit-committee
 - board-evaluation

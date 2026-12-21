@@ -1,0 +1,27 @@
+id: trello
+en: Trello
+he: Trello
+kind: tool
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- טרלו
+short: 'כלי קנבן פשוט: לוח עם עמודות וכרטיסים שגוררים ביניהן. קל ללמוד ומתאים לזרימת עבודה קטנה, ופחות מתאים לדיווח מורכב, להיררכיות ולתלויות בין צוותים.'
+long: null
+lessons:
+- m74-l1
+see:
+- kanban
+- jira
+- asana
+- backlog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עינב להב** (Scrum master) פתחה לוח Trello עם ארבע עמודות, הצעות, בעבודה, בבדיקה וסגור, לצוות של שלושה אנשים שמלטש את ה-backlog של מסמכי הלמידה. אחרי חודש ביקשה **נועה שפירא** (CFO) לראות כמה זמן כל נושא עומד בעמודה, ועינב גילתה שללוח אין היסטוריית זמנים שאפשר לדווח עליה. הצוות המשיך בכלי פשוט, ודוחות מחזור הזמן נבנו מהנתונים של ה-API.'
+example_cast:
+- einav-lahav
+- noa-shapira

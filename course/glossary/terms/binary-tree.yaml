@@ -1,0 +1,33 @@
+id: binary-tree
+en: Binary tree
+he: עץ בינארי
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- binary tree
+- BST
+- binary search tree
+- עץ חיפוש בינארי
+short: מבנה היררכי שבו לכל צומת יש לכל היותר שני ילדים, שמאלי וימני. כשהעץ מאוזן, הגובה שלו הוא כ-log n, ולכן חיפוש
+  בעץ חיפוש בינארי עולה O(log n).
+long: null
+lessons:
+- m60-l8
+see:
+- tree-traversal
+- heap-data-structure
+- b-tree
+- recursion
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דנה מזרחי** (מדענית נתונים) בנתה מודל סיכון לביטולי פוליסה כעץ החלטה, שבו כל צומת שואל שאלה של כן או
+  לא, למשל "התשלום הראשון התעכב?". **שי כהן** (מהנדס ML) בדק שעומק העץ נשאר 6 כדי שההסבר לאנליסטים יישאר קריא, וכל
+  חיזוי עובר לכל היותר 6 צמתים.'
+example_cast:
+- dana-mizrahi
+- shai-cohen

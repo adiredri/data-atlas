@@ -11,7 +11,8 @@ aliases:
 - chief underwriting officer
 short: 'מנהל חיתום ראשי: אחראי על כללי קבלת הסיכונים והתמחור בחיתום הביטוחי.'
 long: null
-lessons: []
+lessons:
+- m72-l9
 see:
 - chief-actuary
 - chief-claims-officer

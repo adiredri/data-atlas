@@ -1,0 +1,75 @@
+id: alg-045
+lang: python
+title_he: הגדול ה-k בזרם
+difficulty: medium
+topics:
+- priority-queue
+- heap-data-structure
+- space-complexity
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import heapq
+starter: |
+  class KthLargest:
+      def __init__(self, k, initial):
+          ...
+
+      def add(self, value):
+          ...
+python_epilogue: |
+  kl = KthLargest(3, [4, 5, 8, 2])
+  steps = []
+  for v in [3, 5, 10, 9, 4, 11]:
+      steps.append({"added": v, "kth": kl.add(v)})
+  result = steps
+prompt: 'ממשו `KthLargest(k, initial)` שמקבלת `k` ורשימה התחלתית, ומחזיקה זרם נתונים. הפונקציה `add(value)`
+  מוסיפה ערך ומחזירה את הערך ה-`k` הכי גדול בכל מה שנראה עד כה (כולל הרשימה ההתחלתית). נניח שיש תמיד לפחות
+  `k` ערכים אחרי ההוספה הראשונה. זיכרון: `O(k)` בלבד.'
+hints:
+- 'ערימת מינימום בגודל `k`: הראש הוא ה-`k` הכי גדול.'
+- בבנאי דוחפים את כל ההתחלתיים עם אותה לוגיקה כמו `add`.
+- 'ב-`add`: דוחפים, ואם הגודל מעל `k` מוציאים את הראש (`heappushpop`).'
+solution: |
+  class KthLargest:
+      def __init__(self, k, initial):
+          self.k = k
+          self.heap = []
+          for v in initial:
+              self.add(v)
+
+      def add(self, value):
+          if len(self.heap) < self.k:
+              heapq.heappush(self.heap, value)
+          elif value > self.heap[0]:
+              heapq.heapreplace(self.heap, value)
+          return self.heap[0]
+expected:
+  columns:
+  - added
+  - kth
+  rows:
+  - - 3
+    - 4
+  - - 5
+    - 5
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 4
+    - 8
+  - - 11
+    - 9
+compare:
+  mode: ordered
+explanation: 'הערימה מחזיקה רק את `k` הגדולים ולכן `O(k)` זיכרון ו-`O(log k)` להוספה, גם כשהזרם אינסופי.
+  הראש הוא תמיד הגבול התחתון של ה-top-K, ומי שקטן ממנו אינו משפיע. ההבדל מ-`alg-040`: כאן הערימה חיה בין
+  קריאות (מצב), ולכן אותו מבנה הופך לרכיב בזרם.'
+interviewer_checks: בודקים שהמועמד מחזיק מצב בגודל `k` ולא את כל הזרם, ומתאר מה קורה כשיש פחות מ-`k` ערכים.
+lessons:
+- m60-l7
+verified: '2026-12-21'
+status: ready

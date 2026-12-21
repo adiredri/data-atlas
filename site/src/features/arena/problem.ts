@@ -157,7 +157,7 @@ export function problemNumber(id: string): number {
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
-  if (!(raw.lang in LANG_LABEL)) throw new Error(`${raw.id}: the arena only runs sql, python, git and cloud problems`);
+  if (!(raw.lang in LANG_LABEL)) throw new Error(`${raw.id}: unsupported lang`);
   if (raw.lang !== 'git' && raw.lang !== 'cloud' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
   const github = raw.lang === 'git' && !!raw.github_checks;
   const rawChecks = github ? raw.github_checks : raw.git_checks;

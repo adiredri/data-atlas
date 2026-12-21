@@ -1,0 +1,30 @@
+id: monday-com
+en: monday.com
+he: monday.com
+kind: tool
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- monday
+- Monday
+- מנדיי
+short: 'פלטפורמת עבודה גמישה שבנויה מלוחות (boards) של פריטים עם עמודות מסוגים שונים: סטטוס, בעלים, תאריך, נוסחה. מתאימה לצוותים עסקיים שרוצים לבנות תהליך בלי קוד, עם אוטומציות ודשבורדים.'
+long: null
+lessons:
+- m74-l1
+see:
+- asana
+- trello
+- low-code
+- jira
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מיכל רון** (מנהלת מוצר) בנתה בהצעה לוח monday.com לבקשות מהסוכנויות: עמודת סטטוס, עמודת בעלים ועמודת נוסחה שמחשבת כמה ימים הבקשה פתוחה. **מושה ביטון** (מנהל סוכנויות) הוסיף בקשות בלי עזרת IT, ו**דניאל עופר** העיר שלוח כזה אינו מקור אמת לתקלות: אלה נשארות במערכת התורנות.'
+example_cast:
+- michal-ron
+- moshe-biton
+- daniel-ofer

@@ -48,7 +48,7 @@ describe('normalizeProblem', () => {
   });
 
   it('refuses design problems', () => {
-    expect(() => normalizeProblem({ ...RAW_17, lang: 'design' })).toThrow(/sql, python, git and cloud/);
+    expect(() => normalizeProblem({ ...RAW_17, lang: 'design' })).toThrow(/unsupported lang/);
   });
 
   it('reads a git problem without an expected result', () => {

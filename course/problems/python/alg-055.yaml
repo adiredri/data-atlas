@@ -1,0 +1,68 @@
+id: alg-055
+lang: python
+title_he: רכיבי קשירות
+difficulty: medium
+topics:
+- bfs
+- dfs
+- python-set
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def components(edges, nodes):
+      ...
+python_epilogue: |
+  nodes = ["a", "b", "c", "d", "e", "f", "g"]
+  edges = [("a", "b"), ("c", "b"), ("d", "e"), ("x", "c")]
+  result = [str(c) for c in components(edges, nodes)] + [str(components([], []))]
+prompt: 'קיבלתם רשימת צמתים ורשימת קשתות בגרף לא מכוון (קשת בין `a` ל-`b` חלה בשני הכיוונים). כתבו `components(edges,
+  nodes)` שמחזירה את רכיבי הקשירות: רשימה של רשימות ממוינות, והרשימות ממוינות לפי האיבר הראשון בכל אחת.
+  קשת עם צומת שאינו ב-`nodes` מוסיפה אותו לגרף. צומת בלי קשתות הוא רכיב בפני עצמו.'
+hints:
+- 'בונים שכנויות דו-כיווניות: מוסיפים כל קשת בשני הכיוונים.'
+- לכל צומת שעוד לא ביקרנו בו מתחילים DFS שאוסף את כל הרכיב שלו.
+- ממיינים כל רכיב ואת רשימת הרכיבים.
+solution: |
+  def components(edges, nodes):
+      graph = {n: [] for n in nodes}
+      for a, b in edges:
+          graph.setdefault(a, []).append(b)
+          graph.setdefault(b, []).append(a)
+      seen = set()
+      out = []
+      for n in sorted(graph):
+          if n in seen:
+              continue
+          comp = []
+          stack = [n]
+          seen.add(n)
+          while stack:
+              x = stack.pop()
+              comp.append(x)
+              for y in graph[x]:
+                  if y not in seen:
+                      seen.add(y)
+                      stack.append(y)
+          out.append(sorted(comp))
+      return sorted(out, key=lambda c: c[0])
+expected:
+  columns:
+  - value
+  rows:
+  - - '[''a'', ''b'', ''c'', ''x'']'
+  - - '[''d'', ''e'']'
+  - - '[''f'']'
+  - - '[''g'']'
+  - - '[]'
+compare:
+  mode: ordered
+explanation: '`O(V + E)` ועוד המיון של הפלט. רכיבי קשירות הם הדרך לאתר קבוצות של רשומות שקשורות זו לזו,
+  למשל לקוחות כפולים שקושרו על ידי מייל או טלפון משותף (entity resolution). Union-Find נותן אותה תוצאה
+  ונוח כשקשתות מגיעות בזרם. בגרף מכוון המושג מורכב יותר (רכיבים קשירים חזק).'
+interviewer_checks: בודקים שהמועמד מוסיף שכנויות בשני הכיוונים, מטפל בצמתים בלי קשתות, ומזכיר Union-Find.
+lessons:
+- m60-l9
+verified: '2026-12-21'
+status: ready

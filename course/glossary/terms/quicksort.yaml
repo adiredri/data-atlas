@@ -1,0 +1,32 @@
+id: quicksort
+en: Quicksort
+he: מיון מהיר (Quicksort)
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- quick sort
+- quick-sort
+- quicksort algorithm
+short: אלגוריתם מיון שבוחר ציר (pivot), מחלק את האיברים לקטנים וגדולים ממנו וממיין כל צד רקורסיבית. ממוצע O(n log
+  n), אבל בציר גרוע המקרה הגרוע הוא O(n בריבוע).
+long: null
+lessons:
+- m60-l4
+see:
+- merge-sort
+- recursion
+- time-complexity
+- sorting-key
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסבב ראיונות שניהלה **הילה פרץ** (משאבי אנוש), שאל **נדב אשל** (מנהל הנדסה) מועמד למה Quicksort עם ציר
+  שהוא האיבר הראשון איטי על מערך שכבר ממוין. המועמד ענה שכל חלוקה זורקת איבר אחד בלבד, ולכן יש n רמות ו-O(n בריבוע)
+  השוואות. הוא הוסיף שבחירת ציר אקראית או אמצעית פותרת את זה.
+example_cast:
+- hila-peretz
+- nadav-eshel

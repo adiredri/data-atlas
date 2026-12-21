@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: יד ימינו של בכיר, שמרכזת את סדר היום, פרויקטים בין-תחומיים ותיאום מול הנהלה, ולא מחליפה אותו.
 long: null
-lessons: []
+lessons:
+- m72-l2
 see:
 - board-pack
 - executive-sponsor

@@ -1,0 +1,74 @@
+id: alg-039
+lang: python
+title_he: היפוך רשימה מקושרת
+difficulty: medium
+topics:
+- linked-list
+- space-complexity
+- time-complexity
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  class Node:
+      def __init__(self, value, next=None):
+          self.value = value
+          self.next = next
+
+
+  def build(values):
+      head = None
+      for v in reversed(values):
+          head = Node(v, head)
+      return head
+
+
+  def to_list(head):
+      out = []
+      while head is not None:
+          out.append(head.value)
+          head = head.next
+      return out
+starter: |
+  def reverse_list(head):
+      ...
+python_epilogue: |
+  cases = [[1, 2, 3, 4], [7], [], [5, 5, 6]]
+  result = [str(to_list(reverse_list(build(c)))) for c in cases]
+prompt: 'המחלקה `Node` (עם `value` ו-`next`) והפונקציה `build` כבר מוגדרות. כתבו `reverse_list(head)`
+  שהופכת רשימה מקושרת חד-כיוונית ומחזירה את הראש החדש, ב-`O(n)` זמן ו-`O(1)` זיכרון נוסף, בלי להעתיק את
+  הערכים: צריך לשנות את ה-`next` של הצמתים. התוצאות מוצגות כטקסט.'
+hints:
+- 'שלושה מצביעים: `prev` (מתחיל `None`), `cur` (הראש) ו-`nxt`.'
+- בכל צעד שומרים `nxt = cur.next`, מפנים `cur.next = prev`, ומקדמים `prev = cur`, `cur = nxt`.
+- בסוף `prev` הוא הראש החדש.
+solution: |
+  def reverse_list(head):
+      prev = None
+      cur = head
+      while cur is not None:
+          nxt = cur.next
+          cur.next = prev
+          prev = cur
+          cur = nxt
+      return prev
+expected:
+  columns:
+  - value
+  rows:
+  - - '[4, 3, 2, 1]'
+  - - '[7]'
+  - - '[]'
+  - - '[6, 5, 5]'
+compare:
+  mode: ordered
+explanation: 'מעבר יחיד, `O(n)` זמן ו-`O(1)` זיכרון נוסף. הסדר של ארבע השורות חשוב: אם מפנים `cur.next`
+  לפני ששומרים `nxt`, מאבדים את שאר הרשימה. מקרי קצה: רשימה ריקה וצומת בודד. הגרסה הרקורסיבית פשוטה אך
+  שוברת בעומק רקורסיה בסביבות 1000 ברשימה ארוכה.'
+interviewer_checks: בודקים שהמועמד מציין את הסדר הנכון של השמירה והפניה, ומקרי קצה, ומזכיר את מגבלת הרקורסיה
+  בגרסה הרקורסיבית.
+lessons:
+- m60-l6
+verified: '2026-12-21'
+status: ready

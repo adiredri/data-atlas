@@ -40,6 +40,7 @@ PY_TIMEOUT_S = 20
 ARENA_BUNDLED = {
     "numpy", "pandas", "polars", "pyarrow", "duckdb", "sqlalchemy", "pydantic", "pytest", "scipy",
     "requests", "httpx", "yaml", "fastapi", "pyiceberg", "click", "rich",
+    "idna",  # needed beside httpx: its Pyodide lock entry lists no dependencies
 }  # fmt: skip
 # Installable in the browser only from a self-hosted wheel pack (the CSP blocks PyPI). Not built yet:
 # a thread that ships the pack moves a name from here into ARENA_BUNDLED and adds it to CI requirements.

@@ -11,7 +11,8 @@ aliases:
 - chief AI officer
 short: 'סמנכ"ל AI: חבר הנהלה שאחראי על האסטרטגיה, הממשל והסיכון של AI בכל הארגון.'
 long: null
-lessons: []
+lessons:
+- m72-l10
 see:
 - cio
 in_project: false

@@ -11,7 +11,8 @@ aliases:
 - pay band
 short: טווח שכר מינימלי ומקסימלי לדרג מסוים בארגון, ששומר על הוגנות ועל עקביות בהצעות.
 long: null
-lessons: []
+lessons:
+- m72-l7
 see:
 - performance-review
 - hiring-plan

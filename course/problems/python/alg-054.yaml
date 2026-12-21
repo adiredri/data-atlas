@@ -1,0 +1,72 @@
+id: alg-054
+lang: python
+title_he: זיהוי מעגל בגרף מכוון
+difficulty: hard
+topics:
+- dfs
+- dag
+- recursion
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def has_cycle(edges):
+      ...
+python_epilogue: |
+  cases = [
+      [("a", "b"), ("b", "c")],
+      [("a", "b"), ("b", "c"), ("c", "a")],
+      [],
+      [("a", "a")],
+      [("a", "b"), ("a", "c"), ("b", "d"), ("c", "d")],
+      [("x", "y"), ("y", "z"), ("z", "y")],
+  ]
+  result = [str(has_cycle(c)) for c in cases]
+prompt: 'גרף מכוון כרשימת קשתות. כתבו `has_cycle(edges)` שמחזירה `True` אם יש בו מעגל (גם לולאה עצמית
+  `(a, a)`), אחרת `False`. השתמשו ב-DFS עם שלושה צבעים: לבן (לא ביקרנו), אפור (בתהליך) ושחור (סיימנו).
+  קשת לצומת אפור היא מעגל. שימו לב: צומת שאליו מגיעים משני מסלולים שונים (יהלום) אינו מעגל.'
+hints:
+- מילון `color` שערכיו 0 (לא ביקרנו), 1 (בתהליך), 2 (סיימנו).
+- 'ב-DFS: צובעים 1 בכניסה, ו-2 ביציאה אחרי שסיימו את כל הילדים.'
+- אם הילד צבוע 1 מצאנו מעגל. אם 2, מתעלמים.
+solution: |
+  def has_cycle(edges):
+      graph = {}
+      for a, b in edges:
+          graph.setdefault(a, []).append(b)
+          graph.setdefault(b, [])
+      color = {n: 0 for n in graph}
+
+      def visit(n):
+          color[n] = 1
+          for m in graph[n]:
+              if color[m] == 1:
+                  return True
+              if color[m] == 0 and visit(m):
+                  return True
+          color[n] = 2
+          return False
+
+      return any(color[n] == 0 and visit(n) for n in list(graph))
+expected:
+  columns:
+  - value
+  rows:
+  - - 'False'
+  - - 'True'
+  - - 'False'
+  - - 'True'
+  - - 'False'
+  - - 'True'
+compare:
+  mode: ordered
+explanation: '`O(V + E)`. הצבע האפור הוא קריטי: קבוצת `seen` פשוטה היתה מסמנת יהלום כמעגל (שני מסלולים
+  לאותו צומת), אבל אין מעגל כשהצומת כבר סיים. בגרף לא מכוון נוהגים אחרת (שכן שאינו האב). בקוד בפרודקשן
+  עם גרף עמוק יש להחליף את הרקורסיה במחסנית כדי לעקוף את מגבלת העומק של פייתון.'
+interviewer_checks: בודקים שהמועמד מסביר למה שני צבעים אינם מספיקים (יהלום), מטפל בלולאה עצמית, ויודע
+  על מגבלת הרקורסיה.
+lessons:
+- m60-l9
+verified: '2026-12-21'
+status: ready

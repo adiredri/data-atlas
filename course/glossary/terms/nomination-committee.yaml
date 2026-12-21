@@ -11,7 +11,8 @@ aliases:
 - Nominating committee
 short: ועדה של הדירקטוריון שמציעה מועמדים לדירקטוריון ולהנהלה הבכירה, ובוחנת רצף ניהולי ואיזון כישורים.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - remuneration-committee
 - independent-director

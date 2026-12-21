@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'אחראי על אבטחת המידע של החברה: מדיניות, הגנה על נתונים, ניהול סיכוני סייבר ותגובה לאירועים.'
 long: null
-lessons: []
+lessons:
+- m72-l5
 see: []
 in_project: false
 used_by_site: false

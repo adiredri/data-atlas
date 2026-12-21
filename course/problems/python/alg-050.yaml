@@ -1,0 +1,88 @@
+id: alg-050
+lang: python
+title_he: האב המשותף הקרוב של שני סוכנים
+difficulty: medium
+topics:
+- recursion
+- python-dict
+- hash-table
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def common_upline(parent, a, b):
+      ...
+python_epilogue: |
+  parent = {"ceo": None, "m1": "ceo", "m2": "ceo", "a1": "m1", "a2": "m1", "a3": "m2", "z1": "ghost", "z2": "ghost"}
+  pairs = [("a1", "a2"), ("a1", "a3"), ("a1", "m1"), ("m1", "a1"), ("a1", "a1"), ("z1", "z2"), ("a1", "z1"), ("a1", "nobody")]
+  result = [{"a": x, "b": y, "common": str(common_upline(parent, x, y))} for x, y in pairs]
+prompt: המילון `parent` ממפה כל סוכן למנהל שלו (השורש ממופה ל-`None`). ייתכן שמנהל מופיע כערך אבל אינו
+  מפתח (הוא חסר בטבלה). כתבו `common_upline(parent, a, b)` שמחזירה את הצומת הנמוך ביותר ששני הסוכנים כפופים
+  לו, כשכל סוכן נחשב כפוף לעצמו (אז `common_upline(m1, a1) == m1`). אם אין אב משותף (עצים נפרדים) או שאחד
+  מהסוכנים אינו מפתח במילון ואינו מנהל של אף אחד, מחזירים `None`. הגנו מפני מעגל.
+hints:
+- לטפס מ-`a` עד השורש ולשמור את כל השרשרת (כולל `a` עצמו) בקבוצה.
+- 'לטפס מ-`b` עד שפוגשים צומת מהקבוצה: זה האב המשותף הנמוך ביותר.'
+- כדי לא להיתקע במעגל, עוצרים כשצומת חוזר. מנהל חסר בטבלה נחשב כצומת אחרון בשרשרת.
+solution: |
+  def common_upline(parent, a, b):
+      def known(x):
+          return x in parent or x in parent.values()
+
+      if not known(a) or not known(b):
+          return None
+      chain = set()
+      x = a
+      while x is not None and x not in chain:
+          chain.add(x)
+          x = parent.get(x)
+      seen = set()
+      y = b
+      while y is not None and y not in seen:
+          if y in chain:
+              return y
+          seen.add(y)
+          y = parent.get(y)
+      return None
+expected:
+  columns:
+  - a
+  - b
+  - common
+  rows:
+  - - a1
+    - a2
+    - m1
+  - - a1
+    - a3
+    - ceo
+  - - a1
+    - m1
+    - m1
+  - - m1
+    - a1
+    - m1
+  - - a1
+    - a1
+    - a1
+  - - z1
+    - z2
+    - ghost
+  - - a1
+    - z1
+    - None
+  - - a1
+    - nobody
+    - None
+compare:
+  mode: ordered
+explanation: 'שמירת שרשרת אחת בקבוצה והליכה בשנייה היא `O(h)` זמן ו-`O(h)` זיכרון, ובלי עץ מפורש. אם אתם
+  יודעים עומקים, אפשר לטפס רק מהעמוק יותר עד שהעומקים שווים ואז לטפס יחד ב-`O(1)` זיכרון. מנהל חסר בטבלה
+  הוא נתונים מלוכלכים נפוצים (agent הוסר, upline ישן): כאן הוא נחשב שורש, והחלטה זו צריכה להיות מוצהרת.
+  מעגלי upline צריך לתפוס בביקורת נתונים נפרדת.'
+interviewer_checks: בודקים שהמועמד מגדיר מה קורה כשהאב חסר, מונע לולאה אינסופית, ויודע את חלופת העומקים.
+lessons:
+- m60-l8
+verified: '2026-12-21'
+status: ready

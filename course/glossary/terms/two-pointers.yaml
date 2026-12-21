@@ -1,0 +1,33 @@
+id: two-pointers
+en: Two pointers
+he: שני מצביעים
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- two pointer
+- two-pointer technique
+- שני מצביעים
+- מצביעים כפולים
+short: טכניקה שמחזיקה שני אינדקסים על רצף אחד או על שני רצפים ממוינים, ומקדמת אותם לפי כלל פשוט. היא הופכת בעיות
+  של O(n בריבוע) לסריקה אחת של O(n).
+long: null
+lessons:
+- m60-l5
+see:
+- sliding-window
+- sort-merge-join
+- binary-search
+- python-list
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) השוותה שתי רשימות של 52,000 `payment_id` ממוינות, אחת מהמערכת ואחת מקובץ הבנק.
+  היא החזיקה אינדקס אחד בכל רשימה וקידמה את הקטן מביניהם, ובסריקה אחת מצאה 14 מזהים שחסרים בצד אחד. **קרן חזן**
+  (חשבת עמלות) קיבלה את הרשימה לסקירת איכות הנתונים.'
+example_cast:
+- hadas-levin
+- keren-hazan

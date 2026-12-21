@@ -11,7 +11,8 @@ aliases:
 - ExCo
 short: קבוצת בכירי החברה, בדרך כלל המנכ"ל וראשי התחומים, שמנהלת את החברה ומקבלת את ההחלטות העיקריות.
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - board-of-directors
 - vice-president

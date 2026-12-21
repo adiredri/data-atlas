@@ -10,7 +10,8 @@ icon: null
 aliases: []
 short: היכולת להסביר למה מודל החליט כך, לעסק ולרגולטור. דרישה בתחומים מפוקחים כמו ביטוח ואשראי.
 long: null
-lessons: []
+lessons:
+- m72-l9
 see:
 - shap
 - bias-fairness

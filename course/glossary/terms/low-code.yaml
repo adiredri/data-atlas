@@ -1,0 +1,33 @@
+id: low-code
+en: Low-code platform
+he: פלטפורמת Low-code
+kind: term
+domains:
+- product-management
+- architecture
+tier: 2
+icon: null
+aliases:
+- low code
+- no-code
+- פלטפורמת no-code
+- לואו-קוד
+short: פלטפורמה שבונים בה אפליקציות ותהליכים בעיקר בגרירה והגדרה, עם מעט קוד. מאיצה פתרונות פשוטים לצוותים עסקיים, ויוצרת סיכון כשאין בעלים, גרסאות, בדיקות ותוכנית יציאה.
+long: null
+lessons:
+- m74-l6
+see:
+- power-automate
+- monday-com
+- shadow-it
+- vendor-lock-in
+- tco
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יובל נבון** (אנליסט עסקי) בנה ב-Power Apps אפליקציה פנימית שבה מנהלי סוכנויות מאשרים חריגות, ו**מושה ביטון** התחיל להשתמש בה בתוך שבוע. כעבור חודש יובל עבר תפקיד, ו**תמר גולדמן** (CTO) שאלה מי הבעלים, איפה הקוד ומה קורה אם הספק משנה את התמחור. בסקירה נקבע שכל אפליקציה כזו מקבלת בעלים, ייצוא מוגדר וסקירה שנתית.'
+example_cast:
+- yuval-navon
+- moshe-biton
+- tamar-goldman
