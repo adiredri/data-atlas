@@ -1,0 +1,30 @@
+id: azure-sdk-python
+en: Azure SDK for Python
+he: Azure SDK לפייתון
+kind: tool
+domains:
+- cloud
+- languages
+tier: 2
+icon: null
+aliases:
+- azure sdk
+- azure-storage-blob
+- azure-storage-file-datalake
+- azure sdk python
+short: משפחת חבילות `azure-*` לפייתון, חבילה לכל שירות (אחסון, Key Vault ועוד), עם אימות משותף דרך `azure-identity`. ה-client מקבל כתובת חשבון ו-credential ולא מחרוזת עם סוד.
+long: null
+lessons: []
+see:
+- azure-blob-storage
+- adls
+- azure-key-vault
+- azure-identity
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) רוצה לבדוק מהמחשב שלה אם קובץ שער החליפין של אתמול נחת ב-container `raw`. היא מתקינה את `azure-storage-file-datalake`, יוצרת client עם כתובת החשבון ו-credential מ-`azure-identity` ולא מחזיקה אצלה מפתח חשבון. **איתן קורן** (מהנדס פלטפורמה) מוסיף את אותה חבילה לקובץ ה-requirements של כלי התחזוקה.'
+example_cast:
+- hadas-levin
+- eitan-koren

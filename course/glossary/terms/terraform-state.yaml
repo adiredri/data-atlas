@@ -1,0 +1,31 @@
+id: terraform-state
+en: Terraform state
+he: state ב-Terraform
+kind: term
+domains:
+- devops
+- cloud
+tier: 2
+icon: null
+aliases:
+- tfstate
+- state file
+- terraform.tfstate
+- remote state
+- קובץ state
+short: הקובץ ש-Terraform שומר כדי לדעת איזה משאב אמיתי מתאים לאיזה בלוק בקוד. הוא כולל מזהים וערכים בטקסט גלוי, ולכן מנהלים אותו בקצה מרוחק, מוצפן ונעול, ולא ב-git.
+long: null
+lessons: []
+see:
+- terraform
+- infrastructure-as-code
+- secrets-management
+- terraform-backend
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-Pull Request של שינוי באחסון ראה **עדי וקנין** (מהנדס אבטחה) שקובץ `terraform.tfstate` נכנס לטעות ל-git, ושמופיעים בו מזהי המשאבים והערכים של הפלט. **איתן קורן** (מהנדס פלטפורמה) הסיר אותו, הוסיף אותו ל-`.gitignore` ועבר ל-state מרוחק בחשבון אחסון ייעודי עם גישה לצוות הפלטפורמה בלבד. הסיבה נרשמה בסקירת התכנון.
+example_cast:
+- adi-vaknin
+- eitan-koren

@@ -1,0 +1,28 @@
+id: boto3-session
+en: boto3 session
+he: Session ב-boto3
+kind: term
+domains:
+- cloud
+- languages
+tier: 3
+icon: null
+aliases:
+- session
+- boto3_session
+- boto3.Session
+short: אובייקט שמחזיק אזור, פרופיל ואישורים ב-boto3, וממנו נגזרים ה-clients. יוצרים אחד מפורש כשהקוד עובד מול כמה חשבונות או אזורים, כדי שלא תהיה תלות נסתרת בסביבה.
+long: null
+lessons: []
+see:
+- boto3
+- iam
+- secrets-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) ביקשה דוח של ה-buckets בלי תג `owner` בשני חשבונות AWS. **איתן קורן** (מהנדס פלטפורמה) יצר לכל חשבון `boto3.Session` עם הפרופיל שלו, כי גרסה קודמת של הסקריפט השתמשה בברירת המחדל של המחשב וקראה בטעות את חשבון הייצור. בסקירת הקוד הוסכם שהפרופיל נקבע בשורת הפקודה ולא בתוך הקוד.'
+example_cast:
+- tali-regev
+- eitan-koren

@@ -1,0 +1,29 @@
+id: kafka-producer
+en: Kafka producer
+he: Producer ב-Kafka
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- producer
+- kafka producer
+- produce
+- flush
+short: קוד ששולח הודעות ל-topic. ב-`confluent-kafka` `produce()` רק מכניס הודעה לתור מקומי, והאישור מגיע ב-callback אחרי `poll` או `flush`. בלי `flush` בסוף התוכנית הודעות יכולות ללכת לאיבוד.
+long: null
+lessons: []
+see:
+- apache-kafka
+- kafka-partition
+- partition-key
+- confluent-kafka
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליהי פלד** (מהנדסת Backend) כתבה producer שמפרסם אירוע בכל תשלום, עם `payment_id` כמפתח כדי שכל האירועים של אותו תשלום יגיעו לאותו partition. בבדיקת העומס התוכנית הסתיימה מהר מדי ו-40 הודעות אבדו, כי לא קראה ל-`flush()` לפני היציאה. **גלי צור** (QA) הוסיפה בדיקה שסופרת callbacks.'
+example_cast:
+- lihi-peled
+- gali-tzur

@@ -1,0 +1,30 @@
+id: boto3
+en: boto3
+he: boto3
+kind: tool
+domains:
+- cloud
+- languages
+tier: 2
+icon: null
+aliases:
+- boto
+- botocore
+- AWS SDK for Python
+- aws sdk
+short: 'ספריית ה-SDK הרשמית של AWS לפייתון: יוצרים client לשירות כמו S3 וקוראים לפעולות שלו כמו לפונקציות. האישורים מגיעים מתפקיד IAM או מפרופיל, לא מהקוד.'
+long: null
+lessons: []
+see:
+- amazon-s3
+- iam
+- pagination
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: שותף חדש מעלה קבצי תשלומים יומיים ל-bucket של AWS, ו**מתן ברק** (מהנדס דאטה) כותב ב-`boto3` סקריפט שמוריד אותם אל תיקיית הנחיתה. בסקירת התכנון ביקש **איתן קורן** (מהנדס פלטפורמה) תפקיד IAM שמתיר רק `s3:ListBucket` ו-`s3:GetObject` על ה-prefix של השותף, ושאף מפתח גישה לא ייכנס לקוד או ל-git.
+example_cast:
+- matan-barak
+- eitan-koren

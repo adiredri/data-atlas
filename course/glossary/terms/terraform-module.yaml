@@ -1,0 +1,28 @@
+id: terraform-module
+en: Terraform module
+he: module ב-Terraform
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- module
+- terraform modules
+- מודול terraform
+short: תיקייה של קוד Terraform שמקבלת משתנים ומחזירה outputs, כדי להשתמש באותה תבנית כמה פעמים. נקראת עם `source`, ואפשר להצמיד אותה לגרסה ולבדוק אותה בנפרד.
+long: null
+lessons: []
+see:
+- terraform
+- infrastructure-as-code
+- immutable-infrastructure
+- environment-promotion
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: כשהוחלט להקים סביבת staging, ראתה **ליאת בן־דוד** (אדריכלית דאטה) שקובץ `main.tf` הוא עותק מלא של קובץ ה-dev. **איתן קורן** (מהנדס פלטפורמה) הוציא את קבוצת המשאבים (קבוצת משאבים, אחסון, Key Vault) ל-module עם המשתנה `environment`, וקרא לו פעם לכל סביבה. בסקירת התכנון הוחלט שכל שינוי ב-module עובר plan בשלוש הסביבות.
+example_cast:
+- liat-ben-david
+- eitan-koren

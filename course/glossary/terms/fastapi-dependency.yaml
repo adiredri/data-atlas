@@ -1,0 +1,29 @@
+id: fastapi-dependency
+en: FastAPI dependency
+he: Dependency ב-FastAPI
+kind: term
+domains:
+- languages
+- architecture
+tier: 3
+icon: null
+aliases:
+- Depends
+- dependency injection fastapi
+- dependency_overrides
+short: פונקציה ש-FastAPI מריץ לפני ה-endpoint ומזריק את התוצאה שלה כפרמטר, עם `Depends`. בה שמים חיבור למחסן, אימות ומפתח API. בבדיקות אפשר להחליף אותה דרך `dependency_overrides`.
+long: null
+lessons: []
+see:
+- fastapi
+- api-key
+- mock
+- pytest
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-API של סיכומי העמלות עטפה **נגה ששון** (מהנדסת אנליטיקה) את החיבור למחסן בפונקציה `get_warehouse` ואת בדיקת המפתח ב-`require_key`. **גלי צור** (QA) החליפה את `get_warehouse` בבדיקות במחסן מדומה דרך `dependency_overrides`, וכך הבדיקות רצות בלי Databricks. בסקירת הקוד נקבע שכל נתיב חדש חייב להשתמש ב-`require_key`.
+example_cast:
+- noga-sasson
+- gali-tzur

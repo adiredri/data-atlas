@@ -1,0 +1,29 @@
+id: managed-identity-auth
+en: DefaultAzureCredential
+he: DefaultAzureCredential
+kind: tool
+domains:
+- cloud
+- security
+tier: 3
+icon: null
+aliases:
+- default azure credential
+- defaultazurecredential
+- azure default credential
+short: 'מחלקה ב-azure-identity שמנסה כמה מקורות אימות בסדר קבוע: משתני סביבה, זהות workload, זהות מנוהלת, ואז כלי פיתוח כמו Azure CLI, ועוצרת בראשון שמצליח. נוחה לפיתוח, ובייצור מומלץ credential מפורש.'
+long: null
+lessons: []
+see:
+- azure-identity
+- managed-identity
+- service-principal
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: הסקריפט של **הדס לוין** (מהנדסת דאטה) עבד במחשב שלה דרך Azure CLI, וב-CI נכשל, כי שם אין התחברות. **איתן קורן** (מהנדס פלטפורמה) הסביר שב-CI הסדר נעצר על משתני הסביבה של ה-service principal. בסקירת הקוד נקבע ש-`DefaultAzureCredential` נשאר לפיתוח, ובהרצה בענן משתמשים ב-credential של זהות מנוהלת.
+example_cast:
+- hadas-levin
+- eitan-koren
