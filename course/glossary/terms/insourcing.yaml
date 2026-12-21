@@ -1,0 +1,27 @@
+id: insourcing
+en: Insourcing
+he: החזרה פנימה (Insourcing)
+kind: term
+domains:
+- operations
+tier: 3
+icon: null
+aliases:
+- החזרה פנימה
+- Insourcing
+short: החזרת פעילות שבוצעה אצל ספק חיצוני אל תוך הארגון, בדרך כלל כדי לשפר שליטה, איכות או עלות לטווח ארוך.
+long: null
+lessons: []
+see:
+- outsourcing
+- core-competency
+- build-buy-partner
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: אחרי שלוש תקלות באיכות חזרה **ניר בן־עמי** (רכש) להציע להחזיר פנימה את בדיקות הנתונים שבוצעו אצל קבלן. **עידו מלכה** (ראש צוות הדאטה) הסכים לגייס מהנדס איכות נתונים נוסף, ו**הילה פרץ** (משאבי אנוש) פתחה משרה.
+example_cast:
+- nir-ben-ami
+- ido-malka
+- hila-peretz

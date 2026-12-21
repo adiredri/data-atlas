@@ -1,0 +1,32 @@
+id: head-of-data-and-ai
+en: Head of Data and AI
+he: ראש תחום דאטה ו-AI
+kind: role
+domains:
+- roles
+- executive-roles
+tier: 3
+icon: null
+aliases:
+- ראש/ת תחום דאטה ו-AI
+- Head of Data & AI
+- ראש תחום נתונים ו-AI
+short: 'אחראי על הנתונים וה-AI תחת הנהלה אחת: פלטפורמה, אנליטיקה, ממשל ומודלים. נפוץ בארגונים שבהם שני התחומים גדלו יחד, והוא מחזיק תור תעדוף אחד ותקציב אחד לשניהם.'
+long: null
+lessons:
+- m73-l10
+see:
+- head-of-data
+- head-of-ai
+- cdo
+- ai-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'בתרחיש שבו שני התחומים תחת ראש אחד, **עידו מלכה** מחזיק תור תעדוף יחיד: בקשת ה-AI של **אורי שגב** לעוזר סוכנים מחכה לתיקון ההגדרה של `agent_commission_summary` שביקשה **שני אזולאי** (דאטה סטיוורד), כי מודל לא נשען על מדד שההגדרה שלו חלוקה. בישיבת התקציב מול **נועה שפירא** (CFO) הוא מציג ענן, רישיונות ומודלים כשורה אחת.'
+example_cast:
+- ido-malka
+- ori-segev
+- shani-azulay
+- noa-shapira

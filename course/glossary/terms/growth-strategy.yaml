@@ -1,0 +1,26 @@
+id: growth-strategy
+en: Growth strategy
+he: אסטרטגיית צמיחה
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- אסטרטגיית צמיחה
+- Growth plan
+short: 'תוכנית לגדילה של הכנסות או נתח שוק: צמיחה אורגנית, רכישות, שותפויות, מוצרים או שווקים חדשים. מגדירה אילו מנועים ומהו קצב צפוי.'
+long: null
+lessons: []
+see:
+- ansoff-matrix
+- m-and-a
+- tam-sam-som
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שרון בן־נון** (מנהלת אסטרטגיה ראשית) הציגה בתכנון השנתי שלושה מנועי צמיחה: סוכנים חדשים, מכירה נוספת לקיימים והפצה דיגיטלית. **נועה שפירא** (CFO) קבעה יעד של 12% והבהירה שהתקציב משוחרר רק לתוכניות שיש להן בעלים.'
+example_cast:
+- sharon-ben-nun
+- noa-shapira

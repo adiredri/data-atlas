@@ -1,0 +1,28 @@
+id: build-buy-partner
+en: Build, buy or partner
+he: לבנות, לקנות או לשתף פעולה
+kind: term
+domains:
+- strategy
+tier: 1
+icon: null
+aliases:
+- בנה או קנה
+- Build vs buy
+- Buy vs build
+short: 'שלוש דרכים להשיג יכולת חדשה: לפתח בעצמנו, לרכוש מוצר או חברה, או לשתף פעולה עם גורם חיצוני. ההחלטה תלויה בשליטה, מהירות, עלות וחשיבות אסטרטגית.'
+long: null
+lessons: []
+see:
+- core-competency
+- vendor-lock-in
+- strategic-partnership
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**תמר גולדמן** (CTO) ו**לירון שמיר** (קצינת ציות) דנו בכלי לניטור הלבנת הון. לבנות לא כדאי כי זו לא יכולת ליבה, לקנות דורש הערכת ספק, ולכן הוחלט לבחון שני ספקים לפי `vendor-scorecard`. **ניר בן־עמי** (רכש) נשכר לנהל את המכרז.'
+example_cast:
+- tamar-goldman
+- liron-shamir
+- nir-ben-ami

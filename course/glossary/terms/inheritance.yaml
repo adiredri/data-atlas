@@ -1,0 +1,28 @@
+id: inheritance
+en: Inheritance
+he: הורשה
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- subclassing
+- class inheritance
+- is-a
+short: מנגנון שבו מחלקה אחת מקבלת את התכונות והפעולות של מחלקה אחרת ויכולה לשנות אותן. נוח לחיסכון בקוד, אבל מצמיד את היורשת להחלטות של האב.
+lessons:
+- m61-l1
+see:
+- object-oriented-programming
+- composition-over-inheritance
+- python-class
+- technical-debt
+status: ready
+in_project: false
+verified: '2026-12-21'
+used_by_site: false
+example: צוות ה-backend של **נדב אשל** (מנהל הנדסה) בנה `BaseExporter` עם שלושה יורשים לייצוא פוליסות, תשלומים ו-CRM. כשנוסף ייצוא רביעי, **ליהי פלד** (מהנדסת backend) נאלצה לדרוס ארבע פעולות ולהשאיר שתיים ריקות. בישיבת הצוות הוחלט להפסיק להוסיף יורשים ולעבור לרכיבים.
+example_cast:
+- nadav-eshel
+- lihi-peled

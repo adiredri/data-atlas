@@ -1,0 +1,29 @@
+id: click-library
+en: Click
+he: Click
+kind: tool
+domains:
+- languages
+tier: 3
+icon: null
+aliases:
+- click
+- python-click
+short: ספריית פייתון ותיקה לבניית ממשקי שורת פקודה בעזרת דקורטורים, עם תת-פקודות ועזרה אוטומטית. Typer
+  נבנתה במקור מעליה, ובגרסה שנבדקה היא כוללת עותק פנימי של הקוד.
+long: null
+lessons:
+- m62-l4
+see:
+- typer
+- argparse
+- cli-subcommand
+- command-line
+status: ready
+verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) סרק את עץ התלויות של סביבת הפיתוח ומצא ש-Click נכנסת בשקט כתלות
+  של Black, אף שהקוד של הפרויקט לא מייבא אותה. בסקירת התלויות הוא הסביר ל**איתן קורן** (מהנדס פלטפורמה)
+  שאין צורך לנעול אותה בנפרד, אלא לעדכן אותה יחד עם Black.'
+example_cast:
+- adi-vaknin
+- eitan-koren

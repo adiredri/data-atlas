@@ -1,0 +1,31 @@
+id: ruff-formatter
+en: ruff format
+he: מעצב הקוד של ruff
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- ruff format
+- black-compatible formatter
+- מעצב ruff
+short: 'הפקודה `ruff format`: מעצב קוד פייתון מהיר ששואף להיות תואם ל-Black ברוב המקרים. מאפשר להחליף
+  ריצה נפרדת של Black ולהוריד כלי אחד מהצנרת.'
+long: null
+lessons:
+- m62-l2
+see:
+- ruff
+- code-formatter
+- linting
+- pre-commit-hook
+status: ready
+verified: '2026-12-21'
+example: ב-job `lint` של ה-CI רצים שני כלים, `ruff check` ו-`black --check`, עם אורך שורה 100. ברטרו **איתן
+  קורן** (מהנדס פלטפורמה) הציע לבדוק אם `ruff format` נותן אותו פלט על 74 קבצי הפייתון, כדי להוריד את
+  Black מ-`requirements-dev.txt`. **גלי צור** (מהנדסת QA) ביקשה לכלול בבדיקה גם את `tests/`, והבדיקה נרשמה
+  בבקלוג.
+example_cast:
+- eitan-koren
+- gali-tzur

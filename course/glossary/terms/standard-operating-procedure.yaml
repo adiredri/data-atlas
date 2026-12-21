@@ -1,0 +1,27 @@
+id: standard-operating-procedure
+en: Standard operating procedure (SOP)
+he: נוהל עבודה סטנדרטי
+kind: term
+domains:
+- operations
+tier: 1
+icon: null
+aliases:
+- SOP
+- נוהל עבודה
+- נוהל
+short: מסמך שמתאר צעד אחר צעד איך מבצעים פעולה, כדי שהתוצאה תהיה עקבית וניתנת להעברה בין אנשים.
+long: null
+lessons: []
+see:
+- runbook
+- process-owner
+- quality-management-system
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**קרן חזן** (חשבת עמלות) כתבה נוהל לטיפול בחיוב חוזר: איך מזהים, בודקים בטבלת `fact_chargebacks`, מעדכנים תשלום ומודיעים לסוכן. **גלי צור** (בודקת איכות) הלכה עליו עם מתמחה חדש ותיקנה שני צעדים לא ברורים.'
+example_cast:
+- keren-hazan
+- gali-tzur

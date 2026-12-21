@@ -1,0 +1,27 @@
+id: conflict-of-interest
+en: Conflict of interest
+he: ניגוד עניינים
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- ניגוד עניינים
+- Conflict of interest
+short: מצב שבו אינטרס אישי או חיצוני עלול להשפיע על שיקול הדעת של עובד או דירקטור בעבודתו. נדרשים גילוי ואישור.
+long: null
+lessons: []
+see:
+- related-party-transaction
+- fiduciary-duty
+- code-of-conduct
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ניר בן־עמי** (רכש) גילה שאחד הספקים במכרז הוא החברה של בן דודו. הוא דיווח ל-**לירון שמיר** (קצינת ציות), שהוציאה אותו מהתהליך והעבירה את ההחלטה ל-**שלומי דהן** (מנהל רכש ראשי).'
+example_cast:
+- nir-ben-ami
+- liron-shamir
+- shlomi-dahan

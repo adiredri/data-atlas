@@ -1,0 +1,26 @@
+id: competitive-moat
+en: Competitive moat
+he: חפיר תחרותי
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- חפיר כלכלי
+- Economic moat
+short: 'יתרון שקשה להעתיק ומגן על הרווחיות לאורך זמן: מותג, עלויות מעבר, אפקט רשת, יתרון בעלות או נתונים ייחודיים.'
+long: null
+lessons: []
+see:
+- competitive-advantage
+- switching-costs
+- network-effects
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שרון בן־נון** (מנהלת אסטרטגיה ראשית) טענה בסקירה הרבעונית שהחפיר האמיתי של החברה הוא 12 שנות היסטוריית עמלות מנוקה ב-`fact_commission_transactions`, שמתחרה חדש לא יכול לקנות. **עידו מלכה** (ראש צוות הדאטה) הוסיף שהחפיר נשחק אם הנתונים לא נשמרים באיכות גבוהה.'
+example_cast:
+- sharon-ben-nun
+- ido-malka
