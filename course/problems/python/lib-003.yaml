@@ -1,0 +1,98 @@
+id: lib-003
+lang: python
+title_he: דירוג וחלק מהסך בתוך תקופה
+difficulty: medium
+topics:
+- polars-expression
+- window-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import polars as pl
+
+  net = pl.DataFrame({
+      "agent_id": ["A01", "A02", "A03", "A04", "A01", "A02", "A03"],
+      "pay_period": ["2026-01", "2026-01", "2026-01", "2026-01", "2026-02", "2026-02", "2026-02"],
+      "net": [850.0, 400.0, 400.0, 100.0, 700.0, 300.0, 0.0],
+  })
+starter: |
+  # net: agent_id, pay_period, net
+  result = ...
+prompt: 'לכל סוכן בכל תקופה חשבו `rank` (דירוג לפי `net` מהגבוה לנמוך בתוך התקופה, ובתיקו אותו דירוג והבא
+  אחריו מדלג: 1, 2, 2, 4) ו-`share` (החלק של `net` מסך ה-`net` של התקופה, מעוגל ל-4 ספרות). החזירו רשימת
+  מילונים עם `agent_id`, `pay_period`, `rank`, `share`, ממוינת לפי `pay_period`, `rank`, `agent_id`.'
+hints:
+- פונקציית חלון ב-Polars היא `.over("pay_period")` על ביטוי, בלי `groupby` נפרד.
+- הדירוג הוא `pl.col("net").rank("min", descending=True)`, והסכום הוא `pl.col("net").sum().over(...)`.
+- 'הצורה: `net.with_columns(rank=pl.col("net").rank("min", descending=True).over("pay_period"), share=(pl.col("net")
+  / pl.col("net").sum().over("pay_period")).round(4))`'
+solution: |
+  out = net.with_columns(
+      rank=pl.col("net").rank("min", descending=True).over("pay_period").cast(pl.Int64),
+      share=(pl.col("net") / pl.col("net").sum().over("pay_period")).round(4),
+  )
+  result = (
+      out.select("agent_id", "pay_period", "rank", "share")
+      .sort("pay_period", "rank", "agent_id")
+      .to_dicts()
+  )
+expected:
+  columns:
+  - agent_id
+  - pay_period
+  - rank
+  - share
+  rows:
+  - - A01
+    - 2026-01
+    - 1
+    - 0.4857
+  - - A02
+    - 2026-01
+    - 2
+    - 0.2286
+  - - A03
+    - 2026-01
+    - 2
+    - 0.2286
+  - - A04
+    - 2026-01
+    - 4
+    - 0.0571
+  - - A01
+    - 2026-02
+    - 1
+    - 0.7
+  - - A02
+    - 2026-02
+    - 2
+    - 0.3
+  - - A03
+    - 2026-02
+    - 3
+    - 0.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: A04
+    col: rank
+    equals: 3
+  message_he: בתיקו הדירוג הבא מדלג (1, 2, 2, 4), וזה `rank("min")`. `dense` נותן 3 ולא 4.
+- when:
+    type: order_only
+  message_he: הערכים נכונים אבל הסדר לא. מיינו לפי `pay_period`, `rank`, `agent_id`.
+explanation: '`.over("pay_period")` הופך ביטוי לפונקציית חלון: הסכום והדירוג מחושבים בתוך כל תקופה והתוצאה
+  חוזרת לכל שורה, בלי להפוך את הטבלה לקטנה יותר. שיטת הדירוג קובעת מה קורה בתיקו: `min` נותן 1, 2, 2,
+  4 (כמו `RANK` ב-SQL), ו-`dense` נותן 1, 2, 2, 3 (כמו `DENSE_RANK`). הטעות הנפוצה היא לבחור את השיטה
+  בלי לשאול איך הדוח אמור לטפל בתיקו.'
+interviewer_checks: בודקים שהמועמד מכיר את `over`, מבדיל בין `rank` ל-`dense_rank`, ומסביר מדוע חלון עדיף
+  על קיבוץ ומיזוג חוזר.
+lessons:
+- m37-l2
+verified: '2026-12-21'
+status: ready

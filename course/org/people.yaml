@@ -499,3 +499,89 @@
   role: hr-talent
   reports_to: vered-nagar
   bio_he: מגייסת ומלווה את הצוותים. שואלת תמיד איך נראה תפקיד הדאטה בעוד שנה.
+- id: anat-saban
+  name_he: ענת סבן
+  role: bi-project-manager
+  reports_to: alon-dagan
+  bio_he: מנהלת פרויקטי BI. לא מתחילה לבנות דשבורד לפני שהכספים חתמו על הגדרת המדד.
+- id: nitzan-horowitz
+  name_he: ניצן הורוביץ
+  role: ai-product-manager
+  reports_to: amir-haddad
+  bio_he: מנהל מוצר AI. שואל תמיד מה עלות טעות של המודל, ורק אחר כך כמה הוא מדויק.
+  dotted_to:
+  - ido-malka
+- id: asaf-greenberg
+  name_he: אסף גרינברג
+  role: technical-project-manager
+  reports_to: alon-dagan
+  bio_he: מנהל פרויקטים טכנולוגיים. מחזיק מפת תלויות על הקיר ומעדכן אותה לפני כל ישיבה.
+- id: mor-stern
+  name_he: מור שטרן
+  role: technical-program-manager
+  reports_to: tamar-goldman
+  bio_he: מובילה תכניות שחוצות הנדסה ודאטה. מסבירה למנהלים למה עיכוב אחד בצד אחד מזיז את כל התכנית.
+  dotted_to:
+  - ido-malka
+- id: ran-kadosh
+  name_he: רן קדוש
+  role: technical-product-manager
+  reports_to: amir-haddad
+  bio_he: מנהל מוצר טכנולוגי. הלקוחות שלו הם מפתחים וצוותים פנימיים, והוא מודד אימוץ של ה-API.
+  dotted_to:
+  - tamar-goldman
+- id: inbar-zamir
+  name_he: ענבר זמיר
+  role: release-manager
+  reports_to: tamar-goldman
+  bio_he: מנהלת השחרורים. מחזיקה לוח שחרורים אחד ולא מרשה עלייה בלי תוכנית חזרה.
+- id: doron-avni
+  name_he: דורון אבני
+  role: delivery-manager
+  reports_to: alon-dagan
+  bio_he: מנהל המסירה. מסתכל על זרימה של כמה צוותים לאורך חודשים ולא על פרויקט בודד.
+- id: inbal-rosenberg
+  name_he: ענבל רוזנברג
+  role: head-of-ai
+  reports_to: adir
+  bio_he: ראש תחום ה-AI. בונה יכולת בצוות ומחליטה איזה שימוש בכלל לא כדאי להתחיל.
+  dotted_to:
+  - ido-malka
+- id: gal-erez
+  name_he: גל ארז
+  role: head-of-data-and-ai
+  reports_to: adir
+  bio_he: ראש דאטה ו-AI. מופיע כאן כדי להראות איך הארגון נראה כשהדאטה וה-AI גדלים יחד תחת הנהלה אחת.
+  dotted_to:
+  - ido-malka
+- id: eilat-baranes
+  name_he: אילת ברנס
+  role: caio
+  reports_to: adir
+  bio_he: מנהלת ה-AI הראשית. קובעת מדיניות שימוש לכל הארגון ומוודאת שיש בעלים לכל מודל.
+- id: michael-zohar
+  name_he: מיכאל זוהר
+  role: cio
+  reports_to: adir
+  bio_he: סמנכ"ל מערכות מידע. אחראי על מערכות הליבה, על ציוד העובדים ועל כך שהן ירוצו גם ביום שני בבוקר.
+  dotted_to:
+  - tamar-goldman
+- id: roi-shimoni
+  name_he: רועי שמעוני
+  role: chief-data-officer
+  reports_to: adir
+  bio_he: מנהל הנתונים הראשי. אחראי על הנתונים כנכס ברמת ההנהלה, מול רגולטור ומבקרים.
+  dotted_to:
+  - ido-malka
+- id: yahav-segal
+  name_he: יהב סגל
+  role: cloud-engineer
+  reports_to: daniel-ofer
+  bio_he: מהנדס ענן. כל שינוי תשתית אצלו עובר pull request, גם כשהכול בוער.
+- id: naama-bar-lev
+  name_he: נעמה בר־לב
+  role: cloud-architect
+  reports_to: tamar-goldman
+  bio_he: ארכיטקטית ענן. כותבת ADR לכל החלטה על רשת וחשבונות, ושואלת כמה זה יעלה בעוד שנה.
+  dotted_to:
+  - liat-ben-david
