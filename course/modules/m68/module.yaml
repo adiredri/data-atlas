@@ -1,0 +1,20 @@
+id: m68
+order: 31
+stage: career
+coverage: theory
+title_he: משפט, רגולציה וסיכונים
+title_en: Law, regulation and risk
+summary: 'הצד המשפטי והרגולטורי שמהנדס ומנהל נתונים פוגשים: חוזים ו-DPA, חוק הגנת הפרטיות הישראלי ו-GDPR, רגולציה של ביטוח בישראל, ניהול סיכונים ארגוני (ERM), וקריסות ואירועי אבטחה ברמת הנהלה. לא ייעוץ משפטי.'
+lessons:
+- m68-l1
+- m68-l2
+- m68-l3
+- m68-l4
+- m68-l5
+roles:
+  analyst: 1
+  analytics_engineer: 1
+  engineer: 1
+  platform: 2
+  architect: 2
+  head: 3

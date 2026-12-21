@@ -14,11 +14,11 @@ skills:
   - {id: spark, he: Spark, en: "Spark internals", module: m04}
   - {id: modeling, he: מידול נתונים, en: "Data modeling", module: m05}
   - {id: incremental, he: טרנספורמציות אינקרמנטליות, en: "Incremental transformations", module: m06}
-  - {id: data-quality, he: איכות נתונים וחוזים, en: "Data quality and contracts", module: m07}
-  - {id: orchestration, he: תזמור, en: "Orchestration", module: m08}
+  - {id: data-quality, he: איכות נתונים וחוזים, en: "Data quality and contracts", module: m07, modules: [m63]}
+  - {id: orchestration, he: תזמור, en: "Orchestration", module: m08, modules: [m49]}
   - {id: declarative, he: Pipelines הצהרתיים, en: "Declarative pipelines", module: m09}
   - {id: governance, he: ממשל ואבטחה, en: "Governance and security", module: m10}
-  - {id: devops, he: DataOps ו-CI/CD, en: "DataOps, CI/CD and IaC", module: m11}
+  - {id: devops, he: DataOps ו-CI/CD, en: "DataOps, CI/CD and IaC", module: m11, modules: [m65]}
   - {id: observability, he: ניטור ועלויות, en: "Observability and FinOps", module: m12}
   - {id: serving, he: הגשה ו-BI, en: "Serving and BI", module: m13}
   - {id: streaming, he: Streaming ואירועים, en: "Streaming and events", module: m14}
@@ -30,7 +30,7 @@ skills:
   - {id: pm-docs, he: "ניהול פרויקטים, פגישות ומסמכים", en: "Project management, meetings and documents", module: m41, modules: [m42]}
   - {id: product, he: "ניהול מוצר ומוצרי דאטה", en: "Product and data products", module: m43}
   - {id: head-of-data, he: "ראש נתונים: אסטרטגיה, צוות ותקציב", en: "Head of Data leadership", module: m18}
-  - {id: finance, he: "כספים ועסקים לדאטה", en: "Finance and business for data", module: null}
+  - {id: finance, he: "כספים ועסקים לדאטה", en: "Finance and business for data", module: null, modules: [m66]}
   - {id: english, he: אנגלית עסקית, en: "Business English", module: m44}
   - {id: ai-architect, he: AI Solution Architect, en: "AI solution architecture", module: m45}
   - {id: dbt, he: "dbt והנדסת אנליטיקה", en: "dbt and analytics engineering", module: m46}
@@ -38,8 +38,22 @@ skills:
   - {id: streaming-deep, he: "Streaming לעומק", en: "Streaming in depth", module: m29}
   - {id: analytics-statistics, he: "אנליטיקה וסטטיסטיקה", en: "Analytics and statistics", module: m47}
   - {id: second-cloud, he: "ענן שני: AWS ו-GCP", en: "A second cloud (AWS and GCP)", module: m48}
-  - {id: git, he: "Git ו-GitHub", en: "Git and GitHub", module: m50}
+  - {id: git, he: "Git ו-GitHub", en: "Git and GitHub", module: m50, modules: [m56]}
   - {id: systems, he: "בניית מערכות", en: "Building systems", module: m51, modules: [m52, m53]}
+  - {id: numpy, he: "NumPy וספריות דאטה מודרניות", en: "NumPy and modern data libraries", module: m36, modules: [m37]}
+  - {id: pyspark-practice, he: "PySpark בעבודה", en: "PySpark in practice", module: m39}
+  - {id: python-engineering, he: "הנדסת פייתון: כלים, תשתית ותכנון", en: "Python engineering: tooling, infrastructure and design", module: m62, modules: [m38, m61]}
+  - {id: github, he: "GitHub כפלטפורמה", en: "GitHub as a platform", module: m55}
+  - {id: project-management, he: "ניהול פרויקט טכנולוגי ודאטה", en: "Technology and data project management", module: m57}
+  - {id: linux, he: "שורת פקודה, Linux ורשתות", en: "The command line, Linux and networks", module: m58}
+  - {id: containers, he: "קונטיינרים", en: "Containers", module: m59}
+  - {id: dsa, he: "אלגוריתמים ומבני נתונים", en: "Algorithms and data structures", module: m60}
+  - {id: cloud-sdk, he: "אינטגרציה וענן בקוד", en: "Integration and cloud in code", module: m64}
+  - {id: ops-leadership, he: "תפעול, אסטרטגיה ומנהיגות", en: "Operations, strategy and leadership", module: m67}
+  - {id: law-risk, he: "משפט, רגולציה וסיכונים", en: "Law, regulation and risk", module: m68}
+  - {id: systems-analysis, he: "ניתוח ואפיון מערכות מידע", en: "Information systems analysis", module: m69}
+  - {id: ai-roles, he: "תפקידי AI, MLOps ואחריות", en: "AI roles, MLOps and responsibility", module: m70, modules: [m71]}
+  - {id: executives, he: 'ספר הסמנכ"לים', en: "The book of executives", module: m72}
   - {id: sql, he: SQL, en: "SQL", module: null, modules: [m20, m21, m22, m23, m24, m25]}
   - {id: python, he: Python, en: "Python", module: null, modules: [m30, m31, m32, m33, m34, m35]}
 
@@ -83,6 +97,20 @@ roles:
       "m50": 2
       "m51": 1
       "m47": 2
+      "m36": 1
+      "m39": 1
+      "m62": 1
+      "m55": 2
+      "m57": 1
+      "m58": 1
+      "m59": 0
+      "m60": 1
+      "m64": 1
+      "m67": 1
+      "m68": 0
+      "m69": 1
+      "m70": 0
+      "m72": 1
     extra: {sql: 3, python: 3, finance: 1}
   - id: analyst
     he: "Data Analyst"
@@ -123,6 +151,20 @@ roles:
       "m50": 1
       "m51": 1
       "m47": 3
+      "m36": 1
+      "m39": 0
+      "m62": 0
+      "m55": 1
+      "m57": 1
+      "m58": 0
+      "m59": 0
+      "m60": 0
+      "m64": 0
+      "m67": 1
+      "m68": 1
+      "m69": 2
+      "m70": 1
+      "m72": 1
     extra: {sql: 3, python: 1, finance: 1}
   - id: analytics_engineer
     he: "Analytics Engineer"
@@ -163,6 +205,20 @@ roles:
       "m50": 2
       "m51": 1
       "m47": 3
+      "m36": 1
+      "m39": 2
+      "m62": 2
+      "m55": 2
+      "m57": 1
+      "m58": 1
+      "m59": 1
+      "m60": 1
+      "m64": 1
+      "m67": 1
+      "m68": 1
+      "m69": 1
+      "m70": 0
+      "m72": 0
     extra: {sql: 3, python: 2, finance: 1}
   - id: engineer
     he: "Data Engineer"
@@ -203,6 +259,20 @@ roles:
       "m50": 3
       "m51": 2
       "m47": 1
+      "m36": 2
+      "m39": 3
+      "m62": 3
+      "m55": 3
+      "m57": 2
+      "m58": 3
+      "m59": 2
+      "m60": 3
+      "m64": 3
+      "m67": 1
+      "m68": 1
+      "m69": 1
+      "m70": 1
+      "m72": 0
     extra: {sql: 3, python: 3, finance: 1}
   - id: platform
     he: "Platform Engineer"
@@ -243,6 +313,20 @@ roles:
       "m50": 3
       "m51": 2
       "m47": 0
+      "m36": 1
+      "m39": 2
+      "m62": 3
+      "m55": 3
+      "m57": 2
+      "m58": 3
+      "m59": 3
+      "m60": 1
+      "m64": 3
+      "m67": 1
+      "m68": 2
+      "m69": 1
+      "m70": 1
+      "m72": 0
     extra: {sql: 1, python: 3, finance: 1}
   - id: architect
     he: "Data Architect"
@@ -283,6 +367,20 @@ roles:
       "m50": 2
       "m51": 3
       "m47": 2
+      "m36": 1
+      "m39": 2
+      "m62": 2
+      "m55": 2
+      "m57": 3
+      "m58": 2
+      "m59": 2
+      "m60": 1
+      "m64": 2
+      "m67": 2
+      "m68": 2
+      "m69": 3
+      "m70": 2
+      "m72": 2
     extra: {sql: 3, python: 2, finance: 2}
   - id: head
     he: "Head of Data"
@@ -323,6 +421,20 @@ roles:
       "m50": 1
       "m51": 3
       "m47": 3
+      "m36": 0
+      "m39": 0
+      "m62": 0
+      "m55": 1
+      "m57": 3
+      "m58": 0
+      "m59": 0
+      "m60": 0
+      "m64": 0
+      "m67": 3
+      "m68": 3
+      "m69": 2
+      "m70": 2
+      "m72": 3
     extra: {sql: 1, python: 1, finance: 3}
   - id: ai_architect
     he: "AI Solution Architect"
@@ -363,4 +475,18 @@ roles:
       "m50": 2
       "m51": 2
       "m47": 1
+      "m36": 2
+      "m39": 1
+      "m62": 2
+      "m55": 2
+      "m57": 2
+      "m58": 1
+      "m59": 2
+      "m60": 1
+      "m64": 2
+      "m67": 1
+      "m68": 2
+      "m69": 1
+      "m70": 3
+      "m72": 2
     extra: {sql: 1, python: 2, finance: 2}

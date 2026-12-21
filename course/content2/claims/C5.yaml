@@ -1,0 +1,9 @@
+# Term claims of thread C5. Only this thread creates these terms (see course/content2/README.md).
+thread: C5
+scope: "Project management games and cases (uses m57 terms)"
+modules: [m57]
+terms:
+  - {id: sprint-goal, en: Sprint goal, he: מטרת ספרינט, domain: product-management}
+  - {id: risk-exposure, en: Risk exposure, he: חשיפה לסיכון, domain: product-management}
+  - {id: risk-mitigation, en: Risk mitigation, he: הפחתת סיכון, domain: product-management}
+  - {id: lessons-learned, en: Lessons learned, he: לקחים, domain: product-management}

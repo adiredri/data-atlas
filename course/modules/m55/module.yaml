@@ -1,0 +1,24 @@
+id: m55
+order: 131
+stage: entry
+coverage: part
+title_he: 'GitHub כפלטפורמה: שיתוף, ניהול עבודה, אבטחה ופרסום'
+title_en: 'GitHub as a platform: collaboration, work tracking, security and publishing'
+summary: 'מה GitHub מוסיף על Git: ארגונים והרשאות, אימות, Issues ו-Projects, fork ותרומה לפרויקט של אחרים, pull request לעומק, Actions מתקדם, אבטחה ופרסום. כולל סימולטור בדפדפן ומעבדה בחשבון החינמי שלך.'
+lessons:
+- m55-l1
+- m55-l2
+- m55-l3
+- m55-l4
+- m55-l5
+- m55-l6
+- m55-l7
+- m55-l8
+- m55-l9
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 2
+  head: 1

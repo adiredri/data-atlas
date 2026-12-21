@@ -1,0 +1,29 @@
+# Term claims of thread D5. Only this thread creates these terms (see course/content2/README.md).
+thread: D5
+scope: "Orchestration in code (m49) and clean software design (m61)"
+modules: [m49, m61]
+terms:
+  - {id: taskflow-api, en: Airflow TaskFlow API, he: TaskFlow API, domain: orchestration}
+  - {id: airflow-dag-file, en: Airflow DAG file, he: קובץ DAG ב-Airflow, domain: orchestration}
+  - {id: airflow-xcom, en: Airflow XCom, he: XCom, domain: orchestration}
+  - {id: dagster-resource, en: Dagster resource, he: Resource ב-Dagster, domain: orchestration}
+  - {id: dagster-io-manager, en: Dagster IO manager, he: IO Manager ב-Dagster, domain: orchestration}
+  - {id: dagster-partition, en: Dagster partition, he: מחיצה ב-Dagster, domain: orchestration}
+  - {id: dag-testing, en: DAG testing, he: בדיקות ל-DAG, domain: orchestration}
+  - {id: object-oriented-programming, en: Object-oriented programming (OOP), he: תכנות מונחה עצמים, domain: foundations}
+  - {id: inheritance, en: Inheritance, he: הורשה, domain: foundations}
+  - {id: composition-over-inheritance, en: Composition over inheritance, he: הרכבה במקום הורשה, domain: foundations}
+  - {id: solid-principles, en: SOLID principles, he: עקרונות SOLID, domain: architecture}
+  - {id: single-responsibility-principle, en: Single responsibility principle, he: עקרון האחריות היחידה, domain: architecture}
+  - {id: open-closed-principle, en: Open-closed principle, he: עקרון פתוח-סגור, domain: architecture}
+  - {id: liskov-substitution-principle, en: Liskov substitution principle, he: עקרון ההחלפה של ליסקוב, domain: architecture}
+  - {id: interface-segregation-principle, en: Interface segregation principle, he: עקרון הפרדת הממשקים, domain: architecture}
+  - {id: dependency-inversion-principle, en: Dependency inversion principle, he: עקרון היפוך התלויות, domain: architecture}
+  - {id: factory-pattern, en: Factory pattern, he: דפוס Factory, domain: architecture}
+  - {id: strategy-pattern, en: Strategy pattern, he: דפוס Strategy, domain: architecture}
+  - {id: adapter-pattern, en: Adapter pattern, he: דפוס Adapter, domain: architecture}
+  - {id: repository-pattern, en: Repository pattern, he: דפוס Repository, domain: architecture}
+  - {id: code-smell, en: Code smell, he: ריח קוד, domain: architecture}
+  - {id: refactoring, en: Refactoring, he: ריפקטורינג, domain: architecture}
+  - {id: clean-code, en: Clean code, he: קוד נקי, domain: architecture}
+  - {id: dependency-injection, en: Dependency injection, he: הזרקת תלויות, domain: architecture}

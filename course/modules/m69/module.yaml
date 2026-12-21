@@ -1,0 +1,23 @@
+id: m69
+order: 32
+stage: career
+coverage: theory
+title_he: ניתוח ואפיון מערכות מידע
+title_en: Information systems analysis and specification
+summary: 'השיטות של מנתח מערכות: איסוף דרישות בראיונות וסדנאות, BPMN, UML (use case, sequence, state), ERD ומילון נתונים, אפיון API, בדיקות ו-UAT, אינטגרציה בין מערכות ומיגרציה.'
+lessons:
+- m69-l1
+- m69-l2
+- m69-l3
+- m69-l4
+- m69-l5
+- m69-l6
+- m69-l7
+- m69-l8
+roles:
+  analyst: 2
+  analytics_engineer: 1
+  engineer: 1
+  platform: 1
+  architect: 3
+  head: 2

@@ -1,0 +1,19 @@
+id: m65
+order: 140
+stage: processing
+coverage: part
+title_he: Terraform ו-IaC לעומק
+title_en: Terraform and infrastructure as code in depth
+summary: 'תשתית כקוד כמו שעובדים בה: שפת HCL, state ומה קורה כשהוא מתפצל, modules, providers של Azure ו-Databricks, ושינויים בטוחים עם plan ו-apply בצינור.'
+lessons:
+- m65-l1
+- m65-l2
+- m65-l3
+- m65-l4
+roles:
+  analyst: 0
+  analytics_engineer: 0
+  engineer: 2
+  platform: 3
+  architect: 2
+  head: 1

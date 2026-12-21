@@ -1,0 +1,135 @@
+# Term claims of thread G1. Only this thread creates these terms (see course/content2/README.md).
+thread: G1
+scope: "Glossary: finance 55, KPIs 35, insurance finance 25, funding 15"
+modules: [glossary]
+terms:
+  - {id: balance-sheet, en: Balance sheet, he: מאזן, domain: finance}
+  - {id: ebit, en: EBIT, he: רווח תפעולי (EBIT), domain: finance}
+  - {id: working-capital, en: Working capital, he: הון חוזר, domain: finance}
+  - {id: accrual-accounting, en: Accrual accounting, he: חשבונאות מצטברת, domain: finance}
+  - {id: revenue-recognition, en: Revenue recognition, he: הכרה בהכנסה, domain: finance}
+  - {id: depreciation, en: Depreciation, he: פחת, domain: finance}
+  - {id: amortization, en: Amortization, he: הפחתה, domain: finance}
+  - {id: npv, en: Net present value (NPV), he: ערך נוכחי נקי (NPV), domain: finance}
+  - {id: irr, en: Internal rate of return (IRR), he: שיעור תשואה פנימי (IRR), domain: finance}
+  - {id: discounted-cash-flow, en: Discounted cash flow (DCF), he: תזרים מזומנים מהוון (DCF), domain: finance}
+  - {id: wacc, en: Weighted average cost of capital (WACC), he: עלות הון משוקללת (WACC), domain: finance}
+  - {id: time-value-of-money, en: Time value of money, he: ערך הזמן של הכסף, domain: finance}
+  - {id: zero-based-budgeting, en: Zero-based budgeting, he: תקצוב מבוסס אפס, domain: finance}
+  - {id: rolling-forecast, en: Rolling forecast, he: תחזית מתגלגלת, domain: finance}
+  - {id: variance-analysis, en: Variance analysis, he: ניתוח סטיות, domain: finance}
+  - {id: budget-vs-actual, en: Budget versus actual, he: תקציב מול ביצוע, domain: finance}
+  - {id: operating-margin, en: Operating margin, he: מרווח תפעולי, domain: finance}
+  - {id: net-margin, en: Net profit margin, he: מרווח נקי, domain: finance}
+  - {id: cogs, en: Cost of goods sold (COGS), he: עלות המכר, domain: finance}
+  - {id: free-cash-flow, en: Free cash flow, he: תזרים מזומנים חופשי, domain: finance}
+  - {id: cash-conversion-cycle, en: Cash conversion cycle, he: מחזור המרת מזומנים, domain: finance}
+  - {id: dso, en: Days sales outstanding (DSO), he: ימי גבייה (DSO), domain: finance}
+  - {id: accounts-receivable, en: Accounts receivable, he: חייבים (לקוחות), domain: finance}
+  - {id: accounts-payable, en: Accounts payable, he: זכאים (ספקים), domain: finance}
+  - {id: deferred-revenue, en: Deferred revenue, he: הכנסה נדחית, domain: finance}
+  - {id: goodwill, en: Goodwill, he: מוניטין (גודוויל), domain: finance}
+  - {id: liquidity-ratio, en: Liquidity ratio, he: יחס נזילות, domain: finance}
+  - {id: current-ratio, en: Current ratio, he: יחס שוטף, domain: finance}
+  - {id: debt-to-equity, en: Debt-to-equity ratio, he: יחס חוב להון, domain: finance}
+  - {id: financial-leverage, en: Financial leverage, he: מינוף פיננסי, domain: finance}
+  - {id: roic, en: Return on invested capital (ROIC), he: תשואה על ההון המושקע (ROIC), domain: finance}
+  - {id: roe, en: Return on equity (ROE), he: תשואה על ההון העצמי (ROE), domain: finance}
+  - {id: transfer-pricing, en: Transfer pricing, he: תמחור העברה, domain: finance}
+  - {id: activity-based-costing, en: Activity-based costing, he: תמחיר מבוסס פעילויות, domain: finance}
+  - {id: fixed-vs-variable-costs, en: Fixed versus variable costs, he: עלויות קבועות ומשתנות, domain: finance}
+  - {id: break-even-analysis, en: Break-even analysis, he: ניתוח נקודת איזון, domain: finance}
+  - {id: contribution-margin, en: Contribution margin, he: מרווח תרומה, domain: finance}
+  - {id: sunk-cost, en: Sunk cost, he: עלות שקועה, domain: finance}
+  - {id: opportunity-cost, en: Opportunity cost, he: עלות הזדמנות, domain: finance}
+  - {id: marginal-cost, en: Marginal cost, he: עלות שולית, domain: finance}
+  - {id: chart-of-accounts, en: Chart of accounts, he: מערכת חשבונות (עץ חשבונות), domain: finance}
+  - {id: general-ledger, en: General ledger, he: ספר ראשי, domain: finance}
+  - {id: double-entry-bookkeeping, en: Double-entry bookkeeping, he: הנהלת חשבונות כפולה, domain: finance}
+  - {id: month-end-close, en: Month-end close, he: סגירת חודש, domain: finance}
+  - {id: gaap, en: Generally accepted accounting principles (GAAP), he: כללי חשבונאות מקובלים (GAAP), domain: finance}
+  - {id: ifrs, en: International Financial Reporting Standards (IFRS), he: תקני דיווח כספי בינלאומיים (IFRS), domain: finance}
+  - {id: retained-earnings, en: Retained earnings, he: עודפים, domain: finance}
+  - {id: provision-accounting, en: Provision, he: הפרשה, domain: finance}
+  - {id: bad-debt, en: Bad debt, he: חוב אבוד, domain: finance}
+  - {id: capital-allocation, en: Capital allocation, he: הקצאת הון, domain: finance}
+  - {id: fx-exposure, en: Foreign exchange exposure, he: חשיפה למטבע חוץ, domain: finance}
+  - {id: operating-leverage, en: Operating leverage, he: מינוף תפעולי, domain: finance}
+  - {id: tax-shield, en: Tax shield, he: מגן מס, domain: finance}
+  - {id: leading-vs-lagging-indicators, en: Leading versus lagging indicators, he: מדדים מובילים ומדדים מאחרים, domain: kpis}
+  - {id: grr, en: Gross revenue retention (GRR), he: שימור הכנסה גולמי (GRR), domain: kpis}
+  - {id: arpu, en: Average revenue per user (ARPU), he: הכנסה ממוצעת למשתמש (ARPU), domain: kpis}
+  - {id: cac-payback, en: CAC payback period, he: תקופת החזר עלות רכישת לקוח, domain: kpis}
+  - {id: rule-of-40, en: Rule of 40, he: כלל ה-40, domain: kpis}
+  - {id: utilization-rate, en: Utilization rate, he: שיעור ניצולת, domain: kpis}
+  - {id: retention-cohort, en: Retention cohort, he: קוהורט שימור, domain: kpis}
+  - {id: ces, en: Customer effort score (CES), he: מדד מאמץ לקוח (CES), domain: kpis}
+  - {id: csat, en: Customer satisfaction score (CSAT), he: שביעות רצון לקוח (CSAT), domain: kpis}
+  - {id: churn-rate, en: Churn rate, he: שיעור נטישה, domain: kpis}
+  - {id: activation-rate, en: Activation rate, he: שיעור הפעלה, domain: kpis}
+  - {id: time-to-value, en: Time to value, he: זמן עד ערך, domain: kpis}
+  - {id: vanity-metric, en: Vanity metric, he: מדד ראווה, domain: kpis}
+  - {id: average-order-value, en: Average order value, he: ערך הזמנה ממוצע, domain: kpis}
+  - {id: magic-number, en: SaaS magic number, he: המספר הקסום (SaaS), domain: kpis}
+  - {id: employee-turnover, en: Employee turnover rate, he: שיעור תחלופת עובדים, domain: kpis}
+  - {id: enps, en: Employee net promoter score (eNPS), he: מדד המלצה של עובדים (eNPS), domain: kpis}
+  - {id: cost-to-serve, en: Cost to serve, he: עלות שירות ללקוח, domain: kpis}
+  - {id: revenue-per-employee, en: Revenue per employee, he: הכנסה לעובד, domain: kpis}
+  - {id: first-contact-resolution-rate, en: First contact resolution rate, he: שיעור פתרון בפנייה ראשונה, domain: kpis}
+  - {id: stp-rate, en: Straight-through processing rate, he: שיעור עיבוד ישיר (STP), domain: kpis}
+  - {id: cost-per-claim, en: Cost per claim, he: עלות לתביעה, domain: kpis}
+  - {id: net-promoter-score-trend, en: NPS trend, he: מגמת NPS, domain: kpis}
+  - {id: data-product-adoption, en: Data product adoption rate, he: שיעור אימוץ מוצר דאטה, domain: kpis}
+  - {id: dau-mau-ratio, en: DAU to MAU ratio, he: יחס משתמשים יומיים לחודשיים, domain: kpis}
+  - {id: gross-merchandise-value, en: Gross merchandise value (GMV), he: ערך סחורה ברוטו (GMV), domain: kpis}
+  - {id: case-reserve, en: Case reserve, he: רזרבה לתביעה בודדת, domain: insurance}
+  - {id: chain-ladder, en: Chain-ladder method, he: שיטת שרשרת הסולם (Chain Ladder), domain: insurance}
+  - {id: loss-development-factor, en: Loss development factor, he: מקדם התפתחות הפסדים, domain: insurance}
+  - {id: risk-based-capital, en: Risk-based capital, he: הון מבוסס סיכון, domain: insurance}
+  - {id: solvency-ratio, en: Solvency ratio, he: יחס כושר פירעון, domain: insurance}
+  - {id: embedded-value, en: Embedded value, he: ערך משובץ (Embedded Value), domain: insurance}
+  - {id: reinsurance-treaty, en: Reinsurance treaty, he: הסכם ביטוח משנה, domain: insurance}
+  - {id: quota-share, en: Quota share, he: שיתוף יחסי (Quota Share), domain: insurance}
+  - {id: excess-of-loss, en: Excess of loss, he: עודף נזק (Excess of Loss), domain: insurance}
+  - {id: facultative-reinsurance, en: Facultative reinsurance, he: ביטוח משנה פקולטטיבי, domain: insurance}
+  - {id: retention-limit, en: Retention limit, he: גבול שיעור שמירה, domain: insurance}
+  - {id: underwriting-cycle, en: Underwriting cycle, he: מחזור החיתום, domain: insurance}
+  - {id: glm-pricing, en: GLM pricing, he: תמחור במודלים ליניאריים מוכללים, domain: insurance}
+  - {id: pure-premium, en: Pure premium, he: פרמיה נקייה, domain: insurance}
+  - {id: frequency-severity, en: Frequency and severity, he: שכיחות וחומרה, domain: insurance}
+  - {id: catastrophe-model, en: Catastrophe model, he: מודל קטסטרופות, domain: insurance}
+  - {id: experience-rating, en: Experience rating, he: תמחור לפי ניסיון, domain: insurance}
+  - {id: credibility-theory, en: Credibility theory, he: תורת האמינות, domain: insurance}
+  - {id: ceding-commission, en: Ceding commission, he: עמלת ביטוח משנה (Ceding Commission), domain: insurance}
+  - {id: lapse-rate, en: Lapse rate, he: שיעור ביטולי פוליסות, domain: insurance}
+  - {id: mortality-table, en: Mortality table, he: לוח תמותה, domain: insurance}
+  - {id: seed-round, en: Seed round, he: סבב סיד, domain: funding}
+  - {id: cap-table, en: Cap table, he: טבלת הון (Cap Table), domain: funding}
+  - {id: dilution, en: Dilution, he: דילול, domain: funding}
+  - {id: term-sheet, en: Term sheet, he: טרם שיט (מסמך תנאים), domain: funding}
+  - {id: valuation, en: Valuation, he: שווי חברה, domain: funding}
+  - {id: pre-money-valuation, en: Pre-money valuation, he: שווי לפני הכסף, domain: funding}
+  - {id: convertible-note, en: Convertible note, he: הלוואה המירה, domain: funding}
+  - {id: safe-note, en: SAFE, he: הסכם SAFE, domain: funding}
+  - {id: ipo, en: Initial public offering (IPO), he: הנפקה לציבור (IPO), domain: funding}
+  - {id: investor-update, en: Investor update, he: עדכון משקיעים, domain: funding}
+  - {id: due-diligence, en: Due diligence, he: בדיקת נאותות, domain: funding}
+  - {id: liquidation-preference, en: Liquidation preference, he: העדפת פירוק, domain: funding}
+  - {id: vesting, en: Vesting, he: הבשלה (Vesting), domain: funding}
+  - {id: option-pool, en: Option pool, he: מאגר אופציות, domain: funding}
+  - {id: venture-capital, en: Venture capital, he: הון סיכון, domain: funding}
+  - {id: days-payable-outstanding, en: Days payable outstanding (DPO), he: ימי אשראי ספקים (DPO), domain: finance}
+  - {id: inventory-turnover, en: Inventory turnover, he: מחזור מלאי, domain: finance}
+  - {id: customer-retention-rate, en: Customer retention rate, he: שיעור שימור לקוחות, domain: kpis}
+  - {id: expansion-revenue, en: Expansion revenue, he: הכנסה מהרחבה, domain: kpis}
+  - {id: logo-churn, en: Logo churn, he: נטישת לקוחות (Logo Churn), domain: kpis}
+  - {id: revenue-churn, en: Revenue churn, he: נטישת הכנסה, domain: kpis}
+  - {id: net-new-arr, en: Net new ARR, he: ARR נקי חדש, domain: kpis}
+  - {id: pipeline-coverage, en: Pipeline coverage, he: כיסוי צנרת, domain: kpis}
+  - {id: win-rate, en: Win rate, he: שיעור זכייה, domain: kpis}
+  - {id: sales-cycle-length, en: Sales cycle length, he: אורך מחזור מכירה, domain: kpis}
+  - {id: quota-attainment, en: Quota attainment, he: עמידה ביעד מכירות, domain: kpis}
+  - {id: loss-adjustment-expense, en: Loss adjustment expense (LAE), he: הוצאות טיפול בתביעות (LAE), domain: insurance}
+  - {id: accident-year, en: Accident year, he: שנת אירוע (Accident Year), domain: insurance}
+  - {id: underwriting-year, en: Underwriting year, he: שנת חיתום, domain: insurance}
+  - {id: reserve-adequacy, en: Reserve adequacy, he: נאותות רזרבות, domain: insurance}

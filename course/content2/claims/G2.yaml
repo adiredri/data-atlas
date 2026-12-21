@@ -1,0 +1,125 @@
+# Term claims of thread G2. Only this thread creates these terms (see course/content2/README.md).
+thread: G2
+scope: "Glossary: strategy 40, operations 40, corporate governance 40"
+modules: [glossary]
+terms:
+  - {id: swot, en: SWOT analysis, he: ניתוח SWOT, domain: strategy}
+  - {id: porters-five-forces, en: Porter's five forces, he: חמשת הכוחות של פורטר, domain: strategy}
+  - {id: pestel, en: PESTEL analysis, he: ניתוח PESTEL, domain: strategy}
+  - {id: bcg-matrix, en: BCG matrix, he: מטריצת BCG, domain: strategy}
+  - {id: ansoff-matrix, en: Ansoff matrix, he: מטריצת אנסוף, domain: strategy}
+  - {id: blue-ocean-strategy, en: Blue ocean strategy, he: אסטרטגיית האוקיינוס הכחול, domain: strategy}
+  - {id: balanced-scorecard, en: Balanced scorecard, he: כרטיס ניקוד מאוזן, domain: strategy}
+  - {id: business-model-canvas, en: Business model canvas, he: קנבס המודל העסקי, domain: strategy}
+  - {id: lean-canvas, en: Lean canvas, he: קנבס רזה, domain: strategy}
+  - {id: tam-sam-som, en: 'TAM, SAM and SOM', he: 'שוק פוטנציאלי, זמין ובר השגה', domain: strategy}
+  - {id: competitive-moat, en: Competitive moat, he: חפיר תחרותי, domain: strategy}
+  - {id: scenario-planning, en: Scenario planning, he: תכנון תרחישים, domain: strategy}
+  - {id: m-and-a, en: Mergers and acquisitions (M&A), he: מיזוגים ורכישות (M&A), domain: strategy}
+  - {id: strategic-partnership, en: Strategic partnership, he: שותפות אסטרטגית, domain: strategy}
+  - {id: vision-and-mission, en: Vision and mission, he: חזון ושליחות, domain: strategy}
+  - {id: value-proposition, en: Value proposition, he: הצעת ערך, domain: strategy}
+  - {id: competitive-advantage, en: Competitive advantage, he: יתרון תחרותי, domain: strategy}
+  - {id: differentiation-strategy, en: Differentiation strategy, he: אסטרטגיית בידול, domain: strategy}
+  - {id: cost-leadership, en: Cost leadership, he: מנהיגות עלות, domain: strategy}
+  - {id: core-competency, en: Core competency, he: יכולת ליבה, domain: strategy}
+  - {id: vertical-integration, en: Vertical integration, he: אינטגרציה אנכית, domain: strategy}
+  - {id: diversification, en: Diversification, he: גיוון עסקי, domain: strategy}
+  - {id: market-share, en: Market share, he: נתח שוק, domain: strategy}
+  - {id: disruptive-innovation, en: Disruptive innovation, he: חדשנות משבשת, domain: strategy}
+  - {id: first-mover-advantage, en: First-mover advantage, he: יתרון הראשון בשוק, domain: strategy}
+  - {id: network-effects, en: Network effects, he: אפקט רשת, domain: strategy}
+  - {id: switching-costs, en: Switching costs, he: עלויות מעבר, domain: strategy}
+  - {id: strategic-alignment, en: Strategic alignment, he: התאמה אסטרטגית, domain: strategy}
+  - {id: strategy-map, en: Strategy map, he: מפת אסטרטגיה, domain: strategy}
+  - {id: three-horizons, en: Three horizons model, he: מודל שלושת האופקים, domain: strategy}
+  - {id: build-buy-partner, en: 'Build, buy or partner', he: 'לבנות, לקנות או לשתף פעולה', domain: strategy}
+  - {id: joint-venture, en: Joint venture, he: מיזם משותף, domain: strategy}
+  - {id: post-merger-integration, en: Post-merger integration, he: אינטגרציה לאחר מיזוג, domain: strategy}
+  - {id: divestiture, en: Divestiture, he: מימוש נכס (Divestiture), domain: strategy}
+  - {id: portfolio-strategy, en: Portfolio strategy, he: אסטרטגיית תיק עסקים, domain: strategy}
+  - {id: product-lifecycle, en: Product lifecycle, he: מחזור חיי מוצר, domain: strategy}
+  - {id: market-positioning, en: Market positioning, he: מיצוב בשוק, domain: strategy}
+  - {id: growth-strategy, en: Growth strategy, he: אסטרטגיית צמיחה, domain: strategy}
+  - {id: strategic-initiative, en: Strategic initiative, he: יוזמה אסטרטגית, domain: strategy}
+  - {id: hoshin-kanri, en: Hoshin kanri, he: הושין קאנרי (פריסת מדיניות), domain: strategy}
+  - {id: lean, en: Lean, he: ניהול רזה (Lean), domain: operations}
+  - {id: six-sigma, en: Six Sigma, he: שש סיגמא, domain: operations}
+  - {id: dmaic, en: DMAIC, he: DMAIC, domain: operations}
+  - {id: kaizen, en: Kaizen, he: קייזן (שיפור מתמיד), domain: operations}
+  - {id: sipoc, en: SIPOC, he: SIPOC, domain: operations}
+  - {id: value-stream-mapping, en: Value stream mapping, he: מיפוי זרם ערך, domain: operations}
+  - {id: process-mining, en: Process mining, he: כריית תהליכים, domain: operations}
+  - {id: demand-forecasting, en: Demand forecasting, he: חיזוי ביקוש, domain: operations}
+  - {id: outsourcing, en: Outsourcing, he: מיקור חוץ, domain: operations}
+  - {id: insourcing, en: Insourcing, he: החזרה פנימה (Insourcing), domain: operations}
+  - {id: offshoring, en: Offshoring, he: העברה לחו"ל (Offshoring), domain: operations}
+  - {id: shared-services, en: Shared services, he: שירותים משותפים, domain: operations}
+  - {id: business-continuity, en: Business continuity, he: המשכיות עסקית, domain: operations}
+  - {id: business-impact-analysis, en: Business impact analysis, he: ניתוח השפעה עסקית, domain: operations}
+  - {id: theory-of-constraints, en: Theory of constraints, he: תורת האילוצים, domain: operations}
+  - {id: bottleneck, en: Bottleneck, he: צוואר בקבוק, domain: operations}
+  - {id: fishbone-diagram, en: Fishbone diagram, he: דיאגרמת עצם הדג, domain: operations}
+  - {id: pareto-analysis, en: Pareto analysis, he: ניתוח פארטו, domain: operations}
+  - {id: takt-time, en: Takt time, he: זמן טקט, domain: operations}
+  - {id: just-in-time, en: Just-in-time, he: בדיוק בזמן (JIT), domain: operations}
+  - {id: supply-chain, en: Supply chain, he: שרשרת אספקה, domain: operations}
+  - {id: operational-excellence, en: Operational excellence, he: מצוינות תפעולית, domain: operations}
+  - {id: business-process-management, en: Business process management (BPM), he: ניהול תהליכים עסקיים (BPM), domain: operations}
+  - {id: process-owner, en: Process owner, he: בעל תהליך, domain: operations}
+  - {id: standard-operating-procedure, en: Standard operating procedure (SOP), he: נוהל עבודה סטנדרטי, domain: operations}
+  - {id: robotic-process-automation, en: Robotic process automation (RPA), he: אוטומציה רובוטית של תהליכים (RPA), domain: operations}
+  - {id: continuous-improvement, en: Continuous improvement, he: שיפור מתמיד, domain: operations}
+  - {id: poka-yoke, en: Poka-yoke, he: פוקה יוקה (מניעת טעויות), domain: operations}
+  - {id: five-s, en: 5S, he: 5S, domain: operations}
+  - {id: gemba-walk, en: Gemba walk, he: סיור גמבה, domain: operations}
+  - {id: back-office, en: Back office, he: משרד אחורי (Back Office), domain: operations}
+  - {id: front-office, en: Front office, he: משרד קדמי (Front Office), domain: operations}
+  - {id: target-operating-model, en: Target operating model, he: מודל תפעולי יעד, domain: operations}
+  - {id: service-desk, en: Service desk, he: מוקד שירות, domain: operations}
+  - {id: queueing-theory, en: Queueing theory, he: תורת התורים, domain: operations}
+  - {id: workforce-planning, en: Workforce planning, he: תכנון כוח אדם, domain: operations}
+  - {id: audit-committee, en: Audit committee, he: ועדת ביקורת, domain: corporate-governance}
+  - {id: external-audit, en: External audit, he: ביקורת חיצונית (רואה חשבון מבקר), domain: corporate-governance}
+  - {id: internal-control, en: Internal control, he: בקרה פנימית, domain: corporate-governance}
+  - {id: coso, en: COSO framework, he: מסגרת COSO, domain: corporate-governance}
+  - {id: three-lines-model, en: Three lines model, he: מודל שלושת קווי ההגנה, domain: corporate-governance}
+  - {id: enterprise-risk-management, en: Enterprise risk management (ERM), he: ניהול סיכונים ארגוני (ERM), domain: corporate-governance}
+  - {id: risk-appetite, en: Risk appetite, he: תיאבון סיכון, domain: corporate-governance}
+  - {id: risk-tolerance, en: Risk tolerance, he: סובלנות לסיכון, domain: corporate-governance}
+  - {id: key-risk-indicator, en: Key risk indicator (KRI), he: מדד סיכון מרכזי (KRI), domain: corporate-governance}
+  - {id: inherent-vs-residual-risk, en: Inherent versus residual risk, he: סיכון מובנה וסיכון שיורי, domain: corporate-governance}
+  - {id: control-self-assessment, en: Control self-assessment, he: הערכה עצמית של בקרות, domain: corporate-governance}
+  - {id: segregation-of-duties, en: Segregation of duties, he: הפרדת תפקידים, domain: corporate-governance}
+  - {id: delegation-of-authority, en: Delegation of authority, he: האצלת סמכויות, domain: corporate-governance}
+  - {id: sox, en: Sarbanes-Oxley (SOX), he: חוק סרביינס-אוקסלי (SOX), domain: corporate-governance}
+  - {id: fiduciary-duty, en: Fiduciary duty, he: חובת אמונים, domain: corporate-governance}
+  - {id: duty-of-care, en: Duty of care, he: חובת זהירות, domain: corporate-governance}
+  - {id: esg, en: ESG, he: 'ESG (סביבה, חברה, ממשל תאגידי)', domain: corporate-governance}
+  - {id: corporate-social-responsibility, en: Corporate social responsibility, he: אחריות תאגידית, domain: corporate-governance}
+  - {id: whistleblower, en: Whistleblower, he: חושף שחיתויות, domain: corporate-governance}
+  - {id: ethics-hotline, en: Ethics hotline, he: קו חם לאתיקה, domain: corporate-governance}
+  - {id: aml, en: Anti-money laundering (AML), he: איסור הלבנת הון (AML), domain: corporate-governance}
+  - {id: kyc, en: Know your customer (KYC), he: הכר את הלקוח (KYC), domain: corporate-governance}
+  - {id: sanctions-compliance, en: Sanctions compliance, he: ציות לסנקציות, domain: corporate-governance}
+  - {id: anti-bribery, en: Anti-bribery and corruption, he: מניעת שוחד ושחיתות, domain: corporate-governance}
+  - {id: conflict-of-interest, en: Conflict of interest, he: ניגוד עניינים, domain: corporate-governance}
+  - {id: related-party-transaction, en: Related-party transaction, he: עסקה עם בעל עניין, domain: corporate-governance}
+  - {id: insider-trading, en: Insider trading, he: שימוש במידע פנים, domain: corporate-governance}
+  - {id: independent-director, en: Independent director, he: דירקטור בלתי תלוי, domain: corporate-governance}
+  - {id: remuneration-committee, en: Remuneration committee, he: ועדת תגמול, domain: corporate-governance}
+  - {id: nomination-committee, en: Nomination committee, he: ועדת מינויים, domain: corporate-governance}
+  - {id: risk-committee, en: Risk committee, he: ועדת סיכונים, domain: corporate-governance}
+  - {id: shareholder-rights, en: Shareholder rights, he: זכויות בעלי מניות, domain: corporate-governance}
+  - {id: tone-at-the-top, en: Tone at the top, he: הטון מלמעלה, domain: corporate-governance}
+  - {id: code-of-conduct, en: Code of conduct, he: קוד התנהגות, domain: corporate-governance}
+  - {id: materiality, en: Materiality, he: מהותיות, domain: corporate-governance}
+  - {id: regulatory-reporting, en: Regulatory reporting, he: דיווח רגולטורי, domain: corporate-governance}
+  - {id: governance-framework, en: Governance framework, he: מסגרת ממשל, domain: corporate-governance}
+  - {id: board-evaluation, en: Board evaluation, he: הערכת דירקטוריון, domain: corporate-governance}
+  - {id: compliance-program, en: Compliance program, he: תוכנית אכיפה פנימית, domain: corporate-governance}
+  - {id: bullwhip-effect, en: Bullwhip effect, he: אפקט השוט, domain: operations}
+  - {id: service-blueprint, en: Service blueprint, he: שרטוט שירות, domain: operations}
+  - {id: escalation-matrix, en: Escalation matrix, he: מטריצת הסלמה, domain: operations}
+  - {id: quality-management-system, en: Quality management system, he: מערכת ניהול איכות, domain: operations}
+  - {id: board-charter, en: Board charter, he: אמנת דירקטוריון, domain: corporate-governance}

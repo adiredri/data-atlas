@@ -1,0 +1,29 @@
+# Term claims of thread D1. Only this thread creates these terms (see course/content2/README.md).
+thread: D1
+scope: "Command line, Linux and networks (m58)"
+modules: [m58]
+terms:
+  - {id: linux, en: Linux, he: לינוקס, domain: foundations}
+  - {id: file-permissions, en: File permissions, he: הרשאות קבצים, domain: security}
+  - {id: chmod, en: chmod, he: chmod, domain: security}
+  - {id: pipe, en: Pipe, he: צינור (pipe), domain: languages}
+  - {id: stdin-stdout-stderr, en: 'stdin, stdout and stderr', he: 'קלט, פלט ושגיאות סטנדרטיים', domain: languages}
+  - {id: grep, en: grep, he: grep, domain: languages}
+  - {id: awk, en: awk, he: awk, domain: languages}
+  - {id: sed, en: sed, he: sed, domain: languages}
+  - {id: jq, en: jq, he: jq, domain: languages}
+  - {id: systemd, en: systemd, he: systemd, domain: devops}
+  - {id: ssh, en: SSH, he: SSH, domain: security}
+  - {id: ssh-tunnel, en: SSH tunnel, he: מנהרת SSH, domain: security}
+  - {id: curl, en: curl, he: curl, domain: languages}
+  - {id: ip-address, en: IP address, he: כתובת IP, domain: foundations}
+  - {id: cidr, en: CIDR, he: CIDR, domain: cloud}
+  - {id: dns, en: DNS, he: DNS, domain: foundations}
+  - {id: subnet, en: Subnet, he: תת-רשת, domain: cloud}
+  - {id: port-number, en: Port number, he: מספר פורט, domain: foundations}
+  - {id: firewall, en: Firewall, he: חומת אש, domain: security}
+  - {id: powershell, en: PowerShell, he: PowerShell, domain: languages}
+  - {id: wsl, en: Windows Subsystem for Linux (WSL), he: WSL, domain: devops}
+  - {id: symlink, en: Symbolic link, he: קישור סימבולי, domain: foundations}
+  - {id: process-id, en: Process and PID, he: תהליך ומזהה תהליך (PID), domain: foundations}
+  - {id: unix-signal, en: Unix signal, he: אות יוניקס (Signal), domain: foundations}

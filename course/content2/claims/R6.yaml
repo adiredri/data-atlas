@@ -1,0 +1,9 @@
+# Term claims of thread R6. Only this thread creates these terms (see course/content2/README.md).
+thread: R6
+scope: "Org role pages, meetings and documents (42 role pages)"
+modules: [org]
+terms:
+  - {id: board-meeting, en: Board meeting, he: ישיבת דירקטוריון, domain: executive-roles}
+  - {id: investor-meeting, en: Investor meeting, he: פגישת משקיעים, domain: executive-roles}
+  - {id: annual-operating-plan, en: Annual operating plan, he: תוכנית עבודה שנתית, domain: strategy}
+  - {id: strategy-document, en: Strategy document, he: מסמך אסטרטגיה, domain: strategy}

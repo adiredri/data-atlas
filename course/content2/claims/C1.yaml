@@ -1,0 +1,22 @@
+# Term claims of thread C1. Only this thread creates these terms (see course/content2/README.md).
+thread: C1
+scope: "PySpark lessons 1-5 (m39)"
+modules: [m39]
+terms:
+  - {id: struct-type, en: StructType, he: StructType, domain: processing}
+  - {id: spark-schema, en: Spark schema, he: סכמה ב-Spark, domain: processing}
+  - {id: spark-column-expression, en: Column expression, he: ביטוי עמודה ב-Spark, domain: processing}
+  - {id: spark-functions, en: pyspark.sql.functions, he: הפונקציות המובנות של Spark, domain: processing}
+  - {id: when-otherwise, en: when and otherwise, he: when ו-otherwise, domain: processing}
+  - {id: spark-agg, en: agg and groupBy, he: agg ו-groupBy ב-Spark, domain: processing}
+  - {id: spark-pivot, en: Spark pivot, he: pivot ב-Spark, domain: processing}
+  - {id: join-ambiguity, en: Ambiguous join columns, he: עמודות דו-משמעיות ב-join, domain: processing}
+  - {id: array-functions, en: Array functions, he: פונקציות מערך ב-Spark, domain: processing}
+  - {id: spark-string-functions, en: Spark string functions, he: פונקציות מחרוזת ב-Spark, domain: processing}
+  - {id: spark-date-functions, en: Spark date functions, he: פונקציות תאריך ב-Spark, domain: processing}
+  - {id: spark-dataframe-reader, en: DataFrameReader, he: DataFrameReader, domain: processing}
+  - {id: spark-select-expr, en: selectExpr, he: selectExpr, domain: processing}
+  - {id: spark-with-column-renamed, en: withColumnRenamed, he: withColumnRenamed, domain: processing}
+  - {id: spark-cast, en: Column cast, he: המרת טיפוס עמודה (cast), domain: processing}
+  - {id: spark-coalesce-function, en: coalesce function, he: פונקציית coalesce, domain: processing}
+  - {id: spark-distinct, en: distinct and dropDuplicates, he: distinct ו-dropDuplicates, domain: processing}

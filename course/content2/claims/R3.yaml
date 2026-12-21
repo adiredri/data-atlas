@@ -1,0 +1,12 @@
+# Term claims of thread R3. Only this thread creates these terms (see course/content2/README.md).
+thread: R3
+scope: "Information systems analysis lessons (m69)"
+modules: [m69]
+terms:
+  - {id: swimlane-diagram, en: Swimlane diagram, he: תרשים נתיבי שחייה, domain: modeling}
+  - {id: bpmn-gateway, en: BPMN gateway, he: שער ב-BPMN, domain: modeling}
+  - {id: system-integration-testing, en: System integration testing, he: בדיקות אינטגרציה בין מערכות, domain: quality}
+  - {id: data-migration, en: Data migration, he: מיגרציית נתונים, domain: processing}
+  - {id: cutover-plan, en: Cutover plan, he: תוכנית מעבר (Cutover), domain: processing}
+  - {id: interface-control-document, en: Interface control document, he: מסמך בקרת ממשקים, domain: architecture}
+  - {id: user-story-mapping, en: User story mapping, he: מיפוי סיפורי משתמש, domain: product-management}

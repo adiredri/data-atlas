@@ -2,3 +2,10 @@
 # version as the Pyodide runtime in the browser. Kept apart so jobs that install
 # requirements-dev.txt (pandas 2.x for the pipeline) are not upgraded.
 pandas==3.1.2
+# Arena allowlist (ADR 0030): the Pyodide 314.0.8 versions, so CI judges solutions on the same library behaviour.
+polars==1.33.1
+pyarrow==22.0.0
+sqlalchemy==2.0.48
+pydantic==2.12.5
+# Pyodide ships scipy 1.18.0, but CI runs Python 3.11 and 1.18 needs 3.12: 1.17.1 is the nearest version here.
+scipy==1.17.1

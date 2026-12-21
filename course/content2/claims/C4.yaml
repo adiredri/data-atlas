@@ -1,0 +1,19 @@
+# Term claims of thread C4. Only this thread creates these terms (see course/content2/README.md).
+thread: C4
+scope: "Advanced and internal Git (m56)"
+modules: [m56]
+terms:
+  - {id: git-object-model, en: Git object model, he: מודל האובייקטים של Git, domain: devops}
+  - {id: git-blob, en: Git blob, he: אובייקט blob, domain: devops}
+  - {id: git-tree-object, en: Git tree object, he: אובייקט tree, domain: devops}
+  - {id: git-ref, en: Git ref, he: הפניה (ref) ב-Git, domain: devops}
+  - {id: git-packfile, en: Packfile, he: קובץ packfile, domain: devops}
+  - {id: git-index, en: Git index, he: האינדקס של Git, domain: devops}
+  - {id: plumbing-vs-porcelain, en: Plumbing versus porcelain, he: פקודות צנרת מול פקודות משתמש, domain: devops}
+  - {id: git-submodule, en: Git submodule, he: Git submodule, domain: devops}
+  - {id: git-subtree, en: Git subtree, he: Git subtree, domain: devops}
+  - {id: git-filter-repo, en: git filter-repo, he: git filter-repo, domain: devops}
+  - {id: sparse-checkout, en: Sparse checkout, he: Sparse checkout, domain: devops}
+  - {id: partial-clone, en: Partial clone, he: שכפול חלקי, domain: devops}
+  - {id: gitattributes, en: .gitattributes, he: קובץ gitattributes, domain: devops}
+  - {id: git-garbage-collection, en: Git garbage collection, he: איסוף זבל ב-Git, domain: devops}

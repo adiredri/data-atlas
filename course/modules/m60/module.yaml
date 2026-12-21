@@ -1,0 +1,25 @@
+id: m60
+order: 135
+stage: entry
+coverage: theory
+title_he: אלגוריתמים, מבני נתונים וסיבוכיות לראיונות
+title_en: Algorithms, data structures and complexity for interviews
+summary: 'הבסיס של שאלת הקידוד בראיון טכני: סיבוכיות Big-O, מחרוזות ומערכים, hash, מיון וחיפוש, ערימות, עצים וגרפים, two pointers ו-sliding window, ובעיות בסגנון דאטה כמו דה-דופליקציה, מיזוג טבלאות ממוינות ו-top-K.'
+lessons:
+- m60-l1
+- m60-l2
+- m60-l3
+- m60-l4
+- m60-l5
+- m60-l6
+- m60-l7
+- m60-l8
+- m60-l9
+- m60-l10
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 3
+  platform: 1
+  architect: 1
+  head: 0

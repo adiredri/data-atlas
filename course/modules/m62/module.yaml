@@ -1,0 +1,21 @@
+id: m62
+order: 137
+stage: processing
+coverage: part
+title_he: 'כלי פייתון מקצועיים: uv, ruff, mypy, Typer ו-structlog'
+title_en: 'Professional Python tooling: uv, ruff, mypy, Typer and structlog'
+summary: 'הכלים שהופכים סקריפט לפרויקט: uv וסביבות, ruff ו-mypy ו-pre-commit, כלי שורת פקודה עם Typer, לוגים מובנים עם structlog, קונפיגורציה בטוחה עם pydantic-settings, ומפת השפות שמתחת לכלים (Bash, YAML, HCL, Scala, Java ו-Rust).'
+lessons:
+- m62-l1
+- m62-l2
+- m62-l3
+- m62-l4
+- m62-l5
+- m62-l6
+roles:
+  analyst: 0
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 2
+  head: 0

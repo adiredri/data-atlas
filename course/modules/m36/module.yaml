@@ -1,0 +1,23 @@
+id: m36
+order: 116
+stage: processing
+coverage: theory
+title_he: 'NumPy: מערכים וחישוב וקטורי'
+title_en: 'NumPy: arrays and vectorised computing'
+summary: 'ספריית הבסיס של כל חישוב מספרי בפייתון: מערך ndarray, צורה וטיפוס, viewים מול עותקים, וקטוריזציה ו-broadcasting, מסכות, אגרגציות לפי ציר, NaN, מיון ותאריכים, וגשר אל pandas, Arrow, Spark ו-PyTorch. כל שיעור רץ בדפדפן.'
+lessons:
+- m36-l1
+- m36-l2
+- m36-l3
+- m36-l4
+- m36-l5
+- m36-l6
+- m36-l7
+- m36-l8
+roles:
+  analyst: 1
+  analytics_engineer: 1
+  engineer: 2
+  platform: 1
+  architect: 1
+  head: 0

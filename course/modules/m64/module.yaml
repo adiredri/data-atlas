@@ -1,0 +1,22 @@
+id: m64
+order: 139
+stage: ingestion
+coverage: theory
+title_he: 'אינטגרציה וענן בקוד: boto3, Azure SDK, Databricks SDK, Kafka ו-FastAPI'
+title_en: Integration and cloud in code
+summary: 'איך מדברים עם מערכות מקוד: boto3 ו-Azure SDK, Databricks SDK ו-CLI, קליינט Kafka בפייתון, Airbyte ו-dlt לקליטה, PyIceberg כפורמט טבלאות שני, ו-FastAPI להגשת נתונים כ-API. התרגילים הם קריאת קוד, זיהוי באגים וכתיבה מול mock.'
+lessons:
+- m64-l1
+- m64-l2
+- m64-l3
+- m64-l4
+- m64-l5
+- m64-l6
+- m64-l7
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 3
+  platform: 3
+  architect: 2
+  head: 0

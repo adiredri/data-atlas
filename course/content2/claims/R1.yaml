@@ -1,0 +1,9 @@
+# Term claims of thread R1. Only this thread creates these terms (see course/content2/README.md).
+thread: R1
+scope: "Finance and business economics lessons (m66) and insurance lessons (m19 l7-l9)"
+modules: [m66, m19]
+terms:
+  - {id: data-product-business-model, en: Data product business model, he: מודל עסקי למוצר דאטה, domain: finance}
+  - {id: showback, en: Showback, he: הצגת עלות (Showback), domain: finance}
+  - {id: price-elasticity, en: Price elasticity, he: גמישות מחיר, domain: finance}
+  - {id: cfo-conversation, en: CFO conversation, he: שיחה עם סמנכ"ל הכספים, domain: finance}

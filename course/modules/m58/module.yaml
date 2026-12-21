@@ -1,0 +1,25 @@
+id: m58
+order: 133
+stage: entry
+coverage: theory
+title_he: שורת פקודה, Linux ורשתות
+title_en: The command line, Linux and networks
+summary: 'הסביבה שכל שרת, CI ו-job בענן רצים עליה: מערכת קבצים והרשאות, תהליכים, bash, grep, awk, sed ו-jq, cron, SSH, curl ו-HTTP, רשתות (IP, DNS, פורטים, TLS, VPC, חומת אש) ו-PowerShell ו-WSL למחשב Windows.'
+lessons:
+- m58-l1
+- m58-l2
+- m58-l3
+- m58-l4
+- m58-l5
+- m58-l6
+- m58-l7
+- m58-l8
+- m58-l9
+- m58-l10
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 3
+  platform: 3
+  architect: 2
+  head: 0

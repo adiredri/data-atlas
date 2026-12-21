@@ -1,0 +1,27 @@
+# Term claims of thread D3. Only this thread creates these terms (see course/content2/README.md).
+thread: D3
+scope: "Algorithms and data structures (m60)"
+modules: [m60]
+terms:
+  - {id: time-complexity, en: Time complexity, he: סיבוכיות זמן, domain: foundations}
+  - {id: space-complexity, en: Space complexity, he: סיבוכיות מקום, domain: foundations}
+  - {id: hash-table, en: Hash table, he: טבלת גיבוב, domain: foundations}
+  - {id: two-pointers, en: Two pointers, he: שני מצביעים, domain: foundations}
+  - {id: binary-search, en: Binary search, he: חיפוש בינארי, domain: foundations}
+  - {id: heap-data-structure, en: Heap, he: ערימה (Heap), domain: foundations}
+  - {id: priority-queue, en: Priority queue, he: תור עדיפויות, domain: foundations}
+  - {id: stack-data-structure, en: Stack, he: מחסנית, domain: foundations}
+  - {id: queue-data-structure, en: Queue, he: תור, domain: foundations}
+  - {id: linked-list, en: Linked list, he: רשימה מקושרת, domain: foundations}
+  - {id: binary-tree, en: Binary tree, he: עץ בינארי, domain: foundations}
+  - {id: tree-traversal, en: Tree traversal, he: סריקת עץ, domain: foundations}
+  - {id: bfs, en: Breadth-first search (BFS), he: חיפוש לרוחב (BFS), domain: foundations}
+  - {id: dfs, en: Depth-first search (DFS), he: חיפוש לעומק (DFS), domain: foundations}
+  - {id: topological-sort, en: Topological sort, he: מיון טופולוגי, domain: foundations}
+  - {id: interval-merging, en: Interval merging, he: מיזוג טווחים, domain: foundations}
+  - {id: top-k-problem, en: Top-K problem, he: בעיית Top-K, domain: foundations}
+  - {id: amortized-analysis, en: Amortized analysis, he: ניתוח משוערך, domain: foundations}
+  - {id: recursion, en: Recursion, he: רקורסיה, domain: foundations}
+  - {id: quicksort, en: Quicksort, he: מיון מהיר (Quicksort), domain: foundations}
+  - {id: merge-sort, en: Merge sort, he: מיון מיזוג, domain: foundations}
+  - {id: dynamic-programming, en: Dynamic programming, he: תכנות דינמי, domain: foundations}

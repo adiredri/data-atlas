@@ -1,0 +1,29 @@
+id: m57
+order: 28
+stage: career
+coverage: theory
+title_he: ניהול פרויקט טכנולוגי ופרויקט דאטה מקצה לקצה
+title_en: Managing a technology project and a data project end to end
+summary: 'ארבעה עשר שיעורים על ניהול פרויקט בפועל: פרויקט מול מוצר, Waterfall, Agile, Scrum, Kanban, ארגון בקנה מידה, בחירת שיטה, ייחודיות של פרויקט דאטה, דרישות והיקף, אומדנים, מפת דרכים, סיכונים ודיווח, תקציב וצוות. עם ארבעה משחקים ושלושה מקרים.'
+lessons:
+- m57-l1
+- m57-l2
+- m57-l3
+- m57-l4
+- m57-l5
+- m57-l6
+- m57-l7
+- m57-l8
+- m57-l9
+- m57-l10
+- m57-l11
+- m57-l12
+- m57-l13
+- m57-l14
+roles:
+  analyst: 1
+  analytics_engineer: 1
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 3

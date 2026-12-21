@@ -17,6 +17,7 @@ browser agree. Diagnostics must never fire on the correct result.
 
 from __future__ import annotations
 
+import ast
 import json
 import sqlite3
 import subprocess
@@ -29,6 +30,61 @@ from .checker import Outcome, ResultSet, check as check_result, eval_when, to_ce
 from .common import Content
 
 PY_TIMEOUT_S = 20
+
+# Python arena import policy (ADR 0030). The browser runs Pyodide, which ships these packages in its own
+# lock file (loaded on demand from the imports); CI runs the same solutions on CPython, so only these may be
+# imported. Names are import names, not PyPI names.
+ARENA_BUNDLED = {
+    "numpy", "pandas", "polars", "pyarrow", "duckdb", "sqlalchemy", "pydantic", "pytest", "scipy",
+    "requests", "httpx", "yaml", "fastapi", "pyiceberg", "click", "rich",
+}  # fmt: skip
+# Installable in the browser only from a self-hosted wheel pack (the CSP blocks PyPI). Not built yet:
+# a thread that ships the pack moves a name from here into ARENA_BUNDLED and adds it to CI requirements.
+ARENA_WHEELPACK = {
+    "pandera", "sqlframe", "sqlglot", "typer", "structlog", "tenacity", "pydantic_settings", "dotenv",
+}  # fmt: skip
+# Never runnable in the browser: read-only code in lessons, never in a problem.
+ARENA_NEVER = {
+    "pyspark": "PySpark is not runnable in the browser; use `spark_note` (or the mini-Spark engine, ADR 0030)",
+    "deltalake": "deltalake (delta-rs) has no WebAssembly wheel",
+    "great_expectations": "great_expectations is too heavy for the browser (about 12 s import)",
+    "chispa": "chispa needs pyspark",
+}  # fmt: skip
+
+
+def check_imports(*sources: str | None) -> list[str]:
+    """Top-level imports of the problem's code that are outside the arena policy (empty = fine)."""
+    problems: list[str] = []
+    seen: set[str] = set()
+    for src in sources:
+        if not src:
+            continue
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            continue  # the solution run reports a syntax error with a better message
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                names = [node.module]
+            else:
+                continue
+            for full in names:
+                top = full.split(".")[0]
+                if top in seen or top in sys.stdlib_module_names or top in ARENA_BUNDLED:
+                    continue
+                seen.add(top)
+                if top in ARENA_NEVER:
+                    problems.append(f"imports {top!r}: {ARENA_NEVER[top]}")
+                elif top in ARENA_WHEELPACK:
+                    problems.append(
+                        f"imports {top!r}, which needs the self-hosted wheel pack (not built yet, see ADR 0030)"
+                    )
+                else:
+                    problems.append(f"imports {top!r}, which is not on the arena allowlist (ADR 0030)")
+    return problems
+
 
 # One source of truth with the browser: the Pyodide worker bundles this same file as text.
 RESULT_TABLE_PY = Path(__file__).resolve().parents[2] / "site/src/engines/workers/result_table.py"
@@ -244,6 +300,11 @@ def check(c: Content) -> None:
                     continue
                 res = run_sql(dataset_for(c, p), p["solution"], p.get("engine", "sqlite"))
             else:
+                bad = check_imports(p.get("python_prelude"), p["solution"], p.get("python_epilogue"))
+                for msg in bad:
+                    c.error("problems", d.path, msg)
+                if bad:
+                    continue
                 res = run_python(
                     p.get("python_prelude"), p["solution"], exp["columns"], p.get("python_epilogue")
                 )

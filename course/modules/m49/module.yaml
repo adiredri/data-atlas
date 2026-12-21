@@ -1,0 +1,21 @@
+id: m49
+order: 127
+stage: processing
+coverage: part
+title_he: 'קוד תזמון: Airflow ו-Dagster'
+title_en: 'Orchestration in code: Airflow and Dagster'
+summary: 'איך נראה DAG אמיתי בקוד: Airflow עם TaskFlow, Dagster עם assets ו-resources, בדיקות ל-DAG, והשוואה בין השניים על אותה משימה מהפרויקט, כדי שאפשר יהיה גם לקרוא וגם לכתוב אחד כזה בראיון.'
+lessons:
+- m49-l1
+- m49-l2
+- m49-l3
+- m49-l4
+- m49-l5
+- m49-l6
+roles:
+  analyst: 0
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 2
+  head: 0

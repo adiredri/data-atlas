@@ -1,0 +1,115 @@
+# Term claims of thread G3. Only this thread creates these terms (see course/content2/README.md).
+thread: G3
+scope: "Glossary: leadership 45, go-to-market 30, executive roles 35"
+modules: [glossary]
+terms:
+  - {id: situational-leadership, en: Situational leadership, he: מנהיגות מצבית, domain: leadership}
+  - {id: servant-leadership, en: Servant leadership, he: מנהיגות משרתת, domain: leadership}
+  - {id: transformational-leadership, en: Transformational leadership, he: מנהיגות מעצבת, domain: leadership}
+  - {id: psychological-safety, en: Psychological safety, he: ביטחון פסיכולוגי, domain: leadership}
+  - {id: emotional-intelligence, en: Emotional intelligence, he: אינטליגנציה רגשית, domain: leadership}
+  - {id: nine-box, en: Nine-box grid, he: מטריצת תשעת התאים, domain: leadership}
+  - {id: succession-planning, en: Succession planning, he: תכנון ירושה, domain: leadership}
+  - {id: three-sixty-feedback, en: 360-degree feedback, he: משוב 360 מעלות, domain: leadership}
+  - {id: grow-coaching, en: GROW coaching model, he: מודל האימון GROW, domain: leadership}
+  - {id: delegation, en: Delegation, he: האצלת סמכויות ומשימות, domain: leadership}
+  - {id: raci-vs-daci, en: RACI versus DACI, he: RACI מול DACI, domain: leadership}
+  - {id: kotter-model, en: Kotter's eight steps, he: שמונת השלבים של קוטר, domain: leadership}
+  - {id: adkar, en: ADKAR, he: מודל ADKAR, domain: leadership}
+  - {id: batna, en: BATNA, he: BATNA (החלופה הטובה ביותר להסכם), domain: leadership}
+  - {id: span-of-control, en: Span of control, he: טווח פיקוח, domain: leadership}
+  - {id: smart-goals, en: SMART goals, he: יעדי SMART, domain: leadership}
+  - {id: sbi-feedback, en: SBI feedback, he: משוב SBI, domain: leadership}
+  - {id: radical-candor, en: Radical candor, he: כנות רדיקלית, domain: leadership}
+  - {id: sponsorship, en: Sponsorship, he: חסות מקצועית, domain: leadership}
+  - {id: onboarding-plan, en: Onboarding plan, he: תוכנית קליטה, domain: leadership}
+  - {id: talent-management, en: Talent management, he: ניהול כישרונות, domain: leadership}
+  - {id: high-potential, en: High potential (HiPo), he: עובד בעל פוטנציאל גבוה, domain: leadership}
+  - {id: performance-improvement-plan, en: Performance improvement plan, he: תוכנית לשיפור ביצועים, domain: leadership}
+  - {id: attrition, en: Attrition, he: נשירת עובדים, domain: leadership}
+  - {id: engagement-survey, en: Engagement survey, he: סקר מעורבות, domain: leadership}
+  - {id: organizational-culture, en: Organizational culture, he: תרבות ארגונית, domain: leadership}
+  - {id: team-charter, en: Team charter, he: אמנת צוות, domain: leadership}
+  - {id: tuckman-stages, en: Tuckman's stages, he: שלבי התפתחות קבוצה של טקמן, domain: leadership}
+  - {id: conflict-resolution, en: Conflict resolution, he: פתרון קונפליקטים, domain: leadership}
+  - {id: influence-without-authority, en: Influence without authority, he: השפעה ללא סמכות, domain: leadership}
+  - {id: decision-making-framework, en: Decision-making framework, he: מסגרת קבלת החלטות, domain: leadership}
+  - {id: remote-leadership, en: Remote leadership, he: ניהול צוות מרחוק, domain: leadership}
+  - {id: resistance-to-change, en: Resistance to change, he: התנגדות לשינוי, domain: leadership}
+  - {id: burnout, en: Burnout, he: שחיקה, domain: leadership}
+  - {id: compensation-band, en: Compensation band, he: טווח שכר, domain: leadership}
+  - {id: leadership-pipeline, en: Leadership pipeline, he: צינור המנהיגות, domain: leadership}
+  - {id: manager-of-managers, en: Manager of managers, he: מנהל מנהלים, domain: leadership}
+  - {id: peter-principle, en: Peter principle, he: עקרון פיטר, domain: leadership}
+  - {id: growth-mindset, en: Growth mindset, he: חשיבה צמיחתית, domain: leadership}
+  - {id: hiring-bar, en: Hiring bar, he: רף גיוס, domain: leadership}
+  - {id: structured-interview, en: Structured interview, he: ראיון מובנה, domain: leadership}
+  - {id: pricing-strategy, en: Pricing strategy, he: אסטרטגיית תמחור, domain: go-to-market}
+  - {id: value-based-pricing, en: Value-based pricing, he: תמחור מבוסס ערך, domain: go-to-market}
+  - {id: market-segmentation, en: Market segmentation, he: פילוח שוק, domain: go-to-market}
+  - {id: customer-journey, en: Customer journey, he: מסע לקוח, domain: go-to-market}
+  - {id: meddic, en: MEDDIC, he: MEDDIC, domain: go-to-market}
+  - {id: product-market-fit, en: Product-market fit, he: התאמת מוצר לשוק, domain: go-to-market}
+  - {id: voice-of-customer, en: Voice of the customer, he: קול הלקוח, domain: go-to-market}
+  - {id: channel-partner, en: Channel partner, he: שותף ערוץ, domain: go-to-market}
+  - {id: marketing-attribution, en: Marketing attribution, he: ייחוס שיווקי, domain: go-to-market}
+  - {id: buyer-persona, en: Buyer persona, he: פרסונת קונה, domain: go-to-market}
+  - {id: ideal-customer-profile, en: Ideal customer profile (ICP), he: פרופיל לקוח אידיאלי (ICP), domain: go-to-market}
+  - {id: freemium, en: Freemium, he: פרימיום (Freemium), domain: go-to-market}
+  - {id: land-and-expand, en: Land and expand, he: להיכנס ולהתרחב, domain: go-to-market}
+  - {id: account-based-marketing, en: Account-based marketing, he: שיווק מבוסס חשבונות, domain: go-to-market}
+  - {id: inbound-marketing, en: Inbound marketing, he: שיווק נכנס, domain: go-to-market}
+  - {id: outbound-sales, en: Outbound sales, he: מכירות יוצאות, domain: go-to-market}
+  - {id: sales-pipeline, en: Sales pipeline, he: צנרת מכירות, domain: go-to-market}
+  - {id: lead-scoring, en: Lead scoring, he: דירוג לידים, domain: go-to-market}
+  - {id: marketing-qualified-lead, en: Marketing qualified lead (MQL), he: ליד מוסמך שיווקית (MQL), domain: go-to-market}
+  - {id: content-marketing, en: Content marketing, he: שיווק תוכן, domain: go-to-market}
+  - {id: brand-positioning, en: Brand positioning, he: מיצוב מותג, domain: go-to-market}
+  - {id: upsell-cross-sell, en: Upsell and cross-sell, he: מכירה משלימה ומכירה מוגברת, domain: go-to-market}
+  - {id: distribution-channel, en: Distribution channel, he: ערוץ הפצה, domain: go-to-market}
+  - {id: agent-distribution, en: Agent distribution, he: הפצה דרך סוכנים, domain: go-to-market}
+  - {id: direct-to-consumer, en: Direct to consumer (D2C), he: מכירה ישירה לצרכן (D2C), domain: go-to-market}
+  - {id: b2b-vs-b2c, en: B2B versus B2C, he: B2B מול B2C, domain: go-to-market}
+  - {id: sales-enablement, en: Sales enablement, he: העצמת מכירות, domain: go-to-market}
+  - {id: competitive-battlecard, en: Competitive battlecard, he: כרטיס קרב תחרותי, domain: go-to-market}
+  - {id: win-loss-analysis, en: Win-loss analysis, he: ניתוח ניצחונות והפסדים, domain: go-to-market}
+  - {id: executive-committee, en: Executive committee, he: ועדת הנהלה, domain: executive-roles}
+  - {id: vice-president, en: Vice president (VP), he: סגן נשיא (VP), domain: executive-roles}
+  - {id: senior-vice-president, en: Senior vice president (SVP), he: סגן נשיא בכיר (SVP), domain: executive-roles}
+  - {id: executive-vice-president, en: Executive vice president (EVP), he: סמנכ"ל בכיר (EVP), domain: executive-roles}
+  - {id: general-manager, en: General manager (GM), he: מנהל קו עסק (GM), domain: executive-roles}
+  - {id: pnl-owner, en: P&L owner, he: אחראי רווח והפסד, domain: executive-roles}
+  - {id: chief-of-staff, en: Chief of staff, he: ראש לשכה (Chief of Staff), domain: executive-roles}
+  - {id: dotted-line-reporting, en: Dotted-line reporting, he: כפיפות מקווקוות, domain: executive-roles}
+  - {id: board-pack, en: Board pack, he: חבילת דירקטוריון (Board Pack), domain: executive-roles}
+  - {id: cio, en: Chief information officer (CIO), he: סמנכ"ל מערכות מידע (CIO), domain: executive-roles}
+  - {id: cmo, en: Chief marketing officer (CMO), he: סמנכ"ל שיווק (CMO), domain: executive-roles}
+  - {id: chro, en: Chief human resources officer (CHRO), he: סמנכ"ל משאבי אנוש (CHRO), domain: executive-roles}
+  - {id: clo, en: Chief legal officer (CLO), he: יועץ משפטי ראשי (CLO), domain: executive-roles}
+  - {id: cco, en: Chief compliance officer (CCO), he: ממונה ציות ראשי (CCO), domain: executive-roles}
+  - {id: cro, en: Chief risk officer (CRO), he: מנהל סיכונים ראשי (CRO), domain: executive-roles}
+  - {id: caio, en: Chief AI officer (CAIO), he: סמנכ"ל AI (CAIO), domain: executive-roles}
+  - {id: cso, en: Chief strategy officer (CSO), he: סמנכ"ל אסטרטגיה (CSO), domain: executive-roles}
+  - {id: chief-customer-officer, en: Chief customer officer, he: סמנכ"ל לקוחות, domain: executive-roles}
+  - {id: chief-actuary, en: Chief actuary, he: אקטואר ראשי, domain: executive-roles}
+  - {id: chief-underwriting-officer, en: Chief underwriting officer, he: מנהל חיתום ראשי, domain: executive-roles}
+  - {id: chief-claims-officer, en: Chief claims officer, he: מנהל תביעות ראשי, domain: executive-roles}
+  - {id: managing-director, en: Managing director, he: מנהל כללי (Managing Director), domain: executive-roles}
+  - {id: director-level, en: Director level, he: דרג מנהל בכיר (Director), domain: executive-roles}
+  - {id: chair-of-the-board, en: Chair of the board, he: יושב ראש הדירקטוריון, domain: executive-roles}
+  - {id: non-executive-director, en: Non-executive director, he: דירקטור לא מבצעי, domain: executive-roles}
+  - {id: company-secretary, en: Company secretary, he: מזכיר החברה, domain: executive-roles}
+  - {id: executive-sponsor, en: Executive sponsor, he: נותן חסות בהנהלה, domain: executive-roles}
+  - {id: skip-level-meeting, en: Skip-level meeting, he: פגישת דילוג דרג, domain: executive-roles}
+  - {id: difficult-conversation, en: Difficult conversation, he: שיחה קשה, domain: leadership}
+  - {id: organizational-design, en: Organizational design, he: תכנון ארגוני, domain: leadership}
+  - {id: centralized-vs-decentralized, en: Centralized versus decentralized, he: ריכוזי מול מבוזר, domain: leadership}
+  - {id: employee-lifecycle, en: Employee lifecycle, he: מחזור חיי עובד, domain: leadership}
+  - {id: sales-qualification, en: Sales qualification, he: הסמכת לידים, domain: go-to-market}
+  - {id: board-observer, en: Board observer, he: משקיף בדירקטוריון, domain: executive-roles}
+  - {id: lead-independent-director, en: Lead independent director, he: דירקטור בלתי תלוי מוביל, domain: executive-roles}
+  - {id: committee-chair, en: Committee chair, he: יושב ראש ועדה, domain: executive-roles}
+  - {id: country-manager, en: Country manager, he: מנהל מדינה, domain: executive-roles}
+  - {id: business-unit-head, en: Business unit head, he: ראש יחידה עסקית, domain: executive-roles}
+  - {id: president-role, en: President, he: נשיא החברה, domain: executive-roles}
+  - {id: vice-chair, en: Vice chair, he: סגן יושב ראש, domain: executive-roles}
