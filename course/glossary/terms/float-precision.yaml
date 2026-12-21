@@ -1,0 +1,26 @@
+id: float-precision
+en: Floating-point precision
+he: דיוק נקודה צפה
+kind: term
+domains:
+- processing
+- foundations
+tier: 2
+icon: null
+aliases:
+- floating point error
+- rounding error
+- fp precision
+short: 'המגבלות של מספרים עשרוניים בבינארי: שגיאת ייצוג (0.1+0.2 אינו 0.3), שגיאת צבירה, ואי-אסוציאטיביות של חיבור. בכסף מעגלים בגבול ומשווים בסבילות או עוברים לשלמים.'
+long: library/float-precision.md
+lessons:
+- m36-l5
+see:
+- floating-point
+- decimal-type
+- numpy-dtype
+- axis-reduction
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

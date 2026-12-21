@@ -1,0 +1,52 @@
+id: np-020
+lang: python
+title_he: ספירת גביות לפי חודש
+difficulty: easy
+topics:
+- datetime64
+- ndarray
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  days = np.array(["2026-11-30", "2026-12-01", "2026-12-14", "2026-12-31", "2027-01-02", "2026-12-05"], dtype="datetime64[D]")
+starter: |
+  # days: datetime64[D]
+  result = ...
+prompt: ספרו כמה גביות יש בכל חודש. החזירו רשימת מילונים ממוינת לפי חודש, עם `month` (מחרוזת בצורת `2026-12`)
+  ו-`count`.
+hints:
+- 'המירו כל תאריך לחודש שלו: טיפוס עם יחידה גסה יותר.'
+- '`days.astype("datetime64[M]")` קוטע לחודש, ו-`np.unique(..., return_counts=True)` סופר.'
+- '`np.datetime_as_string(months)` ממיר חודשים למחרוזות.'
+solution: |
+  months, counts = np.unique(days.astype("datetime64[M]"), return_counts=True)
+  result = [{"month": m, "count": int(c)} for m, c in zip(np.datetime_as_string(months).tolist(), counts.tolist())]
+expected:
+  columns:
+  - month
+  - count
+  rows:
+  - - 2026-11
+    - 1
+  - - 2026-12
+    - 4
+  - - 2027-01
+    - 1
+compare:
+  mode: ordered
+explanation: 'המרה של `datetime64[D]` ל-`datetime64[M]` קוטעת כל תאריך לתחילת החודש שלו, ולכן אפשר לקבץ
+  עם `np.unique`. `np.unique` מחזיר ערכים ממוינים ולכן המסך כבר בסדר כרונולוגי. אין צורך ב-`strftime`
+  או בלולאה. שימו לב שאין אזור זמן: `datetime64` הוא "זמן עירום", ואם הנתונים עם אזורי זמן מנרמלים ל-UTC
+  קודם.'
+interviewer_checks: בודקים שהמועמד מכיר המרת יחידות ב-`datetime64`, משתמש ב-`unique` עם ספירה, ויודע שאין
+  אזורי זמן.
+lessons:
+- m36-l7
+verified: '2026-12-21'
+status: ready

@@ -5,7 +5,11 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- NumPy module m36 (content2 B1, content only, ADR 0030): the eight draft placeholders are replaced by full lessons, `status: ready` (ndarray and dtype, views vs copies and reshape, broadcasting with NEP 50 promotion, fancy and boolean indexing, axis reductions and float precision, NaN handling and masked arrays, datetime64 and structured arrays, einsum and tensors). Each has a quiz, a bug hunt, an interview question, runnable `py-play` examples and `code_refs` into the platform. 18 new glossary terms with library entries (the claim file `course/content2/claims/B1.yaml`) and 25 arena problems `np-001` to `np-025` (browser Python; ndarray results are returned with `.tolist()`, explicit `dtype=np.int64` because Pyodide is wasm32). New files are under `course/modules/m36`, `course/glossary/terms`, `course/library` and `course/problems/python`.
 - Foundations for the content2 release (X0, content and tooling only, ADR 0030): 23 module skeletons (`m36`-`m39`, `m49`, `m55`-`m72`, 175 lesson placeholders with `status: draft`, plus placeholders `m13-l5`, `m16-l7`, `m19-l7` to `m19-l9`); 14 new skills in `course/roles/roles.yaml` with weights for all eight roles; nine glossary domains (finance, strategy, operations, leadership, corporate-governance, kpis, go-to-market, executive-roles, funding); 26 term claim files in `course/content2/claims/` (716 term ids) with a new `claims` check (`tools/course_ci/claims.py`, `course/schema/claims.schema.json`); and an import allowlist for Python arena problems (polars, pyarrow, duckdb, sqlalchemy, pydantic, pytest, scipy and others now allowed; pyspark, deltalake, great_expectations rejected; self-hosted-wheel packages rejected until the pack exists). `requirements-course-python.txt` pins the Pyodide versions of polars, pyarrow, sqlalchemy, pydantic and scipy. The mini-Spark engine decision (sqlframe over DuckDB) and the Pyodide package measurements are in the ADR. No site code, screens, files renamed or removed.
+
+### Changed
+- Problem ids accept the prefix `np-` (`course/schema/common.schema.json`, `tools/course_ci/schema_check.py`; the social challenge summary treats `np-` as a Python problem). No files renamed or removed.
 
 ## [0.10.0] - 2026-12-20
 

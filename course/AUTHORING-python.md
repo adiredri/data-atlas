@@ -92,5 +92,5 @@ Rules of thumb:
   looks for. `topics` are glossary term ids. `lessons` link the lesson(s) that teach it.
 - Hebrew in `title_he`, `prompt`, `hints`, `explanation`, and in code comments inside `starter`.
 
-Id ranges: py-001..py-040 (WS-I, language and basics), py-041..py-080, py-081..py-120 (content threads). Target mix
+Id ranges: py-001..py-040 (WS-I, language and basics), py-041..py-080, py-081..py-120 (content threads), np-001..np-025 (NumPy module m36; return ndarray results as `.tolist()` or a list of dicts, use explicit `dtype=np.int64` because Pyodide is wasm32, avoid NumPy 2.5-only calls such as `np.sort(descending=True)`: CI runs NumPy 2.4 at most). Target mix
 per 40: about 15 easy, 17 medium, 8 hard; about a third marked `interview: true`.

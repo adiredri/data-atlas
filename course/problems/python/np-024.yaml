@@ -1,0 +1,60 @@
+id: np-024
+lang: python
+title_he: עמלות עם שרשרת override
+difficulty: hard
+topics:
+- einsum
+- ndarray
+- tensor
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  parent = np.array([-1, 0, 1, 0])               # הממונה של כל סוכן (-1 = בלי ממונה)
+  own = np.array([100.0, 200.0, 300.0, 400.0])   # עמלה אישית
+  r = 0.10                                       # override: 10% מהתשלום של כל כפוף ישיר
+starter: |
+  # parent: אינדקס הממונה לכל סוכן. own: עמלה אישית. r: שיעור override
+  result = ...
+prompt: תשלום סוכן הוא העמלה האישית שלו ועוד `r` מהתשלום של כל אחד מהכפופים הישירים שלו (והתשלום שלהם
+  כולל את הכפופים שלהם). כלומר `p = own + r * (D @ p)`, כש-`D[i, j] = 1` אם `parent[j] == i`. פתרו את
+  מערכת המשוואות עם `np.linalg.solve` והחזירו רשימת מילונים עם `agent` ו-`payout` מעוגל לשתי ספרות.
+hints:
+- 'העבירו אגפים: `(I - r * D) @ p = own`, וזו מערכת לינארית.'
+- 'בנו את `D` עם אינדקס מתוחכם: לכל סוכן עם ממונה, `D[parent[j], j] = 1`.'
+- 'הפתרון המלא: `np.linalg.solve(np.eye(n) - r * D, own)`'
+solution: |
+  n = len(parent)
+  D = np.zeros((n, n))
+  has = parent >= 0
+  D[parent[has], np.nonzero(has)[0]] = 1.0
+  p = np.linalg.solve(np.eye(n) - r * D, own)
+  result = [{"agent": i, "payout": round(float(v), 2)} for i, v in enumerate(p)]
+expected:
+  columns:
+  - agent
+  - payout
+  rows:
+  - - 0
+    - 163.0
+  - - 1
+    - 230.0
+  - - 2
+    - 300.0
+  - - 3
+    - 400.0
+compare:
+  mode: ordered
+explanation: התשלום של כל סוכן תלוי בתשלום של הכפופים לו, ולכן זו מערכת משוואות ולא חישוב בלולאה אחת.
+  אחרי העברת אגפים מקבלים `(I - rD) p = own`, ו-`solve` פותרת אותה ביציבות טובה מ-`inv`. כאן הנוכחות של
+  מחזורים (סוכן שהוא הממונה של עצמו) הייתה הופכת את המטריצה לסינגולרית, ולכן בודקים שהמבנה הוא עץ. לשרשראות
+  ארוכות מאוד, חישוב מלמטה למעלה (טופולוגי) יעיל יותר ממטריצה צפופה.
+interviewer_checks: בודקים שהמועמד מנסח את הקשר כמערכת לינארית, בונה את המטריצה בוקטורית, מעדיף `solve`
+  על `inv`, ומודע לעלות של מטריצה צפופה.
+lessons:
+- m36-l8
+verified: '2026-12-21'
+status: ready

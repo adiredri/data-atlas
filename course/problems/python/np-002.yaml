@@ -1,0 +1,43 @@
+id: np-002
+lang: python
+title_he: הכפלה בטוחה של סכומים ב-int32
+difficulty: medium
+topics:
+- numpy-dtype
+- ndarray
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import numpy as np
+
+  cents = np.array([1_200_000_000, 900_000_000, 450_000_000, -700_000_000], dtype=np.int32)
+starter: |
+  # cents: מערך int32 של סנטים
+  result = ...
+prompt: '`cents` הוא מערך `int32` של סנטים. חשבו את הסכום של כל הערכים אחרי הכפלה פי 3, **בלי גלישה**,
+  והחזירו אותו ב-`result` כמספר שלם רגיל (`int`).'
+hints:
+- '`int32` מגיע עד כ-2.1 מיליארד, והכפלה פי 3 של 1.2 מיליארד עוברת את זה.'
+- 'גלישה של שלמים ב-NumPy שקטה: אין שגיאה, רק מספר שגוי.'
+- 'המירו ל-`int64` לפני ההכפלה: `cents.astype(np.int64) * 3`.'
+solution: |
+  result = int((cents.astype(np.int64) * 3).sum())
+expected:
+  columns:
+  - value
+  rows:
+  - - 5550000000
+compare:
+  mode: ordered
+explanation: '`cents * 3` נשאר `int32` (מספר פייתון חלש ומתאים לטיפוס המערך), ולכן 3.6 מיליארד גולש וה-NumPy
+  כורכת אותו בשקט. ההמרה ל-`int64` לפני ההכפלה פותרת. שימו לב גם ל-`sum`: בסביבות של 32 ביט, כמו הדפדפן,
+  הסכום של `int32` מצטבר ב-`int32`, ולכן כותבים `dtype=np.int64` במפורש. בכסף גלישה היא כמעט תמיד באג
+  בשקט.'
+interviewer_checks: בודקים שהמועמד יודע שגלישת שלמים שקטה, ושהקידום נעשה לפני הפעולה ולא אחריה, ושהוא
+  מציין `dtype` במפורש בסכימה.
+lessons:
+- m36-l1
+verified: '2026-12-21'
+status: ready
