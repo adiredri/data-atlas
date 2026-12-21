@@ -1,0 +1,27 @@
+id: free-cash-flow
+en: Free cash flow
+he: תזרים מזומנים חופשי
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- FCF
+- free cash flow
+- תזרים חופשי
+short: המזומן שנשאר אחרי שהחברה שילמה את ההוצאות התפעוליות וההשקעות ההוניות. זה הכסף שאפשר לחלק לבעלים, להחזיר חוב או להשקיע בצמיחה.
+long: null
+lessons: []
+see:
+- cash-flow
+- capex-opex
+- discounted-cash-flow
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** (CFO) הציגה בישיבת ההנהלה תזרים חופשי של 3.1 מיליון ₪ אחרי 1.2 מיליון ₪ שהושקעו בפלטפורמת הנתונים. **אדיר** (CEO) שאל כמה מזה אפשר להוציא על רכישת סוכנות, והיא ענתה שהחצי כבר מיועד להחזר ההלוואה.'
+example_cast:
+- noa-shapira
+- adir

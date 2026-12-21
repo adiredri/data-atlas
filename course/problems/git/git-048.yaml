@@ -1,0 +1,60 @@
+id: git-048
+lang: git
+title_he: 'מיזוג ישר בלי קומיט מיזוג: ff-only אחרי rebase'
+difficulty: hard
+topics:
+- fast-forward
+- rebase
+interview: false
+roles:
+- engineer
+- platform
+- architect
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c feature
+  echo "x" > feature.py
+  git add feature.py
+  git commit -m "Add feature"
+  git switch main
+  echo "y" > main.py
+  git add main.py
+  git commit -m "Main update"
+prompt: 'מדיניות הצוות: `main` נשאר קו ישר, בלי קומיטי מיזוג. נסו `git merge --ff-only feature` על `main` (הוא ייכשל, כי `main` התקדם), ופתרו: אחרי הפעולה `main` צריך להכיל `Add feature` מעל `Main update`, בלי קומיט מיזוג, והענף `feature` נשאר.'
+hints:
+- הניחו את `feature` מעל `main` עם `rebase`.
+- חזרו ל-`main` ועשו `git merge --ff-only feature`.
+- בדקו `git log --graph --oneline`.
+solution: |
+  git switch feature
+  git rebase main
+  git switch main
+  git merge --ff-only feature
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Add feature
+  - Main update
+  - Start
+  hint_he: main צריך להיות קו ישר עם שלושת הקומיטים.
+- type: parents
+  ref: main
+  count: 1
+  hint_he: לא אמור להיות קומיט מיזוג.
+- type: branch_exists
+  name: feature
+  hint_he: feature צריך להישאר.
+- type: used
+  command: --ff-only
+  hint_he: צריך להשתמש ב-merge --ff-only.
+explanation: '`--ff-only` מסרב לייצר קומיט מיזוג ולכן הוא מכריח את המפתח לעדכן את הענף שלו קודם. זה מחזק את המשמעת של "הענף שלך מעודכן לפני מיזוג", ומשאיר היסטוריה שאפשר לקרוא כקו אחד.'
+lessons:
+- m56-l3
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,28 @@
+id: git-tree-object
+en: Git tree object
+he: אובייקט tree
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- tree object
+- tree
+- עץ ב-Git
+short: 'אובייקט שמייצג תיקייה: רשימה של שמות, מצבי קובץ ומזהים של blobs ושל עצים משנה. הוא שומר את השמות, ולכן שינוי שם של קובץ לא נוגע ב-blob שלו.'
+long: null
+lessons:
+- m56-l1
+see:
+- git-blob
+- git-object-model
+- commit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) הריץ `git cat-file -p HEAD^{tree}` כדי להבין למה התיקייה `infra/terraform` מופיעה בשורה אחת עם מזהה משלה. **ליאת בן־דוד** (ארכיטקטית נתונים) הוסיפה שכשאף קובץ בתיקייה לא השתנה, אותו מזהה חוזר בכל הקומיטים, ולכן Git מדלג עליה בהשוואה.'
+example_cast:
+- eitan-koren
+- liat-ben-david

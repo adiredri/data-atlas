@@ -1,0 +1,60 @@
+id: git-046
+lang: git
+title_he: 'תיקון חם: קומיט אחד לענף השחרור ותג מחתום'
+difficulty: medium
+topics:
+- cherry-pick
+- git-tag
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "ROUND = floor" > calc.py
+  git add calc.py
+  git commit -m "Start"
+  git tag v1.0
+  git branch release/1.0
+  echo "ROUND = half_up" > calc.py
+  git add calc.py
+  git commit -m "Fix rounding bug"
+  echo "GOLD = 1" > tiers.py
+  git add tiers.py
+  git commit -m "Add new tier"
+prompt: גרסה 1.0 כבר אצל הלקוחות (`release/1.0`, תג `v1.0`), והבאג בעיגול תוקן ב-`main` בקומיט `Fix rounding bug`. הקומיט שאחריו (`Add new tier`) עדיין לא מוכן. העבירו ל-`release/1.0` רק את התיקון, וסמנו אותו בתג מחתום (annotated) `v1.0.1` בהודעה `Hotfix rounding`.
+hints:
+- עברו ל-`release/1.0` ועשו `cherry-pick` של `main~1`.
+- 'תג מחתום: `git tag -a <שם> -m "הודעה"`.'
+- בדקו עם `git log --oneline --decorate`.
+solution: |
+  git switch release/1.0
+  git cherry-pick main~1
+  git tag -a v1.0.1 -m "Hotfix rounding"
+git_checks:
+- type: log
+  ref: release/1.0
+  messages:
+  - Fix rounding bug
+  - Start
+  hint_he: על release/1.0 צריך רק קומיט התיקון.
+- type: tag
+  name: v1.0.1
+  annotated: true
+  points_to: Fix rounding bug
+  hint_he: v1.0.1 צריך להיות תג מחתום על קומיט התיקון.
+- type: log
+  ref: main
+  messages:
+  - Add new tier
+  - Fix rounding bug
+  - Start
+  hint_he: main לא אמור להשתנות.
+explanation: תיקון חם נעשה קודם ב-main (כדי שלא יאבד) ואז מועתק לענף השחרור. תג מחתום שומר גם מי יצר אותו ומתי, ולכן הוא המועדף לגרסאות. אצלנו התיקון נכנס פעמיים, ו-Git יודע לחבר אותם כשהענפים ימוזגו בהמשך.
+lessons:
+- m56-l3
+verified: '2026-12-21'
+status: ready

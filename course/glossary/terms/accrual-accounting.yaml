@@ -1,0 +1,28 @@
+id: accrual-accounting
+en: Accrual accounting
+he: חשבונאות מצטברת
+kind: term
+domains:
+- finance
+tier: 1
+icon: null
+aliases:
+- accrual_accounting
+- accrual basis
+- חשבונאות מצטברת
+- בסיס מצטבר
+short: שיטה שרושמת הכנסה והוצאה כשהן נוצרות, לא כשהכסף עובר בפועל. ההפך מרישום לפי מזומן.
+long: null
+lessons: []
+see:
+- revenue-recognition
+- provision-accounting
+- cash-flow
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: עמלת פוליסה שנמכרה בדצמבר שייכת לדצמבר, גם אם הסוכן מקבל את הכסף בריצה של ינואר. **קרן חזן** (חשבת עמלות) רושמת בסוף החודש הפרשה של 310 אלף ₪ לעמלות שנצברו ולא שולמו, ו**אבי טל** (Controller) בודק אותה מול הטבלה `fact_commission_transactions` לפני הסגירה.
+example_cast:
+- keren-hazan
+- avi-tal

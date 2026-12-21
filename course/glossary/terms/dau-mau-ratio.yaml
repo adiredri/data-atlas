@@ -1,0 +1,28 @@
+id: dau-mau-ratio
+en: DAU to MAU ratio
+he: יחס משתמשים יומיים לחודשיים
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- dau_mau_ratio
+- DAU/MAU
+- יחס משתמשים יומיים לחודשיים
+- stickiness
+short: 'מספר המשתמשים הפעילים ביום חלקי המשתמשים הפעילים בחודש. מודד "דביקות": כמה מהמשתמשים חוזרים לעתים קרובות.'
+long: null
+lessons: []
+see:
+- adoption-rate
+- activation-rate
+- retention-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בפורטל הסוכנים 22% מהמשתמשים החודשיים נכנסים בכל יום, בעיקר ביום התשלום. **ברק יוסף** (Frontend Engineer) הראה שהיחס עולה כשהוסיפו התראה על עמלה חדשה, ו**מיכל רון** (Product Manager) החליטה להרחיב אותה.
+example_cast:
+- barak-yosef
+- michal-ron

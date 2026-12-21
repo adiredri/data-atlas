@@ -1,0 +1,27 @@
+id: vesting
+en: Vesting
+he: הבשלה (Vesting)
+kind: term
+domains:
+- funding
+tier: 2
+icon: null
+aliases:
+- vesting
+- הבשלה
+- הבשלה (Vesting)
+- vesting schedule
+short: התהליך שבו עובד או מייסד זוכה בהדרגה בזכויות במניות או באופציות שהוקצו לו, בדרך כלל לאורך ארבע שנים. מי שעוזב מוקדם מאבד את החלק שלא הבשיל.
+long: null
+lessons: []
+see:
+- cliff
+- equity-compensation
+- exercise-options
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הילה פרץ** (HR) פירטה למועמד שהחבילה כוללת 8,000 אופציות עם הבשלה של ארבע שנים וקליף של שנה: אחרי שנה מבשילה רבע מהחבילה, ואחר כך 1/48 בכל חודש. מי שעוזב לפני החודש ה-12 לא מקבל דבר.'
+example_cast:
+- hila-peretz

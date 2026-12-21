@@ -1,0 +1,29 @@
+id: conditional-access
+en: Conditional access
+he: גישה מותנית
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- conditional_access
+- Entra Conditional Access
+short: 'מדיניות ב-Microsoft Entra ID שמחליטה אם לאפשר, לחסום או לדרוש אימות נוסף לפי הקשר ההתחברות: מי המשתמש, מאיפה, מאיזה מכשיר ולאיזו אפליקציה. מחייבת רישוי מתאים.'
+long: null
+lessons:
+- m78-l2
+see:
+- azure-active-directory
+- mfa
+- zero-trust
+- single-sign-on
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יעל דיין** (CISO) קבעה שכל גישה לפורטל Azure מחוץ לרשת המשרד תדרוש אימות רב-שלבי. באותו שבוע **שגיא אמסלם** (Helpdesk) קיבל שלוש פניות ממי שנחסם בנסיעה, ו**חגית ניסים** (מנהלת IT) הוסיפה חריג מתועד לשני תפקידי תמיכה.'
+example_cast:
+- yael-dayan
+- sagi-amsalem
+- hagit-nissim

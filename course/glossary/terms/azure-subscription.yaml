@@ -1,0 +1,30 @@
+id: azure-subscription
+en: Azure subscription
+he: מנוי Azure
+kind: term
+domains:
+- cloud
+tier: 1
+icon: null
+aliases:
+- azure_subscription
+- subscription
+- מנוי
+short: יחידת החיוב, המכסות וההרשאות ב-Azure. כל משאב שייך למנוי אחד, וכל מנוי סומך על tenant אחד של Microsoft Entra ID. המקבילה המקורבת ב-AWS היא account, וב-GCP היא project.
+long: null
+lessons:
+- m78-l1
+see:
+- resource-group
+- management-group
+- landing-zone
+- finops
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירה הרבעונית **נועה שפירא** (CFO) ביקשה לדעת למה החשבונית של סביבת הלימוד מעורבבת עם ניסוי של מחלקה אחרת. **טלי רגב** (FinOps) הציעה מנוי נפרד לסביבת `dev`, ו**איתן קורן** (מהנדס פלטפורמה) עדכן את הסוד `AZURE_SUBSCRIPTION_ID` ב-GitHub כך שה-pipeline של התשתית יפרוס רק אליו.
+example_cast:
+- noa-shapira
+- tali-regev
+- eitan-koren

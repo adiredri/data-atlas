@@ -1,0 +1,56 @@
+id: git-057
+lang: git
+title_he: להחזיר ענף שנמחק לפני המיזוג
+difficulty: medium
+topics:
+- reflog
+- git-branch
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "v1" > app.py
+  git add app.py
+  git commit -m "Start"
+  git switch -c feature/rates
+  echo "x" > rates.py
+  git add rates.py
+  git commit -m "Add rates table"
+  echo "y" > cache.py
+  git add cache.py
+  git commit -m "Add rates cache"
+  git switch main
+  git branch -D feature/rates
+prompt: 'מחקתם בטעות עם `-D` את הענף `feature/rates`, והוא לא היה ממוזג: בו היו שני קומיטים (`Add rates table`, `Add rates cache`). החזירו אותו בשם `feature/rates` עם שני הקומיטים, ושמרו על `main` כמו שהוא.'
+hints:
+- מחיקת ענף לא מוחקת קומיטים. ה-reflog של HEAD זוכר איפה הייתם.
+- '`git reflog` מראה את `HEAD@{1}`: הקצה של הענף לפני שעברתם ל-main.'
+- 'הפקודה: `git branch feature/rates HEAD@{1}`.'
+solution: |
+  git branch feature/rates HEAD@{1}
+git_checks:
+- type: log
+  ref: feature/rates
+  messages:
+  - Add rates cache
+  - Add rates table
+  - Start
+  hint_he: הענף צריך להכיל את שני הקומיטים.
+- type: head_branch
+  name: main
+  hint_he: צריך להישאר על main.
+- type: log
+  ref: main
+  messages:
+  - Start
+  hint_he: main לא אמור להשתנות.
+explanation: 'ענף הוא שם. כל עוד הקומיט מוזכר ב-reflog (ברירת מחדל: עד 90 יום לקומיטים שהיו נגישים, 30 יום לאלה שכבר לא, לפי תיעוד Git), אפשר לשים עליו שם חדש. זו הסיבה שחשוב להחזיר מיד ולא לחכות.'
+lessons:
+- m56-l6
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,28 @@
+id: dso
+en: Days sales outstanding (DSO)
+he: ימי גבייה (DSO)
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- DSO
+- days sales outstanding
+- ימי גבייה
+- ימי לקוחות
+short: ממוצע הימים שלוקח לחברה לגבות כסף אחרי שביצעה מכירה. ככל שהמספר גדול יותר, כך הכסף נתקע זמן רב יותר אצל הלקוחות.
+long: null
+lessons: []
+see:
+- accounts-receivable
+- cash-conversion-cycle
+- bad-debt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ה-DSO של גביית הפרמיות עלה מ-48 ל-61 ימים. **קרן חזן** (חשבת עמלות) מצאה ש-9 סוכנויות מעכבות את העברת הכספים, ו**ירדן מור** (Customer Success) קיבלה רשימה לשיחות.
+example_cast:
+- keren-hazan
+- yarden-mor

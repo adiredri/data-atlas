@@ -46,6 +46,7 @@ github_checks:
   hint_he: 'ב-main אמור להיות קומיט אחד חדש: כותרת ה-PR עם מספרו.'
 explanation: 'שלוש שיטות מיזוג: `merge` שומר את כל הקומיטים ויוצר קומיט מיזוג, `rebase` מעתיק אותם אחד אחד בלי קומיט מיזוג, ו-`squash` דוחס הכול לקומיט אחד שהודעתו היא כותרת ה-PR. כשהקומיטים הם טיוטות ("WIP", "fix typo") squash שומר על היסטוריה קצרה וקריאה ב-main, והמחיר הוא שהפירוט של הענף אובד.'
 interviewer_checks: שאלו מתי כן להעדיף rebase או merge במקום squash, ומה קורה ל-bisect ול-blame אחרי squash של PR ענק.
-lessons: []
+lessons:
+- m55-l6
 verified: '2026-12-21'
 status: ready

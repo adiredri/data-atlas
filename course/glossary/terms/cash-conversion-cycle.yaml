@@ -1,0 +1,28 @@
+id: cash-conversion-cycle
+en: Cash conversion cycle
+he: מחזור המרת מזומנים
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- cash_conversion_cycle
+- CCC
+- מחזור המרת מזומנים
+short: מספר הימים שעוברים מהרגע שהחברה מוציאה כסף על פעילות ועד שהוא חוזר כמזומן מהלקוח. מחושב מימי מלאי, ימי גבייה פחות ימי אשראי ספקים.
+long: null
+lessons: []
+see:
+- dso
+- days-payable-outstanding
+- working-capital
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אבי טל** (Controller) חישב שמחזור ההמרה של התחום עומד על 47 ימים: גביית הפרמיות אורכת 62 יום, והתשלום לספקים 15 יום. **נועה שפירא** (CFO) ביקשה לבדוק עם **ניר בן־עמי** (Procurement) אם אפשר להאריך את האשראי לספקי הענן.'
+example_cast:
+- avi-tal
+- noa-shapira
+- nir-ben-ami

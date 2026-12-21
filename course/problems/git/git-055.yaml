@@ -1,0 +1,51 @@
+id: git-055
+lang: git
+title_he: 'gitattributes: קבצים גדולים, מחברות ושורות'
+difficulty: easy
+topics:
+- gitattributes
+- git-lfs
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "Commissions" > README.md
+  git add README.md
+  git commit -m "Start"
+prompt: 'הוסיפו קובץ `.gitattributes` בקומיט `Add gitattributes` עם שלושה כללים: קבצי `*.parquet` עוברים דרך Git LFS (`filter=lfs diff=lfs merge=lfs -text`), קבצי `*.ipynb` עוברים במסנן `nbstripout` (`filter=nbstripout`) כדי שפלט של מחברות לא ייכנס, וקבצי `*.sh` נשמרים תמיד עם סוף שורה של Unix (`text eol=lf`).'
+hints:
+- כל שורה היא תבנית ואחריה תכונות.
+- השתמשו ב-`printf` עם `\n` בין השורות, או ב-`echo` ו-`>>`.
+- אחר כך add ו-commit.
+solution: |
+  echo "*.parquet filter=lfs diff=lfs merge=lfs -text" > .gitattributes
+  echo "*.ipynb filter=nbstripout" >> .gitattributes
+  echo "*.sh text eol=lf" >> .gitattributes
+  git add .gitattributes
+  git commit -m "Add gitattributes"
+git_checks:
+- type: file
+  path: .gitattributes
+  at: head
+  contains:
+  - '*.parquet filter=lfs diff=lfs merge=lfs -text'
+  - '*.ipynb filter=nbstripout'
+  - '*.sh text eol=lf'
+  hint_he: חסר אחד מהכללים.
+- type: log
+  ref: main
+  messages:
+  - Add gitattributes
+  - Start
+  hint_he: צריך קומיט אחד חדש.
+explanation: '`.gitattributes` מגדיר איך Git מתייחס לקבצים לפי תבנית: מסננים (clean ו-smudge) שרצים בעת add ו-checkout, אופן ההשוואה, וסוף שורה. הקובץ נשמר בריפו ולכן חל על כל הצוות. המסנן עצמו (`lfs`, `nbstripout`) חייב להיות מותקן אצל כל אחד.'
+lessons:
+- m56-l4
+- m56-l5
+verified: '2026-12-21'
+status: ready
