@@ -151,7 +151,7 @@ function compareOptions(raw: RawProblem): CompareOptions {
 export function problemNumber(id: string): number {
   const m = /-(\d+)$/.exec(id);
   const n = m ? Number(m[1]) : 0;
-  return id.startsWith('github-') ? 100 + n : id.startsWith('term-') ? 200 + n : n;
+  return n + (id.startsWith('github-') ? 100 : id.startsWith('term-') ? 200 : 0);
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
