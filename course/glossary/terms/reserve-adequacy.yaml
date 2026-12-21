@@ -13,7 +13,8 @@ aliases:
 - reserve adequacy test
 short: בדיקה אם הרזרבות שהפרישה המבטחת מספיקות לכסות את ההתחייבויות העתידיות שלה לתביעות. האקטואר נותן עליה חוות דעת.
 long: null
-lessons: []
+lessons:
+- m19-l7
 see:
 - technical-reserves
 - ibnr

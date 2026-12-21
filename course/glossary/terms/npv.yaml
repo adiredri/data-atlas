@@ -13,7 +13,8 @@ aliases:
 - ערך נוכחי נקי (NPV)
 short: סכום תזרימי המזומנים העתידיים של פרויקט אחרי היוון לערך של היום, פחות ההשקעה הראשונית. חיובי אומר שהפרויקט יוצר ערך מעבר לתשואה הנדרשת.
 long: null
-lessons: []
+lessons:
+- m66-l6
 see:
 - discounted-cash-flow
 - time-value-of-money

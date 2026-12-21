@@ -12,7 +12,8 @@ aliases:
 - cost to serve
 short: 'כל העלויות הישירות והעקיפות שנדרשות כדי לשרת לקוח או מגזר: תמיכה, עיבוד, ענן, ניהול. שונה בין לקוחות גם כשהם משלמים אותו מחיר.'
 long: null
-lessons: []
+lessons:
+- m66-l3
 see:
 - activity-based-costing
 - marginal-cost

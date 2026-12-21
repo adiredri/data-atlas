@@ -12,7 +12,8 @@ aliases:
 - statement of financial position
 short: דוח שמציג בנקודת זמן אחת מה יש לחברה (נכסים), מה היא חייבת (התחייבויות) ומה שייך לבעלים (הון עצמי). נכסים שווים תמיד להתחייבויות ועוד הון עצמי.
 long: null
-lessons: []
+lessons:
+- m66-l2
 see:
 - profit-and-loss
 - cash-flow

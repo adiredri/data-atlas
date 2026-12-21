@@ -12,7 +12,8 @@ aliases:
 - intercompany pricing
 short: המחיר שבו יחידה בארגון מוכרת שירות או מוצר ליחידה אחרת באותו ארגון. קובע איך הרווח מתחלק בין היחידות ומה העלות שכל אחת מדווחת.
 long: null
-lessons: []
+lessons:
+- m66-l7
 see:
 - showback-chargeback
 - cost-center

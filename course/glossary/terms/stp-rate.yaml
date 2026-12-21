@@ -15,7 +15,8 @@ aliases:
 - straight through processing rate
 short: אחוז העסקאות או התביעות שמעובדות מתחילתן ועד סופן בלי התערבות ידנית. מדד לאוטומציה ולאיכות הנתונים.
 long: null
-lessons: []
+lessons:
+- m19-l8
 see:
 - cost-per-claim
 - data-quality

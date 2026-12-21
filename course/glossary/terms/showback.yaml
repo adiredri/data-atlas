@@ -1,0 +1,25 @@
+id: showback
+en: Showback
+he: הצגת עלות (Showback)
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases: []
+short: דיווח של עלות השימוש לכל צוות או מוצר בלי לחייב אותו בפועל. צעד ראשון לפני חיוב פנימי (chargeback), ודורש תיוג עקבי של משאבים.
+long: null
+lessons:
+- m66-l4
+see:
+- finops
+- cost-to-serve
+- budget-vs-actual
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**טלי רגב** (FinOps) שלחה לכל צוות דוח חודשי של עלות הענן לפי התגית `domain`, בלי חיוב. **רותם אשכנזי** (FP&A) ציינה בישיבת הסטיות שצוות אחד אחראי ל-60 אחוז מהעלייה, והצוות הוריד שימוש לפני שנדרש חיוב.'
+example_cast:
+- tali-regev
+- rotem-ashkenazi

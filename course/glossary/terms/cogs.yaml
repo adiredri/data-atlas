@@ -13,7 +13,8 @@ aliases:
 - cost of sales
 short: 'העלויות הישירות של מה שנמכר: חומרים, ייצור או מתן השירות. ההכנסות פחות עלות המכר נותנות את הרווח הגולמי.'
 long: null
-lessons: []
+lessons:
+- m66-l1
 see:
 - gross-margin
 - profit-and-loss
