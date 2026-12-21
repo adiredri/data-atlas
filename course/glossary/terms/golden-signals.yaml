@@ -1,0 +1,27 @@
+id: golden-signals
+en: Four golden signals
+he: ארבעת האותות הזהובים
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- golden signals
+- four golden signals
+- 4 golden signals
+- golden_signals
+- latency traffic errors saturation
+short: 'ארבעה מדדים שמספיקים כדי להתחיל לנטר שירות: latency (זמן תגובה), traffic (עומס), errors (שגיאות) ו-saturation (מידת הצפיפות של המשאבים). המונח מגיע מספר ה-SRE של גוגל.'
+long: library/golden-signals.md
+lessons:
+- m80-l3
+see:
+- sli
+- slo
+- alerting
+- symptom-based-alerting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

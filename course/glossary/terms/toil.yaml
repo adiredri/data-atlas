@@ -1,0 +1,27 @@
+id: toil
+en: Toil
+he: עבודת Toil
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- toil work
+- operational toil
+- עבודה שוחקת
+- toil_work
+short: עבודה תפעולית ידנית וחוזרת שאפשר להפוך לאוטומטית, שאין לה ערך מתמשך וגדלה ביחס ישר לגודל השירות. ב-SRE שואפים להגביל אותה, ולא רק לסבול אותה.
+long: library/toil.md
+lessons:
+- m80-l6
+see:
+- sre
+- runbook
+- on-call
+- devops-sre
+- capacity-planning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

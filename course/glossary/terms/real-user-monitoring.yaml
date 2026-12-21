@@ -1,0 +1,27 @@
+id: real-user-monitoring
+en: Real user monitoring (RUM)
+he: ניטור משתמשים אמיתיים
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- RUM
+- real user monitoring
+- real_user_monitoring
+- ניטור משתמשים
+- client-side monitoring
+short: 'איסוף מדדים ישירות מהדפדפן או מהאפליקציה של משתמשים אמיתיים: זמני טעינה, שגיאות וחוויה. מראה מה באמת קורה במכשירים וברשתות שלא תכננו אליהם.'
+long: library/real-user-monitoring.md
+lessons:
+- m80-l3
+see:
+- synthetic-monitoring
+- application-performance-monitoring
+- sli
+- golden-signals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

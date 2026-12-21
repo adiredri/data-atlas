@@ -1,0 +1,29 @@
+id: trace-sampling
+en: Trace sampling
+he: דגימת traces
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- trace_sampling
+- head sampling
+- tail sampling
+- tail-based sampling
+- head-based sampling
+- דגימת מעקב
+short: שמירה של חלק מה-traces בלבד כדי להוריד עלות. דגימת ראש מחליטה בתחילת הבקשה, ודגימת זנב מחליטה אחרי שהיא נגמרה ויכולה לשמור את כל הבקשות האיטיות והכושלות.
+long: library/trace-sampling.md
+lessons:
+- m80-l2
+see:
+- distributed-tracing
+- sampling
+- otel-collector
+- context-propagation
+- trace-span
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

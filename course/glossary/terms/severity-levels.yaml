@@ -1,0 +1,30 @@
+id: severity-levels
+en: Incident severity levels
+he: רמות חומרה של אירוע
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- severity
+- SEV1
+- SEV2
+- sev levels
+- severity_levels
+- incident severity
+- P1 P2 P3
+short: סולם קבוע מראש (למשל SEV1 עד SEV4) שמגדיר כמה חמור אירוע לפי ההשפעה על משתמשים ועל העסק. החומרה קובעת מי מוזעק, באיזה קצב מעדכנים והאם כותבים תחקיר.
+long: library/severity-levels.md
+lessons:
+- m80-l4
+see:
+- incident
+- escalation-policy
+- incident-commander
+- status-page
+- postmortem
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,29 @@
+id: synthetic-monitoring
+en: Synthetic monitoring
+he: ניטור סינתטי
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- synthetic monitoring
+- synthetic checks
+- synthetic probes
+- synthetic_monitoring
+- בדיקות סינתטיות
+- canary check
+short: בדיקה מתוזמנת שמדמה פעולה של משתמש ומודדת אם היא עובדת ובכמה זמן, גם כשאין משתמשים אמיתיים. מגלה תקלה לפני שמישהו נתקל בה.
+long: library/synthetic-monitoring.md
+lessons:
+- m80-l3
+see:
+- real-user-monitoring
+- sli
+- health-check
+- alerting
+- data-freshness
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

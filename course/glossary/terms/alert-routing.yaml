@@ -1,0 +1,28 @@
+id: alert-routing
+en: Alert routing
+he: ניתוב התראות
+kind: term
+domains:
+- devops
+- operations
+tier: 2
+icon: null
+aliases:
+- alert_routing
+- alert routes
+- notification routing
+- ניתוב אזעקות
+short: 'הכללים שמחליטים לאן כל התראה הולכת: למי, באיזה ערוץ (זימון בטלפון, כרטיס, הודעה) ובאיזה עדיפות. כוללים קיבוץ, השתקה ובלימה של התראות כפולות.'
+long: library/alert-routing.md
+lessons:
+- m80-l3
+see:
+- alerting
+- alert-fatigue
+- escalation-policy
+- symptom-based-alerting
+- on-call
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

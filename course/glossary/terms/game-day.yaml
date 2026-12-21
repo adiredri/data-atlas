@@ -1,0 +1,29 @@
+id: game-day
+en: Game day
+he: יום תרגול כשלים
+kind: term
+domains:
+- operations
+- devops
+tier: 3
+icon: null
+aliases:
+- game_day
+- gameday
+- failure drill
+- disaster recovery drill
+- תרגיל כשל
+short: תרגיל מתוכנן שבו הצוות מדמה תקלה אמיתית (או מזריק אותה), עובד לפי runbook ומתעד מה עבד. מטרתו ללמוד לפני התקלה האמיתית ולמצוא חורים במסמכים ובהתראות.
+long: library/game-day.md
+lessons:
+- m80-l5
+see:
+- chaos-engineering
+- runbook
+- incident-commander
+- postmortem
+- on-call
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

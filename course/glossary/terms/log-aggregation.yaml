@@ -1,0 +1,28 @@
+id: log-aggregation
+en: Log aggregation
+he: איסוף לוגים מרוכז
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- log aggregator
+- centralized logging
+- log_aggregation
+- לוגים מרכזיים
+- log management
+short: איסוף לוגים מכל המכונות והשירותים למקום אחד שאפשר לחפש בו. בלי זה, בתקלה מחפשים בשרת אחרי שרת, ולוגים של מכונות זמניות נעלמים איתן.
+long: library/log-aggregation.md
+lessons:
+- m80-l1
+see:
+- logging
+- structured-logging
+- log-level
+- otel-collector
+- observability-logs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
