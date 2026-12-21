@@ -1,0 +1,33 @@
+id: swimlane-diagram
+en: Swimlane diagram
+he: תרשים נתיבי שחייה
+kind: term
+domains:
+- modeling
+- business
+tier: 3
+icon: null
+aliases:
+- swimlane
+- swimlanes
+- swim lane diagram
+- נתיבי שחייה
+short: תרשים תהליך שמחלק את הזרימה לנתיבים לפי תפקיד או מחלקה, כך שרואים מי אחראי על כל שלב ואיפה העבודה עוברת מיד ליד. ב-BPMN הנתיבים הם חלק מהתקן.
+long: null
+lessons:
+- m69-l2
+see:
+- bpmn
+- activity-diagram
+- as-is-to-be
+- raci
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יובל נבון** (אנליסט עסקי) שרטט את סגירת החודש בנתיבים: חשבת עמלות, בקר, סמנכ"לית כספים ומהנדס נתונים. בנתיב של **מתן ברק** (מהנדס נתונים) הופיע חץ אחד בלבד, והוא נכנס רק כשמשהו נשבר. **אבי טל** (בקר) ראה לראשונה שהקובץ עובר בין הנתיבים שלו ושל **קרן חזן** (חשבת עמלות) שלוש פעמים במייל, ובסקירה הוחלט להחליף את ההשוואה הידנית בדוח אוטומטי.'
+example_cast:
+- yuval-navon
+- matan-barak
+- avi-tal
+- keren-hazan

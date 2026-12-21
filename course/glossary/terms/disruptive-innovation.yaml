@@ -1,0 +1,26 @@
+id: disruptive-innovation
+en: Disruptive innovation
+he: חדשנות משבשת
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- חדשנות משבשת
+- Disruption
+short: חדשנות של מתחרה קטן שמתחיל בשוק שנראה לא רווחי עם מוצר פשוט וזול, ובהדרגה מעלה איכות ודוחק את המובילים. כריסטנסן הגדיר את המושג.
+long: null
+lessons: []
+see:
+- blue-ocean-strategy
+- first-mover-advantage
+- scenario-planning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אסף ברוך** (מנהל חדשנות ראשי) הראה בסדנה סטארט-אפ שמוכר ביטוח לפי שימוש, בלי סוכן, בחוויה פשוטה. **חיים אוחיון** (סמנכ"ל סוכנויות והפצה) זיהה שזו חדשנות משבשת למודל העמלות, והציע לבחון ערוץ דיגיטלי משלים.'
+example_cast:
+- asaf-baruch
+- haim-ohayon

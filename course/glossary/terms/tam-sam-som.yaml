@@ -1,0 +1,28 @@
+id: tam-sam-som
+en: TAM, SAM and SOM
+he: שוק פוטנציאלי, זמין ובר השגה
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- TAM
+- SAM
+- SOM
+- גודל שוק
+short: 'שלוש רמות להערכת גודל שוק: כלל הביקוש האפשרי (TAM), החלק שאפשר להגיע אליו עם המוצר והערוצים (SAM), והחלק שאפשר להשיג בפועל בטווח הקרוב (SOM).'
+long: null
+lessons: []
+see:
+- market-share
+- growth-strategy
+- value-proposition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יניב רוזנטל** (סמנכ"ל פיתוח תאגידי) הציג בישיבת הנהלה הערכת שוק לכניסה לתחום ביטוח עסקים קטנים. ה-TAM גדול, אבל ה-SAM מצומצם למי שנמכר דרך סוכנויות שכבר עובדות איתנו, וה-SOM שנתי צנוע של כמה מאות פוליסות. **נועה שפירא** (CFO) בנתה את התקציב על ה-SOM.'
+example_cast:
+- yaniv-rosenthal
+- noa-shapira

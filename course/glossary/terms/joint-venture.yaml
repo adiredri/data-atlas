@@ -1,0 +1,26 @@
+id: joint-venture
+en: Joint venture
+he: מיזם משותף
+kind: term
+domains:
+- strategy
+tier: 3
+icon: null
+aliases:
+- מיזם משותף
+- JV
+short: ישות או שיתוף פעולה שבו שתי חברות או יותר חולקות השקעה, שליטה, סיכון ורווחים בפרויקט מוגדר, בלי להתמזג.
+long: null
+lessons: []
+see:
+- strategic-partnership
+- m-and-a
+- divestiture
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**יניב רוזנטל** (סמנכ"ל פיתוח תאגידי) הציג הקמת מיזם משותף עם חברת טכנולוגיה לפיתוח ביטוח לפי שימוש. כל צד מחזיק 50%, **רונן שחר** (היועץ המשפטי) מנסח את הסכם בעלי המניות, ובעלות על הנתונים היא הסעיף הבעייתי ביותר.'
+example_cast:
+- yaniv-rosenthal
+- ronen-shachar

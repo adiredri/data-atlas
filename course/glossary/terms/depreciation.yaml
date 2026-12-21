@@ -11,7 +11,8 @@ aliases:
 - depreciation expense
 short: פריסת עלות נכס מוחשי (שרתים, ציוד, רכב) לאורך חייו השימושיים, כך שכל שנה נושאת חלק מההוצאה. לא תזרים מזומנים, רק רישום חשבונאי.
 long: null
-lessons: []
+lessons:
+- m66-l2
 see:
 - amortization
 - capex-opex

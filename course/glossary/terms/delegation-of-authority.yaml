@@ -1,0 +1,28 @@
+id: delegation-of-authority
+en: Delegation of authority
+he: האצלת סמכויות
+kind: term
+domains:
+- corporate-governance
+tier: 2
+icon: null
+aliases:
+- DoA
+- האצלת סמכויות
+- טבלת סמכויות
+short: 'מסמך שמגדיר מי רשאי לאשר מה ועד איזה סכום: הוצאות, חוזים, החלטות. מבטיח שהחלטות בסיכון גבוה מקבלות רמת אישור מתאימה.'
+long: null
+lessons: []
+see:
+- segregation-of-duties
+- internal-control
+- raci
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: לפי טבלת הסמכויות, **שלומי דהן** (מנהל רכש ראשי) מאשר חוזה ספק עד 200 אלף שקלים, מעל זה נדרשת **נועה שפירא** (CFO), ומעל מיליון הדירקטוריון. **ניר בן־עמי** (רכש) בדק זאת לפני חתימה על רישיון חדש.
+example_cast:
+- shlomi-dahan
+- noa-shapira
+- nir-ben-ami

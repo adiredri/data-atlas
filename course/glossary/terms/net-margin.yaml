@@ -13,7 +13,8 @@ aliases:
 - מרווח רווח נקי
 short: הרווח הנקי, אחרי כל ההוצאות, הריבית והמסים, כאחוז מההכנסות.
 long: null
-lessons: []
+lessons:
+- m66-l1
 see:
 - operating-margin
 - profit-and-loss

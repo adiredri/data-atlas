@@ -1,0 +1,24 @@
+id: pnl-owner
+en: P&L owner
+he: אחראי רווח והפסד
+kind: role
+domains:
+- executive-roles
+tier: 2
+icon: null
+aliases:
+- P&L owner
+- profit and loss owner
+short: בעל תפקיד שאחראי על הכנסות, הוצאות ורווחיות של יחידה, ונמדד לפי התוצאה הכספית שלה.
+long: null
+lessons: []
+see:
+- general-manager
+- business-unit-head
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** ביקשה מכל בעל P&L להציג בסקירה החודשית פער מהתקציב. מנהל קו הבריאות הסביר שהחריגה נובעת מעמלות חד-פעמיות, והצוות בדק זאת ב-`agent_commission_summary`.'
+example_cast:
+- noa-shapira

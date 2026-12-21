@@ -1,0 +1,22 @@
+id: value-based-pricing
+en: Value-based pricing
+he: תמחור מבוסס ערך
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases: []
+short: תמחור לפי הערך שהלקוח מקבל מהמוצר ולא לפי העלות לספק.
+long: null
+lessons: []
+see:
+- pricing-strategy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**סיוון עמר** (Account executive) הציגה לסוכנות גדולה שדוח העמלות החדש חוסך להם 20 שעות עבודה בחודש. על סמך זה קבעה מחיר גבוה ממה שהעלות שלנו דורשת, וה-CFO אישרה.'
+example_cast:
+- sivan-amar
+- noa-shapira

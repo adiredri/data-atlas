@@ -12,7 +12,8 @@ aliases:
 - customer churn rate
 short: אחוז הלקוחות (או ההכנסה) שנעלמו בתקופה מסוימת מתוך אלה שהיו בתחילתה. הפך ל-1 פחות שימור.
 long: null
-lessons: []
+lessons:
+- m66-l3
 see:
 - churn
 - logo-churn

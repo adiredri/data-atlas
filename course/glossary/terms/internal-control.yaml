@@ -1,0 +1,27 @@
+id: internal-control
+en: Internal control
+he: בקרה פנימית
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- בקרה פנימית
+- Internal controls
+short: מערך תהליכים, בדיקות ואישורים שמטרתו להבטיח דיווח אמין, עמידה בחוק, והגנה על נכסים. כל בקרה מנוסחת עם בעלים ותדירות.
+long: null
+lessons: []
+see:
+- coso
+- control-self-assessment
+- segregation-of-duties
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**נועה שפירא** (CFO) הגדירה שתשלום עמלה מעל 50 אלף שקלים דורש אישור שני. **קרן חזן** (חשבת עמלות) מכינה, **אבי טל** (חשב) מאשר, והמערכת מונעת מאדם אחד לעשות שניהם.'
+example_cast:
+- noa-shapira
+- keren-hazan
+- avi-tal

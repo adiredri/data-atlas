@@ -1,0 +1,26 @@
+id: tone-at-the-top
+en: Tone at the top
+he: הטון מלמעלה
+kind: term
+domains:
+- corporate-governance
+tier: 1
+icon: null
+aliases:
+- הטון מלמעלה
+- Tone at the top
+short: התרבות והערכים שמנהיגים משדרים בהתנהגות היומיומית שלהם, ולא רק במסמכים. קובעים בפועל מה מקובל בארגון.
+long: null
+lessons: []
+see:
+- code-of-conduct
+- ethics-hotline
+- vision-and-mission
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אדיר** (מנכ"ל) עצר את המשלוח של דוח עמלות ביום חג כי ידע על שגיאה קטנה, אף על פי שהלחץ היה גדול. **אילנה בלום** (קצינת ציות ראשית) הציגה את המקרה בהכשרה כדוגמה לטון מלמעלה.'
+example_cast:
+- adir
+- ilana-blum

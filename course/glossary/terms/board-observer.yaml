@@ -1,0 +1,22 @@
+id: board-observer
+en: Board observer
+he: משקיף בדירקטוריון
+kind: role
+domains:
+- executive-roles
+tier: 3
+icon: null
+aliases: []
+short: אדם שמשתתף בישיבות דירקטוריון ושומע, אך אין לו זכות הצבעה, לרוב מטעם משקיע.
+long: null
+lessons: []
+see:
+- board-of-directors
+- non-executive-director
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: משקיע מוביל בסבב הגיוס קיבל מקום של משקיף בדירקטוריון. הוא קיבל את חומרי **board pack** מ-**אדיר** ויכול היה לשאול אבל לא להצביע.
+example_cast:
+- adir

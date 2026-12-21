@@ -1,0 +1,26 @@
+id: pareto-analysis
+en: Pareto analysis
+he: ניתוח פארטו
+kind: term
+domains:
+- operations
+tier: 2
+icon: null
+aliases:
+- Pareto
+- כלל 80/20
+- פארטו
+short: עיקרון שלפיו מיעוט הגורמים, בערך 20%, אחראי לרוב התוצאות, בערך 80%. משמש לתעדוף הבעיות הכבדות ביותר.
+long: null
+lessons: []
+see:
+- six-sigma
+- fishbone-diagram
+- root-cause-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שני אזולאי** (דאטה סטיוארד) מיינה את בעיות איכות הנתונים של חודש. שלושה סוגי שגיאות מתוך 14 ייצרו 78% מהרשומות ב-`silver/_quarantine/payments`, ולכן הצוות טיפל בהן קודם.'
+example_cast:
+- shani-azulay

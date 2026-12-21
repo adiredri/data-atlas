@@ -1,0 +1,22 @@
+id: servant-leadership
+en: Servant leadership
+he: מנהיגות משרתת
+kind: term
+domains:
+- leadership
+tier: 3
+icon: null
+aliases: []
+short: סגנון ניהול שבו המנהל רואה את תפקידו בהסרת חסמים מהצוות ובפיתוחו, ולא בהוראות מלמעלה.
+long: null
+lessons: []
+see:
+- retrospective
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עינב להב** (Scrum master) פתחה את הרטרו בשאלה מה חוסם את הצוות, ובמקום לתת פתרון הלכה לדבר עם **איתן קורן** (מהנדס פלטפורמה) כדי לקבל הרשאות ל-workspace. עד הסטנד-אפ הבא ה-ticket נסגר, והצוות הבין שהחסמים הם התפקיד שלה.'
+example_cast:
+- einav-lahav
+- eitan-koren

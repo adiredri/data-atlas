@@ -1,0 +1,26 @@
+id: core-competency
+en: Core competency
+he: יכולת ליבה
+kind: term
+domains:
+- strategy
+tier: 2
+icon: null
+aliases:
+- יכולת ליבה
+- Core competence
+short: היכולת המיוחדת של הארגון שמעניקה ערך ללקוחות ואינה קלה להעתקה, ולכן שווה להשקיע בה ולא להוציא אותה החוצה.
+long: null
+lessons: []
+see:
+- build-buy-partner
+- outsourcing
+- competitive-moat
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**שרון בן־נון** (מנהלת אסטרטגיה ראשית) טענה בישיבת build-buy-partner שחישוב העמלות הוא יכולת ליבה ולא יוצאים עליו למיקור חוץ, בעוד שתפעול תחנות העבודה כן. **חגית ניסים** (מנהלת IT) הסכימה והציגה הצעה למיקור חוץ של התחזוקה.'
+example_cast:
+- sharon-ben-nun
+- hagit-nissim

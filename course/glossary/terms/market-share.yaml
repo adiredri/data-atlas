@@ -1,0 +1,26 @@
+id: market-share
+en: Market share
+he: נתח שוק
+kind: term
+domains:
+- strategy
+tier: 1
+icon: null
+aliases:
+- נתח שוק
+- Market share %
+short: החלק היחסי של חברה מסך המכירות בשוק. מחושב כאחוז ממחזור השוק ומשמש להשוואה למתחרים ולמעקב אחר מגמה.
+long: null
+lessons: []
+see:
+- tam-sam-som
+- market-positioning
+- bcg-matrix
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אבירם נחמיאס** (סמנכ"ל מכירות) דיווח בסקירה הרבעונית שנתח השוק בביטוח דירות עלה מ-7.1% ל-7.4%. **רותם אשכנזי** (FP&A) הבהירה שהמספר מבוסס על נתוני רגולטור מעודכנים לרבעון הקודם, ולכן אי אפשר להשוות אותו ליום הנוכחי.'
+example_cast:
+- aviram-nehemias
+- rotem-ashkenazi

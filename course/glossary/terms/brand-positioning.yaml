@@ -1,0 +1,24 @@
+id: brand-positioning
+en: Brand positioning
+he: מיצוב מותג
+kind: term
+domains:
+- go-to-market
+tier: 2
+icon: null
+aliases:
+- positioning
+short: המקום שהמותג תופס בתודעת הלקוח ביחס למתחרים, והמסר שמבדיל אותו.
+long: null
+lessons: []
+see:
+- market-segmentation
+- competitive-battlecard
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אורן סבג** ו-**אמיר חדד** החליטו למצב את הפורטל כ"המקום שבו סוכן יודע מה יקבל ולמה", ולא ככלי חשבונאות. כל חומר שיווקי נבדק מול המשפט הזה.'
+example_cast:
+- oren-sabag
+- amir-haddad

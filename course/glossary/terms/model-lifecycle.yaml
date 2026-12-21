@@ -1,0 +1,30 @@
+id: model-lifecycle
+en: Model lifecycle
+he: מחזור חיי מודל
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- ML lifecycle
+- model life cycle
+- מחזור חיי ML
+short: 'השלבים שעובר מודל מהצורך ועד הפרישה: ניסוח הבעיה, נתונים, ניסוי, אימות, רישום, פריסה, ניטור, אימון מחדש והוצאה משימוש. החלק הארוך והיקר הוא אחרי הפריסה, ולכן בעלים וחוזה נקבעים עוד לפני האימון.'
+long: null
+lessons:
+- m71-l1
+see:
+- mlops
+- model-registry
+- model-drift
+- experiment-tracking
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: במסמך הבעלות של ציון הסיכון כתוב ש-**דנה מזרחי** (מדענית נתונים) אחראית על ניסוי ואימות, **שי כהן** (מהנדס ML) על פריסה וניטור, ו-**עידו מלכה** (ראש תחום הדאטה) על ההחלטה להוציא משימוש. בסקירה הרבעונית התגלה מודל ישן שעדיין רץ כל לילה בלי ששום דוח קורא אותו, והוא הוצא משימוש.
+example_cast:
+- dana-mizrahi
+- shai-cohen
+- ido-malka

@@ -13,7 +13,8 @@ aliases:
 - age-to-age factor
 short: היחס בין סך התביעות המצטבר בגיל התפתחות אחד לסך בגיל הקודם לו, באותה שנת אירוע. מכפילים בו כדי לחזות כמה תביעות עוד יתווספו.
 long: null
-lessons: []
+lessons:
+- m19-l7
 see:
 - chain-ladder
 - loss-triangle

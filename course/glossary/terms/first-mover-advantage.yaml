@@ -1,0 +1,26 @@
+id: first-mover-advantage
+en: First-mover advantage
+he: יתרון הראשון בשוק
+kind: term
+domains:
+- strategy
+tier: 3
+icon: null
+aliases:
+- יתרון הראשון
+- First mover
+short: 'היתרון שמקבל מי שנכנס ראשון לשוק: נתח, מותג ועלויות מעבר. לא תמיד מחזיק, ולפעמים הנכנס השני לומד מטעויות הראשון.'
+long: null
+lessons: []
+see:
+- switching-costs
+- network-effects
+- market-share
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**אמיר חדד** (סמנכ"ל מוצר) טען שהחברה צריכה להשיק ראשונה תשלום עמלות מיידי, כי סוכנים שירגילו אליו לא יעברו. **שרון בן־נון** (מנהלת אסטרטגיה ראשית) הזכירה שמתחרה שיעתיק ויגיע שני יוכל להישען על הלקחים.'
+example_cast:
+- amir-haddad
+- sharon-ben-nun
