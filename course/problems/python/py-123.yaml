@@ -1,0 +1,63 @@
+id: py-123
+lang: python
+engine: spark
+title_he: סוכנים בלי אף תשלום עם left_anti
+difficulty: medium
+topics:
+- anti-join
+- join
+- broadcast-join
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  agents = spark.createDataFrame(
+      [("A-100", "Dana", "North"), ("A-200", "Yossi", "South"), ("A-300", "Noa", "North"), ("A-400", "Eli", None)],
+      "agent_id string, name string, region string",
+  )
+  payments = spark.createDataFrame(
+      [("A-100", 500.0), ("A-100", 120.0), ("A-300", 75.5)],
+      "agent_id string, amount double",
+  )
+starter: |
+  from pyspark.sql import functions as F
+
+  # agents ו-payments מוגדרים כבר
+  result = agents
+prompt: 'מצאו את הסוכנים שלא קיבלו **אף תשלום**: סוכנים מ-`agents` שה-`agent_id` שלהם לא מופיע ב-`payments`.
+  החזירו את `agent_id`, `name`, `region`. טבלת `payments` קטנה מאוד, ולכן הרמז הטבעי ל-Spark הוא לשדר
+  אותה (broadcast) לכל המשימות.'
+hints:
+- join עם how="left_anti" מחזיר שורות מהטבלה השמאלית שאין להן התאמה בטבלה הימנית, וגם לא מוסיף עמודות
+  מהימנית.
+- אפשר לעטוף את הטבלה הקטנה ב-F.broadcast(payments) בתוך ה-join. זה רמז לאופטימייזר, התוצאה זהה.
+- 'שימו לב ש-region של A-400 הוא null, והוא צריך להישאר null בתוצאה (אל תמלאו אותו).'
+solution: |
+  from pyspark.sql import functions as F
+
+  result = agents.join(F.broadcast(payments), "agent_id", "left_anti").select("agent_id", "name", "region")
+expected:
+  columns:
+  - agent_id
+  - name
+  - region
+  rows:
+  - - A-200
+    - Yossi
+    - South
+  - - A-400
+    - Eli
+    - null
+compare:
+  mode: unordered
+diagnostics: []
+explanation: '`left_anti` הוא ה-NOT EXISTS של Spark: שורות משמאל בלי התאמה מימין. הוא בטוח מול null (בניגוד
+  ל-`NOT IN`). `broadcast` הוא רק רמז: הוא משנה את תכנית הביצוע (מ-SortMergeJoin ל-BroadcastHashJoin,
+  בלי shuffle של הטבלה הגדולה) ולא את התוצאה, ולכן הבדיקה כאן היא על התוצאה בלבד.'
+spark_note: 'בסימולציה אפשר לבדוק את ההבדל בין שתי התכניות עם `explain()`: היא מדומה לפי צורת השאילתה
+  (בלי אופטימייזר אמיתי), אבל שמות האופרטורים זהים לאלה של Spark.'
+lessons:
+- m34-l4
+verified: '2026-12-21'
+status: ready

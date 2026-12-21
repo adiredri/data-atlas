@@ -11,7 +11,8 @@ aliases:
 - מדד סיכון
 short: מדד שמתריע שסיכון מתגבר לפני שהוא מתממש, עם ספי אזהרה. נבדל ממדד ביצוע כי הוא מסתכל קדימה.
 long: null
-lessons: []
+lessons:
+- m68-l4
 see:
 - risk-appetite
 - risk-tolerance

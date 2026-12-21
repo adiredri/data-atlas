@@ -11,7 +11,8 @@ aliases:
 - Blue Ocean
 short: גישה שמחפשת שוק חדש ללא תחרות במקום להילחם על שוק קיים ("אוקיינוס אדום"), על ידי שינוי יחס העלות והערך שמציעים ללקוח.
 long: null
-lessons: []
+lessons:
+- m67-l3
 see:
 - differentiation-strategy
 - disruptive-innovation

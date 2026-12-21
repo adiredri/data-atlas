@@ -37,4 +37,30 @@ describe('PythonEngine', () => {
     await self.ready();
     expect(sent[0]).toEqual({ op: 'init', payload: { indexURL: 'http://h/engines/pyodide/' } });
   });
+
+  it('passes the spark flag to prepare and run, and prefetches it with ready({ spark: true })', async () => {
+    const sent: { op: string; payload: Record<string, unknown> }[] = [];
+    const w: WorkerLike = {
+      onmessage: null,
+      onerror: null,
+      terminate: () => undefined,
+      postMessage: (m) => {
+        const { id, op, payload } = m as { id: number; op: string; payload: Record<string, unknown> };
+        sent.push({ op, payload });
+        const value = op === 'run' ? { stdout: '', stderr: '', result: null, table: null, error: null, ms: 1 } : { ok: true };
+        queueMicrotask(() => w.onmessage?.({ data: { id, ok: true, value } }));
+      },
+    };
+    const engine = new PythonEngine({ spawn: () => w });
+    await engine.ready({ spark: true });
+    expect(sent.map((s) => s.op)).toEqual(['init', 'prepare']);
+    expect(sent[1]?.payload).toMatchObject({ spark: true });
+    sent.length = 0;
+    await engine.run('result = spark.range(1)', { spark: true, capture: { variable: 'result' } });
+    expect(sent.find((s) => s.op === 'prepare')?.payload).toMatchObject({ spark: true });
+    expect(sent.find((s) => s.op === 'run')?.payload).toMatchObject({ spark: true });
+    sent.length = 0;
+    await engine.run('print(1)');
+    expect(sent.find((s) => s.op === 'run')?.payload).not.toHaveProperty('spark');
+  });
 });

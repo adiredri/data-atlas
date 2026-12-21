@@ -1,0 +1,27 @@
+id: force-majeure
+en: Force majeure
+he: כוח עליון
+kind: term
+domains:
+- corporate-governance
+tier: 3
+icon: null
+aliases:
+- act of god
+- כוח עליון
+- אירוע כוח עליון
+short: סעיף שפוטר צד מאחריות על אי-עמידה בחוזה בגלל אירוע חיצוני בלתי צפוי ובלתי נשלט, כמו מלחמה, מגפה או רעידת אדמה.
+example: בבדיקת חוזה הספק שמה **שירה אלון** (יועצת משפטית) לב שסעיף הכוח העליון כולל "כל תקלה בתשתיות הספק". היא דרשה להוציא אותה מהסעיף, כי תקלה בענן של הספק עצמו אינה אירוע חיצוני, והחברה לא הייתה מקבלת פיצוי על השבתה.
+example_cast:
+- shira-alon
+long: null
+lessons:
+- m68-l1
+see:
+- sla
+- limitation-of-liability
+- business-continuity
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

@@ -1,0 +1,76 @@
+id: infra-010
+lang: python
+title_he: עימוד לפי מספר עמוד
+difficulty: medium
+topics:
+- http-pagination
+- httpx
+- rest-api
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  import httpx
+
+  PAYMENTS = [f"P-{i:03d}" for i in range(1, 8)]
+  calls = []
+
+
+  def handler(request: httpx.Request) -> httpx.Response:
+      calls.append(str(request.url))
+      page = int(request.url.params.get("page", "1"))
+      size = int(request.url.params.get("page_size", "3"))
+      return httpx.Response(200, json={"items": PAYMENTS[(page - 1) * size : page * size], "page": page})
+
+
+  client = httpx.Client(transport=httpx.MockTransport(handler), base_url="https://api.example.test")
+starter: |
+  def fetch_all_pages(client, page_size=3):
+      # החזירו רשימה של כל ה-id מכל העמודים
+      ...
+python_epilogue: |
+  ids = fetch_all_pages(client)
+  result = {"count": len(ids), "last": ids[-1], "requests": len(calls)}
+prompt: ה-API מחזיר תשלומים לפי `GET /payments?page=N&page_size=3`, ועמוד שאחרי הסוף חוזר עם `items` ריק.
+  כתבו `fetch_all_pages(client, page_size=3)` שאוספת את כל ה-id (שדה `items`) מכל העמודים, מתחילה בעמוד
+  1 ועוצרת כשמתקבל עמוד ריק. ה-`client` הוא `httpx.Client` שמדמה שרת ולא שולח בקשות אמיתיות.
+hints:
+- לולאת `while True` שמעלה מספר עמוד בכל סיבוב, שמתחילה ב-1.
+- '`client.get("/payments", params={"page": page, "page_size": page_size})` ואז `.json()["items"]`.'
+- אם `items` ריק עוצרים בלי להוסיף. קראו ל-`resp.raise_for_status()` כדי ששגיאה לא תיראה כסוף הנתונים.
+solution: |
+  def fetch_all_pages(client, page_size=3):
+      ids = []
+      page = 1
+      while True:
+          resp = client.get("/payments", params={"page": page, "page_size": page_size})
+          resp.raise_for_status()
+          items = resp.json()["items"]
+          if not items:
+              return ids
+          ids.extend(items)
+          page += 1
+expected:
+  columns:
+  - count
+  - last
+  - requests
+  rows:
+  - - 7
+    - P-007
+    - 4
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: '7 תשלומים בעמודים של 3 נותנים עמודים של 3, 3 ו-1, ובקשה רביעית שחוזרת ריקה ומסמנת את הסוף:
+  סך הכול 4 בקשות. `raise_for_status()` חשוב: בלעדיו שגיאת 500 תיראה כגוף ריק או כחסר שדה, ותחשב בטעות
+  כסוף. עימוד לפי מספר עמוד פשוט, אבל אם נתונים נוספים באמצע הקריאה, שורות יכולות להיות מדולגות או להופיע
+  פעמיים, ולכן ל-API גדולים מעדיפים עימוד לפי cursor.'
+interviewer_checks: בודקים שהמועמד מטפל בתנאי עצירה ברור, בודק סטטוס, ושואל מה קורה כשהנתונים משתנים בזמן
+  הקריאה.
+lessons:
+- m38-l4
+verified: '2026-12-21'
+status: ready

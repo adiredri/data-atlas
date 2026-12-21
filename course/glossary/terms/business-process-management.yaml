@@ -11,7 +11,8 @@ aliases:
 - ניהול תהליכים
 short: דיסציפלינה של תיעוד, מדידה, ניהול ושיפור תהליכים בארגון לאורך זמן, כך שיתנו תוצאה עקבית.
 long: null
-lessons: []
+lessons:
+- m67-l1
 see:
 - process-owner
 - standard-operating-procedure

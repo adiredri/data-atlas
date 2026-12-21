@@ -1,0 +1,33 @@
+id: coroutine
+en: Coroutine
+he: קורוטינה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- async def
+- coroutine function
+- awaitable
+- קורוטינות
+short: 'פונקציה שהוגדרה עם `async def` ונקראת בלי להתחיל לרוץ: היא מחזירה אובייקט קורוטינה שאפשר להשהות
+  ב-`await` ולחדש אחר כך. כדי שתרוץ צריך לחכות לה (`await`) או לשלוח אותה ללולאה (`create_task`).'
+long: null
+lessons:
+- m38-l7
+see:
+- asyncio
+- event-loop
+- generator
+- async-cancellation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירת הקוד **רעות אלפסי** (ראש צוות טכני) הצביעה על `fetch_agent(id)` שנקראה בלי `await`, והתוצאה
+  הייתה אובייקט קורוטינה במקום נתונים עם אזהרה `never awaited`. **מתן ברק** (מהנדס דאטה) הוסיף `await`
+  והוסיף כלל ל-`ruff` שתופס את המקרה.
+example_cast:
+- reut-alfasi
+- matan-barak

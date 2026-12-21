@@ -10,7 +10,8 @@ aliases:
 - span of control
 short: מספר הכפופים הישירים שמנהל אחד מנהל, ומשפיע על רמת הפיקוח, מהירות ההחלטות ועומס המנהל.
 long: null
-lessons: []
+lessons:
+- m67-l5
 see:
 - one-on-one
 - manager-of-managers

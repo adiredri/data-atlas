@@ -27,6 +27,9 @@ The academy page `/python` lists them. They are hidden from the path map (order 
 Total about 49 lessons. Lesson ids `m30-l1`.. . A lesson `exercise` is `{kind: python, run: py-NNN}` when a
 problem fits, otherwise `{kind: repo, run: "python -m pytest ... -q"}` (always for PySpark, which does not run in
 the browser: show the pandas equivalent next to it, and give a repo exercise with a ready test).
+**Update (ADR 0032):** PySpark now runs in the browser on mini-Spark. PySpark lessons and problems follow
+`course/AUTHORING-pyspark.md` (`engine: spark`, widget `spark-sandbox`); the repo exercise stays for the parts mini-Spark
+does not simulate.
 
 Widgets: `widget: py-play` (runnable editor) or `widget: py-pandas` (same, pandas loaded). The starter code is the
 **first Python code block of section 5 (שחק עם זה)**. Keep it short, runnable, and printing something. Lessons
@@ -92,5 +95,5 @@ Rules of thumb:
   looks for. `topics` are glossary term ids. `lessons` link the lesson(s) that teach it.
 - Hebrew in `title_he`, `prompt`, `hints`, `explanation`, and in code comments inside `starter`.
 
-Id ranges: py-001..py-040 (WS-I, language and basics), py-041..py-080, py-081..py-120 (content threads), lib-001..lib-020 (Polars, PyArrow, DuckDB and Delta log of module m37; one heavy library per problem because Polars, PyArrow and DuckDB are 9-18 MB each in the browser; return `.to_dicts()`, `.to_pylist()` or lists, never Polars or Arrow objects; write DuckDB code that runs on both 1.5.1 in the browser and 2.0.1 in CI, with `fetchall()` only), alg-001..alg-060 (algorithms module m60; plain stdlib, no randomness, time or network; result lists of scalars become one `value` column, lists of dicts become columns, never lists inside cells: use `str(...)`), np-001..np-025 (NumPy module m36; return ndarray results as `.tolist()` or a list of dicts, use explicit `dtype=np.int64` because Pyodide is wasm32, avoid NumPy 2.5-only calls such as `np.sort(descending=True)`: CI runs NumPy 2.4 at most). Target mix
+Id ranges: py-001..py-040 (WS-I, language and basics), py-041..py-080, py-081..py-120 (content threads), infra-001..infra-020 (Python for infrastructure, m38: SQLAlchemy on in-memory sqlite, httpx with `MockTransport`, coroutines driven by hand with `send`/`throw`; no network, no threads, no `asyncio.run`; prefix `infra-` is whitelisted in `common.schema.json`, `schema_check.py` and `ChallengeSummary.tsx`), lib-001..lib-020 (Polars, PyArrow, DuckDB and Delta log of module m37; one heavy library per problem because Polars, PyArrow and DuckDB are 9-18 MB each in the browser; return `.to_dicts()`, `.to_pylist()` or lists, never Polars or Arrow objects; write DuckDB code that runs on both 1.5.1 in the browser and 2.0.1 in CI, with `fetchall()` only), alg-001..alg-060 (algorithms module m60; plain stdlib, no randomness, time or network; result lists of scalars become one `value` column, lists of dicts become columns, never lists inside cells: use `str(...)`), np-001..np-025 (NumPy module m36; return ndarray results as `.tolist()` or a list of dicts, use explicit `dtype=np.int64` because Pyodide is wasm32, avoid NumPy 2.5-only calls such as `np.sort(descending=True)`: CI runs NumPy 2.4 at most). Target mix
 per 40: about 15 easy, 17 medium, 8 hard; about a third marked `interview: true`.

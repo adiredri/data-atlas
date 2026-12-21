@@ -1,0 +1,54 @@
+id: infra-013
+lang: python
+title_he: לוח זמנים של exponential backoff
+difficulty: easy
+topics:
+- exponential-backoff
+- retry
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: ''
+starter: |
+  def backoff_delays(attempts, base, cap):
+      # attempts ניסיונות משאירים attempts - 1 המתנות ביניהם
+      ...
+python_epilogue: |
+  result = [{"gap": i + 1, "delay": d} for i, d in enumerate(backoff_delays(6, 1.0, 10.0))]
+prompt: 'כתבו `backoff_delays(attempts, base, cap)` שמחזירה רשימת המתנות בשניות בין ניסיונות: הראשונה
+  `base`, ואחר כך הכפלה בכל פעם, אבל אף המתנה לא עוברת את `cap`. שישה ניסיונות נותנים חמש המתנות. אין
+  אקראיות בתרגיל הזה.'
+hints:
+- ההמתנה אחרי ניסיון `i` (מ-0) היא `base * 2 ** i`.
+- '`min(cap, ...)` מגביל את הערך מלמעלה.'
+- מספר ההמתנות הוא `attempts - 1`, כי אחרי הניסיון האחרון לא ממתינים.
+solution: |
+  def backoff_delays(attempts, base, cap):
+      return [min(cap, base * 2**i) for i in range(attempts - 1)]
+expected:
+  columns:
+  - gap
+  - delay
+  rows:
+  - - 1
+    - 1.0
+  - - 2
+    - 2.0
+  - - 3
+    - 4.0
+  - - 4
+    - 8.0
+  - - 5
+    - 10.0
+compare:
+  mode: ordered
+explanation: 'Exponential backoff נותן לשירות שנכשל זמן להתאושש: 1, 2, 4, 8 שניות. ה-`cap` חשוב כי בלעדיו
+  ההמתנה מגיעה לדקות אחרי כמה ניסיונות. בפרודקשן מוסיפים jitter, כלומר אקראיות, כדי שמאות לקוחות שנכשלו
+  באותו רגע לא יחזרו באותה שנייה. בתרגיל הבא נבחן מתי בכלל מנסים שוב.'
+interviewer_checks: בודקים שהמועמד מסביר למה כופלים ולא מוסיפים קבוע, למה צריך תקרה, ומה jitter פותר.
+lessons:
+- m38-l5
+verified: '2026-12-21'
+status: ready

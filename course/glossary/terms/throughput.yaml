@@ -11,7 +11,8 @@ aliases:
 - קצב עיבוד
 short: כמה נתונים המערכת מעבדת ביחידת זמן, למשל מיליון שורות לשנייה. מתאזנת מול השהיה.
 long: null
-lessons: []
+lessons:
+- m67-l1
 see:
 - latency
 in_project: false

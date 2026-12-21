@@ -1,0 +1,84 @@
+id: infra-003
+lang: python
+title_he: סכום לכל סוכן עם group by ו-having
+difficulty: medium
+topics:
+- sqlalchemy-core
+- group-by
+- sql
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  from sqlalchemy import Column, Float, MetaData, String, Table, create_engine, func, insert, select, text
+
+  engine = create_engine("sqlite://")
+  metadata = MetaData()
+  payments = Table(
+      "payments",
+      metadata,
+      Column("payment_id", String, primary_key=True),
+      Column("agent_id", String, nullable=False),
+      Column("net", Float, nullable=False),
+      Column("status", String, nullable=False),
+  )
+  metadata.create_all(engine)
+  with engine.begin() as conn:
+      conn.execute(
+          insert(payments),
+          [
+              {"payment_id": "P-001", "agent_id": "A-102", "net": 120.5, "status": "paid"},
+              {"payment_id": "P-002", "agent_id": "A-102", "net": 80.0, "status": "paid"},
+              {"payment_id": "P-003", "agent_id": "A-102", "net": 310.25, "status": "paid"},
+              {"payment_id": "P-004", "agent_id": "A-205", "net": 500.0, "status": "paid"},
+              {"payment_id": "P-005", "agent_id": "A-102", "net": -40.0, "status": "held"},
+              {"payment_id": "P-006", "agent_id": "A-300", "net": 90.0, "status": "paid"},
+              {"payment_id": "P-007", "agent_id": "A-300", "net": 60.0, "status": "paid"},
+          ],
+      )
+starter: |
+  # engine ו-payments מוגדרים למעלה
+  with engine.connect() as conn:
+      stmt = ...
+      result = ...
+prompt: 'חשבו לכל סוכן את סכום `net` של תשלומים בסטטוס `paid`, והשאירו רק סוכנים שהסכום שלהם גדול מ-400.
+  עמודות: `agent_id` ו-`total`. מיינו מהסכום הגדול לקטן. השתמשו ב-`func.sum`, `group_by` ו-`having`, ולא
+  בסינון בפייתון.'
+hints:
+- '`func.sum(payments.c.net).label("total")` נותן עמודה מחושבת עם שם.'
+- את הסינון של הסטטוס עושים ב-`where` (לפני הקיבוץ), ואת הסינון של הסכום ב-`having` (אחרי הקיבוץ).
+- 'בסדר הזה: `.group_by(payments.c.agent_id).having(func.sum(payments.c.net) > 400).order_by(...)`.'
+solution: |
+  total = func.sum(payments.c.net).label("total")
+  stmt = (
+      select(payments.c.agent_id, total)
+      .where(payments.c.status == "paid")
+      .group_by(payments.c.agent_id)
+      .having(func.sum(payments.c.net) > 400)
+      .order_by(total.desc())
+  )
+  with engine.connect() as conn:
+      result = [dict(row._mapping) for row in conn.execute(stmt)]
+expected:
+  columns:
+  - agent_id
+  - total
+  rows:
+  - - A-102
+    - 510.75
+  - - A-205
+    - 500.0
+compare:
+  mode: ordered
+explanation: '`where` מסנן שורות לפני הקיבוץ ו-`having` מסנן קבוצות אחריו, בדיוק כמו ב-SQL. התשלום `P-005`
+  (סטטוס `held`) חייב להישאר מחוץ לסכום של `A-102`, ולכן התנאי על הסטטוס שייך ל-`where`. הסוכן `A-300`
+  מסכם ל-150 ונופל ב-`having`. ההבדל מול pandas: הקיבוץ והסינון קורים בבסיס הנתונים, ורק התוצאה הקטנה
+  מגיעה לפייתון.'
+interviewer_checks: בודקים שהמועמד מבדיל בין `where` ל-`having`, נותן שם לעמודה המחושבת, ואינו מושך את
+  כל הטבלה כדי לקבץ בפייתון.
+lessons:
+- m38-l1
+verified: '2026-12-21'
+status: ready

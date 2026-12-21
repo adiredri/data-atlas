@@ -11,7 +11,8 @@ aliases:
 - מסגרת COSO
 short: 'מסגרת בינלאומית לבקרה פנימית וניהול סיכונים, שמגדירה חמישה רכיבים: סביבת בקרה, הערכת סיכונים, פעילויות בקרה, מידע ותקשורת, ניטור.'
 long: null
-lessons: []
+lessons:
+- m68-l4
 see:
 - internal-control
 - enterprise-risk-management

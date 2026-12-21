@@ -10,7 +10,8 @@ aliases:
 - SIPOC
 short: 'תרשים ברמה גבוהה של תהליך: ספקים (Suppliers), קלטים (Inputs), התהליך עצמו (Process), פלטים (Outputs) ולקוחות (Customers). מתחילים בו מיפוי תהליך.'
 long: null
-lessons: []
+lessons:
+- m67-l1
 see:
 - value-stream-mapping
 - process-owner
