@@ -1,0 +1,89 @@
+id: lib-016
+lang: python
+title_he: 'עמלה והחזר בעמודות: PIVOT'
+difficulty: medium
+topics:
+- pivot
+- duckdb-python
+- 'null'
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import duckdb
+
+  con = duckdb.connect()
+  con.execute("""
+      CREATE TABLE payments AS
+      SELECT * FROM (VALUES
+          ('A01', 'commission', 1000.0),
+          ('A01', 'chargeback', -150.0),
+          ('A02', 'commission', 500.0),
+          ('A03', 'chargeback', -40.0),
+          ('A01', 'commission', 200.0)
+      ) AS t(agent_id, ttype, amt)
+  """)
+starter: |
+  # payments(agent_id, ttype, amt), ttype הוא commission או chargeback
+  query = """
+  SELECT * FROM payments
+  """
+python_epilogue: |
+  rel = con.sql(query)
+  cols = rel.columns
+  result = [dict(zip(cols, row)) for row in rel.fetchall()]
+prompt: כתבו ב-`query` שאילתה שמחזירה שורה לכל סוכן עם `commission`, `chargeback` (סכומים, 0.0 כשאין)
+  ו-`net` (הסכום שלהם), ממוינת לפי `agent_id`. אפשר `PIVOT` או סכום מותנה עם `FILTER`.
+hints:
+- '`PIVOT payments ON ttype USING sum(amt) GROUP BY agent_id` הופך את ערכי `ttype` לעמודות.'
+- שילוב שאינו קיים נותן `NULL` ולא 0, ולכן עוטפים ב-`coalesce(..., 0.0)` לפני החישוב של `net`.
+- 'הצורה: `SELECT agent_id, coalesce(commission, 0.0) AS commission, coalesce(chargeback, 0.0) AS chargeback,
+  ... FROM (PIVOT payments ON ttype USING sum(amt) GROUP BY agent_id)`'
+solution: |
+  query = """
+  SELECT
+      agent_id,
+      coalesce(commission, 0.0) AS commission,
+      coalesce(chargeback, 0.0) AS chargeback,
+      coalesce(commission, 0.0) + coalesce(chargeback, 0.0) AS net
+  FROM (PIVOT payments ON ttype USING sum(amt) GROUP BY agent_id)
+  ORDER BY agent_id
+  """
+expected:
+  columns:
+  - agent_id
+  - commission
+  - chargeback
+  - net
+  rows:
+  - - A01
+    - 1200.0
+    - -150.0
+    - 1050.0
+  - - A02
+    - 500.0
+    - 0.0
+    - 500.0
+  - - A03
+    - 0.0
+    - -40.0
+    - -40.0
+compare:
+  mode: ordered
+  ignore_column_order: true
+diagnostics:
+- when:
+    type: has_nulls
+  message_he: 'יש `NULL` בתוצאה: שילוב סוכן וסוג שלא קיים ב-`PIVOT` נותן `NULL`. עטפו כל עמודה ב-`coalesce(...,
+    0.0)` וגם את `net`.'
+explanation: '`PIVOT` הופך ערכי עמודה לעמודות, ושילוב שלא קיים נותן `NULL`. החיבור `commission + chargeback`
+  עם `NULL` נותן `NULL`, ולכן `net` של סוכן בלי החזר נעלם. `coalesce` לפני החישוב פותר זאת. שימו לב ש-`PIVOT`
+  יוצר רק עמודות לערכים שמופיעים בנתונים (כמו `pivot` ב-Polars), ולכן בדוח עם חוזה קבוע עדיף סכום מותנה:
+  `sum(amt) FILTER (WHERE ttype = ''chargeback'')`, שנותן את העמודה תמיד.'
+interviewer_checks: בודקים שהמועמד מטפל ב-`NULL` בחיבור חשבוני, מכיר את החלופה `FILTER`, ומבין את ההבדל
+  בין עמודות דינמיות לקבועות.
+lessons:
+- m37-l6
+verified: '2026-12-21'
+status: ready
