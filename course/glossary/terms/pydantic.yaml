@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** הגדיר מודל Pydantic לבקשה שמגיעה לעוזר ה-AI, עם `agent_id` חובה ושאלה באורך מוגבל. **שי כהן** בדק שבקשה בלי מזהה נדחית עם הודעה ברורה, ושבקשה תקינה עוברת. כך ה-API לא מסתמך על כך שהלקוח שלח נכון.'
+example_cast:
+- ori-segev
+- shai-cohen

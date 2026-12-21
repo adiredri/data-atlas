@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) רצה להוסיף ל-`aggregations` ייבוא ממודול חדש של הטמעות טקסט. **ליאת בן־דוד** אמרה בסקירת תכנון שהתלות זורמת רק כלפי מטה, מ-`aggregations` אל `transformations` ואל `utils`, ושמודול חדש יוצב בשכבה נמוכה מהם. כך אין מעגלים ושינוי ב-Gold לא שובר את הקליטה.'
+example_cast:
+- ori-segev
+- liat-ben-david

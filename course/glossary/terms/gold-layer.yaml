@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רותם אשכנזי** בנתה את תחזית הרבעון ישירות על `agent_commission_summary` ב-Gold ולא על טבלאות Silver. **נגה ששון** הסבירה בליטוש ה-backlog שהלוגיקה העסקית של `net_commission` כבר חושבה שם פעם אחת, ושחישוב מחדש בגיליון יוצר גרסה שנייה של האמת. רותם מחקה את הנוסחה מהגיליון שלה.'
+example_cast:
+- rotem-ashkenazi
+- noga-sasson

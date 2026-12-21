@@ -18,3 +18,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**דנה מזרחי** כתבה מחלקה `ChargebackRiskModel` עם השיטות `fit` ו-`predict` ועם המצב של המודל שנשמר בתוכה. **גלי צור** ביקשה בסקירת הקוד לבדוק שיצירת שני אובייקטים לא חולקת מצב. מכאן נולדה בדיקה שמאמנת שני מודלים שונים ומוודאת שהחיזוי של כל אחד משתמש רק במה שהוא למד.'
+example_cast:
+- dana-mizrahi
+- gali-tzur
