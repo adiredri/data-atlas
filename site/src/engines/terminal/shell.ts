@@ -325,7 +325,7 @@ function runScript(s: Session, src: string, args: string[], depth: number, err: 
   args.slice(0, 9).forEach((a, i) => {
     s.env[String(i + 1)] = a;
   });
-  let status = 0;
+  let status: number;
   const local: Sink = { show: [], stdout: [], err: [] };
   try {
     status = runStmts(s, parse(src), local, depth);

@@ -27,11 +27,7 @@ export function EntryBadge({ e }: { e: EntryRow }) {
 
 /** The academy a problem belongs to, for its colour tile (the ids run `sql-041`, `py-007`, `np-003`, `lib-003`, `git-003`, `term-012`). */
 const academyOf = (id: string, lang: string | undefined) =>
-  id.startsWith('git') || id.startsWith('term')
-    ? 'git'
-    : lang === 'python' || id.startsWith('py') || id.startsWith('np') || id.startsWith('lib')
-      ? 'python'
-      : 'sql';
+  /^(git|term)/.test(id) ? 'git' : lang === 'python' || /^(py|np|lib)/.test(id) ? 'python' : 'sql';
 
 /** Whole days until the weekly challenge closes (the week runs Sunday to Saturday). */
 function daysLeft(weekStart: string | null, now: number): number | null {

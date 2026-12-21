@@ -109,6 +109,10 @@ export function braceExpand(word: string): string[] {
     parts.push(cur);
     if (parts.length > 1) items = parts;
   }
-  if (!items) return braceExpand(pre + '\u0001' + inner + '\u0002' + post).map((w) => w.replace(/\u0001/g, '{').replace(/\u0002/g, '}'));
+  if (!items) {
+    const open = String.fromCharCode(1);
+    const close = String.fromCharCode(2);
+    return braceExpand(pre + open + inner + close + post).map((w) => w.split(open).join('{').split(close).join('}'));
+  }
   return items.flatMap((it) => braceExpand(pre + it + post));
 }

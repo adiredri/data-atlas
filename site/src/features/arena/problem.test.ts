@@ -49,6 +49,22 @@ describe('normalizeProblem', () => {
     expect(() => normalizeProblem({ ...(rest as typeof RAW_17), lang: 'git', git_checks: [] })).toThrow(/git_checks/);
   });
 
+  it('reads a terminal problem: its setup and checks, grader flag and number 200+N', () => {
+    const rest: Partial<typeof RAW_17> = { ...RAW_17 };
+    delete rest.engine;
+    delete rest.expected;
+    const p = normalizeProblem({
+      ...(rest as typeof RAW_17),
+      lang: 'git',
+      id: 'term-005',
+      terminal_setup: { cwd: 'commissions', files: { 'commissions/a.txt': 'x\n' } },
+      terminal_checks: [{ type: 'env', name: 'MODE', value: 'prod' }],
+    });
+    expect(p).toMatchObject({ lang: 'git', github: false, number: 205 });
+    expect(p.terminalSetup).toEqual({ cwd: 'commissions', files: { 'commissions/a.txt': 'x\n' } });
+    expect(p.gitChecks).toEqual([{ type: 'env', name: 'MODE', value: 'prod' }]);
+  });
+
   it('reads a github problem: its own fields, grader flag and a number after the git series', () => {
     const rest: Partial<typeof RAW_17> = { ...RAW_17 };
     delete rest.expected;
@@ -109,5 +125,10 @@ describe('problemNumber', () => {
   it('reads the number from the id', () => {
     expect(problemNumber('sql-042')).toBe(42);
     expect(problemNumber('weird')).toBe(0);
+  });
+
+  it('puts github problems after git and terminal problems after both', () => {
+    expect(problemNumber('github-003')).toBe(103);
+    expect(problemNumber('term-012')).toBe(212);
   });
 });

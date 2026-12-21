@@ -407,7 +407,7 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   const resizable = device !== 'phone' && !isGit;
   const rootPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const editorSection = isGit ? (
-    problem.terminal ? (
+    problem.terminalSetup ? (
       <Suspense fallback={<SkeletonBlock lines={8} />}>
         <TerminalPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
       </Suspense>

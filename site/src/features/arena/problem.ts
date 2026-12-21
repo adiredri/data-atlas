@@ -81,9 +81,8 @@ export interface ArenaProblem {
   gitChecks: GitCheck[];
   /** true for `github-NNN` problems: graded with `gradeGithub`, shown with the GitHub panels */
   github: boolean;
-  /** true for `term-NNN` problems: the mini-terminal (module m58); `gitChecks` holds the terminal checks */
-  terminal: boolean;
-  terminalSetup: TerminalSetup | null;
+  /** set for `term-NNN` problems: the mini-terminal (module m58) starts from it; `gitChecks` holds the terminal checks */
+  terminalSetup?: TerminalSetup;
   hints: string[];
   solution: string;
   explanation: string;
@@ -156,10 +155,9 @@ export function problemNumber(id: string): number {
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
   if (raw.lang !== 'sql' && raw.lang !== 'python' && raw.lang !== 'git') throw new Error(`${raw.id}: the arena only runs sql, python and git problems`);
   if (raw.lang !== 'git' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
-  const github = raw.lang === 'git' && !!raw.github_checks;
-  const terminal = raw.lang === 'git' && !!raw.terminal_checks;
-  const rawChecks = terminal ? raw.terminal_checks : github ? raw.github_checks : raw.git_checks;
-  if (raw.lang === 'git' && (!rawChecks || rawChecks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks (or github_checks, or terminal_checks)`);
+  const github = !!raw.github_checks;
+  const rawChecks = raw.terminal_checks ?? (github ? raw.github_checks : raw.git_checks);
+  if (raw.lang === 'git' && (!rawChecks || rawChecks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks`);
   const datasetName = raw.dataset ?? raw.setup?.dataset ?? null;
   const inlineRaw = raw.inline_dataset ?? (raw.setup?.tables ? { tables: raw.setup.tables } : null);
   const expected = raw.expected ?? { columns: [], rows: [] };
@@ -183,8 +181,7 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     gitSetup: (github ? raw.github_setup : raw.git_setup) ?? '',
     gitChecks: rawChecks ?? [],
     github,
-    terminal,
-    terminalSetup: terminal ? (raw.terminal_setup ?? {}) : null,
+    terminalSetup: raw.terminal_setup,
     hints: raw.hints,
     solution: raw.solution.trim(),
     explanation: raw.explanation,
