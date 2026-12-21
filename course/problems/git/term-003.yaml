@@ -4,7 +4,7 @@ title_he: לצמצם הרשאות של קובץ סודות
 difficulty: medium
 topics:
 - file-permissions
-- secret-management
+- secrets-management
 interview: false
 roles:
 - analyst

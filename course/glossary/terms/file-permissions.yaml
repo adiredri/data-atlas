@@ -20,7 +20,7 @@ lessons:
 - m58-l1
 see:
 - least-privilege
-- secret-management
+- secrets-management
 - chmod
 - ssh-key
 - file-system
