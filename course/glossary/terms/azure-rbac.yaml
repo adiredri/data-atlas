@@ -1,0 +1,30 @@
+id: azure-rbac
+en: Azure role-based access control
+he: בקרת גישה מבוססת תפקידים ב-Azure
+kind: term
+domains:
+- security
+- cloud
+tier: 1
+icon: null
+aliases:
+- azure_rbac
+- Azure RBAC
+- הקצאת תפקיד
+short: 'מנגנון ההרשאות של Azure: הקצאת תפקיד מחברת זהות, הגדרת תפקיד ותחום (קבוצת ניהול, מנוי, קבוצת משאבים או משאב). ההרשאה יורדת בירושה כלפי מטה, ומספר הקצאות מצטברות.'
+long: null
+lessons:
+- m78-l2
+see:
+- rbac
+- azure-active-directory
+- managed-identity
+- least-privilege
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בקוד ה-Terraform ה-workspace של Databricks מקבל את התפקיד `Storage Blob Data Contributor` על חשבון האחסון בלבד. **עדי וקנין** (מהנדס אבטחה) שאל בסקירה למה לא על המנוי, ו**איתן קורן** (מהנדס פלטפורמה) הראה ב-`azurerm_role_assignment` שהתחום מוגבל לחשבון אחד.
+example_cast:
+- adi-vaknin
+- eitan-koren

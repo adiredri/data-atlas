@@ -1,0 +1,53 @@
+id: git-037
+lang: git
+title_he: להוציא קומיט עם סוד מאמצע ההיסטוריה
+difficulty: medium
+topics:
+- rebase
+- secret-leak
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+git_setup: |-
+  git init
+  git config user.name "You"
+  git config user.email "you@example.com"
+  echo "Commissions" > README.md
+  git add README.md
+  git commit -m "Start"
+  echo "API_KEY=abc123" > secrets.env
+  git add secrets.env
+  git commit -m "Add secrets file"
+  echo "print(1)" > report.py
+  git add report.py
+  git commit -m "Add report"
+prompt: הקומיט `Add secrets file` הכניס קובץ סודות לפני שנדחף לאף מקום. הסירו אותו מההיסטוריה של `main`, ושמרו את `Add report`. מי שקורא את ההיסטוריה לא אמור לראות את הקובץ בשום קומיט.
+hints:
+- צריך להניח את `Add report` על `Start`, ולדלג על הקומיט שביניהם.
+- '`git rebase --onto HEAD~2 HEAD~1`: "הניחו מה שאחרי HEAD~1 על HEAD~2".'
+- בסוף בדקו עם `git log --stat`.
+solution: |
+  git rebase --onto HEAD~2 HEAD~1
+git_checks:
+- type: log
+  ref: main
+  messages:
+  - Add report
+  - Start
+  hint_he: main צריך להכיל רק Add report ו-Start.
+- type: file
+  path: secrets.env
+  at: head
+  exists: false
+  hint_he: secrets.env לא אמור להיות ב-HEAD.
+- type: no_operation
+  hint_he: אסור שיישאר rebase באמצע.
+explanation: 'שכתוב היסטוריה מוציא את הסוד מהענף, אבל לא מהמקומות האחרים: ה-reflog המקומי עדיין מחזיק את הקומיט הישן, ושכפול שכבר נעשה גם כן. אם הסוד נדחף, מחליפים אותו (rotate) קודם, ורק אחר כך מנקים היסטוריה.'
+interviewer_checks: בודק האם המועמד יודע שסוד שדלף חייב להתחלף, ושניקוי היסטוריה לא מספיק.
+lessons:
+- m56-l2
+- m56-l6
+verified: '2026-12-21'
+status: ready

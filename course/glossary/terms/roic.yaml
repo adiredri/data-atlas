@@ -1,0 +1,27 @@
+id: roic
+en: Return on invested capital (ROIC)
+he: תשואה על ההון המושקע (ROIC)
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- ROIC
+- return on invested capital
+- תשואה על ההון המושקע
+short: הרווח התפעולי אחרי מס חלקי ההון שהושקע בעסק (חוב והון עצמי). בודק אם ההשקעות של החברה מניבות יותר מעלות ההון.
+long: null
+lessons: []
+see:
+- roe
+- wacc
+- capital-allocation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בסקירה השנתית של תיק ההשקעות הראתה **רותם אשכנזי** (FP&A) ש-ROIC של פלטפורמת הדאטה הוא 17%, מול עלות הון של 9.5%. **אלון דגן** (PMO) השתמש במספר כדי להחליט איזה מבין שלושה פרויקטים יקבל את התקציב הנוסף.
+example_cast:
+- rotem-ashkenazi
+- alon-dagan

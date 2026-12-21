@@ -43,3 +43,4 @@ questions:
   hint: 'ADR קצר: הקשר, חלופות, החלטה ותוצאות.'
 repo_hint: 'בפרויקט: `docs/adr/0004-databricks-free-edition-as-first-cloud-target.md` הוא דוגמה להחלטת ענן.'
 status: ready
+term: cloud-architect

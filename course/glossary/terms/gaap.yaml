@@ -1,0 +1,27 @@
+id: gaap
+en: Generally accepted accounting principles (GAAP)
+he: כללי חשבונאות מקובלים (GAAP)
+kind: term
+domains:
+- finance
+tier: 3
+icon: null
+aliases:
+- GAAP
+- generally accepted accounting principles
+- US GAAP
+- כללי חשבונאות מקובלים
+short: מערכת כללי חשבונאות ודיווח כספי, ובראשם US GAAP בארצות הברית. הכללים קובעים איך מכירים בהכנסות, מודדים נכסים ומציגים דוחות.
+long: null
+lessons: []
+see:
+- ifrs
+- revenue-recognition
+- balance-sheet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ספק בארצות הברית שהחברה שוקלת לרכוש ממנו תוכנה מדווח לפי US GAAP. **אבי טל** (Controller) ביקש מ**ניר בן־עמי** (Procurement) לדרוש מהספק מיפוי של ההכנסות לפי IFRS, כדי שהמספרים יהיו בני השוואה לדוחות החברה.
+example_cast:
+- avi-tal

@@ -19,7 +19,7 @@ solution: |           # run by the test, no @-directives
   gh pr create --title "Make rounding explicit"
 ```
 
-`topics` / `lessons` stay empty until the m55/m56 lessons exist. In the arena the problem number is 100 + NNN (so `github-003` shows as 103 and never collides with `git-003`).
+`topics` are glossary term ids, `lessons` are m55 lesson ids (github-001..006 are linked to m55-l1, l6 and l7). In the arena the problem number is 100 + NNN (so `github-003` shows as 103 and never collides with `git-003`).
 
 ## Setup
 - `@repo commissions`: a GitHub repository `acme/project` (Dana owns it) with README, `requirements.txt`, `src/commissions.py`, `tests/test_commissions.py` and `.github/workflows/ci.yml` (jobs `test` and `lint`), cloned for the learner (`You`, role admin). Start every problem from it unless the scenario needs something else.

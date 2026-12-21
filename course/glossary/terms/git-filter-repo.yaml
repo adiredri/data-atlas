@@ -1,0 +1,28 @@
+id: git-filter-repo
+en: git filter-repo
+he: git filter-repo
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- filter-repo
+- git filter repo
+short: 'כלי לשכתוב היסטוריה של ריפו שלם: מסיר קבצים או תיקיות מכל הקומיטים, מחליף טקסט ומפצל ריפו. תיעוד Git ממליץ עליו במקום `filter-branch`, והוא משנה את כל מזהי הקומיטים שאחרי השינוי.'
+long: null
+lessons:
+- m56-l6
+see:
+- secret-leak
+- git-garbage-collection
+- rebase
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) מצא טוקן ישן בהיסטוריה של מאגר הצינור, ו-**איתן קורן** (מהנדס פלטפורמה) החליף אותו קודם. אחר כך הריץ `git filter-repo --invert-paths --path secrets.env` על שכפול נקי, ו-**תמר גולדמן** (CTO) אישרה את השכתוב ובקשה שכל המפתחים ישכפלו מחדש.'
+example_cast:
+- adi-vaknin
+- eitan-koren
+- tamar-goldman

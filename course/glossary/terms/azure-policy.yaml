@@ -1,0 +1,29 @@
+id: azure-policy
+en: Azure Policy
+he: Azure Policy
+kind: tool
+domains:
+- corporate-governance
+- cloud
+tier: 2
+icon: null
+aliases:
+- azure_policy
+- Azure Policy
+short: 'שירות ב-Azure שמגדיר כללים על מצב המשאבים ואוכף אותם בלי קשר להרשאות היוצר, עם השפעות כמו audit, deny, modify ו-deployIfNotExists. מקבילות: SCP ו-AWS Config ב-AWS, Organization Policy ב-GCP.'
+long: null
+lessons:
+- m78-l1
+see:
+- management-group
+- resource-tagging
+- rbac
+- azure-resource-lock
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**עדי וקנין** (מהנדס אבטחה) כתב מדיניות שדורשת תגית `environment` על כל משאב, והפעיל אותה קודם במצב audit כדי לראות מה ישבר. אחרי שבוע נשארו שני משאבים ישנים בלי תגית, **איתן קורן** (מהנדס פלטפורמה) תיקן אותם והמדיניות עברה ל-deny.'
+example_cast:
+- adi-vaknin
+- eitan-koren

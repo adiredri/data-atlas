@@ -1,0 +1,25 @@
+id: revenue-per-employee
+en: Revenue per employee
+he: הכנסה לעובד
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- revenue_per_employee
+- הכנסה לעובד
+short: ההכנסה הכוללת של החברה חלקי מספר העובדים. אינדיקציה גסה ליעילות ולמינוף של כוח אדם.
+long: null
+lessons: []
+see:
+- headcount
+- utilization-rate
+- kpi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ההכנסה לעובד של החברה עמדה על 1.4 מיליון ₪ בשנה, מול 1.1 אצל מתחרה. **רותם אשכנזי** (FP&A) הזהירה ב-QBR שהמספר משקף גם את החלק של פעילות שהחברה מוציאה לקבלנים.
+example_cast:
+- rotem-ashkenazi

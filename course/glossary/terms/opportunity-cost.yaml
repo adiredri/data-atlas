@@ -1,0 +1,26 @@
+id: opportunity-cost
+en: Opportunity cost
+he: עלות הזדמנות
+kind: term
+domains:
+- finance
+tier: 1
+icon: null
+aliases:
+- opportunity_cost
+- עלות הזדמנות
+- עלות אלטרנטיבית
+short: הערך של החלופה הטובה ביותר שוויתרנו עליה כשבחרנו באפשרות אחרת. כל החלטה על זמן או כסף כוללת אותה.
+long: null
+lessons: []
+see:
+- sunk-cost
+- roi
+- ai-use-case-prioritization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאור פרץ** (Data Product Manager) הסביר בתכנון הספרינט שהמודל לחיזוי נטישה יאכל שלושה שבועות של שני מהנדסים. העלות האמיתית, אמר, היא הדוח החדש לכספים שלא ייבנה באותו זמן, וכך הוחלט לדחות את המודל.'
+example_cast:
+- lior-peretz

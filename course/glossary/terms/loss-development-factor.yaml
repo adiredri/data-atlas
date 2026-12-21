@@ -1,0 +1,27 @@
+id: loss-development-factor
+en: Loss development factor
+he: מקדם התפתחות הפסדים
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- loss_development_factor
+- LDF
+- מקדם התפתחות הפסדים
+- age-to-age factor
+short: היחס בין סך התביעות המצטבר בגיל התפתחות אחד לסך בגיל הקודם לו, באותה שנת אירוע. מכפילים בו כדי לחזות כמה תביעות עוד יתווספו.
+long: null
+lessons: []
+see:
+- chain-ladder
+- loss-triangle
+- ibnr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בשנת האירוע האחרונה שולמו 6 מיליון ₪ אחרי 12 חודשים, והמקדם מ-12 ל-24 חודש הוא 1.35. **דנה מזרחי** (Data Scientist) חישבה שבשנה הבאה יתווספו עוד 2.1 מיליון ₪ לפי הניסיון של השנים הקודמות.
+example_cast:
+- dana-mizrahi

@@ -1,0 +1,27 @@
+id: operating-margin
+en: Operating margin
+he: מרווח תפעולי
+kind: term
+domains:
+- finance
+tier: 2
+icon: null
+aliases:
+- operating_margin
+- מרווח תפעולי
+- EBIT margin
+short: הרווח התפעולי כאחוז מההכנסות. מראה כמה מכל שקל הכנסה נשאר אחרי העלויות התפעוליות.
+long: null
+lessons: []
+see:
+- ebit
+- net-margin
+- gross-margin
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בדוח השנתי עמד המרווח התפעולי של מערך הסוכנים על 11%, נמוך מ-14% בשנה הקודמת. **נועה שפירא** (CFO) קישרה את הירידה לעלות הענן, ו**טלי רגב** (FinOps) הציגה תכנית שמורידה שלוש נקודות אחוז עד סוף הרבעון.
+example_cast:
+- noa-shapira
+- tali-regev

@@ -1,0 +1,26 @@
+id: underwriting-year
+en: Underwriting year
+he: שנת חיתום
+kind: term
+domains:
+- insurance
+tier: 3
+icon: null
+aliases:
+- underwriting_year
+- שנת חיתום
+- policy year
+short: קיבוץ של פוליסות ותביעות לפי השנה שבה הפוליסה נחתמה. שונה משנת האירוע, ומשמש בעיקר בביטוח משנה.
+long: null
+lessons: []
+see:
+- accident-year
+- reinsurance-treaty
+- loss-triangle
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: פוליסה שנחתמה ב-1 בנובמבר 2025 ושבה התרחש אירוע ב-15 במרץ 2026 שייכת לשנת חיתום 2025 ולשנת אירוע 2026. **אבי טל** (Controller) הדגים לצוות את ההבדל בטבלת ההתאמה כדי למנוע ספירה כפולה בדוחות הרבעוניים.
+example_cast:
+- avi-tal

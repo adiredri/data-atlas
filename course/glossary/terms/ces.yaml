@@ -1,0 +1,27 @@
+id: ces
+en: Customer effort score (CES)
+he: מדד מאמץ לקוח (CES)
+kind: term
+domains:
+- kpis
+tier: 3
+icon: null
+aliases:
+- CES
+- customer effort score
+- מדד מאמץ לקוח
+short: מדד שמודד כמה מאמץ נדרש מלקוח כדי להשיג מה שרצה, בדרך כלל בסקר של שאלה אחת. מאמץ נמוך מנבא נאמנות.
+long: null
+lessons: []
+see:
+- csat
+- first-contact-resolution-rate
+- kpi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'אחרי כל פנייה על תשלום עמלה נשלחת לסוכן שאלה אחת: כמה קל היה לקבל תשובה. **הילה פרידמן** (Support Agent) ראתה שציון ה-CES יורד כשהפנייה דורשת שתי העברות, ו**ירדן מור** (Customer Success) ביקשה לצמצם אותן.'
+example_cast:
+- hila-friedman
+- yarden-mor

@@ -1,0 +1,33 @@
+id: cloud-architect
+en: Cloud architect
+he: ארכיטקט ענן
+kind: role
+domains:
+- roles
+- cloud
+tier: 2
+icon: null
+aliases:
+- ארכיטקטית ענן
+- ארכיטקט/ית ענן
+- cloud_architect
+short: 'מתכנן את הארכיטקטורה של הארגון בענן: מבנה חשבונות, רשת, אבטחה, חוסן ועלות. בוחר איזה שירות מתאים לאיזה צורך, מתעד את ההחלטה וסוקר תכנונים של צוותים אחרים.'
+long: null
+lessons:
+- m77-l8
+see:
+- cloud-engineer
+- data-architect
+- well-architected-framework
+- design-review
+- adr
+- vendor-lock-in
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ליאת בן־דוד** (ארכיטקטית נתונים, בתפקיד של ארכיטקטית ענן) כתבה ב-ADR 0004 שלוש דרכים להגיע לענן הראשון ובחרה ב-Free Edition, כי Azure דורש מנוי בתשלום. בסקירת התכנון **תמר גולדמן** (CTO) שאלה מה ישתנה אם יהיה תקציב, ו**איתן קורן** (מהנדס פלטפורמה) קיבל את קוד ה-Terraform כמסלול מתועד ל-Azure, בלי לפרוס אותו.'
+example_cast:
+- liat-ben-david
+- tamar-goldman
+- eitan-koren

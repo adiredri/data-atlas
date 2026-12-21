@@ -1,0 +1,26 @@
+id: activation-rate
+en: Activation rate
+he: שיעור הפעלה
+kind: term
+domains:
+- kpis
+tier: 2
+icon: null
+aliases:
+- activation_rate
+- שיעור הפעלה
+short: אחוז המשתמשים החדשים שמבצעים את הפעולה שמעידה על קבלת ערך ראשונה, כמו השלמת ההגדרה או הפעולה הראשונה. נקודת המפנה בין הרשמה לשימוש.
+long: null
+lessons: []
+see:
+- time-to-value
+- conversion-rate
+- adoption-rate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: סוכן חדש נחשב מופעל כשהוא פותח דוח עמלות בתוך 14 יום מהקליטה. **מיכל רון** (Product Manager) הראתה ששיעור ההפעלה עמד על 58%, ו**אלעד דרור** (Product Designer) תכנן מסך פתיחה שהעלה אותו ל-70%.
+example_cast:
+- michal-ron
+- elad-dror
