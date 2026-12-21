@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**מאיה אורן** (אנליסטית נתונים) שאלה ב-Genie מה סך העמלות נטו של סוכני Gold ברבעון האחרון, והתשובה יצאה גבוהה מדי. **נגה ששון** (מהנדסת אנליטיקה) גילתה שלעמודה `net_commission` אין תיאור, הוסיפה הגדרה למודל הסמנטי, והתשובה בניסוי הבא תאמה לדוח הרשמי.'
+example_cast:
+- maya-oren
+- noga-sasson

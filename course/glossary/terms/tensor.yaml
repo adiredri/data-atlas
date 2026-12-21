@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**שי כהן** (מהנדס ML) הכין מנה של 32 סוכנים, 12 חודשים ו-5 פיצ''רים, שהיא טנזור בצורה (32, 12, 5) מסוג `float32`. **דנה מזרחי** (מדענית נתונים) שאלה איך להעביר אותו ל-GPU, והוא הראה שמעבירים את הטנזור בפקודה אחת.'
+example_cast:
+- shai-cohen
+- dana-mizrahi

@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**גיל נחום** (מפתח BI) בנה דוח ב-Power BI על סכמת כוכב: עובדות עסקאות וטבלת `dim_agent`, עם מדדים כמו עמלה נטו. **אבי טל** (בקר כספים) פותח אותו בסגירת החודש כדי לבדוק את המספרים לפני שהוא חותם.'
+example_cast:
+- gil-nahum
+- avi-tal

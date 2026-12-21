@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יונתן רוזן** (אנליסט נתונים) רגיל ל-SQL וביקש לבנות מודל נטישה בלי לכתוב Python. בסקירת הכלים הראתה **דנה מזרחי** (מדענית נתונים) שב-BigQuery ML אפשר לכתוב `CREATE MODEL` ישירות, אבל נתוני העמלות יושבים ב-Delta, ולכן הם נשארו עם scikit-learn.'
+example_cast:
+- yonatan-rosen
+- dana-mizrahi

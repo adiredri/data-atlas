@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אלעד דרור** (מעצב מוצר) עיצב תרשים זרימה של עמלה מסוכן דרך override אל הסוכנות, ו-**ברק יוסף** (מהנדס Frontend) בנה אותו ב-D3 כי אף ספריית תרשימים מוכנה לא נתנה את הצורה. הוא קיבל שליטה מלאה, ובתמורה אחזקה ידנית של הקוד.'
+example_cast:
+- elad-dror
+- barak-yosef

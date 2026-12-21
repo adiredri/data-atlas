@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**רותם אשכנזי** (FP&A) בנתה ב-Power Query שלבים שמתחברים לקובץ ה-CSV ש-**מתן ברק** (מהנדס דאטה) מפרסם, מסירים עמודות ומבצעים unpivot. מה שלקח לה שעתיים בכל חודש הופך לרענון של לחיצה.'
+example_cast:
+- rotem-ashkenazi
+- matan-barak

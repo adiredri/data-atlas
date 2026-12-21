@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) השווה בין Pinecone המנוהל, pgvector ו-Databricks Vector Search. Pinecone חוסך תפעול, אבל ספק חדש מחייב חוזה עם **ניר בן־עמי** (מנהל רכש) ובדיקת פרטיות, ולכן הצוות נשאר עם מה שכבר בבית.'
+example_cast:
+- ori-segev
+- nir-ben-ami

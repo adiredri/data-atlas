@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) סיים טבלת Gold ופתח סשן חדש לתיקון `ruff` שלא קשור אליה, במקום להמשיך באותה שיחה. בסטנד-אפ הסביר ל-**עינב להב** (Scrum Master) שהסשן הישן נשא שעות של לוגים ישנים והעלות שלו עלתה, ולכן הוא מסכם ופותח שיחה נקייה בין משימות.'
+example_cast:
+- matan-barak
+- einav-lahav
