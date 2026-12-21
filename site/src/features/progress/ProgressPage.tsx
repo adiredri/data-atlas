@@ -9,6 +9,7 @@ import { Panel as Card } from '@/ui/Panel';
 import { CardRow } from '@/ui/IconCard';
 import { useAuth } from '@/platform/auth/store';
 import { ContinueCard } from './ContinueCard';
+import { ResetCenter } from './ResetCenter';
 import { ProgressFrame } from './ProgressFrame';
 import { useIndex, useRoleChoice, useRoles, useTerms } from './hooks';
 import { useProgressData } from './lib/data';
@@ -247,6 +248,8 @@ export default function ProgressPage() {
             <AchievementGrid items={ach} />
           </Card>
         </BoxGrid>
+
+        <ResetCenter />
       </>
     );
   })();

@@ -1,0 +1,31 @@
+id: terraform-provider
+en: Terraform provider
+he: provider ב-Terraform
+kind: term
+domains:
+- devops
+- cloud
+tier: 2
+icon: null
+aliases:
+- provider
+- required_providers
+- terraform providers
+- .terraform.lock.hcl
+short: תוסף ש-Terraform מוריד כדי לדבר עם API מסוים, כמו `azurerm` ל-Azure או `databricks` ל-Databricks. הגרסה מוצמדת ב-`required_providers`, וקובץ `.terraform.lock.hcl` שומר את הגרסה המדויקת.
+long: null
+lessons:
+- m65-l1
+see:
+- terraform
+- infrastructure-as-code
+- azure-databricks
+- bicep
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בקובץ `providers.tf` של הפרויקט מוגדרים שני providers, `azurerm` ו-`databricks`, כל אחד עם הצמדת גרסה. **איתן קורן** (מהנדס פלטפורמה) הציג בסקירת הקוד ש-`terraform init` מוריד אותם ושומר את הגרסה המדויקת בקובץ הנעילה, כדי ש-CI ומחשב הפיתוח ישתמשו באותה גרסה. **עדי וקנין** (מהנדס אבטחה) ביקש לבדוק כל שדרוג גרסה לפני מיזוג.
+example_cast:
+- eitan-koren
+- adi-vaknin

@@ -1,0 +1,33 @@
+id: cloud-engineer
+en: Cloud engineer
+he: מהנדס ענן
+kind: role
+domains:
+- roles
+- cloud
+tier: 2
+icon: null
+aliases:
+- מהנדסת ענן
+- מהנדס/ת ענן
+- cloud_engineer
+short: 'בונה ומתחזק את משאבי הענן של הארגון בקוד: רשתות, זהויות והרשאות, אחסון ומחשוב. מתמקד במה שרץ בפועל, באבטחה ובעלות, ופועל לפי תבניות ובקרות שהארכיטקט קבע.'
+long: null
+lessons:
+- m77-l8
+see:
+- cloud-architect
+- platform-engineer
+- devops-sre
+- infrastructure-as-code
+- least-privilege
+- finops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) ביקש גישת קריאה לחשבון האחסון של מקור חדש. **איתן קורן** (מהנדס פלטפורמה, בתפקיד של מהנדס ענן) לא נתן הרשאה ידנית בפורטל: הוא הוסיף הקצאת תפקיד לקריאה בלבד בתיקייה `infra/terraform` ופתח pull request, ו-`cd-infra.yml` מוגדר להעלות לשם את תוצאת `terraform plan`. **טלי רגב** (FinOps) ביקשה להוסיף את התג `team` לפני המיזוג.'
+example_cast:
+- matan-barak
+- eitan-koren
+- tali-regev
