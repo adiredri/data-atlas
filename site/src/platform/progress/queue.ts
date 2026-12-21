@@ -125,6 +125,15 @@ export class ProgressQueue {
     this.write();
   }
 
+  /** Removes the events a reset takes back (still waiting to be sent, or kept for the local numbers). Returns how many. */
+  drop(pred: (e: QueuedEvent) => boolean): number {
+    const before = this.events.length;
+    this.events = this.events.filter((e) => !pred(e));
+    const n = before - this.events.length;
+    if (n) this.write();
+    return n;
+  }
+
   clear(): void {
     this.events = [];
     this.storage.removeItem(this.key);

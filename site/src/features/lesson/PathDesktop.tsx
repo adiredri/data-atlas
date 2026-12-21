@@ -13,6 +13,7 @@ import type { PathModule } from './order';
 import type { MapColumn, Station } from './pathMap';
 import { RoleMenu, STAGE_VIS, stageState, visOf } from './PathMapView';
 import { progress, type ProgressState } from './progress';
+import { ResetButton } from './ResetProgress';
 import { TopicField, type Topic } from './TopicPath';
 
 export const railTone = (t: TileTone): Tone => (t === 'gray' ? 'navy' : t);
@@ -83,6 +84,8 @@ export function PathDesktop(props: Props) {
   const stageLabel = selColumn ? `שלב ${selColumn.index} · ${selColumn.stage.he}` : 'נושא חוצה';
   const chapterNext = sel.built ? sel.lessons.find((l) => !p.lessons[l.id]?.completed) : undefined;
   const nextLessonId = next?.lesson.id ?? null;
+  const chapterIds = useMemo(() => sel.lessons.map((l) => l.id), [sel]);
+  const stageIds = railStations.flatMap((s) => s.module.lessons.map((l) => l.id));
 
   return (
     <RailPane
@@ -199,6 +202,8 @@ export function PathDesktop(props: Props) {
                 לתרגילים בזירה
               </Button>
             </AppLink>
+            <ResetButton scope={{ name: `הפרק ${sel.title_he}`, lessonIds: chapterIds }} label="איפוס הפרק" variant="quiet" />
+            {stageIds.length > 0 && <ResetButton scope={{ name: stageLabel, lessonIds: stageIds }} label="איפוס השלב" variant="quiet" />}
           </ActionsBar>
         )}
       </div>

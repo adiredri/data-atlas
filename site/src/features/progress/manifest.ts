@@ -2,6 +2,7 @@ import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import { installProgressBridge, startStudyTimer } from './lib/bridge';
 import { startResumeSync } from './lib/resume';
+import { startResetSync } from './lib/reset';
 
 /*
   Progress, spaced repetition, weak spots and "continue where I left off".
@@ -17,6 +18,7 @@ import { startResumeSync } from './lib/resume';
 installProgressBridge();
 startStudyTimer();
 startResumeSync();
+startResetSync();
 
 const crumbs = (label?: string) => () => [{ label: 'ההתקדמות שלי', to: '/progress' }, ...(label ? [{ label }] : [])];
 
