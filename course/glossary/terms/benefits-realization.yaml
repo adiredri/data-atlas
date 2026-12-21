@@ -1,0 +1,28 @@
+id: benefits-realization
+en: Benefits realization
+he: מימוש תועלות
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- benefits realisation
+- benefits management
+- benefit tracking
+- ניהול תועלות
+short: 'תהליך שמוודא שהתועלות שהובטחו בתיק העסקי אכן הושגו אחרי העלייה לאוויר: בעלים עסקי, קו בסיס, מדד ותאריכי סקירה.'
+long: library/benefits-realization.md
+lessons:
+- m57-l13
+see:
+- business-case
+- roi
+- okr
+- project-sponsor
+- kpi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

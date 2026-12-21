@@ -1,0 +1,26 @@
+id: three-point-estimate
+en: Three-point estimate
+he: אומדן שלוש נקודות
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- PERT
+- PERT estimate
+- three point estimation
+- אומדן PERT
+short: 'הערכה לפי שלושה מספרים: אופטימי, סביר ופסימי. בשיטת PERT הממוצע הוא (O + 4M + P) / 6 וסטיית התקן המקורבת היא (P - O) / 6.'
+long: library/three-point-estimate.md
+lessons:
+- m57-l9
+see:
+- story-points
+- monte-carlo-forecast
+- cone-of-uncertainty
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

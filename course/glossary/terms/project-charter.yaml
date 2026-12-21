@@ -1,0 +1,26 @@
+id: project-charter
+en: Project charter
+he: אמנת פרויקט
+kind: term
+domains:
+- product-management
+- business
+tier: 2
+icon: null
+aliases:
+- charter
+- אמנה
+- project initiation document
+short: 'מסמך קצר שנותן החסות מאשר בפתיחת הפרויקט: למה, מה בהיקף ומה מחוצה לו, מדדי הצלחה, אילוצים, סיכונים ואבני דרך. הוא קו הבסיס לבקרת שינויים.'
+long: library/project-charter.md
+lessons:
+- m57-l8
+see:
+- change-control
+- scope-creep
+- stakeholder
+- business-case
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
