@@ -21,3 +21,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-Databricks Free Edition כל ה-jobs רצים על חישוב serverless, ולכן **מתן ברק** (מהנדס דאטה) לא צריך להגדיר אשכול. **איתן קורן** (מהנדס פלטפורמה) מזכיר שזה גם מה שיצר את בעיית ה-cache של הסביבה ב-ADR 0011.
+example_cast:
+- matan-barak
+- eitan-koren

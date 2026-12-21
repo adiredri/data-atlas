@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**אבי טל** (Controller) צריך לסגור את החודש מול ה-ERP של הכספים, ושם החשבונות שלו מחולקים לעשרות טבלאות. **יובל נבון** (אנליסט עסקי) מיפה בדיון עם הכספים אילו שדות נדרשים לדוח ההתאמות, ולא הביאו את כל הטבלאות.'
+example_cast:
+- avi-tal
+- yuval-navon

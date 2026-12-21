@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: '**דניאל עופר** (DevOps) החליף את ארבעת מופעי ה-portal של הסוכנים בגרסה חדשה מופע אחר מופע. **ברק יוסף** (מהנדס Frontend) בדק אחרי הראשון שהמסך נטען, והם המשיכו, והשירות נשאר זמין לסוכנים לאורך כל הפריסה.'
+example_cast:
+- daniel-ofer
+- barak-yosef

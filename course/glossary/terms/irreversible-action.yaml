@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-runbook של **דניאל עופר** (מהנדס SRE) הסוכן רשאי לקרוא לוגים ולהציע תיקון, אבל פריסה לפרודקשן, `git push --force` ושליחת קובץ תשלומים דורשים אישור מפורש. **תמר גולדמן** (מנהלת הטכנולוגיה) הוסיפה שמיזוג ל-`main` בפלטפורמה כבר נחשב לפריסה אמיתית.
+example_cast:
+- daniel-ofer
+- tamar-goldman

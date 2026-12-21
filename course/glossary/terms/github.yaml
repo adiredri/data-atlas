@@ -19,3 +19,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: קוד הפלטפורמה וה-CI יושבים ב-GitHub, ו**רעות אלפסי** (Tech lead) דורשת שכל שינוי יעבור שם בסקירה. **איתן קורן** (מהנדס פלטפורמה) מחבר אליו גם את הפריסה ל-Databricks, ולכן כל מיזוג ל-`main` משאיר רישום של מי אישר.
+example_cast:
+- reut-alfasi
+- eitan-koren

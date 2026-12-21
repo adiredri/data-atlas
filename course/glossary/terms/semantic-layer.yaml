@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**נגה ששון** (מהנדסת אנליטיקה) הגדירה “עמלה נטו” פעם אחת, ו-**רותם אשכנזי** (FP&A) קיבלה את אותו מספר בדשבורד ובתחזית. הם הפסיקו להתווכח על איזה דוח נכון, כי שניהם קוראים מהגדרה אחת.'
+example_cast:
+- noga-sasson
+- rotem-ashkenazi

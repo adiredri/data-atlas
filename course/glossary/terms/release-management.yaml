@@ -1,0 +1,28 @@
+id: release-management
+en: Release management
+he: ניהול שחרורים
+kind: term
+domains:
+- product-management
+- devops
+tier: 2
+icon: null
+aliases:
+- release process
+short: 'התהליך שמחליט מה משחררים, מתי, מי מאשר, איך פורסים וחוזרים אם משהו נשבר, ומה מודיעים לצרכנים: תכנון, בנייה, אימות, אישור, פריסה, אימות אחרי פריסה, תקשורת וסגירה.'
+long: null
+lessons:
+- m73-l9
+see:
+- ci-cd
+- semantic-versioning
+- rollback
+- dora-metrics
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בפלטפורמת העמלות מיזוג ל-`main` פורס ל-dev. לכן **אורלי שרעבי** (מנהלת תכנית) ו**דניאל עופר** (SRE) קובעים שגרסה גדולה יוצאת רק אחרי ישיבת go/no-go, בבוקר אמצע שבוע, עם תוכנית חזרה שנוסתה. בשבוע סגירת החודש אין שחרורים.
+example_cast:
+- orly-sharabi
+- daniel-ofer

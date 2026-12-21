@@ -17,20 +17,28 @@ const defaultFetch: Fetcher = async (url) => {
 export class ContentStore {
   private manifestP: Promise<Manifest> | null = null;
   private files = new Map<string, Promise<unknown[]>>();
+  /** what has already arrived, for a first render that needs no waiting (a page opened after its link was hovered) */
+  private manifestV: Manifest | null = null;
+  private filesV = new Map<string, unknown[]>();
   constructor(
     private readonly fetcher: Fetcher = defaultFetch,
     private readonly base = '/content/',
   ) {}
 
   manifest(): Promise<Manifest> {
-    this.manifestP ??= this.fetcher(`${this.base}manifest.json`) as Promise<Manifest>;
+    this.manifestP ??= (this.fetcher(`${this.base}manifest.json`) as Promise<Manifest>).then((m) => (this.manifestV = m));
     return this.manifestP;
   }
 
   private chunk(name: string, hash: string): Promise<unknown[]> {
     let p = this.files.get(name);
     if (!p) {
-      p = this.fetcher(`${this.base}${name}?v=${hash}`).then((j) => (j as { items: unknown[] }).items);
+      p = this.fetcher(`${this.base}${name}?v=${hash}`)
+        .then((j) => (j as { items: unknown[] }).items)
+        .then((items) => {
+          this.filesV.set(name, items);
+          return items;
+        });
       this.files.set(name, p);
     }
     return p;
@@ -55,6 +63,15 @@ export class ContentStore {
     if (!file) return null;
     const items = (await this.chunk(file.name, file.hash)) as T[];
     return items.find((i) => i.id === id) ?? null;
+  }
+
+  /** `one` without waiting: the item when its chunk has already arrived, else undefined. */
+  peekOne<T extends { id: string }>(area: string, id: string): T | undefined {
+    const name = this.manifestV?.areas[area]?.lookup[id];
+    return name ? (this.filesV.get(name) as T[] | undefined)?.find((i) => i.id === id) : undefined;
+  }
+  peekLesson(id: string) {
+    return this.peekOne<Lesson>('path', id);
   }
 
   lesson(id: string) {

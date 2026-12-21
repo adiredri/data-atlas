@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: '**רעות אלפסי** (Tech Lead) החליטה בסקירה שה-commits למאגר הפורטל ייחתמו, כי שם ומייל ב-commit הם טקסט חופשי שכל אחד יכול לשקר בו. **עדי וקנין** (מהנדס אבטחה) עזר לצוות להגדיר מפתח SSH, ובמאגר מופיע Verified ליד כל commit.'
+example_cast:
+- adi-vaknin
+- reut-alfasi

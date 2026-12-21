@@ -24,3 +24,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**עומרי קפלן** (מהנדס Backend) הוסיף הערות טיפוס לפונקציה שמקבלת `agent_id`. הבדיקה הסטטית של **רעות אלפסי** (Tech lead) מצאה קריאה שמעבירה מחרוזת במקום מספר, לפני שמישהו הריץ את הקוד.'
+example_cast:
+- reut-alfasi
+- omri-kaplan

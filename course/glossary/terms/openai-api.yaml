@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) כתב קריאה לפי ממשק תואם OpenAI, ו-**שי כהן** (מהנדס ML) החליף את הכתובת כדי לנסות מודל של ספק אחר עם אותו קוד. ההחלטה לא נשענה על ההרגשה אלא על סט ההערכה.'
+example_cast:
+- ori-segev
+- shai-cohen

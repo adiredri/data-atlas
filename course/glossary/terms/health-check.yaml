@@ -23,3 +23,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-20'
+example: '**דניאל עופר** (DevOps) הגדיר ל-portal נקודת `/health` בסיסית שמחזירה 200 אם התהליך חי, ונקודה נוספת שבודקת גם חיבור למסד הנתונים. **ברק יוסף** (מהנדס Frontend) גילה שמאזן העומסים משתמש רק בראשונה ולכן לא ראה שהמסד נפל.'
+example_cast:
+- daniel-ofer
+- barak-yosef

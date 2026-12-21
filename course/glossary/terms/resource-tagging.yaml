@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: ה-job של הצינור מתויג ב-`domain = commissions` ב-`resources/commissions_job.yml`. **טלי רגב** (FinOps) מסננת לפי התג הזה בשאילתה `cost_per_run.sql` ורואה כמה עלתה כל ריצה, ו**איתן קורן** (מהנדס פלטפורמה) מוסיף את אותו תג לכל משאב חדש כדי שלא יצא חשבון בלי בעלים.
+example_cast:
+- tali-regev
+- eitan-koren

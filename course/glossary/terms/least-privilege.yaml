@@ -21,3 +21,7 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: '**מאיה אורן** (אנליסטית) ביקשה גישה לטבלת `fact_payments` ב-Silver, ו**יעל דיין** (CISO) סירבה והציעה את `commissions_serving`, שם יש את אותם נתונים עם מיסוך. מאיה השלימה את האנליזה שם, ולא הייתה צריכה את הטבלה הפיזית.'
+example_cast:
+- yael-dayan
+- maya-oren

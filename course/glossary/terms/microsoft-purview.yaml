@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**תמר גולדמן** (CTO) שאלה אם Microsoft Purview יכול להחליף את ניהול הסיווג בפרויקט. **חן אביטל** (ממונת הגנת הפרטיות) אמרה שהוא טוב לארגון עם הרבה מקורות ב-Azure, אבל כאן Unity Catalog כבר מכסה את הצורך.'
+example_cast:
+- tamar-goldman
+- hen-avital

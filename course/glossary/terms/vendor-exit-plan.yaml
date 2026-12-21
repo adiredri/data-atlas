@@ -1,0 +1,31 @@
+id: vendor-exit-plan
+en: Vendor exit plan
+he: תוכנית יציאה מספק
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- Exit plan
+- Exit strategy
+- Exit management
+- תוכנית יציאה
+short: 'מסמך שנכתב בזמן החתימה ומגדיר איך עוזבים ספק: ייצוא נתונים בפורמט פתוח, תקופת מעבר, העברת ידע, מחיקה וחלופה מתוכננת.'
+example: 'בחוזה עם ספק האיכות כתבו **ליאת בן־דוד** (ארכיטקטית נתונים) ו**שירה אלון** (יועצת משפטית) תוכנית יציאה: ייצוא כל הכללים והתוצאות בקובצי Parquet, שישה חודשים של תמיכה אחרי הסיום ומחיקה מאושרת. פעם בשנה **איתן קורן** (מהנדס פלטפורמה) מריץ ייצוא ניסיון. בשנה הראשונה התגלה שהייצוא לא כולל היסטוריה, וזה תוקן.'
+example_cast:
+- liat-ben-david
+- shira-alon
+- eitan-koren
+long: null
+lessons:
+- m73-l2
+see:
+- vendor-lock-in
+- source-code-escrow
+- disaster-recovery
+- vendor-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

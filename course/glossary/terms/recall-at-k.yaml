@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-60 שאלות זהב, המקטע הנכון הופיע ב-5 התוצאות העליונות ב-51 מהן, כלומר recall@5 של 85 אחוזים. **אורי שגב** (ארכיטקט פתרונות AI) הראה ל-**שני אזולאי** (Data Steward) שה-MRR עלה כשהמקטע עלה למקום הראשון, והם הכניסו את המדד לבדיקות.
+example_cast:
+- ori-segev
+- shani-azulay

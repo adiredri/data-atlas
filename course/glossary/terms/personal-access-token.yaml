@@ -25,3 +25,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: לפי ADR 0005 משתמשים בסביבת dev ב-PAT שתוקפו 90 ימים, ובסביבת prod ב-OIDC. **איתן קורן** (מהנדס פלטפורמה) מחליף את ה-token לפני הפקיעה, ו**עדי וקנין** (מהנדס אבטחה) בודק שהוא שמור כסוד ולא בקוד.
+example_cast:
+- eitan-koren
+- adi-vaknin

@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**רותם אשכנזי** (FP&A) חזתה את העמלה נטו החודשית, ו-**דנה מזרחי** (מדענית נתונים) פיצלה לפי זמן: אימון עד 2025 ובדיקה על הרבעון הראשון של 2026. המודל לקח בחשבון עונתיות של רבעון 4 בלי לראות את העתיד.'
+example_cast:
+- rotem-ashkenazi
+- dana-mizrahi

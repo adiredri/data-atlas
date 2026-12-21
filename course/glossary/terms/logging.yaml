@@ -14,3 +14,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: בריצת 20:00 `silver_job` נכשל, ו**דניאל עופר** (DevOps) קרא בלוג שורה עם הזמן, הרמה והמקור שהפסיקה בדיוק אחרי טעינת קובץ ה-CRM. **הדס לוין** (מהנדסת דאטה) מצאה מכך שהשדה `agent_id` ריק, בלי להריץ שוב את הצינור.
+example_cast:
+- daniel-ofer
+- hadas-levin

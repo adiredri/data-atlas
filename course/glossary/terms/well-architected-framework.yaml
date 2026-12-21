@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: 'בסקירת תכנון של הפרויקט הלכה **ליאת בן־דוד** (ארכיטקטית נתונים) על Well-Architected Framework: אמינות, אבטחה, עלות, ביצועים ותפעול. **תמר גולדמן** (CTO) השאירה את סעיף העלות פתוח, כי עדיין אין מדידה לכל ריצה.'
+example_cast:
+- liat-ben-david
+- tamar-goldman

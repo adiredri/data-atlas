@@ -15,3 +15,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**יעל דיין** (CISO) דרשה בסקירת התכנון שלא יהיה שום גישה ישירה של אנליסטים לטבלאות הפיזיות, אלא רק לסכמה `commissions_serving`. **תמר גולדמן** (CTO) הוסיפה את התנאי להחלטה, ו**יעל** חתמה עליו לפני שהמודל עלה לייצור.'
+example_cast:
+- yael-dayan
+- tamar-goldman

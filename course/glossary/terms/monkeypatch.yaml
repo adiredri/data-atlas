@@ -13,3 +13,7 @@ lessons:
 see: []
 status: ready
 verified: '2026-12-15'
+example: '**גלי צור** (QA) ביקשה לבדוק את הצינור כשחסר משתנה סביבה `CATALOG`. **מתן ברק** (מהנדס דאטה) השתמש ב-`monkeypatch.delenv` רק בתוך הבדיקה, כך שאחריה הסביבה חזרה למצב הרגיל ולא השפיעה על בדיקות אחרות.'
+example_cast:
+- matan-barak
+- gali-tzur

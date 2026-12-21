@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-PR של **מתן ברק** (מהנדס דאטה) ה-diff הראה 3 שורות שנוספו ושורה אחת שנמחקה בפונקציה `calc_override`. **רעות אלפסי** (Tech lead) ראתה ב-diff שגם הסף נשנה מ-10% ל-12%, ושאלה אם זה היה מכוון.
+example_cast:
+- reut-alfasi
+- matan-barak

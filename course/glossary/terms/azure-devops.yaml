@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: צוות הקצה האחורי של **נדב אשל** (מנהל הנדסה) מנהל את המשימות שלו ב-Azure Boards, וצוות הדאטה ב-GitHub Projects. **אלון דגן** (PMO) ביקש בוועדת ההיגוי תמונה אחת על שתי המערכות, וסוכם לייצא את המשימות של שני הצוותים לדוח אחד פעם בשבוע.
+example_cast:
+- alon-dagan
+- nadav-eshel

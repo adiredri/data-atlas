@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: '**דנה מזרחי** (מדענית נתונים) רצתה נתוני סיכון חיצוניים לשיפור מודל החיובים. **ניר בן־עמי** (רכש) ביקש הצעות, ו**שירה אלון** (יועצת משפטית) בדקה את רישיון השימוש ואת העדכניות לפני שהחוזה נחתם.'
+example_cast:
+- nir-ben-ami
+- shira-alon
+- dana-mizrahi

@@ -2,7 +2,7 @@ import { lazyRoute } from '@/app/lazyRoute';
 import type { FeatureManifest } from '@/app/features';
 import type { SearchResult } from '@/ui';
 import { rank } from '@/ui';
-import { loadArenaList, peekArenaList } from './content';
+import { loadArenaList, loadArenaProblems, peekArenaList } from './content';
 
 const problemSearch = {
   id: 'arena-problems',
@@ -27,15 +27,30 @@ const problemSearch = {
   },
 };
 
+let firstExercise: ((to: string) => string | undefined) | undefined;
+
 const manifest: FeatureManifest = {
   id: 'arena',
   routes: [
-    { path: '/arena', area: 'arena', title: 'זירה', component: lazyRoute(() => import('./ArenaPage')) },
+    {
+      path: '/arena',
+      area: 'arena',
+      title: 'זירה',
+      component: lazyRoute(() => import('./ArenaPage')),
+      // the list is fetched with the page's code when a link to the arena is hovered, focused or tapped; `?go=1` then
+      // resolves to the exercise itself, so a click from the path lands on the exercise with no empty screen in between
+      warm: async () => {
+        const [go] = await Promise.all([import('./go'), loadArenaList()]);
+        firstExercise = go.firstExercise;
+      },
+      resolve: (to) => (to.includes('go=1') ? firstExercise?.(to) : undefined),
+    },
     {
       path: '/arena/:id',
       area: 'arena',
       title: (p) => `שאלה ${p.id ?? ''}`,
       component: lazyRoute(() => import('./ProblemPage')),
+      warm: () => loadArenaProblems().then(() => undefined),
     },
   ],
   search: [problemSearch],

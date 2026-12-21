@@ -21,3 +21,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: מערכת ניהול הפוליסות מייצאת כל לילה קובץ CSV של פוליסות, פרמיות וכיסויים. **יובל נבון** (אנליסט עסקי) ו**מתן ברק** (מהנדס דאטה) חיברו אותו לשכבת Bronze כך שהעמלות שמגיעות לסוכנים מחושבות על הנתונים האלה.
+example_cast:
+- yuval-navon
+- matan-barak

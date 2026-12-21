@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**מתן ברק** (מהנדס דאטה) הריץ `git reset --hard` בטעות ואיבד שלושה commits. **רעות אלפסי** (Tech lead) פתחה `git reflog`, מצאה את ה-HEAD שהיה לפני עשר דקות והחזירה אותו, והעבודה נשארה.'
+example_cast:
+- matan-barak
+- reut-alfasi
