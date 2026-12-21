@@ -22,3 +22,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-21'
+example: בפלטפורמת העמלות מיזוג ל-`main` פורס ל-dev. לכן **אורלי שרעבי** (מנהלת תכנית) ו**דניאל עופר** (SRE) קובעים שגרסה גדולה יוצאת רק אחרי ישיבת go/no-go, בבוקר אמצע שבוע, עם תוכנית חזרה שנוסתה. בשבוע סגירת החודש אין שחרורים.
+example_cast:
+- orly-sharabi
+- daniel-ofer
