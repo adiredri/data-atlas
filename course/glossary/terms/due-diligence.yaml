@@ -12,7 +12,8 @@ aliases:
 - DD
 short: 'בדיקה מעמיקה של חברה, ספק או עסקה לפני החלטה: כספים, משפט, טכנולוגיה, אבטחה. מטרתה לגלות סיכונים ולדייק את המחיר.'
 long: null
-lessons: []
+lessons:
+- m72-l11
 see:
 - vendor-management
 - vendor-scorecard

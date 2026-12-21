@@ -1,0 +1,82 @@
+id: alg-056
+lang: python
+title_he: הנתיב הקריטי בגרף משימות
+difficulty: hard
+topics:
+- dag
+- topological-sort
+- dynamic-programming
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def critical_path(tasks):
+      ...
+python_epilogue: |
+  tasks = {
+      "extract": (3, []),
+      "clean": (2, ["extract"]),
+      "enrich": (4, ["extract"]),
+      "join": (2, ["clean", "enrich"]),
+      "publish": (1, ["join"]),
+      "audit": (6, []),
+  }
+  loop = {"a": (1, ["b"]), "b": (1, ["a"])}
+  result = [critical_path(tasks), critical_path({}), critical_path({"solo": (5, [])}), critical_path(loop)]
+prompt: 'המילון `tasks` ממפה משימה לזוג `(duration, deps)`. משימה יכולה להתחיל רק אחרי שכל התלויות שלה
+  הסתיימו, ומשימות בלתי תלויות רצות במקביל. כתבו `critical_path(tasks)` שמחזירה את משך הזמן הכולל המינימלי
+  עד שכל המשימות מסתיימות, כלומר אורך (בסכום משכים) הנתיב הארוך ביותר בגרף. ללא משימות: 0. אם יש מעגל:
+  `-1`.'
+hints:
+- 'לכל משימה: זמן סיום = משך + המקסימום של זמני הסיום של התלויות (0 אם אין).'
+- 'זה תכנות דינמי על DAG: אפשר ב-DFS עם זיכרון (memo) ושלושה צבעים לזיהוי מעגל.'
+- התשובה היא המקסימום על כל המשימות.
+solution: |
+  def critical_path(tasks):
+      finish = {}
+      state = {}
+
+      def visit(name):
+          if name in finish:
+              return finish[name]
+          if state.get(name) == 1:
+              return None
+          state[name] = 1
+          duration, deps = tasks[name]
+          start = 0
+          for d in deps:
+              f = visit(d)
+              if f is None:
+                  return None
+              start = max(start, f)
+          state[name] = 2
+          finish[name] = start + duration
+          return finish[name]
+
+      best = 0
+      for name in tasks:
+          f = visit(name)
+          if f is None:
+              return -1
+          best = max(best, f)
+      return best
+expected:
+  columns:
+  - value
+  rows:
+  - - 10
+  - - 0
+  - - 5
+  - - -1
+compare:
+  mode: ordered
+explanation: '`O(V + E)` זמן, כי כל משימה מחושבת פעם אחת בזכות ה-memo. הנתיב הקריטי הוא הגבול התחתון לזמן
+  הריצה גם עם אינסוף מקבילות, ולכן הוא מראה איפה כדאי לייעל. בדוגמה: `extract` (3) ואחריו `enrich` (4),
+  `join` (2) ו-`publish` (1) נותנים 10, והמשימה `audit` הארוכה בנפרד (6) אינה הקריטית. כל תלות שאינה ב-`tasks`
+  תגרום לשגיאה, וכדאי להחליט אם זה אסור או נחשב לאפס.'
+interviewer_checks: בודקים שהמועמד מציין תכנות דינמי על DAG, מונע חישוב כפול, ומטפל במעגל.
+lessons:
+- m60-l9
+verified: '2026-12-21'
+status: ready

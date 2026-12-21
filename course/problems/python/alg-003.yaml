@@ -1,0 +1,59 @@
+id: alg-003
+lang: python
+title_he: כמה העתקות עולה מערך דינמי
+difficulty: medium
+topics:
+- amortized-analysis
+- time-complexity
+- python-list
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def copies_after(n):
+      ...
+python_epilogue: |
+  result = [{"n": n, "copies": copies_after(n)} for n in (1, 2, 5, 100, 1000)]
+prompt: מערך דינמי מתחיל בקיבולת 1. כשמוסיפים איבר והמערך מלא (גודל שווה לקיבולת), הוא מכפיל את הקיבולת
+  ומעתיק את כל האיברים הקיימים. כתבו `copies_after(n)` שמחזירה כמה העתקות איברים בוצעו בסך הכול אחרי `n`
+  הוספות. שימו לב שהסכום נשאר קטן מ-`2n`.
+hints:
+- 'מדמים: `size`, `capacity`, `copies`.'
+- כשמוסיפים ו-`size == capacity`, מוסיפים `size` ל-`copies` ומכפילים את `capacity`.
+- בסוף כל הוספה מגדילים את `size` באחד.
+solution: |
+  def copies_after(n):
+      size, capacity, copies = 0, 1, 0
+      for _ in range(n):
+          if size == capacity:
+              copies += size
+              capacity *= 2
+          size += 1
+      return copies
+expected:
+  columns:
+  - n
+  - copies
+  rows:
+  - - 1
+    - 0
+  - - 2
+    - 1
+  - - 5
+    - 7
+  - - 100
+    - 127
+  - - 1000
+    - 1023
+compare:
+  mode: ordered
+explanation: 'ההעתקות הן 1, 2, 4, 8, ..., כלומר סכום של טור הנדסי שקטן מ-`2n`. לכן n פעולות עולות `O(n)`
+  בסך הכול, וכל פעולה `O(1)` משוערך. זה בדיוק מה שקורה ב-`list.append`: פעולה בודדת יקרה, אבל הממוצע קבוע.
+  העובדה ש-`copies` תמיד קטן מ-`n` מראה שהעלות המשוערכת היא פחות מהעתקה אחת לכל הוספה.'
+interviewer_checks: בודקים שהמועמד מסביר למה הסכום הנדסי נשאר ליניארי, ולמה הכפלת קיבולת עדיפה על הגדלה
+  קבועה.
+lessons:
+- m60-l1
+verified: '2026-12-21'
+status: ready

@@ -1,0 +1,52 @@
+id: alg-001
+lang: python
+title_he: הכפילות הראשונה בזמן ליניארי
+difficulty: easy
+topics:
+- time-complexity
+- hash-table
+- python-set
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def first_duplicate(ids):
+      ...
+python_epilogue: |
+  cases = [["p1", "p2", "p3", "p2", "p1"], ["a", "b", "c"], [], [7, 7]]
+  result = [str(first_duplicate(c)) for c in cases]
+prompt: כתבו `first_duplicate(ids)` שמחזירה את הערך הראשון שמופיע בפעם השנייה כשעוברים על הרשימה משמאל
+  לימין, או `None` אם אין כפילות. הפתרון צריך לרוץ בזמן `O(n)`, כלומר בלי `in` על רשימה בתוך הלולאה. התוצאות
+  מוצגות כטקסט.
+hints:
+- השוואה של כל איבר לכל מה שנראה לפניו על רשימה היא `O(n^2)`.
+- קבוצה (`set`) בודקת קיום בזמן קבוע בממוצע.
+- עוברים על הרשימה, ואם הערך כבר בקבוצה מחזירים אותו, אחרת מוסיפים אותו לקבוצה.
+solution: |
+  def first_duplicate(ids):
+      seen = set()
+      for x in ids:
+          if x in seen:
+              return x
+          seen.add(x)
+      return None
+expected:
+  columns:
+  - value
+  rows:
+  - - p2
+  - - None
+  - - None
+  - - '7'
+compare:
+  mode: ordered
+explanation: 'הקבוצה מאפשרת בדיקת קיום ב-`O(1)` בממוצע, ולכן כל הפונקציה `O(n)` זמן ו-`O(n)` זיכרון. הגרסה
+  עם `seen` כרשימה היא `O(n^2)`. מקרי הקצה: רשימה ריקה, ואין כפילות בכלל. שימו לב שמחזירים את הערך שנגלה
+  ראשון כחוזר, לא את זה שהופיע ראשון ברשימה.'
+interviewer_checks: בודקים שהמועמד מזהה את העלות הריבועית של `in` על רשימה, מחליף בקבוצה, ואומר את המחיר
+  של זיכרון נוסף. ושואלים על קלט ריק.
+lessons:
+- m60-l1
+verified: '2026-12-21'
+status: ready

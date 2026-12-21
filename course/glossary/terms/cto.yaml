@@ -12,7 +12,8 @@ aliases:
 - סמנכל טכנולוגיות
 short: אחראי על האסטרטגיה והארכיטקטורה הטכנולוגית של החברה. לעיתים מנהל גם את תשתיות הנתונים.
 long: null
-lessons: []
+lessons:
+- m72-l5
 see:
 - c-level
 - data-architect

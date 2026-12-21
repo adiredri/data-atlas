@@ -1,0 +1,28 @@
+id: miro
+en: Miro
+he: Miro
+kind: tool
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- מירו
+- Miro board
+short: 'לוח לבן שיתופי אינסופי לסדנאות: פתקים, תרשימים, מפות מסע ותבניות לרטרו ולמיפוי תהליך. חזק במפגש חי של כמה אנשים, וחלש כמקור אמת לתיעוד שצריך גרסאות ובעלות.'
+long: null
+lessons:
+- m74-l3
+see:
+- figma
+- drawio
+- retrospective
+- kickoff-meeting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: 'לקראת הקיקאוף של פרויקט הטמעת הכלים פתחה **אורלי שרעבי** (מנהלת תוכנית) לוח Miro עם פתקים לכל צוות: מה כואב היום, מה חייב להיות בכלי חדש, מה אסור. אחרי שעה מיינה **עינב להב** את הפתקים לשלוש קבוצות, וכל החלטה שהתקבלה הועתקה אחר כך ל-ADR. הלוח עצמו לא נחשב מסמך מחייב.'
+example_cast:
+- orly-sharabi
+- einav-lahav

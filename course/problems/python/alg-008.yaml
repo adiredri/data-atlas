@@ -1,0 +1,52 @@
+id: alg-008
+lang: python
+title_he: הקידומת המשותפת הארוכה ביותר
+difficulty: medium
+topics:
+- time-complexity
+- string-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def longest_common_prefix(strs):
+      ...
+python_epilogue: |
+  cases = [["flower", "flow", "flight"], ["dog", "car"], ["a"], [], ["שלום", "שלומית"], ["same", "same"]]
+  result = [longest_common_prefix(c) for c in cases]
+prompt: כתבו `longest_common_prefix(strs)` שמחזירה את הקידומת הארוכה ביותר שמשותפת לכל המחרוזות ברשימה.
+  אם אין קידומת משותפת, או שהרשימה ריקה, מחזירים מחרוזת ריקה. הפונקציה צריכה לעבוד גם על טקסט בעברית.
+hints:
+- המחרוזת הקצרה ביותר חוסמת את אורך הקידומת.
+- אפשר לעבור תו אחר תו ולבדוק שכל המחרוזות זהות באינדקס הזה.
+- מחזירים את הקידומת ברגע שמחרוזת אחת נגמרת או שאחד התווים שונה.
+solution: |
+  def longest_common_prefix(strs):
+      if not strs:
+          return ""
+      for i, ch in enumerate(strs[0]):
+          for s in strs[1:]:
+              if i >= len(s) or s[i] != ch:
+                  return strs[0][:i]
+      return strs[0]
+expected:
+  columns:
+  - value
+  rows:
+  - - fl
+  - - ''
+  - - a
+  - - ''
+  - - שלו
+  - - same
+compare:
+  mode: ordered
+explanation: 'סורקים תו אחר תו לפי המחרוזת הראשונה, ובכל תו משווים לשאר. עצירה בהפרשה הראשונה נותנת `O(S)`
+  כש-S הוא סך התווים. מקרי קצה: רשימה ריקה, מחרוזת בודדת, ומחרוזות שוות. לא מניחים שהמחרוזת הראשונה היא
+  הקצרה, ולכן בודקים `i >= len(s)`.'
+interviewer_checks: בודקים שהמועמד שם לב לאורכים שונים, לרשימה ריקה, ושהפתרון אינו תלוי בשפה.
+lessons:
+- m60-l2
+verified: '2026-12-21'
+status: ready

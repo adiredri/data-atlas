@@ -1,0 +1,71 @@
+id: alg-032
+lang: python
+title_he: החלון הקצר ביותר שמכיל את כל סוגי האירועים
+difficulty: hard
+topics:
+- sliding-window
+- hash-table
+- two-pointers
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def shortest_cover(events, required):
+      ...
+python_epilogue: |
+  events = ["login", "view", "view", "quote", "login", "view", "purchase", "quote", "login"]
+  cases = [{"login", "quote", "purchase"}, {"view"}, {"login", "refund"}, set(), {"quote", "purchase"}]
+  result = [shortest_cover(events, r) for r in cases]
+prompt: קיבלתם רשימת אירועים לפי סדר ומערכת `required` של סוגי אירועים. כתבו `shortest_cover(events, required)`
+  שמחזירה את אורך התת-רשימה הרצופה הקצרה ביותר שמכילה את כל הסוגים ב-`required`. אם אי אפשר מחזירים 0,
+  וגם כש-`required` ריקה. היעד הוא `O(n)`.
+hints:
+- מרחיבים את `right` עד שהחלון מכסה הכול, ואז מצמצמים את `left` כל עוד הכיסוי נשמר.
+- שומרים ספירה לכל סוג נדרש בחלון, ומונה של כמה סוגים נדרשים כבר מכוסים.
+- בכל פעם שהחלון מכסה את כולם, מעדכנים את המינימום.
+solution: |
+  def shortest_cover(events, required):
+      if not required:
+          return 0
+      need = len(required)
+      counts = {}
+      covered = 0
+      best = 0
+      left = 0
+      for right, e in enumerate(events):
+          if e in required:
+              counts[e] = counts.get(e, 0) + 1
+              if counts[e] == 1:
+                  covered += 1
+          while covered == need:
+              length = right - left + 1
+              if best == 0 or length < best:
+                  best = length
+              x = events[left]
+              if x in required:
+                  counts[x] -= 1
+                  if counts[x] == 0:
+                      covered -= 1
+              left += 1
+      return best
+expected:
+  columns:
+  - value
+  rows:
+  - - 3
+  - - 1
+  - - 0
+  - - 0
+  - - 2
+compare:
+  mode: ordered
+explanation: 'כל אינדקס נכנס לחלון פעם אחת ויוצא פעם אחת, ולכן `O(n)` למרות הלולאה המקוננת. המונה `covered`
+  חוסך בדיקה של כל הסוגים בכל צעד. זה הדפוס "חלון מינימלי שמכסה": מחזיקים את התנאי כמונה ולא מחשבים אותו
+  מחדש. השימוש: כמה זמן ארוך הסשן הקצר ביותר שעבר בכל שלבי המשפך.'
+interviewer_checks: בודקים שהמועמד שומר מונה כיסוי, מצמצם בעזרת `while` ולא `if`, ומטפל בקלט ריק ובסוג
+  שאינו קיים.
+lessons:
+- m60-l5
+verified: '2026-12-21'
+status: ready

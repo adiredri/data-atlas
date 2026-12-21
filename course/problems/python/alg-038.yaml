@@ -1,0 +1,89 @@
+id: alg-038
+lang: python
+title_he: מטמון LRU
+difficulty: hard
+topics:
+- queue-data-structure
+- hash-table
+- python-dict
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  from collections import OrderedDict
+starter: |
+  class LRUCache:
+      def __init__(self, capacity):
+          ...
+
+      def get(self, key):
+          ...
+
+      def put(self, key, value):
+          ...
+python_epilogue: |
+  c = LRUCache(2)
+  steps = []
+  c.put("a", 1)
+  c.put("b", 2)
+  steps.append(("get a", c.get("a")))
+  c.put("c", 3)
+  steps.append(("get b", c.get("b")))
+  c.put("a", 10)
+  c.put("d", 4)
+  steps.append(("get c", c.get("c")))
+  steps.append(("get a", c.get("a")))
+  steps.append(("get d", c.get("d")))
+  result = [{"op": op, "value": str(v)} for op, v in steps]
+prompt: ממשו `LRUCache(capacity)` עם `get(key)` שמחזירה את הערך או `None` ומסמנת אותו כ"שימש לאחרונה",
+  ו-`put(key, value)` שמוסיפה או מעדכנת ומסמנת כ"שימש לאחרונה". כשמוסיפים מפתח חדש מעבר לקיבולת, מפנים
+  את המפתח שלא שימש הכי הרבה זמן. כל פעולה `O(1)`. `OrderedDict` כבר מיובא.
+hints:
+- '`OrderedDict` שומר סדר הכנסה ויש לו `move_to_end(key)` ו-`popitem(last=False)`.'
+- ב-`get` ובעדכון של מפתח קיים עושים `move_to_end`.
+- אחרי `put`, אם `len > capacity` מפנים את הראשון עם `popitem(last=False)`.
+solution: |
+  class LRUCache:
+      def __init__(self, capacity):
+          self.capacity = capacity
+          self.data = OrderedDict()
+
+      def get(self, key):
+          if key not in self.data:
+              return None
+          self.data.move_to_end(key)
+          return self.data[key]
+
+      def put(self, key, value):
+          if key in self.data:
+              self.data.move_to_end(key)
+          self.data[key] = value
+          if len(self.data) > self.capacity:
+              self.data.popitem(last=False)
+expected:
+  columns:
+  - op
+  - value
+  rows:
+  - - get a
+    - '1'
+  - - get b
+    - None
+  - - get c
+    - None
+  - - get a
+    - '10'
+  - - get d
+    - '4'
+compare:
+  mode: ordered
+explanation: 'מילון נותן גישה ב-`O(1)`, ורשימה מקושרת דו-כיוונית נותנת העברה והפינוי ב-`O(1)`. ה-`OrderedDict`
+  מחזיק את שניהם. בראיון לפעמים מבקשים לממש בלי `OrderedDict`: מילון מצביעים לצמתים עם `prev` ו-`next`
+  ושני צמתי זקיף (sentinel). שימו לב ש-`get` משנה את המצב, ושעדכון מפתח קיים אינו צריך לפנות. `functools.lru_cache`
+  מממש אותו רעיון לפונקציות.'
+interviewer_checks: בודקים שהמועמד מנמק למה צריך גם מילון וגם רשימה מקושרת, ויודע לממש גם בלי `OrderedDict`.
+lessons:
+- m60-l6
+verified: '2026-12-21'
+status: ready

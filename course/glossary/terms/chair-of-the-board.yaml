@@ -11,7 +11,8 @@ aliases:
 - board chair
 short: 'יושב ראש הדירקטוריון: מוביל את ישיבות הדירקטוריון, מפקח על המנכ"ל ואחראי על תפקוד הדירקטוריון.'
 long: null
-lessons: []
+lessons:
+- m72-l1
 see:
 - board-of-directors
 - non-executive-director

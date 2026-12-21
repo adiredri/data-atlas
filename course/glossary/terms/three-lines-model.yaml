@@ -13,6 +13,7 @@ short: 'מודל לחלוקת אחריות על סיכון: קו ראשון (ה�
 long: null
 lessons:
 - m68-l4
+- m72-l8
 see:
 - internal-control
 - enterprise-risk-management

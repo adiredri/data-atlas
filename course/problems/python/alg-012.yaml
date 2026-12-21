@@ -1,0 +1,60 @@
+id: alg-012
+lang: python
+title_he: 'Two Sum: זוג שמסתכם ליעד'
+difficulty: easy
+topics:
+- hash-table
+- python-dict
+- time-complexity
+interview: true
+roles:
+- analytics_engineer
+- engineer
+starter: |
+  def two_sum(amounts, target):
+      ...
+python_epilogue: |
+  cases = [([2, 7, 11, 15], 9), ([3, 2, 4], 6), ([3, 3], 6), ([1, 2, 3], 7), ([], 0)]
+  result = [str(two_sum(a, t)) for a, t in cases]
+prompt: קיבלתם רשימת סכומי תשלום ויעד. כתבו `two_sum(amounts, target)` שמחזירה רשימה `[i, j]` של שני אינדקסים
+  שונים, עם `i < j`, שהסכום של האיברים בהם שווה ליעד. אם אין זוג כזה מחזירים `None`. הניחו שיש לכל היותר
+  זוג אחד שמתאים. הפתרון צריך להיות `O(n)` בזמן. התוצאות מוצגות כטקסט.
+hints:
+- 'שתי לולאות מקוננות הן `O(n^2)`. בואו נחפש משהו אחר: לכל איבר `x` אפשר לשאול אם `target - x` כבר נראה.'
+- שומרים מילון מערך לאינדקס שלו, ומוסיפים אליו אחרי הבדיקה.
+- אם `target - x` כבר במילון, התשובה היא `[האינדקס שלו, i]`.
+solution: |
+  def two_sum(amounts, target):
+      seen = {}
+      for i, x in enumerate(amounts):
+          need = target - x
+          if need in seen:
+              return [seen[need], i]
+          seen[x] = i
+      return None
+expected:
+  columns:
+  - value
+  rows:
+  - - '[0, 1]'
+  - - '[1, 2]'
+  - - '[0, 1]'
+  - - None
+  - - None
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - '[0, 0]'
+  message_he: 'התאמתם איבר לעצמו: מוסיפים אותו למילון רק אחרי הבדיקה.'
+explanation: 'מילון הופך את החיפוש של המשלים ל-`O(1)` בממוצע, ולכן כל הריצה `O(n)` זמן ו-`O(n)` זיכרון.
+  מוסיפים למילון אחרי הבדיקה כדי לא להתאים איבר לעצמו: בתשובה `[3, 3]` ביעד 6 האינדקסים הם 0 ו-1. מקרי
+  קצה: רשימה ריקה, איבר שהוא חצי מהיעד, ושני ערכים זהים.'
+interviewer_checks: בודקים שהמועמד מציע קודם את הפתרון הריבועי, אחר כך מחליף אותו במילון ומסביר את המחיר
+  בזיכרון. כדאי לשאול איך ישתנה הפתרון אם הרשימה ממוינת (שני מצביעים, בלי זיכרון נוסף).
+lessons:
+- m60-l3
+verified: '2026-12-21'
+status: ready

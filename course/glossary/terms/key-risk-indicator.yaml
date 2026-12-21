@@ -13,6 +13,7 @@ short: מדד שמתריע שסיכון מתגבר לפני שהוא מתממש,
 long: null
 lessons:
 - m68-l4
+- m72-l8
 see:
 - risk-appetite
 - risk-tolerance
