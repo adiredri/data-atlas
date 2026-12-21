@@ -18,7 +18,8 @@ example_cast:
 - tomer-fisher
 - ido-malka
 - keren-hazan
-lessons: []
+lessons:
+- m75-l21
 see:
 - retrospective
 - postmortem
