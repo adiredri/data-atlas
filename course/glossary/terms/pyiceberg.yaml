@@ -1,0 +1,30 @@
+id: pyiceberg
+en: PyIceberg
+he: PyIceberg
+kind: tool
+domains:
+- storage
+- languages
+tier: 3
+icon: null
+aliases:
+- py-iceberg
+- iceberg python
+- pyiceberg library
+short: 'ספריית הפייתון הרשמית של Apache Iceberg: טוענת קטלוג וטבלה, קוראת עם `scan` וכותבת עם `append`, בלי Spark. מתאימה לכלים קטנים ולבדיקות, ועבודה כבדה עדיין רצה על מנוע מבוזר.'
+long: null
+lessons:
+- m64-l6
+see:
+- apache-iceberg
+- delta-lake
+- table-format
+- iceberg-catalog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: שותפה חיצונית מבקשת לקרוא את טבלאות ה-Gold בכלי שלה שמבין Iceberg. **ליאת בן־דוד** (אדריכלית דאטה) כותבת ב-`PyIceberg` בדיקה קטנה שיוצרת טבלה, מוסיפה שני אצוות ומוודאת שיש שני snapshots, כדי להראות לוועדה מה השותפה תראה. בסקירת התכנון הוסכם שהפורמט הפנימי נשאר Delta, ושזו רק הדגמה.
+example_cast:
+- liat-ben-david
+- tamar-goldman
