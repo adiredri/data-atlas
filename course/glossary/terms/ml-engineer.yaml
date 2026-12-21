@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**שי כהן** (מהנדס ML) הפך את מחברת הסיכון של **דנה מזרחי** (Data Scientist) לשירות יומי שמחשב ציון לכל סוכן אחרי ריצת 20:00. הוא הוסיף ניטור לסטיית הפיצ''רים, וכשהפיצ''ר של שיעור החיובים התחיל לסטות, ההתראה הגיעה לפני שהציונים התדרדרו.'
+example_cast:
+- shai-cohen
+- dana-mizrahi

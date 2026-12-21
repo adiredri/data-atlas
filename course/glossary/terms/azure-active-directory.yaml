@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**חגית ניסים** (מנהלת IT) הסבירה שהעובדים נכנסים עם חשבון Entra ID אחד, ו**איתן קורן** (מהנדס פלטפורמה) חיבר אותו ל-Databricks כך שכל משתמש מקבל קבוצות מהארגון. כשעובד עזב, חגית כיבתה את החשבון והגישה נסגרה בכל המערכות יחד.'
+example_cast:
+- eitan-koren
+- hagit-nissim

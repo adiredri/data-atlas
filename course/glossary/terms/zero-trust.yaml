@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**תמר גולדמן** (CTO) שאלה למה אנליסט שנכנס מהרשת הפנימית עדיין מאמת הרשאה בכל שאילתה. **יעל דיין** (CISO) הסבירה שרשת פנימית לא מבטיחה כלום: כל בקשה נבדקת לפי המשתמש והקבוצה שלו, גם מהמשרד.'
+example_cast:
+- yael-dayan
+- tamar-goldman

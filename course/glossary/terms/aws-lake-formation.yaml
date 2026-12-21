@@ -20,3 +20,7 @@ see:
 - data-governance
 status: ready
 verified: '2026-12-17'
+example: בהשוואה בין פלטפורמות ביקשה **ליאת בן־דוד** (ארכיטקטית נתונים) לדעת איפה מנוהלות הרשאות לעמודות ב-AWS. **איתן קורן** (מהנדס פלטפורמה) הראה ש-Lake Formation ממלא תפקיד דומה ל-Unity Catalog ב-Databricks, ושהפרויקט לא משתמש בו.
+example_cast:
+- liat-ben-david
+- eitan-koren

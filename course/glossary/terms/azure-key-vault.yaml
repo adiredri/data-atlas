@@ -22,3 +22,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: ב-Terraform של הפרויקט מוגדר Key Vault לצד חשבון האחסון והסביבה של Databricks. **איתן קורן** (מהנדס פלטפורמה) הסביר שסודות נשמרים שם ולא בקוד, ו**עדי וקנין** (מהנדס אבטחה) בדק בסקירה שאין token בקבצי ה-workflow.
+example_cast:
+- eitan-koren
+- adi-vaknin
