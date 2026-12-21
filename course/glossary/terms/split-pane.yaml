@@ -1,0 +1,28 @@
+id: split-pane
+en: Split pane
+he: מפצל חלונות
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- splitter
+- resizable panels
+- pane divider
+- מפצל
+short: שני אזורים צמודים עם קו שאפשר לגרור כדי לשנות את היחס ביניהם. נפוץ במסכי עבודה כמו עורך קוד לצד תוצאות.
+long: null
+lessons:
+- m81-l1
+see:
+- inner-sidebar
+- local-storage
+- responsive-design
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בזירת התרגול של Data Atlas משמאל השאלה, ובצד השני עורך הקוד, והקו ביניהם נגרר. הגודל שנבחר נשמר בדפדפן, כך שלמחרת **אדיר** מוצא את המסך כפי שהשאיר אותו. הרעיון עלה בסקירת הספרינט ונרשם בסקירת הספרינט.
+example_cast:
+- adir

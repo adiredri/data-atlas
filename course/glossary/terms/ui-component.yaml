@@ -1,0 +1,30 @@
+id: ui-component
+en: Component
+he: רכיב
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- UI component
+- react component
+- reusable component
+- רכיב ממשק
+short: יחידת ממשק עצמאית וניתנת לשימוש חוזר, עם מראה ולוגיקה משלה, כמו כפתור, כרטיס או טבלה. מסכים נבנים מהרכבה של רכיבים.
+long: null
+lessons:
+- m81-l4
+see:
+- props
+- ui-state
+- design-system
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: כרטיס עמלה הוא רכיב אחד שמופיע במסך הבית, בדוח ובחיפוש. **ברק יוסף** (מפתח Frontend) כתב אותו פעם אחת, ו**אלעד דרור** (מעצב מוצר) שינה את המראה במקום אחד, והוא התעדכן בכל המסכים. ההחלטה על ספריית הרכיבים נרשמה בסקירת התכנון עם **רעות אלפסי** (ראשת צוות טכני).
+example_cast:
+- barak-yosef
+- elad-dror
+- reut-alfasi

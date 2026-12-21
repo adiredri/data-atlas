@@ -1,0 +1,29 @@
+id: ui-card
+en: Card (UI)
+he: כרטיס
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- card
+- tile
+- info card
+- כרטיסייה
+short: 'מלבן שמקבץ מידע על דבר אחד: כותרת, תיאור ופעולה. רשת של כרטיסים נוחה לסריקה כשלכל פריט אותו מבנה.'
+long: null
+lessons:
+- m81-l1
+see:
+- design-system
+- dashboard
+- empty-state
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: 'במסך הבית של הפורטל יש ארבעה כרטיסים: עמלות החודש, דוחות ממתינים, סוכנויות פעילות ועדכונים. **אלעד דרור** (מעצב מוצר) קבע מבנה קבוע, אייקון בצד אחד וטקסט בצד השני, ושמר אותו במערכת העיצוב. המבנה נרשם במערכת העיצוב אחרי סקירת הספרינט עם **מיכל רון** (מנהלת מוצר).'
+example_cast:
+- elad-dror
+- michal-ron

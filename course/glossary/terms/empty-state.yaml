@@ -1,0 +1,29 @@
+id: empty-state
+en: Empty state
+he: מצב ריק
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- empty screen
+- zero state
+- blank slate
+- מסך ריק
+short: 'מה שהמסך מציג כשאין עדיין נתונים: הסבר קצר, ובדרך כלל כפתור לפעולה הבאה. מצב ריק טוב הופך מסך ריק להנחיה.'
+long: null
+lessons:
+- m81-l2
+see:
+- skeleton-loader
+- user-flow
+- ui-card
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: סוכנות חדשה שנכנסת לפורטל לא רואה דוחות עד סוף החודש. **יובל נבון** (אנליסט עסקי) כתב בהגדרת הדרישה שהמסך יסביר מתי יופיע הדוח הראשון, ויפנה ללינק של הדרכה, במקום טבלה ריקה. ההחלטה נרשמה בישיבת ליטוש ה-backlog, ו**שיר עמית** (חוקרת משתמשים) בדקה את הנוסח עם שני סוכנים.
+example_cast:
+- yuval-navon
+- shir-amit

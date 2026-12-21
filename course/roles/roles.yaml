@@ -46,6 +46,7 @@ skills:
   - {id: github, he: "GitHub כפלטפורמה", en: "GitHub as a platform", module: m55}
   - {id: project-management, he: "ניהול פרויקט טכנולוגי ודאטה", en: "Technology and data project management", module: m57}
   - {id: linux, he: "שורת פקודה, Linux ורשתות", en: "The command line, Linux and networks", module: m58}
+  - {id: web-dev, he: "בניית תוכנת אינטרנט", en: "Building web software", module: m81}
   - {id: containers, he: "קונטיינרים", en: "Containers", module: m59}
   - {id: dsa, he: "אלגוריתמים ומבני נתונים", en: "Algorithms and data structures", module: m60}
   - {id: cloud-sdk, he: "אינטגרציה וענן בקוד", en: "Integration and cloud in code", module: m64}
@@ -105,6 +106,7 @@ roles:
       "m55": 2
       "m57": 1
       "m58": 1
+      "m81": 1
       "m59": 0
       "m60": 1
       "m64": 1
@@ -161,6 +163,7 @@ roles:
       "m55": 1
       "m57": 1
       "m58": 0
+      "m81": 1
       "m59": 0
       "m60": 0
       "m64": 0
@@ -217,6 +220,7 @@ roles:
       "m55": 2
       "m57": 1
       "m58": 1
+      "m81": 2
       "m59": 1
       "m60": 1
       "m64": 1
@@ -273,6 +277,7 @@ roles:
       "m55": 3
       "m57": 2
       "m58": 3
+      "m81": 2
       "m59": 2
       "m60": 3
       "m64": 3
@@ -329,6 +334,7 @@ roles:
       "m55": 3
       "m57": 2
       "m58": 3
+      "m81": 2
       "m59": 3
       "m60": 1
       "m64": 3
@@ -385,6 +391,7 @@ roles:
       "m55": 2
       "m57": 3
       "m58": 2
+      "m81": 2
       "m59": 2
       "m60": 1
       "m64": 2
@@ -441,6 +448,7 @@ roles:
       "m55": 1
       "m57": 3
       "m58": 0
+      "m81": 1
       "m59": 0
       "m60": 0
       "m64": 0
@@ -497,6 +505,7 @@ roles:
       "m55": 2
       "m57": 2
       "m58": 1
+      "m81": 1
       "m59": 2
       "m60": 1
       "m64": 2
@@ -553,6 +562,7 @@ roles:
       "m55": 2
       "m57": 3
       "m58": 0
+      "m81": 1
       "m59": 0
       "m60": 0
       "m64": 0
@@ -609,6 +619,7 @@ roles:
       "m55": 3
       "m57": 1
       "m58": 3
+      "m81": 2
       "m59": 3
       "m60": 1
       "m64": 3

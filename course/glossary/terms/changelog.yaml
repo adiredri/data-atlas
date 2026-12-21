@@ -1,0 +1,27 @@
+id: changelog
+en: Changelog
+he: יומן שינויים
+kind: term
+domains:
+- software-development
+- devops
+tier: 2
+icon: null
+aliases:
+- change log
+- CHANGELOG.md
+short: 'קובץ שמתעד מה השתנה בכל גרסה, בניסוח למי שמשתמש במוצר ולא למי שכותב אותו. הכלל: שורה אחת לכל שינוי, תחת הכותרת Added, Changed או Fixed.'
+long: null
+lessons:
+- m81-l6
+see:
+- semantic-versioning
+- code-review
+- staging-environment
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-21'
+example: בכל בקשת מיזוג ב-Data Atlas צריך להוסיף שורה תחת Unreleased ב-CHANGELOG, ובדיקה אוטומטית נכשלת אם היא חסרה. בסקירת הספרינט **מיכל רון** (מנהלת מוצר) משתמשת בה כדי להציג לבעלי העניין מה יצא.
+example_cast:
+- michal-ron

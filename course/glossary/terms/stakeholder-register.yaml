@@ -1,0 +1,31 @@
+id: stakeholder-register
+en: Stakeholder register
+he: רישום בעלי עניין
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- Stakeholder list
+- Stakeholder matrix
+- טבלת בעלי עניין
+short: 'טבלה חיה של כל מי שמושפע מהפרויקט או משפיע עליו: תפקיד, עניין, השפעה, עמדה, מה הוא מצפה לקבל ואיך מתקשרים איתו.'
+example: בשבוע הראשון מילא **תומר פישר** (מנהל פרויקט) רישום של 14 בעלי עניין למנוע העמלות החדש. **משה ביטון** (מנהל סוכנויות) סומן כהשפעה נמוכה ועניין גבוה, ואחרי שאלה של **אורלי שרעבי** (מנהלת תוכנית) על התלונות שלו בסנכרון הקודם הועלה לרמת "לעדכן כל שבועיים". הרישום נבדק בכל ישיבת ועדת היגוי.
+example_cast:
+- tomer-fisher
+- moshe-biton
+- orly-sharabi
+long: null
+lessons:
+- m75-l10
+see:
+- stakeholder-analysis
+- raci
+- communication-plan
+- project-sponsor
+- steering-committee
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'

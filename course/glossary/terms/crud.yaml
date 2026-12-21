@@ -1,0 +1,27 @@
+id: crud
+en: CRUD
+he: CRUD
+kind: term
+domains:
+- software-development
+tier: 1
+icon: null
+aliases:
+- Create Read Update Delete
+- crud operations
+short: 'ארבע הפעולות הבסיסיות על נתונים: יצירה, קריאה, עדכון ומחיקה. רוב מסכי הניהול ורוב נקודות הקצה הראשונות הן CRUD.'
+long: null
+lessons:
+- m81-l5
+see:
+- api-endpoint
+- orm
+- admin-panel
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: מסך ניהול הסוכנויות בפורטל הוא CRUD קלאסי. **יובל נבון** (אנליסט עסקי) מנה בהגדרת הדרישה שמחיקה היא סימון כמבוטלת ולא מחיקה פיזית, כי עמלות היסטוריות חייבות להישאר. ההגדרה אושרה בישיבת ליטוש ה-backlog, ו**שיר עמית** (חוקרת משתמשים) הוסיפה אותה לתסריט הבדיקה.
+example_cast:
+- yuval-navon
+- shir-amit

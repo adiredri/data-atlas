@@ -1,0 +1,28 @@
+id: etag
+en: ETag
+he: ETag
+kind: term
+domains:
+- software-development
+tier: 3
+icon: null
+aliases:
+- entity tag
+- if-none-match
+- conditional request
+short: מזהה שהשרת מצמיד לגרסה של משאב. הדפדפן שולח אותו בבקשה הבאה, והשרת עונה 304 בלי גוף אם לא השתנה כלום.
+long: null
+lessons:
+- m81-l5
+see:
+- http-caching
+- browser-cache
+- http-status-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: קובץ הנתונים של הסוכנויות גדול, ורק לעתים משתנה. **ליהי פלד** (מפתחת Backend) הוסיפה לו ETag, וההורדה החוזרת של **קרן חזן** (חשבת עמלות) ירדה מ-2 מגה-בייט לתשובה ריקה של כמה בתים. השינוי נבדק בסקירת הספרינט, והנתון נכנס לדוח הביצועים החודשי.
+example_cast:
+- lihi-peled
+- keren-hazan

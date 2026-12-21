@@ -1,0 +1,31 @@
+id: hld
+en: High-level design (HLD)
+he: עיצוב ברמה גבוהה
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- HLD
+- High level design
+- עיצוב עליון
+short: 'מסמך שמתאר את המערכת מלמעלה: הרכיבים, האחריות של כל אחד, הממשקים ביניהם, זרימת הנתונים והחלטות הארכיטקטורה, בלי פירוט הקוד.'
+example: 'לפני בניית מנוע העמלות החדש כתבה **ליאת בן־דוד** (ארכיטקטית נתונים) עיצוב ברמה גבוהה של ארבעה עמודים: ארבעה מקורות, שלוש שכבות, שער איכות ושכבת הגשה. בסקירת התכנון הציגה **תמר גולדמן** (CTO) שאלה על נקודת כשל יחידה, ו**יעל דיין** (CISO) הוסיפה דרישת הסתרה של עמודות רגישות. ההחלטות נרשמו כ-ADR 0010 ו-ADR 0012.'
+example_cast:
+- liat-ben-david
+- tamar-goldman
+- yael-dayan
+long: null
+lessons:
+- m75-l5
+see:
+- design-doc
+- adr
+- design-review
+- medallion-architecture
+- lld
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
