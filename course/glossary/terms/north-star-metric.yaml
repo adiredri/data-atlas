@@ -21,3 +21,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בסדנת מוצר בחר **ליאור פרץ** (מנהל מוצר נתונים) מדד כוכב צפון אחד למוצר העמלות: אחוז השורות `MATCHED` ב-`reconciliation_report`, כלומר עמלות שחושבו ושולמו באותו סכום. **עידו מלכה** הציג אותו לצוות, וכל כרטיס בספרינט נשאל אם הוא מעלה את המדד הזה.'
+example_cast:
+- lior-peretz
+- ido-malka

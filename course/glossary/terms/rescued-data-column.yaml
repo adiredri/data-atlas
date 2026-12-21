@@ -20,3 +20,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "שער התשלומים התחיל לשלוח שדה חדש, `installment_no`, בלי להודיע, ו-Auto Loader לא נפל. **הדס לוין** (מהנדסת דאטה) ראתה בעמודת `_rescued_data` את הערך עבור 700 אירועים, ו**ליהי פלד** (מפתחת Backend) אישרה שהשדה אמיתי. אחר כך עדכנו את החוזה והעמודה נכנסה לטבלה."
+example_cast:
+- hadas-levin
+- lihi-peled

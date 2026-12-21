@@ -22,3 +22,8 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "ב-`dim_agent` יש לסוכן אחד שתי שורות, כי דרגתו השתנתה, ולכל שורה `agent_sk` משלה. **מתן ברק** (מהנדס דאטה) הסביר ל**רותם אשכנזי** (FP&A) שהמפתח הטכני מזהה גרסה ולא אדם, ולכן עסקה מקבלת את זה שהיה בתוקף בתאריך שלה. `agent_id` נשאר המזהה העסקי. **עינב להב** (סקרם מאסטר) הוסיפה את ההסבר לליטוש ה-backlog כמשימת תיעוד."
+example_cast:
+- matan-barak
+- rotem-ashkenazi
+- einav-lahav

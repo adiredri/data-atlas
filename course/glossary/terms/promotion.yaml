@@ -20,3 +20,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: אחרי שלושה סבבי משוב והערכת ביצועים קודמה **הדס לוין** לדרגת מהנדסת בכירה. **עידו מלכה** הראה בסולם הקריירה שהיא הובילה סקירת תכנון, כתבה ADR והנחתה מהנדס חדש. **הילה פרץ** (משאבי אנוש) עדכנה את התפקיד והשכר.
+example_cast:
+- hadas-levin
+- ido-malka
+- hila-peretz

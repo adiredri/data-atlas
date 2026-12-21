@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: "שותפה חיצונית עובדת עם Iceberg ורצתה לקרוא את טבלאות ה-Gold, ו**איתן קורן** (מהנדס פלטפורמה) הפעיל UniForm שמייצר ליד טבלת Delta גם מטא-דאטה של Iceberg. **תמר גולדמן** (CTO) שאלה אם הקבצים משוכפלים, והתשובה הייתה לא. נרשם שהשותפה קוראת בלבד. **יעל דיין** (CISO) קבעה בסקירת התכנון שהגישה לקריאה בלבד."
+example_cast:
+- eitan-koren
+- tamar-goldman
+- yael-dayan

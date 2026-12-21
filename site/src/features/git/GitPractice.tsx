@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react';
 import { CheckCheck, CircleCheck, CircleX } from 'lucide-react';
 import { Button, Callout } from '@/ui';
 import { grade, type GitVerdict } from '@/engines/git/check';
+import { gradeGithub } from '@/engines/github';
 import { scriptLines } from '@/engines/git/shell';
 import { AreasPanel } from './AreasPanel';
 import { GitGraph } from './GitGraph';
+import { ActionsPanel, ProtectPanel } from './GithubPanels';
 import { GitTerminal, ResetButton } from './GitTerminal';
 import { useGitLab } from './useGitLab';
 import type { ArenaProblem } from '@/features/arena/problem';
@@ -48,7 +50,7 @@ export function GitPractice({
   );
 
   const check = () => {
-    const v = grade(lab.session, problem.gitChecks);
+    const v = problem.github ? gradeGithub(lab.session, problem.gitChecks) : grade(lab.session, problem.gitChecks);
     setVerdict(v);
     setStale(false);
     onSubmitted(v.passed);
@@ -64,6 +66,18 @@ export function GitPractice({
   return (
     <section aria-label="טרמינל ותוצאה" className="grid min-w-0 content-start gap-3">
       <GitTerminal lab={wrapped} onReset={reset} />
+      {problem.github && (
+        <>
+          <ProtectPanel session={lab.session} version={lab.version} />
+          <ActionsPanel session={lab.session} version={lab.version} />
+          {lab.session.remotes.origin && (
+            <section aria-label="ההיסטוריה בשרת" className="grid gap-1">
+              <h3 className="m-0 text-sm font-semibold">ההיסטוריה בשרת (origin)</h3>
+              <GitGraph repo={lab.session.remotes.origin} version={lab.version} />
+            </section>
+          )}
+        </>
+      )}
       <GitGraph repo={lab.session.repo} version={lab.version} />
       <AreasPanel repo={lab.session.repo} version={lab.version} />
       <div className="flex flex-wrap items-center gap-2">

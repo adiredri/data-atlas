@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**אבי טל** (בקר) ביקש בסנכרון עם בעלי העניין לראות כמה ימים עובר מרגע שעמלה נרשמת ועד שהיא משולמת. **הדס לוין** (מהנדסת דאטה) הציעה טבלה עם שורה אחת לכל עמלה, עם עמודות `transaction_date`, `pay_period_closed_date` ו-`payment_date` שמתמלאות בזו אחר זו. עמלה שעדיין לא שולמה נשארת עם תאריך ריק, ולכן אפשר לספור בשאילתה אחת כמה עמלות תקועות בכל שלב."
+example_cast:
+- avi-tal
+- hadas-levin

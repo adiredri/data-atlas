@@ -23,3 +23,7 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: פוליסה עברה ל-`Lapsed` ביום ה-74 אחרי שהפרמיה לא נגבתה. **הדס לוין** (מהנדסת דאטה) הראתה שהריצה יצרה שורת chargeback כי הביטול בתוך חלון 90 הימים. **יונתן רוזן** (אנליסט) הוסיף את המקרה לדוח הביטולים של הסוכנות.
+example_cast:
+- hadas-levin
+- yonatan-rosen

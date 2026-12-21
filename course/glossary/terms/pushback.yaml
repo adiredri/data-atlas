@@ -19,3 +19,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: 'בדיון באנגלית עם צוות חיצוני אמר **אורי שגב** (אדריכל פתרונות AI) ל**אמיר חדד** (CPO): "I''d push back on shipping this without an evaluation set". הוא הציע חלופה: חודש ניסוי על 100 מקרים עם מדד קבלה. אמיר הסכים, והנימוק והחלופה שמרו על הדיון מקצועי.'
+example_cast:
+- ori-segev
+- amir-haddad

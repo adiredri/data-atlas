@@ -21,3 +21,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-17'
+example: "**נגה ששון** (מהנדסת אנליטיקה) הוסיפה בקובץ YAML של מודל `agent_leaderboard` בדיקות `unique` על `agent_id` ו-`not_null` על `tier`. בריצה הראשונה נכשלה בדיקת `accepted_values` על `payment_status` כי הופיע ערך חדש, `REVERSED`, שאף אחד לא הודיע עליו. **גיל נחום** (מפתח BI) הודה שהדשבורד היה מציג אותו בלי צבע, והמודל נחסם עד לבירור. **שני אזולאי** (דאטה סטיוארד) הוסיפה את הדרגה לרשימת הערכים המותרים בסקירת איכות הנתונים."
+example_cast:
+- noga-sasson
+- gil-nahum
+- shani-azulay

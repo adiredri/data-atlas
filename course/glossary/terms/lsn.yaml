@@ -21,3 +21,8 @@ status: ready
 in_project: true
 verified: '2026-12-15'
 used_by_site: false
+example: "ב-`crm_cdc` הגיעו שני אירועים לאותו סוכן בסדר הפוך: שינוי טלפון עם `lsn` 5,120 לפני הוספת הסוכן עם `lsn` 5,090. **הדס לוין** (מהנדסת דאטה) סידרה אותם לפי המספר, ולא לפי שעת הגעת הקובץ, ו**מתן ברק** (מהנדס דאטה) ראה ב-`dim_agent_crm` היסטוריה נכונה. סדר ההגעה אינו סדר האמת. הכלל נרשם ב-ADR 0012."
+example_cast:
+- hadas-levin
+- matan-barak
+- liat-ben-david

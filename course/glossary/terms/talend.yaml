@@ -17,3 +17,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**חגית ניסים** (מנהלת IT) סיפרה שבארגון קיימות עבודות שנבנו ב-Talend, בממשק גרפי, והספק נרכש על ידי Qlik. **ניר בן־עמי** (רכש) שאל אם החוזה מתחדש. ההחלטה בוועדת ההיגוי: לא להתחיל בו פרויקטים חדשים."
+example_cast:
+- nir-ben-ami
+- hagit-nissim

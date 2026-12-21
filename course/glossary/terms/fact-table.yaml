@@ -23,3 +23,8 @@ in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: "**אבי טל** (בקר) שאל איפה נמצא כל תשלום שיצא לסוכן, ו**ליאת בן־דוד** (אדריכלית דאטה) הצביעה על `fact_payments`: שורה לכל תשלום, עם `agent_id` ו-`pay_period` כמפתחות, ומדדים כמו `net_payment_amount`. הטבלה גדלה בכל ריצה, והממדים בסביבתה נשארים קטנים. ככה הכספים יכולים לסכם ולסנן בלי להסתבך. **נגה ששון** (מהנדסת אנליטיקה) הוסיפה את הטבלה לתרשים בסקירת הספרינט."
+example_cast:
+- liat-ben-david
+- avi-tal
+- noga-sasson

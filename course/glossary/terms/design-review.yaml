@@ -19,3 +19,8 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: '**הדס לוין** (מהנדסת דאטה) הציגה בסקירת תכנון backfill של 90 ימים. **תמר גולדמן** (CTO) שאלה מה קורה אם הריצה נופלת באמצע, ו**יעל דיין** (CISO) ביקשה שלא ייכתבו מחדש ערכים ממוסכים. ההחלטה: לרוץ בחלקים של שבוע, בצורה בטוחה לריצה חוזרת, ולרשום ב-ADR.'
+example_cast:
+- hadas-levin
+- tamar-goldman
+- yael-dayan

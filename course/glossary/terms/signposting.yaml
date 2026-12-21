@@ -18,3 +18,7 @@ in_project: false
 used_by_site: false
 status: ready
 verified: '2026-12-15'
+example: בהצגה באנגלית לצוות חיצוני פתח **אורי שגב** (אדריכל פתרונות AI) ב"First, I'll cover the data", המשיך ב"Let me move on to the guardrails" וסיים ב"To sum up". **תמר גולדמן** (CTO) העירה שהמבנה עזר לשומעים להתמצא בלי לדעת עברית. כך שאלו פחות שאלות על "איפה אנחנו".
+example_cast:
+- ori-segev
+- tamar-goldman
