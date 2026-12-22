@@ -4,6 +4,15 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+A phone design of its own (ADR 0038). iPad and desktop screens do not change.
+
+### Added
+- Phone: a "עוד" tab (`/more`) with every area that has no tab of its own, and the account.
+- Phone: shared parts for all screens: a list of all pages of an area behind its title, one action bar at the thumb that stays above the keyboard, and filters in a sheet from the bottom.
+
+### Changed
+- Phone: smaller text and controls, a tab answers the tap at once, and the tab pages stay open with their scroll position and filters.
+
 ## [0.13.0] - 2026-12-22
 
 The finishing round: the previous font everywhere, real company logos, explanations on hover, an org chart you can drag and zoom, and a module about working well with AI.

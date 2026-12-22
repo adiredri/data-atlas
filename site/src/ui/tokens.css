@@ -276,6 +276,8 @@
   --text-2xl--line-height: 1.15;
   --text-3xl: calc(2.125rem * var(--fs-scale, 1));
   --text-3xl--line-height: 1.1;
+  --text-prose: calc(1.125rem * var(--fs-scale, 1)); /* running text of a lesson on a phone (16px there); wider screens keep their own classes */
+  --text-prose--line-height: 1.65;
   --text-code: calc(0.9375rem * var(--fs-scale, 1)); /* editor and results on a desktop screen */
   --text-display: clamp(3rem, 2.2rem + 3.4vw, 4rem);
   --text-display--line-height: 1.02;
@@ -313,6 +315,7 @@
   --spacing-sidebar: 15rem;
   --spacing-tabbar: 4.5rem; /* the phone tab bar's real height (h-16 pill + pb-2): a bar that sticks above it must not slide under the pill */
   --spacing-topbar: 3.5rem;
+  --spacing-searchbar: 2.75rem; /* the search field and the filter button beside it on a phone (40px there) */
   --spacing-sticky: calc(var(--spacing-topbar) + 0.75rem); /* where a sticky pane stops under the top bar */
   --spacing-editor: 15rem; /* the editor's default body height on a wide problem page (about 8 lines), so it is not a 4-line strip over an empty result */
   --spacing-pane-h: calc(100dvh - var(--spacing-topbar) - 1.5rem); /* the tallest a sticky pane can be and still fit on screen */
@@ -1003,4 +1006,73 @@ html[data-resizing] {
 }
 @utility station-halo {
   box-shadow: 0 0 0 calc(var(--spacing) * 1.25) color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/*
+  The phone (ADR 0038). `phone:` is narrower than the device split at 64rem on purpose: an iPad in portrait shares the shell with the
+  phone but keeps its own sizes, so everything that belongs to the phone design uses this variant or `usePhone()` and nothing else.
+  A phone is a window under 700px wide, or a phone lying on its side (touch, under 480px tall). Keep the query equal to PHONE_QUERY in
+  device.tsx.
+*/
+@custom-variant phone (@media (max-width: 43.74rem), (max-height: 30rem) and (max-width: 63.99rem) and (pointer: coarse));
+
+@media (max-width: 43.74rem), (max-height: 30rem) and (max-width: 63.99rem) and (pointer: coarse) {
+  /* the root is 14px here (index.css), like on a desktop: caption 12, secondary 13, body 14, card title 15, page title 17. Touch sizes stay in px. */
+  :root {
+    --text-xs: calc(0.8572rem * var(--fs-scale, 1));
+    --text-sm: calc(0.9286rem * var(--fs-scale, 1));
+    --text-md: calc(1.0715rem * var(--fs-scale, 1));
+    --text-lg: calc(1.1429rem * var(--fs-scale, 1));
+    --text-xl: calc(1.2143rem * var(--fs-scale, 1));
+    --text-2xl: calc(1.3572rem * var(--fs-scale, 1));
+    --text-3xl: calc(1.5rem * var(--fs-scale, 1));
+    --text-prose: calc(16px * var(--fs-scale, 1));
+    --text-prose--line-height: 1.65;
+    --text-code: calc(16px * var(--fs-scale, 1));
+    --text-display: 1.7143rem;
+    --spacing-touch: 44px;
+    --spacing-tabbar: 52px;
+    --spacing-topbar: 48px;
+    --spacing-searchbar: 40px;
+  }
+  /* iOS zooms the page when a field with text under 16px gets the focus */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+  /* a screen with its own action bar (PhoneActionBar) replaces the tab bar */
+  html[data-phone-action] [data-chrome='tabbar'] {
+    display: none;
+  }
+  /* a deeper page slides in from the end side over the old one, back slides it away; two tabs swap with no animation (transition.ts) */
+  html[data-vt='forward'] {
+    --vt-x: -100%;
+    --vt-old: 24%;
+  }
+  html[data-vt='back'] {
+    --vt-x: 24%;
+    --vt-old: -100%;
+  }
+  html[data-vt='forward']::view-transition-new(page),
+  html[data-vt='back']::view-transition-new(page) {
+    animation: vt-phone-in 260ms var(--ease) both;
+  }
+  html[data-vt='forward']::view-transition-old(page),
+  html[data-vt='back']::view-transition-old(page) {
+    animation: vt-phone-out 260ms var(--ease) both;
+  }
+  html[data-vt='back']::view-transition-old(page) {
+    z-index: 1;
+  }
+}
+@keyframes vt-phone-in {
+  from {
+    transform: translateX(var(--vt-x));
+  }
+}
+@keyframes vt-phone-out {
+  to {
+    transform: translateX(var(--vt-old));
+  }
 }

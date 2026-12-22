@@ -127,9 +127,9 @@ test.describe('phone', () => {
     await page.goto('/');
     await ready(page);
     const bar = page.getByRole('navigation', { name: 'ניווט ראשי' });
-    await expect(bar.getByRole('link')).toHaveText(['בית', 'מסלול', 'זירה', 'מילון', 'חשבון']);
-    await bar.getByRole('link', { name: 'חשבון' }).click();
-    await expect(page).toHaveURL(/\/me$/);
+    await expect(bar.getByRole('link')).toHaveText(['בית', 'מסלול', 'זירה', 'מילון', 'עוד']);
+    await bar.getByRole('link', { name: 'עוד' }).click();
+    await expect(page).toHaveURL(/\/more$/);
     expect(problems).toEqual([]);
   });
 

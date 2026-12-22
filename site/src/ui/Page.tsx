@@ -93,7 +93,7 @@ export function SearchField({
     else timer.current = setTimeout(() => onChange(v), wait);
   };
   return (
-    <label className={cn('flex h-touch w-full max-w-find items-center gap-2 rounded-md bg-fill px-4 focus-ring-within lg:h-ctl', className)}>
+    <label className={cn('flex h-touch w-full max-w-find items-center gap-2 rounded-md bg-fill px-4 focus-ring-within lg:h-ctl phone:h-searchbar phone:max-w-none phone:px-3', className)}>
       <Search className="size-4.5 shrink-0 text-t3" aria-hidden="true" />
       <span className="sr-only">{label}</span>
       <input

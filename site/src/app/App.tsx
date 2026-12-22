@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Direction } from 'radix-ui';
 import { BrowserRouter, HashRouter, Link, Navigate, useLocation, useNavigate } from 'react-router';
 import type { MouseEvent } from 'react';
@@ -12,19 +12,23 @@ import {
   SkeletonBlock,
   ToastProvider,
   isInternalPath,
+  usePhone,
   type LinkProps,
   type SearchResult,
 } from '@/ui';
 import { useAuth } from '@/platform/auth/store';
 import { isGateOpen, welcomeUrl } from '@/platform/auth/gate';
-import { AREA_BY_ID, AREA_BY_PATH, RESERVED_PAGES, SIDEBAR_ITEMS, TAB_ITEMS } from './areas';
+import { AREA_BY_ID, AREA_BY_PATH, PHONE_TAB_ITEMS, RESERVED_PAGES, SIDEBAR_ITEMS, TAB_ITEMS, phoneTabOf } from './areas';
 import { registry } from './features';
 import { navProvider } from './navSearch';
 import { AreaPlaceholder, NotFound } from './pages/Placeholders';
 import { PageErrorBoundary } from './PageErrorBoundary';
 import { matchRoute, normalizePath, resolveBarTitle, resolveTitle } from './router';
 import { useBarTitleOverride } from './barTitle';
-import { announceCommit, navigateWithTransition, setRoutePreparer, useAnimatedNavigate } from './transition';
+import { TAB_ROOTS, announceCommit, navigateWithTransition, setRoutePreparer, useAnimatedNavigate } from './transition';
+import { KeptPages } from './KeptPages';
+import { OPEN_SEARCH } from '@/ui/openSearch';
+import { PHONE_QUERY } from '@/ui/device';
 
 const SITE = 'אטלס הדאטה';
 
@@ -110,6 +114,19 @@ function Shell() {
     setPaletteState(open);
   }, []);
   const [scrolled, setScrolled] = useState(false);
+  // the phone keeps the pages of its tab bar mounted, each at its own scroll position (KeptPages)
+  const phone = usePhone();
+  const tabRoot = !phone || !matched ? null : TAB_ROOTS.has(path) ? path : matched.def.stableKey ? (registry.routes.find((r) => r.stableKey === matched.def.stableKey && TAB_ROOTS.has(r.path))?.path ?? null) : null;
+  // a tab returns to the filters it was left with
+  const [tabSearch, setTabSearch] = useState<Record<string, string>>({});
+  if (tabRoot === path && (tabSearch[path] ?? '') !== search) setTabSearch({ ...tabSearch, [path]: search });
+  const phoneTabs = useMemo(() => PHONE_TAB_ITEMS.map((t) => ({ ...t, to: t.to + (tabSearch[t.to] ?? '') })), [tabSearch]);
+  const tabScroll = useRef(new Map<string, number>());
+  const tabShown = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (tabRoot && tabRoot !== tabShown.current) window.scrollTo(0, tabScroll.current.get(tabRoot) ?? 0);
+    tabShown.current = tabRoot;
+  }, [tabRoot]);
   const first = useRef(true);
 
   // a view transition takes its "after" picture once the new page is in the DOM (see transition.ts)
@@ -128,6 +145,9 @@ function Shell() {
     idle(() => {
       void loadPalette();
       setHoverReady(true);
+      // the tabs of the phone bar open at once: their code and first data are fetched while nothing else happens
+      const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+      if (window.matchMedia(PHONE_QUERY).matches && !saveData) for (const p of TAB_ROOTS) void prepareRoute(p);
     });
   }, []);
 
@@ -144,12 +164,20 @@ function Shell() {
         setPaletteOpen(true);
       }
     };
+    const onOpen = () => setPaletteOpen(true);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener(OPEN_SEARCH, onOpen);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener(OPEN_SEARCH, onOpen);
+    };
   }, [setPaletteOpen]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 4);
+      if (tabShown.current) tabScroll.current.set(tabShown.current, window.scrollY);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -172,9 +200,9 @@ function Shell() {
       return;
     }
     if (sameStable) return;
-    window.scrollTo(0, 0);
+    if (!tabRoot) window.scrollTo(0, 0);
     document.getElementById('main-content')?.focus({ preventScroll: true });
-  }, [path, title, stableKey]);
+  }, [path, title, stableKey, tabRoot]);
 
   // /sql, /python and /git open the path map with a topic filter (/path?t=sql): the sidebar keeps that academy as the current item
   const topic = path === '/path' ? new URLSearchParams(search).get('t') : null;
@@ -241,8 +269,8 @@ function Shell() {
     <>
       <AppShell
         sidebarItems={SIDEBAR_ITEMS}
-        tabItems={TAB_ITEMS}
-        activeId={activeArea ?? undefined}
+        tabItems={phone ? phoneTabs : TAB_ITEMS}
+        activeId={phone ? phoneTabOf(activeArea) : (activeArea ?? undefined)}
         onSearch={() => setPaletteOpen(true)}
         topActions={
           <>
@@ -255,9 +283,12 @@ function Shell() {
         scrolled={scrolled}
         pageTitle={{ label: barTitle, icon: activeAreaDef?.icon, tone: activeAreaDef?.tone, crumbs: barCrumbs }}
       >
-        <PageErrorBoundary key={matched?.def.stableKey ?? pathname}>
-          <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
-        </PageErrorBoundary>
+        {phone && <KeptPages slot={tabRoot} matched={matched} />}
+        {!tabRoot && (
+          <PageErrorBoundary key={matched?.def.stableKey ?? pathname}>
+            <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
+          </PageErrorBoundary>
+        )}
       </AppShell>
       {paletteSeen && (
         <Suspense fallback={null}>

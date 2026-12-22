@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useLocation, useNavigate, type NavigateOptions, type To } from 'react-router';
+import { PHONE_QUERY } from '@/ui/device';
 
 /*
   Route-change motion (ADR 0026, U4; content2 UI4). The View Transitions API snapshots the page before and after a
@@ -92,6 +93,13 @@ export function setRoutePreparer(fn: Preparer): void {
   preparer = fn;
 }
 
+/** The pages of the phone's tab bar. Moving between two of them is a swap, not a journey: no wait and no animation (ADR 0038). */
+export const TAB_ROOTS: ReadonlySet<string> = new Set(['/', '/path', '/arena', '/library', '/more']);
+const isTabSwap = (from: string, to: string) => {
+  const target = to.split(/[?#]/)[0] || '/';
+  return TAB_ROOTS.has(from) && TAB_ROOTS.has(target) && !/[?&]go=/.test(to) && window.matchMedia(PHONE_QUERY).matches;
+};
+
 const WAIT_MS = 300;
 const SLOW_MS = 120;
 let ticket = 0;
@@ -101,7 +109,8 @@ let ticket = 0;
  * started while the first still waits for its code wins, and so does the browser's own back button.
  */
 export function navigateWithTransition(from: string, to: string, update: (target: string) => void): void {
-  if (!canTransition()) {
+  if (!canTransition() || isTabSwap(from, to)) {
+    ticket++;
     update(to);
     return;
   }
