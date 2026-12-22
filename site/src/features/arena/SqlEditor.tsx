@@ -117,7 +117,7 @@ export function useKeyboardInset(active: boolean): number {
 }
 
 /** The editing surface: a plain textarea over a highlighted copy, like CodePanel's default, with a ref we can type into. */
-function SqlTextArea({
+export function SqlTextArea({
   value,
   onChange,
   onRun,

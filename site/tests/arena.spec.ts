@@ -24,12 +24,12 @@ test('the list shows the problems and filters by difficulty', async ({ page }) =
   await page.goto('/arena');
   await ready(page);
   await expect(page.getByRole('heading', { name: /זירת ה-SQL/ })).toBeVisible();
-  await expect(page.getByText('רשימת הסוכנים')).toBeVisible();
-  await page.getByRole('button', { name: /קושי:/ }).click();
+  await expect(page.getByRole('link', { name: /רשימת הסוכנים/ })).toBeVisible();
+  await page.getByRole('button', { name: 'סינון תרגילים' }).click();
   await page.getByRole('radio', { name: 'קשה' }).click();
   await expect(page).toHaveURL(/d=hard/);
   await page.keyboard.press('Escape');
-  await expect(page.getByText('רשימת הסוכנים')).toBeHidden();
+  await expect(page.getByRole('link', { name: /רשימת הסוכנים/ })).toBeHidden();
 });
 
 test('a right answer is accepted, a wrong one gets a hint about what went wrong', async ({ page }) => {
@@ -48,6 +48,7 @@ test('phone: the symbol row types into the editor and nothing scrolls sideways',
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/arena/sql-003');
   await ready(page);
+  await page.getByRole('radio', { name: 'קוד', exact: true }).click();
   const editor = page.getByLabel(EDITOR);
   await expect(editor).toBeVisible({ timeout: 20_000 });
   await editor.fill('');
@@ -55,7 +56,7 @@ test('phone: the symbol row types into the editor and nothing scrolls sideways',
   await page.getByRole('button', { name: '*', exact: true }).click();
   await expect(editor).toHaveValue('*');
   await editor.fill(SOLUTION_003);
-  await page.getByRole('button', { name: /בדוק תשובה/ }).click();
+  await page.getByRole('button', { name: 'הרצה ובדיקה' }).click();
   await expect(page.getByText(/התוצאה תואמת/)).toBeVisible({ timeout: 20_000 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

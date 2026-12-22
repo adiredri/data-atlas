@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import { Gauge, ListChecks, Layers, Mic, Notebook, Timer } from 'lucide-react';
-import { AppLink, Badge, Button, EmptyState, IsoNode, Ltr, SkeletonBlock, useDevice } from '@/ui';
+import { AppLink, Badge, Button, EmptyState, IsoNode, Ltr, SkeletonBlock, useDevice, usePhone } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { InfoTip } from '@/ui/InfoTip';
 import { LineMeter, MapPanel } from '@/ui/MapPanel';
 import { FlowGrid, Panel as UiPanel } from '@/ui/Panel';
+import { HandsetOverview } from './HandsetOverview';
 import { InterviewShell } from './InterviewShell';
 import { useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
 import { useProgressData } from '@/features/progress/lib/data';
@@ -22,6 +23,7 @@ export default function InterviewPage() {
   const mocks = useMockCount();
   const [roleId, setRoleId] = useRoleChoice();
   const phone = useDevice() === 'phone';
+  const handset = usePhone();
   const counts = useMemo(() => {
     const m = new Map<string, number>();
     if (bank.status === 'ready') for (const q of bank.data) m.set(q.round, (m.get(q.round) ?? 0) + 1);
@@ -41,7 +43,9 @@ export default function InterviewPage() {
     const total = rounds.reduce((s, r) => s + (counts.get(r.id) ?? 0), 0);
     const target = role.target ?? 80;
     const missing = readiness.percent >= target ? null : missingToTarget(role, readiness, target);
-    body = (
+    body = handset ? (
+      <HandsetOverview roles={list} role={role} onRole={setRoleId} readiness={readiness} rounds={rounds} counts={counts} mocks={mocks} />
+    ) : (
       <div className="grid min-w-0 grid-cols-1 content-start gap-4">
         {!phone && (
           <MapPanel label={`המוכנות שלך ל${role.he}`} className="grid gap-5 p-5">

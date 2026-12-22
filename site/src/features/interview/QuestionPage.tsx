@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CircleHelp } from 'lucide-react';
 import { useLocation } from 'react-router';
-import { AppLink, Button, EmptyState, SkeletonBlock, useDevice } from '@/ui';
+import { AppLink, Button, EmptyState, SkeletonBlock, PhoneNavBar, useDevice, usePhone } from '@/ui';
 import { track } from '@/platform/progress/store';
 import { Panel } from '@/features/progress/Frame';
 import { InterviewShell } from './InterviewShell';
@@ -12,6 +12,7 @@ import { QuestionView } from './QuestionView';
 export default function QuestionPage({ params }: { params: { id?: string } }) {
   const bank = useQuestions();
   const device = useDevice();
+  const handset = usePhone();
   const { search } = useLocation();
   const meta = useInterviewMeta();
   const [saved, setSaved] = useState<number | null>(null);
@@ -44,7 +45,7 @@ export default function QuestionPage({ params }: { params: { id?: string } }) {
           key={q.id}
           q={q}
           round={meta.status === 'ready' ? meta.data.rounds.find((r) => r.id === q.round) : undefined}
-          desktop={device !== 'phone'}
+          desktop={handset || device !== 'phone'}
           {...(i >= 0 ? { position: { n: i + 1, of: siblings.length } } : {})}
           doneLabel="שמור את התוצאה"
           onDone={({ percent }) => {
@@ -73,7 +74,11 @@ export default function QuestionPage({ params }: { params: { id?: string } }) {
       </>
     );
   return (
-    <InterviewShell title="תרגול שאלה" active="question">
+    <InterviewShell
+      title="תרגול שאלה"
+      active="question"
+      phoneBar={<PhoneNavBar title={i >= 0 ? `שאלה ${i + 1} מתוך ${siblings.length}` : 'תרגול שאלה'} heading to={`/interview/bank${search}`} backLabel="לבנק השאלות" />}
+    >
       {body}
     </InterviewShell>
   );
