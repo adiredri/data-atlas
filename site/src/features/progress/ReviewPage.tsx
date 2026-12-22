@@ -3,13 +3,15 @@ import { useSearchParams } from "react-router";
 import { Layers, Plus, RefreshCw, Sparkles } from "lucide-react";
 import { loadDomains, loadGlossary } from "@/features/library/data";
 import { useAsync } from "@/features/library/useAsync";
-import { AppLink, Button, EmptyState, SkeletonBlock } from "@/ui";
+import { AppLink, Button, EmptyState, SkeletonBlock, usePhone } from "@/ui";
 import { Panel as Card } from "@/ui/Panel";
 import { track } from "@/platform/progress/store";
 import { useAuth } from "@/platform/auth/store";
 import { Panel } from "./Frame";
 import { ProgressFrame } from "./ProgressFrame";
 import { Flashcard } from "./Flashcard";
+import { ReviewPhone } from "./ReviewPhone";
+import { PagePane } from "@/ui/Panel";
 import { useIndex, useQuestions, useRoles, useTermsState } from "./hooks";
 import { useProgressData } from "./lib/data";
 import { resolveCard, termIdsOf, type ReviewCard } from "./lib/review";
@@ -22,6 +24,7 @@ const NEW_BATCH = 10;
 
 export default function ReviewPage() {
   const auth = useAuth();
+  const phone = usePhone();
   const data = useProgressData();
   const roles = useRoles();
   const index = useIndex();
@@ -78,6 +81,37 @@ export default function ReviewPage() {
 
   // due cards whose content is gone resolve to nothing: then the start screen shows instead of an empty session
   const active = !session && cards.length === 0 ? null : live;
+
+  const record = (card: ReviewCard, correct: boolean) =>
+    track("srs_review", card.id, {
+      correct,
+      ...(card.skill ? { skill: card.skill } : {}),
+      ...(card.term ? { term: card.term } : {}),
+    });
+  const toStart = () => {
+    data.refresh();
+    setLeft(true);
+    setSession(null);
+  };
+
+  // on a phone the session is a screen of its own; it stays up after the last card, so that grade can still be taken back
+  const onPhone = phone && auth.status !== "anon" && !!ctx && !!active;
+  if (onPhone && active.i < cards.length) {
+    const skill = cards[active.i]!.skill;
+    return (
+      <PagePane>
+        <ReviewPhone
+          cards={cards}
+          at={active.i}
+          skill={ctx.skills.find((s) => s.id === skill)?.he}
+          onGrade={(correct) => setSession({ ...active, i: active.i + 1, right: active.right + (correct ? 1 : 0) })}
+          onUndo={(correct) => setSession({ ...active, i: active.i - 1, right: active.right - (correct ? 1 : 0) })}
+          onSend={record}
+          onClose={toStart}
+        />
+      </PagePane>
+    );
+  }
 
   let body;
   if (auth.status === "anon") {
@@ -199,13 +233,7 @@ export default function ReviewPage() {
           מחר.
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button
-            onClick={() => {
-              data.refresh();
-              setLeft(true);
-              setSession(null);
-            }}
-          >
+          <Button onClick={toStart}>
             חזרה לסקירה
           </Button>
           <AppLink to="/progress/weak" className="no-underline">
@@ -226,11 +254,7 @@ export default function ReviewPage() {
         position={active.i + 1}
         total={cards.length}
         onGrade={(correct) => {
-          track("srs_review", card.id, {
-            correct,
-            ...(card.skill ? { skill: card.skill } : {}),
-            ...(card.term ? { term: card.term } : {}),
-          });
+          record(card, correct);
           setSession({ ...active, i: active.i + 1, right: active.right + (correct ? 1 : 0) });
         }}
       />
