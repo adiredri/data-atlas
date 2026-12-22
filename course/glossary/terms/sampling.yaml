@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 3
 icon: null
+glyph: chart-scatter
 aliases:
 - sample
 - tablesample

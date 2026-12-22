@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 1
 icon: null
+glyph: user-cog
 aliases:
 - DE
 - data_engineering

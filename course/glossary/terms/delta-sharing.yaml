@@ -6,7 +6,7 @@ domains:
 - governance
 - storage
 tier: 3
-icon: null
+icon: logos:databricks-icon
 aliases: []
 short: פרוטוקול פתוח לשיתוף נתונים בין ארגונים בלי להעתיק אותם, שמתאים גם ללקוחות שאינם ב-Databricks.
 long: null

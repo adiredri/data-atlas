@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 3
 icon: null
+glyph: heart-handshake
 aliases: []
 short: סגנון ניהול שבו המנהל רואה את תפקידו בהסרת חסמים מהצוות ובפיתוחו, ולא בהוראות מלמעלה.
 long: null

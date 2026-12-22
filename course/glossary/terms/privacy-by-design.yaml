@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: eye-off
 aliases:
 - privacy by default
 - data protection by design

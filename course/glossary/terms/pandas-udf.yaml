@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 3
-icon: null
+icon: logos:apache-spark
 aliases:
 - pandas_udf
 short: פונקציה מוגדרת-משתמש ב-PySpark שמקבלת חבילות נתונים כ-pandas דרך Arrow. מהירה בהרבה מ-UDF רגילה שפועלת שורה אחר שורה.

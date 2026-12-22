@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: file-text
 aliases:
 - prompt templates
 short: 'מבנה קבוע לבקשה עם מקומות למילוי: מטרה, הקשר, מגבלות, פלט ודוגמה. חוסך זמן ומשפר עקביות.'

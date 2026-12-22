@@ -5,7 +5,7 @@ kind: tool
 domains:
 - ingestion
 tier: 3
-icon: null
+icon: logos:databricks-icon
 aliases:
 - lakeflow
 - lakeflow_connect

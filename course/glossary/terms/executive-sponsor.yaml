@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 1
 icon: null
+glyph: crown
 aliases:
 - exec sponsor
 short: בכיר בהנהלה שתומך בפרויקט, מסיר חסמים ארגוניים ואחראי מול ההנהלה על הצלחתו.

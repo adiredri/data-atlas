@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 1
 icon: null
+glyph: banknote
 aliases: []
 short: 'הגישה שבה החברה קובעת מחירים: לפי עלות, לפי תחרות או לפי הערך שהלקוח מקבל, ואיך מחירים משתנים בין לקוחות.'
 long: null

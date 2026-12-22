@@ -5,14 +5,13 @@ kind: tool
 domains:
 - devops
 tier: 2
-icon: null
+icon: logos:linux-tux
 aliases:
 - systemd
 - systemctl
 - journalctl
 - unit
 - service
-- שירות
 - daemon
 short: 'מנהל השירותים של רוב ההפצות: מפעיל תהליכים בעלייה, מפעיל אותם מחדש כשהם נופלים ומתזמן אותם עם
   קבצי `.service` ו-`.timer`. `systemctl` שולט בו ו-`journalctl` קורא את היומנים.'

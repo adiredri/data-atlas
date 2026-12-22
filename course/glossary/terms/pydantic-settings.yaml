@@ -5,7 +5,7 @@ kind: tool
 domains:
 - languages
 tier: 3
-icon: null
+icon: logos:pydantic-icon
 aliases:
 - BaseSettings
 - pydantic settings

@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: cable
 aliases:
 - פייבטרן
 short: שירות מנוהל עם מחברים מוכנים שמעתיק נתונים ממערכות SaaS ומסדי נתונים למחסן. מתחרה של Airbyte. התמזגה

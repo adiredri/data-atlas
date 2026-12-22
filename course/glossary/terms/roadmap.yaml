@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 1
 icon: null
+glyph: map
 aliases:
 - product roadmap
 short: תוכנית עד כמה רבעונים שמראה כיוון ועדיפויות, ולא התחייבות לתאריכים. נבנית יחד עם בעלי עניין.

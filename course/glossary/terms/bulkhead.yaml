@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: shield-half
 aliases:
 - bulkhead_pattern
 - מחיצות

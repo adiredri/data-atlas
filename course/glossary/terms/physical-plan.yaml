@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: gantt-chart
 aliases:
 - spark physical plan
 short: 'התוכנית שה-Spark מתכוון להריץ: אילו פעולות, באיזה סדר, עם איזה סוג join ואיפה יש `Exchange`. מקבלים

@@ -6,7 +6,7 @@ domains:
 - storage
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases: []
 short: מסד נתונים מבוזר גלובלית של Azure עם כמה מודלים, בהם מסמכים ומפתח-ערך, בהשהיה נמוכה.
 long: null

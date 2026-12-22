@@ -6,7 +6,7 @@ domains:
 - cloud
 - serving-bi
 tier: 3
-icon: null
+icon: logos:microsoft-icon
 aliases:
 - CU
 - capacity unit

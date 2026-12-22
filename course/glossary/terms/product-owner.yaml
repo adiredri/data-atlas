@@ -8,6 +8,7 @@ domains:
 - roles
 tier: 2
 icon: null
+glyph: user-cog
 aliases:
 - po
 - scrum product owner

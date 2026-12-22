@@ -5,7 +5,7 @@ kind: format
 domains:
 - storage
 tier: 3
-icon: null
+icon: logos:apache-software-foundation-icon
 aliases:
 - orc
 - apache_orc

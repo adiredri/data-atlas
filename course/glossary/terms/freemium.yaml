@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: banknote
 aliases: []
 short: מודל שבו מציעים גרסה בסיסית בחינם ומחייבים על תכונות מתקדמות או שימוש גדול יותר.
 long: null

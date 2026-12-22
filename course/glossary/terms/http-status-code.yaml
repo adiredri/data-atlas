@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: braces
 aliases: []
 short: מספר בתשובת שרת שמודיע מה קרה. 2xx הצלחה, 4xx שגיאת הלקוח, 5xx שגיאת השרת, ו-429 אומר שיש יותר מדי בקשות.
 lessons:

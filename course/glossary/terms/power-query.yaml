@@ -6,7 +6,7 @@ domains:
 - serving-bi
 - processing
 tier: 2
-icon: null
+icon: logos:microsoft-power-bi
 aliases: []
 short: כלי להכנת נתונים ב-Excel וב-Power BI, עם שפת M, שמאפשר לחבר, לנקות ולהמיר מקורות בלי קוד.
 long: null

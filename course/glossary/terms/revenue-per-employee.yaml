@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 3
 icon: null
+glyph: banknote
 aliases:
 - revenue_per_employee
 - הכנסה לעובד

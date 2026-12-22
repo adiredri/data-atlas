@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 3
 icon: null
+glyph: workflow
 aliases: []
 short: מתזמן עבודות ארגוני מסורתי, נפוץ בבנקים ובחברות ביטוח, שמנהל תלויות בין משימות במערכות ישנות וחדשות.
 long: null

@@ -6,6 +6,7 @@ domains:
 - cloud
 tier: 2
 icon: null
+glyph: network
 aliases:
 - CIDR
 - /24

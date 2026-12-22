@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: refresh-cw
 aliases:
 - full_refresh
 - --full-refresh

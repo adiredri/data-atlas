@@ -6,7 +6,7 @@ domains:
 - storage
 - serving-bi
 tier: 3
-icon: null
+icon: logos:apache-software-foundation-icon
 aliases: []
 short: מסד אנליטי בזמן אמת, שנועד לשאילתות בהשהיה נמוכה למשתמשים רבים בו זמנית.
 long: null

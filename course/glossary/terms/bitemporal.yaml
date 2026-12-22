@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: history
 aliases:
 - bi-temporal
 - valid time transaction time

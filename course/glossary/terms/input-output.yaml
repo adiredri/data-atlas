@@ -1,0 +1,28 @@
+id: input-output
+en: I/O
+he: קלט ופלט (I/O)
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- I/O
+- IO
+- input output
+short: קריאה וכתיבה מול דיסק, רשת או מסד נתונים. בדרך כלל איטיות בהרבה מחישוב בזיכרון.
+long: null
+lessons: []
+see:
+- io-bound-vs-cpu-bound
+- latency
+- columnar-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**הדס לוין** (מהנדסת דאטה) מצאה שרוב הזמן של ה-job הולך על I/O ולא על חישוב. היא קראה רק את שלוש העמודות
+  הנדרשות, והזמן ירד בחצי.'
+example_cast:
+- hadas-levin
+glyph: arrow-right-left

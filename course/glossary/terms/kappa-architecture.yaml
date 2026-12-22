@@ -7,6 +7,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: layers
 aliases:
 - kappa_architecture
 short: נתיב streaming אחד שמטפל בהכל, ועיבוד מחדש נעשה בהשמעה חוזרת של הלוג. פשוטה מ-Lambda אם הלוג שומר מספיק היסטוריה.

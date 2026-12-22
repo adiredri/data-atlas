@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 3
 icon: null
+glyph: shield-check
 aliases:
 - monte carlo data
 - monte_carlo

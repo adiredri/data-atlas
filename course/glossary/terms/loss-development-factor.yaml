@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 3
 icon: null
+glyph: umbrella
 aliases:
 - loss_development_factor
 - LDF

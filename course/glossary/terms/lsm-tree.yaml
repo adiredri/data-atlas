@@ -7,6 +7,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: folder-tree
 aliases:
 - lsm_tree
 short: מבנה אחסון שכותב קודם לזיכרון ואז לקבצים ממוינים בלתי משתנים, ומאחד אותם ברקע (compaction). מהיר בכתיבה, בבסיסים כמו Cassandra ו-RocksDB.

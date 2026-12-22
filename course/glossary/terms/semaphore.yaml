@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: cpu
 aliases:
 - asyncio.Semaphore
 - concurrency limit

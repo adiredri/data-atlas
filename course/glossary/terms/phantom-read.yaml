@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: lock
 aliases:
 - phantom
 short: "שאילתת טווח שמחזירה בתוך אותה טרנזקציה שורות חדשות שנוספו על ידי אחרים בין שתי הקריאות."

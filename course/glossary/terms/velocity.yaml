@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 3
 icon: null
+glyph: trending-up
 aliases:
 - team velocity
 - story points velocity

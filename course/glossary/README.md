@@ -14,7 +14,8 @@ Hebrew sections: מה זה, מתי משתמשים, דוגמה, חלופות, ע�
 | `kind` | `term`, `tool`, `language`, `format` or `role`. |
 | `domains` | One or more ids from `domains.yaml`. The first one sets the card colour. |
 | `tier` | 1 core (every Data Engineer should know it), 2 common, 3 advanced or niche. |
-| `icon` | A Simple Icons slug that exists in `simple-icons@16.39.0` (CC0), `devicon:<name>` for a brand Simple Icons dropped (the one-colour variant from the `devicon` package, MIT), or `null` (the UI draws the entry's domain symbol, never a letter). |
+| `icon` | A brand mark for an entry that is a company's product or part of one: a Simple Icons slug, `devicon:<name>`, `logos:<name>`, `vscode:<name>` or `lobe:<name>` (licences: `docs/THIRD_PARTY_ICONS.md`). A feature without its own mark takes its parent brand's mark, never another product's. `null` for ideas. |
+| `glyph` | For an entry without `icon`: the lucide icon that fits its meaning (list in `course/schema/term.schema.json`). Every entry has `icon` or `glyph`. |
 | `aliases` | Spellings that search must match: Hebrew spellings, abbreviations, and the `snake_case` form of the id. |
 | `short` | One or two sentences in Hebrew. |
 | `long` | Path to the extended entry, relative to `course/`, or `null`. |
@@ -31,7 +32,7 @@ Hebrew sections: מה זה, מתי משתמשים, דוגמה, חלופות, ע�
 - Do not state a version, price or default unless it was checked by web search. Record the date in `verified`.
 - A claim about the repo must name a real path. Paths in extended entries were checked against `main` (2026-12-15).
 - Code samples that are not from the repo start with `# illustrative example`. Samples from the repo name the file and say `(shortened)` when cut.
-- Icons: some brands are not in Simple Icons any more or never were (dbt, Tableau, Amazon S3, Amazon Redshift, SQL Server, Oracle, Apache Iceberg, Hudi, Beam, Dagster, DataHub, Redpanda, Confluent are absent from 16.39.0). They get `icon: null`.
+- Icons: check the mark on screen before using it. Look-alikes to avoid: `composer` is PHP Composer, `flux` in a Flux-CD entry only, `fabric` is not Microsoft Fabric, `delta` in Simple Icons is Delta Air Lines.
 
 ## Batch 1 (tier-1 pass), 2026-12-15
 

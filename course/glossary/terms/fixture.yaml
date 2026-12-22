@@ -7,6 +7,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: flask-conical
 aliases: []
 short: בפייתסט, פונקציה שמכינה משאב לבדיקה (טבלה זמנית, session של Spark) ומוסרת אותו לכל בדיקה שמבקשת אותו בשמו.
 lessons:

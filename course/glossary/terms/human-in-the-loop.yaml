@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 1
 icon: null
+glyph: repeat
 aliases:
 - HITL
 - human approval

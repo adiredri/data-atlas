@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: radio
 aliases:
 - confluent cloud
 - ksqlDB

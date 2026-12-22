@@ -7,6 +7,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: microscope
 aliases:
 - data business case
 short: מסמך קצר שמגדיר איזו החלטה או תהליך ישתנו, מה בסיס המדידה היום, מה השינוי הצפוי, מי בעל הערך, מה העלות ומה תנאי הסגירה. ערך מתממש רק כשהחלטה משתנה.

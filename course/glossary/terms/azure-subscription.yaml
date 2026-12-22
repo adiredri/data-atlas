@@ -5,7 +5,7 @@ kind: term
 domains:
 - cloud
 tier: 1
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - azure_subscription
 - subscription

@@ -6,6 +6,7 @@ domains:
 - strategy
 tier: 3
 icon: null
+glyph: piggy-bank
 aliases:
 - מכירת עסק
 - Divestment

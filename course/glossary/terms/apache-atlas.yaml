@@ -5,7 +5,7 @@ kind: tool
 domains:
 - governance
 tier: 3
-icon: null
+icon: logos:apache-software-foundation-icon
 aliases: []
 short: מערכת ממשל ומטא-דאטה בקוד פתוח לסביבות Hadoop.
 long: null

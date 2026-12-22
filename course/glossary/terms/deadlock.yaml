@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: lock
 aliases:
 - deadlock
 short: "שתי טרנזקציות או יותר שכל אחת מחכה לנעילה שהאחרת מחזיקה, ואף אחת לא יכולה להתקדם. המסד מזהה ומבטל אחת מהן."

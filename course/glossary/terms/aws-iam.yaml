@@ -6,7 +6,7 @@ domains:
 - security
 - cloud
 tier: 1
-icon: null
+icon: logos:aws-iam
 aliases: []
 short: 'שירות הזהויות וההרשאות של AWS: משתמשים, תפקידים ומדיניות שקובעת מי רשאי לעשות מה.'
 long: null

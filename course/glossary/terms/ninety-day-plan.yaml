@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 2
 icon: null
+glyph: user-cog
 aliases: []
 short: 'תוכנית לשלושת החודשים הראשונים בתפקיד חדש: להקשיב ולהבין, לייצב, ואז לבנות. נועדה להרוויח אמון לפני שינוי גדול.'
 lessons:

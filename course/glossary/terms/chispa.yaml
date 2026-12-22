@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: package
 aliases:
 - chispa library
 short: ספריית עזר לבדיקות PySpark שמשווה DataFrames ומציגה את השורות השונות. `assert_df_equality` עם `ignore_row_order`

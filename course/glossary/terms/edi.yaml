@@ -6,6 +6,7 @@ domains:
 - sources
 tier: 3
 icon: null
+glyph: file-code
 aliases: []
 short: תקנים ותיקים להחלפת מסמכים עסקיים בין ארגונים (X12, EDIFACT). נפוץ בביטוח ובלוגיסטיקה, וצריך parser ייעודי.
 long: null

@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: flag
 aliases:
 - dark launching
 - dark_launch

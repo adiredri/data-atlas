@@ -7,6 +7,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: target
 aliases:
 - on target earnings
 short: 'בתפקידי מכירות: השכר הכולל אם עומדים בדיוק ביעד. הוא מורכב משכר בסיס ועמלות, והחלק המשתנה מגיע רק אם עומדים ביעד.'

@@ -5,7 +5,7 @@ kind: tool
 domains:
 - product-management
 tier: 3
-icon: null
+icon: logos:trello
 aliases:
 - טרלו
 short: 'כלי קנבן פשוט: לוח עם עמודות וכרטיסים שגוררים ביניהן. קל ללמוד ומתאים לזרימת עבודה קטנה, ופחות מתאים לדיווח מורכב, להיררכיות ולתלויות בין צוותים.'

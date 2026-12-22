@@ -6,6 +6,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: git-branch
 aliases:
 - commit signing
 - verified commits

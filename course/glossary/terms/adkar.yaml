@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: users
 aliases: []
 short: 'מודל לניהול שינוי ברמת הפרט בחמישה שלבים: מודעות, רצון, ידע, יכולת וחיזוק.'
 long: null

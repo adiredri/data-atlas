@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 3
 icon: null
+glyph: siren
 aliases:
 - frequency_severity
 - שכיחות וחומרה

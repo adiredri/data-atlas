@@ -6,7 +6,7 @@ domains:
 - storage
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-icon
 aliases:
 - one lake
 - onelake

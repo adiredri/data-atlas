@@ -7,6 +7,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: book-open
 aliases:
 - glossary
 short: הגדרות אחידות של מושגים עסקיים, כמו מה נחשב לקוח פעיל. מונע ממחלקות לדווח מספרים שונים על אותו מושג.

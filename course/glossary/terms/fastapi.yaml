@@ -6,7 +6,7 @@ domains:
 - languages
 - serving-bi
 tier: 2
-icon: null
+icon: logos:fastapi-icon
 aliases:
 - fast api
 - fastapi framework

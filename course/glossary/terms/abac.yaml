@@ -6,6 +6,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: key-round
 aliases: []
 short: בקרת גישה שמחליטה לפי תכונות של המשתמש, של הנתון ושל ההקשר, כמו מחלקה, סיווג ושעה. גמישה מ-RBAC כשיש הרבה כללים.
 long: null

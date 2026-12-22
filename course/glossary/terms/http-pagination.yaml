@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: globe
 aliases:
 - api paging
 - page parameter

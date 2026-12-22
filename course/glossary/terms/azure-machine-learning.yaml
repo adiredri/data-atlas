@@ -6,7 +6,7 @@ domains:
 - ml-ai
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases: []
 short: פלטפורמת ML מנוהלת ב-Azure לאימון, מעקב ופריסה של מודלים.
 long: null

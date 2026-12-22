@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: search
 aliases:
 - fts
 - inverted index

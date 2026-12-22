@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: flask-conical
 aliases:
 - regression
 short: בדיקה שמוודאת שתכונה שעבדה לא נשברה אחרי שינוי. כל באג שתוקן צריך להפוך לבדיקה כזו.

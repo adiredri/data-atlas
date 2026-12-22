@@ -5,7 +5,7 @@ kind: tool
 domains:
 - product-management
 tier: 3
-icon: null
+icon: logos:linear-icon
 aliases:
 - Linear app
 - ליניאר

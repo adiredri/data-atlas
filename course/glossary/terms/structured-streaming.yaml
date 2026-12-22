@@ -6,7 +6,7 @@ domains:
 - streaming
 - processing
 tier: 1
-icon: null
+icon: logos:apache-spark
 aliases: []
 short: ממשק הזרם של Spark. זרם נחשב לטבלה שרק גדלה, ושאילתה רצה עליו באצוות קטנות עם checkpoint.
 lessons:

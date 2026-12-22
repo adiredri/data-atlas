@@ -6,6 +6,7 @@ domains:
 - foundations
 tier: 2
 icon: null
+glyph: binary
 aliases:
 - big_o
 short: דרך לתאר איך זמן הריצה או הזיכרון גדלים עם גודל הקלט, למשל O(n) או O(n log n). עוזר להבין למה join או מיון על נתונים גדולים כואבים.

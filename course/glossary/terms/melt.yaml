@@ -1,0 +1,27 @@
+id: melt
+en: melt (wide to long)
+he: melt (מרחב לארוך)
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- melt
+- unpivot
+- wide to long
+short: הפיכת עמודות רבות לשתי עמודות, שם וערך, כך שכל מדידה היא שורה. ההפך מ-pivot.
+long: null
+lessons: []
+see:
+- pivot
+- pandas-pivot-table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**מאיה אורן** (אנליסטית דאטה) קיבלה קובץ עם 12 עמודות חודשים. אחרי `melt` נשארו שתי עמודות, חודש וסכום,
+  וגרף המגמה נבנה בשורה אחת.'
+example_cast:
+- maya-oren
+glyph: rows-3

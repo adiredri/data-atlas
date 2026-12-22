@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: file-clock
 aliases:
 - microbatch incremental
 short: אסטרטגיה אינקרמנטלית שמחלקת לפי חלונות זמן ומריצה כל חלון בנפרד, כך אפשר להריץ מחדש טווח מסוים.

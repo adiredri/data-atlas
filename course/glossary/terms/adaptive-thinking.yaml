@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: brain
 aliases:
 - adaptive reasoning
 short: המודל מחליט בעצמו כמה לחשוב לפי קושי המשימה, ורמת המאמץ מכוונת אותו. מחליף תקציב חשיבה ידני בדגמים החדשים

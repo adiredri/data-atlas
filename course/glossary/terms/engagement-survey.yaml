@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: heart-handshake
 aliases:
 - employee engagement survey
 short: סקר תקופתי שמודד עד כמה העובדים מחויבים, מרוצים ורואים משמעות בעבודה.

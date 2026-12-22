@@ -7,6 +7,7 @@ domains:
 - cloud
 tier: 3
 icon: null
+glyph: chart-scatter
 aliases:
 - configuration drift
 - terraform plan

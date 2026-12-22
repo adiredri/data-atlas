@@ -7,6 +7,7 @@ domains:
 - processing
 tier: 1
 icon: null
+glyph: server
 aliases:
 - serverless
 short: 'המנוע מנוהל לגמרי על ידי הספק: אין אשכול להגדיר, והוא עולה ויורד לבד. בפרויקט ב-Free Edition כל

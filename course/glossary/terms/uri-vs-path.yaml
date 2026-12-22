@@ -7,6 +7,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: link
 aliases: []
 short: נתיב כמו abfss:// או dbfs:/ הוא כתובת באחסון ענן ולא נתיב בדיסק, ולכן כלי נתיבים של מערכת קבצים עלולים לשבור אותו.
 lessons:

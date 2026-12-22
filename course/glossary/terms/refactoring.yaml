@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: braces
 aliases:
 - refactor
 - code refactoring

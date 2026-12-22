@@ -7,6 +7,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: activity
 aliases: []
 short: תיעוד של מה שקרה בזמן ריצה בשורות עם רמה וזמן, כך שאפשר לחקור תקלה אחרי המעשה.
 lessons:

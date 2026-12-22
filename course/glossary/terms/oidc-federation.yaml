@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: key-round
 aliases:
 - OIDC
 short: הענן סומך על זהות קצרת מועד ש-GitHub מנפיק לכל ריצה, כך שאין סוד קבוע לשמור או לדלוף.

@@ -6,7 +6,7 @@ domains:
 - devops
 - languages
 tier: 2
-icon: null
+icon: vscode:toml
 aliases: []
 short: קובץ יחיד שמגדיר שם, תלויות, נקודות כניסה והגדרות כלים של פרויקט פייתון.
 lessons:

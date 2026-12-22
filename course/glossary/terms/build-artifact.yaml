@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: package
 aliases:
 - artifact
 short: החבילה, התמונה או התיקייה שנבנתה פעם אחת ומקודמת בין סביבות, כדי שמה שנבדק הוא מה שנפרס.

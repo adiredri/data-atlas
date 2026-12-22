@@ -6,7 +6,7 @@ domains:
 - languages
 - architecture
 tier: 3
-icon: null
+icon: logos:fastapi-icon
 aliases:
 - Depends
 - dependency injection fastapi

@@ -6,7 +6,7 @@ domains:
 - processing
 - ml-ai
 tier: 3
-icon: null
+icon: ray
 aliases: []
 short: מסגרת Python לחישוב מבוזר, נפוצה באימון מודלים, הגשת מודלים ועומסי AI. מתמקדת במשימות כלליות ולא ב-SQL.
 long: null

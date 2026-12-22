@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: lock
 aliases: []
 short: "קריאה של שינוי שטרנזקציה אחרת עוד לא עשתה לו commit, ושאולי יבוטל. נמנעת כבר ברמת הבידוד Read Committed."
 long: null

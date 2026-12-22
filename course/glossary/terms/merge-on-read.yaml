@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: git-merge
 aliases:
 - mor
 short: עדכונים נכתבים לקבצי שינוי נפרדים וממוזגים עם הנתונים רק בזמן הקריאה. הכתיבה זולה, והקריאה כבדה יותר עד הדחיסה הבאה.

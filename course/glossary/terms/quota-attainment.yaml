@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 3
 icon: null
+glyph: chart-line
 aliases:
 - quota_attainment
 - עמידה ביעד מכירות

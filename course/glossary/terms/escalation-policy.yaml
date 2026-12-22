@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 2
 icon: null
+glyph: scroll-text
 aliases:
 - escalation_policy
 - escalation chain

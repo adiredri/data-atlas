@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 3
-icon: null
+icon: logos:apache-spark
 aliases:
 - connect
 - חיבור לקוח-שרת ל-Spark

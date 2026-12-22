@@ -7,6 +7,7 @@ domains:
 - finance
 tier: 2
 icon: null
+glyph: badge-dollar-sign
 aliases:
 - cost to company
 - ctc

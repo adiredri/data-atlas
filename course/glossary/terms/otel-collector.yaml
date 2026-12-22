@@ -5,7 +5,7 @@ kind: tool
 domains:
 - devops
 tier: 2
-icon: null
+icon: opentelemetry
 aliases:
 - otel collector
 - otelcol

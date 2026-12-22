@@ -7,6 +7,7 @@ domains:
 - funding
 tier: 2
 icon: null
+glyph: badge-dollar-sign
 aliases:
 - cliff period
 - קליף

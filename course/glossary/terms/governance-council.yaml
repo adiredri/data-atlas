@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: users-round
 aliases: []
 short: פורום שמחליט על הגדרות, בעלות, גישה ושמירה של נתונים בארגון.
 long: null

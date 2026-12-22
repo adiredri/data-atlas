@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: activity
 aliases:
 - semantic_conventions
 - otel semantic conventions

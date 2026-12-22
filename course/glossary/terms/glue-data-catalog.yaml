@@ -6,7 +6,7 @@ domains:
 - storage
 - cloud
 tier: 2
-icon: null
+icon: logos:aws-glue
 aliases:
 - glue_data_catalog
 short: 'קטלוג המטא-דאטה של AWS: מחזיק סכמות ומיקומי טבלאות ש-Athena, EMR ו-Redshift Spectrum משתמשים בהן. תחליף מנוהל ל-Hive metastore.'

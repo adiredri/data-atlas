@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: presentation
 aliases:
 - bottom line up front
 short: כתיבה שמציבה את המסקנה או הבקשה בשורה הראשונה, ורק אחריה את ההסבר. קיצור של Bottom Line Up Front.

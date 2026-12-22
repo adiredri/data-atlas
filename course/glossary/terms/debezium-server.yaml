@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 3
 icon: null
+glyph: server
 aliases: []
 short: הרצת Debezium בלי Kafka Connect, ששולחת שינויים ישירות ליעדים כמו Pub/Sub או Kinesis.
 long: null

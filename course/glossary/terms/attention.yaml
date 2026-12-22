@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 3
 icon: null
+glyph: brain
 aliases:
 - self attention
 - attention

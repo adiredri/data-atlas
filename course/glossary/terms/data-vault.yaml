@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: lock-keyhole
 aliases:
 - data vault
 - data_vault

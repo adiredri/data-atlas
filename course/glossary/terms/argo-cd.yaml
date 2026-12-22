@@ -5,7 +5,7 @@ kind: tool
 domains:
 - devops
 tier: 3
-icon: null
+icon: logos:argo-icon
 aliases:
 - ArgoCD
 - argo_cd

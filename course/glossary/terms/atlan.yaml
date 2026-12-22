@@ -6,6 +6,7 @@ domains:
 - governance
 tier: 3
 icon: null
+glyph: book-open
 aliases: []
 short: פלטפורמת מטא-דאטה ושיתוף פעולה סביב נתונים, שמחברת קטלוג, שושלת ואיכות.
 long: null

@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases:
 - DBA
 short: 'מתחזק מסדי נתונים תפעוליים: ביצועים, גיבוי, אבטחה ושדרוגים. בעולם הענן רוב המשימות האלה מנוהלות

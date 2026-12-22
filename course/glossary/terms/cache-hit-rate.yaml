@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: percent
 aliases:
 - cache hits
 short: איזה חלק מהטוקנים נקרא מהמטמון ולא חושב מחדש. שיעור נמוך אומר שמשהו משתנה בתחילת הבקשה.

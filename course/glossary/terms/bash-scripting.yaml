@@ -6,7 +6,7 @@ domains:
 - devops
 - languages
 tier: 1
-icon: null
+icon: logos:bash-icon
 aliases:
 - shell script
 - sh

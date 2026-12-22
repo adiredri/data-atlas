@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 1
 icon: null
+glyph: send
 aliases: []
 short: רכיב ששולח הודעות לנושא (topic) במערכת כמו Kafka. מחליט לאיזו מחיצה ללכת ומה רמת האישור שנדרשת.
 long: null

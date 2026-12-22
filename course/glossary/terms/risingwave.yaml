@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: radio
 aliases: []
 short: בסיס נתונים סטרימינג מבוזר, קוד פתוח בכתיבה ב-Rust ותואם PostgreSQL, שמחזיק materialized views מתעדכנים מעל Kafka וזרמים אחרים.
 long: null

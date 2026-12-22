@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: list-checks
 aliases: []
 short: תיאור של מה העסק צריך להשיג, בלי להגדיר איך. ממנה גוזרים דרישות טכניות.
 long: null

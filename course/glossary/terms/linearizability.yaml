@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: link
 aliases:
 - strong consistency
 short: "המודל החזק ביותר של עקביות: כל קריאה מחזירה את הכתיבה האחרונה, כאילו יש עותק אחד. זה ה-C של משפט CAP, ולא ה-C של ACID."

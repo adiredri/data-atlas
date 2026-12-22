@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: בלוק קוד עם שם שמקבל פרמטרים ומחזיר ערך. מגדירים עם def, ואפשר לתת ברירות מחדל לפרמטרים.
 long: null

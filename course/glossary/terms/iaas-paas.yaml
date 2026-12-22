@@ -6,6 +6,7 @@ domains:
 - cloud
 tier: 1
 icon: null
+glyph: cloud
 aliases:
 - iaas
 - paas

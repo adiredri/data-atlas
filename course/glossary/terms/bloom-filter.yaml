@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: filter
 aliases:
 - bloom
 short: מבנה קטן שעונה על השאלה האם ערך אולי נמצא בקובץ. אם התשובה לא, מדלגים על הקובץ בלי לקרוא אותו.

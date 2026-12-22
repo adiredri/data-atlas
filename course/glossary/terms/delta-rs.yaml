@@ -5,7 +5,7 @@ kind: tool
 domains:
 - storage
 tier: 3
-icon: null
+icon: logos:databricks-icon
 aliases:
 - deltalake python
 - delta rs

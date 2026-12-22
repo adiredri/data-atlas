@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 3
 icon: null
+glyph: contact
 aliases:
 - sales_cycle_length
 - אורך מחזור מכירה

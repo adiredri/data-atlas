@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: shield-check
 aliases:
 - health_check
 - healthcheck

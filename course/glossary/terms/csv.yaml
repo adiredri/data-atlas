@@ -6,7 +6,7 @@ domains:
 - foundations
 - storage
 tier: 1
-icon: null
+icon: vscode:csv
 aliases:
 - קובץ CSV
 - comma separated

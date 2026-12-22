@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: combine
 aliases: []
 short: אחרי join עם תנאי, אם לשני הצדדים יש עמודה באותו שם, פנייה לשם החשוף נכשלת ב-`AMBIGUOUS_REFERENCE`.
   מפנים דרך ה-DataFrame, עם alias, או עושים join לפי שם העמודה.

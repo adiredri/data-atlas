@@ -7,6 +7,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: user-cog
 aliases:
 - skill matrix
 short: טבלה של אנשים מול כישורים עם רמה בכל תא. מראה פערים בצוות וריכוזי ידע אצל אדם אחד.

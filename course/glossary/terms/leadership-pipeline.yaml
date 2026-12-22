@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 3
 icon: null
+glyph: heart-handshake
 aliases:
 - Leadership pipeline
 short: מודל של מעברים בין דרגות ניהול (מעובד למנהל, למנהל מנהלים ולמנהל תחום) עם כישורים שונים בכל דרג.

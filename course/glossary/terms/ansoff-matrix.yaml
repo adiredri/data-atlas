@@ -6,6 +6,7 @@ domains:
 - strategy
 tier: 3
 icon: null
+glyph: compass
 aliases:
 - מטריצת איגור אנסוף
 - Ansoff growth matrix

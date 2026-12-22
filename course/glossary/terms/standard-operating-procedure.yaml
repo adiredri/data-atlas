@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 1
 icon: null
+glyph: scroll-text
 aliases:
 - SOP
 - נוהל עבודה

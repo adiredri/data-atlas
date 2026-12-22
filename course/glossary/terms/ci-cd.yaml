@@ -6,8 +6,8 @@ domains:
 - devops
 tier: 1
 icon: null
+glyph: git-merge
 aliases:
-- CI
 - CD
 - ci_cd
 short: 'CI מריץ בדיקות אוטומטית על כל שינוי. CD מפרס אותו אוטומטית לסביבה. בפרויקט: ci.yml לבדיקות ו-cd-databricks.yml

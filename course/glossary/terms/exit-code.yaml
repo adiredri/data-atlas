@@ -7,6 +7,7 @@ domains:
 - orchestration
 tier: 2
 icon: null
+glyph: terminal
 aliases: []
 short: מספר שתוכנית מחזירה בסיומה. 0 אומר הצלחה, וכל ערך אחר אומר כשל. כך מערכת תזמון יודעת אם משימה נכשלה.
 lessons:

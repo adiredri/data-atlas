@@ -7,6 +7,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: braces
 aliases:
 - prettier
 - formatter

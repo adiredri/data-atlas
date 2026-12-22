@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 3
 icon: null
+glyph: calendar-clock
 aliases:
 - SV
 short: ההפרש בין הערך המצטבר לערך המתוכנן (EV פחות PV), בשקלים. ערך שלילי מבטא פיגור בלוח הזמנים.

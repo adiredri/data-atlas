@@ -6,7 +6,7 @@ domains:
 - streaming
 - cloud
 tier: 2
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - event hubs
 - eventhub

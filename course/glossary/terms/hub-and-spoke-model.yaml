@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: building-2
 aliases:
 - hub and spoke
 short: מודל תפעול שבו פלטפורמה וסטנדרטים יושבים במרכז (hub) ואנשי נתונים יושבים בתוך תחומי העסק (spokes).

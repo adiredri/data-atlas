@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: table-2
 aliases: []
 short: מצב שבו join מכפיל שורות כי מפתח כפול בצד אחד. הסכומים מנופחים, והשגיאה שקטה.
 lessons:

@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: banknote
 aliases: []
 short: תמחור לפי הערך שהלקוח מקבל מהמוצר ולא לפי העלות לספק.
 long: null

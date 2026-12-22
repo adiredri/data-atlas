@@ -7,6 +7,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: bar-chart
 aliases: []
 short: 'רצף האירועים שמשתמש מייצר באתר או באפליקציה: צפיות, לחיצות וגלילות. נפח גדול, נשלח כ-streaming, ומזין ניתוח התנהגות.'
 long: null

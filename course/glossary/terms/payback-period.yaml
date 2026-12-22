@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: banknote
 aliases: []
 short: כמה זמן עד שהתועלות המצטברות מכסות את ההשקעה. שימושי כשהתקציב מוגבל.
 long: null

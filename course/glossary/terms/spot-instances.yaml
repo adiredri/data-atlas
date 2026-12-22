@@ -6,6 +6,7 @@ domains:
 - cloud
 tier: 3
 icon: null
+glyph: banknote
 aliases:
 - preemptible
 - spot vm

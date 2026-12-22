@@ -7,6 +7,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: crown
 aliases:
 - סמנכ"ל מערכות ארגוניות
 short: 'אחראי על מערכות הליבה העסקיות: ERP, CRM, מערכת העמלות ומערכת הפוליסות. מערכות המקור של הדאטה הן המשרד שלו.'

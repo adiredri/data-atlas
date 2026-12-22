@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: braces
 aliases:
 - ruff format
 - black-compatible formatter

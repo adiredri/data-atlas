@@ -6,7 +6,7 @@ domains:
 - serving-bi
 - foundations
 tier: 1
-icon: null
+icon: vscode:excel
 aliases:
 - spreadsheet
 - גיליון אלקטרוני

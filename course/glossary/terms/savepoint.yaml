@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: flag
 aliases: []
 short: צילום state שמופעל ידנית לצורכי תפעול כמו שדרוג קוד או שינוי מקביליות, ונשמר עד שמוחקים אותו.
 long: null

@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: boxes
 aliases:
 - activity_schema
 short: 'מודל נתונים שבו כל אירוע בלקוח נכנס לטבלה אחת ארוכה בצורה אחידה: ישות, פעילות וזמן. מפשט ניתוח מסלולי לקוח.'

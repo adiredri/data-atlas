@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: filter
 aliases:
 - lead qualification
 - BANT

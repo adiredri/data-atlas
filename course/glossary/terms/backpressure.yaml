@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: waves
 aliases:
 - back pressure
 short: מצב שבו הצרכן איטי מהיצרן, והמערכת צריכה להאט את המקור או לאגור. עיצוב נכון מונע קריסה או אובדן

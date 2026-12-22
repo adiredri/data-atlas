@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 1
 icon: null
+glyph: activity
 aliases:
 - golden signals
 - four golden signals

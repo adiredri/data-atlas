@@ -6,7 +6,7 @@ domains:
 - storage
 - languages
 tier: 3
-icon: null
+icon: logos:apache-software-foundation-icon
 aliases:
 - py-iceberg
 - iceberg python

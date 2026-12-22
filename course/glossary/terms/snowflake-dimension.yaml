@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: boxes
 aliases:
 - snowflaking
 short: ממד שפוצל לכמה טבלאות מנורמלות. חוסך מקום אך מוסיף צירופים, ולכן ברוב המקרים מעדיפים סכמת כוכב.

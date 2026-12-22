@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 3
 icon: null
+glyph: users-round
 aliases:
 - democratization
 short: נגישות לנתונים לכל מי שצריך אותם, בכפוף להרשאות, כדי לקבל החלטות מהירות יותר.

@@ -6,9 +6,9 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: message-square-text
 aliases:
 - prompt cache
-- cache
 short: שמירה זמנית של תחילת הבקשה (הוראות, כלים, היסטוריה) כך שקריאה חוזרת עולה פחות וזולה יותר. פג תוקף
   אחרי זמן קצוב.
 long: null

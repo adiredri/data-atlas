@@ -7,6 +7,7 @@ domains:
 - storage
 tier: 1
 icon: null
+glyph: layers
 aliases:
 - medallion
 - מדליון

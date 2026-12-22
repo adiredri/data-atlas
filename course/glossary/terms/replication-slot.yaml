@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: database
 aliases:
 - slot
 short: מצביע ביומן ב-Postgres שמבטיח שה-WAL שעוד לא נקרא על ידי הצרכן לא יימחק. אם הצרכן נעצר, ה-WAL גדל.

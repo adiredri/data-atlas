@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: archive
 aliases: []
 short: "המבנה בזיכרון ב-LSM tree שבו כתיבות חדשות מחכות, ממוינות, עד שהן נשטפות לדיסק כקובץ בלתי משתנה."
 long: null

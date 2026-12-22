@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 1
 icon: null
+glyph: lock-keyhole
 aliases:
 - irreversible
 short: פעולה שאי אפשר לבטל, כמו מחיקה, פריסה לפרודקשן, תשלום, שליחת הודעה או push בכוח. דורשת אישור אנושי

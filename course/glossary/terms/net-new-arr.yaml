@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 3
 icon: null
+glyph: banknote
 aliases:
 - net_new_arr
 - ARR נקי חדש

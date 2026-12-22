@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'אחראי על עמידה בחוקי פרטיות (GDPR וחוק הגנת הפרטיות הישראלי): איזה מידע מותר לשמור, כמה זמן ומי רשאי לראות.'
 long: null

@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: search-check
 aliases:
 - evidence ladder
 - claim vs evidence

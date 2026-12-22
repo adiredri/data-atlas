@@ -7,6 +7,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: shield-check
 aliases:
 - layered guardrails
 - AI safety controls

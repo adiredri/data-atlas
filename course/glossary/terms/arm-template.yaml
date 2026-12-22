@@ -6,7 +6,7 @@ domains:
 - cloud
 - devops
 tier: 2
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - arm_template
 short: תבנית JSON של Azure Resource Manager שמגדירה משאבים בצורה הצהרתית. Bicep מקמפלת אליה.

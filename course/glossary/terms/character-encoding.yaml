@@ -7,6 +7,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: file-code
 aliases: []
 short: הכלל שמתרגם בתים לתווים. UTF-8 הוא הקידוד הנפוץ, וקובץ שנקרא בקידוד שגוי מציג תווים מקולקלים או נכשל.
 lessons:

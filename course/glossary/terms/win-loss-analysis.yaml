@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: umbrella
 aliases:
 - win loss analysis
 short: בחינה שיטתית של עסקאות שנסגרו ונכשלו כדי להבין למה לקוחות בחרו בנו או במתחרה.

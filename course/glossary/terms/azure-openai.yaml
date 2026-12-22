@@ -6,7 +6,7 @@ domains:
 - ml-ai
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases: []
 short: גישה למודלי שפה דרך Azure, עם אבטחה וציות של הארגון. נפוץ בארגונים שכבר עובדים ב-Azure.
 long: null

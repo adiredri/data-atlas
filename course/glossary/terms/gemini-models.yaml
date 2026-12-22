@@ -6,7 +6,7 @@ domains:
 - ai-architecture
 - ml-ai
 tier: 2
-icon: null
+icon: logos:google-gemini-icon
 aliases:
 - Gemini model family
 - Gemini Flash

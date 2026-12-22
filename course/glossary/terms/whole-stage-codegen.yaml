@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: braces
 aliases:
 - codegen
 short: Spark מאחד כמה אופרטורים בשלב אחד ומייצר עבורם קוד Java יחיד, כדי להימנע מקריאות פונקציה בין אופרטורים.

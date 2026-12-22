@@ -7,9 +7,11 @@ domains:
 - foundations
 tier: 1
 icon: null
+glyph: combine
 aliases:
 - outer join
 - צירוף
+- FULL OUTER
 short: חיבור שורות משתי טבלאות לפי עמודה משותפת. INNER מחזיר רק התאמות, LEFT שומר את כל השורות מצד שמאל.
 long: null
 lessons:

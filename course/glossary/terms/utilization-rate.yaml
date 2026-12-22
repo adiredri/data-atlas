@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 2
 icon: null
+glyph: percent
 aliases:
 - utilization_rate
 - שיעור ניצולת

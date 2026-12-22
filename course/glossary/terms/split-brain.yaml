@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: split
 aliases: []
 short: "מצב שבו שני צמתים סבורים שכל אחד מהם הראשי וכותבים במקביל, בדרך כלל אחרי ניתוק רשת. מונעים בעזרת קוורום והסכמה."
 long: null

@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: table-2
 aliases:
 - sqlmesh
 short: כלי טרנספורמציות ב-SQL שמתחרה ב-dbt, עם סביבות וירטואליות וזיהוי שינויי סכמה. פחות נפוץ.

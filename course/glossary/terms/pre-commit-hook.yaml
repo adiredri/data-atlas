@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: git-branch
 aliases:
 - pre commit
 - git hooks

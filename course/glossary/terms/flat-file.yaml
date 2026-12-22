@@ -6,6 +6,7 @@ domains:
 - sources
 tier: 1
 icon: null
+glyph: file-code
 aliases:
 - flat_file
 short: קובץ טקסט בלי מבנה יחסי, כמו CSV או קובץ ברוחב קבוע. הדרך הנפוצה ביותר שבה גופים חיצוניים מעבירים נתונים.

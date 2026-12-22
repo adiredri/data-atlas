@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 2
 icon: null
+glyph: contact
 aliases:
 - DSO
 - days sales outstanding

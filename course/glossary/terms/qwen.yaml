@@ -6,7 +6,7 @@ domains:
 - ai-architecture
 - ml-ai
 tier: 3
-icon: null
+icon: lobe:qwen-color
 aliases:
 - Qwen models
 short: משפחת מודלים של Alibaba, חלקה עם משקלים פתוחים שאפשר להריץ בעצמך.

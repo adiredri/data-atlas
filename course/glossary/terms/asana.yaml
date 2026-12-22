@@ -5,7 +5,7 @@ kind: tool
 domains:
 - product-management
 tier: 3
-icon: null
+icon: logos:asana-icon
 aliases:
 - אסנה
 short: 'כלי לניהול משימות ופרויקטים שמתאים גם לצוותים עסקיים: משימות עם בעלים ותאריך יעד, סעיפים (sections), תצוגות רשימה, לוח וציר זמן, ואוטומציות פשוטות.'

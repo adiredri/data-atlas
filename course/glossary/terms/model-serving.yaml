@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: brain
 aliases:
 - model deployment
 - endpoint

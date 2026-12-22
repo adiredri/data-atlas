@@ -7,6 +7,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: database
 aliases: []
 short: פיצול בסיס נתונים לכמה בסיסים לפי מפתח, כך שכל אחד מחזיק חלק מהנתונים. מגדיל קיבולת, אבל מסבך joins וטרנזקציות.
 long: null

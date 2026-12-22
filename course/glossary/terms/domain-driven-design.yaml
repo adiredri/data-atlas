@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: boxes
 aliases:
 - ddd
 - domain driven design

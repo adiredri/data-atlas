@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: receipt
 aliases:
 - cost centre
 - profit center

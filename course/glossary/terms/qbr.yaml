@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: calendar-clock
 aliases:
 - quarterly business review
 short: סקירה של תוצאות הרבעון מול יעדים ותכנית לרבעון הבא.

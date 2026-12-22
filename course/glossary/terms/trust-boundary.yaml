@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: shield-half
 aliases:
 - trust boundaries
 short: הקו בין מה שאתם שולטים בו (הוראות שלכם) לבין מה שבא מבחוץ (אתרים, מסמכים, משתמשים). תוכן מעבר לקו

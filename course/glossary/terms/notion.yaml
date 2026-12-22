@@ -5,7 +5,7 @@ kind: tool
 domains:
 - product-management
 tier: 2
-icon: null
+icon: logos:notion-icon
 aliases:
 - נושן
 - Notion workspace

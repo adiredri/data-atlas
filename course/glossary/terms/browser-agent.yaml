@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: bot
 aliases:
 - web agent
 short: סוכן שמנווט באתרים, ממלא טפסים ואוסף מידע בדפדפן. כל דף הוא קלט לא מהימן, ולכן יש סיכון להזרקת הוראות.

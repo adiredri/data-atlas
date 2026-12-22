@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: timer
 aliases:
 - change lead time
 - lead time

@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 1
 icon: null
+glyph: trending-up
 aliases:
 - horizontal_scaling
 short: הוספת מכונות נוספות כדי לשאת עומס. כמעט בלתי מוגבלת, אבל דורשת עיבוד מבוזר ומורכבות של תיאום.

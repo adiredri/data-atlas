@@ -7,6 +7,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: lightbulb
 aliases:
 - hack day
 short: אירוע קצר, יום או כמה ימים, שבו צוותים בונים אב-טיפוס של רעיון. משמש לחדשנות, להיכרות בין צוותים ולעיתים גם לגיוס.

@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: מחרוזת בפייתון שמתחילה ב-r. הלוכסן ההפוך בה נשאר כמו שהוא, ולכן היא הדרך הרגילה לכתוב ביטויים רגולריים.
 lessons:

@@ -6,7 +6,7 @@ domains:
 - processing
 - languages
 tier: 2
-icon: null
+icon: logos:apache-spark
 aliases: []
 short: האובייקט שדרכו קוראים נתונים ומריצים שאילתות ב-Spark. נקרא בדרך כלל `spark`. בענן הוא כבר קיים, ומקומית בונים אותו.
 lessons:

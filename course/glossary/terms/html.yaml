@@ -6,6 +6,7 @@ domains:
 - software-development
 tier: 1
 icon: null
+glyph: globe
 aliases:
 - HyperText Markup Language
 - html5

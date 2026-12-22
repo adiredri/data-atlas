@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: shield-alert
 aliases:
 - ai risk
 short: הסיכון שמודל ייתן תשובה שגויה, מוטה או לא בטוחה ושמישהו יפעל על פיה. מנהלים אותו בהערכה, בפיקוח

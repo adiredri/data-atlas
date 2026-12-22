@@ -6,7 +6,7 @@ domains:
 - ml-ai
 - cloud
 tier: 3
-icon: null
+icon: logos:aws
 aliases: []
 short: פלטפורמת ML מנוהלת ב-AWS לאימון, פריסה וניהול מודלים.
 long: null

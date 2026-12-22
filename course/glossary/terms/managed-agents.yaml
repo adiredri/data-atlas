@@ -5,7 +5,7 @@ kind: term
 domains:
 - ai-architecture
 tier: 3
-icon: null
+icon: logos:claude-icon
 aliases:
 - managed agents
 short: סוכן ש-Anthropic מריצה כשירות מנוהל, עם ארגז חול בענן או בתשתית שלכם, ומוגדר דרך ה-API.

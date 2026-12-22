@@ -7,6 +7,7 @@ domains:
 - roles
 tier: 1
 icon: null
+glyph: blocks
 aliases: []
 short: תהליך של הבהרת דרישות, הערכת קיבולת, זרימת נתונים, מקרי קצה וחלופות עם מחיר. שיחה על החלטות, לא ציור של קוביות.
 lessons:

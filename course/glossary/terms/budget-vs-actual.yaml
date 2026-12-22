@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 1
 icon: null
+glyph: piggy-bank
 aliases:
 - budget_vs_actual
 - תקציב מול ביצוע

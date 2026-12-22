@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: map
 aliases:
 - language map
 - tech stack map

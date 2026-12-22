@@ -5,7 +5,7 @@ kind: language
 domains:
 - languages
 tier: 3
-icon: null
+icon: vscode:plsql
 aliases:
 - plsql
 short: השפה הפרוצדורלית של Oracle בתוך מסד הנתונים.

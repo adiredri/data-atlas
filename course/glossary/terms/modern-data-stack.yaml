@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: list-tree
 aliases:
 - modern_data_stack
 short: 'ערימת כלים ענניים ומודולריים: קליטה מנוהלת, מחסן בענן, dbt לטרנספורמציה וכלי BI. כל שכבה מוחלפת בנפרד.'

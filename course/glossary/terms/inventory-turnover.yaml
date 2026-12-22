@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 3
 icon: null
+glyph: user-minus
 aliases:
 - inventory_turnover
 - מחזור מלאי

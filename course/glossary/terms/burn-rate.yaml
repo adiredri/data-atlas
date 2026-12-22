@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: percent
 aliases: []
 short: כמה כסף החברה מוציאה בחודש יותר ממה שהיא מכניסה.
 long: null

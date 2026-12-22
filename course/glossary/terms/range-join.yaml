@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: combine
 aliases: []
 short: חיבור שהתנאי בו הוא אי-שוויון, כמו תאריך קטן או שווה לתאריך אחר. קשה יותר לייעול מחיבור שוויון, ולכן חשוב לשמור את הצד השני קטן.
 lessons:

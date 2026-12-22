@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: repeat
 aliases:
 - organizational change
 short: 'הטיפול בצד האנושי של שינוי: תקשורת, הדרכה והתנגדות. מערכת נתונים חדשה נכשלת בלי אימוץ, גם אם היא מצוינת.'

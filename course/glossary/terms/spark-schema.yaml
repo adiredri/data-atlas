@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 2
-icon: null
+icon: logos:apache-spark
 aliases:
 - printSchema
 short: 'תיאור העמודות של DataFrame: שמות, טיפוסים והאם מותר בהן ערך חסר. Spark מכיר אותה עוד לפני שהוא

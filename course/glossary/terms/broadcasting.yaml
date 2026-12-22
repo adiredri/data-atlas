@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 1
 icon: null
+glyph: vector-square
 aliases:
 - numpy broadcasting
 - שידור מערכים

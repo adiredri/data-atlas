@@ -6,7 +6,7 @@ domains:
 - governance
 - security
 tier: 3
-icon: null
+icon: logos:apache-software-foundation-icon
 aliases: []
 short: מסגרת לניהול מדיניות גישה במערכות Hadoop ובכלים סביבו.
 long: null

@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: trending-up
 aliases:
 - time_series_forecasting
 short: חיזוי ערכים עתידיים לפי היסטוריה, תוך התחשבות במגמה ובעונתיות. חשוב לא לערבב נתוני עתיד באימון, ולכן הפיצול הוא לפי זמן.

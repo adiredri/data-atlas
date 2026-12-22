@@ -5,7 +5,7 @@ kind: tool
 domains:
 - serving-bi
 tier: 1
-icon: null
+icon: logos:microsoft-power-bi
 aliases:
 - powerbi
 - פאואר בי איי

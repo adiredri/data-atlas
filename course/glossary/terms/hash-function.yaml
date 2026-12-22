@@ -6,6 +6,7 @@ domains:
 - foundations
 tier: 1
 icon: null
+glyph: binary
 aliases:
 - hash_function
 short: פונקציה שממירה קלט בכל אורך לערך קבוע, בלי יכולת לחזור אחורה בפועל. משמשת לחלוקה למחיצות, ל-join, לזיהוי כפילויות ולמפתחות חלופיים.

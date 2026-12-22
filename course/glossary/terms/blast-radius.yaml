@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: shield-alert
 aliases:
 - blast radius
 short: כמה נזק יכולה לגרום פעולה אחת שהשתבשה. מקטינים אותו בהרשאות מינימליות, בענף נפרד, בארגז חול ובסביבה

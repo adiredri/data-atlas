@@ -6,9 +6,11 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: sigma
 aliases:
 - hopping window
 - חלון חופף
+- sliding
 short: חלון זמן שזז בצעדים קטנים מגודלו ולכן חופף לחלון הבא. אירוע אחד יכול להשתייך לכמה חלונות.
 long: null
 lessons:

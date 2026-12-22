@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 3
 icon: null
+glyph: map
 aliases:
 - SIPOC
 short: 'תרשים ברמה גבוהה של תהליך: ספקים (Suppliers), קלטים (Inputs), התהליך עצמו (Process), פלטים (Outputs) ולקוחות (Customers). מתחילים בו מיפוי תהליך.'

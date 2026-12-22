@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: heart-handshake
 aliases:
 - managing remote teams
 short: 'ניהול צוות שמפוזר גיאוגרפית: אמון, תקשורת כתובה, ציפיות ברורות ופגישות שמחליפות את המפגש הפיזי.'

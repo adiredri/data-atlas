@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: database
 aliases: []
 short: "היחס בין כמות הנתונים שנכתבת בפועל לדיסק לכמות שהאפליקציה ביקשה לכתוב. נגרמת מיומנים, מיזוג קבצים ועדכון דפים."
 long: null

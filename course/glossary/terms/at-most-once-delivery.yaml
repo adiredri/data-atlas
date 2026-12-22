@@ -7,6 +7,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: check-check
 aliases: []
 short: שולחים בלי לחכות לאישור. כשל גורם לאיבוד אירוע, אבל אף פעם לא לכפילות.
 lessons:

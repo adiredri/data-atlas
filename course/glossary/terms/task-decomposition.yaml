@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: list-checks
 aliases:
 - task breakdown
 - splitting tasks

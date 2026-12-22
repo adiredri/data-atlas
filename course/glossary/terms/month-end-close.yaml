@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 1
 icon: null
+glyph: calendar-days
 aliases:
 - month_end_close
 - סגירת חודש

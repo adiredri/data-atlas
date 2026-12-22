@@ -6,7 +6,7 @@ domains:
 - serving-bi
 - ml-ai
 tier: 3
-icon: null
+icon: logos:databricks-icon
 aliases:
 - ai_bi_genie
 short: ממשק של Databricks לשאול שאלות על נתונים בשפה טבעית ולקבל תשובות מבוססות SQL. איכות התשובות תלויה במטא-דאטה ובמודל הסמנטי.

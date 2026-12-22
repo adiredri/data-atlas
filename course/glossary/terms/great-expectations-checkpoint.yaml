@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 3
 icon: null
+glyph: shield-check
 aliases:
 - checkpoint gx
 short: ב-Great Expectations, הגדרה שמריצה סט כללים על נתונים ומחליטה מה לעשות בכישלון.

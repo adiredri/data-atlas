@@ -6,6 +6,7 @@ domains:
 - serving-bi
 tier: 3
 icon: null
+glyph: target
 aliases:
 - metric_type
 short: 'הסוג של מדד בשכבה סמנטית: simple (measure אחד), ratio (יחס), derived (חישוב על מדדים) או cumulative (צבירה בזמן).'

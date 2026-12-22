@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 3
 icon: null
+glyph: megaphone
 aliases:
 - ABM
 short: שיווק שמתמקד בחשבונות יעד נבחרים, עם מסרים ופעילות מותאמים אישית לכל אחד, ולא בקהל רחב.

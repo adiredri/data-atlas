@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'סוגר עסקאות עם לקוחות: גיוס לקוחות חדשים, הצגת הצעות וניהול מו"מ.'
 long: null

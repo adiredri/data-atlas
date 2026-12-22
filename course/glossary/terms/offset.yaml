@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: list-ordered
 aliases:
 - kafka offset
 short: מספר שמסמן מיקום של הודעה בתוך מחיצה. הצרכן שומר את ה-offset האחרון שעיבד, וכך יודע מאיפה להמשיך.

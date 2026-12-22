@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 1
 icon: null
+glyph: heart-handshake
 aliases: []
 short: שיחה שבה צריך להעביר מסר לא נעים, כמו משוב שלילי או החלטה שפוגעת, תוך שמירה על קשר.
 long: null

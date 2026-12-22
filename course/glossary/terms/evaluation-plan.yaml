@@ -7,6 +7,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: gantt-chart
 aliases:
 - eval plan
 short: מסמך שנכתב לפני הבנייה ומגדיר מה נמדד, על איזו קבוצה, באיזו שיטה, באילו ספי קבלה, ומי מחליט ביציאה ובכישלון. כולל גודל מדגם מספיק ובדיקה נפרדת של כשלים חמורים.

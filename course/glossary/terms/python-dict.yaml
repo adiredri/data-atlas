@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: אוסף של זוגות מפתח וערך, בסוגריים מסולסלים. חיפוש לפי מפתח מהיר, ושומר על סדר ההכנסה.
 long: null

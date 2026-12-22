@@ -5,7 +5,7 @@ kind: term
 domains:
 - ml-ai
 tier: 3
-icon: null
+icon: lobe:mcp
 aliases:
 - MCP
 short: תקן פתוח שמגדיר איך מודל שפה מתחבר לכלים ולמקורות נתונים חיצוניים דרך שרתים אחידים. מאפשר לסוכן

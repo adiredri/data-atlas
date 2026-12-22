@@ -6,7 +6,7 @@ domains:
 - devops
 - cloud
 tier: 2
-icon: null
+icon: logos:terraform-icon
 aliases:
 - backend
 - backend block

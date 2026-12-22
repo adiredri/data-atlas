@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: file-text
 aliases: []
 short: 'ההגדרה של חלון ב-Spark: לפי איזו עמודה מחלקים לקבוצות (`partitionBy`) ולפי מה ממיינים בכל קבוצה (`orderBy`).'
 lessons:

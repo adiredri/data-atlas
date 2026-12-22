@@ -6,6 +6,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: eye-off
 aliases:
 - dynamic_data_masking
 short: 'הסתרת ערך בעת השאילתה לפי זהות הקורא: מי שמורשה רואה אותו, והשאר רואים ****. הנתון נשמר כמות שהוא וההסתרה נעשית בזמן קריאה.'

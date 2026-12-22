@@ -7,6 +7,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: arrow-up-narrow-wide
 aliases:
 - file skipping
 - data_skipping

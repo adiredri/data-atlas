@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 1
 icon: null
+glyph: git-pull-request
 aliases:
 - pr
 - merge request

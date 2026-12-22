@@ -7,11 +7,13 @@ domains:
 - foundations
 tier: 1
 icon: null
+glyph: sigma
 aliases:
 - aggregation
 - aggregate
 - agg
 - group_by
+- groupby
 short: חישוב ערך אחד לכל קבוצת שורות, כמו SUM, COUNT ו-AVG לפי סוכן או חודש. הבסיס של כל דוח.
 long: library/group-by.md
 lessons:

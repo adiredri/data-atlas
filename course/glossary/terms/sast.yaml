@@ -6,6 +6,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: flask-conical
 aliases:
 - static analysis security
 - ניתוח סטטי לאבטחה

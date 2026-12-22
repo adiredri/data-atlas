@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 2
 icon: null
+glyph: workflow
 aliases:
 - dagster
 short: כלי תזמור שמסתכל על נכסי נתונים (assets) ולא על משימות. נוח לראות מה תלוי במה ולבדוק לוקלית.

@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 1
 icon: null
+glyph: combine
 aliases:
 - anti join
 - not exists

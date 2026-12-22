@@ -7,6 +7,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: braces
 aliases: []
 short: ערך שמערכת ההפעלה מעבירה לתהליך מבחוץ. כך אותו קוד רץ על מחשב נייד, ב-CI ובענן עם הגדרות שונות.
 lessons:

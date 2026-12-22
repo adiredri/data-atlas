@@ -5,7 +5,7 @@ kind: tool
 domains:
 - architecture
 tier: 3
-icon: null
+icon: logos:apache-software-foundation-icon
 aliases: []
 short: שירות תיאום למערכות מבוזרות. ב-Kafka הוחלף ב-KRaft.
 long: null

@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: מייעץ על חוזים, רגולציה וסיכונים משפטיים, ובודק הסכמים עם ספקים ולקוחות.
 long: null

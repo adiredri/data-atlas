@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: 'התאריכים והשעות בספרייה הסטנדרטית: date, datetime, timedelta. fromisoformat מפרק טקסט ISO. עם
   zoneinfo עובדים באזורי זמן.'

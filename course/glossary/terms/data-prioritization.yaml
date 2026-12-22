@@ -7,6 +7,7 @@ domains:
 - strategy
 tier: 2
 icon: null
+glyph: scale
 aliases:
 - data backlog prioritization
 short: דרך לבחור מה נעשה קודם בין בקשות דאטה רבות, בציון גלוי כמו RICE שמתוקן לפי עלות עיכוב, תלויות וסיכון, ועם קיבולת שמורה לחובות ציות ותיקוני נתון שגוי.

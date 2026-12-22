@@ -5,7 +5,7 @@ kind: tool
 domains:
 - processing
 tier: 3
-icon: null
+icon: dask
 aliases: []
 short: ספריית Python לעיבוד מקבילי ומבוזר שמזכירה pandas ו-NumPy. מתאימה כשהנתונים גדולים מהזיכרון אבל לא דורשים אשכול Spark.
 long: null

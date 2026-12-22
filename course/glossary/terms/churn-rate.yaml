@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 1
 icon: null
+glyph: percent
 aliases:
 - churn_rate
 - שיעור נטישה

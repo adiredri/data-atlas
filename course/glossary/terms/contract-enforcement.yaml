@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: file-signature
 aliases:
 - enforcing data contracts
 - אכיפת חוזה נתונים

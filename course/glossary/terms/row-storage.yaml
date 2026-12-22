@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: table-2
 aliases:
 - row_storage
 short: פורמט קובץ שבו שורה שלמה נשמרת ברצף, כמו Avro או CSV. טוב לכתיבה ולקריאת רשומות שלמות, פחות לשאילתות אנליטיות על עמודות בודדות.

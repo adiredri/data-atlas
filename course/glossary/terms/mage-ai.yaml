@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 3
 icon: null
+glyph: sparkles
 aliases: []
 short: כלי תזמור וצינורות נתונים בקוד פתוח עם ממשק מחברות.
 long: null

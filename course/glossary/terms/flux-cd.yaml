@@ -5,7 +5,7 @@ kind: tool
 domains:
 - devops
 tier: 3
-icon: null
+icon: flux
 aliases:
 - Flux CD
 - FluxCD

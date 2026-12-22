@@ -6,6 +6,7 @@ domains:
 - foundations
 tier: 1
 icon: null
+glyph: file-code
 aliases:
 - utf_8
 short: 'הקידוד הנפוץ של Unicode: כל תו תופס בין בית אחד לארבעה, ו-ASCII נשאר זהה. קובץ שנקרא בקידוד אחר מציג עברית מקולקלת.'

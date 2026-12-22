@@ -7,8 +7,8 @@ domains:
 - serving-bi
 tier: 1
 icon: null
+glyph: user-cog
 aliases:
-- BI
 - מפתח BI
 - bi_developer
 short: בונה מודלים סמנטיים, דוחות ודשבורדים (Power BI, Tableau) ושכבת נתונים להם. נקודת ההתחלה שלך, וגשר

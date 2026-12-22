@@ -6,6 +6,7 @@ domains:
 - serving-bi
 tier: 3
 icon: null
+glyph: boxes
 aliases:
 - SSAS
 - olap_cube

@@ -7,6 +7,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: building-2
 aliases:
 - coe
 - ccoe

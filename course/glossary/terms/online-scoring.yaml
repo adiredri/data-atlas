@@ -7,6 +7,7 @@ domains:
 - serving-bi
 tier: 2
 icon: null
+glyph: gauge
 aliases:
 - online_scoring
 short: הרצת המודל בכל בקשה בנפרד, בתוך אלפיות שנייה, בניגוד ל-batch. דורשת שירות זמין ו-feature store שמחזיר פיצ'רים מהר.

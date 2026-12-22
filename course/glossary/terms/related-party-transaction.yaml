@@ -6,6 +6,7 @@ domains:
 - corporate-governance
 tier: 3
 icon: null
+glyph: triangle-alert
 aliases:
 - עסקה עם בעל עניין
 - Related party

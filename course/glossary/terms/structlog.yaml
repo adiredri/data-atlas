@@ -5,7 +5,7 @@ kind: tool
 domains:
 - languages
 tier: 3
-icon: null
+icon: logos:python
 aliases:
 - structured logging library
 - structlog python

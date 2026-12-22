@@ -6,7 +6,7 @@ domains:
 - corporate-governance
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - azure_resource_lock
 - resource lock

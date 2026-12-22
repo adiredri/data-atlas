@@ -5,7 +5,7 @@ kind: tool
 domains:
 - languages
 tier: 3
-icon: null
+icon: logos:python
 aliases:
 - typer-cli
 short: 'ספריית פייתון לבניית כלי שורת פקודה לפי הערות הטיפוסים של פונקציה: הארגומנטים והאפשרויות נגזרים

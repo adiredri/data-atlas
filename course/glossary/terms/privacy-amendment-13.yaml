@@ -8,6 +8,7 @@ domains:
 - security
 tier: 1
 icon: null
+glyph: gavel
 aliases:
 - privacy amendment 13
 - תיקון 13

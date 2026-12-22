@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: arrow-left-right
 aliases:
 - forward
 short: סכמה ישנה יכולה לקרוא נתונים שנכתבו בסכמה החדשה. היצרנים משדרגים ראשונים.

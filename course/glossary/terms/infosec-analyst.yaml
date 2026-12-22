@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: מנטר אירועי אבטחה, בודק התראות ומגיב לאירועים.
 long: null

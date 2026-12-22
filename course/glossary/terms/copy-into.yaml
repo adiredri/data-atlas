@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: arrow-down-to-line
 aliases:
 - copy_into
 short: פקודת SQL ב-Databricks שטוענת קבצים מאחסון לטבלת Delta ודואגת לא לטעון קובץ פעמיים. מתאימה לכמה אלפי קבצים, ו-Auto Loader מתאים לנפחים גדולים יותר.

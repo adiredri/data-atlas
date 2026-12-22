@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { AppLink, IconEnter, IsoNode, Ltr, type ToolIcon } from '@/ui';
+import { AppLink, IconEnter, IsoNode, Ltr } from '@/ui';
 import { cn } from '@/ui/cn';
 import { EntryMark } from './EntryMark';
+import type { IconMap } from './icons';
 import { hasLogo, KIND_LABEL, sameName } from './model';
 import type { GlossaryTerm } from './types';
 
@@ -9,7 +10,7 @@ export const termHref = (id: string) => `/term/${id}`;
 
 interface Props {
   term: GlossaryTerm;
-  icons: Record<string, ToolIcon>;
+  icons: IconMap;
   /** split view: the row selects the entry instead of opening its page */
   onSelect?: (id: string) => void;
   selected?: boolean;

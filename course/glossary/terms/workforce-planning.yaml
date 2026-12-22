@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 2
 icon: null
+glyph: calendar-clock
 aliases:
 - תכנון כוח אדם
 - Headcount planning

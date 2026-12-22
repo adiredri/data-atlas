@@ -6,6 +6,7 @@ domains:
 - business
 tier: 1
 icon: null
+glyph: search-check
 aliases: []
 short: פגישה שבה בוחנים תכנון לפני בנייה, עם חלופות וסיכונים. מקבלים החלטה ומתעדים אותה.
 long: null

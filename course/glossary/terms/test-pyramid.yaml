@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: flask-conical
 aliases:
 - test_pyramid
 short: 'הרבה בדיקות יחידה מהירות על לוגיקה, פחות בדיקות אינטגרציה על pipeline שלם, ומעט בדיקות מקצה לקצה.

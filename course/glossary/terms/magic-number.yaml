@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 3
 icon: null
+glyph: cloud
 aliases:
 - magic_number
 - SaaS magic number

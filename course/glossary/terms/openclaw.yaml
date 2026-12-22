@@ -6,7 +6,7 @@ domains:
 - ai-architecture
 - ml-ai
 tier: 3
-icon: null
+icon: lobe:openclaw-color
 aliases:
 - open claw
 short: סביבת סוכן אישי בקוד פתוח שמריצים על מחשב או שרת שלך, מתחברת לאפליקציות צ'אט ולמודלים שונים. הגדרות ברירת

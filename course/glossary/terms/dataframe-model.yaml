@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 3
 icon: null
+glyph: table-2
 aliases:
 - DataFrameModel
 - SchemaModel

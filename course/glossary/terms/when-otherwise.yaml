@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: filter
 aliases:
 - F.when
 short: 'הדרך לכתוב תנאי על עמודה: `F.when(תנאי, ערך).when(...).otherwise(ערך)`, כמו `CASE WHEN` ב-SQL.

@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 3
 icon: null
+glyph: piggy-bank
 aliases:
 - capital_allocation
 - הקצאת הון

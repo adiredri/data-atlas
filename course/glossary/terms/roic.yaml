@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 3
 icon: null
+glyph: percent
 aliases:
 - ROIC
 - return on invested capital

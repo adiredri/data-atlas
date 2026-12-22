@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 2
 icon: null
+glyph: banknote
 aliases: []
 short: דיווח של עלות השימוש לכל צוות או מוצר בלי לחייב אותו בפועל. צעד ראשון לפני חיוב פנימי (chargeback), ודורש תיוג עקבי של משאבים.
 long: null

@@ -1,0 +1,27 @@
+id: ide
+en: IDE
+he: סביבת פיתוח (IDE)
+kind: term
+domains:
+- software-development
+tier: 2
+icon: null
+aliases:
+- IDE
+- integrated development environment
+- VS Code
+short: תוכנה לכתיבת קוד עם עורך, הרצה, ניפוי באגים והשלמה אוטומטית, כמו VS Code או PyCharm.
+long: null
+lessons: []
+see:
+- cursor-editor
+- devtools
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**ברק יוסף** (מהנדס Frontend) הציב breakpoint ב-IDE כדי להבין למה סכום מוצג כפול. אחרי שלוש דקות מצא שהרכיב
+  נטען פעמיים, בלי להוסיף אף הדפסה.'
+example_cast:
+- barak-yosef
+glyph: terminal

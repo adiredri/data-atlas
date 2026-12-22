@@ -7,6 +7,7 @@ domains:
 - security
 tier: 1
 icon: null
+glyph: brain
 aliases:
 - shared_responsibility_model
 short: 'חלוקת אחריות אבטחה בין ספק הענן ללקוח: הספק מאבטח את התשתית, והלקוח את הנתונים, ההרשאות וההגדרות. ככל ששירות מנוהל יותר, האחריות של הלקוח קטנה.'

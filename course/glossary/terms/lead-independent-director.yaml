@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: crown
 aliases: []
 short: דירקטור בלתי תלוי שמוביל את הדירקטורים הבלתי תלויים כשהיו"ר אינו עצמאי, ומאזן את כוחו.
 long: null

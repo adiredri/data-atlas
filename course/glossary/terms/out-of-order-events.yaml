@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: file-clock
 aliases:
 - out of order
 - late events

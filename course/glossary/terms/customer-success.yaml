@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: ממקסם את הערך שהלקוח מקבל, מצמצם נטישה ומגדיל חידוש ושימוש.
 long: null

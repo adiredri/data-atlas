@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: cpu
 aliases:
 - mpp
 short: מסד שמפצל שאילתה לחלקים ומריץ אותם במקביל על הרבה צמתים. כך עובדים מחסני נתונים כמו Redshift ו-Snowflake.

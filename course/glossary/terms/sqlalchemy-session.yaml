@@ -6,8 +6,8 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: plug
 aliases:
-- session
 - unit of work
 - יחידת עבודה
 short: 'האובייקט שמנהל שיחה עם בסיס הנתונים ב-ORM: עוקב אחרי אובייקטים שנטענו או נוספו, מזהה שינויים ושולח

@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 3
 icon: null
+glyph: banknote
 aliases:
 - CV
 short: ההפרש בין הערך המצטבר לעלות בפועל (EV פחות AC). ערך שלילי מבטא חריגה בעלות.

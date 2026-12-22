@@ -6,7 +6,7 @@ domains:
 - security
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - azure_bastion
 short: 'שירות מנוהל של Azure לחיבור RDP ו-SSH למכונות וירטואליות דרך הדפדפן, בלי כתובת ציבורית ובלי לפתוח פורט ניהול לאינטרנט. מקבילות: AWS Systems Manager Session Manager ו-GCP IAP TCP forwarding.'

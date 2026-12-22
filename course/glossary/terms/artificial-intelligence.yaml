@@ -1,0 +1,29 @@
+id: artificial-intelligence
+en: AI (artificial intelligence)
+he: בינה מלאכותית
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases:
+- AI
+- בינה מלאכותית
+short: תחום של מערכות שמבצעות משימות שדורשות בדרך כלל שיפוט אנושי, כמו הבנת טקסט, זיהוי דפוסים והמלצה. היום המונח
+  מתייחס לרוב למודלי שפה וסוכנים.
+long: null
+lessons: []
+see:
+- machine-learning
+- llm
+- ai-agent
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**נועה שפירא** (CFO) ביקשה "לשלב AI" בסגירת החודש. **אורי שגב** (ארכיטקט פתרונות AI) תרגם את הבקשה למשימה
+  אחת מדידה: סיכום של 14 שורות חריגות, עם אדם שמאשר.'
+example_cast:
+- noa-shapira
+- ori-segev
+glyph: sparkles

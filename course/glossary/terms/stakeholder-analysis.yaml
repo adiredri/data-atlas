@@ -7,6 +7,7 @@ domains:
 - product-management
 tier: 2
 icon: null
+glyph: users
 aliases:
 - power-interest grid
 short: רשימת כל מי שהמערכת משפיעה עליו או שיכול להשפיע עליה, עם מידת ההשפעה והעניין של כל אחד. מטריצת השפעה מול עניין קובעת את מי לשתף מקרוב ואת מי רק לעדכן.

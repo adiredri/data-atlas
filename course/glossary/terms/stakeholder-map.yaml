@@ -7,6 +7,7 @@ domains:
 - product-management
 tier: 2
 icon: null
+glyph: map
 aliases:
 - power interest grid
 short: תרשים שממפה כל בעל עניין לפי השפעה והתעניינות, כדי להחליט כמה ואיך לשתף אותו.

@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: waves
 aliases:
 - micro_batch
 short: גישה ל-Streaming שמעבדת את הזרם בקבוצות קטנות מאוד, כל כמה שניות. כך Spark Structured Streaming

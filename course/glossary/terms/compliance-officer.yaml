@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'מוודא שהחברה עומדת ברגולציה: מדיניות, הדרכות, בדיקות ודיווח לרגולטור.'
 long: null

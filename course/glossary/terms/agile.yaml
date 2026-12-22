@@ -6,6 +6,7 @@ domains:
 - business
 tier: 1
 icon: null
+glyph: repeat
 aliases: []
 short: גישת עבודה בסבבים קצרים עם משוב תכוף. במקום תכנית מלאה מראש, מתאימים את העבודה לפי מה שלומדים.
 long: null

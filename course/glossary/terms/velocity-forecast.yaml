@@ -7,6 +7,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: trending-up
 aliases:
 - velocity forecasting
 - burn-up forecast

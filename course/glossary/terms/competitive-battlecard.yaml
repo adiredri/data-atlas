@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: compass
 aliases:
 - battlecard
 short: 'דף קצר על מתחרה: חוזקות, חולשות, איך לנצח אותו וקושי שהוא יוצר לנו.'

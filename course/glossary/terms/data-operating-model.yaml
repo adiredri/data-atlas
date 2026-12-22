@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: brain
 aliases:
 - operating model
 short: 'ההחלטה מי עושה מה בנתונים: איפה הצוותים יושבים, מי מחזיק פלטפורמה ומי מחליט. צורות נפוצות: מרכזי, hub-and-spoke ו-mesh.'

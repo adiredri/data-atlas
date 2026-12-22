@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 2
 icon: null
+glyph: banknote
 aliases:
 - deferred_revenue
 - unearned revenue

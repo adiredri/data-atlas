@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: network
 aliases: []
 short: "המספר המינימלי של צמתים שחייבים להסכים כדי שפעולה תיחשב. בדרך כלל רוב. אם R + W > N, קריאה פוגשת לפחות עותק אחד עם הכתיבה האחרונה."
 long: null

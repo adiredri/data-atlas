@@ -6,7 +6,7 @@ domains:
 - processing
 - streaming
 tier: 3
-icon: null
+icon: logos:apache-software-foundation-icon
 aliases:
 - beam
 - dataflow

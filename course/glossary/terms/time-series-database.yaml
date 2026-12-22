@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: timer
 aliases:
 - time_series_database
 short: 'בסיס נתונים שמותאם לנתונים עם חותמת זמן: כתיבה מהירה, דחיסה טובה ושאילתות לפי טווחי זמן. דוגמאות: InfluxDB ו-TimescaleDB.'

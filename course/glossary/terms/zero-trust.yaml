@@ -6,6 +6,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: shield-check
 aliases:
 - zero trust architecture
 short: 'מודל אבטחה שלא סומך על שום בקשה רק בגלל שהיא מגיעה מרשת פנימית: כל בקשה מאומתת ומורשית בנפרד.'

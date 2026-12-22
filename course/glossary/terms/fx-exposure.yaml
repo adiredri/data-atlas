@@ -6,11 +6,13 @@ domains:
 - finance
 tier: 3
 icon: null
+glyph: shield-alert
 aliases:
 - fx_exposure
 - חשיפה למטבע חוץ
 - currency risk
 - FX risk
+- FX
 short: הסיכון שרווחים או עלויות ישתנו בגלל שער חליפין, כשחלק מההכנסות או ההוצאות במטבע שונה ממטבע הדיווח.
 long: null
 lessons: []

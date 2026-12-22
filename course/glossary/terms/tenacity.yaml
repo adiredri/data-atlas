@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 3
-icon: null
+icon: logos:python
 aliases:
 - tenacity retry
 - tenacity library

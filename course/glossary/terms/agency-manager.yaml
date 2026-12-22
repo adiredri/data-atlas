@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'מנהל את הקשר עם סוכני ביטוח וסוכנויות: גיוס, ביצועים ותמריצים.'
 long: null

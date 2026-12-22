@@ -6,7 +6,7 @@ domains:
 - orchestration
 - cloud
 tier: 3
-icon: null
+icon: logos:aws-step-functions
 aliases: []
 short: orchestrator של AWS שמגדיר זרימה כמכונת מצבים ומחבר שירותים. חלופה לתזמור ברמת שירותי ענן.
 long: null

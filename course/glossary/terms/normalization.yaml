@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 2
 icon: null
+glyph: boxes
 aliases:
 - 3NF
 - נרמול

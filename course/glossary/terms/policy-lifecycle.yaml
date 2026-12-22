@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 1
 icon: null
+glyph: scroll-text
 aliases:
 - policy_lifecycle
 - חיי פוליסה

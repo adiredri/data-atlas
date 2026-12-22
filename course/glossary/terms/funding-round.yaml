@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: piggy-bank
 aliases:
 - Seed
 - Series A

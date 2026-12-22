@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 1
 icon: null
+glyph: scale
 aliases:
 - trade_off
 short: בחירה שמשפרת תכונה אחת על חשבון אחרת, כמו מהירות מול עלות או עקביות מול זמינות. ארכיטקט טוב מציג את הפשרות ואת הסיבה לבחירה.

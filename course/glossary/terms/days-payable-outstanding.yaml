@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 3
 icon: null
+glyph: receipt
 aliases:
 - days_payable_outstanding
 - ימי אשראי ספקים

@@ -6,6 +6,7 @@ domains:
 - security
 tier: 3
 icon: null
+glyph: scroll-text
 aliases:
 - SLSA
 - Supply-chain Levels for Software Artifacts
