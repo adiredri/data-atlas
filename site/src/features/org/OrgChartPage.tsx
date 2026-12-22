@@ -87,7 +87,7 @@ function Chart({ org, win = false, initialView }: { org: OrgData; win?: boolean;
   const order = useMemo(() => visibleOrder(kids, expanded, filter?.show ?? null), [kids, expanded, filter]);
   const person = selected ? org.personById.get(selected) : undefined;
   const chart = view === 'chart';
-  const { setBox, setContent, sizerStyle, contentStyle, ready, layout, scale, zoomIn, zoomOut, actualSize, fit, onKeyDown, reveal, keepInPlace } = usePanZoom({ enabled: chart, minAuto: win ? MIN_FIT_WIN : MIN_FIT, resetKey: `${view}:${[...divisions].sort().join()}` });
+  const { setBox, setContent, sizerStyle, contentStyle, ready, layout, scale, zoomIn, zoomOut, actualSize, fit, onKeyDown, reveal, keepInPlace } = usePanZoom({ enabled: chart, minAuto: win ? MIN_FIT_WIN : MIN_FIT, grow: win, resetKey: `${view}:${[...divisions].sort().join()}` });
   const scroller = useRef<HTMLDivElement | null>(null);
   const boxRef = useCallback(
     (el: HTMLDivElement | null) => {
@@ -247,7 +247,8 @@ function Chart({ org, win = false, initialView }: { org: OrgData; win?: boolean;
               ref={boxRef}
               onKeyDown={onKeyDown}
               onFocus={onChartFocus}
-              className={cn(chart && 'org-dots org-pan', 'scroll-start m-3 min-h-0 flex-1 overflow-auto rounded-md border border-bd bg-s2 p-3')}
+              // on a big monitor the chart sits in the middle of the window, not at its top (auto margins never cut off a chart that does not fit)
+              className={cn(chart && 'org-dots org-pan min-[2200px]:flex min-[2200px]:flex-col min-[2200px]:[&>*]:my-auto min-[2200px]:[&>*]:shrink-0', 'scroll-start m-3 min-h-0 flex-1 overflow-auto rounded-md border border-bd bg-s2 p-3')}
             >
               {chartBody}
             </div>

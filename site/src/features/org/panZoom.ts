@@ -17,10 +17,18 @@ export function wheelZoom(z: number, deltaPx: number, pinch: boolean) {
   return clampZoom(z * Math.exp(-d * (pinch ? 0.01 : Math.log(STEP) / 100)));
 }
 
-/** The first view: shrink to the box's width while the cards stay readable (not below `min`), else real size. */
-export function autoZoom(boxW: number, w: number, min: number) {
+/** a box at least this wide (a big monitor) may show a small chart larger than real size */
+export const GROW_FROM = 1400;
+const GROW_MAX = 1.6;
+
+/**
+ * The first view: shrink to the box's width while the cards stay readable (not below `min`), else real size.
+ * With the box's height, a chart that leaves most of a big screen empty is enlarged until one side is full.
+ */
+export function autoZoom(boxW: number, w: number, min: number, boxH = 0, h = 0) {
   if (w <= 0 || boxW <= 0) return 1;
   const fit = boxW / w;
+  if (boxW >= GROW_FROM && boxH > 0 && h > 0 && fit > 1) return Math.max(1, Math.min(GROW_MAX, fit, boxH / h));
   return fit < 1 && fit >= min ? fit : 1;
 }
 

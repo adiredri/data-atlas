@@ -4,6 +4,15 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Fixed
+- Home: the "this week" chart counts the account's activity, not only events this device had not sent yet.
+- Home: one mistake reads "טעות אחת".
+- Library: a search opens the first entry of the list, not the first entry that has a logo.
+- The floating "missing here" button is smaller and hugs the screen edge, so it lies on a card's margin and not on its content.
+- Interview room: the role filter shows the whole role name.
+- Practice rounds: the note says the round is saved on the device, not on the phone.
+- Org chart: on a big monitor the chart sits in the middle of the window, and a small one is enlarged to fill it.
+
 ## [0.14.0] - 2026-12-22
 
 A phone design of its own (ADR 0038). iPad and desktop screens do not change, apart from the CEO on the organisation pages.
