@@ -72,7 +72,8 @@ export default function ProfilePage() {
   if (auth.status === 'loading') return <Skeleton className="mx-auto my-6 h-64 max-w-3xl" />;
   if (!userId) {
     return (
-      <Page kind="form" className="gap-5 py-6">
+      <Page kind="form" className="gap-5 py-6 phone:py-0">
+        {phone && <PhoneNavBar title="הפרופיל שלי" to="/more" />}
         <h1 className="sr-only">הפרופיל שלי</h1>
         <EmptyState
           icon={<CloudOff />}

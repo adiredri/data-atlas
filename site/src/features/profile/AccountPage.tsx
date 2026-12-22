@@ -82,8 +82,12 @@ function GroupLabel({ id, children, hidden = false }: { id: string; children: st
 
 function Anonymous({ children }: { children?: ReactNode }) {
   const local = useLocalProgress();
+  const phone = usePhone();
   return (
-    <Page kind="form" className="gap-5 py-6">
+    <Page kind="form" className="gap-5 py-6 phone:gap-3 phone:py-0">
+      {phone && <PhoneNavBar title="הגדרות" to="/more" />}
+      {/* a phone shows what can be changed first, and the invitation to sign in after it */}
+      {phone && children}
       <h1 className="sr-only">פרופיל והגדרות</h1>
       <EmptyState
         icon={<CloudOff />}
@@ -107,7 +111,7 @@ function Anonymous({ children }: { children?: ReactNode }) {
         <StatTile compact value={local.streak} label="ימים ברצף" />
         <StatTile compact value={local.minutes} label="דקות למידה" />
       </div>
-      {children}
+      {!phone && children}
     </Page>
   );
 }
@@ -231,7 +235,6 @@ export default function AccountPage() {
   if (auth.status === 'anon' || !userId) {
     return (
       <Anonymous>
-        {phone && <PhoneNavBar title="הגדרות" to="/more" />}
         <Panel title="נראות ונגישות" icon={<Palette />}>
           <AppearanceBody />
         </Panel>
