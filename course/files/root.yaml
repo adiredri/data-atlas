@@ -1,0 +1,472 @@
+# Hebrew explanations for the project file explorer (root). Format: README.md in this folder.
+entries:
+  .gitignore:
+    summary: מה ש-`Git` לא שומר
+    name: '`git` ועוד `ignore`: מה ש-`Git` מתעלם ממנו. נקודה בתחילת שם היא מוסכמה לקובץ הגדרות נסתר.'
+    what: 'קבוצות של תבניות: קבצים זמניים של `Python` ו-`Spark`, נתונים, מצב מקומי של `Databricks` ו-`Terraform`,
+      סודות, קבצי עורך ותוצרי בנייה. `!` בתחילת שורה מחזיר קובץ לתוך `Git`, כמו `.gitkeep` והגדרות `.vscode` המשותפות.'
+    place:
+      text: 'שומר על ההפרדה בין קוד לבין נתונים וסודות: הקוד נשמר ב-`Git`, הנתונים נשארים בטבלאות, והסודות ב-`GitHub`.'
+    without: נתונים, קבצים כבדים וסיסמאות היו עלולים להיכנס להיסטוריה, ומשם קשה מאוד להוציא אותם.
+    question:
+      q: הוספתם קובץ ל-`.gitignore` והוא עדיין נשמר. למה?
+      a: כי `Git` כבר עוקב אחריו. ההתעלמות חלה רק על קבצים שלא במעקב. מסירים מהמעקב עם `git rm --cached`.
+    links:
+    - to: /term/git
+      label: Git
+  .pre-commit-config.yaml:
+    summary: בדיקות שרצות לפני כל `commit`
+    name: '`pre-commit`, "לפני השמירה": הכלי שקורא את הקובץ, ו-`config` הוא קובץ ההגדרות שלו.'
+    what: 'רשימת `hooks` (פעולות אוטומטיות): `ruff` לשגיאות, `black` לעיצוב, ובדיקות כלליות כמו קבצים גדולים מדי
+      (מעל 2MB) ומפתחות פרטיים. מופעל אחרי `pre-commit install`.'
+    place:
+      text: קו ההגנה הראשון, על המחשב של המפתח. אחריו באות אותן בדיקות ב-`CI`.
+    without: טעויות סגנון וקבצים שאסור לשמור היו מתגלים רק ב-`GitHub`, אחרי שכבר נכנסו להיסטוריה.
+    question:
+      q: אם יש `CI`, למה צריך גם `pre-commit`?
+      a: משוב בשניות ולא בדקות, וסוד שנעצר לפני ה-`commit` לא מגיע בכלל לשרת. ה-`CI` נשאר כי אפשר לדלג על `hooks`
+        מקומיים.
+    links:
+    - to: /term/ci-cd
+      label: CI/CD
+  CHANGELOG.md:
+    summary: יומן השינויים של הפלטפורמה
+    name: '`change` ו-`log`: יומן שינויים. `.md` הוא `Markdown`, טקסט עם עיצוב פשוט.'
+    what: מה השתנה בכל גרסה, בקבוצות `Added`, `Changed`, `Fixed`, `Removed`. שינויים שעוד לא שוחררו נמצאים תחת `Unreleased`.
+    place:
+      text: כל `pull request` מוסיף כאן שורה (נאכף בבדיקה `changelog`), ובשחרור הקטע הופך לתיאור ה-`Release` ב-`GitHub`.
+    without: כדי להבין מה השתנה ומתי היה צריך לקרוא היסטוריית `commits`.
+    question:
+      q: מה ההבדל בין `CHANGELOG` להיסטוריית `Git`?
+      a: 'היסטוריית `Git` מתארת כל שינוי בקוד. `CHANGELOG` כתוב לקורא: מה השתנה מבחינת מי שמשתמש במערכת, לפי גרסאות.'
+  CLAUDE.md:
+    summary: הוראות העבודה לסוכן ה-AI
+    name: '`Claude` הוא כלי ה-AI שעובד על הפרויקט, והוא קורא קובץ בשם הזה בתחילת כל עבודה.'
+    what: 'כללי הפרויקט: שפה, אפס עלות, מה אסור לגעת בו, פקודות בדיקה, איך פותחים `pull request` ואיך משחררים גרסה.'
+    place:
+      text: לא חלק מצינור הנתונים. זה תיעוד של שיטת העבודה, שגם אדם יכול לקרוא.
+    without: כל שיחה חדשה עם הסוכן הייתה מתחילה בלי הכללים, ועלולה לשנות תזמון או להפעיל שירות בתשלום.
+    question:
+      q: למה כדאי לשמור כללי עבודה בקובץ בתוך המאגר ולא בראש של מישהו?
+      a: הם עוברים `review`, מתעדכנים יחד עם הקוד, וכל אדם או כלי חדש מקבל את אותם כללים.
+  LICENSE:
+    summary: רישיון השימוש בקוד
+    name: '`license`: רישיון. לפי המוסכמה השם באותיות גדולות ובלי סיומת.'
+    what: הטקסט המשפטי שקובע מה מותר לאחרים לעשות בקוד ובאילו תנאים.
+    place:
+      text: לא משפיע על ההרצה. הוא חשוב כי המאגר ציבורי.
+    without: 'מאגר ציבורי בלי רישיון: לאחרים אין הרשאה משפטית להשתמש בקוד, גם אם הם רואים אותו.'
+    question:
+      q: מה ההבדל בין קוד שגלוי לקוד פתוח?
+      a: גלוי אומר שאפשר לקרוא. קוד פתוח הוא קוד עם רישיון שמתיר להשתמש, לשנות ולהפיץ.
+  README.md:
+    summary: דף הכניסה לפרויקט
+    name: '`read me`, "קרא אותי": הקובץ שמתחילים ממנו. `GitHub` מציג אותו אוטומטית בדף הראשי.'
+    what: מה הפרויקט עושה, מה מצבו, איך מריצים אותו מקומית וב-`Databricks`, ואיפה נמצא כל דבר.
+    place:
+      text: 'שער הכניסה: ממנו מגיעים למסמכים ב-`docs/` ולקוד ב-`src/`.'
+    without: מי שמגיע לפרויקט (כולל מראיין) לא היה יודע מה זה ואיך מתחילים.
+    question:
+      q: מה חייב להיות ב-`README` של פרויקט נתונים?
+      a: מה הבעיה העסקית, מאיפה הנתונים ולאן, איך מריצים, איך בודקים, ומי אחראי.
+  databricks.yml:
+    summary: הגדרת הפריסה ל-`Databricks`
+    name: השם ש-`Databricks CLI` מחפש. `yml` (או `YAML`) הוא פורמט הגדרות עם הזחות.
+    what: '`Databricks Asset Bundle`: שם החבילה, בניית ה-`wheel`, משתנים (קטלוג, תזמון, מייל התראה) ושתי סביבות,
+      `dev` ו-`prod`. את המשאבים עצמם הוא טוען מ-`resources/`.'
+    place:
+      text: 'נקודת החיבור בין הקוד לענן: `cd-databricks` מריץ אותו ונוצרים משימות, סכמות ו-`volume`.'
+    without: היו בונים משימות בלחיצות בממשק, בלי היסטוריה ובלי דרך לשחזר.
+    question:
+      q: 'למה `dynamic_version: true` חשוב כאן?'
+      a: '`serverless` שומר סביבת `Python` לפי רשימת התלויות. עם מספר גרסה קבוע הוא היה משתמש ב-`wheel` ישן. מספר
+        ייחודי בכל פריסה מכריח התקנה מחדש (ADR 0011).'
+    links:
+    - to: /term/databricks-asset-bundles
+      label: Asset Bundle
+    - to: /hub/jobs
+      label: משימות
+  pyproject.toml:
+    summary: הגדרת חבילת ה-`Python`
+    name: '`py` מ-`Python`, `project`: קובץ הפרויקט. `toml` הוא פורמט הגדרות פשוט.'
+    what: שם וגרסה, תלויות, 11 נקודות כניסה בשם `commissions_*` שמשימות `Databricks` מפעילות, והגדרות של `ruff`,
+      `black` ו-`pytest`.
+    place:
+      text: ממנו נבנה ה-`wheel` שנפרס לענן.
+    without: לא היה אפשר לארוז את הקוד, והמשימות לא היו מוצאות מה להריץ.
+    question:
+      q: למה `pyspark` לא מופיע בתלויות של ה-`wheel`?
+      a: '`Databricks` כבר מספק אותו. התקנה נוספת ב-`serverless` שוברת את `Spark Connect`. להרצה מקומית הוא ב-`requirements.txt`.'
+    links:
+    - to: /term/python-wheel
+      label: wheel
+  requirements.txt:
+    summary: ספריות להרצה, בגרסאות נעולות
+    name: '`requirements`: דרישות. זה השם המקובל לרשימת ספריות ש-`pip` מתקין.'
+    what: '`pyspark`, `delta-spark`, `faker`, `numpy`, `pandas` ועוד, כל אחת עם `==` וגרסה מדויקת.'
+    place:
+      text: קובע את הסביבה המקומית, של ה-`CI` ושל `Docker`.
+    without: כל מחשב היה מקבל גרסאות אחרות, ותקלות היו מופיעות רק אצל חלק מהאנשים.
+    question:
+      q: למה כאן הגרסאות נעולות וב-`pyproject.toml` לא?
+      a: כאן רוצים סביבה זהה לשחזור. ב-`wheel` שרץ על `Databricks` נעילה הייתה מחליפה ספריות של ה-runtime ושוברת
+        אותו.
+  requirements-dev.txt:
+    summary: ספריות לפיתוח ולבדיקות
+    name: '`dev` קיצור של `development`: מה שצריך רק למפתח.'
+    what: מתחיל ב-`-r requirements.txt` (הכול מהרשימה הראשית) ומוסיף `pytest`, `ruff`, `black`, `chispa` ו-`pre-commit`.
+    place:
+      text: מותקן אצל המפתח וב-`CI`. כלי הפיתוח לא מגיעים לענן.
+    without: כלי הבדיקה היו מותקנים ידנית ובגרסאות שונות.
+    question:
+      q: למה להפריד בין תלויות הרצה לתלויות פיתוח?
+      a: פחות ספריות בייצור פירושו פחות התנגשויות, התקנה מהירה יותר ופחות שטח תקיפה.
+  .github:
+    summary: הגדרות ואוטומציה של `GitHub`
+    name: תיקייה ש-`GitHub` מזהה בשמה. מה שבתוכה משפיע על התנהגות המאגר באתר.
+    what: תהליכי `GitHub Actions`, תבנית ל-`pull request`, בעלי קוד ועדכוני תלויות.
+    place:
+      text: 'שכבת ה-`CI/CD`: בודקת כל שינוי ופורסת את מה שמוזג ל-`main`.'
+    without: בדיקות ופריסה היו ידניות, ותלויות בזיכרון של אדם.
+    question:
+      q: מה ההבדל בין `CI` ל-`CD`?
+      a: '`CI` בודק כל שינוי לפני מיזוג. `CD` מביא את מה שעבר לסביבה הרצה.'
+    links:
+    - to: /term/ci-cd
+      label: CI/CD
+  .github/workflows:
+    summary: תהליכי `GitHub Actions`
+    name: '`workflows`, "זרימות עבודה". `GitHub` מריץ כל קובץ `yml` שנמצא בנתיב הזה בדיוק.'
+    what: 'ארבעה תהליכים: בדיקות (`ci`), פריסה ל-`Databricks`, תשתית `Azure` ובדיקת יומן השינויים.'
+    place:
+      text: מופעלים על ידי `pull request`, מיזוג או תג, ורצים על מחשב זמני של `GitHub`.
+    without: קוד שבור היה יכול להגיע ל-`main` ולסביבה החיה.
+    question:
+      q: מה זה `runner`?
+      a: המחשב שמריץ את המשימה. כאן מחשב זמני של `GitHub` שנמחק בסוף, ולכן כל תהליך מתקין מחדש את מה שהוא צריך.
+  .github/workflows/ci.yml:
+    summary: בדיקות אוטומטיות לכל שינוי
+    name: '`ci` הוא `Continuous Integration`, אינטגרציה רציפה.'
+    what: 'שלוש משימות בזו אחר זו: `lint` (`ruff`, `black`), בדיקות יחידה עם כיסוי של 80% לפחות ובניית `wheel`,
+      ובדיקת עשן מקצה לקצה של שני ימים.'
+    place:
+      text: 'שער לפני `main`: רץ בכל `pull request` ובכל `push` ל-`main`.'
+    without: מיזוג ל-`main` פורס מיד, ולכן באג היה מגיע ישר לענן.
+    question:
+      q: למה `lint` רץ לפני הבדיקות?
+      a: הוא זול ומהיר. אם הוא נכשל חוסכים את דקות הבדיקות היקרות. זה `fail fast`.
+  .github/workflows/cd-databricks.yml:
+    summary: פריסה ל-`Databricks`
+    name: '`cd` הוא `Continuous Delivery`, מסירה רציפה, ו-`databricks` היעד.'
+    what: מיזוג ל-`main` פורס את ה-`bundle` ל-`dev` ומריץ זריעת נתונים. תג שמתחיל ב-`v` פורס ל-`prod`. אם הסודות
+      לא מוגדרים, המשימה מדלגת.
+    place:
+      text: הצעד שמעביר את הקוד ואת הגדרות המשימות מ-`GitHub` ל-workspace.
+    without: כל פריסה הייתה פקודה ידנית מהמחשב של מישהו, עם הטוקן שלו.
+    question:
+      q: איפה נשמר הטוקן ל-`Databricks` ולמה שם?
+      a: ב-`Secrets` של סביבת `GitHub` (`dev` או `prod`). הוא לא בקוד, מוסתר בלוגים, ונגיש רק למשימה שמשויכת לסביבה.
+    links:
+    - to: /term/databricks-asset-bundles
+      label: Asset Bundle
+  .github/workflows/cd-infra.yml:
+    summary: בדיקה והקמה של תשתית `Azure`
+    name: '`infra` קיצור של `infrastructure`, תשתית.'
+    what: תמיד מריץ `terraform fmt` ו-`validate`. את `plan` ו-`apply` רק אם הוגדרו פרטי `Azure`, עם התחברות `OIDC`.
+    place:
+      text: הנתיב של התשתית, נפרד מהנתיב של הקוד.
+    without: טעות בקוד ה-`Terraform` הייתה מתגלה רק ביום שינסו להקים את הסביבה.
+    question:
+      q: מה זה `OIDC` ולמה הוא עדיף על סיסמה שמורה?
+      a: '`GitHub` מקבל אסימון קצר חיים שהענן סומך עליו. אין סוד קבוע שאפשר לגנוב או לשכוח להחליף.'
+    links:
+    - to: /term/terraform
+      label: Terraform
+  .github/workflows/changelog.yml:
+    summary: בדיקה שיומן השינויים עודכן
+    name: נקרא על שם הקובץ שהוא שומר עליו, `CHANGELOG.md`.
+    what: שואל את `GitHub` אילו קבצים השתנו ב-`pull request` ונכשל אם `CHANGELOG.md` לא ביניהם. התווית `no-changelog`
+      מדלגת.
+    place:
+      text: בדיקה קטנה שרצה לצד `ci`.
+    without: היומן היה נשכח, ובשחרור גרסה היה צריך לשחזר מה השתנה.
+    question:
+      q: למה לאכוף כלל כזה בכלי ולא לסמוך על אנשים?
+      a: כלל שלא נאכף נשחק. בדיקה אוטומטית עקבית, ומשאירה יציאה מפורשת למקרים חריגים.
+  .github/CODEOWNERS:
+    summary: מי אחראי על הקוד
+    name: '`code owners`, בעלי הקוד. שם קבוע ש-`GitHub` מזהה.'
+    what: 'שורה אחת: `*` (כל הקבצים) שייכים ל-`@adiredri`. `GitHub` מבקש מהבעלים `review` אוטומטית.'
+    place:
+      text: חלק מתהליך ה-`pull request`.
+    without: בצוות, שינוי בחלק רגיש היה יכול להתמזג בלי שמי שמכיר אותו ראה.
+    question:
+      q: איך משתמשים ב-`CODEOWNERS` בצוות נתונים גדול?
+      a: 'שורה לכל תחום: למשל חוזי נתונים לבעלי המקור וממשל לצוות אבטחה, עם הגנת ענף שמחייבת את אישורם.'
+  .github/dependabot.yml:
+    summary: עדכוני גרסאות אוטומטיים
+    name: '`Dependabot`: `dependency` ו-`bot`, בוט של תלויות.'
+    what: פעם בחודש, `pull request` אחד מקובץ עם עדכוני `GitHub Actions` בלבד. ספריות `Python` לא מתעדכנות כאן בכוונה
+      (ADR 0011).
+    place:
+      text: שומר שכלי ה-`CI/CD` לא יתיישנו.
+    without: גרסאות ישנות של `Actions`, כולל תיקוני אבטחה, היו נשארות.
+    question:
+      q: למה לא לעדכן אוטומטית גם את `pyspark`?
+      a: הגרסאות צריכות להתאים ל-runtime של `Databricks`. עדכון לבד היה עובר מקומית ונשבר בענן.
+  .github/pull_request_template.md:
+    summary: תבנית לתיאור `pull request`
+    name: '`pull request template`: תבנית לבקשת מיזוג. `GitHub` ממלא אותה אוטומטית.'
+    what: 'כותרת "מה ולמה" ורשימת בדיקה: יומן שינויים, בדיקות, שינוי שם של קבצים שהאתר מקשר אליהם, והשפעה על הפריסה.'
+    place:
+      text: תזכורת לאדם, בנוסף לבדיקות האוטומטיות.
+    without: תיאורים היו ריקים, וסיכונים כמו שינוי תזמון לא היו נבדקים.
+    question:
+      q: מה הייתם מוסיפים לתבנית בפרויקט נתונים?
+      a: האם השתנתה סכמה או חוזה, האם צריך `backfill`, ואיך מחזירים אחורה.
+  .vscode:
+    summary: הגדרות משותפות ל-`VS Code`
+    name: '`vscode` הוא `Visual Studio Code`. העורך מחפש תיקייה בשם הזה בשורש הפרויקט.'
+    what: תוספים מומלצים, הגדרות עיצוב ובדיקות, פקודות מוכנות והגדרות `debugger`.
+    place:
+      text: לא משפיע על הצינור. משפיע על נוחות העבודה והלמידה במחשב.
+    without: כל אחד היה מגדיר את העורך לבד, והעיצוב היה שונה בין אנשים.
+    question:
+      q: אילו הגדרות עורך כן שומרים ב-`Git`?
+      a: רק מה שמשותף לפרויקט (עיצוב, בדיקות, משימות). העדפות אישיות כמו ערכת צבעים נשארות אצל המשתמש.
+  .vscode/extensions.json:
+    summary: תוספים מומלצים
+    name: '`extensions`: תוספים. `json` הוא פורמט נתונים של מפתחות וערכים.'
+    what: 'רשימת מזהי תוספים: `Python`, `black`, `ruff`, `YAML`, `Terraform`, `Docker`, `Databricks` ו-`Mermaid`.
+      `VS Code` מציע להתקין אותם.'
+    place:
+      text: הצעד הראשון אחרי פתיחת התיקייה.
+    without: היה צריך לגלות לבד אילו תוספים צריך, ותרשימים ב-`docs/` לא היו מוצגים.
+    question:
+      q: איך מקצרים את זמן ההצטרפות של מהנדס חדש?
+      a: 'סביבה מוגדרת בקוד: תוספים, משימות, גרסאות נעולות ו-`Docker`, ומדריך קצר.'
+  .vscode/settings.json:
+    summary: הגדרות העורך לפרויקט
+    name: '`settings`: הגדרות.'
+    what: קידוד `UTF-8` לעברית, קו בעמודה 120, עיצוב `black` בשמירה, `pytest` על `tests/unit`, ו-`PYTHONPATH` שמצביע
+      על `src`.
+    place:
+      text: גורם לעורך להתנהג כמו ה-`CI`.
+    without: '`VS Code` לא היה מוצא את החבילה ב-`src`, וקוד היה נשמר בעיצוב אחר.'
+    question:
+      q: מה זה `PYTHONPATH`?
+      a: רשימת תיקיות ש-`Python` מחפש בהן חבילות לייבוא. כאן מוסיפים את `src`.
+  .vscode/tasks.json:
+    summary: פקודות מוכנות להרצה
+    name: '`tasks`: משימות של העורך (לא משימות של `Databricks`).'
+    what: התקנת תלויות, בדיקות יחידה, `ruff`, `black` והרצת הצינור המקומי, עם פקודה נפרדת ל-`Windows`.
+    place:
+      text: 'מריצים דרך `Tasks: Run Task`.'
+    without: היה צריך לזכור ולהקליד כל פקודה.
+    question:
+      q: למה ההרצה המקומית חשובה אם יש ענן?
+      a: משוב מהיר, ניפוי עם נקודות עצירה, ואפס עלות.
+  .vscode/launch.json:
+    summary: הגדרות ניפוי שגיאות
+    name: '`launch`: הפעלה. כאן מוגדר איך `VS Code` מפעיל קוד עם `debugger`.'
+    what: 'שתי תצורות: הרצת הקובץ הפתוח, והרצת קובץ הבדיקה הפתוח, שתיהן עם `PYTHONPATH` על `src`.'
+    place:
+      text: 'כלי למידה: שמים נקודת עצירה, לוחצים `F5` ורואים את הערכים.'
+    without: היו מוסיפים `print` בכל מקום כדי להבין מה קורה.
+    question:
+      q: איך מנפים קוד `Spark`, שהוא עצל (`lazy`)?
+      a: עוצרים ומפעילים פעולה כמו `show` או `count` על דוגמה קטנה. בלי פעולה שום דבר לא רץ.
+  data:
+    summary: תיקיות הנתונים המקומיות
+    name: '`data`: נתונים.'
+    what: 'ארבע תיקיות ריקות לפי שכבה: `raw`, `bronze`, `silver`, `gold`. התוכן נוצר בהרצה מקומית ולא נשמר ב-`Git`.'
+    place:
+      text: התחליף המקומי ל-`volume` ולסכמות של `Databricks`.
+      stations:
+      - name: raw
+        text: קבצים מהמקור
+      - name: bronze
+        text: כפי שהגיע
+      - name: silver
+        text: נקי
+      - name: gold
+        text: טבלאות עסקיות
+    without: הקוד היה יוצר אותן לבד, אבל לקורא לא היה ברור איפה הנתונים אמורים להיות.
+    question:
+      q: למה לא שומרים נתונים ב-`Git`?
+      a: '`Git` שומר כל גרסה לתמיד: המאגר מתנפח, ומידע אישי אי אפשר למחוק באמת.'
+  data/raw:
+    summary: קבצים גולמיים, כמו שהמקור מסר
+    name: '`raw`: גולמי, לפני כל עיבוד.'
+    what: כאן הסימולטור והמחולל כותבים קובצי `CSV` ו-`JSON` בהרצה מקומית.
+    place:
+      text: אזור הנחיתה (`landing`). ב-`Databricks` זה `volume` ב-`Unity Catalog`.
+    without: לקליטה לא היה מאיפה לקרוא.
+    question:
+      q: למה לשמור את הקבצים הגולמיים אחרי שנקלטו?
+      a: לצורך ביקורת, ולקליטה מחדש אם התגלה באג. מגבילים את הזמן לפי מדיניות שמירה.
+  data/raw/.gitkeep:
+    summary: קובץ ריק ששומר את התיקייה
+    name: '`git keep`, "ש-`Git` ישמור". זו מוסכמה של אנשים, לא יכולת של `Git`.'
+    what: ריק לגמרי. קיים כי `Git` לא שומר תיקיות ריקות.
+    place:
+      text: מחזיק את מקומה של `data/raw`.
+    without: התיקייה לא הייתה קיימת אחרי `clone`.
+    question:
+      q: למה `.gitignore` כולל `!data/raw/.gitkeep`?
+      a: כי כל `data/raw/*` מוחרג, והסימן `!` מחזיר דווקא את הקובץ הזה.
+  data/bronze:
+    summary: שכבת `Bronze` מקומית
+    name: '`bronze`, ארד: השכבה הראשונה בארכיטקטורת `Medallion`.'
+    what: טבלאות `Delta` של הנתונים כפי שהגיעו, בתוספת עמודות מקור וזמן קליטה.
+    place:
+      text: בין הקבצים הגולמיים לבין `Silver`.
+    without: כל תיקון בניקוי היה מחייב לבקש שוב את הנתונים מהמקור.
+    question:
+      q: מה מותר לעשות לנתונים בשכבת `Bronze`?
+      a: להוסיף בלבד, עם `metadata`. בלי ניקוי ובלי פרשנות. החריג כאן הוא מחיקת מידע אישי לפי בקשה (ADR 0040).
+    links:
+    - to: /term/bronze-layer
+      label: Bronze
+  data/bronze/.gitkeep:
+    summary: קובץ ריק ששומר את התיקייה
+    name: '`git keep`: סימון שהתיקייה צריכה להישמר.'
+    what: ריק. `Git` שומר קבצים ולא תיקיות.
+    place:
+      text: מחזיק את מקומה של `data/bronze`.
+    without: אחרי `clone` התיקייה לא הייתה מופיעה.
+    question:
+      q: האם `Git` שומר תיקיות?
+      a: לא. הוא שומר קבצים ואת הנתיב שלהם.
+  data/silver:
+    summary: שכבת `Silver` מקומית
+    name: '`silver`, כסף: השכבה השנייה, נקייה יותר מארד.'
+    what: טבלאות ממדים ועובדות נקיות, יומן בדיקות האיכות ושורות בהסגר.
+    place:
+      text: מקור האמת שממנו נבנית `Gold`.
+    without: כל דוח היה מנקה את הנתונים בעצמו, ומגיע למספר אחר.
+    question:
+      q: מה קורה ב-`Silver`?
+      a: המרה לטיפוסים לפי חוזה, הסרת כפילויות, מיזוג, בדיקות איכות והיסטוריה (`SCD2`).
+    links:
+    - to: /term/silver-layer
+      label: Silver
+  data/silver/.gitkeep:
+    summary: קובץ ריק ששומר את התיקייה
+    name: '`git keep`: סימון לשמירת תיקייה.'
+    what: ריק.
+    place:
+      text: מחזיק את מקומה של `data/silver`.
+    without: אחרי `clone` התיקייה לא הייתה מופיעה.
+    question:
+      q: איזה שם אחר היה עובד כאן?
+      a: כל קובץ. `.gitkeep` הוא רק שם מקובל שמסביר את הכוונה.
+  data/gold:
+    summary: שכבת `Gold` מקומית
+    name: '`gold`, זהב: השכבה המוכנה לעסק.'
+    what: 'טבלאות מסוכמות: סיכום עמלות, התאמת תשלומים, דירוג סוכנים ועוד.'
+    place:
+      text: 'סוף הצינור: מכאן קוראים דוחות ודשבורד.'
+    without: כל משתמש היה מחשב בעצמו את אותם מדדים.
+    question:
+      q: למה `Gold` נבנית כולה מחדש בכל ריצה?
+      a: היא קטנה, והבנייה מחדש פשוטה ותמיד נכונה (ADR 0006). כשהיא תתייקר עוברים לחישוב אינקרמנטלי.
+    links:
+    - to: /term/gold-layer
+      label: Gold
+  data/gold/.gitkeep:
+    summary: קובץ ריק ששומר את התיקייה
+    name: '`git keep`: סימון לשמירת תיקייה.'
+    what: ריק.
+    place:
+      text: מחזיק את מקומה של `data/gold`.
+    without: אחרי `clone` התיקייה לא הייתה מופיעה.
+    question:
+      q: איך בודקים אם קובץ מוחרג ב-`.gitignore`?
+      a: 'עם `git check-ignore -v` והנתיב: הפקודה מציגה איזו שורה תופסת אותו.'
+  docker:
+    summary: סביבה מקומית בתוך קונטיינר
+    name: '`Docker`: כלי שמריץ תוכנה בתוך `container`, סביבת `Linux` מבודדת.'
+    what: מתכון ה-`image` וקובץ הפעלה עם שירות `pipeline` ושירות `Jupyter`.
+    place:
+      text: חלופה להתקנה ידנית של `Python` ו-`Java`, בעיקר ב-`Windows`.
+    without: הרצת `Spark` ב-`Windows` דורשת קובצי עזר של `Hadoop`, ונוטה להישבר.
+    question:
+      q: מה ההבדל בין `image` ל-`container`?
+      a: '`image` היא התבנית הקפואה, `container` הוא מופע רץ שלה.'
+    links:
+    - to: /term/docker
+      label: Docker
+  docker/Dockerfile:
+    summary: המתכון לבניית ה-`image`
+    name: '`Dockerfile`: השם ש-`Docker` מחפש כברירת מחדל.'
+    what: מתחיל מ-`python:3.11-slim-bookworm`, מתקין `Java 17` ואת `requirements-dev.txt`, ומגדיר `PYTHONPATH`.
+    place:
+      text: בונה את הסביבה ש-`docker-compose` מפעיל.
+    without: לא הייתה דרך לקבל סביבה זהה בכל מחשב.
+    question:
+      q: למה מעתיקים קודם את קובצי הדרישות ורק אחר כך את הקוד?
+      a: '`Docker` שומר שכבות ב-`cache`. שינוי בקוד לא מכריח התקנה מחדש של הספריות.'
+  docker/docker-compose.yml:
+    summary: הפעלת הקונטיינרים בפקודה
+    name: '`compose`, "להרכיב": כלי שמפעיל כמה קונטיינרים לפי קובץ אחד.'
+    what: שירות `pipeline` לעבודה בטרמינל ושירות `jupyter` בפורט 8888, שמאזין רק למחשב המקומי.
+    place:
+      text: הדרך להריץ את הצינור והבדיקות בלי להתקין כלום מקומית.
+    without: היה צריך להקליד פקודות `docker` ארוכות עם חיבור תיקיות ופורטים.
+    question:
+      q: למה `127.0.0.1:8888` ולא `8888`?
+      a: ה-`Jupyter` רץ בלי טוקן. פתיחה לרשת הייתה נותנת לכל אחד להריץ קוד במחשב.
+  scripts:
+    summary: סקריפטים להרצה נוחה
+    name: '`scripts`: תסריטים קצרים שמפעילים דברים.'
+    what: הרצת כל הצינור מקומית (`Linux` ו-`Windows`) ועטיפה לשער האיכות.
+    place:
+      text: שכבה דקה מעל הקוד ב-`src/`. אין כאן לוגיקה עסקית.
+    without: היה צריך להקליד ארבע פקודות ארוכות בסדר הנכון.
+    question:
+      q: למה לא לשים לוגיקה בסקריפטים?
+      a: קשה לבדוק אותה ולהשתמש בה שוב. לוגיקה שייכת לחבילה, וסקריפט רק קורא לה.
+  scripts/run_pipeline.sh:
+    summary: הרצת הצינור ב-`Linux` או `Mac`
+    name: '`run pipeline`: הרץ את הצינור. `sh` הוא `shell`.'
+    what: יצירת נתונים (300 סוכנים, 15,000 פוליסות, שנתיים, `seed` 42), ואז `Bronze`, `Silver`, `Gold`. `set -euo
+      pipefail` עוצר בשגיאה הראשונה.
+    place:
+      text: מקביל מקומי למשימה `commissions_pipeline`, בלי ריבוי המקורות.
+      stations:
+      - name: generate
+        text: נתונים
+      - name: bronze
+        text: קליטה
+      - name: silver
+        text: ניקוי
+      - name: gold
+        text: סיכומים
+    without: כל הרצה הייתה מלווה בטעויות הקלדה וסדר.
+    question:
+      q: למה חשוב ה-`seed`?
+      a: אותו `seed` נותן אותם נתונים, ולכן אפשר לשחזר תקלה ולהשוות תוצאות.
+  scripts/run_pipeline.ps1:
+    summary: אותה הרצה ב-`Windows`
+    name: '`ps1` היא הסיומת של `PowerShell`.'
+    what: אותם ארבעה צעדים כמו בקובץ ה-`sh`, עם פרמטרים `NumAgents` ו-`NumPolicies`.
+    place:
+      text: נקרא גם מהמשימה `Run local pipeline` ב-`VS Code`.
+    without: ב-`Windows` לא הייתה פקודה אחת להרצה.
+    question:
+      q: מה הסיכון בשני סקריפטים מקבילים?
+      a: שהם יתרחקו זה מזה. משנים את שניהם יחד, או עוברים לסקריפט `Python` אחד.
+  scripts/check_dq_gate.py:
+    summary: שער האיכות משורת הפקודה
+    name: '`check DQ gate`: בדוק את שער ה-`Data Quality` (איכות נתונים).'
+    what: 'שורה אחת של עבודה: קורא ל-`main` של `dq/gate.py`. אפשר לתת נתיב ליומן הבדיקות.'
+    place:
+      text: 'בסוף בדיקת העשן ב-`CI`: אם בדיקה ברמת `error` נכשלה, הבנייה נכשלת.'
+    without: ה-`CI` היה עובר גם כשהנתונים נכשלו בבדיקות.
+    question:
+      q: למה השער הוא צעד נפרד ולא רק חריגה בתוך `Silver`?
+      a: 'הוא נותן תוצאה ברורה שאפשר לתלות בה צעדים, ומוודא שהבדיקות בכלל רצו: יומן ריק נחשב כישלון.'
+    links:
+    - to: /term/dq-gate
+      label: DQ Gate

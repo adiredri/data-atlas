@@ -31,7 +31,7 @@ export function SqlPlayground({
   const runner = useSqlRunner(engine, `play:${dataset}`, getDataset);
 
   const run = async () => {
-    if (runner.phase !== 'ready') return;
+    if (runner.phase === 'failed') return;
     setResult(await runner.run(code));
   };
 

@@ -31,7 +31,7 @@ test('library: filter in the sheet, open an entry, come back', async ({ page }) 
 test('hub: every page is under the title, a table searches its columns', async ({ page }) => {
   await page.goto('/hub');
   await page.getByRole('button', { name: /כל החלקים/ }).click();
-  await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(9);
+  await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(10);
   await page.getByRole('dialog').getByRole('link', { name: /^טבלאות/ }).click();
   await page.getByRole('list', { name: 'הטבלאות' }).getByRole('link').first().click();
   const columns = page.getByRole('list', { name: 'העמודות' }).getByRole('listitem');

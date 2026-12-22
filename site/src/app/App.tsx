@@ -25,6 +25,7 @@ import { AreaPlaceholder, NotFound } from './pages/Placeholders';
 import { PageErrorBoundary } from './PageErrorBoundary';
 import { matchRoute, normalizePath, resolveBarTitle, resolveTitle } from './router';
 import { useBarTitleOverride } from './barTitle';
+import { useScrollMemory } from './scrollMemory';
 import { TAB_ROOTS, announceCommit, navigateWithTransition, setRoutePreparer, useAnimatedNavigate } from './transition';
 import { KeptPages } from './KeptPages';
 import { OPEN_SEARCH } from '@/ui/openSearch';
@@ -100,6 +101,7 @@ function DefaultAccountMenu() {
 
 function Shell() {
   const { pathname, search } = useLocation();
+  useScrollMemory();
   const auth = useAuth();
   const navigate = useAnimatedNavigate();
   const path = normalizePath(pathname);
@@ -189,8 +191,12 @@ function Shell() {
   const activeAreaDef = AREA_BY_ID.get(matched ? (matched.def.area ?? '') : (area?.id ?? reserved?.area ?? ''));
   const stableKey = matched?.def.stableKey;
   const lastStable = useRef<string | undefined>(undefined);
+  // the one writer of the tab title: a page that knows its entry's name (useBarTitle) beats the route's own
+  const tabTitle = titleOverride?.doc ?? titleOverride?.label ?? title;
   useEffect(() => {
-    document.title = path === '/' ? SITE : `${title} · ${SITE}`;
+    document.title = path === '/' ? SITE : `${tabTitle} · ${SITE}`;
+  }, [path, tabTitle]);
+  useEffect(() => {
     // moving between routes of one stable page (the library and its entry sheet) is not a page change: stay where you are
     const sameStable = stableKey !== undefined && lastStable.current === stableKey;
     lastStable.current = stableKey;
@@ -202,7 +208,7 @@ function Shell() {
     if (sameStable) return;
     if (!tabRoot) window.scrollTo(0, 0);
     document.getElementById('main-content')?.focus({ preventScroll: true });
-  }, [path, title, stableKey, tabRoot]);
+  }, [path, stableKey, tabRoot]);
 
   // /sql, /python and /git open the path map with a topic filter (/path?t=sql): the sidebar keeps that academy as the current item
   const topic = path === '/path' ? new URLSearchParams(search).get('t') : null;
@@ -281,6 +287,7 @@ function Shell() {
         sidebarFooter={SidebarProfile ? <SidebarProfile /> : undefined}
         collapsedFooter={SidebarProfile ? <SidebarProfile collapsed /> : undefined}
         scrolled={scrolled}
+        railBelow={matched?.def.railBelow}
         pageTitle={{ label: barTitle, icon: activeAreaDef?.icon, tone: activeAreaDef?.tone, crumbs: barCrumbs }}
       >
         {phone && <KeptPages slot={tabRoot} matched={matched} />}

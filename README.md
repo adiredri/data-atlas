@@ -27,6 +27,7 @@ It teaches with a **real platform**: every lesson that talks about code links to
 | The learning map: every screen redesigned as a metro map of five lines (ADR 0036), phone and desktop, light and dark | done | 0.12.0 |
 | Finishing round: device fonts again (ADR 0037), a company logo or fitting glyph on every term, explanations on hover across the site, org chart with drag and zoom, module m82 on working well with AI | done | 0.13.0 |
 | Phone design of its own (ADR 0038): compact app-like screens, practice rounds of 5, 10 or 20 minutes, a tab for every other area, filters in a sheet, offline use from the home screen (ADR 0039); iPad and desktop unchanged | done | 0.14.0 |
+| The platform's files explained inside the site (an explorer with code and a Hebrew explanation for every file and folder), portraits for the whole org chart, fixes from a full-site QA round | done | 0.15.0 |
 
 The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
 

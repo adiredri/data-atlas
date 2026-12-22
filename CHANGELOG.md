@@ -4,6 +4,30 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-23
+
+The project files explained inside the site, a portrait for everyone in the org chart, and the fixes of a full-site QA round.
+
+### Added
+- A Hebrew explanation for every file and folder of the platform in the project file explorer, and a new walk that follows one commission to the number an analyst sees. The platform pin moves to 2daee75; lessons that described `jobs/*.py`, the floating `setup-cli@main`, the open Jupyter port and the Bronze erasure gap now match the code. The lessons on ranking (`agent_leaderboard` now uses `global_rank`) and on the file manifest (full paths) were updated to the current code.
+- "קבצי הפרויקט" (`/project/files`): an explorer of the pinned platform repository, like VS Code. A tree of every folder and file with search and "learned" marks, the code with line numbers and colours, and an explanation beside it; on a phone, the tree and then a screen with the tabs הסבר and קוד. A trail follows one payment through five files.
+- `course/files/`: the explanations the explorer shows (format in its README). `validate` checks that every path and trail line exists in the pinned platform, and will fail on a file without an explanation once `require_all` is on.
+- Everyone in the org chart has a portrait: 96 more people, generated with FLUX.2 through Runware. All of them are invented.
+
+### Fixed
+- Arena and practice (site QA of 12-22): related lessons show their names instead of ids; English code in quiz answers is no longer mirrored (`df.count()`); feedback on a wrong Python answer no longer talks about SQL; "run" pressed while the engine is still loading now runs once it is ready; the IAM decisions of a cloud exercise are a list that fits beside the editor; the "next exercise" card stays in view on a laptop screen.
+- Home: the "this week" chart counts the account's activity, not only events this device had not sent yet.
+- Home: one mistake reads "טעות אחת".
+- Library: a search opens the first entry of the list, not the first entry that has a logo.
+- The floating "missing here" button is smaller and hugs the screen edge, so it lies on a card's margin and not on its content.
+- Interview room: the role filter shows the whole role name.
+- Practice rounds: the note says the round is saved on the device, not on the phone.
+- Org chart: on a big monitor the chart sits in the middle of the window, and a small one is enlarged to fill it.
+- The browser's back and forward buttons return to where the page was scrolled, in the window and in the side panes.
+- The browser tab and the top bar show the name of a lesson or an exercise, not its id.
+- Switching the arena's language while an exercise is open leaves that exercise for the new language's overview.
+- A table, job, role, meeting or document that does not exist says so, with a button back to its list.
+
 ## [0.14.0] - 2026-12-22
 
 A phone design of its own (ADR 0038). iPad and desktop screens do not change, apart from the CEO on the organisation pages.

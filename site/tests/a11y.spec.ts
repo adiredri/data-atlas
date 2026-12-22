@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { SCHEMES, useLocalFonts, ready } from './helpers';
 
-const PAGES = ['/', '/ui', '/path', '/login', '/nope', '/library', '/term/as-of-join'];
+const PAGES = ['/', '/ui', '/path', '/login', '/nope', '/library', '/term/as-of-join', '/project/files', '/project/files?p=src/commissions_pipeline/transformations/fact_payments.py'];
 
 async function seriousViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

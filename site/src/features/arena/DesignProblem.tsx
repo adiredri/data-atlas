@@ -69,7 +69,7 @@ export function DesignProblem({ id }: { id: string }) {
   const [tick, setTick] = useState(0);
   const load = useAsync(`design:${id}:${tick}`, () => Promise.all([loadDesignCase(id), loadDesignList()]));
   const found = load.status === 'ready' ? load.value[0] : null;
-  useBarTitle(found ? id : undefined);
+  useBarTitle(found?.title_he);
   const retry = () => setTick((n) => n + 1);
   if (load.status === 'loading') return <SkeletonBlock lines={5} className="py-6" onRetry={retry} />;
   if (load.status === 'failed') return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את המקרה" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={retry}>נסה שוב</Button>} />;

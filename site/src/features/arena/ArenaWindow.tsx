@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 import { AppLink, Button, IsoNode, SegmentedControl, SkeletonBlock } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
@@ -58,6 +58,15 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
     };
   }, [listed]);
 
+  const navigate = useNavigate();
+  // an exercise belongs to one language: switching away from it leaves it, for the overview of the new language
+  const setLang = (lang: ListLang) => {
+    const patch: Partial<Filters> = { lang, topic: 'all', module: 'all' };
+    if (!current || lang === filters.lang) return set(patch);
+    const to = filtersToParams({ ...filters, ...patch }).toString();
+    void navigate(`/arena${to ? `?${to}` : ''}`);
+  };
+
   const problems = useMemo(() => all.filter((p) => p.lang === filters.lang), [all, filters.lang]);
   const visible = useMemo(() => applyFilters(problems, filters, progress, names), [problems, filters, progress, names]);
   const topics = useMemo(() => topicCounts(problems), [problems]);
@@ -101,7 +110,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
         <SegmentedControl
           label="שפה"
           value={filters.lang}
-          onValueChange={(v) => set({ lang: v as ListLang, topic: 'all', module: 'all' })}
+          onValueChange={(v) => setLang(v as ListLang)}
           className="sm:w-auto [&_[role=radio]]:px-2"
           items={[
             { value: 'sql', label: 'SQL' },
@@ -278,7 +287,8 @@ export function ArenaOverview({ lang }: { lang: ListLang }) {
         </BoxGrid>
       </MapPanel>
       {next && (
-        <section aria-label="התרגיל הבא" data-fab-avoid className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-bd bg-s1 p-4">
+        // pinned to the foot of the pane, or the map pushes it under the fold on a laptop screen
+        <section aria-label="התרגיל הבא" data-fab-avoid className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-bd bg-s1 p-4 lg:sticky lg:bottom-0 lg:shadow-1">
           <LineBar line={line} />
           <div className="grid min-w-0 flex-1 gap-0.5">
             <p className="m-0 text-sm text-t2">{solved === 0 ? 'התרגיל הראשון' : 'התרגיל הבא'}</p>

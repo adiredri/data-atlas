@@ -4,7 +4,6 @@
 include:
   - src/commissions_pipeline/**/*.py
   - src/commissions_pipeline/contracts/*.yaml
-  - jobs/*.py
   - pipelines/*.py
   - resources/*.yml
   - databricks.yml

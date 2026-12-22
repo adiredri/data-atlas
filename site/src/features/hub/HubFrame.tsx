@@ -1,7 +1,7 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
-import { BarChart3, BookOpen, Database, ExternalLink, GitBranch, LayoutDashboard, ListChecks, Network, Route, Layers, Star } from 'lucide-react';
+import { BarChart3, BookOpen, Database, ExternalLink, GitBranch, LayoutDashboard, ListChecks, Network, Route, Layers, Star, FolderTree } from 'lucide-react';
 import { AppLink, Badge, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn, useDevice, usePhone } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
@@ -47,6 +47,7 @@ function hubMenu(d: HubData | undefined): { items: SideItem[]; href: Map<string,
       icon: <Route />,
       children: [add({ id: 'story', label: 'הסיפור' }, '/hub/story'), add({ id: 'day', label: 'יום בחיי הצינור' }, '/hub/day'), add({ id: 'history', label: 'היסטוריה' }, '/hub/history')],
     },
+    add({ id: 'files', label: 'קבצי הפרויקט', icon: <FolderTree />, tone: 'teal' }, '/project/files'),
     add({ id: 'lineage', label: 'שושלת נתונים', icon: <GitBranch />, tone: 'purple' }, '/hub/lineage'),
     add({ id: 'tables', label: 'טבלאות', icon: <Database />, tone: 'blue', ...(d ? { badge: d.tables.length } : {}) }, '/hub/tables'),
     add({ id: 'jobs', label: 'משימות מתוזמנות', icon: <ListChecks />, tone: 'green', ...(d ? { badge: d.jobs.length } : {}) }, '/hub/jobs'),

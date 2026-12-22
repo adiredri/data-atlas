@@ -7,12 +7,13 @@ import json
 import sys
 from pathlib import Path
 
-from . import anatomy, bidi, claims, code_refs, coverage, interview, link_lessons, org, problems, quizzes, schema_check, terms
+from . import anatomy, bidi, claims, code_refs, coverage, files, interview, link_lessons, org, problems, quizzes, schema_check, terms
 from .common import ERROR, REPO_ROOT, Content
 
 CHECKS = {
     "schema": schema_check.check,
     "anatomy": anatomy.check,
+    "files": files.check,
     "code_refs": code_refs.check,
     "terms": terms.check,
     "quiz": quizzes.check,

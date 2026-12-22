@@ -24,11 +24,11 @@ test('a deep link loads directly (SPA rewrite) and unknown paths show not-found'
 test.describe('desktop', () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
-  test('sidebar shows 13 areas (SQL, Python, Git nested under the path) and navigates without a full reload', async ({ page }) => {
+  test('sidebar shows 14 areas (SQL, Python, Git nested under the path) and navigates without a full reload', async ({ page }) => {
     await page.goto('/');
     await ready(page);
     const nav = page.getByRole('navigation', { name: 'אזורי האתר' });
-    await expect(nav.getByRole('link')).toHaveCount(13);
+    await expect(nav.getByRole('link')).toHaveCount(14);
     await page.evaluate(() => ((window as unknown as { __marker: number }).__marker = 1));
     await nav.getByRole('link', { name: 'SQL' }).click();
     // the SQL academy is now a filter of the path map (round 4): /sql opens /path?t=sql
@@ -36,6 +36,18 @@ test.describe('desktop', () => {
     await expect(page.getByRole('heading', { level: 1, name: /מפת הלמידה/ })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'SQL' })).toHaveAttribute('aria-current', 'page');
     expect(await page.evaluate(() => (window as unknown as { __marker?: number }).__marker)).toBe(1);
+  });
+
+  test('the back button returns to where the page was scrolled', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 500 });
+    await page.goto('/guide');
+    await ready(page);
+    const pane = page.getByLabel('תוכן המדריך');
+    await pane.evaluate((el) => (el.scrollTop = 200));
+    await page.getByRole('navigation', { name: 'אזורי האתר' }).getByRole('link', { name: 'בית' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await page.goBack();
+    await expect.poll(() => pane.evaluate((el) => el.scrollTop)).toBe(200);
   });
 
   test('"/" and Ctrl+K open the command palette; Enter navigates; Esc closes', async ({ page }) => {

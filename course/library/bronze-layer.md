@@ -25,4 +25,4 @@ bronze = (raw.withColumn('_ingested_at', F.current_timestamp())
 
 ## איפה זה בפרויקט
 
-`src/commissions_pipeline/ingestion/bronze_ingest.py` ו-`stream_ingest.py` כותבים ל-Bronze, ו-`jobs/bronze_job.py` הוא נקודת הכניסה של המשימה. ADR 0001 מסביר את בחירת המדליון, ו-ADR 0007 (`docs/adr/0007-string-bronze-and-data-contracts.md`) מסביר למה Bronze שומר טקסט.
+`src/commissions_pipeline/ingestion/bronze_ingest.py` ו-`stream_ingest.py` כותבים ל-Bronze, ו-`commissions_bronze` ב-`pyproject.toml` הוא נקודת הכניסה של המשימה. ADR 0001 מסביר את בחירת המדליון, ו-ADR 0007 (`docs/adr/0007-string-bronze-and-data-contracts.md`) מסביר למה Bronze שומר טקסט.

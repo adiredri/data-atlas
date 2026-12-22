@@ -38,7 +38,7 @@ export default function RolePage({ params }: { params: Params }) {
           );
         }
         const role = org.roles.get(params.id);
-        if (!role) return <NotFound what="את התפקיד" />;
+        if (!role) return <NotFound kind="role" />;
         const division = org.divisionById.get(role.division);
         const holders = org.people.filter((p) => p.role === role.slug);
         return (
@@ -101,7 +101,7 @@ function RolesWindow({ id }: { id?: string | undefined }) {
             />
           ),
           content: !role ? (
-            <NotFound what="את התפקיד" />
+            <NotFound kind="role" />
           ) : (
             <article key={role.slug} className="grid min-w-0 content-start gap-3">
               <PaneHeader

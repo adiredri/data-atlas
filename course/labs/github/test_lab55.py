@@ -192,12 +192,12 @@ jobs:
     assert {"write-all", "floating-ref", "unpinned-third-party", "script-injection", "no-timeout"} <= rules
 
 
-def test_workflow_audit_of_the_platform_pin_names_the_floating_databricks_cli():
+def test_workflow_audit_of_the_platform_pin_finds_no_floating_ref():
     wf = PLATFORM / ".github" / "workflows"
     if not wf.is_dir():
         pytest.skip("platform-src is not checked out")
-    found = audit.audit_workflows(wf)["cd-databricks.yml"]
-    assert any("databricks/setup-cli@main" in f for f in found)
+    for name, findings in audit.audit_workflows(wf).items():
+        assert not [f for f in findings if f.startswith("floating-ref")], name
 
 
 def test_first_party_actions_of_this_repo_use_a_version_tag_not_a_branch():

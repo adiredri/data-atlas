@@ -1,0 +1,398 @@
+# Hebrew explanations for the project file explorer (docs). Format: README.md in this folder.
+entries:
+  docs:
+    summary: התיעוד של הפלטפורמה
+    name: '`docs` קיצור של `documents`, מסמכים.'
+    what: ארכיטקטורה, מילון נתונים, החלטות (`adr/`), מדריכי הפעלה והקמה, תרגילי תקלה והכנה לראיונות.
+    place:
+      text: 'מסביר את מה שהקוד לא אומר: למה, ואיך מתפעלים.'
+    without: הידע היה נשאר אצל מי שכתב את הקוד.
+    question:
+      q: איזה תיעוד הכי חשוב בצוות נתונים?
+      a: משמעות הטבלאות והעמודות, מי הבעלים, מה עושים כשנכשל, ולמה התקבלו ההחלטות.
+  docs/VERSIONING.md:
+    summary: כללי הגרסאות והשחרור
+    name: '`versioning`: ניהול גרסאות.'
+    what: מה נחשב `patch`, `minor` ו-`major` בפלטפורמת נתונים, שתי המאגרים והגרסאות שלהם, ולמה התגים מתחילים ב-`platform-v`.
+    place:
+      text: 'משלים את `CHANGELOG.md`: היומן אומר מה השתנה, והמסמך איך ממספרים.'
+    without: מספרי הגרסה היו שרירותיים, ותג `v` תמים היה מפעיל פריסה ל-`prod`.
+    question:
+      q: מה נחשב שינוי שובר (`breaking change`) בנתונים?
+      a: שינוי או הסרה של עמודה או טבלה שצרכנים קוראים, או של חוזה נתונים. גם שינוי משמעות בלי שינוי שם.
+    links:
+    - to: /term/semantic-versioning
+      label: Semantic Versioning
+  docs/architecture.md:
+    summary: תמונת הארכיטקטורה
+    name: '`architecture`: ארכיטקטורה, המבנה הגדול של המערכת.'
+    what: תרשימי `Mermaid` של הזרימה מהמקורות ל-`Gold`, של תזמור המשימות, של יעד `Azure` ושל ההרצה המקומית, עם הסבר
+      למה `Medallion` ו-`Delta`.
+    place:
+      text: המפה. כדאי לקרוא לפני הקוד.
+    without: היה צריך לשחזר את התמונה מקריאת עשרות קבצים.
+    question:
+      q: ציירו את הזרימה בשישה צעדים.
+      a: מקורות, אזור נחיתה, `Bronze`, `Silver`, `Gold`, ואז תצוגות מאובטחות ודשבורד.
+    links:
+    - to: /hub/architecture
+      label: ארכיטקטורה
+    - to: /term/medallion-architecture
+      label: Medallion
+  docs/erd.md:
+    summary: תרשים הישויות והקשרים
+    name: '`ERD` הוא `Entity Relationship Diagram`, תרשים ישויות וקשרים.'
+    what: תרשים של טבלאות `Silver` והמפתחות ביניהן, ואילו טבלאות `Silver` מזינות כל טבלת `Gold`.
+    place:
+      text: המודל הלוגי. `Delta` לא אוכף מפתחות זרים, ולכן בדיקות האיכות הן ששומרות.
+    without: קשה היה לדעת איך לחבר טבלאות, ו-`join` שגוי מכפיל סכומים.
+    question:
+      q: מה ההבדל בין `fact` ל-`dimension`?
+      a: '`fact` היא אירוע עם מספרים (עסקה, תשלום). `dimension` מתארת מי ומה (סוכן, מוצר).'
+    links:
+    - to: /term/star-schema
+      label: Star Schema
+    - to: /hub/lineage
+      label: שושלת נתונים
+  docs/data_dictionary.md:
+    summary: 'מילון הנתונים: כל טבלה ועמודה'
+    name: '`data dictionary`: מילון נתונים.'
+    what: 'לכל טבלה ב-`Bronze`, `Silver` ו-`Gold`: תיאור, עמודות, טיפוסים והערות, כולל שמות הסכמות בענן ובמחשב.'
+    place:
+      text: הנקודה שבה אנליסט בודק מה כל עמודה אומרת.
+    without: כל צרכן היה מנחש את משמעות העמודות.
+    question:
+      q: איך שומרים על מילון נתונים מעודכן?
+      a: מייצרים אותו מהסכמות ומהחוזים ככל האפשר, ודורשים עדכון באותו `pull request` שמשנה טבלה.
+    links:
+    - to: /term/data-dictionary
+      label: Data Dictionary
+    - to: /hub/tables
+      label: טבלאות
+  docs/daily_operations_he.md:
+    summary: איך המערכת רצה כל יום
+    name: '`daily operations`: תפעול יומי. `he` מסמן שהמסמך בעברית.'
+    what: לוח הזמנים, ארבעת המקורות ומקרי הקצה שלהם, הצינור צעד אחר צעד, פקודות הרצה ו-`backfill`, ומה בודקים כשנכשל.
+    place:
+      text: ה-`runbook` (מדריך תפעול) של המערכת.
+    without: תקלה בלילה הייתה מתחילה בקריאת קוד.
+    question:
+      q: מה חייב להיות ב-`runbook`?
+      a: איך יודעים שנכשל, מה ההשפעה, צעדי אבחון, איך מריצים מחדש בבטחה, ולמי מסלימים.
+    links:
+    - to: /term/runbook
+      label: Runbook
+    - to: /hub/day
+      label: יום בחיי הצינור
+  docs/setup_databricks_free_edition.md:
+    summary: מדריך הקמה ב-`Databricks` חינמי
+    name: '`setup`: הקמה ראשונית. `Free Edition` היא הגרסה החינמית של `Databricks`.'
+    what: פתיחת חשבון, טוקן, שמירת סודות ב-`GitHub`, פריסה, הגרסה ההצהרתית, דשבורד ותקלות נפוצות.
+    place:
+      text: המסלול מהמאגר לסביבה רצה בענן.
+    without: ההקמה הייתה ניסוי וטעייה, ובעיקר שלב הסודות.
+    question:
+      q: מה המגבלה העיקרית של `Free Edition` לעומת סביבה בתשלום?
+      a: '`serverless` בלבד, עם מכסות שימוש ובלי `SLA`. מתאים ללמידה ולא לייצור (ADR 0004).'
+  docs/vscode_he.md:
+    summary: איך לומדים את הפרויקט ב-`VS Code`
+    name: '`vscode` ו-`he`: מדריך `VS Code` בעברית.'
+    what: פתיחה ראשונה, סביבה וירטואלית, משימות, נקודות עצירה, `Spark` ב-`Windows` וסדר קריאה מומלץ.
+    place:
+      text: נקודת ההתחלה למי שלומד את הקוד במחשב.
+    without: קל ללכת לאיבוד בין עשרות קבצים.
+    question:
+      q: באיזה סדר כדאי לקרוא פרויקט נתונים חדש?
+      a: הגדרות וחוזים, מקורות, קליטה, ניקוי, סיכומים, תזמור, ולבסוף בדיקות כדי להבין מקרי קצה.
+  docs/failure_drills_he.md:
+    summary: תרגילי תקלה מעשיים
+    name: '`failure drills`: תרגולי כשל, כמו תרגיל כיבוי אש.'
+    what: שוברים בכוונה את הצינור במחשב (מקור חסר, מסירה חצי כתובה, קובץ פגום, עמודה חסרה ועוד), מנחשים, מאבחנים
+      ומתקנים.
+    place:
+      text: תרגול של התפעול, מקומי ובלי עלות.
+    without: הפעם הראשונה שתראו תקלה הייתה בזמן אמת.
+    question:
+      q: ריצה נכשלה ב-`Silver`. מאיפה מתחילים?
+      a: 'מיומן בדיקות האיכות: איזו בדיקה וכמה שורות. אחר כך ההסגר ו-`_source_file` כדי לאתר את הקובץ.'
+  docs/scaling_100x_he.md:
+    summary: מה משתנה עם פי 100 נתונים
+    name: '`scaling`: התאמה לגדילה. `100x` הוא פי מאה.'
+    what: מה יחזיק כמו שהוא, מה יישבר ובאיזה סדר, ואיך עונים על שאלה כזו בראיון.
+    place:
+      text: מבט קדימה על אותה ארכיטקטורה.
+    without: היה קשה להסביר אילו פשטויות בקוד הן בחירה ואילו מגבלה.
+    question:
+      q: מה יישבר ראשון כאן ב-פי 100?
+      a: בניית `Gold` מחדש בכל ריצה, כי היא גדלה עם כל ההיסטוריה ולא עם היום החדש.
+    links:
+    - to: /term/system-design
+      label: System Design
+  docs/interview_prep_he.md:
+    summary: הכנה לראיונות על בסיס הפרויקט
+    name: '`interview prep`: הכנה לראיון.'
+    what: הצגה של שתי דקות, שאלות לרמות שונות, סיפורים בפורמט `STAR`, מגבלות ידועות ומילון מונחים.
+    place:
+      text: הופך את הקוד וההחלטות לתשובות.
+    without: היה פער בין לבנות מערכת לבין לדעת להסביר אותה.
+    question:
+      q: הציגו את הפרויקט במשפט אחד.
+      a: '`lakehouse` לעמלות סוכני ביטוח: ארבעה מקורות, שכבות `Medallion`, איכות נתונים, והתאמה בין מה שחושב למה
+        ששולם.'
+  docs/adr:
+    summary: יומן ההחלטות הארכיטקטוניות
+    name: '`ADR` הוא `Architecture Decision Record`, רשומה של החלטה ארכיטקטונית.'
+    what: 'קובץ לכל החלטה: הקשר, אפשרויות שנשקלו, מה נבחר ומה המחיר. המספרים 0015 עד 0039 נמצאים במאגר האתר.'
+    place:
+      text: ה"למה" מאחורי הקוד.
+    without: כעבור שנה איש לא היה זוכר למה נבחר כך, ומישהו היה "מתקן" בחזרה.
+    question:
+      q: מתי כותבים `ADR`?
+      a: כשההחלטה קשה להפיכה, יש חלופות סבירות, ומישהו עתיד לשאול למה.
+    links:
+    - to: /term/adr
+      label: ADR
+    - to: /hub/adrs
+      label: החלטות
+  docs/adr/README.md:
+    summary: תוכן העניינים של ההחלטות
+    name: '`read me` של תיקיית ההחלטות.'
+    what: מה זה `ADR`, טבלה של כל ההחלטות עם סטטוס, והמספר הפנוי הבא.
+    place:
+      text: האינדקס לתיקייה.
+    without: היו פותחים קובץ אחר קובץ, ושני אנשים היו לוקחים אותו מספר.
+    question:
+      q: למה לא עורכים `ADR` אחרי שאושר?
+      a: ההיסטוריה של ההחלטות חשובה. החלטה חדשה מקבלת קובץ חדש שמחליף (`supersedes`) את הישן.
+    links:
+    - to: /hub/adrs
+      label: החלטות
+  docs/adr/template.md:
+    summary: תבנית להחלטה חדשה
+    name: '`template`: תבנית.'
+    what: 'השלד: סטטוס, תאריך, הקשר, אפשרויות, החלטה והשלכות.'
+    place:
+      text: מעתיקים אותו כשכותבים `ADR` חדש.
+    without: כל החלטה הייתה נכתבת אחרת, ולעיתים בלי החלופות והמחיר.
+    question:
+      q: איזה חלק ב-`ADR` הכי נוטים לדלג עליו, ולמה הוא חשוב?
+      a: ההשלכות השליליות. בלעדיהן לא יודעים מתי לשקול את ההחלטה מחדש.
+    links:
+    - to: /term/adr
+      label: ADR
+  docs/adr/0001-medallion-architecture-on-delta.md:
+    summary: ההחלטה על `Bronze`, `Silver`, `Gold`
+    name: 'המספר הוא סדר ההחלטות, והשם אומר את תוכנה: ארכיטקטורת `Medallion` על `Delta Lake`.'
+    what: 'נשקלו טרנספורמציה אחת ישירה, מחסן נתונים קלאסי, ו-`Medallion`. נבחרה השלישית: היסטוריה גולמית זולה, ואפשר
+      לבנות מחדש.'
+    place:
+      text: ההחלטה שקובעת את מבנה כל הפרויקט.
+    without: לא היה ברור למה הנתונים נשמרים שלוש פעמים.
+    question:
+      q: מה המחיר של `Medallion`?
+      a: שלושה עותקים ועוד עיבוד. מקובל כי אחסון הוא החלק הזול, והרווח הוא יכולת שחזור וביקורת.
+    links:
+    - to: /term/medallion-architecture
+      label: Medallion
+    - to: /term/delta-lake
+      label: Delta Lake
+  docs/adr/0002-custom-dq-framework.md:
+    summary: למה נבנתה בדיקת איכות משלנו
+    name: '`custom DQ framework`: מסגרת איכות נתונים בהתאמה אישית.'
+    what: נשקלו `Great Expectations`, `Soda` ו-`expectations` של `Lakeflow`. נבחרו כ-100 שורות `Python` שרצות בכל
+      מקום ונבדקות ביחידה.
+    place:
+      text: מסביר את `dq/expectations.py`.
+    without: מראיין היה שואל למה לא כלי מוכר, ולא הייתה תשובה כתובה.
+    question:
+      q: מתי הייתם עוברים לכלי מוכר?
+      a: כשיש הרבה בדיקות וצוותים, וצריך פרופילים, תיעוד וזיהוי חריגות. כאן כל בדיקה היא גם `count` נפרד.
+    links:
+    - to: /term/great-expectations
+      label: Great Expectations
+  docs/adr/0003-quarantine-with-failure-tolerance.md:
+    summary: הסגר לשורות רעות, וסף לעצירה
+    name: '`quarantine` הוא הסגר, `failure tolerance` הוא שיעור הכשל המותר.'
+    what: 'שורות פגומות עוברות לטבלת הסגר. הריצה נכשלת רק מעל 2%. נדחו: מחיקה שקטה, תיקון אוטומטי ועצירה על כל שורה.'
+    place:
+      text: קובע את ההתנהגות של `Silver` מול נתונים פגומים.
+    without: כסף היה נעלם בשקט, או ששורה אחת הייתה עוצרת את כל התשלומים.
+    question:
+      q: למה לא לתקן לבד סימן הפוך בסכום?
+      a: שינוי נתון כספי בלי אישור בעל המקור הוא לא החלטה של הצינור.
+    links:
+    - to: /term/quarantine
+      label: Quarantine
+  docs/adr/0004-databricks-free-edition-as-first-cloud-target.md:
+    summary: למה `Databricks Free Edition`
+    name: 'השם מתאר את ההחלטה: הגרסה החינמית כיעד הענן הראשון.'
+    what: '`Azure` עולה כסף. נבחר `Free Edition`, עם התאמה ל-`serverless` ול-`Unity Catalog`, ו-`Terraform` נשאר
+      כמסלול מתועד.'
+    place:
+      text: מסביר למה המשימות רצות כ-`wheel` על `serverless`.
+    without: לא היה ברור למה יש קוד `Terraform` שלא מופעל.
+    question:
+      q: מה זה `serverless`?
+      a: 'מחשוב שהספק מנהל: לא מקימים אשכול, משלמים (או נספרים במכסה) לפי שימוש.'
+    links:
+    - to: /term/serverless
+      label: Serverless
+  docs/adr/0005-databricks-ci-auth.md:
+    summary: איך ה-`CI/CD` מזדהה מול `Databricks`
+    name: '`CI auth`: הזדהות (`authentication`) של התהליך האוטומטי.'
+    what: ב-`dev` טוקן אישי בסביבת `GitHub`, ל-90 יום. ב-`prod` המשימות רצות כ-`service principal`, ובסביבה בתשלום
+      עוברים ל-`OIDC`.
+    place:
+      text: הבסיס לאבטחת הפריסה.
+    without: הטוקן האישי היה נראה כמו ברירת מחדל ולא כפשרה מודעת.
+    question:
+      q: מה זה `service principal`?
+      a: זהות של תוכנה ולא של אדם. לא נעלמת כשעובד עוזב ומקבלת רק את ההרשאות שהיא צריכה.
+    links:
+    - to: /term/service-principal
+      label: Service Principal
+  docs/adr/0006-incremental-ingestion-and-idempotency.md:
+    summary: קליטה אינקרמנטלית והרצה חוזרת
+    name: '`incremental` הוא רק מה שחדש, `idempotency` היא תוצאה זהה גם בהרצה חוזרת.'
+    what: רשימת קבצים שנקלטו ב-`Bronze`, `watermark` ו-`MERGE` ב-`Silver`, ו-`Gold` נבנית מחדש. `--full-refresh`
+      לבנייה מלאה.
+    place:
+      text: מסביר את `bronze_ingest.py` ואת `_incremental.py`.
+    without: הרצה חוזרת אחרי תקלה הייתה מכפילה עמלות.
+    question:
+      q: מה זה `watermark`?
+      a: סימון "עד לאן כבר עיבדנו". כאן זמן הקליטה המאוחר ביותר שכבר נמצא ב-`Silver`.
+    links:
+    - to: /term/idempotency
+      label: Idempotency
+    - to: /term/watermark
+      label: Watermark
+  docs/adr/0007-string-bronze-and-data-contracts.md:
+    summary: '`Bronze` כטקסט, וחוזי נתונים'
+    name: '`string bronze`: בשכבה הראשונה הכול מחרוזות. `data contracts`: חוזי נתונים.'
+    what: ניחוש טיפוסים משתנה עם הנתונים. לכן `Bronze` שומר טקסט, ו-`Silver` ממיר לפי חוזה `YAML` לכל מקור.
+    place:
+      text: הבסיס לתיקיית `contracts/`.
+    without: ריצה הייתה נשברת כשקובץ אחד "נראה" כמו טיפוס אחר.
+    question:
+      q: מה קורה לערך שאי אפשר להמיר?
+      a: הוא הופך ל-`NULL` ונכשל בבדיקת `not_null`, ולכן לא עובר בשקט.
+    links:
+    - to: /term/data-contract
+      label: Data Contract
+    - to: /term/schema-drift
+      label: Schema Drift
+  docs/adr/0008-late-arriving-data.md:
+    summary: נתון מאוחר הוא התאמה ולא שכתוב
+    name: '`late arriving data`: נתונים שמגיעים באיחור.'
+    what: עסקה מאוחרת נשארת בתקופה האמיתית שלה, נרשם `landed_month`, והסכום משולם כהתאמה בהמשך.
+    place:
+      text: מסביר את `late_adjustments` ואת הסטטוס `LATE_ARRIVAL`.
+    without: או שההיסטוריה הייתה מסולפת, או שדוחות שכבר שולמו היו משתנים.
+    question:
+      q: מה ההבדל בין `event time` ל-`processing time`?
+      a: זמן האירוע בעולם לעומת הזמן שבו המערכת קיבלה אותו. כאן `transaction_date` מול `landed_month`.
+    links:
+    - to: /term/late-arriving-data
+      label: Late Arriving Data
+  docs/adr/0009-jobs-vs-lakeflow-declarative-pipelines.md:
+    summary: משימה ידנית מול צינור הצהרתי
+    name: '`jobs vs Lakeflow`: משימות שכתבנו, מול `Lakeflow Declarative Pipelines`.'
+    what: המשימה היא המסלול הראשי (נבדקת מקומית), והצינור ההצהרתי מפרסם לסכמה נפרדת להשוואה, עם אותה לוגיקה.
+    place:
+      text: מסביר למה יש שתי מימושים.
+    without: זה היה נראה ככפילות מיותרת.
+    question:
+      q: מה ההבדל בין הצהרתי לאימפרטיבי?
+      a: בהצהרתי אומרים איזו טבלה רוצים, והמנוע מחליט איך. באימפרטיבי כותבים את הצעדים.
+    links:
+    - to: /term/declarative-pipelines
+      label: Declarative Pipeline
+  docs/adr/0010-governance-serving-views.md:
+    summary: הגנת מידע אישי בתצוגות
+    name: '`governance serving views`: תצוגות הגשה עם ממשל נתונים.'
+    what: 'תצוגות נוצרות מהחוזים: עמודות `PII` ממוסכות ומנהלי סוכנויות רואים רק את שלהם. נדחו מסננים על הטבלאות
+      עצמן, כי הם פוגעים ב-`MERGE`.'
+    place:
+      text: מסביר את `governance/policies.py`.
+    without: כל אנליסט היה רואה שמות, מיילים ומספרי רישיון.
+    question:
+      q: מה הסיכון בהגנה באמצעות `views`?
+      a: היא עובדת רק אם אין הרשאה לטבלאות שמתחת. ההרשאות הן חלק מהפתרון.
+    links:
+    - to: /term/pii
+      label: PII
+    - to: /term/row-level-security
+      label: RLS
+  docs/adr/0011-runtime-provided-dependencies.md:
+    summary: בלי גרסת מינימום לספריות של ה-runtime
+    name: '`runtime provided`: ספריות שסביבת ההרצה כבר מספקת.'
+    what: פריסה נכשלה כי `pip` שדרג את `numpy` לבד ושבר את `pandas`. לכן אין חסם תחתון, ויש `dynamic_version` נגד
+      `cache`.
+    place:
+      text: מסביר שורות ב-`pyproject.toml` וב-`databricks.yml`.
+    without: מישהו היה "מסדר" את הגרסאות ושובר את הפריסה.
+    question:
+      q: מה זה התנגשות תלויות (`dependency conflict`)?
+      a: שתי ספריות צריכות גרסאות שלא מתיישבות. כאן ספרייה מקומפלת מול גרסה ישנה נפלה אחרי שדרוג.
+  docs/adr/0012-multi-source-ingestion.md:
+    summary: ארבעה מקורות, ארבע שיטות מסירה
+    name: '`multi source ingestion`: קליטה מכמה מקורות.'
+    what: '`CSV` יומי, אירועי `JSON`, `CDC` ושערי מטבע. לכל סגנון דפוס משלו, סימון `_SUCCESS`, ושכבת חוזים אחת מעל
+      הכול.'
+    place:
+      text: הבסיס ל-`sources/`, `ingestion/` והמודולים של `Silver`.
+    without: קולט כללי אחד היה נופל על שורה פגומה או שדה חדש.
+    question:
+      q: מה זה `at-least-once`?
+      a: המקור מבטיח למסור לפחות פעם אחת, ולכן ייתכנו כפילויות. הצרכן אחראי להסיר אותן.
+    links:
+    - to: /term/at-least-once-delivery
+      label: At-least-once
+    - to: /term/cdc
+      label: CDC
+  docs/adr/0013-orchestration-and-scheduling.md:
+    summary: תזמור ותזמון בשעון ישראל
+    name: '`orchestration` הוא תזמור משימות, `scheduling` הוא לוח זמנים.'
+    what: חיישן הגעה, משימת תנאי, קליטה במקביל, תזמון ב-`Asia/Jerusalem` ו-`backfill`. נדחו `Airflow` וטריגר הגעת
+      קובץ.
+    place:
+      text: מסביר את `resources/commissions_job.yml`.
+    without: לא היה ברור למה הריצה ב-20:00 ומה קורה כשמקור מאחר.
+    question:
+      q: למה לתזמן באזור זמן ולא ב-`UTC`?
+      a: כדי ששעון קיץ לא יזיז את הריצה בשעה מבחינת העסק.
+    links:
+    - to: /term/orchestration
+      label: Orchestration
+    - to: /term/dag
+      label: DAG
+  docs/adr/0014-fx-rates-failover.md:
+    summary: שני ספקי שערי מטבע
+    name: '`FX` הוא `foreign exchange`, מטבע חוץ. `failover` הוא מעבר לגיבוי.'
+    what: קובץ ספק ראשי ו-`API` של הבנק האירופי כגיבוי, `as-of join`, ועצירה אם השער ישן מ-5 ימים.
+    place:
+      text: מסביר את `fx_rates.py` ואת `fx_rates_daily.py`.
+    without: תקלה אצל ספק אחד הייתה עוצרת את העסק, או מתמחרת בשער ישן בלי שאיש יודע.
+    question:
+      q: מה זה `as-of join`?
+      a: לכל שורה לוקחים את הערך האחרון שהיה ידוע עד התאריך שלה.
+    links:
+    - to: /term/as-of-join
+      label: As-of join
+  docs/adr/0040-erasure-in-bronze.md:
+    summary: מחיקת מידע אישי גם ב-`Bronze`
+    name: '`erasure`: מחיקה לפי "הזכות להישכח". המספר קופץ ל-0040 כי המספור משותף עם מאגר האתר.'
+    what: משחירים מייל וטלפון בשורה הגולמית של סוכן שנמחק, ואז מוחקים את הקבצים הישנים עם `VACUUM`. נשקלו גם `crypto-shredding`
+      ומחיקת שורות.
+    place:
+      text: מסביר את `governance/erasure.py`, וסוגר פער מ-ADR 0012.
+    without: המידע האישי היה נשאר ב-`Bronze` ובהיסטוריית `Delta` אחרי בקשת מחיקה.
+    question:
+      q: למה `DELETE` לבד לא מוחק ב-`Delta`?
+      a: הקבצים הישנים נשמרים לטובת `time travel`. רק `VACUUM` אחרי תקופת השמירה מוחק אותם פיזית.
+    links:
+    - to: /term/gdpr
+      label: GDPR
+    - to: /term/optimize-vacuum
+      label: VACUUM

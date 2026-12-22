@@ -216,6 +216,8 @@ function WeekCard({ now }: { now: Date }) {
   );
 }
 
+const mistakeCount = (n: number) => (n === 1 ? 'טעות אחת' : `${n} טעויות`);
+
 function WeakCard() {
   const data = useProgressData();
   const spots = useMemo(() => topWeakSpots(data.weak, 3), [data.weak]);
@@ -232,7 +234,7 @@ function WeakCard() {
               <b className="min-w-0 flex-1 truncate font-semibold">
                 <IsoNode>{names.get(s.term)?.en ?? (s.term || s.skill)}</IsoNode>
               </b>
-              <span className="shrink-0 text-sm text-t2">{s.wrong_count + s.lapse_count + s.hint_count} טעויות</span>
+              <span className="shrink-0 text-sm text-t2">{mistakeCount(s.wrong_count + s.lapse_count + s.hint_count)}</span>
             </li>
           ))}
         </ul>
