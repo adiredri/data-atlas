@@ -741,8 +741,8 @@ entries:
   src/commissions_pipeline/aggregations/agent_leaderboard.py:
     summary: דירוג הסוכנים לפי 12 חודשים
     name: '`leaderboard`: לוח מובילים.'
-    what: סכום נטו ב-12 החודשים האחרונים ודירוג כללי ובתוך הסוכנות. הדירוג הכללי מחושב בפרוסות, כדי לא להעביר את
-      כל הנתונים למחשב אחד.
+    what: ברוטו, נטו וביטולים לכל סוכן ב-12 החודשים האחרונים, ודירוג כלל-חברתי לפי הנטו. הדירוג מחושב בפרוסות, כדי
+      לא להעביר את כל הנתונים למחשב אחד.
     place:
       text: '`gold.agent_commission_summary` ל-`gold.agent_leaderboard`.'
     without: לא הייתה תמונה של הביצועים היחסיים.
