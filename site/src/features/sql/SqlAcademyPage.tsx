@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Check, Code2, Database, FileCode2, Play, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, EmptyState, IconEnter, IconExpand, IsoNode, Page, ProgressRing, SkeletonBlock, useMediaQuery } from '@/ui';
+import { AppLink, Button, EmptyState, IconEnter, IconExpand, IsoNode, Page, ProgressRing, SkeletonBlock, useMediaQuery, usePhone } from '@/ui';
 import { Navigate } from 'react-router';
 import { cn } from '@/ui/cn';
+import { AcademyPhone } from './AcademyPhone';
 import { useProgress as useLessonProgress } from '../lesson/progress';
 import { loadModules, loadSqlProblems, type ModuleDoc } from '../arena/content';
 import { useAsync } from '../arena/useAsync';
@@ -62,6 +63,7 @@ export function Academy({ config }: { config: AcademyConfig }) {
   const [tick, setTick] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
   const wide = useMediaQuery(MASTER_DETAIL);
+  const phone = usePhone();
   const data = useAsync(`academy:${config.id}:${tick}`, () => loadAcademy(config));
   const progress = useProgress();
   const lessons = useLessonProgress();
@@ -105,6 +107,19 @@ export function Academy({ config }: { config: AcademyConfig }) {
     progress,
     lessons: lessons.lessons,
   } satisfies RowData;
+  if (phone)
+    return (
+      <AcademyPhone
+        config={config}
+        chapters={chapters.map((c) => ({ id: c.m.id, title: shortTitle(c.m.title_he), done: c.done, total: c.total }))}
+        done={doneLessons}
+        total={allLessons.length}
+        exercises={problems.length}
+        solved={totalSolved}
+        nextLesson={nextLesson?.id ?? null}
+        Icon={Icon}
+      />
+    );
   // from 1024px the academies live inside the path (round 5, W2): the same topic, in the path's filter bar
   if (wide) return <Navigate to={`/path?t=${config.id}`} replace />;
 

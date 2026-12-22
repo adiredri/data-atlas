@@ -18,6 +18,7 @@ import {
   cn,
   useDevice,
   useMediaQuery,
+  usePhone,
 } from '@/ui';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import { lineOfModule } from './trackMap';
@@ -34,6 +35,9 @@ import { Quiz } from './Quiz';
 import { lessonStation, splitTitle } from './LessonParts';
 import { DoneToggle, LessonDone } from './LessonDone';
 import { progress, statusOf, useProgress } from './progress';
+import { STAGES } from './curriculum';
+import { LessonPhone } from './phone/LessonPhone';
+import { placeOf } from './phone/place';
 import { WIDGETS } from './widgets';
 import { NoteTools } from '@/features/progress/NoteTools';
 import { LessonDiscussion } from '@/features/social/ProblemSocial';
@@ -104,7 +108,9 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
   const near = neighbours(inSeq ? seq : (chapterDoc?.lesson_index ?? []), lesson.id);
   const { prev, next } = near;
   const Widget = lesson.widget ? WIDGETS[lesson.widget] : undefined;
-  const [part, setPart] = usePart(lesson, Math.min(st?.reached ?? 1, lesson.sections.length));
+  const phone = usePhone();
+  // a phone opens the lesson on the part it was left on; wider screens on the furthest part reached
+  const [part, setPart] = usePart(lesson, Math.min((phone && placeOf(lesson.id)?.part) || (st?.reached ?? 1), lesson.sections.length));
   const section = lesson.sections[part - 1]!;
   const last = part === lesson.sections.length;
   const desktop = useDevice() === 'desktop';
@@ -308,6 +314,26 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
       )}
     </div>
   );
+
+  if (phone) {
+    return (
+      <LessonPhone
+        lesson={lesson}
+        part={part}
+        onPart={setPart}
+        body={body(section)}
+        stage={STAGES.find((x) => x.id === chapterDoc?.stage)?.he}
+        completed={Boolean(st?.completed)}
+        beginner={beginner}
+        levelSwitch={levelSwitch}
+        title={shortTitle(lesson.title_he)}
+        prev={prev}
+        next={next}
+        chapter={chapterDoc?.lesson_index ?? []}
+        chapterTitle={chapterDoc?.title_he}
+      />
+    );
+  }
 
   if (desktop) {
     const chapterItems: RailItem[] = (chapterDoc?.lesson_index ?? []).map((l, i) => {

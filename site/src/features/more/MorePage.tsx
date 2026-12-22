@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { BookOpenText, Boxes, BriefcaseBusiness, CalendarDays, ChartNoAxesColumn, ChevronLeft, CircleHelp, Database, FileCode2, FileText, GitBranch, Mic, Network, NotebookPen, RefreshCw, Settings, Table2, Users } from 'lucide-react';
-import { AppLink, Avatar, LargeTitle, SearchButton } from '@/ui';
+import { AppLink, Avatar, PhoneTopRow, SearchButton } from '@/ui';
 import { avatarUrl } from '@/platform/profile';
 import { useAuth } from '@/platform/auth/store';
 
@@ -48,18 +48,20 @@ const PERSONAL: Tile[] = [
 export default function MorePage() {
   const auth = useAuth();
   const name = auth.profile?.display_name || auth.profile?.username;
+  const signedIn = auth.status === 'authed';
   return (
     <div className="grid gap-3">
-      <LargeTitle title="עוד" end={<SearchButton />} />
-      <h1 className="sr-only max-lg:hidden">עוד</h1>
-      <AppLink to={auth.status === 'authed' ? '/me' : '/login'} className="flex min-h-touch items-center gap-3 rounded-lg border border-bd bg-s1 p-3 text-t1 no-underline">
-        <Avatar name={name ?? 'אורח'} src={avatarUrl(auth.profile?.avatar_path)} />
-        <span className="grid min-w-0 flex-1">
-          <span className="truncate text-md font-semibold">{name ?? 'התחברות או הרשמה'}</span>
-          <span className="text-sm text-t2">{name ? 'הפרופיל שלי' : 'כדי לשמור את ההתקדמות בכל מכשיר'}</span>
-        </span>
-        <ChevronLeft aria-hidden="true" className="size-4.5 text-t3" />
-      </AppLink>
+      <h1 className="sr-only">עוד</h1>
+      <PhoneTopRow>
+        <AppLink to={signedIn ? '/me' : '/login'} className="flex min-h-touch min-w-0 flex-1 items-center gap-3 text-t1 no-underline">
+          <Avatar name={name ?? 'אורח'} src={avatarUrl(auth.profile?.avatar_path)} />
+          <span className="grid min-w-0">
+            <span className="truncate text-md font-semibold">{name ?? 'התחברות או הרשמה'}</span>
+            <span className="truncate text-sm text-t2">{signedIn ? 'החשבון וההגדרות' : 'כדי לשמור את ההתקדמות בכל מכשיר'}</span>
+          </span>
+        </AppLink>
+        <SearchButton />
+      </PhoneTopRow>
       {GROUPS.map((g) => (
         <section key={g.title} aria-label={g.title} className="grid gap-2">
           <h2 className="m-0 text-sm font-semibold text-t2">{g.title}</h2>
