@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { CircleHelp, Footprints, Users } from 'lucide-react';
-import { AppLink, Page, PageHeader, PhoneNavBar, useDevice } from '@/ui';
+import { AppLink, Page, PageHeader, PhoneNavBar, useDevice, usePhone } from '@/ui';
+import { GuidePhone } from './GuidePhone';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { CardRow, IconCard } from '@/ui/IconCard';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
@@ -23,6 +24,7 @@ const NESTED = new Set(GUIDE.filter((g) => AREA_BY_ID.get(g.id)?.parent).map((g)
 
 export default function GuidePage() {
   const split = useDevice() !== 'phone';
+  const phone = usePhone();
   const root = useRef<HTMLDivElement>(null);
   const items: SideItem[] = [
     { id: 'first-steps', label: 'ארבעה צעדים ראשונים', icon: <Footprints /> },
@@ -34,6 +36,7 @@ export default function GuidePage() {
       return { id: `area-${g.id}`, label: g.title, icon: look(g.id), ...(kids.length > 0 ? { children: kids } : {}) };
     }),
   ];
+  if (phone) return <GuidePhone first={FIRST_STEPS} look={look} />;
   const body = (
     <div className="grid min-w-0 content-start gap-3">
       <Panel as="section" title="ארבעה צעדים ראשונים" icon={<Footprints />} spy="first-steps" id="first-steps">

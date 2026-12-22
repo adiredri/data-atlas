@@ -25,14 +25,15 @@ for (const width of [1280, 1440]) {
   });
 }
 
-test('on a phone the lesson bar ends above the tab bar', async ({ page }) => {
+test('on a phone the lesson bar stands at the bottom, in place of the tab bar', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(LESSON);
   const bar = page.locator('nav[aria-label="ניווט בין חלקי השיעור"]');
   await expect(bar).toBeVisible();
   const nav = await boxOf(page, 'nav[aria-label="ניווט בין חלקי השיעור"]');
-  const pill = await boxOf(page, '[data-chrome="tabbar"] > *');
-  expect(nav.y + nav.height).toBeLessThanOrEqual(pill.y + 1);
+  await expect(page.locator('[data-chrome="tabbar"]')).toBeHidden();
+  expect(nav.y + nav.height).toBeGreaterThan(844 - 24);
+  expect(nav.y + nav.height).toBeLessThanOrEqual(844);
 });
 
 test('opening a lesson on a desktop does not shift the page', async ({ page }) => {

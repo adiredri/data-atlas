@@ -174,3 +174,9 @@
 .atlas-prose.side-note > * + * {
   margin-block-start: calc(var(--spacing) * 2);
 }
+
+/* a lesson on a phone reads at 16px (ADR 0038); the callouts and code keep their own sizes */
+.lesson-phone .atlas-prose {
+  font-size: var(--text-prose);
+  line-height: 1.65;
+}
