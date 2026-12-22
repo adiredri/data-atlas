@@ -84,7 +84,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
   const order = useMemo(() => visibleOrder(kids, expanded, filter?.show ?? null), [kids, expanded, filter]);
   const person = selected ? org.personById.get(selected) : undefined;
   const chart = view === 'chart';
-  const { setBox, setContent, sizerStyle, contentStyle, ready, scale, zoomIn, zoomOut, actualSize, fit, onKeyDown, reveal, keepInPlace } = usePanZoom({ enabled: chart, minAuto: win ? MIN_FIT_WIN : MIN_FIT, resetKey: `${view}:${[...divisions].sort().join()}` });
+  const { setBox, setContent, sizerStyle, contentStyle, ready, layout, scale, zoomIn, zoomOut, actualSize, fit, onKeyDown, reveal, keepInPlace } = usePanZoom({ enabled: chart, minAuto: win ? MIN_FIT_WIN : MIN_FIT, resetKey: `${view}:${[...divisions].sort().join()}` });
   const scroller = useRef<HTMLDivElement | null>(null);
   const boxRef = useCallback(
     (el: HTMLDivElement | null) => {
@@ -107,11 +107,28 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
     setOpen(defaultExpanded(kids, box > 0 && widest(3) * CARD_SLOT <= box * 1.15 ? 2 : 1));
   }, [kids, win]);
   // the view opens, or the chosen person or departments change: bring that card (or the top person) to the middle
+  const top = selected ?? order[0] ?? '';
+  const centring = useRef(true);
   useEffect(() => {
-    if (ready) reveal(selected ?? order[0] ?? '', true);
+    centring.current = true;
+    if (ready) reveal(top, true);
     // not on every open or close of a branch
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected, divisions, ready, reveal]);
+  }, [selected, divisions, view, ready, reveal]);
+  // the new chart is measured a moment later: keep the card in the middle until the reader moves, zooms or opens something
+  useEffect(() => {
+    if (ready && centring.current) reveal(top, true);
+  }, [layout, ready, reveal, top]);
+  useEffect(() => {
+    const box = scroller.current;
+    if (!box) return;
+    const stop = () => {
+      centring.current = false;
+    };
+    const on = ['wheel', 'pointerdown', 'touchstart', 'keydown'] as const;
+    on.forEach((n) => box.addEventListener(n, stop, { passive: true }));
+    return () => on.forEach((n) => box.removeEventListener(n, stop));
+  }, [ready, view]);
 
   const toggleDivision = (id: string) =>
     setDivisions((cur) => {
@@ -120,6 +137,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
       return next;
     });
   const toggleOpen = (id: string) => {
+    centring.current = false;
     keepInPlace(id);
     setOpen((cur) => {
       const next = new Set(cur);
@@ -143,8 +161,9 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
         <p className="p-4 text-sm text-t2">אף אחד לא מתאים לסינון. נסו להסיר אגף או לשנות את החיפוש.</p>
       ) : (
         // one markup for both chart layouts: the sizer takes the room of the scaled chart, the chart inside is scaled
-        <div style={sizerStyle} className={cn(chart && 'relative mx-auto')}>
-          <div ref={setContent} style={contentStyle} className={chart ? 'w-max' : 'min-w-0'}>
+        // no transition: the reduced-motion rule gives every element a 0.01ms one, and a size read in the same frame would be the old one
+        <div style={sizerStyle} className={cn(chart && 'relative mx-auto transition-none')}>
+          <div ref={setContent} style={contentStyle} className={chart ? 'w-max transition-none' : 'min-w-0'}>
             <OrgTree
               layout={view === 'chart' ? 'chart' : 'list'}
               kidsOf={kids}
