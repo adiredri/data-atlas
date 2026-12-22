@@ -371,6 +371,7 @@
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 96rem; /* lesson details panel (X4); no other page uses it yet */
+  --breakpoint-3xl: 137.5rem; /* 2200px: a big monitor, where the root font also steps up (org chart) */
 
   --blur-*: initial;
   --blur-glass: 20px;

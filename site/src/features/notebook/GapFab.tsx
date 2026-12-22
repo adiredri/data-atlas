@@ -3,8 +3,10 @@ import { NotebookPen } from 'lucide-react';
 import { cn } from '@/ui';
 import { defaultFabPos, nudgeFab, placeFab, saveFabPos, snapFab, useSavedFabPos, type FabBounds, type FabPos } from '@/features/prefs/fabPosition';
 
-/** the space kept between the button and anything else */
+/** the space kept between the button and the bars above and below it */
 const GUTTER = 12;
+/** the space between the button and a side edge: small, so that the button stays inside the page's own side margin and covers no card */
+const EDGE = 2;
 /** a press that moves less than this is a click, not a drag */
 const SLOP = 6;
 
@@ -29,7 +31,7 @@ const BAR_ZONE = 96;
 function readBounds(): FabBounds {
   const vw = document.documentElement.clientWidth;
   const vh = window.innerHeight;
-  const b: FabBounds = { left: GUTTER, top: GUTTER, right: vw - GUTTER, bottom: vh - GUTTER };
+  const b: FabBounds = { left: EDGE, top: GUTTER, right: vw - EDGE, bottom: vh - GUTTER };
   const safe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-bottom')) || 0;
   b.bottom -= safe;
   const bar = shown('[data-topbar]');
@@ -42,8 +44,8 @@ function readBounds(): FabBounds {
   }
   const side = shown('[data-chrome="sidebar"]');
   if (side) {
-    if (side.left + side.width / 2 < vw / 2) b.left = Math.max(b.left, side.right + GUTTER);
-    else b.right = Math.min(b.right, side.left - GUTTER);
+    if (side.left + side.width / 2 < vw / 2) b.left = Math.max(b.left, side.right + EDGE);
+    else b.right = Math.min(b.right, side.left - EDGE);
   }
   return b;
 }
@@ -56,7 +58,7 @@ function readBounds(): FabBounds {
 export function GapFab({ onOpen }: { onOpen: () => void }) {
   const saved = useSavedFabPos();
   const ref = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState(40);
+  const [size, setSize] = useState(28);
   const [bounds, setBounds] = useState<FabBounds | null>(null);
   // while dragging the button follows the pointer freely; on release it settles on an edge
   const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
@@ -155,7 +157,7 @@ export function GapFab({ onOpen }: { onOpen: () => void }) {
       dir="ltr"
       data-edge={pos.edge}
       style={at ? { transform: `translate(${at.x}px, ${at.y}px)` } : { visibility: 'hidden' }}
-      className={cn('pointer-events-none fixed top-0 inset-s-0 z-20 size-ctl', !drag && 'motion-layer transition-transform duration-200 ease-out')}
+      className={cn('pointer-events-none fixed top-0 inset-s-0 z-20 size-7', !drag && 'motion-layer transition-transform duration-200 ease-out')}
     >
       {/* a small round icon; the label slides out toward the middle of the screen on hover or focus, so it never leaves the screen or covers a card */}
       <button
@@ -174,7 +176,7 @@ export function GapFab({ onOpen }: { onOpen: () => void }) {
         aria-describedby="gap-fab-hint"
         title="חסר לי כאן (Alt+Shift+G). אפשר לגרור אותי למקום אחר"
         className={cn(
-          'group motion-press pointer-events-auto absolute top-0 inline-flex h-ctl min-w-ctl touch-none items-center justify-center gap-0 overflow-hidden rounded-md border border-bd bg-glass px-2.5 text-sm font-semibold text-t1 shadow-2',
+          'group motion-press pointer-events-auto absolute top-0 inline-flex h-7 min-w-7 touch-none items-center justify-center gap-0 overflow-hidden rounded-md border border-bd bg-glass px-1 text-sm font-semibold text-t1 shadow-2',
           'backdrop-blur-glass transition-[gap,background-color] select-none',
           drag ? 'cursor-grabbing' : 'cursor-grab',
           onRight ? 'inset-e-0 flex-row-reverse' : 'inset-s-0',
