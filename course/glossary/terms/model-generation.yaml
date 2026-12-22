@@ -11,7 +11,8 @@ aliases:
 - דור המודל
 short: 'גרסה חדשה של משפחת מודלים, למשל 4 לעומת 5. שינויים אפשריים: גודל הקשר, מחיר, אופן החשיבה והיכולת לעבוד לבד.'
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - model-family
 - model-deprecation

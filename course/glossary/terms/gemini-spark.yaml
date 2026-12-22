@@ -12,7 +12,8 @@ aliases:
 short: סוכן אישי של Google שרץ בענן וממשיך לעבוד גם כשהמכשיר כבוי, עם חיבור לשירותי Google. הוכרז במאי 2026 לפי
   פרסומים.
 long: null
-lessons: []
+lessons:
+- m82-l1
 see:
 - google-gemini
 - always-on-agent

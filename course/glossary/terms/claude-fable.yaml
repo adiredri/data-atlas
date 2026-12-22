@@ -14,7 +14,8 @@ aliases:
 short: 'דגם ה-Claude למשימות חשיבה תובעניות ועבודת סוכן ארוכה. נכון ל-22.12.2026: Fable 5.2 ($8 קלט, $40 פלט למיליון
   טוקנים).'
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - claude-opus
 - claude-mythos

@@ -11,7 +11,8 @@ aliases:
 - cloud coding agent
 short: 'סוכן שרץ בסביבה מבודדת בענן ולא במחשב שלך: ממשיך כשסוגרים את הלפטופ ומחזיר את העבודה כ-Pull Request.'
 long: null
-lessons: []
+lessons:
+- m82-l1
 see:
 - coding-agent
 - always-on-agent

@@ -12,6 +12,7 @@ aliases:
 short: 'שלב שממתין לאישור אדם לפני שממשיכים: בפריסה (ב-GitHub: Environment עם reviewers נדרשים) או לפני שסוכן מבצע פעולה משמעותית.'
 lessons:
 - m11-l4
+- m82-l6
 see:
 - ci-cd
 - environments

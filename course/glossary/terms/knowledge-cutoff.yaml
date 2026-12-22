@@ -11,7 +11,8 @@ aliases:
 - cutoff date
 short: התאריך שעד אליו נתוני האימון של מודל מגיעים. אירועים אחריו הוא לא יודע, אלא אם נותנים לו חיפוש או מסמך.
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - llm
 - rag

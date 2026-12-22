@@ -12,7 +12,8 @@ aliases:
 - Mythos 5.2
 short: דגם Claude בזמינות מוגבלת, רק לארגונים שאומתו דרך תוכניות האימות של Anthropic.
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - claude-fable
 - claude-opus

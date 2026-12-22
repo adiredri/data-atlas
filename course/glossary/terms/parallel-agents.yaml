@@ -12,7 +12,8 @@ aliases:
 - תהליכונים במקביל
 short: כמה סוכנים או שיחות עובדים בו-זמנית על משימות שלא תלויות זו בזו, כל אחד על קבצים משלו, עם מקום אחד לאיחוד.
 long: null
-lessons: []
+lessons:
+- m82-l6
 see:
 - subagent
 - task-decomposition
