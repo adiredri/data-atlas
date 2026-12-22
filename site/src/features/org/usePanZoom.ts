@@ -6,6 +6,8 @@ interface Options {
   enabled: boolean;
   /** the first view shrinks to fit down to this zoom, below it the chart opens at real size */
   minAuto: number;
+  /** the first view may enlarge a small chart on a big screen (a box of fixed height only: one that grows with its content would follow itself) */
+  grow?: boolean;
   /** a new value (other view or departments) forgets the chosen zoom */
   resetKey: string;
 }
@@ -41,7 +43,7 @@ const nudge = (lo: number, hi: number, boxLo: number, boxHi: number) => (lo < bo
  * pointer, keys + - 0. Touch keeps the browser's one-finger scrolling. The chart itself is only scaled, so the tree
  * keeps its markup, focus and arrow keys.
  */
-export function usePanZoom({ enabled, minAuto, resetKey }: Options) {
+export function usePanZoom({ enabled, minAuto, grow = false, resetKey }: Options) {
   const [box, setBox] = useState<HTMLDivElement | null>(null);
   const [content, setContent] = useState<HTMLDivElement | null>(null);
   const [size, setSize] = useState<Size>({ boxW: 0, boxH: 0, w: 0, h: 0 });
@@ -52,7 +54,7 @@ export function usePanZoom({ enabled, minAuto, resetKey }: Options) {
     setChosen(null);
   }
 
-  const scale = !enabled || size.w === 0 ? 1 : chosen === null ? autoZoom(size.boxW, size.w, minAuto) : chosen === 'fit' ? fitZoom(size.boxW, size.boxH, size.w, size.h) : chosen;
+  const scale = !enabled || size.w === 0 ? 1 : chosen === null ? autoZoom(size.boxW, size.w, minAuto, grow ? size.boxH : 0, size.h) : chosen === 'fit' ? fitZoom(size.boxW, size.boxH, size.w, size.h) : chosen;
 
   useLayoutEffect(() => {
     if (!enabled || !box || !content) return;

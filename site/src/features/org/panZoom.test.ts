@@ -22,6 +22,14 @@ describe('org chart zoom math', () => {
     expect(autoZoom(800, 400, 0.6)).toBe(1);
   });
 
+  it('enlarges a small chart only on a big screen, until one side is full', () => {
+    expect(autoZoom(2000, 800, 0.6, 1000, 500)).toBe(1.6);
+    expect(autoZoom(2000, 1600, 0.6, 1000, 500)).toBeCloseTo(1.25);
+    expect(autoZoom(2000, 800, 0.6, 400, 500)).toBe(1);
+    expect(autoZoom(1200, 400, 0.6, 1000, 300)).toBe(1);
+    expect(autoZoom(2000, 800, 0.6)).toBe(1);
+  });
+
   it('fits the whole chart to the screen without enlarging it', () => {
     expect(fitZoom(1000, 500, 2000, 500)).toBe(0.5);
     expect(fitZoom(1000, 250, 1000, 500)).toBe(0.5);

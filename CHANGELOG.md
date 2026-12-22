@@ -6,6 +6,13 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ### Fixed
 - Arena and practice (site QA of 12-22): related lessons show their names instead of ids; English code in quiz answers is no longer mirrored (`df.count()`); feedback on a wrong Python answer no longer talks about SQL; "run" pressed while the engine is still loading now runs once it is ready; the IAM decisions of a cloud exercise are a list that fits beside the editor; the "next exercise" card stays in view on a laptop screen.
+- Home: the "this week" chart counts the account's activity, not only events this device had not sent yet.
+- Home: one mistake reads "טעות אחת".
+- Library: a search opens the first entry of the list, not the first entry that has a logo.
+- The floating "missing here" button is smaller and hugs the screen edge, so it lies on a card's margin and not on its content.
+- Interview room: the role filter shows the whole role name.
+- Practice rounds: the note says the round is saved on the device, not on the phone.
+- Org chart: on a big monitor the chart sits in the middle of the window, and a small one is enlarged to fill it.
 
 ## [0.14.0] - 2026-12-22
 

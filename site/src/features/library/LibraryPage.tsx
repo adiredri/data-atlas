@@ -173,7 +173,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const tools = page.filter(hasLogo);
   const concepts = page.filter((t) => !hasLogo(t));
   // a pick belongs to the filters it was made under: changing them goes back to the first entry
-  const selected = (pick?.key === key ? pick.id : null) ?? sheetId ?? tools[0]?.id ?? concepts[0]?.id ?? null;
+  const selected = (pick?.key === key ? pick.id : null) ?? sheetId ?? page[0]?.id ?? null;
   const setSel = (id: string) => setPick({ key, id });
   const domLabel = (id: string) => domains.find((d) => d.id === id)?.he ?? id;
 
