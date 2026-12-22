@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PREFS_KEY, writeStored, type Prefs } from './prefs';
 
-const dark: Prefs = { theme: 'dark', textScale: 115, spacing: 'normal', font: 'site', contrast: 'normal', motion: 'system', links: 'normal', reading: false, colorblind: false };
+const dark: Prefs = { theme: 'dark', textScale: 115, spacing: 'normal', font: 'site', contrast: 'normal', motion: 'system', links: 'normal', reading: false, colorblind: false, termHover: true };
 
 async function boot(opts: { userId: string | null; server: { preferences: unknown; updated_at: string } | null; stored?: { prefs: Prefs; t: number } }) {
   vi.resetModules();

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { highlight, type CodeLang } from '@/ui';
 import { TOKEN_CLASS } from '@/ui/highlight';
-import { autolinkHtml, useTermLinks } from '@/features/library/linked';
+import { autolinkHtml, usePreview, useTermLinks } from '@/features/library/linked';
+import { usePrefs } from '@/features/prefs/store';
 import { TermPopoverBody } from '@/features/library/TermPopover';
 import './prose.css';
 
@@ -109,6 +110,10 @@ export function Prose({ html, className }: { html: string; className?: string })
   const markup = useMemo(() => ({ __html: linked }), [linked]);
   const [open, setOpen] = useState<Open | null>(null);
 
+  // hover and keyboard focus show the short card, as on an entry page; a click or tap opens the full card below
+  const preview = usePreview(links?.byId);
+  const hover = usePrefs().termHover ? preview.handlers : undefined;
+
   useEffect(() => {
     if (ref.current) enhance(ref.current);
   }, [linked]);
@@ -116,6 +121,7 @@ export function Prose({ html, className }: { html: string; className?: string })
   const show = (a: HTMLAnchorElement) => {
     const id = a.dataset.term;
     if (!id) return;
+    preview.hide();
     const r = a.getBoundingClientRect();
     setOpen({ id, ...placeCard(r, window.innerWidth, window.innerHeight, document.dir !== 'ltr') });
   };
@@ -126,6 +132,16 @@ export function Prose({ html, className }: { html: string; className?: string })
         ref={ref}
         className={`atlas-prose ${className ?? ''}`}
         dangerouslySetInnerHTML={markup}
+        onPointerDown={hover?.onPointerDown}
+        onPointerOver={(e) => {
+          if (!open) hover?.onPointerOver(e);
+        }}
+        onPointerOut={hover?.onPointerOut}
+        onFocus={(e) => {
+          // a focus that follows a mouse click is not a request for the preview
+          if (!open && e.target.matches(':focus-visible')) hover?.onFocus(e);
+        }}
+        onBlur={hover?.onBlur}
         onClick={(e) => {
           const a = (e.target as Element).closest<HTMLAnchorElement>('a.term, a.term-link');
           if (!a) return;
@@ -140,6 +156,7 @@ export function Prose({ html, className }: { html: string; className?: string })
           }
         }}
       />
+      {preview.card}
       {open && <TermPopup open={open} onClose={() => setOpen(null)} />}
     </>
   );
