@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- The site uses each device's system font again instead of IBM Plex Sans Hebrew (ADR 0037).
+- Org chart: drag to move, mouse wheel and pinch to zoom around the pointer, buttons for minus, 100%, plus and fit to screen, keys + - 0.
 ### Added
 - Module m82 "לעבוד נכון עם AI" (working well with AI): eight lessons on which assistant or agent fits what, how the models evolved, choosing a model and effort level, writing a good task, tokens and context, working with agents, checking results, and privacy, each with a quiz; two offline practice widgets (`ai-token-budget`, `ai-task-brief`, new folder `site/src/features/ai-lab`), seven interview questions, the module on the core path and in every role track. Prices are dated 2026-12-22. No files renamed or removed. Label `update-visual`.
 - Resting the mouse on a glossary term anywhere on the site opens its short card, with no underline; Alt+Enter opens the entry, Escape closes it, and a switch in the accessibility panel turns it off. Lesson term links got a fainter underline and a hover preview.
