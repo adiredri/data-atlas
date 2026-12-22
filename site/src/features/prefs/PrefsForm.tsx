@@ -1,4 +1,4 @@
-import { BookOpenText, Contrast, Eye, Link2, Monitor, Moon, Move, RotateCcw, Rows3, Sun, Type } from 'lucide-react';
+import { BookOpenText, Contrast, Eye, Link2, MessageSquareText, Monitor, Moon, Move, RotateCcw, Rows3, Sun, Type } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { AppLink, Button, useDevice } from '@/ui';
 import { Choice } from './Choice';
@@ -43,6 +43,7 @@ export function PrefsForm({ onNavigate, inPage = false }: { onNavigate?: () => v
           <Toggle icon={<Rows3 />} label="ריווח שורות ואותיות" hint="רווחים גדולים יותר בין שורות, מילים ואותיות" checked={p.spacing === 'wide'} onCheckedChange={(v) => setPref('spacing', v ? 'wide' : 'normal')} />
           <Toggle icon={<Type />} label="גופן קריא" hint="גופן המערכת של המכשיר במקום הגופן של האתר" checked={p.font === 'system'} onCheckedChange={(v) => setPref('font', v ? 'system' : 'site')} />
           <Toggle icon={<BookOpenText />} label="מצב קריאה לשיעור" hint="עמודה צרה, בלי סרגלי ניווט, בעמודי שיעור" checked={p.reading} onCheckedChange={(v) => setPref('reading', v)} />
+          <Toggle icon={<MessageSquareText />} label="הסבר מונחים בריחוף" hint="כשהעכבר נח על מונח מהמילון, בכל מקום באתר, נפתח כרטיס קצר" checked={p.termHover} onCheckedChange={(v) => setPref('termHover', v)} />
         </div>
       </Group>
 

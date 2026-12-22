@@ -81,7 +81,7 @@ export interface LinkRange {
 }
 
 /** The entry a (possibly prefixed) word or phrase names, and how many leading characters are only a prefix. */
-function lookup(m: Matcher, phrase: string): { id: string; skip: number } | undefined {
+export function lookup(m: Matcher, phrase: string): { id: string; skip: number } | undefined {
   const direct = m.names.get(normalizeName(phrase));
   if (direct) return { id: direct, skip: 0 };
   if (!isHebrew(phrase.charAt(0))) return undefined;
@@ -122,6 +122,36 @@ export function findLinks(text: string, m: Matcher, skip: ReadonlySet<string> = 
     i = hit ? hit.to : i + 1;
   }
   return out;
+}
+
+/** A lookup that also accepts an English plural ("data lakes" names the entry "data lake"). */
+function lookupSingular(m: Matcher, phrase: string) {
+  return lookup(m, phrase) ?? (/[a-z]{3}s$/i.test(phrase) ? lookup(m, phrase.slice(0, -1)) : undefined);
+}
+
+/**
+ * The entry named at one place of a text (the word under the pointer): the longest name that covers `offset` wins.
+ * `ignore` holds normalised names that are ordinary words in running text. Only the words around the offset are read.
+ */
+export function termAt(text: string, offset: number, m: Matcher, ignore: ReadonlySet<string> = new Set()): LinkRange | undefined {
+  const words = [...text.matchAll(WORD)].map((w) => ({ start: w.index ?? 0, end: (w.index ?? 0) + w[0].length }));
+  const at = words.findIndex((w) => offset >= w.start && offset <= w.end);
+  if (at < 0) return undefined;
+  for (let n = m.maxWords; n >= 1; n--) {
+    for (let i = Math.max(0, at - n + 1); i <= at && i + n <= words.length; i++) {
+      let joined = true;
+      for (let k = i; k < i + n - 1; k++) if (text.slice(words[k]!.end, words[k + 1]!.start) !== ' ') joined = false;
+      if (!joined) continue;
+      const phrase = text.slice(words[i]!.start, words[i + n - 1]!.end);
+      const found = lookupSingular(m, phrase);
+      if (!found || ignore.has(normalizeName(phrase.slice(found.skip)))) continue;
+      // "ב-SQL": the hyphen after the prefix is not part of the name
+      let start = words[i]!.start + found.skip;
+      if (text[start] === '-') start++;
+      return { start, end: words[i + n - 1]!.end, id: found.id };
+    }
+  }
+  return undefined;
 }
 
 /** Splits a text into plain pieces and linked pieces, for rendering. */

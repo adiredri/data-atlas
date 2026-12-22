@@ -1,0 +1,4 @@
+/* the matched word, marked without touching the DOM */
+::highlight(term-hover) {
+  background-color: var(--pri-s);
+}
