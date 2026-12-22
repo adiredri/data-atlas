@@ -84,14 +84,14 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
   const order = useMemo(() => visibleOrder(kids, expanded, filter?.show ?? null), [kids, expanded, filter]);
   const person = selected ? org.personById.get(selected) : undefined;
   const chart = view === 'chart';
-  const zoom = usePanZoom({ enabled: chart, minAuto: win ? MIN_FIT_WIN : MIN_FIT, resetKey: `${view}:${[...divisions].sort().join()}` });
+  const { setBox, setContent, sizerStyle, contentStyle, ready, scale, zoomIn, zoomOut, actualSize, fit, onKeyDown, reveal, keepInPlace } = usePanZoom({ enabled: chart, minAuto: win ? MIN_FIT_WIN : MIN_FIT, resetKey: `${view}:${[...divisions].sort().join()}` });
   const scroller = useRef<HTMLDivElement | null>(null);
   const boxRef = useCallback(
     (el: HTMLDivElement | null) => {
       scroller.current = el;
-      zoom.boxRef(el);
+      setBox(el);
     },
-    [zoom.boxRef],
+    [setBox],
   );
   const chipRow = useRef<HTMLDivElement>(null);
   // the window opens on as many levels as stay readable: 3 when the third row fits the box, else 2
@@ -107,7 +107,6 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
     setOpen(defaultExpanded(kids, box > 0 && widest(3) * CARD_SLOT <= box * 1.15 ? 2 : 1));
   }, [kids, win]);
   // the view opens, or the chosen person or departments change: bring that card (or the top person) to the middle
-  const { reveal, ready } = zoom;
   useEffect(() => {
     if (ready) reveal(selected ?? order[0] ?? '', true);
     // not on every open or close of a branch
@@ -121,7 +120,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
       return next;
     });
   const toggleOpen = (id: string) => {
-    zoom.keepInPlace(id);
+    keepInPlace(id);
     setOpen((cur) => {
       const next = new Set(cur);
       if (!next.delete(id)) next.add(id);
@@ -144,8 +143,8 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
         <p className="p-4 text-sm text-t2">אף אחד לא מתאים לסינון. נסו להסיר אגף או לשנות את החיפוש.</p>
       ) : (
         // one markup for both chart layouts: the sizer takes the room of the scaled chart, the chart inside is scaled
-        <div style={zoom.sizerStyle} className={cn(chart && 'relative mx-auto')}>
-          <div ref={zoom.contentRef} style={zoom.contentStyle} className={chart ? 'w-max' : 'min-w-0'}>
+        <div style={sizerStyle} className={cn(chart && 'relative mx-auto')}>
+          <div ref={setContent} style={contentStyle} className={chart ? 'w-max' : 'min-w-0'}>
             <OrgTree
               layout={view === 'chart' ? 'chart' : 'list'}
               kidsOf={kids}
@@ -172,7 +171,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
   // focus moved by the arrow keys or Tab: the card comes into the box
   const onChartFocus = (e: FocusEvent<HTMLDivElement>) => {
     const id = e.target.getAttribute('data-org-id');
-    if (chart && id && e.target.matches(':focus-visible')) zoom.reveal(id);
+    if (chart && id && e.target.matches(':focus-visible')) reveal(id);
   };
   const sheet = device !== 'desktop' && (
     <Sheet open={Boolean(person)} onOpenChange={(o) => !o && setSelected(null)} title={person?.name_he ?? 'פרטי האדם'} hideTitle detents={['half', 'full']}>
@@ -224,17 +223,18 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
           <section aria-label="תרשים הארגון" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1">
             <div
               ref={boxRef}
-              onKeyDown={zoom.onKeyDown}
+              onKeyDown={onKeyDown}
               onFocus={onChartFocus}
               className={cn(chart && 'org-dots org-pan', 'scroll-start m-3 min-h-0 flex-1 overflow-auto rounded-md border border-bd bg-s2 p-3')}
             >
               {chartBody}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-3">
-              <p className="m-0 flex min-w-0 items-center gap-2 text-sm text-t2">
+              {/* at the start corner: the floating "something is missing" button rests on the other one */}
+              {chart && <ZoomBar scale={scale} zoomIn={zoomIn} zoomOut={zoomOut} actualSize={actualSize} fit={fit} />}
+              <p className="m-0 flex min-w-0 flex-1 items-center justify-center gap-2 text-sm text-t2">
                 <Hand aria-hidden="true" className="size-4 shrink-0" /> גררו להזזה, גלגלת לזום, לחיצה על אדם פותחת את כרטיס התפקיד
               </p>
-              {chart && <ZoomBar zoom={zoom} className="ms-auto" />}
             </div>
           </section>
           {device === 'desktop' && person && <PersonPane person={person} org={org} onSelect={setSelected} onClose={() => setSelected(null)} />}
@@ -295,13 +295,13 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
         <div className="grid min-w-0 gap-2">
           <div
             ref={boxRef}
-            onKeyDown={zoom.onKeyDown}
+            onKeyDown={onKeyDown}
             onFocus={onChartFocus}
             className={cn('min-w-0 overflow-x-auto rounded-lg border border-bd bg-s2 p-3', chart && 'org-pan max-h-[70dvh] overflow-y-auto')}
           >
             {chartBody}
           </div>
-          {chart && <ZoomBar zoom={zoom} className="justify-self-end" />}
+          {chart && <ZoomBar scale={scale} zoomIn={zoomIn} zoomOut={zoomOut} actualSize={actualSize} fit={fit} className="justify-self-start" />}
         </div>
         {device === 'desktop' && person && (
           <aside aria-label="פרטי האדם" tabIndex={0} className="sticky top-4 hidden max-h-sheet-full overflow-y-auto rounded-lg border border-bd bg-s1 p-4 lg:block">

@@ -237,8 +237,8 @@ export function usePanZoom({ enabled, minAuto, resetKey }: Options) {
 
   const measured = enabled && size.w > 0;
   return {
-    boxRef: setBox,
-    contentRef: setContent,
+    setBox,
+    setContent,
     scale,
     /** takes the room the scaled chart needs, so the box scrolls over exactly that */
     sizerStyle: (measured ? { width: size.w * scale, height: size.h * scale } : undefined) as CSSProperties | undefined,
