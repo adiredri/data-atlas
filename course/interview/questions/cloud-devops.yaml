@@ -610,6 +610,9 @@
   - github-actions
   - dora-metrics
   - environments
+  - deployment-pipeline
+  - pipeline-as-code
+  - lead-time-for-changes
   lessons:
   - m79-l2
   - m79-l1
@@ -638,6 +641,7 @@
   - ci-cd
   - github-actions
   - drift-detection
+  - deployment-pipeline
   lessons:
   - m79-l2
 - id: iq-clouddev-22
@@ -668,6 +672,7 @@
   - runbook
   - environments
   - ci-cd
+  - progressive-delivery
   lessons:
   - m79-l3
   - m79-l7
@@ -698,6 +703,8 @@
   - feature-flag
   - ci-cd
   - environments
+  - progressive-delivery
+  - dark-launch
   lessons:
   - m79-l3
 - id: iq-clouddev-24
@@ -729,6 +736,7 @@
   - temporary-credentials
   - incident
   - postmortem
+  - secret-rotation
   lessons:
   - m79-l5
   - m79-l6
@@ -758,6 +766,12 @@
   - devsecops
   - ci-cd
   - secret-scanning
+  - software-composition-analysis
+  - supply-chain-security
+  - slsa
+  - container-image-scanning
+  - sast
+  - dast
   lessons:
   - m79-l6
 - id: iq-clouddev-26
@@ -788,6 +802,7 @@
   - least-privilege
   - ci-cd
   - infrastructure-as-code
+  - ephemeral-environment
   lessons:
   - m79-l8
   - m79-l7
@@ -816,6 +831,9 @@
   - ci-cd
   - incident
   - error-budget
+  - deployment-frequency
+  - lead-time-for-changes
+  - change-failure-rate
   lessons:
   - m79-l1
 - id: iq-clouddev-28
@@ -844,6 +862,8 @@
   - drift-detection
   - gitops
   - ci-cd
+  - infrastructure-plan
+  - pipeline-as-code
   lessons:
   - m79-l4
   - m78-l8
@@ -874,6 +894,10 @@
   - canary-release
   - release-management
   - devsecops
+  - progressive-delivery
+  - change-failure-rate
+  - policy-as-code
+  - devops-culture
   lessons:
   - m79-l1
   - m79-l3
@@ -904,6 +928,9 @@
   - gitops
   - least-privilege
   - environments
+  - ephemeral-environment
+  - argo-cd
+  - helm-chart
   lessons:
   - m79-l4
   - m79-l8

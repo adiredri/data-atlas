@@ -188,7 +188,7 @@
   model_answer: 'במקום לשמור סיסמה או מפתח בקוד, שירות מקבל זהות מנוהלת מהפלטפורמה, והיא מקבלת הרשאות מוגבלות למשאבים. workload identity federation מאפשרת לתהליך חיצוני (למשל GitHub Actions) לקבל טוקן קצר מועד על סמך אמון OIDC בלי סוד לטווח ארוך. היתרון: אין מה לסובב או להדליף, וההרשאה מצומצמת ומתועדת.'
   rubric: [בעיית הסוד, זהות מנוהלת, federation ל-CI, יתרון אבטחה]
   skills: [governance, devops]
-  terms: [managed-identity, workload-identity-federation, secret-management, service-principal]
+  terms: [managed-identity, workload-identity-federation, secrets-management, service-principal]
   lessons: [m11-l4]
   verified: '2026-12-17'
 - id: iq-gov-19
