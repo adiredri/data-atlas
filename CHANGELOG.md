@@ -9,6 +9,7 @@ A phone design of its own (ADR 0038). iPad and desktop screens do not change.
 ### Added
 - Phone: a "עוד" tab (`/more`) with every area that has no tab of its own, and the account.
 - Phone: shared parts for all screens: a list of all pages of an area behind its title, one action bar at the thumb that stays above the keyboard, and filters in a sheet from the bottom.
+- Phone: search fills the screen, with a cancel button and the last searches of this device.
 
 ### Changed
 - Phone: smaller text and controls, a tab answers the tap at once, and the tab pages stay open with their scroll position and filters.
