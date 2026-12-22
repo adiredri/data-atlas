@@ -122,7 +122,7 @@ function RolesWindow({ id }: { id?: string | undefined }) {
                 }
               />
               <BoxGrid cols={3} min="14rem">
-                <Box title="מה עושים" icon={<Clock />} tone="blue">
+                <Box title="מה עושים" icon={<Clock />}>
                   {role.day_hours && role.day_hours.length === role.day.length ? (
                     <ul className="m-0 grid list-none gap-1.5 p-0 text-sm">
                       {role.day.map((d, i) => (
@@ -136,14 +136,14 @@ function RolesWindow({ id }: { id?: string | undefined }) {
                     <Lines items={role.day} />
                   )}
                 </Box>
-                <Box title="כלים" icon={<Settings2 />} tone="navy">
+                <Box title="כלים" icon={<Settings2 />}>
                   <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                     {role.tools.map((t) => (
                       <li key={t}><Badge><IsoNode>{t}</IsoNode></Badge></li>
                     ))}
                   </ul>
                 </Box>
-                <Box title="עובד/ת עם" icon={<Handshake />} tone="purple">
+                <Box title="עובד/ת עם" icon={<Handshake />}>
                   <ul className="m-0 grid list-none gap-1.5 p-0">
                     {role.works_with.map((w) => (
                       <li key={w}>
@@ -154,9 +154,9 @@ function RolesWindow({ id }: { id?: string | undefined }) {
                     ))}
                   </ul>
                 </Box>
-                <Box title="איפה הדאטה פוגש אותם" icon={<Lightbulb />} tone="yellow"><Calm>{role.data_meets}</Calm></Box>
-                <Box title="נקודות חיכוך נפוצות" icon={<TriangleAlert />} tone="red"><Lines items={role.conflicts} /></Box>
-                <Box title="שאלות ראיון" icon={<MessageSquareQuote />} tone="pink" className="min-w-0">
+                <Box title="איפה הדאטה פוגש אותם" icon={<Lightbulb />}><Calm>{role.data_meets}</Calm></Box>
+                <Box title="נקודות חיכוך נפוצות" icon={<TriangleAlert />}><Lines items={role.conflicts} /></Box>
+                <Box title="שאלות ראיון" icon={<MessageSquareQuote />} className="min-w-0">
                   <ul className="m-0 grid list-none gap-1.5 p-0">
                     {role.questions.map((q) => (
                       <li key={q.q}>
@@ -169,7 +169,7 @@ function RolesWindow({ id }: { id?: string | undefined }) {
                   </ul>
                 </Box>
                 {holders.length > 0 && (
-                  <Box title="מי בתפקיד הזה" icon={<Users />} tone="green">
+                  <Box title="מי בתפקיד הזה" icon={<Users />}>
                     <ul className="m-0 grid list-none gap-2 p-0" aria-label="מי בתפקיד הזה">
                       {holders.map((p) => (
                         <li key={p.id} className="flex items-center gap-2 text-sm">
@@ -180,9 +180,9 @@ function RolesWindow({ id }: { id?: string | undefined }) {
                     </ul>
                   </Box>
                 )}
-                {role.insurance && <Box title="בחברת ביטוח" icon={<ShieldAlert />} tone="teal"><Calm>{role.insurance}</Calm></Box>}
+                {role.insurance && <Box title="בחברת ביטוח" icon={<ShieldAlert />}><Calm>{role.insurance}</Calm></Box>}
                 {role.repo_hint && (
-                  <Box title="בריפו" icon={<Briefcase />} tone="indigo"><Ltr mono className="text-sm">{role.repo_hint}</Ltr></Box>
+                  <Box title="בריפו" icon={<Briefcase />}><Ltr mono className="text-sm">{role.repo_hint}</Ltr></Box>
                 )}
               </BoxGrid>
             </article>

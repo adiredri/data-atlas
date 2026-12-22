@@ -60,7 +60,7 @@ export function ScrollTabs({ items, label, isActive, className }: { items: Scrol
                 to={n.to}
                 aria-current={on ? 'page' : undefined}
                 className={cn(
-                  'motion-state inline-flex min-h-touch items-center whitespace-nowrap rounded-full border px-3.5 text-sm font-semibold no-underline transition-colors lg:min-h-ctl-sm',
+                  'motion-state inline-flex min-h-touch items-center whitespace-nowrap rounded-md border px-3.5 text-sm font-semibold no-underline transition-colors lg:min-h-ctl-sm',
                   on ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
                 )}
               >

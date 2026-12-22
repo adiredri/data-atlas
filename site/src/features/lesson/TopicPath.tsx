@@ -5,11 +5,11 @@ import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import type { ModuleData } from './types';
 import type { PathModule } from './order';
-import { ActionsBar, ChapterHeader, LessonsBox, splitTitle } from './LessonParts';
+import { ActionsBar, ChapterHeader, LessonsBox, lessonStation, splitTitle } from './LessonParts';
 import { useBarTitle } from '@/app/barTitle';
-import { kindItem } from '@/ui/kindTile';
+import { lineOf } from '@/ui/MapPanel';
 import { MapRail, type MapStop } from './MapRail';
-import type { ProgressState } from './progress';
+import { statusOf, type ProgressState } from './progress';
 import { ResetButton } from './ResetProgress';
 
 /** The topics of the path's filter bar: the core path and the three academies (a module belongs to one by its `academy` field). */
@@ -87,6 +87,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
   const pctAll = all.length ? Math.round((doneAll / all.length) * 100) : 0;
   const nextLesson = all.find((l) => !p.lessons[l.id]?.completed);
 
+  const line = lineOf(topic);
   const stops: MapStop[] = chapters.map((m, i) => {
     const s = stat(m);
     const done = s.total > 0 && s.done === s.total;
@@ -100,7 +101,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
       id: l.id,
       label: head,
       sub: tail,
-      ...kindItem('academy', topic),
+      station: { state: lessonStation(statusOf(p.lessons[l.id]), l.id === nextLesson?.id), line },
       badge: `${l.minutes} דק׳`,
       to: `/lesson/${l.id}`,
     };
@@ -116,6 +117,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
           heading={`מפת ${TOPIC_LABEL[topic]}`}
           width="16.5rem"
           percent={pctAll}
+          line={line}
           stops={stops}
           activeId={sel.id}
           onSelect={setPick}
@@ -148,6 +150,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
     >
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4">
         <ChapterHeader
+          line={line}
           caption={ACADEMY_NAME[topic]}
           title={<IsoNode>{shortTitle(sel.title_he)}</IsoNode>}
           summary={<IsoNode>{sel.summary}</IsoNode>}
@@ -155,7 +158,7 @@ export function TopicDesktop({ topic, onTopic, modules, p }: { topic: Exclude<To
           count={`${doneAll} מתוך ${all.length}`}
           countLabel="שיעורים"
         />
-        <LessonsBox lessons={shown} p={p} nextLessonId={nextLesson?.id ?? null} empty="אין בפרק הזה שיעורים ברמה שבחרתם." />
+        <LessonsBox line={line} lessons={shown} p={p} nextLessonId={nextLesson?.id ?? null} empty="אין בפרק הזה שיעורים ברמה שבחרתם." />
         <ActionsBar>
           {nextLesson && (
             <AppLink to={`/lesson/${nextLesson.id}`} className="no-underline">

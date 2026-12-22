@@ -29,7 +29,6 @@ export function HistoryBody({ d, status }: { d: HubData; status: string }) {
               key={p.id}
               title={p.title}
               icon={done ? <CircleCheck /> : <Flag />}
-              tone={done ? 'green' : 'gray'}
               actions={
                 <Chip tone={done ? 'ok' : 'neutral'} dot>
                   {done ? 'הושלם' : 'עוד לא'}
@@ -42,19 +41,16 @@ export function HistoryBody({ d, status }: { d: HubData; status: string }) {
                 </p>
                 {prs.map((h) => (
                   <details key={h.pr} className="group rounded-md border border-bd bg-s1 open:bg-fill-2/40">
-                    <summary className="flex min-h-ctl cursor-pointer list-none items-center gap-3 px-3 py-1.5 [&::-webkit-details-marker]:hidden">
-                      <span className="w-24 shrink-0 whitespace-nowrap text-sm text-t2 tabular-nums max-sm:hidden" dir="ltr">
+                    <summary className="flex min-h-ctl cursor-pointer list-none items-center gap-3 px-3 py-1.5 max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-1 max-sm:py-2 [&::-webkit-details-marker]:hidden">
+                      <span className="w-24 shrink-0 whitespace-nowrap text-sm text-t2 tabular-nums" dir="ltr">
                         {h.date}
                       </span>
                       <NavTile tone="blue" className="size-7 rounded-sm [&_svg]:size-4"><GitPullRequest /></NavTile>
-                      <b className="min-w-0 flex-1 text-sm">
+                      <b className="min-w-0 flex-1 text-sm max-sm:order-last max-sm:flex-none max-sm:basis-full">
                         <IsoNode>{h.title}</IsoNode>
-                        <span className="block text-xs font-normal text-t2 tabular-nums sm:hidden">
-                          <Ltr>{h.date}</Ltr>
-                        </span>
                       </b>
                       <Chip><Ltr>PR #{h.pr}</Ltr></Chip>
-                      <ChevronLeft aria-hidden="true" className="size-4 shrink-0 text-t3 transition-transform group-open:-rotate-90" />
+                      <ChevronLeft aria-hidden="true" className="size-4 shrink-0 text-t3 transition-transform max-sm:ms-auto group-open:-rotate-90" />
                     </summary>
                     <div className="grid gap-2 border-t border-bd px-3 py-2.5">
                       <p className="m-0 max-w-prose text-sm text-t2">

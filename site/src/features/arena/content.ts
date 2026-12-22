@@ -1,3 +1,4 @@
+import { sharedFetch } from '@/content/sharedFetch';
 import { loadDataset, type DatasetSpec } from '@/engines';
 import { normalizeProblem, problemNumber, type ArenaProblem, type ArenaSummary, type RawProblem } from './problem';
 
@@ -24,7 +25,7 @@ function fetchJson<T>(file: string, hash?: string): Promise<T> {
   const url = `${CONTENT_BASE}${file}${hash ? `?v=${hash}` : ''}`;
   let p = cache.get(url) as Promise<T> | undefined;
   if (!p) {
-    p = fetch(url).then((r) => {
+    p = sharedFetch(url).then((r) => {
       if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
       return r.json() as Promise<T>;
     });
@@ -127,7 +128,7 @@ export async function loadProblemDataset(p: ArenaProblem): Promise<DatasetSpec> 
 /** term id -> Hebrew name, for topic chips. Failing to load it is harmless: the id is shown instead. */
 export async function loadTermNames(): Promise<Record<string, string>> {
   try {
-    const terms = await loadAreaItems<{ id: string; he: string }>('glossary');
+    const terms = await loadAreaItems<{ id: string; he: string }>('glossary-index');
     return Object.fromEntries(terms.map((t) => [t.id, t.he]));
   } catch {
     return {};

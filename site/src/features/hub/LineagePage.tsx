@@ -49,7 +49,6 @@ function Graph({ d, sel, onPick }: { d: HubData; sel: string; onPick: (k: string
       <Box
         title={<Ltr mono className="text-base">{sel}</Ltr>}
         icon={<GitBranch />}
-        tone="purple"
         actions={t && <AppLink to={tableHref(t.id)} className="inline-flex items-center gap-1 text-sm font-semibold text-pri-ink no-underline">לדף הטבלה <ArrowLeft aria-hidden="true" className="size-4" /></AppLink>}
         bodyClassName="grid gap-3 p-3"
       >
@@ -66,7 +65,7 @@ function Graph({ d, sel, onPick }: { d: HubData; sel: string; onPick: (k: string
         </CardRow>
       )}
       <BoxGrid cols={2} min="20rem">
-        <Box title="מה קורה כאן" icon={<Lightbulb />} tone="yellow">
+        <Box title="מה קורה כאן" icon={<Lightbulb />}>
           <p className="m-0 max-w-prose text-sm"><IsoNode>{t?.summary ?? ''}</IsoNode></p>
           <p className="m-0 mt-2 max-w-prose text-sm text-t2">החיצים נובעים מניתוח הקוד (איזה קובץ קורא איזו טבלה ואיזה קובץ כותב אותה), ולא נכתבו ביד, ולכן הם לא יכולים להתיישן.</p>
         </Box>

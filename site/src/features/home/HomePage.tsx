@@ -1,237 +1,254 @@
 import { useMemo, type ReactNode } from 'react';
-import { BookOpen, Building2, CircleCheck, Database, FileCode2, GitBranch, Mic, Target, Workflow, Mic as MicIcon } from 'lucide-react';
-import { AppLink, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
-import { Chip } from '@/ui/Chip';
-import { Panel, PagePane } from '@/ui/Panel';
-import { SectionTitle, Tag, Tile, type TileTone } from '@/ui/kit';
+import { useBarTitle } from '@/app/barTitle';
+import { AppLink, Button, IconEnter, IconForward, IsoNode, Ltr, ProgressRing, Skeleton } from '@/ui';
+import { cn } from '@/ui/cn';
+import { LINE_BG, LINE_LABEL, LineBar, MapPanel, lineOf, type LineId } from '@/ui/MapPanel';
+import { PagePane } from '@/ui/Panel';
 import { useAuth } from '@/platform/auth/store';
 import { content } from '@/features/lesson/content';
-import { useAsync as useLessonAsync } from '@/features/lesson/hooks';
-import { useIndex } from '@/features/progress/hooks';
-import { ContinueCard } from '@/features/progress/ContinueCard';
+import { useAsync } from '@/features/lesson/hooks';
+import { useProgress } from '@/features/lesson/progress';
+import { TrackMap } from '@/features/lesson/TrackMap';
+import { buildTrackMap, type TrackMapData } from '@/features/lesson/trackMap';
+import { useContinue, type ContinueTarget } from '@/features/progress/ContinueCard';
+import { useTerms } from '@/features/progress/hooks';
 import { useProgressData } from '@/features/progress/lib/data';
 import { dueCards } from '@/features/progress/lib/srs';
 import { topWeakSpots } from '@/features/progress/lib/weak';
 import { SignInNotice } from '@/features/progress/parts';
-import { LiveWidget } from './LiveWidget';
-import { Dashboard, STAT_ICONS } from './Dashboard';
-import { LastLessonsCard, NextReviewCard, StreakCalendar, WeakSpotsCard } from './HomeWidgets';
-import { areaBars } from './areaBars';
-import { Reveal } from './Reveal';
-import { greeting, useDaily, useWeek } from './useHomeData';
+import { greeting, useDaily, useWeek, type WeekBar } from './useHomeData';
 
-/** What each area holds, from the built content (nothing is shown until the manifest arrives). */
-function useAreaCounts(): Record<string, number> {
-  const res = useLessonAsync(() => content.manifest(), 'manifest');
-  return useMemo(() => {
-    if (res.status !== 'ready') return {};
-    const a = res.data.areas;
-    const out: Record<string, number> = {};
-    for (const [k, v] of Object.entries(a)) out[k] = v?.count ?? 0;
-    return out;
-  }, [res]);
-}
+const START = { resume: 'להמשיך בשיעור', next: 'להתחיל את השיעור', start: 'להתחיל ללמוד' } as const;
 
-interface AreaDef {
-  id: string;
-  to: string;
-  label: string;
-  tone: TileTone;
-  icon: ReactNode;
-  /** how the line under the label is written */
-  sub: (c: Record<string, number>) => string | null;
-  percent?: number | null;
-}
-
+/** The home page (UX10): the learning map with the next station on it, then what to do today, the week, and what to strengthen. */
 export default function HomePage() {
   const auth = useAuth();
-  const data = useProgressData();
-  const index = useIndex();
-  const counts = useAreaCounts();
   const now = useMemo(() => new Date(), []);
-  const daily = useDaily(now);
-  const bars = useWeek(now);
-
-  const totalLessons = index.status === 'ready' ? index.data.lessons.length : 0;
-  const due = dueCards(data.srs, now).length;
-  const weakCount = topWeakSpots(data.weak, 999).length;
+  const mods = useAsync(() => content.modules(), 'modules');
+  const lessons = useProgress();
+  const { target } = useContinue();
+  const map = useMemo(() => (mods.status === 'ready' ? buildTrackMap(mods.data, lessons, target?.moduleId ?? null) : null), [mods, lessons, target?.moduleId]);
   const first = auth.status === 'authed' ? (auth.profile?.display_name || auth.profile?.username || '').split(' ')[0] : '';
-  const sqlPct = daily.total('sql') ? Math.round((daily.solved('sql') / daily.total('sql')) * 100) : 0;
-  const pyPct = daily.total('python') ? Math.round((daily.solved('python') / daily.total('python')) * 100) : 0;
-  const gitPct = daily.total('git') ? Math.round((daily.solved('git') / daily.total('git')) * 100) : 0;
-  const allSolved = daily.total('sql') + daily.total('python') + daily.total('git');
-  const arenaPct = allSolved ? Math.round(((daily.solved('sql') + daily.solved('python') + daily.solved('git')) / allSolved) * 100) : 0;
-  const pathPct = totalLessons ? Math.round((data.lessons / totalLessons) * 100) : 0;
-
-  const areas: AreaDef[] = [
-    { id: 'sql', to: '/sql', label: 'SQL', tone: 'indigo', icon: <Database />, sub: () => `${daily.total('sql')} תרגילים`, percent: sqlPct },
-    { id: 'python', to: '/python', label: 'Python', tone: 'green', icon: <FileCode2 />, sub: () => `${daily.total('python')} תרגילים`, percent: pyPct },
-    { id: 'arena', to: '/arena', label: 'זירה', tone: 'orange', icon: <Target />, sub: () => `${allSolved} תרגילים`, percent: arenaPct },
-    { id: 'path', to: '/path', label: 'מסלול', tone: 'blue', icon: <Workflow />, sub: (c) => (c.path ? `${c.path} שיעורים` : null), percent: pathPct },
-    { id: 'hub', to: '/hub', label: 'הפרויקט', tone: 'teal', icon: <Workflow />, sub: () => 'הטבלאות וההחלטות', percent: null },
-    { id: 'org', to: '/org', label: 'ארגון ועסקים', tone: 'purple', icon: <Building2 />, sub: () => 'מי עושה מה בחברה', percent: null },
-    { id: 'interview', to: '/interview', label: 'ראיונות', tone: 'red', icon: <Mic />, sub: (c) => (c.interview ? `${c.interview} שאלות` : null), percent: null },
-    { id: 'git', to: '/arena?l=git', label: 'Git', tone: 'red', icon: <GitBranch />, sub: () => `${daily.total('git')} תרגילים`, percent: gitPct },
-    { id: 'library', to: '/library', label: 'מילון', tone: 'pink', icon: <BookOpen />, sub: (c) => (c.glossary ? `${c.glossary.toLocaleString('he-IL')} מושגים` : null), percent: null },
-  ];
+  const hello = greeting(now) + (first ? `, ${first}` : '');
+  useBarTitle(hello);
 
   return (
-    <PagePane>
-    <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-4">
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 max-lg:rounded-lg max-lg:border max-lg:border-bd max-lg:bg-s1 max-lg:px-5 max-lg:py-4 max-lg:shadow-1">
-        <div className="grid min-w-0 flex-1 basis-80 gap-1">
-          <h1 className="text-sm font-medium text-t2 lg:text-xl lg:font-semibold lg:tracking-tight lg:text-t1">
-            {greeting(now)}
-            {first && (
-              <>
-                , <IsoNode>{first}</IsoNode>
-              </>
-            )}
-          </h1>
-          <p className="text-sm max-lg:hidden">
-            <AppLink to={due > 0 ? '/progress/review' : '/path'} className="text-t2 no-underline hover:text-pri-ink hover:underline">
-              {auth.status === 'authed' ? `ממשיכים מאיפה שעצרת. היום: ${due > 0 ? `${due} חזרות ו` : ''}שיעור אחד במסלול.` : 'כל עולם הנתונים על גבי פרויקט אמיתי: עמלות סוכני ביטוח, מהקליטה ועד הדשבורד.'}
-            </AppLink>
-          </p>
-        </div>
-        {auth.status === 'authed' && (
-          <div className="flex flex-wrap items-center gap-2 max-lg:hidden">
-            <Chip tone="level">{data.points.toLocaleString('he-IL')} נקודות</Chip>
-            {data.streak > 0 && <Chip tone="warn">{data.streak} ימים ברצף</Chip>}
+    <PagePane contentClassName="lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+      <div className="grid min-h-full grid-cols-[minmax(0,1fr)] content-start gap-3.5 lg:h-full lg:grid-rows-[minmax(min-content,1.7fr)_minmax(min-content,1fr)_auto]">
+        <h1 className="m-0 text-2xl font-bold tracking-tight lg:sr-only">
+          <IsoNode>{hello}</IsoNode>
+        </h1>
+        {map ? <MapCard map={map} target={target} /> : <Skeleton className="h-96 w-full rounded-2xl" />}
+        <div className="cq min-w-0">
+          <div className="grid h-full grid-cols-[minmax(0,1fr)] gap-3.5 cq-wide:grid-cols-[1.2fr_1fr_1fr]">
+            <TodayCard now={now} />
+            <WeekCard now={now} />
+            <WeakCard />
           </div>
-        )}
+        </div>
+        <MoreAreas />
         {auth.status === 'anon' && <SignInNotice />}
-      </header>
-
-      {index.status === 'loading' ? (
-        <HomeSkeleton />
-      ) : (
-        <>
-
-      <Reveal>
-        <div className="cq">
-          <section aria-label="המשך מאיפה שעצרת" className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-3 cq-wide:grid-cols-2">
-            <ContinueCard compact />
-            <LiveWidget streak={data.streak} best={data.streakBest} bars={bars} challenge={daily.challenge} term={daily.term} />
-          </section>
-        </div>
-      </Reveal>
-
-      <Reveal>
-        <div className="cq">
-          <Dashboard
-            week={bars}
-            stats={[
-              { tone: 'green', icon: STAT_ICONS.lessons, value: String(data.lessons), label: 'שיעורים הושלמו', to: '/path' },
-              { tone: 'blue', icon: STAT_ICONS.problems, value: String(data.problems), label: 'תרגילים נפתרו', to: '/arena' },
-              { tone: 'pink', icon: STAT_ICONS.due, value: String(due), label: 'חזרות ממתינות', to: '/progress/review' },
-              { tone: 'orange', icon: STAT_ICONS.weak, value: String(weakCount), label: 'נקודות חולשה', to: '/progress/weak' },
-              { tone: 'purple', icon: STAT_ICONS.points, value: data.points.toLocaleString('he-IL'), label: 'נקודות' },
-              { tone: 'indigo', icon: STAT_ICONS.path, value: `${pathPct}%`, label: 'התקדמות במסלול', to: '/path' },
-            ]}
-            extra={
-              <>
-                <WeakSpotsCard />
-                <NextReviewCard />
-                <LastLessonsCard />
-                {daily.challenge && (
-                  <Panel title="אתגר היום" icon={<Target />} tone="red">
-                    <AppLink to={`/arena/${daily.challenge.id}`} className="grid gap-1.5 text-t1 no-underline">
-                      <b className="line-clamp-2">
-                        <Ltr>{String(daily.challenge.number).padStart(3, '0')}</Ltr> · <IsoNode>{daily.challenge.title}</IsoNode>
-                      </b>
-                      <span>
-                        <Tag tone={daily.challenge.difficulty === 'easy' ? 'green' : daily.challenge.difficulty === 'hard' ? 'red' : 'orange'}>
-                          {daily.challenge.difficulty === 'easy' ? 'קל' : daily.challenge.difficulty === 'hard' ? 'קשה' : 'בינוני'}
-                        </Tag>
-                      </span>
-                    </AppLink>
-                  </Panel>
-                )}
-                {daily.term && (
-                  <Panel title="מושג היום" icon={<BookOpen />} tone="pink">
-                    <AppLink to={`/term/${daily.term.id}`} className="grid gap-1 text-t1 no-underline">
-                      <b className="line-clamp-1">
-                        <IsoNode>{daily.term.en}</IsoNode>
-                      </b>
-                      <span className="line-clamp-3 text-sm text-t2">
-                        <IsoNode>{daily.term.short}</IsoNode>
-                      </span>
-                    </AppLink>
-                  </Panel>
-                )}
-                <Panel title="שאלת ראיון" icon={<MicIcon />} tone="orange">
-                  <AppLink to="/interview" className="grid gap-1 text-t1 no-underline">
-                    <b>תרגול שאלות ראיון</b>
-                    <span className="text-sm text-t2">שאלות קצרות מראיונות אמיתיים, עם תשובה לדוגמה.</span>
-                  </AppLink>
-                </Panel>
-                <Panel title="הפרויקט" icon={<CircleCheck />} tone="green">
-                  <AppLink to="/hub" className="grid gap-1 text-t1 no-underline">
-                    <b>מה רץ אצלנו בלילה</b>
-                    <span className="text-sm text-t2">הטבלאות, הריצות וההחלטות של פרויקט העמלות.</span>
-                  </AppLink>
-                </Panel>
-                <StreakCalendar />
-              </>
-            }
-            bars={areaBars(pathPct, sqlPct, pyPct, gitPct)}
-          />
-        </div>
-      </Reveal>
-
-      <Reveal>
-        <section aria-labelledby="areas-title" className="grid gap-3 lg:hidden">
-          <SectionTitle id="areas-title">התחומים שלך</SectionTitle>
-          <div className="cq">
-            <ul className="m-0 grid-auto list-none items-stretch p-0 card-tile max-sm:grid-cols-2 sm:grid-cols-3 cq-ultra:grid-cols-9">
-              {areas.map((a) => {
-                const sub = a.sub(counts);
-                return (
-                  <li key={a.id} className="max-sm:last:col-span-2">
-                    <AppLink to={a.to} className="relative grid h-full content-center justify-items-center gap-2.5 rounded-xl bg-s1 p-4 text-center text-t1 no-underline shadow-1 motion-spring hover-lift">
-                      <Tile icon={a.icon} tone={a.tone} />
-                      {a.percent != null && a.percent > 0 && <ProgressRing small value={a.percent} label={`התקדמות ב${a.label}: ${a.percent}%`} className="absolute end-3 top-3" />}
-                      <span className="min-w-0 max-w-full">
-                        <b className="line-clamp-2 block break-words">
-                          <IsoNode>{a.label}</IsoNode>
-                        </b>
-                        {sub && <span className="line-clamp-2 block break-words text-sm text-t2">{sub}</span>}
-                      </span>
-                    </AppLink>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-      </Reveal>
-
-        </>
-      )}
-    </div>
+      </div>
     </PagePane>
   );
 }
 
-
-/**
- * The home blocks while the lesson index loads (board S-05): the same blocks, grey and shimmering, so nothing jumps.
- * The greeting above them does not wait for the index, so the first screen paints as soon as the app code runs.
- */
-function HomeSkeleton() {
+function MapCard({ map, target }: { map: TrackMapData; target: ContinueTarget | null }) {
   return (
-    <div role="status" aria-label="טוען" className="grid grid-cols-[minmax(0,1fr)] gap-6">
-      <Skeleton className="h-40 w-full rounded-xl" />
-      <div className="grid grid-cols-2 gap-3">
-        <Skeleton className="h-28 rounded-xl" />
-        <Skeleton className="h-28 rounded-xl" />
+    <MapPanel label="המפה שלך" className="flex flex-col">
+      <TrackMap data={map} className="h-80 lg:h-auto lg:min-h-88 lg:flex-1" />
+      <div className="px-2.5 pb-2.5 lg:px-5 lg:pb-4">
+        <NextStation target={target} />
       </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        {Array.from({ length: 6 }, (_, i) => (
-          <Skeleton key={i} className="h-16 rounded-xl" />
+      <ul aria-label="התקדמות לפי קו" className="m-0 flex list-none flex-wrap items-center gap-x-6 gap-y-1.5 border-t border-bd bg-s1 px-4 py-2.5 text-sm lg:px-5">
+        {map.lines.map((l) => (
+          <li key={l.def.id} className="flex items-center gap-2">
+            <i aria-hidden="true" className={cn('h-1.5 w-4.5 rounded-full', LINE_BG[l.def.id])} />
+            <b className="font-semibold">{LINE_LABEL[l.def.id]}</b>
+            <Ltr className="text-t2 tabular-nums">{l.percent}%</Ltr>
+          </li>
+        ))}
+        {map.rest.total > 0 && (
+          <li className="flex items-center gap-2">
+            <i aria-hidden="true" className="h-1.5 w-4.5 rounded-full bg-t3" />
+            <b className="font-semibold">ניהול וקריירה</b>
+            <Ltr className="text-t2 tabular-nums">{map.rest.percent}%</Ltr>
+          </li>
+        )}
+        <li className="text-t2 lg:ms-auto">
+          {map.done} מתוך {map.total} שיעורים
+        </li>
+      </ul>
+    </MapPanel>
+  );
+}
+
+/** The next lesson, as the next stop on the line. */
+function NextStation({ target }: { target: ContinueTarget | null }) {
+  const mods = useAsync(() => content.modules(), 'modules');
+  const state = useProgress();
+  const box = 'rounded-xl border border-bd bg-s1 px-4 py-3.5 lg:px-5';
+  if (!target)
+    return (
+      <div className={cn(box, 'flex flex-wrap items-center justify-between gap-3')}>
+        <p className="m-0 text-base">עברתם את כל השיעורים במסלול. אפשר לחזור לכל תחנה מהמפה.</p>
+        <AppLink to="/arena" className="no-underline">
+          <Button tabIndex={-1}>לתרגל בזירה</Button>
+        </AppLink>
+      </div>
+    );
+  const list = (mods.status === 'ready' ? mods.data.find((m) => m.id === target.moduleId)?.lesson_index : undefined) ?? [];
+  const i = list.findIndex((l) => l.id === target.lessonId);
+  const done = list.filter((l) => state.lessons[l.id]?.completed).length;
+  const minutes = list[i]?.minutes;
+  const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+  return (
+    <div className={cn(box, 'flex flex-wrap items-center gap-x-5 gap-y-3')}>
+      <ProgressRing value={pct} label={`התקדמות בפרק: ${pct}%`} className="max-sm:order-1" />
+      <div className="min-w-0 flex-1 basis-48">
+        <p className="m-0 text-sm text-t2">
+          התחנה הבאה, <IsoNode>{target.moduleTitle}</IsoNode>
+        </p>
+        <h2 className="m-0 text-xl leading-snug font-bold">
+          <IsoNode>{target.title}</IsoNode>
+        </h2>
+        <p className="m-0 text-sm text-t2">
+          {i >= 0 && `שיעור ${i + 1} מתוך ${list.length}`}
+          {minutes ? `, בערך ${minutes} דק׳` : ''}
+        </p>
+      </div>
+      <AppLink to={`/lesson/${target.lessonId}`} className="no-underline max-sm:order-2 max-sm:w-full">
+        <Button tabIndex={-1} className="max-sm:w-full" icon={<IconForward className="size-4" />}>
+          {START[target.kind]}
+        </Button>
+      </AppLink>
+    </div>
+  );
+}
+
+function Card({ title, end, children }: { title: string; end?: ReactNode; children: ReactNode }) {
+  return (
+    <section aria-label={title} className="flex min-w-0 flex-col rounded-xl border border-bd bg-s1 px-4 py-3.5 lg:px-5">
+      <header className="mb-1 flex items-baseline justify-between gap-3">
+        <h2 className="m-0 text-lg">{title}</h2>
+        {end && <span className="text-sm text-t2">{end}</span>}
+      </header>
+      {children}
+    </section>
+  );
+}
+
+const MINUTES = { easy: 10, medium: 15, hard: 25 } as const;
+
+interface TodayRow {
+  id: string;
+  line: LineId;
+  to: string;
+  title: string;
+  sub: string;
+  minutes: number;
+}
+
+/** The short things of the day: reviews that are due, one exercise, one concept and one interview question. */
+function TodayCard({ now }: { now: Date }) {
+  const data = useProgressData();
+  const { challenge, term } = useDaily(now);
+  const due = dueCards(data.srs, now).length;
+  const rows: TodayRow[] = [];
+  if (due > 0) rows.push({ id: 'review', line: 'core', to: '/progress/review', title: due === 1 ? 'חזרה אחת' : `${due} חזרות`, sub: 'מושגים שמחכים לך', minutes: Math.max(1, Math.min(15, due)) });
+  if (challenge) rows.push({ id: 'exercise', line: lineOf(challenge.lang), to: `/arena/${challenge.id}`, title: 'תרגיל אחד', sub: challenge.title, minutes: MINUTES[challenge.difficulty] });
+  if (term) rows.push({ id: 'term', line: 'core', to: `/term/${term.id}`, title: 'מושג היום', sub: term.en, minutes: 2 });
+  rows.push({ id: 'interview', line: 'core', to: '/interview', title: 'שאלת ראיון', sub: 'שאלה קצרה עם תשובה לדוגמה', minutes: 5 });
+  return (
+    <Card title="היום בדרך" end={`${rows.reduce((n, r) => n + r.minutes, 0)} דק׳`}>
+      <ul className="m-0 grid list-none divide-y divide-bd p-0">
+        {rows.map((r) => (
+          <li key={r.id}>
+            <AppLink to={r.to} className="flex min-h-touch items-center gap-3 py-2 text-t1 no-underline">
+              <LineBar line={r.line} />
+              <span className="min-w-0 flex-1 leading-snug">
+                <strong className="block font-semibold">{r.title}</strong>
+                <b className="line-clamp-1 block text-sm font-normal text-t2">
+                  <IsoNode>{r.sub}</IsoNode>
+                </b>
+              </span>
+              <span className="shrink-0 text-sm text-t2">{r.minutes} דק׳</span>
+            </AppLink>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function WeekCard({ now }: { now: Date }) {
+  const data = useProgressData();
+  const week: WeekBar[] = useWeek(now);
+  const max = Math.max(1, ...week.map((b) => b.count));
+  return (
+    <Card title="השבוע" end={data.streak > 1 ? `${data.streak} ימים ברצף` : data.streak === 1 ? 'יום אחד ברצף' : 'שיעור אחד פותח רצף'}>
+      <div role="img" aria-label={`פעילות לפי ימים: ${week.map((b) => `${b.letter} ${b.count}`).join(', ')}`} className="mt-auto flex h-32 items-end justify-between gap-3 pt-3">
+        {week.map((b, i) => (
+          <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+            <i className={cn('w-full max-w-12 rounded-sm', b.count > 0 ? 'bg-line-core' : 'h-1 bg-bd')} style={b.count > 0 ? { height: `${Math.max(14, (b.count / max) * 100)}%` } : undefined} />
+            <span className={cn('text-xs', b.today ? 'font-bold text-t1' : 'text-t2')}>{b.letter}</span>
+          </div>
         ))}
       </div>
-    </div>
+    </Card>
+  );
+}
+
+function WeakCard() {
+  const data = useProgressData();
+  const spots = useMemo(() => topWeakSpots(data.weak, 3), [data.weak]);
+  const names = useTerms(spots.map((s) => s.term).filter(Boolean));
+  return (
+    <Card title="כדאי לחזק">
+      {spots.length === 0 ? (
+        <p className="m-0 mb-3 text-t2">אין נקודות חולשה פתוחות. טעויות ורמזים מהתרגול יופיעו כאן.</p>
+      ) : (
+        <ul className="m-0 mb-3 grid list-none divide-y divide-bd p-0">
+          {spots.map((s) => (
+            <li key={`${s.skill}:${s.term}`} className="flex items-center gap-3 py-2">
+              <LineBar line={lineOf(s.skill)} />
+              <b className="min-w-0 flex-1 truncate font-semibold">
+                <IsoNode>{names.get(s.term)?.en ?? (s.term || s.skill)}</IsoNode>
+              </b>
+              <span className="shrink-0 text-sm text-t2">{s.wrong_count + s.lapse_count + s.hint_count} טעויות</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <AppLink to={spots.length ? '/progress/weak' : '/arena'} className="mt-auto no-underline">
+        <Button variant="outline" tabIndex={-1} className="w-full">
+          {spots.length ? 'לתרגל אותן עכשיו' : 'לתרגל בזירה'}
+        </Button>
+      </AppLink>
+    </Card>
+  );
+}
+
+const MORE = [
+  { to: '/interview', label: 'ראיונות', sub: 'שאלות אמיתיות עם תשובה לדוגמה' },
+  { to: '/hub', label: 'הפרויקט', sub: 'הטבלאות, הריצות וההחלטות' },
+  { to: '/org', label: 'ארגון ועסקים', sub: 'מי עושה מה בחברה' },
+  { to: '/progress', label: 'ההתקדמות שלי', sub: 'נקודות, חזרות וחולשות' },
+];
+
+/** Phone and tablet: the areas that are not in the tab bar. */
+function MoreAreas() {
+  return (
+    <nav aria-label="עוד באטלס" className="grid divide-y divide-bd rounded-xl border border-bd bg-s1 px-4 lg:hidden">
+      {MORE.map((a) => (
+        <AppLink key={a.to} to={a.to} className="flex min-h-touch items-center gap-3 py-2.5 text-t1 no-underline">
+          <span className="min-w-0 flex-1 leading-snug">
+            <strong className="block font-semibold">{a.label}</strong>
+            <span className="block text-sm text-t2">{a.sub}</span>
+          </span>
+          <IconEnter className="size-5 shrink-0 text-t3" />
+        </AppLink>
+      ))}
+    </nav>
   );
 }

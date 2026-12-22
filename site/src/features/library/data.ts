@@ -1,7 +1,7 @@
 import { content, type SearchRecord } from '@/content/client';
 import type { GlossaryDomain, GlossaryTerm, LibraryEntry } from './types';
 
-/** Reads the compiled glossary (`/content/glossary-N.json`, `library-N.json`). Every promise is shared, and a failure is not cached. */
+/** Reads the compiled glossary (`/content/glossary-N.json`, `glossary-index-N.json`, `library-N.json`). Every promise is shared, and a failure is not cached. */
 
 function once<T>(load: () => Promise<T>): () => Promise<T> {
   let p: Promise<T> | undefined;
@@ -14,7 +14,8 @@ function once<T>(load: () => Promise<T>): () => Promise<T> {
   };
 }
 
-export const loadGlossary = once(() => content.all<GlossaryTerm>('glossary'));
+/** Every term for lists, search and links, without `example` (that is half the download): a page that shows one entry uses `loadTerm`. */
+export const loadGlossary = once(() => content.all<GlossaryTerm>('glossary-index'));
 export const loadDomains = once(async (): Promise<GlossaryDomain[]> => (await content.manifest()).domains);
 
 /** lesson id -> Hebrew title, from the small search index (never the lesson bodies) */
@@ -30,6 +31,7 @@ export const loadLessonTitles = once(async () => {
 export async function loadTerm(id: string): Promise<GlossaryTerm | undefined> {
   const term = await content.item<GlossaryTerm>('glossary', id);
   if (term) return term;
-  return (await loadGlossary()).find((t) => t.aliases.includes(id));
+  const merged = (await loadGlossary()).find((t) => t.aliases.includes(id));
+  return merged && content.item<GlossaryTerm>('glossary', merged.id);
 }
 export const loadEntry = (id: string) => content.item<LibraryEntry>('library', id);

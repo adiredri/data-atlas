@@ -38,7 +38,6 @@ function Detail({ n, d }: { n: ArchNode; d: HubData }) {
     <Box
       title={<span className="grid"><span><IsoNode>{n.title}</IsoNode></span><span className="text-sm font-normal text-t2"><IsoNode>{n.sub}</IsoNode></span></span>}
       icon={<Boxes />}
-      tone="indigo"
       className="border-pri"
       bodyClassName="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 p-4"
     >
@@ -98,7 +97,7 @@ export default function ArchitecturePage() {
         const sel = all.find((n) => n.id === pick) ?? d.architecture.nodes[0];
         return (
           <>
-            <Section id="flow" title="מערכת הפוליסות מקצה לקצה" icon={<Layers />} tone="indigo" hint="הנתונים זורמים מימין לשמאל: ממקורות הנתונים, דרך השכבות, ועד ההגשה. המספרים מראים את הסדר.">
+            <Section id="flow" title="מערכת הפוליסות מקצה לקצה" icon={<Layers />} hint="הנתונים זורמים מימין לשמאל: ממקורות הנתונים, דרך השכבות, ועד ההגשה. המספרים מראים את הסדר.">
               <BoxGrid cols={5} min="11rem" equal label="חמש תחנות של הנתונים">
                 {d.architecture.columns.map((c, i) => (
                   <div key={c.id} className="grid content-start gap-2 rounded-lg border border-bd bg-s2 p-2.5">
@@ -113,7 +112,7 @@ export default function ArchitecturePage() {
                 ))}
               </BoxGrid>
             </Section>
-            <Section id="rails" title="מה מלווה את כל הדרך" icon={<Server />} tone="gray" hint="תזמון, פריסה ותשתית: הם לא מעבדים נתונים, אבל בלעדיהם שום דבר לא רץ.">
+            <Section id="rails" title="מה מלווה את כל הדרך" icon={<Server />} hint="תזמון, פריסה ותשתית: הם לא מעבדים נתונים, אבל בלעדיהם שום דבר לא רץ.">
               <BoxGrid cols={4} min="11rem" equal label="מה שמלווה את הצינור">
                 {d.architecture.rails.map((n) => <NodeButton key={n.id} n={n} on={sel?.id === n.id} onPick={setPick} card />)}
               </BoxGrid>

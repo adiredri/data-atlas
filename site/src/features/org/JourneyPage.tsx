@@ -1,6 +1,7 @@
+import { Station } from '@/ui/Station';
 import { useState } from 'react';
 import { CalendarRange, CheckCheck, Code2, Database, FileText, Layers, MessageCircle, TriangleAlert, Users } from 'lucide-react';
-import { AppLink, Badge, Callout, CardShell, IsoNode, NavTile, cn, useDevice, type NavTone } from '@/ui';
+import { AppLink, Badge, Callout, CardShell, IsoNode, cn, useDevice } from '@/ui';
 import { ListRail } from '@/ui/ListRail';
 import { LINK_PILL, LINK_PILL_BRAND, OrgPage } from './OrgFrame';
 import { PaneHeader } from '@/ui/PaneHeader';
@@ -24,7 +25,7 @@ function JourneyPhone() {
                   <li key={s.title}>
                     <CardShell className="gap-3 lg:gap-4">
                       <h2 className="flex items-center gap-3 text-lg font-semibold">
-                        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-pri-s text-md text-pri-ink">{i + 1}</span>
+                        <Station state="open" n={i + 1} bare />
                         <IsoNode>{s.title}</IsoNode>
                       </h2>
                       {/* from 1024px the step text and its roles sit beside the "where it gets stuck" note, so the card is not one long stripe */}
@@ -62,9 +63,7 @@ function JourneyPhone() {
 }
 
 const STEP_ICON = [<MessageCircle key="a" />, <Users key="b" />, <Database key="c" />, <Layers key="d" />, <Code2 key="e" />, <CheckCheck key="f" />];
-const STEP_TONE: NavTone[] = ['blue', 'purple', 'orange', 'indigo', 'teal', 'green'];
 const stepIcon = (i: number) => STEP_ICON[i % STEP_ICON.length];
-const stepTone = (i: number) => STEP_TONE[i % STEP_TONE.length]!;
 
 export default function JourneyPage() {
   return useDevice() === 'phone' ? <JourneyPhone /> : <JourneyWindow />;
@@ -92,7 +91,7 @@ function JourneyWindow() {
               width="17rem"
               activeId={String(idx)}
               onSelect={(id) => setAt(Number(id))}
-              items={j.steps.map((x, i) => ({ id: String(i), label: `${i + 1}. ${x.title}`, sub: x.text, icon: stepIcon(i), tone: stepTone(i) }))}
+              items={j.steps.map((x, i) => ({ id: String(i), label: `${i + 1}. ${x.title}`, sub: x.text, station: { line: 'core', state: i < idx ? 'done' : i === idx ? 'current' : 'open' } }))}
             />
           ),
           content: (
@@ -102,11 +101,9 @@ function JourneyWindow() {
                 <ol className="m-0 flex list-none p-0">
                   {j.steps.map((x, i) => (
                     <li key={x.title} className="relative flex min-w-0 flex-1 flex-col items-center">
-                      {i < j.steps.length - 1 && <span aria-hidden="true" className={cn('absolute start-1/2 top-6 h-0.5 w-full -translate-y-1/2', i < idx ? 'bg-pri' : 'bg-bd')} />}
+                      {i < j.steps.length - 1 && <span aria-hidden="true" className={cn('absolute start-1/2 top-3.5 h-1.5 w-full -translate-y-1/2 bg-line-core', i >= idx && 'opacity-30')} />}
                       <button type="button" aria-current={i === idx ? 'step' : undefined} onClick={() => setAt(i)} className="motion-state relative z-10 grid min-w-0 justify-items-center gap-1.5 border-0 bg-transparent p-0 text-t1">
-                        <NavTile tone={i <= idx ? stepTone(i) : 'navy'} className={cn('size-12 rounded-lg [&_svg]:size-5', i > idx && 'opacity-35', i === idx && 'ring-2 ring-pri ring-offset-2 ring-offset-s1')}>
-                          {stepIcon(i)}
-                        </NavTile>
+                        <Station n={i + 1} state={i < idx ? 'done' : i === idx ? 'current' : 'open'} bare />
                         <span className={cn('max-w-full px-1 text-center text-sm leading-tight', i === idx ? 'font-semibold text-pri-ink' : 'text-t2')}><IsoNode>{x.title}</IsoNode></span>
                       </button>
                     </li>
@@ -116,13 +113,12 @@ function JourneyWindow() {
               <PaneHeader
                 as="h2"
                 icon={stepIcon(idx)}
-                tone={stepTone(idx)}
                 title={`שלב ${idx + 1} · ${s.title}`}
                 sub={<IsoNode>{s.text}</IsoNode>}
                 meta={<Badge>{`${idx + 1} מתוך ${j.steps.length}`}</Badge>}
               />
               <BoxGrid cols={3} min="14rem">
-                <Box title="מי מחזיק את הכדור" icon={<Users />} tone="purple">
+                <Box title="מי מחזיק את הכדור" icon={<Users />}>
                   <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="תפקידים בשלב">
                     {s.roles.map((r) => (
                       <li key={r}>
@@ -131,9 +127,9 @@ function JourneyWindow() {
                     ))}
                   </ul>
                 </Box>
-                {s.stuck && <Box title="איפה נתקעים" icon={<TriangleAlert />} tone="red"><Calm>{s.stuck}</Calm></Box>}
+                {s.stuck && <Box title="איפה נתקעים" icon={<TriangleAlert />}><Calm>{s.stuck}</Calm></Box>}
                 {(meeting || doc) && (
-                  <Box title="ישיבה ומסמך בשלב" icon={meeting ? <CalendarRange /> : <FileText />} tone="green">
+                  <Box title="ישיבה ומסמך בשלב" icon={meeting ? <CalendarRange /> : <FileText />}>
                     <div className="flex flex-wrap items-center gap-2 text-sm">
                       {meeting && <AppLink to={`/org/meeting/${meeting.slug}`} className={LINK_PILL_BRAND}>ישיבה: <IsoNode>{meeting.he}</IsoNode></AppLink>}
                       {doc && <AppLink to={`/org/document/${doc.slug}`} className={LINK_PILL_BRAND}>מסמך: <IsoNode>{doc.he}</IsoNode></AppLink>}

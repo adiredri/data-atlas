@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
 import { BookOpen, ChartNoAxesColumn, Check, Flame, ListChecks, MessageCircle, Search, Star, Swords, Target, UserMinus, UserPlus, Users, X } from 'lucide-react';
 import { AppLink, Badge, Button, Chip, EmptyState, IconButton, IsoNode, Modal, SegmentedControl, SkeletonBlock, useDevice, useToast } from '@/ui';
-import { CardRow } from '@/ui/IconCard';
+import { StatStrip } from '@/ui/IconCard';
 import { BoxGrid, Wide } from '@/ui/BoxGrid';
 import { PaneHeader } from '@/ui/PaneHeader';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
@@ -13,7 +13,7 @@ import { acceptFriend, deleteFriendship, errorText, loadFeed, loadFriendActivity
 import { effectiveStreak } from '@/features/progress/lib/summary';
 import { feedText } from './FeedPage';
 import { useModuleNames } from './names';
-import { RowBox, StatBox } from './Parts';
+import { RowBox } from './Parts';
 import { useIndex } from '@/features/progress/hooks';
 import { Field } from '@/features/account/fields';
 import { Avatar, PersonLine, Panel, Section, SocialPage } from './Frame';
@@ -137,7 +137,7 @@ function FriendsWindow({ f }: { f: Friends }) {
   const row = selected ? byFriend(selected) : undefined;
 
   const requests = (
-    <Card title="בקשות חברות" icon={<UserPlus />} tone="green" bodyClassName="grid gap-2">
+    <Card title="בקשות חברות" icon={<UserPlus />} bodyClassName="grid gap-2">
       {f.lists.incoming.length === 0 && f.lists.outgoing.length === 0 ? (
         <p className="m-0 text-sm text-t2">אין בקשות שממתינות.</p>
       ) : (
@@ -190,12 +190,15 @@ function FriendsWindow({ f }: { f: Friends }) {
                   </>
                 }
               />
-              <CardRow cols={4} min="9rem" label="המספרים של החבר">
-                <StatBox icon={<Flame />} tone="orange" value={a ? effectiveStreak(a.streak, a.lastActive, new Date(nowMs)) : '–'} label="ימי רצף" />
-                <StatBox icon={<BookOpen />} tone="blue" value={a ? a.lessons : '–'} label="שיעורים" />
-                <StatBox icon={<Target />} tone="red" value={a ? a.problems : '–'} label="תרגילים" />
-                <StatBox icon={<Star />} tone="yellow" value={a ? a.points.toLocaleString('en-US') : '–'} label="נקודות" />
-              </CardRow>
+              <StatStrip
+                label="המספרים של החבר"
+                items={[
+                  { icon: <Flame />, value: a ? effectiveStreak(a.streak, a.lastActive, new Date(nowMs)) : '–', label: 'ימי רצף' },
+                  { icon: <BookOpen />, value: a ? a.lessons : '–', label: 'שיעורים' },
+                  { icon: <Target />, value: a ? a.problems : '–', label: 'תרגילים' },
+                  { icon: <Star />, value: a ? a.points.toLocaleString('en-US') : '–', label: 'נקודות' },
+                ]}
+              />
             </>
           )}
           <BoxGrid cols={2} min="20rem">
@@ -222,7 +225,7 @@ function Activity({ friendId, f, tier }: { friendId: string; f: Friends; tier: '
   const q = useQuery(`friend-feed:${friendId}:${tier}`, () => (tier === 'none' ? Promise.resolve<Feed | null>(null) : loadFeed([friendId])));
   const when = (iso: string) => new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'short' }).format(new Date(iso));
   return (
-    <Card title="פעילות אחרונה" icon={<ListChecks />} tone="navy" bodyClassName="grid gap-2">
+    <Card title="פעילות אחרונה" icon={<ListChecks />} bodyClassName="grid gap-2">
       {q.status === 'loading' ? (
         <SkeletonBlock lines={3} />
       ) : q.status === 'failed' || !q.value || q.value.rows.length === 0 ? (
@@ -293,7 +296,7 @@ function Body({ f }: { f: Friends }) {
               const tier = f.visibility.get(id) ?? 'none';
               const row = byFriend(id);
               return (
-                <li key={id} className="flex flex-wrap items-center gap-2 rounded-2xl bg-s1 p-3 shadow-1">
+                <li key={id} className="flex flex-wrap items-center gap-2 rounded-2xl border border-bd bg-s1 p-3 shadow-1">
                   {(() => {
                     const a = activity.status === 'ready' ? activity.value.get(id) : undefined;
                     return <PersonLine person={person} {...(a ? { presence: presenceOf(a.updatedAt, nowMs), ...(total ? { percent: percentDone(a.lessons, total) } : {}) } : {})} />;

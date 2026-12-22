@@ -9,6 +9,7 @@ import '@/features/lesson/prose.css';
 import './library.css';
 import { loadDomains, loadEntry, loadGlossary, loadLessonTitles, loadTerm } from './data';
 import { EntryMark } from './EntryMark';
+import { TermMap } from './TermMap';
 import { PronounceButtons } from './PronounceButtons';
 import { Box } from './LibraryParts';
 import { toggleSaved, useSaved } from './saved';
@@ -177,6 +178,8 @@ export function TermView({ id }: { id: string }) {
           />
         </div>
 
+        <TermMap term={t} />
+
         <div className="entry-body">
           <Extended id={t.id} term={t} />
         </div>
@@ -239,7 +242,7 @@ function ExampleBox({ term }: { term: GlossaryTerm }) {
   if (!term.example) return null;
   const people = term.example_people ?? [];
   return (
-    <Box title="דוגמה מהארגון" icon={<Users />} tone="teal">
+    <Box title="דוגמה מהארגון" icon={<Users />}>
       <p className="m-0 text-base leading-relaxed text-t1">
         {exampleParts(term.example).map((p, i) =>
           p.kind === 'code' ? (
@@ -278,7 +281,7 @@ function Extended({ id, term }: { id: string; term: GlossaryTerm }) {
   const box = (sec: { title: string; html: string }, i: number) => {
     const look = SECTION[sec.title];
     return (
-      <Box key={i} title={sec.title || 'הערך המורחב'} icon={look?.icon ?? <BookOpen />} tone={look?.tone ?? 'gray'}>
+      <Box key={i} title={sec.title || 'הערך המורחב'} icon={look?.icon ?? <BookOpen />}>
         <LinkedHtml html={sec.html} selfId={id} className="atlas-prose library-entry" />
       </Box>
     );
@@ -326,7 +329,7 @@ function Related({ term }: { term: GlossaryTerm }) {
   const byId = new Map(all.value.map((x) => [x.id, x] as const));
   const items = see.map((s) => byId.get(s)).filter((x) => x !== undefined);
   return (
-    <Box title="מונחים קשורים" icon={<Layers />} tone="purple">
+    <Box title="מונחים קשורים" icon={<Layers />}>
       <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
         {items.map((x) => (
           <li key={x.id}>
@@ -345,7 +348,7 @@ function Lessons({ term }: { term: GlossaryTerm }) {
   const ids = term.lessons ?? [];
   if (ids.length === 0) return null;
   return (
-    <Box title="מופיע בשיעורים" icon={<BookOpen />} tone="orange" bodyClassName="grid gap-1.5 p-3">
+    <Box title="מופיע בשיעורים" icon={<BookOpen />} bodyClassName="grid gap-1.5 p-3">
       <ul className="m-0 grid list-none gap-1.5 p-0">
         {ids.map((l) => (
           <li key={l}>
@@ -367,7 +370,7 @@ function AlsoIn({ id }: { id: string }) {
   const items = useBacklinks(id);
   if (!items || items.length === 0) return null;
   return (
-    <Box title="מופיע גם ב" icon={<Shuffle />} tone="indigo">
+    <Box title="מופיע גם ב" icon={<Shuffle />}>
       <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
         {items.slice(0, 40).map((x) => (
           <li key={x.id}>

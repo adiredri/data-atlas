@@ -1,21 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/ui';
-import { NavTile } from '@/ui/shell/Nav';
 import type { NavTone as Tone } from '@/ui';
-
-/**
- * A number card of the round 7 mockups (friends screen): a colour tile on top, the number big, its label under it. Put several in
- * a `CardRow` so they share the row. The tile is decorative: the label always says what the number is.
- */
-export function StatBox({ icon, tone, value, label }: { icon: ReactNode; tone: Tone; value: ReactNode; label: string }) {
-  return (
-    <div className="flex h-full min-w-0 flex-col items-center justify-center gap-1 rounded-lg border border-bd bg-s1 px-3 py-3 text-center shadow-1">
-      <NavTile tone={tone} className="size-8 rounded-md [&_svg]:size-4.5">{icon}</NavTile>
-      <b dir="ltr" className="text-2xl leading-none font-semibold text-t1 tabular-nums">{value}</b>
-      <span className="text-sm leading-tight text-t2">{label}</span>
-    </div>
-  );
-}
 
 const FILL: Record<Tone, string> = {
   blue: 'bg-sys-blue',

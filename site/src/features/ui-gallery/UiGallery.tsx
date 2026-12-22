@@ -52,6 +52,7 @@ import { Round4Demo } from './Round4Demo';
 import { Round7Demo } from './Round7Demo';
 import { Round9Demo } from './Round9Demo';
 import { MultiSelectDemo } from './MultiSelectDemo';
+import { MapDemo } from './MapDemo';
 
 const SEARCH: SearchProvider = {
   id: 'demo',
@@ -278,8 +279,8 @@ export default function UiGallery() {
               <Chip tone="warn" mark>דורש תשומת לב</Chip>
               <Chip tone="bad" mark>נכשל</Chip>
               <Chip tone="level" mark>רמה 3</Chip>
-              <button type="button" aria-pressed="true" className="sel-mark h-ctl rounded-full bg-fill px-4 text-sm font-semibold text-t1">נבחר</button>
-              <button type="button" aria-pressed="false" className="sel-mark h-ctl rounded-full bg-fill px-4 text-sm font-semibold text-t1">לא נבחר</button>
+              <button type="button" aria-pressed="true" className="sel-mark h-ctl rounded-md bg-fill px-4 text-sm font-semibold text-t1">נבחר</button>
+              <button type="button" aria-pressed="false" className="sel-mark h-ctl rounded-md bg-fill px-4 text-sm font-semibold text-t1">לא נבחר</button>
             </Row>
           </Block>
 
@@ -493,6 +494,7 @@ export default function UiGallery() {
           <Round7Demo />
           <Round9Demo />
           <MultiSelectDemo />
+          <MapDemo />
         </div>
       </Frame>
     </div>

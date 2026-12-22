@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
 import { Cloud, Code2, Database, GitBranch, Lightbulb, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, cn, EmptyState, IconExpand, ListToolbar, Ltr, Page, PageHeader, ProgressRing, SearchField, SegmentedControl, SkeletonBlock, useDevice } from '@/ui';
+import { AppLink, Button, cn, EmptyState, IconExpand, ListToolbar, Page, PageHeader, SearchField, SegmentedControl, SkeletonBlock, useDevice } from '@/ui';
+import { MapPanel, lineOf } from '@/ui/MapPanel';
 import { ArenaOverview, ArenaWindow, useArenaFilters } from './ArenaWindow';
+import { Cells } from './Cells';
 import { FilterSheet } from './FilterSheet';
 import { ProblemRow } from './ProblemRow';
 import { loadArenaList, loadTermNames, peekArenaList } from './content';
@@ -19,7 +21,7 @@ const PAGE = 30;
 const LANG_ICON = { sql: Database, python: Code2, git: GitBranch, cloud: Cloud, design: Lightbulb } as const;
 
 const filterButton =
-  'motion-spring hover-lift flex h-touch min-w-0 items-center gap-2 rounded-full border-0 px-4 text-sm font-semibold lg:h-ctl';
+  'motion-spring hover-lift flex h-touch min-w-0 items-center gap-2 rounded-md border-0 px-4 text-sm font-semibold lg:h-ctl';
 // a filter that is set gets a navy ring and tint (round 3), so "which filters are on" does not rest on reading each label
 const filterOff = 'bg-fill text-t1';
 const filterOn = 'bg-pri-s text-pri-ink ring-2 ring-inset ring-pri';
@@ -36,7 +38,7 @@ function ArenaDesktop() {
   return (
     <Page kind="split" className="pb-6 lg:pb-0">
       <h1 className="sr-only">זירת התרגול</h1>
-      <ArenaWindow>{params.get('go') === '1' ? <OpenFirst filters={filters} /> : <ArenaOverview lang={filters.lang} />}</ArenaWindow>
+      <ArenaWindow bare>{params.get('go') === '1' ? <OpenFirst filters={filters} /> : <ArenaOverview lang={filters.lang} />}</ArenaWindow>
     </Page>
   );
 }
@@ -101,13 +103,12 @@ function ArenaPhone() {
   const filtered = filters.q.trim() !== '' || filters.status !== 'all' || filters.difficulty !== 'all' || filters.topic !== 'all' || filters.interview || filters.module !== 'all';
 
   const diffLabel = filters.difficulty === 'all' ? 'הכול' : DIFFICULTY_LABEL[filters.difficulty];
-  const langLabel = filters.lang === 'python' ? 'Python' : filters.lang === 'git' ? 'Git' : filters.lang === 'cloud' ? 'Cloud' : filters.lang === 'design' ? 'תכנון' : 'SQL';
   const reset = () => setParams(new URLSearchParams(filters.lang === 'sql' ? {} : { l: filters.lang === 'python' ? 'py' : filters.lang }), { replace: true });
-  const percent = problems.length ? Math.round((solvedCount / problems.length) * 100) : 0;
 
   const key = params.toString();
   const limit = more.key === key ? more.n : PAGE;
   const LangIcon = LANG_ICON[filters.lang];
+  const line = lineOf(filters.lang);
   const count = visible.length === problems.length ? `${problems.length} תרגילים · נפתרו ${solvedCount}` : `${visible.length} מתוך ${problems.length} תרגילים`;
 
   return (
@@ -131,14 +132,16 @@ function ArenaPhone() {
       <ListToolbar className="gap-x-3 gap-y-2.5">
         <SearchField className="sm:w-72" value={filters.q} onChange={(q) => set({ q })} label="חיפוש שאלה" placeholder="חיפוש תרגיל" />
         <SegmentedControl
-          label="סטטוס"
-          value={filters.status}
-          onValueChange={(v) => set({ status: v as Filters['status'] })}
-          className="max-sm:w-full"
+          label="שפה"
+          value={filters.lang}
+          onValueChange={(v) => set({ lang: v as Filters['lang'], topic: 'all', module: 'all' })}
+          className="max-sm:w-full max-sm:[&_[role=radio]]:px-1.5"
           items={[
-            { value: 'all', label: 'הכול' },
-            { value: 'open', label: 'לפתור' },
-            { value: 'done', label: 'נפתרו' },
+            { value: 'sql', label: 'SQL' },
+            { value: 'python', label: 'Python' },
+            { value: 'git', label: 'Git' },
+            { value: 'cloud', label: 'ענן' },
+            { value: 'design', label: 'תכנון' },
           ]}
         />
         <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={cn(filterButton, filters.difficulty !== 'all' ? filterOn : filterOff)}>
@@ -154,8 +157,7 @@ function ArenaPhone() {
         >
           <LangIcon className="size-4.5 shrink-0" aria-hidden="true" />
           <span className="truncate">
-            נושא: <Ltr>{langLabel}</Ltr>
-            {filters.topic !== 'all' && ` · ${label(filters.topic)}`}
+            נושא: {filters.topic === 'all' ? 'הכול' : label(filters.topic)}
           </span>
           <IconExpand open={false} className="ms-auto size-4 text-t3" />
         </button>
@@ -164,18 +166,21 @@ function ArenaPhone() {
             נקה סינון
           </Button>
         )}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-t2 ms-auto">
-          <ProgressRing small value={percent} label="התקדמות בזירה" />
-          <span role="status" className="font-semibold text-t1">
-            {count}
-          </span>
+      </ListToolbar>
+
+      <MapPanel label="התקדמות בזירה" className="grid gap-3 p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p role="status" aria-label={count} className="m-0 text-lg font-bold">
+            {visible.length === problems.length ? `${solvedCount} מתוך ${problems.length} פתורים` : `${visible.length} מתוך ${problems.length} תרגילים`}
+          </p>
           {nextOpen && (
             <AppLink to={`/arena/${nextOpen.id}`} className="font-semibold">
               {solvedCount === 0 ? 'התחילו מתרגיל 1' : `המשיכו מתרגיל ${nextOpen.number}`}
             </AppLink>
           )}
         </div>
-      </ListToolbar>
+        <Cells line={line} total={visible.length} solved={visible.filter((p) => progress[p.id]?.passed).length} dense={visible.length > 100} />
+      </MapPanel>
 
       {visible.length === 0 ? (
         <EmptyState
@@ -186,20 +191,17 @@ function ArenaPhone() {
         />
       ) : (
         <>
-          <ul className="grid-auto m-0 list-none items-stretch gap-3.5 p-0 card-lg">
+          <ul className="m-0 grid list-none gap-0.5 rounded-xl border border-bd bg-s1 p-1.5">
             {visible.slice(0, limit).map((p) => (
-              <li key={p.id} className="flex">
+              <li key={p.id}>
                 <ProblemRow
-                  className="h-full w-full"
-                  topic={p.topics[0]}
-                  topicLabel={p.topics[0] ? label(p.topics[0]) : undefined}
+                  {...(p.topics[0] ? { topicLabel: label(p.topics[0]) } : {})}
                   to={`/arena/${p.id}`}
-                  number={p.number}
                   title={p.title}
                   difficulty={p.difficulty}
                   interview={p.interview}
                   solved={Boolean(progress[p.id]?.passed)}
-                  icon={LangIcon}
+                  line={line}
                 />
               </li>
             ))}

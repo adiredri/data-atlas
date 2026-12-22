@@ -7,6 +7,7 @@ Output (site/public/content/), every file <= 100 KB so the site can fetch() it b
   glossary-N.json          terms (all fields) ; glossary domains are in manifest.json["domains"]
   library-N.json           extended entries as HTML (terms with `long`)
   problems-N.json          arena problems (inline datasets moved out, `dataset: <name>` instead)
+  glossary-index-N.json    every term without its example, for lists and links (read whole, so it has no id lookup)
   problems-index-N.json    one small record per problem (id, lang, title, difficulty, topics, interview, lessons) for lists
   datasets/<name>.json     SQL datasets in the engines' DatasetSpec shape, one file each
   hub-N.json               project hub table cards
@@ -67,8 +68,9 @@ def _dump(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
-def write_area(out: Path, name: str, items: list[dict], key: str = "id") -> dict:
-    """Pack items into files of at most CHUNK_LIMIT bytes. Returns the manifest entry."""
+def write_area(out: Path, name: str, items: list[dict], key: str = "id", lookup_ids: bool = True) -> dict:
+    """Pack items into files of at most CHUNK_LIMIT bytes. Returns the manifest entry. An area that is only ever read whole
+    passes `lookup_ids=False`: its id lookup would make the manifest, which every page loads, bigger for nothing."""
     chunks: list[list[dict]] = [[]]
     size = len('{"area":"","items":[]}') + len(name)
     for it in items:
@@ -90,8 +92,9 @@ def write_area(out: Path, name: str, items: list[dict], key: str = "id") -> dict
         files.append(
             {"name": fname, "bytes": len(data), "hash": hashlib.sha1(data).hexdigest()[:10]}
         )  # noqa: S324
-        for it in ch:
-            lookup[str(it[key])] = fname
+        if lookup_ids:
+            for it in ch:
+                lookup[str(it[key])] = fname
     return {"count": len(items), "files": files, "lookup": lookup}
 
 
@@ -425,6 +428,15 @@ def build_problems_index(problems: list[dict]) -> list[dict]:
     return [{k: p[k] for k in INDEX_FIELDS if k in p} for p in problems]
 
 
+TERM_DETAIL_FIELDS = ("example", "example_cast", "example_people", "long", "status")
+
+
+def build_glossary_index(terms: list[dict]) -> list[dict]:
+    """Every term without its example and extended entry, for the library list, the home page and the links inside lessons
+    (about half the download). An entry's own page reads the full record from `glossary`."""
+    return [{k: v for k, v in t.items() if k not in TERM_DETAIL_FIELDS} for t in terms]
+
+
 def build(c: Content, out: Path, sha: str | None = None) -> dict:
     sha = sha or git_sha(c.repo)
     out.mkdir(parents=True, exist_ok=True)
@@ -438,6 +450,7 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
         "modules": write_area(out, "modules", build_modules(c)),
         "path": write_area(out, "path", lessons),
         "glossary": write_area(out, "glossary", terms),
+        "glossary-index": write_area(out, "glossary-index", build_glossary_index(terms), lookup_ids=False),
         "library": write_area(out, "library", library),
         "problems": write_area(out, "problems", problems),
         "problems-index": write_area(out, "problems-index", build_problems_index(problems)),
@@ -450,7 +463,7 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
         "interview-meta": write_area(out, "interview-meta", iv_meta),
         "roles": write_area(out, "roles", iv_roles),
         "progress-index": write_area(out, "progress-index", build_progress_index(lessons)),
-        "search": write_area(out, "search", build_search(c, lessons), key="id"),
+        "search": write_area(out, "search", build_search(c, lessons), lookup_ids=False),
     }
     manifest = {
         "version": 1,

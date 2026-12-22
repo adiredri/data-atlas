@@ -225,7 +225,7 @@ describe('ArenaPage on a phone', () => {
 
   it('lists the problems with a solved counter', async () => {
     await openList();
-    expect(screen.getByText('2 תרגילים · נפתרו 0')).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: '2 תרגילים · נפתרו 0' })).toBeInTheDocument();
     const cards = screen.getAllByRole('listitem').filter((li) => li.querySelector('a[href^="/arena/"]'));
     expect(cards).toHaveLength(2);
     expect(screen.getByRole('link', { name: 'התחילו מתרגיל 1' })).toHaveAttribute('href', '/arena/sql-017');
@@ -235,7 +235,7 @@ describe('ArenaPage on a phone', () => {
     await openList('/arena?d=hard');
     expect(screen.getByText('אין תרגילים שמתאימים לסינון')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'נקה סינון' }));
-    expect(await screen.findByText('2 תרגילים · נפתרו 0')).toBeInTheDocument();
+    expect(await screen.findByRole('status', { name: '2 תרגילים · נפתרו 0' })).toBeInTheDocument();
   });
 
   it('filters by topic chip', async () => {
@@ -243,7 +243,7 @@ describe('ArenaPage on a phone', () => {
     fireEvent.click(screen.getAllByRole('button', { name: /נושא:/ })[0]!);
     const group = await screen.findByRole('group', { name: 'תת-נושא' });
     fireEvent.click(within(group).getByRole('button', { name: /צירוף טבלאות/ }));
-    expect(screen.getByText('1 מתוך 2 תרגילים')).toBeInTheDocument();
+    expect(screen.getByRole('status', { hidden: true, name: '1 מתוך 2 תרגילים' })).toBeInTheDocument();
   });
 
   it('opens the filter sheet, counts what will show, and resets', async () => {
@@ -259,7 +259,7 @@ describe('ArenaPage on a phone', () => {
     const { recordAttempt } = await import('./progress');
     recordAttempt('sql-017', { difficulty: 'medium' }, true, 1000, false);
     await openList('/arena?s=open');
-    expect(screen.getByText('1 מתוך 2 תרגילים')).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: '1 מתוך 2 תרגילים' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'המשיכו מתרגיל 18' })).toBeInTheDocument();
   });
 

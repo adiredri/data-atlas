@@ -16,7 +16,7 @@ function useHideShellTopBar() {
 
 /** The round "glass" button used in the phone bars (board K-19): back, close and the one action. */
 export const GLASS_ROUND =
-  'grid size-touch shrink-0 place-items-center rounded-full border border-glass-b bg-glass text-t1 no-underline shadow-1 backdrop-blur-glass backdrop-saturate-180 motion-spring hover-pop [&_svg]:size-5';
+  'grid size-touch shrink-0 place-items-center rounded-lg border border-glass-b bg-glass text-t1 no-underline shadow-1 backdrop-blur-glass backdrop-saturate-180 motion-spring hover-pop [&_svg]:size-5';
 
 /** A round glass icon button for the bar's action slot. */
 export function BarButton({ label, children, onClick, to }: { label: string; children: ReactNode; onClick?: () => void; to?: string }) {
@@ -62,7 +62,7 @@ export function PhoneNavBar({
   const label = backLabel ?? (close ? 'סגירה' : 'חזרה');
   const icon = close ? <X aria-hidden="true" /> : <IconBack />;
   return (
-    <div className={cn('sticky top-0 z-20 grid gap-2 bg-bg/90 py-2 backdrop-blur-md lg:hidden', className)}>
+    <div className={cn('sticky top-0 z-20 -mx-4 grid gap-2 bg-bg px-4 py-2 lg:hidden', className)}>
       <div className="grid grid-cols-[var(--spacing-touch)_minmax(0,1fr)_var(--spacing-touch)] items-center gap-3">
         {to ? (
           <AppLink to={to} aria-label={label} className={GLASS_ROUND}>

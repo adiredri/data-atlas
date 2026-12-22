@@ -102,7 +102,7 @@ export default function NotesPage() {
   else
     body = (
       <>
-        <Card title="סימניות" icon={<Bookmark />} tone="blue" info="סימנייה מוסיפים בתחתית כל שיעור." infoLabel="איך מוסיפים סימנייה" bodyClassName="grid gap-2">
+        <Card title="סימניות" icon={<Bookmark />} info="סימנייה מוסיפים בתחתית כל שיעור." infoLabel="איך מוסיפים סימנייה" bodyClassName="grid gap-2">
           {n.bookmarks.length === 0 ? (
             <p className="m-0 text-sm text-t2">אין סימניות.</p>
           ) : (
@@ -122,7 +122,7 @@ export default function NotesPage() {
             </ul>
           )}
         </Card>
-        <Card title="הערות" icon={<NotebookPen />} tone="purple" info="הערה פרטית מוסיפים בתחתית כל שיעור. רק אתם רואים אותן, בכל מכשיר." infoLabel="על ההערות">
+        <Card title="הערות" icon={<NotebookPen />} info="הערה פרטית מוסיפים בתחתית כל שיעור. רק אתם רואים אותן, בכל מכשיר." infoLabel="על ההערות">
           {n.notes.length === 0 ? (
             <p className="m-0 text-sm text-t2">אין הערות.</p>
           ) : (

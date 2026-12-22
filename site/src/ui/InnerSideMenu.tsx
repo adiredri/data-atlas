@@ -5,10 +5,6 @@ import { DisclosureChevron } from './Disclosure';
 import { ResizeHandle, useRememberedWidth } from './ResizeHandle';
 import { AppLink } from './link';
 import { RailFoot } from './ListRail';
-import { NavTile, type Tone } from './shell/Nav';
-
-/** Section tiles take the colours of the main sidebar, in this order, unless an item names its own tone. */
-const TONES: Tone[] = ['blue', 'indigo', 'teal', 'orange', 'purple', 'green', 'pink', 'red'];
 
 /** One row of an inner side menu. A row with `children` is an accordion section; the children are plain rows. */
 export interface SideItem {
@@ -16,8 +12,6 @@ export interface SideItem {
   id: string;
   label: string;
   icon?: ReactNode;
-  /** the colour of the icon tile (defaults to the sidebar colours in turn) */
-  tone?: Tone;
   /** a small count or chip at the end of the row */
   badge?: ReactNode;
   /** a row that goes to another page instead of scrolling or selecting */
@@ -165,19 +159,18 @@ export function InnerSideMenu({
       on ? 'bg-pri-s font-semibold text-pri-ink ring-2 ring-inset ring-pri/30' : 'bg-transparent font-medium text-t1 hover:bg-fill-2',
     );
 
-  const toneOf = (it: { id: string; tone?: Tone }) => it.tone ?? TONES[Math.max(0, items.findIndex((x) => x.id === it.id)) % TONES.length];
   const row = (it: Omit<SideItem, 'children'> & { icon?: ReactNode }, opts: { expandable?: boolean; open?: boolean; controls?: string; child?: boolean } = {}) => {
     const on = current === it.id;
     const inner = (
       <>
         {it.icon && !opts.child && (
-          <NavTile tone={toneOf(it)} className="size-7 rounded-sm [&_svg]:size-4">
+          <span aria-hidden="true" className={cn('grid size-6 shrink-0 place-items-center [&_svg]:size-5', on ? 'text-pri-ink' : 'text-t2')}>
             {it.icon}
-          </NavTile>
+          </span>
         )}
         {opts.child && <span aria-hidden="true" className={cn('size-1.5 shrink-0 rounded-full transition-colors', on ? 'bg-pri' : 'bg-bd')} />}
         <span className="min-w-0 flex-1 truncate">{it.label}</span>
-        {it.badge != null && <span className="shrink-0 rounded-full bg-fill-2 px-2 py-0.5 text-xs font-semibold text-t2 tabular-nums">{it.badge}</span>}
+        {it.badge != null && <span className="shrink-0 rounded-sm bg-fill-2 px-2 py-0.5 text-xs font-semibold text-t2 tabular-nums">{it.badge}</span>}
         {opts.expandable && <DisclosureChevron open={Boolean(opts.open)} />}
       </>
     );
@@ -244,7 +237,7 @@ export function InnerSideMenu({
                   onClick={() => save({ ...mem, collapsed: false })}
                   className="motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-fill-2"
                 >
-                  <NavTile tone={toneOf(it)} className="size-8 rounded-sm [&_svg]:size-4.5">{it.icon}</NavTile>
+                  <span aria-hidden="true" className="grid place-items-center text-t2 [&_svg]:size-5">{it.icon}</span>
                 </button>
               </li>
             ) : null,

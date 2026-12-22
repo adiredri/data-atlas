@@ -24,6 +24,7 @@ It teaches with a **real platform**: every lesson that talks about code links to
 | Round 9: the live site matched to the approved round-7 mockups: 14px desktop text, rows of cards and boxes that always fill the width, side menus and rails as rounded boxes with a drag footer, scrollbars on the right, one-line filter bars, colour tiles by kind, pane header rows, full breadcrumbs in the top bar | done | 0.9.0 |
 | Systems modules: how modern systems are built end to end (SDLC, discovery and requirements, classic systems analysis, roles, C4/UML/ADR, threat modeling, delivery, operations, AI agents), architectures by system type, and system teardowns with lab 53 (48 modules, 291 lessons, 360 problems, 1,433 terms, 280 interview questions) | done | 0.10.0 |
 | GitHub as a platform, NumPy, PySpark in the browser, Python for data and infrastructure, command line and containers, cloud simulator and DevOps track, project management, business, law and AI roles, examples on every term (80 modules, 559 lessons, 694 problems, 2,568 terms, 526 interview questions) | done | 0.11.0 |
+| The learning map: every screen redesigned as a metro map of five lines (ADR 0036), phone and desktop, light and dark | done | 0.12.0 |
 
 The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
 

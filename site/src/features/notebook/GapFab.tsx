@@ -94,12 +94,15 @@ export function GapFab({ onOpen }: { onOpen: () => void }) {
       clearTimeout(wait);
       wait = setTimeout(measure, 80);
     };
+    // scrolling a page or a pane to its end can bring a marked bar into the button's corner (scroll does not bubble, so capture)
+    document.addEventListener('scroll', later, { capture: true, passive: true });
     const main = document.querySelector('#main-content');
     const mo = main ? new MutationObserver(later) : null;
     if (main) mo?.observe(main, { childList: true, subtree: true });
     return () => {
       window.removeEventListener('resize', measure);
       document.removeEventListener('click', again, true);
+      document.removeEventListener('scroll', later, true);
       ro?.disconnect();
       mo?.disconnect();
       clearTimeout(wait);
@@ -171,7 +174,7 @@ export function GapFab({ onOpen }: { onOpen: () => void }) {
         aria-describedby="gap-fab-hint"
         title="חסר לי כאן (Alt+Shift+G). אפשר לגרור אותי למקום אחר"
         className={cn(
-          'group motion-press pointer-events-auto absolute top-0 inline-flex h-ctl min-w-ctl touch-none items-center justify-center gap-0 overflow-hidden rounded-full border border-bd bg-glass px-2.5 text-sm font-semibold text-t1 shadow-2',
+          'group motion-press pointer-events-auto absolute top-0 inline-flex h-ctl min-w-ctl touch-none items-center justify-center gap-0 overflow-hidden rounded-md border border-bd bg-glass px-2.5 text-sm font-semibold text-t1 shadow-2',
           'backdrop-blur-glass transition-[gap,background-color] select-none',
           drag ? 'cursor-grabbing' : 'cursor-grab',
           onRight ? 'inset-e-0 flex-row-reverse' : 'inset-s-0',

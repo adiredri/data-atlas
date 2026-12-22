@@ -271,7 +271,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
           type="button"
           aria-label={`הסר את התפקיד ${roleDef.he}`}
           onClick={() => set({ role: 'all' })}
-          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
+          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-md border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
         >
           {roleDef.he}
           <X className="size-3.5" aria-hidden="true" />
@@ -283,7 +283,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
           type="button"
           aria-label={`הסר את התחום ${domLabel(d)}`}
           onClick={() => set({ domains: filters.domains.filter((x) => x !== d) })}
-          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-full border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
+          className="motion-spring inline-flex min-h-8 items-center gap-1 rounded-md border-0 bg-pri-s px-3 text-sm font-semibold text-pri-ink"
         >
           {domLabel(d)}
           <X className="size-3.5" aria-hidden="true" />
@@ -400,7 +400,7 @@ function SheetTop({ onReset, label }: { onReset: () => void; label?: string }) {
       <button
         type="button"
         onClick={onReset}
-        className="min-h-touch rounded-full border-0 bg-transparent px-2 text-base font-semibold text-pri-ink lg:min-h-ctl"
+        className="min-h-touch rounded-md border-0 bg-transparent px-2 text-base font-semibold text-pri-ink lg:min-h-ctl"
       >
         {label ?? 'איפוס'}
       </button>
@@ -413,7 +413,7 @@ function DoneButton({ count, onDone }: { count: number; onDone: () => void }) {
     <button
       type="button"
       onClick={onDone}
-      className="motion-spring hover-lift h-touch w-full rounded-full border-0 bg-pri text-base font-semibold text-on-pri shadow-brand hover:bg-pri-2"
+      className="motion-spring hover-lift h-touch w-full rounded-lg border-0 bg-pri text-base font-semibold text-on-pri shadow-brand hover:bg-pri-2"
     >
       הצגת {count} ערכים
     </button>
@@ -441,7 +441,6 @@ function LibraryHome({ terms, domains, savedCount, onBrowse }: { terms: Glossary
       <Box
         title="לפי תחום"
         icon={<LayoutGrid />}
-        tone="indigo"
         actions={
           <Button size="sm" variant="outline" onClick={onBrowse}>
             לכל המונחים
@@ -464,7 +463,7 @@ function LibraryHome({ terms, domains, savedCount, onBrowse }: { terms: Glossary
           })}
         </div>
       </Box>
-      <Box title="נוספו לאחרונה" icon={<Sparkles />} tone="pink">
+      <Box title="נוספו לאחרונה" icon={<Sparkles />}>
         <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
           {recent.map((t) => (
             <li key={t.id}>

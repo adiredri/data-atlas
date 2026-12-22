@@ -111,7 +111,7 @@ function Body({ job, d }: { job: Job; d: HubData }) {
 
       <BoxGrid cols={2} min="22rem" label={`על ${title}`}>
         {job.tasks.length > 0 ? (
-          <Box title="שלבי המשימה" icon={<ListOrdered />} tone="purple" bodyClassName="grid gap-1.5 p-3">
+          <Box title="שלבי המשימה" icon={<ListOrdered />} bodyClassName="grid gap-1.5 p-3">
             {job.tasks.map((t, i) => (
               <button
                 key={t.key}
@@ -130,18 +130,18 @@ function Body({ job, d }: { job: Job; d: HubData }) {
             ))}
           </Box>
         ) : (
-          <Box title="pipeline דקלרטיבי" icon={<Workflow />} tone="indigo">
+          <Box title="pipeline דקלרטיבי" icon={<Workflow />}>
             <p className="m-0 text-sm">ב־Lakeflow Declarative Pipelines לא כותבים משימות ותלויות. מצהירים על הטבלאות, והמערכת מסיקה בעצמה את סדר ההרצה.</p>
           </Box>
         )}
 
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
-          <Box title="מה המשימה עושה" icon={<Lightbulb />} tone="yellow">
+          <Box title="מה המשימה עושה" icon={<Lightbulb />}>
             <p className="m-0 text-sm"><IsoNode>{job.summary ?? job.description}</IsoNode></p>
             {job.why && <p className="m-0 mt-2 text-sm text-t2"><b className="text-t1">למה זה בנוי כך: </b><IsoNode>{job.why}</IsoNode></p>}
             <p className="m-0 mt-2 text-sm text-t2">הגדרה: <CodeLink to={job.code} label={job.code.path} /></p>
           </Box>
-          <Box title="לוח זמנים" icon={<Clock />} tone="green">
+          <Box title="לוח זמנים" icon={<Clock />}>
             {job.schedule?.time ? (
               <p className="m-0 text-sm"><b dir="ltr" className="tabular-nums">{job.schedule.time}</b> כל יום, <Ltr>{job.schedule.timezone}</Ltr></p>
             ) : (
@@ -149,7 +149,7 @@ function Body({ job, d }: { job: Job; d: HubData }) {
             )}
           </Box>
           {job.parameters && job.parameters.length > 0 && (
-            <Box title="פרמטרים" icon={<SlidersHorizontal />} tone="teal">
+            <Box title="פרמטרים" icon={<SlidersHorizontal />}>
               <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                 {job.parameters.map((p) => <li key={p.name}><Chip><Ltr mono>{p.name}</Ltr></Chip></li>)}
               </ul>
@@ -159,7 +159,7 @@ function Body({ job, d }: { job: Job; d: HubData }) {
       </BoxGrid>
 
       {job.tasks.length > 0 && (
-        <Section id="graph" title="גרף המשימות" icon={<Workflow />} tone="blue" hint="כל חץ אומר: המשימה בקצהו מחכה לזו שבתחילתו. לחץ על משימה כדי לראות את הפרטים. בטלפון הגרף נגלל הצידה.">
+        <Section id="graph" title="גרף המשימות" icon={<Workflow />} hint="כל חץ אומר: המשימה בקצהו מחכה לזו שבתחילתו. לחץ על משימה כדי לראות את הפרטים. בטלפון הגרף נגלל הצידה.">
           <Dag nodes={nodes} edges={edges} nodeW={228} nodeH={52} gapX={44} gapY={10} label={`גרף המשימות של ${job.name}`} onSelect={setPick} />
           {sel && <TaskPanel t={sel} d={d} />}
         </Section>

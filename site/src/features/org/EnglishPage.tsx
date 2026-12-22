@@ -349,10 +349,10 @@ function EnglishWindow({ check }: { check: ReturnType<typeof useEnglish<EnglishL
         filters,
         content: (
           <div className="grid min-w-0 content-start gap-3">
-            <Box title="הגייה" icon={<Headphones />} tone="teal" spy="en-pron"><Pronunciation rows /></Box>
-            <Box title="חברים מטעים" icon={<TriangleAlert />} tone="orange" spy="en-friends"><FalseFriends rows /></Box>
-            <Box title="תרגול שיחה" icon={<MessagesSquare />} tone="pink" spy="en-scen"><Scenarios level={level} onLevel={setLevel} /></Box>
-            <Box title="מבחן רמה" icon={<ClipboardCheck />} tone="blue" spy="en-level"><LevelCheck lc={lc} stepper onLevel={setLevel} /></Box>
+            <Box title="הגייה" icon={<Headphones />} spy="en-pron"><Pronunciation rows /></Box>
+            <Box title="חברים מטעים" icon={<TriangleAlert />} spy="en-friends"><FalseFriends rows /></Box>
+            <Box title="תרגול שיחה" icon={<MessagesSquare />} spy="en-scen"><Scenarios level={level} onLevel={setLevel} /></Box>
+            <Box title="מבחן רמה" icon={<ClipboardCheck />} spy="en-level"><LevelCheck lc={lc} stepper onLevel={setLevel} /></Box>
           </div>
         ),
       })}

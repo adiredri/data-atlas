@@ -5,6 +5,7 @@
  * loads only the chunk that holds what it shows. Chunks are fetched with `?v=<hash>`, so a new build is
  * never served from a stale cache. Areas: modules, path, glossary, library, problems, datasets, hub, search.
  */
+import { sharedFetch, type SharedResponse } from './sharedFetch';
 
 export interface ChunkFile {
   name: string;
@@ -84,7 +85,7 @@ export function normalizeSearch(text: string): string {
     .trim();
 }
 
-type Fetch = (input: string) => Promise<Pick<Response, 'ok' | 'status' | 'json'>>;
+type Fetch = (input: string) => Promise<SharedResponse>;
 
 export class ContentClient {
   private manifestP?: Promise<ContentManifest>;
@@ -92,7 +93,7 @@ export class ContentClient {
 
   constructor(
     private readonly base = `${import.meta.env.BASE_URL}content`,
-    private readonly doFetch: Fetch = (u) => fetch(u),
+    private readonly doFetch: Fetch = sharedFetch,
   ) {}
 
   private async getJson<T>(path: string): Promise<T> {

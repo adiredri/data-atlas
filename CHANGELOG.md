@@ -4,6 +4,14 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-22
+
+The learning map: a new design for every screen, on phone and desktop, in light and dark. The content is the same as in 0.11.0.
+
+### Changed
+- The whole site is redesigned as a learning map (UX10, ADR 0036). The home page and the path are a metro map of five lines (core, SQL, Python, Git, cloud) with your station on it; a lesson is a line with stations and its notes sit beside the text on a wide screen; a term shows what to know before it and what it leads to; the arena is a grid of cells that fill as you solve; interviews, the project, the organisation, progress, friends, profile, the guide and the sign-in page speak the same language. Colour now means only the subject, and navigation, numbers and cards are quiet. IBM Plex Sans Hebrew is served from the site itself, and the content security policy no longer allows Google Fonts. Files taught by the site that moved: `site/src/features/home/Dashboard.tsx` and `site/src/features/arena/topicStyle.ts` were removed. Label `update-visual`.
+- Faster first load on a slow phone: the library list, the home page and the links inside lessons read a new content area, `glossary-index` (every term without its example, half the download); the manifest is a third smaller; content files are downloaded once per page load instead of once per reader; and the home page loads its main card first. Measured locally on a throttled phone (1.6 Mbps, 4x slower CPU, same content): library 8.2s to 5.8s, arena 3.8s to 3.4s.
+
 ## [0.11.0] - 2026-12-22
 
 The content2 release: 80 modules, 559 lessons, 2,568 glossary terms (all with an example), 694 problems, 526 interview questions and 107 organisation roles. Highlights: GitHub as a platform, NumPy, PySpark in the browser, Python for data and infrastructure, command line and containers, a cloud simulator and DevOps track, project management, business, law and AI roles, and explicit lesson completion.

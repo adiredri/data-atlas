@@ -69,7 +69,7 @@ function List({ f }: { f: Friends }) {
         const d = byFriend.get(id);
         return (
           <li key={id}>
-            <AppLink to={`/friends/chat/${p?.username ?? ''}`} className="flex items-center gap-3 rounded-2xl bg-s1 p-3 text-t1 no-underline shadow-1 motion-spring hover-lift">
+            <AppLink to={`/friends/chat/${p?.username ?? ''}`} className="flex items-center gap-3 rounded-2xl border border-bd bg-s1 p-3 text-t1 no-underline shadow-1 motion-spring hover-lift">
               <Avatar person={p} size="lg" />
               <span className="grid min-w-0 flex-1 gap-0.5">
                 <span className="flex items-center justify-between gap-2">

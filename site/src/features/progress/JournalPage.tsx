@@ -112,11 +112,11 @@ export default function JournalPage() {
   else
     body = (
       <>
-        <Card title={`פעילות ב-${range} השבועות האחרונים`} icon={<CalendarDays />} tone="green">
+        <Card title={`פעילות ב-${range} השבועות האחרונים`} icon={<CalendarDays />}>
           <Heat columns={columns} />
         </Card>
         <div className="grid items-start gap-4 @q-sm:grid-cols-2">
-          <Card title="השבוע" icon={<ListChecks />} tone="blue" bodyClassName="grid gap-2">
+          <Card title="השבוע" icon={<ListChecks />} bodyClassName="grid gap-2">
             {days.length === 0 ? (
               <p className="m-0 text-sm text-t2">עוד אין פעילות בשבוע האחרון. שיעור, תרגיל או חזרה יופיעו כאן.</p>
             ) : (
@@ -131,7 +131,6 @@ export default function JournalPage() {
           <Card
             title="טעויות אחרונות"
             icon={<BookX />}
-            tone="red"
             info="הטעויות הן החומר הכי יעיל ללמידה. כאן הן מסודרות לפי יום, עם התשובה הנכונה והסיבה. היומן מראה עד 100 טעויות אחרונות."
             infoLabel="על יומן הטעויות"
             bodyClassName="grid gap-4"

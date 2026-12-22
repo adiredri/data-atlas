@@ -48,7 +48,7 @@ for (const size of VIEWPORTS) {
         // the outline in the side menu ("בשיעור הזה") is an h2 too; the part's own heading is the first other one
         const partHeading = () => page.getByRole('heading', { level: 2 }).filter({ hasNotText: 'בשיעור הזה' }).first();
         const first = await partHeading().textContent();
-        await page.getByRole('button', { name: 'הבא', exact: true }).click();
+        await page.getByRole('button', { name: /^לתחנה הבאה/  }).click();
         await expect(partHeading()).not.toHaveText(first ?? '');
         await expect(page.getByRole('navigation', { name: 'ניווט בין חלקי השיעור' })).toBeVisible();
         expect(await hasHorizontalScroll(page)).toBe(false);

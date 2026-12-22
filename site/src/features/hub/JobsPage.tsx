@@ -82,7 +82,7 @@ function List({ d, kind }: { d: HubData; kind: string }) {
         {shown.map((j) => <Row key={j.id} j={j} />)}
       </ul>
       {main && main.tasks.length > 0 && (
-        <Box title={`סדר ההרצה של ${jobTitle(main.id, main.name)}`} icon={<Workflow />} tone="blue">
+        <Box title={`סדר ההרצה של ${jobTitle(main.id, main.name)}`} icon={<Workflow />}>
           <p className="m-0 mb-3 text-sm text-t2">כל פס הוא משימה. משימה שמחכה לאחרת מתחילה אחריה; משימות באותו מקום רצות במקביל.</p>
           <RunOrder job={main} />
         </Box>

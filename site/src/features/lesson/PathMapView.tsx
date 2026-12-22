@@ -11,7 +11,6 @@ import {
   GitBranch,
   Layers,
   Lock,
-  Play,
   Shield,
   ShieldCheck,
   Zap,
@@ -20,7 +19,11 @@ import {
   Activity,
 } from 'lucide-react';
 import { AppLink, Button, IconEnter, IconExpand, IsoNode, Menu, ProgressRing, cn, type MenuEntry } from '@/ui';
-import { DoneCheck, Tile, type TileTone } from '@/ui/kit';
+import { LineBar } from '@/ui/MapPanel';
+import { Station as StationMark } from '@/ui/Station';
+import { Tile, type TileTone } from '@/ui/kit';
+import { lessonStation } from './LessonParts';
+import { lineOfModule } from './trackMap';
 import { ROLE_TRACKS } from './curriculum';
 import { statusOf, type ProgressState } from './progress';
 import type { MapColumn, Station } from './pathMap';
@@ -54,22 +57,6 @@ export const visOf = (m: PathModule) => (m.cross ? (CROSS_VIS[m.id] ?? STAGE_VIS
 
 export type StageState = 'done' | 'current' | 'upcoming';
 
-/** The node of a stage on the line. The shape tells the state without colour: a check (done), a filled dot with a halo (current), an empty ring (upcoming). */
-function StageNode({ state, selected }: { state: StageState; selected?: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        'grid size-8 shrink-0 place-items-center rounded-full border-2',
-        state === 'done' ? 'border-ok bg-ok text-on-sys' : state === 'current' ? 'border-pri bg-pri ring-4 ring-pri-m' : 'border-t3 bg-s1',
-        selected && state !== 'current' && 'ring-4 ring-pri-m',
-      )}
-    >
-      {state === 'done' && <Check className="size-4.5" strokeWidth={3.4} />}
-      {state === 'current' && <span className="size-2.5 rounded-full bg-on-pri" />}
-    </span>
-  );
-}
 export function stageState(c: MapColumn, currentModuleId: string | null): StageState {
   const built = c.stations.filter((s) => s.state !== 'soon');
   if (built.length > 0 && built.every((s) => s.state === 'done')) return 'done';
@@ -87,21 +74,22 @@ export function ModuleProgress({ s }: { s: Station }) {
 
 /** The lessons of a module as one card: a round state mark, the title, the length. The lesson to do next carries a play mark. */
 export function LessonList({ module: m, p, nextLessonId }: { module: PathModule; p: ProgressState; nextLessonId: string | null }) {
+  const line = lineOfModule(m.id);
   return (
-    <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-px overflow-hidden rounded-xl bg-bd p-0 shadow-1 @q-sm:grid-cols-2">
+    <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] rounded-xl border border-bd bg-s1 p-1">
       {m.lessons.map((l, i) => {
         const st = statusOf(p.lessons[l.id]);
         const isNext = l.id === nextLessonId;
         return (
-          <li key={l.id} className="bg-s1 @q-sm:last:odd:col-span-2">
-            <AppLink to={`/lesson/${l.id}`} className="flex min-h-touch items-center gap-3.5 px-4 py-3 text-t1 no-underline hover:bg-fill-2">
-              <LessonMark state={st} next={isNext} index={i + 1} />
-              <span className="min-w-0 flex-1">
+          <li key={l.id}>
+            <AppLink to={`/lesson/${l.id}`} className="flex min-h-touch items-center gap-3.5 rounded-md px-3 text-t1 no-underline hover:bg-fill-2">
+              <StationMark line={line} state={lessonStation(st, isNext)} first={i === 0} last={i === m.lessons.length - 1} />
+              <span className="min-w-0 flex-1 py-3">
                 <span className="line-clamp-2 block text-base leading-snug font-medium">
                   <IsoNode>{l.title_he}</IsoNode>
                 </span>
                 <span className="block text-sm text-t2">
-                  {l.minutes} דק׳{isNext ? ' · אתה כאן' : ''}
+                  {l.minutes} דק׳{isNext ? ', אתם כאן' : ''}
                 </span>
               </span>
               <IconEnter className="size-5 shrink-0 text-t3" />
@@ -110,21 +98,6 @@ export function LessonList({ module: m, p, nextLessonId }: { module: PathModule;
         );
       })}
     </ol>
-  );
-}
-
-function LessonMark({ state, next, index }: { state: 'new' | 'inprogress' | 'done'; next: boolean; index: number }) {
-  if (state === 'done') return <DoneCheck className="size-7 bg-pri" />;
-  if (next)
-    return (
-      <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-pri text-on-pri">
-        <Play className="size-3.5 fill-current" />
-      </span>
-    );
-  return (
-    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-t3 text-sm font-semibold text-t2">
-      {index}
-    </span>
   );
 }
 
@@ -142,10 +115,10 @@ export function ModuleAccordion({
   open: boolean;
   onToggle: () => void;
 }) {
-  const v = visOf(s.module);
+  const line = lineOfModule(s.module.id);
   const panel = `mod-${s.module.id}`;
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl bg-s1 shadow-1">
+    <div className="min-w-0 overflow-hidden rounded-xl border border-bd bg-s1 shadow-1">
       <button
         type="button"
         onClick={onToggle}
@@ -153,7 +126,7 @@ export function ModuleAccordion({
         aria-controls={panel}
         className="flex min-h-touch w-full items-center gap-3 px-4 py-3 text-start"
       >
-        <Tile icon={v.icon} tone={v.tone} />
+        <LineBar line={line} className="my-1" />
         <span className="min-w-0 flex-1">
           <b className="line-clamp-2 leading-snug">
             <IsoNode>{s.module.title_he}</IsoNode>
@@ -165,16 +138,16 @@ export function ModuleAccordion({
       </button>
       {open && s.module.built && (
         <div id={panel} className="border-t border-bd">
-          <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] divide-y divide-bd p-0">
+          <ol className="m-0 grid list-none grid-cols-[minmax(0,1fr)] p-1">
             {s.module.lessons.map((l, i) => (
               <li key={l.id}>
-                <AppLink to={`/lesson/${l.id}`} className="flex min-h-touch items-center gap-3.5 px-4 py-2 text-t1 no-underline">
-                  <LessonMark state={statusOf(p.lessons[l.id])} next={l.id === nextLessonId} index={i + 1} />
-                  <span className="min-w-0 flex-1">
+                <AppLink to={`/lesson/${l.id}`} className="flex min-h-touch items-center gap-3.5 px-3 text-t1 no-underline">
+                  <StationMark line={line} state={lessonStation(statusOf(p.lessons[l.id]), l.id === nextLessonId)} first={i === 0} last={i === s.module.lessons.length - 1} />
+                  <span className="min-w-0 flex-1 py-2">
                     <span className="line-clamp-2 block font-medium leading-snug">
                       <IsoNode>{l.title_he}</IsoNode>
                     </span>
-                    {l.id === nextLessonId && <span className="block text-sm text-t2">אתה כאן</span>}
+                    {l.id === nextLessonId && <span className="block text-sm text-t2">אתם כאן</span>}
                   </span>
                   <IconEnter className="size-5 shrink-0 text-t3" />
                 </AppLink>
@@ -220,7 +193,7 @@ export function StageTimeline({
               onClick={() => setOpenStage((o) => ({ ...o, [c.stage.id]: !open }))}
               className="flex min-h-touch items-center gap-3 text-start"
             >
-              <StageNode state={st} />
+              <StationMark bare n={c.index} state={st === 'upcoming' ? 'open' : st} />
               <span className="min-w-0 flex-1">
                 <b className={cn('text-md', st === 'upcoming' && 'text-t2')}>
                   שלב {c.index} · {c.stage.he}
@@ -298,7 +271,7 @@ export function RoleMenu({ track, onChange, compact = false }: { track: string; 
           aria-label={`המסלול: ${current.label}`}
           className={cn(
             'inline-flex items-center gap-2 text-base font-semibold motion-spring lg:h-ctl',
-            compact ? 'h-ctl-sm rounded-md border border-bd bg-s1 px-3 text-sm shadow-1 hover:bg-fill-2' : 'h-ctl rounded-full bg-fill px-4',
+            compact ? 'h-ctl-sm rounded-md border border-bd bg-s1 px-3 text-sm shadow-1 hover:bg-fill-2' : 'h-ctl rounded-md bg-fill px-4',
           )}
         >
           {!compact && <Briefcase className="size-4 text-t2" aria-hidden="true" />}

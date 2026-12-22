@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
 import { Gauge, ListChecks, Layers, Mic, Notebook, Timer } from 'lucide-react';
-import { AppLink, Badge, Button, EmptyState, IsoNode, Ltr, ProgressBar, ProgressRing, SkeletonBlock, useDevice } from '@/ui';
+import { AppLink, Badge, Button, EmptyState, IsoNode, Ltr, SkeletonBlock, useDevice } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
+import { InfoTip } from '@/ui/InfoTip';
+import { LineMeter, MapPanel } from '@/ui/MapPanel';
 import { FlowGrid, Panel as UiPanel } from '@/ui/Panel';
 import { InterviewShell } from './InterviewShell';
 import { useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
@@ -42,32 +44,42 @@ export default function InterviewPage() {
     body = (
       <div className="grid min-w-0 grid-cols-1 content-start gap-4">
         {!phone && (
-          <BoxGrid cols={2} min="22rem" equal>
-            <UiPanel title={`המוכנות שלך ל${role.he}`} icon={<Gauge />} tone="pink" info={<>המוכנות מחושבת מרמות השליטה שלכם במיומנויות שהתפקיד דורש, ביחס ליעד של {target}%. {role.summary}</>} infoLabel="איך מחושבת המוכנות">
-              <div className="flex flex-wrap items-center gap-4">
-                <ProgressRing value={readiness.percent} label={`מוכנות ל${role.he}`} />
-                <div className="grid gap-0.5">
-                  <span className="text-t2">
-                    <b className="text-2xl font-semibold text-t1 tabular-nums">{readiness.percent}%</b> מוכנות · יעד {target}%
-                  </span>
-                  <span className="text-sm text-t2">{missing ? `עוד ${missing.steps.length} צעדים כדי להגיע ליעד` : 'עברתם את יעד המוכנות לתפקיד הזה'}</span>
-                </div>
+          <MapPanel label={`המוכנות שלך ל${role.he}`} className="grid gap-5 p-5">
+            <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+              <div className="grid gap-1">
+                <h2 className="m-0 flex items-center gap-2 text-2xl font-bold">
+                  {readiness.percent}% מוכנות ל{role.he}
+                  <InfoTip label="איך מחושבת המוכנות">
+                    המוכנות מחושבת מרמות השליטה שלכם במיומנויות שהתפקיד דורש, ביחס ליעד של {target}%. {role.summary}
+                  </InfoTip>
+                </h2>
+                <p className="m-0 text-base text-t2">{missing ? `עוד ${missing.steps.length} צעדים כדי להגיע ליעד של ${target}%.` : 'עברתם את יעד המוכנות לתפקיד הזה.'}</p>
               </div>
-            </UiPanel>
-            <UiPanel title="ראיון מדומה" icon={<Timer />} tone="indigo" info="שלושה שלבים: חימום, שאלות ליבה, תכנון ואנשים. השאלות נבחרות לפי התפקיד ונקודות החולשה שלכם." infoLabel="על הראיון המדומה">
-              <div className="grid gap-3">
-                <p className="m-0 text-sm text-t2">45 דקות, שלושה שלבים. ראיונות שסיימתם: {mocks}</p>
+              <div className="flex items-center gap-3 rounded-lg border border-bd bg-s1 p-2.5 ps-4">
+                <span className="grid">
+                  <b className="text-base">ראיון מדומה</b>
+                  <span className="text-sm text-t2">45 דקות, שלושה שלבים. סיימתם: {mocks}</span>
+                </span>
                 <AppLink to="/interview/mock" className="no-underline">
-                  <Button tabIndex={-1} size="sm" icon={<Timer className="size-4" aria-hidden="true" />}>
+                  <Button tabIndex={-1} icon={<Timer className="size-4" aria-hidden="true" />}>
                     התחלה
                   </Button>
                 </AppLink>
               </div>
-            </UiPanel>
-          </BoxGrid>
+            </header>
+            <div className="grid gap-1">
+              <LineMeter value={readiness.percent} target={target} label={`מוכנות ל${role.he}`} />
+              <div aria-hidden="true" className="relative h-5 text-sm font-semibold text-t2">
+                <span className="absolute start-0">עכשיו {readiness.percent}%</span>
+                <span className="absolute -translate-x-1/2 whitespace-nowrap rtl:translate-x-1/2" style={{ insetInlineStart: `${target}%` }}>
+                  יעד {target}%
+                </span>
+              </div>
+            </div>
+          </MapPanel>
         )}
         {!phone && missing && (
-          <UiPanel title={`מה חסר כדי להגיע ל-${target}%`} icon={<ListChecks />} tone="blue">
+          <UiPanel title={`מה חסר כדי להגיע ל-${target}%`} icon={<ListChecks />}>
             <BoxGrid cols={2} min="18rem" equal className="gap-2.5">
               {missing.steps.slice(0, 6).map((st) => (
                 <div key={st.skill.id} className="flex items-center justify-between gap-2 rounded-md border border-bd bg-s1 px-3 py-2 text-sm">
@@ -94,7 +106,7 @@ export default function InterviewPage() {
                   <b className="text-base text-t1">{readiness.percent}%</b> מתוך יעד {role.target ?? 80}%
                 </span>
               </span>
-              <ProgressBar value={readiness.percent} label={`מוכנות ל${role.he}`} />
+              <LineMeter value={readiness.percent} target={target} label={`מוכנות ל${role.he}`} />
             </div>
             <MissingList role={role} readiness={readiness} />
           </div>

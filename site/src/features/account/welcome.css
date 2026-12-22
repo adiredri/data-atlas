@@ -1,10 +1,9 @@
-/* Launch page brand side (I-04, D-06): the navy field with a dot grid. It stays dark in both themes (--hero-* tokens). */
+/* Launch page (UX10): the learning map on a navy field. The brand side stays dark in both themes (--hero-* tokens), so the line colours
+   always take their dark-theme values there. */
 .welcome-brand {
+  color-scheme: dark;
   color: var(--hero-ink);
-  background:
-    radial-gradient(80% 70% at 70% 20%, var(--hero-glow-a) 0%, transparent 60%),
-    radial-gradient(70% 60% at 20% 90%, var(--hero-glow-b) 0%, transparent 60%),
-    var(--hero-base);
+  background: var(--hero-base);
 }
 .welcome-brand :is(h1, p, li, b, span) {
   color: inherit;
@@ -12,68 +11,43 @@
 .welcome-brand :is(p, li > span) {
   opacity: 0.8;
 }
-.welcome-brand li {
-  background: color-mix(in srgb, var(--hero-ink) 10%, transparent);
+.welcome-line {
+  stroke-dasharray: 1;
+  animation: welcome-draw 1.6s ease-out both;
 }
-.welcome-brand .welcome-mark {
-  color: var(--hero-ink);
-}
-.welcome-dots {
-  background: radial-gradient(color-mix(in srgb, var(--hero-ink) 12%, transparent) 0.0625rem, transparent 0.075rem) 0 0 / 1.75rem 1.75rem;
-  mask-image: radial-gradient(70% 70% at 50% 50%, var(--hero-ink), transparent);
-}
-
-/* Signup and login background (X4 / voice review S11): three soft colour fields drift behind the form. CSS only, no images, no
-   blur filter (a radial gradient is cheap to paint). Colours come from tokens and stay faint, so text on top keeps its contrast. */
-.welcome-aurora {
-  position: absolute;
-  inset: 0;
-  z-index: -10;
-  overflow: hidden;
-  pointer-events: none;
-}
-.welcome-aurora > i {
-  position: absolute;
-  inline-size: 36rem;
-  block-size: 36rem;
-  max-inline-size: 120vw;
-  border-radius: 50%;
-  will-change: transform;
-  animation: aurora-drift 22s ease-in-out infinite alternate;
-}
-.welcome-aurora > i:nth-child(1) {
-  inset-block-start: -10rem;
-  inset-inline-start: -8rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--pri) 34%, transparent) 0%, transparent 65%);
-}
-.welcome-aurora > i:nth-child(2) {
-  inset-block-end: -12rem;
-  inset-inline-end: -10rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--hero-glow-a) 36%, transparent) 0%, transparent 65%);
-  animation-duration: 28s;
-  animation-direction: alternate-reverse;
-}
-.welcome-aurora > i:nth-child(3) {
-  inset-block-start: 38%;
-  inset-inline-start: 30%;
-  inline-size: 24rem;
-  block-size: 24rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--hero-glow-b) 30%, transparent) 0%, transparent 65%);
-  animation-duration: 34s;
-}
-@keyframes aurora-drift {
+@keyframes welcome-draw {
   from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(4rem, 3rem, 0) scale(1.15);
+    stroke-dashoffset: 1;
   }
   to {
-    transform: translate3d(-3rem, 6rem, 0) scale(0.95);
+    stroke-dashoffset: 0;
+  }
+}
+/* the trains behind the form: slow, faint, and they stop for anyone who asked for less motion */
+.welcome-train {
+  animation: welcome-ride 34s linear infinite;
+}
+@keyframes welcome-ride {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .welcome-aurora > i {
+  .welcome-line {
     animation: none;
   }
+  .welcome-train {
+    animation: none;
+    offset-distance: 45%;
+  }
+}
+html[data-motion='reduce'] .welcome-line {
+  animation: none;
+}
+html[data-motion='reduce'] .welcome-train {
+  animation: none;
+  offset-distance: 45%;
 }

@@ -188,7 +188,7 @@ export function useCountdown(seconds: number, startedAt: number | null, onExpire
 export function InterviewIntro({ minutes, onStart, embedded = false, className }: { minutes: number; onStart: () => void; embedded?: boolean; className?: string }) {
   if (embedded)
     return (
-      <Panel title="מצב ראיון" icon={<Mic />} tone="pink" className={className} bodyClassName="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+      <Panel title="מצב ראיון" icon={<Mic />} className={className} bodyClassName="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
         <span className="min-w-0 flex-1 text-sm text-t2">{minutes} דקות, שעון רץ, בלי רמזים ובלי פתרון. ציון בסוף.</span>
         <Button variant="secondary" size="sm" onClick={onStart} icon={<Timer className="size-4" aria-hidden="true" />}>
           התחל ראיון

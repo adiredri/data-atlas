@@ -17,10 +17,10 @@ const box = async (page: Page, selector: string) => {
   return b;
 };
 
-/** The icon tiles of the sidebar, top to bottom, as bounding boxes. */
+/** The icons of the sidebar, top to bottom, as bounding boxes (the SQL, Python and Git stops are one continuous line, so they are not counted). */
 async function tiles(page: Page) {
   return page.evaluate(() =>
-    [...document.querySelectorAll('[data-chrome="sidebar"] nav a > span[aria-hidden="true"]')]
+    [...document.querySelectorAll('[data-chrome="sidebar"] nav a svg')]
       .map((el) => el.getBoundingClientRect())
       .map((r) => ({ top: r.top, bottom: r.bottom, left: r.left, right: r.right, w: r.width, h: r.height })),
   );
@@ -28,11 +28,11 @@ async function tiles(page: Page) {
 
 async function expectNoOverlap(page: Page) {
   const t = await tiles(page);
-  expect(t.length).toBeGreaterThan(10);
+  expect(t.length).toBeGreaterThan(8);
   for (let i = 1; i < t.length; i++) {
     // a tile starts at or below where the one before it ends (no overlap, no touching), allowing for sub-pixel rounding
     expect(t[i]!.top, `tile ${i} overlaps tile ${i - 1}`).toBeGreaterThanOrEqual(t[i - 1]!.bottom + 0.5);
-    expect(t[i]!.h).toBeGreaterThan(20);
+    expect(t[i]!.h).toBeGreaterThan(17);
   }
 }
 

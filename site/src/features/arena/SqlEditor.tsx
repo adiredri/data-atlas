@@ -85,7 +85,7 @@ export function SymbolRow({
           onClick={() => editor.current && insertAtCaret(editor.current, s.text, onChange)}
           aria-label={s.text.trim() === '' ? 'הזחה' : undefined}
           className={cn(
-            'min-h-touch min-w-touch shrink-0 rounded-full border px-3 font-mono text-sm',
+            'min-h-touch min-w-touch shrink-0 rounded-md border px-3 font-mono text-sm',
             floating ? 'border-bd bg-s1 text-t1' : 'border-code-line bg-transparent text-code-t hover:bg-code-line',
           )}
         >

@@ -4,38 +4,32 @@ import { AppLink, Button, EmptyState, IconForward, IsoNode, cn } from '@/ui';
 import { DisclosureChevron } from '@/ui/Disclosure';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
-import { Tile, type TileTone } from '@/ui/kit';
-import type { Tone } from '@/ui/shell/Nav';
+import { Tile } from '@/ui/kit';
+import type { StationState } from '@/ui/Station';
 import { ROLE_TRACKS } from './curriculum';
-import { ActionsBar, ChapterHeader, ChapterLine, LessonsBox, TopicCards } from './LessonParts';
+import { ActionsBar, ChapterHeader, LessonsBox } from './LessonParts';
 import { MapRail, type MapStop } from './MapRail';
 import type { PathModule } from './order';
 import type { MapColumn, Station } from './pathMap';
-import { RoleMenu, STAGE_VIS, stageState, visOf } from './PathMapView';
+import { RoleMenu, STAGE_VIS, stageState } from './PathMapView';
 import { progress, type ProgressState } from './progress';
 import { ResetButton } from './ResetProgress';
 import { TopicField, type Topic } from './TopicPath';
+import { TrackMap } from './TrackMap';
+import { lineOfModule, type TrackMapData } from './trackMap';
 
-export const railTone = (t: TileTone): Tone => (t === 'gray' ? 'navy' : t);
+const CHAPTER: Record<Station['state'], StationState> = { done: 'done', progress: 'started', next: 'current', idle: 'open', soon: 'open' };
 
-/** Neighbouring chapters take different colours in turn, so a list of chapters is not one repeated tile. */
-const CHAPTER_TONES: Tone[] = ['blue', 'teal', 'navy', 'green', 'orange', 'red', 'purple', 'indigo', 'pink', 'yellow'];
-const chapterTone = (i: number): Tone => CHAPTER_TONES[i % CHAPTER_TONES.length]!;
-
-/** Rail items for the chapters of one stage (or the cross-cutting topics): icon tile, title, lesson count, done/total at the end. */
+/** Rail items for the chapters of one stage (or the cross-cutting topics): each chapter is a stop, in the colour of its line on the map. */
 export function chapterItems(stations: Station[]): RailItem[] {
-  return stations.map((s, i) => {
-    const v = visOf(s.module);
-    return {
-      id: s.module.id,
-      label: s.module.title_he,
-      sub: s.module.built && s.total ? `${s.total} שיעורים` : 'בקרוב',
-      icon: v.icon,
-      tone: chapterTone(i),
-      badge: s.module.built && s.total ? `${s.done}/${s.total}` : undefined,
-      to: `/path/${s.module.id}`,
-    };
-  });
+  return stations.map((s) => ({
+    id: s.module.id,
+    label: s.module.title_he,
+    sub: s.module.built && s.total ? `${s.total} שיעורים` : 'בקרוב',
+    station: { state: CHAPTER[s.state], line: lineOfModule(s.module.id) },
+    badge: s.module.built && s.total ? `${s.done}/${s.total}` : undefined,
+    to: `/path/${s.module.id}`,
+  }));
 }
 
 interface Props {
@@ -46,7 +40,6 @@ interface Props {
   cross: Station[];
   sel: PathModule;
   selId: string;
-  selStation?: Station;
   selColumn?: MapColumn;
   /** the stage whose chapters rail 3 lists */
   column?: MapColumn;
@@ -56,9 +49,8 @@ interface Props {
   entry: boolean;
   next: { module: PathModule; lesson: { id: string; title_he: string; minutes: number } } | null;
   p: ProgressState;
+  trackMap: TrackMapData;
   pct: number;
-  totalDone: number;
-  totalLessons: number;
   onPickStage: (stageId: string) => void;
   onPickCross: () => void;
 }
@@ -68,8 +60,8 @@ interface Props {
  * piano list with search) and the content: a filter bar on top (topic, role) and one white pane that is the only thing that scrolls.
  */
 export function PathDesktop(props: Props) {
-  const { topic, onTopic, entry, track, columns, cross, sel, selId, selStation, selColumn, column, crossPicked, nextModuleId, next, p, pct, totalDone, totalLessons } = props;
-  const v = visOf(sel);
+  const { topic, onTopic, entry, track, columns, cross, sel, selId, selColumn, column, crossPicked, nextModuleId, next, p, pct } = props;
+  const line = lineOfModule(sel.id);
   const role = ROLE_TRACKS.find((t) => t.id === track)?.label ?? 'המסלול שלי';
   const stages: MapStop[] = useMemo(
     () =>
@@ -84,6 +76,8 @@ export function PathDesktop(props: Props) {
   const stageLabel = selColumn ? `שלב ${selColumn.index} · ${selColumn.stage.he}` : 'נושא חוצה';
   const chapterNext = sel.built ? sel.lessons.find((l) => !p.lessons[l.id]?.completed) : undefined;
   const nextLessonId = next?.lesson.id ?? null;
+  const chapterDone = sel.lessons.filter((l) => p.lessons[l.id]?.completed).length;
+  const chapterPct = sel.lessons.length ? Math.round((chapterDone / sel.lessons.length) * 100) : 0;
   const chapterIds = useMemo(() => sel.lessons.map((l) => l.id), [sel]);
   const stageIds = railStations.flatMap((s) => s.module.lessons.map((l) => l.id));
 
@@ -161,30 +155,21 @@ export function PathDesktop(props: Props) {
     >
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4">
         <ChapterHeader
-          caption="מסלול התפקיד"
-          title={<IsoNode>{role}</IsoNode>}
-          summary={
+          map={entry ? <TrackMap data={props.trackMap} className="h-88" /> : undefined}
+          line={line}
+          caption={
             <>
-              {stageLabel} · <IsoNode>{sel.title_he}</IsoNode>
+              {stageLabel}, מסלול <IsoNode>{role}</IsoNode>
             </>
           }
-          percent={pct}
-          count={`${totalDone} מתוך ${totalLessons}`}
-          countLabel="שיעורים במסלול"
+          title={<IsoNode>{sel.title_he}</IsoNode>}
+          summary={<IsoNode>{sel.summary}</IsoNode>}
+          percent={chapterPct}
+          count={`${chapterDone} מתוך ${sel.lessons.length}`}
+          countLabel="שיעורים בפרק"
         />
-        {entry && sel.built && sel.lessons.length >= 3 ? (
-          <TopicCards lessons={sel.lessons} />
-        ) : (
-          <ChapterLine
-            icon={v.icon}
-            tone={v.tone}
-            title={<IsoNode>{sel.title_he}</IsoNode>}
-            summary={<IsoNode>{sel.summary}</IsoNode>}
-            meta={selStation && sel.built ? `${selStation.total} שיעורים · ${selStation.done} הושלמו` : undefined}
-          />
-        )}
         {sel.built ? (
-          <LessonsBox lessons={sel.lessons} p={p} nextLessonId={nextLessonId} />
+          <LessonsBox line={line} lessons={sel.lessons} p={p} nextLessonId={nextLessonId} />
         ) : (
           <EmptyState icon={<Clock />} title="המודול הזה עוד בכתיבה" hint="השיעורים שלו מתווספים בהדרגה. אפשר להמשיך במודולים האחרים." />
         )}

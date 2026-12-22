@@ -117,12 +117,12 @@ export function FilterBar({
         <span className={cn(open && !wrap && 'sr-only')}>{label}</span>
         {badge}
       </button>
-      {/* round 9: one line, always (mockup `.fb`); a row longer than the bar scrolls sideways instead of growing a second line */}
+      {/* round 9: one line (mockup `.fb`); on a phone a longer row scrolls sideways, on a desktop it wraps so no filter hides (UX10) */}
       <div
         id={panel}
         className={cn(
           'flex min-h-8 min-w-0 flex-1 p-0.5',
-          wrap && open ? 'col-span-full row-start-2 flex-col gap-3 px-2 py-0.5' : 'flex-nowrap items-center gap-x-3.5 overflow-x-auto [scrollbar-width:none]',
+          wrap && open ? 'col-span-full row-start-2 flex-col gap-3 px-2 py-0.5' : 'items-center gap-x-3 gap-y-1.5 max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:[scrollbar-width:none] lg:flex-wrap',
         )}
       >
         {open ? children : <span className="min-w-0 truncate text-sm text-t2">{summary ?? (count ? `${count} מסננים פעילים` : 'הכול מוצג')}</span>}

@@ -58,13 +58,13 @@ export const KINDS = {
     english: K(Languages, 'pink', 'אנגלית'),
     widget: K(MousePointerClick, 'indigo', 'אינטראקטיבי'),
   },
-  /** the academies and the path: SQL orange, Python green, Git dark blue */
+  /** the academies and the path: SQL orange, Python green, Git violet, cloud cyan (the map lines) */
   academy: {
     path: K(MapIcon, 'blue', 'מסלול'),
     sql: K(Database, 'orange', 'SQL'),
     python: K(FileCode2, 'green', 'Python'),
-    git: K(GitBranch, 'navy', 'Git'),
-    cloud: K(Cloud, 'blue', 'ענן'),
+    git: K(GitBranch, 'purple', 'Git'),
+    cloud: K(Cloud, 'teal', 'ענן'),
   },
   /** a table by its medallion layer */
   layer: {

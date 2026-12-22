@@ -35,7 +35,7 @@ export function EntryRow({ term: t, icons, onSelect, selected }: Props) {
           {!logo && !sameName(t) && <> · <IsoNode>{t.short}</IsoNode></>}
         </span>
       </span>
-      <span className="hidden shrink-0 rounded-full bg-fill px-2.5 py-0.5 text-xs font-semibold text-t2 sm:inline">{KIND_LABEL[t.kind]}</span>
+      <span className="hidden shrink-0 rounded-sm bg-fill px-2.5 py-0.5 text-xs font-semibold text-t2 sm:inline">{KIND_LABEL[t.kind]}</span>
       {t.in_project && <span className="sr-only">בפרויקט</span>}
       <IconEnter className="size-5 shrink-0 text-t3 sm:hidden" />
     </>

@@ -41,7 +41,7 @@ export function BrandMark({ className }: { className?: string }) {
           <stop offset="1" stopColor="var(--logo-b)" />
         </linearGradient>
       </defs>
-      <rect width="32" height="32" rx="9" fill={`url(#${id})`} />
+      <rect width="32" height="32" rx="8" fill={`url(#${id})`} />
       <circle cx="16" cy="16" r="9.2" fill="none" stroke="var(--logo-ink)" strokeOpacity=".92" strokeWidth="1.7" />
       <ellipse cx="16" cy="16" rx="4.2" ry="9.2" fill="none" stroke="var(--logo-ink)" strokeOpacity=".5" strokeWidth="1.3" />
       <path d="M6.8 16h18.4M8.4 11h15.2M8.4 21h15.2" stroke="var(--logo-ink)" strokeOpacity=".35" strokeWidth="1.1" />
@@ -53,26 +53,35 @@ export function BrandMark({ className }: { className?: string }) {
   );
 }
 
-/** The system colour of an icon tile. Colour is identity only: the label always sits next to it. */
+/** The hue of an icon tile: a map line (blue core, orange SQL, green Python, purple Git, teal cloud) or a quiet extra. Identity only: the label always sits next to it. */
 export type Tone = 'blue' | 'green' | 'orange' | 'red' | 'indigo' | 'teal' | 'pink' | 'purple' | 'yellow' | 'navy';
-const TILE_BG: Record<Tone, string> = {
-  blue: 'bg-sys-blue',
-  green: 'bg-sys-green',
-  orange: 'bg-sys-orange',
-  red: 'bg-sys-red',
-  indigo: 'bg-sys-indigo',
-  teal: 'bg-sys-teal',
-  pink: 'bg-sys-pink',
-  purple: 'bg-sys-purple',
-  yellow: 'bg-sys-yellow',
-  navy: 'bg-pri',
+export const TONE_TEXT: Record<Tone, string> = {
+  blue: 'text-sys-blue',
+  green: 'text-sys-green',
+  orange: 'text-sys-orange',
+  red: 'text-sys-red',
+  indigo: 'text-sys-indigo',
+  teal: 'text-sys-teal',
+  pink: 'text-sys-pink',
+  purple: 'text-sys-purple',
+  yellow: 'text-sys-yellow',
+  navy: 'text-pri',
 };
 
-/** The rounded square an area icon sits on (36px in the sidebar, icon 20px). */
+/** The square an icon sits on (36px, icon 20px): an outline and a glyph in the line's colour, like a station sign (UX10). */
 export function NavTile({ tone = 'navy', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
-    <span aria-hidden="true" className={cn('grid size-9 shrink-0 place-items-center rounded-md text-on-sys shadow-1 [&_svg]:size-5', TILE_BG[tone], className)}>
+    <span aria-hidden="true" className={cn('tile-line grid size-9 shrink-0 place-items-center rounded-md bg-s1 [&_svg]:size-5', TONE_TEXT[tone], className)}>
       {children}
+    </span>
+  );
+}
+
+/** One stop on a vertical line, as tall as its row, so the rows under each other draw one continuous line. `on` fills it. */
+function RailStation({ tone, on }: { tone?: Tone; on: boolean }) {
+  return (
+    <span aria-hidden="true" className={cn('relative grid h-full w-5 shrink-0 place-items-center before:absolute before:inset-y-0 before:w-1.5 before:bg-current', TONE_TEXT[tone ?? 'navy'])}>
+      <i className={cn('relative size-4.5 rounded-full border-4 border-current', on ? 'bg-current' : 'bg-s1')} />
     </span>
   );
 }
@@ -92,7 +101,7 @@ export function SidebarToggle({ collapsed, onToggle, className }: { collapsed: b
       aria-label={collapsed ? 'פתיחת סרגל הצד' : 'כיווץ סרגל הצד'}
       title={collapsed ? 'פתיחת סרגל הצד' : 'כיווץ סרגל הצד'}
       className={cn(
-        'hit-area grid size-9 shrink-0 place-items-center rounded-full border border-bd bg-s1 text-t2 shadow-1 motion-state transition-[background-color,color,box-shadow] hover:bg-fill-2 hover:text-t1',
+        'hit-area grid size-9 shrink-0 place-items-center rounded-md border-0 bg-transparent text-t2 motion-state transition-colors hover:bg-fill-2 hover:text-t1',
         className,
       )}
     >
@@ -104,10 +113,10 @@ export function SidebarToggle({ collapsed, onToggle, className }: { collapsed: b
 /** The brand and the sidebar button as one block at the start of the top bar: the toggle's place is the same with the sidebar open, folded or hidden. */
 export function ShellBrand({ collapsed, onToggle, brand = 'אטלס הדאטה' }: { collapsed: boolean; onToggle: () => void; brand?: string }) {
   return (
-    <div data-shell-brand className="flex shrink-0 items-center gap-2">
+    <div data-shell-brand className="flex shrink-0 items-center gap-2 lg:min-w-[calc(var(--sbw)-var(--spacing)*2)]">
       <AppLink to="/" aria-label={brand} className="flex items-center gap-2.5 rounded-sm text-t1 no-underline">
         <BrandMark className="size-9" />
-        <span className="text-lg font-extrabold tracking-tight whitespace-nowrap">{brand}</span>
+        <span className="text-lg font-display whitespace-nowrap">{brand}</span>
       </AppLink>
       <SidebarToggle collapsed={collapsed} onToggle={onToggle} />
     </div>
@@ -187,17 +196,12 @@ export function Sidebar({
     else groups.push({ name: it.group, items: [it] });
   }
   return (
-    <aside data-chrome="sidebar" data-collapsed={collapsed || undefined} className={cn('sb-rows relative flex flex-col overflow-hidden bg-glass px-3 pt-3', className)}>
+    <aside data-chrome="sidebar" data-collapsed={collapsed || undefined} className={cn('sb-rows relative flex flex-col overflow-hidden bg-s1 px-2.5 pt-2', className)}>
       <nav ref={navRef} data-scrollbar="auto" aria-label="אזורי האתר" className="scroll-start min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-3">
         <div className="flex flex-col gap-(--sb-gap)">
         {groups.map((g, gi) => (
           <div key={g.name ?? gi} role="group" aria-label={g.name} className="flex flex-col gap-(--sb-gap)">
-            {g.name &&
-              (collapsed ? (
-                <span aria-hidden="true" className="mx-3 my-2 h-px bg-bd" />
-              ) : (
-                <p className="m-0 px-2.5 pt-(--sb-head) pb-1 text-xs font-semibold whitespace-nowrap text-t2">{g.name}</p>
-              ))}
+            {g.name && <span aria-hidden="true" className="mx-2.5 my-(--sb-head) h-px bg-bd" />}
             {g.items.map((it) => {
               const current = it.id === activeId;
               const children = collapsed ? undefined : kids.get(it.id);
@@ -215,14 +219,14 @@ export function Sidebar({
                     aria-current={on ? 'page' : undefined}
                     className={cn(
                       // flex-1 only inside the parent's row (it sets the width there); in the column it would set the height to zero and the rows would shrink onto each other
-                      'motion-state flex min-w-0 shrink-0 items-center gap-3 rounded-md px-1.5 text-base whitespace-nowrap no-underline transition-colors',
+                      'motion-state flex min-w-0 shrink-0 items-center gap-3 rounded-md px-2.5 text-base [&>svg]:size-5 [&>svg]:shrink-0 whitespace-nowrap no-underline transition-colors',
                       inRow ? 'flex-1' : 'w-full',
                       nested ? 'h-10 lg:h-(--sb-nrow)' : 'h-12 lg:h-(--sb-row)',
                       collapsed && 'justify-center',
-                      on ? 'bg-pri-s font-semibold text-pri-ink' : 'text-t1 hover:bg-fill-2',
+                      on ? (nested ? 'bg-fill font-semibold text-t1' : 'bg-pri-s font-semibold text-pri-ink') : 'font-regular text-t1 hover:bg-fill-2',
                     )}
                   >
-                    <NavTile tone={c.tone} className={nested ? 'size-7 rounded-sm [&_svg]:size-4' : undefined}>{c.icon}</NavTile>
+                    {nested ? <RailStation tone={c.tone} on={on} /> : c.icon}
                     {!collapsed && <span className="truncate">{c.label}</span>}
                   </AppLink>
                 );
@@ -245,7 +249,7 @@ export function Sidebar({
                     </button>
                   </div>
                   <div className="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open || undefined}>
-                    <div id={panel} role="group" aria-label={it.label} className="ms-5 grid min-h-0 grid-cols-[minmax(0,1fr)] gap-1 overflow-hidden border-s-2 border-bd ps-2 pt-0.5">
+                    <div id={panel} role="group" aria-label={it.label} className="ms-7 grid min-h-0 grid-cols-[minmax(0,1fr)] overflow-hidden">
                       {children.map((c) => link(c, true))}
                     </div>
                   </div>
@@ -266,11 +270,11 @@ export function Sidebar({
   );
 }
 
-/** Phone bottom bar: a floating glass pill with five tabs, `--spacing-tabbar` tall with its margin. The current tab is a soft navy capsule. Respects the iPhone safe area. */
+/** Phone bottom bar: five tabs on a flat bar, `--spacing-tabbar` tall plus the iPhone safe area. The current tab is bold navy with a short line above it. */
 export function TabBar({ items, activeId, className }: { items: NavItem[]; activeId?: string; className?: string }) {
   return (
-    <nav aria-label="ניווט ראשי" data-chrome="tabbar" className={cn('pointer-events-none px-3.5 pb-2 safe-pb', className)}>
-      <div className="pointer-events-auto flex h-16 items-center justify-around rounded-full border border-glass-b bg-glass px-1 shadow-2 backdrop-blur-glass backdrop-saturate-180">
+    <nav aria-label="ניווט ראשי" data-chrome="tabbar" className={cn('border-t border-bd bg-s1 safe-pb', className)}>
+      <div className="mx-auto flex h-tabbar max-w-form items-stretch justify-around px-1.5">
         {items.map((it) => {
           const current = it.id === activeId;
           return (
@@ -279,8 +283,8 @@ export function TabBar({ items, activeId, className }: { items: NavItem[]; activ
               to={it.to}
               aria-current={current ? 'page' : undefined}
               className={cn(
-                'motion-state relative flex min-h-touch min-w-14 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1 text-xs font-semibold no-underline transition-colors [&_svg]:size-6',
-                current ? 'bg-pri-s text-pri-ink' : 'text-t2',
+                'motion-state relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md text-xs no-underline transition-colors [&_svg]:size-6',
+                current ? 'font-semibold text-pri-ink before:absolute before:inset-x-5 before:top-0 before:h-1 before:rounded-b-sm before:bg-pri' : 'text-t2',
               )}
             >
               {it.icon}
@@ -303,7 +307,7 @@ export function TopBar({
   title,
   className,
 }: {
-  /** the page title on desktop (round 4, R1): the area icon tile and the name, before the search */
+  /** the page title on desktop (round 4, R1): the way up and the name, before the search */
   title?: { label: string; icon?: ReactNode; tone?: Tone; /** the way back up ("הפרויקט ›"), shown before the title instead of a breadcrumb row on the page */ crumbs?: Array<{ label: string; to?: string }> };
   /** a control before the search field (the sidebar button while the sidebar is collapsed) */
   leading?: ReactNode;
@@ -334,7 +338,6 @@ export function TopBar({
       )}
       {title && (
         <div data-topbar-title className="flex min-w-0 shrink-0 items-center gap-2.5 max-lg:hidden lg:flex-1 lg:basis-0">
-          {title.icon && <NavTile tone={title.tone} className="size-8 [&_svg]:size-4.5">{title.icon}</NavTile>}
           {title.crumbs?.length ? (
             <nav aria-label="מיקום" className="flex min-w-0 items-center gap-1 text-sm text-t2">
               {title.crumbs.map((c) => (
@@ -352,12 +355,12 @@ export function TopBar({
         type="button"
         onClick={onSearch}
         aria-keyshortcuts="Control+K /"
-        className="flex h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-full border-0 bg-fill px-3.5 text-start text-base text-t2 motion-state transition-colors hover:bg-pri-s lg:h-ctl lg:max-w-2xl lg:flex-[2_1_0]"
+        className="flex h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-md border-0 bg-fill px-3.5 text-start text-base text-t2 motion-state transition-colors hover:bg-pri-s lg:h-ctl"
       >
         <Search className="size-4.5 shrink-0" aria-hidden="true" />
         <span className="flex-1 truncate">חיפוש מונח, כלי או שיעור</span>
       </button>
-      <div className="ms-auto flex items-center justify-end gap-2 lg:ms-0 lg:flex-1 lg:basis-0">{actions}</div>
+      <div className="ms-auto flex items-center justify-end gap-2 lg:ms-0">{actions}</div>
     </header>
   );
 }

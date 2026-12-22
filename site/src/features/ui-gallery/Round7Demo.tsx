@@ -99,9 +99,9 @@ export function Round7Demo() {
               <StatCard value="3" label="קשה" />
             </CardRow>
             <CardRow min="12rem">
-              <IconCard icon={<Target />} tone="red" title="זירה">מאות בעיות עם הרצה בדפדפן</IconCard>
-              <IconCard icon={<Users />} tone="green" title="חברים">צ׳אט, אתגרים ודירוג</IconCard>
-              <IconCard icon={<Trophy />} tone="orange" title="אתגר שבועי" footer={<Chip tone="level">חדש</Chip>}>
+              <IconCard icon={<Target />} title="זירה">מאות בעיות עם הרצה בדפדפן</IconCard>
+              <IconCard icon={<Users />} title="חברים">צ׳אט, אתגרים ודירוג</IconCard>
+              <IconCard icon={<Trophy />} title="אתגר שבועי" footer={<Chip tone="level">חדש</Chip>}>
                 שלוש שאלות עד יום חמישי
               </IconCard>
             </CardRow>

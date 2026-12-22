@@ -1,6 +1,7 @@
+import { LineMeter, type LineId } from '@/ui/MapPanel';
 import type { ReactNode } from 'react';
 import { Briefcase, Check, ChevronDown, Flame, Lock, Target, Trophy } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, IsoNode, Ltr, NavTile, ProgressBar, cn, Menu, type MenuEntry, type NavTone } from '@/ui';
+import { AppLink, Badge, Button, Chip, IsoNode, Ltr, ProgressBar, cn, Menu, type MenuEntry } from '@/ui';
 import { flowColumns } from '@/ui/BoxGrid';
 import type { RoleDef, SkillDef, WeakRow, WeeklyRow } from './lib/types';
 import { LEVEL_HE, levelProgress, missingToTarget, type Readiness } from './lib/readiness';
@@ -40,7 +41,7 @@ export function RolePicker({
           <button
             type="button"
             aria-label={`${label}: ${current?.he ?? ''}`}
-            className="motion-spring inline-flex h-ctl items-center gap-2 justify-self-start rounded-full border-0 bg-fill px-4 text-base font-semibold text-t1"
+            className="motion-spring inline-flex h-ctl items-center gap-2 justify-self-start rounded-md border-0 bg-fill px-4 text-base font-semibold text-t1"
           >
             <Briefcase className="size-4 text-t2" aria-hidden="true" />
             <span>
@@ -62,7 +63,7 @@ export function RolePicker({
           aria-checked={r.id === value}
           onClick={() => onChange(r.id)}
           className={cn(
-            'min-h-touch rounded-full border px-3.5 text-sm font-semibold lg:min-h-ctl-sm',
+            'min-h-touch rounded-md border px-3.5 text-sm font-semibold lg:min-h-ctl-sm',
             r.id === value ? 'border-pri bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2',
           )}
         >
@@ -222,7 +223,7 @@ export function AchievementGrid({ items }: { items: AchievementState[] }) {
 /** Shown to a visitor who is not signed in: what an account adds. Nothing is hidden or locked, it is a hint. */
 export function SignInNotice() {
   return (
-    <div role="note" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-bd bg-warn-s px-3.5 py-3 text-sm">
+    <div data-fab-avoid role="note" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-bd bg-warn-s px-3.5 py-3 text-sm">
       <span className="min-w-0 flex-1 basis-60">
         <IsoNode>ההתקדמות נשמרת רק בדפדפן הזה. התחברו כדי להמשיך מאיפה שעצרתם בכל מכשיר, ולקבל חזרות מרווחות ונקודות חולשה.</IsoNode>
       </span>
@@ -262,28 +263,13 @@ export function PillRow({ children }: { children: ReactNode }) {
 }
 export { Chip };
 
-/** A number card of the overview row (round 8): a colour tile on top, the number, the label. The cards of a row are the same size. */
-export function StatBox({ icon, tone, value, label }: { icon: ReactNode; tone: NavTone; value: ReactNode; label: string }) {
-  return (
-    <div className="flex min-w-0 flex-col items-center gap-1.5 rounded-lg border border-bd bg-s1 px-3 py-4 text-center shadow-1">
-      <NavTile tone={tone} className="size-10 rounded-md [&_svg]:size-5">
-        {icon}
-      </NavTile>
-      <b dir="ltr" className="text-2xl leading-none font-semibold tabular-nums">
-        {value}
-      </b>
-      <span className="text-sm text-t2">{label}</span>
-    </div>
-  );
-}
-
 /** A label, a thin bar and a number on one row: the compact way to show a few percentages. */
-export function BarRow({ label, value, ariaLabel, caption }: { label: ReactNode; value: number; ariaLabel: string; caption?: string }) {
+export function BarRow({ line, label, value, ariaLabel, caption }: { /** the map line the number belongs to */ line?: LineId; label: ReactNode; value: number; ariaLabel: string; caption?: string }) {
   return (
     <div className="grid gap-1">
       <div className="flex items-center gap-3 text-sm">
-        <span className="w-36 shrink-0 font-semibold leading-snug">{label}</span>
-        <ProgressBar value={value} label={ariaLabel} className="min-w-0 flex-1" />
+        <span className="w-24 shrink-0 font-semibold sm:w-36 leading-snug">{label}</span>
+        <LineMeter line={line} value={value} label={ariaLabel} className="flex-1" />
         <b dir="ltr" className="w-12 shrink-0 text-end tabular-nums text-t2">
           {Math.round(value)}%
         </b>

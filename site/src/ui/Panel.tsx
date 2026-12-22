@@ -1,17 +1,14 @@
 import { type ReactNode, type Ref } from 'react';
 import { cn } from './cn';
 import { InfoTip } from './InfoTip';
-import { NavTile, type Tone } from './shell/Nav';
 
 /**
- * A card (round 4, C1): a soft surface with an optional grey header band. The header's content is padded away from the band's
- * edges (the title never touches or cuts it) and the body is only as tall as its content. `info` puts the long explanation in
- * an (i) next to the title; `actions` sit at the end of the band.
+ * A card (round 4, C1): a bordered surface with a bold title row (UX10: no grey band). The body is only as tall as its content. `info` puts the long explanation in
+ * an (i) next to the title; `actions` sit at the end of the row.
  */
 export function Panel({
   title,
   icon,
-  tone,
   info,
   infoLabel,
   actions,
@@ -24,8 +21,6 @@ export function Panel({
 }: {
   title?: ReactNode;
   icon?: ReactNode;
-  /** round 9 (G9): draw `icon` on a small colour tile (24px), like the mockups' box headers; without it the icon is a quiet grey glyph */
-  tone?: Tone;
   info?: ReactNode;
   infoLabel?: string;
   actions?: ReactNode;
@@ -41,19 +36,18 @@ export function Panel({
   return (
     <Tag id={id} data-spy={spy} aria-label={named} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
       {(title || actions) && (
-        <header className="flex min-h-11 items-center gap-2 border-b border-bd bg-fill-2 px-4 py-2">
-          {icon &&
-            (tone ? (
-              <NavTile tone={tone} className="size-6 rounded-sm [&_svg]:size-3.5">{icon}</NavTile>
-            ) : (
-              <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">{icon}</span>
-            ))}
-          {title && <h2 className="m-0 min-w-0 flex-1 truncate text-base font-semibold leading-snug text-t1">{title}</h2>}
+        <header className="flex min-h-11 items-center gap-2 px-4 pt-2.5">
+          {icon && (
+            <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">
+              {icon}
+            </span>
+          )}
+          {title && <h2 className="m-0 min-w-0 flex-1 truncate text-md font-display leading-snug text-t1">{title}</h2>}
           {info && <InfoTip label={infoLabel ?? `עוד על ${named ?? 'הכרטיס'}`}>{info}</InfoTip>}
           {actions && <div className="ms-auto flex shrink-0 items-center gap-1.5">{actions}</div>}
         </header>
       )}
-      <div className={cn('p-4', bodyClassName)}>{children}</div>
+      <div className={cn('p-4', (title || actions) && 'pt-2', bodyClassName)}>{children}</div>
     </Tag>
   );
 }

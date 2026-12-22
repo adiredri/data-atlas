@@ -84,7 +84,6 @@ export default function BoardPage() {
           <Card
             title="הטבלה המלאה"
             icon={<Trophy />}
-            tone="yellow"
             info="נקודות: שיעור שהושלם 10, שאלה שנפתרה 5 / 10 / 20 לפי קושי, חזרה בזמן 2. שוויון בנקודות מתחלק לפי דקות לימוד."
             infoLabel="איך נספרות הנקודות"
             bodyClassName="grid gap-2"

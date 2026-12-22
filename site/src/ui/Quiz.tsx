@@ -6,7 +6,7 @@ import { IsoNode } from './bidi';
 export type QuizState = 'idle' | 'selected' | 'correct' | 'wrong';
 
 const STATE: Record<QuizState, { box: string; key: string }> = {
-  idle: { box: 'border-transparent bg-s1 shadow-1', key: 'border-transparent bg-fill text-t2' },
+  idle: { box: 'border-bd bg-s1', key: 'border-transparent bg-fill text-t2' },
   selected: { box: 'border-pri bg-pri-s', key: 'border-pri bg-pri text-on-pri' },
   correct: { box: 'border-ok bg-ok-s', key: 'border-ok bg-ok text-on-brand' },
   wrong: { box: 'border-bad bg-bad-s', key: 'border-bad bg-bad text-on-brand' },

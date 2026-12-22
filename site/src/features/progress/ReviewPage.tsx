@@ -131,7 +131,7 @@ export default function ReviewPage() {
             )}
           </Card>
         )}
-        <Card title="חזרה להיום" icon={<RefreshCw />} tone="teal" bodyClassName="grid gap-3">
+        <Card title="חזרה להיום" icon={<RefreshCw />} bodyClassName="grid gap-3">
           <b className="text-md">
             {due.length === 0
               ? "אין חזרות ממתינות עכשיו"
@@ -154,7 +154,7 @@ export default function ReviewPage() {
             </AppLink>
           )}
         </Card>
-        <Card title="מונחים חדשים מהמילון" icon={<Sparkles />} tone="purple" bodyClassName="grid gap-3">
+        <Card title="מונחים חדשים מהמילון" icon={<Sparkles />} bodyClassName="grid gap-3">
           <p className="text-sm text-t2">
             כל מונח שתתרגלו פעם אחת נכנס לחזרות המרווחות ומסונכרן בחשבון. קודם
             מגיעים מונחי הליבה, ובראשם אלה משיעורים שסיימתם.

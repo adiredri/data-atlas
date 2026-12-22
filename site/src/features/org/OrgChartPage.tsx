@@ -294,7 +294,7 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
                   aria-pressed={on}
                   onClick={() => toggleDivision(d.slug)}
                   className={cn(
-                    'motion-state inline-flex min-h-touch items-center gap-1.5 rounded-full border px-3 text-sm font-semibold whitespace-nowrap transition-colors lg:min-h-ctl-sm',
+                    'motion-state inline-flex min-h-touch items-center gap-1.5 rounded-md border px-3 text-sm font-semibold whitespace-nowrap transition-colors lg:min-h-ctl-sm',
                     on ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
                   )}
                 >

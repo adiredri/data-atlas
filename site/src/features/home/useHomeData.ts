@@ -3,6 +3,7 @@ import { queue, useLocalProgress } from '@/platform/progress/store';
 import { loadArenaList } from '@/features/arena/content';
 import { useAsync } from '@/features/arena/useAsync';
 import { useProgress as useArenaProgress } from '@/features/arena/progress';
+import { content } from '@/features/lesson/content';
 import { loadGlossary } from '@/features/library/data';
 import type { GlossaryTerm } from '@/features/library/types';
 import type { ArenaSummary } from '@/features/arena/problem';
@@ -97,10 +98,13 @@ export function useArenaCounts() {
   }, [problems, arena]);
 }
 
+/** The concept of the day needs the whole glossary index, so it waits for the modules: they fill the main card of the page. */
+const loadTermsLast = () => content.modules().then(loadGlossary, loadGlossary);
+
 /** The challenge and the concept of the day, picked by the date, and the solved counts per language. */
 export function useDaily(now: Date) {
   const problems = useAsync('home-problems', loadArenaList);
-  const terms = useAsync('home-terms', loadGlossary);
+  const terms = useAsync('home-terms', loadTermsLast);
   const arena = useArenaProgress();
   return useMemo(() => {
     const list: ArenaSummary[] = problems.status === 'ready' ? problems.value : [];

@@ -79,13 +79,13 @@ export function ProblemBoxes({ problemId, lead }: { problemId: string; lead?: Re
   return (
     <BoxGrid cols={cols} min="13rem" equal className="shrink-0 gap-3">
       {lead}
-      <Panel title="דיון עם חברים" icon={<MessagesSquare />} tone="blue" className="has-[[id^='discussion-']:not([hidden])]:col-span-full">
+      <Panel title="דיון עם חברים" icon={<MessagesSquare />} className="has-[[id^='discussion-']:not([hidden])]:col-span-full">
         <Suspense fallback={null}>
           <Discussion refKind="problem" refId={problemId} />
         </Suspense>
       </Panel>
       {authed && (
-        <Panel title="אתגר חבר" icon={<Swords />} tone="orange" bodyClassName="flex flex-wrap items-center justify-between gap-2">
+        <Panel title="אתגר חבר" icon={<Swords />} bodyClassName="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm text-t2">מי פותר מהר יותר?</span>
           <ChallengeButton problemId={problemId} label="לאתגר" />
         </Panel>

@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
 import { Map as MapIcon } from 'lucide-react';
 import { AppLink, Button, EmptyState, IconForward, IsoNode, PhoneNavBar, ProgressRing, SkeletonBlock, useDevice } from '@/ui';
-import { Surface, Tile } from '@/ui/kit';
+import { Tile } from '@/ui/kit';
 import { ROLE_TRACKS } from './curriculum';
 import { content } from './content';
 import { useAsync } from './hooks';
@@ -13,6 +13,9 @@ import { PathDesktop } from './PathDesktop';
 import { LessonList, RoleMenu, StageTimeline, visOf } from './PathMapView';
 import { progress, useProgress, type ProgressState } from './progress';
 import { ResetButton } from './ResetProgress';
+import { TrackMap } from './TrackMap';
+import { buildTrackMap } from './trackMap';
+import { MapPanel } from '@/ui/MapPanel';
 import { TOPIC_LABEL, TopicDesktop, type Topic } from './TopicPath';
 
 export function moduleDone(m: PathModule, p: ProgressState): { done: number; total: number } {
@@ -55,6 +58,8 @@ export default function PathPage({ params }: { params: { module?: string } }) {
     [ordered, p],
   );
   const map = useMemo(() => buildColumns(modules, ordered, p, (m) => weightFor(track, m.id, built.get(m.id)?.roles)), [modules, ordered, p, track, built]);
+
+  const trackMap = useMemo(() => buildTrackMap(res.status === 'ready' ? res.data : [], p, next?.module.id ?? null), [res, p, next]);
 
   // a chosen chapter's name goes to the top bar (the route only knows its id)
   useBarTitle(params.module ? modules.find((m) => m.id === params.module)?.title_he : undefined);
@@ -106,7 +111,9 @@ export default function PathPage({ params }: { params: { module?: string } }) {
   const v = visOf(sel);
 
   const summary = (
-    <Surface className="flex items-center gap-4" as="section">
+    <MapPanel>
+      <TrackMap data={trackMap} className="h-80" />
+      <div className="flex items-center gap-4 border-t border-bd bg-s1 px-4 py-3.5">
       <div className="min-w-0 flex-1">
         <h2 className="text-md font-bold">
           <IsoNode>{ROLE_TRACKS.find((t) => t.id === track)?.label ?? 'המסלול שלי'}</IsoNode>
@@ -121,7 +128,8 @@ export default function PathPage({ params }: { params: { module?: string } }) {
         )}
       </div>
       <ProgressRing value={pct} label={`התקדמות במסלול: ${pct}%`} />
-    </Surface>
+      </div>
+    </MapPanel>
   );
 
   if (device === 'phone' && params.module && modules.some((m) => m.id === params.module)) {
@@ -181,7 +189,6 @@ export default function PathPage({ params }: { params: { module?: string } }) {
           cross={map.cross}
           sel={sel}
           selId={selId}
-          selStation={selStation}
           selColumn={selColumn}
           column={column}
           crossPicked={Boolean(crossPicked)}
@@ -189,9 +196,8 @@ export default function PathPage({ params }: { params: { module?: string } }) {
           entry={!params.module}
           next={next}
           p={p}
+          trackMap={trackMap}
           pct={pct}
-          totalDone={totalDone}
-          totalLessons={seq.length}
           onPickStage={(id) => setStagePick({ stage: id, module: selId })}
           onPickCross={() => setStagePick(null)}
         />

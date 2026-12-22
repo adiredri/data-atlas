@@ -78,41 +78,41 @@ export const DOMAIN_GLYPH: Record<string, LucideIcon> = {
 
 /** The system colour of a concept's tile, by its first domain. Colour is only identity: the name always sits beside it. */
 const DOMAIN_TILE: Record<string, string> = {
-  foundations: 'bg-sys-blue',
-  sources: 'bg-sys-orange',
-  ingestion: 'bg-sys-teal',
-  streaming: 'bg-sys-teal',
-  storage: 'bg-sys-indigo',
-  processing: 'bg-sys-purple',
-  modeling: 'bg-sys-indigo',
-  orchestration: 'bg-sys-pink',
-  quality: 'bg-sys-green',
-  governance: 'bg-sys-blue',
-  security: 'bg-sys-red',
-  'serving-bi': 'bg-sys-orange',
-  ['ml' + '-ai']: 'bg-sys-purple',
-  cloud: 'bg-sys-blue',
-  devops: 'bg-sys-teal',
-  architecture: 'bg-sys-indigo',
-  languages: 'bg-sys-blue',
-  roles: 'bg-sys-pink',
-  business: 'bg-sys-orange',
-  insurance: 'bg-sys-teal',
-  'product-management': 'bg-sys-green',
-  'ai-architecture': 'bg-sys-purple',
-  finance: 'bg-sys-green',
-  strategy: 'bg-sys-indigo',
-  operations: 'bg-sys-orange',
-  leadership: 'bg-sys-pink',
-  'corporate-governance': 'bg-sys-blue',
-  kpis: 'bg-sys-teal',
-  'go-to-market': 'bg-sys-red',
-  'executive-roles': 'bg-sys-purple',
-  funding: 'bg-sys-green',
-  'hi-tech-career': 'bg-sys-orange',
-  'software-development': 'bg-sys-blue',
+  foundations: 'text-sys-blue',
+  sources: 'text-sys-orange',
+  ingestion: 'text-sys-teal',
+  streaming: 'text-sys-teal',
+  storage: 'text-sys-indigo',
+  processing: 'text-sys-purple',
+  modeling: 'text-sys-indigo',
+  orchestration: 'text-sys-pink',
+  quality: 'text-sys-green',
+  governance: 'text-sys-blue',
+  security: 'text-sys-red',
+  'serving-bi': 'text-sys-orange',
+  ['ml' + '-ai']: 'text-sys-purple',
+  cloud: 'text-sys-blue',
+  devops: 'text-sys-teal',
+  architecture: 'text-sys-indigo',
+  languages: 'text-sys-blue',
+  roles: 'text-sys-pink',
+  business: 'text-sys-orange',
+  insurance: 'text-sys-teal',
+  'product-management': 'text-sys-green',
+  'ai-architecture': 'text-sys-purple',
+  finance: 'text-sys-green',
+  strategy: 'text-sys-indigo',
+  operations: 'text-sys-orange',
+  leadership: 'text-sys-pink',
+  'corporate-governance': 'text-sys-blue',
+  kpis: 'text-sys-teal',
+  'go-to-market': 'text-sys-red',
+  'executive-roles': 'text-sys-purple',
+  funding: 'text-sys-green',
+  'hi-tech-career': 'text-sys-orange',
+  'software-development': 'text-sys-blue',
 };
-const tileFor = (t: Pick<GlossaryTerm, 'domains'>) => DOMAIN_TILE[t.domains[0] ?? ''] ?? 'bg-sys-indigo';
+const tileFor = (t: Pick<GlossaryTerm, 'domains'>) => DOMAIN_TILE[t.domains[0] ?? ''] ?? 'text-sys-indigo';
 
 export interface MarkIcon {
   path: string;
@@ -135,7 +135,7 @@ export function glyphFor(t: Pick<GlossaryTerm, 'domains' | 'kind'>): LucideIcon 
   A real brand mark sits on a paper tile (so black logos survive dark mode); with no mark, the entry's
   domain symbol is drawn in navy on a navy tint. Never a letter, never a scraped logo.
 */
-export function EntryMark({ term, icon, size = 'md', solid = false, className }: { term: Pick<GlossaryTerm, 'domains' | 'kind'>; icon?: MarkIcon; size?: MarkSize; /** a system-colour tile with a white glyph (the list rows) instead of the navy tint */ solid?: boolean; className?: string }) {
+export function EntryMark({ term, icon, size = 'md', solid = false, className }: { term: Pick<GlossaryTerm, 'domains' | 'kind'>; icon?: MarkIcon; size?: MarkSize; /** an outlined tile in the domain's colour (the list rows) instead of the navy tint */ solid?: boolean; className?: string }) {
   if (icon) {
     const vb = icon.vb ?? 24;
     return (
@@ -150,7 +150,7 @@ export function EntryMark({ term, icon, size = 'md', solid = false, className }:
     <span
       aria-hidden="true"
       data-mark="glyph"
-      className={cn('grid shrink-0 place-items-center', solid ? `${tileFor(term)} text-on-sys` : 'bg-pri-s text-pri-ink', BOX[size], className)}
+      className={cn('grid shrink-0 place-items-center', solid ? `tile-line bg-s1 ${tileFor(term)}` : 'bg-pri-s text-pri-ink', BOX[size], className)}
     >
       {createElement(glyphFor(term), { className: INNER[size], strokeWidth: 1.6 })}
     </span>
