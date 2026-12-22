@@ -1028,7 +1028,7 @@ html[data-resizing] {
     --text-3xl: calc(1.5rem * var(--fs-scale, 1));
     --text-prose: calc(16px * var(--fs-scale, 1));
     --text-prose--line-height: 1.65;
-    --text-code: calc(16px * var(--fs-scale, 1));
+    --text-code: max(16px, calc(16px * var(--fs-scale, 1))); /* an editor lays a coloured copy under its textarea, which iOS keeps at 16px or more */
     --text-display: 1.7143rem;
     --spacing-touch: 44px;
     --spacing-tabbar: 52px;
