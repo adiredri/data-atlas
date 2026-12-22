@@ -6,6 +6,7 @@ domains:
 - governance
 tier: 3
 icon: null
+glyph: git-fork
 aliases:
 - lineage standard
 - marquez

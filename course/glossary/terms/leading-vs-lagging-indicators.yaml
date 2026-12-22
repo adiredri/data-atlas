@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 1
 icon: null
+glyph: scale
 aliases:
 - leading_vs_lagging_indicators
 - מדדים מובילים ומדדים מאחרים

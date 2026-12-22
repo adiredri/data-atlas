@@ -5,7 +5,7 @@ kind: language
 domains:
 - languages
 tier: 2
-icon: null
+icon: vscode:powershell
 aliases:
 - PowerShell
 - pwsh

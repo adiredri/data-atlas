@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: search
 aliases:
 - hybrid retrieval
 short: שילוב של חיפוש לפי מילים (BM25) וחיפוש לפי משמעות (וקטורים). תופס גם מזהים מדויקים וגם ניסוחים

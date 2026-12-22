@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: users-round
 aliases:
 - ARB
 short: פורום קבוע שמאשר החלטות ארכיטקטורה גדולות או חריגות מהסטנדרט.

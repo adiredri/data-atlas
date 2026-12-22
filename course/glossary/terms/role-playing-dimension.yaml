@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: boxes
 aliases:
 - role playing
 short: אותו ממד משמש כמה פעמים בעובדה אחת בתפקידים שונים. למשל ממד תאריך כתאריך הנפקה, תאריך תשלום ותאריך ביטול.

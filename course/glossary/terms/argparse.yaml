@@ -6,7 +6,7 @@ domains:
 - languages
 - devops
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: מודול בספרייה הסטנדרטית של פייתון שמגדיר אילו פרמטרים תוכנית מקבלת משורת הפקודה, ומפענח אותם.
 lessons:

@@ -1,0 +1,28 @@
+id: lru-cache
+en: LRU cache
+he: מטמון LRU
+kind: term
+domains:
+- foundations
+tier: 3
+icon: null
+aliases:
+- LRU
+- least recently used
+- lru_cache
+short: מטמון שמפנה מקום על ידי מחיקת הפריט שלא נעשה בו שימוש הכי הרבה זמן.
+long: null
+lessons: []
+see:
+- cache
+- hash-table
+- linked-list
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**מתן ברק** (מהנדס דאטה) עטף את חיפוש שם הסוכנות ב-`lru_cache`. מתוך 52,000 שורות בוצעו רק 40 קריאות אמיתיות
+  למסד, כי יש 40 סוכנויות.'
+example_cast:
+- matan-barak
+glyph: database-zap

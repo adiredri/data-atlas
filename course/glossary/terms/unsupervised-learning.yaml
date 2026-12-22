@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: graduation-cap
 aliases:
 - unsupervised_learning
 short: למידה מנתונים בלי תשובות מוכנות, כדי לגלות מבנה כמו קבוצות או חריגים. למשל חלוקת לקוחות לפלחים.

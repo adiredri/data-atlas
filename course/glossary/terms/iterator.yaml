@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: list-ordered
 aliases: []
 short: עצם שאפשר לבקש ממנו את הערך הבא עד שנגמר. לולאת for עובדת על כל iterable דרך iterator.
 long: null

@@ -5,9 +5,8 @@ kind: term
 domains:
 - devops
 tier: 3
-icon: null
+icon: logos:kubernetes
 aliases:
-- job
 - k8s job
 - kubernetes_job
 short: אובייקט שמריץ עבודה עד סיום מוצלח, עם ניסיונות חוזרים (`backoffLimit`), הגבלת זמן וניקוי אחרי סיום.

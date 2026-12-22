@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: scroll-text
 aliases:
 - well_architected_framework
 short: 'סט עקרונות וצ''קליסטים של ספקי ענן לבדיקת ארכיטקטורה: אמינות, אבטחה, עלות, ביצועים ותפעול. בסיס טוב ל-design review.'

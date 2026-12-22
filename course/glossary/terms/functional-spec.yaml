@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: file-text
 aliases: []
 short: 'תיאור מפורט של מה המערכת עושה: תהליכים, שדות, כללי חישוב ומקרי קצה. הוא הגשר בין הצורך העסקי לבין הפיתוח.'
 long: null

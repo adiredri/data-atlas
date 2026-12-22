@@ -6,7 +6,7 @@ domains:
 - governance
 - cloud
 tier: 3
-icon: null
+icon: logos:aws-lake-formation
 aliases:
 - lake formation
 - lake_formation

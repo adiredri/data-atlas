@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 1
 icon: null
+glyph: list-checks
 aliases:
 - idempotent_task
 short: משימה שאפשר להריץ שוב ושוב עם אותה תוצאה, למשל דריסה של מחיצה או MERGE במקום INSERT. תנאי לכך ש-retry ו-backfill יהיו בטוחים.

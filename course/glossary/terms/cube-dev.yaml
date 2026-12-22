@@ -6,6 +6,7 @@ domains:
 - serving-bi
 tier: 3
 icon: null
+glyph: chart-column
 aliases: []
 short: שכבה סמנטית ללא ראש שמגדירה מדדים פעם אחת ומגישה אותם ל-BI, ל-API ולאפליקציות.
 long: null

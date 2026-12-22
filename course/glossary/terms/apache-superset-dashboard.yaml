@@ -5,7 +5,7 @@ kind: tool
 domains:
 - serving-bi
 tier: 3
-icon: null
+icon: logos:apache-superset-icon
 aliases: []
 short: שירות מנוהל על בסיס Apache Superset.
 long: null

@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: file-chart-line
 aliases:
 - system context diagram
 short: 'התרשים הראשון בניתוח מערכת: המערכת כקופסה אחת במרכז, וסביבה האנשים והמערכות שמחליפים איתה נתונים, עם חץ לכל זרימה. זו רמה 1 של C4.'

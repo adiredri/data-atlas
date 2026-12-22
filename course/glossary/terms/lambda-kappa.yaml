@@ -7,6 +7,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: layers
 aliases:
 - kappa
 - lambda_kappa

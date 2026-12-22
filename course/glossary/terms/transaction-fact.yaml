@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 2
 icon: null
+glyph: database
 aliases:
 - transactional fact
 short: שורה אחת לכל אירוע בודד בזמן אמת, בדרגת הפירוט הנמוכה ביותר. הסוג הנפוץ ביותר של טבלת עובדות.

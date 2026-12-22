@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 3
 icon: null
+glyph: piggy-bank
 aliases:
 - zero_based_budgeting
 - ZBB

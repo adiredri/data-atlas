@@ -6,6 +6,7 @@ domains:
 - sources
 tier: 2
 icon: null
+glyph: server
 aliases: []
 short: מחשב ענק שמריץ מערכות ליבה ותיקות בבנקים ובחברות ביטוח. הנתונים יוצאים ממנו בדרך כלל כקבצים או כ-CDC, לפעמים בקידוד לא סטנדרטי.
 long: null

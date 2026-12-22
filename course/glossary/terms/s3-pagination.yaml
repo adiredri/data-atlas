@@ -6,7 +6,7 @@ domains:
 - cloud
 - ingestion
 tier: 2
-icon: null
+icon: logos:aws-s3
 aliases:
 - s3 paginator
 - list_objects_v2 paginator

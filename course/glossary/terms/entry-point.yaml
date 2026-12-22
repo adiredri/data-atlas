@@ -7,6 +7,7 @@ domains:
 - orchestration
 tier: 2
 icon: null
+glyph: log-in
 aliases: []
 short: שם שמצביע על פונקציה בחבילה (`מודול:פונקציה`). כשהחבילה מותקנת, אפשר להפעיל את הפונקציה בשם הזה משורת הפקודה או מ-job.
 lessons:

@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: scale
 aliases: []
 short: רשימה של החלטות שהתקבלו, מתי, על ידי מי ולמה. מונע לחזור לאותו ויכוח כמה פעמים.
 long: null

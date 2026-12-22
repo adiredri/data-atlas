@@ -6,6 +6,7 @@ domains:
 - serving-bi
 tier: 3
 icon: null
+glyph: chart-line
 aliases:
 - embedded_analytics
 short: הטמעת דוחות ותרשימים בתוך מוצר או אפליקציה של הארגון, כך שהלקוח רואה אותם בלי להיכנס לכלי BI נפרד.

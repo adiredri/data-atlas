@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 1
 icon: null
+glyph: repeat
 aliases:
 - scrum framework
 short: מסגרת עבודה זריזה עם ספרינטים, תפקידים (בעל מוצר, Scrum Master, צוות) וטקסים קבועים.

@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 3
 icon: null
+glyph: percent
 aliases:
 - dau_mau_ratio
 - DAU/MAU

@@ -6,7 +6,7 @@ domains:
 - processing
 - cloud
 tier: 3
-icon: null
+icon: logos:aws-athena
 aliases:
 - athena
 - amazon_athena

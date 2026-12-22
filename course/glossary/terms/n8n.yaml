@@ -6,7 +6,7 @@ domains:
 - product-management
 - devops
 tier: 3
-icon: null
+icon: logos:n8n-icon
 aliases:
 - N8N
 - n8n.io

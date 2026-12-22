@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 3
-icon: null
+icon: logos:apache-spark
 aliases:
 - AQE
 short: 'יכולת של Spark לשנות את תוכנית ההרצה תוך כדי, לפי גדלים אמיתיים: למשל לאחד מחיצות קטנות או להחליף

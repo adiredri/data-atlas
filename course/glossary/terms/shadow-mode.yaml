@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: eye
 aliases:
 - shadow deployment
 short: הפעלת המערכת במקביל לתהליך הקיים בלי להציג את התוצאות למשתמשים. משווים לתשובות האנושיות לפני שפותחים.

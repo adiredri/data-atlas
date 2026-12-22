@@ -7,6 +7,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: database
 aliases: []
 short: "הפער בזמן או במיקום ביומן בין המסד הראשי לעותק שלו. גורם לכך שקריאה מעותק לא רואה כתיבה אחרונה."
 long: null

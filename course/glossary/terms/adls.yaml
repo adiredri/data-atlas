@@ -6,7 +6,7 @@ domains:
 - storage
 - cloud
 tier: 1
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - adls gen2
 - azure storage

@@ -6,6 +6,7 @@ domains:
 - software-development
 tier: 3
 icon: null
+glyph: folder-tree
 aliases:
 - dead code elimination
 - dead code removal

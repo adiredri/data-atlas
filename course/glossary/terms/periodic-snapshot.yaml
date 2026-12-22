@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: database
 aliases:
 - periodic snapshot
 - daily snapshot

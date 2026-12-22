@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: database-backup
 aliases:
 - dataset versioning
 short: שמירת גרסאות של נתונים כמו שמורים גרסאות של קוד, כדי לשחזר תוצאה או לחזור למצב קודם.

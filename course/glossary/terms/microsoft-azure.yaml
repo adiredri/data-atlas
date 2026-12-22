@@ -5,10 +5,9 @@ kind: tool
 domains:
 - cloud
 tier: 1
-icon: devicon:azure
+icon: logos:microsoft-azure
 aliases:
 - azure
-- אזור
 - אז׳ור
 - microsoft_azure
 short: ענן הציבורי של Microsoft. נפוץ בארגונים בישראל וברחבי העולם, ושם רוב עבודת Databricks, ADF ו-Fabric.

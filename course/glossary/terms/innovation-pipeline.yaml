@@ -7,6 +7,7 @@ domains:
 - product-management
 tier: 2
 icon: null
+glyph: lightbulb
 aliases:
 - innovation funnel
 short: 'שלבים קבועים מרעיון לסינון, ניסוי קצר, פיילוט והחלטה: להרחיב, לשנות או לסגור. לכל שלב יש שאלה אחת, תקציב מרבי ותנאי מעבר, ומעט ניסויים חיים במקביל.'

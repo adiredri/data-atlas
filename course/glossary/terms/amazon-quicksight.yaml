@@ -6,7 +6,7 @@ domains:
 - serving-bi
 - cloud
 tier: 3
-icon: null
+icon: logos:aws-quicksight
 aliases: []
 short: כלי BI מנוהל של AWS לדשבורדים, עם תמחור לפי משתמש וחיבור ישיר ל-Athena ול-Redshift.
 long: null

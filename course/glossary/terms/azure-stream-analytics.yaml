@@ -6,7 +6,7 @@ domains:
 - streaming
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases: []
 short: שירות עיבוד זרם מנוהל ב-Azure עם שפת SQL, שקורא מ-Event Hubs.
 long: null

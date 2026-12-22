@@ -6,7 +6,7 @@ domains:
 - orchestration
 - cloud
 tier: 3
-icon: null
+icon: logos:google-cloud
 aliases: []
 short: Apache Airflow מנוהל של גוגל.
 long: null

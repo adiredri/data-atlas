@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 1
 icon: null
+glyph: combine
 aliases:
 - union all
 - set operation

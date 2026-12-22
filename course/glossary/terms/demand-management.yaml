@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: briefcase
 aliases: []
 short: תהליך לקבלת בקשות, בירורן ותעדופן, כדי שהצוות לא יהפוך לשירות בקשות אינסופי.
 long: null

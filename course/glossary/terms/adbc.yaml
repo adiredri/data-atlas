@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: database
 aliases:
 - adbc
 - arrow database connectivity

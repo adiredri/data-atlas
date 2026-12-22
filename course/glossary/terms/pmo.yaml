@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'מרכז את תהליכי ניהול הפרויקטים בארגון: תבניות, דיווח, תעדוף תיק פרויקטים ובקרה.'
 long: null

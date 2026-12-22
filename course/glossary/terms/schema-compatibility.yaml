@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: boxes
 aliases:
 - compatibility mode
 short: כלל ב-Schema Registry שקובע אילו שינויים בסכמה מותרים (BACKWARD, FORWARD, FULL ועוד) כדי שיצרנים וצרכנים לא ישברו.

@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 1
 icon: null
+glyph: crown
 aliases:
 - CHRO
 - chief human resources officer

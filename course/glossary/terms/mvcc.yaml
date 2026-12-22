@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: database
 aliases:
 - multi-version concurrency control
 short: המסד שומר כמה גרסאות של אותה שורה, כדי שקוראים יראו מצב עקבי בלי לנעול את הכותבים.

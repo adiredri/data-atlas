@@ -5,7 +5,7 @@ kind: term
 domains:
 - cloud
 tier: 2
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - management_group
 - קבוצת ניהול ב-Azure

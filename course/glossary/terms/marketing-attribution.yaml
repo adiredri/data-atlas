@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: megaphone
 aliases:
 - attribution model
 short: ייחוס הצלחה שיווקית לפעולות שהשפיעו עליה, כמו קמפיין, מייל או כנס, כדי לדעת על מה להשקיע.

@@ -7,6 +7,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: file-code
 aliases: []
 short: קובץ טקסט (למשל YAML) שמחזיק הגדרות מחוץ לקוד, כך ששינוי התנהגות לא מחייב שינוי קוד.
 lessons:

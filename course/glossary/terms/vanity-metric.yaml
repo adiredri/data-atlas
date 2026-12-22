@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 2
 icon: null
+glyph: target
 aliases:
 - vanity_metric
 - מדד ראווה

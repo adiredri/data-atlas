@@ -5,7 +5,7 @@ kind: term
 domains:
 - ai-architecture
 tier: 1
-icon: null
+icon: logos:git-icon
 aliases:
 - conflict
 short: מצב ששני ענפים שינו את אותן שורות או קבצים, וגיט לא יודע לאחד לבד. אדם או סוכן צריכים להכריע.

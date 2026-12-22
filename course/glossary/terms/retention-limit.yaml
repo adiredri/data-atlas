@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 3
 icon: null
+glyph: contact
 aliases:
 - retention_limit
 - גבול שיעור שמירה

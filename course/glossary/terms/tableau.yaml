@@ -5,7 +5,7 @@ kind: tool
 domains:
 - serving-bi
 tier: 2
-icon: null
+icon: logos:tableau-icon
 aliases:
 - טאבלו
 short: כלי ויזואליזציה ודשבורדים, מתחרה ותיק של Power BI.

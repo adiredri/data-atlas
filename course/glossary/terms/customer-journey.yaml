@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 1
 icon: null
+glyph: contact
 aliases:
 - customer journey map
 short: כל השלבים שלקוח עובר מהיכרות עם המוצר ועד נאמנות, כולל נקודות המגע והרגשות בדרך.

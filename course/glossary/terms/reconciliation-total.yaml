@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: scale
 aliases:
 - checksum totals
 - row count check

@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: טקסט שמתחיל ב-f ומכניס ערכים וביטויים לתוכו בסוגריים מסולסלים, עם אפשרות עיצוב כמו {x:,.2f}. הדרך
   הרגילה לבנות הודעות ונתיבים.

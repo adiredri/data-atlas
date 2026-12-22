@@ -6,7 +6,7 @@ domains:
 - security
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-icon
 aliases:
 - defender_for_cloud
 - Defender for Cloud

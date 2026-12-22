@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: sigma
 aliases:
 - window_streaming
 short: 'חלוקת זרם אירועים לקטעי זמן לצורך צבירה: tumbling (קבועים), sliding (חופפים), session (לפי פעילות).'

@@ -5,7 +5,7 @@ kind: term
 domains:
 - security
 tier: 2
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - conditional_access
 - Entra Conditional Access

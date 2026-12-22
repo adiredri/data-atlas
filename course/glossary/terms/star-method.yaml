@@ -6,6 +6,7 @@ domains:
 - business
 tier: 1
 icon: null
+glyph: message-circle-question
 aliases:
 - STAR
 short: 'מבנה לתשובה בראיון: Situation, Task, Action, Result. הדגש על הפעולה שלך ועל התוצאה במספרים.'

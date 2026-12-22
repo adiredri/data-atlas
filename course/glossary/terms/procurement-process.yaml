@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: workflow
 aliases: []
 short: 'השלבים שבהם ארגון בוחר ורוכש כלי או שירות: דרישות, השוואה, בדיקת אבטחה, חוזה ואישור תקציב.'
 long: null

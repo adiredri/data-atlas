@@ -7,6 +7,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: table-2
 aliases:
 - streaming tables
 short: 'טבלה שמתעדכנת מצטבר: כל ריצה מעבדת רק נתונים חדשים שהגיעו מהמקור. ב-Lakeflow משתמשים בה לקליטה ולשינויים שמגיעים בזרם.'

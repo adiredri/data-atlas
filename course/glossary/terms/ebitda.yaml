@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: banknote
 aliases:
 - רווח תפעולי לפני פחת
 short: רווח לפני ריבית, מס, פחת והפחתות. מדד נפוץ לרווחיות תפעולית וליחס שוויים של חברות.

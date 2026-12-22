@@ -6,6 +6,7 @@ domains:
 - software-development
 tier: 3
 icon: null
+glyph: palette
 aliases:
 - custom property
 - css custom properties

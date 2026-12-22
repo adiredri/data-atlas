@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: search
 aliases:
 - retrieval augmented generation
 short: מודל שפה שמקבל לפני התשובה מסמכים רלוונטיים מתוך מאגר, כדי לענות לפי הנתונים של הארגון.

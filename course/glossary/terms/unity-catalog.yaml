@@ -5,7 +5,7 @@ kind: tool
 domains:
 - governance
 tier: 2
-icon: null
+icon: logos:databricks-icon
 aliases:
 - UC
 - יוניטי קטלוג

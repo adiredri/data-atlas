@@ -6,6 +6,7 @@ domains:
 - governance
 tier: 2
 icon: null
+glyph: table-2
 aliases:
 - column_level_lineage
 short: מעקב אחרי מאיפה כל עמודה הגיעה ואילו חישובים עברה, ולא רק איזו טבלה תלויה באיזו. מאפשר לדעת איזה דוח ישבר משינוי עמודה.

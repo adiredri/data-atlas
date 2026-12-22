@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: network
 aliases:
 - data fabric
 - fabric architecture

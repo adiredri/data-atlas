@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 3
 icon: null
+glyph: sigma
 aliases:
 - average_order_value
 - AOV

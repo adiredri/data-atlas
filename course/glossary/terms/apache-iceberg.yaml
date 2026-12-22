@@ -5,7 +5,7 @@ kind: format
 domains:
 - storage
 tier: 2
-icon: null
+icon: logos:apache-software-foundation-icon
 aliases:
 - iceberg
 - אייסברג

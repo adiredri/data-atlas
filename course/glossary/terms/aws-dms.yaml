@@ -6,7 +6,7 @@ domains:
 - ingestion
 - cloud
 tier: 2
-icon: null
+icon: logos:aws
 aliases:
 - aws_dms
 short: שירות מנוהל ב-AWS להעברת נתונים בין בסיסי נתונים, כולל שכפול רציף (CDC). משמש להגירה וגם לזרימת נתונים לאגם.

@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: boxes
 aliases:
 - twelve-factor
 - 12-factor config

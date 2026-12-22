@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 3
 icon: null
+glyph: search-check
 aliases:
 - סיור גמבה
 - Gemba

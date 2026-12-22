@@ -5,7 +5,7 @@ kind: term
 domains:
 - orchestration
 tier: 2
-icon: null
+icon: logos:airflow-icon
 aliases:
 - DAG file
 - dags folder

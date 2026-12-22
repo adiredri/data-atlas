@@ -7,6 +7,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: table-2
 aliases: []
 short: 'עמודה אחת של נתונים ב-pandas: ערכים עם אינדקס ועם טיפוס אחד. DataFrame הוא אוסף של סדרות.'
 lessons:

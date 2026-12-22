@@ -8,6 +8,7 @@ domains:
 - insurance
 tier: 2
 icon: null
+glyph: user-cog
 aliases: []
 short: מחליט אם לבטח לקוח ובאיזה מחיר, לפי הערכת סיכון. מקבל החלטות על סמך נתונים ושיקול דעת.
 long: null

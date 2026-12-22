@@ -7,6 +7,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: type
 aliases: []
 short: הטיפוס של כל הערכים בעמודה, כמו int64, float64, object או datetime64. הוא קובע אילו פעולות מותרות ומה מהירותן.
 lessons:

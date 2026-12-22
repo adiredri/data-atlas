@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: waves
 aliases: []
 short: אותו קוד ואותה טבלה משרתים גם עיבוד אצוות וגם עיבוד מתמשך. בכך נמנעים משני קווי עיבוד נפרדים.
 long: null

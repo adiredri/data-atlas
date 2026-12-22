@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 3
 icon: null
+glyph: filter
 aliases:
 - qualify
 short: סעיף SQL שמסנן לפי תוצאה של פונקציית חלון, בלי תת-שאילתה. נתמך ב-Databricks SQL, Snowflake, BigQuery

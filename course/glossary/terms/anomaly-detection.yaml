@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 3
 icon: null
+glyph: chart-scatter
 aliases:
 - anomaly
 - outlier

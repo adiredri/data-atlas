@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 1
 icon: null
+glyph: table-2
 aliases:
 - confusion_matrix
 short: 'טבלה שמראה כמה חיזויים היו נכונים וכמה שגויים בכל סוג: חיובי אמת, חיובי שווא, שלילי אמת ושלילי שווא. ממנה נגזרים precision ו-recall.'

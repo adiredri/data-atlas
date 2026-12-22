@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 2
 icon: null
+glyph: eye-off
 aliases: []
 short: החלפת מזהים אישיים בכינוי, כך שאי אפשר לזהות אדם בלי מפתח נפרד. הנתון עדיין נחשב אישי לפי GDPR.
 long: null

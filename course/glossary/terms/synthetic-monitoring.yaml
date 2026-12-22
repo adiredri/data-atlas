@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: activity
 aliases:
 - synthetic monitoring
 - synthetic checks

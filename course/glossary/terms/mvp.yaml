@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 1
 icon: null
+glyph: lightbulb
 aliases:
 - minimum viable product
 short: הגרסה הקטנה ביותר של מוצר שמספיקה כדי ללמוד אם הרעיון עובד אצל משתמשים אמיתיים.

@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 2
 icon: null
+glyph: refresh-cw
 aliases:
 - בקפיל
 - reprocessing

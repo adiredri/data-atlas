@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: undo-2
 aliases:
 - revert
 - roll back

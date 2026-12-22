@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: אוסף מסודר וניתן לשינוי של ערכים, בסוגריים מרובעים. נגישים לפי אינדקס שמתחיל ב-0.
 long: null

@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 2
 icon: null
+glyph: list-checks
 aliases:
 - work breakdown structure
 - פירוק עבודה

@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: workflow
 aliases: []
 short: 'תבנית לטרנזקציה מבוזרת: שרשרת צעדים מקומיים, ולכל צעד פעולת פיצוי שמבטלת אותו אם שלב מאוחר נכשל. חלופה ל-2PC בין שירותים.'
 long: null

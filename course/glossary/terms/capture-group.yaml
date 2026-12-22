@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: regex
 aliases: []
 short: חלק בסוגריים בביטוי רגולרי שהתוצאה שלו נשמרת בנפרד, כך שאפשר לשלוף ממנו חלק מהטקסט שנמצא.
 lessons:

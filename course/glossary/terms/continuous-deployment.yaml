@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: repeat
 aliases:
 - CD פריסה אוטומטית
 short: כל שינוי שעבר את הבדיקות נפרס אוטומטית לייצור, בלי שלב אישור ידני.

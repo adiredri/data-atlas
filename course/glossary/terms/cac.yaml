@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: chart-line
 aliases:
 - customer acquisition cost
 short: כמה עולה בממוצע להביא לקוח חדש. משווים אותה לערך חיי הלקוח כדי לבדוק כדאיות.

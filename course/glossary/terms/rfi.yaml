@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: file-signature
 aliases:
 - RFI
 short: שאלון קצר ולא מחייב שנשלח לספקים כדי ללמוד את השוק ולגבש דרישות, לפני שמבקשים הצעה מחייבת.

@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: shield-check
 aliases: []
 short: בדיקה שהנתונים שהתקבלו תואמים לצורה המצופה, בזמן שהקוד רץ. טיפוסים בקוד לא מבטיחים זאת, כי פייתון לא אוכף אותם.
 lessons:

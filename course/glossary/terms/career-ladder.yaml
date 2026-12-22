@@ -7,6 +7,7 @@ domains:
 - roles
 tier: 2
 icon: null
+glyph: graduation-cap
 aliases:
 - levels
 - junior mid senior

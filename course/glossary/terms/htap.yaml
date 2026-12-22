@@ -7,6 +7,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: database-zap
 aliases:
 - hybrid transactional analytical processing
 short: "מערכת שמנסה לשרת גם עומס תפעולי (OLTP) וגם אנליטי (OLAP) על אותם נתונים, לרוב עם עותק שורות ועותק עמודות."

@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: git-branch
 aliases:
 - semver
 short: שיטת מספור MAJOR.MINOR.PATCH. העלאה של MAJOR מסמנת שינוי שוברים, MINOR תוספת תואמת ו-PATCH תיקון.

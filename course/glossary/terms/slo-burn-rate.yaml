@@ -7,6 +7,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: percent
 aliases:
 - slo_burn_rate
 - error budget burn rate

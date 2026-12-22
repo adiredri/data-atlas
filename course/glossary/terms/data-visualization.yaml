@@ -6,6 +6,7 @@ domains:
 - serving-bi
 tier: 1
 icon: null
+glyph: chart-line
 aliases:
 - dataviz
 - ויזואליזציה

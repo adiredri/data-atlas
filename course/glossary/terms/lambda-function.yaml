@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: braces
 aliases: []
 short: 'פונקציה קצרה בלי שם, בשורה אחת: lambda x: x * 2. משמשת בעיקר כ-key למיון או כקריאה חוזרת.'
 long: null

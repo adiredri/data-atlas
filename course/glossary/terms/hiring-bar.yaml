@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: user-plus
 aliases: []
 short: הרף המינימלי של כישורים והתאמה שמועמד חייב לעמוד בו כדי להתקבל, ושמחזיק את איכות הצוות.
 long: null

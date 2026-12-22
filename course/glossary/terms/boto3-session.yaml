@@ -6,7 +6,7 @@ domains:
 - cloud
 - languages
 tier: 3
-icon: null
+icon: logos:aws
 aliases:
 - session
 - boto3_session

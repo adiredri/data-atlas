@@ -5,7 +5,7 @@ kind: term
 domains:
 - security
 tier: 2
-icon: null
+icon: logos:github-icon
 aliases:
 - fine-grained PAT
 - fine grained token

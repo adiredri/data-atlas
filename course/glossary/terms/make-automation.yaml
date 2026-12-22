@@ -5,7 +5,7 @@ kind: tool
 domains:
 - product-management
 tier: 3
-icon: null
+icon: lobe:make-color
 aliases:
 - Make.com
 - Make

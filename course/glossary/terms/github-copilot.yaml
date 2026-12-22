@@ -6,7 +6,7 @@ domains:
 - architecture
 - ai-architecture
 tier: 2
-icon: null
+icon: logos:github-copilot
 aliases:
 - Copilot
 - קופיילוט של GitHub

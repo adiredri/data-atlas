@@ -6,7 +6,7 @@ domains:
 - storage
 - cloud
 tier: 3
-icon: null
+icon: logos:aws-redshift
 aliases: []
 short: יכולת של Redshift לשאול קבצים ישירות מ-S3 בלי לטעון אותם למחסן.
 long: null

@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 3
 icon: null
+glyph: users
 aliases:
 - forming storming norming performing
 short: 'ארבעה שלבים של התפתחות צוות: היווצרות, סערה, התגבשות וביצוע (ולפעמים התפרקות).'

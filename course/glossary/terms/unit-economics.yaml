@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: calculator
 aliases:
 - cost per run
 short: עלות ליחידת תוצר עסקי, למשל דולרים לריצה, ל-1,000 שורות או לתשלום שהופק. המספר שראש צוות נתונים מדווח, במקום סך חשבון הענן.

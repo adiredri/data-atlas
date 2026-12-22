@@ -6,7 +6,7 @@ domains:
 - cloud
 - security
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - default azure credential
 - defaultazurecredential

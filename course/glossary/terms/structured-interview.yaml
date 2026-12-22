@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: message-circle-question
 aliases: []
 short: ראיון שבו כל המועמדים נשאלים אותן שאלות ומוערכים לפי קריטריונים קבועים, כדי להקטין הטיות.
 long: null

@@ -7,6 +7,7 @@ domains:
 - storage
 tier: 1
 icon: null
+glyph: file-code
 aliases:
 - json xml
 short: נתונים עם מבנה גמיש כמו JSON, XML או Avro, שאינם דורשים סכמה קבועה מראש וקרובים יותר לטבלה מאשר טקסט חופשי.

@@ -5,7 +5,7 @@ kind: term
 domains:
 - streaming
 tier: 3
-icon: null
+icon: logos:kafka-icon
 aliases:
 - offset commit
 - commit offset

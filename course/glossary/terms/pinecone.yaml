@@ -6,7 +6,7 @@ domains:
 - ml-ai
 - storage
 tier: 3
-icon: null
+icon: logos:pinecone-icon
 aliases: []
 short: מסד וקטורים מנוהל לחיפוש דמיון, שמשמש ביישומי RAG.
 long: null

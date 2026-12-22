@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: rows-3
 aliases:
 - polars expr
 - pl.col

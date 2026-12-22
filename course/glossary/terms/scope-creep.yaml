@@ -6,6 +6,7 @@ domains:
 - business
 tier: 1
 icon: null
+glyph: trending-up
 aliases: []
 short: תכולה שגדלה בהדרגה בלי החלטה מפורשת ובלי עדכון זמנים ותקציב.
 long: null

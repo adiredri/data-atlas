@@ -6,7 +6,7 @@ domains:
 - devops
 - quality
 tier: 2
-icon: null
+icon: logos:microsoft-azure
 aliases: []
 short: 'שירות הניטור של Azure: מדדים, לוגים והתראות על משאבים ושירותים.'
 long: null

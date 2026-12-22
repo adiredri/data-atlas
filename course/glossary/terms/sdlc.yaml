@@ -7,6 +7,7 @@ domains:
 - product-management
 tier: 1
 icon: null
+glyph: repeat
 aliases:
 - software development life cycle
 - software development lifecycle

@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: braces
 aliases: []
 short: 'אובייקט ב-PySpark שמתאר סכמה של שורה: רשימה של `StructField`, שלכל אחד שם, טיפוס והאם מותר בו
   ערך חסר. אותו טיפוס מתאר גם עמודה מקוננת (struct) בתוך שורה.'

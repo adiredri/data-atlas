@@ -6,7 +6,7 @@ domains:
 - processing
 - governance
 tier: 3
-icon: null
+icon: logos:dbt-icon
 aliases:
 - dbt_docs
 - dbt docs generate

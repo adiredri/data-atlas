@@ -6,6 +6,7 @@ domains:
 - business
 tier: 1
 icon: null
+glyph: target
 aliases:
 - key performance indicator
 - מדד הצלחה

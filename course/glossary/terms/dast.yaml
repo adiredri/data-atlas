@@ -6,6 +6,7 @@ domains:
 - security
 tier: 3
 icon: null
+glyph: flask-conical
 aliases:
 - dynamic scanning
 - בדיקה דינמית

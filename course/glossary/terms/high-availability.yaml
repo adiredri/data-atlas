@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 1
 icon: null
+glyph: cloud
 aliases:
 - high_availability
 short: תכנון שמבטיח שהמערכת זמינה אחוז גבוה מהזמן, באמצעות כפילות ומעבר אוטומטי בין רכיבים. נמדדת ב"תשיעיות", כמו 99.9%.

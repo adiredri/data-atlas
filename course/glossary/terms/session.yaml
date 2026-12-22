@@ -1,0 +1,28 @@
+id: session
+en: Session
+he: סשן (פרק עבודה)
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- session
+- סשן
+short: 'תקופת אינטראקציה אחת עם מערכת, שבה נשמרים זהות והקשר: התחברות לאתר, חיבור למסד נתונים או שיחה עם סוכן.'
+long: null
+lessons: []
+see:
+- web-session
+- spark-session
+- ai-work-session
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**חגית ניסים** (מנהלת IT) קבעה שסשן בפורטל פג אחרי 8 שעות. **שגיא אמסלם** (Helpdesk) קיבל פנייה על ניתוק
+  באמצע טופס, והצוות הוסיף אזהרה לפני הפקיעה.'
+example_cast:
+- hagit-nissim
+- sagi-amsalem
+glyph: timer

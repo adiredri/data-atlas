@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: file-code
 aliases:
 - small files
 - small_files_problem

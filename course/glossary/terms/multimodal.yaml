@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: sparkles
 aliases:
 - vision language
 - multi modal

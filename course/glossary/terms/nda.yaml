@@ -8,6 +8,7 @@ domains:
 - security
 tier: 1
 icon: null
+glyph: file-signature
 aliases:
 - confidentiality agreement
 short: 'חוזה שמחייב לשמור על מידע סודי: קוד, נתוני לקוחות, תכניות עסקיות. חותמים עליו עובדים, ספקים ומועמדים לשותפות, והוא נשאר בתוקף גם אחרי סיום העבודה.'

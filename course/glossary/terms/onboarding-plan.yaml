@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 1
 icon: null
+glyph: user-plus
 aliases:
 - 30-60-90 plan
 short: 'תוכנית מובנית ל-30, 60 ו-90 הימים הראשונים של עובד חדש: היכרות, גישות, משימות ראשונות ויעדים.'

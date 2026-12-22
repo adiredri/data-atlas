@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 3
-icon: null
+icon: logos:dbt-icon
 aliases:
 - manifest.json
 - dbt_manifest

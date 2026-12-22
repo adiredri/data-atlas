@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: list-checks
 aliases: []
 short: יחידה יחסית להערכת גודל עבודה. מודדת מורכבות ואי ודאות, לא שעות.
 long: null

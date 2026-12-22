@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: file-signature
 aliases:
 - request for proposal
 short: מסמך שהארגון שולח לכמה ספקים כדי לקבל הצעות להשוואה לפי אותן דרישות.

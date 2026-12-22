@@ -6,7 +6,7 @@ domains:
 - devops
 - storage
 tier: 2
-icon: null
+icon: logos:docker-icon
 aliases:
 - volume
 - named volume

@@ -6,6 +6,7 @@ domains:
 - sources
 tier: 3
 icon: null
+glyph: file-code
 aliases:
 - cobol_copybook
 short: 'קובץ שמתאר את מבנה הרשומה בקבצי mainframe: שדות, אורכים וטיפוסים. בלעדיו אי אפשר לפענח את הקובץ הבינארי.'

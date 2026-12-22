@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 2
 icon: null
+glyph: banknote
 aliases:
 - cost_to_serve
 - עלות שירות ללקוח

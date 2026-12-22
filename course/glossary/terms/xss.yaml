@@ -7,6 +7,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: terminal
 aliases:
 - XSS
 - cross site scripting

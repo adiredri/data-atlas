@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 2
 icon: null
+glyph: receipt
 aliases:
 - general_ledger
 - GL

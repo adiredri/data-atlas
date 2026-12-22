@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: search
 aliases: []
 short: צירוף שמבצע שליפה ממערכת חיצונית לכל אירוע. מחזיר את הערך של עכשיו ולכן אינו דטרמיניסטי בהרצה חוזרת.
 long: null

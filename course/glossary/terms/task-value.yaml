@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 2
 icon: null
+glyph: list-checks
 aliases:
 - task values
 - taskvalues

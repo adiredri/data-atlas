@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: contact
 aliases:
 - VoC
 short: איסוף שיטתי של רצונות, תלונות והערות של לקוחות לצורך החלטות על מוצר ושירות.

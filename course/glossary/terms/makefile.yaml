@@ -5,7 +5,7 @@ kind: tool
 domains:
 - devops
 tier: 2
-icon: null
+icon: gnu
 aliases: []
 short: קובץ שמגדיר פקודות בשם קצר, כמו make test. נותן לצוות נקודת כניסה אחידה לבנייה, בדיקות ולינטינג.
 long: null

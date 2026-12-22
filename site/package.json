@@ -39,6 +39,9 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@iconify-json/logos": "1.2.21",
+    "@iconify-json/vscode-icons": "1.2.107",
+    "@lobehub/icons-static-svg": "1.107.0",
     "@playwright/test": "1.63.0",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",

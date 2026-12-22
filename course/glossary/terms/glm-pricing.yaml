@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 3
 icon: null
+glyph: banknote
 aliases:
 - glm_pricing
 - GLM

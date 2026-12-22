@@ -6,6 +6,7 @@ domains:
 - foundations
 tier: 2
 icon: null
+glyph: list-tree
 aliases:
 - linked list
 - singly linked list

@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: bot
 aliases:
 - העברת מקל
 short: העברת משימה מסוכן לסוכן או לאדם עם מה שנעשה, מה נשאר ואיפה ההוכחות. בלי זה המקבל מתחיל מאפס.

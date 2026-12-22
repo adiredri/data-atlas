@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 3
 icon: null
+glyph: umbrella
 aliases:
 - experience_rating
 - תמחור לפי ניסיון

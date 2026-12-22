@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: database
 aliases:
 - database_replica
 short: עותק של בסיס נתונים תפעולי שמתעדכן אוטומטית מהראשי. שולפים ממנו נתונים כדי לא להעמיס על המערכת החיה.

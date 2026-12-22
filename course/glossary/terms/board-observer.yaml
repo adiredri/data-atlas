@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: users-round
 aliases: []
 short: אדם שמשתתף בישיבות דירקטוריון ושומע, אך אין לו זכות הצבעה, לרוב מטעם משקיע.
 long: null

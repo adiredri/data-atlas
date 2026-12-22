@@ -7,6 +7,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: crown
 aliases:
 - VP HR
 short: 'מוביל את צוות ה-HR התפעולי: גיוס, שכר, קליטה ותקשורת עובדים. אחראי שתהליכי האנשים פועלים מהראיון הראשון ועד היציאה.'

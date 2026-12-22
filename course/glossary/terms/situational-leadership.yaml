@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: heart-handshake
 aliases: []
 short: גישה שבה המנהל משנה את סגנון ההנחיה לפי רמת המיומנות והמוטיבציה של העובד במשימה הספציפית, ולא לפי סגנון קבוע.
 long: null

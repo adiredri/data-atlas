@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 2
 icon: null
+glyph: workflow
 aliases:
 - file sensor
 - trigger on arrival

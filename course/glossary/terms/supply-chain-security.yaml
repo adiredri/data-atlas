@@ -6,6 +6,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: package
 aliases:
 - software supply chain
 - supply_chain_security

@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: presentation
 aliases: []
 short: 'ביטויים שמסמנים לשומע לאן הולכים: "First", "Let me move on to", "To sum up". מקלים על מי שמקשיב בשפה שנייה.'
 long: null

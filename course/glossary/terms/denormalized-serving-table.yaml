@@ -7,6 +7,7 @@ domains:
 - modeling
 tier: 2
 icon: null
+glyph: table-2
 aliases:
 - denormalized_serving_table
 short: טבלה שטוחה שכבר צירפה את כל הנדרש לשאילתה או לדוח, כדי שהקורא לא יעשה join. מהירה וקלה לשימוש, אבל כוללת כפילות ודורשת בנייה מחדש.

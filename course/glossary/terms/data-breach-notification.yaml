@@ -7,6 +7,7 @@ domains:
 - corporate-governance
 tier: 2
 icon: null
+glyph: shield-alert
 aliases:
 - breach notification
 - 72 hours

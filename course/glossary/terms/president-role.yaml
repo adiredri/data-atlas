@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: crown
 aliases:
 - president
 short: 'נשיא החברה: תפקיד בכיר שמשתנה בין חברות, לפעמים הכוונה לאחראי תפעולי ולפעמים לתפקיד מקביל למנכ"ל.'

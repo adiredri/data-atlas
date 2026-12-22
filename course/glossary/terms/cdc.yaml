@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 1
 icon: null
+glyph: arrow-down-to-line
 aliases:
 - Change Data Capture
 - שינויים

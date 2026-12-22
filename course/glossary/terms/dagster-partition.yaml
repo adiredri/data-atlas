@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 2
 icon: null
+glyph: database
 aliases:
 - partitions_def
 - DailyPartitionsDefinition

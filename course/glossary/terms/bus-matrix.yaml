@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 2
 icon: null
+glyph: boxes
 aliases:
 - bus_matrix
 short: טבלה של תהליכים עסקיים מול dimensions משותפים לפי Kimball. מראה אילו dimensions אפשר לחלוק ומשמשת כתוכנית למחסן.

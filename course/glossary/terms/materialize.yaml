@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: radio
 aliases: []
 short: בסיס נתונים סטרימינג תואם PostgreSQL ששומר materialized views מתעדכנים בזמן אמת מעל זרמי נתונים. נבנה על Differential Dataflow.
 long: null

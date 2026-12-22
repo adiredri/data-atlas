@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 2
 icon: null
+glyph: table-2
 aliases:
 - מטריצת הסלמה
 - Escalation path

@@ -6,7 +6,7 @@ domains:
 - ingestion
 - languages
 tier: 2
-icon: null
+icon: vscode:json
 aliases: []
 short: פורמט שבו כל שורה בקובץ היא אובייקט JSON שלם. אפשר להוסיף שורות בסוף ולקרוא כל שורה בנפרד.
 lessons:

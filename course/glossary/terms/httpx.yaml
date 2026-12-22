@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: globe
 aliases:
 - httpx client
 - httpx.Client

@@ -6,7 +6,7 @@ domains:
 - security
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - network_security_group
 short: סט כללים ב-Azure שמתיר או חוסם תעבורה לפי כתובת, פורט ופרוטוקול. ב-AWS קוראים לזה security group.

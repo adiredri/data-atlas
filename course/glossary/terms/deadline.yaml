@@ -1,0 +1,28 @@
+id: deadline
+en: Deadline
+he: מועד יעד
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- דדליין
+- לוח זמנים אחרון
+short: התאריך או השעה שעד אליהם חייבים לסיים. כדאי לדעת מה נשבר אם מפספסים, ומי מחליט אם לקצץ היקף.
+long: null
+lessons: []
+see:
+- milestone
+- critical-path
+- scope-creep
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: ה-deadline לדוח הרבעוני היה יום חמישי. **תומר פישר** (מנהל פרויקט) ראה ביום שלישי שחסרה טבלה אחת, ו-**אבי
+  טל** (Controller) הסכים לדחות את הפירוט ולא את הסכום.
+example_cast:
+- tomer-fisher
+- avi-tal
+glyph: timer

@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 1
 icon: null
+glyph: search-check
 aliases:
 - reviewing AI output
 - בדיקת תוצאות AI

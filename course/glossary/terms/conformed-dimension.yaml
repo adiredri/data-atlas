@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: boxes
 aliases:
 - conformed
 - conformed_dimension

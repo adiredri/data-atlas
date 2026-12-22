@@ -6,7 +6,7 @@ domains:
 - serving-bi
 - languages
 tier: 2
-icon: null
+icon: logos:microsoft-power-bi
 aliases:
 - data analysis expressions
 short: שפת הנוסחאות של Power BI, ל-measures ולחישובים בטבלאות. חשיבה בהקשר סינון, לא בשורות.

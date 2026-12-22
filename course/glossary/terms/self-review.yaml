@@ -7,6 +7,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: search-check
 aliases:
 - self assessment
 short: מסמך שבו העובד מתאר בעצמו מה השיג במחזור הביצועים, עם דוגמאות ומספרים. מנהל שאין לו מידע על ההישגים מסתמך עליו כדי לכתוב הערכה הוגנת.

@@ -6,6 +6,7 @@ domains:
 - foundations
 tier: 1
 icon: null
+glyph: table-2
 aliases:
 - שדה
 - field

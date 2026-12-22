@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 2
 icon: null
+glyph: building-2
 aliases:
 - מרכז שירותים משותף
 - Shared service center

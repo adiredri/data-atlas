@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: user-cog
 aliases:
 - platform team
 short: צוות שבונה את התשתית והכלים שבהם שאר הצוותים מפיקים נתונים, ומטפל בביצועים, עלות ואבטחה.

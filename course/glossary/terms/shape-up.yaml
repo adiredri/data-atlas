@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: briefcase
 aliases: []
 short: 'שיטה של Basecamp: מחזורי בנייה של שישה שבועות ואחריהם שבועיים של הפסקה, וצוות מקבל פרויקט שעוצב מראש בלי backlog אינסופי.'
 long: null

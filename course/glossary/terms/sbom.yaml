@@ -6,6 +6,7 @@ domains:
 - security
 tier: 3
 icon: null
+glyph: package
 aliases:
 - software bill of materials
 - bill of materials

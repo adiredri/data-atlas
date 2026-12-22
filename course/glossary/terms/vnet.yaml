@@ -7,6 +7,7 @@ domains:
 - cloud
 tier: 2
 icon: null
+glyph: network
 aliases: []
 short: רשת פרטית ומבודדת בענן שבה משרתים ושירותים מתקשרים. ב-Azure היא VNet וב-AWS ו-GCP היא VPC.
 long: null

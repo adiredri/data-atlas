@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: gantt-chart
 aliases:
 - Back-out plan
 - Backout plan

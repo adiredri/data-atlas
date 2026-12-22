@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 2
 icon: null
+glyph: crown
 aliases:
 - CSO
 - chief strategy officer

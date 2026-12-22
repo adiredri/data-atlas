@@ -5,7 +5,7 @@ kind: term
 domains:
 - orchestration
 tier: 2
-icon: null
+icon: logos:airflow-icon
 aliases: []
 short: משימה שממתינה לתנאי חיצוני, כמו הגעת קובץ, ורק אז מאפשרת לתלויות להמשיך.
 long: null

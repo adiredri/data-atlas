@@ -7,6 +7,7 @@ domains:
 - modeling
 tier: 1
 icon: null
+glyph: book-open
 aliases:
 - data catalog entry
 - מילון מונחים עסקי

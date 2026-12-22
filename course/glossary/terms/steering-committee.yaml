@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: users-round
 aliases:
 - SteerCo
 short: פורום הנהלה שמקבל החלטות ותקציב לפרויקט לפי דוח סטטוס.

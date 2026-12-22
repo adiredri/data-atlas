@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 3
 icon: null
+glyph: brain
 aliases:
 - tracing llm
 - llmops

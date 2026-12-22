@@ -5,7 +5,7 @@ kind: tool
 domains:
 - product-management
 tier: 3
-icon: null
+icon: logos:miro-icon
 aliases:
 - מירו
 - Miro board

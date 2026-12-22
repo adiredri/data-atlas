@@ -6,7 +6,7 @@ domains:
 - product-management
 - business
 tier: 2
-icon: null
+icon: logos:jira
 aliases:
 - Jira Software
 - Atlassian Jira

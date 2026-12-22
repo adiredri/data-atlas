@@ -6,6 +6,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: key-round
 aliases:
 - stride model
 - stride threat model

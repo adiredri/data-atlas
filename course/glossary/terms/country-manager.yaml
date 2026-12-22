@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: crown
 aliases: []
 short: מנהל שאחראי על פעילות החברה במדינה מסוימת, כולל מכירות, תפעול ורגולציה מקומית.
 long: null

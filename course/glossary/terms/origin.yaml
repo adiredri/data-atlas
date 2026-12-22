@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: globe
 aliases:
 - origin/main
 short: השם הרגיל של ה-remote שממנו שיכפלתם את המאגר.

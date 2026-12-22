@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 1
 icon: null
+glyph: landmark
 aliases:
 - IFRS17
 - insurance contracts standard

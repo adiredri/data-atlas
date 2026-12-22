@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: calendar-days
 aliases:
 - calendar table
 - date dimension

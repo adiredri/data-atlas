@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: user-minus
 aliases:
 - employee attrition
 short: 'נשירת עובדים: עזיבה של עובדים שלא מוחלפים מיד, בדרך כלל נמדדת באחוז שנתי.'

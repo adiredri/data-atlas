@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 2
-icon: null
+icon: logos:apache-spark
 aliases:
 - spark web ui
 short: ממשק האינטרנט של Spark שמציג jobs, שלבים, משימות וזמנים, ומאפשר לראות skew ו-shuffle. ב-serverless

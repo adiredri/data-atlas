@@ -6,6 +6,7 @@ domains:
 - software-development
 tier: 3
 icon: null
+glyph: mouse-pointer-click
 aliases:
 - endless scroll
 - lazy list

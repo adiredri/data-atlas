@@ -8,6 +8,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: piggy-bank
 aliases:
 - m&a
 - merger

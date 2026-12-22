@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: plug
 aliases:
 - api_serving
 short: חשיפת נתונים מעובדים לאפליקציות דרך API במקום דרך דוח. מתאימה לשימוש חוזר ולעומסים תפעוליים, וצריכה אימות, מגבלות קצב ו-cache.

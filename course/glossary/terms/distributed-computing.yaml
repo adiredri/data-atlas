@@ -7,6 +7,7 @@ domains:
 - processing
 tier: 1
 icon: null
+glyph: network
 aliases:
 - distributed
 - מבוזר

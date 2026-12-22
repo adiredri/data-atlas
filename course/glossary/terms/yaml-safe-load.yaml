@@ -7,6 +7,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: gauge
 aliases: []
 short: פונקציה שקוראת YAML לנתונים פשוטים בלבד (מילונים, רשימות, טקסט), בלי להריץ קוד. הדרך היחידה לקרוא YAML שלא אתם כתבתם.
 lessons:

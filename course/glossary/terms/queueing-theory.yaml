@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 3
 icon: null
+glyph: repeat
 aliases:
 - תורת התורים
 - Queueing theory

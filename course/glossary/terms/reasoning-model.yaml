@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: brain
 aliases:
 - thinking model
 short: מודל שמקדיש חלק מהתשובה לחשיבה פנימית לפני התוצאה. עוזר בבעיות רב-שלביות, ועולה יותר טוקנים וזמן.

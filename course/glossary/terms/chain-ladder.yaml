@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 3
 icon: null
+glyph: sigma
 aliases:
 - chain_ladder
 - שיטת שרשרת הסולם

@@ -7,6 +7,7 @@ domains:
 - security
 tier: 3
 icon: null
+glyph: gavel
 aliases: []
 short: חוק אמריקאי שמגן על מידע רפואי מזוהה (PHI). דורש הצפנה, בקרת גישה ותיעוד גישה, ורלוונטי לכל מי שמחזיק נתוני בריאות.
 long: null

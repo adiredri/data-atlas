@@ -1,0 +1,27 @@
+id: retry-after
+en: Retry-After
+he: כותרת Retry-After
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- Retry-After
+- retry after
+short: כותרת HTTP שבה השרת אומר כמה לחכות לפני ניסיון נוסף, לרוב עם קוד 429 או 503.
+long: null
+lessons: []
+see:
+- rate-limiting
+- exponential-backoff
+- http-status-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**עומרי קפלן** (מהנדס Backend) הוסיף לקליטה מה-API המתנה לפי `Retry-After`. במקום 30 ניסיונות כושלים ברצף,
+  הקריאה המתינה 20 שניות ועברה.'
+example_cast:
+- omri-kaplan
+glyph: timer

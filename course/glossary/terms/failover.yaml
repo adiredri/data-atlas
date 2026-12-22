@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: undo-2
 aliases: []
 short: "קידום אוטומטי או ידני של עותק לראשי כשהראשי נופל. הסכנות: אובדן כתיבות שלא שוכפלו ו-split-brain."
 long: null

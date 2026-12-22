@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: file-chart-line
 aliases:
 - UML sequence diagram
 short: תרשים UML שמראה מי קורא למי ובאיזה סדר בתרחיש אחד, לאורך ציר זמן אנכי. הדרך הברורה להסביר זרימה של API, התחברות או תשלום.

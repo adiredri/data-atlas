@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 1
 icon: null
+glyph: package
 aliases:
 - dependency_management
 short: קביעה ונעילה של הספריות שהפרויקט צריך ובאילו גרסאות, כדי שהסביבה תהיה שחזורית. קובץ lock מבטיח אותן גרסאות בכל מכונה.

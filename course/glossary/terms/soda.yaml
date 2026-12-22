@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 3
 icon: null
+glyph: shield-check
 aliases:
 - soda core
 short: כלי לבדיקות איכות נתונים שמגדירים בקובץ YAML קריא (SodaCL), ומריצים מול מחסנים ו-Spark.

@@ -6,6 +6,7 @@ domains:
 - governance
 tier: 3
 icon: null
+glyph: book-open
 aliases: []
 short: 'פלטפורמת ממשל נתונים ארגונית: קטלוג, מילון עסקי ותהליכי אישור.'
 long: null

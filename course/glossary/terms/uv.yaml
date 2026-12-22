@@ -6,7 +6,7 @@ domains:
 - devops
 - languages
 tier: 2
-icon: null
+icon: logos:uv
 aliases: []
 short: מנהל חבילות וסביבות של Python שנכתב ב-Rust בידי Astral, ומחליף pip ו-virtualenv. מהיר מאוד ויוצר קובץ lock.
 long: null

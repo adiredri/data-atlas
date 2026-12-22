@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: triangle-alert
 aliases: []
 short: פרק זמן שבו הנתונים חסרים, שגויים או לא עדכניים, והעסק לא יכול לסמוך עליהם. המדד המרכזי של data observability.
 long: null

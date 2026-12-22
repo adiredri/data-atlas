@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: search
 aliases:
 - advanced indexing
 - boolean indexing

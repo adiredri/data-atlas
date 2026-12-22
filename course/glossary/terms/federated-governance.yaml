@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: scroll-text
 aliases: []
 short: כללים גלובליים, כמו הצפנה ומיסוך, נאכפים בקוד, והדומיינים מחליטים בתוך הגבולות.
 lessons:

@@ -6,7 +6,7 @@ domains:
 - foundations
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: 'שם שמצביע על ערך בזיכרון. ב-Python אין הצהרת טיפוס: הטיפוס שייך לערך, והשם יכול להצביע מחר על
   ערך מטיפוס אחר.'

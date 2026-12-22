@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: arrow-right-left
 aliases:
 - strangler
 - strangler_fig

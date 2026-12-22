@@ -6,6 +6,7 @@ domains:
 - software-development
 tier: 3
 icon: null
+glyph: panels-top-left
 aliases:
 - collapsible
 - expandable section

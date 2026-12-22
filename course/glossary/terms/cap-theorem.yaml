@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: triangle
 aliases:
 - CAP
 - consistency

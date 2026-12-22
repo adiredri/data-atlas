@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: database
 aliases:
 - data access layer
 short: אובייקט שמסתיר איפה ואיך נשמרים הנתונים ומציע ממשק פשוט כמו get ו-save. הלוגיקה העסקית לא יודעת אם מאחורי הממשק יש טבלת Delta, קובץ או מילון בזיכרון.

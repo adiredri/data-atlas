@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: cpu
 aliases:
 - ThreadPoolExecutor
 - thread pool executor

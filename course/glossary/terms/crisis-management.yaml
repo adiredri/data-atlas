@@ -7,6 +7,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: shield-alert
 aliases:
 - crisis response
 - crisis communication

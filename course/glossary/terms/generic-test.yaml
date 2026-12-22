@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: flask-conical
 aliases:
 - generic_test
 short: 'בדיקה לשימוש חוזר שמצורפת לעמודה ב-YAML: unique, not_null, accepted_values ו-relationships. אפשר לכתוב גם משלכם.'

@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 2
 icon: null
+glyph: percent
 aliases:
 - data_product_adoption
 - שיעור אימוץ מוצר דאטה

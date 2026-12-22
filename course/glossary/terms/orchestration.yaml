@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 1
 icon: null
+glyph: workflow
 aliases:
 - תזמור
 - workflow

@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 3
 icon: null
+glyph: cable
 aliases: []
 short: פלטפורמת ELT בקוד פתוח המבוססת על Singer taps ו-targets.
 long: null

@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 1
 icon: null
+glyph: bug
 aliases:
 - fault_tolerance
 short: יכולת מערכת להמשיך לעבוד כשרכיב נכשל, באמצעות רפליקות, retry והעברה אוטומטית. מתכננים מראש מה קורה כשרכיב נופל.

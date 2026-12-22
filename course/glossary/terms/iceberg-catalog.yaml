@@ -5,7 +5,7 @@ kind: term
 domains:
 - storage
 tier: 3
-icon: null
+icon: logos:apache-software-foundation-icon
 aliases:
 - catalog iceberg
 - rest catalog

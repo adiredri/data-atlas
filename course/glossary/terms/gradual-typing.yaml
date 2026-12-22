@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: type
 aliases: []
 short: גישה שבה אפשר להוסיף טיפוסים לקוד בהדרגה, מקום אחרי מקום. קוד בלי טיפוסים ממשיך לעבוד.
 lessons:

@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: piggy-bank
 aliases:
 - savings_plan
 - compute savings plan

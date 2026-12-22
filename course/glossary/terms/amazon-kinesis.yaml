@@ -6,7 +6,7 @@ domains:
 - streaming
 - cloud
 tier: 3
-icon: null
+icon: logos:aws-kinesis
 aliases:
 - kinesis
 - amazon_kinesis

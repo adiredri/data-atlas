@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import type { ToolIcon } from '@/ui';
+import type { MarkIcon } from './EntryMark';
 
-export type IconMap = Record<string, ToolIcon>;
+export type IconMap = Record<string, MarkIcon>;
 
 let pending: Promise<IconMap> | undefined;
 
-/** The Simple Icons marks the glossary uses (about 80), as a lazy chunk. See scripts/gen-library-icons.mjs. */
+/** The brand marks the glossary uses, as two lazy chunks. See scripts/gen-library-icons.mjs. */
 export function loadIcons(): Promise<IconMap> {
-  pending ??= import('./icons.data.json').then((m) => m.default as IconMap).catch(() => ({}));
+  pending ??= Promise.all([import('./icons.data.json'), import('./icons.color.json')])
+    .then(([mono, colour]) => ({ ...(mono.default as IconMap), ...(colour.default as IconMap) }))
+    .catch(() => ({}));
   return pending;
 }
 

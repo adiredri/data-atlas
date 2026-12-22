@@ -7,6 +7,7 @@ domains:
 - foundations
 tier: 2
 icon: null
+glyph: timer
 aliases:
 - UTC
 - DST

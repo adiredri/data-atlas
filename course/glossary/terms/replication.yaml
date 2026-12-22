@@ -7,6 +7,7 @@ domains:
 - storage
 tier: 1
 icon: null
+glyph: database
 aliases: []
 short: שמירת עותקים של אותם נתונים בכמה צמתים. נותן עמידות וקריאות מהירות, ומעלה שאלה מתי העותקים מסונכרנים.
 long: null

@@ -7,6 +7,7 @@ domains:
 - leadership
 tier: 3
 icon: null
+glyph: user-cog
 aliases:
 - tlm
 short: תפקיד שמשלב הובלה טכנית של צוות קטן וניהול ישיר של האנשים בו. מתאים לצוותים של כמה אנשים, ומסוכן כשהעומס על שני הצדדים גדל.

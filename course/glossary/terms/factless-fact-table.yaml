@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: table-2
 aliases:
 - factless fact
 - fact-less

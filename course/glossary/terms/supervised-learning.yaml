@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 1
 icon: null
+glyph: graduation-cap
 aliases:
 - supervised_learning
 short: אימון מודל על דוגמאות עם תשובה ידועה (label), כמו תביעה שסומנה כהונאה או לא. מנבא את התשובה לדוגמאות חדשות.

@@ -1,0 +1,26 @@
+id: spark-collect
+en: collect (Spark action)
+he: collect (איסוף לדרייבר)
+kind: term
+domains:
+- processing
+tier: 2
+icon: logos:apache-spark
+aliases:
+- collect
+- df.collect
+short: פעולה ב-Spark שמביאה את כל התוצאה לזיכרון של ה-driver. בטוחה רק כשהתוצאה קטנה.
+long: null
+lessons: []
+see:
+- driver-executor
+- lazy-evaluation
+- out-of-memory
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**הדס לוין** (מהנדסת דאטה) ראתה `collect` על 3 מיליון שורות בקוד של עמית, וה-driver קרס. היא החליפה אותו
+  בכתיבה לטבלה, והשאירה `collect` רק לספירה של 12 אזורים.'
+example_cast:
+- hadas-levin

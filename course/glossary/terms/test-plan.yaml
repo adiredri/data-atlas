@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: gantt-chart
 aliases: []
 short: מסמך שמגדיר מה בודקים, באילו נתונים ועל ידי מי, ומה קריטריון המעבר.
 long: null

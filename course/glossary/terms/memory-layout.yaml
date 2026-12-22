@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: memory-stick
 aliases:
 - C order
 - Fortran order

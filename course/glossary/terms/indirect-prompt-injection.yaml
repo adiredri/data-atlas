@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: shield-alert
 aliases:
 - indirect injection
 short: הוראה זדונית שמסתתרת בתוכן שהסוכן קורא, כמו עמוד אינטרנט, מסמך, הערה ב-PR או תוצאת כלי, ולא בהודעה

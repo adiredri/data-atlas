@@ -1,0 +1,25 @@
+id: selectinload
+en: selectinload
+he: selectinload (טעינה מוקדמת ב-SQLAlchemy)
+kind: term
+domains:
+- languages
+tier: 3
+icon: sqlalchemy
+aliases:
+- select in loading
+short: אסטרטגיית טעינה ב-SQLAlchemy שמביאה את הקשרים של כל השורות בשאילתה נוספת אחת, ומונעת את בעיית N+1.
+long: null
+lessons: []
+see:
+- n-plus-one-query
+- sqlalchemy-orm
+- join
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**ליהי פלד** (מהנדסת Backend) ראתה 201 שאילתות למסך של 200 סוכנים. עם `selectinload` נשארו שתי שאילתות,
+  וזמן הטעינה ירד מ-4 שניות לפחות משנייה.'
+example_cast:
+- lihi-peled

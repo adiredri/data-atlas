@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: award
 aliases:
 - קידום בדרגה
 short: מעבר לדרגה או תפקיד בכיר יותר. סולם קריירה ברור מגדיר מה נדרש בכל דרגה, ממהנדס לארכיטקט.

@@ -6,7 +6,7 @@ domains:
 - cloud
 - storage
 tier: 1
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - storage_account
 - azurerm_storage_account

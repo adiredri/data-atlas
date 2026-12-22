@@ -7,6 +7,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: cable
 aliases: []
 short: מכשירים וחיישנים ששולחים מדידות באופן רציף. הנתונים תדירים, קטנים ומאחרים לפעמים, ולכן מתאימים ל-time series ול-streaming.
 long: null

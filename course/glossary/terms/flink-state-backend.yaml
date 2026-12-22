@@ -5,7 +5,7 @@ kind: term
 domains:
 - streaming
 tier: 3
-icon: null
+icon: apacheflink
 aliases:
 - state backend
 - rocksdb

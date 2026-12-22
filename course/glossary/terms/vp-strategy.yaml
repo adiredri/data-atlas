@@ -7,6 +7,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: crown
 aliases: []
 short: 'מוביל את צוות האסטרטגיה: ניתוחי שוק, מודלים וקשר בין היעדים לתוכנית השנתית. עושה את העבודה שמאחורי מסמך האסטרטגיה.'
 long: null

@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 1
 icon: null
+glyph: brain
 aliases:
 - model_training
 short: התהליך שבו אלגוריתם מתאים את הפרמטרים של מודל לנתונים כדי למזער שגיאה. נעשה על train set ומוערך על נתונים שהמודל לא ראה.

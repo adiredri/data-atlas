@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: building-2
 aliases:
 - org design
 short: 'תכנון מבנה הארגון: יחידות, שכבות, תחומי אחריות וקווי דיווח כך שיתמכו באסטרטגיה.'

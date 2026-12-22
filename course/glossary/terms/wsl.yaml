@@ -5,7 +5,7 @@ kind: tool
 domains:
 - devops
 tier: 2
-icon: null
+icon: logos:microsoft-windows-icon
 aliases:
 - WSL
 - WSL2

@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 1
 icon: null
+glyph: boxes
 aliases:
 - מידול
 - data model

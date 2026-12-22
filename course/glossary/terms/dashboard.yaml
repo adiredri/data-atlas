@@ -6,6 +6,7 @@ domains:
 - serving-bi
 tier: 1
 icon: null
+glyph: chart-line
 aliases:
 - דשבורד
 short: 'מסך שמרכז ויזואליזציות ומדדים מרכזיים. דשבורד טוב עונה על שאלה אחת ברורה ונשען על טבלת Gold מוכנה. בפרויקט: sql/dashboard.'

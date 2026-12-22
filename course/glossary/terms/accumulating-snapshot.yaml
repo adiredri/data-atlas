@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: database
 aliases:
 - accumulating snapshot
 short: 'שורה אחת לכל תהליך עסקי, שמתעדכנת בכל שלב: הגשה, אישור, תשלום. מתאימה לניתוח זמני מחזור.'

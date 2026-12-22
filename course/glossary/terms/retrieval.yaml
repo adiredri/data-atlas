@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: search
 aliases:
 - document retrieval
 short: שליפת המסמכים או הקטעים הרלוונטיים ביותר לשאלה, לפי דמיון או מילות מפתח, ולפני שהמודל עונה.

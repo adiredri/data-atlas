@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: brain
 aliases:
 - maturity assessment
 short: מסגרת שמדרגת את בגרות הארגון בנתונים ברמות, מדוחות ידניים ועד קבלת החלטות אוטומטית, ומציעה צעדי שיפור.

@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: file-text
 aliases:
 - business requirements document
 short: מסמך שמתאר את הצורך העסקי ואת התועלת הצפויה, בדרך כלל לפני שנקבע פתרון. נפוץ בארגונים גדולים וברגולציה.

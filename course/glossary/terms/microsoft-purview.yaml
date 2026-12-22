@@ -6,7 +6,7 @@ domains:
 - governance
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-icon
 aliases:
 - purview
 - microsoft_purview

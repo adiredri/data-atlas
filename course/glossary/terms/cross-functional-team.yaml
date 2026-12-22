@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: users
 aliases: []
 short: צוות שמחבר תפקידים מכמה תחומים סביב מטרה אחת, למשל מוצר, הנדסה, דאטה ועיצוב.
 long: null

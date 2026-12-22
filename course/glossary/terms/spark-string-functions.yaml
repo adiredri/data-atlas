@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 2
-icon: null
+icon: logos:apache-spark
 aliases:
 - regexp_extract
 short: 'פונקציות מובנות לטקסט: `trim`, `upper`, `initcap`, `concat_ws`, `split`, `regexp_extract` ועוד.

@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: percent
 aliases:
 - CFR
 - change fail rate

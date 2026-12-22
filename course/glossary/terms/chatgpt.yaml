@@ -6,7 +6,7 @@ domains:
 - ai-architecture
 - ml-ai
 tier: 1
-icon: null
+icon: logos:openai-icon
 aliases:
 - chat gpt
 - צ'אט ג'יפיטי

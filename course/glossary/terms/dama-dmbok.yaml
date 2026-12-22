@@ -6,6 +6,7 @@ domains:
 - governance
 tier: 3
 icon: null
+glyph: scroll-text
 aliases:
 - dama_dmbok
 short: ספר ידע של ארגון DAMA שמגדיר את תחומי ניהול הנתונים, כמו ממשל, איכות, אבטחה ומטא-דאטה. מסגרת ייחוס נפוצה ל-Head of Data.

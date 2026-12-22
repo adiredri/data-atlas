@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 3
 icon: null
+glyph: trending-up
 aliases:
 - net_promoter_score_trend
 - מגמת NPS

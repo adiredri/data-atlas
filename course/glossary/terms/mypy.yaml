@@ -6,7 +6,7 @@ domains:
 - languages
 - devops
 tier: 2
-icon: null
+icon: vscode:mypy
 aliases: []
 short: כלי שבודק הערות טיפוסים בקוד פייתון ומדווח על שימושים שאינם מתאימים להן.
 lessons:

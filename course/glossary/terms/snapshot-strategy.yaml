@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: compass
 aliases:
 - snapshot_strategy
 short: 'האופן שבו snapshot מזהה שינוי: `timestamp` לפי עמודת עדכון, או `check` לפי השוואת עמודות.'

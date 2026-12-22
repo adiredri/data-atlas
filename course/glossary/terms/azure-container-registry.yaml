@@ -6,7 +6,7 @@ domains:
 - cloud
 - devops
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - azure_container_registry
 - ACR

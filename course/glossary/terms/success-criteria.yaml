@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 1
 icon: null
+glyph: target
 aliases:
 - תנאי סיום
 short: תנאים שאפשר לבדוק שקובעים מתי המשימה גמורה, למשל בדיקות שעוברות או מספר שמתאים. נכתבים לפני העבודה.

@@ -5,7 +5,7 @@ kind: term
 domains:
 - ai-architecture
 tier: 2
-icon: null
+icon: logos:claude-icon
 aliases:
 - auto memory
 short: הערות שהסוכן כותב לעצמו בין סשנים, על סמך תיקונים והעדפות. ההפך מ-CLAUDE.md, שאותו אתם כותבים.

@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 2
 icon: null
+glyph: flask-conical
 aliases:
 - testing DAGs
 - pipeline definition test

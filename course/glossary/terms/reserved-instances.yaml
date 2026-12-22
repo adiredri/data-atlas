@@ -6,6 +6,7 @@ domains:
 - cloud
 tier: 2
 icon: null
+glyph: landmark
 aliases:
 - reserved_instances
 short: התחייבות לשימוש במשאב ענן לשנה או שלוש תמורת הנחה משמעותית. משתלמת לעומס יציב, ופחות לעומס שמשתנה.

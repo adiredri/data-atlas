@@ -6,7 +6,7 @@ domains:
 - storage
 - processing
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases: []
 short: שירות אנליטי של Azure לניתוח מהיר של לוגים וטלמטריה, עם שפת השאילתות KQL.
 long: null

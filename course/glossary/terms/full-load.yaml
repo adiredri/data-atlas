@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 1
 icon: null
+glyph: gauge
 aliases:
 - טעינה מלאה
 - full_load

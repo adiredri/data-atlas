@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: timer
 aliases:
 - real-time
 - near real time

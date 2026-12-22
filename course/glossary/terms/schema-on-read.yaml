@@ -7,6 +7,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: boxes
 aliases:
 - schema on write
 - schema-on-write

@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: chart-line
 aliases:
 - single node
 - single-node

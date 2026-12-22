@@ -7,6 +7,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: file-signature
 aliases:
 - service level
 short: SLI הוא המדד, למשל אחוז הרצות שהסתיימו עד 07:00. SLO הוא היעד לו, SLA הוא ההסכם המחייב עם הלקוח.

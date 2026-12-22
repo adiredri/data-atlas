@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: server
 aliases:
 - SSE
 - event stream

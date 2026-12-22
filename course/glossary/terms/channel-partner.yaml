@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: handshake
 aliases:
 - channel partners
 short: שותף עסקי חיצוני שמוכר או מפיץ את מוצרי החברה בתמורה לעמלה או לרווח מהעסקה.

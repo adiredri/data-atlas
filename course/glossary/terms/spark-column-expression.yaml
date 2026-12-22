@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 2
-icon: null
+icon: logos:apache-spark
 aliases:
 - Column
 short: תיאור של חישוב על עמודה, כמו `F.col("amount") * 2`. הוא לא מחזיק נתונים ולא מחשב כלום עד שמריצים

@@ -7,6 +7,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: chart-scatter
 aliases:
 - survivor bias
 short: 'הטיה שנוצרת כשמנתחים רק את מי שנשאר בנתונים ומתעלמים ממי שעזב או נכשל. למשל, ממוצע עמלה בלוח מובילים שלא כולל סוכנים שעזבו.'

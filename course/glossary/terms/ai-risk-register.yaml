@@ -7,6 +7,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: shield-alert
 aliases:
 - AI risk log
 short: 'הרחבה של יומן סיכונים לסיכוני AI: תשובה בדויה, דליפת מידע אישי, הזרקת הוראות, עלות מתנפחת, תלות במודל של ספק והטיה. לכל שורה סיבה, בקרה, בעלים וסימן אזהרה.'

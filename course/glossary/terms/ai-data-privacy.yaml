@@ -7,6 +7,7 @@ domains:
 - security
 tier: 1
 icon: null
+glyph: eye-off
 aliases:
 - AI privacy
 - פרטיות ב-AI

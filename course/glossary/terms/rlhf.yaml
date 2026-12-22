@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 3
 icon: null
+glyph: brain
 aliases:
 - reinforcement learning from human feedback
 short: שלב אימון שבו בני אדם מדרגים תשובות והמודל לומד להעדיף את הטובות. כך נעשה יישור להעדפות אדם.

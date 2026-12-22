@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 3
 icon: null
+glyph: umbrella
 aliases:
 - underwriting_year
 - שנת חיתום
