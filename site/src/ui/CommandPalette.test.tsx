@@ -46,4 +46,25 @@ describe('CommandPalette', () => {
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ to: '/' }));
     vi.useRealTimers();
   });
+
+  it('on a phone remembers what was searched and has a cancel button', async () => {
+    vi.useFakeTimers();
+    localStorage.clear();
+    const mm = vi.spyOn(window, 'matchMedia').mockImplementation((q) => ({ matches: q.includes('43.74rem'), media: q, addEventListener() {}, removeEventListener() {} }) as unknown as MediaQueryList);
+    const onOpenChange = vi.fn();
+    const { rerender } = render(<CommandPalette open onOpenChange={onOpenChange} providers={[slowProvider(10)]} onSelect={() => {}} />);
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'delta' } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(200);
+    });
+    fireEvent.click(screen.getByRole('option', { name: 'תוצאה delta' }));
+    rerender(<CommandPalette open onOpenChange={onOpenChange} providers={[slowProvider(10)]} onSelect={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'delta' }));
+    expect(screen.getByRole('combobox')).toHaveValue('delta');
+    onOpenChange.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'ביטול' }));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    mm.mockRestore();
+    vi.useRealTimers();
+  });
 });
