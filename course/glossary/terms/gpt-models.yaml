@@ -13,7 +13,8 @@ aliases:
 - מודלי GPT
 short: משפחת מודלי השפה של OpenAI, שעליה בנויים ChatGPT ו-Codex. נכון לדצמבר 2026 הדור הנוכחי הוא GPT-6.
 long: library/gpt-models.md
-lessons: []
+lessons:
+- m82-l2
 see:
 - chatgpt
 - openai-codex

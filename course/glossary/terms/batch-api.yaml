@@ -12,7 +12,8 @@ aliases:
 - batches
 short: שליחת הרבה בקשות יחד לעיבוד לא מיידי, בתמורה להנחה. ב-Claude API ההנחה היא 50% (נבדק 22.12.2026).
 long: null
-lessons: []
+lessons:
+- m82-l5
 see:
 - api
 - input-vs-output-tokens

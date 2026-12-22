@@ -13,7 +13,8 @@ aliases:
 short: 'האצלה: נותנים משימה מוגדרת וסוקרים את התוצאה. עבודה בזוג: מתקדמים יחד צעד צעד. האצלה מתאימה כשקל לבדוק,
   זוג כשהכיוון לא ברור.'
 long: null
-lessons: []
+lessons:
+- m82-l6
 see:
 - coding-agent
 - plan-before-build

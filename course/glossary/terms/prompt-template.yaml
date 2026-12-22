@@ -11,7 +11,8 @@ aliases:
 - prompt templates
 short: 'מבנה קבוע לבקשה עם מקומות למילוי: מטרה, הקשר, מגבלות, פלט ודוגמה. חוסך זמן ומשפר עקביות.'
 long: null
-lessons: []
+lessons:
+- m82-l4
 see:
 - prompt-engineering
 - success-criteria

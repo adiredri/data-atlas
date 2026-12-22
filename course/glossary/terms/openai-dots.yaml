@@ -15,7 +15,8 @@ aliases:
 short: סוכנים קבועים בתוך ChatGPT שממשיכים לעבוד ברקע על מטרה שהוגדרה להם, ממחשב ודפדפן בענן. הוכרזו ב-29.9.2026;
   זמינות לפי תוכנית ומדינה משתנה, ובודקים אותה במקור.
 long: library/openai-dots.md
-lessons: []
+lessons:
+- m82-l1
 see:
 - chatgpt
 - always-on-agent

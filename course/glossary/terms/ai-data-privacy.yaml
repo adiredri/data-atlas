@@ -13,7 +13,8 @@ aliases:
 - פרטיות ב-AI
 short: מה מותר לשלוח למודל, היכן זה נשמר והאם משמש לאימון. PII, סודות ונתוני לקוחות לא מדביקים בלי אישור וכלי ארגוני.
 long: null
-lessons: []
+lessons:
+- m82-l8
 see:
 - pii
 - data-masking

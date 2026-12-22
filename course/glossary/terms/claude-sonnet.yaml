@@ -15,7 +15,8 @@ aliases:
 short: 'דגם ה-Claude המאזן בין מהירות ליכולת, מתאים לרוב ביצוע מוגדר. נכון ל-22.12.2026: Sonnet 5.6 ($2 קלט, $10
   פלט למיליון טוקנים).'
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - claude-opus
 - claude-haiku

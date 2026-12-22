@@ -12,7 +12,8 @@ aliases:
 - ג'מיני
 short: העוזר ומשפחת המודלים של Google. משולב גם ב-Gmail, ב-Docs, ביומן ובענן של Google.
 long: null
-lessons: []
+lessons:
+- m82-l1
 see:
 - gemini-models
 - gemini-spark

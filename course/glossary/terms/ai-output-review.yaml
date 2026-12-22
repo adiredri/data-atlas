@@ -13,7 +13,8 @@ aliases:
 short: 'בדיקה של אדם לפני שסומכים על תשובה או קוד של מודל: בדיקות, מקורות, מספרים ומקרי קצה. האחריות נשארת על מי
   שאישר.'
 long: null
-lessons: []
+lessons:
+- m82-l7
 see:
 - hallucination
 - independent-review

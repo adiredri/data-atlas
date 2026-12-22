@@ -12,7 +12,8 @@ aliases:
 - בנצ'מרק
 short: סט משימות קבוע להשוואת מודלים. ציון גבוה לא מבטיח הצלחה במשימה שלך, ולכן בונים גם סט בדיקות משלך.
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - evals
 - model-generation

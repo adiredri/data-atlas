@@ -13,7 +13,8 @@ aliases:
 - פיצול משימה
 short: חלוקת משימה גדולה לחלקים קטנים שאפשר לבדוק כל אחד לבד, עם סדר ותלויות ביניהם.
 long: null
-lessons: []
+lessons:
+- m82-l4
 see:
 - plan-before-build
 - parallel-agents

@@ -13,7 +13,8 @@ aliases:
 - סשן AI
 short: שיחה אחת עם עוזר או סוכן, עם ההקשר שנצבר בה. נושא חדש עדיף בסשן חדש; החלטות חשובות שומרים בקובץ.
 long: null
-lessons: []
+lessons:
+- m82-l5
 see:
 - context-window
 - compaction

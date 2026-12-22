@@ -11,7 +11,8 @@ aliases:
 - העברת מקל
 short: העברת משימה מסוכן לסוכן או לאדם עם מה שנעשה, מה נשאר ואיפה ההוכחות. בלי זה המקבל מתחיל מאפס.
 long: null
-lessons: []
+lessons:
+- m82-l6
 see:
 - subagent
 - parallel-agents

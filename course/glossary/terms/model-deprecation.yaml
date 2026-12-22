@@ -12,7 +12,8 @@ aliases:
 - model retirement
 short: ספק מכריז שמודל ייפסק בתאריך מסוים. מתכננים מעבר ובדיקות לפניו, אחרת קריאות ל-API נכשלות.
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - model-generation
 - api

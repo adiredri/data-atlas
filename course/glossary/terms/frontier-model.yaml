@@ -13,7 +13,8 @@ aliases:
 - state of the art model
 short: המודל החזק ביותר שספק או התעשייה מציעים כרגע. יקר ואיטי יותר, ולכן שומרים אותו למשימות שדורשות אותו.
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - model-family
 - open-weights-model

@@ -12,7 +12,8 @@ aliases:
 - open-weight model
 short: מודל שאפשר להוריד את הפרמטרים שלו ולהריץ בעצמך. זה לא אומר בהכרח שנתוני האימון או הרישיון פתוחים.
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - llama-models
 - deepseek

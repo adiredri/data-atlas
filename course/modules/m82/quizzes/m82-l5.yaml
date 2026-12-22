@@ -1,0 +1,50 @@
+lesson: m82-l5
+questions:
+- id: q1
+  q: למה שאלה קצרה בסוף שיחה ארוכה יקרה?
+  options:
+  - text: כי המחיר לטוקן עולה במהלך היום
+    correct: false
+    explain: המחירון לא תלוי בשעה.
+  - text: כי כל ההיסטוריה נשלחת שוב עם השאלה
+    correct: true
+    explain: נכון. כל הודעה משלמת מחדש על כל מה שנצבר.
+  - text: כי שאלות קצרות מתומחרות אחרת
+    correct: false
+    explain: אין תעריף כזה.
+- id: q2
+  q: מה שובר מטמון קידומת?
+  options:
+  - text: שעה מדויקת בתחילת הבקשה
+    correct: true
+    explain: נכון. כל שינוי בתחילה מבטל את מה שאחריו.
+  - text: שאלה חדשה בסוף הבקשה
+    correct: false
+    explain: הקידומת נשארת זהה.
+  - text: תשובה ארוכה של המודל
+    correct: false
+    explain: היא לא משנה את הקידומת הקיימת.
+- id: q3
+  q: איזו עבודה מתאימה לאצווה?
+  options:
+  - text: סיכום לילי של אלפי שיחות
+    correct: true
+    explain: נכון. לא דחוף ונפח גדול.
+  - text: צ'אט עם לקוח שמחכה
+    correct: false
+    explain: אצווה לא עונה מיד.
+  - text: תיקון תקלה פעילה
+    correct: false
+    explain: תקלה דחופה, ואצווה לא מחזירה תשובה מיד.
+- id: q4
+  q: מתי תת-סוכן חוסך?
+  options:
+  - text: כשעבודה מייצרת הרבה טקסט שהשיחה הראשית לא צריכה
+    correct: true
+    explain: נכון. חוזר רק סיכום.
+  - text: תמיד, כי הוא חינם
+    correct: false
+    explain: גם הוא צורך טוקנים.
+  - text: כשיש לו לערוך אותו קובץ במקביל
+    correct: false
+    explain: זה מזמין התנגשות.

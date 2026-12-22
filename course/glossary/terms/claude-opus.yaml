@@ -16,7 +16,8 @@ aliases:
 short: 'דגם ה-Claude לעבודה מורכבת וארוכה: קוד, ניתוח וסוכנים. נכון ל-22.12.2026 העדכני הוא Opus 5.6 ($4 למיליון
   טוקני קלט, $20 לפלט).'
 long: library/claude-opus.md
-lessons: []
+lessons:
+- m82-l2
 see:
 - claude-sonnet
 - claude-haiku

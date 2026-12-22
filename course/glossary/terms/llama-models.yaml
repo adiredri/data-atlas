@@ -13,7 +13,8 @@ aliases:
 - Meta Llama
 short: משפחת מודלים של Meta עם משקלים להורדה, תחת רישיון עם תנאים משלה.
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - open-weights-model
 - llm

@@ -11,7 +11,8 @@ aliases:
 - thinking model
 short: מודל שמקדיש חלק מהתשובה לחשיבה פנימית לפני התוצאה. עוזר בבעיות רב-שלביות, ועולה יותר טוקנים וזמן.
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - extended-thinking
 - adaptive-thinking

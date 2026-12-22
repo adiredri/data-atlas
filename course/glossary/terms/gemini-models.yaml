@@ -13,7 +13,8 @@ aliases:
 - Gemini Pro
 short: משפחת המודלים של Google, בגדלים שונים לאיזון בין יכולת, מהירות ומחיר.
 long: library/gemini-models.md
-lessons: []
+lessons:
+- m82-l2
 see:
 - google-gemini
 - gpt-models

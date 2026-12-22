@@ -12,7 +12,8 @@ aliases:
 - max_tokens
 short: התקרה לאורך תשובה אחת, לפי הדגם וההגדרה בבקשה. תשובה שנחתכת בתקרה היא חלקית, ובודקים את סיבת העצירה.
 long: null
-lessons: []
+lessons:
+- m82-l3
 see:
 - context-window
 - input-vs-output-tokens

@@ -15,7 +15,8 @@ aliases:
 short: קלט הוא מה ששולחים למודל (הוראות, קבצים, היסטוריה), ופלט הוא מה שהוא כותב, כולל חשיבה. פלט יקר בדרך כלל פי
   כמה.
 long: null
-lessons: []
+lessons:
+- m82-l5
 see:
 - token
 - token-budget

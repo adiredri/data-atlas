@@ -13,7 +13,8 @@ aliases:
 short: מצב באפליקציית ChatGPT ל-Mac שרואה את המסך בזמן אמת ומפעיל את העכבר והמקלדת תוך כדי שיחה. הוכרז בדצמבר 2026;
   הפרטים כאן לפי מקורות משניים.
 long: null
-lessons: []
+lessons:
+- m82-l1
 see:
 - chatgpt
 - computer-use

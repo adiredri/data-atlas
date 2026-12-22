@@ -14,7 +14,8 @@ aliases:
 short: תקרה בתוכנית מנוי או ב-API על כמות השימוש בחלון זמן. כשמגיעים אליה מחכים או עוברים תוכנית, ולכן מתכננים עבודה
   כבדה.
 long: null
-lessons: []
+lessons:
+- m82-l5
 see:
 - token-budget
 - rate-limiting

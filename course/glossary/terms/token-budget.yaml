@@ -12,7 +12,8 @@ aliases:
 - token limit budget
 short: כמה טוקנים מותר למשימה, ליום או לצוות, עם מדידה ועצירה. בלעדיו סוכן ארוך יכול לעלות הרבה בלי שמרגישים.
 long: library/token-budget.md
-lessons: []
+lessons:
+- m82-l5
 see:
 - token
 - input-vs-output-tokens

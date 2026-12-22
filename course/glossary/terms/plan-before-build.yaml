@@ -12,7 +12,8 @@ aliases:
 - תכנון לפני ביצוע
 short: 'קודם מבקשים תוכנית קצרה: קבצים, צעדים, סיכונים ובדיקות. מאשרים אותה, ורק אז נותנים לבנות.'
 long: null
-lessons: []
+lessons:
+- m82-l4
 see:
 - task-decomposition
 - success-criteria

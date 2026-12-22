@@ -12,7 +12,8 @@ aliases:
 - קודקס
 short: 'סוכן הקוד של OpenAI: קורא מאגר, משנה קבצים, מריץ בדיקות ופותח Pull Request, בטרמינל, בעורך או בענן.'
 long: null
-lessons: []
+lessons:
+- m82-l1
 see:
 - coding-agent
 - claude-code

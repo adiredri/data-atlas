@@ -15,7 +15,8 @@ aliases:
 short: 'דגם ה-Claude הקטן והמהיר, לנפחים גדולים כמו סיווג וחילוץ. נכון ל-22.12.2026: Haiku 5.5, החל מ-$0.10 קלט
   ו-$0.50 פלט למיליון טוקנים.'
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - claude-sonnet
 - claude-opus

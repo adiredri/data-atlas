@@ -12,7 +12,8 @@ aliases:
 - סוכן תכנות
 short: סוכן שקורא מאגר קוד, משנה קבצים, מריץ פקודות ובדיקות ופותח Pull Request. האדם מגדיר משימה וסוקר את התוצאה.
 long: null
-lessons: []
+lessons:
+- m82-l1
 see:
 - claude-code
 - openai-codex

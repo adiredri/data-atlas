@@ -12,7 +12,8 @@ aliases:
 - model tiers
 short: כמה דגמים מאותו ספק בגדלים שונים, למשל חזק, בינוני וקטן, עם אותה צורת עבודה ומחירים שונים.
 long: null
-lessons: []
+lessons:
+- m82-l2
 see:
 - model-generation
 - model-routing
