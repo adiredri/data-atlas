@@ -1,6 +1,6 @@
 import { content } from '@/features/lesson/content';
-import { lessonSequence, mergeModules } from '@/features/lesson/order';
-import { progress } from '@/features/lesson/progress';
+import { mergeModules, orderForTrack, type PathModule } from '@/features/lesson/order';
+import { progress, type ProgressState } from '@/features/lesson/progress';
 import type { Manifest } from '@/features/lesson/types';
 import { markReady } from './ready';
 
@@ -18,6 +18,17 @@ export function warmList(manifest: Manifest, nextLessons: readonly string[]): st
   return [...new Set(['/content/manifest.json', ...whole, ...lessons])];
 }
 
+/**
+ * The lessons "continue" can lead to: started and not finished ones, then the open ones in the order of the learner's track
+ * (the same order as features/progress/ContinueCard).
+ */
+export function nextLessons(modules: PathModule[], state: ProgressState): string[] {
+  const track = orderForTrack(modules, state.track ?? 'bi_de').flatMap((m) => m.lessons.map((l) => l.id));
+  const open = track.filter((id) => !state.lessons[id]?.completed);
+  const started = open.filter((id) => (state.lessons[id]?.reached ?? 0) > 0);
+  return [...new Set([...started, ...open])].slice(0, NEXT_LESSONS);
+}
+
 function send(worker: ServiceWorker, urls: string[]): Promise<boolean> {
   return new Promise((resolve) => {
     const channel = new MessageChannel();
@@ -31,9 +42,6 @@ export async function keepReady(registration: ServiceWorkerRegistration): Promis
   const worker = registration.active;
   if (!worker) return;
   const [manifest, modules] = await Promise.all([content.manifest(), content.modules()]);
-  const next = lessonSequence(mergeModules(modules))
-    .filter((l) => !progress.lesson(l.id).completed)
-    .slice(0, NEXT_LESSONS)
-    .map((l) => l.id);
+  const next = nextLessons(mergeModules(modules), progress.get());
   if (await send(worker, warmList(manifest, next))) markReady();
 }

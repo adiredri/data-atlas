@@ -40,7 +40,10 @@ export async function startWorker(search = window.location.search): Promise<Serv
   const wanted = swSwitch(search);
   if (wanted) flag.set(wanted === 'off');
   if (wanted === 'off' || flag.off()) {
+    const controlled = navigator.serviceWorker.controller !== null;
     await removeWorker();
+    // the removed worker still serves this page and would store its files again: one reload leaves it behind
+    if (controlled) window.location.reload();
     return null;
   }
   const registration = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
