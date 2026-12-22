@@ -17,6 +17,7 @@ A phone design of its own (ADR 0038). iPad and desktop screens do not change, ap
 - Without a network a signed-in person is no longer sent to the welcome page.
 
 ### Changed
+- Phone: the library has one search and filter row, and an entry opens as a short page with folded parts; the project pages are listed under the title, tables and jobs are rows, and lineage is a line of stations with the full diagram on request.
 - Phone: the organisation, friends, progress and settings open as lists, with one person, meeting or settings group at a time; a chat takes the whole screen.
 - Phone: the path, chapters, academies, lessons and the guide have their own compact screens; a term in a lesson opens a sheet from the bottom, and a lesson reopens where it was left.
 - Organisation pages, on every screen size: the CEO is the signed-in member, with their name and uploaded photo (initials without a photo, "אורח" for a guest).

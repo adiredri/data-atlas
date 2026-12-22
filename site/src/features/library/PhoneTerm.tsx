@@ -26,7 +26,7 @@ function Pills({ items }: { items: GlossaryTerm[] }) {
       {items.map((x) => (
         <li key={x.id}>
           <AppLink to={`/term/${x.id}`} className={pill}>
-            <IsoNode>{splitTitle(x.he, x.en).main}</IsoNode>
+            <span><IsoNode>{splitTitle(x.he, x.en).main}</IsoNode></span>
           </AppLink>
         </li>
       ))}

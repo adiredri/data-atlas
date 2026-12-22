@@ -175,6 +175,7 @@ export function HubPage({
     return (
       <Page kind="list" className="gap-2.5 pb-2">
         <PhoneNavBar title={barTitle} to={back ?? '/more'} heading sections={hubSections(pathname, data)} />
+        {!back && <SubNav />}
         {body}
       </Page>
     );
