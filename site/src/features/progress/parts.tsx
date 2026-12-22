@@ -223,7 +223,7 @@ export function AchievementGrid({ items }: { items: AchievementState[] }) {
 /** Shown to a visitor who is not signed in: what an account adds. Nothing is hidden or locked, it is a hint. */
 export function SignInNotice() {
   return (
-    <div role="note" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-bd bg-warn-s px-3.5 py-3 text-sm">
+    <div data-fab-avoid role="note" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-bd bg-warn-s px-3.5 py-3 text-sm">
       <span className="min-w-0 flex-1 basis-60">
         <IsoNode>ההתקדמות נשמרת רק בדפדפן הזה. התחברו כדי להמשיך מאיפה שעצרתם בכל מכשיר, ולקבל חזרות מרווחות ונקודות חולשה.</IsoNode>
       </span>
