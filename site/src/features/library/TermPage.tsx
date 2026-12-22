@@ -30,7 +30,7 @@ export function BackToLibrary() {
 }
 
 /** A tag in the header: grey for the kind, navy tint for the domain. */
-function Tag({ children, to, navy }: { children: React.ReactNode; to?: string; navy?: boolean }) {
+export function Tag({ children, to, navy }: { children: React.ReactNode; to?: string; navy?: boolean }) {
   const chip = <Chip tone={navy ? 'level' : 'neutral'}>{children}</Chip>;
   return to ? (
     <AppLink to={to} className="no-underline">
@@ -47,7 +47,7 @@ const ALIASES_SHOWN = 5;
  * "Also called": each alias is its own small tag (isolated, so a Latin alias never reorders its neighbours), the first few at once
  * and the rest behind a "+N" button, so a term with eleven aliases does not push the header over the page.
  */
-function Aliases({ aliases }: { aliases: string[] }) {
+export function Aliases({ aliases }: { aliases: string[] }) {
   const [all, setAll] = useState(false);
   const shown = all ? aliases : aliases.slice(0, ALIASES_SHOWN);
   const more = aliases.length - shown.length;
@@ -196,7 +196,7 @@ export function TermView({ id }: { id: string }) {
 }
 
 /** The icon and colour of each fixed section of an extended entry, so "what is it / when to use / example" read as separate cards. */
-const SECTION: Record<string, { icon: React.ReactNode; tone: TileTone }> = {
+export const SECTION: Record<string, { icon: React.ReactNode; tone: TileTone }> = {
   'מה זה': { icon: <Lightbulb />, tone: 'blue' },
   'מתי משתמשים': { icon: <Clock3 />, tone: 'green' },
   'דוגמה': { icon: <Code2 />, tone: 'orange' },
@@ -206,7 +206,7 @@ const SECTION: Record<string, { icon: React.ReactNode; tone: TileTone }> = {
 };
 
 /** Splits the entry's html at its H2 headings: [{ title, html }]. Text before the first heading gets no title. */
-function sections(html: string): Array<{ title: string; html: string }> {
+export function sections(html: string): Array<{ title: string; html: string }> {
   return html
     .split(/(?=<h2[\s>])/)
     .map((part) => {
@@ -238,7 +238,7 @@ function exampleParts(text: string): Array<{ kind: 'text' | 'bold' | 'code'; tex
 }
 
 /** The labelled example of an entry: one scenario in the org, and who is in it. Nothing is drawn for an entry without one. */
-function ExampleBox({ term }: { term: GlossaryTerm }) {
+export function ExampleBox({ term }: { term: GlossaryTerm }) {
   if (!term.example) return null;
   const people = term.example_people ?? [];
   return (

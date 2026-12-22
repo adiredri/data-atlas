@@ -2,12 +2,13 @@ import { useEffect, useMemo, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
 import { BarChart3, BookOpen, Database, ExternalLink, GitBranch, LayoutDashboard, ListChecks, Network, Route, Layers, Star } from 'lucide-react';
-import { AppLink, Badge, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn, useDevice } from '@/ui';
+import { AppLink, Badge, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn, useDevice, usePhone } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import { Box } from '@/features/library/LibraryParts';
 import type { Tone } from '@/ui/shell/Nav';
 import { useHub } from './data';
+import { hubSections } from './phone/sections';
 import { LAYER_BY_ID, codeLabel, codeUrl, tableHref } from './lib';
 import type { CodeRef, HubData, Layer, TableCard } from './types';
 
@@ -117,6 +118,7 @@ export function HubPage({
 }) {
   const hub = useHub();
   const device = useDevice();
+  const phone = usePhone();
   const { pathname } = useLocation();
   const navigate = useAnimatedNavigate();
   const data = hub.status === 'ready' ? hub.data : undefined;
@@ -166,6 +168,14 @@ export function HubPage({
         >
           {body}
         </RailPane>
+      </Page>
+    );
+  }
+  if (phone) {
+    return (
+      <Page kind="list" className="gap-2.5 pb-2">
+        <PhoneNavBar title={barTitle} to={back ?? '/more'} heading sections={hubSections(pathname, data)} />
+        {body}
       </Page>
     );
   }

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { Clock, History, Route } from 'lucide-react';
-import { SegmentedControl } from '@/ui';
+import { SegmentedControl, usePhone } from '@/ui';
 import { HubPage } from './HubFrame';
 import { StoryBody } from './StoryParts';
 import { DayBody } from './DayParts';
 import { HISTORY_STATUS, HistoryBody } from './HistoryParts';
+import { PhoneDay, PhoneHistory, PhoneStory } from './phone/PhoneStory';
 
 const PARTS = [
   { id: 'story', path: '/hub/story', title: 'הסיפור', icon: <Route /> },
@@ -35,13 +36,23 @@ export default function StoryPage() {
   const [status, setStatus] = useState('all');
   const target = PARTS.find((p) => pathname.startsWith(p.path))?.id ?? 'story';
   const [ready, setReady] = useState(false);
+  const phone = usePhone();
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || phone) return;
     const el = document.getElementById(`part-${target}`);
     // the first part sits at the top already; the others are scrolled to inside the pane
     if (el && target !== 'story') el.scrollIntoView({ block: 'start' });
     else el?.closest('[role=region]')?.scrollTo({ top: 0 });
-  }, [target, ready]);
+  }, [target, ready, phone]);
+  // a phone shows the one part the address names: each is a page in the list under the title
+  if (phone) {
+    const part = PARTS.find((p) => p.id === target)!;
+    return (
+      <HubPage title={part.title} phoneTitle={part.title}>
+        {(d) => (target === 'day' ? <PhoneDay d={d} /> : target === 'history' ? <PhoneHistory d={d} /> : <PhoneStory d={d} />)}
+      </HubPage>
+    );
+  }
   return (
     <HubPage title="הסיפור" phoneTitle="הסיפור, היום וההיסטוריה" lead="עסקה אחת מהחתימה ועד הדשבורד, ערב אחד בחיי הצינור, ואיך הפרויקט גדל שלב אחרי שלב.">
       {(d) => (

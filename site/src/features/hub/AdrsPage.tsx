@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { FileText, Gavel, Tags, Table2 } from 'lucide-react';
-import { Chip, IsoNode, Ltr, SegmentedControl, useDevice } from '@/ui';
+import { Chip, IsoNode, Ltr, SegmentedControl, useDevice, usePhone } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { EntryHeader } from '@/ui/EntryHeader';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
@@ -10,6 +10,7 @@ import { CheckCircle2, Scale, Sparkles, XCircle } from 'lucide-react';
 import type { Tone } from '@/ui/shell/Nav';
 import { Box, CodeLink, HubPage, TableChipLink } from './HubFrame';
 import { tableIndex } from './lib';
+import { PhoneAdrs } from './phone/PhoneAdrs';
 import type { Adr, HubData } from './types';
 
 const SCOPES = [
@@ -79,6 +80,7 @@ export default function AdrsPage() {
   const { hash } = useLocation();
   const navigate = useNavigate();
   const device = useDevice();
+  const phone = usePhone();
   const inScope = (d: HubData) => d.adrs.filter((a) => scope === 'all' || a.scope === scope);
   return (
     <HubPage
@@ -101,6 +103,21 @@ export default function AdrsPage() {
       {(d) => {
         const shown = inScope(d);
         // a phone has no third rail: every decision is a section of the page, and an address scrolls to its decision
+        if (phone)
+          return (
+            <PhoneAdrs
+              shown={shown}
+              d={d}
+              hash={hash}
+              scope={scope}
+              setScope={setScope}
+              scopes={SCOPES}
+              icon={(a) => {
+                const I = adrLook(a).icon;
+                return <I />;
+              }}
+            />
+          );
         if (device === 'phone') return <PhoneList shown={shown} d={d} hash={hash} />;
         const a = pickAdr(shown, hash);
         return a ? <Detail a={a} d={d} /> : <p className="m-0 text-sm text-t2">אין החלטות בתחום הזה.</p>;

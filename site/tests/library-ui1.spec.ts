@@ -202,17 +202,17 @@ test.describe('on a phone', () => {
   test('collapses into one filter sheet with the same controls', async ({ page }) => {
     await page.goto('/library');
     await ready(page);
-    await page.getByRole('button', { name: /^סינון/ }).click();
-    const dialog = page.getByRole('dialog', { name: 'סינון' });
+    await page.getByRole('button', { name: 'סינון המילון' }).click();
+    const dialog = page.getByRole('dialog', { name: 'סינון המילון' });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('listbox', { name: 'תחום' })).toBeVisible();
     await expect(dialog.getByRole('radiogroup', { name: 'רמה' })).toBeVisible();
     for (const name of ['סוג ערך', 'מיון', 'תפקיד']) await expect(dialog.getByRole('combobox', { name })).toBeVisible();
-    await dialog.getByRole('option', { name: /DevOps|דבאופס/ }).first().click().catch(() => undefined);
+    // on a phone every domain is a tag on screen, not a list to open
+    await dialog.getByRole('button', { name: /^(DevOps|דבאופס)/ }).click();
     await dialog.getByRole('radio', { name: 'ליבה' }).click();
     await dialog.getByRole('button', { name: /^הצגת \d+ ערכים/ }).click();
     await expect(dialog).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /^סינון \(\d+\)/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'סינון המילון, 2 מסננים פעילים' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)).toBe(false);
   });
 });

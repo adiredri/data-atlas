@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, Clock, RefreshCw, Server, ShieldCheck, Workflow, Zap } from 'lucide-react';
-import { Chip, IsoNode, Ltr, SegmentedControl, AppLink } from '@/ui';
+import { Chip, IsoNode, Ltr, SegmentedControl, AppLink, usePhone } from '@/ui';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { NavTile, type Tone } from '@/ui/shell/Nav';
 import { Box, HubPage } from './HubFrame';
 import { depths, jobTitle } from './lib';
+import { PhoneJobs } from './phone/PhoneJobs';
 import type { HubData, Job } from './types';
 
-const KINDS = [
+export const JOB_KINDS = [
   { value: 'all', label: 'הכול' },
   { value: 'scheduled', label: 'מתוזמנות' },
   { value: 'manual', label: 'ידניות' },
@@ -24,7 +25,7 @@ export const JOB_LOOK: Record<string, { icon: React.ReactNode; tone: Tone }> = {
 export const jobLook = (id: string) => JOB_LOOK[id] ?? { icon: <Server />, tone: 'navy' as Tone };
 
 /** The tasks of one job in the order they run: a bar per task, shifted by how many tasks must finish before it. */
-function RunOrder({ job }: { job: Job }) {
+export function RunOrder({ job }: { job: Job }) {
   const { rows, steps } = useMemo(() => {
     const edges = job.tasks.flatMap((t) => t.depends_on.map((x) => ({ from: x.task, to: t.key })));
     const dep = depths(job.tasks.map((t) => t.key), edges);
@@ -93,20 +94,21 @@ function List({ d, kind }: { d: HubData; kind: string }) {
 
 export default function JobsPage() {
   const [kind, setKind] = useState('all');
+  const phone = usePhone();
   return (
     <HubPage
       title="משימות מתוזמנות"
       phoneTitle="משימות ו־jobs"
       lead="מה רץ, מתי, ובאיזה סדר. כל job הוא גרף של משימות, ולכל משימה יש תלויות, ניסיונות חוזרים וגבול זמן."
       filters={(d) => (
-        <FilterBar id="hub-jobs" label="סינון המשימות" count={kind === 'all' ? 0 : 1} onClear={() => setKind('all')} summary={KINDS.find((k) => k.value === kind)?.label} end={<span className="px-1 text-sm text-t2 tabular-nums">{d.jobs.length} משימות</span>}>
+        <FilterBar id="hub-jobs" label="סינון המשימות" count={kind === 'all' ? 0 : 1} onClear={() => setKind('all')} summary={JOB_KINDS.find((k) => k.value === kind)?.label} end={<span className="px-1 text-sm text-t2 tabular-nums">{d.jobs.length} משימות</span>}>
           <FilterField label="הפעלה">
-            <SegmentedControl label="סוג הפעלה" items={KINDS} value={kind} onValueChange={setKind} />
+            <SegmentedControl label="סוג הפעלה" items={JOB_KINDS} value={kind} onValueChange={setKind} />
           </FilterField>
         </FilterBar>
       )}
     >
-      {(d) => <List d={d} kind={kind} />}
+      {(d) => (phone ? <PhoneJobs d={d} /> : <List d={d} kind={kind} />)}
     </HubPage>
   );
 }
