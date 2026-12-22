@@ -12,7 +12,8 @@ aliases:
 short: סוכן שרץ בשרת או בענן ברקע, שומר הקשר בין ימים וממשיך גם כשהמחשב שלך כבוי. לכן חשובים מגבלת הוצאות, יומן
   פעולות וכפתור עצירה.
 long: null
-lessons: []
+lessons:
+- m82-l1
 see:
 - proactive-agent
 - cloud-agent

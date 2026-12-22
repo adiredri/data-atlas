@@ -1,0 +1,50 @@
+lesson: m82-l3
+questions:
+- id: q1
+  q: איזו משימה מצדיקה את המודל החזק?
+  options:
+  - text: תכנון מעבר סכמה שנוגע בתשלומים
+    correct: true
+    explain: נכון. טעות כאן יקרה וקשה לגלות.
+  - text: שינוי שם של משתנה בקובץ אחד
+    correct: false
+    explain: עבודה מכנית שבדיקה מאמתת.
+  - text: סיווג 10,000 פניות קצרות
+    correct: false
+    explain: נפח גדול ופשוט מתאים למודל קטן.
+- id: q2
+  q: מה משפיעה רמת המאמץ?
+  options:
+  - text: רק את המהירות, בלי עלות
+    correct: false
+    explain: מאמץ גבוה מוציא יותר טוקנים.
+  - text: 'את כל הפלט: חשיבה, טקסט וקריאות לכלים'
+    correct: true
+    explain: נכון. לכן מאמץ גבוה עולה יותר גם כשהתשובה קצרה.
+  - text: את אורך חלון ההקשר
+    correct: false
+    explain: החלון נקבע לפי המודל.
+- id: q3
+  q: בדוגמה, כמה עולה תוכנית ב-Opus ובנייה ב-Sonnet?
+  options:
+  - text: 0.97 דולר
+    correct: true
+    explain: נכון. 0.32 לתוכנית ועוד 0.65 לבנייה.
+  - text: 1.62 דולר
+    correct: false
+    explain: זה הכל ב-Opus.
+  - text: 3.14 דולר
+    correct: false
+    explain: זה הכל ב-Fable.
+- id: q4
+  q: סוכן נכשל פעמיים באותו תיקון. מה הצעד לפי כללי העצירה?
+  options:
+  - text: להעלות ל-max ולהמשיך באותה שיחה
+    correct: false
+    explain: ההקשר כבר מלא בניסיונות כושלים.
+  - text: להתחיל שיחה נקייה ולכתוב את הבקשה מחדש
+    correct: true
+    explain: נכון. ההקשר הנקי לא גורר את הניסיונות שנכשלו.
+  - text: לאשר את התיקון בלי בדיקה
+    correct: false
+    explain: כך הטעות נכנסת לקוד.

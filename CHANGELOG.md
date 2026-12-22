@@ -5,6 +5,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Module m82 "לעבוד נכון עם AI" (working well with AI): eight lessons on which assistant or agent fits what, how the models evolved, choosing a model and effort level, writing a good task, tokens and context, working with agents, checking results, and privacy, each with a quiz; two offline practice widgets (`ai-token-budget`, `ai-task-brief`, new folder `site/src/features/ai-lab`), seven interview questions, the module on the core path and in every role track. Prices are dated 2026-12-22. No files renamed or removed. Label `update-visual`.
 - Resting the mouse on a glossary term anywhere on the site opens its short card, with no underline; Alt+Enter opens the entry, Escape closes it, and a switch in the accessibility panel turns it off. Lesson term links got a fainter underline and a hover preview.
 - 57 glossary terms about working with AI: assistants and agents (Dots, Muse, Skydive, Gemini Spark and more), the Claude, GPT and Gemini model lines and how they evolved, agent ideas, and working well with tokens. Six of them have long entries.
 - Nine more people in the org chart have a portrait (chair, two directors, CSO, CISO, head of data, data architect, a data engineer and the BI developer), generated in Canva within its free allowance.

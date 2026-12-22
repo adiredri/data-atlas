@@ -15,7 +15,8 @@ aliases:
 short: סוכן אישי של Meta שפועל ממחשב ענן משלו ומבצע משימות כמו מייל, טפסים והזמנות. לפי פרסומים הושק בספטמבר 2026
   למבוגרים בארצות הברית ובקנדה, ומבוסס על מודלי Muse Spark.
 long: library/meta-muse.md
-lessons: []
+lessons:
+- m82-l1
 see:
 - proactive-agent
 - always-on-agent

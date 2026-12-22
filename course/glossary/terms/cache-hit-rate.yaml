@@ -10,7 +10,8 @@ aliases:
 - cache hits
 short: איזה חלק מהטוקנים נקרא מהמטמון ולא חושב מחדש. שיעור נמוך אומר שמשהו משתנה בתחילת הבקשה.
 long: null
-lessons: []
+lessons:
+- m82-l5
 see:
 - prompt-caching
 - cache-miss

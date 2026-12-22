@@ -1,0 +1,50 @@
+lesson: m82-l4
+questions:
+- id: q1
+  q: מה הופך "תשפר את הדוח" למשימה?
+  options:
+  - text: להוסיף "בבקשה"
+    correct: false
+    explain: נימוס לא מוסיף מידע.
+  - text: מטרה מדידה, הקשר, גבולות ובדיקה
+    correct: true
+    explain: נכון. אלה החלקים שבלעדיהם הסוכן מנחש.
+  - text: לבחור מודל יקר יותר
+    correct: false
+    explain: גם הוא ינחש את מה שלא נאמר.
+- id: q2
+  q: מתי מבקשים תוכנית לפני בנייה?
+  options:
+  - text: בשינוי שנוגע בכמה קבצים או שקשה להפוך
+    correct: true
+    explain: נכון. שם תיקון של תוכנית זול בהרבה מתיקון של קוד.
+  - text: בתיקון שגיאת כתיב
+    correct: false
+    explain: שם התוכנית יקרה מהתיקון.
+  - text: אף פעם, כי זה מבזבז טוקנים
+    correct: false
+    explain: תוכנית קצרה חוסכת בנייה חוזרת.
+- id: q3
+  q: מה סימן לפירוק טוב?
+  options:
+  - text: כל חלק נבדק ונמזג לבדו
+    correct: true
+    explain: נכון. חלק שנמזג לבדו הוא חלק בלי תלות נסתרת.
+  - text: כל החלקים עורכים אותו קובץ
+    correct: false
+    explain: זה מזמין התנגשויות.
+  - text: יש כמה שיותר חלקים
+    correct: false
+    explain: יותר מדי חלקים מוסיפים תיאום.
+- id: q4
+  q: למה כותבים שאסור לדלג על בדיקות?
+  options:
+  - text: כי בדיקות איטיות
+    correct: false
+    explain: זו לא הסיבה.
+  - text: כי דרך קצרה לתוצאה ירוקה היא להסיר את הבדיקה
+    correct: true
+    explain: נכון. לכן האיסור כתוב בתדריך וגם נבדק ב-diff.
+  - text: כי כך התשובה קצרה יותר
+    correct: false
+    explain: אין קשר לאורך.

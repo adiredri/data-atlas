@@ -11,7 +11,8 @@ aliases:
 - GUI agent
 short: המודל רואה צילומי מסך או וידאו ומפעיל עכבר ומקלדת. שימושי כשאין API, איטי ושביר יותר מקריאה ל-API.
 long: null
-lessons: []
+lessons:
+- m82-l1
 see:
 - browser-agent
 - chatgpt-skydive

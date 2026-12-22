@@ -12,7 +12,8 @@ aliases:
 - שימוש לא מאושר ב-AI
 short: שימוש בכלי AI שהארגון לא אישר או לא יודע עליו, לרוב בחשבון פרטי. הסיכון הוא דליפת מידע והחלטות בלי בקרה.
 long: null
-lessons: []
+lessons:
+- m82-l8
 see:
 - ai-data-privacy
 - shadow-it
