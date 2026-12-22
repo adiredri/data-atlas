@@ -37,6 +37,12 @@ describe('check', () => {
     expect(check(spec, { columns: [], rows: [] }).kind).toBe('no_result');
   });
 
+  it('words the feedback for Python without SQL terms', () => {
+    const rows = { expected: { columns: ['n'], rows: [[1]] } } satisfies CheckSpec;
+    const wrong = [check(rows, { columns: ['n'], rows: [[2]] }, 'python'), check(rows, { columns: ['m'], rows: [[1]] }, 'python'), check(rows, null, 'python')];
+    for (const r of wrong) expect(r.message_he).not.toMatch(/SELECT|JOIN|ORDER BY|AS |קיבוץ|שאילת/);
+  });
+
   it('uses the first matching custom diagnostic', () => {
     const wrong = { columns: ['agent_id', 'net_paid'], rows: [['A-1042', 2400], ['A-7', 680], ['A-311', 610]] };
     const v = check(spec, wrong);

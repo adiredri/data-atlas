@@ -85,26 +85,27 @@ const Ltr = ({ children }: { children: ReactNode }) => (
 export function CloudView({ view }: { view: View }) {
   switch (view.kind) {
     case 'iam':
+      // a list, not a table: five columns do not fit beside the editor, and the reason is the part that got cut
       return (
-        <Table label="החלטות הרשאה" head={['בקשה', 'פעולה', 'משאב', 'החלטה', 'למה']}>
+        <div role="region" aria-label="החלטות הרשאה">
+        <ul className="m-0 grid list-none divide-y divide-bd p-0 text-sm">
           {view.rows.map((r) => (
-            <tr key={r.id}>
-              <Td>
-                <b>{r.id}</b> {r.label_he}
-              </Td>
-              <Td>
-                <Ltr>{r.action}</Ltr>
-              </Td>
-              <Td>
-                <Ltr>{r.resource}</Ltr>
-              </Td>
-              <Td>
+            <li key={r.id} className="grid min-w-0 gap-1 py-2 first:pt-0 last:pb-0">
+              <div className="flex items-start justify-between gap-2">
+                <span className="min-w-0">
+                  <b>{r.id}</b> {r.label_he}
+                </span>
                 <Chip tone={DECISION_TONE[r.decision] ?? 'neutral'}>{DECISION_HE[r.decision]}</Chip>
-              </Td>
-              <Td className="min-w-48 text-t2">{r.why_he}</Td>
-            </tr>
+              </div>
+              <div className="flex flex-wrap gap-x-3 [overflow-wrap:anywhere]">
+                <Ltr>{r.action}</Ltr>
+                <Ltr>{r.resource}</Ltr>
+              </div>
+              <span className="text-t2">{r.why_he}</span>
+            </li>
           ))}
-        </Table>
+        </ul>
+        </div>
       );
     case 'cidr':
       return (

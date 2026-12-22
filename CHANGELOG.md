@@ -9,6 +9,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - `course/files/`: the explanations the explorer shows (format in its README). `validate` checks that every path and trail line exists in the pinned platform, and will fail on a file without an explanation once `require_all` is on.
 
 ### Fixed
+- Arena and practice (site QA of 12-22): related lessons show their names instead of ids; English code in quiz answers is no longer mirrored (`df.count()`); feedback on a wrong Python answer no longer talks about SQL; "run" pressed while the engine is still loading now runs once it is ready; the IAM decisions of a cloud exercise are a list that fits beside the editor; the "next exercise" card stays in view on a laptop screen.
 - Home: the "this week" chart counts the account's activity, not only events this device had not sent yet.
 - Home: one mistake reads "טעות אחת".
 - Library: a search opens the first entry of the list, not the first entry that has a logo.

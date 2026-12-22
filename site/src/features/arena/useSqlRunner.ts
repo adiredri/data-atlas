@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { check, type CheckOutcome, type CheckSpec, type DatasetSpec, type EngineProgress, type SqlEngineKind, type SqlResult } from '@/engines';
 import { getEngine, onEngineProgress } from './engineHost';
 
@@ -28,12 +28,14 @@ export function useSqlRunner(kind: SqlEngineKind, key: string, getDataset: () =>
   const [settled, setSettled] = useState<{ key: string; error: string | null; dataset: DatasetSpec | null } | null>(null);
   const [progress, setProgress] = useState<{ key: string; p: EngineProgress } | null>(null);
   const [running, setRunning] = useState(false);
+  // the load in flight: a run asked for before it ends waits for it
+  const loading = useRef<Promise<void>>(Promise.resolve());
 
   useEffect(() => {
     if (!enabled) return;
     let live = true;
     const off = onEngineProgress(kind, (p) => live && setProgress({ key: runKey, p }));
-    (async () => {
+    loading.current = (async () => {
       try {
         const dataset = await getDataset();
         await getEngine(kind).load(dataset);
@@ -60,6 +62,7 @@ export function useSqlRunner(kind: SqlEngineKind, key: string, getDataset: () =>
     async (sql: string): Promise<SqlResult> => {
       setRunning(true);
       try {
+        await loading.current;
         return await getEngine(kind).run(sql);
       } finally {
         setRunning(false);
@@ -80,5 +83,5 @@ export function verdict(spec: CheckSpec, result: SqlResult, lang: 'sql' | 'pytho
       kind: 'no_result',
       message_he: lang === 'python' ? 'הקוד נכשל, ולכן אין מה לבדוק. תקנו את השגיאה ונסו שוב.' : 'השאילתה נכשלה, ולכן אין מה לבדוק. תקנו את השגיאה ונסו שוב.',
     };
-  return check(spec, result);
+  return check(spec, result, lang);
 }

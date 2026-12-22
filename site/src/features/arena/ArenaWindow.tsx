@@ -287,7 +287,8 @@ export function ArenaOverview({ lang }: { lang: ListLang }) {
         </BoxGrid>
       </MapPanel>
       {next && (
-        <section aria-label="התרגיל הבא" data-fab-avoid className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-bd bg-s1 p-4">
+        // pinned to the foot of the pane, or the map pushes it under the fold on a laptop screen
+        <section aria-label="התרגיל הבא" data-fab-avoid className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-bd bg-s1 p-4 lg:sticky lg:bottom-0 lg:shadow-1">
           <LineBar line={line} />
           <div className="grid min-w-0 flex-1 gap-0.5">
             <p className="m-0 text-sm text-t2">{solved === 0 ? 'התרגיל הראשון' : 'התרגיל הבא'}</p>
