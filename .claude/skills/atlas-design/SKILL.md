@@ -5,7 +5,16 @@ description: Visual rules for the Data Atlas site (tokens, type, spacing, compon
 
 # Atlas design rules
 
-Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is white / black / navy only. Spec: `course/redesign` (in the project files) and ADR 0024.
+Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is white / black / navy, plus five line colours that say the subject (ADR 0035, the learning map). Older decisions: ADR 0024, 0028.
+
+## The learning map (UX10, ADR 0035; wins over older rules below)
+- **Colour says the subject and nothing else.** Five lines: `core` navy, `sql` orange, `python` green, `git` purple, `cloud` teal (`--line-*`, classes `bg-line-*`/`text-line-*`, helpers `LINE_*` and `lineOf` in `@/ui/MapPanel`). Navigation icons, stat cards and icon cards are plain grey or navy. Status keeps ok/warn/bad. Always add a word, a number or a shape.
+- **A sequence is a line with stations**: `Station` (`@/ui/Station`), `TrackMap` and `SectionStrip` (`features/lesson`). Numbered circles only through `Station`.
+- **Exercises are cells**: `Cells`, `CheckCell`, `CellLegend` (`features/arena/Cells`). **A share is a meter**: `LineMeter` with an optional `target`. **The learner's own numbers** are one `StatStrip` (`@/ui/IconCard`).
+- `MapPanel` (graticule) is for the one main thing of a screen, never for ordinary cards.
+- A new module gets a station or a place in `extra` in `features/lesson/trackMap.ts` (otherwise it is counted under management and career).
+- The accessible name of a control must contain its visible label word for word (axe `label-content-name-mismatch`), at every width.
+- All of it is live in the gallery, `/ui`, block 24.
 
 ## Colour (never write one outside `site/src/ui/tokens.css`; `npm run lint:tokens` fails the build)
 - Light: paper `--bg` #f4f5f7, cards `--s1` white, ink `--t1` #0a0a0a, navy `--pri` #1e3a8a (`--pri-ink` for text and links).
@@ -14,7 +23,7 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 - Colour never carries meaning alone: pair status colours with an icon or text. The seven `--dom-*` colours stay for lifecycle stages only.
 
 ## Type
-- System font stack (`--font-sans`, `--font-display`, `--font-mono` in tokens.css): SF on Apple, Segoe UI / Inter / Heebo elsewhere. No web fonts and no font host (CSP); the `@fontsource` packages are gone. Code is always LTR monospace.
+- IBM Plex Sans Hebrew, self-hosted (`src/ui/fonts`, OFL licence beside the files, weights 400/600/700), system fonts as the fallback; tokens `--font-sans`, `--font-display`, `--font-latin`, `--font-mono`. Never a font host: the CSP allows fonts from our own origin only. Code is always LTR monospace.
 - The root font is 16px, 17px from 1280px wide and 18px from 2200px (ADR 0027 amended, amends 0026): never scale `html` continuously with the viewport. `row-flow` is for cards that say different amounts (same height per row, width by content); `grid-auto` for alike cards. Pages are wide and fluid (list 1792px, split 2080px): lists of cards use `grid-auto` (more columns, never wider cards), `cq` for pane-relative grids, card height follows content. ProgressRing always has the percentage inside. Inside a `cq` pane use the `cq-wide` (56rem) and `cq-xwide` (70rem) variants, not `@md:` names (the theme's container sizes are cleared); the `2xl` breakpoint is 1536px. Body text 16px, lesson prose 18px from 1024px, h1 clamps up to 40px.
 - Type roles (one size per role, everywhere; Z0: caption `text-xs` is 14px and secondary `text-sm` 15px at the default size, never write a smaller size): caption `text-xs`, secondary `text-sm`, body `text-base`, lead `text-md`, card and section title `text-lg` (section titles bold, `text-xl` from 1024px), page title `text-2xl`/`text-3xl`. Scale is the `text-*` tokens (they follow the reader's text-size choice). `<Eyebrow>` for the small label above a title, `<Rule>` instead of a box border.
 

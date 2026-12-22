@@ -3,7 +3,6 @@ import { cn } from './cn';
 import { flowColumns } from './BoxGrid';
 import { AppLink } from './link';
 import { IsoNode } from './bidi';
-import { NavTile, type Tone } from './shell/Nav';
 
 /**
  * A card in a row of alike cards (round 7, G9): the icon centred at the top, the title right under it, the text on the next
@@ -11,7 +10,6 @@ import { NavTile, type Tone } from './shell/Nav';
  */
 export function IconCard({
   icon,
-  tone = 'navy',
   title,
   children,
   footer,
@@ -19,7 +17,6 @@ export function IconCard({
   className,
 }: {
   icon?: ReactNode;
-  tone?: Tone;
   title: ReactNode;
   children?: ReactNode;
   /** a value, a button or a chip at the bottom of the card */
@@ -29,7 +26,7 @@ export function IconCard({
 }) {
   const body = (
     <>
-      {icon && <NavTile tone={tone} className="size-10 rounded-md [&_svg]:size-5">{icon}</NavTile>}
+      {icon && <span aria-hidden="true" className="text-pri [&_svg]:size-6">{icon}</span>}
       <span className="text-base font-semibold leading-snug text-t1">
         <IsoNode>{title}</IsoNode>
       </span>
@@ -58,8 +55,23 @@ export function StatCard({ value, label, hint, icon, className }: { value: React
   return (
     <div title={hint} className={cn('flex h-full min-w-0 flex-col items-center justify-center gap-1 rounded-lg border border-bd bg-s1 px-3 py-3 text-center shadow-1', className)}>
       {icon && <span aria-hidden="true" className="text-t2 [&_svg]:size-5">{icon}</span>}
-      <b dir="ltr" className="text-2xl leading-none font-semibold text-t1 tabular-nums">{value}</b>
+      <b dir="auto" className="text-2xl leading-none font-semibold text-t1 tabular-nums">{value}</b>
       <span className="text-sm leading-tight text-t2">{label}</span>
+    </div>
+  );
+}
+
+/** The learner's own numbers in one strip (UX10): icon, value and label per number, split by thin rules. One row at every width; the icons go on a phone. */
+export function StatStrip({ label, items }: { label: string; items: Array<{ icon: ReactNode; value: ReactNode; label: string }> }) {
+  return (
+    <div role="group" aria-label={label} className="grid auto-cols-fr grid-flow-col divide-x divide-bd rounded-xl border border-bd bg-s1 py-3.5">
+      {items.map((it) => (
+        <div key={it.label} className="flex min-w-0 flex-col items-center justify-start gap-1 px-1.5 text-center lg:flex-row lg:justify-center lg:gap-3 lg:text-start">
+          <span aria-hidden="true" className="text-t2 max-lg:hidden [&_svg]:size-5">{it.icon}</span>
+          <b dir="ltr" className="text-2xl leading-none font-bold tabular-nums">{it.value}</b>
+          <span className="text-sm leading-tight text-t2">{it.label}</span>
+        </div>
+      ))}
     </div>
   );
 }

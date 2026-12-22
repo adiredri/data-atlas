@@ -413,7 +413,7 @@ function DoneButton({ count, onDone }: { count: number; onDone: () => void }) {
     <button
       type="button"
       onClick={onDone}
-      className="motion-spring hover-lift h-touch w-full rounded-full border-0 bg-pri text-base font-semibold text-on-pri shadow-brand hover:bg-pri-2"
+      className="motion-spring hover-lift h-touch w-full rounded-lg border-0 bg-pri text-base font-semibold text-on-pri shadow-brand hover:bg-pri-2"
     >
       הצגת {count} ערכים
     </button>

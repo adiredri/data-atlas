@@ -6,7 +6,7 @@ import { KindTile } from '@/ui/kindTile';
 import { areaBars } from '@/features/home/areaBars';
 import { useArenaCounts } from '@/features/home/useHomeData';
 import { Panel as Card } from '@/ui/Panel';
-import { CardRow } from '@/ui/IconCard';
+import { StatStrip } from '@/ui/IconCard';
 import { useAuth } from '@/platform/auth/store';
 import { ContinueCard } from './ContinueCard';
 import { ResetCenter } from './ResetCenter';
@@ -33,7 +33,6 @@ import {
   RolePicker,
   SignInNotice,
   SkillBars,
-  StatBox,
   StreakBadge,
   WeakCards,
   WeeklyChart,
@@ -147,18 +146,21 @@ export default function ProgressPage() {
       <>
         {auth.status === 'anon' && <SignInNotice />}
 
-        <CardRow cols={5} min="7.5rem" label="המספרים שלי">
-          <StatBox icon={<BookOpen />} tone="blue" value={data.lessons} label="שיעורים" />
-          <StatBox icon={<Target />} tone="red" value={data.problems} label="תרגילים" />
-          <StatBox icon={<Flame />} tone="orange" value={data.streak} label="ימי רצף" />
-          <StatBox icon={<Clock />} tone="teal" value={Math.round(data.minutes / 60)} label="שעות" />
-          <StatBox icon={<Star />} tone="yellow" value={data.points.toLocaleString('en-US')} label="נקודות" />
-        </CardRow>
+        <StatStrip
+          label="המספרים שלי"
+          items={[
+            { icon: <BookOpen />, value: data.lessons, label: 'שיעורים' },
+            { icon: <Target />, value: data.problems, label: 'תרגילים' },
+            { icon: <Flame />, value: data.streak, label: 'ימי רצף' },
+            { icon: <Clock />, value: Math.round(data.minutes / 60), label: 'שעות' },
+            { icon: <Star />, value: data.points.toLocaleString('en-US'), label: 'נקודות' },
+          ]}
+        />
 
         <div className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-3 cq-wide:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <Card title="התקדמות לפי תחום" icon={<Map />} bodyClassName="grid content-start gap-3">
             {bars.map((b) => (
-              <BarRow key={b.label} label={b.label} value={b.percent} ariaLabel={`${b.label}: ${b.percent}%`} />
+              <BarRow key={b.label} line={b.line} label={b.label} value={b.percent} ariaLabel={`${b.label}: ${b.percent}%`} />
             ))}
           </Card>
           <Card title="חזרה להיום" icon={<RefreshCw />} bodyClassName="grid content-start gap-3">

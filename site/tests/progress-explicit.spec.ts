@@ -40,14 +40,14 @@ for (const size of [{ name: 'phone', width: 390, height: 844 }, { name: 'desktop
       for (let part = 1; part < 10; part++) {
         await page.mouse.wheel(0, 4000);
         await page.evaluate(() => document.querySelectorAll('*').forEach((el) => ((el as HTMLElement).scrollTop = (el as HTMLElement).scrollHeight)));
-        await bar.getByRole('button', { name: 'הבא', exact: true }).click();
+        await bar.getByRole('button', { name: /^לתחנה הבאה/  }).click();
         await expect(page).toHaveURL(new RegExp(`part=${part + 1}$`));
       }
       // on the last part Next has become a link to the next lesson, never a "done" button
       await expect(bar.getByRole('link', { name: /לשיעור הבא/ })).toBeVisible();
       await expect(bar.getByRole('button', { name: /סיימתי|הושלם/ })).toHaveCount(0);
       for (let part = 10; part > 1; part--) {
-        await bar.getByRole('button', { name: 'הקודם', exact: true }).click();
+        await bar.getByRole('button', { name: /^לתחנה הקודמת/  }).click();
         await expect(page).toHaveURL(new RegExp(`part=${part - 1}$`));
       }
       const s = await state(page);
@@ -60,8 +60,8 @@ for (const size of [{ name: 'phone', width: 390, height: 844 }, { name: 'desktop
       await page.goto(`/lesson/${LESSON}?part=3`);
       await ready(page);
       const bar = page.getByRole('navigation', { name: 'ניווט בין חלקי השיעור' });
-      const prev = await bar.getByRole('button', { name: 'הקודם', exact: true }).boundingBox();
-      const next = await bar.getByRole('button', { name: 'הבא', exact: true }).boundingBox();
+      const prev = await bar.getByRole('button', { name: /^לתחנה הקודמת/  }).boundingBox();
+      const next = await bar.getByRole('button', { name: /^לתחנה הבאה/  }).boundingBox();
       const barBox = await bar.boundingBox();
       expect(prev && next && barBox).toBeTruthy();
       // the page is right-to-left: Previous is on the right edge of the bar, Next on the left edge

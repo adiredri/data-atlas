@@ -52,6 +52,7 @@ import { Round4Demo } from './Round4Demo';
 import { Round7Demo } from './Round7Demo';
 import { Round9Demo } from './Round9Demo';
 import { MultiSelectDemo } from './MultiSelectDemo';
+import { MapDemo } from './MapDemo';
 
 const SEARCH: SearchProvider = {
   id: 'demo',
@@ -493,6 +494,7 @@ export default function UiGallery() {
           <Round7Demo />
           <Round9Demo />
           <MultiSelectDemo />
+          <MapDemo />
         </div>
       </Frame>
     </div>

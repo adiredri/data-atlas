@@ -16,7 +16,7 @@ function useHideShellTopBar() {
 
 /** The round "glass" button used in the phone bars (board K-19): back, close and the one action. */
 export const GLASS_ROUND =
-  'grid size-touch shrink-0 place-items-center rounded-full border border-glass-b bg-glass text-t1 no-underline shadow-1 backdrop-blur-glass backdrop-saturate-180 motion-spring hover-pop [&_svg]:size-5';
+  'grid size-touch shrink-0 place-items-center rounded-lg border border-glass-b bg-glass text-t1 no-underline shadow-1 backdrop-blur-glass backdrop-saturate-180 motion-spring hover-pop [&_svg]:size-5';
 
 /** A round glass icon button for the bar's action slot. */
 export function BarButton({ label, children, onClick, to }: { label: string; children: ReactNode; onClick?: () => void; to?: string }) {

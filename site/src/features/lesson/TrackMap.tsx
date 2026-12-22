@@ -6,7 +6,9 @@ import { MAP_H, MAP_W, MAP_Y, mapWindow, type MapStation, type TrackMapData } fr
 
 /** A station in words, for a screen reader: the shape and the fill say the same to the eye. */
 function describe(s: MapStation, here: boolean): string {
-  const state = here ? 'אתם כאן' : s.state === 'done' ? 'הושלם' : s.state === 'started' ? 'בתהליך' : 'עוד לא התחלתם';
+  const state = s.state === 'done' ? 'הושלם' : s.state === 'started' ? 'בתהליך' : 'עוד לא התחלתם';
+  // the words that are drawn on the map come first, so speech control can use them
+  if (here) return `אתם כאן: ${s.label}, קו ${LINE_LABEL[s.line]}, ${s.done} מתוך ${s.total} שיעורים`;
   return `${s.label}, קו ${LINE_LABEL[s.line]}: ${state}, ${s.done} מתוך ${s.total} שיעורים`;
 }
 

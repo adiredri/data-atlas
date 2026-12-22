@@ -1,6 +1,7 @@
+import { LineMeter, type LineId } from '@/ui/MapPanel';
 import type { ReactNode } from 'react';
 import { Briefcase, Check, ChevronDown, Flame, Lock, Target, Trophy } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, IsoNode, Ltr, NavTile, ProgressBar, cn, Menu, type MenuEntry, type NavTone } from '@/ui';
+import { AppLink, Badge, Button, Chip, IsoNode, Ltr, ProgressBar, cn, Menu, type MenuEntry } from '@/ui';
 import { flowColumns } from '@/ui/BoxGrid';
 import type { RoleDef, SkillDef, WeakRow, WeeklyRow } from './lib/types';
 import { LEVEL_HE, levelProgress, missingToTarget, type Readiness } from './lib/readiness';
@@ -262,28 +263,13 @@ export function PillRow({ children }: { children: ReactNode }) {
 }
 export { Chip };
 
-/** A number card of the overview row (round 8): a colour tile on top, the number, the label. The cards of a row are the same size. */
-export function StatBox({ icon, tone, value, label }: { icon: ReactNode; tone: NavTone; value: ReactNode; label: string }) {
-  return (
-    <div className="flex min-w-0 flex-col items-center gap-1.5 rounded-lg border border-bd bg-s1 px-3 py-4 text-center shadow-1">
-      <NavTile tone={tone} className="size-10 rounded-md [&_svg]:size-5">
-        {icon}
-      </NavTile>
-      <b dir="ltr" className="text-2xl leading-none font-semibold tabular-nums">
-        {value}
-      </b>
-      <span className="text-sm text-t2">{label}</span>
-    </div>
-  );
-}
-
 /** A label, a thin bar and a number on one row: the compact way to show a few percentages. */
-export function BarRow({ label, value, ariaLabel, caption }: { label: ReactNode; value: number; ariaLabel: string; caption?: string }) {
+export function BarRow({ line, label, value, ariaLabel, caption }: { /** the map line the number belongs to */ line?: LineId; label: ReactNode; value: number; ariaLabel: string; caption?: string }) {
   return (
     <div className="grid gap-1">
       <div className="flex items-center gap-3 text-sm">
-        <span className="w-36 shrink-0 font-semibold leading-snug">{label}</span>
-        <ProgressBar value={value} label={ariaLabel} className="min-w-0 flex-1" />
+        <span className="w-24 shrink-0 font-semibold sm:w-36 leading-snug">{label}</span>
+        <LineMeter line={line} value={value} label={ariaLabel} className="flex-1" />
         <b dir="ltr" className="w-12 shrink-0 text-end tabular-nums text-t2">
           {Math.round(value)}%
         </b>

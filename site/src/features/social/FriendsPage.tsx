@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
 import { BookOpen, ChartNoAxesColumn, Check, Flame, ListChecks, MessageCircle, Search, Star, Swords, Target, UserMinus, UserPlus, Users, X } from 'lucide-react';
 import { AppLink, Badge, Button, Chip, EmptyState, IconButton, IsoNode, Modal, SegmentedControl, SkeletonBlock, useDevice, useToast } from '@/ui';
-import { CardRow } from '@/ui/IconCard';
+import { StatStrip } from '@/ui/IconCard';
 import { BoxGrid, Wide } from '@/ui/BoxGrid';
 import { PaneHeader } from '@/ui/PaneHeader';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
@@ -13,7 +13,7 @@ import { acceptFriend, deleteFriendship, errorText, loadFeed, loadFriendActivity
 import { effectiveStreak } from '@/features/progress/lib/summary';
 import { feedText } from './FeedPage';
 import { useModuleNames } from './names';
-import { RowBox, StatBox } from './Parts';
+import { RowBox } from './Parts';
 import { useIndex } from '@/features/progress/hooks';
 import { Field } from '@/features/account/fields';
 import { Avatar, PersonLine, Panel, Section, SocialPage } from './Frame';
@@ -190,12 +190,15 @@ function FriendsWindow({ f }: { f: Friends }) {
                   </>
                 }
               />
-              <CardRow cols={4} min="9rem" label="המספרים של החבר">
-                <StatBox icon={<Flame />} tone="orange" value={a ? effectiveStreak(a.streak, a.lastActive, new Date(nowMs)) : '–'} label="ימי רצף" />
-                <StatBox icon={<BookOpen />} tone="blue" value={a ? a.lessons : '–'} label="שיעורים" />
-                <StatBox icon={<Target />} tone="red" value={a ? a.problems : '–'} label="תרגילים" />
-                <StatBox icon={<Star />} tone="yellow" value={a ? a.points.toLocaleString('en-US') : '–'} label="נקודות" />
-              </CardRow>
+              <StatStrip
+                label="המספרים של החבר"
+                items={[
+                  { icon: <Flame />, value: a ? effectiveStreak(a.streak, a.lastActive, new Date(nowMs)) : '–', label: 'ימי רצף' },
+                  { icon: <BookOpen />, value: a ? a.lessons : '–', label: 'שיעורים' },
+                  { icon: <Target />, value: a ? a.problems : '–', label: 'תרגילים' },
+                  { icon: <Star />, value: a ? a.points.toLocaleString('en-US') : '–', label: 'נקודות' },
+                ]}
+              />
             </>
           )}
           <BoxGrid cols={2} min="20rem">

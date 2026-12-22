@@ -49,3 +49,23 @@ export function MapPanel({ children, className, as: Tag = 'section', label }: { 
 export function LineBar({ line, className }: { line: LineId; className?: string }) {
   return <i aria-hidden="true" className={cn('block w-1.5 shrink-0 self-stretch rounded-full', LINE_BG[line], className)} />;
 }
+
+/**
+ * Progress drawn as a line of the map (UX10): the travelled part is solid, the rest is pale, and a stop marks where the learner is.
+ * `target` (0 to 100) adds a second stop for a goal; say what it is in the text next to the line.
+ */
+export function LineMeter({ line = 'core', value, target, label, className }: { line?: LineId; value: number; target?: number; label: string; className?: string }) {
+  const v = Math.max(0, Math.min(100, Math.round(value)));
+  return (
+    <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={v} aria-label={label} className={cn('flex h-5 min-w-0 items-center px-2', LINE_TEXT[line], className)}>
+      <div className="relative h-1.5 flex-1">
+        <i className="absolute inset-0 -mx-2 rounded-full bg-current opacity-25" />
+        <i className="motion-layer absolute inset-y-0 start-0 -ms-2 rounded-full bg-current transition-[width]" style={{ width: `calc(${v}% + var(--spacing) * 2)` }} />
+        {target !== undefined && (
+          <i className="absolute top-1/2 size-4 -translate-y-1/2 rounded-full border-3 border-current bg-s1" style={{ insetInlineStart: `calc(${target}% - var(--spacing) * 2)` }} />
+        )}
+        <i className="absolute top-1/2 size-4 -translate-y-1/2 rounded-full border-3 border-s1 bg-current shadow-1" style={{ insetInlineStart: `calc(${v}% - var(--spacing) * 2)` }} />
+      </div>
+    </div>
+  );
+}

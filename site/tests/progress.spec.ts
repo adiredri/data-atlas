@@ -74,11 +74,11 @@ test.describe('progress page', () => {
       localStorage.setItem('atlas.lessons.v1', JSON.stringify({ v: 1, beginner: false, lessons: { 'm05-l3': { reached: 4 } } }));
       localStorage.setItem('atlas.resume.v1', JSON.stringify({ lesson: 'm05-l3', lessonAt: '2026-12-15T10:00:00.000Z', problem: null, problemAt: null }));
     });
-    for (const path of ['/', '/progress']) {
+    for (const [path, name] of [['/', 'להמשיך בשיעור'], ['/progress', 'המשך לשיעור']] as const) {
       await page.goto(path);
       await ready(page);
       const card = page.getByRole('region', { name: 'המשך מאיפה שעצרת' }).or(page.locator('main'));
-      await expect(card.getByRole('link', { name: 'המשך לשיעור' }).first()).toHaveAttribute('href', '/lesson/m05-l3');
+      await expect(card.getByRole('link', { name }).first()).toHaveAttribute('href', '/lesson/m05-l3');
     }
   });
 

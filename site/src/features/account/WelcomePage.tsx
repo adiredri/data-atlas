@@ -4,15 +4,15 @@ import { useAnimatedNavigate } from "@/app/transition";
 import { BrandMark, Ltr, isInternalPath } from "@/ui";
 import { useAuth } from "@/platform/auth/store";
 import { AuthPanel, type AuthTab } from "./AuthPanel";
+import { WelcomeMap, WelcomeTracks } from "./WelcomeMap";
 import "./welcome.css";
 import { RecoveryCodeScreen } from "./RecoveryCodeScreen";
 
-const AREAS = ["מסלול לימוד", "זירת תרגול", "הפרויקט", "ראיון", "ארגון ועסקים"];
-// rounded down on purpose, so the launch page stays true as content grows (0.7.0: 271 lessons, 1,359 terms, 350 problems)
+// rounded down on purpose, so the launch page stays true as content grows (0.11.0: 559 lessons, 2,545 terms, 589 arena problems)
 const STATS = [
-  ["270+", "שיעורים"],
-  ["1,350+", "מושגים"],
-  ["350", "תרגילים"],
+  ["550+", "שיעורים"],
+  ["2,500+", "מושגים"],
+  ["580+", "תרגילים"],
 ] as const;
 
 /** Where to go after signing in: the page the visitor asked for (`?next=`), never another site and never this page. */
@@ -67,49 +67,32 @@ export function WelcomeView({
   }
 
   return (
-    <div className="grid min-h-dvh bg-fill lg:grid-cols-[minmax(0,1fr)_var(--container-auth)]">
+    <div className="grid min-h-dvh bg-map lg:grid-cols-[minmax(0,1fr)_var(--container-auth)]">
       <section
         aria-labelledby="welcome-title"
-        className="welcome-brand relative isolate hidden flex-col items-center justify-center gap-5 overflow-hidden px-10 py-12 text-center lg:flex"
+        className="welcome-brand hidden flex-col justify-between gap-8 overflow-hidden p-12 lg:flex"
       >
-        <div
-          aria-hidden="true"
-          className="welcome-dots absolute inset-0 -z-10"
-        />
-        <BrandMark className="animate-float welcome-mark size-28" />
-        <h1
-          id="welcome-title"
-          className="m-0 text-display font-extrabold leading-tight tracking-tight"
-        >
-          <Ltr>The Atlas Data</Ltr>
-        </h1>
-        <p className="m-0 max-w-md text-lg">
-          לומדים את עולם הדאטה מפרויקט אמיתי: SQL, Python, Spark, ענן, ארגון
-          וראיונות.
-        </p>
-        <ul className="m-0 mt-3 flex list-none gap-3.5 p-0">
+        <header className="grid gap-3">
+          <BrandMark className="size-16" />
+          <h1
+            id="welcome-title"
+            className="m-0 text-display leading-tight font-bold tracking-tight"
+          >
+            <Ltr>The Atlas Data</Ltr>
+          </h1>
+          <p className="m-0 max-w-lg text-lg">
+            לומדים את עולם הדאטה מפרויקט אמיתי: SQL, Python, Spark, ענן, ארגון
+            וראיונות.
+          </p>
+        </header>
+        <WelcomeMap className="min-h-0 w-full flex-1" />
+        <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-3 p-0 xl:gap-x-10">
           {STATS.map(([n, l]) => (
-            <li
-              key={l}
-              className="rounded-xl bg-on-sys/10 px-5 py-3.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] backdrop-blur-md"
-            >
-              <b className="block text-3xl font-extrabold tracking-tight">
+            <li key={l} className="flex items-baseline gap-2.5">
+              <b dir="ltr" className="text-2xl font-bold tracking-tight xl:text-3xl">
                 {n}
               </b>
-              <span className="text-sm">{l}</span>
-            </li>
-          ))}
-        </ul>
-        <ul
-          className="m-0 mt-2 flex list-none flex-wrap justify-center gap-2 p-0"
-          aria-label="תחומים"
-        >
-          {AREAS.map((a) => (
-            <li
-              key={a}
-              className="rounded-sm bg-on-sys/10 px-3.5 py-1.5 text-sm font-semibold"
-            >
-              {a}
+              <span className="text-base">{l}</span>
             </li>
           ))}
         </ul>
@@ -120,23 +103,19 @@ export function WelcomeView({
         tabIndex={-1}
         className="relative isolate flex items-center justify-center overflow-hidden px-5 py-8 safe-pb outline-none lg:px-10"
       >
-        <div aria-hidden="true" className="welcome-aurora">
-          <i />
-          <i />
-          <i />
-        </div>
+        <WelcomeTracks />
         <div className="grid w-full max-w-xl gap-6">
           <header className="grid justify-items-center gap-1.5 text-center lg:hidden">
-            <BrandMark className="animate-float size-16" />
+            <BrandMark className="size-16" />
             <p className="m-0 mt-2 text-base text-t2">ברוכים הבאים</p>
-            <h1 className="m-0 text-3xl font-extrabold tracking-tight text-t1">
+            <h1 className="m-0 text-3xl font-bold tracking-tight text-t1">
               <Ltr>The Atlas Data</Ltr>
             </h1>
             <p className="m-0 max-w-xs text-sm text-t2">
               לומדים את עולם הדאטה, צעד אחר צעד, מהפרויקט האמיתי.
             </p>
           </header>
-          <div className="lg:rounded-2xl lg:bg-s1 lg:p-8 lg:shadow-3">
+          <div className="rounded-2xl border border-bd bg-s1 p-4 lg:p-8">
             <header className="mb-5 hidden gap-1 text-center lg:grid">
               <h2 className="m-0 text-2xl font-bold text-t1">
                 {tab === "login" ? "התחברות" : "פותחים חשבון"}

@@ -1,17 +1,16 @@
+import { Station } from '@/ui/Station';
 import { useState, type ReactNode } from 'react';
 import { ArrowLeft, BookOpen, ChevronLeft, Clock, History, LayoutGrid, ListChecks, Network, Server, Flag } from 'lucide-react';
 import { AppLink, IsoNode, Ltr, ProgressRing, SegmentedControl } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { CardRow, IconCard, StatCard } from '@/ui/IconCard';
-import { NavTile, type Tone } from '@/ui/shell/Nav';
+import { NavTile } from '@/ui/shell/Nav';
 import { Box, HubPage, layerMark, seenHubPages } from './HubFrame';
 import { LAYERS } from './lib';
 import type { HubData } from './types';
 
 /** The short name of each reading guide for the switch on top of "where to start". */
 const GUIDE_NAME: Record<string, string> = { 'analyst-hour': 'אנליסט BI', engineer: 'מהנדס נתונים', architect: 'ארכיטקט' };
-const STEP_TONES: Tone[] = ['orange', 'purple', 'blue', 'yellow', 'teal'];
-
 function Stack({ children }: { children: ReactNode }) {
   return <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">{children}</div>;
 }
@@ -26,11 +25,11 @@ function WhereToStart({ d }: { d: HubData }) {
         <SegmentedControl label="למי המדריך מיועד" value={g.id} onValueChange={setPick} items={d.guides.map((x) => ({ value: x.id, label: GUIDE_NAME[x.id] ?? x.title }))} />
       )}
       <p className="m-0 text-sm text-t2"><b className="text-t1"><IsoNode>{g.title}</IsoNode></b> · <IsoNode>{g.audience}</IsoNode></p>
-      <ol className="m-0 grid list-none gap-1.5 p-0">
+      <ol className="m-0 grid list-none p-0">
         {g.steps.map((s, i) => (
           <li key={s.to}>
-            <AppLink to={s.to} className="flex min-h-ctl items-center gap-3 rounded-md border border-bd bg-s1 px-2.5 py-1.5 text-sm font-semibold text-t1 no-underline transition-colors hover:bg-fill-2">
-              <NavTile tone={STEP_TONES[i % STEP_TONES.length] ?? 'blue'} className="size-7 rounded-sm text-xs font-bold tabular-nums"><span aria-hidden="true">{i + 1}</span></NavTile>
+            <AppLink to={s.to} className="flex min-h-11 items-center gap-3 rounded-md px-1.5 text-base font-semibold text-t1 no-underline transition-colors hover:bg-fill-2">
+              <Station state="open" n={i + 1} first={i === 0} last={i === g.steps.length - 1} />
               <span className="min-w-0 flex-1"><IsoNode>{s.label}</IsoNode></span>
               <ChevronLeft aria-hidden="true" className="size-4 shrink-0 text-t3" />
             </AppLink>
@@ -121,7 +120,7 @@ function Dashboard({ d }: { d: HubData }) {
         <Box title="לוח זמנים יומי" icon={<Clock />} actions={<AppLink to="/hub/day" className="text-sm font-semibold no-underline">יום בחיי הצינור</AppLink>}>
           <CardRow min="9rem">
             {scheduled.map((j) => (
-              <IconCard key={j.id} to={`/hub/job/${j.id}`} tone="indigo" icon={<ListChecks />} title={<b dir="ltr" className="text-xl tabular-nums">{j.schedule?.time}</b>}>
+              <IconCard key={j.id} to={`/hub/job/${j.id}`} icon={<ListChecks />} title={<b dir="ltr" className="text-xl tabular-nums">{j.schedule?.time}</b>}>
                 <span className="line-clamp-3"><IsoNode>{j.summary ?? j.description}</IsoNode></span>
               </IconCard>
             ))}

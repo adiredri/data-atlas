@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
-import { Briefcase, Cloud, CloudOff, Database, Download, IdCard, KeyRound, Keyboard, Link2, Lock, LogOut, Palette, Pencil, Settings, ShieldCheck, Target, Trophy, UserRound, type LucideIcon } from 'lucide-react';
+import { BookOpen, Briefcase, Cloud, CloudOff, Database, Download, IdCard, KeyRound, Keyboard, Link2, Lock, LogOut, Palette, Pencil, Settings, ShieldCheck, Star, Target, Trophy, UserRound, Zap, type LucideIcon } from 'lucide-react';
 import { AppLink, Button, Callout, EmptyState, Ltr, Page, PhoneNavBar, Rule, Skeleton, StatTile, UserText, cn, useToast } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
-import { FlowGrid, Panel, WindowPane } from '@/ui/Panel';
-import { CardRow, StatCard } from '@/ui/IconCard';
+import { Panel, WindowPane } from '@/ui/Panel';
+import { CardRow, StatStrip } from '@/ui/IconCard';
 import { Chip } from '@/ui/Chip';
 import { refreshProfile, logout, useAuth } from '@/platform/auth/store';
 import { supabase } from '@/platform/client';
@@ -354,13 +354,16 @@ export default function AccountPage() {
         </div>
       </Panel>
       <div className="cq mt-4 grid gap-4">
-        <CardRow cols={4} label="סיכום התקדמות" className="max-sm:!grid-cols-2">
-          <StatCard value={summary?.lessons_completed ?? 0} label="שיעורים" />
-          <StatCard value={summary?.problems_solved ?? 0} label="תרגילים נפתרו" />
-          <StatCard value={summary?.streak_current ?? 0} label="ימים ברצף" hint={summary ? `שיא: ${summary.streak_best}` : undefined} />
-          <StatCard value={(summary?.points_total ?? 0).toLocaleString('he-IL')} label="נקודות" />
-        </CardRow>
-        <FlowGrid min="17rem">
+        <StatStrip
+          label="סיכום התקדמות"
+          items={[
+            { icon: <BookOpen />, value: summary?.lessons_completed ?? 0, label: 'שיעורים' },
+            { icon: <Target />, value: summary?.problems_solved ?? 0, label: 'תרגילים נפתרו' },
+            { icon: <Zap />, value: summary?.streak_current ?? 0, label: summary?.streak_best ? `ימים ברצף, שיא ${summary.streak_best}` : 'ימים ברצף' },
+            { icon: <Star />, value: (summary?.points_total ?? 0).toLocaleString('he-IL'), label: 'נקודות' },
+          ]}
+        />
+        <CardRow cols={3} min="14rem">
           <Panel title="המטרה שלי" icon={<Target />}>
             <p className="m-0 text-sm">
               {draft?.details.role_target ? (
@@ -392,6 +395,7 @@ export default function AccountPage() {
             )}
           </Panel>
           <Panel title="פרטים" icon={<UserRound />}>
+            {!draft?.city && !draft?.country && !draft?.details.company && <p className="m-0 text-sm text-t2">עוד לא מילאת פרטים. אפשר להוסיף למטה.</p>}
             <dl className="m-0 grid gap-1.5 text-sm">
               {[
                 ['עיר', draft?.city],
@@ -409,7 +413,7 @@ export default function AccountPage() {
                 ))}
             </dl>
           </Panel>
-        </FlowGrid>
+        </CardRow>
       </div>
     </div>
   );

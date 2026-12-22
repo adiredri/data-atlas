@@ -1,36 +1,27 @@
-import { BarChart3, Layers, Server, ShieldCheck, Star, Zap, TriangleAlert, RefreshCw } from 'lucide-react';
+import { RefreshCw, TriangleAlert } from 'lucide-react';
 import { AppLink, IsoNode, Ltr } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
-import { NavTile, type Tone } from '@/ui/shell/Nav';
+import { Station } from '@/ui/Station';
 import { Box } from './HubFrame';
 import type { HubData } from './types';
 
-const LOOK: Array<{ icon: React.ReactNode; tone: Tone }> = [
-  { icon: <Server />, tone: 'navy' },
-  { icon: <Zap />, tone: 'yellow' },
-  { icon: <Layers />, tone: 'orange' },
-  { icon: <Layers />, tone: 'indigo' },
-  { icon: <Star />, tone: 'yellow' },
-  { icon: <ShieldCheck />, tone: 'purple' },
-  { icon: <BarChart3 />, tone: 'blue' },
-];
 
 /** One evening of the pipeline, step by step, and what happens when a step fails (part of the hub's story page). */
 export function DayBody({ d }: { d: HubData }) {
   return (
     <>
-      <ol aria-label="שלבי הערב" className="m-0 grid list-none gap-1.5 p-0">
+      <ol aria-label="שלבי הערב" className="m-0 grid list-none rounded-xl border border-bd bg-s1 px-3 py-1.5">
         {d.day.map((s, i) => {
-          const look = LOOK[i % LOOK.length]!;
           return (
             <li
               key={`${s.job}-${s.task}-${i}`}
-              className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-bd bg-s1 px-3 py-2 shadow-1"
+              className="flex items-stretch gap-3"
             >
+              <Station state="open" first={i === 0} last={i === d.day.length - 1} />
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
               <b className="w-14 shrink-0 text-sm tabular-nums [direction:ltr] rtl:text-end">
                 <IsoNode>{s.time}</IsoNode>
               </b>
-              <NavTile tone={look.tone} className="size-8 rounded-sm [&_svg]:size-4">{look.icon}</NavTile>
               <h3 className="m-0 min-w-0 flex-1 basis-48 text-base font-semibold leading-snug lg:w-56 lg:flex-none lg:basis-auto">
                 <IsoNode>{s.title}</IsoNode>
               </h3>
@@ -43,6 +34,7 @@ export function DayBody({ d }: { d: HubData }) {
               >
                 <Ltr mono>{s.task}</Ltr>
               </AppLink>
+              </div>
             </li>
           );
         })}

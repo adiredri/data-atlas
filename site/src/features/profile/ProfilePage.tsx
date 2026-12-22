@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BookOpen, Cloud, CloudOff, Flame, Landmark, MapPin, Medal, Pencil, Rocket, Settings, Sparkles, Star, Target, Trophy, UserRound, Zap, type LucideIcon } from 'lucide-react';
 import { AppLink, Button, EmptyState, Ltr, NavTile, Page, PhoneNavBar, Skeleton, UserText, cn, useDevice, type NavTone } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
-import { CardRow } from '@/ui/IconCard';
+import { StatStrip } from '@/ui/IconCard';
 import { Chip } from '@/ui/Chip';
 import { Modal } from '@/ui/Modal';
 import { Panel, PagePane } from '@/ui/Panel';
@@ -56,18 +56,6 @@ function badgesOf(s: ProgressSummary | null): Badge[] {
   if ((s?.streak_best ?? 0) >= 7) out.push({ label: 'שבוע ברצף', icon: Flame, tone: 'orange' });
   if ((s?.points_total ?? 0) >= 1000) out.push({ label: 'אלף נקודות', icon: Star, tone: 'yellow' });
   return out;
-}
-
-function ColourStat({ icon: Icon, tone, value, label }: { icon: LucideIcon; tone: NavTone; value: string | number; label: string }) {
-  return (
-    <div className="grid h-full content-center justify-items-center gap-2 rounded-lg border border-bd bg-s1 p-4 text-center shadow-1">
-      <NavTile tone={tone} className="size-10 rounded-md [&_svg]:size-5">
-        <Icon aria-hidden="true" />
-      </NavTile>
-      <Ltr className="block text-2xl font-semibold leading-none tabular-nums">{value}</Ltr>
-      <span className="text-sm leading-snug text-t2">{label}</span>
-    </div>
-  );
 }
 
 export default function ProfilePage() {
@@ -171,12 +159,15 @@ export default function ProfilePage() {
         </div>
       </header>
 
-      <CardRow cols={4} min="9rem" label="סיכום התקדמות">
-        <ColourStat icon={BookOpen} tone="blue" value={s?.lessons_completed ?? 0} label="שיעורים" />
-        <ColourStat icon={Target} tone="red" value={s?.problems_solved ?? 0} label="תרגילים נפתרו" />
-        <ColourStat icon={Zap} tone="orange" value={s?.streak_current ?? 0} label="ימים ברצף" />
-        <ColourStat icon={Star} tone="yellow" value={(s?.points_total ?? 0).toLocaleString('he-IL')} label="נקודות" />
-      </CardRow>
+      <StatStrip
+        label="סיכום התקדמות"
+        items={[
+          { icon: <BookOpen />, value: s?.lessons_completed ?? 0, label: 'שיעורים' },
+          { icon: <Target />, value: s?.problems_solved ?? 0, label: 'תרגילים נפתרו' },
+          { icon: <Zap />, value: s?.streak_current ?? 0, label: 'ימים ברצף' },
+          { icon: <Star />, value: (s?.points_total ?? 0).toLocaleString('he-IL'), label: 'נקודות' },
+        ]}
+      />
 
       {!o ? (
         <Skeleton className="h-40" />

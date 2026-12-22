@@ -96,7 +96,7 @@ export function FilterSheet({ open, onOpenChange, filters, set, reset, count, to
         <button
           type="button"
           onClick={() => onOpenChange(false)}
-          className="motion-spring hover-lift h-touch w-full rounded-full border-0 bg-pri text-base font-semibold text-on-pri shadow-brand hover:bg-pri-2"
+          className="motion-spring hover-lift h-touch w-full rounded-lg border-0 bg-pri text-base font-semibold text-on-pri shadow-brand hover:bg-pri-2"
         >
           הצגת {count} תרגילים
         </button>

@@ -20,21 +20,20 @@ export const ENGLISH_PARTS = [
 /** `onEnglish`: on the English page the children scroll to their section; elsewhere they are links into it. */
 function orgItems(onEnglish: boolean): SideItem[] {
   return [
-    { id: 'chart', to: '/org', label: 'מבנה ארגוני', icon: <Network />, tone: 'purple' },
-    { id: 'roles', to: '/org/roles', label: 'תפקידים', icon: <UserRound />, tone: 'blue' },
-    { id: 'meetings', to: '/org/meetings', label: 'ישיבות', icon: <CalendarRange />, tone: 'green' },
-    { id: 'documents', to: '/org/documents', label: 'מסמכים', icon: <FileText />, tone: 'navy' },
-    { id: 'templates', to: '/org/templates', label: 'תבניות', icon: <ClipboardList />, tone: 'orange' },
-    { id: 'journey', to: '/org/journey', label: 'מסע של בקשה', icon: <Route />, tone: 'teal' },
-    { id: 'jobs', to: '/path/m17', label: 'קריירה ומשרות', icon: <Briefcase />, tone: 'indigo' },
+    { id: 'chart', to: '/org', label: 'מבנה ארגוני', icon: <Network /> },
+    { id: 'roles', to: '/org/roles', label: 'תפקידים', icon: <UserRound /> },
+    { id: 'meetings', to: '/org/meetings', label: 'ישיבות', icon: <CalendarRange /> },
+    { id: 'documents', to: '/org/documents', label: 'מסמכים', icon: <FileText /> },
+    { id: 'templates', to: '/org/templates', label: 'תבניות', icon: <ClipboardList /> },
+    { id: 'journey', to: '/org/journey', label: 'מסע של בקשה', icon: <Route /> },
+    { id: 'jobs', to: '/path/m17', label: 'קריירה ומשרות', icon: <Briefcase /> },
     {
       id: 'english',
       label: 'אנגלית עסקית',
       icon: <Languages />,
-      tone: 'pink',
       children: ENGLISH_PARTS.map((p) => ({ id: p.id, label: p.label, ...(onEnglish ? {} : { to: `/org/english#${p.id}` }) })),
     },
-    { id: 'en-level', label: 'מבחן רמה', icon: <ClipboardCheck />, tone: 'blue', ...(onEnglish ? {} : { to: '/org/english#en-level' }) },
+    { id: 'en-level', label: 'מבחן רמה', icon: <ClipboardCheck />, ...(onEnglish ? {} : { to: '/org/english#en-level' }) },
   ];
 }
 

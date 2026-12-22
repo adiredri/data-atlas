@@ -1,13 +1,12 @@
+import { Station } from '@/ui/Station';
 import { CalendarClock, CircleCheck, Clock, Flag, Mic, Server } from 'lucide-react';
 import { AppLink, IsoNode, Ltr } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { CardRow, StatCard } from '@/ui/IconCard';
-import { NavTile, type Tone } from '@/ui/shell/Nav';
 import { Box, CodeLink, TableChipLink } from './HubFrame';
 import type { HubData } from './types';
 import { tableIndex } from './lib';
 
-const STEP_TONES: Tone[] = ['orange', 'purple', 'blue', 'yellow', 'teal', 'green', 'indigo', 'pink', 'red'];
 const RULE_ICONS = [<CalendarClock key="a" />, <CircleCheck key="b" />, <Server key="c" />, <Clock key="d" />];
 
 /** The story of one commission, as boxes (part of the hub's story page). */
@@ -24,7 +23,7 @@ export function StoryBody({ d }: { d: HubData }) {
 
       <CardRow min="9rem" label="ארבעה כללים עסקיים">
         {d.story.rules.map((r, i) => (
-          <StatCard key={r.label} value={<span className="whitespace-nowrap">{r.value}</span>} label={r.label} hint={r.text} icon={RULE_ICONS[i % RULE_ICONS.length]} />
+          <StatCard key={r.label} value={<span className="whitespace-nowrap">{r.value.replace(/-(?=\d)/g, '\u200e-')}</span>} label={r.label} hint={r.text} icon={RULE_ICONS[i % RULE_ICONS.length]} />
         ))}
       </CardRow>
       {d.story.code && (
@@ -38,7 +37,7 @@ export function StoryBody({ d }: { d: HubData }) {
           {d.story.steps.map((s, i) => (
             <article key={s.id} className="grid min-w-0 content-start gap-1.5 rounded-md border border-bd p-3">
               <div className="flex items-center gap-2">
-                <NavTile tone={STEP_TONES[i % STEP_TONES.length] ?? 'blue'} className="size-7 rounded-sm text-xs font-bold tabular-nums"><span aria-hidden="true">{i + 1}</span></NavTile>
+                <Station state="open" n={i + 1} bare />
                 <h3 className="m-0 min-w-0 text-base font-semibold">
                   <IsoNode>{s.title}</IsoNode>
                 </h3>

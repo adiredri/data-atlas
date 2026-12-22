@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { BookOpen, Check, Clock, Flame, Plus, Target, Trash2, Users } from 'lucide-react';
-import { AppLink, Badge, Button, EmptyState, IconButton, IsoNode, NavTile, SkeletonBlock, useToast } from '@/ui';
+import { AppLink, Badge, Button, EmptyState, IconButton, IsoNode, SkeletonBlock, useToast } from '@/ui';
 import { CardRow } from '@/ui/IconCard';
+import { LineMeter } from '@/ui/MapPanel';
 import { FilterSelect } from '@/features/arena/FilterSelect';
 import { effectiveStreak, lastWeeks } from '@/features/progress/lib/summary';
 import { Panel as Card } from '@/ui/Panel';
@@ -53,17 +54,19 @@ function MyWeek({ me }: { me: string }) {
   const goalMin = q.value.details?.weekly_goal_minutes ?? 90;
   const goalLessons = q.value.details?.weekly_goal_lessons ?? 3;
   const cards = [
-    { id: 'min', icon: <Clock />, tone: 'orange' as const, title: `${goalMin} דקות לימוד השבוע`, done: minutes, goal: goalMin, unit: 'דקות' },
-    { id: 'les', icon: <BookOpen />, tone: 'blue' as const, title: `${goalLessons} שיעורים השבוע`, done: lessons, goal: goalLessons, unit: 'שיעורים' },
-    { id: 'str', icon: <Flame />, tone: 'red' as const, title: 'רצף של 7 ימים', done: streak, goal: 7, unit: 'ימים' },
+    { id: 'min', icon: <Clock />, title: `${goalMin} דקות לימוד השבוע`, done: minutes, goal: goalMin, unit: 'דקות' },
+    { id: 'les', icon: <BookOpen />, title: `${goalLessons} שיעורים השבוע`, done: lessons, goal: goalLessons, unit: 'שיעורים' },
+    { id: 'str', icon: <Flame />, title: 'רצף של 7 ימים', done: streak, goal: 7, unit: 'ימים' },
   ];
   return (
     <CardRow cols={3} min="14rem" label="היעדים שלי השבוע">
       {cards.map((c) => (
         <div key={c.id} className="flex h-full min-w-0 flex-col gap-2 rounded-lg border border-bd bg-s1 p-4 shadow-1">
-          <NavTile tone={c.tone} className="size-8 rounded-md [&_svg]:size-4.5">{c.icon}</NavTile>
-          <b className="text-base text-t1">{c.title}</b>
-          <MiniBar value={c.goal > 0 ? (c.done / c.goal) * 100 : 0} tone={c.tone} />
+          <b className="flex items-center gap-2 text-base text-t1 [&_svg]:size-4.5 [&_svg]:shrink-0 [&_svg]:text-t2">
+            {c.icon}
+            {c.title}
+          </b>
+          <LineMeter value={c.goal > 0 ? (c.done / c.goal) * 100 : 0} label={c.title} />
           <span className="text-sm text-t2">
             <span className="tabular-nums">{c.done}</span> מתוך <span className="tabular-nums">{c.goal}</span> {c.unit}
           </span>

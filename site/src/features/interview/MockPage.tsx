@@ -218,7 +218,6 @@ export default function MockPage() {
     // the setup on a desktop (round 8, T3): the interviewer, the three stages as equal cards, and the past interviews
     const startRun = () => update({ roleId, seed: Date.now() % 1_000_000, weak: weakSkills, startedAt: new Date().toISOString(), i: 0, scores: {} });
     const STAGE_ICONS = [<Flame key="f" />, <Code2 key="c" />, <Server key="s" />];
-    const stageTones = ['orange', 'blue', 'indigo'] as const;
     body = (
       <>
         <PaneHeader
@@ -234,7 +233,7 @@ export default function MockPage() {
           preview && (
             <CardRow cols={Math.min(Math.max(preview.stages.length, 1), 4)} label="שלבי הראיון">
               {preview.stages.map((st, i) => (
-                <IconCard key={st.id} icon={STAGE_ICONS[i % 3]} tone={stageTones[i % 3]!} title={`${st.title} · ${st.minutes} דק׳`}>
+                <IconCard key={st.id} icon={STAGE_ICONS[i % 3]} title={`${st.title} · ${st.minutes} דק׳`}>
                   {st.questions.length} שאלות
                 </IconCard>
               ))}
