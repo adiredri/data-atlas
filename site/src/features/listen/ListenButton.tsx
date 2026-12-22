@@ -3,7 +3,7 @@ import { Pause, Play, SkipForward, Volume2 } from 'lucide-react';
 import { canPronounce, pickVoice, useVoices } from '@/features/library/pronounce';
 import { content } from '@/features/lesson/content';
 import type { Lesson } from '@/features/lesson/types';
-import { BarButton, Button, SegmentedControl, Sheet, usePhone } from '@/ui';
+import { Button, SegmentedControl, Sheet, usePhone } from '@/ui';
 import { Player, SPEEDS } from './player';
 import { lessonPieces } from './text';
 
@@ -30,7 +30,7 @@ function Controls({ lesson, player }: { lesson: Lesson; player: Player }) {
   );
 }
 
-function Listen({ lessonId }: { lessonId: string }) {
+function Listen({ lessonId, part }: { lessonId: string; part: number }) {
   const [open, setOpen] = useState(false);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   useEffect(() => {
@@ -49,9 +49,18 @@ function Listen({ lessonId }: { lessonId: string }) {
   if (!lesson || !player) return null;
   return (
     <>
-      <BarButton label="האזנה לשיעור" onClick={() => setOpen(true)}>
-        <Volume2 aria-hidden="true" />
-      </BarButton>
+      <Button
+        variant="outline"
+        size="sm"
+        className="hit-area relative"
+        icon={<Volume2 className="size-4" aria-hidden="true" />}
+        onClick={() => {
+          player.startAt(part - 1);
+          setOpen(true);
+        }}
+      >
+        האזנה לשיעור
+      </Button>
       <Sheet open={open} onOpenChange={setOpen} title="האזנה לשיעור" fit>
         <Controls lesson={lesson} player={player} />
       </Sheet>
@@ -59,10 +68,10 @@ function Listen({ lessonId }: { lessonId: string }) {
   );
 }
 
-/** The listen button of a lesson's top bar, on a phone that has a Hebrew voice. Elsewhere it draws nothing. */
-export default function ListenButton({ lessonId }: { lessonId: string }) {
+/** The listen button of a lesson, on a phone that has a Hebrew voice. Elsewhere it draws nothing. */
+export default function ListenButton({ lessonId, part = 1 }: { lessonId: string; /** the open part, 1 and up: a new reading starts there */ part?: number }) {
   const phone = usePhone();
   const voices = useVoices();
   if (!phone || !canPronounce() || !pickVoice(voices, 'he')) return null;
-  return <Listen key={lessonId} lessonId={lessonId} />;
+  return <Listen key={lessonId} lessonId={lessonId} part={part} />;
 }

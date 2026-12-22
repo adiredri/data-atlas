@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, List, NotebookPen, Type } from 'lucide-react';
 import { AppLink, BarButton, Button, Chip, IsoNode, Ltr, PhoneActionBar, PhoneNavBar, SegmentedControl, Sheet, cn } from '@/ui';
 import { Station as StationMark } from '@/ui/Station';
@@ -14,6 +14,8 @@ import { lineOfModule } from '../trackMap';
 import type { Lesson, LessonIndexEntry } from '../types';
 import { placeOf, savePlace } from './place';
 import { LinkRow, ROW } from './rows';
+
+const ListenButton = lazy(() => import('@/features/listen/ListenButton'));
 
 const SCALE_LABEL: Record<TextScale, string> = { 100: 'רגיל', 115: 'גדול', 130: 'גדול מאוד', 150: 'ענק' };
 
@@ -110,7 +112,7 @@ export function LessonPhone({ lesson, part, onPart, body, stage, completed, begi
         }
       />
 
-      <p className="m-0 flex flex-wrap items-center gap-2 text-xs text-t2">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-t2">
         <span>
           {stage ? `שלב ${stage} · ` : ''}
           {lesson.minutes} דק׳ · רמה {lesson.level}
@@ -121,7 +123,13 @@ export function LessonPhone({ lesson, part, onPart, body, stage, completed, begi
             הושלם
           </Chip>
         )}
-      </p>
+        {/* on the page, not in a sheet: the reading goes on while the page is used */}
+        <span className="ms-auto">
+          <Suspense fallback={null}>
+            <ListenButton lessonId={lesson.id} part={part} />
+          </Suspense>
+        </span>
+      </div>
       {part === 1 && (
         <>
           <p className="m-0 text-end text-sm text-t2" dir="ltr" lang="en">
@@ -227,7 +235,6 @@ export function LessonPhone({ lesson, part, onPart, body, stage, completed, begi
             <b>רמת הסבר</b>
             {levelSwitch}
           </div>
-          {/* P6 adds the "listen" button here: a lazy features/listen/ListenButton with lessonId={lesson.id} */}
           <div className="flex flex-wrap gap-2">
             <DoneToggle lessonId={lesson.id} title={lesson.title_he} completed={completed} />
             <Button

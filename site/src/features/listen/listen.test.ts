@@ -36,6 +36,9 @@ describe('player', () => {
       { text: 'b', lang: 'en', part: 0 },
       { text: 'c', lang: 'en', part: 1 },
     ]);
+    player.startAt(1);
+    expect(player.get().at).toBe(2);
+    player.startAt(0);
     player.play();
     said.at(-1)!.onend!();
     player.pause();

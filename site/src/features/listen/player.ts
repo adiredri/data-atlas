@@ -51,6 +51,12 @@ export class Player {
 
   play = () => this.say(this.state.at);
 
+  /** Moves to the start of a part, unless a reading is going on or it is already inside that part. */
+  startAt = (part: number) => {
+    if (this.state.playing || this.pieces[this.state.at]?.part === part) return;
+    this.set({ at: Math.max(0, this.pieces.findIndex((p) => p.part === part)) });
+  };
+
   pause = () => {
     this.turn++;
     window.speechSynthesis.cancel();

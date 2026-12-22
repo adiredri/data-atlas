@@ -1,5 +1,5 @@
 import { useBarTitle } from '@/app/barTitle';
-import { lazy, Suspense, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import { BookX, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
@@ -47,8 +47,6 @@ import { GitLessonWidget } from './widgets/GitLessonWidget';
 import { CloudLessonWidget } from './widgets/CloudLessonWidget';
 import { TerminalLessonWidget } from './widgets/TerminalLessonWidget';
 import type { Lesson } from './types';
-
-const ListenButton = lazy(() => import('@/features/listen/ListenButton'));
 
 /** Which part of the lesson is open: `?part=` takes a number (1..N) or a section id such as `quiz`; without it the lesson opens where the learner stopped. */
 function usePart(lesson: Lesson, started: number): [number, (n: number) => void] {
@@ -465,14 +463,9 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
         backLabel="חזרה לפרק"
         title={<IsoNode>{shortTitle(lesson.title_he)}</IsoNode>}
         end={
-          <div className="contents phone:flex phone:items-center phone:gap-1">
-            <span className="text-sm font-semibold tabular-nums text-t2 phone:has-[+button]:hidden" aria-hidden="true">
-              {part}/{lesson.sections.length}
-            </span>
-            <Suspense fallback={null}>
-              <ListenButton lessonId={lesson.id} />
-            </Suspense>
-          </div>
+          <span className="text-sm font-semibold tabular-nums text-t2" aria-hidden="true">
+            {part}/{lesson.sections.length}
+          </span>
         }
         below={<SectionStrip parts={lesson.sections} part={part} line={line} onGo={setPart} />}
       />
