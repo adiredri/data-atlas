@@ -1,5 +1,6 @@
 import type { GitCheck } from '@/engines/git/check';
 import type { CloudCheck } from '@/engines/cloud/grade';
+import type { TerminalSetup } from '@/engines/terminal/types';
 import type { CloudKind, CloudSetup } from '@/engines/cloud/types';
 import type { Cell, CheckSpec, CompareOptions, DatasetSpec, Diagnostic, DiagnosticWhen, SqlEngineKind } from '@/engines';
 
@@ -46,6 +47,9 @@ export interface RawProblem {
   /** github: same idea on top of the git engine; `github_setup` may use `@repo commissions` and `@actor <user>` */
   github_setup?: string;
   github_checks?: GitCheck[];
+  /** terminal: the starting filesystem of the mini-terminal and the checks on the files and output it ends with */
+  terminal_setup?: TerminalSetup;
+  terminal_checks?: GitCheck[];
   hints: string[];
   solution: string;
   expected?: { columns: string[]; rows: Cell[][]; compare?: string; tolerance?: number };
@@ -164,7 +168,7 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
   if (!(raw.lang in LANG_LABEL)) throw new Error(`${raw.id}: unsupported lang`);
   if (raw.lang !== 'git' && raw.lang !== 'cloud' && !raw.expected) throw new Error(`${raw.id}: missing expected result`);
   const github = raw.lang === 'git' && !!raw.github_checks;
-  const rawChecks = github ? raw.github_checks : raw.git_checks;
+  const rawChecks = github ? raw.github_checks : raw.git_checks ?? raw.terminal_checks;
   if (raw.lang === 'git' && (!rawChecks || rawChecks.length === 0)) throw new Error(`${raw.id}: a git problem needs git_checks (or github_checks)`);
   const datasetName = raw.dataset ?? raw.setup?.dataset ?? null;
   const inlineRaw = raw.inline_dataset ?? (raw.setup?.tables ? { tables: raw.setup.tables } : null);

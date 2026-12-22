@@ -1,0 +1,35 @@
+id: linux
+en: Linux
+he: לינוקס
+kind: tool
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- Linux
+- לינוקס
+- GNU/Linux
+- kernel
+- ליבה
+short: מערכת הפעלה בקוד פתוח שמריצה את רוב השרתים, מכונות הענן והמכולות בעולם. כמעט כל כלי דאטה (Spark,
+  Airflow, Docker) נבנה כך שירוץ עליה קודם, ורק אחר כך על Windows או macOS.
+long: null
+lessons:
+- m58-l1
+see:
+- bash
+- command-line
+- file-system
+- docker
+- virtual-machine
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (מהנדס DevOps) פתח בסטנד-אפ היומי את ה-job שנכשל אמש ב-GitHub Actions וראה ש-runner
+  של `ubuntu-latest` מריץ אותו, בעוד **מתן ברק** (מהנדס דאטה) כתב את הסקריפט על מחשב Windows. כשהפקודה
+  `chmod` ו-`grep` התנהגו אחרת ממה שצפה, הם הסכימו לבדוק כל סקריפט חדש גם על Linux לפני מיזוג.'
+example_cast:
+- daniel-ofer
+- matan-barak

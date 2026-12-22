@@ -256,6 +256,40 @@
         }
       }
     },
+    "terminal_setup": {
+      "description": "terminal: the starting state of the mini-terminal (module m58). `cwd`, `env`, `dirs`, `files` (path to content, or {content, mode}) and `links` (path to target). Paths are relative to the learner's home (/home/learner) unless absolute. See course/AUTHORING-terminal.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cwd": { "type": "string" },
+        "user": { "type": "string" },
+        "env": { "type": "object", "additionalProperties": { "type": "string" } },
+        "dirs": { "type": "array", "items": { "type": "string" } },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "object", "additionalProperties": false, "properties": { "content": { "type": "string" }, "mode": { "type": ["string", "integer"] } } }
+            ]
+          }
+        },
+        "links": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "terminal_checks": {
+      "description": "terminal: checks on the filesystem and the output the learner ends up with (all must pass). They look at files, modes, links, the working directory, variables, what a command printed and which tools were used, never at the exact commands. See course/AUTHORING-terminal.md for every type.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["file", "dir", "link", "mode", "cwd", "env", "output", "status", "used", "not_used"] },
+          "hint_he": { "$ref": "common.schema.json#/$defs/hebrewText" }
+        }
+      }
+    },
     "github_setup": {
       "description": "github: like git_setup, on top of the simulated GitHub. `@repo commissions` builds the standard project (origin with CI workflow, a clone for the learner); `@actor <user> <cmd>` runs one command as another GitHub user; `gh sim ...` sets protection, roles, environments and teams. See course/AUTHORING-github.md.",
       "type": "string"
@@ -508,8 +542,9 @@
       },
       "then": {
         "oneOf": [
-          { "required": ["git_setup", "git_checks"], "not": { "anyOf": [{ "required": ["github_setup"] }, { "required": ["github_checks"] }] } },
-          { "required": ["github_setup", "github_checks"], "not": { "anyOf": [{ "required": ["git_setup"] }, { "required": ["git_checks"] }] } }
+          { "required": ["git_setup", "git_checks"], "not": { "anyOf": [{ "required": ["github_setup"] }, { "required": ["github_checks"] }, { "required": ["terminal_setup"] }, { "required": ["terminal_checks"] }] } },
+          { "required": ["github_setup", "github_checks"], "not": { "anyOf": [{ "required": ["git_setup"] }, { "required": ["git_checks"] }, { "required": ["terminal_setup"] }, { "required": ["terminal_checks"] }] } },
+          { "required": ["terminal_setup", "terminal_checks"], "not": { "anyOf": [{ "required": ["git_setup"] }, { "required": ["git_checks"] }, { "required": ["github_setup"] }, { "required": ["github_checks"] }] } }
         ]
       }
     },

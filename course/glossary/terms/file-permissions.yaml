@@ -1,0 +1,36 @@
+id: file-permissions
+en: File permissions
+he: הרשאות קבצים
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- permissions
+- הרשאות
+- rwx
+- octal
+- umask
+- mode
+short: שלוש קבוצות (בעלים, קבוצה, כולם) ושלוש פעולות (קריאה r, כתיבה w, הרצה x) לכל קובץ ותיקייה, כמו
+  `-rw-r--r--` או `644`. בתיקייה x פירושו "מותר להיכנס".
+long: null
+lessons:
+- m58-l1
+see:
+- least-privilege
+- secrets-management
+- chmod
+- ssh-key
+- file-system
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: בבדיקת האבטחה הרבעונית **עדי וקנין** (מהנדס אבטחה) מצא בשרת הבנייה קובץ הגדרות עם הרשאות `644`,
+  כך שכל משתמש במכונה יכול לקרוא את הטוקן שבתוכו. **איתן קורן** (מהנדס פלטפורמה) הוריד אותו ל-`600`, וב-design
+  review נקבע שסקריפט שנוגע בסודות יבדוק את ההרשאות לפני שהוא קורא אותם.
+example_cast:
+- adi-vaknin
+- eitan-koren

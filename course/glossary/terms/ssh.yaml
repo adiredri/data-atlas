@@ -1,0 +1,34 @@
+id: ssh
+en: SSH
+he: SSH
+kind: tool
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- SSH
+- Secure Shell
+- ssh
+- התחברות מרוחקת
+short: פרוטוקול מוצפן להתחברות למכונה מרוחקת ולהרצת פקודות עליה, בדרך כלל בפורט 22. מזהים עם זוג מפתחות
+  (פרטי אצלך, ציבורי בשרת) ולא עם סיסמה.
+long: null
+lessons:
+- m58-l7
+see:
+- ssh-key
+- ssh-tunnel
+- bastion-host
+- port-number
+- file-permissions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) ביטל ב-VM של הבנייה כניסה עם סיסמה ופתח SSH רק עם מפתח `ed25519`
+  לכל מהנדס עם גישה. אחרי **סקירת התכנון** עם **עדי וקנין** (מהנדס אבטחה) הוסכם שהמפתחות יוחלפו כל רבעון,
+  וגם שהמפתח הפרטי נשאר רק על המחשב של מי שהוא רשום עליו.'
+example_cast:
+- eitan-koren
+- adi-vaknin
