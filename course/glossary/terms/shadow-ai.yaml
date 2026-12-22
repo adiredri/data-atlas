@@ -1,0 +1,27 @@
+id: shadow-ai
+en: Shadow AI
+he: AI בצל (שימוש לא מאושר)
+kind: term
+domains:
+- ai-architecture
+- security
+tier: 2
+icon: null
+aliases:
+- unsanctioned AI
+- שימוש לא מאושר ב-AI
+short: שימוש בכלי AI שהארגון לא אישר או לא יודע עליו, לרוב בחשבון פרטי. הסיכון הוא דליפת מידע והחלטות בלי בקרה.
+long: null
+lessons: []
+see:
+- ai-data-privacy
+- shadow-it
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: בבדיקת לוגים, **איתי שלום** (אנליסט אבטחת מידע) מצא העלאות לכלי AI מחשבון פרטי. **חגית ניסים** (מנהלת IT)
+  לא רק חסמה אלא פתחה חשבון ארגוני, ואחרי חודש ההעלאות הפרטיות כמעט נעלמו.
+example_cast:
+- itay-shalom
+- hagit-nissim

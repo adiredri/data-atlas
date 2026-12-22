@@ -1,0 +1,31 @@
+id: input-vs-output-tokens
+en: Input vs output tokens
+he: טוקני קלט מול טוקני פלט
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- input tokens
+- output tokens
+- טוקני קלט
+- טוקני פלט
+short: קלט הוא מה ששולחים למודל (הוראות, קבצים, היסטוריה), ופלט הוא מה שהוא כותב, כולל חשיבה. פלט יקר בדרך כלל פי
+  כמה.
+long: null
+lessons: []
+see:
+- token
+- token-budget
+- prompt-caching
+- max-output-tokens
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**שי כהן** (מהנדס ML) ראה שקריאת סיכום שולחת 6,000 טוקני קלט ומקבלת 400 טוקני פלט. אחרי שביקש תשובה קצרה
+  יותר ומטמון להוראות, **טלי רגב** (FinOps) ראתה ירידה בשני החלקים.'
+example_cast:
+- shai-cohen
+- tali-regev
