@@ -8,11 +8,11 @@ import "./welcome.css";
 import { RecoveryCodeScreen } from "./RecoveryCodeScreen";
 
 const AREAS = ["מסלול לימוד", "זירת תרגול", "הפרויקט", "ראיון", "ארגון ועסקים"];
-// rounded down on purpose, so the launch page stays true as content grows (0.7.0: 271 lessons, 1,359 terms, 350 problems)
+// rounded down on purpose, so the launch page stays true as content grows (0.11.0: 559 lessons, 2,568 terms, 694 problems)
 const STATS = [
-  ["270+", "שיעורים"],
-  ["1,350+", "מושגים"],
-  ["350", "תרגילים"],
+  ["550+", "שיעורים"],
+  ["2,500+", "מושגים"],
+  ["690+", "תרגילים"],
 ] as const;
 
 /** Where to go after signing in: the page the visitor asked for (`?next=`), never another site and never this page. */

@@ -4,7 +4,7 @@ title_he: שגיאת תחביר וסיסמה בקוד
 difficulty: easy
 topics:
 - terraform
-- secret-management
+- secrets-management
 - infrastructure-as-code
 interview: false
 roles:

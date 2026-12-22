@@ -5,7 +5,7 @@ difficulty: medium
 topics:
 - kubernetes
 - kubernetes-manifest
-- secret-management
+- secrets-management
 interview: false
 roles:
 - engineer
