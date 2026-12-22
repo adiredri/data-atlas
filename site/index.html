@@ -6,6 +6,11 @@
     <meta name="claude:search" content="אטלס הדאטה: אתר לימוד פרטי, בעברית, לכל עולם הנתונים (SQL, Python, Spark, Databricks, אדריכלות נתונים), על גבי פרויקט עמלות הסוכנים." />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <!-- Install on a phone's home screen (ADR 0039). The bar colour is limited to phones: a computer and an iPad keep theirs. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" media="(max-width: 43.74rem) and (prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(max-width: 43.74rem) and (prefers-color-scheme: dark)" />
     <script src="/theme-init.js"></script>
     <!-- Every page reads the content manifest first; start it with the HTML instead of after the app code (src/content/client.ts). -->
     <link rel="preload" href="/content/manifest.json" as="fetch" crossorigin="anonymous" />
