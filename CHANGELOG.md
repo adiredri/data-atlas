@@ -10,6 +10,11 @@ A phone design of its own (ADR 0038). iPad and desktop screens do not change, ap
 - Phone: a "עוד" tab (`/more`) with every area that has no tab of its own, and the account.
 - Phone: shared parts for all screens: a list of all pages of an area behind its title, one action bar at the thumb that stays above the keyboard, and filters in a sheet from the bottom.
 - Phone: search fills the screen, with a cancel button and the last searches of this device.
+- Phone: the site can be added to the home screen and works without a network: the app, the next five lessons, review material and the glossary are kept on the phone (ADR 0039). A computer and an iPad get no service worker.
+- Phone: listen to a lesson, read by the phone's own Hebrew voice.
+
+### Fixed
+- Without a network a signed-in person is no longer sent to the welcome page.
 
 ### Changed
 - Phone: the organisation, friends, progress and settings open as lists, with one person, meeting or settings group at a time; a chat takes the whole screen.
