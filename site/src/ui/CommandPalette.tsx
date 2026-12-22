@@ -2,13 +2,33 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Dialog as D, VisuallyHidden } from 'radix-ui';
 import { Search } from 'lucide-react';
 import { cn } from './cn';
-import { useDevice, usePortalContainer } from './device';
+import { useDevice, usePhone, usePortalContainer } from './device';
 import { useRestoreFocus } from './Modal';
 import type { SearchProvider, SearchResult } from './search';
 
 interface Group {
   provider: SearchProvider;
   results: SearchResult[];
+}
+
+const RECENT_KEY = 'atlas:recent-searches';
+const RECENT_MAX = 6;
+
+/** What was searched and opened lately, on this device only. */
+function readRecent(): string[] {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]');
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').slice(0, RECENT_MAX) : [];
+  } catch {
+    return [];
+  }
+}
+function addRecent(query: string): void {
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify([query, ...readRecent().filter((q) => q !== query)].slice(0, RECENT_MAX)));
+  } catch {
+    // private mode: the search works, only the memory of it is lost
+  }
 }
 
 /**
@@ -31,6 +51,7 @@ export function CommandPalette({
 }) {
   const container = usePortalContainer();
   const device = useDevice();
+  const phone = usePhone();
   const [query, setQuery] = useState('');
   /** the groups and the query they answer travel together, so one render never mixes new text with old results */
   const [shown, setShown] = useState<{ query: string; groups: Group[] }>({ query: '', groups: [] });
@@ -90,10 +111,17 @@ export function CommandPalette({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
 
+  const close = () => {
+    setQuery('');
+    onOpenChange(false);
+  };
+  const recent = phone && open && !query ? readRecent() : [];
+
   const choose = (r: SearchResult | undefined) => {
     if (!r) return;
     enterPending.current = false;
-    onOpenChange(false);
+    if (query.trim().length >= 2) addRecent(query.trim());
+    close();
     onSelect(r);
   };
 
@@ -133,14 +161,15 @@ export function CommandPalette({
             'z-50 flex flex-col overflow-hidden border border-bd bg-glass shadow-2 backdrop-blur-glass backdrop-saturate-150',
             'animate-dialog-in data-[state=closed]:animate-dialog-out',
             device === 'phone'
-              ? 'inset-x-0 top-0 max-h-sheet-full rounded-b-xl'
+              ? 'inset-x-0 top-0 max-h-sheet-full rounded-b-xl phone:bottom-0 phone:max-h-none phone:rounded-none phone:border-0 phone:bg-bg phone:backdrop-blur-none'
               : 'start-1/2 top-[12vh] max-h-[70vh] w-full max-w-palette -translate-x-1/2 rounded-xl rtl:translate-x-1/2',
           )}
         >
           <VisuallyHidden.Root>
             <D.Title>חיפוש באטלס</D.Title>
           </VisuallyHidden.Root>
-          <div className="flex items-center gap-2.5 border-b border-bd px-3.5 safe-pt">
+          <div className="flex items-center gap-2.5 border-b border-bd px-3.5 safe-pt phone:gap-2 phone:border-b-0 phone:px-4 phone:pt-[calc(var(--safe-top)+var(--spacing)*1)]">
+            <label className="contents phone:flex phone:h-searchbar phone:min-w-0 phone:flex-1 phone:items-center phone:gap-2 phone:rounded-md phone:bg-fill phone:px-3">
             <Search className="size-4.5 shrink-0 text-t2" aria-hidden="true" />
             <input
               autoFocus
@@ -168,17 +197,35 @@ export function CommandPalette({
                 }
               }}
             />
+            </label>
+            {phone && (
+              <button type="button" onClick={close} className="h-touch shrink-0 border-0 bg-transparent px-1 text-md font-semibold text-pri-ink">
+                ביטול
+              </button>
+            )}
             <kbd className="hidden rounded-sm border border-bd px-1.5 py-px text-xs text-t2 lg:inline">Esc</kbd>
           </div>
-          <div ref={listRef} id={listId} role="listbox" aria-label="תוצאות" className="overflow-y-auto p-1.5">
+          {recent.length > 0 && (
+            <section aria-label="חיפושים אחרונים" className="px-4 pt-2">
+              <h2 className="m-0 mb-2 text-sm font-semibold text-t2">חיפשתם לאחרונה</h2>
+              <div className="flex flex-wrap gap-2">
+                {recent.map((q) => (
+                  <button key={q} type="button" dir="auto" onClick={() => setQuery(q)} className="hit-area h-9 max-w-full truncate rounded-md border border-bd bg-s1 px-3 text-sm font-semibold text-t1">
+                    {q}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+          <div ref={listRef} id={listId} role="listbox" aria-label="תוצאות" className="overflow-y-auto p-1.5 phone:px-4 phone:pb-[40vh]">
             {flat.length === 0 && (
               <p className="px-3 py-6 text-center text-sm text-t2" role="status">
                 לא נמצאו תוצאות. נסה באנגלית, או חפש לפי תחום.
               </p>
             )}
             {groups.map((g, gi) => (
-              <div key={g.provider.id} role="group" aria-label={g.provider.group} className="mb-1">
-                <div className="px-2.5 pt-2 pb-1 text-xs font-semibold tracking-label text-t2">{g.provider.group}</div>
+              <div key={g.provider.id} role="group" aria-label={g.provider.group} className="mb-1 phone:mb-3">
+                <div className="px-2.5 pt-2 pb-1 phone:px-0 text-xs font-semibold tracking-label text-t2">{g.provider.group}</div>
                 {g.results.map((r, ri) => {
                   const i = offsets[gi]! + ri;
                   return (
@@ -191,7 +238,8 @@ export function CommandPalette({
                       onClick={() => choose(r)}
                       className={cn(
                         'flex min-h-touch cursor-pointer items-center gap-2.5 rounded-sm px-2.5 py-2 lg:min-h-ctl',
-                        i === active && 'bg-pri-s',
+                        'phone:rounded-none phone:border-b phone:border-bd',
+                        i === active && 'bg-pri-s phone:bg-transparent',
                       )}
                     >
                       {r.icon && <span className="shrink-0 text-t2 [&_svg]:size-4.5">{r.icon}</span>}

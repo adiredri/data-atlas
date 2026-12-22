@@ -221,3 +221,9 @@ export function PhoneActionBar({ children, label = 'פעולות', className }: 
     </div>
   );
 }
+
+/** The first row of a phone screen that has no title bar (home, "more"): the page's own row takes the place of the shell's top bar. Use it inside `usePhone()`. */
+export function PhoneTopRow({ children, className }: { children: ReactNode; className?: string }) {
+  useHideShellTopBar();
+  return <div className={cn('flex min-h-topbar items-center gap-2 pt-[var(--safe-top)]', className)}>{children}</div>;
+}
