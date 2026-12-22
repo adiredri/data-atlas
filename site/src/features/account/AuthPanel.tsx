@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { Monitor, Smartphone, User } from 'lucide-react';
-import { AppLink, Button, Callout, SegmentedControl, cn } from '@/ui';
+import { AppLink, Button, Callout, SegmentedControl, Switch, cn, usePhone } from '@/ui';
 import { ApiError } from '@/platform/api';
 import { login, signup } from '@/platform/auth/store';
 import { getRemember } from '@/platform/auth/remember';
@@ -10,10 +10,23 @@ import { useInviteCode } from './invite';
 
 /** "Where are you signing in?": two centred choice cards. A shared device ends the session when the tab closes. */
 function RememberMe({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
+  const phone = usePhone();
+  const id = useId();
   const opts = [
     { v: true, icon: Smartphone, title: 'המכשיר שלי', note: 'נשאר מחובר' },
     { v: false, icon: Monitor, title: 'מכשיר משותף', note: 'מתנתק בסגירה' },
   ];
+  // a phone (ADR 0038): one switch instead of two cards, so the form fits one screen
+  if (phone)
+    return (
+      <div className="flex min-h-touch items-center gap-3">
+        <label htmlFor={id} className="grid min-w-0 flex-1 cursor-pointer">
+          <span className="text-md text-t1">להישאר מחובר במכשיר הזה</span>
+          <span className="text-xs text-t2">{checked ? 'המכשיר שלי' : 'מכשיר משותף: מתנתק בסגירה'}</span>
+        </label>
+        <Switch id={id} checked={checked} onCheckedChange={onChange} />
+      </div>
+    );
   return (
     <fieldset className="m-0 grid gap-2.5 border-0 p-0">
       <legend className="mx-auto mb-2.5 p-0 text-sm text-t2">איפה אתה מתחבר?</legend>
@@ -72,7 +85,7 @@ function LoginForm({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4" noValidate aria-label="התחברות">
+    <form onSubmit={submit} className="grid gap-4 phone:gap-3" noValidate aria-label="התחברות">
       <Field row label="שם משתמש" latin icon={User} autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
       <PasswordField row label="סיסמה" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
       <RememberMe checked={remember} onChange={setRemember} />
@@ -124,7 +137,7 @@ function SignupForm({ onCode, onPending }: { onCode: (code: string) => void; onP
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4" noValidate aria-label="הרשמה">
+    <form onSubmit={submit} className="grid gap-4 phone:gap-3" noValidate aria-label="הרשמה">
       <Field
         row
         label="שם משתמש"
@@ -169,7 +182,7 @@ export function AuthPanel({
   onSignupPending: (pending: boolean) => void;
 }) {
   return (
-    <div className="grid gap-5">
+    <div className="grid gap-5 phone:gap-3">
       <SegmentedControl
         label="כניסה או הרשמה"
         value={tab}
