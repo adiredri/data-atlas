@@ -45,7 +45,7 @@ export function DocumentPage({ params }: { params: Params }) {
     <OrgPage title="מסמך" back="/org/documents">
       {(org) => {
         const d = org.documents.find((x) => x.slug === params.id);
-        if (!d) return <NotFound what="את המסמך" />;
+        if (!d) return <NotFound kind="document" />;
         const List = ({ items }: { items: string[] }) => (
           <ul className="m-0 grid list-disc gap-1.5 ps-5 text-md">
             {items.map((i) => (
@@ -126,7 +126,7 @@ function DocumentsWindow({ slug }: { slug?: string | undefined }) {
             />
           ),
           content: !d ? (
-            <NotFound what="את המסמך" />
+            <NotFound kind="document" />
           ) : (
             <article key={d.slug} className="grid min-w-0 content-start gap-3">
               <PaneHeader

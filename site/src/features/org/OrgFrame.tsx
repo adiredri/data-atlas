@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Missing } from '@/app/pages/Placeholders';
 import { useLocation } from 'react-router';
 import { Network } from 'lucide-react';
 import { EmptyState, IsoNode, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn, usePhone } from '@/ui';
@@ -71,6 +72,12 @@ export function Section({ id, title, hint, children, className }: { id?: string;
   );
 }
 
-export function NotFound({ what }: { what: string }) {
-  return <EmptyState icon={<Network />} title={`לא מצאנו ${what}`} hint="ייתכן שהקישור ישן. חזרו לתרשים הארגון." />;
+const MISSING = {
+  role: { what: 'את התפקיד', to: '/org/roles', back: 'לרשימת התפקידים' },
+  meeting: { what: 'את הישיבה', to: '/org/meetings', back: 'לרשימת הישיבות' },
+  document: { what: 'את המסמך', to: '/org/documents', back: 'לרשימת המסמכים' },
+};
+
+export function NotFound({ kind }: { kind: keyof typeof MISSING }) {
+  return <Missing {...MISSING[kind]} />;
 }

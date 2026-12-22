@@ -110,8 +110,8 @@ function ProblemLoader({ params, embedded }: { params: Params; embedded: boolean
   const data = useAsync(`${id}:${tick}`, loadArenaProblems, peekArenaProblems);
   const retry = () => setTick((n) => n + 1);
 
-  // the problem's id goes to the top bar (round 9: "זירה › sql-007"); its name is the heading of the question column
-  useBarTitle(data.status === 'ready' && data.value.some((p) => p.id === id) ? id : undefined);
+  // the problem's name goes to the top bar and the browser tab ("זירה › <name>")
+  useBarTitle(data.status === 'ready' ? data.value.find((p) => p.id === id)?.title : undefined);
   if (data.status === 'loading') return <SkeletonBlock lines={5} className="py-6" onRetry={retry} />;
   if (data.status === 'failed') return <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את השאלה" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={retry}>נסה שוב</Button>} />;
   const problem = data.value.find((p) => p.id === id);

@@ -109,7 +109,7 @@ export default function QuickPage() {
         </ul>
         <p className="m-0 flex items-center gap-2 text-sm text-t2">
           <Check aria-hidden="true" className="size-4 shrink-0 text-ok-ink" />
-          {offline ? 'החומר לסבבים שמור בטלפון, אפשר גם בלי קליטה.' : 'הסבב נשמר בטלפון, ואפשר לעצור ולחזור אליו.'}
+          {offline ? 'החומר לסבבים שמור בטלפון, אפשר גם בלי קליטה.' : 'הסבב נשמר במכשיר, ואפשר לעצור ולחזור אליו.'}
         </p>
       </div>
       <Actions>

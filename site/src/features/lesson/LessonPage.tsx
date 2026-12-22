@@ -121,9 +121,6 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
     else window.scrollTo({ top: 0 });
   }, [lesson.id, part]);
 
-  useEffect(() => {
-    document.title = `${lesson.title_he} · אטלס הדאטה`;
-  }, [lesson.title_he]);
   const academy = chapterDoc?.academy ?? null;
   const line = lineOfModule(lesson.module);
   useBarTitle(
@@ -139,6 +136,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             { label: chapterDoc.title_he, to: `/path/${chapterDoc.id}` },
           ]
         : undefined,
+    lesson.title_he,
   );
 
   const body = (s: Lesson['sections'][number]) => {

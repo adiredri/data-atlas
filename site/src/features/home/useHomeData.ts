@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { queue, useLocalProgress } from '@/platform/progress/store';
+import { useAuth } from '@/platform/auth/store';
+import { useLearningLog } from '@/features/progress/lib/useLearningLog';
 import { loadArenaList } from '@/features/arena/content';
 import { useAsync } from '@/features/arena/useAsync';
 import { useProgress as useArenaProgress } from '@/features/arena/progress';
@@ -26,7 +28,7 @@ export const dayNumber = (d: Date) => Math.floor((d.getTime() - d.getTimezoneOff
 export interface WeekBar {
   /** Hebrew day letter */
   letter: string;
-  /** events that day on this device */
+  /** events that day: the account's when signed in, this device's otherwise */
   count: number;
   today: boolean;
   future: boolean;
@@ -34,7 +36,12 @@ export interface WeekBar {
 const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
 const KINDS = new Set(['lesson_completed', 'quiz_answer', 'problem_attempt', 'srs_review', 'minutes']);
 
-/** Sunday to Saturday of the current week, counted from the events on this device. */
+/** The account's events and the ones this device has not sent yet (the server does not know those, and the queue drops them once it does). */
+export function withUnsent<T>(server: readonly T[], queued: ReadonlyArray<T & { owner: string | null }>, userId: string | null): T[] {
+  return userId ? [...server, ...queued.filter((e) => e.owner === null || e.owner === userId)] : [...server];
+}
+
+/** Sunday to Saturday of the current week. */
 export function weekBars(events: ReadonlyArray<{ kind: string; occurred_at: string }>, now: Date): WeekBar[] {
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
   const counts = new Array<number>(7).fill(0);
@@ -79,10 +86,14 @@ export function useCalendar(now: Date, weeks = 5): CalendarDay[] {
 }
 
 export function useWeek(now: Date): WeekBar[] {
+  const auth = useAuth();
+  const userId = auth.status === 'authed' ? auth.userId : null;
   const local = useLocalProgress();
+  // signed out this is the queue itself; signed in it is the account's log, which holds what was already sent from any device
+  const { events } = useLearningLog();
   // `local` changes whenever the event queue does, so it is the dependency that refreshes the bars
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(() => weekBars(queue.all(), now), [local, now]);
+  return useMemo(() => weekBars(withUnsent<{ kind: string; occurred_at: string }>(events, userId ? queue.all() : [], userId), now), [events, userId, local, now]);
 }
 
 /** Solved and total arena problems per language (sql, python, git), for the progress-by-area bars on home and in the progress overview. */

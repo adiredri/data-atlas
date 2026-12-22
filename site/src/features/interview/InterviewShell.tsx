@@ -142,7 +142,7 @@ function Window({ active, children }: { active: InterviewPart; children: ReactNo
           <FilterSelect
             label="תפקיד"
             value={roleId}
-            className="max-w-32"
+            className="max-w-56"
             onChange={setRoleId}
             options={roles.data.roles.map((r) => ({
               value: r.id,

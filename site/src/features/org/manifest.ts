@@ -16,7 +16,7 @@ const manifest: FeatureManifest = {
     {
       path: '/org/role/:id',
       area: 'org',
-      title: (p) => `תפקיד ${p.id ?? ''}`,
+      title: 'תפקיד',
       crumbs: (p) => [orgCrumb, sub('תפקידים'), sub(p.id ?? '')],
       component: lazyRoute(() => import('./RolePage')),
     },
@@ -30,7 +30,7 @@ const manifest: FeatureManifest = {
     {
       path: '/org/meeting/:id',
       area: 'org',
-      title: (p) => `פגישה ${p.id ?? ''}`,
+      title: 'ישיבה',
       barTitle: 'ישיבות',
       component: lazyRoute(() => import('./MeetingsPage').then((m) => ({ default: m.MeetingPage }))),
     },
@@ -43,7 +43,7 @@ const manifest: FeatureManifest = {
     {
       path: '/org/document/:id',
       area: 'org',
-      title: (p) => `מסמך ${p.id ?? ''}`,
+      title: 'מסמך',
       barTitle: 'סוגי מסמכים',
       component: lazyRoute(() => import('./DocumentsPage').then((m) => ({ default: m.DocumentPage }))),
     },
