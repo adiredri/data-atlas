@@ -1,0 +1,34 @@
+id: wsl
+en: Windows Subsystem for Linux (WSL)
+he: WSL
+kind: tool
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- WSL
+- WSL2
+- Linux על Windows
+- Ubuntu on Windows
+short: שכבה של Windows שמריצה הפצת Linux אמיתית ליד Windows, עם מסוף bash. ב-WSL 2 יש ליבת Linux בתוך
+  מכונה וירטואלית קלה. קובצי Windows נראים תחת `/mnt/c`, ופרויקט שגר בתוך Linux רץ מהר יותר.
+long: null
+lessons:
+- m58-l10
+see:
+- linux
+- bash
+- powershell
+- docker
+- virtual-machine
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**ברק יוסף** (מהנדס Frontend) הריץ את בדיקות אתר הקורס על Windows ושמע שהן איטיות פי כמה כשהפרויקט
+  יושב ב-`/mnt/c`. **רעות אלפסי** (Tech Lead) הציעה להעביר אותו אל `~/data-atlas` בתוך WSL, והזמן של `npm
+  ci` ירד מעל שתי דקות לאחת, בלי לשנות שורת קוד.'
+example_cast:
+- barak-yosef
+- reut-alfasi

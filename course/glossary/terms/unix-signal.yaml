@@ -1,0 +1,37 @@
+id: unix-signal
+en: Unix signal
+he: אות יוניקס (Signal)
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- signal
+- SIGTERM
+- SIGKILL
+- SIGINT
+- SIGHUP
+- kill -9
+- Ctrl+C
+short: הודעה קצרה שמערכת ההפעלה שולחת לתהליך. SIGTERM (15) מבקש בנימוס לסיים, ותהליך יכול לנקות אחרי עצמו.
+  SIGKILL (9) הורג מיד ואי אפשר ללכוד אותו. Ctrl+C שולח SIGINT (2).
+long: null
+lessons:
+- m58-l2
+see:
+- process-id
+- systemd
+- exit-code
+- docker
+- container
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (מהנדס DevOps) הבחין שמכולת ה-job נעצרת עם קוד 137 באמצע כתיבה, כלומר 128 ועוד
+  9, הרג בכוח. בתחקיר הוסכם שהאפליקציה תטפל ב-SIGTERM, תסיים את הקובץ שהיא כותבת ורק אז תצא, ו-**הדס לוין**
+  (מהנדסת דאטה) הוסיפה בדיקה שמוכיחה את זה.'
+example_cast:
+- daniel-ofer
+- hadas-levin

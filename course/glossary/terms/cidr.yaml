@@ -1,0 +1,36 @@
+id: cidr
+en: CIDR
+he: CIDR
+kind: term
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- CIDR
+- /24
+- /16
+- netmask
+- mask
+- סימון רשת
+short: 'כתיבה של טווח כתובות כ-`10.0.1.0/24`: המספר אחרי הלוכסן הוא כמה סיביות קבועות, והשאר משתנות. /24
+  הוא 256 כתובות, /16 הוא 65,536, וכל סיבית נוספת מחצה את הטווח.'
+long: null
+lessons:
+- m58-l9
+see:
+- ip-address
+- subnet
+- vpc
+- vnet
+- nat
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-**סקירת התכנון** של הרשת **איתן קורן** (מהנדס פלטפורמה) הציע ל-VPC טווח `10.0.0.0/16` ו-subnets
+  של `/24`, כלומר 256 כתובות כל אחד. **תמר גולדמן** (CTO) שאלה למה לא `/28`, ו-**איתן** הראה שענן שומר
+  כתובות לעצמו בכל subnet, כך ש-16 כתובות כבר לא מספיקות בלי מרווח.
+example_cast:
+- eitan-koren
+- tamar-goldman

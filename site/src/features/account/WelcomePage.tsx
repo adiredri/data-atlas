@@ -8,11 +8,11 @@ import { WelcomeMap, WelcomeTracks } from "./WelcomeMap";
 import "./welcome.css";
 import { RecoveryCodeScreen } from "./RecoveryCodeScreen";
 
-// rounded down on purpose, so the launch page stays true as content grows (0.11.0: 559 lessons, 2,545 terms, 589 arena problems)
+// rounded down on purpose, so the launch page stays true as content grows (0.11.0: 559 lessons, 2,568 terms, 694 problems)
 const STATS = [
   ["550+", "שיעורים"],
   ["2,500+", "מושגים"],
-  ["580+", "תרגילים"],
+  ["690+", "תרגילים"],
 ] as const;
 
 /** Where to go after signing in: the page the visitor asked for (`?next=`), never another site and never this page. */

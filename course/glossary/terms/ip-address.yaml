@@ -1,0 +1,35 @@
+id: ip-address
+en: IP address
+he: כתובת IP
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- IP
+- IPv4
+- IPv6
+- כתובת רשת
+- private ip
+short: 'מספר שמזהה מכונה ברשת: ארבעה מספרים בין 0 ל-255 ב-IPv4 (כמו `10.0.1.15`). טווחים פרטיים (10.x,
+  172.16-31.x, 192.168.x) לא מנותבים באינטרנט הציבורי.'
+long: null
+lessons:
+- m58-l9
+see:
+- cidr
+- subnet
+- dns
+- nat
+- networking
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) ראה ב-**סקירת התכנון** ש-`build-vm` קיבלה את `10.0.3.5` ושרת
+  ה-API את `10.0.1.15`. כל אחד ב-subnet אחר, ו-**עדי וקנין** (מהנדס אבטחה) ביקש לוודא שכתובות פרטיות כאלה
+  לא מופיעות בשום רשומה ציבורית.'
+example_cast:
+- eitan-koren
+- adi-vaknin

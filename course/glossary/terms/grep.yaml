@@ -1,0 +1,35 @@
+id: grep
+en: grep
+he: grep
+kind: tool
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- grep
+- egrep
+- ripgrep
+- rg
+- חיפוש בטקסט
+short: 'כלי שמסנן שורות לפי תבנית: `grep ERROR run.log` מדפיס רק שורות עם ERROR. דגלים נפוצים: `-i` (בלי
+  רגישות לאותיות), `-v` (ההפך), `-c` (ספירה), `-n` (מספרי שורות), `-r` (תיקיות).'
+long: null
+lessons:
+- m58-l3
+see:
+- regex
+- pipe
+- bash
+- awk
+- exit-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: ב-**סטנד-אפ יומי** **הדס לוין** (מהנדסת דאטה) סיפרה שהיא מצאה את סיבת הכישלון של אמש ב-20:01
+  עם `grep -n "ERROR" logs/pipeline.log`, ושתי שורות הראו שה-job של `gold` נתקע על `timeout after 30s`.
+  **עינב להב** (Scrum master) ביקשה שמי שמוצא סיבה כזו יצרף את הפקודה לכרטיס, כדי שהשורה תהיה שחזורית.
+example_cast:
+- hadas-levin
+- einav-lahav

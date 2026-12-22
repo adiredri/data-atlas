@@ -1,4 +1,4 @@
-# 0035. The learning map: five coloured lines and a self-hosted typeface
+# 0036. The learning map: five coloured lines and a self-hosted typeface
 
 - **Status:** Accepted (amends 0024 and 0028: colour and fonts)
 - **Date:** 2026-12-22

@@ -5,9 +5,9 @@ description: Visual rules for the Data Atlas site (tokens, type, spacing, compon
 
 # Atlas design rules
 
-Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is white / black / navy, plus five line colours that say the subject (ADR 0035, the learning map). Older decisions: ADR 0024, 0028.
+Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is white / black / navy, plus five line colours that say the subject (ADR 0036, the learning map). Older decisions: ADR 0024, 0028.
 
-## The learning map (UX10, ADR 0035; wins over older rules below)
+## The learning map (UX10, ADR 0036; wins over older rules below)
 - **Colour says the subject and nothing else.** Five lines: `core` navy, `sql` orange, `python` green, `git` purple, `cloud` teal (`--line-*`, classes `bg-line-*`/`text-line-*`, helpers `LINE_*` and `lineOf` in `@/ui/MapPanel`). Navigation icons, stat cards and icon cards are plain grey or navy. Status keeps ok/warn/bad. Always add a word, a number or a shape.
 - **A sequence is a line with stations**: `Station` (`@/ui/Station`), `TrackMap` and `SectionStrip` (`features/lesson`). Numbered circles only through `Station`.
 - **Exercises are cells**: `Cells`, `CheckCell`, `CellLegend` (`features/arena/Cells`). **A share is a meter**: `LineMeter` with an optional `target`. **The learner's own numbers** are one `StatStrip` (`@/ui/IconCard`).

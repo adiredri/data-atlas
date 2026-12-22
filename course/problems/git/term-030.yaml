@@ -1,0 +1,44 @@
+id: term-030
+lang: git
+title_he: להעתיק קובץ מ-Windows לפרויקט ב-Linux
+difficulty: medium
+topics:
+- wsl
+- file-system
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+- platform
+terminal_setup:
+  cwd: /mnt/c/Users/learner
+  dirs:
+  - /mnt/c/Users/learner/Documents
+  - commissions/data
+  files:
+    /mnt/c/Users/learner/Documents/notes.txt: 'WSL sees Windows files under /mnt/c
+
+      '
+prompt: אתם ב-WSL, בתיקיית המשתמש של Windows (`/mnt/c/Users/learner`). העתיקו את `Documents/notes.txt` אל `~/commissions/data`, ועברו לעבוד בתוך תיקיית הפרויקט `~/commissions`, שנמצאת במערכת הקבצים של Linux.
+hints:
+- נתיבי Windows מופיעים תחת `/mnt/c`.
+- '`cp` מעתיק גם בין שתי מערכות הקבצים.'
+- אחרי ההעתקה `cd ~/commissions`.
+solution: 'cp Documents/notes.txt ~/commissions/data/
+
+  cd ~/commissions'
+terminal_checks:
+- type: file
+  path: /home/learner/commissions/data/notes.txt
+  contains: WSL sees Windows files
+  hint_he: הקובץ צריך להיות ב-commissions/data.
+- type: cwd
+  path: /home/learner/commissions
+  hint_he: סיימו בתיקיית הפרויקט ב-Linux, לא ב-/mnt/c.
+explanation: קבצי Windows נראים תחת `/mnt/c`, אבל עבודה שוטפת (`git`, `npm`, Spark) מהירה בהרבה כשהפרויקט יושב במערכת הקבצים של Linux. העתקה חד-פעמית מ-Windows היא בסדר, ועבודה יומיומית מתוך `/mnt/c` היא טעות נפוצה.
+interviewer_checks: 'שאלו: למה הפרויקט לא ישב ב-/mnt/c? ומה עושים בעניין סוף שורה של Windows בסקריפטים?'
+lessons:
+- m58-l10
+verified: '2026-12-21'
+status: ready

@@ -4,7 +4,7 @@ import { StatStrip } from '@/ui/IconCard';
 import { LINES, LINE_LABEL, LineBar, LineMeter, MapPanel } from '@/ui/MapPanel';
 import { Block } from './Block';
 
-/** The map language (UX10, ADR 0035), live: five lines, the map panel, cells that fill, a meter with a target, numbers in one strip. */
+/** The map language (UX10, ADR 0036), live: five lines, the map panel, cells that fill, a meter with a target, numbers in one strip. */
 export function MapDemo() {
   return (
     <Block

@@ -14,7 +14,8 @@ aliases:
 - תוכנית שינויים
 short: 'תצוגה מקדימה של מה כלי התשתית כקוד ישנה: מה ייווצר, ישתנה או יימחק, לפני שנוגעים בענן. זו נקודת הבקרה העיקרית לפני `apply`.'
 long: library/infrastructure-plan.md
-lessons: []
+lessons:
+- m65-l4
 see:
 - terraform
 - infrastructure-as-code
