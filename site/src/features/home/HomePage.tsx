@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { useBarTitle } from '@/app/barTitle';
 import { registry } from '@/app/features';
-import { AppLink, Button, IconEnter, IconForward, IsoNode, LargeTitle, Ltr, ProgressRing, SearchButton, Skeleton, usePhone } from '@/ui';
+import { AppLink, Button, IconEnter, IconForward, IsoNode, Ltr, PhoneTopRow, ProgressRing, SearchButton, Skeleton, usePhone } from '@/ui';
 import { cn } from '@/ui/cn';
 import { LINE_BG, LINE_LABEL, LineBar, MapPanel, lineOf, type LineId } from '@/ui/MapPanel';
 import { PagePane } from '@/ui/Panel';
@@ -284,16 +284,17 @@ function PhoneContinue({ map, target }: { map: TrackMapData; target: ContinueTar
   const mods = useAsync(() => content.modules(), 'modules');
   const mod = mods.status === 'ready' ? mods.data.find((m) => m.id === target?.moduleId) : undefined;
   const i = mod?.lesson_index.findIndex((l) => l.id === target?.lessonId) ?? -1;
-  const list = mod && i >= 0 ? `${mod.title_he} · שיעור ${i + 1} מתוך ${mod.lesson_index.length}` : null;
+  const list = target && mod && i >= 0 ? `${target.moduleTitle} · שיעור ${i + 1} מתוך ${mod.lesson_index.length}` : null;
   return (
     <section aria-label="להמשיך מכאן" className="overflow-hidden rounded-xl border border-bd bg-s1">
       <MapPanel as="div" className="rounded-none border-0 border-b">
-        <AppLink to="/path" aria-label="למפת המסלול" className="block px-2 pt-4 pb-2 text-t1 no-underline">
+        <AppLink to="/path" className="block px-2 pt-4 pb-2 text-t1 no-underline">
+          <span className="sr-only">למפת המסלול: </span>
           <ol className="m-0 flex list-none p-0">
             {stationsAround(map).map((s) => (
               <li key={s.id} className="relative grid flex-1 justify-items-center gap-2">
                 <i aria-hidden="true" className={cn('absolute inset-x-0 top-2 h-1 bg-line-core', !s.passed && 'opacity-40')} />
-                <i aria-hidden="true" className={cn('relative z-10 size-5 rounded-full border-[3px] border-line-core', s.passed || s.here ? 'bg-line-core' : 'bg-s1', s.here && 'ring-4 ring-line-core/30')} />
+                <i aria-hidden="true" className={cn('relative z-10 size-5 rounded-full border-4 border-line-core', s.passed || s.here ? 'bg-line-core' : 'bg-s1', s.here && 'ring-4 ring-line-core/30')} />
                 <span className={cn('text-center text-xs leading-tight', s.here ? 'font-bold text-t1' : 'text-t2')}>
                   {s.here && <span className="sr-only">אתם כאן: </span>}
                   {s.label}
@@ -333,18 +334,16 @@ function PhoneHome({ hello, map, target, now, anon }: { hello: string; map: Trac
   ];
   return (
     <PagePane>
-      <LargeTitle
-        title={<IsoNode>{hello}</IsoNode>}
-        end={
-          <>
-            <SearchButton />
-            {Notifications ? <Notifications /> : null}
-          </>
-        }
-      />
+      <PhoneTopRow>
+        <h1 className="m-0 min-w-0 flex-1 truncate text-xl font-bold text-t1">
+          <IsoNode>{hello}</IsoNode>
+        </h1>
+        <SearchButton />
+        {Notifications ? <Notifications /> : null}
+      </PhoneTopRow>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
         {map ? <PhoneContinue map={map} target={target} /> : <Skeleton className="h-44 w-full rounded-xl" />}
-        <ul aria-label="המספרים שלכם" className="m-0 grid list-none grid-cols-4 divide-x divide-x-reverse divide-bd rounded-xl border border-bd bg-s1 p-0 text-center">
+        <ul aria-label="המספרים שלכם" className="m-0 grid list-none grid-cols-4 divide-x divide-bd rounded-xl border border-bd bg-s1 p-0 text-center">
           {numbers.map((n) => (
             <li key={n.label}>
               <AppLink to={n.to} className="grid py-2 text-t1 no-underline">
@@ -354,14 +353,14 @@ function PhoneHome({ hello, map, target, now, anon }: { hello: string; map: Trac
             </li>
           ))}
         </ul>
-        <nav aria-label="תרגול מהיר" className="flex items-center gap-2 rounded-xl border border-bd bg-s1 px-3 py-1.5">
+        <div role="group" aria-label="תרגול מהיר" className="flex items-center gap-2 rounded-xl border border-bd bg-s1 px-3 py-1.5">
           <b className="min-w-0 flex-1 font-semibold leading-tight">יש לי כמה דקות</b>
           {[5, 10, 20].map((m) => (
             <AppLink key={m} to={`/quick?min=${m}`} aria-label={`${m} דק׳, סבב תרגול`} className="hit-area grid h-9 min-w-13 place-items-center rounded-md border border-bd text-sm font-semibold text-t2 no-underline">
               {m} דק׳
             </AppLink>
           ))}
-        </nav>
+        </div>
         <header className="flex items-baseline justify-between">
           <h2 className="m-0 text-md font-bold">היום בדרך</h2>
           <span className="text-sm text-t2">{total(rows)}</span>

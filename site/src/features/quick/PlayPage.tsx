@@ -51,7 +51,7 @@ function Play({ owner }: { owner: string | null }) {
             {count}
           </bdi>
         }
-        below={<Segs total={total} done={at} current={!!item} />}
+        below={<Segs total={total} done={at} current={!!item} className="px-2 pb-1.5" />}
       />
       <div className="mb-3 hidden items-center justify-between gap-3 lg:flex">
         <h1 className="m-0 text-2xl font-bold">{title}</h1>

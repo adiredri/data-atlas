@@ -195,7 +195,8 @@ for (const vp of [{ w: 360, h: 800 }, { w: 1280, h: 900 }]) {
     }
 
     test('the panel itself is accessible and fits the screen', async ({ page }) => {
-      await page.goto('/');
+      // not the home page: on a phone it has its own first row instead of the top bar with the account menu
+      await page.goto('/accessibility');
       await ready(page);
       await openPanel(page);
       expect(await serious(page)).toEqual([]);

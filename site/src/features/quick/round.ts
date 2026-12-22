@@ -43,7 +43,7 @@ export const COST: Record<Kind, number> = { card: 0.6, choice: 0.7, term: 0.6, b
 const PLAN: Record<Minutes, Partial<Record<Kind, number>>> = {
   5: { card: 3, choice: 3, term: 1 },
   10: { card: 5, choice: 5, term: 2, bug: 1 },
-  20: { card: 8, choice: 8, term: 3, bug: 2, interview: 1, exercise: 1 },
+  20: { card: 6, choice: 7, term: 3, bug: 1, interview: 1, exercise: 1 },
 };
 /** When a kind runs short (a new learner has no cards), these fill the time, in this order. */
 const FILL: readonly Kind[] = ['card', 'choice', 'term', 'interview', 'bug'];

@@ -96,7 +96,7 @@ export function ReviewPhone({
             {at + 1}/{cards.length}
           </bdi>
         }
-        below={<Segs total={cards.length} done={at} />}
+        below={<Segs total={cards.length} done={at} className="px-2 pb-1.5" />}
       />
       <p className="sr-only" aria-live="polite">
         כרטיס {at + 1} מתוך {cards.length}
@@ -108,7 +108,7 @@ export function ReviewPhone({
         onClick={(e) => {
           if (!(e.target as Element).closest('a,button,label,input')) setShown(true);
         }}
-        className="flex min-h-[calc(100dvh-13rem)] touch-pan-y flex-col items-center justify-center gap-3 rounded-xl border border-bd bg-s1 p-5 text-center"
+        className="flex min-h-[70dvh] touch-pan-y flex-col items-center justify-center gap-3 rounded-xl border border-bd bg-s1 p-5 text-center"
       >
         {skill && <span className="rounded-sm bg-fill px-2 py-0.5 text-xs font-semibold text-t2">{skill}</span>}
         {/* the front of a card is the question: its term card would be the answer */}
