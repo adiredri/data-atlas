@@ -8,13 +8,13 @@ tier: 2
 icon: null
 aliases:
 - thinking
-- adaptive thinking
 short: שלב שבו המודל מנמק לעצמו לפני התשובה. טוקני החשיבה נספרים ונגבים כפלט, ולכן רמת המאמץ משפיעה על
   העלות והזמן.
 long: null
 lessons:
 - m45-l2
 see:
+- adaptive-thinking
 - effort-level
 - token
 in_project: false

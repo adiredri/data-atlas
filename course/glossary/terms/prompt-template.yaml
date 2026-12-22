@@ -1,0 +1,26 @@
+id: prompt-template
+en: Prompt template
+he: תבנית פרומפט
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- prompt templates
+short: 'מבנה קבוע לבקשה עם מקומות למילוי: מטרה, הקשר, מגבלות, פלט ודוגמה. חוסך זמן ומשפר עקביות.'
+long: null
+lessons: []
+see:
+- prompt-engineering
+- success-criteria
+- context-engineering
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**שני אזולאי** (Data Steward) כתבה תבנית לבדיקת הגדרת מדד: שם, בעלים, נוסחה, מקור ודוגמה. **מאיה אורן**
+  (אנליסטית דאטה) ממלאת אותה בשתי דקות, והתשובות נראות אותו דבר בכל פעם.'
+example_cast:
+- shani-azulay
+- maya-oren

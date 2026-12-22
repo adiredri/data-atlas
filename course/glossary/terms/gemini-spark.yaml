@@ -1,0 +1,28 @@
+id: gemini-spark
+en: Gemini Spark
+he: Gemini Spark (הסוכן האישי של Google)
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- Spark agent
+short: סוכן אישי של Google שרץ בענן וממשיך לעבוד גם כשהמכשיר כבוי, עם חיבור לשירותי Google. הוכרז במאי 2026 לפי
+  פרסומים.
+long: null
+lessons: []
+see:
+- google-gemini
+- always-on-agent
+- openai-dots
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**אלון דגן** (PMO) רצה ש-Gemini Spark יכין טיוטת דוח סטטוס מתוך היומן והמייל בכל יום חמישי. **עידו מלכה**
+  (Head of Data) אישר לו קריאה בלבד, ודרש שאדם ישלח את הדוח.'
+example_cast:
+- alon-dagan
+- ido-malka

@@ -1,0 +1,26 @@
+id: task-decomposition
+en: Task decomposition
+he: פירוק משימה
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- task breakdown
+- splitting tasks
+- פיצול משימה
+short: חלוקת משימה גדולה לחלקים קטנים שאפשר לבדוק כל אחד לבד, עם סדר ותלויות ביניהם.
+long: null
+lessons: []
+see:
+- plan-before-build
+- parallel-agents
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: 'במקום "בנה דשבורד", **ליאור פרץ** (מנהל מוצר דאטה) פירק לארבע משימות: הגדרת המדד, שאילתה, תצוגה ובדיקה
+  מול `reconciliation_report`. כל אחת נבדקה לפני הבאה.'
+example_cast:
+- lior-peretz

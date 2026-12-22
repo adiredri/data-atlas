@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- 57 glossary terms about working with AI: assistants and agents (Dots, Muse, Skydive, Gemini Spark and more), the Claude, GPT and Gemini model lines and how they evolved, agent ideas, and working well with tokens. Six of them have long entries.
+
 ## [0.12.1] - 2026-12-22
 
 ### Fixed

@@ -1,0 +1,29 @@
+id: ai-output-review
+en: AI output review
+he: סקירת תוצרי AI
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- reviewing AI output
+- בדיקת תוצאות AI
+short: 'בדיקה של אדם לפני שסומכים על תשובה או קוד של מודל: בדיקות, מקורות, מספרים ומקרי קצה. האחריות נשארת על מי
+  שאישר.'
+long: null
+lessons: []
+see:
+- hallucination
+- independent-review
+- human-in-the-loop
+- code-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**אבי טל** (Controller) קיבל מהמודל סיכום סגירת חודש עם סכום נכון לכאורה. הוא השווה ל-`reconciliation_report`
+  ומצא ש-chargeback אחד נספר פעמיים, לפני ש-**נועה שפירא** (CFO) חתמה.'
+example_cast:
+- avi-tal
+- noa-shapira
