@@ -46,7 +46,7 @@ export function PyPlayground({
   }, [tick]);
 
   const run = async () => {
-    if (phase !== 'ready') return;
+    if (phase === 'failed') return;
     setRunning(true);
     try {
       // pandas lessons: the import line below would load it anyway, this only makes the wait visible in one place
