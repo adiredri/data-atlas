@@ -50,7 +50,7 @@ export function MeetingPage({ params }: { params: Params }) {
     <OrgPage title="פגישה" back="/org/meetings">
       {(org) => {
         const m = org.meetings.find((x) => x.slug === params.id);
-        if (!m) return <NotFound what="את הפגישה" />;
+        if (!m) return <NotFound kind="meeting" />;
         const List = ({ items }: { items: string[] }) => (
           <ul className="m-0 grid list-disc gap-1.5 ps-5 text-md">
             {items.map((i) => (
@@ -147,7 +147,7 @@ function MeetingsWindow({ slug }: { slug?: string | undefined }) {
             />
           ),
           content: !m ? (
-            <NotFound what="את הפגישה" />
+            <NotFound kind="meeting" />
           ) : (
             <article key={m.slug} className="grid min-w-0 content-start gap-3">
               <PaneHeader

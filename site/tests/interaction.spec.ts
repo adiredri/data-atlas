@@ -38,6 +38,18 @@ test.describe('desktop', () => {
     expect(await page.evaluate(() => (window as unknown as { __marker?: number }).__marker)).toBe(1);
   });
 
+  test('the back button returns to where the page was scrolled', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 500 });
+    await page.goto('/guide');
+    await ready(page);
+    const pane = page.getByLabel('תוכן המדריך');
+    await pane.evaluate((el) => (el.scrollTop = 200));
+    await page.getByRole('navigation', { name: 'אזורי האתר' }).getByRole('link', { name: 'בית' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await page.goBack();
+    await expect.poll(() => pane.evaluate((el) => el.scrollTop)).toBe(200);
+  });
+
   test('"/" and Ctrl+K open the command palette; Enter navigates; Esc closes', async ({ page }) => {
     await page.goto('/');
     await ready(page);

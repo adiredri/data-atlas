@@ -1,13 +1,14 @@
 import { useSearchParams, useLocation } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
 import { SearchX } from 'lucide-react';
-import { AppLink, Button, EmptyState, SegmentedControl, useDevice, usePhone } from '@/ui';
+import { AppLink, EmptyState, SegmentedControl, useDevice, usePhone } from '@/ui';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { NavTile } from '@/ui/shell/Nav';
 import { HubPage, LayerBadge, TablesRail, layerMark } from './HubFrame';
 import { TableBody } from './TablePage';
 import { useHub } from './data';
-import { NoTable, PhoneCatalog, PhoneTable } from './phone/PhoneTables';
+import { Missing } from '@/app/pages/Placeholders';
+import { PhoneCatalog, PhoneTable } from './phone/PhoneTables';
 import { LAYERS, searchTables, tableHref } from './lib';
 import type { HubData, Layer, TableCard } from './types';
 
@@ -41,7 +42,7 @@ function TablesFrame({ id }: { id?: string }) {
     <HubPage
       title="טבלאות"
       // a phone names the table itself (the frame loads the data, so the id stands in until then)
-      phoneTitle={phone ? (id ? (name ?? id) : 'טבלאות') : id ? `טבלה ${id}` : 'קטלוג הטבלאות'}
+      phoneTitle={phone ? (name ?? 'טבלאות') : id ? `טבלה ${id}` : 'קטלוג הטבלאות'}
       back={id ? '/hub/tables' : '/hub'}
       lead="כל הטבלאות בצינור ובשכבת ההגשה. בחר טבלה כדי לראות את העמודות, הקוד והשושלת שלה."
       filters={(d) => {
@@ -71,7 +72,7 @@ function TablesFrame({ id }: { id?: string }) {
         if (phone) {
           if (!id) return <PhoneCatalog d={d} layer={layer} setLayer={setLayer} />;
           const one = pickTable(d, id, layer);
-          return one ? <PhoneTable key={one.id} t={one} d={d} /> : <NoTable />;
+          return one ? <PhoneTable key={one.id} t={one} d={d} /> : <Missing what="את הטבלה" to="/hub/tables" back="לקטלוג הטבלאות" />;
         }
         if (device === 'phone' && !id) {
           // a phone has no third rail: the catalog is a plain list of links
@@ -98,12 +99,7 @@ function TablesFrame({ id }: { id?: string }) {
         const t = pickTable(d, id, layer);
         if (!t) {
           return id ? (
-            <EmptyState
-              icon={<SearchX />}
-              title="אין טבלה כזאת"
-              hint="ייתכן שהקישור ישן. ברשימה כל הטבלאות הקיימות."
-              action={<AppLink to="/hub/tables" className="no-underline"><Button variant="secondary" size="sm" tabIndex={-1}>לקטלוג הטבלאות</Button></AppLink>}
-            />
+            <Missing what="את הטבלה" to="/hub/tables" back="לקטלוג הטבלאות" />
           ) : (
             <EmptyState icon={<SearchX />} title="אין טבלאות בשכבה הזאת" hint="בחר שכבה אחרת." />
           );

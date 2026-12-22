@@ -4,6 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Fixed
+- The browser's back and forward buttons return to where the page was scrolled, in the window and in the side panes.
+- The browser tab and the top bar show the name of a lesson or an exercise, not its id.
+- Switching the arena's language while an exercise is open leaves that exercise for the new language's overview.
+- A table, job, role, meeting or document that does not exist says so, with a button back to its list.
+
 ## [0.14.0] - 2026-12-22
 
 A phone design of its own (ADR 0038). iPad and desktop screens do not change, apart from the CEO on the organisation pages.
