@@ -72,3 +72,6 @@ site/.cache/
 
 ## Platform checkout (scripts/fetch-platform.sh)
 platform-src
+
+# TypeScript incremental build output
+*.tsbuildinfo
