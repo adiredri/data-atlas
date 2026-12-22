@@ -1,0 +1,1110 @@
+# Hebrew explanations for the project file explorer (src). Format: README.md in this folder.
+entries:
+  src:
+    summary: קוד המקור של הפרויקט
+    name: '`src` קיצור של `source`, קוד מקור.'
+    what: 'כאן נמצאת החבילה `commissions_pipeline`: כל הלוגיקה שמעבדת את הנתונים.'
+    place:
+      text: שאר התיקיות מפעילות, בודקות, פורסות ומתעדות את הקוד שנמצא כאן.
+    without: לא היה מה להריץ.
+    question:
+      q: למה הקוד בתוך `src/` ולא בשורש הפרויקט?
+      a: כך הבדיקות רצות מול החבילה כמו שהיא מותקנת, ולא מייבאות בטעות קבצים מהתיקייה שבה עומדים. זה גם מפריד בין
+        קוד לבין הגדרות ותיעוד.
+  src/commissions_pipeline:
+    summary: חבילת הקוד של צינור העמלות
+    name: '`commissions_pipeline`: צינור הנתונים של העמלות.'
+    what: כל הלוגיקה, בתיקיות לפי תפקיד. הקוד נארז ל-`wheel` ש-`Databricks` מריץ.
+    place:
+      stations:
+      - name: sources
+        text: מערכות המקור
+      - name: ingestion
+        text: Bronze
+      - name: transformations
+        text: Silver
+      - name: aggregations
+        text: Gold
+      - name: governance
+        text: צרכנים
+    without: לא היה פרויקט, רק הגדרות ותיעוד.
+    question:
+      q: למה אורזים ל-`wheel` ולא מריצים קבצים בודדים?
+      a: כל המשימות מריצות אותה גרסה, אפשר לבדוק אותה לפני הפריסה ולחזור לגרסה קודמת.
+    links:
+    - to: /hub/architecture
+      label: ארכיטקטורה
+    - to: /term/medallion-architecture
+      label: Medallion
+  src/commissions_pipeline/__init__.py:
+    summary: הופך את התיקייה לחבילת `Python`
+    name: '`__init__` הוא קיצור של `initialize`. קו תחתון כפול מסמן שם שיש לו משמעות ל-`Python`.'
+    what: 'כמעט ריק: הערת הסבר וגרסה. נוכחותו אומרת ל-`Python` שאפשר לייבא את התיקייה.'
+    place:
+      text: הבסיס לכל `import commissions_pipeline`.
+    without: האריזה ל-`wheel` והייבוא היו עלולים לא למצוא את החבילה.
+    question:
+      q: מה רץ בזמן `import` של חבילה?
+      a: הקוד שב-`__init__.py`. לכן משאירים אותו קל, בלי פעולות כבדות.
+  src/commissions_pipeline/config.py:
+    summary: 'הגדרות משותפות: נתיבים וחוקים עסקיים'
+    name: '`config` קיצור של `configuration`, הגדרות.'
+    what: 'שורש ה-lakehouse (משתנה `LAKEHOUSE_ROOT`, ברירת מחדל `data`), נתיבי השכבות, וקבועים עסקיים: חלון `chargeback`
+      של 90 יום, עמלת חידוש 50%, עמלת `override` של 10%, וערכים מותרים לסטטוסים ולדרגות.'
+    place:
+      text: כל שאר הקוד מייבא ממנו, ולכן ערך משתנה במקום אחד.
+    without: המספר 90 היה כתוב בכמה קבצים, ושינוי באחד היה יוצר סתירה.
+    question:
+      q: מה היתרון בקריאת נתיבים ממשתנה סביבה?
+      a: אותו קוד רץ במחשב, ב-`Docker` ובענן בלי שינוי.
+    links:
+    - to: /term/chargeback
+      label: Chargeback
+  src/commissions_pipeline/contracts:
+    summary: חוזי הנתונים של כל מקור
+    name: '`contracts`: חוזים. הסכמה בין מי ששולח נתונים למי שקורא אותם.'
+    what: קובץ `YAML` לכל מקור (12), וקוד שטוען אותם, בודק סטיות וממיר טיפוסים.
+    place:
+      text: בין `Bronze` ל-`Silver`, וגם מקור לממשל (`PII`) ולניטור (`freshness SLA`).
+    without: הטיפוסים והעמודות החובה היו מפוזרים בקוד.
+    question:
+      q: מה צריך להיות בחוזה נתונים?
+      a: בעלים, מפתח, עמודות וטיפוסים, מה חובה, רגישות, וכמה טרי הנתון צריך להיות.
+    links:
+    - to: /term/data-contract
+      label: Data Contract
+  src/commissions_pipeline/contracts/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה ב-`Python`.'
+    what: אין בו לוגיקה. הוא מאפשר לייבא את `contracts.contract`.
+    place:
+      text: חלק מהמבנה של תיקיית החוזים.
+    without: הייבוא של טוען החוזים היה עלול להישבר באריזה.
+    question:
+      q: למה קובצי ה-`YAML` נמצאים בתוך החבילה ולא בתיקייה נפרדת?
+      a: כדי שייארזו יחד עם הקוד ב-`wheel`, ותמיד תהיה התאמה בין גרסת הקוד לגרסת החוזים.
+  src/commissions_pipeline/contracts/contract.py:
+    summary: טעינת חוזה, בדיקת סטייה והמרה
+    name: '`contract`: הקוד שמפעיל את החוזים.'
+    what: '`load_contract` קורא ומאמת `YAML`, `drift_report` משווה עמודות שהגיעו לחוזה, ו-`conform` ממיר טקסט לטיפוסים
+      (ערך לא תקין הופך ל-`NULL`, עמודה עודפת נשמטת).'
+    place:
+      text: כל מודול `Silver` עובר דרכו.
+    without: כל טבלה הייתה ממירה טיפוסים בדרכה, וטעויות היו שונות בכל מקום.
+    question:
+      q: מה עושים כשמקור מוסיף עמודה ומה כשהוא מסיר עמודת חובה?
+      a: 'עמודה חדשה: אזהרה וממשיכים. עמודת חובה חסרה: עוצרים, כי התוצאה תהיה שגויה.'
+    links:
+    - to: /term/schema-drift
+      label: Schema Drift
+  src/commissions_pipeline/contracts/agencies.yaml:
+    summary: החוזה של טבלת הסוכנויות
+    name: '`agencies`: סוכנויות ביטוח.'
+    what: 'מפתח `agency_id`, שם, סוג ואזור. מסירה: צילום מלא (`full_snapshot`), טריות 24 שעות.'
+    place:
+      text: '`bronze.agencies` ל-`silver.dim_agency`.'
+    without: לא היה ידוע אילו עמודות חובה, ושורה בלי אזור הייתה עוברת.
+    question:
+      q: מה ההבדל בין `full snapshot` ל-`incremental`?
+      a: ב-`snapshot` כל הטבלה נשלחת בכל פעם ומחליפים. ב-`incremental` מגיע רק החדש וממזגים.
+    links:
+    - to: /hub/table/silver.dim_agency
+      label: dim_agency
+  src/commissions_pipeline/contracts/agents.yaml:
+    summary: החוזה של טבלת הסוכנים
+    name: '`agents`: סוכני הביטוח.'
+    what: מפתח `agent_id`, שם, מייל, מספר רישיון, סוכנות ו-`upline_agent_id` (הממונה). מסומן מה `PII`.
+    place:
+      text: '`bronze.agents` ל-`silver.dim_agent`, ומשם מיסוך בתצוגות.'
+    without: הממשל לא היה יודע אילו עמודות להסתיר.
+    question:
+      q: למה מסמנים `PII` בחוזה ולא בקוד המיסוך?
+      a: מי שמוסיף עמודה מחליט שם על רגישותה, והמיסוך נגזר אוטומטית.
+    links:
+    - to: /term/pii
+      label: PII
+    - to: /hub/table/silver.dim_agent
+      label: dim_agent
+  src/commissions_pipeline/contracts/agent_tier_history.yaml:
+    summary: החוזה של היסטוריית הדרגות
+    name: '`tier history`: היסטוריית דרגות.'
+    what: מפתח מורכב `agent_id` ו-`effective_start_date`, הדרגה, תאריך סיום ו-`is_current`.
+    place:
+      text: מצטרף לסוכנים ליצירת `dim_agent` בשיטת `SCD2`.
+    without: לא היה אפשר לדעת איזו דרגה הייתה לסוכן ביום העסקה.
+    question:
+      q: למה המפתח כולל תאריך?
+      a: לכל סוכן כמה תקופות, ולכן `agent_id` לבד לא ייחודי.
+    links:
+    - to: /term/scd2
+      label: SCD
+  src/commissions_pipeline/contracts/commission_plans.yaml:
+    summary: החוזה של תוכניות העמלה
+    name: '`commission plans`: תוכניות עמלה.'
+    what: אחוז העמלה לפי מוצר, דרגה וסוג עסקה, עם תקופת תוקף. טריות 168 שעות (שבוע).
+    place:
+      text: נתוני ייחוס של מנוע העמלות, ל-`dim_commission_plan`.
+    without: לא היה אפשר לבדוק מה האחוז שהיה אמור לחול.
+    question:
+      q: למה לתוכנית יש תאריכי תוקף?
+      a: אחוזים משתנים, וחישוב של עבר צריך את האחוז שהיה נכון אז.
+    links:
+    - to: /hub/table/silver.dim_commission_plan
+      label: dim_commission_plan
+  src/commissions_pipeline/contracts/commission_transactions.yaml:
+    summary: החוזה של עסקאות העמלה
+    name: '`commission transactions`: תנועות עמלה.'
+    what: מפתח `transaction_id`, פוליסה, סוכן, מוצר, סוג, תאריך, פרמיה, אחוז וסכום. כולן חובה.
+    place:
+      text: '`bronze.commission_transactions` ל-`silver.fact_commission_transactions`, לב החישוב.'
+    without: עסקה בלי סכום או סוכן הייתה נכנסת לסיכום.
+    question:
+      q: מהו ה-`grain` של הטבלה?
+      a: 'שורה לכל תנועת עמלה: סוכן, פוליסה ואירוע.'
+    links:
+    - to: /hub/table/silver.fact_commission_transactions
+      label: fact_commission_transactions
+    - to: /term/grain
+      label: Grain
+  src/commissions_pipeline/contracts/chargebacks.yaml:
+    summary: החוזה של החזרי העמלה
+    name: '`chargeback`: החזרת עמלה כשפוליסה מבוטלת בתוך החלון.'
+    what: מפתח `chargeback_id`, העסקה המקורית, פוליסה, סוכן, תאריך, סיבה וסכום.
+    place:
+      text: '`bronze.chargebacks` ל-`silver.fact_chargebacks`, ומשם מנוכה מהעמלה.'
+    without: לא היה קשר מוגדר בין ההחזר לעסקה שאותה הוא מבטל.
+    question:
+      q: איזה סימן צריך לסכום ולמה?
+      a: שלילי, כי הוא מקטין את מה שמגיע לסוכן. סכום חיובי הוא תקלה.
+    links:
+    - to: /hub/table/silver.fact_chargebacks
+      label: fact_chargebacks
+  src/commissions_pipeline/contracts/payments.yaml:
+    summary: החוזה של התשלומים לסוכנים
+    name: '`payments`: מה שמערכת הכספים שילמה.'
+    what: מפתח `payment_id`, סוכן, תקופה, ברוטו, ניכויים, נטו וסטטוס. טריות 840 שעות (35 יום), כי משלמים פעם בחודש.
+    place:
+      text: '`bronze.payments` ל-`silver.fact_payments`, הצד השני בהתאמה.'
+    without: היה מתריע על נתון "ישן" בכל יום, או לא מתריע בכלל.
+    question:
+      q: איך קובעים `freshness SLA`?
+      a: לפי קצב המקור וכמה איחור העסק יכול לסבול, לא מספר אחיד לכל הטבלאות.
+    links:
+    - to: /hub/table/silver.fact_payments
+      label: fact_payments
+  src/commissions_pipeline/contracts/policies.yaml:
+    summary: החוזה של הפוליסות
+    name: '`policies`: פוליסות ביטוח.'
+    what: מפתח `policy_id`, לקוח (`PII`), מוצר, סוכן, תאריכים, פרמיה שנתית וסטטוס. אותה פוליסה יכולה להישלח שוב
+      עם סטטוס חדש.
+    place:
+      text: '`bronze.policies` ל-`silver.dim_policy`.'
+    without: עדכון ביטול היה נראה כפוליסה כפולה.
+    question:
+      q: פוליסה הגיעה פעמיים עם סטטוס שונה. מה שומרים?
+      a: את המאוחרת (`SCD1`), לפי מפתח `policy_id`.
+    links:
+    - to: /hub/table/silver.dim_policy
+      label: dim_policy
+  src/commissions_pipeline/contracts/products.yaml:
+    summary: החוזה של מוצרי הביטוח
+    name: '`products`: מוצרים.'
+    what: מפתח `product_id`, שם, ענף (`line_of_business`), עמלת בסיס וטווח פרמיה.
+    place:
+      text: '`bronze.products` ל-`silver.dim_product`.'
+    without: דוחות לפי ענף לא היו אפשריים.
+    question:
+      q: למה מוצר הוא `dimension` ולא `fact`?
+      a: 'הוא מתאר, לא אירוע: משתנה לאט, ומסננים ומקבצים לפיו.'
+    links:
+    - to: /hub/table/silver.dim_product
+      label: dim_product
+  src/commissions_pipeline/contracts/payment_events.yaml:
+    summary: החוזה של אירועי הגבייה
+    name: '`payment events`: אירועים מספק הסליקה (חיוב, כישלון, החזר).'
+    what: 'מפתח `event_id`, סוג, זמן, פוליסה, תקופת חיוב, סכום ומטבע. מסירה: `event_stream`, טריות 26 שעות.'
+    place:
+      text: '`bronze.payment_events` ל-`silver.fact_premium_collections`.'
+    without: לא היה מוגדר לפי מה מזהים אירוע כפול.
+    question:
+      q: למה המפתח הוא `event_id` ולא מספר הפוליסה?
+      a: לפוליסה הרבה אירועים. כפילות היא אותו אירוע שנמסר פעמיים.
+    links:
+    - to: /hub/table/silver.fact_premium_collections
+      label: fact_premium_collections
+  src/commissions_pipeline/contracts/crm_agent_cdc.yaml:
+    summary: החוזה של פיד השינויים מה-CRM
+    name: '`CRM` היא מערכת ניהול הקשרים, `CDC` הוא `Change Data Capture`, לכידת שינויים.'
+    what: מפתח `agent_id` ו-`lsn`, סוג הפעולה (`op`), מייל, טלפון (`PII`), סטטוס וסוכנות. טריות 50 שעות, כי יש ימים
+      בלי מסירה.
+    place:
+      text: '`bronze.crm_agent_cdc` ל-`silver.dim_agent_crm`.'
+    without: לא היה אפשר לסדר שינויים שהגיעו בסדר משובש.
+    question:
+      q: למה `lsn` ולא חותמת זמן?
+      a: '`lsn` הוא מספר רץ של מסד הנתונים המקורי, ולכן הוא הסדר האמיתי גם כששעונים סוטים.'
+    links:
+    - to: /term/cdc
+      label: CDC
+    - to: /hub/table/silver.dim_agent_crm
+      label: dim_agent_crm
+  src/commissions_pipeline/contracts/fx_rates.yaml:
+    summary: החוזה של שערי המטבע
+    name: '`fx_rates`: שערי `foreign exchange`.'
+    what: 'מפתח: תאריך, מטבע וספק. שער מול `USD`. טריות 96 שעות, כדי לעבור סוף שבוע.'
+    place:
+      text: '`bronze.fx_rates` ל-`silver.fx_rates_daily`.'
+    without: שני ספקים היו דורסים זה את זה.
+    question:
+      q: למה הספק הוא חלק מהמפתח?
+      a: שומרים את שתי הגרסאות כדי לבחור ביניהן ולהשוות.
+    links:
+    - to: /hub/table/silver.fx_rates_daily
+      label: fx_rates_daily
+  src/commissions_pipeline/sources:
+    summary: סימולטור של מערכות המקור
+    name: '`sources`: מקורות.'
+    what: ארבע מערכות מדומות שמוסרות קבצים כל יום, עם תקלות מכוונות, והגדרה של מבנה המסירה.
+    place:
+      text: לפני הצינור. בעולם אמיתי זה הקוד של צוותים אחרים.
+    without: לא היו נתונים יומיים, ואי אפשר היה לתרגל תקלות.
+    question:
+      q: למה לבנות מקורות מדומים ולא קובץ אחד קבוע?
+      a: רק מקור שמתנהג כמו אמיתי (איחורים, כפילויות, שדות חדשים) בודק את ההגנות.
+    links:
+    - to: /term/source-system
+      label: Source System
+  src/commissions_pipeline/sources/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: בלי לוגיקה, רק הסבר.
+    place:
+      text: מאפשר לייבא את `sources.layout` ואת `sources.simulator`.
+    without: הייבוא היה עלול להישבר באריזה.
+    question:
+      q: למה להפריד את המקורות לחבילה משלהם?
+      a: כדי שיהיה ברור מה שייך לצינור ומה רק מדמה את העולם שבחוץ.
+  src/commissions_pipeline/sources/layout.py:
+    summary: איפה כל מקור מוסר ומה נחשב מסירה
+    name: '`layout`: מבנה, סידור התיקיות.'
+    what: רשימת ארבעת המקורות (`policy_admin` ו-`payment_gateway` קריטיים, `crm_cdc` ו-`fx_vendor` לא), תיקיית יום
+      לכל מסירה, קובץ `_SUCCESS` ותיקיות `checkpoint`.
+    place:
+      text: החוזה בין הסימולטור, החיישן והקולטים.
+    without: כל צד היה בונה נתיבים לבד, ושינוי אחד היה שובר אחרים בשקט.
+    question:
+      q: למה `_SUCCESS` נכתב אחרון?
+      a: כדי שמי שקורא לא יקלוט מסירה חלקית. זו מסירה אטומית.
+    links:
+    - to: /term/atomic-delivery
+      label: Atomic Delivery
+  src/commissions_pipeline/sources/simulator.py:
+    summary: המקורות מוסרים את נתוני היום
+    name: '`simulator`: מדמה.'
+    what: 'לפי תאריך הריצה (דטרמיניסטי): פוליסות ועסקאות, ביטולים, ריצת תשלומים ב-5 לחודש, אירועי גבייה עם כפילויות
+      ושורה קטועה, `CDC` ושערי מטבע. `--skip` משמיט מקור, `--no-chaos` בלי תקלות.'
+    place:
+      text: המשימה `source_systems_daily` ב-19:30.
+      stations:
+      - name: simulator
+        text: כותב לתיקיות הנחיתה
+        here: true
+      - name: check_sources
+        text: בודק הגעה
+      - name: ingestion
+        text: קולט
+    without: הצינור היה מעבד כל יום את אותם נתונים.
+    question:
+      q: למה חשוב שהרצה חוזרת של אותו יום תיתן קבצים זהים?
+      a: כדי שאפשר לשחזר תקלה, ושהרצה מחדש לא תמציא נתונים חדשים.
+  src/commissions_pipeline/ingestion:
+    summary: 'קליטה: מקבצים ל-`Bronze`'
+    name: '`ingestion`: קליטה, בליעה של נתונים.'
+    what: קולט אינקרמנטלי ל-`CSV`, קולט זרם לאירועים ול-`CDC`, קולט שערי מטבע ומחולל ההיסטוריה.
+    place:
+      text: השלב הראשון של הצינור.
+      stations:
+      - name: raw
+        text: קבצים
+      - name: ingestion
+        text: הקליטה
+        here: true
+      - name: bronze
+        text: טבלאות Delta
+    without: הנתונים היו נשארים בקבצים, בלי מעקב מה כבר נטען.
+    question:
+      q: למה הקליטה לא מנקה?
+      a: כדי לשמור עותק נאמן. באג בניקוי מתוקן בלי לגשת שוב למקור.
+  src/commissions_pipeline/ingestion/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: בלי לוגיקה.
+    place:
+      text: מאפשר לייבא את מודולי הקליטה.
+    without: נקודות הכניסה `commissions_bronze` ואחרות היו עלולות לא להימצא.
+    question:
+      q: מה זו נקודת כניסה (`entry point`)?
+      a: שם פקודה שמוגדר ב-`pyproject.toml` ומצביע על פונקציה בחבילה.
+  src/commissions_pipeline/ingestion/bronze_ingest.py:
+    summary: קליטת קובצי `CSV` ל-`Bronze`
+    name: '`bronze ingest`: קליטה לשכבת הארד.'
+    what: טבלאות ייחוס נדרסות מהצילום האחרון. טבלאות אינקרמנטליות נוספות, עם יומן `_ingest_log` לפי נתיב מלא. תיקייה
+      בלי `_SUCCESS` מדולגת, וקבצים מקובצים לפי כותרת כדי שסדר עמודות שונה לא יזיז ערכים.
+    place:
+      text: המשימה `ingest_policy_admin`.
+      stations:
+      - name: raw
+        text: CSV
+      - name: bronze_ingest
+        text: טקסט + שם קובץ + זמן
+        here: true
+      - name: run_silver
+        text: ניקוי
+    without: כל הרצה הייתה טוענת הכול מחדש או מכפילה שורות.
+    question:
+      q: איך מונעים טעינה כפולה של קובץ?
+      a: רושמים כל קובץ שנקלט ומדלגים עליו. `--reprocess` מאפשר לבנות מחדש.
+    links:
+    - to: /hub/table/bronze.ingest_log
+      label: ingest_log
+    - to: /term/incremental-load
+      label: Incremental Load
+  src/commissions_pipeline/ingestion/stream_ingest.py:
+    summary: קליטת אירועים ו-`CDC` כזרם
+    name: '`stream ingest`: קליטה של זרם.'
+    what: קובצי `JSON Lines` של הסליקה ושל ה-CRM נקלטים כשורת טקסט `_raw`. ב-`Databricks` עם `Auto Loader`, מקומית
+      עם `file stream`, ובשניהם `availableNow` (מעבד את החדש ועוצר).
+    place:
+      text: המשימות `ingest_payment_events` ו-`ingest_crm_cdc`.
+      stations:
+      - name: JSONL
+        text: קבצים
+      - name: stream_ingest
+        text: _raw
+        here: true
+      - name: Silver
+        text: פענוח
+    without: שורה פגומה הייתה מפילה את הקליטה, או שקבצים היו נקלטים פעמיים.
+    question:
+      q: מה זה `checkpoint`?
+      a: 'זיכרון של הזרם: מה כבר עובד. אחרי תקלה ממשיכים מאותה נקודה.'
+    links:
+    - to: /term/auto-loader
+      label: Auto Loader
+  src/commissions_pipeline/ingestion/fx_rates.py:
+    summary: קליטת שערי מטבע משני ספקים
+    name: '`fx_rates`: שערי חליפין.'
+    what: קובץ ספק ראשי ו-`API` של הבנק האירופי כגיבוי, עם ניסיונות חוזרים ו-`backoff`. שגיאה קבועה (`4xx` חוץ מ-429)
+      לא נוסה שוב. נכשל אם השער האחרון ישן מ-5 ימים.
+    place:
+      text: המשימה `ingest_fx_rates`.
+      stations:
+      - name: vendor + API
+        text: שערים
+      - name: fx_rates
+        text: Bronze
+        here: true
+      - name: fx_rates_daily
+        text: שער אחד ליום
+    without: תקלה זמנית ב-`API` הייתה מפילה את הריצה, ושער ישן היה משמש בשקט.
+    question:
+      q: מה זה `exponential backoff` עם `jitter`?
+      a: ממתינים זמן שמוכפל בכל ניסיון, בתוספת אקראיות כדי שלקוחות לא יחזרו יחד.
+    links:
+    - to: /term/exponential-backoff
+      label: Exponential Backoff
+    - to: /hub/table/bronze.fx_rates
+      label: fx_rates
+  src/commissions_pipeline/ingestion/generate_synthetic_data.py:
+    summary: מחולל ההיסטוריה ההתחלתית
+    name: '`generate synthetic data`: יצירת נתונים מלאכותיים.'
+    what: 'שנתיים של סוכנויות, סוכנים, פוליסות, עסקאות, החזרים ותשלומים, עם תקלות מכוונות: כ-1.5% נתונים מאוחרים
+      וכ-2% פערים בתשלום. אותו `seed`, אותם נתונים.'
+    place:
+      text: זריעה חד-פעמית (`seed_landing_data`) לפני הריצות היומיות.
+      stations:
+      - name: generate
+        text: CSV היסטורי
+        here: true
+      - name: bronze_ingest
+        text: קליטה
+    without: לא היו נתונים להתאמן עליהם, ונתוני אמת אסור להכניס.
+    question:
+      q: למה נתונים סינתטיים ולא נתוני לקוחות?
+      a: אין חשיפת מידע אישי, ואפשר לשלוט במקרי הקצה.
+  src/commissions_pipeline/transformations:
+    summary: בניית שכבת `Silver`
+    name: '`transformations`: טרנספורמציות, שינויי צורה.'
+    what: מודול לכל טבלה, תשתית אינקרמנטלית משותפת, ומריץ שקובע את הסדר.
+    place:
+      text: בין `Bronze` ל-`Gold`.
+      stations:
+      - name: bronze
+        text: טקסט
+      - name: transformations
+        text: ניקוי
+        here: true
+      - name: silver
+        text: מקור האמת
+    without: '`Gold` הייתה נבנית מנתונים כפולים, שגויים ובלי טיפוסים.'
+    question:
+      q: מה ההבדל בין `ETL` ל-`ELT`?
+      a: 'ב-`ELT` טוענים קודם ומעבדים בתוך הפלטפורמה. כך כאן: `Bronze` ואז טרנספורמציה.'
+    links:
+    - to: /term/silver-layer
+      label: Silver
+  src/commissions_pipeline/transformations/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: בלי לוגיקה.
+    place:
+      text: מאפשר לייבא את מודולי `Silver`.
+    without: הייבוא ב-`run_silver` היה עלול להישבר.
+    question:
+      q: למה מודול לכל טבלה?
+      a: קל לבדוק, לקרוא ולשנות טבלה אחת בלי לגעת באחרות.
+  src/commissions_pipeline/transformations/_incremental.py:
+    summary: התשתית המשותפת לטעינה אינקרמנטלית
+    name: '`incremental`: אינקרמנטלי. הקו התחתון מסמן קובץ פנימי לתיקייה.'
+    what: קורא מ-`Bronze` רק שורות אחרי ה-`watermark`, בודק סטייה, ממיר לפי חוזה, משאיר את הגרסה האחרונה לכל מפתח
+      וממזג רק אם היא חדשה יותר. גוזר `landed_month` מהנתיב.
+    place:
+      text: כל טבלאות העובדות וההמשך משתמשות בו.
+    without: הלוגיקה הייתה מועתקת בכל קובץ, ותיקון היה מגיע רק לחלקם.
+    question:
+      q: למה `MERGE` עם תנאי "רק אם חדש יותר"?
+      a: כדי שהרצה מחדש של נתון ישן לא תדרוס נתון עדכני.
+    links:
+    - to: /term/delta-merge-api
+      label: MERGE
+    - to: /term/deduplication
+      label: Deduplication
+  src/commissions_pipeline/transformations/run_silver.py:
+    summary: מריץ את כל בניית `Silver`
+    name: '`run silver`: להריץ את שכבת הכסף.'
+    what: 'קורא למודולים לפי סדר התלות: סוכנויות, סוכנים, מוצרים, פוליסות, עסקאות, החזרים, תשלומים, שערים, גביות,
+      ו-`CRM`.'
+    place:
+      text: המשימה `silver_transform`.
+      stations:
+      - name: ingestion
+        text: Bronze
+      - name: run_silver
+        text: הסדר
+        here: true
+      - name: run_gold
+        text: הבא
+    without: 'סדר שגוי: גביות היו מתומחרות לפני שיש שערים.'
+    question:
+      q: מתי משתמשים ב-`--full-refresh`?
+      a: 'אחרי תיקון באג: בונים את `Silver` מחדש מכל `Bronze`.'
+  src/commissions_pipeline/transformations/dim_agency.py:
+    summary: ממד הסוכנויות
+    name: '`dim` קיצור של `dimension`, ממד: טבלה שמתארת. `agency` היא סוכנות.'
+    what: המרה לפי החוזה, בדיקות איכות וכתיבה מלאה (הטבלה קטנה ומגיעה כצילום).
+    place:
+      text: '`bronze.agencies` ל-`silver.dim_agency`, שמזינה תצוגות ומיקוד לפי סוכנות.'
+    without: לא היה אפשר לקבץ עמלות לפי סוכנות ואזור.
+    question:
+      q: למה כאן `overwrite` ולא `MERGE`?
+      a: המקור שולח את כל הטבלה, והיא קטנה. החלפה פשוטה ותמיד נכונה.
+    links:
+    - to: /hub/table/silver.dim_agency
+      label: dim_agency
+  src/commissions_pipeline/transformations/dim_agent.py:
+    summary: ממד הסוכנים עם היסטוריית דרגות
+    name: '`dim_agent`: ממד הסוכנים.'
+    what: 'מחבר סוכנים להיסטוריית הדרגות: שורה לכל סוכן ותקופה, עם `agent_sk` (מפתח חלופי) ו-`is_current`, בשיטת
+      `SCD2`.'
+    place:
+      text: מצטרף לסיכומי `Gold` ולתצוגות הממוסכות.
+    without: דרגה של היום הייתה מוחלת על עסקאות של אשתקד.
+    question:
+      q: מה זה `surrogate key` ולמה צריך אותו כאן?
+      a: מפתח שהמערכת יוצרת. `agent_id` חוזר בכל תקופה, ולכן צריך מזהה ייחודי לשורה.
+    links:
+    - to: /term/surrogate-key
+      label: Surrogate Key
+    - to: /hub/table/silver.dim_agent
+      label: dim_agent
+  src/commissions_pipeline/transformations/dim_policy.py:
+    summary: ממד הפוליסות
+    name: '`policy`: פוליסה.'
+    what: אינקרמנטלי, `SCD1` (הגרסה האחרונה), מחולק לפי `policy_status`. פרמיה חסרה הולכת להסגר, ומעל 2% הריצה נעצרת.
+    place:
+      text: '`bronze.policies` ל-`silver.dim_policy`.'
+    without: פוליסה מבוטלת הייתה נשארת פעילה.
+    question:
+      q: מתי `SCD1` מספיק?
+      a: כשהעסק צריך רק את המצב הנוכחי. אם צריך לדעת מה היה, `SCD2`.
+    links:
+    - to: /hub/table/silver.dim_policy
+      label: dim_policy
+  src/commissions_pipeline/transformations/dim_product.py:
+    summary: ממד המוצרים
+    name: '`product`: מוצר ביטוח.'
+    what: המרה לפי החוזה, בדיקות וכתיבה מלאה. כאן נבנית גם `dim_commission_plan`, תוכניות העמלה.
+    place:
+      text: '`bronze.products` ל-`silver.dim_product`, ו-`bronze.commission_plans` ל-`silver.dim_commission_plan`.'
+    without: לא היה אפשר לנתח לפי ענף ביטוח.
+    question:
+      q: מה זה `conformed dimension`?
+      a: ממד אחד שכמה טבלאות עובדות משתמשות בו, כך שהמספרים ניתנים להשוואה.
+    links:
+    - to: /hub/table/silver.dim_product
+      label: dim_product
+  src/commissions_pipeline/transformations/fact_commission_transactions.py:
+    summary: 'עובדות: תנועות העמלה'
+    name: '`fact` היא טבלת עובדות: כל שורה היא אירוע עם מספרים.'
+    what: אינקרמנטלי. סכום אפס או שלילי הולך להסגר, נגזרות `pay_period` (חודש התשלום) ו-`landed_month` (מתי הגיע),
+      ומחולק לפי תקופה.
+    place:
+      text: הבסיס לכל חישוב העמלה.
+      stations:
+      - name: bronze.commission_transactions
+        text: טקסט
+      - name: fact_commission_transactions
+        text: נקי
+        here: true
+      - name: agent_commission_summary
+        text: Gold
+    without: לא היה מה לשלם, או שסימן הפוך היה מקטין תשלום.
+    question:
+      q: למה מחלקים לפי `pay_period`?
+      a: רוב השאילתות מסננות לפי חודש, וכך קוראים רק את הנדרש.
+    links:
+    - to: /hub/table/silver.fact_commission_transactions
+      label: fact_commission_transactions
+    - to: /term/partitioning
+      label: Partitioning
+  src/commissions_pipeline/transformations/fact_chargebacks.py:
+    summary: 'עובדות: החזרי עמלה'
+    name: '`chargebacks`: החזרת עמלה.'
+    what: אינקרמנטלי. בדיקה שהסכום שלילי, ושדה תקופה לניכוי.
+    place:
+      text: מקוזז מהעמלה בסיכום ה-`Gold`, ומזין את `chargeback_exposure`.
+      stations:
+      - name: bronze.chargebacks
+        text: טקסט
+      - name: fact_chargebacks
+        text: נקי
+        here: true
+      - name: agent_commission_summary
+        text: ניכוי
+    without: סוכנים היו מקבלים עמלה גם על פוליסות שבוטלו.
+    question:
+      q: החזר הגיע לפני העסקה שלו. מה עושים?
+      a: 'לא זורקים: מחברים כשמגיעה, ובודקים שאין החזרים יתומים.'
+    links:
+    - to: /hub/table/silver.fact_chargebacks
+      label: fact_chargebacks
+  src/commissions_pipeline/transformations/fact_payments.py:
+    summary: טבלת התשלומים לסוכנים
+    name: '`fact` ו-`payments`: אירועי התשלום לסוכנים.'
+    what: קריאת השורות החדשות, המרה לפי החוזה, הסרת כפילויות, בדיקות איכות (כולל אזהרה על תאריך עתידי) ומיזוג.
+    place:
+      stations:
+      - name: bronze.payments
+        text: כפי שהגיע
+      - name: fact_payments
+        text: הקובץ הזה
+        here: true
+      - name: reconciliation_report
+        text: כמה חושב מול כמה שולם
+    without: לא היה אפשר להשוות בין העמלה שחושבה לבין מה ששולם.
+    question:
+      q: תשלום הגיע פעמיים, `Scheduled` ואחר כך `Paid`. מה בטבלה?
+      a: 'שורה אחת לפי `payment_id`: הגרסה שנקלטה אחרונה.'
+    links:
+    - to: /hub/table/silver.fact_payments
+      label: fact_payments
+  src/commissions_pipeline/transformations/fact_premium_collections.py:
+    summary: 'עובדות: גביית פרמיות מלקוחות'
+    name: '`premium` היא הפרמיה שהלקוח משלם, `collections` הגביות.'
+    what: מפענח את ה-`JSON`, שורות פגומות להסגר, בודק שדות חדשים, ממיר ל-`USD` בשער `as-of` ומכניס רק אירועים חדשים
+      (`insert only`). מחולק לפי תקופת חיוב.
+    place:
+      text: '`bronze.payment_events` ל-`silver.fact_premium_collections`.'
+      stations:
+      - name: bronze.payment_events
+        text: _raw
+      - name: fact_premium_collections
+        text: מפוענח, USD
+        here: true
+      - name: premium_collection_recon
+        text: Gold
+    without: לא היה ידוע אם הלקוחות שילמו את מה שחויבו.
+    question:
+      q: למה `insert only` ולא עדכון?
+      a: אירוע לא משתנה. מסירה חוזרת לא צריכה לשכתב את מה שכבר דווח.
+    links:
+    - to: /term/quarantine
+      label: Quarantine
+    - to: /hub/table/silver.fact_premium_collections
+      label: fact_premium_collections
+  src/commissions_pipeline/transformations/fx_rates_daily.py:
+    summary: שער רשמי אחד ליום ולמטבע
+    name: '`daily`: יומי.'
+    what: בוחר ספק לפי עדיפות (קובץ ראשי, `API` משלים), מזהיר על פער מעל 2%, ומספק את ה-`as-of join`.
+    place:
+      text: בין `bronze.fx_rates` לבין הגביות.
+    without: אותו סכום היה מתורגם בשני שערים שונים בדוחות שונים.
+    question:
+      q: מה זה `survivorship`?
+      a: כלל שקובע איזה מקור מנצח כשיש כמה גרסאות לאותו נתון.
+    links:
+    - to: /term/as-of-join
+      label: As-of join
+    - to: /hub/table/silver.fx_rates_daily
+      label: fx_rates_daily
+  src/commissions_pipeline/transformations/dim_agent_crm.py:
+    summary: היסטוריית הסוכנים מה-CRM
+    name: '`dim_agent_crm`: ממד סוכן כפי שה-`CRM` רואה אותו.'
+    what: בנייה מלאה מפיד השינויים לפי `lsn`, גרסה לכל שינוי, מחיקה כגרסה אחרונה (`tombstone`), מחיקת מייל וטלפון
+      מכל הגרסאות, ואז מחיקה גם ב-`Bronze`.
+    place:
+      text: '`bronze.crm_agent_cdc` ל-`silver.dim_agent_crm`, ומשם ל-`agent_golden_record`.'
+    without: אירוע שהגיע באיחור היה דורס מצב חדש, ובקשת מחיקה לא הייתה מתבצעת.
+    question:
+      q: איך מטפלים באירועי `CDC` שמגיעים בסדר משובש?
+      a: ממיינים לפי `lsn` ולא לפי זמן ההגעה.
+    links:
+    - to: /term/cdc
+      label: CDC
+    - to: /hub/table/silver.dim_agent_crm
+      label: dim_agent_crm
+  src/commissions_pipeline/aggregations:
+    summary: טבלאות העסק של `Gold`
+    name: '`aggregations`: צבירות, סיכומים.'
+    what: מודול לכל טבלה עסקית ומריץ אחד.
+    place:
+      text: אחרי `Silver`, לפני הדשבורד והתצוגות.
+      stations:
+      - name: silver
+        text: נקי
+      - name: aggregations
+        text: חישוב
+        here: true
+      - name: gold
+        text: מדדים
+    without: כל דוח היה מחשב מדדים בעצמו, ומגיע למספרים שונים.
+    question:
+      q: למה `Gold` נקראת "data marts"?
+      a: כל טבלה בנויה לשאלה עסקית ולצרכן מסוים.
+    links:
+    - to: /term/gold-layer
+      label: Gold
+    - to: /term/data-mart
+      label: Data Mart
+  src/commissions_pipeline/aggregations/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: בלי לוגיקה.
+    place:
+      text: מאפשר לייבא את מודולי `Gold`.
+    without: '`run_gold` היה עלול לא למצוא אותם.'
+    question:
+      q: מה ההבדל בין `module` ל-`package`?
+      a: מודול הוא קובץ, חבילה היא תיקיית מודולים.
+  src/commissions_pipeline/aggregations/run_gold.py:
+    summary: מריץ את כל טבלאות `Gold`
+    name: '`run gold`: להריץ את שכבת הזהב.'
+    what: 'סדר: סיכום עמלות, ריצות תשלום, חשיפה, דירוג, התאמות מאוחרות, התאמת תשלומים, התאמת גבייה, ורשומת זהב.'
+    place:
+      text: המשימה `gold_aggregate`.
+    without: הדירוג וההתאמה היו עלולים לרוץ לפני הסיכום שהם קוראים.
+    question:
+      q: יש `Gold` שקוראת מ-`Gold`. מה זה מחייב?
+      a: סדר הרצה מוגדר, כלומר תלות.
+  src/commissions_pipeline/aggregations/agent_commission_summary.py:
+    summary: כמה מגיע לכל סוכן בכל חודש
+    name: '`agent commission summary`: סיכום העמלות לסוכן.'
+    what: סיכום לפי סוג (עסק חדש, חידוש, `override`) ו-`full outer join` עם החזרים, כדי שחודש עם החזר בלבד לא ייעלם.
+      נטו = ברוטו ועוד ההחזרים השליליים.
+    place:
+      text: הטבלה המרכזית, שממנה ניזונים הדירוג וההתאמה.
+      stations:
+      - name: fact_commission_transactions
+        text: עמלות
+      - name: fact_chargebacks
+        text: החזרים
+      - name: agent_commission_summary
+        text: נטו לתקופה
+        here: true
+    without: לא היה מספר אחד מוסכם של כמה מגיע.
+    question:
+      q: למה `full outer` ולא `left`?
+      a: '`left` מהעמלות היה מפיל החזר בחודש שאין בו מכירות, והסוכן היה מקבל יותר מדי.'
+    links:
+    - to: /hub/table/gold.agent_commission_summary
+      label: agent_commission_summary
+  src/commissions_pipeline/aggregations/agent_leaderboard.py:
+    summary: דירוג הסוכנים לפי 12 חודשים
+    name: '`leaderboard`: לוח מובילים.'
+    what: סכום נטו ב-12 החודשים האחרונים ודירוג כללי ובתוך הסוכנות. הדירוג הכללי מחושב בפרוסות, כדי לא להעביר את
+      כל הנתונים למחשב אחד.
+    place:
+      text: '`gold.agent_commission_summary` ל-`gold.agent_leaderboard`.'
+    without: לא הייתה תמונה של הביצועים היחסיים.
+    question:
+      q: למה `window` בלי `partitionBy` הוא בעיה?
+      a: כל השורות עוברות ל-`task` אחד, וזה לא מתרחב.
+    links:
+    - to: /term/window-function
+      label: Window Function
+    - to: /hub/table/gold.agent_leaderboard
+      label: agent_leaderboard
+  src/commissions_pipeline/aggregations/chargeback_exposure.py:
+    summary: סוכנים עם שיעור ביטולים גבוה
+    name: '`exposure`: חשיפה לסיכון.'
+    what: שיעור ההחזרים מתוך העסקים החדשים לכל סוכן. מעל 25% מסומן `is_high_risk`.
+    place:
+      text: תצוגה לציות (`compliance`) ולדשבורד.
+    without: מכירה אגרסיבית עם ביטולים רבים הייתה מתגלה מאוחר.
+    question:
+      q: שיעור של 50% מתוך שתי מכירות. מה בעייתי?
+      a: מדגם קטן. כדאי לדרוש מינימום עסקאות לפני שמסמנים.
+    links:
+    - to: /hub/table/gold.chargeback_exposure
+      label: chargeback_exposure
+  src/commissions_pipeline/aggregations/late_adjustments.py:
+    summary: עמלות שהגיעו אחרי התקופה שלהן
+    name: '`late adjustments`: התאמות בגלל איחור.'
+    what: שורות שבהן `landed_month` מאוחר מ-`pay_period`, עם הסכום והתקופה שבה ישולם.
+    place:
+      text: מסביר פערים ב-`reconciliation_report`.
+    without: עמלה מאוחרת הייתה הולכת לאיבוד.
+    question:
+      q: למה לא פשוט לתקן את החודש הישן?
+      a: הוא כבר שולם ודווח. שינוי לאחור שובר ביקורת.
+    links:
+    - to: /term/late-arriving-data
+      label: Late Arriving Data
+    - to: /hub/table/gold.late_adjustments
+      label: late_adjustments
+  src/commissions_pipeline/aggregations/payment_run_summary.py:
+    summary: סיכום ריצות התשלום
+    name: '`payment run`: ריצת תשלומים חודשית.'
+    what: 'לפי תקופה, סוכנות ואזור: סכומים ומספר תשלומים שהוחזקו או נכשלו.'
+    place:
+      text: '`fact_payments` ל-`gold.payment_run_summary`, לצוות הכספים.'
+    without: תשלומים שנכשלו היו נבלעים בסך הכול.
+    question:
+      q: איזה מדד תוסיפו לכספים?
+      a: זמן מסגירת החודש עד התשלום, ושיעור הכישלונות לאורך זמן.
+    links:
+    - to: /hub/table/gold.payment_run_summary
+      label: payment_run_summary
+  src/commissions_pipeline/aggregations/reconciliation_report.py:
+    summary: מה שחושב מול מה ששולם
+    name: '`reconciliation`: התאמה בין שני מקורות.'
+    what: '`full outer` לפי סוכן ותקופה, סבילות של דולר אחד, ויום תשלום 5 לחודש. סטטוסים: `MATCHED`, `BREAK`, `LATE_ARRIVAL`,
+      `NOT_DUE`, `PAID_WITHOUT_CALCULATION`, `CALCULATED_BUT_NOT_PAID`.'
+    place:
+      text: הבקרה הכספית המרכזית.
+      stations:
+      - name: agent_commission_summary
+        text: חושב
+      - name: fact_payments
+        text: שולם
+      - name: reconciliation_report
+        text: פער וסטטוס
+        here: true
+    without: טעויות תשלום היו מתגלות רק כשסוכן מתלונן.
+    question:
+      q: למה צריך `NOT_DUE`?
+      a: חודש שעוד לא הגיע יום התשלום שלו אינו פער. בלי זה היו אזעקות שווא.
+    links:
+    - to: /term/reconciliation
+      label: Reconciliation
+    - to: /hub/table/gold.reconciliation_report
+      label: reconciliation_report
+  src/commissions_pipeline/aggregations/premium_collection_recon.py:
+    summary: מה שחויב מול מה שנגבה מלקוחות
+    name: '`premium collection recon`: התאמת גביית פרמיות.'
+    what: 'לכל פוליסה וחודש בתוך חלון הכיסוי של הפיד: `MATCHED`, `SHORT`, `OVER`, `FAILED`, `REFUNDED`, `NOT_BILLED`,
+      `UNEXPECTED_CHARGE`, `ORPHAN_EVENT`, עם סבילות 2% לשינויי שער.'
+    place:
+      text: '`dim_policy` ו-`fact_premium_collections` ל-`gold.premium_collection_recon`.'
+    without: כסף שלא נגבה לא היה מורגש.
+    question:
+      q: למה מגבילים לחלון הכיסוי?
+      a: מחוץ לו אין נתוני גבייה, וכל פוליסה הייתה נראית לא מחויבת.
+    links:
+    - to: /hub/table/gold.premium_collection_recon
+      label: premium_collection_recon
+  src/commissions_pipeline/aggregations/agent_master_data.py:
+    summary: רשומת זהב לכל סוכן וסתירות
+    name: '`master data`: נתוני אב, הגרסה המוסכמת של ישות.'
+    what: 'בוחר לכל שדה איזו מערכת קובעת (`AMS` או `CRM`), ומפרט סתירות: חסר באחת, נמחק ב-`CRM`, סטטוס או סוכנות
+      שונים.'
+    place:
+      text: '`dim_agent` ו-`dim_agent_crm` ל-`agent_golden_record` ול-`agent_master_conflicts`.'
+    without: שתי מערכות היו אומרות דברים שונים, ואיש לא היה יודע.
+    question:
+      q: מי פותר סתירה בנתוני אב?
+      a: '`data steward`, האחראי העסקי. הצינור מציף את הסתירה ולא ממציא תשובה.'
+    links:
+    - to: /term/golden-record
+      label: Golden Record
+    - to: /hub/table/gold.agent_golden_record
+      label: agent_golden_record
+  src/commissions_pipeline/dq:
+    summary: בדיקות איכות ושער עצירה
+    name: '`dq` קיצור של `data quality`, איכות נתונים.'
+    what: מסגרת הבדיקות והשער.
+    place:
+      text: שומרת על `Silver`, ועוצרת לפני פרסום.
+    without: נתונים פגומים היו מגיעים לתשלומים.
+    question:
+      q: אילו ממדים של איכות נתונים אתם מכירים?
+      a: שלמות, ייחודיות, תקינות, דיוק, עקביות וטריות.
+    links:
+    - to: /term/data-quality
+      label: Data Quality
+  src/commissions_pipeline/dq/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: בלי לוגיקה.
+    place:
+      text: מאפשר לייבא את `dq.expectations` ו-`dq.gate`.
+    without: נקודת הכניסה `commissions_dq_gate` הייתה עלולה להישבר.
+    question:
+      q: למה איכות הנתונים היא חבילה נפרדת?
+      a: כל שכבה משתמשת בה, והיא נבדקת לבד.
+  src/commissions_pipeline/dq/expectations.py:
+    summary: הגדרת בדיקה והרצתה
+    name: '`expectations`: מה שמצופה מהנתונים.'
+    what: '`Check` מחזיר את השורות הכושלות, עם חומרה (`error` או `warn`) וסף כשל. בדיקות מוכנות (`not_null`, `unique`,
+      `positive`, `in_set`), רישום ביומן `_dq_log` ובדיקת סטיית סכמה.'
+    place:
+      text: כל מודול `Silver` קורא ל-`run_checks`.
+    without: כל טבלה הייתה בודקת אחרת, בלי היסטוריה.
+    question:
+      q: מתי `warn` ומתי `error`?
+      a: '`error` כשהתוצאה תהיה שגויה. `warn` כשצריך לדעת אבל לא לעצור.'
+    links:
+    - to: /hub/table/silver.dq_log
+      label: dq_log
+    - to: /term/data-quality
+      label: Data Quality
+  src/commissions_pipeline/dq/gate.py:
+    summary: השער שמכשיל ריצה
+    name: '`gate`: שער. אם לא עוברים, לא ממשיכים.'
+    what: קורא את יומן הבדיקות, מסתכל על הריצה האחרונה, ויוצא בקוד 1 אם בדיקת `error` נכשלה או שהיומן ריק.
+    place:
+      text: המשימה `dq_gate`, לפני הממשל.
+    without: ריצה "ירוקה" הייתה מפרסמת נתונים שלא עברו בדיקה.
+    question:
+      q: למה יומן ריק נחשב כישלון?
+      a: אם הבדיקות לא רצו, אין הוכחה שהנתונים תקינים.
+    links:
+    - to: /term/dq-gate
+      label: DQ Gate
+  src/commissions_pipeline/governance:
+    summary: תצוגות, הרשאות ומחיקת מידע אישי
+    name: '`governance`: ממשל נתונים, מי רואה מה ומה מותר לשמור.'
+    what: יצירת תצוגות ממוסכות והרשאות, ומחיקה לפי בקשה.
+    place:
+      text: בין הטבלאות לבין הצרכנים.
+    without: כל מי שיש לו גישה היה רואה הכול.
+    question:
+      q: מה ההבדל בין `governance` ל-`security`?
+      a: אבטחה מגינה מפני גישה לא מורשית. ממשל קובע גם בעלות, משמעות, איכות ושמירה.
+    links:
+    - to: /term/data-governance
+      label: Data Governance
+  src/commissions_pipeline/governance/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: בלי לוגיקה.
+    place:
+      text: מאפשר לייבא את `governance.policies` ו-`governance.erasure`.
+    without: נקודת הכניסה `commissions_governance` הייתה עלולה להישבר.
+    question:
+      q: איך מריצים ממשל כחלק מהצינור?
+      a: כמשימה אחרי הפרסום, שמייצרת את התצוגות מחדש מהחוזים.
+  src/commissions_pipeline/governance/policies.py:
+    summary: תצוגות מאובטחות וסינון לפי סוכנות
+    name: '`policies`: מדיניות, כללי גישה (לא פוליסות ביטוח).'
+    what: 'מייצר `SQL`: תצוגה לכל טבלה ב-`commissions_serving`, פונקציות מיסוך לפי `pii_readers`, מסנן שורות לפי
+      `agency_access`, תגיות והרשאות.'
+    place:
+      text: המשימה `apply_governance`.
+      stations:
+      - name: silver + gold
+        text: טבלאות
+      - name: policies
+        text: תצוגות
+        here: true
+      - name: אנליסטים
+        text: קוראים
+    without: עמודה אישית חדשה הייתה נחשפת.
+    question:
+      q: איך מוודאים שלא שכחו למסך עמודה?
+      a: מייצרים את המיסוך מהחוזה, ובדיקה נכשלת אם עמודת `PII` לא ממוסכת.
+    links:
+    - to: /term/data-masking
+      label: Data Masking
+    - to: /term/row-level-security
+      label: RLS
+  src/commissions_pipeline/governance/erasure.py:
+    summary: מחיקת מידע אישי מ-`Bronze`
+    name: '`erasure`: מחיקה. מהזכות להישכח ב-`GDPR`.'
+    what: משחיר מייל וטלפון בשורות הגולמיות של סוכנים שנמחקו, ואז `REORG ... PURGE` ו-`VACUUM` כדי שהקבצים הישנים
+      ייעלמו אחרי 7 ימים.
+    place:
+      text: נקרא מתוך `dim_agent_crm`.
+    without: בקשת מחיקה הייתה נראית מבוצעת, אבל המידע היה נשאר בהיסטוריה.
+    question:
+      q: מה עדיין לא נמחק כאן?
+      a: הקבצים שנמסרו לאזור הנחיתה. בייצור מגדירים להם מדיניות שמירה.
+    links:
+    - to: /term/gdpr
+      label: GDPR
+    - to: /term/optimize-vacuum
+      label: VACUUM
+  src/commissions_pipeline/orchestration:
+    summary: בדיקת הגעה לפני שמתחילים
+    name: '`orchestration`: תזמור.'
+    what: הקוד של משימת החיישן. התזמון עצמו נמצא ב-`resources/`.
+    place:
+      text: בתחילת הריצה היומית.
+    without: הצינור היה רץ על נתונים חלקיים.
+    question:
+      q: מה זה `sensor`?
+      a: משימה שממתינה או בודקת שתנאי מתקיים לפני שהשאר רצים.
+    links:
+    - to: /term/orchestration
+      label: Orchestration
+  src/commissions_pipeline/orchestration/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: בלי לוגיקה.
+    place:
+      text: מאפשר לייבא את `check_sources`.
+    without: נקודת הכניסה `commissions_check_sources` הייתה עלולה להישבר.
+    question:
+      q: למה לוגיקת החיישן בקוד ולא בהגדרות המשימה?
+      a: כדי לבדוק אותה ביחידה ולהריץ אותה גם מקומית.
+  src/commissions_pipeline/orchestration/check_sources.py:
+    summary: האם כל המקורות הגיעו
+    name: '`check sources`: בדיקת המקורות.'
+    what: קובע את תאריך הריצה בשעון ישראל (תאריך עתידי נדחה), בודק `_SUCCESS` לכל מקור, רושם ל-`source_deliveries`,
+      מעביר `task values`, ונכשל אם מקור קריטי חסר.
+    place:
+      text: המשימה הראשונה, `check_sources`, עם 3 ניסיונות חוזרים.
+      stations:
+      - name: simulator
+        text: מסירה
+      - name: check_sources
+        text: בדיקה
+        here: true
+      - name: ingest_*
+        text: קליטה
+    without: מספר עמלות חלקי היה מתפרסם ונראה תקין.
+    question:
+      q: למה `UTC` לבד לא מספיק לתאריך עסקי?
+      a: בין חצות ל-3 בבוקר בישראל, `UTC` עדיין ביום הקודם.
+    links:
+    - to: /hub/table/bronze.source_deliveries
+      label: source_deliveries
+  src/commissions_pipeline/monitoring:
+    summary: מעקב אחרי בריאות הצינור
+    name: '`monitoring`: ניטור.'
+    what: קוד דוח הבריאות.
+    place:
+      text: בסוף הריצה, גם אם משהו נכשל.
+    without: תקלה שקטה (מקור שהפסיק להגיע) לא הייתה מורגשת.
+    question:
+      q: מה ההבדל בין ניטור צינור לניטור נתונים?
+      a: 'צינור: האם רץ והצליח. נתונים: האם טריים, שלמים וסבירים.'
+    links:
+    - to: /term/data-observability
+      label: Data Observability
+  src/commissions_pipeline/monitoring/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: בלי לוגיקה.
+    place:
+      text: מאפשר לייבא את `monitoring.health`.
+    without: נקודת הכניסה `commissions_health` הייתה עלולה להישבר.
+    question:
+      q: מה עוד היה נכנס לתיקיית ניטור בפרויקט גדול?
+      a: התראות, מדדי `SLA` ודשבורדים תפעוליים.
+  src/commissions_pipeline/monitoring/health.py:
+    summary: דוח בריאות לכל מקור
+    name: '`health`: בריאות.'
+    what: 'לכל מקור: מתי נקלט, כמה שורות ותוצאות הבדיקות, מול ה-`SLA` שבחוזה. סטטוס: `NO_DATA`, `FAILING`, `STALE`,
+      `WARN` או `OK`.'
+    place:
+      text: '`Bronze` ו-`_dq_log` ל-`gold.pipeline_health`.'
+    without: '"האם אפשר לסמוך על המספרים היום" לא היה נענה.'
+    question:
+      q: למה הדוח רץ עם `ALL_DONE`?
+      a: דווקא כשמשהו נכשל צריך לדעת מה.
+    links:
+    - to: /hub/table/gold.pipeline_health
+      label: pipeline_health
+    - to: /term/data-freshness
+      label: Data Freshness
+  src/commissions_pipeline/utils:
+    summary: כלים משותפים
+    name: '`utils` קיצור של `utilities`, כלי עזר.'
+    what: יצירת `SparkSession`, כתיבה ל-`Delta` ותרגום שמות טבלאות.
+    place:
+      text: משרתת את כל השכבות.
+    without: אותו קוד טכני היה משוכפל בכל מודול.
+    question:
+      q: מה הסכנה בתיקיית `utils`?
+      a: שהיא הופכת למחסן של כל דבר. שומרים בה רק דברים כלליים באמת.
+  src/commissions_pipeline/utils/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: בלי לוגיקה.
+    place:
+      text: מאפשר לייבא את כלי העזר.
+    without: כל המודולים שמייבאים מ-`utils` היו עלולים להישבר.
+    question:
+      q: למה חבילה ולא קובץ אחד?
+      a: 'כל נושא בקובץ משלו: `Spark`, `Delta`, שמות.'
+  src/commissions_pipeline/utils/spark_session.py:
+    summary: יצירת `SparkSession`
+    name: '`spark session`: החיבור למנוע `Spark`.'
+    what: ב-`Databricks` מקבל את הקיים. מקומית יוצר `local[*]` עם `Delta`, 8 מחיצות `shuffle` ואזור זמן `UTC`.
+    place:
+      text: כל נקודת כניסה מתחילה בו.
+    without: הקוד היה רץ רק בסביבה אחת.
+    question:
+      q: למה להקטין `shuffle partitions` מקומית?
+      a: ברירת המחדל 200 יוצרת הרבה משימות זעירות על נתונים קטנים.
+    links:
+    - to: /term/shuffle
+      label: Shuffle
+  src/commissions_pipeline/utils/delta_helpers.py:
+    summary: פעולות כתיבה ל-`Delta`
+    name: '`delta helpers`: עוזרים ל-`Delta Lake`.'
+    what: בדיקה אם טבלה קיימת, כתיבה, `upsert` (עם תנאי "רק אם חדש"), הכנסה של מפתחות חדשים בלבד, ו-`scd2_merge`
+      (כרגע רק הבדיקות משתמשות בו).
+    place:
+      text: מודולי `Bronze`, `Silver` ו-`Gold` כותבים דרכו.
+    without: כל מודול היה כותב `MERGE` משלו, עם טעויות שונות.
+    question:
+      q: מה זה `upsert`?
+      a: עדכון אם המפתח קיים, הכנסה אם לא. ב-`Delta` עושים זאת עם `MERGE`.
+    links:
+    - to: /term/upsert
+      label: Upsert
+  src/commissions_pipeline/utils/tables.py:
+    summary: נתיב מקומי או שם `Unity Catalog`
+    name: '`tables`: טבלאות.'
+    what: מזהה אם המיקום הוא נתיב או `catalog.schema`, ובונה שם טבלה בהתאם (למשל `_quarantine/x` הופך ל-`quarantine_x`).
+    place:
+      text: מה שמאפשר לאותו קוד לרוץ במחשב ובענן.
+    without: היו שתי גרסאות קוד, אחת לבדיקות ואחת לייצור.
+    question:
+      q: מה זה `three level namespace`?
+      a: '`catalog.schema.table`, מבנה השמות של `Unity Catalog`.'
+    links:
+    - to: /term/unity-catalog
+      label: Unity Catalog

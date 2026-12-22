@@ -18,9 +18,9 @@ questions:
   - text: Gold מחזיק את כל המידע האישי.
     correct: false
     explain: Gold נבנה מ-Silver בכל ריצה, ולכן הוא יורש את האיפוס.
-  - text: Bronze מחזיק את הטקסט הגולמי של האירוע, וקבצי הנחיתה עדיין קיימים.
+  - text: הקבצים שנמסרו לאזור הנחיתה עדיין מחזיקים את הטקסט המקורי.
     correct: true
-    explain: נכון. הפער מתועד ב-ADR 0012.
+    explain: 'נכון. הפער מתועד ב-ADR 0040: Bronze כבר מטופל, קבצי הנחיתה לא.'
   - text: Silver לא מכיר באירוע מחיקה.
     correct: false
     explain: Silver מכיר, ומאפס את המידע בכל הגרסאות.

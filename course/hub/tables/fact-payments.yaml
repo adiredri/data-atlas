@@ -59,6 +59,7 @@ dq_rules:
 - payment_id_not_null
 - payment_id_unique
 - payment_status_valid
+- payment_date_not_in_future
 - schema_required_columns_present
 - schema_no_unexpected_columns
 lineage:

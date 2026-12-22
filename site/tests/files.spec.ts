@@ -28,7 +28,7 @@ test.describe('project files, desktop', () => {
     await tree.getByRole('treeitem').first().focus();
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\?p=data$/);
+    await expect(page).toHaveURL(/\?p=\.vscode$/);
   });
 
   test('a trail walks from station to station', async ({ page }) => {

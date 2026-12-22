@@ -1,0 +1,319 @@
+# Hebrew explanations for the project file explorer (platform). Format: README.md in this folder.
+entries:
+  infra:
+    summary: תשתית כקוד
+    name: '`infra` קיצור של `infrastructure`, תשתית.'
+    what: הגדרות `Terraform` לסביבת `Azure`.
+    place:
+      text: היסוד שעליו רצים הצינורות בסביבה בתשלום. כאן לא מופעל.
+    without: את התשתית היו מקימים בלחיצות, בלי שחזור.
+    question:
+      q: מה היתרון ב-`Infrastructure as Code`?
+      a: שינוי עובר `review`, אפשר לשחזר סביבה זהה, ורואים מה ישתנה לפני שמשנים.
+    links:
+    - to: /term/infrastructure-as-code
+      label: IaC
+  infra/terraform:
+    summary: הגדרות `Azure` ב-`Terraform`
+    name: '`Terraform`: הכלי שבונה תשתית לפי קובצי `tf`.'
+    what: קבוצת משאבים, אחסון `ADLS Gen2`, `Key Vault`, `Databricks workspace` והרשאות. לא הופעל, כי זה עולה כסף.
+    place:
+      text: נבדק ב-`cd-infra` (`fmt`, `validate`).
+    without: לא היה מסלול מוגדר מ-`Free Edition` לסביבה ארגונית.
+    question:
+      q: מה זה `terraform plan`?
+      a: תצוגה של מה ייווצר, ישתנה או יימחק, לפני שמבצעים.
+    links:
+    - to: /term/terraform
+      label: Terraform
+  infra/terraform/main.tf:
+    summary: המשאבים עצמם
+    name: '`main`: הקובץ הראשי, לפי מוסכמה.'
+    what: 'שמות ותגיות, ואז כל משאב: `resource group`, חשבון אחסון עם מיכלים `lakehouse` ו-`raw`, `Key Vault`, `Databricks`
+      בדרגת `premium` והרשאת גישה לאחסון.'
+    place:
+      text: מגדיר היכן הנתונים והמחשוב היו יושבים.
+    without: לא היה מה להקים.
+    question:
+      q: למה `is_hns_enabled`?
+      a: זה מה שהופך אחסון רגיל ל-`ADLS Gen2`, עם תיקיות אמיתיות והרשאות עליהן.
+    links:
+    - to: /term/adls
+      label: ADLS
+  infra/terraform/providers.tf:
+    summary: ספקים, גרסאות ו-`state`
+    name: '`providers`: התוספים ש-`Terraform` מדבר דרכם עם ענן.'
+    what: '`azurerm` ו-`databricks` עם טווחי גרסאות, ו-`backend` מרוחק מוער (מוכן להפעלה).'
+    place:
+      text: הקובץ הראשון ש-`terraform init` קורא.
+    without: גרסה חדשה של ספק הייתה יכולה לשנות התנהגות בלי אזהרה.
+    question:
+      q: למה `state` מרוחק?
+      a: כדי שהצוות יעבוד מול אותו מצב, עם נעילה נגד שינויים מקבילים.
+  infra/terraform/variables.tf:
+    summary: הפרמטרים של התשתית
+    name: '`variables`: משתנים.'
+    what: שם פרויקט, סביבה, אזור, סוג שכפול האחסון ותגיות, עם ברירות מחדל.
+    place:
+      text: אותו קוד, ערכים שונים לכל סביבה.
+    without: היו שני עותקים של הקוד ל-`dev` ול-`prod`.
+    question:
+      q: מה זה שכפול `LRS` לעומת `GRS`?
+      a: '`LRS` שומר עותקים באותו מרכז נתונים. `GRS` מעתיק גם לאזור מרוחק, ויקר יותר.'
+  infra/terraform/outputs.tf:
+    summary: הערכים שחוזרים אחרי ההקמה
+    name: '`outputs`: פלטים.'
+    what: שם קבוצת המשאבים, כתובות האחסון (`abfss`), כתובת ה-workspace וה-`Key Vault`.
+    place:
+      text: הגשר בין התשתית להגדרות הקוד, למשל `LAKEHOUSE_ROOT`.
+    without: היו מעתיקים כתובות ידנית מהפורטל.
+    question:
+      q: למה לא לשים סוד ב-`output`?
+      a: הוא נשמר ב-`state` ומופיע בלוגים. אם חייבים, מסמנים `sensitive` ומגינים על ה-`state`.
+  infra/terraform/.terraform.lock.hcl:
+    summary: נעילת גרסאות הספקים
+    name: '`lock`: נעילה. `hcl` היא שפת ההגדרות של `HashiCorp`.'
+    what: הגרסה המדויקת של כל ספק וטביעות (`hashes`) לאימות. נוצר אוטומטית ב-`terraform init`.
+    place:
+      text: מבטיח שכל מחשב ו-`CI` משתמשים באותם ספקים.
+    without: '`init` היה עלול להביא גרסה חדשה יותר ולשנות את ה-`plan`.'
+    question:
+      q: למה כן שומרים את קובץ הנעילה ב-`Git`?
+      a: 'לשחזוריות ולאבטחת שרשרת האספקה: ה-`hashes` חושפים ספק ששונה.'
+  infra/terraform/environments:
+    summary: ערכים לכל סביבה
+    name: '`environments`: סביבות.'
+    what: קובצי דוגמה למשתנים של `dev` ו-`prod`.
+    place:
+      text: מוזנים ל-`Terraform` עם `-var-file`.
+    without: לא היה ברור אילו ערכים שונים בין הסביבות.
+    question:
+      q: למה רק קובצי `example` ב-`Git`?
+      a: קובץ הערכים האמיתי יכול להכיל פרטים רגישים, ולכן הוא מוחרג.
+  infra/terraform/environments/dev.tfvars.example:
+    summary: דוגמת משתנים לפיתוח
+    name: '`tfvars`: ערכי משתנים של `Terraform`. `example`: להעתיק ולמלא.'
+    what: ערכים חסכוניים לסביבת `dev`.
+    place:
+      text: מעתיקים ל-`dev.tfvars` לפני `plan`.
+    without: היו מנחשים את שמות המשתנים.
+    question:
+      q: מה שונה בדרך כלל בין `dev` ל-`prod`?
+      a: גודל, שכפול, הגנות מחיקה והרשאות.
+  infra/terraform/environments/prod.tfvars.example:
+    summary: דוגמת משתנים לייצור
+    name: '`prod` קיצור של `production`.'
+    what: ערכים לסביבת ייצור, עם עמידות גבוהה יותר.
+    place:
+      text: מעתיקים ל-`prod.tfvars` לפני פריסה.
+    without: ייצור היה מוקם עם ברירות המחדל של פיתוח.
+    question:
+      q: למה להפריד `dev` ו-`prod`?
+      a: ניסוי לא פוגע במשתמשים, ואפשר לתת הרשאות שונות.
+  pipelines:
+    summary: הגרסה ההצהרתית של הצינור
+    name: '`pipelines`: צינורות, במובן של `Lakeflow`.'
+    what: קובץ אחד שמגדיר את אותה זרימה כהצהרה.
+    place:
+      text: במקביל למשימה, לסכמה `commissions_ldp`.
+    without: לא הייתה דרך להשוות בין שתי הגישות.
+    question:
+      q: מה `Lakeflow` עושה בשבילכם?
+      a: סדר תלויות, `checkpoints`, ניסיונות חוזרים ומדדי איכות.
+    links:
+    - to: /term/declarative-pipelines
+      label: Declarative Pipeline
+  pipelines/commissions_ldp.py:
+    summary: אותו צינור כ-`Declarative Pipeline`
+    name: '`ldp` הוא `Lakeflow Declarative Pipelines`.'
+    what: '`Auto Loader` ל-`Bronze`, `expectations`, זרימות `AUTO CDC`, הסגר וחמש `materialized views` ב-`Gold`,
+      עם אותה לוגיקה מהחבילה. רץ רק ב-`Databricks`, ובמאגר נבדקת רק ההגדרה.'
+    place:
+      text: מופעל דרך `resources/pipelines.yml`.
+    without: ההשוואה ב-ADR 0009 הייתה תיאורטית.
+    question:
+      q: מה זה `materialized view`?
+      a: טבלה מחושבת מראש שהמנוע מרענן, אינקרמנטלית כשאפשר.
+    links:
+    - to: /term/materialized-view
+      label: Materialized View
+    - to: /term/auto-cdc
+      label: AUTO CDC
+  resources:
+    summary: הגדרות המשאבים של `Databricks`
+    name: '`resources`: משאבים. כך קוראים להם ב-`Asset Bundle`.'
+    what: משימות, סכמות ו-`volume`, צינור הצהרתי ודשבורד.
+    place:
+      text: '`databricks.yml` טוען מכאן ופורס.'
+    without: המשאבים היו נוצרים ידנית ב-`UI`.
+    question:
+      q: מה ההבדל בין `resources` ל-`infra`?
+      a: '`infra` מקימה את הסביבה (ענן, workspace). `resources` מגדירים מה רץ בתוכה.'
+  resources/commissions_job.yml:
+    summary: המשימות ולוח הזמנים
+    name: '`job`: ב-`Databricks`, אוסף משימות עם תלויות.'
+    what: זריעה, `source_systems_daily` (19:30), `commissions_pipeline` (20:00, שעון ישראל) עם חיישן, תנאי, קליטה
+      במקביל, `Silver`, `Gold`, שער איכות, בריאות וממשל, ו-`backfill`.
+    place:
+      text: המנצח של כל הפלטפורמה.
+      stations:
+      - name: check_sources
+        text: חיישן
+      - name: ingest
+        text: במקביל
+      - name: silver → gold
+        text: עיבוד
+      - name: dq_gate → governance
+        text: בקרה
+    without: שום דבר לא היה רץ לבד.
+    question:
+      q: 'למה `max_concurrent_runs: 1`?'
+      a: שתי ריצות יחד היו כותבות לאותן טבלאות. השנייה מחכה בתור.
+    links:
+    - to: /hub/jobs
+      label: משימות
+    - to: /term/dag
+      label: DAG
+  resources/schemas.yml:
+    summary: הסכמות ואזור הנחיתה
+    name: '`schemas`: מגירות בתוך קטלוג.'
+    what: סכמה לכל שכבה (`bronze`, `silver`, `gold`), ל-`serving` ול-`ldp`, ו-`volume` לקבצים הגולמיים.
+    place:
+      text: המבנה ב-`Unity Catalog` שאליו כותבות המשימות.
+    without: הכול היה נערם בסכמה אחת, בלי הרשאות לפי שכבה.
+    question:
+      q: למה סכמה נפרדת ל-`serving`?
+      a: אפשר לתת לאנליסטים גישה רק אליה.
+    links:
+    - to: /term/unity-catalog
+      label: Unity Catalog
+  resources/pipelines.yml:
+    summary: הגדרת הצינור ההצהרתי
+    name: '`pipelines`: משאבי `Lakeflow`.'
+    what: '`serverless`, `triggered` (מעבד ועוצר), והגדרות נתיבים שהקוד קורא.'
+    place:
+      text: פורס את `pipelines/commissions_ldp.py`.
+    without: את הצינור היו צריכים ליצור ידנית.
+    question:
+      q: '`triggered` מול `continuous`?'
+      a: '`triggered` רץ ועוצר, וזול. `continuous` נשאר דלוק לזמן תגובה קצר.'
+  resources/dashboards.yml:
+    summary: הדשבורד כקוד
+    name: '`dashboards`: לוחות מחוונים.'
+    what: 'דשבורד `Commissions operations` מקובץ `lvdash.json`, מחובר לסכמת `Gold`. `embed_credentials: false`:
+      כל צופה עם ההרשאות שלו.'
+    place:
+      text: נפרס יחד עם המשימות.
+    without: הדשבורד היה נבנה ידנית ומתנתק מהקוד.
+    question:
+      q: 'מה הסיכון ב-`embed_credentials: true`?'
+      a: כל צופה רואה את מה שהמפרסם רשאי לראות.
+  sql:
+    summary: שאילתות `SQL`
+    name: '`SQL` הוא שפת השאילתות.'
+    what: שאילתות לדשבורד ולניטור עלויות.
+    place:
+      text: 'שכבת הצריכה: קוראת את `Gold` ואת התצוגות.'
+    without: כל אחד היה כותב מחדש את אותן שאילתות.
+    question:
+      q: איפה עדיף לשים לוגיקה, ב-`SQL` של הדשבורד או ב-`Gold`?
+      a: ב-`Gold`. הדשבורד רק מציג, כדי שכולם יקבלו אותו מספר.
+  sql/dashboard:
+    summary: שאילתות הדשבורד
+    name: '`dashboard`: לוח מחוונים.'
+    what: חמישה קובצי `SQL` ממוספרים, לעורך ה-`SQL`, והגדרת הדשבורד עצמו (`lvdash.json`).
+    place:
+      text: הדרך שבה אדם רואה את התוצאות.
+    without: התוצאות היו נשארות בטבלאות.
+    question:
+      q: מה עושה דשבורד תפעולי טוב?
+      a: 'עונה בתוך שניות: האם תקין, ומה דורש פעולה.'
+    links:
+    - to: /term/dashboard
+      label: Dashboard
+  sql/dashboard/01_payroll_overview.sql:
+    summary: כמה מגיע בכל חודש
+    name: 'המספר קובע את סדר העמודים, `payroll overview`: סקירת התשלומים.'
+    what: ברוטו, החזרים, נטו ומספר סוכנים לכל תקופה.
+    place:
+      text: קורא את התצוגה של `agent_commission_summary`.
+    without: למנהל לא הייתה תמונה חודשית.
+    question:
+      q: למה לקרוא מהתצוגה ולא מהטבלה?
+      a: התצוגה ממסכת מידע אישי ומסננת לפי הרשאה.
+  sql/dashboard/02_reconciliation.sql:
+    summary: 'התאמה: חישוב מול תשלום'
+    name: '`reconciliation`: התאמה.'
+    what: סיכום לפי תקופה וסטטוס, ו-20 הפערים הגדולים שלא הוסברו.
+    place:
+      text: קורא את `gold_reconciliation_report`.
+    without: פערים היו נמצאים בטבלה ואיש לא היה מסתכל.
+    question:
+      q: למה ממיינים לפי `abs(variance)`?
+      a: חוסר ועודף הם שניהם בעיה, ומתחילים בגדולים.
+  sql/dashboard/03_risk_and_late_data.sql:
+    summary: סוכנים בסיכון ועמלות מאוחרות
+    name: '`risk and late data`: סיכון ונתונים מאוחרים.'
+    what: סוכנים עם `is_high_risk`, וסכומי ההתאמות המאוחרות לפי תקופה.
+    place:
+      text: תצוגה לציות ולכספים.
+    without: הסיכון והחוב המאוחר לא היו נראים.
+    question:
+      q: איזו פעולה נגזרת מהרשימה?
+      a: שיחה עם הסוכנות, בדיקת איכות מכירה, ותשלום ההתאמות בתקופה הנכונה.
+  sql/dashboard/04_pipeline_health.sql:
+    summary: האם אפשר לסמוך על היום
+    name: '`pipeline health`: בריאות הצינור.'
+    what: מצב כל מקור, הגרועים קודם, ומגמת הבדיקות שנכשלו.
+    place:
+      text: עמוד ה-`on-call`, מעל `pipeline_health` ו-`dq_log`.
+    without: תקלה הייתה מתגלה מהמספרים השגויים.
+    question:
+      q: על מה הייתם מגדירים התראה?
+      a: על `FAILING` או `STALE`. על `WARN` מסתכלים ביום עבודה.
+    links:
+    - to: /hub/table/gold.pipeline_health
+      label: pipeline_health
+  sql/dashboard/05_daily_operations.sql:
+    summary: תפעול יומי על המקורות
+    name: '`daily operations`: תפעול יומי.'
+    what: מסירות לפי יום, גבייה מול חיוב, שערים בשימוש, פער בין ספקים וסתירות בנתוני אב.
+    place:
+      text: בודק שהמקורות הגיעו ושהמערכות מסכימות.
+    without: בעיות בין מערכות היו נשארות חבויות.
+    question:
+      q: מה עושה `QUALIFY`?
+      a: מסנן לפי תוצאה של פונקציית חלון, בלי תת-שאילתה.
+  sql/dashboard/commissions.lvdash.json:
+    summary: הגדרת הדשבורד של `Databricks`
+    name: '`lvdash`: `Lakeview dashboard`, שמו הקודם של `AI/BI`.'
+    what: '`JSON` עם מקורות הנתונים (שאילתות) והווידג''טים: מקורות תקינים, פערים, סוכני סיכון ועוד.'
+    place:
+      text: נפרס דרך `resources/dashboards.yml`.
+    without: היה צריך לגרור כל גרף מחדש בכל workspace.
+    question:
+      q: איך מנהלים דשבורד ב-`Git`?
+      a: מייצאים את ההגדרה לקובץ, עוברים `review` ופורסים מהקוד.
+  sql/monitoring:
+    summary: ניטור עלויות
+    name: '`monitoring`: ניטור.'
+    what: שאילתה על טבלאות המערכת.
+    place:
+      text: '`FinOps`: כמה עולה הפלטפורמה.'
+    without: העלות הייתה מתגלה בחשבונית.
+    question:
+      q: מה זה `FinOps`?
+      a: ניהול עלויות ענן כחלק מהעבודה ההנדסית.
+    links:
+    - to: /term/finops
+      label: FinOps
+  sql/monitoring/cost_per_run.sql:
+    summary: כמה עולה כל ריצה
+    name: '`cost per run`: עלות לריצה.'
+    what: מצרף שימוש (`DBU`) למחירון מטבלאות `system`, ומסכם לפי ריצה לפי התגית `domain = commissions`.
+    place:
+      text: קורא `system.billing`. ב-`Free Edition` ייתכן שאין גישה.
+    without: לא היה אפשר לשייך עלות לצינור.
+    question:
+      q: איך משייכים עלות לצוות?
+      a: מתייגים כל משאב, ומקבצים את החיוב לפי התגית.

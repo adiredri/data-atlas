@@ -5,6 +5,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+
+- A Hebrew explanation for every file and folder of the platform in the project file explorer, and a new walk that follows one commission to the number an analyst sees. The platform pin moves to 2daee75; lessons that described `jobs/*.py`, the floating `setup-cli@main`, the open Jupyter port and the Bronze erasure gap now match the code.
 - "קבצי הפרויקט" (`/project/files`): an explorer of the pinned platform repository, like VS Code. A tree of every folder and file with search and "learned" marks, the code with line numbers and colours, and an explanation beside it; on a phone, the tree and then a screen with the tabs הסבר and קוד. A trail follows one payment through five files.
 - `course/files/`: the explanations the explorer shows (format in its README). `validate` checks that every path and trail line exists in the pinned platform, and will fail on a file without an explanation once `require_all` is on.
 
