@@ -4,7 +4,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
-A phone design of its own (ADR 0038). iPad and desktop screens do not change.
+A phone design of its own (ADR 0038). iPad and desktop screens do not change, apart from the CEO on the organisation pages.
 
 ### Added
 - Phone: a "עוד" tab (`/more`) with every area that has no tab of its own, and the account.
@@ -12,7 +12,9 @@ A phone design of its own (ADR 0038). iPad and desktop screens do not change.
 - Phone: search fills the screen, with a cancel button and the last searches of this device.
 
 ### Changed
+- Phone: the organisation, friends, progress and settings open as lists, with one person, meeting or settings group at a time; a chat takes the whole screen.
 - Phone: the path, chapters, academies, lessons and the guide have their own compact screens; a term in a lesson opens a sheet from the bottom, and a lesson reopens where it was left.
+- Organisation pages, on every screen size: the CEO is the signed-in member, with their name and uploaded photo (initials without a photo, "אורח" for a guest).
 - Phone: smaller text and controls, a tab answers the tap at once, and the tab pages stay open with their scroll position and filters.
 
 ## [0.13.0] - 2026-12-22
