@@ -76,6 +76,7 @@ export function FilterSheet({ open, onOpenChange, filters, set, reset, count, to
               { value: 'python', label: 'Python' },
               { value: 'git', label: 'Git' },
               { value: 'cloud', label: 'ענן' },
+              { value: 'design', label: 'תכנון' },
             ]}
           />
           {topics.length > 0 && (
