@@ -1,0 +1,109 @@
+id: term-009
+lang: git
+title_he: לספור שגיאות ביומן
+difficulty: easy
+topics:
+- grep
+- pipe
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+- platform
+terminal_setup:
+  cwd: commissions
+  files:
+    commissions/data/agents.csv: 'agent_id,name,tier,region,active
+
+      A001,Dana Levi,Gold,North,true
+
+      A002,Yossi Cohen,Silver,Center,true
+
+      A003,Rina Mizrahi,Bronze,South,false
+
+      A004,Omer Katz,Platinum,Center,true
+
+      A005,Noa Peretz,Silver,North,true
+
+      A006,Eli Barak,Bronze,Center,true
+
+      '
+    commissions/data/payments.csv: 'payment_id,agent_id,amount,status,paid_on
+
+      P1001,A001,1250.00,paid,2026-12-01
+
+      P1002,A002,840.50,paid,2026-12-01
+
+      P1003,A004,3100.00,paid,2026-12-02
+
+      P1004,A001,-500.00,chargeback,2026-12-03
+
+      P1005,A003,95.00,held,2026-12-03
+
+      P1006,A005,610.25,paid,2026-12-04
+
+      P1007,A006,230.00,paid,2026-12-04
+
+      P1008,A004,1780.00,paid,2026-12-05
+
+      P1009,A002,-120.00,chargeback,2026-12-05
+
+      P1010,A001,990.00,paid,2026-12-06
+
+      P1011,A005,75.00,held,2026-12-06
+
+      P1012,A004,2010.00,paid,2026-12-07
+
+      '
+    commissions/logs/pipeline.log: '2026-12-21 20:00:01 INFO  start run=commissions_pipeline
+
+      2026-12-21 20:00:04 INFO  bronze payments rows=52000
+
+      2026-12-21 20:00:09 WARN  silver payments quarantined=14
+
+      2026-12-21 20:00:12 INFO  silver agents rows=1180
+
+      2026-12-21 20:00:30 ERROR gold agent_commission_summary timeout after 30s
+
+      2026-12-21 20:00:31 INFO  retry 1 of 3
+
+      2026-12-21 20:01:05 INFO  gold agent_commission_summary rows=1180
+
+      2026-12-21 20:01:09 WARN  reconciliation break agent=A003 diff=95.00
+
+      2026-12-21 20:01:12 ERROR notify slack failed status=503
+
+      2026-12-21 20:01:13 INFO  done status=ok duration=72s
+
+      '
+    commissions/logs/old/2026-12-19.log: '2026-12-19 20:00:02 INFO  start run=commissions_pipeline
+
+      2026-12-19 20:00:41 WARN  silver payments quarantined=3
+
+      2026-12-19 20:01:20 INFO  done status=ok duration=78s
+
+      '
+  dirs:
+  - commissions/out
+  - commissions/scripts
+prompt: ספרו כמה שורות `ERROR` יש ב-`logs/pipeline.log`, ושמרו את המספר בלבד בקובץ `out/errors.txt`.
+hints:
+- '`grep -c` סופר שורות מתאימות.'
+- הפנו את התוצאה עם `>`.
+- אפשר גם `grep ERROR ... | wc -l`.
+solution: grep -c ERROR logs/pipeline.log > out/errors.txt
+terminal_checks:
+- type: file
+  path: out/errors.txt
+  content: '2'
+  hint_he: בקובץ צריך להיות המספר 2.
+- type: used
+  command: grep
+  hint_he: השתמשו ב-grep.
+explanation: '`grep -c` סופר שורות מתאימות. הוא מוכן לשימוש ב-CI כי גם הפלט וגם קוד היציאה (1 כשאין אף שורה) אינפורמטיביים.'
+interviewer_checks: 'שאלו: מה `grep -c` מדפיס אם מעבירים כמה קבצים?'
+lessons:
+- m58-l3
+verified: '2026-12-21'
+status: ready

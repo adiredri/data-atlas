@@ -1,0 +1,116 @@
+id: term-018
+lang: git
+title_he: להריץ סקריפט בלי הרשאת הרצה
+difficulty: easy
+topics:
+- bash-scripting
+- file-permissions
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+- platform
+terminal_setup:
+  cwd: commissions
+  files:
+    commissions/data/agents.csv: 'agent_id,name,tier,region,active
+
+      A001,Dana Levi,Gold,North,true
+
+      A002,Yossi Cohen,Silver,Center,true
+
+      A003,Rina Mizrahi,Bronze,South,false
+
+      A004,Omer Katz,Platinum,Center,true
+
+      A005,Noa Peretz,Silver,North,true
+
+      A006,Eli Barak,Bronze,Center,true
+
+      '
+    commissions/data/payments.csv: 'payment_id,agent_id,amount,status,paid_on
+
+      P1001,A001,1250.00,paid,2026-12-01
+
+      P1002,A002,840.50,paid,2026-12-01
+
+      P1003,A004,3100.00,paid,2026-12-02
+
+      P1004,A001,-500.00,chargeback,2026-12-03
+
+      P1005,A003,95.00,held,2026-12-03
+
+      P1006,A005,610.25,paid,2026-12-04
+
+      P1007,A006,230.00,paid,2026-12-04
+
+      P1008,A004,1780.00,paid,2026-12-05
+
+      P1009,A002,-120.00,chargeback,2026-12-05
+
+      P1010,A001,990.00,paid,2026-12-06
+
+      P1011,A005,75.00,held,2026-12-06
+
+      P1012,A004,2010.00,paid,2026-12-07
+
+      '
+    commissions/logs/pipeline.log: '2026-12-21 20:00:01 INFO  start run=commissions_pipeline
+
+      2026-12-21 20:00:04 INFO  bronze payments rows=52000
+
+      2026-12-21 20:00:09 WARN  silver payments quarantined=14
+
+      2026-12-21 20:00:12 INFO  silver agents rows=1180
+
+      2026-12-21 20:00:30 ERROR gold agent_commission_summary timeout after 30s
+
+      2026-12-21 20:00:31 INFO  retry 1 of 3
+
+      2026-12-21 20:01:05 INFO  gold agent_commission_summary rows=1180
+
+      2026-12-21 20:01:09 WARN  reconciliation break agent=A003 diff=95.00
+
+      2026-12-21 20:01:12 ERROR notify slack failed status=503
+
+      2026-12-21 20:01:13 INFO  done status=ok duration=72s
+
+      '
+    commissions/logs/old/2026-12-19.log: '2026-12-19 20:00:02 INFO  start run=commissions_pipeline
+
+      2026-12-19 20:00:41 WARN  silver payments quarantined=3
+
+      2026-12-19 20:01:20 INFO  done status=ok duration=78s
+
+      '
+    commissions/scripts/report.sh:
+      content: '#!/bin/bash
+
+        echo "report ready"
+
+        '
+      mode: '644'
+  dirs:
+  - commissions/out
+  - commissions/scripts
+prompt: נסו להריץ את `scripts/report.sh`. אם הוא לא רץ, הריצו אותו בלי לשנות את הרשאותיו, כך שיודפס `report ready`.
+hints:
+- '`./scripts/report.sh` ידרוש הרשאת הרצה.'
+- '`bash קובץ` מריץ סקריפט בלי הרשאת x.'
+- ההרשאות של הקובץ צריכות להישאר כפי שהן.
+solution: bash scripts/report.sh
+terminal_checks:
+- type: output
+  contains: report ready
+  hint_he: הסקריפט צריך להדפיס report ready.
+- type: mode
+  path: scripts/report.sh
+  mode: '644'
+  hint_he: ההרשאות של הקובץ לא אמורות להשתנות.
+explanation: כשמעבירים קובץ ל-`bash` הוא נקרא כטקסט ולכן לא צריך הרשאת `x`. זה פתרון מיידי, אבל התיקון הקבוע הוא להוסיף את ההרשאה ולשמור אותה ב-git.
+interviewer_checks: 'שאלו: מתי מעדיפים `bash script.sh` על `./script.sh`?'
+lessons:
+- m58-l5
+verified: '2026-12-21'
+status: ready

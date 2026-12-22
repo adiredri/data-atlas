@@ -1,38 +1,53 @@
 lesson: m58-l3
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: מה מדפיס `printf "paid\nheld\npaid\n" | uniq -c`?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: '`2 paid` ו-`1 held`, כי הוא סופר כל ערך.'
+    correct: false
+    explain: לא נכון. `uniq` מאחד רק שורות סמוכות, וכאן שתי ה-`paid` מופרדות.
+  - text: '`1 paid`, `1 held`, `1 paid`: הוא לא מאחד שורות שאינן סמוכות.'
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
+    explain: נכון. לספירה נכונה צריך `sort | uniq -c`.
+  - text: שגיאה, כי `uniq` דורש קובץ ממוין כקלט.
     correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
-    correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: לא נכון. הוא רץ, אבל נותן תוצאה שאינה מה שציפיתם.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: ב-`cmd1 | cmd2`, מה קוד היציאה של הצינור כברירת מחדל ב-bash?
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: הכי גבוה מבין השניים.
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: לא נכון. אין כלל כזה.
+  - text: של `cmd1`, כי הוא רץ ראשון.
+    correct: false
+    explain: לא נכון. הוא של הפקודה האחרונה.
+  - text: של `cmd2`, ולכן כשל ב-`cmd1` לא נראה אלא אם מגדירים `set -o pipefail`.
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
-    correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: נכון. זו הסיבה ש-`set -euo pipefail` מופיע בראש סקריפטים.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: מה `grep -c ERROR logs/pipeline.log` מחזיר, ובמה שונה מ-`grep ERROR logs/pipeline.log | wc -l`?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: הם נותנים אותו מספר שורות מתאימות, ו-`-c` פשוט קצר יותר ולא פותח עוד תהליך.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. `-c` סופר שורות שהתאימו. שימו לב ש-`-c` עם כמה קבצים מדפיס ספירה לכל קובץ.
+  - text: '`-c` סופר מילים ו-`wc -l` סופר שורות.'
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: לא נכון. `-c` ב-`grep` סופר שורות מתאימות.
+  - text: '`-c` מדפיס את השורות ואת מספרן.'
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: לא נכון. הוא מדפיס רק מספר.
+  - text: הם שונים כי `grep -c` סופר גם שורות שלא התאימו.
+    correct: false
+    explain: לא נכון. ספירה היא רק של שורות מתאימות.
+- id: q4
+  q: רוצים את 3 הערכים הנפוצים ביותר בעמודה 4 של קובץ CSV (עם כותרת). מה הצינור הנכון?
+  options:
+  - text: '`sort data.csv | cut -d, -f4 | head -3`'
+    correct: false
+    explain: לא נכון. הוא ממיין ולא סופר, ולכן אין תדירות.
+  - text: '`cut -d, -f4 data.csv | uniq | head -3`'
+    correct: false
+    explain: לא נכון. חסר `sort` לפני `uniq`, והוא גם לא סופר.
+  - text: '`tail -n +2 data.csv | cut -d, -f4 | sort | uniq -c | sort -rn | head -3`'
+    correct: true
+    explain: נכון. מדלגים על הכותרת, חותכים, ממיינים, סופרים, ממיינים לפי ספירה ולוקחים שלושה.

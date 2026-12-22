@@ -1,0 +1,35 @@
+id: symlink
+en: Symbolic link
+he: קישור סימבולי
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- symlink
+- soft link
+- ln -s
+- קישור רך
+- shortcut
+short: 'קובץ קטן שמצביע לנתיב אחר: `ln -s /data/gold/2026-12-21 latest` יוצר את `latest` כקיצור. אם היעד
+  נמחק, הקישור נשבר ("dangling"). קישור קשיח (hard link) הוא שם נוסף לאותו תוכן.'
+long: null
+lessons:
+- m58-l1
+see:
+- file-system
+- bash
+- file-permissions
+- command-line
+- container
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) הוסיפה בשרת ההדגמה קישור `latest` שמצביע לתיקיית הנתונים של היום,
+  כדי שהדוחות יקראו תמיד מאותו נתיב. אחרי שה-job מחק תיקייה ישנה, **גיל נחום** (מפתח BI) ראה `No such
+  file or directory`, ובסנכרון התברר שהקישור הצביע על תיקייה שנמחקה.'
+example_cast:
+- hadas-levin
+- gil-nahum

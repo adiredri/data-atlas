@@ -1,0 +1,33 @@
+id: chmod
+en: chmod
+he: chmod
+kind: tool
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- chmod
+- change mode
+- שינוי הרשאות
+- +x
+short: 'הפקודה ששולטת בהרשאות של קובץ: `chmod 600 key` קובע ערך מספרי מלא, ו-`chmod +x run.sh` מוסיף הרשאת
+  הרצה. עם `-R` חל על תיקייה ועל כל מה שבתוכה.'
+long: null
+lessons:
+- m58-l1
+see:
+- file-permissions
+- bash
+- ssh-key
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**הדס לוין** (מהנדסת דאטה) הריצה `./run_pipeline.sh` על מחשב חדש וקיבלה `Permission denied`.
+  **מתן ברק** (מהנדס דאטה) הסביר בסנכרון של הצוות שחסרה הרשאת הרצה, והריץ `chmod +x scripts/run_pipeline.sh`.
+  הם החליטו לשמור את ההרשאה גם ב-git, כדי שהבעיה לא תחזור אצל כל מי שמשכפל את המאגר.'
+example_cast:
+- hadas-levin
+- matan-barak

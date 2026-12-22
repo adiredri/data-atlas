@@ -1,38 +1,50 @@
 lesson: m58-l10
 questions:
 - id: q1
-  q: מה הסטטוס של השיעור הזה?
+  q: מה ההבדל המרכזי בין צינור ב-bash לצינור ב-PowerShell?
   options:
-  - text: טיוטה, התוכן המלא ייכתב בהמשך.
+  - text: ב-bash עוברים אובייקטים וב-PowerShell טקסט.
+    correct: false
+    explain: לא נכון. זה ההפך.
+  - text: אין הבדל, שניהם מעבירים טקסט.
+    correct: false
+    explain: לא נכון. ב-PowerShell עוברים אובייקטים עם שדות.
+  - text: ב-bash עובר טקסט שכל פקודה מפרסרת, וב-PowerShell עוברים אובייקטים עם שדות כמו `Length`.
     correct: true
-    explain: נכון. השיעור שמור בנתיב ועדיין בכתיבה.
-  - text: מוכן לשימוש מלא.
-    correct: false
-    explain: לא נכון, הסטטוס שלו הוא טיוטה.
-  - text: הוסר מהנתיב.
-    correct: false
-    explain: לא נכון, הוא עדיין חלק מהמודול.
+    explain: נכון. אבל פקודות חיצוניות, כמו `python`, עדיין מחזירות טקסט.
 - id: q2
-  q: מה צריך לעשות כדי להשלים את השיעור?
+  q: '`$ErrorActionPreference = "Stop"` בראש `run_pipeline.ps1`. האם הוא מפיל את הסקריפט כש-`python` יוצא עם קוד 1?'
   options:
-  - text: למחוק את המודול ולהתחיל מחדש.
+  - text: כן, בדיוק כמו `set -e`.
     correct: false
-    explain: לא נחוץ, המבנה כבר קיים.
-  - text: להחליף את קובץ השיעור בתוכן מלא לפי המדריך.
+    explain: לא נכון. הוא חל על שגיאות של cmdlets.
+  - text: 'בדרך כלל לא: קוד יציאה של תוכנה חיצונית דורש בדיקה של `$LASTEXITCODE` או הגדרה מתאימה בגרסאות חדשות.'
     correct: true
-    explain: נכון. כותב אחד מחליף את הקובץ שלו.
-  - text: לשנות את הסטטוס בלי להוסיף תוכן.
+    explain: נכון. זו מלכודת נפוצה במעבר מ-bash.
+  - text: רק אם הסקריפט רץ כמנהל.
     correct: false
-    explain: לא נכון, סטטוס צריך לשקף תוכן אמיתי.
+    explain: לא נכון. אין קשר להרשאות.
 - id: q3
-  q: למה שמרו מראש את הקבצים של כל השיעורים?
+  q: הפרויקט יושב תחת `/mnt/c/...` ב-WSL 2 ו-`npm ci` איטי מאוד. מה הפתרון?
   options:
-  - text: כדי שאפשר יהיה לכתוב כמה שיעורים במקביל בלי התנגשות בקבצי המודול.
+  - text: להתקין מעבד חזק יותר.
+    correct: false
+    explain: לא נכון. הבעיה בשכבת התרגום של מערכת הקבצים.
+  - text: להעביר את הפרויקט למערכת הקבצים של Linux, למשל `~/project`.
     correct: true
-    explain: נכון. כל כותב מחליף קובץ אחד בלבד.
-  - text: כדי שהאתר יציג תוכן מלא כבר עכשיו.
+    explain: נכון. גישה לקבצי Windows דרך `/mnt/c` איטית בהרבה.
+  - text: לעבור ל-WSL 1.
     correct: false
-    explain: לא נכון, התוכן עדיין לא נכתב.
-  - text: כדי להקטין את גודל הבנייה.
+    explain: לא נכון. זה לא הפתרון המומלץ, וחלק מהכלים נשברים.
+- id: q4
+  q: 'סקריפט bash נכשל עם `bad interpreter: /bin/bash^M` אחרי שנערך ב-Windows. מה הסיבה והפתרון?'
+  options:
+  - text: הקובץ שמור עם קצות שורה של Windows (CRLF). מגדירים `*.sh text eol=lf` ב-`.gitattributes`.
+    correct: true
+    explain: נכון. ה-`^M` הוא תו CR שנדבק לשם המפרש.
+  - text: חסרה הרשאת הרצה, ולכן `chmod +x`.
     correct: false
-    explain: זו לא הסיבה, היא נוגעת לעבודה במקביל.
+    explain: לא נכון. הודעה כזו הייתה `Permission denied`.
+  - text: bash לא מותקן.
+    correct: false
+    explain: לא נכון. הוא מותקן, והשגיאה מוזכרת עם `^M`.

@@ -1,0 +1,35 @@
+id: subnet
+en: Subnet
+he: תת-רשת
+kind: term
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- subnet
+- public subnet
+- private subnet
+- תת רשת
+- סאבנט
+short: חלק מרשת גדולה בטווח כתובות משלו, כמו `10.0.1.0/24` בתוך VPC. subnet ציבורי מנותב לאינטרנט, ופרטי
+  לא, וכך מפרידים שרתים פתוחים ממסדי נתונים.
+long: null
+lessons:
+- m58-l9
+see:
+- cidr
+- vpc
+- vnet
+- firewall
+- nat
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**איתן קורן** (מהנדס פלטפורמה) הציג בסקירה שלושה subnets: `10.0.1.0/24` ל-API, `10.0.2.0/24`
+  למסד הנתונים ו-`10.0.3.0/24` לשרתי הבנייה. **יעל דיין** (CISO) אישרה את התכנון בתנאי שרק ה-subnet של
+  ה-API ייפתח לתעבורה נכנסת, ושהמסד יישאר פרטי.'
+example_cast:
+- eitan-koren
+- yael-dayan
