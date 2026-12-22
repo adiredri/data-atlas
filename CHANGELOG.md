@@ -4,6 +4,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- The site uses each device's system font again instead of IBM Plex Sans Hebrew (ADR 0037).
+- Org chart: drag to move, mouse wheel and pinch to zoom around the pointer, buttons for minus, 100%, plus and fit to screen, keys + - 0.
+
 ## [0.12.1] - 2026-12-22
 
 ### Fixed
