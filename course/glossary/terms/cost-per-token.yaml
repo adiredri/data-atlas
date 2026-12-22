@@ -7,6 +7,7 @@ domains:
 - cloud
 tier: 2
 icon: null
+glyph: coins
 aliases:
 - token cost
 - llm cost

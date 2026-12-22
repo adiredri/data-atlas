@@ -6,7 +6,7 @@ domains:
 - storage
 - cloud
 tier: 2
-icon: null
+icon: logos:aws-redshift
 aliases:
 - redshift
 - amazon_redshift

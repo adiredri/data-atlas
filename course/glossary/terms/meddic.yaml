@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 3
 icon: null
+glyph: compass
 aliases: []
 short: 'מתודולוגיית הסמכת עסקאות לארגונים: מדדים, קונה כלכלי, קריטריוני החלטה, תהליך החלטה, כאב מזוהה ו-Champion.'
 long: null

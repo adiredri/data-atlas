@@ -1,0 +1,27 @@
+id: qwen
+en: Qwen
+he: Qwen (של Alibaba)
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 3
+icon: lobe:qwen-color
+aliases:
+- Qwen models
+short: משפחת מודלים של Alibaba, חלקה עם משקלים פתוחים שאפשר להריץ בעצמך.
+long: null
+lessons: []
+see:
+- open-weights-model
+- llm
+- deepseek
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**שי כהן** (מהנדס ML) הריץ גרסה קטנה של Qwen על שרת פנימי לסיווג פניות. **טלי רגב** (FinOps) השוותה את
+  עלות השרת לעלות API לפי טוקנים, לפי נפח של 2,000 פניות ביום.'
+example_cast:
+- shai-cohen
+- tali-regev

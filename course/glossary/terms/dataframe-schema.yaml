@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: table-2
 aliases:
 - DataFrameSchema
 - pandera schema

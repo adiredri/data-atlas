@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: shield-alert
 aliases:
 - hedging language
 short: שימוש בביטויים כמו "I think" ו-"it seems" כדי לא להישמע חד או כשאין ודאות. באנגלית עסקית זה נחשב מקצועי.

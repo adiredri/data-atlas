@@ -7,6 +7,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: braces
 aliases:
 - hotspot
 short: "קובץ שמשתנה לעתים קרובות במיוחד בהיסטוריית ה-git. שינוי תכוף בקובץ גדול הוא סימן לאזור שבו קשה להיות בטוח ושבו מתרכזים באגים."

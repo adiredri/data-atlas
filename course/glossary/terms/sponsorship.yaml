@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: users
 aliases: []
 short: 'חסות מקצועית: בכיר שמשתמש בהשפעתו כדי לקדם מישהו, להמליץ עליו ולפתוח לו דלתות, מעבר לייעוץ שמעניק מנטור.'
 long: null

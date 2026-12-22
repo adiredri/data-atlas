@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 3
 icon: null
+glyph: graduation-cap
 aliases:
 - GROW model
 short: 'מודל אימון בארבעה שלבים: מטרה (Goal), מצב קיים (Reality), אפשרויות (Options) ומחויבות לפעולה (Will).'

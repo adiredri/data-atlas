@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: handshake
 aliases:
 - upsell
 - cross-sell

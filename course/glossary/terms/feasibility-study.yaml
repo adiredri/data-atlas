@@ -7,6 +7,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: graduation-cap
 aliases:
 - feasibility analysis
 short: בדיקה בתחילת פרויקט אם הוא אפשרי טכנית, משתלם כלכלית, ניתן להפעלה בארגון, חוקי ובר ביצוע בזמן סביר. התוצר הוא המלצה ללכת, לא ללכת או לצמצם היקף.

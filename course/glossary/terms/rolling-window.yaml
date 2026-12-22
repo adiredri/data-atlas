@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: sigma
 aliases: []
 short: חישוב על חלון בגודל קבוע שזז לאורך השורות, כמו ממוצע של 3 החודשים האחרונים.
 lessons:

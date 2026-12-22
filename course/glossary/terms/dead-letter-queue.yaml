@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: send
 aliases:
 - DLQ
 - dead letter

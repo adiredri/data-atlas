@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 1
 icon: null
+glyph: umbrella
 aliases:
 - persistency rate
 - שיעור התמדה

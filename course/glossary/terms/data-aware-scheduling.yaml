@@ -5,7 +5,7 @@ kind: term
 domains:
 - orchestration
 tier: 3
-icon: null
+icon: logos:airflow-icon
 aliases:
 - data_aware_scheduling
 short: תזמון שמפעיל משימה כשנתוני הקלט שלה התעדכנו, ולא לפי שעון. מצמצם הרצות מיותרות ופותר תלויות בין צוותים.

@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 2
 icon: null
+glyph: user-minus
 aliases:
 - employee_turnover
 - שיעור תחלופת עובדים

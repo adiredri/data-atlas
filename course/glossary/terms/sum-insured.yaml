@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 2
 icon: null
+glyph: umbrella
 aliases:
 - coverage limit
 - תקרת כיסוי

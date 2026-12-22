@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: scale
 aliases: []
 short: חלוקה של דרישות ל-Must, Should, Could ו-Won't (this time). מתאימה לקביעת תכולה לגרסה.
 long: null

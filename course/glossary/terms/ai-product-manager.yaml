@@ -7,6 +7,7 @@ domains:
 - product-management
 tier: 2
 icon: null
+glyph: user-cog
 aliases:
 - AI PM
 - מנהלת מוצר AI

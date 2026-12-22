@@ -6,7 +6,7 @@ domains:
 - software-development
 - devops
 tier: 3
-icon: null
+icon: logos:storybook-icon
 aliases:
 - component workshop
 - storybook js

@@ -6,7 +6,7 @@ domains:
 - cloud
 - security
 tier: 2
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - azure.identity
 - azure_identity

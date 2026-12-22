@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 3
 icon: null
+glyph: shield-check
 aliases: []
 short: ספריית פייתון לאימות מבנה ותוכן של DataFrame באמצעות הגדרת סכמה.
 long: null

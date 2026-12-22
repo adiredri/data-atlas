@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: memory-stick
 aliases:
 - spill
 short: כשהזיכרון לא מספיק למיון או לצירוף, המנוע כותב נתוני ביניים לדיסק. השאילתה ממשיכה אבל איטית בהרבה.

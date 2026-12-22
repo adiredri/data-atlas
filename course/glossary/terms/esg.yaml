@@ -6,10 +6,10 @@ domains:
 - corporate-governance
 tier: 1
 icon: null
+glyph: heart-handshake
 aliases:
 - ESG
 - סביבה חברה וממשל
-- ממשל תאגידי
 short: 'שלושה תחומים שמשקיעים ורגולטורים בוחנים: סביבה (פליטות, אנרגיה), חברה (עובדים, קהילה, לקוחות) וממשל (הדירקטוריון, אתיקה, שקיפות).'
 long: null
 lessons: []

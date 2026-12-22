@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 2
 icon: null
+glyph: umbrella
 aliases:
 - non-life insurance
 - property and casualty

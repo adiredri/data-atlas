@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: flask-conical
 aliases: []
 short: בדיקה אחת שרצה על כמה צירופי קלט ופלט, כך שמקרי קצה נוספים הם שורה אחת בטבלה ולא פונקציה חדשה.
 lessons:

@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 3
 icon: null
+glyph: list-ordered
 aliases:
 - Kotter 8 steps
 - Kotter's 8 steps

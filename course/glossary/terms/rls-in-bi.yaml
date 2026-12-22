@@ -7,6 +7,7 @@ domains:
 - security
 tier: 2
 icon: null
+glyph: chart-line
 aliases:
 - rls_in_bi
 short: אותו דוח מציג לכל משתמש רק את השורות שמותר לו, למשל סוכן רואה רק את הלקוחות שלו. מוגדר בכלי ה-BI או בשכבת הנתונים.

@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 2
 icon: null
+glyph: arrow-right-left
 aliases:
 - Cut-over
 - Go-live cutover

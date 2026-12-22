@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: table-2
 aliases:
 - stream_table_duality
 short: הרעיון שטבלה היא תמונת מצב של זרם שינויים, וזרם הוא היסטוריית השינויים של טבלה. הבסיס ל-CDC, ל-materialized views ול-Kafka Streams.

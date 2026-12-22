@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 2
 icon: null
+glyph: key-round
 aliases:
 - iam_role
 - תפקיד הרשאות

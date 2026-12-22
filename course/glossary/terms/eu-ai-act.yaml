@@ -7,6 +7,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: gavel
 aliases:
 - AI Act
 - Artificial Intelligence Act

@@ -1,0 +1,29 @@
+id: parallel-agents
+en: Parallel agents
+he: סוכנים במקביל
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+glyph: bot
+aliases:
+- parallel threads
+- multi-agent work
+- תהליכונים במקביל
+short: כמה סוכנים או שיחות עובדים בו-זמנית על משימות שלא תלויות זו בזו, כל אחד על קבצים משלו, עם מקום אחד לאיחוד.
+long: null
+lessons:
+- m82-l6
+see:
+- subagent
+- task-decomposition
+- agent-handoff
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**עינב להב** (Scrum Master) חילקה ארבע משימות לארבעה סוכנים, ולכל אחד רשימת קבצים. כששניים רצו לגעת ב-`agents.yaml`,
+  המשימה עברה לאחד מהם, והכול נאסף לענף אחד לפני פריסה.'
+example_cast:
+- einav-lahav

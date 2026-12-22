@@ -1,0 +1,31 @@
+id: gpt-models
+en: GPT models
+he: מודלי GPT
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 1
+icon: logos:openai-icon
+aliases:
+- GPT
+- GPT-6
+- מודלי GPT
+short: משפחת מודלי השפה של OpenAI, שעליה בנויים ChatGPT ו-Codex. נכון לדצמבר 2026 הדור הנוכחי הוא GPT-6.
+long: library/gpt-models.md
+lessons:
+- m82-l2
+see:
+- chatgpt
+- openai-codex
+- gemini-models
+- model-generation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**אורי שגב** (ארכיטקט פתרונות AI) השווה מודל GPT ומודל Claude על 50 שאלות כספים עם תשובה ידועה. **אבי
+  טל** (Controller) אישר את התשובות הנכונות, וההחלטה נרשמה ב-ADR.'
+example_cast:
+- ori-segev
+- avi-tal

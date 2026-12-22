@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 3
 icon: null
+glyph: bot
 aliases:
 - long term memory
 - memory store

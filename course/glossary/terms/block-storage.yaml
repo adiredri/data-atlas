@@ -7,6 +7,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: database
 aliases:
 - block_storage
 - block storage

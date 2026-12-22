@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: flask-conical
 aliases:
 - end_to_end_test
 short: בדיקה שמריצה תהליך שלם מהמקור ועד התוצאה, כמו pipeline על נתוני דוגמה. איטית ויקרה, ולכן מעטות מהן.

@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: split
 aliases:
 - command query responsibility segregation
 short: מודל אחד לכתיבה ומודל נפרד לקריאה, כל אחד מותאם לשימוש שלו. נפוץ יחד עם event sourcing.

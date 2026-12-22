@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'מטפל בפניות עובדים: חשבונות, סיסמאות, התקנות ותקלות.'
 long: null

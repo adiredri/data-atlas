@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 3
 icon: null
+glyph: cable
 aliases: []
 short: שירות ELT מנוהל להעתקת נתונים ממקורות נפוצים למחסן, בדומה ל-Fivetran.
 long: null

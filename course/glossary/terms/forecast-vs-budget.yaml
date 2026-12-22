@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: piggy-bank
 aliases:
 - variance
 short: תקציב הוא התחייבות שנקבעה מראש. תחזית מתעדכנת לפי מה שקורה. סטיית תקציב היא ההפרש ביניהם, ועליה מדברים עם הכספים.

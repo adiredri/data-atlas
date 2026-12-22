@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: send
 aliases:
 - smt
 short: שינוי קטן שמבצע Kafka Connect על כל הודעה בדרך, כמו שינוי שם שדה או ניתוב ל-topic אחר.

@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: plug
 aliases:
 - pool_pre_ping
 - pre_ping

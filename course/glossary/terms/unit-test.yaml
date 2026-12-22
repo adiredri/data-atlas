@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 1
 icon: null
+glyph: flask-conical
 aliases:
 - unit tests
 - unit_test

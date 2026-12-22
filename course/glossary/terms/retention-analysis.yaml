@@ -6,6 +6,7 @@ domains:
 - serving-bi
 tier: 2
 icon: null
+glyph: contact
 aliases:
 - retention_analysis
 short: מדידה של כמה משתמשים או לקוחות נשארים פעילים לאורך זמן, בדרך כלל לפי cohort. מדד מרכזי לבריאות מוצר.

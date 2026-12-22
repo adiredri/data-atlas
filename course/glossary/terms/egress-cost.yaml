@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: banknote
 aliases: []
 short: חיוב על העברת נתונים החוצה מאזור או מענן. ארכיטקטורה שמשכפלת נתונים בין ענן לענן עלולה להפתיע בעלות הזו.
 lessons:

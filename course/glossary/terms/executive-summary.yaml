@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: file-text
 aliases:
 - exec summary
 - תקציר הנהלה

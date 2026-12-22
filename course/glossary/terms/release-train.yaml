@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: rocket
 aliases: []
 short: שחרורים בימים ושעות קבועים, בלי קשר למה שמוכן. כך הצרכנים יודעים מתי לצפות לשינוי.
 long: null

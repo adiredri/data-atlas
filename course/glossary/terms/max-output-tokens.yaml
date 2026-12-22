@@ -1,0 +1,28 @@
+id: max-output-tokens
+en: Max output tokens
+he: מקסימום טוקני פלט
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+glyph: coins
+aliases:
+- max tokens
+- max_tokens
+short: התקרה לאורך תשובה אחת, לפי הדגם וההגדרה בבקשה. תשובה שנחתכת בתקרה היא חלקית, ובודקים את סיבת העצירה.
+long: null
+lessons:
+- m82-l3
+see:
+- context-window
+- input-vs-output-tokens
+- token
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: קובץ JSON של 500 שורות חזר קטוע. **הדס לוין** (מהנדסת דאטה) בדקה את סיבת העצירה, ראתה שהגיעו לתקרה, ופיצלה
+  את המשימה לחמש קבוצות של 100 שורות.
+example_cast:
+- hadas-levin

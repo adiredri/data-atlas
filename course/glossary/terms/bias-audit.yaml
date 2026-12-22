@@ -7,6 +7,7 @@ domains:
 - corporate-governance
 tier: 2
 icon: null
+glyph: search-check
 aliases:
 - algorithmic audit
 - fairness audit

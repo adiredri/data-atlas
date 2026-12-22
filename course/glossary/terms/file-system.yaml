@@ -6,6 +6,7 @@ domains:
 - foundations
 tier: 2
 icon: null
+glyph: file-code
 aliases:
 - קבצים
 - file_system

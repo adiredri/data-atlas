@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: building-2
 aliases:
 - centralized vs decentralized
 short: הבחירה אם ההחלטות והיכולות מרוכזות בצוות מרכזי אחד או מחולקות לצוותי התחום.

@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'אחראי על תשתיות המחשוב הפנימיות: ציוד, רשת, תוכנות וזהויות עובדים.'
 long: null

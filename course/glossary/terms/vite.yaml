@@ -6,7 +6,7 @@ domains:
 - software-development
 - devops
 tier: 2
-icon: null
+icon: logos:vite-icon
 aliases:
 - vitejs
 - vite dev server

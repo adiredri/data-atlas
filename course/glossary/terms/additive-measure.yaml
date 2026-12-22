@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 2
 icon: null
+glyph: calculator
 aliases:
 - additive
 - semi additive

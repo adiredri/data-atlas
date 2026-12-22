@@ -7,6 +7,7 @@ domains:
 - operations
 tier: 2
 icon: null
+glyph: gantt-chart
 aliases:
 - cut-over plan
 - cutover runbook

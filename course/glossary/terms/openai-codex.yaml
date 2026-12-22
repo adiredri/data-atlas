@@ -1,0 +1,30 @@
+id: openai-codex
+en: OpenAI Codex
+he: Codex (סוכן הקוד של OpenAI)
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: lobe:codex-color
+aliases:
+- Codex
+- קודקס
+short: 'סוכן הקוד של OpenAI: קורא מאגר, משנה קבצים, מריץ בדיקות ופותח Pull Request, בטרמינל, בעורך או בענן.'
+long: null
+lessons:
+- m82-l1
+see:
+- coding-agent
+- claude-code
+- github-copilot
+- chatgpt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**רעות אלפסי** (Tech Lead) נתנה ל-Codex משימה מוגדרת: להוסיף בדיקות ל-`silver` של התשלומים. **מתן ברק**
+  (מהנדס דאטה) סקר את ה-Pull Request ודחה בדיקה אחת שאישרה תוצאה שגויה של chargeback.'
+example_cast:
+- reut-alfasi
+- matan-barak

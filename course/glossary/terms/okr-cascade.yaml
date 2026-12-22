@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: target
 aliases:
 - goal alignment
 short: קישור של יעדי הצוות ליעדי החברה, כך שכל עבודה מכוונת לתוצאה עסקית.

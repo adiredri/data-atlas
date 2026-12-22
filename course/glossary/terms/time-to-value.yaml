@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 2
 icon: null
+glyph: timer
 aliases:
 - time_to_value
 - TTV

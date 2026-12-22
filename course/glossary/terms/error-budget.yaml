@@ -7,6 +7,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: piggy-bank
 aliases:
 - error budgets
 short: כמות הכשלים שמותר לשירות לחוות ועדיין לעמוד ביעד. כשהתקציב נגמר, עוצרים פיצ'רים ומטפלים ביציבות.

@@ -5,7 +5,7 @@ kind: tool
 domains:
 - ml-ai
 tier: 3
-icon: null
+icon: logos:chroma
 aliases: []
 short: מסד וקטורים בקוד פתוח נוח לפיתוח מקומי ולאבות טיפוס של RAG.
 long: null

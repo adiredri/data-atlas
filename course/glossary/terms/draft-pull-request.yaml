@@ -5,7 +5,7 @@ kind: term
 domains:
 - devops
 tier: 2
-icon: null
+icon: logos:github-icon
 aliases:
 - draft PR
 - draft_pull_request

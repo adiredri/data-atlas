@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 1
 icon: null
+glyph: rocket
 aliases:
 - PMF
 short: מצב שבו המוצר מספק צורך אמיתי של שוק מספיק גדול, והלקוחות מבקשים אותו ולא רק מקבלים אותו.

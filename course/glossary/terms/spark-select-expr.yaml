@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 2
-icon: null
+icon: logos:apache-spark
 aliases:
 - F.expr
 short: גרסה של `select` שמקבלת מחרוזות SQL, כמו `df.selectExpr("amount * 2 AS double_amount")`. נוחה למי

@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: lightbulb
 aliases: []
 short: רישום פרמטרים, מדדים, גרסת קוד וזהות הנתונים לכל הרצת אימון, כדי לשחזר ולהשוות.
 lessons:

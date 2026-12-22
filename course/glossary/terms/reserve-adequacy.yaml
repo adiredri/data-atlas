@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 3
 icon: null
+glyph: landmark
 aliases:
 - reserve_adequacy
 - נאותות רזרבות

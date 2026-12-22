@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: brain
 aliases: []
 short: 'אותו feature מחושב בשני קודים נפרדים, באימון ובהגשה, ומתנהג אחרת בייצור. פתרון: קוד אחד או feature store.'
 lessons:

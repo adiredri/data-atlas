@@ -7,6 +7,7 @@ domains:
 - leadership
 tier: 1
 icon: null
+glyph: laptop
 aliases:
 - hybrid working
 short: שילוב של ימים במשרד וימים מהבית, לפי מדיניות החברה או הצוות. בחוזה כדאי לבדוק כמה ימים חובה, ואם התנאי יכול להשתנות.

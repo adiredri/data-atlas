@@ -6,7 +6,7 @@ domains:
 - ai-architecture
 - ml-ai
 tier: 2
-icon: null
+icon: logos:openai-icon
 aliases: []
 short: ממשק לשימוש במודלי OpenAI. נתפס כתקן דה פקטו בקריאות למודלי שפה, וכמה ספקים מציעים ממשק תואם.
 long: null

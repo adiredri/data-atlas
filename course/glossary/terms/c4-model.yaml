@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: file-chart-line
 aliases:
 - c4_model
 short: 'דרך לתעד ארכיטקטורה בארבע רמות זום: הקשר, containers, components וקוד. עוזרת לדבר על אותה מערכת מול קהלים שונים.'

@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: chart-line
 aliases:
 - what if
 short: בדיקה איך התוצאה משתנה כשמשנים הנחה אחת, כמו כמות נתונים או מחיר ענן. מראה אילו הנחות חשובות באמת.

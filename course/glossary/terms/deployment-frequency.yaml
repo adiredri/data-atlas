@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: rocket
 aliases:
 - deploy frequency
 - deployment_frequency

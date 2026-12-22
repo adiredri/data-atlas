@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 1
 icon: null
+glyph: heart-handshake
 aliases:
 - psychological safety
 short: אמונה משותפת בצוות שאפשר לשאול, להודות בטעות ולהעלות ספק בלי חשש מענישה או מבוכה.

@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: briefcase
 aliases: []
 short: אומדן גס ב-S, M, L ו-XL. מתאים כשעדיין אין מספיק מידע למספר מדויק.
 long: null

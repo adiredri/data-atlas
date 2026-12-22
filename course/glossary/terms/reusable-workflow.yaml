@@ -5,7 +5,7 @@ kind: term
 domains:
 - devops
 tier: 2
-icon: null
+icon: logos:github-actions
 aliases:
 - workflow_call
 short: workflow שמוגדר פעם אחת עם workflow_call ונקרא מ-workflows אחרים, במקום להעתיק את אותם שלבים.

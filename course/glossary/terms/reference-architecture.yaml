@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: layers
 aliases:
 - reference_architecture
 short: תבנית מומלצת וניתנת לשימוש חוזר לפתרון בעיה נפוצה, בדרך כלל מספק ענן או מהארגון. נקודת פתיחה שמתאימים לצרכים.

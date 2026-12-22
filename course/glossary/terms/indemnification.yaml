@@ -6,6 +6,7 @@ domains:
 - corporate-governance
 tier: 3
 icon: null
+glyph: file-signature
 aliases:
 - indemnity
 - indemnify

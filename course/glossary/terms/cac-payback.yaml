@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 2
 icon: null
+glyph: banknote
 aliases:
 - cac_payback
 - CAC payback period

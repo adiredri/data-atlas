@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: files
 aliases: []
 short: תכונה ב-Databricks שמייצרת מטא-דאטה של Iceberg לצד טבלת Delta, כך שקוראי Iceberg קוראים אותה בלי העתקת הקבצים.
 long: null

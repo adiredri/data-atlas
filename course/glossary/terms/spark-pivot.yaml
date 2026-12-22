@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 2
-icon: null
+icon: logos:apache-spark
 aliases: []
 short: 'פעולה שהופכת ערכים של עמודה לעמודות, למשל סוג עסקה לשלוש עמודות סכום: `groupBy(..).pivot("kind",
   ["A","B"]).agg(..)`. רשימת ערכים מפורשת קובעת את הסכמה.'

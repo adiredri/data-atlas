@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: lightbulb
 aliases: []
 short: שלב קצר בתחילת פרויקט שבודק זמינות ואיכות נתונים, ומה באמת קיים. בפרויקטי דאטה הוא מצמצם את הסיכון הגדול ביותר.
 long: null

@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 2
 icon: null
+glyph: gantt-chart
 aliases:
 - program management
 - ניהול תוכנית

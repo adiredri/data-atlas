@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: workflow
 aliases:
 - coordinator
 - lead agent

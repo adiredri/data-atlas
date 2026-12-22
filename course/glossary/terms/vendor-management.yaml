@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: handshake
 aliases:
 - ניהול ספקים וחוזים
 short: 'בחירה, חוזה ומעקב אחרי ספקים וכלים: מחיר, SLA, יציאה מהחוזה. חלק יומיומי מעבודת Head of Data.'

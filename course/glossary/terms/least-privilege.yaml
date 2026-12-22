@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 2
 icon: null
+glyph: key-round
 aliases:
 - principle of least privilege
 short: 'כל משתמש מקבל רק את ההרשאות שהוא צריך לעבודתו. בפרויקט: אנליסטים מקבלים רק את סכמת ה-serving, ולא את הטבלאות הפיזיות.'

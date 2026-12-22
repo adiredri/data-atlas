@@ -7,6 +7,7 @@ domains:
 - foundations
 tier: 2
 icon: null
+glyph: chart-scatter
 aliases:
 - floating point error
 - rounding error

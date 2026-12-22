@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: 'הרצה חוזרת של קוד: for עובר על אוסף, while חוזר כל עוד תנאי מתקיים. break עוצר ו-continue מדלג.'
 long: null

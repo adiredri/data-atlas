@@ -1,0 +1,31 @@
+id: token-budget
+en: Token budget
+he: תקציב טוקנים
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+glyph: coins
+aliases:
+- תקציב הטוקנים
+- token limit budget
+short: כמה טוקנים מותר למשימה, ליום או לצוות, עם מדידה ועצירה. בלעדיו סוכן ארוך יכול לעלות הרבה בלי שמרגישים.
+long: library/token-budget.md
+lessons:
+- m82-l5
+see:
+- token
+- input-vs-output-tokens
+- cache-hit-rate
+- usage-limit
+- model-routing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**טלי רגב** (FinOps) קבעה תקציב טוקנים שבועי לכל צוות והתראה ב-80%. כשצוות הדאטה הגיע ל-80% ביום שלישי,
+  **עידו מלכה** (Head of Data) גילה שסוכן קרא את אותו קובץ לוג ארוך שוב ושוב.'
+example_cast:
+- tali-regev
+- ido-malka

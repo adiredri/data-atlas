@@ -7,6 +7,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: landmark
 aliases:
 - Management contingency
 short: כסף שמוחזק מחוץ לקו הבסיס לאירועים שלא זוהו מראש. שחרורו דורש אישור של נותן החסות או של ההנהלה.

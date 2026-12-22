@@ -6,6 +6,7 @@ domains:
 - software-development
 tier: 2
 icon: null
+glyph: palette
 aliases:
 - grid layout
 - css grid layout

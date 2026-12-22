@@ -6,6 +6,7 @@ domains:
 - cloud
 tier: 1
 icon: null
+glyph: server
 aliases:
 - virtual_machine
 short: מחשב מדומה שרץ על חומרה משותפת בענן. נותנת שליטה מלאה על מערכת ההפעלה, אבל אתה אחראי על עדכונים וניהול.

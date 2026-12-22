@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: refresh-cw
 aliases:
 - long poll
 - comet

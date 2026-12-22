@@ -7,6 +7,7 @@ domains:
 - product-management
 tier: 1
 icon: null
+glyph: target
 aliases:
 - objectives and key results
 - okrs

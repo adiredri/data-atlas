@@ -5,7 +5,7 @@ kind: tool
 domains:
 - security
 tier: 2
-icon: null
+icon: vscode:codeql
 aliases:
 - CodeQL
 - codeql

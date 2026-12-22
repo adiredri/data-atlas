@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: arrow-left-right
 aliases:
 - reshape
 - ravel

@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: megaphone
 aliases: []
 short: משיכת לקוחות באמצעות תוכן ושימושיות, כך שהם מגיעים בעצמם ולא מופעל עליהם לחץ מכירתי.
 long: null

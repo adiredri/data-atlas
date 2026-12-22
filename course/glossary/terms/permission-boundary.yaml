@@ -6,7 +6,7 @@ domains:
 - security
 - cloud
 tier: 3
-icon: null
+icon: logos:aws
 aliases:
 - permission_boundary
 - permissions boundary

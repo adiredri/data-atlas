@@ -5,7 +5,7 @@ kind: tool
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: מודול בספרייה הסטנדרטית של Python שמייצג נתיבי קבצים כאובייקטים, בלי חיבור ידני של טקסטים עם לוכסנים.
 lessons:

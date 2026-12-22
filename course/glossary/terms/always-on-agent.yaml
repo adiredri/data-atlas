@@ -1,0 +1,32 @@
+id: always-on-agent
+en: Always-on agent
+he: סוכן שפועל כל הזמן
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+glyph: bot
+aliases:
+- 24/7 agent
+- background agent
+short: סוכן שרץ בשרת או בענן ברקע, שומר הקשר בין ימים וממשיך גם כשהמחשב שלך כבוי. לכן חשובים מגבלת הוצאות, יומן
+  פעולות וכפתור עצירה.
+long: null
+lessons:
+- m82-l1
+see:
+- proactive-agent
+- cloud-agent
+- openai-dots
+- gemini-spark
+- openclaw
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**תמר גולדמן** (CTO) אישרה סוכן שפועל כל הזמן ועוקב אחרי כשלים בצינור. **דניאל עופר** (DevOps/SRE) הוסיף
+  תקציב יומי ויומן פעולות, ואחרי לילה אחד ראו שהוא ניסה שוב 40 פעמים על אותה שגיאה.'
+example_cast:
+- tamar-goldman
+- daniel-ofer

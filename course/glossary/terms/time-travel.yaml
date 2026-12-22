@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: timer
 aliases:
 - VERSION AS OF
 - TIMESTAMP AS OF

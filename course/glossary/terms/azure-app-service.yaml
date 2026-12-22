@@ -5,7 +5,7 @@ kind: tool
 domains:
 - cloud
 tier: 2
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - azure_app_service
 - App Service

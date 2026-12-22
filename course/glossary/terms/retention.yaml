@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: contact
 aliases:
 - customer retention
 short: היכולת להשאיר לקוחות או משתמשים לאורך זמן. הצד המשלים של churn.

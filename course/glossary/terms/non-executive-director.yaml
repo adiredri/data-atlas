@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 2
 icon: null
+glyph: crown
 aliases:
 - NED
 short: דירקטור שאינו עובד בחברה ומפקח על הנהלתה בלי לעסוק בניהול היומיומי.

@@ -6,6 +6,7 @@ domains:
 - governance
 tier: 3
 icon: null
+glyph: book-open
 aliases: []
 short: קטלוג נתונים ארגוני שמאפשר חיפוש ושיתוף ידע על נתונים.
 long: null

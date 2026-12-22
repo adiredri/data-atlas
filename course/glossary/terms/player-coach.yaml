@@ -7,6 +7,7 @@ domains:
 - leadership
 tier: 3
 icon: null
+glyph: user-round
 aliases: []
 short: מנהל שממשיך לבצע עבודה מקצועית בעצמו לצד ניהול הצוות. טוב בצוותים קטנים, אבל דורש לבחור מה לא עושים.
 long: null

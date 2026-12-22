@@ -7,6 +7,7 @@ domains:
 - leadership
 tier: 3
 icon: null
+glyph: award
 aliases:
 - sign-on bonus
 short: תשלום חד-פעמי למי שמסכים להצטרף. משמש כדי לפצות על בונוס שמפסידים בחברה הקודמת, ולרוב מגיע עם סעיף שמחייב להחזיר אותו אם עוזבים תוך זמן קצר.

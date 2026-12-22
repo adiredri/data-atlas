@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: building-2
 aliases: []
 short: מספר המשרות שהחברה אישרה, מאוישות או פנויות. כך מקבלים אישור לגייס.
 long: null

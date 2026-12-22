@@ -7,6 +7,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: building-2
 aliases:
 - development center
 - rnd center

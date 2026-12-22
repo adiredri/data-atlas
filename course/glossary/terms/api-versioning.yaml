@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: git-branch
 aliases:
 - api_versioning
 - breaking change

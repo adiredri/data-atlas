@@ -6,7 +6,7 @@ domains:
 - cloud
 - security
 tier: 1
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - azure_virtual_network
 - Azure VNet

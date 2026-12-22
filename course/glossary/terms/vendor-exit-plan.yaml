@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: gantt-chart
 aliases:
 - Exit plan
 - Exit strategy

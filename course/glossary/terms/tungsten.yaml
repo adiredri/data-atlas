@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 3
-icon: null
+icon: logos:apache-spark
 aliases: []
 short: 'פרויקט ביצועים ב-Spark: ניהול זיכרון מחוץ ל-heap, פורמט בינארי וייצור קוד. הוא הסיבה שעבודה עם DataFrame מהירה מעבודה עם RDD.'
 long: null

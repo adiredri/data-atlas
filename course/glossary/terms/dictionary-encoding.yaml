@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: file-code
 aliases:
 - dictionary_encoding
 short: דחיסה שמחליפה ערכים חוזרים במספרים קטנים לפי מילון. יעילה בעמודות עם מעט ערכים שונים, והיא חלק מ-Parquet.

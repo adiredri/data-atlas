@@ -1,0 +1,29 @@
+id: round-half-up
+en: Half-up rounding
+he: עיגול חצי כלפי מעלה
+kind: term
+domains:
+- languages
+tier: 3
+icon: null
+aliases:
+- half-up
+- ROUND_HALF_UP
+- עיגול בנקאי
+short: כלל עיגול שבו ערך שנמצא בדיוק באמצע עולה. שונה מעיגול בנקאי, שמעגל לזוגי, ולכן בכסף קובעים את הכלל במפורש.
+long: null
+lessons: []
+see:
+- decimal-type
+- floating-point
+- float-precision
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**קרן חזן** (חשבת עמלות) מצאה פער של אגורה בין הדוח למערכת הכספים. **נגה ששון** (מהנדסת אנליטיקה) ראתה
+  ש-Python מעגל 2.5 ל-2, וקבעה `ROUND_HALF_UP` עם `Decimal`.'
+example_cast:
+- keren-hazan
+- noga-sasson
+glyph: calculator

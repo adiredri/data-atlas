@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: handshake
 aliases:
 - vendor negotiation
 short: תהליך הסכמה על תנאים. מנהל נתונים מנהל משא ומתן עם ספקים על מחיר ועם צוותים על עדיפויות.

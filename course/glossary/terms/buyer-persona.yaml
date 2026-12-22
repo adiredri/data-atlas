@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 1
 icon: null
+glyph: contact
 aliases:
 - persona
 short: 'תיאור מייצג של לקוח אידיאלי מבוסס מחקר: מטרות, כאבים, התנהגות וערוצים מועדפים.'

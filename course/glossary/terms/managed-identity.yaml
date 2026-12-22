@@ -6,7 +6,7 @@ domains:
 - cloud
 - security
 tier: 2
-icon: null
+icon: logos:microsoft-azure
 aliases: []
 short: זהות של משאב בענן שהפלטפורמה מנהלת, בלי סיסמה ובלי מפתח להעתיק. מקצים לה תפקיד על משאבים אחרים.
 lessons:

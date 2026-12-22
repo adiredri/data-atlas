@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 3
 icon: null
+glyph: timer
 aliases:
 - lead time
 short: הזמן מרגע שמתחילים משימה ועד שהיא מסתיימת. מדד לקצב הצוות ולמקומות שבהם עבודה תקועה.

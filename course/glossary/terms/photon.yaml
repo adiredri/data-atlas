@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 2
-icon: null
+icon: logos:databricks-icon
 aliases:
 - databricks photon
 short: מנוע ביצוע מקורי ווקטורי של Databricks, שמאיץ אופרטורים נתמכים של Spark SQL ו-DataFrame בלי לשנות את הקוד. פעולות לא נתמכות, כמו Python UDF, חוזרות ל-Spark הרגיל.

@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: copy
 aliases:
 - cow
 short: עדכון שורה כותב מחדש את כל הקובץ שהכיל אותה. הקריאה פשוטה ומהירה, והכתיבה יקרה יותר.

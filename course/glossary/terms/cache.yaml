@@ -1,0 +1,27 @@
+id: cache
+en: Cache
+he: מטמון
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- cache
+- קאש
+short: עותק שמור של תוצאה או נתון במקום מהיר, כדי לא לחשב או להביא אותו שוב. הקושי הוא לדעת מתי הוא התיישן.
+long: null
+lessons: []
+see:
+- cache-persist
+- browser-cache
+- prompt-caching
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**נגה ששון** (מהנדסת אנליטיקה) שמרה במטמון את סיכום העמלות לדשבורד. אחרי הריצה של 20:00 המספר נשאר ישן,
+  ולכן הוסיפה ניקוי מטמון כשהטבלה מתעדכנת.'
+example_cast:
+- noga-sasson
+glyph: database-zap

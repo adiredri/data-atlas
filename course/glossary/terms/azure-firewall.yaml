@@ -6,7 +6,7 @@ domains:
 - security
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - azure_firewall
 short: 'חומת אש מנוהלת של Azure עם סינון לפי כתובת, פורט ו-FQDN ולוגים מרכזיים. משמשת בדרך כלל ב-VNet מרכזי (hub) שדרכו עוברת כל התעבורה היוצאת. מקבילות: AWS Network Firewall ו-GCP Cloud NGFW.'

@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: trending-up
 aliases:
 - scaleup
 short: חברה שמצאה מוצר מוצלח וצומחת מהר. הדאטה עובר שם מאקסלים לפלטפורמה.

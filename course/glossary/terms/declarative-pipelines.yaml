@@ -6,7 +6,7 @@ domains:
 - processing
 - orchestration
 tier: 2
-icon: null
+icon: logos:databricks-icon
 aliases:
 - LDP
 - SDP

@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 2
 icon: null
+glyph: percent
 aliases:
 - lapse_rate
 - שיעור ביטולי פוליסות

@@ -6,6 +6,7 @@ domains:
 - business
 tier: 1
 icon: null
+glyph: heart-handshake
 aliases: []
 short: חזרה על מה ששמעת בניסוח שלך, ושאלות הבהרה. בשיחה בשפה שנייה היא מונעת אי הבנות.
 long: null

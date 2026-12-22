@@ -6,6 +6,7 @@ domains:
 - sources
 tier: 1
 icon: null
+glyph: arrow-down-to-line
 aliases:
 - מקור
 - source

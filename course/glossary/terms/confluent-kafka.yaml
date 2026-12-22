@@ -6,7 +6,7 @@ domains:
 - streaming
 - languages
 tier: 3
-icon: null
+icon: logos:kafka-icon
 aliases:
 - confluent_kafka
 - confluent kafka python

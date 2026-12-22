@@ -7,6 +7,7 @@ domains:
 - security
 tier: 3
 icon: null
+glyph: gavel
 aliases: []
 short: חוק פרטיות אמריקאי שנותן לתושבי קליפורניה זכות לדעת, למחוק ולסרב למכירת המידע שלהם. דומה ברוחו ל-GDPR אבל עם הגדרות שונות.
 long: null

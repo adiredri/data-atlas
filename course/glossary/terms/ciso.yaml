@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'אחראי על אבטחת המידע של החברה: מדיניות, הגנה על נתונים, ניהול סיכוני סייבר ותגובה לאירועים.'
 long: null

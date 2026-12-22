@@ -7,6 +7,7 @@ domains:
 - product-management
 tier: 2
 icon: null
+glyph: calendar-clock
 aliases:
 - demo
 short: הצגה חיה של מה שנבנה, בפני בעלי עניין, לקבלת משוב. בסקרום היא חלק מסקירת הספרינט, ובחברות רבות מתקיימת גם בנפרד, אחת לתקופה.

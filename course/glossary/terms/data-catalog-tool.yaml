@@ -6,6 +6,7 @@ domains:
 - governance
 tier: 2
 icon: null
+glyph: book-open
 aliases:
 - catalog tool
 - data discovery

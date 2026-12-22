@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: git-branch
 aliases:
 - commit convention
 short: מוסכמה לכתיבת הודעות commit עם קידומת כמו feat או fix. מאפשרת ליצור changelog וגרסאות אוטומטית.

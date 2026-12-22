@@ -37,21 +37,25 @@
   role: ciso
   reports_to: adir
   bio_he: אחראית על אבטחת המידע. רגועה, מדויקת, ולא אוהבת הפתעות.
+  portrait: yael-dayan.webp
 - id: doron-epstein
   name_he: דורון אפשטיין
   role: chair-of-the-board
   reports_to: adir
   bio_he: יושב ראש הדירקטוריון, מנהל בכיר בעבר בחברות ביטוח. בתרשים הוא מופיע ליד המנכ״ל כי כל התרשים בנוי סביבו, אבל בפועל המנכ״ל כפוף לדירקטוריון. קורא כל חבילה לפני הישיבה.
+  portrait: doron-epstein.webp
 - id: naomi-lavi
   name_he: נעמי לביא
   role: non-executive-director
   reports_to: doron-epstein
   bio_he: דירקטורית חיצונית, מומחית לאקטואריה ולניהול סיכונים. שואלת תמיד איך בודקים שהמספר נכון ולא רק מי חישב אותו.
+  portrait: naomi-lavi.webp
 - id: amos-rabinovich
   name_he: עמוס רבינוביץ
   role: audit-committee-chair
   reports_to: doron-epstein
   bio_he: יושב ראש ועדת הביקורת, רואה חשבון בעבר. רגוע, שואל שאלה אחת בכל נושא ומחכה לתשובה עד הסוף.
+  portrait: amos-rabinovich.webp
 - id: meirav-solomon
   name_he: מירב סולומון
   role: company-secretary
@@ -67,6 +71,7 @@
   role: cso
   reports_to: adir
   bio_he: סמנכ״לית אסטרטגיה, ביצעה בעבר מיזוגים ורכישות. אוהבת תרחישים כתובים בעמוד אחד.
+  portrait: sharon-ben-nun.webp
 - id: ella-kadosh
   name_he: אלה קדוש
   role: vp-strategy
@@ -258,11 +263,13 @@
   bio_he: ראש תחום הדאטה. יושב בין ההנהלה לצוות ומתרגם בין שתי השפות.
   dotted_to:
   - amir-haddad
+  portrait: ido-malka.webp
 - id: liat-ben-david
   name_he: ליאת בן־דוד
   role: data-architect
   reports_to: ido-malka
   bio_he: מתכננת את מבנה הנתונים של החברה. כותבת ADR לכל החלטה שקשה להחזיר.
+  portrait: liat-ben-david.webp
 - id: ori-segev
   name_he: אורי שגב
   role: ai-solution-architect
@@ -285,6 +292,7 @@
   role: data-engineer
   reports_to: liat-ben-david
   bio_he: בונה את הצינורות שמעבירים נתונים ממערכות המקור לטבלאות. אוהב ריצות חוזרות שלא משנות כלום.
+  portrait: matan-barak.webp
 - id: hadas-levin
   name_he: הדס לוין
   role: data-engineer
@@ -305,6 +313,7 @@
   role: bi-developer
   reports_to: noga-sasson
   bio_he: בונה דשבורדים ודוחות. מאמין שדוח טוב עונה על שאלה אחת ברורה.
+  portrait: gil-nahum.webp
 - id: maya-oren
   name_he: מאיה אורן
   role: data-analyst

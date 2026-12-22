@@ -1,0 +1,30 @@
+id: frontier-model
+en: Frontier model
+he: מודל חזית
+kind: term
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: null
+glyph: brain
+aliases:
+- frontier
+- state of the art model
+short: המודל החזק ביותר שספק או התעשייה מציעים כרגע. יקר ואיטי יותר, ולכן שומרים אותו למשימות שדורשות אותו.
+long: null
+lessons:
+- m82-l2
+see:
+- model-family
+- open-weights-model
+- model-routing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**עידו מלכה** (Head of Data) שאל למה לא להשתמש תמיד במודל החזית. **אורי שגב** (ארכיטקט פתרונות AI) הראה
+  שמתוך 200 משימות בשבוע רק 15 באמת דורשות אותו.'
+example_cast:
+- ido-malka
+- ori-segev

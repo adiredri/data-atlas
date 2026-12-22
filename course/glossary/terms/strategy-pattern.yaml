@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 2
 icon: null
+glyph: compass
 aliases:
 - strategy
 short: מגדירים משפחה של אלגוריתמים באותה חתימה ובוחרים ביניהם בזמן ריצה, כך שהקוד הקורא לא משתנה. בפייתון לרוב זו פונקציה שמועברת כפרמטר.

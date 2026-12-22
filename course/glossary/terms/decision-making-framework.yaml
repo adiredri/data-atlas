@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: scroll-text
 aliases:
 - decision framework
 short: 'שיטה מובנית לקבל החלטות: מגדירים את ההחלטה, אפשרויות, קריטריונים ומי מחליט.'

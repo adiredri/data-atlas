@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: user-cog
 aliases: []
 short: גישה לערך של השורה הקודמת או הבאה בקבוצה מסודרת. ב-pandas `shift`, ב-SQL `LAG` ו-`LEAD`.
 lessons:

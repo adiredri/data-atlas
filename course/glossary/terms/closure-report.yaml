@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 2
 icon: null
+glyph: file-text
 aliases:
 - Closure report
 - Project closeout report

@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 2
 icon: null
+glyph: shield-alert
 aliases:
 - risk analysis
 short: זיהוי סיכונים, דירוג לפי הסתברות והשפעה, ובחירת טיפול. בביטוח זה גם הלב העסקי, לא רק ניהול פרויקט.

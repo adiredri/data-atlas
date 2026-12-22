@@ -6,6 +6,7 @@ domains:
 - foundations
 tier: 2
 icon: null
+glyph: binary
 aliases:
 - space complexity
 - סיבוכיות זיכרון

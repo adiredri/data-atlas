@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 1
 icon: null
+glyph: umbrella
 aliases:
 - פרמיה מורווחת
 short: החלק מהפרמיה שמתייחס לתקופה שכבר עברה. פוליסה שנתית ששולמה מראש מורווחת ב-1/12 בכל חודש.

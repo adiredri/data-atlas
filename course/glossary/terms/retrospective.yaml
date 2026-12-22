@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 1
 icon: null
+glyph: calendar-clock
 aliases:
 - retro
 - סיכום ספרינט

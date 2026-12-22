@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 3
 icon: null
+glyph: scroll-text
 aliases:
 - PRojects IN Controlled Environments
 - PRINCE2 7

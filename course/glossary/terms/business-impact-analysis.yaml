@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 2
 icon: null
+glyph: shield-alert
 aliases:
 - BIA
 - ניתוח השפעה

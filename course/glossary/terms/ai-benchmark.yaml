@@ -1,0 +1,29 @@
+id: ai-benchmark
+en: AI benchmark
+he: מדד ביצועים למודלים
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+glyph: gauge
+aliases:
+- LLM benchmark
+- בנצ'מרק
+short: סט משימות קבוע להשוואת מודלים. ציון גבוה לא מבטיח הצלחה במשימה שלך, ולכן בונים גם סט בדיקות משלך.
+long: null
+lessons:
+- m82-l2
+see:
+- evals
+- model-generation
+- frontier-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: 'אחרי שראתה טבלת ציונים, **נועה שפירא** (CFO) שאלה למה לא עוברים. **אורי שגב** (ארכיטקט פתרונות AI) הריץ
+  50 שאלות אמיתיות על כספים: המוביל במדד קיבל 41, והקיים קיבל 44.'
+example_cast:
+- noa-shapira
+- ori-segev

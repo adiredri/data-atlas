@@ -105,7 +105,9 @@ def test_claude_md_paths_exist_in_the_repo():
     for p in paths:
         clean = re.sub(r"NNNN.*$|<.*$", "", p).rstrip("/")
         if clean:
-            assert (REPO / clean).exists(), f"CLAUDE.md mentions {p}, which does not exist"
+            # the reference describes the platform, which is checked out in platform-src/ (scripts/fetch-platform.sh)
+            found = any((root / clean).exists() for root in (REPO, REPO / "platform-src"))
+            assert found, f"CLAUDE.md mentions {p}, which does not exist"
 
 
 def test_claude_md_does_not_hold_secrets():

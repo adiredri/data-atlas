@@ -11,6 +11,8 @@ export interface GlossaryTerm {
   /** 1 core, 2 common, 3 advanced or niche: an editorial popularity rank (see course/glossary/README.md) */
   tier: 1 | 2 | 3;
   icon: string | null;
+  /** the lucide icon drawn when there is no brand mark */
+  glyph?: string;
   aliases: string[];
   short: string;
   long?: string | null;

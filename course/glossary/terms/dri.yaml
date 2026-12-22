@@ -7,6 +7,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: scale
 aliases:
 - directly responsible individual
 short: אדם אחד ששמו כתוב כאחראי על תוצאה. אפשר לעבוד בצוות, אבל כשיש שאלה או בעיה יודעים אל מי פונים, ואין תחושה שכולם אחראים ולכן אף אחד לא.

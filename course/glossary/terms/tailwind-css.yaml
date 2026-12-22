@@ -5,7 +5,7 @@ kind: tool
 domains:
 - software-development
 tier: 2
-icon: null
+icon: logos:tailwindcss-icon
 aliases:
 - tailwind
 - tailwindcss

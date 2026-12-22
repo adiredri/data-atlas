@@ -7,6 +7,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: activity
 aliases: []
 short: רישום שבו כל הודעה היא רשומה עם שדות (למשל JSON) ולא משפט חופשי, כדי שאפשר יהיה לסנן ולחפש לפי שדה.
 lessons:

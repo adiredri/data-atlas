@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: crown
 aliases: []
 short: 'סגן יושב ראש הדירקטוריון: מחליף את היו"ר כשאינו נוכח ותומך בו בתפקידו.'
 long: null

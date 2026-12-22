@@ -1,0 +1,31 @@
+id: ai-data-privacy
+en: AI data privacy
+he: פרטיות נתונים בעבודה עם AI
+kind: term
+domains:
+- ai-architecture
+- security
+tier: 1
+icon: null
+glyph: eye-off
+aliases:
+- AI privacy
+- פרטיות ב-AI
+short: מה מותר לשלוח למודל, היכן זה נשמר והאם משמש לאימון. PII, סודות ונתוני לקוחות לא מדביקים בלי אישור וכלי ארגוני.
+long: null
+lessons:
+- m82-l8
+see:
+- pii
+- data-masking
+- shadow-ai
+- prompt-injection
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**מאיה אורן** (אנליסטית דאטה) רצתה להדביק טבלה עם תעודות זהות כדי לקבל שאילתה. **חן אביטל** (DPO) הורתה
+  לשלוח רק את סכימת הטבלה ושלוש שורות בדויות, והשאילתה יצאה זהה.'
+example_cast:
+- maya-oren
+- hen-avital

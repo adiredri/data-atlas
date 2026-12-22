@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: 'באג קלאסי: רשימה או מילון כברירת מחדל נוצרים פעם אחת בהגדרת הפונקציה ומשותפים לכל הקריאות. הפתרון:
   None ויצירה בתוך הפונקציה.'

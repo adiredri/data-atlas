@@ -6,6 +6,7 @@ domains:
 - cloud
 tier: 2
 icon: null
+glyph: cloud
 aliases:
 - region
 - az

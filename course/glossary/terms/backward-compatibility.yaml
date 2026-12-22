@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: arrow-left-right
 aliases:
 - backward
 short: סכמה חדשה יכולה לקרוא נתונים שנכתבו בסכמה הישנה. ברירת המחדל ב-Confluent Schema Registry. הצרכנים משדרגים ראשונים.

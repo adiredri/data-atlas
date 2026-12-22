@@ -5,7 +5,7 @@ kind: term
 domains:
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases: []
 short: קובץ Python שאפשר לייבא ממנו שמות עם import. חבילה (package) היא תיקייה של מודולים.
 long: null

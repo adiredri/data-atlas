@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: boxes
 aliases:
 - fan-out ratio
 - one-to-many

@@ -5,7 +5,7 @@ kind: term
 domains:
 - storage
 tier: 2
-icon: null
+icon: logos:databricks-icon
 aliases:
 - DeltaTable merge
 - MERGE API

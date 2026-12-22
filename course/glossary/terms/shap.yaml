@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 3
 icon: null
+glyph: brain
 aliases: []
 short: שיטה להסביר חיזוי של מודל על ידי חלוקת התרומה של כל פיצ'ר לתוצאה לפי ערכי Shapley. נפוצה להסבר מודלי עצים.
 long: null

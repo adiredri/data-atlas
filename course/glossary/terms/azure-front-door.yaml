@@ -5,7 +5,7 @@ kind: tool
 domains:
 - cloud
 tier: 3
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - azure_front_door
 - Front Door

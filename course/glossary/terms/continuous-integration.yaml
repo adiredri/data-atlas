@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: repeat
 aliases:
 - CI
 short: בדיקה אוטומטית של כל שינוי ברגע שהוא נשלח למאגר, כדי שהענף הראשי יישאר תקין.

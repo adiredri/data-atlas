@@ -1,0 +1,28 @@
+id: perplexity
+en: Perplexity
+he: Perplexity
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: logos:perplexity-icon
+aliases:
+- פרפלקסיטי
+short: מנוע תשובות שמחפש ברשת ומחזיר תשובה עם הפניות למקורות.
+long: null
+lessons: []
+see:
+- google-gemini
+- chatgpt
+- grounding
+- hallucination
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**נועה שפירא** (CFO) שאלה ב-Perplexity על שינוי רגולטורי בעמלות. **לירון שמיר** (קצינת ציות) פתחה את שני
+  המקורות שצוטטו, ומצאה שאחד מהם ישן משנתיים.'
+example_cast:
+- noa-shapira
+- liron-shamir

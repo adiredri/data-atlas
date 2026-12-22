@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 3
 icon: null
+glyph: search
 aliases:
 - index-only scan
 short: "אינדקס שמכיל את כל העמודות שהשאילתה צריכה, כך שהמסד עונה מהאינדקס בלבד בלי לחזור לטבלה."

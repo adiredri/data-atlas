@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 2
 icon: null
+glyph: repeat
 aliases:
 - DMAIC
 short: 'חמשת השלבים של פרויקט שש סיגמא: Define, Measure, Analyze, Improve, Control. מוביל מהגדרת הבעיה ועד הבטחה שהשיפור נשמר.'

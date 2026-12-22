@@ -6,6 +6,7 @@ domains:
 - strategy
 tier: 2
 icon: null
+glyph: banknote
 aliases:
 - עלות מעבר
 - Switching cost

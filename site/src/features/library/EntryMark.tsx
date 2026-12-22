@@ -36,6 +36,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/ui/cn';
+import { GLYPHS } from './glyphs';
 import type { GlossaryTerm } from './types';
 
 /** One drawn symbol per glossary domain (22). Used for terms, and for tools that have no licensed logo. */
@@ -114,18 +115,23 @@ const DOMAIN_TILE: Record<string, string> = {
 };
 const tileFor = (t: Pick<GlossaryTerm, 'domains'>) => DOMAIN_TILE[t.domains[0] ?? ''] ?? 'text-sys-indigo';
 
-export interface MarkIcon {
-  path: string;
-  hex: string;
-  /** viewBox side: 24 for Simple Icons, 128 for devicon */
-  vb?: number;
-}
+/** A brand mark: one path in one colour, or a whole SVG document for a mark with several colours. */
+export type MarkIcon =
+  | {
+      path: string;
+      hex: string;
+      /** viewBox side: 24 for Simple Icons, 128 for devicon */
+      vb?: number;
+      svg?: undefined;
+    }
+  | { svg: string };
 
 export type MarkSize = 'sm' | 'md' | 'lg';
 const BOX: Record<MarkSize, string> = { sm: 'size-9 rounded-sm', md: 'size-13 rounded-md', lg: 'size-18 rounded-lg' };
 const INNER: Record<MarkSize, string> = { sm: 'size-5', md: 'size-7', lg: 'size-10' };
 
-export function glyphFor(t: Pick<GlossaryTerm, 'domains' | 'kind'>): LucideIcon {
+export function glyphFor(t: Pick<GlossaryTerm, 'domains' | 'kind' | 'glyph'>): LucideIcon {
+  if (t.glyph && GLYPHS[t.glyph]) return GLYPHS[t.glyph]!;
   for (const d of t.domains) if (DOMAIN_GLYPH[d]) return DOMAIN_GLYPH[d]!;
   return t.kind === 'language' || t.kind === 'format' ? Braces : Compass;
 }
@@ -135,7 +141,15 @@ export function glyphFor(t: Pick<GlossaryTerm, 'domains' | 'kind'>): LucideIcon 
   A real brand mark sits on a paper tile (so black logos survive dark mode); with no mark, the entry's
   domain symbol is drawn in navy on a navy tint. Never a letter, never a scraped logo.
 */
-export function EntryMark({ term, icon, size = 'md', solid = false, className }: { term: Pick<GlossaryTerm, 'domains' | 'kind'>; icon?: MarkIcon; size?: MarkSize; /** an outlined tile in the domain's colour (the list rows) instead of the navy tint */ solid?: boolean; className?: string }) {
+export function EntryMark({ term, icon, size = 'md', solid = false, className }: { term: Pick<GlossaryTerm, 'domains' | 'kind' | 'glyph'>; icon?: MarkIcon; size?: MarkSize; /** an outlined tile in the domain's colour (the list rows) instead of the navy tint */ solid?: boolean; className?: string }) {
+  if (icon?.svg !== undefined) {
+    return (
+      <span aria-hidden="true" data-mark="logo" className={cn('grid shrink-0 place-items-center border border-bd bg-logo-tile', BOX[size], className)}>
+        {/* an <img>: the document can run nothing, and its gradient ids cannot collide with another mark's */}
+        <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(icon.svg)}`} alt="" className={cn('object-contain', INNER[size])} />
+      </span>
+    );
+  }
   if (icon) {
     const vb = icon.vb ?? 24;
     return (

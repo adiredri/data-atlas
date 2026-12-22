@@ -6,6 +6,7 @@ domains:
 - foundations
 tier: 2
 icon: null
+glyph: send
 aliases:
 - priority queue
 - PQ

@@ -7,6 +7,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases:
 - Director of Engineering
 short: 'מנהל של מנהלי פיתוח: אחראי על כמה צוותים, על תהליכי העבודה ועל גיוס ופיתוח מנהלים. הדרג שבין סגן הנשיא להנדסה לבין הצוות.'

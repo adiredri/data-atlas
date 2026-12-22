@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: lock-keyhole
 aliases:
 - dv_link
 short: טבלה ב-Data Vault שמתעדת קשר בין שני Hubs או יותר, למשל סוכן ופוליסה. הקשר עצמו הוא ישות עם מפתח ותאריך טעינה.

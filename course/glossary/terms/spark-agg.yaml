@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 2
-icon: null
+icon: logos:apache-spark
 aliases:
 - groupBy agg
 short: '`df.groupBy(מפתחות).agg(צבירות)` מקבץ שורות לפי מפתח ומחשב לכל קבוצה ערך אחד לכל צבירה. זהו ה-`GROUP

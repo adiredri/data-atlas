@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: repeat
 aliases:
 - trunk based
 short: כולם מעבדים ענפים קצרים וממזגים לענף הראשי לפחות פעם ביום. נשען על בדיקות אוטומטיות ו-feature flags.

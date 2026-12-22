@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 2
 icon: null
+glyph: user-cog
 aliases: []
 short: עומק בתחום אחד ורוחב בתחומים סמוכים. מאפשר לעבור בין תפקידים קרובים בלי להתחיל מאפס.
 lessons:

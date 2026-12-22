@@ -27,6 +27,8 @@ export interface Prefs {
   reading: boolean;
   /** statuses also by shape and symbol, and a colour palette that survives colour blindness */
   colorblind: boolean;
+  /** resting the mouse on a glossary term, anywhere on the site, shows its short card */
+  termHover: boolean;
 }
 
 export const DEFAULT_PREFS: Prefs = {
@@ -39,6 +41,7 @@ export const DEFAULT_PREFS: Prefs = {
   links: 'normal',
   reading: false,
   colorblind: false,
+  termHover: true,
 };
 
 const pick = <T extends string | number>(v: unknown, allowed: readonly T[], dflt: T): T => (allowed.includes(v as T) ? (v as T) : dflt);
@@ -57,6 +60,7 @@ export function sanitizePrefs(x: unknown): Prefs {
     links: pick(o.links, ['normal', 'strong'] as const, d.links),
     reading: o.reading === true,
     colorblind: o.colorblind === true,
+    termHover: o.termHover !== false,
   };
 }
 

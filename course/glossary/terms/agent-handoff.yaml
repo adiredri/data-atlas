@@ -1,0 +1,27 @@
+id: agent-handoff
+en: Agent handoff
+he: העברת מקל בין סוכנים
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+glyph: bot
+aliases:
+- העברת מקל
+short: העברת משימה מסוכן לסוכן או לאדם עם מה שנעשה, מה נשאר ואיפה ההוכחות. בלי זה המקבל מתחיל מאפס.
+long: null
+lessons:
+- m82-l6
+see:
+- subagent
+- parallel-agents
+- task-decomposition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: 'כשסשן התמלא, סוכן הקוד כתב קובץ העברה: איזה ענף, אילו בדיקות נכשלות ומה ההחלטה הפתוחה. **מתן ברק** (מהנדס
+  דאטה) פתח סשן חדש עם הקובץ בלבד והמשיך בלי לשאול שוב.'
+example_cast:
+- matan-barak

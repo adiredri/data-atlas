@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 1
 icon: null
+glyph: crown
 aliases:
 - VP
 short: דרג ניהול בכיר שמתחת להנהלה, שאחראי על תחום מקצועי או עסקי ומנהל מנהלים.

@@ -5,7 +5,7 @@ kind: term
 domains:
 - devops
 tier: 2
-icon: null
+icon: logos:git-icon
 aliases:
 - cherry pick
 - cherry_pick

@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: timer
 aliases: []
 short: הזמן המרבי שמוכנים לחכות לתשובה. בלי מגבלה, קריאה תקועה תוקע את כל המשימה.
 lessons:

@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 1
 icon: null
+glyph: chart-scatter
 aliases:
 - variance_analysis
 - ניתוח סטיות

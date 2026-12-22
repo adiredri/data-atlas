@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 1
 icon: null
+glyph: brain
 aliases:
 - model inference
 - serving

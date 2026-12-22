@@ -7,6 +7,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: check-check
 aliases:
 - at least once
 - at most once

@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: target
 aliases:
 - high cardinality
 - metrics_cardinality

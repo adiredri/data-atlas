@@ -7,6 +7,7 @@ domains:
 - serving-bi
 tier: 2
 icon: null
+glyph: chart-line
 aliases:
 - leading metric
 - lagging indicator

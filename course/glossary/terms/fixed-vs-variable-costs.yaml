@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 1
 icon: null
+glyph: banknote
 aliases:
 - fixed_vs_variable_costs
 - עלויות קבועות ומשתנות

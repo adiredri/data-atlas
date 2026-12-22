@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: braces
 aliases:
 - explode
 - collect_set

@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: network
 aliases:
 - context_propagation
 - trace context

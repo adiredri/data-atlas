@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: contact
 aliases:
 - ICP
 short: 'תיאור של סוג החברה שהכי כדאי למכור לה: גודל, תחום, צרכים ויכולת לשלם, בניגוד לפרסונה של אדם בודד.'

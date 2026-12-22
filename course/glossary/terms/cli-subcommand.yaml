@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: terminal
 aliases:
 - subcommand
 - sub-command

@@ -8,6 +8,7 @@ domains:
 - insurance
 tier: 2
 icon: null
+glyph: user-cog
 aliases:
 - אקטוארית
 short: מומחה מתמטי לסיכון, שמתמחר ביטוח ומחשב עתודות. שותף מרכזי לצוות נתונים בחברת ביטוח.

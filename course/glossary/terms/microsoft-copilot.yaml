@@ -6,7 +6,7 @@ domains:
 - architecture
 - ai-architecture
 tier: 2
-icon: null
+icon: lobe:copilot-color
 aliases:
 - M365 Copilot
 - Copilot for Microsoft 365

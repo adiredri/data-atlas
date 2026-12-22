@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: percent
 aliases:
 - conversion
 short: אחוז המשתמשים שביצעו פעולה רצויה מתוך מי שהגיע לשלב מסוים, למשל ליד שהפך ללקוח.

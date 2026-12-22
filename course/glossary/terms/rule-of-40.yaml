@@ -6,6 +6,7 @@ domains:
 - kpis
 tier: 3
 icon: null
+glyph: scroll-text
 aliases:
 - rule_of_40
 - כלל ה-40

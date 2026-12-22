@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: send
 aliases:
 - web hook
 - callback url

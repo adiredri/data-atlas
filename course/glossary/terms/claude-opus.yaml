@@ -1,0 +1,36 @@
+id: claude-opus
+en: Claude Opus
+he: Claude Opus
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 1
+icon: logos:claude-icon
+aliases:
+- Opus
+- אופוס
+- Opus 5.6
+- אופוס 5.6
+- claude-opus-5-6
+short: 'דגם ה-Claude לעבודה מורכבת וארוכה: קוד, ניתוח וסוכנים. נכון ל-22.12.2026 העדכני הוא Opus 5.6 ($4 למיליון
+  טוקני קלט, $20 לפלט).'
+long: library/claude-opus.md
+lessons:
+- m82-l2
+see:
+- claude-sonnet
+- claude-haiku
+- claude-fable
+- model-family
+- model-generation
+- effort-level
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**ליאת בן־דוד** (ארכיטקטית דאטה) בחרה ב-Opus לתכנון שינוי במפתחות של `dim_agent`. את ביצוע 30 שינויי הקבצים
+  שאחרי התכנון העבירה ל-Sonnet, ו-**טלי רגב** (FinOps) ראתה שהעלות ירדה.'
+example_cast:
+- liat-ben-david
+- tali-regev

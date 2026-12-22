@@ -6,7 +6,7 @@ domains:
 - ingestion
 - quality
 tier: 3
-icon: null
+icon: logos:databricks-icon
 aliases:
 - _rescued_data
 short: ב-Auto Loader עמודה שאוספת שדות שלא תואמים לסכמה, כך שלא הולכים לאיבוד ואפשר לבדוק אותם אחר כך.

@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 3
 icon: null
+glyph: badge-dollar-sign
 aliases:
 - debt_to_equity
 - D/E

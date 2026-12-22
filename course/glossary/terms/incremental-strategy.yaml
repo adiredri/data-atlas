@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: compass
 aliases:
 - incremental_strategy
 short: 'האופן שבו שורות חדשות נכנסות לטבלה: append, merge, delete+insert, או החלפת מחיצה או טווח.'

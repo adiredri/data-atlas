@@ -8,6 +8,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: scroll-text
 aliases:
 - PaC
 - policy_as_code

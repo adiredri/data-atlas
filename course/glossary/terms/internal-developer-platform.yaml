@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: user-cog
 aliases:
 - idp
 - developer portal

@@ -6,6 +6,7 @@ domains:
 - sources
 tier: 2
 icon: null
+glyph: globe
 aliases:
 - web_scraping
 short: שליפת נתונים מדפי אתר באופן אוטומטי. שביר, כי שינוי בעיצוב שובר אותו, ויש לבדוק תנאי שימוש וחוק לפני שמשתמשים בו.

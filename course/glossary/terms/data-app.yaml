@@ -6,6 +6,7 @@ domains:
 - serving-bi
 tier: 2
 icon: null
+glyph: layout-grid
 aliases:
 - data_app
 short: אפליקציה קטנה על נתונים עם ממשק וקלט, שנכתבת ב-Python או SQL, כמו Streamlit. מתווכת בין דוח סטטי למוצר מלא.

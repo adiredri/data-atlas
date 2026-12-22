@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: brain
 aliases:
 - batch scoring
 short: הרצת מודל על כמות גדולה של נתונים בבת אחת, בתזמון, בניגוד להסקה בזמן אמת. זולה ופשוטה כשאין צורך בתשובה מיידית.

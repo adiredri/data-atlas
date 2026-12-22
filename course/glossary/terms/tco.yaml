@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 2
 icon: null
+glyph: banknote
 aliases:
 - TCO
 - total cost of ownership

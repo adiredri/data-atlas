@@ -6,6 +6,7 @@ domains:
 - sources
 tier: 2
 icon: null
+glyph: cable
 aliases: []
 short: 'מערכת ארגונית אחת לכספים, רכש, מלאי ומשאבי אנוש, כמו SAP. מקור נתונים עיקרי ומסובך: טבלאות רבות, מבנה פנימי וגרסאות.'
 long: null

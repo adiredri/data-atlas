@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 3
 icon: null
+glyph: gavel
 aliases:
 - Little's Law
 - littles law

@@ -6,7 +6,7 @@ domains:
 - devops
 - languages
 tier: 2
-icon: null
+icon: logos:python
 aliases:
 - wheel
 - whl

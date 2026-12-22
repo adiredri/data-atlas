@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: scroll-text
 aliases: []
 short: 'מסמך קצר שהצוות כותב יחד: מטרה, תחומי אחריות, כללי עבודה, ערוצי תקשורת ואופן קבלת החלטות.'
 long: null

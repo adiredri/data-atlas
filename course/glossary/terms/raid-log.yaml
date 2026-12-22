@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: search-check
 aliases: []
 short: רשימה של Risks, Assumptions, Issues ו-Dependencies. לכל פריט בעלים, השפעה ותאריך בדיקה.
 long: null

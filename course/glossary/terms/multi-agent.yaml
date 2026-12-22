@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 3
 icon: null
+glyph: bot
 aliases:
 - multi agent
 short: כמה סוכנים עם תפקידים שונים שמתאמים עבודה, למשל מתכנן, מבצע ובודק. מוסיף יכולת ומורכבות ועלות תיאום.

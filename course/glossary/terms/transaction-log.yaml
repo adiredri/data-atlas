@@ -6,6 +6,7 @@ domains:
 - storage
 tier: 2
 icon: null
+glyph: database
 aliases:
 - _delta_log
 - delta log

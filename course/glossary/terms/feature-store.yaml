@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 3
 icon: null
+glyph: database-backup
 aliases:
 - feature store
 - feature_store

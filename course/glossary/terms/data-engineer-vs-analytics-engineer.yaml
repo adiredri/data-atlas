@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 2
 icon: null
+glyph: user-cog
 aliases:
 - roles comparison
 short: מהנדס נתונים בונה תשתיות וצינורות. אנליטיקס אנג'ינר ממדל נתונים נקיים לצרכי עסק, בדרך כלל ב-SQL ו-dbt.

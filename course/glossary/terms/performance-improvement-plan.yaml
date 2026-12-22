@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 2
 icon: null
+glyph: gauge
 aliases:
 - PIP
 short: תוכנית רשמית עם יעדים ולוח זמנים לעובד שביצועיו נמוכים, שמטרתה לתת הזדמנות הוגנת להשתפר.

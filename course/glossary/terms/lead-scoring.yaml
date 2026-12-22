@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 2
 icon: null
+glyph: filter
 aliases: []
 short: מתן ציון לכל ליד לפי התאמה ופעילות, כדי להקדים את מי שסביר שיקנה.
 long: null

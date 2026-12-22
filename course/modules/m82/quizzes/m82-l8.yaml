@@ -1,0 +1,50 @@
+lesson: m82-l8
+questions:
+- id: q1
+  q: מה עושים אם מפתח הודבק לכלי ציבורי?
+  options:
+  - text: מוחקים את השיחה וממשיכים
+    correct: false
+    explain: המפתח כבר יצא.
+  - text: מחליפים את המפתח ומדווחים
+    correct: true
+    explain: נכון. מפתח שיצא נחשב חשוף גם אם מחקתם את השיחה.
+  - text: מקווים שאף אחד לא ראה
+    correct: false
+    explain: תקווה אינה בקרה.
+- id: q2
+  q: מה הסיכון בסוכן שקורא מיילים ויכול לשלוח?
+  options:
+  - text: טקסט במייל יכול להורות לו לשלוח מידע
+    correct: true
+    explain: נכון. זו הזרקת הוראות.
+  - text: הוא יקרא לאט
+    correct: false
+    explain: זה לא סיכון אבטחה.
+  - text: אין סיכון אם המודל חזק
+    correct: false
+    explain: מודל חזק אינו בקרה.
+- id: q3
+  q: מה מצמצם AI בצל?
+  options:
+  - text: איסור בלי חלופה
+    correct: false
+    explain: השימוש עובר למחבואים.
+  - text: כלי מאושר, כללים ברורים ודרך לשאול
+    correct: true
+    explain: נכון. עובדים משתמשים במה שמאושר כשהוא זמין וברור.
+  - text: להתעלם
+    correct: false
+    explain: הסיכון נשאר.
+- id: q4
+  q: מי אחראי לתוצאה של סוכן?
+  options:
+  - text: המודל
+    correct: false
+    explain: אין לו אחריות משפטית או ארגונית.
+  - text: אדם ובעלים בארגון
+    correct: true
+    explain: נכון. לכל כלי ולכל תוצאה יש בעלים בשם.
+  - text: אף אחד, כי זה אוטומטי
+    correct: false
+    explain: אוטומציה לא מבטלת אחריות.

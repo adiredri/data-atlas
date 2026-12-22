@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: percent
 aliases:
 - gross profit
 - margin

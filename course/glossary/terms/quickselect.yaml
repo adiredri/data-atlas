@@ -1,0 +1,27 @@
+id: quickselect
+en: Quickselect
+he: Quickselect
+kind: term
+domains:
+- foundations
+tier: 3
+icon: null
+aliases:
+- kth element
+- quick select
+short: אלגוריתם שמוצא את האיבר ה-k בגודלו בלי למיין את הכל, בזמן לינארי בממוצע.
+long: null
+lessons: []
+see:
+- quicksort
+- top-k-problem
+- heap-data-structure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: בראיון תרגול **ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה את הסוכן העשירי בגובה המכירות. המועמד מיין הכל, ואז
+  שיפר ל-Quickselect והסביר שהמקרה הגרוע עדיין ריבועי.
+example_cast:
+- liat-ben-david
+glyph: binary

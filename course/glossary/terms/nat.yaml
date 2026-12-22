@@ -7,6 +7,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: network
 aliases: []
 short: הערך הריק של תאריכים ב-pandas, המקביל ל-NaN. נוצר, למשל, כשהמרת תאריך נכשלת עם `errors='coerce'`.
 lessons:

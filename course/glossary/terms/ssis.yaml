@@ -5,7 +5,7 @@ kind: tool
 domains:
 - ingestion
 tier: 2
-icon: null
+icon: logos:microsoft-icon
 aliases:
 - ssis
 short: כלי ה-ETL של Microsoft בתוך SQL Server, נפוץ בארגונים שעובדים עם שרתי Windows ו-Microsoft.

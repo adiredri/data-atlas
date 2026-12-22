@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 2
 icon: null
+glyph: bar-chart
 aliases:
 - third_party_data
 short: 'נתונים שמגיעים מגורם חיצוני: ספק, רגולטור או מאגר ציבורי. צריך לבדוק רישיון, איכות, עדכניות וחוזה שימוש.'

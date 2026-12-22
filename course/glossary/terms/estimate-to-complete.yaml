@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 3
 icon: null
+glyph: calculator
 aliases:
 - ETC
 short: מה שנותר להוציא כדי לסיים את הפרויקט, כלומר האומדן לסיום פחות העלות בפועל עד היום.

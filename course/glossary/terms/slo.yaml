@@ -6,6 +6,7 @@ domains:
 - business
 tier: 1
 icon: null
+glyph: gauge
 aliases:
 - service level objective
 short: יעד פנימי למדד של שירות, למשל 99.9 אחוזים מהריצות מסתיימות עד 08:00. נגזר ממדד אמיתי (SLI) ומשמש בסיס להתראות.

@@ -6,10 +6,12 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: database
 aliases:
 - sqlalchemy_core
 - sqlalchemy expression language
 - ליבת SQLAlchemy
+- SQLAlchemy
 short: 'השכבה הבסיסית של SQLAlchemy: בונים שאילתות SQL מאובייקטים של טבלאות ועמודות (`select`, `insert`)
   ומריצים אותן דרך חיבור, בלי מיפוי למחלקות. הערכים נשלחים כפרמטרים מקושרים, ולכן זה בטוח מ-SQL injection.'
 long: null

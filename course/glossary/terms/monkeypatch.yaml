@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: flask-conical
 aliases: []
 short: כלי של פייתסט שמחליף ערך, פונקציה או משתנה סביבה לתקופת בדיקה אחת, ומחזיר אותם למצב המקורי בסופה.
 lessons:

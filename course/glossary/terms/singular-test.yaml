@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 3
 icon: null
+glyph: flask-conical
 aliases:
 - singular_test
 short: קובץ SQL בתיקיית tests שמחזיר את השורות הכושלות. מתאים לכלל עסקי ספציפי.

@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 1
 icon: null
+glyph: gavel
 aliases:
 - regulatory compliance
 short: עמידה בחוקים, בתקנות ובמדיניות הפנימית. בביטוח ובפיננסים יש חובות דיווח ושמירה שמשפיעות על מערכות הנתונים.

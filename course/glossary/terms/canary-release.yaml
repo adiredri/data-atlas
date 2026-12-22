@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: split
 aliases:
 - canary_release
 short: חשיפת גרסה חדשה לאחוז קטן מהתעבורה, וניטור שגיאות לפני הרחבה. מאפשר לגלות בעיות בלי לפגוע בכולם.

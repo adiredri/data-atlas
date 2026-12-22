@@ -7,6 +7,7 @@ domains:
 - cloud
 tier: 3
 icon: null
+glyph: server
 aliases:
 - immutable
 - cattle not pets

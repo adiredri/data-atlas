@@ -6,6 +6,7 @@ domains:
 - foundations
 tier: 2
 icon: null
+glyph: braces
 aliases:
 - subclassing
 - class inheritance

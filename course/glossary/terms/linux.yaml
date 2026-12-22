@@ -5,13 +5,12 @@ kind: tool
 domains:
 - foundations
 tier: 1
-icon: null
+icon: logos:linux-tux
 aliases:
 - Linux
 - לינוקס
 - GNU/Linux
 - kernel
-- ליבה
 short: מערכת הפעלה בקוד פתוח שמריצה את רוב השרתים, מכונות הענן והמכולות בעולם. כמעט כל כלי דאטה (Spark,
   Airflow, Docker) נבנה כך שירוץ עליה קודם, ורק אחר כך על Windows או macOS.
 long: null

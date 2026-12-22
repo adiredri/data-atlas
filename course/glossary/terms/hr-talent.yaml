@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'מגייס ומפתח עובדים: גיוס, שכר, הערכות ביצועים ותרבות ארגונית.'
 long: null

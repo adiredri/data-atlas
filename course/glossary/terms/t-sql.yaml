@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: database
 aliases:
 - transact sql
 short: הדיאלקט של Microsoft ל-SQL, שרץ ב-SQL Server וב-Azure SQL, עם תוספות כמו משתנים ולולאות.

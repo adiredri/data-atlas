@@ -6,6 +6,7 @@ domains:
 - operations
 tier: 3
 icon: null
+glyph: rocket
 aliases:
 - Big bang
 - Big-bang cutover

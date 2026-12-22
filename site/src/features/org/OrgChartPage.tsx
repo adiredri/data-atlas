@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronsDownUp, ChevronsUpDown, Hand, LayoutGrid, Maximize2, Minimize2, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode } from 'react';
+import { ChevronLeft, ChevronsDownUp, ChevronsUpDown, Hand, LayoutGrid, X } from 'lucide-react';
 import { Button, Chip, IconButton, IsoNode, ListToolbar, Ltr, NavTile, SearchField, SegmentedControl, Sheet, cn, useDevice, type NavTone } from '@/ui';
 import { FilterBar } from '@/ui/FilterBar';
 import { Avatar } from './Avatar';
@@ -9,6 +9,8 @@ import { PersonPane } from './PersonPane';
 import { useOrg } from './data';
 import { OrgTree } from './OrgTree';
 import { PersonDetails } from './RoleCard';
+import { usePanZoom } from './usePanZoom';
+import { ZoomBar } from './ZoomBar';
 import { chainUp, childMap, defaultExpanded, divisionDomain, expandToShow, filterPeople, visibleOrder } from './lib';
 import type { OrgData, Person } from './types';
 
@@ -81,7 +83,16 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
   }, [open, filter, org.personById]);
   const order = useMemo(() => visibleOrder(kids, expanded, filter?.show ?? null), [kids, expanded, filter]);
   const person = selected ? org.personById.get(selected) : undefined;
-  const scroller = useRef<HTMLDivElement>(null);
+  const chart = view === 'chart';
+  const { setBox, setContent, sizerStyle, contentStyle, ready, layout, scale, zoomIn, zoomOut, actualSize, fit, onKeyDown, reveal, keepInPlace } = usePanZoom({ enabled: chart, minAuto: win ? MIN_FIT_WIN : MIN_FIT, resetKey: `${view}:${[...divisions].sort().join()}` });
+  const scroller = useRef<HTMLDivElement | null>(null);
+  const boxRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      scroller.current = el;
+      setBox(el);
+    },
+    [setBox],
+  );
   const chipRow = useRef<HTMLDivElement>(null);
   // the window opens on as many levels as stay readable: 3 when the third row fits the box, else 2
   useEffect(() => {
@@ -95,44 +106,29 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
     const widest = (levels: number) => (kids.get(null) ?? []).reduce((n, r) => n + cards(r.id, levels - 1), 0);
     setOpen(defaultExpanded(kids, box > 0 && widest(3) * CARD_SLOT <= box * 1.15 ? 2 : 1));
   }, [kids, win]);
-  const inner = useRef<HTMLDivElement>(null);
-  // "fit": scale the whole chart down to the width of its box; "full": real size, scrolling sideways when it is wider
-  const [choice, setChoice] = useState<'fit' | 'full' | null>(null);
-  const [size, setSize] = useState({ box: 0, w: 0, h: 0 });
-  useLayoutEffect(() => {
-    const box = scroller.current;
-    const el = inner.current;
-    if (view !== 'chart' || !box || !el) return;
-    const measure = () => {
-      const cs = getComputedStyle(box);
-      const inside = box.clientWidth - parseFloat(cs.paddingInlineStart) - parseFloat(cs.paddingInlineEnd);
-      setSize((cur) => (cur.box === inside && cur.w === el.offsetWidth && cur.h === el.offsetHeight ? cur : { box: inside, w: el.offsetWidth, h: el.offsetHeight }));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(box);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [view, order, choice]);
-  const fitScale = size.w > 0 && size.box > 0 ? Math.min(1, size.box / size.w) : 1;
-  const tooWide = fitScale < 0.995;
-  // below this the cards turn into specks: the chart then keeps its real size and scrolls sideways
-  const canFit = tooWide && fitScale >= (win ? MIN_FIT_WIN : MIN_FIT);
-  // until the person chooses: shrink the chart to fit when that stays readable, else keep real size and scroll
-  const zoom = choice ?? 'fit';
-  const fitting = view === 'chart' && zoom === 'fit' && canFit;
-  // the chart is wider than the screen: bring the chosen card (or the top person) to the middle
+  // the view opens, or the chosen person or departments change: bring that card (or the top person) to the middle
+  const top = selected ?? order[0] ?? '';
+  const centring = useRef(true);
   useEffect(() => {
-    if (view !== 'chart' || fitting) return;
-    const box = scroller.current;
-    const card = box?.querySelector<HTMLElement>(`[data-org-id="${selected ?? order[0] ?? ''}"] > .org-card`);
-    if (!box || !card) return;
-    const b = box.getBoundingClientRect();
-    const c = card.getBoundingClientRect();
-    box.scrollBy({ left: c.left + c.width / 2 - (b.left + b.width / 2), behavior: 'auto' });
-    // only when the chosen person changes or the view opens
+    centring.current = true;
+    if (ready) reveal(top, true);
+    // not on every open or close of a branch
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, selected, fitting]);
+  }, [selected, divisions, view, ready, reveal]);
+  // the new chart is measured a moment later: keep the card in the middle until the reader moves, zooms or opens something
+  useEffect(() => {
+    if (ready && centring.current) reveal(top, true);
+  }, [layout, ready, reveal, top]);
+  useEffect(() => {
+    const box = scroller.current;
+    if (!box) return;
+    const stop = () => {
+      centring.current = false;
+    };
+    const on = ['wheel', 'pointerdown', 'touchstart', 'keydown'] as const;
+    on.forEach((n) => box.addEventListener(n, stop, { passive: true }));
+    return () => on.forEach((n) => box.removeEventListener(n, stop));
+  }, [ready, view]);
 
   const toggleDivision = (id: string) =>
     setDivisions((cur) => {
@@ -140,12 +136,15 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
       if (!next.delete(id)) next.add(id);
       return next;
     });
-  const toggleOpen = (id: string) =>
+  const toggleOpen = (id: string) => {
+    centring.current = false;
+    keepInPlace(id);
     setOpen((cur) => {
       const next = new Set(cur);
       if (!next.delete(id)) next.add(id);
       return next;
     });
+  };
   const hasKids = new Set(scoped.filter((p) => p.reports_to).map((p) => p.reports_to as string));
   const shown = filter ? filter.match.size : scoped.length;
   const anyFilter = divisions.size > 0 || query.trim() !== '';
@@ -161,12 +160,10 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
       ) : order.length === 0 ? (
         <p className="p-4 text-sm text-t2">אף אחד לא מתאים לסינון. נסו להסיר אגף או לשנות את החיפוש.</p>
       ) : (
-        <div style={fitting ? { height: size.h * fitScale } : undefined} className={cn(fitting && 'relative')}>
-          <div
-            ref={inner}
-            style={fitting ? { transform: `translateX(-50%) scale(${fitScale})`, transformOrigin: 'top center', left: '50%' } : undefined}
-            className={cn(view === 'chart' ? (fitting ? 'absolute top-0 w-max' : 'w-max min-w-full') : 'min-w-0')}
-          >
+        // one markup for both chart layouts: the sizer takes the room of the scaled chart, the chart inside is scaled
+        // no transition: the reduced-motion rule gives every element a 0.01ms one, and a size read in the same frame would be the old one
+        <div style={sizerStyle} className={cn(chart && 'relative mx-auto transition-none')}>
+          <div ref={setContent} style={contentStyle} className={chart ? 'w-max transition-none' : 'min-w-0'}>
             <OrgTree
               layout={view === 'chart' ? 'chart' : 'list'}
               kidsOf={kids}
@@ -190,6 +187,11 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
       )}
     </>
   );
+  // focus moved by the arrow keys or Tab: the card comes into the box
+  const onChartFocus = (e: FocusEvent<HTMLDivElement>) => {
+    const id = e.target.getAttribute('data-org-id');
+    if (chart && id && e.target.matches(':focus-visible')) reveal(id);
+  };
   const sheet = device !== 'desktop' && (
     <Sheet open={Boolean(person)} onOpenChange={(o) => !o && setSelected(null)} title={person?.name_he ?? 'פרטי האדם'} hideTitle detents={['half', 'full']}>
       {person && <PersonDetails person={person} org={org} onSelect={setSelected} />}
@@ -239,14 +241,20 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
         <div className="flex h-full min-h-0 min-w-0 gap-3 max-lg:flex-col" data-org-layout>
           <section aria-label="תרשים הארגון" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-bd bg-s1 shadow-1">
             <div
-              ref={scroller}
-              className={cn(view === 'chart' && 'org-dots', 'scroll-start m-3 min-h-0 flex-1 rounded-md border border-bd bg-s2 p-3', fitting ? 'overflow-x-hidden overflow-y-auto' : 'overflow-auto')}
+              ref={boxRef}
+              onKeyDown={onKeyDown}
+              onFocus={onChartFocus}
+              className={cn(chart && 'org-dots org-pan', 'scroll-start m-3 min-h-0 flex-1 overflow-auto rounded-md border border-bd bg-s2 p-3')}
             >
               {chartBody}
             </div>
-            <p className="m-0 flex items-center justify-center gap-2 px-3 pb-3 text-sm text-t2">
-              <Hand aria-hidden="true" className="size-4" /> לחיצה על אדם פותחת את כרטיס התפקיד
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-3">
+              {/* at the start corner: the floating "something is missing" button rests on the other one */}
+              {chart && <ZoomBar scale={scale} zoomIn={zoomIn} zoomOut={zoomOut} actualSize={actualSize} fit={fit} />}
+              <p className="m-0 flex min-w-0 flex-1 items-center justify-center gap-2 text-sm text-t2">
+                <Hand aria-hidden="true" className="size-4 shrink-0" /> גררו להזזה, גלגלת לזום, לחיצה על אדם פותחת את כרטיס התפקיד
+              </p>
+            </div>
           </section>
           {device === 'desktop' && person && <PersonPane person={person} org={org} onSelect={setSelected} onClose={() => setSelected(null)} />}
         </div>
@@ -276,11 +284,6 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
               <Button variant="quiet" size="sm" onClick={() => setOpen(defaultExpanded(kids))} icon={<ChevronsDownUp />}>סגור</Button>
             </>
           )}
-          {view === 'chart' && (canFit || fitting) && (
-            <Button variant="quiet" size="sm" onClick={() => setChoice(fitting ? 'full' : 'fit')} icon={fitting ? <Maximize2 /> : <Minimize2 />}>
-              {fitting ? 'גודל מלא' : 'התאם למסך'}
-            </Button>
-          )}
           {anyFilter && <Button variant="quiet" size="sm" onClick={clear} icon={<X />}>נקה סינון</Button>}
         </ListToolbar>
         <ul className="m-0 -mx-4 flex list-none gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden" aria-label="אגפים">
@@ -308,8 +311,16 @@ function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
       </div>
 
       <div className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-4', device === 'desktop' && person && 'lg:grid-cols-[minmax(0,1fr)_var(--container-aside)]')} data-org-layout>
-        <div ref={scroller} className={cn('min-w-0 rounded-lg border border-bd bg-s2 p-3', fitting ? 'overflow-hidden' : 'overflow-x-auto')}>
-          {chartBody}
+        <div className="grid min-w-0 gap-2">
+          <div
+            ref={boxRef}
+            onKeyDown={onKeyDown}
+            onFocus={onChartFocus}
+            className={cn('min-w-0 overflow-x-auto rounded-lg border border-bd bg-s2 p-3', chart && 'org-pan max-h-[70dvh] overflow-y-auto')}
+          >
+            {chartBody}
+          </div>
+          {chart && <ZoomBar scale={scale} zoomIn={zoomIn} zoomOut={zoomOut} actualSize={actualSize} fit={fit} className="justify-self-start" />}
         </div>
         {device === 'desktop' && person && (
           <aside aria-label="פרטי האדם" tabIndex={0} className="sticky top-4 hidden max-h-sheet-full overflow-y-auto rounded-lg border border-bd bg-s1 p-4 lg:block">

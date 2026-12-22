@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: crown
 aliases:
 - committee chairman
 short: יושב ראש של ועדה בדירקטוריון, כמו ועדת ביקורת או ועדת שכר, שמוביל את עבודתה.

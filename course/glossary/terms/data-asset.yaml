@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 2
 icon: null
+glyph: workflow
 aliases:
 - data_asset
 short: טבלה, קובץ או מודל שה-pipeline מייצר ושיש לו בעלים ותלויות. תזמור מבוסס assets, כמו ב-Dagster, מגדיר מה צריך להתקיים ולא רק מה להריץ.

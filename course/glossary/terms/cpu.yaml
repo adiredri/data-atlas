@@ -1,0 +1,27 @@
+id: cpu
+en: CPU
+he: מעבד (CPU)
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- מעבד
+- processor
+short: היחידה שמבצעת את ההוראות של התוכנה. עבודה שמוגבלת במעבד נהנית מליבות ומקבילות, ועבודה שמוגבלת בקלט ופלט לא.
+long: null
+lessons: []
+see:
+- io-bound-vs-cpu-bound
+- memory-layout
+- parallel-run
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**שי כהן** (מהנדס ML) ראה ש-CPU ב-100% בזמן חישוב מאפיינים. הוא חילק את העבודה לארבעה תהליכים, וזמן הריצה
+  ירד מ-40 ל-12 דקות.'
+example_cast:
+- shai-cohen
+glyph: cpu

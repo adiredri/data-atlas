@@ -5,7 +5,7 @@ kind: term
 domains:
 - devops
 tier: 3
-icon: null
+icon: logos:git-icon
 aliases:
 - subtree
 - git-subtree

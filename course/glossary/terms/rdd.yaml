@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 3
-icon: null
+icon: logos:apache-spark
 aliases:
 - resilient distributed dataset
 short: 'Resilient Distributed Dataset: אוסף מבוזר ברמה נמוכה, הבסיס ההיסטורי של Spark. היום כמעט תמיד

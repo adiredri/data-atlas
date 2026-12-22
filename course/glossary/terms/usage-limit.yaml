@@ -1,0 +1,30 @@
+id: usage-limit
+en: Usage limit
+he: מגבלת שימוש
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+glyph: wallet
+aliases:
+- rate limit
+- usage cap
+- מכסת שימוש
+short: תקרה בתוכנית מנוי או ב-API על כמות השימוש בחלון זמן. כשמגיעים אליה מחכים או עוברים תוכנית, ולכן מתכננים עבודה
+  כבדה.
+long: null
+lessons:
+- m82-l5
+see:
+- token-budget
+- rate-limiting
+- model-routing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: ביום שחרור, ארבעה סוכנים במקביל הגיעו למגבלת השימוש בצהריים. **תומר פישר** (מנהל פרויקט) העביר את המשימות
+  הלא דחופות לאחר איפוס המכסה, ואת הבדיקות לדגם קטן יותר.
+example_cast:
+- tomer-fisher

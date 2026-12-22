@@ -6,7 +6,7 @@ domains:
 - storage
 - cloud
 tier: 1
-icon: null
+icon: logos:microsoft-azure
 aliases: []
 short: שירות אחסון האובייקטים של Azure. ADLS Gen2 בנוי עליו ומוסיף מרחב שמות היררכי.
 long: null

@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 3
 icon: null
+glyph: folder-tree
 aliases:
 - multi-repo
 - multirepo

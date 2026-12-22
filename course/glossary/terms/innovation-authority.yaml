@@ -8,6 +8,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: lightbulb
 aliases:
 - iia
 - chief scientist

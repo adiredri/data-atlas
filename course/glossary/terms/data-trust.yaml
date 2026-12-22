@@ -6,6 +6,7 @@ domains:
 - business
 tier: 1
 icon: null
+glyph: heart-handshake
 aliases: []
 short: המידה שבה צרכנים סומכים על המספרים בלי לבדוק בעצמם. נבנה מרעננות, הגדרות ברורות ושקיפות על תקלות, ונשבר מתקלה אחת שלא דווחה.
 long: null

@@ -7,6 +7,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: blocks
 aliases: []
 short: פלטפורמה שמאפשרת לצוות דומיין לפרסם מוצר נתונים בלי להיות מומחה תשתית.
 lessons:

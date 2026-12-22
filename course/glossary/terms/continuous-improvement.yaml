@@ -6,9 +6,9 @@ domains:
 - operations
 tier: 1
 icon: null
+glyph: repeat
 aliases:
 - שיפור מתמיד
-- CI
 - Continuous improvement
 short: מחויבות לשפר תהליכים, מוצרים ושירותים בצעדים קטנים וקבועים, על בסיס מדידה ולמידה ולא רק פעם בשנה.
 long: null

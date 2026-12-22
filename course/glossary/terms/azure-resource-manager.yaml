@@ -6,7 +6,7 @@ domains:
 - cloud
 - devops
 tier: 2
-icon: null
+icon: logos:microsoft-azure
 aliases:
 - ARM
 - azure_resource_manager

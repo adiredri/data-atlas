@@ -7,6 +7,7 @@ domains:
 - streaming
 tier: 3
 icon: null
+glyph: history
 aliases:
 - event store
 short: במקום לשמור את המצב הנוכחי, שומרים את כל האירועים שהובילו אליו. המצב נגזר מהשחזור שלהם, וההיסטוריה זמינה תמיד.

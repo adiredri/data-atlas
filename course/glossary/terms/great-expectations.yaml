@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 2
 icon: null
+glyph: shield-check
 aliases:
 - GX
 - gx core

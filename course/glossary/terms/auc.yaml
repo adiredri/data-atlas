@@ -6,6 +6,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: chart-scatter
 aliases: []
 short: מדד שמסכם עד כמה מודל סיווג מפריד בין שתי מחלקות, מ-0.5 (אקראי) עד 1 (מושלם). לא תלוי בסף החלטה אחד.
 long: null

@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: cpu
 aliases: []
 short: כל פעולה מתבצעת ברגע שכותבים אותה. pandas עובד כך, בניגוד ל-Spark שמתכנן קודם ומבצע רק כשמבקשים תוצאה.
 lessons:

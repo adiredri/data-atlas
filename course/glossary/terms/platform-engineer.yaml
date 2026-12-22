@@ -7,10 +7,9 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: user-cog
 aliases:
 - platform engineer
-- DataOps
-- DevOps
 - platform_engineer
 short: 'בונה את התשתית המשותפת שהצוותים משתמשים בה: סביבות, הרשאות, CI/CD, ניטור ועלויות. מתמקד בפלטפורמה
   ולא בצנרת אחת.'

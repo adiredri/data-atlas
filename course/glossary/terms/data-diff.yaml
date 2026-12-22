@@ -6,6 +6,7 @@ domains:
 - quality
 tier: 3
 icon: null
+glyph: file-diff
 aliases:
 - data_diff
 short: השוואה בין שתי גרסאות של טבלה, כמו לפני ואחרי שינוי קוד, כדי לראות אילו שורות וערכים השתנו. תופסת רגרסיות שבדיקות רגילות מפספסות.

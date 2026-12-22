@@ -6,6 +6,7 @@ domains:
 - product-management
 tier: 3
 icon: null
+glyph: list-checks
 aliases:
 - work in progress
 short: הגבלה על כמה משימות נמצאות בו זמנית בשלב מסוים. מאלצת לסיים לפני שמתחילים עוד.

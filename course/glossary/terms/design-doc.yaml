@@ -7,6 +7,7 @@ domains:
 - architecture
 tier: 1
 icon: null
+glyph: file-text
 aliases:
 - technical design
 - rfc

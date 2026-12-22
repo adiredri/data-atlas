@@ -1,0 +1,28 @@
+id: mistral-ai
+en: Mistral AI
+he: Mistral
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 3
+icon: logos:mistral-ai-icon
+aliases:
+- Mistral
+- מיסטרל
+short: חברה צרפתית ומשפחת מודלים, חלקם עם משקלים פתוחים. שימושית כשדרוש ספק אירופי.
+long: null
+lessons: []
+see:
+- open-weights-model
+- llm
+- data-residency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**שירה אלון** (יועצת משפטית) ביקשה ספק מודל עם עיבוד באירופה. **אורי שגב** (ארכיטקט פתרונות AI) הוסיף
+  את Mistral להשוואה מול שני ספקים אחרים, עם אותן 50 שאלות בדיקה.'
+example_cast:
+- shira-alon
+- ori-segev

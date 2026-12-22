@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: combine
 aliases:
 - insert or update
 short: 'פעולה שמעדכנת שורה אם המפתח קיים, ומוסיפה אותה אם לא. במנועים שונים: MERGE, INSERT ON CONFLICT.'

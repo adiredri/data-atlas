@@ -7,6 +7,7 @@ domains:
 - executive-roles
 tier: 3
 icon: null
+glyph: crown
 aliases:
 - סמנכ"ל כספים תפעולי
 short: 'מוביל את תפעול הכספים: חשבונאות, סגירת חודש, דיווח ותהליכי תשלום. מבצע בפועל את מה שה-CFO מחליט.'

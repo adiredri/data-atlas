@@ -6,7 +6,7 @@ domains:
 - governance
 - cloud
 tier: 3
-icon: null
+icon: logos:google-cloud
 aliases:
 - google dataplex
 - dataplex universal catalog

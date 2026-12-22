@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 2
 icon: null
+glyph: receipt
 aliases:
 - double_entry_bookkeeping
 - הנהלת חשבונות כפולה

@@ -1,0 +1,28 @@
+id: cache-hit-rate
+en: Cache hit rate
+he: שיעור פגיעות במטמון
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+glyph: percent
+aliases:
+- cache hits
+short: איזה חלק מהטוקנים נקרא מהמטמון ולא חושב מחדש. שיעור נמוך אומר שמשהו משתנה בתחילת הבקשה.
+long: null
+lessons:
+- m82-l5
+see:
+- prompt-caching
+- cache-miss
+- token-budget
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**שי כהן** (מהנדס ML) מצא שיעור פגיעות של 5% בסוכן התמיכה. התאריך והשעה הופיעו בתחילת ההוראות; אחרי שהועברו
+  לסוף הבקשה השיעור עלה ל-70%, ו-**טלי רגב** (FinOps) עדכנה את התחזית.'
+example_cast:
+- shai-cohen
+- tali-regev

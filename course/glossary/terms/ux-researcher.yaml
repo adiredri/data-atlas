@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: חוקר איך אנשים משתמשים במוצר ומה הם צריכים.
 long: null

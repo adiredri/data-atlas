@@ -1,0 +1,28 @@
+id: devops
+en: DevOps
+he: DevOps (פיתוח ותפעול כצוות אחד)
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- DataOps
+- דבאופס
+short: דרך עבודה שבה פיתוח ותפעול משתפים אחריות על בנייה, פריסה ותקינות, בעזרת אוטומציה ומדידה.
+long: null
+lessons: []
+see:
+- devops-culture
+- devops-sre
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**איתן קורן** (מהנדס פלטפורמה) ו-**מתן ברק** (מהנדס דאטה) הפכו פריסה ידנית של שעה ל-job ב-GitHub Actions.
+  מאז מי שכתב את השינוי גם רואה אם הריצה של 20:00 עברה.'
+example_cast:
+- eitan-koren
+- matan-barak
+glyph: repeat

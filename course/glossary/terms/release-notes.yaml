@@ -7,6 +7,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: file-text
 aliases:
 - changelog entry
 short: תיאור קצר, לקורא שלא היה בחדר, של מה נוסף, השתנה, תוקן והוסר בשחרור. שינויים שוברים בראש, עם שלבי מעבר ומי מושפע.

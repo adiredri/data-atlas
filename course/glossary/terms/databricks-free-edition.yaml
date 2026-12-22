@@ -1,0 +1,25 @@
+id: databricks-free-edition
+en: Databricks Free Edition
+he: Databricks Free Edition
+kind: tool
+domains:
+- cloud
+tier: 2
+icon: logos:databricks-icon
+aliases:
+- Free Edition
+short: הגרסה החינמית של Databricks ללמידה, עם compute מסוג serverless בלבד ומגבלות שימוש.
+long: null
+lessons: []
+see:
+- databricks
+- unity-catalog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**איתן קורן** (מהנדס פלטפורמה) מריץ את סביבת ה-dev על Free Edition. כשהריצה לא התחילה בגלל מכסה יומית,
+  **טלי רגב** (FinOps) ביקשה לצמצם הרצות ניסיון ולא לשדרג.'
+example_cast:
+- eitan-koren
+- tali-regev

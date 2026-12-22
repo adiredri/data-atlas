@@ -6,7 +6,7 @@ domains:
 - modeling
 - processing
 tier: 2
-icon: null
+icon: logos:dbt-icon
 aliases:
 - dbt_snapshot
 short: צילום מצטבר של טבלה בכל ריצה, עם תאריכי תוקף לכל גרסה. כך מקבלים SCD מסוג 2 ממקור שמחזיק רק את המצב הנוכחי.

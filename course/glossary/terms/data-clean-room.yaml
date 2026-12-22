@@ -7,6 +7,7 @@ domains:
 - security
 tier: 3
 icon: null
+glyph: shield-check
 aliases:
 - data_clean_room
 short: סביבה מבוקרת שבה שני צדדים מריצים ניתוח משותף על נתונים שלהם בלי שאף צד יראה את הנתונים הגולמיים של השני.

@@ -6,6 +6,7 @@ domains:
 - devops
 tier: 2
 icon: null
+glyph: flask-conical
 aliases:
 - integration testing
 short: בדיקה שמריצה כמה רכיבים יחד, למשל קריאה מקובץ אמיתי וכתיבה לטבלה, כדי לגלות בעיות שבדיקות יחידה לא רואות.

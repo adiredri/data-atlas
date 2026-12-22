@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 1
 icon: null
+glyph: blocks
 aliases: []
 short: ארכיטקטורה של הרבה שירותים קטנים ועצמאיים, כל אחד עם נתונים משלו. מקלה על קצב פיתוח, ומקשה על נתונים מבוזרים ועל עקביות.
 long: null

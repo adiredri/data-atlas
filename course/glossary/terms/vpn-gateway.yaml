@@ -7,6 +7,7 @@ domains:
 - foundations
 tier: 3
 icon: null
+glyph: network
 aliases:
 - vpn_gateway
 - site-to-site vpn

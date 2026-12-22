@@ -6,6 +6,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: plug
 aliases:
 - cursor pagination
 - keyset pagination

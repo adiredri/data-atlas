@@ -7,6 +7,7 @@ domains:
 - ml-ai
 tier: 2
 icon: null
+glyph: chart-scatter
 aliases:
 - sampling bias
 - self-selection

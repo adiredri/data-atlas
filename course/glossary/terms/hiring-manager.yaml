@@ -7,6 +7,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: user-plus
 aliases:
 - hm
 short: המנהל שהתקן נמצא אצלו ושיקבל את העובד החדש. הוא מגדיר את הדרישות, מנהל את הראיונות ומקבל את ההחלטה הסופית יחד עם המגייס.

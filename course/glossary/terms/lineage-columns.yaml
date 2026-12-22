@@ -7,6 +7,7 @@ domains:
 - ingestion
 tier: 2
 icon: null
+glyph: table-2
 aliases: []
 short: עמודות טכניות שמצמידים לכל שורה בעת הקליטה, כמו קובץ המקור, זמן הקליטה ומזהה הריצה. מאפשרות לעקוב מאיפה כל שורה הגיעה.
 lessons:

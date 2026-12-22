@@ -6,6 +6,7 @@ domains:
 - orchestration
 tier: 1
 icon: null
+glyph: list-checks
 aliases:
 - depends_on
 - upstream

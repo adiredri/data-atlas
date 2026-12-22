@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 3
 icon: null
+glyph: cpu
 aliases: []
 short: המנוע מעבד קבוצות של ערכים בבת אחת במקום שורה אחרי שורה, ומנצל טוב יותר את המעבד.
 long: null

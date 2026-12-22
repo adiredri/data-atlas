@@ -7,6 +7,7 @@ domains:
 - governance
 tier: 3
 icon: null
+glyph: lock-keyhole
 aliases:
 - tokenization pii
 short: החלפת ערך רגיש, כמו מספר כרטיס, באסימון חסר משמעות. הערך האמיתי נשמר בכספת נפרדת.

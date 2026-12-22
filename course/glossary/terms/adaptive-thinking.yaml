@@ -1,0 +1,29 @@
+id: adaptive-thinking
+en: Adaptive thinking
+he: חשיבה מסתגלת
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+glyph: brain
+aliases:
+- adaptive reasoning
+short: המודל מחליט בעצמו כמה לחשוב לפי קושי המשימה, ורמת המאמץ מכוונת אותו. מחליף תקציב חשיבה ידני בדגמים החדשים
+  של Claude.
+long: null
+lessons:
+- m82-l2
+see:
+- extended-thinking
+- effort-level
+- reasoning-model
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**מתן ברק** (מהנדס דאטה) הפסיק להגדיר תקציב חשיבה בטוקנים. בשאלה על שם עמודה המודל ענה מיד, ובבאג של chargeback
+  כפול חשב הרבה יותר, ו-**טלי רגב** (FinOps) ראתה את ההבדל בעלות.'
+example_cast:
+- matan-barak
+- tali-regev

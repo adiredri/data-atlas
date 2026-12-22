@@ -6,6 +6,7 @@ domains:
 - business
 tier: 3
 icon: null
+glyph: user-plus
 aliases: []
 short: מתי, כמה ואיזה תפקידים מגייסים כדי לעמוד ביעדי הצוות.
 long: null

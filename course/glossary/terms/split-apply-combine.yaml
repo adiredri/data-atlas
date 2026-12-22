@@ -6,6 +6,7 @@ domains:
 - processing
 tier: 2
 icon: null
+glyph: split
 aliases: []
 short: 'הדפוס שמאחורי groupby: מפצלים את הנתונים לקבוצות, מחשבים משהו על כל קבוצה, ומאחדים לטבלה אחת.'
 lessons:

@@ -6,6 +6,7 @@ domains:
 - roles
 tier: 3
 icon: null
+glyph: user-cog
 aliases: []
 short: 'מיישם אבטחה בקוד ובתשתית: סריקות, הצפנה, ניהול סודות והגנות.'
 long: null

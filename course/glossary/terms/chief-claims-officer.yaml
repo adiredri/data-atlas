@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 2
 icon: null
+glyph: crown
 aliases: []
 short: 'מנהל תביעות ראשי: אחראי על ניהול התביעות, עלות התביעות והחוויה של מגישיהן.'
 long: null

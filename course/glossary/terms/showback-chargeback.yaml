@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: umbrella
 aliases: []
 short: בהצגת עלות (showback) מראים לכל צוות כמה עלה השימוש שלו. בחיוב עלות (chargeback) מחייבים את תקציב הצוות בפועל.
 long: null

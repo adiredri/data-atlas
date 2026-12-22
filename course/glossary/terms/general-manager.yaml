@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 2
 icon: null
+glyph: crown
 aliases:
 - GM
 short: מנהל קו עסקים או יחידה עצמאית שאחראי על הרווח וההפסד שלה ופועל כמעט כמנכ"ל קטן.

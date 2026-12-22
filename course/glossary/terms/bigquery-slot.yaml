@@ -6,7 +6,7 @@ domains:
 - cloud
 - processing
 tier: 3
-icon: null
+icon: logos:google-cloud
 aliases:
 - slot
 - slots

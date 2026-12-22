@@ -6,6 +6,7 @@ domains:
 - leadership
 tier: 1
 icon: null
+glyph: target
 aliases:
 - SMART
 short: יעדים שהם ספציפיים, מדידים, ברי השגה, רלוונטיים ותחומים בזמן, כך שברור מתי הם הושגו.

@@ -6,6 +6,7 @@ domains:
 - insurance
 tier: 3
 icon: null
+glyph: umbrella
 aliases:
 - ceding_commission
 - עמלת ביטוח משנה

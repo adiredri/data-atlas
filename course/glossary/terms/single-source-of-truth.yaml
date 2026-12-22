@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: arrow-down-to-line
 aliases:
 - SSOT
 short: מקום אחד שבו מוגדרת כל עובדה, והשאר מפנים אליו. בקורס, ה-ADR והחוזה הם מקורות האמת.

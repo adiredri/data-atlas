@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: braces
 aliases: []
 short: טיפוס מספרי עשרוני מדויק בבסיס 10, בניגוד ל-float. מתאים לכסף. יוצרים אותו מטקסט, לא מ-float.
 long: null

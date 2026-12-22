@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 1
 icon: null
+glyph: file-code
 aliases:
 - context engineering
 short: 'בחירה מכוונת של מה נכנס לחלון ההקשר: מטרה, אילוצים, דוגמאות, קבצים רלוונטיים ובדיקה, ומה נשאר

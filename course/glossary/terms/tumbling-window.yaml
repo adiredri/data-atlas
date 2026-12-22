@@ -6,9 +6,11 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: sigma
 aliases:
 - fixed window
 - חלון קבוע
+- tumbling
 short: חלון זמן בגודל קבוע שלא חופף לחלון הבא, למשל כל חמש דקות. כל אירוע שייך לחלון אחד.
 long: null
 lessons:

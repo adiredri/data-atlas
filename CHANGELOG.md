@@ -4,6 +4,25 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-22
+
+The finishing round: the previous font everywhere, real company logos, explanations on hover, an org chart you can drag and zoom, and a module about working well with AI.
+
+### Changed
+- The site uses each device's system font again instead of IBM Plex Sans Hebrew (ADR 0037).
+- Org chart: drag to move, mouse wheel and pinch to zoom around the pointer, buttons for minus, 100%, plus and fit to screen, keys + - 0. The chart of all departments opens with the top person in the middle.
+- Lesson tables wrap their text on wide screens instead of being cut at the side.
+
+### Added
+- Every glossary entry has its own mark: company logos in full colour for products and their features (Claude, OpenAI, Azure, AWS, Databricks, Git and more), and a glyph that fits the meaning for ideas. 17 missing terms were added (AI, DevOps, cache, session, IDE, I/O and others), and aliases that linked everyday words were removed.
+- Module m82 "לעבוד נכון עם AI" (working well with AI): eight lessons on which assistant or agent fits what, how the models evolved, choosing a model and effort level, writing a good task, tokens and context, working with agents, checking results, and privacy, each with a quiz; two offline practice widgets (`ai-token-budget`, `ai-task-brief`, new folder `site/src/features/ai-lab`), seven interview questions, the module on the core path and in every role track. Prices are dated 2026-12-22. No files renamed or removed. Label `update-visual`.
+- Resting the mouse on a glossary term anywhere on the site opens its short card, with no underline; Alt+Enter opens the entry, Escape closes it, and a switch in the accessibility panel turns it off. Lesson term links got a fainter underline and a hover preview.
+- 57 glossary terms about working with AI: assistants and agents (Dots, Muse, Skydive, Gemini Spark and more), the Claude, GPT and Gemini model lines and how they evolved, agent ideas, and working well with tokens. Six of them have long entries.
+- Nine more people in the org chart have a portrait (chair, two directors, CSO, CISO, head of data, data architect, a data engineer and the BI developer), generated in Canva within its free allowance.
+
+### Fixed
+- AI lab 1 passes again on a clean checkout: its path check also looks in `platform-src/`.
+
 ## [0.12.1] - 2026-12-22
 
 ### Fixed

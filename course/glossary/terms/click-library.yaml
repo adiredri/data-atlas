@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 3
 icon: null
+glyph: package
 aliases:
 - click
 - python-click

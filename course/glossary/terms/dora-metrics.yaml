@@ -6,6 +6,7 @@ domains:
 - business
 tier: 2
 icon: null
+glyph: target
 aliases:
 - four keys
 - DORA

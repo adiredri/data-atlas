@@ -6,7 +6,7 @@ domains:
 - product-management
 - architecture
 tier: 3
-icon: null
+icon: vscode:drawio
 aliases:
 - diagrams.net
 - drawio

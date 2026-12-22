@@ -6,6 +6,7 @@ domains:
 - ai-architecture
 tier: 3
 icon: null
+glyph: wallet
 aliases:
 - extra usage
 short: אפשרות להמשיך לעבוד אחרי שחלון השימוש נגמר, בתשלום לפי צריכה, עם תקרת הוצאה שמגדירים.

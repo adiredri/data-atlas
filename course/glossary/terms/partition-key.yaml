@@ -6,6 +6,7 @@ domains:
 - streaming
 tier: 2
 icon: null
+glyph: database
 aliases:
 - message key
 - kafka key

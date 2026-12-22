@@ -6,6 +6,7 @@ domains:
 - business
 tier: 1
 icon: null
+glyph: list-checks
 aliases: []
 short: פעולה קונקרטית שנבחרה בפגישה, עם בעלים ותאריך. בלי בעלים היא לא נעשית.
 long: null

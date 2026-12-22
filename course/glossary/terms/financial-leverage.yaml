@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 3
 icon: null
+glyph: banknote
 aliases:
 - financial_leverage
 - מינוף פיננסי

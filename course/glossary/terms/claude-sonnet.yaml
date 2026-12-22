@@ -1,0 +1,32 @@
+id: claude-sonnet
+en: Claude Sonnet
+he: Claude Sonnet
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 1
+icon: logos:claude-icon
+aliases:
+- Sonnet
+- סונט
+- Sonnet 5.6
+- claude-sonnet-5-6
+short: 'דגם ה-Claude המאזן בין מהירות ליכולת, מתאים לרוב ביצוע מוגדר. נכון ל-22.12.2026: Sonnet 5.6 ($2 קלט, $10
+  פלט למיליון טוקנים).'
+long: null
+lessons:
+- m82-l2
+see:
+- claude-opus
+- claude-haiku
+- model-routing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**מתן ברק** (מהנדס דאטה) נתן ל-Sonnet לבנות טעינת `MERGE` לפי תכנון כתוב. התוצאה עברה את כל הבדיקות בסבב
+  השני, ו-**הדס לוין** (מהנדסת דאטה) סקרה אותה לפני המיזוג.'
+example_cast:
+- matan-barak
+- hadas-levin

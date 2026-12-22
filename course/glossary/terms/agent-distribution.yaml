@@ -6,6 +6,7 @@ domains:
 - go-to-market
 tier: 1
 icon: null
+glyph: umbrella
 aliases: []
 short: הפצת מוצרי ביטוח דרך רשת של סוכנים עצמאיים או שכירים שמקבלים עמלה על מכירה.
 long: null

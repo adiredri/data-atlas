@@ -6,6 +6,7 @@ domains:
 - architecture
 tier: 3
 icon: null
+glyph: message-circle
 aliases:
 - shared language
 - שפה אחידה

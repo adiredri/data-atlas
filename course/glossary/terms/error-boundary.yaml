@@ -6,6 +6,7 @@ domains:
 - software-development
 tier: 3
 icon: null
+glyph: bug
 aliases:
 - error boundaries
 - error fallback

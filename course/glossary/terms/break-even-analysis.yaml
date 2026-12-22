@@ -6,6 +6,7 @@ domains:
 - finance
 tier: 2
 icon: null
+glyph: calculator
 aliases:
 - break_even_analysis
 - ניתוח נקודת איזון

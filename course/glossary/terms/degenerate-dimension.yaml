@@ -6,6 +6,7 @@ domains:
 - modeling
 tier: 3
 icon: null
+glyph: boxes
 aliases:
 - degenerate_dimension
 short: 'degenerate: מזהה (כמו מספר חשבונית) שנשמר בטבלת העובדות בלי טבלת ממד. junk: איחוד דגלים קטנים

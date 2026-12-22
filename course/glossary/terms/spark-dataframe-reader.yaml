@@ -5,7 +5,7 @@ kind: term
 domains:
 - processing
 tier: 2
-icon: null
+icon: logos:apache-spark
 aliases:
 - spark.read
 short: האובייקט `spark.read`, שדרכו בוחרים פורמט, אפשרויות וסכמה ואז קוראים קבצים או טבלאות ל-DataFrame,

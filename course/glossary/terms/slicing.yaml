@@ -6,6 +6,7 @@ domains:
 - languages
 tier: 2
 icon: null
+glyph: slice
 aliases: []
 short: לקיחת קטע מרשימה או מטקסט עם [התחלה:סוף:צעד]. אינדקס שלילי סופר מהסוף, והחיתוך מחזיר עותק חדש.
 long: null

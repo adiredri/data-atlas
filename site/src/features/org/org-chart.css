@@ -98,3 +98,17 @@
   background-image: radial-gradient(var(--color-bd) calc(var(--spacing) / 4), transparent calc(var(--spacing) / 4));
   background-size: calc(var(--spacing) * 4.5) calc(var(--spacing) * 4.5);
 }
+
+/* pan and zoom (usePanZoom.ts): a hand over the board, the cards keep their pointer, one finger still scrolls */
+.org-pan {
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.org-pan[data-dragging],
+.org-pan[data-dragging] * {
+  cursor: grabbing;
+}

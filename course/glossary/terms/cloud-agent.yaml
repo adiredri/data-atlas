@@ -1,0 +1,29 @@
+id: cloud-agent
+en: Cloud agent
+he: סוכן בענן
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+glyph: bot
+aliases:
+- remote agent
+- cloud coding agent
+short: 'סוכן שרץ בסביבה מבודדת בענן ולא במחשב שלך: ממשיך כשסוגרים את הלפטופ ומחזיר את העבודה כ-Pull Request.'
+long: null
+lessons:
+- m82-l1
+see:
+- coding-agent
+- always-on-agent
+- sandbox
+- parallel-agents
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**נדב אשל** (מנהל הנדסה) הפעיל שלושה סוכנים בענן על שלוש משימות נפרדות לפני שיצא לפגישה. כשחזר היו שלושה
+  Pull Requests, ואחד מהם דרש תיקון כי לא הייתה בו בדיקה.'
+example_cast:
+- nadav-eshel

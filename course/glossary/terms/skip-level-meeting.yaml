@@ -6,6 +6,7 @@ domains:
 - executive-roles
 tier: 2
 icon: null
+glyph: users-round
 aliases:
 - skip level
 short: פגישה של בכיר עם עובדים שאינם כפופים אליו ישירות, כדי לשמוע מבלי לעבור דרך המנהל הישיר.

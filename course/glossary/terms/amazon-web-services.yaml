@@ -5,7 +5,7 @@ kind: tool
 domains:
 - cloud
 tier: 1
-icon: devicon:amazonwebservices
+icon: logos:aws
 aliases:
 - aws
 - אמזון

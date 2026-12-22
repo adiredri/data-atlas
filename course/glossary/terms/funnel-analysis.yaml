@@ -6,6 +6,7 @@ domains:
 - serving-bi
 tier: 2
 icon: null
+glyph: filter
 aliases:
 - funnel_analysis
 short: מדידה של כמה משתמשים עוברים בכל שלב של תהליך, ואיפה הם נושרים. למשל מהצעת מחיר ועד חתימה על פוליסה.
