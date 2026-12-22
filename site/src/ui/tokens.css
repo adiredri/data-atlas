@@ -904,6 +904,44 @@ html[data-nav='pending']::after {
     min-height: 24rem;
   }
 }
+/* files-panes: the file explorer's columns (tree, code, and from 80rem the explanation); wider on a big monitor */
+@utility files-panes {
+  grid-template-columns: auto minmax(0, 1fr);
+  &[data-tree] {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+  &[data-wide] {
+    grid-template-columns: auto minmax(0, 1fr) 21rem;
+  }
+  &[data-wide][data-tree] {
+    grid-template-columns: 16.5rem minmax(0, 1fr) 21rem;
+  }
+  /* on a tablet the buttons in the tree's head are bigger: leave room for the project name */
+  @media (width < 64rem) {
+    &[data-tree]:not([data-wide]) {
+      grid-template-columns: 17rem minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 137.5rem) {
+    &[data-wide][data-tree] {
+      grid-template-columns: 20rem minmax(0, 1fr) 30rem;
+    }
+  }
+}
+/* badge-*: a line colour as small text (the file explorer's `py`, `md`): darkened in light so it passes 4.5:1, also on a selected row */
+@utility badge-sql {
+  color: light-dark(color-mix(in srgb, var(--line-sql) 72%, black), var(--line-sql));
+}
+@utility badge-python {
+  color: light-dark(color-mix(in srgb, var(--line-python) 72%, black), var(--line-python));
+}
+@utility badge-git {
+  color: light-dark(color-mix(in srgb, var(--line-git) 72%, black), var(--line-git));
+}
+@utility badge-cloud {
+  color: light-dark(color-mix(in srgb, var(--line-cloud) 72%, black), var(--line-cloud));
+}
+
 /* field-row: label beside the field once the row's own container (`@container`) is as wide as --container-field */
 @utility field-row {
   @container (min-width: 30rem) {

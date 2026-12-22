@@ -1,0 +1,110 @@
+# The first entries of the file explorer. Format: README.md in this folder. Checked against the pinned platform code.
+entries:
+  src:
+    summary: 'קוד המקור של הפרויקט'
+    name: '`src` קיצור של `source`, קוד מקור.'
+    what: 'כאן נמצאת החבילה `commissions_pipeline`: כל הלוגיקה שמעבדת את הנתונים.'
+    place:
+      text: 'שאר התיקיות מפעילות, בודקות, פורסות ומתעדות את הקוד שנמצא כאן.'
+    without: 'לא היה מה להריץ.'
+    question:
+      q: 'למה הקוד בתוך `src/` ולא בשורש הפרויקט?'
+      a: 'כך הבדיקות רצות מול החבילה כמו שהיא מותקנת, ולא מייבאות בטעות קבצים מהתיקייה שבה עומדים. זה גם מפריד בין הקוד לבין קובצי ההגדרות והתיעוד.'
+  src/commissions_pipeline:
+    summary: 'חבילת הקוד של צינור העמלות'
+    name: '`commissions_pipeline` הוא שם החבילה: צינור הנתונים של העמלות.'
+    what: 'כל הלוגיקה של הפרויקט, בתיקיות לפי תפקיד. הקוד נארז לקובץ אחד (`wheel`) ש-`Databricks` מריץ.'
+    place:
+      stations:
+        - { name: 'sources', text: 'מערכות המקור' }
+        - { name: 'ingestion', text: 'Bronze' }
+        - { name: 'transformations', text: 'Silver' }
+        - { name: 'aggregations', text: 'Gold' }
+        - { name: 'governance', text: 'צרכנים' }
+    without: 'לא היה פרויקט. שאר התיקיות רק מפעילות, בודקות, פורסות ומתעדות את הקוד שנמצא כאן.'
+    question:
+      q: 'למה אורזים את הקוד ל-`wheel` ולא מריצים קבצים בודדים?'
+      a: 'כל המשימות מריצות בדיוק אותה גרסה של הקוד, אפשר לבדוק אותה לפני הפריסה, ואפשר לחזור לגרסה קודמת.'
+    links:
+      - { to: '/hub/architecture', label: 'ארכיטקטורה' }
+      - { to: '/term/medallion', label: 'Medallion' }
+  src/commissions_pipeline/contracts: { summary: 'חוזי הנתונים: אילו עמודות ואילו טיפוסים כל מקור מבטיח' }
+  src/commissions_pipeline/sources: { summary: 'סימולטור של מערכות המקור שמספקות את הקבצים' }
+  src/commissions_pipeline/ingestion: { summary: 'קליטה: מהקבצים הגולמיים לשכבת `Bronze`' }
+  src/commissions_pipeline/transformations: { summary: 'ניקוי ובנייה של שכבת `Silver`' }
+  src/commissions_pipeline/aggregations: { summary: 'טבלאות העסק של שכבת `Gold`' }
+  src/commissions_pipeline/dq: { summary: 'בדיקות איכות הנתונים והשער שעוצר ריצה' }
+  src/commissions_pipeline/governance: { summary: 'תצוגות והרשאות לצרכנים, והגנה על מידע אישי' }
+  src/commissions_pipeline/orchestration: { summary: 'הבדיקה שכל המקורות הגיעו לפני שמתחילים' }
+  src/commissions_pipeline/monitoring: { summary: 'מעקב אחרי בריאות הריצות' }
+  src/commissions_pipeline/utils: { summary: 'כלי עזר משותפים: `Spark`, `Delta` ושמות טבלאות' }
+  src/commissions_pipeline/config.py: { summary: 'הגדרות אחת לכל הפרויקט: נתיבים וערכים מותרים' }
+  .gitignore:
+    summary: 'מה ש-`Git` לא שומר'
+    name: '`git` ועוד `ignore`: מה ש-`Git` מתעלם ממנו. הנקודה בתחילת השם מסתירה את הקובץ במערכות מסוימות.'
+    what: 'קבוצות של תבניות: קבצים ש-`Python` ו-`Spark` יוצרים, נתונים, מצב של `Terraform` וסודות. `!` בתחילת שורה מחזיר קובץ לתוך `Git`.'
+    place:
+      text: 'שומר על ההפרדה בין קוד לבין נתונים וסודות: הקוד נשמר ב-`Git`, והנתונים נשארים בטבלאות.'
+    without: 'נתונים, קבצים כבדים וסיסמאות היו עלולים להיכנס להיסטוריה, ומשם קשה מאוד להוציא אותם.'
+    question:
+      q: 'הוספתם קובץ ל-`.gitignore` והוא עדיין נשמר. למה?'
+      a: 'כי `Git` כבר עוקב אחריו. ההתעלמות חלה רק על קבצים שלא במעקב. מסירים אותו עם `git rm --cached`.'
+  src/commissions_pipeline/transformations/fact_payments.py:
+    summary: 'טבלת התשלומים לסוכנים בשכבת `Silver`'
+    name: '`fact` היא טבלת עובדות: כל שורה היא אירוע שקרה, עם מספרים. `payments` הם התשלומים. יחד: אירועי התשלום לסוכנים.'
+    what: 'קריאת השורות החדשות, המרה לטיפוסים לפי חוזה הנתונים, הסרת כפילויות, שלוש בדיקות איכות ומיזוג לטבלה. זה מה שמערכת הכספים שילמה בפועל.'
+    place:
+      stations:
+        - { name: 'bronze.payments', text: 'הנתונים כפי שהגיעו' }
+        - { name: 'silver.fact_payments', text: 'הקובץ הזה', here: true }
+        - { name: 'reconciliation_report', text: 'Gold: כמה חושב מול כמה שולם' }
+    without: 'לא היה אפשר להשוות בין העמלה שחושבה לבין מה ששולם, וטעויות תשלום היו עוברות בלי שאיש יראה.'
+    question:
+      q: 'תשלום הגיע פעמיים, פעם `Scheduled` ופעם `Paid`. מה יהיה בטבלה?'
+      a: 'שורה אחת. לפי `payment_id` נשארת הגרסה שנקלטה אחרונה, ו-`MERGE` לא יחליף אותה בגרסה שנקלטה קודם.'
+    links:
+      - { to: '/hub/table/silver.fact_payments', label: 'טבלה: fact_payments' }
+local:
+  - { name: '.venv', text: 'הסביבה הווירטואלית של `Python`: הספריות שהותקנו לפרויקט. כל אחד בונה אצלו עם `python -m venv .venv`.' }
+  - { name: 'data', text: 'קבצי הנתונים שהסימולטור והצינור יוצרים בהרצה מקומית. ב-`Git` נשמרות רק התיקיות הריקות, בעזרת `.gitkeep`.' }
+  - { name: '__pycache__', text: 'קבצים מהודרים ש-`Python` יוצר לבד כדי לטעון מהר יותר. אפשר למחוק בלי חשש.' }
+  - { name: 'spark-warehouse', text: 'תיקיית עבודה ש-`Spark` יוצר בהרצה מקומית.' }
+trails:
+  - id: payment
+    title: 'לעקוב אחרי תשלום אחד'
+    stations:
+      - title: 'יצירה'
+        path: src/commissions_pipeline/ingestion/generate_synthetic_data.py
+        match: ['def gen_payments', '"payment_id": _pay_id(i)']
+        text: 'כאן נולד התשלום: הסימולטור מחקה את מערכת הכספים וכותב שורה עם `payment_id` וסכום `net_payment_amount`.'
+        io: [{ name: 'commission transactions', text: 'מה שמגיע לסוכן' }, { name: 'payments.csv', text: 'קובץ גולמי' }]
+        why: 'הסימולטור משלם רק על מה שהגיע עד יום התשלום, ולכן בהמשך יופיעו פערים אמיתיים להסביר.'
+        question: { q: 'למה כדאי לייצר בכוונה נתונים עם תקלות?', a: 'כדי לבדוק שהצינור תופס אותן. בלי תקלות אי אפשר לדעת שהבדיקות עובדות.' }
+      - title: 'קליטה'
+        path: src/commissions_pipeline/ingestion/bronze_ingest.py
+        match: ['def ingest_incremental_table', 'seen = _already_ingested']
+        text: 'הקובץ נקלט לשכבת `Bronze` כמו שהוא: כל העמודות כטקסט, ועוד `_ingested_at` ו-`_source_file`.'
+        io: [{ name: 'payments.csv', text: 'קובץ גולמי' }, { name: 'bronze.payments', text: 'טקסט, עם שם הקובץ וזמן הקליטה' }]
+        why: 'אם תתגלה טעות בניקוי, אפשר לבנות את `Silver` מחדש מ-`Bronze` בלי לבקש שוב מהמקור.'
+        question: { q: 'מה קורה אם מריצים את הקליטה פעמיים על אותם קבצים?', a: 'כלום. יומן הקליטה זוכר אילו קבצים כבר נקלטו ומדלג עליהם. לזה קוראים אידמפוטנטיות.' }
+      - title: 'ניקוי'
+        path: src/commissions_pipeline/transformations/fact_payments.py
+        match: ['read_new_bronze(spark', 'return conform_and_dedup']
+        text: 'התשלום יוצא מ-`Bronze` כטקסט. כאן `net_payment_amount` הופך למספר, `payment_date` לתאריך, וכפילויות יורדות.'
+        io: [{ name: 'bronze.payments', text: 'טקסט, אולי יותר משורה לתשלום' }, { name: 'silver.fact_payments', text: 'טיפוסים נכונים, שורה אחת לתשלום', here: true }]
+        why: 'אם תשלום מופיע פעמיים, ההשוואה בתחנה הבאה תדווח על פער שלא קיים.'
+        question: { q: 'איך תדעו שתשלום נעלם בדרך בין שתי התחנות?', a: 'משווים ספירות וסכומים: כמה `payment_id` שונים יש ב-`Bronze` וכמה שורות יש ב-`Silver`.' }
+      - title: 'השוואה'
+        path: src/commissions_pipeline/aggregations/reconciliation_report.py
+        match: ['how="full_outer"', 'BREAK_TOLERANCE, "BREAK"']
+        text: 'מה ששולם מושווה למה שהמנוע חישב, לכל סוכן ותקופה. פער של יותר מדולר שאין לו הסבר מסומן `BREAK`.'
+        io: [{ name: 'gold.agent_commission_summary', text: 'כמה מגיע' }, { name: 'gold.reconciliation_report', text: 'הפער והסטטוס', here: true }]
+        why: 'זו הבקרה שתופסת טעות לפני שהסוכן מגלה אותה.'
+        question: { q: 'למה `full_outer` ולא `inner`?', a: 'כי צריך לראות גם תשלום בלי חישוב וגם חישוב בלי תשלום. `inner` היה מוחק בדיוק את התקלות.' }
+      - title: 'דשבורד'
+        path: sql/dashboard/02_reconciliation.sql
+        match: ["WHERE reconciliation_status IN"]
+        text: 'השאילתות שמציגות את התוצאה: כמה תקופות בכל סטטוס, ועשרים הפערים הגדולים שלא הוסברו.'
+        io: [{ name: 'gold_reconciliation_report', text: 'תצוגה לצרכנים', here: true }]
+        why: 'כאן אדם מחליט מה לעשות עם כל פער.'
+        question: { q: 'מה הייתם מוסיפים כדי שלא יצטרכו להסתכל כל יום?', a: 'התראה אוטומטית כשמספר ה-`BREAK` או הסכום שלהם עובר סף.' }

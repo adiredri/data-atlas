@@ -4,6 +4,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- "קבצי הפרויקט" (`/project/files`): an explorer of the pinned platform repository, like VS Code. A tree of every folder and file with search and "learned" marks, the code with line numbers and colours, and an explanation beside it; on a phone, the tree and then a screen with the tabs הסבר and קוד. A trail follows one payment through five files.
+- `course/files/`: the explanations the explorer shows (format in its README). `validate` checks that every path and trail line exists in the pinned platform, and will fail on a file without an explanation once `require_all` is on.
+
 ## [0.14.0] - 2026-12-22
 
 A phone design of its own (ADR 0038). iPad and desktop screens do not change, apart from the CEO on the organisation pages.

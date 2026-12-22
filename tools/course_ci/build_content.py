@@ -19,6 +19,7 @@ Output (site/public/content/), every file <= 100 KB so the site can fetch() it b
   interview-meta-N.json    two items: {id: rounds} and {id: stories} (pitch, STAR stories, known limits)
   progress-index-N.json    one item per module {id: idx-<module>, lessons}: per lesson module, terms, repo files, quiz size (for the progress meters)
   roles-N.json             one item {id: roles, roles, skills}: role tracks, weights and the skill taxonomy
+  files-tree-N.json        the platform repository for /project/files (tree, explanations), and files/<hash>.json sources (files.py)
   search-N.json            search index (one small record per lesson / term / problem / table)
 
 Markdown goes through the safe renderer (render.py) and iso() bidi isolation. [[terms]] become
@@ -34,6 +35,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from . import files as project_files
 from .anatomy import anatomy, split_sections
 from .code_refs import ref_url, resolve
 from .common import Content, read_lock
@@ -446,8 +448,10 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
     lessons = build_lessons(c, sha)
     terms, library = build_glossary(c, sha)
     iv_questions, iv_meta, iv_roles = build_interview(c, sha)
+    file_tree, _ = project_files.build(c, out)
     areas = {
         "modules": write_area(out, "modules", build_modules(c)),
+        "files-tree": write_area(out, "files-tree", file_tree, lookup_ids=False),
         "path": write_area(out, "path", lessons),
         "glossary": write_area(out, "glossary", terms),
         "glossary-index": write_area(out, "glossary-index", build_glossary_index(terms), lookup_ids=False),

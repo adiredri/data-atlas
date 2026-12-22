@@ -24,6 +24,8 @@ export interface RouteDef {
    * list keeps its scroll and state instead of being rebuilt. They must also share one `component`.
    */
   stableKey?: string;
+  /** below this window width (px) the desktop sidebar starts as a rail on this page, for pages that need the room */
+  railBelow?: number;
   component: PreloadableRoute<{ params: Params }>;
   /** data the page needs at once (the arena's list): started with the code when a link to the page is hovered, focused or tapped */
   warm?: (to: string) => Promise<unknown> | void;

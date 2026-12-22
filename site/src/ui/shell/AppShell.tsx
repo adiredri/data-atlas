@@ -46,6 +46,7 @@ export function AppShell({
   scrolled,
   embedded,
   pageTitle,
+  railBelow = NARROW,
   children,
   className,
 }: {
@@ -62,13 +63,16 @@ export function AppShell({
   embedded?: boolean;
   /** shown in the desktop top bar next to the search (round 4) */
   pageTitle?: { label: string; icon?: ReactNode; tone?: Tone; crumbs?: Array<{ label: string; to?: string }> };
+  /** below this window width the sidebar starts collapsed (default 1180) */
+  railBelow?: number | undefined;
   children: ReactNode;
   className?: string;
 }) {
   const device = useDevice();
   const desktop = device === 'desktop';
   const [state, setState] = useState<SidebarState>(load);
-  const [narrow, setNarrow] = useState(() => !embedded && typeof window !== 'undefined' && window.innerWidth < NARROW);
+  const [windowWidth, setWindowWidth] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : Infinity));
+  const narrow = !embedded && windowWidth < railBelow;
   const [peek, setPeek] = useState(false);
   const [dragging, setDragging] = useState(false);
   const sbRef = useRef<HTMLDivElement>(null);
@@ -88,7 +92,7 @@ export function AppShell({
 
   useEffect(() => {
     if (embedded) return;
-    const on = () => setNarrow(window.innerWidth < NARROW);
+    const on = () => setWindowWidth(window.innerWidth);
     window.addEventListener('resize', on);
     return () => window.removeEventListener('resize', on);
   }, [embedded]);
