@@ -103,6 +103,27 @@ describe.skipIf(!enabled)('tooling wheel pack on Pyodide', () => {
   );
 
   it(
+    'pandera loads after a Spark exercise put the pyspark shim in the same tab, and the shim stays',
+    async () => {
+      const before = await py.runPythonAsync(`
+import sys, types
+for k in [k for k in sys.modules if k.split(".")[0] == "pandera"]: del sys.modules[k]
+sys.modules["pyspark"] = types.ModuleType("pyspark")
+try:
+    import pandera.pandas
+    before = "ok"
+except ValueError as e:
+    before = "raises"
+for k in [k for k in sys.modules if k.split(".")[0] == "pandera"]: del sys.modules[k]
+before`);
+      expect(before).toBe('raises');
+      await loadTooling(py, ['pandera'], io, { unpacked: true, loaded: new Set() });
+      expect(await py.runPythonAsync('import pandera.pandas as pa\nok = pa.DataFrameSchema is not None and "pyspark" in sys.modules\ndel sys.modules["pyspark"]\nok')).toBe(true);
+    },
+    60_000,
+  );
+
+  it(
     'named time zones work once needsTzdata() loads the package (py-206)',
     async () => {
       const code = 'import pandas as pd\nstr(pd.Timestamp("2026-11-30T22:30:00Z").tz_convert("Asia/Jerusalem").date())';

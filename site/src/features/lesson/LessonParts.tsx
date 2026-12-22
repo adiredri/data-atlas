@@ -173,5 +173,5 @@ export function ChapterLine({ icon, tone, title, summary, meta }: { icon: ReactN
 
 /** The row of actions under a chapter's lessons: stays at the bottom of the pane while the list scrolls. */
 export function ActionsBar({ children }: { children: ReactNode }) {
-  return <div className="sticky bottom-0 z-10 -mx-4 -mb-4 flex flex-wrap items-center gap-2 border-t border-bd bg-s1/95 px-4 py-3 backdrop-blur-glass">{children}</div>;
+  return <div data-fab-avoid className="sticky bottom-0 z-10 -mx-4 -mb-4 flex flex-wrap items-center gap-2 border-t border-bd bg-s1/95 px-4 py-3 backdrop-blur-glass">{children}</div>;
 }

@@ -7,7 +7,7 @@ import { useAsync } from '@/features/lesson/hooks';
 import { mergeModules } from '@/features/lesson/order';
 import { ResetButton } from '@/features/lesson/ResetProgress';
 
-const SELECT = 'h-ctl min-w-0 flex-1 rounded-sm border border-bd bg-s1 px-3 text-base text-t1 focus-visible:outline-2';
+const SELECT = 'h-ctl w-full min-w-0 flex-1 rounded-sm border border-bd bg-s1 px-3 text-base text-t1 focus-visible:outline-2';
 
 /**
  * "Manage my progress" (content2 UI3): start over with one chapter, one stage of the path, or everything. Every reset asks first and
@@ -30,7 +30,7 @@ export function ResetCenter() {
       tone="navy"
       info="שיעור הופך ל'הושלם' רק כשלוחצים 'סמן כהושלם' בסוף השיעור. כאן אפשר להתחיל מחדש פרק, שלב או הכול. כל איפוס מבקש אישור, ואפשר לבטל אותו מההודעה שמופיעה מיד אחריו. תרגילים, הערות, נקודות ויומן הלמידה לא משתנים."
       infoLabel="מה האיפוס עושה"
-      bodyClassName="grid gap-3"
+      bodyClassName="grid grid-cols-[minmax(0,1fr)] gap-3"
     >
       <div className="flex flex-wrap items-center gap-2">
         <label className="flex min-w-0 flex-1 basis-64 items-center gap-2 text-sm font-semibold">

@@ -51,35 +51,42 @@ function LetterControl({ filters, set }: Pick<LibraryFilterData, 'filters' | 'se
   );
 }
 
-/** The filters of the desktop bar: two centred rows of stacked fields (a label above each control). */
+/**
+ * The filters of the desktop bar: two centred rows of stacked fields (a label above each control). The boxes (search, domain and the
+ * three selects) share the first row and shrink together, the button groups share the second, so no field is left alone on a line of
+ * its own at a laptop width.
+ */
 export function LibraryBarFilters({ filters, set, domainOptions, roles }: LibraryFilterData) {
-  const row = 'flex flex-wrap items-end justify-center gap-x-6 gap-y-3';
+  const row = 'flex items-start justify-center gap-x-3 gap-y-3';
+  // the control fills its box: FilterField's inner row and the select's own wrapper both stretch
+  const box = 'min-w-0 max-w-52 flex-1 [&>div>*]:flex-1';
+  const segments = '[&_[role=radio]]:px-2';
   return (
     <>
       <div className={row}>
-        <FilterField stacked label="חיפוש">
-          <SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="מושג, כלי או כינוי" className="w-48 lg:h-8" />
+        <FilterField stacked label="חיפוש" className={cn(box, 'max-w-64 flex-[1.4]')}>
+          <SearchField value={filters.q} onChange={(q) => set({ q })} label="חיפוש במילון" placeholder="מושג או כלי" className="w-full lg:h-8" />
         </FilterField>
-        <FilterField stacked label="תחום">
-          <MultiSelect label="תחום" placeholder="כל התחומים" searchLabel="חיפוש תחום" options={domainOptions} value={filters.domains} onChange={(domains) => set({ domains })} icon={<Layers aria-hidden="true" className="size-4 shrink-0 text-t3" />} className="w-60" />
+        <FilterField stacked label="תחום" className="min-w-0 max-w-72 flex-[1.5]">
+          <MultiSelect label="תחום" placeholder="כל התחומים" searchLabel="חיפוש תחום" options={domainOptions} value={filters.domains} onChange={(domains) => set({ domains })} icon={<Layers aria-hidden="true" className="size-4 shrink-0 text-t3" />} className="w-full" />
         </FilterField>
-        <FilterField stacked label="רמה">
-          <SegmentedControl label="רמה" value={String(filters.tier)} onValueChange={(v) => set({ tier: setTier(v) })} items={tierItems} />
-        </FilterField>
-        <FilterField stacked label="סוג">
-          <FilterSelect label="סוג ערך" value={filters.kind} onChange={(v) => set({ kind: v as Filters['kind'] })} options={kindOptions} active={filters.kind !== 'all'} className="h-8 w-32" />
-        </FilterField>
-      </div>
-      <div className={row}>
-        <FilterField stacked label="מיון">
-          <FilterSelect label="מיון" value={filters.sort} onChange={(v) => set({ sort: v as SortKey })} options={sortOptions} className="h-8 w-32" />
+        <FilterField stacked label="סוג" className={box}>
+          <FilterSelect label="סוג ערך" value={filters.kind} onChange={(v) => set({ kind: v as Filters['kind'] })} options={kindOptions} active={filters.kind !== 'all'} className="h-8 w-full max-w-none" />
         </FilterField>
         {roles.length > 0 && (
-          <FilterField stacked label="תפקיד">
-            <FilterSelect label="תפקיד" value={filters.role} onChange={(v) => set({ role: v })} options={[{ value: 'all', label: 'כל התפקידים' }, ...roles.map((r) => ({ value: r.id, label: r.he }))]} active={filters.role !== 'all'} className="h-8 w-40" />
+          <FilterField stacked label="תפקיד" className={box}>
+            <FilterSelect label="תפקיד" value={filters.role} onChange={(v) => set({ role: v })} options={[{ value: 'all', label: 'כל התפקידים' }, ...roles.map((r) => ({ value: r.id, label: r.he }))]} active={filters.role !== 'all'} className="h-8 w-full max-w-none" />
           </FilterField>
         )}
-        <FilterField stacked label="אות">
+        <FilterField stacked label="מיון" className={box}>
+          <FilterSelect label="מיון" value={filters.sort} onChange={(v) => set({ sort: v as SortKey })} options={sortOptions} className="h-8 w-full max-w-none" />
+        </FilterField>
+      </div>
+      <div className={cn(row, 'flex-wrap')}>
+        <FilterField stacked label="רמה" className={segments}>
+          <SegmentedControl label="רמה" value={String(filters.tier)} onValueChange={(v) => set({ tier: setTier(v) })} items={tierItems} />
+        </FilterField>
+        <FilterField stacked label="אות" className={segments}>
           <LetterControl filters={filters} set={set} />
         </FilterField>
         <FilterField stacked label="מצב">

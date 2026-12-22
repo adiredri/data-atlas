@@ -221,7 +221,7 @@ export function ChatQuestion({
         )}
       </div>
 
-      <div className="flex items-end gap-2 border-t border-bd bg-s1 px-3 py-2.5">
+      <div data-fab-avoid className="flex items-end gap-2 border-t border-bd bg-s1 px-3 py-2.5">
         <AnswerRecorder key={q.id} />
         <textarea
           aria-label="התשובה שלי"
