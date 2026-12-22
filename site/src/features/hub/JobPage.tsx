@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Clock, Lightbulb, ListOrdered, SearchX, SlidersHorizontal, Workflow } from 'lucide-react';
+import { Clock, Lightbulb, ListOrdered, SlidersHorizontal, Workflow } from 'lucide-react';
 import { useBarTitle } from '@/app/barTitle';
-import { AppLink, Chip, EmptyState, IsoNode, Ltr, cn, usePhone } from '@/ui';
+import { Missing } from '@/app/pages/Placeholders';
+import { AppLink, Chip, IsoNode, Ltr, cn, usePhone } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { EntryHeader } from '@/ui/EntryHeader';
 import { Dag, type DagNode } from './Dag';
@@ -188,7 +189,7 @@ export default function JobPage({ params }: { params: { id?: string } }) {
     <HubPage title={<Ltr mono className="text-base [overflow-wrap:anywhere]">{params.id ?? ''}</Ltr>} phoneTitle={phone ? jobTitle(params.id ?? '', params.id ?? 'job') : (params.id ?? 'job')} back="/hub/jobs">
       {(d) => {
         const job = d.jobs.find((j) => j.id === params.id);
-        if (!job) return <EmptyState icon={<SearchX />} title="אין job כזה" hint="ברשימת ה־jobs כל מה שקיים." />;
+        if (!job) return <Missing what="את ה־job" to="/hub/jobs" back="לרשימת ה־jobs" />;
         return <Body job={job} d={d} />;
       }}
     </HubPage>

@@ -49,7 +49,7 @@ const manifest: FeatureManifest = {
     {
       path: '/arena/:id',
       area: 'arena',
-      title: (p) => `שאלה ${p.id ?? ''}`,
+      title: 'תרגיל',
       component: lazyRoute(() => import('./ProblemPage')),
       warm: () => loadArenaProblems().then(() => undefined),
     },

@@ -12,6 +12,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Interview room: the role filter shows the whole role name.
 - Practice rounds: the note says the round is saved on the device, not on the phone.
 - Org chart: on a big monitor the chart sits in the middle of the window, and a small one is enlarged to fill it.
+- The browser's back and forward buttons return to where the page was scrolled, in the window and in the side panes.
+- The browser tab and the top bar show the name of a lesson or an exercise, not its id.
+- Switching the arena's language while an exercise is open leaves that exercise for the new language's overview.
+- A table, job, role, meeting or document that does not exist says so, with a button back to its list.
 
 ## [0.14.0] - 2026-12-22
 

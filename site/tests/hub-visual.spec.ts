@@ -117,6 +117,6 @@ test.describe('hub behaviour', () => {
 
   test('an unknown table shows a way back', async ({ page }) => {
     await page.goto('/hub/table/nope');
-    await expect(page.getByText('אין טבלה כזאת')).toBeVisible();
+    await expect(page.getByText('לא מצאנו את הטבלה')).toBeVisible();
   });
 });

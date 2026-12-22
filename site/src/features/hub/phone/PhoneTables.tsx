@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { ChevronLeft, GitBranch, SearchX } from 'lucide-react';
-import { AppLink, Badge, Button, Callout, Chip, EmptyState, IsoNode, Ltr, SearchField, SegmentedControl } from '@/ui';
+import { AppLink, Badge, Callout, Chip, EmptyState, IsoNode, Ltr, SearchField, SegmentedControl } from '@/ui';
 import { Fold } from '@/features/library/Fold';
 import { CodeLink, LayerBadge, TableChipLink } from '../HubFrame';
 import { LAYERS, searchTables, tableHref, tableIndex } from '../lib';
@@ -305,22 +305,5 @@ export function PhoneTable({ t, d }: { t: TableCard; d: HubData }) {
       {tab === 'origin' && <Origin t={t} d={d} />}
       {tab === 'code' && <Code t={t} d={d} />}
     </>
-  );
-}
-
-export function NoTable() {
-  return (
-    <EmptyState
-      icon={<SearchX />}
-      title="אין טבלה כזאת"
-      hint="ייתכן שהקישור ישן. ברשימה כל הטבלאות הקיימות."
-      action={
-        <AppLink to="/hub/tables" className="no-underline">
-          <Button variant="secondary" size="sm" tabIndex={-1}>
-            לקטלוג הטבלאות
-          </Button>
-        </AppLink>
-      }
-    />
   );
 }
