@@ -22,6 +22,16 @@ describe('isoSegments', () => {
     expect(latin('נשתמש ב-Spark.')).toEqual(['Spark']);
   });
 
+  it('keeps a call with the word before it', () => {
+    expect(latin('מריצים df.count() ואז F.lit(1).alias("x") בסוף')).toEqual(['df.count()', 'F.lit(1).alias("x")']);
+    expect(latin('פונקציה (למשל count) נוספת')).toEqual(['count']);
+  });
+
+  it('isolates an English string that starts or ends on a sign', () => {
+    expect(isoSegments('df.count()')).toEqual([{ text: 'df.count()', latin: true }]);
+    expect(isoSegments('df.filter("x > 1")')).toEqual([{ text: 'df.filter("x > 1")', latin: true }]);
+  });
+
   it('does nothing for purely Hebrew or purely English text', () => {
     expect(isoSegments('שלום עולם')).toEqual([{ text: 'שלום עולם', latin: false }]);
     expect(isoSegments('Hello world')).toEqual([{ text: 'Hello world', latin: false }]);

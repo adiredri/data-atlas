@@ -30,6 +30,7 @@ import {
 import { Panel } from '@/ui/Panel';
 import { Splitter, useStoredSize } from '@/ui/Splitter';
 import type { Params } from '@/app/router';
+import { useIndex } from '@/features/progress/hooks';
 import { loadArenaProblems, loadProblemDataset, loadTermNames, peekArenaProblems } from './content';
 import { pythonProgressLabel } from './pythonHost';
 import { usePythonRunner } from './usePythonRunner';
@@ -136,6 +137,8 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   const handset = usePhone();
   const { search } = useLocation();
   const records = useProgress();
+  const index = useIndex();
+  const lessonTitle = (id: string) => (index.status === 'ready' ? (index.data.lessons.find((l) => l.id === id)?.title_he ?? id) : id);
   const rec = records[problem.id];
   const meta = useMemo(
     () => ({
@@ -215,8 +218,9 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   );
   const left = useCountdown(total, interviewing ? interviewStart : null, () => finishInterview('time', false));
 
+  // a run asked for while the engine is still loading waits for it (the runners queue it), so the click is never lost
   const run = useCallback(async () => {
-    if (runner.phase !== 'ready') return null;
+    if (runner.phase === 'failed') return null;
     const r = await runner.run(code);
     setLastRun(r);
     setOutcome(null);
@@ -345,7 +349,9 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
           {problem.lessons.map((l, i) => (
             <span key={l}>
               {i > 0 && ', '}
-              <AppLink to={`/lesson/${l}`}>{l}</AppLink>
+              <AppLink to={`/lesson/${l}`}>
+                <IsoNode>{lessonTitle(l)}</IsoNode>
+              </AppLink>
             </span>
           ))}
         </p>

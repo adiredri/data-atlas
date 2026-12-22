@@ -177,9 +177,34 @@ function out(kind: CheckOutcome['kind'], message_he: string, diagnosticIndex?: n
     : { ok, kind, message_he, diagnosticIndex };
 }
 
-export function check(spec: CheckSpec, userResult: ResultSet | null | undefined): CheckOutcome {
+/** The words of the generic feedback: a Python answer has no SELECT, AS or ORDER BY to point at. */
+const HINTS = {
+  sql: {
+    noResult: 'השאילתה לא החזירה טבלה. כתבו שאילתת SELECT והריצו אותה לפני הבדיקה.',
+    columnCount: 'בדקו את רשימת ה-SELECT.',
+    columnOrder: 'סדרו את רשימת ה-SELECT מחדש.',
+    columnNames: 'השתמשו ב-AS כדי לקרוא להן בשם הנכון.',
+    moreRows: 'יש שורות מיותרות: בדקו את תנאי הסינון, או כפילויות אחרי JOIN.',
+    fewerRows: 'חסרות שורות: בדקו את תנאי הסינון, או JOIN שמשמיט שורות.',
+    order: 'הוסיפו או תקנו את ה-ORDER BY.',
+    values: 'בדקו את החישוב, את הסינון ואת הקיבוץ.',
+  },
+  python: {
+    noResult: 'ב-result אין ערך שאפשר לבדוק. שימו ב-result את התשובה והריצו שוב.',
+    columnCount: 'בדקו אילו עמודות יש ב-result.',
+    columnOrder: 'סדרו את העמודות ב-result מחדש.',
+    columnNames: 'שנו את שמות העמודות ב-result.',
+    moreRows: 'יש שורות מיותרות: בדקו את התנאים בקוד, או כפילויות.',
+    fewerRows: 'חסרות שורות: בדקו את התנאים בקוד.',
+    order: 'בדקו איך הקוד ממיין את result.',
+    values: 'בדקו את החישוב ואת הלוגיקה בקוד.',
+  },
+} as const;
+
+export function check(spec: CheckSpec, userResult: ResultSet | null | undefined, lang: keyof typeof HINTS = 'sql'): CheckOutcome {
+  const say = HINTS[lang];
   if (!userResult || userResult.columns.length === 0) {
-    return out('no_result', 'השאילתה לא החזירה טבלה. כתבו שאילתת SELECT והריצו אותה לפני הבדיקה.');
+    return out('no_result', say.noResult);
   }
   const opts = spec.compare ?? {};
   const mode = opts.mode ?? 'unordered';
@@ -227,37 +252,33 @@ export function check(spec: CheckSpec, userResult: ResultSet | null | undefined)
   if (!sameCount) {
     return out(
       'column_count',
-      `צריך להחזיר ${expected.columns.length} עמודות, והחזרתם ${user.columns.length}. בדקו את רשימת ה-SELECT.`,
+      `צריך להחזיר ${expected.columns.length} עמודות, והחזרתם ${user.columns.length}. ${say.columnCount}`,
     );
   }
   if (!namesOk) {
     const wanted = expected.columns.map((c) => norm(c));
     const missing = wanted.filter((c) => !user.columns.some((u) => norm(u) === c));
     if (missing.length === 0 && opts.ignore_column_order !== true) {
-      return out('column_names', 'העמודות הנכונות נמצאות, אבל לא בסדר הנדרש. סדרו את רשימת ה-SELECT מחדש.');
+      return out('column_names', `העמודות הנכונות נמצאות, אבל לא בסדר הנדרש. ${say.columnOrder}`);
     }
     return out(
       'column_names',
-      `שמות העמודות לא תואמים. חסרות עמודות בשם: ${missing.join(', ')}. השתמשו ב-AS כדי לקרוא להן בשם הנכון.`,
+      `שמות העמודות לא תואמים. חסרות עמודות בשם: ${missing.join(', ')}. ${say.columnNames}`,
     );
   }
   if (expected.rows.length !== user.rows.length) {
     const more = user.rows.length > expected.rows.length;
     return out(
       'row_count',
-      `צריכות להיות ${expected.rows.length} שורות, וקיבלתם ${user.rows.length}. ${
-        more
-          ? 'יש שורות מיותרות: בדקו את תנאי הסינון, או כפילויות אחרי JOIN.'
-          : 'חסרות שורות: בדקו את תנאי הסינון, או JOIN שמשמיט שורות.'
-      }`,
+      `צריכות להיות ${expected.rows.length} שורות, וקיבלתם ${user.rows.length}. ${more ? say.moreRows : say.fewerRows}`,
     );
   }
   if (orderOnly) {
-    return out('order', 'הערכים נכונים, אבל הסדר לא. הוסיפו או תקנו את ה-ORDER BY.');
+    return out('order', `הערכים נכונים, אבל הסדר לא. ${say.order}`);
   }
   const bad = unmatchedCount(expected.rows, user.rows, tol);
   return out(
     'values',
-    `${bad} מתוך ${expected.rows.length} שורות לא תואמות לתוצאה הצפויה. בדקו את החישוב, את הסינון ואת הקיבוץ.`,
+    `${bad} מתוך ${expected.rows.length} שורות לא תואמות לתוצאה הצפויה. ${say.values}`,
   );
 }
