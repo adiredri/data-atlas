@@ -1,9 +1,10 @@
-import type { ArenaLang, ArenaSummary, Difficulty } from './problem';
+import type { ListItem, ListLang } from './design';
+import type { Difficulty } from './problem';
 import type { ProgressMap } from './progress';
 
 export interface Filters {
   /** which language's problems the list shows */
-  lang: ArenaLang;
+  lang: ListLang;
   difficulty: Difficulty | 'all';
   topic: string | 'all';
   interview: boolean;
@@ -19,7 +20,7 @@ export function filtersFromParams(p: URLSearchParams): Filters {
   const d = p.get('d');
   const s = p.get('s');
   return {
-    lang: p.get('l') === 'py' ? 'python' : p.get('l') === 'git' || p.get('l') === 'cloud' ? (p.get('l') as 'git' | 'cloud') : 'sql',
+    lang: p.get('l') === 'py' ? 'python' : p.get('l') === 'git' || p.get('l') === 'cloud' || p.get('l') === 'design' ? (p.get('l') as 'git' | 'cloud' | 'design') : 'sql',
     difficulty: d === 'easy' || d === 'medium' || d === 'hard' ? d : 'all',
     topic: p.get('t') ?? 'all',
     interview: p.get('i') === '1',
@@ -32,7 +33,7 @@ export function filtersFromParams(p: URLSearchParams): Filters {
 export function filtersToParams(f: Filters): URLSearchParams {
   const p = new URLSearchParams();
   if (f.lang === 'python') p.set('l', 'py');
-  if (f.lang === 'git' || f.lang === 'cloud') p.set('l', f.lang);
+  if (f.lang === 'git' || f.lang === 'cloud' || f.lang === 'design') p.set('l', f.lang);
   if (f.difficulty !== 'all') p.set('d', f.difficulty);
   if (f.topic !== 'all') p.set('t', f.topic);
   if (f.interview) p.set('i', '1');
@@ -42,7 +43,7 @@ export function filtersToParams(f: Filters): URLSearchParams {
   return p;
 }
 
-export function applyFilters<T extends ArenaSummary>(problems: T[], f: Filters, progress: ProgressMap, names: Record<string, string>): T[] {
+export function applyFilters<T extends ListItem>(problems: T[], f: Filters, progress: ProgressMap, names: Record<string, string>): T[] {
   const q = f.q.trim().toLowerCase();
   return problems.filter((p) => {
     if (p.lang !== f.lang) return false;
@@ -62,7 +63,7 @@ export function applyFilters<T extends ArenaSummary>(problems: T[], f: Filters, 
 }
 
 /** Topics ordered by how many problems use them. */
-export function topicCounts(problems: ArenaSummary[]): Array<[string, number]> {
+export function topicCounts(problems: ListItem[]): Array<[string, number]> {
   const m = new Map<string, number>();
   for (const p of problems) for (const t of p.topics) m.set(t, (m.get(t) ?? 0) + 1);
   return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));

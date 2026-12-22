@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
-import { Cloud, Code2, Database, GitBranch, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
+import { Cloud, Code2, Database, GitBranch, Lightbulb, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
 import { AppLink, Button, cn, EmptyState, IconExpand, ListToolbar, Ltr, Page, PageHeader, ProgressRing, SearchField, SegmentedControl, SkeletonBlock, useDevice } from '@/ui';
 import { ArenaOverview, ArenaWindow, useArenaFilters } from './ArenaWindow';
 import { FilterSheet } from './FilterSheet';
 import { ProblemRow } from './ProblemRow';
 import { loadArenaList, loadTermNames, peekArenaList } from './content';
+import { useWindowList } from './design';
 import { firstExercise } from './go';
 import { prefetchPython } from './pythonHost';
 import { useAsync } from './useAsync';
@@ -15,7 +16,7 @@ import { DIFFICULTY_LABEL } from './problem';
 import { useProgress } from './progress';
 
 const PAGE = 30;
-const LANG_ICON = { sql: Database, python: Code2, git: GitBranch, cloud: Cloud } as const;
+const LANG_ICON = { sql: Database, python: Code2, git: GitBranch, cloud: Cloud, design: Lightbulb } as const;
 
 const filterButton =
   'motion-spring hover-lift flex h-touch min-w-0 items-center gap-2 rounded-full border-0 px-4 text-sm font-semibold lg:h-ctl';
@@ -57,9 +58,9 @@ function ArenaPhone() {
   const [tick, setTick] = useState(0);
   const [sheet, setSheet] = useState(false);
   const [more, setMore] = useState({ key: '', n: PAGE });
-  const load = useAsync(`list:${tick}`, loadArenaList, peekArenaList);
-  const [names, setNames] = useState<Record<string, string>>({});
   const [params, setParams] = useSearchParams();
+  const load = useWindowList(`all:${tick}`, params.get('l') === 'design');
+  const [names, setNames] = useState<Record<string, string>>({});
   const progress = useProgress();
   const filters = useMemo(() => filtersFromParams(params), [params]);
 
@@ -100,7 +101,7 @@ function ArenaPhone() {
   const filtered = filters.q.trim() !== '' || filters.status !== 'all' || filters.difficulty !== 'all' || filters.topic !== 'all' || filters.interview || filters.module !== 'all';
 
   const diffLabel = filters.difficulty === 'all' ? 'הכול' : DIFFICULTY_LABEL[filters.difficulty];
-  const langLabel = filters.lang === 'python' ? 'Python' : filters.lang === 'git' ? 'Git' : filters.lang === 'cloud' ? 'Cloud' : 'SQL';
+  const langLabel = filters.lang === 'python' ? 'Python' : filters.lang === 'git' ? 'Git' : filters.lang === 'cloud' ? 'Cloud' : filters.lang === 'design' ? 'תכנון' : 'SQL';
   const reset = () => setParams(new URLSearchParams(filters.lang === 'sql' ? {} : { l: filters.lang === 'python' ? 'py' : filters.lang }), { replace: true });
   const percent = problems.length ? Math.round((solvedCount / problems.length) * 100) : 0;
 
@@ -113,9 +114,11 @@ function ArenaPhone() {
     <Page kind="list" className="pb-6">
       <PageHeader
         hideTitleOnPhone
-        title={filters.lang === 'python' ? 'זירת ה-Python' : filters.lang === 'git' ? 'זירת ה-Git' : filters.lang === 'cloud' ? 'זירת הענן' : 'זירת ה-SQL'}
+        title={filters.lang === 'python' ? 'זירת ה-Python' : filters.lang === 'git' ? 'זירת ה-Git' : filters.lang === 'cloud' ? 'זירת הענן' : filters.lang === 'design' ? 'מקרי תכנון' : 'זירת ה-SQL'}
         lead={
-          filters.lang === 'python'
+          filters.lang === 'design'
+            ? 'מקרי תכנון לארכיטקטים ולמנהלים: קוראים את המקרה, חושבים לבד, ורק אז פותחים את הפתרון. בלי מנוע ובלי הרצה.'
+            : filters.lang === 'python'
             ? 'שאלות Python בסגנון ראיון, על נתוני פרויקט העמלות, עם בדיקה אוטומטית שמסבירה מה לא תואם.'
             : filters.lang === 'git'
               ? 'תרגילי Git על טרמינל מדומה בדפדפן: מקבלים ריפו ומשימה, מקלידים פקודות, והבדיקה בוחנת את התוצאה.'
