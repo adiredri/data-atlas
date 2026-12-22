@@ -34,7 +34,7 @@ function TermPageBody({ id, device }: { id: string; device: ReturnType<typeof us
   }, [id]);
   return (
     <div className="mx-auto grid max-w-entry gap-4 pb-8">
-      {device === 'phone' ? <PhoneNavBar title="ערך במילון" to={libraryHref()} backLabel="חזרה למילון" className="bg-bg/90 backdrop-blur-md" /> : <nav aria-label="ניווט"><BackToLibrary /></nav>}
+      {device === 'phone' ? <PhoneNavBar title="ערך במילון" to={libraryHref()} backLabel="חזרה למילון" /> : <nav aria-label="ניווט"><BackToLibrary /></nav>}
       <TermView id={id} />
     </div>
   );
