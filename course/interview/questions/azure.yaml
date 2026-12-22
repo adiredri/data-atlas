@@ -39,7 +39,7 @@
   model_answer: סודות נשמרים ב-Key Vault עם הרשאות מינימליות וביקורת. Databricks משתמש ב-secret scope שמגובה ב-Key Vault, וניגש דרך dbutils.secrets בלי שהערך מוצג בבהירות. עדיף להימנע לגמרי מסודות באמצעות זהות מנוהלת או Unity Catalog credentials. מסובבים סודות בקביעות ולא שומרים אותם ב-notebook או ב-repo.
   rubric: [שימוש ב-Key Vault, שימוש ב-secret scope, מזעור סודות, סיבוב]
   skills: [governance]
-  terms: [azure-key-vault, secret-management, managed-identity, secrets-management]
+  terms: [azure-key-vault, secrets-management, managed-identity, secrets-management]
   lessons: [m11-l4]
   verified: '2026-12-17'
 - id: iq-azure-05

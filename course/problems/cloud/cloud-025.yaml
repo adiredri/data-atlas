@@ -6,7 +6,7 @@ topics:
 - terraform
 - infrastructure-as-code
 - infrastructure-plan
-- secret-management
+- secrets-management
 interview: true
 roles:
 - engineer

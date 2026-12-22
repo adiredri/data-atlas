@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { openPrefs, openShortcutsEvent } from './events';
 import { pageKind } from './prefs';
-import { ShortcutsSheet } from './ShortcutsSheet';
 import { initPrefs } from './store';
+
+// loads on the first open, not with the shell (initial JS budget)
+const ShortcutsSheet = lazy(() => import('./ShortcutsSheet').then((m) => ({ default: m.ShortcutsSheet })));
 
 /**
  * Mounted once on every page (manifest `overlay`):
@@ -13,6 +15,9 @@ import { initPrefs } from './store';
 export default function PrefsHost() {
   const { pathname } = useLocation();
   const [shortcuts, setShortcuts] = useState(false);
+  // stays true after the first open, so closing keeps the sheet mounted for its exit animation
+  const [opened, setOpened] = useState(false);
+  if (shortcuts && !opened) setOpened(true);
 
   useEffect(() => {
     initPrefs();
@@ -43,5 +48,10 @@ export default function PrefsHost() {
     };
   }, []);
 
-  return <ShortcutsSheet open={shortcuts} onOpenChange={setShortcuts} />;
+  if (!opened) return null;
+  return (
+    <Suspense fallback={null}>
+      <ShortcutsSheet open={shortcuts} onOpenChange={setShortcuts} />
+    </Suspense>
+  );
 }
