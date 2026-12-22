@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
+import { buildMatcher } from '@/features/library/autolink';
 import { loadGlossary } from '@/features/library/data';
 import { FloatingCard, type AnchorRect } from '@/features/library/FloatingCard';
-import { termLinksFor, type TermLinks } from '@/features/library/linked';
+import type { TermLinks } from '@/features/library/linked';
 import type { GlossaryTerm } from '@/features/library/types';
 import { usePrefs } from '@/features/prefs/store';
 import { IsoNode } from '@/ui';
@@ -17,6 +18,13 @@ const HIGHLIGHT = 'term-hover';
 interface Shown {
   term: GlossaryTerm;
   anchor: AnchorRect;
+}
+
+let built: TermLinks | undefined;
+/** as the links in the text, plus the two-letter acronyms (AI, BI, CI) */
+function hoverLinks(terms: GlossaryTerm[]): TermLinks {
+  if (built?.terms !== terms) built = { terms, matcher: buildMatcher(terms, 2), byId: new Map(terms.map((t) => [t.id, t] as const)) };
+  return built;
 }
 
 function mark(range: Range | null) {
@@ -76,7 +84,7 @@ function Layer() {
       if (!links) {
         if (!el.textContent?.trim()) return;
         try {
-          links = termLinksFor(await loadGlossary());
+          links = hoverLinks(await loadGlossary());
         } catch {
           return;
         }

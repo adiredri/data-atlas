@@ -1,4 +1,5 @@
 import { normalizeName, termAt, type Matcher } from '@/features/library/autolink';
+import { isTermHere } from './words';
 
 /*
   From a point on the screen to the glossary term written there. Nothing in the page is changed: the browser says which
@@ -10,9 +11,6 @@ const SKIP =
   'input,textarea,select,option,[contenteditable]:not([contenteditable="false"]),[role="textbox"],pre,kbd,.cm-editor,.xterm,a[data-term],[title],[data-no-terms],[data-floating-card],[role="tooltip"]';
 /** inline code and table headers name a thing only when the whole of them is that name (`MERGE`, `VACUUM`) */
 const WHOLE = 'code,th';
-
-/** Names of entries that in running text are almost always just a word. Normalised form (see normalizeName). */
-export const ORDINARY: ReadonlySet<string> = new Set<string>([]);
 
 export interface Hit {
   id: string;
@@ -45,7 +43,7 @@ export function pickTerm(el: Element, x: number, y: number, matcher: Matcher, se
   const caret = caretAt(x, y);
   if (!caret || caret.node.nodeType !== Node.TEXT_NODE || !el.contains(caret.node)) return undefined;
   const text = caret.node.textContent ?? '';
-  const found = termAt(text, caret.offset, matcher, ORDINARY);
+  const found = termAt(text, caret.offset, matcher, isTermHere);
   if (!found) return undefined;
   if (found.id === selfId || found.id === el.closest('[data-term-self]')?.getAttribute('data-term-self')) return undefined;
   const whole = caret.node.parentElement?.closest(WHOLE);
