@@ -1,3 +1,4 @@
+import { sharedFetch } from '@/content/sharedFetch';
 import type { Lesson, Manifest, ModuleData, SearchRecord, Term } from './types';
 
 /*
@@ -9,7 +10,7 @@ import type { Lesson, Manifest, ModuleData, SearchRecord, Term } from './types';
 export type Fetcher = (url: string) => Promise<unknown>;
 
 const defaultFetch: Fetcher = async (url) => {
-  const res = await fetch(url);
+  const res = await sharedFetch(url);
   if (!res.ok) throw new Error(`content ${url}: ${res.status}`);
   return res.json();
 };
