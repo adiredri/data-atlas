@@ -1,3 +1,4 @@
+import { useOfflineReady } from '../offline/ready';
 import { useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { BookOpen, Bug, Check, FileQuestion, Mic, Play, RefreshCw, SquareCode, Volume2 } from 'lucide-react';
@@ -25,6 +26,7 @@ const row = 'flex min-h-14 w-full items-center gap-3 border-0 bg-transparent px-
 
 /** Choose how long, see what the round holds, or pick one game. */
 export default function QuickPage() {
+  const offline = useOfflineReady();
   const auth = useAuth();
   const owner = auth.status === 'authed' ? auth.userId : null;
   const [params, setParams] = useSearchParams();
@@ -35,7 +37,7 @@ export default function QuickPage() {
   const round = useMemo(() => (pools ? buildRound(pools, minutes) : null), [pools, minutes]);
   const saved = loadRound(owner);
   const resume = unfinished(saved) ? saved : null;
-  // the listen player (phone part P6) takes this link over; until then it opens the next lesson
+  // the lesson has the listen button
   const { target } = useContinue();
 
   const start = (game: Game | null) => {
@@ -107,7 +109,7 @@ export default function QuickPage() {
         </ul>
         <p className="m-0 flex items-center gap-2 text-sm text-t2">
           <Check aria-hidden="true" className="size-4 shrink-0 text-ok-ink" />
-          הסבב נשמר בטלפון, ואפשר לעצור ולחזור אליו.
+          {offline ? 'החומר לסבבים שמור בטלפון, אפשר גם בלי קליטה.' : 'הסבב נשמר בטלפון, ואפשר לעצור ולחזור אליו.'}
         </p>
       </div>
       <Actions>

@@ -7,6 +7,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 A phone design of its own (ADR 0038). iPad and desktop screens do not change, apart from the CEO on the organisation pages.
 
 ### Added
+- Phone: a new home page, practice rounds of 5, 10 or 20 minutes (`/quick`) that can be stopped and resumed, and a full-screen daily review with undo.
 - Phone: a "עוד" tab (`/more`) with every area that has no tab of its own, and the account.
 - Phone: shared parts for all screens: a list of all pages of an area behind its title, one action bar at the thumb that stays above the keyboard, and filters in a sheet from the bottom.
 - Phone: search fills the screen, with a cancel button and the last searches of this device.
@@ -17,6 +18,7 @@ A phone design of its own (ADR 0038). iPad and desktop screens do not change, ap
 - Without a network a signed-in person is no longer sent to the welcome page.
 
 ### Changed
+- Phone: the arena has one row of search and filter; an exercise is split into question, code and result with its action at the bottom and a row of code keys; the question bank opens on topics and a question is a chat.
 - Phone: the library has one search and filter row, and an entry opens as a short page with folded parts; the project pages are listed under the title, tables and jobs are rows, and lineage is a line of stations with the full diagram on request.
 - Phone: the organisation, friends, progress and settings open as lists, with one person, meeting or settings group at a time; a chat takes the whole screen.
 - Phone: the path, chapters, academies, lessons and the guide have their own compact screens; a term in a lesson opens a sheet from the bottom, and a lesson reopens where it was left.
