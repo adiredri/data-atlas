@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ageFromBirthDate, ageFromBirthYear, avatarUrl, clampInt, cropSource, linkError, parseBirthDate } from './profile';
 import { countryName, countryOptions } from './countries';
@@ -67,5 +68,14 @@ describe('profile helpers', () => {
       expect(cropSource({ ...base, zoom: 99 }).zoom).toBe(4);
       expect(cropSource({ ...base, zoom: 0.2 }).zoom).toBe(1);
     });
+  });
+});
+
+describe('content security policy', () => {
+  it('lets the browser load an uploaded picture', () => {
+    const config = JSON.parse(readFileSync('vercel.json', 'utf8')) as { headers: { headers: { key: string; value: string }[] }[] };
+    const csp = config.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy')!.value;
+    const sources = csp.split(';').map((d) => d.trim()).find((d) => d.startsWith('img-src '))!.split(' ').slice(1);
+    expect(sources.some((s) => s.startsWith('https://') && avatarUrl('u1/1.webp')!.startsWith(s))).toBe(true);
   });
 });
