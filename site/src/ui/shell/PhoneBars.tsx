@@ -62,7 +62,7 @@ export function PhoneNavBar({
   const label = backLabel ?? (close ? 'סגירה' : 'חזרה');
   const icon = close ? <X aria-hidden="true" /> : <IconBack />;
   return (
-    <div className={cn('sticky top-0 z-20 grid gap-2 py-2 lg:hidden', className)}>
+    <div className={cn('sticky top-0 z-20 grid gap-2 py-2 before:absolute before:-inset-x-4 before:inset-y-0 before:-z-1 before:bg-bg lg:hidden', className)}>
       <div className="grid grid-cols-[var(--spacing-touch)_minmax(0,1fr)_var(--spacing-touch)] items-center gap-3">
         {to ? (
           <AppLink to={to} aria-label={label} className={GLASS_ROUND}>

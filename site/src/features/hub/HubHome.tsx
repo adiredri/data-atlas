@@ -42,24 +42,24 @@ function WhereToStart({ d }: { d: HubData }) {
 
 function Pipeline({ d }: { d: HubData }) {
   const perLayer = LAYERS.map((l) => ({ ...l, n: d.tables.filter((t) => t.layer === l.id).length }));
-  const cell = 'grid min-w-0 flex-1 content-start justify-items-center gap-1 rounded-md p-1 text-center';
+  const cell = 'grid min-w-0 flex-1 content-start justify-items-center gap-1 rounded-md p-1 text-center max-sm:px-0';
   return (
     <Box title="הצינור בקצרה" icon={<Network />} actions={<AppLink to="/hub/architecture" className="text-sm font-semibold no-underline">לתרשים</AppLink>}>
       <ol className="m-0 flex list-none items-start gap-1 p-0">
         <li className={cell}>
           <NavTile tone="navy" className="size-10 rounded-md [&_svg]:size-5"><Server /></NavTile>
-          <b className="text-sm">{d.sources.length} מקורות</b>
-          <span className="text-xs leading-snug text-t2">קבצי API ו־CSV</span>
+          <b className="text-sm max-sm:text-xs">{d.sources.length} מקורות</b>
+          <span className="text-xs leading-snug text-t2 max-sm:hidden">קבצי API ו־CSV</span>
         </li>
         {perLayer.map((l) => {
           const m = layerMark(l.id);
           return (
             <li key={l.id} className="contents">
-              <ArrowLeft aria-hidden="true" className="mt-3 size-4 shrink-0 text-t3" />
+              <ArrowLeft aria-hidden="true" className="mt-3 size-4 shrink-0 text-t3 max-sm:hidden" />
               <AppLink to={`/hub/tables?layer=${l.id}`} className={`${cell} text-t1 no-underline transition-colors hover:bg-fill-2`}>
                 <NavTile tone={m.tone} className="size-10 rounded-md [&_svg]:size-5">{m.icon}</NavTile>
-                <b className="text-sm"><Ltr>{l.label}</Ltr></b>
-                <span className="line-clamp-2 text-xs leading-snug text-t2"><IsoNode>{l.blurb}</IsoNode></span>
+                <b className="text-sm max-sm:text-xs"><Ltr>{l.label}</Ltr></b>
+                <span className="line-clamp-2 text-xs leading-snug text-t2 max-sm:hidden"><IsoNode>{l.blurb}</IsoNode></span>
               </AppLink>
             </li>
           );

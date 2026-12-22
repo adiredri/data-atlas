@@ -939,7 +939,8 @@ html[data-nav='pending']::after {
 */
 @utility window-pane {
   @media (min-width: 64rem) {
-    height: calc(100dvh - var(--spacing-topbar) - var(--bw));
+    /* the measured height of the bar (AppShell): it grows a little with 150% text */
+    height: calc(100dvh - var(--topbar-h, calc(var(--spacing-topbar) + var(--bw))));
     /* round 9: the frame fills the main area edge to edge (the main's own padding is pulled back) and keeps 12px around and between
        its containers, like the round-7 mockups: menu, rail, filter bar and content are separate rounded boxes */
     margin-inline: -2rem;

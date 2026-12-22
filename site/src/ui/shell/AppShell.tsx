@@ -193,7 +193,7 @@ export function AppShell({
     <div
       ref={shellRef}
       data-shell={desktop ? 'desktop' : 'phone'}
-      style={desktop ? ({ '--sbw': `${(narrow && !embedded ? 76 : width) / 16}rem`, '--topbar-h': '3.75rem' } as React.CSSProperties) : undefined}
+      style={desktop ? ({ '--sbw': `${(narrow && !embedded ? 76 : width) / 16}rem`, '--topbar-h': 'calc(var(--spacing-topbar) + var(--bw))' } as React.CSSProperties) : undefined}
       className={cn(
         'bg-bg text-t1',
         desktop ? 'grid grid-cols-[var(--sbw)_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]' : 'flex flex-col',
