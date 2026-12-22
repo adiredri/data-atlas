@@ -48,7 +48,7 @@ for (const size of VIEWPORTS) {
         // the outline in the side menu ("בשיעור הזה") is an h2 too; the part's own heading is the first other one
         const partHeading = () => page.getByRole('heading', { level: 2 }).filter({ hasNotText: 'בשיעור הזה' }).first();
         const first = await partHeading().textContent();
-        await page.getByRole('button', { name: /^לתחנה הבאה/  }).click();
+        await page.getByRole('button', { name: /^(לתחנה הבאה|הבא:)/ }).click();
         await expect(partHeading()).not.toHaveText(first ?? '');
         await expect(page.getByRole('navigation', { name: 'ניווט בין חלקי השיעור' })).toBeVisible();
         expect(await hasHorizontalScroll(page)).toBe(false);
@@ -61,7 +61,8 @@ for (const size of VIEWPORTS) {
         await page.goto('/path');
         await ready(page);
         await expect(page.getByRole('heading', { level: 1, name: 'מפת הלמידה' })).toBeVisible();
-        await expect(page.getByRole('button', { name: /^המסלול:/ })).toBeVisible();
+        // a phone (ADR 0038) makes the role the title of the page
+        await expect(page.getByRole('button', { name: size.width < 700 ? /^מפת הלמידה, מסלול/ : /^המסלול:/ })).toBeVisible();
         // desktop: the map is a rail (at 1280 it starts folded to its nodes); phone: the timeline list
         if (size.width >= 1024) await expect(page.getByRole('navigation', { name: 'מפת הלמידה' }).getByRole('button', { name: /שלב 1/ })).toBeVisible();
         else await expect(page.getByRole('list', { name: /שלבי המסלול/ }).first()).toBeVisible();
@@ -99,9 +100,13 @@ test.describe('lesson interactions', () => {
   test('beginner mode is remembered after reload', async ({ page }) => {
     await page.goto('/lesson/m05-l3');
     await ready(page);
+    // on a phone the switch is in the lesson's options sheet
+    const options = () => page.getByRole('button', { name: 'גודל טקסט ואפשרויות' }).click();
+    await options();
     await page.getByRole('radio', { name: 'מצב מתחילים' }).click();
     await page.reload();
     await ready(page);
+    await options();
     await expect(page.getByRole('radio', { name: 'מצב מתחילים' })).toBeChecked();
   });
 

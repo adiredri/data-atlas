@@ -2,14 +2,17 @@ import { useBarTitle } from '@/app/barTitle';
 import { useMemo, useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
 import { Map as MapIcon } from 'lucide-react';
-import { AppLink, Button, EmptyState, IconForward, IsoNode, PhoneNavBar, ProgressRing, SkeletonBlock, useDevice } from '@/ui';
+import { AppLink, Button, EmptyState, IconForward, IsoNode, PhoneNavBar, ProgressRing, SkeletonBlock, useDevice, usePhone } from '@/ui';
 import { Tile } from '@/ui/kit';
 import { ROLE_TRACKS } from './curriculum';
 import { content } from './content';
 import { useAsync } from './hooks';
 import { isOffPath, lessonSequence, mergeModules, orderForTrack, weightFor, type PathModule } from './order';
 import { buildColumns } from './pathMap';
+import { shortTitle } from '../sql/SqlAcademyPage';
 import { PathDesktop } from './PathDesktop';
+import { ModulePhone } from './phone/ModulePhone';
+import { PathPhone } from './phone/PathPhone';
 import { LessonList, RoleMenu, StageTimeline, visOf } from './PathMapView';
 import { progress, useProgress, type ProgressState } from './progress';
 import { ResetButton } from './ResetProgress';
@@ -36,6 +39,7 @@ export default function PathPage({ params }: { params: { module?: string } }) {
   const res = useAsync(() => content.modules(), 'modules');
   const p = useProgress();
   const device = useDevice();
+  const phone = usePhone();
   const [sp, setSp] = useSearchParams();
   const topic: Topic = (['sql', 'python', 'git'] as const).find((t) => t === sp.get('t')) ?? 'all';
   const setTopic = (t: Topic) => setSp(t === 'all' ? {} : { t }, { replace: true });
@@ -77,6 +81,13 @@ export default function PathPage({ params }: { params: { module?: string } }) {
 
   // a SQL or Python academy chapter has no page on the path map: an old or shared /path/m36 link opens its academy
   const academyChapter = params.module ? res.data.find((m) => m.id === params.module && isOffPath(m)) : undefined;
+  // on a phone an academy level is a screen of its own, and a topic of the path is that academy's page
+  if (phone && !params.module && topic !== 'all') return <Navigate to={`/${topic}`} replace />;
+  if (phone && academyChapter?.academy) {
+    // the bar has room for the level's own name, not for "אקדמיית SQL, רמה 1:" before it
+    const level = { ...academyChapter, title_he: shortTitle(academyChapter.title_he), built: true, lessons: academyChapter.lesson_index };
+    return <ModulePhone key={level.id} module={level} back={`/${academyChapter.academy}`} p={p} />;
+  }
   if (academyChapter?.academy) return <Navigate to={`/path?t=${academyChapter.academy}`} replace />;
 
   if (params.module && !modules.some((m) => m.id === params.module))
@@ -131,6 +142,23 @@ export default function PathPage({ params }: { params: { module?: string } }) {
       </div>
     </MapPanel>
   );
+
+  if (phone) {
+    if (params.module) return <ModulePhone key={selId} module={sel} stage={selColumn?.stage.he} back="/path" p={p} />;
+    return (
+      <PathPhone
+        track={track}
+        trackMap={trackMap}
+        columns={map.columns}
+        cross={map.cross}
+        nextModuleId={nextModuleId}
+        next={next?.lesson ?? null}
+        done={totalDone}
+        total={seq.length}
+        modulesBuilt={modulesBuilt}
+      />
+    );
+  }
 
   if (device === 'phone' && params.module && modules.some((m) => m.id === params.module)) {
     const done = moduleDone(sel, p);
