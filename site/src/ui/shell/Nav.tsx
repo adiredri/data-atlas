@@ -266,7 +266,7 @@ export function Sidebar({
   );
 }
 
-/** Phone bottom bar: a floating glass pill with five tabs. The current tab is a soft navy capsule. Respects the iPhone safe area. */
+/** Phone bottom bar: a floating glass pill with five tabs, `--spacing-tabbar` tall with its margin. The current tab is a soft navy capsule. Respects the iPhone safe area. */
 export function TabBar({ items, activeId, className }: { items: NavItem[]; activeId?: string; className?: string }) {
   return (
     <nav aria-label="ניווט ראשי" data-chrome="tabbar" className={cn('pointer-events-none px-3.5 pb-2 safe-pb', className)}>

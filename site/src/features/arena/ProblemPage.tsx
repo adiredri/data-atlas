@@ -643,7 +643,7 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
             {questionBody}
           </section>
           {editorSection}
-          <div className="sticky bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] z-10 -mx-1 flex gap-3 bg-bg/90 px-1 pb-3 pt-2.5 ps-14 backdrop-blur-glass">
+          <div className="sticky bottom-[calc(var(--spacing-tabbar)+var(--safe-bottom))] z-10 -mx-1 flex gap-3 bg-bg/90 px-1 pb-3 pt-2.5 backdrop-blur-glass">
             <Button
               className="flex-1"
               variant="secondary"
