@@ -18,6 +18,7 @@ A phone design of its own (ADR 0038). iPad and desktop screens do not change, ap
 
 ### Fixed
 - Without a network a signed-in person is no longer sent to the welcome page.
+- A page with a row of tabs no longer jumps back to the tabs while it is scrolled (exercises, design cases, business English).
 
 ### Changed
 - Phone: the arena has one row of search and filter; an exercise is split into question, code and result with its action at the bottom and a row of code keys; the question bank opens on topics and a question is a chat.

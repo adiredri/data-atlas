@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Tabs as T, RadioGroup as R } from 'radix-ui';
 import { cn } from './cn';
 import { useGlide } from './glide';
@@ -30,6 +30,15 @@ export function Tabs({
 }) {
   const listRef = useRef<HTMLDivElement>(null);
   const pos = useGlide(listRef, '[role=tab][data-state=active]', value);
+  // move the row itself and only when the choice changes: scrollIntoView on every render pulled the whole page back to the tabs
+  useEffect(() => {
+    const row = listRef.current;
+    const tab = row?.querySelector('[role=tab][data-state=active]')?.getBoundingClientRect();
+    if (!row || !tab) return;
+    const box = row.getBoundingClientRect();
+    if (tab.left < box.left) row.scrollLeft += tab.left - box.left;
+    else if (tab.right > box.right) row.scrollLeft += tab.right - box.right;
+  }, [value]);
   return (
     <T.Root dir="rtl" value={value} onValueChange={onValueChange} className={className}>
       <T.List
@@ -41,9 +50,6 @@ export function Tabs({
           <T.Trigger
             key={it.value}
             value={it.value}
-            ref={(el) => {
-              if (el && it.value === value) el.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
-            }}
             className={cn(
               'min-h-touch shrink-0 border-0 bg-transparent px-0 py-2 text-base font-semibold text-t2 lg:min-h-ctl',
               'motion-state transition-colors data-[state=active]:text-t1 hover:text-t1',
