@@ -37,9 +37,20 @@
   text-underline-offset: 0.2em;
   text-decoration-thickness: var(--bw);
 }
-.atlas-prose a.term {
+/* terms are many: a faint dotted line keeps the text calm, and it turns solid under the pointer or the keyboard */
+.atlas-prose a.term,
+.atlas-prose a.term-link {
   text-decoration-style: dotted;
-  text-decoration-thickness: var(--bw-strong);
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+}
+.atlas-prose a.term:hover,
+.atlas-prose a.term:focus-visible,
+.atlas-prose a.term-link:hover,
+.atlas-prose a.term-link:focus-visible {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+.atlas-prose a.term {
   cursor: help;
   font-family: var(--font-latin);
 }

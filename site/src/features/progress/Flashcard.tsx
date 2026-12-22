@@ -20,11 +20,12 @@ export function Flashcard({ card, position, total, onGrade }: { card: ReviewCard
           כרטיס {position} מתוך {total}
         </p>
       </div>
-      <h2 className="mt-2 text-center text-xl font-bold leading-snug">
+      {/* the front of a card is the question: its term card would be the answer */}
+      <h2 data-no-terms={shown ? undefined : ''} className="mt-2 text-center text-xl font-bold leading-snug">
         <IsoNode>{card.front}</IsoNode>
       </h2>
       {card.sub && (
-        <p className="text-center text-sm text-t2">
+        <p data-no-terms={shown ? undefined : ''} className="text-center text-sm text-t2">
           <IsoNode>{card.sub}</IsoNode>
         </p>
       )}

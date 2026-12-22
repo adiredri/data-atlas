@@ -28,6 +28,9 @@ import { announceCommit, navigateWithTransition, setRoutePreparer, useAnimatedNa
 
 const SITE = 'אטלס הדאטה';
 
+// the term card on hover, over every page; fetched once the browser is idle
+const TermHover = lazy(() => import('@/features/termhover/TermHover'));
+
 // the palette opens on a key or a click, so its code is fetched then (or when the pointer nears the search button)
 const loadPalette = () => import('@/ui/CommandPalette');
 const CommandPalette = lazy(() => loadPalette().then((m) => ({ default: m.CommandPalette })));
@@ -118,10 +121,14 @@ function Shell() {
   const SidebarProfile = registry.slots.sidebarProfile;
   const onMiss = useCallback((q: string) => registry.searchMissHandlers.forEach((h) => h(q)), []);
 
+  const [hoverReady, setHoverReady] = useState(false);
   // fetch the palette's code when the browser is idle, so the first "/" or click opens it at once
   useEffect(() => {
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2000));
-    idle(() => void loadPalette());
+    idle(() => {
+      void loadPalette();
+      setHoverReady(true);
+    });
   }, []);
 
   // global shortcuts: "/" and ⌘K / Ctrl+K open the palette
@@ -255,6 +262,11 @@ function Shell() {
       {paletteSeen && (
         <Suspense fallback={null}>
           <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} providers={providers} onSelect={onSelect} onMiss={onMiss} />
+        </Suspense>
+      )}
+      {hoverReady && (
+        <Suspense fallback={null}>
+          <TermHover />
         </Suspense>
       )}
       {registry.overlays.map((Overlay, i) => (

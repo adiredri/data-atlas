@@ -93,7 +93,7 @@ interface Shown {
  * touch screen opens the same card as a lesson does (the entry, its lessons, a link to the full page) instead of leaving the
  * page. The card is drawn through a portal (FloatingCard), so nothing on the page can hide it.
  */
-function usePreview(byId: Map<string, GlossaryTerm> | undefined) {
+export function usePreview(byId: Map<string, GlossaryTerm> | undefined) {
   const [shown, setShown] = useState<Shown | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -172,7 +172,7 @@ function usePreview(byId: Map<string, GlossaryTerm> | undefined) {
       </FloatingCard>
     )
   );
-  return { handlers, card };
+  return { handlers, card, hide };
 }
 
 /** Build-sanitised HTML with term links and previews. Falls back to the plain HTML until the glossary is there. */

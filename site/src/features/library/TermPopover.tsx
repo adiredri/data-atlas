@@ -37,7 +37,7 @@ export function TermPopoverBody({ id, onClose }: { id: string; onClose: () => vo
   const logo = hasLogo(t);
   const lessons = (t.lessons ?? []).slice(0, 3);
   return (
-    <div className="grid min-w-0">
+    <div className="grid min-w-0" data-term-self={t.id}>
       <header className="flex items-start gap-3 border-b border-bd p-4">
         <EntryMark term={t} icon={t.icon ? icons[t.icon] : undefined} size="md" solid />
         <div className="grid min-w-0 flex-1 gap-0.5">
