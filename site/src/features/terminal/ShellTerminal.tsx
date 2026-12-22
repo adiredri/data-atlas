@@ -119,7 +119,7 @@ export function ShellTerminal({ lab, label = 'מסוף', onReset, quick = QUICK,
                 setText(q);
                 input.current?.focus();
               }}
-              className="min-h-touch shrink-0 rounded-full border border-bd bg-s1 px-3 font-mono text-xs text-t2 hover:text-t1 focus-visible:outline-2 focus-visible:outline-pri lg:min-h-ctl-sm"
+              className="min-h-touch shrink-0 rounded-md border border-bd bg-s1 px-3 font-mono text-xs text-t2 hover:text-t1 focus-visible:outline-2 focus-visible:outline-pri lg:min-h-ctl-sm"
             >
               {q}
             </button>

@@ -59,7 +59,7 @@ export function PrPanel({ session, version }: { session: Session; version: numbe
               <span>{pr.draft && pr.state === 'open' ? 'טיוטה' : STATE_HE[pr.state]}</span>
               {pr.method && <span className="text-t2" dir="ltr">({pr.method})</span>}
               {pr.labels.map((l) => (
-                <span key={l} className="rounded-full border border-bd px-2 text-xs" dir="ltr">{l}</span>
+                <span key={l} className="rounded-sm border border-bd px-2 text-xs" dir="ltr">{l}</span>
               ))}
               {pr.auto && <span className="text-xs text-warn">מיזוג אוטומטי ({pr.auto})</span>}
             </div>
