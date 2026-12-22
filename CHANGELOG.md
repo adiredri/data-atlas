@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Everyone in the org chart has a portrait: 96 more people, generated with FLUX.2 through Runware. All of them are invented.
+
 ## [0.14.0] - 2026-12-22
 
 A phone design of its own (ADR 0038). iPad and desktop screens do not change, apart from the CEO on the organisation pages.

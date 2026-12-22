@@ -61,11 +61,13 @@
   role: company-secretary
   reports_to: doron-epstein
   bio_he: מזכירת החברה, מארגנת כל ישיבת דירקטוריון. אומרת שהחלטה שלא נכתבה היא החלטה שלא התקבלה.
+  portrait: meirav-solomon.webp
 - id: omer-halevi
   name_he: עומר הלוי
   role: chief-of-staff
   reports_to: adir
   bio_he: ראש הלשכה של המנכ״ל, קודם יועץ ניהולי. אוסף מספרים מכולם ושואל מי הבעלים של כל אחד.
+  portrait: omer-halevi.webp
 - id: sharon-ben-nun
   name_he: שרון בן־נון
   role: cso
@@ -77,111 +79,133 @@
   role: vp-strategy
   reports_to: sharon-ben-nun
   bio_he: סגנית נשיא לאסטרטגיה, מובילה צוות של ארבעה אנליסטים. בונה מודלים שאפשר לשחזר ולא רק להציג.
+  portrait: ella-kadosh.webp
 - id: yaniv-rosenthal
   name_he: יניב רוזנטל
   role: vp-corporate-development
   reports_to: sharon-ben-nun
   bio_he: סגן נשיא לפיתוח תאגידי, בעל ניסיון בעסקאות ובנקאות השקעות. תמיד מבקש לדעת מה יקרה לנתונים ביום הראשון אחרי החתימה.
+  portrait: yaniv-rosenthal.webp
 - id: galit-maman
   name_he: גלית ממן
   role: head-of-investor-relations
   reports_to: noa-shapira
   bio_he: ראשת קשרי משקיעים, עברה מדסק מחקר בבנק השקעות. קוראת כל מצגת כמו משקיעה סקפטית.
+  portrait: galit-maman.webp
 - id: roni-avital
   name_he: רוני אביטל
   role: head-of-communications
   reports_to: adir
   bio_he: ראשת התקשורת, עיתונאית בעבר. אומרת שהמשפט הראשון בהודעה צריך להיות עובדה אחת מאומתת.
+  portrait: roni-avital.webp
 - id: tahel-menashe
   name_he: תהל מנשה
   role: vp-product
   reports_to: amir-haddad
   bio_he: סגנית נשיא למוצר, שבע שנים בחברות תוכנה. מתחילה כל ישיבת תעדוף בשאלה איזה מספר ישתנה אם נבנה את זה.
+  portrait: tahel-menashe.webp
 - id: asaf-baruch
   name_he: אסף ברוך
   role: chief-innovation-officer
   reports_to: adir
   bio_he: סמנכ״ל חדשנות, ייסד בעבר סטארט־אפ. מסביר שרעיון שלא נבדק מול נתונים הוא עדיין רק רעיון.
+  portrait: asaf-baruch.webp
 - id: lilach-shimoni
   name_he: לילך שמעוני
   role: vp-design
   reports_to: amir-haddad
   bio_he: סגנית נשיא לעיצוב, מנהלת מערכת העיצוב של החברה. בודקת כל דשבורד עם משתמש לפני שמאשרת אותו.
+  portrait: lilach-shimoni.webp
 - id: idan-gabay
   name_he: עידן גבאי
   role: vp-engineering
   reports_to: tamar-goldman
   bio_he: סגן נשיא להנדסה, מנהל ארבעה צוותי פיתוח. אוהב שחרורים קטנים ותכופים ושונא הפתעות בסכימה.
+  portrait: idan-gabay.webp
 - id: yahli-kahana
   name_he: יהלי כהנא
   role: director-of-engineering
   reports_to: idan-gabay
   bio_he: מנהל הנדסה בכיר, מנהל את צוותי הליבה של מערכות העמלות. מחזיק לוח שמראה לאיזה צוות כל תלות.
+  portrait: yahli-kahana.webp
 - id: ronit-bar
   name_he: רונית בר
   role: vp-quality
   reports_to: idan-gabay
   bio_he: סגנית נשיא לאיכות, התחילה כבודקת. מאמינה שבדיקה שלא רצה אוטומטית היא בדיקה שתישכח.
+  portrait: ronit-bar.webp
 - id: ilan-saban
   name_he: אילן סבן
   role: chief-transformation-officer
   reports_to: adir
   bio_he: סמנכ״ל טרנספורמציה, הוביל שני מעברי מערכות בחברות אחרות. מתעקש שכל יוזמה תתחיל בקו בסיס כתוב.
+  portrait: ilan-saban.webp
 - id: neta-golan
   name_he: נטע גולן
   role: vp-delivery
   reports_to: ilan-saban
   bio_he: סגנית נשיא לביצוע ומסירה, מובילה את ה-PMO. מנהלת לוח אחד של כל הפרויקטים ומסמנת תלות בכל שורה.
+  portrait: neta-golan.webp
 - id: shirly-wiesel
   name_he: שירלי ויזל
   role: cmo
   reports_to: adir
   bio_he: סמנכ״לית שיווק, באה מעולם הצרכנות. אומרת שאם אי אפשר למדוד קמפיין, אפשר לפחות לנסח מה היה אמור לקרות.
+  portrait: shirly-wiesel.webp
 - id: aviram-nehemias
   name_he: אבירם נחמיאס
   role: vp-sales
   reports_to: boaz-carmeli
   bio_he: סגן נשיא למכירות, בן 20 שנה בענף. מכיר את הסוכנים בשמם, ושואל על כל מספר 'מי ממנו הרוויח?'.
+  portrait: aviram-nehemias.webp
 - id: anat-zamir
   name_he: ענת זמיר
   role: vp-customer-success
   reports_to: yuval-arad
   bio_he: סגנית נשיא להצלחת לקוחות, מנהלת את קליטת הסוכנים. מבקשת לראות את הלקוח לפני שהוא מתקשר.
+  portrait: anat-zamir.webp
 - id: yuval-arad
   name_he: יובל ארד
   role: chief-customer-officer
   reports_to: adir
   bio_he: סמנכ״ל לקוחות, בא מעולם השירות. מקשיב לשיחות מוקלטות כל שבוע ומבקש לראות את אותן תלונות במספרים.
+  portrait: yuval-arad.webp
 - id: reuven-peleg
   name_he: ראובן פלג
   role: chief-underwriting-officer
   reports_to: adir
   bio_he: מנהל חיתום ראשי, עשרים וחמש שנים בענף. רוצה שכל מודל יוכל להסביר החלטה במשפט אחד לסוכן.
+  portrait: reuven-peleg.webp
 - id: sigal-marom
   name_he: סיגל מרום
   role: chief-claims-officer
   reports_to: adir
   bio_he: מנהלת תביעות ראשית, התחילה כשמאית. אומרת שמהירות בלי הגינות היא רק עוד סוג של מחיר.
+  portrait: sigal-marom.webp
 - id: boaz-carmeli
   name_he: בועז כרמלי
   role: general-manager-business-line
   reports_to: adir
   bio_he: מנהל קו עסק רכב ורכוש. מנהל מספר אחד בתחום, ושואל בכל ישיבה אם המספר מגיע מהכספים.
+  portrait: boaz-carmeli.webp
 - id: haim-ohayon
   name_he: חיים אוחיון
   role: vp-agency-distribution
   reports_to: boaz-carmeli
   bio_he: סגן נשיא להפצה, מכיר מאות סוכנים אישית. מבקש שכל סוכן יראה את החישוב שלו בעמוד אחד.
+  portrait: haim-ohayon.webp
 - id: dafna-elbaz
   name_he: דפנה אלבז
   role: vp-customer-service
   reports_to: yuval-arad
   bio_he: סגנית נשיא לשירות לקוחות, מנהלת מוקד של 80 נציגים. קוראת כל בוקר את חמש הפניות הנפוצות ביותר.
+  portrait: dafna-elbaz.webp
 - id: orit-gross
   name_he: אורית גרוס
   role: chief-actuary
   reports_to: adir
   bio_he: אקטוארית ראשית, דוקטור לסטטיסטיקה. מבקשת תאריך לכל נתון ולא מקבלת 'עדכנו אתמול'.
+  portrait: orit-gross.webp
   dotted_to:
   - noa-shapira
 - id: moti-sagi
@@ -189,26 +213,31 @@
   role: vp-finance
   reports_to: noa-shapira
   bio_he: סגן נשיא לכספים, מנהל את הסגירה החודשית. אוהב כשפער מגיע עם שם של בעלים ותאריך.
+  portrait: moti-sagi.webp
 - id: ofir-bar-lev
   name_he: אופיר בר־לב
   role: treasurer
   reports_to: noa-shapira
   bio_he: גזבר החברה, בודק כל בוקר את התזרים לפני שמישהו אחר מגיע. שונא תשלום שיצא ולא ברור למה.
+  portrait: ofir-bar-lev.webp
 - id: giora-almog
   name_he: גיורא אלמוג
   role: chief-investment-officer
   reports_to: noa-shapira
   bio_he: מנהל ההשקעות הראשי, שנים בניהול תיקים. מבקש תמיד לדעת מה קרה לנתון שלא הגיע בבוקר.
+  portrait: giora-almog.webp
 - id: moran-haimovich
   name_he: מורן חיימוביץ
   role: head-of-pricing
   reports_to: orit-gross
   bio_he: ראשת התמחור, אקטוארית במקור. כותבת לכל שינוי מחיר פסקה על מי עלול להיפגע ממנו.
+  portrait: moran-haimovich.webp
 - id: amit-zohar
   name_he: עמית זוהר
   role: head-of-reinsurance
   reports_to: orit-gross
   bio_he: ראש ביטוח משנה, כותב כל דוח למבטחי משנה כאילו מישהו יבדוק כל שורה. כי אכן יבדוק.
+  portrait: amit-zohar.webp
   dotted_to:
   - yotam-karni
 - id: shlomi-dahan
@@ -216,46 +245,55 @@
   role: chief-procurement-officer
   reports_to: noa-shapira
   bio_he: סמנכ״ל רכש, מנהל משא ומתן קשוח ומבקש תמיד סעיף יציאה. אומר שחוזה שלא כתוב בו איך יוצאים ממנו הוא חוזה חד־כיווני.
+  portrait: shlomi-dahan.webp
 - id: vered-nagar
   name_he: ורד נגר
   role: chro
   reports_to: adir
   bio_he: סמנכ״לית משאבי אנוש, מובילה את תהליך הערכת הביצועים. אומרת שדאטה על אנשים הוא דאטה על אנשים קודם כול.
+  portrait: vered-nagar.webp
 - id: tal-maimon
   name_he: טל מימון
   role: vp-people
   reports_to: vered-nagar
   bio_he: סגנית נשיא לאנשים, מנהלת את צוות הגיוס והקליטה. אוהבת לוח אחד של כל המשרות הפתוחות.
+  portrait: tal-maimon.webp
 - id: ronen-shachar
   name_he: רונן שחר
   role: clo
   reports_to: adir
   bio_he: 'היועץ המשפטי הראשי, מומחה לרגולציה פיננסית. מבקש מכולם שאלה אחת לפני שמתחילים: איזה נתונים נוגעים בזה.'
+  portrait: ronen-shachar.webp
 - id: ilana-blum
   name_he: אילנה בלום
   role: cco
   reports_to: ronen-shachar
   bio_he: ממונת ציות ראשית, אחרי עשר שנים ברשות פיקוח. מצפה שכל דוח יעמוד בבדיקה כאילו הרגולטור כבר קורא אותו.
+  portrait: ilana-blum.webp
 - id: yotam-karni
   name_he: יותם קרני
   role: cro
   reports_to: adir
   bio_he: מנהל הסיכונים הראשי, מתמטיקאי במקור. שואל לכל מודל מה יקרה ביום שהוא טועה.
+  portrait: yotam-karni.webp
 - id: morit-shalev
   name_he: מורית שלו
   role: head-of-esg
   reports_to: yotam-karni
   bio_he: 'ראשת ה-ESG, באה מעולם הקיימות התאגידית. שואלת על כל מדד: מי יבדוק אותו בעוד שנה?'
+  portrait: morit-shalev.webp
 - id: nissim-buzaglo
   name_he: ניסים בוזגלו
   role: vp-it-infrastructure
   reports_to: tamar-goldman
   bio_he: סגן נשיא לתשתיות IT, 25 שנה בתחום. שואל על כל שינוי מה קורה אם צריך לחזור אחורה.
+  portrait: nissim-buzaglo.webp
 - id: hilit-shacham
   name_he: הילית שחם
   role: vp-enterprise-applications
   reports_to: tamar-goldman
   bio_he: סגנית נשיא למערכות ארגוניות, מובילה את שדרוג מערכת העמלות. אוספת מראש כל שדה שדאטה מסתמך עליו.
+  portrait: hilit-shacham.webp
 - id: ido-malka
   name_he: עידו מלכה
   role: head-of-data
@@ -275,11 +313,13 @@
   role: ai-solution-architect
   reports_to: ido-malka
   bio_he: מתכנן פתרונות בינה מלאכותית שאפשר באמת להפעיל בארגון, עם בקרה ופרטיות.
+  portrait: ori-segev.webp
 - id: lior-peretz
   name_he: ליאור פרץ
   role: data-product-manager
   reports_to: ido-malka
   bio_he: 'מנהל את מוצרי הדאטה כמו מוצרים: צרכנים, מדדים ומפת דרכים.'
+  portrait: lior-peretz.webp
   dotted_to:
   - amir-haddad
 - id: shani-azulay
@@ -287,6 +327,7 @@
   role: data-steward
   reports_to: ido-malka
   bio_he: אחראית על הגדרות, איכות ובעלות על הנתונים. הקול של "מה זה בעצם אומר".
+  portrait: shani-azulay.webp
 - id: matan-barak
   name_he: מתן ברק
   role: data-engineer
@@ -298,16 +339,19 @@
   role: data-engineer
   reports_to: liat-ben-david
   bio_he: מתמחה בקליטת נתונים בזמן אמת ובמקרי קצה של מקורות לא יציבים.
+  portrait: hadas-levin.webp
 - id: eitan-koren
   name_he: איתן קורן
   role: platform-engineer
   reports_to: liat-ben-david
   bio_he: 'מתחזק את פלטפורמת הנתונים: סביבות, הרשאות, עלויות ופריסות.'
+  portrait: eitan-koren.webp
 - id: noga-sasson
   name_he: נגה ששון
   role: analytics-engineer
   reports_to: liat-ben-david
   bio_he: בונה את שכבת המודלים שהאנליסטים משתמשים בה, עם הגדרות מדדים ובדיקות.
+  portrait: noga-sasson.webp
 - id: gil-nahum
   name_he: גיל נחום
   role: bi-developer
@@ -319,141 +363,169 @@
   role: data-analyst
   reports_to: lior-peretz
   bio_he: מנתחת נתונים עבור כספים ושיווק. מחפשת את הסיפור שמאחורי המספר.
+  portrait: maya-oren.webp
 - id: yonatan-rosen
   name_he: יונתן רוזן
   role: data-analyst
   reports_to: lior-peretz
   bio_he: אנליסט של צוות הסוכנויות. מכיר את הנתונים טוב יותר מרוב הצוות.
+  portrait: yonatan-rosen.webp
 - id: dana-mizrahi
   name_he: דנה מזרחי
   role: data-scientist
   reports_to: ori-segev
   bio_he: בונה מודלים לחיזוי נטישה וסיכון. בודקת תמיד אם המודל באמת עוזר למישהו.
+  portrait: dana-mizrahi.webp
 - id: shai-cohen
   name_he: שי כהן
   role: ml-engineer
   reports_to: ori-segev
   bio_he: מעביר מודלים מהמחברת לייצור, עם ניטור ושחזור.
+  portrait: shai-cohen.webp
 - id: rotem-ashkenazi
   name_he: רותם אשכנזי
   role: fpa
   reports_to: noa-shapira
   bio_he: בונה תחזיות ותקציבים. אוהבת כשמגדירים לה מדד לפני שמבקשים ממנה תחזית.
+  portrait: rotem-ashkenazi.webp
 - id: avi-tal
   name_he: אבי טל
   role: controller
   reports_to: moti-sagi
   bio_he: אחראי על סגירת החודש והדוחות הכספיים. סבלנות גדולה להתאמות.
+  portrait: avi-tal.webp
 - id: keren-hazan
   name_he: קרן חזן
   role: commissions-accountant
   reports_to: avi-tal
   bio_he: מחשבת ומאשרת עמלות סוכנים. הלקוחה הראשונה של דוח ההתאמות.
+  portrait: keren-hazan.webp
 - id: nir-ben-ami
   name_he: ניר בן־עמי
   role: procurement
   reports_to: shlomi-dahan
   bio_he: מנהל הצעות מחיר וחוזי ספקים. מבקש תמיד לראות חלופה.
+  portrait: nir-ben-ami.webp
 - id: tali-regev
   name_he: טלי רגב
   role: finops
   reports_to: noa-shapira
   bio_he: עוקבת אחרי עלויות הענן ומתייגת כל משאב. מקבלת מכתבי אהבה מהכספים.
+  portrait: tali-regev.webp
 - id: alon-dagan
   name_he: אלון דגן
   role: pmo
   reports_to: neta-golan
   bio_he: מנהל את משרד הפרויקטים. רואה את כל התלויות בין הצוותים.
+  portrait: alon-dagan.webp
 - id: orly-sharabi
   name_he: אורלי שרעבי
   role: program-manager
   reports_to: alon-dagan
   bio_he: מובילה תכנית שכוללת כמה פרויקטים. חיה בין לוחות זמנים ותלויות.
+  portrait: orly-sharabi.webp
 - id: tomer-fisher
   name_he: תומר פישר
   role: project-manager
   reports_to: orly-sharabi
   bio_he: מנהל את פרויקט המעבר לפלטפורמה החדשה. כותב דוח סטטוס שבועי של חמש שורות.
+  portrait: tomer-fisher.webp
 - id: einav-lahav
   name_he: עינב להב
   role: scrum-master
   reports_to: orly-sharabi
   bio_he: מלווה את צוותי הפיתוח והדאטה בספרינטים וברטרוספקטיבות.
+  portrait: einav-lahav.webp
 - id: moshe-biton
   name_he: משה ביטון
   role: agency-manager
   reports_to: haim-ohayon
   bio_he: מנהל את רשת הסוכנויות. הלקוח הנלהב ביותר של דוח הדירוג.
+  portrait: moshe-biton.webp
 - id: sivan-amar
   name_he: סיוון עמר
   role: account-executive
   reports_to: aviram-nehemias
   bio_he: מנהלת קשר עם סוכנויות גדולות ומקבלת מהן שאלות על עמלות.
+  portrait: sivan-amar.webp
 - id: yarden-mor
   name_he: ירדן מור
   role: customer-success
   reports_to: anat-zamir
   bio_he: דואגת לכך שסוכנים יצליחו להשתמש במערכות ולהבין את הדוחות.
+  portrait: yarden-mor.webp
 - id: hila-friedman
   name_he: הילה פרידמן
   role: support-agent
   reports_to: dafna-elbaz
   bio_he: עונה לפניות סוכנים. מזהה ראשונה כשמשהו בנתונים נראה מוזר.
+  portrait: hila-friedman.webp
 - id: oren-sabag
   name_he: אורן סבג
   role: marketing-manager
   reports_to: shirly-wiesel
   bio_he: מנהל קמפיינים לאיתור סוכנים חדשים ומודד כל אחד מהם.
+  portrait: oren-sabag.webp
 - id: nadav-eshel
   name_he: נדב אשל
   role: engineering-manager
   reports_to: yahli-kahana
   bio_he: מנהל את צוותי הפיתוח. מגן על זמן הצוות מפני בקשות פתאומיות.
+  portrait: nadav-eshel.webp
 - id: reut-alfasi
   name_he: רעות אלפסי
   role: tech-lead
   reports_to: nadav-eshel
   bio_he: המובילה הטכנית של מערכת העמלות. סוקרת קוד ומפרסמת שינויי סכמה מראש.
+  portrait: reut-alfasi.webp
 - id: omri-kaplan
   name_he: עומרי קפלן
   role: backend-engineer
   reports_to: reut-alfasi
   bio_he: בונה את שירותי העמלות שמייצרים את הנתונים שאנחנו קולטים.
+  portrait: omri-kaplan.webp
 - id: lihi-peled
   name_he: ליהי פלד
   role: backend-engineer
   reports_to: reut-alfasi
   bio_he: אחראית על ממשקי ה-API של מערכת הפוליסות.
+  portrait: lihi-peled.webp
 - id: barak-yosef
   name_he: ברק יוסף
   role: frontend-engineer
   reports_to: reut-alfasi
   bio_he: בונה את ממשק הסוכנים. רגיש לכל עמודה שנעלמה מהמסך.
+  portrait: barak-yosef.webp
 - id: gali-tzur
   name_he: גלי צור
   role: qa-engineer
   reports_to: reut-alfasi
   bio_he: בודקת את המערכות לפני שחרור. מכירה היטב את מקרי הקצה.
+  portrait: gali-tzur.webp
 - id: daniel-ofer
   name_he: דניאל עופר
   role: devops-sre
   reports_to: tamar-goldman
   bio_he: אחראי על זמינות, התראות ותורנות. כותב runbook לכל תקלה שחזרה פעמיים.
+  portrait: daniel-ofer.webp
 - id: hagit-nissim
   name_he: חגית ניסים
   role: it-manager
   reports_to: nissim-buzaglo
   bio_he: מנהלת את תשתיות המשרד והגישה של העובדים.
+  portrait: hagit-nissim.webp
 - id: sagi-amsalem
   name_he: שגיא אמסלם
   role: helpdesk
   reports_to: hagit-nissim
   bio_he: הקו הראשון לבקשות גישה וסיסמאות. מכיר את תהליך ההרשאות מבפנים.
+  portrait: sagi-amsalem.webp
 - id: adi-vaknin
   name_he: עדי וקנין
   role: security-engineer
   reports_to: yael-dayan
   bio_he: מטמיע בקרות אבטחה בצינורות ובענן. בודק ערכים שנשמרים בטקסט גלוי.
+  portrait: adi-vaknin.webp
   dotted_to:
   - nadav-eshel
 - id: itay-shalom
@@ -461,46 +533,55 @@
   role: infosec-analyst
   reports_to: yael-dayan
   bio_he: עוקב אחרי התראות אבטחה ובודק גישות חריגות לנתונים.
+  portrait: itay-shalom.webp
 - id: michal-ron
   name_he: מיכל רון
   role: product-manager
   reports_to: tahel-menashe
   bio_he: מנהלת את מוצר הסוכנים. מקבלת דרישות מכל כיוון ומחליטה מה קודם.
+  portrait: michal-ron.webp
 - id: elad-dror
   name_he: אלעד דרור
   role: product-designer
   reports_to: lilach-shimoni
   bio_he: מעצב את חוויית הסוכן. מבקש לראות איך אנשים באמת משתמשים בדוח.
+  portrait: elad-dror.webp
 - id: shir-amit
   name_he: שיר עמית
   role: ux-researcher
   reports_to: lilach-shimoni
   bio_he: מראיינת משתמשים ומגלה מה הם באמת צריכים, לא רק מה הם מבקשים.
+  portrait: shir-amit.webp
 - id: yuval-navon
   name_he: יובל נבון
   role: business-analyst
   reports_to: tahel-menashe
   bio_he: כותב אפיונים ומגדיר דרישות. הגשר בין השטח לצוות הדאטה.
+  portrait: yuval-navon.webp
 - id: shira-alon
   name_he: שירה אלון
   role: legal-counsel
   reports_to: ronen-shachar
   bio_he: היועצת המשפטית. קוראת חוזים ורגולציה, ושואלת מה קורה אם מישהו יתלונן.
+  portrait: shira-alon.webp
 - id: hen-avital
   name_he: חן אביטל
   role: dpo
   reports_to: shira-alon
   bio_he: ממונת הגנת הפרטיות. מאשרת מי רשאי לראות איזה מידע אישי.
+  portrait: hen-avital.webp
 - id: liron-shamir
   name_he: לירון שמיר
   role: compliance-officer
   reports_to: ilana-blum
   bio_he: אחראית לעמידה בדרישות הרגולטור והדיווח אליו.
+  portrait: liron-shamir.webp
 - id: yoram-eliyahu
   name_he: יורם אליהו
   role: internal-audit
   reports_to: adir
   bio_he: מבקר פנים. בודק שהבקרות אכן פועלות ולא רק כתובות.
+  portrait: yoram-eliyahu.webp
   dotted_to:
   - amos-rabinovich
 - id: hila-peretz
@@ -508,16 +589,19 @@
   role: hr-talent
   reports_to: vered-nagar
   bio_he: מגייסת ומלווה את הצוותים. שואלת תמיד איך נראה תפקיד הדאטה בעוד שנה.
+  portrait: hila-peretz.webp
 - id: anat-saban
   name_he: ענת סבן
   role: bi-project-manager
   reports_to: alon-dagan
   bio_he: מנהלת פרויקטי BI. לא מתחילה לבנות דשבורד לפני שהכספים חתמו על הגדרת המדד.
+  portrait: anat-saban.webp
 - id: nitzan-horowitz
   name_he: ניצן הורוביץ
   role: ai-product-manager
   reports_to: amir-haddad
   bio_he: מנהל מוצר AI. שואל תמיד מה עלות טעות של המודל, ורק אחר כך כמה הוא מדויק.
+  portrait: nitzan-horowitz.webp
   dotted_to:
   - ido-malka
 - id: asaf-greenberg
@@ -525,11 +609,13 @@
   role: technical-project-manager
   reports_to: alon-dagan
   bio_he: מנהל פרויקטים טכנולוגיים. מחזיק מפת תלויות על הקיר ומעדכן אותה לפני כל ישיבה.
+  portrait: asaf-greenberg.webp
 - id: mor-stern
   name_he: מור שטרן
   role: technical-program-manager
   reports_to: tamar-goldman
   bio_he: מובילה תכניות שחוצות הנדסה ודאטה. מסבירה למנהלים למה עיכוב אחד בצד אחד מזיז את כל התכנית.
+  portrait: mor-stern.webp
   dotted_to:
   - ido-malka
 - id: ran-kadosh
@@ -537,6 +623,7 @@
   role: technical-product-manager
   reports_to: amir-haddad
   bio_he: מנהל מוצר טכנולוגי. הלקוחות שלו הם מפתחים וצוותים פנימיים, והוא מודד אימוץ של ה-API.
+  portrait: ran-kadosh.webp
   dotted_to:
   - tamar-goldman
 - id: inbar-zamir
@@ -544,16 +631,19 @@
   role: release-manager
   reports_to: tamar-goldman
   bio_he: מנהלת השחרורים. מחזיקה לוח שחרורים אחד ולא מרשה עלייה בלי תוכנית חזרה.
+  portrait: inbar-zamir.webp
 - id: doron-avni
   name_he: דורון אבני
   role: delivery-manager
   reports_to: alon-dagan
   bio_he: מנהל המסירה. מסתכל על זרימה של כמה צוותים לאורך חודשים ולא על פרויקט בודד.
+  portrait: doron-avni.webp
 - id: inbal-rosenberg
   name_he: ענבל רוזנברג
   role: head-of-ai
   reports_to: adir
   bio_he: ראש תחום ה-AI. בונה יכולת בצוות ומחליטה איזה שימוש בכלל לא כדאי להתחיל.
+  portrait: inbal-rosenberg.webp
   dotted_to:
   - ido-malka
 - id: gal-erez
@@ -561,6 +651,7 @@
   role: head-of-data-and-ai
   reports_to: adir
   bio_he: ראש דאטה ו-AI. מופיע כאן כדי להראות איך הארגון נראה כשהדאטה וה-AI גדלים יחד תחת הנהלה אחת.
+  portrait: gal-erez.webp
   dotted_to:
   - ido-malka
 - id: eilat-baranes
@@ -568,11 +659,13 @@
   role: caio
   reports_to: adir
   bio_he: מנהלת ה-AI הראשית. קובעת מדיניות שימוש לכל הארגון ומוודאת שיש בעלים לכל מודל.
+  portrait: eilat-baranes.webp
 - id: michael-zohar
   name_he: מיכאל זוהר
   role: cio
   reports_to: adir
   bio_he: סמנכ"ל מערכות מידע. אחראי על מערכות הליבה, על ציוד העובדים ועל כך שהן ירוצו גם ביום שני בבוקר.
+  portrait: michael-zohar.webp
   dotted_to:
   - tamar-goldman
 - id: roi-shimoni
@@ -580,6 +673,7 @@
   role: chief-data-officer
   reports_to: adir
   bio_he: מנהל הנתונים הראשי. אחראי על הנתונים כנכס ברמת ההנהלה, מול רגולטור ומבקרים.
+  portrait: roi-shimoni.webp
   dotted_to:
   - ido-malka
 - id: yahav-segal
@@ -587,10 +681,12 @@
   role: cloud-engineer
   reports_to: daniel-ofer
   bio_he: מהנדס ענן. כל שינוי תשתית אצלו עובר pull request, גם כשהכול בוער.
+  portrait: yahav-segal.webp
 - id: naama-bar-lev
   name_he: נעמה בר־לב
   role: cloud-architect
   reports_to: tamar-goldman
   bio_he: ארכיטקטית ענן. כותבת ADR לכל החלטה על רשת וחשבונות, ושואלת כמה זה יעלה בעוד שנה.
+  portrait: naama-bar-lev.webp
   dotted_to:
   - liat-ben-david
