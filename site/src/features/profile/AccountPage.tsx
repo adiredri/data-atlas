@@ -55,7 +55,7 @@ const PHONE_NAV = [...PROFILE_SECTIONS, ...ACCOUNT_SECTIONS];
 /** One section: an anchor the side menu scrolls to and follows (scroll-spy), around a card. */
 function Section({ id, title, icon: Icon, info, children }: { id: string; title: string; icon: LucideIcon; info?: ReactNode; children: ReactNode }) {
   return (
-    <div id={id} data-spy={id} className="scroll-mt-4">
+    <div id={id} data-spy={id} className="scroll-mt-4 max-lg:scroll-mt-32">
       <Panel title={title} icon={<Icon />} info={info}>
         {children}
       </Panel>
@@ -66,7 +66,7 @@ function Section({ id, title, icon: Icon, info, children }: { id: string; title:
 /** A small caption that starts a group of sections ("הפרופיל שלי", "חשבון והגדרות"). */
 function GroupLabel({ id, children, hidden = false }: { id: string; children: string; hidden?: boolean }) {
   return (
-    <h2 id={id} data-spy={id} className={cn('m-0 scroll-mt-4 px-1 pt-2 text-sm font-semibold text-t2', hidden && 'sr-only')}>
+    <h2 id={id} data-spy={id} className={cn('m-0 scroll-mt-4 max-lg:scroll-mt-32 px-1 pt-2 text-sm font-semibold text-t2', hidden && 'sr-only')}>
       {children}
     </h2>
   );
@@ -306,7 +306,7 @@ export default function AccountPage() {
   if ((summary?.points_total ?? 0) >= 1000) badges.push('אלף נקודות');
 
   const overview = (
-    <div id="overview" data-spy="overview" className="scroll-mt-4">
+    <div id="overview" data-spy="overview" className="scroll-mt-4 max-lg:scroll-mt-32">
       <Panel bodyClassName="p-4">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 max-sm:justify-center max-sm:text-center">
           <EditablePhoto userId={userId} preset={preset} path={profile?.avatar_path} />

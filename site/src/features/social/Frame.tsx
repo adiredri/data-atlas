@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Flag, Goal, MessageCircle, Newspaper, Swords, Trophy, UserRound, Users } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, Page, PhoneNavBar, SkeletonBlock, cn, useDevice, type NavTone as Tone } from '@/ui';
+import { AppLink, Button, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, SkeletonBlock, cn, useDevice, type NavTone as Tone } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { RailPane } from '@/ui/ListRail';
 import { useAuth } from '@/platform/auth/store';
@@ -165,8 +165,8 @@ export function PersonLine({ person, trailing, presence, percent, avatarSize = '
           <IsoNode>{displayName(person)}</IsoNode>
         </b>
         {person && (
-          <span dir="ltr" className="truncate text-start text-xs text-t2">
-            @{person.username}
+          <span className="truncate text-xs text-t2">
+            <Ltr>@{person.username}</Ltr>
           </span>
         )}
         {percent !== undefined && <span className="text-xs text-t2">{percent}% מהמסלול{presence === 'online' ? ' · פעיל עכשיו' : ''}</span>}
