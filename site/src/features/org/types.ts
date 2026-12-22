@@ -49,6 +49,8 @@ export interface Person {
   dotted_to?: string[];
   bio_he: string;
   portrait?: string;
+  /** set at run time, never in the content: the signed-in member's uploaded photo, on the learner's card */
+  photo?: string;
   learner?: boolean;
 }
 

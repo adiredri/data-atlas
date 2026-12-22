@@ -12,6 +12,7 @@ A phone design of its own (ADR 0038). iPad and desktop screens do not change.
 - Phone: search fills the screen, with a cancel button and the last searches of this device.
 
 ### Changed
+- Organisation pages, on every screen size: the CEO is the signed-in member, with their name and uploaded photo (initials without a photo, "אורח" for a guest).
 - Phone: smaller text and controls, a tab answers the tap at once, and the tab pages stay open with their scroll position and filters.
 
 ## [0.13.0] - 2026-12-22
