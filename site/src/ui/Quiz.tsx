@@ -46,7 +46,8 @@ export function QuizOption({
   }, [state]);
   const s = STATE[state];
   return (
-    <div className="grid gap-1.5">
+    // no term cards on an answer that has not been judged yet: a definition could give it away
+    <div className="grid gap-1.5" data-no-terms={state === 'idle' || state === 'selected' ? '' : undefined}>
       <button
         ref={ref}
         type="button"

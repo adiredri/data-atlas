@@ -20,7 +20,7 @@ const memory = (): KV & { data: Map<string, string> } => {
   const data = new Map<string, string>();
   return { data, getItem: (k) => data.get(k) ?? null, setItem: (k, v) => void data.set(k, v), removeItem: (k) => void data.delete(k) };
 };
-const all: Prefs = { theme: 'dark', textScale: 130, spacing: 'wide', font: 'system', contrast: 'high', motion: 'reduce', links: 'strong', reading: true, colorblind: true };
+const all: Prefs = { theme: 'dark', textScale: 130, spacing: 'wide', font: 'system', contrast: 'high', motion: 'reduce', links: 'strong', reading: true, colorblind: true, termHover: false };
 
 describe('sanitizePrefs', () => {
   it('turns anything unusable into the defaults and drops unknown keys', () => {
