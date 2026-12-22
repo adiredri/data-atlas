@@ -36,19 +36,22 @@ export function HistoryBody({ d, status }: { d: HubData; status: string }) {
                 </Chip>
               }
             >
-              <div className="grid gap-1.5">
+              <div className="grid grid-cols-1 gap-1.5">
                 <p className="m-0 max-w-prose text-sm text-t2">
                   <IsoNode>{p.summary}</IsoNode>
                 </p>
                 {prs.map((h) => (
                   <details key={h.pr} className="group rounded-md border border-bd bg-s1 open:bg-fill-2/40">
                     <summary className="flex min-h-ctl cursor-pointer list-none items-center gap-3 px-3 py-1.5 [&::-webkit-details-marker]:hidden">
-                      <span className="w-24 shrink-0 whitespace-nowrap text-sm text-t2 tabular-nums" dir="ltr">
+                      <span className="w-24 shrink-0 whitespace-nowrap text-sm text-t2 tabular-nums max-sm:hidden" dir="ltr">
                         {h.date}
                       </span>
                       <NavTile tone="blue" className="size-7 rounded-sm [&_svg]:size-4"><GitPullRequest /></NavTile>
                       <b className="min-w-0 flex-1 text-sm">
                         <IsoNode>{h.title}</IsoNode>
+                        <span className="block text-xs font-normal text-t2 tabular-nums sm:hidden">
+                          <Ltr>{h.date}</Ltr>
+                        </span>
                       </b>
                       <Chip><Ltr>PR #{h.pr}</Ltr></Chip>
                       <ChevronLeft aria-hidden="true" className="size-4 shrink-0 text-t3 transition-transform group-open:-rotate-90" />
