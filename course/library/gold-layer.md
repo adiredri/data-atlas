@@ -25,4 +25,4 @@ WHERE pay_period = '2026-11';
 
 ## איפה זה בפרויקט
 
-`src/commissions_pipeline/aggregations/` הוא Gold: `agent_commission_summary.py`, `chargeback_exposure.py`, `payment_run_summary.py` ועוד. `jobs/gold_job.py` מריץ אותן, ו-`sql/dashboard/` מציג אותן.
+`src/commissions_pipeline/aggregations/` הוא Gold: `agent_commission_summary.py`, `chargeback_exposure.py`, `payment_run_summary.py` ועוד. `run_gold.py` מריץ אותן, ו-`sql/dashboard/` מציג אותן.

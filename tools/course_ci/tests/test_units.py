@@ -88,7 +88,7 @@ def test_renderer_term_links_ref_links_and_callouts():
     )
     assert 'href="/term/scd2"' in out and 'data-term="scd2"' in out
     lock = read_lock()  # a platform file links into the platform repo at the pinned commit
-    assert f"{lock['repo']}/blob/{lock['sha']}/src/commissions_pipeline/utils/delta_helpers.py#L110" in out
+    assert f"{lock['repo']}/blob/{lock['sha']}/src/commissions_pipeline/utils/delta_helpers.py#L112" in out
     assert 'class="callout callout-trap"' in out
     assert ctx.problems == []
 
@@ -101,8 +101,8 @@ def test_renderer_does_not_expand_terms_inside_code():
 # ---------------------------------------------------------------- code ref resolver
 def test_resolve_python_symbols():
     p = "src/commissions_pipeline/utils/delta_helpers.py"
-    assert resolve(REPO_ROOT, p, "scd2_merge").line == 110
-    assert resolve(REPO_ROOT, p, "scd2_merge._as_current").line > 110  # nested function
+    assert resolve(REPO_ROOT, p, "scd2_merge").line == 112
+    assert resolve(REPO_ROOT, p, "scd2_merge._as_current").line > 112  # nested function
     with pytest.raises(RefError):
         resolve(REPO_ROOT, p, "scd2_merge.nope")
 

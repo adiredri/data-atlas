@@ -1,0 +1,181 @@
+# The names that exist only on the learner computer, and the guided walks. Format: README.md in this folder.
+local:
+- name: .venv
+  text: 'הסביבה הווירטואלית של `Python`: הספריות שהותקנו לפרויקט. כל אחד בונה אצלו עם `python -m venv .venv`.'
+- name: data
+  text: קבצי הנתונים שהסימולטור והצינור יוצרים בהרצה מקומית. ב-`Git` נשמרות רק התיקיות הריקות, בעזרת `.gitkeep`.
+- name: __pycache__
+  text: קבצים מהודרים ש-`Python` יוצר לבד כדי לטעון מהר יותר. אפשר למחוק בלי חשש.
+- name: spark-warehouse
+  text: תיקיית עבודה ש-`Spark` יוצר בהרצה מקומית.
+- name: .pytest_cache
+  text: זיכרון של `pytest` בין הרצות, למשל אילו בדיקות נכשלו. אפשר למחוק.
+- name: .ruff_cache
+  text: זיכרון של `ruff` כדי לבדוק רק קבצים שהשתנו. אפשר למחוק.
+- name: .databricks
+  text: מצב מקומי של `Databricks CLI` אחרי פריסה מהמחשב. לא נשמר ב-`Git`.
+trails:
+- id: commission
+  title: 'מסלול העמלה: ממכירה ועד המספר שהאנליסט רואה'
+  stations:
+  - title: יצירה
+    path: src/commissions_pipeline/ingestion/generate_synthetic_data.py
+    match:
+    - def gen_policies_and_transactions
+    - def gen_commission_plans
+    text: 'כאן נולדת העמלה: פוליסה נמכרת, ולפי תוכנית העמלה של המוצר והדרגה של הסוכן נוצרת תנועה עם `commission_amount`.'
+    io:
+    - name: commission_plans
+      text: האחוז לפי מוצר ודרגה
+    - name: commission_transactions.csv
+      text: קובץ גולמי
+    why: כל התחנות הבאות רק מעבדות את הסכום הזה, ולכן חשוב לדעת מאיפה הוא בא.
+    question:
+      q: מה קובע כמה עמלה מגיעה על פוליסה?
+      a: הפרמיה כפול האחוז של התוכנית, לפי המוצר, דרגת הסוכן וסוג העסקה בתאריך שלה.
+  - title: קליטה
+    path: src/commissions_pipeline/ingestion/bronze_ingest.py
+    match:
+    - def ingest_incremental_table
+    - seen = _already_ingested
+    text: הקובץ נקלט ל-`Bronze` כטקסט, עם שם הקובץ וזמן הקליטה, ורק אם עוד לא נקלט.
+    io:
+    - name: commission_transactions.csv
+      text: קובץ גולמי
+    - name: bronze.commission_transactions
+      text: עותק נאמן
+    why: אם החישוב יתגלה כשגוי, בונים מחדש מכאן בלי לבקש שוב מהמקור.
+    question:
+      q: איך יודעים מאיזה קובץ הגיעה שורה?
+      a: מהעמודה `_source_file` שנוספת בקליטה.
+  - title: ניקוי והסגר
+    path: src/commissions_pipeline/transformations/fact_commission_transactions.py
+    match:
+    - def _is_quarantined
+    - return df.filter(~_is_quarantined()), df.filter(_is_quarantined())
+    text: הטקסט הופך למספרים ולתאריכים. סכום אפס או שלילי עובר להסגר, ונגזרת `pay_period`.
+    io:
+    - name: bronze.commission_transactions
+      text: טקסט
+    - name: silver.fact_commission_transactions
+      text: תנועות תקינות
+      here: true
+    - name: quarantine
+      text: שורות לבדיקה
+    why: מה שעובר מכאן משפיע על תשלום אמיתי.
+    question:
+      q: למה לא לזרוק שורה עם סכום שלילי?
+      a: כי כסף היה נעלם בלי עקבות. בהסגר אפשר לבדוק עם המקור.
+  - title: סיכום
+    path: src/commissions_pipeline/aggregations/agent_commission_summary.py
+    match:
+    - how="full_outer"
+    - summary = summary.withColumn("net_commission"
+    text: 'לכל סוכן ותקופה: עמלות לפי סוג, ועוד ההחזרים (מספר שלילי). התוצאה היא `net_commission`.'
+    io:
+    - name: fact_commission_transactions
+      text: עמלות
+    - name: fact_chargebacks
+      text: החזרים
+    - name: gold.agent_commission_summary
+      text: כמה מגיע
+      here: true
+    why: זה המספר שמשווים בהמשך לתשלום בפועל.
+    question:
+      q: סוכן בלי מכירות החודש אבל עם החזר. מה יופיע?
+      a: שורה עם ברוטו אפס ונטו שלילי, בזכות `full outer join`.
+  - title: תצוגה מאובטחת
+    path: src/commissions_pipeline/governance/policies.py
+    match:
+    - '"agent_commission_summary": {"agent_name": "name"}'
+    - def secure_view_sql
+    text: 'האנליסט לא קורא את הטבלה ישירות אלא תצוגה: שם הסוכן ממוסך למי שלא מורשה, והשורות מסוננות לפי סוכנות.'
+    io:
+    - name: gold.agent_commission_summary
+      text: הטבלה
+    - name: gold_agent_commission_summary
+      text: תצוגה לצרכנים
+      here: true
+    why: אותו מספר נכון לכולם, אבל לא כל אחד רואה של מי הוא.
+    question:
+      q: למה למסך את `agent_name` ב-`Gold` אם כבר מיסכנו שם ומשפחה?
+      a: כי הוא נגזר מהם. מידע אישי עובר הלאה לעמודות מחושבות.
+- id: payment
+  title: לעקוב אחרי תשלום אחד
+  stations:
+  - title: יצירה
+    path: src/commissions_pipeline/ingestion/generate_synthetic_data.py
+    match:
+    - def gen_payments
+    - '"payment_id": _pay_id(i)'
+    text: 'כאן נולד התשלום: הסימולטור מחקה את מערכת הכספים וכותב שורה עם `payment_id` וסכום `net_payment_amount`.'
+    io:
+    - name: commission transactions
+      text: מה שמגיע לסוכן
+    - name: payments.csv
+      text: קובץ גולמי
+    why: הסימולטור משלם רק על מה שהגיע עד יום התשלום, ולכן בהמשך יופיעו פערים אמיתיים להסביר.
+    question:
+      q: למה כדאי לייצר בכוונה נתונים עם תקלות?
+      a: כדי לבדוק שהצינור תופס אותן. בלי תקלות אי אפשר לדעת שהבדיקות עובדות.
+  - title: קליטה
+    path: src/commissions_pipeline/ingestion/bronze_ingest.py
+    match:
+    - def ingest_incremental_table
+    - seen = _already_ingested
+    text: 'הקובץ נקלט לשכבת `Bronze` כמו שהוא: כל העמודות כטקסט, ועוד `_ingested_at` ו-`_source_file`.'
+    io:
+    - name: payments.csv
+      text: קובץ גולמי
+    - name: bronze.payments
+      text: טקסט, עם שם הקובץ וזמן הקליטה
+    why: אם תתגלה טעות בניקוי, אפשר לבנות את `Silver` מחדש מ-`Bronze` בלי לבקש שוב מהמקור.
+    question:
+      q: מה קורה אם מריצים את הקליטה פעמיים על אותם קבצים?
+      a: כלום. יומן הקליטה זוכר אילו קבצים כבר נקלטו ומדלג עליהם. לזה קוראים אידמפוטנטיות.
+  - title: ניקוי
+    path: src/commissions_pipeline/transformations/fact_payments.py
+    match:
+    - read_new_bronze(spark
+    - return conform_and_dedup
+    text: התשלום יוצא מ-`Bronze` כטקסט. כאן `net_payment_amount` הופך למספר, `payment_date` לתאריך, וכפילויות יורדות.
+    io:
+    - name: bronze.payments
+      text: טקסט, אולי יותר משורה לתשלום
+    - name: silver.fact_payments
+      text: טיפוסים נכונים, שורה אחת לתשלום
+      here: true
+    why: אם תשלום מופיע פעמיים, ההשוואה בתחנה הבאה תדווח על פער שלא קיים.
+    question:
+      q: איך תדעו שתשלום נעלם בדרך בין שתי התחנות?
+      a: 'משווים ספירות וסכומים: כמה `payment_id` שונים יש ב-`Bronze` וכמה שורות יש ב-`Silver`.'
+  - title: השוואה
+    path: src/commissions_pipeline/aggregations/reconciliation_report.py
+    match:
+    - how="full_outer"
+    - BREAK_TOLERANCE, "BREAK"
+    text: מה ששולם מושווה למה שהמנוע חישב, לכל סוכן ותקופה. פער של יותר מדולר שאין לו הסבר מסומן `BREAK`.
+    io:
+    - name: gold.agent_commission_summary
+      text: כמה מגיע
+    - name: gold.reconciliation_report
+      text: הפער והסטטוס
+      here: true
+    why: זו הבקרה שתופסת טעות לפני שהסוכן מגלה אותה.
+    question:
+      q: למה `full_outer` ולא `inner`?
+      a: כי צריך לראות גם תשלום בלי חישוב וגם חישוב בלי תשלום. `inner` היה מוחק בדיוק את התקלות.
+  - title: דשבורד
+    path: sql/dashboard/02_reconciliation.sql
+    match:
+    - WHERE reconciliation_status IN
+    text: 'השאילתות שמציגות את התוצאה: כמה תקופות בכל סטטוס, ועשרים הפערים הגדולים שלא הוסברו.'
+    io:
+    - name: gold_reconciliation_report
+      text: תצוגה לצרכנים
+      here: true
+    why: כאן אדם מחליט מה לעשות עם כל פער.
+    question:
+      q: מה הייתם מוסיפים כדי שלא יצטרכו להסתכל כל יום?
+      a: התראה אוטומטית כשמספר ה-`BREAK` או הסכום שלהם עובר סף.
+require_all: true

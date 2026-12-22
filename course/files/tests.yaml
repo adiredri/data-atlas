@@ -1,0 +1,247 @@
+# Hebrew explanations for the project file explorer (tests). Format: README.md in this folder.
+entries:
+  tests:
+    summary: בדיקות אוטומטיות
+    name: '`tests`: בדיקות.'
+    what: הגדרות משותפות ובדיקות יחידה.
+    place:
+      text: רצות ב-`CI` לפני כל מיזוג, ומקומית.
+    without: כל שינוי היה נבדק רק בייצור.
+    question:
+      q: מה בודקים בצינור נתונים?
+      a: לוגיקה (יחידה), זרימה מלאה (קצה לקצה), חוזים, ואת הנתונים עצמם בזמן ריצה.
+    links:
+    - to: /term/unit-test
+      label: Unit Test
+  tests/__init__.py:
+    summary: מסמן את תיקיית הבדיקות כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: רק הסבר.
+    place:
+      text: מאפשר ל-`pytest` לטעון את הבדיקות בשמות ייחודיים.
+    without: שני קובצי בדיקה בשם זהה היו מתנגשים.
+    question:
+      q: איך `pytest` מוצא בדיקות?
+      a: קבצים בשם `test_*.py` ופונקציות בשם `test_*`.
+  tests/conftest.py:
+    summary: משאבים משותפים לבדיקות
+    name: '`conftest`: קובץ ההגדרות ש-`pytest` טוען אוטומטית.'
+    what: '`fixture` של `SparkSession` אחד לכל הריצה.'
+    place:
+      text: כל בדיקה שצריכה `Spark` מקבלת אותו.
+    without: כל בדיקה הייתה מפעילה `Spark` מחדש, והריצה הייתה ארוכה פי כמה.
+    question:
+      q: מה זה `fixture`?
+      a: משאב ש-`pytest` מכין ומזריק לבדיקה, ומנקה אחריה.
+  tests/unit:
+    summary: בדיקות יחידה
+    name: '`unit`: יחידה, חלק קטן שנבדק לבד.'
+    what: קובץ לכל נושא, כולל בדיקות קצה לקצה על נתונים קטנים.
+    place:
+      text: המשימה `test` ב-`CI`, עם כיסוי של 80% לפחות.
+    without: רגרסיות היו חוזרות.
+    question:
+      q: מה זה כיסוי בדיקות, ומה הוא לא מוכיח?
+      a: אחוז השורות שרצו בבדיקה. הוא לא מוכיח שהתוצאות נבדקו נכון.
+  tests/unit/__init__.py:
+    summary: מסמן את התיקייה כחבילה
+    name: '`__init__`: קובץ האתחול של חבילה.'
+    what: רק הסבר.
+    place:
+      text: מאפשר ל-`pytest` לטעון את הקבצים.
+    without: ייבוא בין קובצי בדיקה היה עלול להישבר.
+    question:
+      q: למה להפריד `unit` מ-`integration`?
+      a: בדיקות יחידה מהירות ורצות תמיד. בדיקות אינטגרציה צריכות סביבה.
+  tests/unit/test_agent_commission_summary.py:
+    summary: בדיקות סיכום העמלות
+    name: '`test_` ואחריו שם המודול שנבדק.'
+    what: ברוטו ונטו נכונים, והחזר בחודש בלי מכירות לא נעלם.
+    place:
+      text: שומר על `agent_commission_summary.py`.
+    without: באג בסיכום היה משלם סכום שגוי.
+    question:
+      q: איך בונים בדיקה לחישוב כספי?
+      a: נתונים זעירים שאפשר לחשב ביד, ותוצאה מדויקת.
+  tests/unit/test_contracts.py:
+    summary: בדיקות חוזי הנתונים
+    name: בדיקות ל-`contracts`.
+    what: לכל טבלת מקור יש חוזה, סוג הטעינה תואם, המחולל מקיים את החוזה, ה-`PII` מוצהר, וחוזה שגוי נדחה.
+    place:
+      text: שומר שהחוזים והקוד לא יתרחקו.
+    without: מקור חדש היה נכנס בלי חוזה.
+    question:
+      q: מה זה `contract testing`?
+      a: בדיקה שהצד המייצר והצד הצורך מסכימים על המבנה.
+    links:
+    - to: /term/data-contract
+      label: Data Contract
+  tests/unit/test_delta_helpers.py:
+    summary: בדיקות כתיבה ל-`Delta`
+    name: בדיקות ל-`delta_helpers`.
+    what: '`upsert` יוצר וממזג בלי כפילויות, ו-`scd2_merge` סוגר גרסה ופותח חדשה.'
+    place:
+      text: הבסיס לכל כתיבה.
+    without: טעות ב-`MERGE` הייתה מכפילה שורות.
+    question:
+      q: מה בודקים ב-`MERGE`?
+      a: שהרצה שנייה לא מוסיפה שורות, ושעדכון משנה רק את מה שצריך.
+  tests/unit/test_dq_expectations.py:
+    summary: בדיקות לבדיקות האיכות
+    name: בדיקות ל-`dq/expectations`.
+    what: כל בדיקה תופסת את הכשל שלה, ו-`error` עוצר בעוד `warn` לא.
+    place:
+      text: מוודא שהשומרים שומרים.
+    without: בדיקת איכות שבורה הייתה "עוברת" תמיד.
+    question:
+      q: למה לבדוק בדיקות?
+      a: בדיקה שלא יכולה להיכשל גרועה מאין בדיקה, כי היא נותנת ביטחון שווא.
+  tests/unit/test_dq_failure_ratio.py:
+    summary: בדיקות סף הכשל
+    name: '`failure ratio`: שיעור הכשל.'
+    what: מעט שורות רעות עוברות להסגר, הרבה עוצרות, והיומן רושם את הסף. כולל רגרסיה לבדיקה שרצה רק על שורות נקיות.
+    place:
+      text: שומר על ההחלטה ב-ADR 0003.
+    without: הבדיקה הייתה יכולה לחזור להיות טאוטולוגית.
+    question:
+      q: מה הבעיה בבדיקה שרצה אחרי הסינון?
+      a: היא לעולם לא נכשלת, כי השורות הרעות כבר הוסרו.
+  tests/unit/test_fact_commission_transactions.py:
+    summary: בדיקות טבלת עסקאות העמלה
+    name: בדיקות ל-`fact_commission_transactions`.
+    what: סכום שלילי עובר להסגר ולא נזרק, ו-`pay_period` נגזר מתאריך העסקה.
+    place:
+      text: שומר על טבלת העובדות המרכזית.
+    without: שורות היו עלולות להיעלם בשקט.
+    question:
+      q: איך בודקים שלא אובדות שורות?
+      a: נקיות ועוד הסגר שוות לקלט.
+  tests/unit/test_generate_synthetic_data.py:
+    summary: בדיקות המחולל
+    name: בדיקות ל-`generate_synthetic_data`.
+    what: 'חוקים עסקיים: כל החזר מצביע על עסקה, בתוך 90 יום, סכום שלילי, `override` רק עם ממונה, ואין תשלום עתידי.
+      בלי `Spark`.'
+    place:
+      text: שומר שנתוני התרגול הגיוניים.
+    without: נתונים לא הגיוניים היו גורמים לתקלות מדומות.
+    question:
+      q: למה בדיקות בלי `Spark` חשובות?
+      a: הן רצות בשניות, ולכן מריצים אותן לעיתים קרובות.
+  tests/unit/test_gold_marts.py:
+    summary: בדיקות טבלאות `Gold`
+    name: '`gold marts`: טבלאות העסק.'
+    what: דירוג לפי 12 חודשים, שיעור החזרים ודגל סיכון, וספירת תשלומים מוחזקים ונכשלים.
+    place:
+      text: שומר על המספרים שהעסק רואה.
+    without: שינוי בחלון הזמן היה עובר בלי לשים לב.
+    question:
+      q: איזה מקרה קצה חשוב בדירוג?
+      a: 'שוויון: שני סוכנים עם אותו סכום.'
+  tests/unit/test_governance.py:
+    summary: בדיקות הממשל
+    name: בדיקות ל-`governance`.
+    what: כל עמודת `PII` ממוסכת, סינון לפי סוכנות, ופונקציות נוצרות לפני התצוגות. בודק את ה-`SQL` שנוצר, בלי `Unity
+      Catalog`.
+    place:
+      text: שומר על ההגנה על מידע אישי.
+    without: עמודה רגישה הייתה נחשפת בלי שמישהו יידע.
+    question:
+      q: איך בודקים הרשאות בלי סביבה אמיתית?
+      a: בודקים את הפקודות שנוצרות, ובנוסף בודקים פעם בסביבה אמיתית.
+  tests/unit/test_incremental_edge_cases.py:
+    summary: מקרי קצה של טעינה אינקרמנטלית
+    name: '`edge cases`: מקרי קצה.'
+    what: הרצה חוזרת לא משנה, תיקון מעדכן, סדר עמודות שונה, עמודה חדשה או חסרה, נתון מאוחר, ו-`full refresh` נותן
+      אותה תוצאה.
+    place:
+      text: שומר על ADR 0006 ו-0007.
+    without: אלה בדיוק התקלות שמופיעות רק אחרי שבועות בייצור.
+    question:
+      q: מה מוכיח אידמפוטנטיות?
+      a: מריצים פעמיים ומשווים את הטבלאות.
+    links:
+    - to: /term/idempotency
+      label: Idempotency
+  tests/unit/test_ldp_pipeline_definition.py:
+    summary: בדיקת הגדרת הצינור ההצהרתי
+    name: '`ldp definition`: ההגדרה של `Lakeflow`.'
+    what: מחליף את `pyspark.pipelines` ב-`stub` (תחליף שרק מקליט), ומוודא שכל שכבה מוגדרת עם המפתחות שבחוזים.
+    place:
+      text: שומר ששני המימושים לא יתרחקו.
+    without: הקובץ היה נשבר בלי שאיש יידע, כי לא מריצים אותו ב-`CI`.
+    question:
+      q: מה זה `stub`?
+      a: אובייקט מדומה שמחליף תלות שאי אפשר להריץ בבדיקה.
+  tests/unit/test_multi_source_pipeline.py:
+    summary: בדיקות המקורות המרובים
+    name: '`multi source`: כמה מקורות.'
+    what: קליטה פעם אחת, שורות פגומות, אירוע חוזר, שער של שישי לסוף שבוע, ניסיונות חוזרים, `CDC` משובש ומחיקה, סטטוסי
+      גבייה ורשומת זהב.
+    place:
+      text: שומר על ADR 0012 ו-0014.
+    without: רוב תקלות האינטגרציה לא היו מכוסות.
+    question:
+      q: איך בודקים קוד שקורא ל-`API` חיצוני?
+      a: מחליפים את הקריאה בפונקציה מדומה שמחזירה הצלחה או שגיאה.
+  tests/unit/test_orchestration.py:
+    summary: בדיקות חיישן ההגעה
+    name: בדיקות ל-`orchestration`.
+    what: קריטי חסר מכשיל, אופציונלי רק מזהיר, אין `FX` בסוף שבוע, תאריך לפי ישראל, ותאריך עתידי נדחה. `Python`
+      בלבד.
+    place:
+      text: שומר על `check_sources.py`.
+    without: באג באזור זמן היה מופיע רק בלילה.
+    question:
+      q: איך בודקים קוד שתלוי בשעה?
+      a: מעבירים את "עכשיו" כפרמטר.
+  tests/unit/test_pipeline_end_to_end.py:
+    summary: בדיקה מקצה לקצה
+    name: '`end to end`: מתחילה ועד סוף.'
+    what: 'מחולל, `Bronze`, `Silver`, `Gold` על מעט נתונים: עמודות מקור, אין כשלי איכות, החזרים מגיעים לסיכום, שורה
+      נוכחית אחת לסוכן, והרצה חוזרת זהה.'
+    place:
+      text: שומר שהחלקים מתחברים.
+    without: כל חלק היה תקין לבד והשלם שבור.
+    question:
+      q: למה לא מספיקות בדיקות יחידה?
+      a: באגים רבים נמצאים בתפרים בין שלבים.
+  tests/unit/test_platform_fixes.py:
+    summary: בדיקות לבאגים שתוקנו
+    name: '`platform fixes`: תיקונים בפלטפורמה.'
+    what: שם קובץ זהה בשתי תיקיות נטען פעמיים, דירוג כולל שוויון, ומחיקה ב-`Bronze` רק לסוכן שנמחק.
+    place:
+      text: מונע חזרה של באגים (`regression`).
+    without: תיקון היה יכול להתבטל בשינוי עתידי.
+    question:
+      q: מה כותבים אחרי תיקון באג?
+      a: בדיקה שנכשלת בלי התיקון ועוברת איתו.
+  tests/unit/test_reconciliation_report.py:
+    summary: בדיקות דוח ההתאמה
+    name: בדיקות ל-`reconciliation_report`.
+    what: פערים ויתומים מסומנים, הפער הוא שולם פחות חושב, וחודש שעוד לא הגיע יום התשלום אינו פער.
+    place:
+      text: שומר על הבקרה הכספית.
+    without: הדוח היה יכול להציג הכול כתקין.
+    question:
+      q: למה לקבוע כיוון לסימן הפער?
+      a: כדי שיהיה ברור אם שילמו יותר מדי או פחות מדי.
+  tests/unit/test_source_simulator.py:
+    summary: בדיקות הסימולטור
+    name: בדיקות ל-`sources/simulator`.
+    what: '`_SUCCESS` בכל מסירה, אותו יום נותן אותם קבצים, התאמה לחוזים, ומקרי הקצה שהובטחו באמת מופיעים.'
+    place:
+      text: שומר על "מערכות המקור".
+    without: תקלה מדומה הייתה יכולה להיעלם, והתרגול היה ריק.
+    question:
+      q: למה דטרמיניזם חשוב בבדיקות?
+      a: בדיקה שנכשלת לסירוגין מאבדת את אמון הצוות.
+  tests/unit/test_tables.py:
+    summary: בדיקות שמות טבלאות
+    name: בדיקות ל-`utils/tables`.
+    what: נתיב מול `Unity Catalog`, כולל נתיב עם נקודות, וכתיבה, קריאה ושער איכות במצב טבלאות.
+    place:
+      text: מוודא שאותו קוד עובד מקומית ובענן.
+    without: הקוד היה עובר מקומית ונשבר רק ב-`Databricks`.
+    question:
+      q: איך מדמים `Unity Catalog` מקומית?
+      a: משתמשים ב-`spark_catalog.schema`, שמתנהג דומה מספיק לבדיקות.

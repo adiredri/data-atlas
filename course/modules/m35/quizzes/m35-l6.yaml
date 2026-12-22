@@ -13,9 +13,9 @@ questions:
     correct: true
     explain: נכון. כך אפשר לשנות שכבה עליונה בלי לגעת בבסיס.
 - id: q2
-  q: למה קבצי `jobs/*.py` קצרים כל כך?
+  q: למה נקודות הכניסה ב-`[project.scripts]` רק מפעילות `main`?
   options:
-  - text: כי הלוגיקה נמצאת בחבילה, שנבדקת ונארזת, והקובץ רק מפעיל אותה.
+  - text: כי הלוגיקה נמצאת בחבילה, שנבדקת ונארזת, ונקודת הכניסה רק מפעילה אותה.
     correct: true
     explain: נכון. כך הכול נבדק פעם אחת.
   - text: כי Databricks לא מקבל קבצים ארוכים.
@@ -23,7 +23,7 @@ questions:
     explain: אין מגבלה כזו.
   - text: כי אין בהם צורך.
     correct: false
-    explain: יש בהם צורך כנקודת כניסה לקובץ.
+    explain: 'יש בהן צורך: כך Databricks יודע איזו פונקציה להריץ.'
 - id: q3
   q: מה הבעיה במעגל בין `sources` ל-`ingestion`?
   options:
