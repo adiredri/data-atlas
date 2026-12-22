@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Nine more people in the org chart have a portrait (chair, two directors, CSO, CISO, head of data, data architect, a data engineer and the BI developer), generated in Canva within its free allowance.
+
 ## [0.12.1] - 2026-12-22
 
 ### Fixed
