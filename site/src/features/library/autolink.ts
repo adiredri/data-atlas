@@ -40,14 +40,15 @@ export interface Matcher {
 
 /**
  * Builds the lookup. A real name (Hebrew title, English name, id) beats an alias; a name two entries claim at the
- * same rank is dropped, because linking it would be a guess. Names shorter than three characters are skipped.
+ * same rank is dropped, because linking it would be a guess. Names shorter than `minLength` characters (three for links in
+ * the text) are skipped.
  */
-export function buildMatcher(terms: GlossaryTerm[]): Matcher {
+export function buildMatcher(terms: GlossaryTerm[], minLength = MIN_LENGTH): Matcher {
   const claims = new Map<string, { id: string; rank: number } | null>();
   const claim = (raw: string | undefined, id: string, rank: number) => {
     if (!raw) return;
     const n = normalizeName(raw);
-    if (n.length < MIN_LENGTH || n.split(' ').length > MAX_WORDS) return;
+    if (n.length < minLength || n.split(' ').length > MAX_WORDS) return;
     const cur = claims.get(n);
     if (cur === undefined || (cur !== null && rank < cur.rank)) claims.set(n, { id, rank });
     else if (cur !== null && rank === cur.rank && cur.id !== id) claims.set(n, null);
@@ -81,7 +82,7 @@ export interface LinkRange {
 }
 
 /** The entry a (possibly prefixed) word or phrase names, and how many leading characters are only a prefix. */
-function lookup(m: Matcher, phrase: string): { id: string; skip: number } | undefined {
+export function lookup(m: Matcher, phrase: string): { id: string; skip: number } | undefined {
   const direct = m.names.get(normalizeName(phrase));
   if (direct) return { id: direct, skip: 0 };
   if (!isHebrew(phrase.charAt(0))) return undefined;
@@ -122,6 +123,37 @@ export function findLinks(text: string, m: Matcher, skip: ReadonlySet<string> = 
     i = hit ? hit.to : i + 1;
   }
   return out;
+}
+
+/** A lookup that also accepts an English plural ("data lakes" names the entry "data lake"). */
+function lookupSingular(m: Matcher, phrase: string) {
+  return lookup(m, phrase) ?? (/[a-z]{2}s$/i.test(phrase) ? lookup(m, phrase.slice(0, -1)) : undefined);
+}
+
+/**
+ * The entry named at one place of a text (the word under the pointer): the longest name that covers `offset` wins.
+ * Only the words around the offset are read. `accept` may refuse a hit that in running text is just a word.
+ */
+export function termAt(text: string, offset: number, m: Matcher, accept: (written: string) => boolean = () => true): LinkRange | undefined {
+  const words = [...text.matchAll(WORD)].map((w) => ({ start: w.index ?? 0, end: (w.index ?? 0) + w[0].length }));
+  const at = words.findIndex((w) => offset >= w.start && offset <= w.end);
+  if (at < 0) return undefined;
+  for (let n = m.maxWords; n >= 1; n--) {
+    for (let i = Math.max(0, at - n + 1); i <= at && i + n <= words.length; i++) {
+      let joined = true;
+      for (let k = i; k < i + n - 1; k++) if (text.slice(words[k]!.end, words[k + 1]!.start) !== ' ') joined = false;
+      if (!joined) continue;
+      const phrase = text.slice(words[i]!.start, words[i + n - 1]!.end);
+      const found = lookupSingular(m, phrase);
+      if (!found) continue;
+      // "ב-SQL": the hyphen after the prefix is not part of the name
+      let start = words[i]!.start + found.skip;
+      if (text[start] === '-') start++;
+      if (!accept(text.slice(start, words[i + n - 1]!.end))) continue;
+      return { start, end: words[i + n - 1]!.end, id: found.id };
+    }
+  }
+  return undefined;
 }
 
 /** Splits a text into plain pieces and linked pieces, for rendering. */

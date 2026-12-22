@@ -10,5 +10,5 @@
     "src/engines/vitest.config.ts"
   ],
   "project": ["src/**/*.{ts,tsx,mjs}", "scripts/**/*.mjs"],
-  "ignoreDependencies": ["devicon"]
+  "ignoreDependencies": ["devicon", "@lobehub/icons-static-svg"]
 }
