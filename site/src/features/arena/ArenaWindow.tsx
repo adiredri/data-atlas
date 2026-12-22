@@ -8,23 +8,24 @@ import { cn } from '@/ui/cn';
 import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import { CellLegend, Cells, CheckCell } from './Cells';
-import { loadArenaList, loadTermNames, peekArenaList } from './content';
+import { loadTermNames } from './content';
+import { isDesignId, useWindowList, type ListLang } from './design';
 import { applyFilters, filtersFromParams, filtersToParams, topicCounts, type Filters } from './filters';
 import { FilterSelect } from './FilterSelect';
 import { DifficultyPill } from './ProblemRow';
-import { DIFFICULTY_LABEL, type ArenaLang, type Difficulty } from './problem';
+import { DIFFICULTY_LABEL, type Difficulty } from './problem';
 import { useProgress } from './progress';
-import { useAsync } from './useAsync';
 
-const LANG_TITLE: Record<ArenaLang, string> = {
+const LANG_TITLE: Record<ListLang, string> = {
   sql: 'SQL',
   python: 'Python',
   git: 'Git',
   cloud: 'ענן',
+  design: 'מקרי תכנון',
 };
 
 /** the filters the menu shows: from the address, and on a problem's address (which has none) the problem's own language */
-export function useArenaFilters(defaultLang?: ArenaLang): [Filters, (patch: Partial<Filters>) => void] {
+export function useArenaFilters(defaultLang?: ListLang): [Filters, (patch: Partial<Filters>) => void] {
   const [params, setParams] = useSearchParams();
   const base = useMemo(() => filtersFromParams(params), [params]);
   const filters = useMemo(() => (defaultLang && !params.has('l') ? { ...base, lang: defaultLang } : base), [base, defaultLang, params]);
@@ -38,9 +39,10 @@ export function useArenaFilters(defaultLang?: ArenaLang): [Filters, (patch: Part
  * exercise (or the overview when none is chosen). The page does not scroll; the rail and the content scroll on their own. The
  * filters live in the address, which the exercise links keep, so opening an exercise never loses the filter.
  */
-export function ArenaWindow({ current, defaultLang, children, contentClassName, bare }: { current?: string; defaultLang?: ArenaLang; children: ReactNode; contentClassName?: string; bare?: boolean }) {
+export function ArenaWindow({ current, defaultLang, children, contentClassName, bare }: { current?: string; defaultLang?: ListLang; children: ReactNode; contentClassName?: string; bare?: boolean }) {
   const [tick, setTick] = useState(0);
-  const load = useAsync(`list:${tick}`, loadArenaList, peekArenaList);
+  const [address] = useSearchParams();
+  const load = useWindowList(`all:${tick}`, isDesignId(current) || address.get('l') === 'design');
   const all = useMemo(() => (load.status === 'ready' ? load.value : []), [load]);
   // an exercise's own address has no filters: the bar then shows the exercise's language
   const [filters, set] = useArenaFilters(defaultLang ?? all.find((p) => p.id === current)?.lang);
@@ -99,13 +101,14 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
         <SegmentedControl
           label="שפה"
           value={filters.lang}
-          onValueChange={(v) => set({ lang: v as ArenaLang, topic: 'all', module: 'all' })}
-          className="sm:w-auto [&_[role=radio]]:px-2.5"
+          onValueChange={(v) => set({ lang: v as ListLang, topic: 'all', module: 'all' })}
+          className="sm:w-auto [&_[role=radio]]:px-2"
           items={[
             { value: 'sql', label: 'SQL' },
             { value: 'python', label: 'Python' },
             { value: 'git', label: 'Git' },
             { value: 'cloud', label: 'ענן' },
+            { value: 'design', label: 'תכנון' },
           ]}
         />
       <FilterField label="קושי">
@@ -136,8 +139,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
         />
       </FilterField>
       {topics.length > 0 && (
-        <FilterField label="נושא">
-          <FilterSelect
+        <FilterSelect
             label="נושא"
             value={filters.topic}
             active={filters.topic !== 'all'}
@@ -151,7 +153,6 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
               })),
             ]}
           />
-        </FilterField>
       )}
       <ToggleChip pressed={filters.interview} onPressedChange={(v) => set({ interview: v })}>
         שאלות ראיון
@@ -209,14 +210,14 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
 }
 
 /** the exercise's address inside the arena of its language */
-const exerciseTo = (id: string, lang: ArenaLang) => `/arena/${id}${lang === 'sql' ? '' : lang === 'python' ? '?l=py' : `?l=${lang}`}`;
+const exerciseTo = (id: string, lang: ListLang) => `/arena/${id}${lang === 'sql' ? '' : lang === 'python' ? '?l=py' : `?l=${lang}`}`;
 
 /**
  * What the content shows before an exercise is picked (UX10): a map panel where every exercise is a square that fills in once it is
  * solved, one card per topic (a click filters the list to it), and under it the next open exercise.
  */
-export function ArenaOverview({ lang }: { lang: ArenaLang }) {
-  const load = useAsync('list:overview', loadArenaList, peekArenaList);
+export function ArenaOverview({ lang }: { lang: ListLang }) {
+  const load = useWindowList('all:overview', lang === 'design');
   const progress = useProgress();
   const [filters] = useArenaFilters(lang);
   const [names, setNames] = useState<Record<string, string>>({});
