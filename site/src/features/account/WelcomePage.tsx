@@ -8,7 +8,7 @@ import "./welcome.css";
 import { RecoveryCodeScreen } from "./RecoveryCodeScreen";
 
 const AREAS = ["מסלול לימוד", "זירת תרגול", "הפרויקט", "ראיון", "ארגון ועסקים"];
-// rounded down on purpose, so the launch page stays true as content grows (0.11.0: 559 lessons, 2,569 terms, 694 problems)
+// rounded down on purpose, so the launch page stays true as content grows (0.11.0: 559 lessons, 2,568 terms, 694 problems)
 const STATS = [
   ["550+", "שיעורים"],
   ["2,500+", "מושגים"],

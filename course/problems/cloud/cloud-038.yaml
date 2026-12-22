@@ -5,7 +5,7 @@ difficulty: medium
 topics:
 - ci-cd
 - github-actions
-- secret-management
+- secrets-management
 interview: true
 roles:
 - engineer
