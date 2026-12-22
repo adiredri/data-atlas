@@ -49,6 +49,7 @@ import { useSqlRunner, verdict, type RunOutput } from './useSqlRunner';
 import type { CheckOutcome } from '@/engines';
 
 const CloudPractice = lazy(() => import('@/features/cloud/CloudPractice').then((m) => ({ default: m.CloudPractice })));
+const TerminalPractice = lazy(() => import('@/features/terminal/TerminalPractice'));
 
 /** the statement pane's share of the page, in percent: where it starts, and how far a drag may take it */
 const STMT_DEFAULT = 40;
@@ -416,6 +417,10 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
   const editorSection = isCloud ? (
     <Suspense fallback={<SkeletonBlock lines={6} />}>
       <CloudPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
+    </Suspense>
+  ) : problem.raw.terminal_checks ? (
+    <Suspense fallback={<SkeletonBlock lines={8} />}>
+      <TerminalPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />
     </Suspense>
   ) : isGit ? (
     <GitPractice key={problem.id} problem={problem} code={code} onCode={setCode} onSubmitted={submitGit} />

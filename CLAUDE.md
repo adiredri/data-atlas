@@ -13,7 +13,7 @@ Hebrew-first learning site and course content. The data platform it teaches with
 
 ## Layout
 
-`site/` app · `course/` content (schemas in `course/schema`, authoring guides `course/AUTHORING*.md`) · `backend/` Supabase · `tools/course_ci/` validators, build, hub · `platform.lock` + `platform-src/` (git-ignored checkout of the platform) · `docs/adr/` (0015+; next free number **0035**).
+`site/` app · `course/` content (schemas in `course/schema`, authoring guides `course/AUTHORING*.md`) · `backend/` Supabase · `tools/course_ci/` validators, build, hub · `platform.lock` + `platform-src/` (git-ignored checkout of the platform) · `docs/adr/` (0015+; next free number **0036**).
 
 ## Commands
 

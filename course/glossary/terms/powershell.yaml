@@ -1,0 +1,35 @@
+id: powershell
+en: PowerShell
+he: PowerShell
+kind: language
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- PowerShell
+- pwsh
+- cmdlet
+- ps1
+- Windows PowerShell
+short: מעטפת ושפת סקריפט של Microsoft. בניגוד ל-bash, צינור בה מעביר אובייקטים ולא טקסט, והפקודות (cmdlets)
+  נקראות פועל-שם כמו `Get-ChildItem`. PowerShell 7 רץ גם על Linux ו-macOS.
+long: null
+lessons:
+- m58-l10
+see:
+- bash
+- bash-scripting
+- command-line
+- wsl
+- pipe
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: הצוות מחזיק את `run_pipeline.sh` ואת `run_pipeline.ps1` כתאומים, כי חלק מהמפתחים עובדים על Windows.
+  **הדס לוין** (מהנדסת דאטה) מצאה שמשתנה הסביבה `PYTHONPATH` נקבע שם עם `$env:PYTHONPATH = "src"`, ובסקירת
+  הקוד **רעות אלפסי** (Tech Lead) ביקשה לבדוק שכל שינוי באחד מהם מתועתק לשני.
+example_cast:
+- hadas-levin
+- reut-alfasi

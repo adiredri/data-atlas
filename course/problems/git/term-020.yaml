@@ -1,0 +1,116 @@
+id: term-020
+lang: git
+title_he: לתקן סקריפט שלא נכשל כשצריך
+difficulty: medium
+topics:
+- bash-scripting
+- exit-code
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+terminal_setup:
+  cwd: commissions
+  files:
+    commissions/data/agents.csv: 'agent_id,name,tier,region,active
+
+      A001,Dana Levi,Gold,North,true
+
+      A002,Yossi Cohen,Silver,Center,true
+
+      A003,Rina Mizrahi,Bronze,South,false
+
+      A004,Omer Katz,Platinum,Center,true
+
+      A005,Noa Peretz,Silver,North,true
+
+      A006,Eli Barak,Bronze,Center,true
+
+      '
+    commissions/data/payments.csv: 'payment_id,agent_id,amount,status,paid_on
+
+      P1001,A001,1250.00,paid,2026-12-01
+
+      P1002,A002,840.50,paid,2026-12-01
+
+      P1003,A004,3100.00,paid,2026-12-02
+
+      P1004,A001,-500.00,chargeback,2026-12-03
+
+      P1005,A003,95.00,held,2026-12-03
+
+      P1006,A005,610.25,paid,2026-12-04
+
+      P1007,A006,230.00,paid,2026-12-04
+
+      P1008,A004,1780.00,paid,2026-12-05
+
+      P1009,A002,-120.00,chargeback,2026-12-05
+
+      P1010,A001,990.00,paid,2026-12-06
+
+      P1011,A005,75.00,held,2026-12-06
+
+      P1012,A004,2010.00,paid,2026-12-07
+
+      '
+    commissions/logs/pipeline.log: '2026-12-21 20:00:01 INFO  start run=commissions_pipeline
+
+      2026-12-21 20:00:04 INFO  bronze payments rows=52000
+
+      2026-12-21 20:00:09 WARN  silver payments quarantined=14
+
+      2026-12-21 20:00:12 INFO  silver agents rows=1180
+
+      2026-12-21 20:00:30 ERROR gold agent_commission_summary timeout after 30s
+
+      2026-12-21 20:00:31 INFO  retry 1 of 3
+
+      2026-12-21 20:01:05 INFO  gold agent_commission_summary rows=1180
+
+      2026-12-21 20:01:09 WARN  reconciliation break agent=A003 diff=95.00
+
+      2026-12-21 20:01:12 ERROR notify slack failed status=503
+
+      2026-12-21 20:01:13 INFO  done status=ok duration=72s
+
+      '
+    commissions/logs/old/2026-12-19.log: '2026-12-19 20:00:02 INFO  start run=commissions_pipeline
+
+      2026-12-19 20:00:41 WARN  silver payments quarantined=3
+
+      2026-12-19 20:01:20 INFO  done status=ok duration=78s
+
+      '
+    commissions/scripts/check.sh:
+      content: "#!/bin/bash\nif [ -f \"$1\" ]; then\n  echo \"ok: $1\"\nelse\n  echo \"missing: $1\"\nfi\n"
+      mode: '755'
+  dirs:
+  - commissions/out
+  - commissions/scripts
+prompt: הסקריפט `scripts/check.sh` מדפיס `missing` כשהקובץ חסר, אבל מסיים בקוד 0 ולכן ה-CI לא מבחין. תקנו אותו שיסיים בקוד 1 במקרה הזה, והריצו אותו על `data/none.csv`.
+hints:
+- קוד היציאה נקבע בפקודה `exit`.
+- הוסיפו `exit 1` אחרי ה-`echo` של missing.
+- הריצו אחרי התיקון, ובדקו עם `echo $?`.
+solution: 'printf ''#!/bin/bash\nif [ -f "$1" ]; then\n  echo "ok: $1"\nelse\n  echo "missing: $1"\n  exit 1\nfi\n'' > scripts/check.sh
+
+  ./scripts/check.sh data/none.csv'
+terminal_checks:
+- type: file
+  path: scripts/check.sh
+  contains: exit 1
+  hint_he: הוסיפו exit 1 לענף של missing.
+- type: status
+  value: 1
+  hint_he: הריצו את הסקריפט על קובץ חסר, קוד היציאה האחרון צריך להיות 1.
+- type: output
+  contains: 'missing: data/none.csv'
+  hint_he: הריצו על data/none.csv.
+explanation: סקריפט ששומר על קוד 0 בכישלון מסתיר את הבעיה ממי שקורא אותו (CI, cron). `exit 1` הוא החוזה. בלי `set -e` הוא צריך להיות מפורש בכל ענף של כישלון.
+interviewer_checks: 'שאלו: מה ההבדל בין `exit 1` ל-`return 1`? ומה עושה `set -e` ב"אם"?'
+lessons:
+- m58-l5
+verified: '2026-12-21'
+status: ready

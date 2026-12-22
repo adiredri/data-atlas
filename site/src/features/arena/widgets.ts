@@ -71,3 +71,11 @@ export function isGitWidget(id: string | undefined | null): boolean {
 export function isGithubWidget(id: string | undefined | null): boolean {
   return Boolean(id && /^github-(pr|actions|protect)$/.test(id));
 }
+
+/**
+ * Lesson widgets of the command-line module (m58): `term-sandbox` and the other `term-<scenario>` ids. Each one starts the
+ * mini-terminal on a simulated project folder (see engines/terminal/scenarios.ts).
+ */
+export function isTerminalWidget(id: string | undefined | null): boolean {
+  return Boolean(id && /^term-[a-z]+$/.test(id));
+}

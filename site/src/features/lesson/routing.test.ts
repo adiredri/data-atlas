@@ -79,6 +79,8 @@ describe('module reachability (course/modules)', () => {
         const p = read<{ id: string; lessons?: string[] }>(join(dir, f));
         for (const l of p.lessons ?? []) {
           const mod = modules.find((m) => l.startsWith(`${m.id}-`));
+          // `term-` problems (the mini-terminal) practise the command-line module m58, which has no academy of its own: they sit in the Git arena
+          if (p.id.startsWith('term-') && mod?.id === 'm58') continue;
           if (mod?.academy !== academy) wrong.push(`${p.id} -> ${l} (module ${mod?.id ?? '?'} is in academy ${mod?.academy ?? 'none'}, not ${academy})`);
         }
       }
