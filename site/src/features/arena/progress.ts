@@ -86,6 +86,21 @@ export function recordAttempt(id: string, meta: ProblemMeta, passed: boolean, ms
   });
 }
 
+/** A case with no automatic check (design): the learner says it is solved. No skill: nothing was measured. */
+export function markSolved(id: string, difficulty: ProblemMeta['difficulty']): void {
+  update(id, (r) => ({ ...r, passed: true, passedAt: r.passedAt ?? new Date().toISOString() }));
+  emitProgress({ kind: 'problem_attempt', ref_id: id, payload: { passed: true, difficulty, lang: 'design' } });
+}
+
+/** Takes the mark back on this device. The attempt stays in the account's history, which is append-only. */
+export function unmarkSolved(id: string): void {
+  update(id, (r) => {
+    const next = { ...r, passed: false };
+    delete next.passedAt;
+    return next;
+  });
+}
+
 export function recordInterview(id: string, passed: boolean, ms: number): void {
   update(id, (r) => ({ ...r, interview: { passed, ms, at: new Date().toISOString() } }));
 }

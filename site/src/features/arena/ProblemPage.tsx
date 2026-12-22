@@ -42,6 +42,8 @@ import { RichText } from './RichText';
 import { emitSubmit } from '@/features/social/challenge';
 import { ProblemBanner, ProblemBoxes, ProblemDiscussion } from '@/features/social/ProblemSocial';
 import { ArenaWindow } from './ArenaWindow';
+import { isDesignId } from './design';
+import { DesignProblem } from './DesignProblem';
 import { SchemaPanel } from './SchemaPanel';
 import { SqlEditor } from './SqlEditor';
 import { GitPractice } from '@/features/git/GitPractice';
@@ -65,7 +67,8 @@ const roundBtn = 'motion-spring hover-lift grid size-9 place-items-center rounde
 
 export default function ProblemPage({ params }: { params: Params }) {
   const device = useDevice();
-  const body = <ProblemLoader params={params} embedded={device !== 'phone'} />;
+  const id = params.id ?? '';
+  const body = isDesignId(id) ? <DesignProblem key={id} id={id} /> : <ProblemLoader params={params} embedded={device !== 'phone'} />;
   // from 1024px an exercise opens inside the arena window (round 4, W3): the filters and the list stay in the side menu
   if (device === 'phone') return body;
   return (
@@ -295,6 +298,11 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
       {isCloud ? (
         <Callout kind="tip" title="איך זה עובד">
           זו הדמיה בדפדפן, בלי חשבון ובלי עלות. עורכים את הקבצים, והטבלה והממצאים מתחת לעורך מתעדכנים תוך כדי. כשזה נראה נכון לוחצים "בדוק תשובה": הבדיקה בוחנת את הקבצים הסופיים, לא את הדרך שבה הגעתם אליהם.
+        </Callout>
+      ) : problem.raw.terminal_checks ? (
+        <Callout kind="tip" title="איך זה עובד">
+          זה מסוף מדומה בדפדפן, על תיקיית פרויקט לדוגמה. מקלידים פקודות שורת פקודה, ואז לוחצים "בדוק תשובה". הבדיקה בוחנת את הקבצים והפלט שהתקבלו, לא את הפקודות שכתבתם, אז כל דרך נכונה מתקבלת.
+          אפשר לטעות ולהתחיל מחדש בלי נזק.
         </Callout>
       ) : isGit ? (
         <Callout kind="tip" title="איך זה עובד">

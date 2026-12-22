@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
-import { BarChart3, Check, Cloud, Code2, Database, GitBranch, Gauge } from 'lucide-react';
+import { BarChart3, Check, Cloud, Code2, Database, GitBranch, Gauge, Lightbulb } from 'lucide-react';
 import { ArrowLeft } from 'lucide-react';
 import { AppLink, Button, Chip, SegmentedControl, SkeletonBlock } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
@@ -9,29 +9,31 @@ import { Panel } from '@/ui/Panel';
 import { cn } from '@/ui/cn';
 import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
-import { loadArenaList, loadTermNames, peekArenaList } from './content';
+import { loadTermNames } from './content';
+import { isDesignId, useWindowList, type ListLang } from './design';
 import { applyFilters, filtersFromParams, filtersToParams, topicCounts, type Filters } from './filters';
 import { FilterSelect } from './FilterSelect';
 import { DifficultyPill } from './ProblemRow';
-import { DIFFICULTY_LABEL, type ArenaLang, type Difficulty } from './problem';
+import { DIFFICULTY_LABEL, type Difficulty } from './problem';
 import { useProgress } from './progress';
-import { useAsync } from './useAsync';
 
 export const LANG_ICON = {
   sql: Database,
   python: Code2,
   git: GitBranch,
   cloud: Cloud,
+  design: Lightbulb,
 } as const;
-const LANG_TITLE: Record<ArenaLang, string> = {
+const LANG_TITLE: Record<ListLang, string> = {
   sql: 'SQL',
   python: 'Python',
   git: 'Git',
   cloud: 'ענן',
+  design: 'מקרי תכנון',
 };
 
 /** the filters the menu shows: from the address, and on a problem's address (which has none) the problem's own language */
-export function useArenaFilters(defaultLang?: ArenaLang): [Filters, (patch: Partial<Filters>) => void] {
+export function useArenaFilters(defaultLang?: ListLang): [Filters, (patch: Partial<Filters>) => void] {
   const [params, setParams] = useSearchParams();
   const base = useMemo(() => filtersFromParams(params), [params]);
   const filters = useMemo(() => (defaultLang && !params.has('l') ? { ...base, lang: defaultLang } : base), [base, defaultLang, params]);
@@ -56,9 +58,10 @@ function NumberMark({ n, solved }: { n: number; solved: boolean }) {
  * exercise (or the overview when none is chosen). The page does not scroll; the rail and the content scroll on their own. The
  * filters live in the address, which the exercise links keep, so opening an exercise never loses the filter.
  */
-export function ArenaWindow({ current, defaultLang, children, contentClassName, bare }: { current?: string; defaultLang?: ArenaLang; children: ReactNode; contentClassName?: string; bare?: boolean }) {
+export function ArenaWindow({ current, defaultLang, children, contentClassName, bare }: { current?: string; defaultLang?: ListLang; children: ReactNode; contentClassName?: string; bare?: boolean }) {
   const [tick, setTick] = useState(0);
-  const load = useAsync(`list:${tick}`, loadArenaList, peekArenaList);
+  const [address] = useSearchParams();
+  const load = useWindowList(`all:${tick}`, isDesignId(current) || address.get('l') === 'design');
   const all = useMemo(() => (load.status === 'ready' ? load.value : []), [load]);
   // an exercise's own address has no filters: the bar then shows the exercise's language
   const [filters, set] = useArenaFilters(defaultLang ?? all.find((p) => p.id === current)?.lang);
@@ -104,6 +107,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
   const bar = (
     <FilterBar
       id="arena"
+      layout="wrap"
       label="סינון תרגילים"
       count={active}
       onClear={reset}
@@ -114,68 +118,74 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
         </span>
       }
     >
-      <FilterField label="שפה">
-        <SegmentedControl
-          label="שפה"
-          value={filters.lang}
-          onValueChange={(v) => set({ lang: v as ArenaLang, topic: 'all', module: 'all' })}
-          className="sm:w-auto [&_[role=radio]]:px-2.5"
-          items={[
-            { value: 'sql', label: 'SQL' },
-            { value: 'python', label: 'Python' },
-            { value: 'git', label: 'Git' },
-            { value: 'cloud', label: 'ענן' },
-          ]}
-        />
-      </FilterField>
-      <FilterField label="קושי">
-        <FilterSelect
-          label="רמת קושי"
-          value={filters.difficulty}
-          active={filters.difficulty !== 'all'}
-          onChange={(v) => set({ difficulty: v as Difficulty | 'all' })}
-          options={[
-            { value: 'all', label: 'הכול' },
-            { value: 'easy', label: DIFFICULTY_LABEL.easy },
-            { value: 'medium', label: DIFFICULTY_LABEL.medium },
-            { value: 'hard', label: DIFFICULTY_LABEL.hard },
-          ]}
-        />
-      </FilterField>
-      <FilterField label="סטטוס">
-        <FilterSelect
-          label="סטטוס"
-          value={filters.status}
-          active={filters.status !== 'all'}
-          onChange={(v) => set({ status: v as Filters['status'] })}
-          options={[
-            { value: 'all', label: 'הכול' },
-            { value: 'open', label: 'לפתור' },
-            { value: 'done', label: 'נפתרו' },
-          ]}
-        />
-      </FilterField>
-      {topics.length > 0 && (
-        <FilterField label="נושא">
-          <FilterSelect
-            label="נושא"
-            value={filters.topic}
-            active={filters.topic !== 'all'}
-            onChange={(v) => set({ topic: v })}
-            className="max-w-32"
-            options={[
-              { value: 'all', label: 'כל הנושאים' },
-              ...topics.map(([t, n]) => ({
-                value: t,
-                label: `${label(t)} (${n})`,
-              })),
+      {/* two centred rows, like the library bar: nothing is cut off or scrolls sideways on a laptop */}
+      <div className="flex justify-center">
+        <FilterField stacked label="שפה">
+          <SegmentedControl
+            label="שפה"
+            value={filters.lang}
+            onValueChange={(v) => set({ lang: v as ListLang, topic: 'all', module: 'all' })}
+            className="sm:w-auto [&_[role=radio]]:px-2"
+            items={[
+              { value: 'sql', label: 'SQL' },
+              { value: 'python', label: 'Python' },
+              { value: 'git', label: 'Git' },
+              { value: 'cloud', label: 'ענן' },
+              { value: 'design', label: 'מקרי תכנון' },
             ]}
           />
         </FilterField>
-      )}
-      <ToggleChip pressed={filters.interview} onPressedChange={(v) => set({ interview: v })}>
-        שאלות ראיון
-      </ToggleChip>
+      </div>
+      <div className="flex flex-wrap items-end justify-center gap-x-3 gap-y-2">
+        <FilterField stacked label="קושי">
+          <FilterSelect
+            label="רמת קושי"
+            value={filters.difficulty}
+            active={filters.difficulty !== 'all'}
+            onChange={(v) => set({ difficulty: v as Difficulty | 'all' })}
+            options={[
+              { value: 'all', label: 'הכול' },
+              { value: 'easy', label: DIFFICULTY_LABEL.easy },
+              { value: 'medium', label: DIFFICULTY_LABEL.medium },
+              { value: 'hard', label: DIFFICULTY_LABEL.hard },
+            ]}
+          />
+        </FilterField>
+        <FilterField stacked label="סטטוס">
+          <FilterSelect
+            label="סטטוס"
+            value={filters.status}
+            active={filters.status !== 'all'}
+            onChange={(v) => set({ status: v as Filters['status'] })}
+            options={[
+              { value: 'all', label: 'הכול' },
+              { value: 'open', label: 'לפתור' },
+              { value: 'done', label: 'נפתרו' },
+            ]}
+          />
+        </FilterField>
+        {topics.length > 0 && (
+          <FilterField stacked label="נושא">
+            <FilterSelect
+              label="נושא"
+              value={filters.topic}
+              active={filters.topic !== 'all'}
+              onChange={(v) => set({ topic: v })}
+              className="max-w-40"
+              options={[
+                { value: 'all', label: 'כל הנושאים' },
+                ...topics.map(([t, n]) => ({
+                  value: t,
+                  label: `${label(t)} (${n})`,
+                })),
+              ]}
+            />
+          </FilterField>
+        )}
+        <ToggleChip pressed={filters.interview} onPressedChange={(v) => set({ interview: v })}>
+          שאלות ראיון
+        </ToggleChip>
+      </div>
     </FilterBar>
   );
 
@@ -240,8 +250,8 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
  * difficulty" (three equal cards in one row) and "by topic" (a dense grid) as containers of their own. Every container is only
  * as tall as its content: a half-empty pane is fine, a stretched box is not.
  */
-export function ArenaOverview({ lang }: { lang: ArenaLang }) {
-  const load = useAsync('list:overview', loadArenaList, peekArenaList);
+export function ArenaOverview({ lang }: { lang: ListLang }) {
+  const load = useWindowList('all:overview', lang === 'design');
   const progress = useProgress();
   const [names, setNames] = useState<Record<string, string>>({});
   useEffect(() => {
