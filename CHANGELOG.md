@@ -4,6 +4,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-22
+
 ### Fixed
 - Uploaded profile pictures show again. The content security policy allowed pictures only from the site itself, so the browser blocked the ones stored in Supabase (since 0.11.0); it now also allows the public `avatars` folder, and a unit test keeps the two in step.
 
