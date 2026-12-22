@@ -48,7 +48,7 @@ export const TRACK_LINES: LineDef[] = [
       { id: 'orchestration', label: 'תזמור', x: 560, y: 200, main: true, lead: 'M740 200H560', modules: ['m08', 'm49'] },
       { id: 'quality', label: 'איכות', x: 380, y: 200, main: true, dx: -22, lead: 'M560 200H380', modules: ['m07', 'm10', 'm12', 'm63'] },
       { id: 'streaming', label: 'סטרימינג', x: 220, y: 200, main: true, dx: 42, dy: 27, lead: 'M380 200H220', modules: ['m14', 'm29'] },
-      { id: 'architecture', label: 'ארכיטקטורה', x: 80, y: 200, main: true, lead: 'M220 200H80', modules: ['m13', 'm15', 'm16', 'm47', 'm51', 'm52', 'm53', 'm61', 'm81'] },
+      { id: 'architecture', label: 'ארכיטקטורה', x: 80, y: 200, main: true, lead: 'M220 200H80', modules: ['m13', 'm15', 'm16', 'm47', 'm51', 'm52', 'm53', 'm61', 'm81', 'm82'] },
     ],
   },
   {

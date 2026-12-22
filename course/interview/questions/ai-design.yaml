@@ -123,3 +123,123 @@
   skills: [ai-architect, devops]
   terms: [claude-code, claude-md, agentic-coding, guardrail]
   verified: "2026-12-15"
+- id: iq-aiwork-01
+  round: ai-design
+  level: 3
+  q: איך מחליטים באיזה מודל ובאיזו רמת מאמץ להריץ משימה?
+  model_answer: לפי מחיר הטעות ויכולת הבדיקה. תכנון ובדיקה קריטית במודל חזק, ביצוע לפי תוכנית עם בדיקות בבינוני, נפח פשוט בקטן. מתחילים בברירת המחדל של המאמץ ומעלים רק כשרואים כשל, ומודדים עלות למשימה שהסתיימה.
+  rubric:
+  - מחיר הטעות ויכולת הבדיקה
+  - שלושה גדלים
+  - עלות למשימה שהסתיימה
+  skills:
+  - ai-work
+  terms:
+  - model-routing
+  - effort-level
+  lessons:
+  - m82-l3
+  verified: '2026-12-22'
+- id: iq-aiwork-02
+  round: ai-design
+  level: 3
+  q: אילו חמישה דברים יש בתדריך טוב לסוכן?
+  model_answer: מטרה ולמה, הקשר עם קבצים ומה נוסה, גבולות ומה דורש אישור, הגדרת סיום שאפשר לאמת, ואיך בודקים. בשינוי גדול מבקשים קודם תוכנית.
+  rubric:
+  - מטרה והקשר
+  - גבולות ואישורים
+  - סיום ובדיקה
+  skills:
+  - ai-work
+  terms:
+  - success-criteria
+  - plan-before-build
+  lessons:
+  - m82-l4
+  verified: '2026-12-22'
+- id: iq-aiwork-03
+  round: ai-design
+  level: 3
+  q: איך מקטינים צריכת טוקנים בלי לפגוע באיכות?
+  model_answer: מודדים לפי סוג טוקן, מתחילים שיחה נקייה בין נושאים, מפנים לקובץ ולא לכל הריפו, שומרים קידומת יציבה למטמון, שולחים עבודה לא דחופה לאצווה ועבודה רועשת לתת-סוכן, ובודקים שהאיכות נשמרה.
+  rubric:
+  - מדידה
+  - הקשר ומטמון
+  - אצווה או תת-סוכן
+  - בדיקת איכות
+  skills:
+  - ai-work
+  terms:
+  - prompt-caching
+  - batch-api
+  - token-budget
+  lessons:
+  - m82-l5
+  verified: '2026-12-22'
+- id: iq-aiwork-04
+  round: ai-design
+  level: 4
+  q: אילו פעולות של סוכן תדרוש לאשר ביד, ולמה?
+  model_answer: 'כל מה שקשה להפוך או שיוצא מהארגון: פריסה, מחיקה, שליחה, תשלום, שינוי סכמה. קריאה, בדיקות ועריכה בענף אוטומטיות. את הכללים אוכפים במערכת ולא רק בטקסט.'
+  rubric:
+  - לפי יכולת הפיכה
+  - דוגמאות
+  - אכיפה ולא בקשה
+  skills:
+  - ai-work
+  terms:
+  - approval-gate
+  - permission-mode
+  lessons:
+  - m82-l6
+  verified: '2026-12-22'
+- id: iq-aiwork-05
+  round: ai-design
+  level: 3
+  q: סוכן אומר שהבדיקות עוברות. מה אתה עושה?
+  model_answer: מריץ אותן או בודק ב-CI, קורא את ה-diff, מחפש בדיקות ששונו או שדולגו, ומוודא שהבדיקה החדשה נכשלת בלי התיקון.
+  rubric:
+  - הרצה עצמאית
+  - קריאת diff
+  - בדיקות שדולגו
+  skills:
+  - ai-work
+  terms:
+  - ai-output-review
+  lessons:
+  - m82-l7
+  verified: '2026-12-22'
+- id: iq-aiwork-06
+  round: ai-design
+  level: 4
+  q: מהי הזרקת הוראות ואיך מתגוננים?
+  model_answer: טקסט בתוכן חיצוני שהמודל עלול לפרש כפקודה. מפרידים בין קריאת תוכן לא מהימן לבין כלים שמשנים או שולחים, נותנים הרשאה מינימלית, דורשים אישור ושומרים יומן.
+  rubric:
+  - הגדרה נכונה
+  - הפרדת קריאה מפעולה
+  - אישור והרשאה מינימלית
+  skills:
+  - ai-work
+  terms:
+  - prompt-injection
+  - least-privilege
+  lessons:
+  - m82-l8
+  verified: '2026-12-22'
+- id: iq-aiwork-07
+  round: ai-design
+  level: 3
+  q: יצא דור חדש של מודל. איך מחליטים אם לעבור?
+  model_answer: קוראים את שינויי המחיר והשוברים, מריצים סט הערכה משלנו, משווים עלות למשימה וזמן, בודקים מחדש את המאמץ ומעבירים בהדרגה.
+  rubric:
+  - שינויים שוברים
+  - הערכה משלנו
+  - עלות למשימה
+  skills:
+  - ai-work
+  terms:
+  - model-generation
+  - evals
+  lessons:
+  - m82-l2
+  verified: '2026-12-22'
