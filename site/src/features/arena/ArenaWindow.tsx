@@ -162,7 +162,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
             value={filters.topic}
             active={filters.topic !== 'all'}
             onChange={(v) => set({ topic: v })}
-            className="max-w-36"
+            className="max-w-32"
             options={[
               { value: 'all', label: 'כל הנושאים' },
               ...topics.map(([t, n]) => ({
@@ -174,7 +174,7 @@ export function ArenaWindow({ current, defaultLang, children, contentClassName, 
         </FilterField>
       )}
       <ToggleChip pressed={filters.interview} onPressedChange={(v) => set({ interview: v })}>
-        שאלות ראיון בלבד
+        שאלות ראיון
       </ToggleChip>
     </FilterBar>
   );

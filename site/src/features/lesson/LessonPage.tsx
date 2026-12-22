@@ -223,7 +223,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             {!Widget && (lesson.widget?.startsWith('py-') || lesson.widget === 'spark-sandbox') && <PyLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             {!Widget && (lesson.widget?.startsWith('git-') || lesson.widget?.startsWith('github-')) && <GitLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             {!Widget && lesson.widget?.startsWith('cloud-') && <CloudLessonWidget widgetId={lesson.widget} />}
-            {!Widget && lesson.widget?.[0] === 't' && <TerminalLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
+            {!Widget && lesson.widget?.startsWith('term-') && <TerminalLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             <Prose html={s.html} />
           </>
         );
@@ -398,7 +398,8 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
           contentLabel="תוכן השיעור"
           contentClassName="flex flex-col !p-0"
           menu={
-            chapterItems.length > 0 && roomForChapter ? (
+            // the rail keeps its place while the chapter loads, so the lesson does not jump sideways when it arrives
+            (chapterItems.length > 0 || mods.status === 'loading') && roomForChapter ? (
               <ListRail id="lesson-chapter" wrapLabels label="שיעורי הפרק" width="17rem" searchable={chapterItems.length > 8} activeId={lesson.id} items={chapterItems} />
             ) : undefined
           }
@@ -466,6 +467,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
           </div>
           <nav
             aria-label="ניווט בין חלקי השיעור"
+            data-fab-avoid
             className="sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t border-bd bg-s1/95 px-5 py-2.5 backdrop-blur-glass"
           >
             {prevPart}

@@ -153,11 +153,15 @@ function compareOptions(raw: RawProblem): CompareOptions {
   };
 }
 
-/** `github-NNN` problems sit after `git-NNN` in sort order and display (offset 100), so the two series never collide. */
+/**
+ * Several series share one language, and each counts from 001. A series gets its own hundreds (`github-003` is 103, `np-005` is 305),
+ * so every exercise of a language has one number and the main series (`git-`, `py-`) comes first, in lists and in "start from exercise 1".
+ */
+const SERIES_START: Record<string, number> = { github: 100, term: 200, np: 300, lib: 400, infra: 500, alg: 600 };
+
 export function problemNumber(id: string): number {
-  const m = /-(\d+)$/.exec(id);
-  const n = m ? Number(m[1]) : 0;
-  return n + (id.startsWith('github-') ? 100 : id.startsWith('term-') ? 200 : 0);
+  const m = /^(.*)-(\d+)$/.exec(id);
+  return m ? Number(m[2]) + (SERIES_START[m[1] ?? ''] ?? 0) : 0;
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {

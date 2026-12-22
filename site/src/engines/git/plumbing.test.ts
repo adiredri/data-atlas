@@ -28,6 +28,13 @@ describe('plumbing: objects', () => {
     expect(out(s, 'git hash-object a.txt')).toBe('ce013625030ba8dba906f756967f9e9ca394464a');
   });
 
+  it('hash-object reads a pipe with --stdin and leaves no file behind; other pipes still explain themselves', () => {
+    const s = fresh('');
+    expect(out(s, 'echo "hello" | git hash-object --stdin')).toBe('ce013625030ba8dba906f756967f9e9ca394464a');
+    expect(out(s, 'ls -a')).toBe('');
+    expect(fails(s, 'git log | cat')).toContain('pipes (|) are not available');
+  });
+
   it('cat-file shows the type, the size and the content of a commit, a tree and a blob', () => {
     const s = fresh(BASE);
     expect(out(s, 'git cat-file -t HEAD')).toBe('commit');
