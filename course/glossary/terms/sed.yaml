@@ -1,0 +1,35 @@
+id: sed
+en: sed
+he: sed
+kind: tool
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- sed
+- stream editor
+- sed -i
+- החלפת טקסט
+short: 'עורך זרם שמחליף או מוחק טקסט בשורות: `sed ''s/old/new/g'' file` מחליף כל מופע, ו-`sed -i` שומר
+  את התוצאה בקובץ עצמו. הדגל `-i` שונה בין GNU ל-BSD (macOS).'
+long: null
+lessons:
+- m58-l4
+see:
+- awk
+- grep
+- regex
+- bash
+- pipe
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**מתן ברק** (מהנדס דאטה) היה צריך להחליף את `db.old.local` ב-`db.commissions.local` בשמונה קובצי
+  הגדרות לפני ה-deploy. הוא הריץ `sed -i ''s/db.old.local/db.commissions.local/g'' config/*.env` על שמונה
+  קבצים, ואחרי שהתברר שאצל **גל צור** (מהנדסת QA) על macOS הפקודה נכשלת, הם כתבו ב-runbook את הגרסה עם
+  `-i.bak`.'
+example_cast:
+- matan-barak
+- gali-tzur

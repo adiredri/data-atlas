@@ -1,0 +1,32 @@
+id: jq
+en: jq
+he: jq
+kind: tool
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- jq
+- JSON בשורת פקודה
+- json processor
+short: 'כלי שורת פקודה לסינון והמרה של JSON: `curl -s api/agents | jq ''.[] | {id, tier}''` שולף שדות
+  ממערך, ו-`-r` מדפיס טקסט בלי מרכאות. אינו חלק מהמערכת הבסיסית ויש להתקין אותו.'
+long: null
+lessons:
+- m58-l4
+see:
+- json
+- curl
+- pipe
+- api
+- grep
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-21'
+example: '**דניאל עופר** (מהנדס DevOps) קיבל התראה על ריצה איטית וביקש את פירוט ה-tasks מה-API של ה-jobs.
+  את התגובה בגודל 40 שורות הוא סינן עם `jq -r ''.tasks[] | select(.state=="FAILED") | .task_key''`, וגילה
+  ששם ה-task שנכשל הוא `gold_marts`, ובסוף הפקודה נכנסה ל-runbook של התורנות.'
+example_cast:
+- daniel-ofer
