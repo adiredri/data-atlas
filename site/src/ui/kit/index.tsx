@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Check } from 'lucide-react';
 import { cn } from '../cn';
+import { TONE_TEXT } from '../shell/Nav';
 
 /*
   Small building blocks of the approved Apple-style kit (course/redesign/v2) that the page restyles share:
@@ -10,19 +11,7 @@ import { cn } from '../cn';
 export type TileTone = 'navy' | 'blue' | 'green' | 'orange' | 'red' | 'indigo' | 'teal' | 'pink' | 'purple' | 'yellow' | 'gray';
 export type TileSize = 's' | 'm' | 'l' | 'xl';
 
-const TONE: Record<TileTone, string> = {
-  navy: 'bg-pri text-on-pri',
-  blue: 'bg-sys-blue text-on-sys',
-  green: 'bg-sys-green text-on-sys',
-  orange: 'bg-sys-orange text-on-sys',
-  red: 'bg-sys-red text-on-sys',
-  indigo: 'bg-sys-indigo text-on-sys',
-  teal: 'bg-sys-teal text-on-sys',
-  pink: 'bg-sys-pink text-on-sys',
-  purple: 'bg-sys-purple text-on-sys',
-  yellow: 'bg-sys-yellow text-on-sys',
-  gray: 'bg-t3 text-on-sys',
-};
+const TONE: Record<TileTone, string> = { ...TONE_TEXT, gray: 'text-t3' };
 const SIZE: Record<TileSize, string> = {
   s: 'size-7.5 rounded-sm [&_svg]:size-4',
   m: 'size-9 rounded-sm [&_svg]:size-5',
@@ -30,10 +19,10 @@ const SIZE: Record<TileSize, string> = {
   xl: 'size-16 rounded-md [&_svg]:size-8',
 };
 
-/** The coloured rounded icon square that marks an area, module or kind of item. The icon is decorative. */
+/** The outlined icon square, in a line colour, that marks an area, module or kind of item. The icon is decorative. */
 export function Tile({ icon, tone = 'navy', size = 'l', className }: { icon: ReactNode; tone?: TileTone; size?: TileSize; className?: string }) {
   return (
-    <span aria-hidden="true" className={cn('inline-grid shrink-0 place-items-center', TONE[tone], SIZE[size], className)}>
+    <span aria-hidden="true" className={cn('tile-line inline-grid shrink-0 place-items-center bg-s1', TONE[tone], SIZE[size], className)}>
       {icon}
     </span>
   );
@@ -43,14 +32,14 @@ export function Tile({ icon, tone = 'navy', size = 'l', className }: { icon: Rea
 export const AREA_TONE: Record<string, TileTone> = {
   home: 'blue',
   path: 'blue',
-  sql: 'indigo',
+  sql: 'orange',
   python: 'green',
-  arena: 'orange',
-  interview: 'red',
+  arena: 'red',
+  interview: 'pink',
   hub: 'teal',
-  org: 'purple',
-  library: 'pink',
-  git: 'red',
+  org: 'indigo',
+  library: 'orange',
+  git: 'purple',
   ai: 'indigo',
   progress: 'blue',
 };
@@ -63,10 +52,10 @@ const TAG: Record<TagTone, string> = {
   red: 'bg-bad-s text-bad-ink',
   gray: 'bg-fill text-t2',
 };
-/** A pill-shaped label: borderless, tinted background, 24px high. */
+/** A small square-cornered label: borderless, tinted background, 24px high. */
 export function Tag({ tone = 'gray', icon, children, className }: { tone?: TagTone; icon?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <span className={cn('inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-xs font-semibold whitespace-nowrap [&_svg]:size-3.5', TAG[tone], className)}>
+    <span className={cn('inline-flex h-6 items-center gap-1 rounded-sm px-2 text-xs font-semibold whitespace-nowrap [&_svg]:size-3.5', TAG[tone], className)}>
       {icon}
       {children}
     </span>
@@ -85,9 +74,9 @@ export function Segs({ total, done, current = true, className }: { total: number
   );
 }
 
-/** The surface every kit screen is made of: white cell, 22px corners, hairline depth. */
+/** The surface every kit screen is made of: white cell, a hairline around it. */
 export function Surface({ className, children, as: Tag = 'div' }: { className?: string; children: ReactNode; as?: 'div' | 'section' | 'li' | 'article' }) {
-  return <Tag className={cn('rounded-xl bg-s1 p-4 shadow-1 lg:p-5', className)}>{children}</Tag>;
+  return <Tag className={cn('rounded-xl border border-bd bg-s1 p-4 lg:p-5', className)}>{children}</Tag>;
 }
 
 /** A small round tick for a finished step (the green check of "done"). */

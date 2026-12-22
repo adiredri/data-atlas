@@ -1,7 +1,9 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { Check, PanelRight } from 'lucide-react';
+import { PanelRight } from 'lucide-react';
 import { ProgressRing, cn } from '@/ui';
 import { RailFoot } from '@/ui/ListRail';
+import type { LineId } from '@/ui/MapPanel';
+import { Station, type StationState } from '@/ui/Station';
 import { ResizeHandle, useRememberedWidth } from '@/ui/ResizeHandle';
 
 /** Below this window width the map starts folded (px). */
@@ -23,24 +25,10 @@ export interface MapStop {
   tag?: string;
 }
 
-/** The round node of a stop. The shape tells the state without colour. */
-export function StopNode({ state, n, selected }: { state: StopState; n: number; selected?: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        'relative z-10 grid size-7 shrink-0 place-items-center rounded-full border-2 text-xs font-bold tabular-nums',
-        state === 'done' ? 'border-ok bg-ok text-on-sys' : state === 'current' ? 'border-pri bg-pri text-on-pri ring-4 ring-pri-m' : 'border-t3 bg-s1 text-t2',
-        selected && state === 'upcoming' && 'ring-4 ring-pri-m',
-      )}
-    >
-      {state === 'done' ? <Check className="size-3.5" strokeWidth={3.4} /> : n}
-    </span>
-  );
-}
+const STATION: Record<StopState, StationState> = { done: 'done', current: 'current', upcoming: 'open' };
 
 /**
- * The learning map as the second rail (round 7, T2): a small header with the overall ring, then one round node per stop joined by a
+ * The learning map as the second rail (round 7, T2): a small header with the overall ring, then one numbered station per stop on a
  * line, the current stop tagged. It looks like the other side menus (no page title inside, drag the edge to resize, fold to a strip
  * of nodes, both remembered per `id`) and `children` (a "cross-cutting topics" row) sit under the stops.
  */
@@ -54,6 +42,7 @@ export function MapRail({
   onSelect,
   children,
   foldedChildren,
+  line = 'core',
   width = '16.5rem',
 }: {
   id: string;
@@ -68,6 +57,8 @@ export function MapRail({
   children?: ReactNode;
   /** what `children` become when the rail is folded to its nodes (a small button) */
   foldedChildren?: ReactNode;
+  /** the colour of the line the stops are on */
+  line?: LineId;
   width?: string;
 }) {
   const key = `atlas:rail:${id}`;
@@ -118,7 +109,7 @@ export function MapRail({
                 onClick={() => onSelect(s.id)}
                 className={cn('motion-state grid size-10 place-items-center rounded-md border-0 bg-transparent transition-colors hover:bg-fill-2', s.id === activeId && 'bg-pri-s ring-2 ring-inset ring-pri')}
               >
-                <StopNode state={s.state} n={s.n} />
+                <Station bare line={line} state={STATION[s.state]} n={s.n} />
               </button>
             </li>
           ))}
@@ -136,23 +127,17 @@ export function MapRail({
               const on = s.id === activeId;
               return (
                 <li key={s.id} className="relative">
-                  {i < stops.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className={cn('absolute start-5.5 top-9 -bottom-2 w-0.5 -translate-x-1/2 rtl:translate-x-1/2', s.state === 'done' ? 'bg-ok' : 'bg-bd')}
-                    />
-                  )}
                   <button
                     type="button"
                     onClick={() => onSelect(s.id)}
                     aria-current={on ? 'step' : undefined}
                     className={cn(
-                      'motion-state flex min-h-12 w-full min-w-0 items-center gap-2.5 rounded-lg border-0 px-1.5 py-1.5 text-start transition-[background-color,box-shadow]',
-                      on ? 'bg-pri-s ring-1 ring-inset ring-pri/35' : 'bg-transparent hover:bg-fill-2',
+                      'motion-state flex min-h-12 w-full min-w-0 items-center gap-2.5 rounded-md border-0 px-1.5 text-start transition-colors',
+                      on ? 'bg-pri-s' : 'bg-transparent hover:bg-fill-2',
                     )}
                   >
-                    <StopNode state={s.state} n={s.n} selected={on} />
-                    <span className="grid min-w-0 flex-1 gap-px">
+                    <Station line={line} state={STATION[s.state]} n={s.n} first={i === 0} last={i === stops.length - 1} />
+                    <span className="grid min-w-0 flex-1 gap-px py-2">
                       <span className={cn('text-sm leading-snug', on || s.state === 'current' ? 'font-bold text-t1' : 'font-semibold text-t1')}>{s.label}</span>
                       <span className="text-xs text-t2">{s.sub}</span>
                     </span>

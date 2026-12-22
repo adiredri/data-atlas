@@ -93,7 +93,7 @@ export function ContinueCard({ className, compact }: { className?: string; /** h
   if (!target) {
     if (compact) {
       return (
-        <Panel title="להמשיך מאיפה שעצרת" icon={<Play />} tone="navy" className={className}>
+        <Panel title="להמשיך מאיפה שעצרת" icon={<Play />} className={className}>
           <p className="m-0 text-sm text-t2">
             <IsoNode>עוד אין שיעור להמשיך. פתחו את המסלול ובחרו שיעור ראשון.</IsoNode>{' '}
             <AppLink to="/path" className="font-semibold text-pri-ink">
@@ -121,7 +121,7 @@ export function ContinueCard({ className, compact }: { className?: string; /** h
   const n = lessons.length;
   if (compact) {
     return (
-      <Panel title={LABEL[target.kind]} icon={<Play />} tone="navy" className={className} bodyClassName="grid gap-2.5">
+      <Panel title={LABEL[target.kind]} icon={<Play />} className={className} bodyClassName="grid gap-2.5">
         <div className="flex items-center gap-3">
           <Tile icon={<Layers />} tone="teal" size="l" />
           <div className="grid min-w-0 flex-1 gap-1.5">

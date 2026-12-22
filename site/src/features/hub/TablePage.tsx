@@ -50,7 +50,7 @@ function SampleRows({ t, cols }: { t: TableCard; cols: string[] }) {
     return (
       <ul aria-label={`שורות לדוגמה מ־${t.key}`} className="m-0 grid list-none gap-2.5 p-0">
         {t.sample.map((r, i) => (
-          <li key={i} className="rounded-2xl bg-s1 p-3.5 shadow-1">
+          <li key={i} className="rounded-2xl border border-bd bg-s1 p-3.5 shadow-1">
             <dl dir="ltr" className="m-0 grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-xs">
               {cols.map((c) => (
                 <Fragment key={c}>
@@ -65,7 +65,7 @@ function SampleRows({ t, cols }: { t: TableCard; cols: string[] }) {
     );
   }
   return (
-    <div role="region" aria-label={`שורות לדוגמה מ־${t.key}`} tabIndex={0} dir="ltr" className="max-w-full overflow-x-auto rounded-2xl bg-s1 shadow-1">
+    <div role="region" aria-label={`שורות לדוגמה מ־${t.key}`} tabIndex={0} dir="ltr" className="max-w-full overflow-x-auto rounded-2xl border border-bd bg-s1 shadow-1">
       <table className="w-full border-collapse font-mono text-xs">
         <thead>
           <tr>{cols.map((c) => <th key={c} scope="col" className="whitespace-nowrap border-b border-bd px-2.5 py-1.5 text-start font-semibold text-t2">{c}</th>)}</tr>
@@ -121,7 +121,7 @@ export function TableBody({ t, d }: { t: TableCard; d: HubData }) {
         </Callout>
       )}
 
-      <Box title="עמודות" icon={<Columns3 />} tone="blue" bodyClassName="p-0">
+      <Box title="עמודות" icon={<Columns3 />} bodyClassName="p-0">
         <div className="grid gap-0 px-4 pb-2 pt-1">
           <div aria-hidden="true" className={cn('hidden pb-1 pt-2 text-xs font-semibold text-t2 lg:grid', COLS)}>
             <span>עמודה</span>
@@ -144,7 +144,7 @@ export function TableBody({ t, d }: { t: TableCard; d: HubData }) {
       </Box>
 
       <BoxGrid cols={2} min="22rem">
-        <Box title="פרטי הטבלה" icon={<Info />} tone="indigo">
+        <Box title="פרטי הטבלה" icon={<Info />}>
           <dl className="m-0 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
             <Fact label="גרעין (grain)"><IsoNode>{t.grain}</IsoNode></Fact>
             <Fact label="מפתח ראשי">{pk.length ? pk.map((k, i) => <Fragment key={k}>{i > 0 && ', '}<Ltr mono>{k}</Ltr></Fragment>) : '—'}</Fact>
@@ -172,7 +172,7 @@ export function TableBody({ t, d }: { t: TableCard; d: HubData }) {
           </dl>
         </Box>
 
-        <Box title="מאיפה היא באה ולאן היא הולכת" icon={<GitBranch />} tone="purple">
+        <Box title="מאיפה היא באה ולאן היא הולכת" icon={<GitBranch />}>
           <div className="grid gap-3">
             <div className="grid content-start gap-1.5">
               <b className="text-sm">נבנית מ</b>
@@ -199,7 +199,7 @@ export function TableBody({ t, d }: { t: TableCard; d: HubData }) {
         </Box>
 
         {t.keys.foreign && t.keys.foreign.length > 0 && (
-          <Box title="קשרים לטבלאות אחרות" icon={<Link2 />} tone="teal">
+          <Box title="קשרים לטבלאות אחרות" icon={<Link2 />}>
             <ul className="m-0 grid list-none gap-1 p-0 text-sm">
               {t.keys.foreign.map((f) => (
                 <li key={f.columns.join()}><Ltr mono>{f.columns.join(', ')}</Ltr> ← <Ltr mono>{f.references}</Ltr></li>
@@ -209,7 +209,7 @@ export function TableBody({ t, d }: { t: TableCard; d: HubData }) {
         )}
 
         {t.dq_rules.length > 0 && (
-          <Box title="בדיקות איכות" icon={<ShieldCheck />} tone="green">
+          <Box title="בדיקות איכות" icon={<ShieldCheck />}>
             <p className="m-0 mb-2 text-sm text-t2">error עוצר את הריצה כשעוברים את הסף. warn רק נרשם בדוח.</p>
             <ul className="m-0 grid list-none gap-2 p-0">
               {t.dq_rules.map((r) => (
@@ -227,7 +227,7 @@ export function TableBody({ t, d }: { t: TableCard; d: HubData }) {
       </BoxGrid>
 
       {rows.length > 0 && (
-        <Box title="שורות לדוגמה" icon={<Table2 />} tone="orange">
+        <Box title="שורות לדוגמה" icon={<Table2 />}>
           <p className="m-0 mb-2 text-sm text-t2">מהרצה של הצינור על נתונים סינתטיים קטנים. מידע אישי מוחלף בערך מומצא.</p>
           <SampleRows t={t} cols={rows} />
         </Box>

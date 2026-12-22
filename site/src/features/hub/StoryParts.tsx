@@ -16,7 +16,7 @@ export function StoryBody({ d }: { d: HubData }) {
   const adrById = new Map(d.adrs.map((a) => [a.id, a]));
   return (
     <>
-      <Box title="הבעיה" icon={<Flag />} tone="red">
+      <Box title="הבעיה" icon={<Flag />}>
         <p style={{ columnWidth: '24rem', columnGap: '2rem' }} className="m-0 text-md leading-relaxed">
           <IsoNode>{d.story.intro}</IsoNode>
         </p>
@@ -33,7 +33,7 @@ export function StoryBody({ d }: { d: HubData }) {
         </p>
       )}
 
-      <Box title="התחנות" icon={<CalendarClock />} tone="indigo">
+      <Box title="התחנות" icon={<CalendarClock />}>
         <BoxGrid cols={3} min="16rem" equal label="תשע התחנות של עמלה אחת">
           {d.story.steps.map((s, i) => (
             <article key={s.id} className="grid min-w-0 content-start gap-1.5 rounded-md border border-bd p-3">
@@ -68,7 +68,7 @@ export function StoryBody({ d }: { d: HubData }) {
         </BoxGrid>
       </Box>
 
-      <Box title="שאלה נפוצה בראיון" icon={<Mic />} tone="pink">
+      <Box title="שאלה נפוצה בראיון" icon={<Mic />}>
         <p className="m-0 max-w-prose text-md leading-relaxed">
           &quot;מה קורה כשפוליסה מתבטלת אחרי שהעמלה שולמה?&quot; התשובה כאן: אם זה בתוך חלון של 90 יום, העמלה חוזרת כסכום שלילי (chargeback) ומתקזזת בחישוב של
           החודש. ואם עמלה מגיעה באיחור, היא לא משכתבת את העבר אלא משולמת כהתאמה בתקופה הפתוחה הבאה.

@@ -49,7 +49,7 @@ export function DayBody({ d }: { d: HubData }) {
       </ol>
 
       <BoxGrid cols={2} min="22rem">
-        <Box title="ומה אם משהו נופל?" icon={<TriangleAlert />} tone="red">
+        <Box title="ומה אם משהו נופל?" icon={<TriangleAlert />}>
           <p className="m-0 mb-3 text-sm text-t2">הצינור בנוי כך שכשל באמצע לא משאיר חצי תוצאה.</p>
           <div className="grid gap-2">
             {d.failures.map((f) => (
@@ -74,7 +74,7 @@ export function DayBody({ d }: { d: HubData }) {
           </div>
         </Box>
 
-        <Box title="Backfill: להריץ יום שפספסנו" icon={<RefreshCw />} tone="teal">
+        <Box title="Backfill: להריץ יום שפספסנו" icon={<RefreshCw />}>
           <p className="m-0 max-w-prose text-sm leading-relaxed">
             רוצים להריץ יום שפספסנו, או כמה ימים ברצף? ה־job בשם <Ltr mono>commissions_backfill</Ltr> מריץ את אותה לוגיקה בלולאת for_each, יום אחרי יום.
           </p>

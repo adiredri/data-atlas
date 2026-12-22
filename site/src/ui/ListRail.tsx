@@ -4,6 +4,8 @@ import { cn } from './cn';
 import { AppLink } from './link';
 import { IsoNode } from './bidi';
 import { NavTile, type Tone } from './shell/Nav';
+import { Station, type StationState } from './Station';
+import type { LineId } from './MapPanel';
 import { ResizeHandle, useRememberedWidth } from './ResizeHandle';
 
 /** Tiles take the sidebar colours in turn unless an item names its own. */
@@ -19,6 +21,8 @@ export interface RailItem {
   tone?: Tone;
   /** `icon` is already a finished mark (an avatar, a logo tile): draw it as is, not on a colour tile */
   bareIcon?: boolean;
+  /** draw the row as a stop on a vertical line of the map instead of an icon (lessons of a chapter, chapters of a stage) */
+  station?: { state: StationState; line: LineId };
   /** a small count or status at the end of the row */
   badge?: ReactNode;
   /** the row is a link to this path */
@@ -91,7 +95,9 @@ export function ListRail({
 
   const toneOf = (i: number, it: RailItem) => it.tone ?? TONES[i % TONES.length];
   const mark = (it: RailItem, i: number, size: 'row' | 'rail') =>
-    it.icon ? (
+    it.station ? (
+      <Station {...it.station} bare={size === 'rail'} first={shown[0] === it} last={shown[shown.length - 1] === it} />
+    ) : it.icon ? (
       it.bareIcon ? (
         <span data-mark aria-hidden="true" className="grid shrink-0 place-items-center">{it.icon}</span>
       ) : (
@@ -171,18 +177,19 @@ export function ListRail({
           {shown.length === 0 ? (
             <p className="m-0 px-2 py-4 text-center text-sm text-t2">{empty}</p>
           ) : (
-            <ul className="piano-list m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-0.5 p-0">
+            <ul className={cn('m-0 grid list-none grid-cols-[minmax(0,1fr)] p-0', items[0]?.station ? 'gap-0' : 'piano-list gap-0.5')}>
               {shown.map((it) => {
                 const i = items.indexOf(it);
                 const on = it.id === activeId;
                 const cls = cn(
-                  'piano-row flex min-h-touch w-full min-w-0 items-center gap-2.5 border-0 px-2 py-1.5 text-start text-t1 no-underline lg:min-h-ctl',
-                  on ? 'bg-s1 shadow-2 ring-1 ring-inset ring-pri/35' : 'bg-transparent',
+                  'flex min-h-touch w-full min-w-0 items-center gap-2.5 border-0 px-2 text-start text-t1 no-underline lg:min-h-ctl',
+                  it.station ? 'motion-state rounded-md transition-colors hover:bg-fill-2' : 'piano-row py-1.5',
+                  on ? 'bg-pri-s' : 'bg-transparent',
                 );
                 const body = (
                   <>
                     {mark(it, i, 'row')}
-                    <span className="grid min-w-0 flex-1">
+                    <span className={cn('grid min-w-0 flex-1', it.station && 'py-2')}>
                       <span className={cn(wrapLabels ? 'line-clamp-2' : 'truncate', 'text-sm leading-snug', on ? 'font-bold text-pri-ink' : 'font-semibold')}>
                         <IsoNode>{it.label}</IsoNode>
                       </span>

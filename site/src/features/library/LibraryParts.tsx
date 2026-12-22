@@ -8,13 +8,12 @@ import { Tile, type TileTone } from '@/ui/kit';
 import { DOMAIN_GLYPH } from './EntryMark';
 
 /**
- * A container of the library and project pages (round 8): a coloured icon tile and the title in a white header, a hairline,
+ * A container of the library and project pages (round 8): a quiet glyph and the title,
  * then the body. It is only as tall as its content (G3); two boxes in a row are not stretched to match.
  */
 export function Box({
   title,
   icon,
-  tone = 'navy',
   actions,
   children,
   className,
@@ -23,7 +22,6 @@ export function Box({
 }: {
   title: ReactNode;
   icon?: ReactNode;
-  tone?: TileTone;
   actions?: ReactNode;
   children?: ReactNode;
   className?: string;
@@ -33,12 +31,12 @@ export function Box({
   const named = typeof title === 'string' ? title : undefined;
   return (
     <Tag aria-label={named} className={cn('min-w-0 overflow-hidden rounded-lg border border-bd bg-s1 shadow-1', className)}>
-      <header className="flex min-h-12 items-center gap-2.5 border-b border-bd px-4 py-2">
-        {icon && <Tile icon={icon} tone={tone} size="s" />}
-        <h2 className="m-0 min-w-0 flex-1 text-base font-semibold leading-snug text-t1">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h2>
+      <header className="flex min-h-12 items-center gap-2 px-4 pt-2.5">
+        {icon && <span aria-hidden="true" className="grid shrink-0 place-items-center text-t2 [&_svg]:size-4.5">{icon}</span>}
+        <h2 className="m-0 min-w-0 flex-1 text-md font-display leading-snug text-t1">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h2>
         {actions && <div className="flex shrink-0 items-center gap-1.5">{actions}</div>}
       </header>
-      <div className={cn('p-4', bodyClassName)}>{children}</div>
+      <div className={cn('p-4 pt-1.5', bodyClassName)}>{children}</div>
     </Tag>
   );
 }

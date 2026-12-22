@@ -37,7 +37,7 @@ export function Round9Demo() {
         />
         <BoxGrid cols={3} min="16rem">
           {(Object.keys(KINDS) as KindGroup[]).map((g) => (
-            <Panel key={g} title={g} icon={<MapIcon />} tone="blue">
+            <Panel key={g} title={g} icon={<MapIcon />}>
               <ul className="m-0 grid list-none gap-1.5 p-0">
                 {Object.entries(KINDS[g]).map(([k, v]) => (
                   <li key={k} className="flex items-center gap-2 text-sm">

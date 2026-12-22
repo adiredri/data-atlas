@@ -131,7 +131,7 @@ export default function AdminInbox() {
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
               className={cn(
-                'motion-press min-h-touch rounded-full border px-3.5 text-sm font-semibold transition-colors lg:min-h-ctl',
+                'motion-press min-h-touch rounded-md border px-3.5 text-sm font-semibold transition-colors lg:min-h-ctl',
                 filter === f.id ? 'border-pri bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t1 hover:bg-s2',
               )}
             >

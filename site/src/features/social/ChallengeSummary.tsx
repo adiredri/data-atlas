@@ -86,7 +86,7 @@ export function ChallengeSummary({
         {...(action ? { action } : {})}
       />
       <BoxGrid cols={2} min="20rem">
-        <Panel title="מי מוביל" icon={<Trophy />} tone="yellow" bodyClassName="grid gap-2">
+        <Panel title="מי מוביל" icon={<Trophy />} bodyClassName="grid gap-2">
           {rows.length === 0 ? (
             <p className="m-0 text-sm text-t2">עוד אין משתתפים. מי שמצטרף ראשון מוביל.</p>
           ) : (
@@ -106,7 +106,7 @@ export function ChallengeSummary({
             })
           )}
         </Panel>
-        <Panel title="התרגילים" icon={<ListChecks />} tone="blue" bodyClassName="grid gap-2">
+        <Panel title="התרגילים" icon={<ListChecks />} bodyClassName="grid gap-2">
           <RowBox>
             <NavTile tone={mine?.passed ? 'green' : 'navy'} className="size-7 rounded-sm [&_svg]:size-4">
               {mine?.passed ? <Check /> : <Target />}

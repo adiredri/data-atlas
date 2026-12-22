@@ -43,7 +43,7 @@ export default function InterviewPage() {
       <div className="grid min-w-0 grid-cols-1 content-start gap-4">
         {!phone && (
           <BoxGrid cols={2} min="22rem" equal>
-            <UiPanel title={`המוכנות שלך ל${role.he}`} icon={<Gauge />} tone="pink" info={<>המוכנות מחושבת מרמות השליטה שלכם במיומנויות שהתפקיד דורש, ביחס ליעד של {target}%. {role.summary}</>} infoLabel="איך מחושבת המוכנות">
+            <UiPanel title={`המוכנות שלך ל${role.he}`} icon={<Gauge />} info={<>המוכנות מחושבת מרמות השליטה שלכם במיומנויות שהתפקיד דורש, ביחס ליעד של {target}%. {role.summary}</>} infoLabel="איך מחושבת המוכנות">
               <div className="flex flex-wrap items-center gap-4">
                 <ProgressRing value={readiness.percent} label={`מוכנות ל${role.he}`} />
                 <div className="grid gap-0.5">
@@ -54,7 +54,7 @@ export default function InterviewPage() {
                 </div>
               </div>
             </UiPanel>
-            <UiPanel title="ראיון מדומה" icon={<Timer />} tone="indigo" info="שלושה שלבים: חימום, שאלות ליבה, תכנון ואנשים. השאלות נבחרות לפי התפקיד ונקודות החולשה שלכם." infoLabel="על הראיון המדומה">
+            <UiPanel title="ראיון מדומה" icon={<Timer />} info="שלושה שלבים: חימום, שאלות ליבה, תכנון ואנשים. השאלות נבחרות לפי התפקיד ונקודות החולשה שלכם." infoLabel="על הראיון המדומה">
               <div className="grid gap-3">
                 <p className="m-0 text-sm text-t2">45 דקות, שלושה שלבים. ראיונות שסיימתם: {mocks}</p>
                 <AppLink to="/interview/mock" className="no-underline">
@@ -67,7 +67,7 @@ export default function InterviewPage() {
           </BoxGrid>
         )}
         {!phone && missing && (
-          <UiPanel title={`מה חסר כדי להגיע ל-${target}%`} icon={<ListChecks />} tone="blue">
+          <UiPanel title={`מה חסר כדי להגיע ל-${target}%`} icon={<ListChecks />}>
             <BoxGrid cols={2} min="18rem" equal className="gap-2.5">
               {missing.steps.slice(0, 6).map((st) => (
                 <div key={st.skill.id} className="flex items-center justify-between gap-2 rounded-md border border-bd bg-s1 px-3 py-2 text-sm">

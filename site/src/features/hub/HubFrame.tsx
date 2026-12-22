@@ -6,7 +6,6 @@ import { AppLink, Badge, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, ScrollTabs
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
 import { Box } from '@/features/library/LibraryParts';
-import type { TileTone } from '@/ui/kit';
 import type { Tone } from '@/ui/shell/Nav';
 import { useHub } from './data';
 import { LAYER_BY_ID, codeLabel, codeUrl, tableHref } from './lib';
@@ -183,9 +182,9 @@ export function HubPage({
   );
 }
 
-export function Section({ id, title, hint, icon, tone, children, className }: { id?: string; title: string; hint?: string; icon?: ReactNode; tone?: TileTone; children: ReactNode; className?: string }) {
+export function Section({ id, title, hint, icon, children, className }: { id?: string; title: string; hint?: string; icon?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <Box title={title} icon={icon ?? <Layers />} tone={tone ?? 'navy'} className={className} bodyClassName="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 p-4">
+    <Box title={title} icon={icon ?? <Layers />} className={className} bodyClassName="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 p-4">
       <span id={id} className="sr-only" />
       {hint && <p className="m-0 max-w-prose text-sm text-t2"><IsoNode>{hint}</IsoNode></p>}
       {children}
@@ -230,7 +229,7 @@ export function TableChipLink({ k, byKey, className }: { k: string; byKey: Map<s
   const body = <Ltr mono className="break-all text-sm">{k}</Ltr>;
   if (!t) return <span className={className}>{body}</span>;
   return (
-    <AppLink to={tableHref(t.id)} className={cn('inline-flex max-w-full items-center rounded-full border border-bd bg-s1 px-2.5 py-0.5 text-t1 no-underline hover:bg-s2', className)}>
+    <AppLink to={tableHref(t.id)} className={cn('inline-flex max-w-full items-center rounded-sm border border-bd bg-s1 px-2.5 py-0.5 text-t1 no-underline hover:bg-s2', className)}>
       {body}
     </AppLink>
   );

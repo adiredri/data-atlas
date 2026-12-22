@@ -97,7 +97,7 @@ export default function NotebookPage() {
       )}
 
       {candidates.length > 0 && (
-        <Box title="חיפושים שלא מצאו כלום" icon={<Search />} tone="orange" bodyClassName="grid gap-2">
+        <Box title="חיפושים שלא מצאו כלום" icon={<Search />} bodyClassName="grid gap-2">
           <p className="m-0 text-sm text-t2">חיפשת ולא נמצא. אפשר להפוך כל אחד לפריט במחברת, או להתעלם.</p>
           <ul className="m-0 grid list-none gap-1 p-0">
             {candidates.map((c) => (
@@ -132,7 +132,7 @@ export default function NotebookPage() {
                 aria-pressed={status === s}
                 onClick={() => setStatus(s)}
                 className={cn(
-                  'motion-press min-h-touch rounded-full border px-3.5 text-sm font-semibold transition-colors lg:min-h-ctl',
+                  'motion-press min-h-touch rounded-md border px-3.5 text-sm font-semibold transition-colors lg:min-h-ctl',
                   status === s ? 'border-pri bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t1 hover:bg-s2',
                 )}
               >
@@ -168,7 +168,7 @@ export default function NotebookPage() {
       ) : shown.length === 0 ? (
         <p className="m-0 py-6 text-center text-t2">אין פריטים שמתאימים לסינון.</p>
       ) : desk ? (
-        <Box title="הפריטים שלי" icon={<List />} tone="gray" bodyClassName="p-3">
+        <Box title="הפריטים שלי" icon={<List />} bodyClassName="p-3">
           <ul className="m-0 grid list-none gap-2 p-0">
             {shown.map((n) => (
               <NoteCard key={n.id} note={n} />
@@ -267,7 +267,6 @@ function AddTerm({ isAdmin }: { isAdmin: boolean }) {
     <Box
       title="להוסיף מונח שחסר"
       icon={<Plus />}
-      tone="blue"
       actions={
         <>
           {isAdmin && (

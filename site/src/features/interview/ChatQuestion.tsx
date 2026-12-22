@@ -140,7 +140,7 @@ export function ChatQuestion({
         style={WALLPAPER}
         className="grid min-h-0 content-start gap-3 overflow-y-auto bg-fill-2 px-5 py-4 scroll-start"
       >
-        <span className="justify-self-center rounded-md bg-s1 px-2.5 py-0.5 text-xs font-medium text-t2 shadow-1">היום</span>
+        <span className="justify-self-center rounded-md border border-bd bg-s1 px-2.5 py-0.5 text-xs font-medium text-t2 shadow-1">היום</span>
         <Bubble from="them" at={opened}>נעים מאוד. בואו נדבר על {topic}.</Bubble>
         <Bubble from="them" at={opened}>
           <h2 className="m-0 text-base font-semibold leading-snug">

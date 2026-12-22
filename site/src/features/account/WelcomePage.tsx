@@ -107,7 +107,7 @@ export function WelcomeView({
           {AREAS.map((a) => (
             <li
               key={a}
-              className="rounded-full bg-on-sys/10 px-3.5 py-1.5 text-sm font-semibold"
+              className="rounded-sm bg-on-sys/10 px-3.5 py-1.5 text-sm font-semibold"
             >
               {a}
             </li>

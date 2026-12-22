@@ -25,4 +25,3 @@
   // reading mode only applies on lesson pages; the app keeps this attribute up to date on every navigation
   root.setAttribute('data-page', location.pathname.indexOf('/lesson/') === 0 ? 'lesson' : 'other');
 })();
-// Fonts are the system stack (no web font to wait for); see --font-* in src/ui/tokens.css.

@@ -68,7 +68,7 @@ function BankLanding() {
         <BankStat icon={<Target />} tone="orange" value="5" label="רמות קושי" />
       </CardRow>
       {rounds.length > 0 && (
-        <UiPanel title="שאלות לפי סבב" icon={<Layers />} tone="indigo" info="בחרו שאלה מהרשימה בצד, או היכנסו לסבב כדי לראות רק את שאלותיו. הסינון נשאר כשעוברים בין שאלות." infoLabel="איך עובד הבנק">
+        <UiPanel title="שאלות לפי סבב" icon={<Layers />} info="בחרו שאלה מהרשימה בצד, או היכנסו לסבב כדי לראות רק את שאלותיו. הסינון נשאר כשעוברים בין שאלות." infoLabel="איך עובד הבנק">
           <BoxGrid cols={3} min="13rem" equal className="gap-2.5">
             {rounds.map((r, i) => (
               <AppLink
@@ -89,7 +89,7 @@ function BankLanding() {
         </UiPanel>
       )}
       {lessonQs.length > 0 && (
-        <UiPanel title={`שאלות מתוך השיעורים (${lessonQs.length})`} icon={<BookOpen />} tone="green" info="בסוף כל שיעור יש שאלה בסגנון ראיון, עם תשובה ומחוון. כל השיעורים שסיימתם נכנסים גם לחזרות." infoLabel="על שאלות השיעורים">
+        <UiPanel title={`שאלות מתוך השיעורים (${lessonQs.length})`} icon={<BookOpen />} info="בסוף כל שיעור יש שאלה בסגנון ראיון, עם תשובה ומחוון. כל השיעורים שסיימתם נכנסים גם לחזרות." infoLabel="על שאלות השיעורים">
           <BoxGrid cols={2} min="20rem" className="gap-1">
             {lessonQs.slice(0, 40).map((l) => (
               <AppLink key={l.id} to={`/lesson/${l.id}`} className={cn('grid gap-0.5 rounded-md p-2 text-t1 no-underline hover:bg-fill-2')}>

@@ -88,7 +88,7 @@ function ComposerForm({ context, initial, onDone }: { context: GapContext; initi
               aria-checked={kind === k}
               onClick={() => setKind(k)}
               className={cn(
-                'motion-press min-h-touch rounded-full border px-3.5 text-sm font-semibold transition-colors lg:min-h-ctl',
+                'motion-press min-h-touch rounded-md border px-3.5 text-sm font-semibold transition-colors lg:min-h-ctl',
                 kind === k ? 'border-pri bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t1 hover:bg-s2',
               )}
             >

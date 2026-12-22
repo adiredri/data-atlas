@@ -137,7 +137,7 @@ function FriendsWindow({ f }: { f: Friends }) {
   const row = selected ? byFriend(selected) : undefined;
 
   const requests = (
-    <Card title="בקשות חברות" icon={<UserPlus />} tone="green" bodyClassName="grid gap-2">
+    <Card title="בקשות חברות" icon={<UserPlus />} bodyClassName="grid gap-2">
       {f.lists.incoming.length === 0 && f.lists.outgoing.length === 0 ? (
         <p className="m-0 text-sm text-t2">אין בקשות שממתינות.</p>
       ) : (
@@ -222,7 +222,7 @@ function Activity({ friendId, f, tier }: { friendId: string; f: Friends; tier: '
   const q = useQuery(`friend-feed:${friendId}:${tier}`, () => (tier === 'none' ? Promise.resolve<Feed | null>(null) : loadFeed([friendId])));
   const when = (iso: string) => new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'short' }).format(new Date(iso));
   return (
-    <Card title="פעילות אחרונה" icon={<ListChecks />} tone="navy" bodyClassName="grid gap-2">
+    <Card title="פעילות אחרונה" icon={<ListChecks />} bodyClassName="grid gap-2">
       {q.status === 'loading' ? (
         <SkeletonBlock lines={3} />
       ) : q.status === 'failed' || !q.value || q.value.rows.length === 0 ? (
@@ -293,7 +293,7 @@ function Body({ f }: { f: Friends }) {
               const tier = f.visibility.get(id) ?? 'none';
               const row = byFriend(id);
               return (
-                <li key={id} className="flex items-center gap-2 rounded-2xl bg-s1 p-3 shadow-1">
+                <li key={id} className="flex items-center gap-2 rounded-2xl border border-bd bg-s1 p-3 shadow-1">
                   {(() => {
                     const a = activity.status === 'ready' ? activity.value.get(id) : undefined;
                     return <PersonLine person={person} {...(a ? { presence: presenceOf(a.updatedAt, nowMs), ...(total ? { percent: percentDone(a.lessons, total) } : {}) } : {})} />;

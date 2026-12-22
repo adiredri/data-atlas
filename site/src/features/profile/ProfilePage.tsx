@@ -182,7 +182,7 @@ export default function ProfilePage() {
         <Skeleton className="h-40" />
       ) : (
         <BoxGrid cols={3} min="15rem" equal>
-          <Panel title="המטרה שלי" icon={<Target />} tone="green">
+          <Panel title="המטרה שלי" icon={<Target />}>
             <p className="m-0 text-sm">
               {d?.role_target ? (
                 <>
@@ -201,7 +201,7 @@ export default function ProfilePage() {
               )}
             </p>
           </Panel>
-          <Panel title="הישגים" icon={<Trophy />} tone="yellow">
+          <Panel title="הישגים" icon={<Trophy />}>
             {badges.length === 0 ? (
               <p className="m-0 text-sm text-t2">הישג ראשון מחכה בשיעור הראשון.</p>
             ) : (
@@ -217,7 +217,7 @@ export default function ProfilePage() {
               </ul>
             )}
           </Panel>
-          <Panel title="פרטים" icon={<UserRound />} tone="indigo">
+          <Panel title="פרטים" icon={<UserRound />}>
             <dl className="m-0 grid gap-1.5 text-sm">
               {(
                 [

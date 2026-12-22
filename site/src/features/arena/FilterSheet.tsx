@@ -19,7 +19,7 @@ function Chip({ pressed, onClick, children }: { pressed: boolean; onClick: () =>
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        'min-h-touch shrink-0 rounded-full border px-3 text-sm font-semibold lg:min-h-ctl-sm',
+        'min-h-touch shrink-0 rounded-md border px-3 text-sm font-semibold lg:min-h-ctl-sm',
         'motion-spring transition-colors',
         pressed ? 'border-transparent bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2 hover:text-t1',
       )}
@@ -49,7 +49,7 @@ export function FilterSheet({ open, onOpenChange, filters, set, reset, count, to
     <Modal open={open} onOpenChange={onOpenChange} title="סינון תרגילים" hideTitle hideClose fit>
       <div className="grid gap-5 pb-1">
         <div className="flex justify-end">
-          <button type="button" onClick={reset} className="min-h-touch rounded-full border-0 bg-transparent px-2 text-base font-semibold text-pri-ink lg:min-h-ctl">
+          <button type="button" onClick={reset} className="min-h-touch rounded-md border-0 bg-transparent px-2 text-base font-semibold text-pri-ink lg:min-h-ctl">
             איפוס
           </button>
         </div>
@@ -66,18 +66,19 @@ export function FilterSheet({ open, onOpenChange, filters, set, reset, count, to
             ]}
           />
         </Group>
-        <Group label="נושא">
+        <Group label="סטטוס">
           <SegmentedControl
-            label="שפה"
-            value={filters.lang}
-            onValueChange={(v) => set({ lang: v as Filters['lang'], topic: 'all', module: 'all' })}
+            label="סטטוס"
+            value={filters.status}
+            onValueChange={(v) => set({ status: v as Filters['status'] })}
             items={[
-              { value: 'sql', label: 'SQL' },
-              { value: 'python', label: 'Python' },
-              { value: 'git', label: 'Git' },
-              { value: 'cloud', label: 'ענן' },
+              { value: 'all', label: 'הכול' },
+              { value: 'open', label: 'לפתור' },
+              { value: 'done', label: 'נפתרו' },
             ]}
           />
+        </Group>
+        <Group label="נושא">
           {topics.length > 0 && (
             <div role="group" aria-label="תת-נושא" className="flex max-h-44 flex-wrap gap-2 overflow-y-auto pt-1">
               {topics.map(([t, n]) => (

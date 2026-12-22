@@ -113,7 +113,7 @@ export function OrgTree(props: OrgTreeProps) {
                   e.stopPropagation();
                   onToggle(p.id);
                 }}
-                className={cn('flex items-center gap-1 rounded-full bg-fill px-2.5 py-1 text-xs text-t2 hover:text-t1', 'ms-auto')}
+                className={cn('flex items-center gap-1 rounded-sm bg-fill px-2.5 py-1 text-xs text-t2 hover:text-t1', 'ms-auto')}
               >
                 <Badge className="border-0 bg-transparent px-0 py-0">{kids.length}</Badge>
                 <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} />

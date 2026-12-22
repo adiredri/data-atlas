@@ -144,3 +144,11 @@
 .atlas-prose aside.callout > p + p {
   margin-block-start: calc(var(--spacing) * 2);
 }
+/* a note in the margin of a lesson: smaller and tighter than the text it stands beside */
+.atlas-prose.side-note {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+.atlas-prose.side-note > * + * {
+  margin-block-start: calc(var(--spacing) * 2);
+}

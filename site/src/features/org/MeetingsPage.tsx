@@ -152,13 +152,13 @@ function MeetingsWindow({ slug }: { slug?: string | undefined }) {
                 }
               />
               <BoxGrid cols={2} min="17rem">
-                <Box title="מי משתתף" icon={<Users />} tone="purple"><Calm>{m.participants}</Calm></Box>
-                <Box title="מה מביאים" icon={<Briefcase />} tone="blue"><Lines items={m.bring} /></Box>
-                <Box title="איך מנהלים" icon={<ListOrdered />} tone="teal"><Lines items={m.how_to_run} numbered /></Box>
-                <Box title="מלכודות נפוצות" icon={<TriangleAlert />} tone="red"><Lines items={m.pitfalls} /></Box>
-                <Box title="הזווית של הדאטה" icon={<Lightbulb />} tone="yellow"><Calm>{m.data_angle}</Calm></Box>
+                <Box title="מי משתתף" icon={<Users />}><Calm>{m.participants}</Calm></Box>
+                <Box title="מה מביאים" icon={<Briefcase />}><Lines items={m.bring} /></Box>
+                <Box title="איך מנהלים" icon={<ListOrdered />}><Lines items={m.how_to_run} numbered /></Box>
+                <Box title="מלכודות נפוצות" icon={<TriangleAlert />}><Lines items={m.pitfalls} /></Box>
+                <Box title="הזווית של הדאטה" icon={<Lightbulb />}><Calm>{m.data_angle}</Calm></Box>
                 {(m.documents.length > 0 || m.repo) && (
-                  <Box title="מסמכים וקבצים" icon={<FileText />} tone="navy">
+                  <Box title="מסמכים וקבצים" icon={<FileText />}>
                     <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                       {m.documents.map((d) => (
                         <li key={d}>
@@ -174,7 +174,7 @@ function MeetingsWindow({ slug }: { slug?: string | undefined }) {
                     )}
                   </Box>
                 )}
-                <Box title="ביטויים באנגלית" icon={<MessageSquareQuote />} tone="pink" className="" >
+                <Box title="ביטויים באנגלית" icon={<MessageSquareQuote />} className="" >
                   <ul className="m-0 grid list-none gap-1.5 p-0">
                     {m.phrases.map((p) => (
                       <li key={p.phrase} className="flex items-center justify-between gap-3 rounded-md border border-bd bg-s1 px-3 py-1.5">

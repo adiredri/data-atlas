@@ -155,10 +155,10 @@ export function EntryHeader(props: Omit<Parameters<typeof SharedEntryHeader>[0],
   return <SharedEntryHeader as="h2" {...props} />;
 }
 
-/** A box of an entry: the shared `Panel` (round 9, G9) with a colour tile in its header. Only as tall as its content. */
-export function Box({ title, icon, tone = 'navy', children, className, bodyClassName, spy }: { title: string; icon: ReactNode; tone?: NavTone; children: ReactNode; className?: string; bodyClassName?: string; /** the id a scroll-spy menu follows */ spy?: string }) {
+/** A box of an entry: the shared `Panel` (round 9, G9). Only as tall as its content. */
+export function Box({ title, icon, children, className, bodyClassName, spy }: { title: string; icon: ReactNode; children: ReactNode; className?: string; bodyClassName?: string; /** the id a scroll-spy menu follows */ spy?: string }) {
   return (
-    <Panel title={title} icon={icon} tone={tone} className={className} bodyClassName={cn('p-3', bodyClassName)} {...(spy ? { spy } : {})}>
+    <Panel title={title} icon={icon} className={className} bodyClassName={cn('p-3', bodyClassName)} {...(spy ? { spy } : {})}>
       {children}
     </Panel>
   );

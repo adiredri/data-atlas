@@ -103,7 +103,7 @@ function Create({ f, onCreated }: { f: Friends; onCreated: () => void }) {
     }
   };
   return (
-    <Card title="להוסיף יעד" icon={<Plus />} tone="blue">
+    <Card title="להוסיף יעד" icon={<Plus />}>
       <div className="flex flex-wrap items-center gap-2">
         <FilterSelect label="עם מי" value={friend} onChange={setPartner} options={f.lists.friends.map((id) => ({ value: id, label: `עם ${displayName(f.people.get(id))}` }))} />
         <input aria-label="כותרת היעד (עד 80 תווים)" className={`${field} w-64 max-w-full flex-1`} value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} placeholder="למשל: מודול 6 עד יום חמישי" />
@@ -121,7 +121,7 @@ function GoalList({ f, goals, reload }: { f: Friends; goals: GoalRow[]; reload: 
   const order = { pending: 0, active: 1, done: 2 } as const;
   const sorted = [...goals].sort((a, b) => order[a.status] - order[b.status] || Date.parse(b.created_at) - Date.parse(a.created_at));
   return (
-    <Card title="יעדים משותפים עם חברים" icon={<Users />} tone="green" bodyClassName="grid gap-2">
+    <Card title="יעדים משותפים עם חברים" icon={<Users />} bodyClassName="grid gap-2">
       {sorted.length === 0 ? <p className="m-0 text-sm text-t2">עוד אין יעדים משותפים. אפשר להציע אחד למטה, והחבר צריך לאשר.</p> : sorted.map((g) => <GoalCard key={g.id} g={g} f={f} reload={reload} />)}
     </Card>
   );

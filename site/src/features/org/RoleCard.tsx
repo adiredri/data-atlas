@@ -63,7 +63,7 @@ export function RoleBody({ role, org, className, split = false }: { role: RoleCa
         <ul className="m-0 grid list-none gap-2 p-0">
           {role.questions.map((q) => (
             <li key={q.q}>
-              <details className="rounded-2xl bg-s1 p-3 shadow-1">
+              <details className="rounded-2xl border border-bd bg-s1 p-3 shadow-1">
                 <summary className="cursor-pointer text-sm font-semibold"><IsoNode>{q.q}</IsoNode></summary>
                 <p className="mt-1.5 text-sm text-t2"><IsoNode>{q.hint}</IsoNode></p>
               </details>
@@ -92,7 +92,7 @@ export function RoleBody({ role, org, className, split = false }: { role: RoleCa
             const other = org.roles.get(w);
             return (
               <li key={w}>
-                <AppLink to={`/org/role/${w}`} className="inline-flex min-h-ctl-sm items-center rounded-full bg-fill px-3.5 text-sm text-t1 no-underline hover:bg-pri-s">
+                <AppLink to={`/org/role/${w}`} className="inline-flex min-h-ctl-sm items-center rounded-md bg-fill px-3.5 text-sm text-t1 no-underline hover:bg-pri-s">
                   <IsoNode>{other?.he ?? w}</IsoNode>
                 </AppLink>
               </li>
@@ -212,7 +212,7 @@ export function PersonDetails({ person, org, onSelect }: { person: Person; org: 
 function PersonLink({ person, org, onSelect }: { person: Person; org: OrgData; onSelect: (id: string) => void }) {
   const role = org.roles.get(person.role);
   return (
-    <button type="button" onClick={() => onSelect(person.id)} className="inline-flex min-h-ctl-sm items-center rounded-full border border-bd bg-s1 px-3 text-sm text-t1 hover:bg-s2">
+    <button type="button" onClick={() => onSelect(person.id)} className="inline-flex min-h-ctl-sm items-center rounded-md border border-bd bg-s1 px-3 text-sm text-t1 hover:bg-s2">
       <IsoNode>{`${person.name_he}${role ? `, ${role.he}` : ''}`}</IsoNode>
     </button>
   );

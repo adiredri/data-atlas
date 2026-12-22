@@ -35,7 +35,7 @@ export function SettingsNav({ items }: { items: NavItem[] }) {
                 setActive(id);
               }}
               className={cn(
-                'motion-spring flex min-h-touch items-center gap-2.5 rounded-full px-3.5 text-sm font-semibold no-underline lg:rounded-md',
+                'motion-spring flex min-h-touch items-center gap-2.5 rounded-md px-3.5 text-sm font-semibold no-underline lg:rounded-md',
                 active === id ? 'bg-pri text-on-pri' : 'bg-s1 text-t1 hover:bg-fill-2 lg:bg-transparent',
               )}
             >

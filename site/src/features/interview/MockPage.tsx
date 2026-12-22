@@ -242,7 +242,7 @@ export default function MockPage() {
           )
         )}
         {weakSkills.length > 0 && <p className="m-0 text-sm text-t2">בשלב הליבה יופיעו קודם שאלות מהנושאים שבהם אתם חלשים.</p>}
-        <UiPanel title="ראיונות קודמים" icon={<Clock />} tone="navy">
+        <UiPanel title="ראיונות קודמים" icon={<Clock />}>
           <span className="text-sm text-t2">{mocks > 0 ? `סיימתם ${mocks} ראיונות מדומים עד עכשיו.` : 'עוד לא עשיתם ראיון מדומה. הראשון לוקח 45 דקות.'}</span>
         </UiPanel>
       </>

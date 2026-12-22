@@ -177,7 +177,7 @@ export function InnerSideMenu({
         )}
         {opts.child && <span aria-hidden="true" className={cn('size-1.5 shrink-0 rounded-full transition-colors', on ? 'bg-pri' : 'bg-bd')} />}
         <span className="min-w-0 flex-1 truncate">{it.label}</span>
-        {it.badge != null && <span className="shrink-0 rounded-full bg-fill-2 px-2 py-0.5 text-xs font-semibold text-t2 tabular-nums">{it.badge}</span>}
+        {it.badge != null && <span className="shrink-0 rounded-sm bg-fill-2 px-2 py-0.5 text-xs font-semibold text-t2 tabular-nums">{it.badge}</span>}
         {opts.expandable && <DisclosureChevron open={Boolean(opts.open)} />}
       </>
     );

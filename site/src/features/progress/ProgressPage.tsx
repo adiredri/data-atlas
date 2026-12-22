@@ -47,7 +47,7 @@ function RecentNotes() {
   const titles = useMemo(() => new globalThis.Map(index.status === 'ready' ? index.data.lessons.map((l) => [l.id, l.title_he]) : []), [index]);
   const rows = n.signedIn && n.status === 'ready' ? n.notes.slice(0, 3) : [];
   return (
-    <Card title="הערות אחרונות" icon={<NotebookPen />} tone="purple" actions={<AppLink to="/progress/notes" className="text-sm font-semibold text-pri-ink no-underline">לכל ההערות</AppLink>} bodyClassName="grid content-start gap-2">
+    <Card title="הערות אחרונות" icon={<NotebookPen />} actions={<AppLink to="/progress/notes" className="text-sm font-semibold text-pri-ink no-underline">לכל ההערות</AppLink>} bodyClassName="grid content-start gap-2">
       {rows.length === 0 ? (
         <p className="m-0 text-sm text-t2">{n.signedIn ? 'הערה פרטית שתכתבו בתחתית שיעור תופיע כאן.' : 'הערות נשמרות בחשבון.'}</p>
       ) : (
@@ -74,7 +74,7 @@ function RecentJournal() {
   const now = useMemo(() => new Date(), []);
   const days = useMemo(() => recentDays(events, now).slice(0, 4), [events, now]);
   return (
-    <Card title="יומן למידה" icon={<CalendarDays />} tone="green" actions={<AppLink to="/progress/journal" className="text-sm font-semibold text-pri-ink no-underline">ליומן המלא</AppLink>} bodyClassName="grid content-start gap-2">
+    <Card title="יומן למידה" icon={<CalendarDays />} actions={<AppLink to="/progress/journal" className="text-sm font-semibold text-pri-ink no-underline">ליומן המלא</AppLink>} bodyClassName="grid content-start gap-2">
       {days.length === 0 ? (
         <p className="m-0 text-sm text-t2">עוד אין פעילות בשבוע האחרון. שיעור, תרגיל או חזרה יופיעו כאן.</p>
       ) : (
@@ -156,12 +156,12 @@ export default function ProgressPage() {
         </CardRow>
 
         <div className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-3 cq-wide:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-          <Card title="התקדמות לפי תחום" icon={<Map />} tone="blue" bodyClassName="grid content-start gap-3">
+          <Card title="התקדמות לפי תחום" icon={<Map />} bodyClassName="grid content-start gap-3">
             {bars.map((b) => (
               <BarRow key={b.label} label={b.label} value={b.percent} ariaLabel={`${b.label}: ${b.percent}%`} />
             ))}
           </Card>
-          <Card title="חזרה להיום" icon={<RefreshCw />} tone="teal" bodyClassName="grid content-start gap-3">
+          <Card title="חזרה להיום" icon={<RefreshCw />} bodyClassName="grid content-start gap-3">
             {data.source === 'local' ? (
               <p className="m-0 text-sm text-t2">חזרות מרווחות נשמרות בחשבון. התחברו כדי להתחיל.</p>
             ) : (
@@ -194,7 +194,6 @@ export default function ProgressPage() {
         <Card
           title={spots.length > 0 ? `${spots.length} נושאים שכדאי לחזק` : 'נקודות חולשה'}
           icon={<Target />}
-          tone="red"
           info="עד חמש הנקודות שהכי כדאי לתרגל עכשיו. כל אחת נסגרת אחרי 3 תשובות נכונות בימים שונים."
           infoLabel="איך נסגרת נקודת חולשה"
           actions={
@@ -217,7 +216,6 @@ export default function ProgressPage() {
           <Card
             title="המדדים שלי"
             icon={<Gauge />}
-            tone="indigo"
             info="קריאות הפרויקט: קובץ נספר כשסיימתם שיעור שקושר אליו וענית נכון על רוב החידון. שליטה: ממוצע הרמות במיומנויות שהתחלתם, מ-נחשפתי עד מלמד. מוכנות: לפי חשיבות המודולים לתפקיד שבחרתם."
             infoLabel="מה נספר בכל מדד"
             bodyClassName="grid gap-3"
@@ -227,12 +225,12 @@ export default function ProgressPage() {
             <BarRow label={`מוכנות: ${role.he}`} value={readiness.percent} ariaLabel={`מוכנות לתפקיד ${role.he}: ${readiness.percent}%`} caption={`היעד הוא ${role.target ?? 80}%`} />
           </Card>
           <ContinueCard compact />
-          <Card title="קצב לימוד" icon={<Flame />} tone="orange" bodyClassName="grid gap-4">
+          <Card title="קצב לימוד" icon={<Flame />} bodyClassName="grid gap-4">
             <StreakBadge days={data.streak} best={Math.max(data.streakBest, data.streak)} />
             <GoalLine minutes={goal.minutes} lessons={goal.lessons} problems={goal.problems} goal={WEEK_GOAL_MINUTES} />
             <WeeklyChart weeks={weeks} goalMinutes={WEEK_GOAL_MINUTES} />
           </Card>
-          <Card title="התפקיד שאני מכוון אליו" icon={<UserRound />} tone="purple" info={role.summary} infoLabel="על התפקיד" bodyClassName="grid gap-3">
+          <Card title="התפקיד שאני מכוון אליו" icon={<UserRound />} info={role.summary} infoLabel="על התפקיד" bodyClassName="grid gap-3">
             <RolePicker roles={roleList} value={role.id} onChange={setRoleId} />
             <h3 className="m-0 text-sm font-semibold">המיומנויות שהתפקיד דורש</h3>
             <SkillBars readiness={readiness} limit={5} />
@@ -241,10 +239,10 @@ export default function ProgressPage() {
               לחדר הראיונות של התפקיד
             </AppLink>
           </Card>
-          <Card title="רמת השליטה לפי מיומנות" icon={<Medal />} tone="green">
+          <Card title="רמת השליטה לפי מיומנות" icon={<Medal />}>
             <MasteryList skills={skills} xp={data.xp} levels={data.levels} />
           </Card>
-          <Card title="הישגים" icon={<Award />} tone="yellow">
+          <Card title="הישגים" icon={<Award />}>
             <AchievementGrid items={ach} />
           </Card>
         </BoxGrid>

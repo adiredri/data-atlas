@@ -1,0 +1,51 @@
+import type { ReactNode } from 'react';
+import { cn } from './cn';
+
+/** The five lines of the learning map (UX10). A colour always means the same subject, and a label always sits next to it. */
+export type LineId = 'core' | 'sql' | 'python' | 'git' | 'cloud';
+export const LINE_LABEL: Record<LineId, string> = { core: 'ליבה', sql: 'SQL', python: 'Python', git: 'Git', cloud: 'ענן ותשתית' };
+export const LINE_VAR: Record<LineId, string> = {
+  core: 'var(--line-core)',
+  sql: 'var(--line-sql)',
+  python: 'var(--line-python)',
+  git: 'var(--line-git)',
+  cloud: 'var(--line-cloud)',
+};
+export const LINE_BG: Record<LineId, string> = { core: 'bg-line-core', sql: 'bg-line-sql', python: 'bg-line-python', git: 'bg-line-git', cloud: 'bg-line-cloud' };
+export const LINE_TEXT: Record<LineId, string> = {
+  core: 'text-line-core',
+  sql: 'text-line-sql',
+  python: 'text-line-python',
+  git: 'text-line-git',
+  cloud: 'text-line-cloud',
+};
+export const LINES: readonly LineId[] = ['core', 'sql', 'python', 'git', 'cloud'];
+
+/** The line a language or an academy belongs to; everything else is the core line. */
+export const lineOf = (key: string | null | undefined): LineId => (key && key !== 'core' && key in LINE_LABEL ? (key as LineId) : 'core');
+
+const W = 1160;
+const H = 480;
+const MERIDIANS = Array.from({ length: 17 }, (_, i) => (i - 3) * 110);
+const PARALLELS = Array.from({ length: 6 }, (_, j) => (j * H) / 5);
+const GRATICULE = [
+  ...MERIDIANS.map((x) => `M${x} 0Q${x + 70} ${H / 2} ${x} ${H}`),
+  ...PARALLELS.map((y) => `M0 ${y}Q${W / 2} ${y + 26} ${W} ${y}`),
+].join('');
+
+/** A panel drawn like a page of an atlas: the map colour with a quiet graticule behind the content. */
+export function MapPanel({ children, className, as: Tag = 'section', label }: { children: ReactNode; className?: string; as?: 'section' | 'div'; label?: string }) {
+  return (
+    <Tag aria-label={label} className={cn('relative isolate min-w-0 overflow-hidden rounded-2xl border border-bd bg-map', className)}>
+      <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 -z-10 size-full text-grat">
+        <path d={GRATICULE} fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      </svg>
+      {children}
+    </Tag>
+  );
+}
+
+/** The short coloured bar that starts a row: the line the row belongs to. */
+export function LineBar({ line, className }: { line: LineId; className?: string }) {
+  return <i aria-hidden="true" className={cn('block w-1.5 shrink-0 self-stretch rounded-full', LINE_BG[line], className)} />;
+}

@@ -40,7 +40,7 @@ export function RolePicker({
           <button
             type="button"
             aria-label={`${label}: ${current?.he ?? ''}`}
-            className="motion-spring inline-flex h-ctl items-center gap-2 justify-self-start rounded-full border-0 bg-fill px-4 text-base font-semibold text-t1"
+            className="motion-spring inline-flex h-ctl items-center gap-2 justify-self-start rounded-md border-0 bg-fill px-4 text-base font-semibold text-t1"
           >
             <Briefcase className="size-4 text-t2" aria-hidden="true" />
             <span>
@@ -62,7 +62,7 @@ export function RolePicker({
           aria-checked={r.id === value}
           onClick={() => onChange(r.id)}
           className={cn(
-            'min-h-touch rounded-full border px-3.5 text-sm font-semibold lg:min-h-ctl-sm',
+            'min-h-touch rounded-md border px-3.5 text-sm font-semibold lg:min-h-ctl-sm',
             r.id === value ? 'border-pri bg-pri-s text-pri-ink' : 'border-bd bg-s1 text-t2',
           )}
         >

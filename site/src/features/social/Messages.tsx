@@ -19,13 +19,13 @@ export function LinkCard({ kind, id }: { kind: 'lesson' | 'problem'; id: string 
   const p = kind === 'problem' ? problems.find((x) => x.id === id) : undefined;
   const title = kind === 'lesson' ? (lessons.get(id) ?? id) : p ? `${p.number}. ${p.title}` : id;
   return (
-    <AppLink to={kind === 'lesson' ? `/lesson/${id}` : `/arena/${id}`} className="inline-flex max-w-full items-center gap-2.5 rounded-xl bg-s1 px-3 py-2 text-sm text-t1 no-underline shadow-1 hover:bg-s2">
+    <AppLink to={kind === 'lesson' ? `/lesson/${id}` : `/arena/${id}`} className="inline-flex max-w-full items-center gap-2.5 rounded-xl border border-bd bg-s1 px-3 py-2 text-sm text-t1 no-underline shadow-1 hover:bg-s2">
       <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-pri-s text-pri-ink">{kind === 'lesson' ? <BookOpen className="size-5" aria-hidden="true" /> : <Target className="size-5" aria-hidden="true" />}</span>
       <span className="grid min-w-0">
         <span className="text-xs text-t2">{kind === 'lesson' ? 'שיעור' : 'שאלה'}</span>
         <b className="truncate"><IsoNode>{title}</IsoNode></b>
       </span>
-      <span className="ms-1 shrink-0 rounded-full bg-pri px-3 py-1 text-xs font-semibold text-on-pri">פתיחה</span>
+      <span className="ms-1 shrink-0 rounded-sm bg-pri px-3 py-1 text-xs font-semibold text-on-pri">פתיחה</span>
     </AppLink>
   );
 }

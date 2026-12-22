@@ -134,11 +134,11 @@ function DocumentsWindow({ slug }: { slug?: string | undefined }) {
                 }
               />
               <BoxGrid cols={2} min="17rem">
-                <Box title="מתי כותבים" icon={<CalendarClock />} tone="green"><Calm>{d.when}</Calm></Box>
-                <Box title="מה בתוכו" icon={<ListChecks />} tone="blue"><Lines items={d.contents} numbered /></Box>
-                <Box title="טעויות נפוצות" icon={<TriangleAlert />} tone="red"><Lines items={d.mistakes} /></Box>
+                <Box title="מתי כותבים" icon={<CalendarClock />}><Calm>{d.when}</Calm></Box>
+                <Box title="מה בתוכו" icon={<ListChecks />}><Lines items={d.contents} numbered /></Box>
+                <Box title="טעויות נפוצות" icon={<TriangleAlert />}><Lines items={d.mistakes} /></Box>
                 {(d.template || d.repo) && (
-                  <Box title="תבנית ודוגמה" icon={<Link2 />} tone="teal">
+                  <Box title="תבנית ודוגמה" icon={<Link2 />}>
                     <div className="flex flex-wrap items-center gap-2 text-sm">
                       {d.template && <AppLink to={`/org/templates#${d.template}`} className={LINK_PILL_BRAND}>לתבנית להורדה</AppLink>}
                       {d.repo && (

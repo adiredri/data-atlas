@@ -122,7 +122,7 @@ function JourneyWindow() {
                 meta={<Badge>{`${idx + 1} מתוך ${j.steps.length}`}</Badge>}
               />
               <BoxGrid cols={3} min="14rem">
-                <Box title="מי מחזיק את הכדור" icon={<Users />} tone="purple">
+                <Box title="מי מחזיק את הכדור" icon={<Users />}>
                   <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="תפקידים בשלב">
                     {s.roles.map((r) => (
                       <li key={r}>
@@ -131,9 +131,9 @@ function JourneyWindow() {
                     ))}
                   </ul>
                 </Box>
-                {s.stuck && <Box title="איפה נתקעים" icon={<TriangleAlert />} tone="red"><Calm>{s.stuck}</Calm></Box>}
+                {s.stuck && <Box title="איפה נתקעים" icon={<TriangleAlert />}><Calm>{s.stuck}</Calm></Box>}
                 {(meeting || doc) && (
-                  <Box title="ישיבה ומסמך בשלב" icon={meeting ? <CalendarRange /> : <FileText />} tone="green">
+                  <Box title="ישיבה ומסמך בשלב" icon={meeting ? <CalendarRange /> : <FileText />}>
                     <div className="flex flex-wrap items-center gap-2 text-sm">
                       {meeting && <AppLink to={`/org/meeting/${meeting.slug}`} className={LINK_PILL_BRAND}>ישיבה: <IsoNode>{meeting.he}</IsoNode></AppLink>}
                       {doc && <AppLink to={`/org/document/${doc.slug}`} className={LINK_PILL_BRAND}>מסמך: <IsoNode>{doc.he}</IsoNode></AppLink>}

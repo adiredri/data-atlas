@@ -157,18 +157,18 @@ function Duel({ friendId }: { friendId: string }) {
         </Panel>
       )}
 
-      <Card title="תחום מול תחום" icon={<RadarIcon />} tone="indigo" info="רמה בכל מיומנות, מ-0 עד 4. מוצגות המיומנויות שלפחות אחד מכם התחיל." infoLabel="על ההשוואה לפי תחום">
+      <Card title="תחום מול תחום" icon={<RadarIcon />} info="רמה בכל מיומנות, מ-0 עד 4. מוצגות המיומנויות שלפחות אחד מכם התחיל." infoLabel="על ההשוואה לפי תחום">
         {skillRows.length === 0 ? <p className="m-0 text-sm text-t2">עוד אין מיומנות שאחד מכם התחיל. אחרי שיעורים ותרגילים היא תופיע כאן.</p> : <Butterfly rows={skillRows} meName={myName} themName={theirs.name} label={`השוואת מיומנויות בין ${myName} לבין ${theirs.name}`} />}
       </Card>
 
       <BoxGrid cols={2} min="22rem">
-        <Card title="במספרים" icon={<ChartNoAxesColumn />} tone="blue">
+        <Card title="במספרים" icon={<ChartNoAxesColumn />}>
           <Butterfly rows={metricRows} meName={myName} themName={theirs.name} label={`השוואת מדדים בין ${myName} לבין ${theirs.name}`} />
         </Card>
-        <Card title="שמונה שבועות" icon={<TrendingUp />} tone="green" info="דקות לימוד בכל שבוע, והקו המקווקו הוא יעד הדקות השבועי שלך." infoLabel="על הגרף">
+        <Card title="שמונה שבועות" icon={<TrendingUp />} info="דקות לימוד בכל שבוע, והקו המקווקו הוא יעד הדקות השבועי שלך." infoLabel="על הגרף">
           <PaceChart me={mine} them={theirs} goalMinutes={q.value.goal} />
         </Card>
-        <Card title="מה אפשר להבין מזה" icon={<Lightbulb />} tone="yellow" info="משפטים שנכתבים אוטומטית מהמספרים למעלה." infoLabel="איך נכתבים המשפטים" bodyClassName="grid gap-2">
+        <Card title="מה אפשר להבין מזה" icon={<Lightbulb />} info="משפטים שנכתבים אוטומטית מהמספרים למעלה." infoLabel="איך נכתבים המשפטים" bodyClassName="grid gap-2">
           {insights.map((i) => (
             <RowBox key={i.id} className="items-start">
               <Lightbulb className={i.tone === 'warn' ? 'mt-0.5 size-4 shrink-0 text-warn' : i.tone === 'ok' ? 'mt-0.5 size-4 shrink-0 text-ok-ink' : 'mt-0.5 size-4 shrink-0 text-t2'} aria-hidden="true" />
@@ -178,7 +178,7 @@ function Duel({ friendId }: { friendId: string }) {
             </RowBox>
           ))}
         </Card>
-        <Card title="אותה שאלה בזירה" icon={<Swords />} tone="red" info="שאלות ששניכם ניסיתם: מי פתר, בכמה ניסיונות ובכמה זמן." infoLabel="על ההשוואה בזירה" bodyClassName="grid gap-2">
+        <Card title="אותה שאלה בזירה" icon={<Swords />} info="שאלות ששניכם ניסיתם: מי פתר, בכמה ניסיונות ובכמה זמן." infoLabel="על ההשוואה בזירה" bodyClassName="grid gap-2">
           {h2h === null ? (
             <p className="m-0 text-sm text-t2">פירוט השאלות מוצג רק כשהחבר משתף הכול.</p>
           ) : h2h.length === 0 ? (

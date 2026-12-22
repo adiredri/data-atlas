@@ -128,12 +128,12 @@ function TemplatesWindow({ state }: { state: ReturnType<typeof useTemplates> }) 
               />
               {/* two columns (round 9): the template on its own paper beside why and how to use it */}
               <div className="grid min-w-0 items-start gap-3 @container lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-                <Box title="התבנית" icon={<Eye />} tone="navy" className="min-w-0">
+                <Box title="התבנית" icon={<Eye />} className="min-w-0">
                   <LessonHtml html={t.html} />
                 </Box>
                 <div className="grid min-w-0 gap-3">
-                  <Box title="איך משתמשים" icon={<ListChecks />} tone="green"><Lines items={STEPS} numbered /></Box>
-                  <Box title="טיפים" icon={<Lightbulb />} tone="yellow"><Lines items={TIPS} /></Box>
+                  <Box title="איך משתמשים" icon={<ListChecks />}><Lines items={STEPS} numbered /></Box>
+                  <Box title="טיפים" icon={<Lightbulb />}><Lines items={TIPS} /></Box>
                 </div>
               </div>
             </article>

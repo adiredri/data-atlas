@@ -87,7 +87,7 @@ function Weekly({ f, problems, data, onChanged }: { f: Friends; problems: Proble
   };
   if (!current)
     return (
-      <Card title="אתגר השבוע" icon={<CalendarDays />} tone="orange" info="כל יום ראשון נפתחת שאלה אחת לכולם, מהנושא שבו לרוב הקבוצה יש חולשה. התוצאות בסוף השבוע." infoLabel="על אתגר השבוע" bodyClassName="flex flex-wrap items-center justify-between gap-3">
+      <Card title="אתגר השבוע" icon={<CalendarDays />} info="כל יום ראשון נפתחת שאלה אחת לכולם, מהנושא שבו לרוב הקבוצה יש חולשה. התוצאות בסוף השבוע." infoLabel="על אתגר השבוע" bodyClassName="flex flex-wrap items-center justify-between gap-3">
         <span className="text-base text-t2">עוד לא נפתח השבוע.</span>
         <Button size="sm" loading={busy} onClick={() => void open()} icon={<Flag className="size-4" aria-hidden="true" />}>
           פתיחת אתגר השבוע
@@ -149,7 +149,7 @@ function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
 
   if (f.lists.friends.length === 0) {
     return (
-      <Card title="שליחת אתגר" icon={<Send />} tone="blue">
+      <Card title="שליחת אתגר" icon={<Send />}>
         <EmptyState icon={<Send />} title="צריך חבר כדי לשלוח אתגר" action={<AppLink to="/friends" className="text-sm font-semibold">להוספת חבר</AppLink>} />
       </Card>
     );
@@ -168,7 +168,7 @@ function Compose({ f, problems }: { f: Friends; problems: ProblemInfo[] }) {
     }
   };
   return (
-    <Card title="שליחת אתגר" icon={<Send />} tone="blue" info="אתגר לחבר: כל אחד פותר לבד, ואחרי ששניכם סיימתם נפתחים הפתרונות זה לצד זה. מרוץ: אותה שאלה לשניכם ברגע אחד, עם שעון, ומי שעובר ראשון את כל הבדיקות מנצח." infoLabel="סוגי האתגרים" bodyClassName="grid gap-3">
+    <Card title="שליחת אתגר" icon={<Send />} info="אתגר לחבר: כל אחד פותר לבד, ואחרי ששניכם סיימתם נפתחים הפתרונות זה לצד זה. מרוץ: אותה שאלה לשניכם ברגע אחד, עם שעון, ומי שעובר ראשון את כל הבדיקות מנצח." infoLabel="סוגי האתגרים" bodyClassName="grid gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <FilterSelect label="החבר" value={friendId} onChange={setFriend} options={f.lists.friends.map((id) => ({ value: id, label: `ל${displayName(f.people.get(id))}` }))} className={control} />
         <SegmentedControl

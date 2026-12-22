@@ -34,7 +34,7 @@ export function PersonPane({ person, org, onSelect, onClose }: { person: Person;
             </div>
             <IconButton label="סגירת הפרטים" size="sm" onClick={onClose}><X /></IconButton>
           </header>
-          <Box title="תחומי אחריות" icon={ui.icon} tone={ui.tone}>
+          <Box title="תחומי אחריות" icon={ui.icon}>
             <div className="grid gap-2">
               <Calm>{person.bio_he}</Calm>
               {role && <p className="m-0 text-sm text-t2"><IsoNode>{role.summary}</IsoNode></p>}
@@ -42,7 +42,7 @@ export function PersonPane({ person, org, onSelect, onClose }: { person: Person;
             </div>
           </Box>
           {role && (
-            <Box title="יום בתפקיד" icon={<Clock />} tone="green">
+            <Box title="יום בתפקיד" icon={<Clock />}>
               {role.day_hours && role.day_hours.length === role.day.length ? (
                 <ul className="m-0 grid list-none gap-1.5 p-0 text-sm">
                   {role.day.map((d, i) => (
@@ -59,14 +59,14 @@ export function PersonPane({ person, org, onSelect, onClose }: { person: Person;
           )}
           {role && (
             <div className="grid grid-cols-2 items-start gap-3">
-              <Box title="כלים" icon={<Settings2 />} tone="navy">
+              <Box title="כלים" icon={<Settings2 />}>
                 <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                   {role.tools.map((t) => (
                     <li key={t}><Badge><IsoNode>{t}</IsoNode></Badge></li>
                   ))}
                 </ul>
               </Box>
-              <Box title="עובד/ת עם" icon={<Users />} tone="purple">
+              <Box title="עובד/ת עם" icon={<Users />}>
                 {mates.length > 0 ? (
                   <ul className="m-0 flex list-none flex-wrap gap-1 p-0" aria-label="עובד/ת עם">
                     {mates.map((m) => (
@@ -88,7 +88,7 @@ export function PersonPane({ person, org, onSelect, onClose }: { person: Person;
             </div>
           )}
           {(boss || reports.length > 0 || dotted.length > 0) && (
-            <Box title="קשרי דיווח" icon={<Network />} tone="teal">
+            <Box title="קשרי דיווח" icon={<Network />}>
               <div className="grid gap-2 text-sm">
                 {boss && (
                   <p className="m-0 flex flex-wrap items-center gap-1.5">מדווח/ת ל: <PersonLink person={boss} org={org} onSelect={onSelect} /></p>
@@ -111,7 +111,7 @@ export function PersonPane({ person, org, onSelect, onClose }: { person: Person;
           )}
           {role && (
             <div className="mt-auto pt-1">
-              <AppLink to={`/org/role/${role.slug}`} className="inline-flex h-ctl-sm items-center gap-1.5 rounded-full bg-pri px-4 text-sm font-semibold text-on-pri no-underline hover:opacity-90">
+              <AppLink to={`/org/role/${role.slug}`} className="inline-flex h-ctl-sm items-center gap-1.5 rounded-md bg-pri px-4 text-sm font-semibold text-on-pri no-underline hover:opacity-90">
                 לדף התפקיד המלא <ArrowLeft aria-hidden="true" className="size-4" />
               </AppLink>
             </div>

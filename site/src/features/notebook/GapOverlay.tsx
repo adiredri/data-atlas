@@ -102,7 +102,7 @@ export default function GapOverlay() {
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => openWith({}, window.getSelection())}
           style={{ top: pill.top, insetInlineStart: pill.start }}
-          className="motion-press fixed z-30 inline-flex min-h-touch items-center gap-2 rounded-full bg-t1 px-4 text-sm font-semibold text-bg shadow-2 lg:min-h-ctl"
+          className="motion-press fixed z-30 inline-flex min-h-touch items-center gap-2 rounded-md bg-t1 px-4 text-sm font-semibold text-bg shadow-2 lg:min-h-ctl"
         >
           <TextQuote className="size-4" aria-hidden="true" />
           הוסף למחברת

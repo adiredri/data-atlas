@@ -207,7 +207,7 @@ export function AppShell({
       {bar}
       {desktop && (
         // the grid cell paints the sidebar's surface for the full page height; the sidebar inside it sticks under the top bar
-        <div ref={sbRef} className={cn('relative border-e border-bd bg-glass', overlay ? 'z-60' : 'z-20', embedded && 'h-full overflow-y-auto')}>
+        <div ref={sbRef} className={cn('relative border-e border-bd bg-s1', overlay ? 'z-60' : 'z-20', embedded && 'h-full overflow-y-auto')}>
           <Sidebar
             items={sidebarItems}
             activeId={activeId}

@@ -8,12 +8,12 @@ export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger' | 'bran
 export type ButtonSize = 'md' | 'sm';
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: 'bg-pri text-on-pri shadow-brand hover:bg-pri-2',
+  primary: 'bg-pri text-on-pri hover:bg-pri-2',
   secondary: 'bg-pri-s text-pri-ink hover:bg-pri-m',
   quiet: 'bg-transparent text-pri-ink hover:bg-pri-s',
   danger: 'bg-bad-s text-bad-ink hover:brightness-95',
-  brand: 'bg-pri text-on-brand shadow-brand hover:bg-pri-2',
-  /** round 7 (G10): the quiet bordered button for secondary actions in a container ("ענו בקול", "לכל החברים") instead of a tinted pill */
+  brand: 'bg-pri text-on-brand hover:bg-pri-2',
+  /** round 7 (G10): the quiet bordered button for secondary actions in a container ("ענו בקול", "לכל החברים") instead of a tinted one */
   outline: 'border-bd bg-s1 text-t1 shadow-1 hover:bg-fill-2',
 };
 
@@ -35,11 +35,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   const height =
     size === 'sm'
       ? device === 'phone'
-        ? 'h-touch text-sm px-3 rounded-full'
-        : 'h-ctl-sm text-sm px-3 rounded-full'
+        ? 'h-touch text-sm px-3 rounded-md'
+        : 'h-ctl-sm text-sm px-3 rounded-md'
       : device === 'phone'
-        ? 'h-touch text-base px-4 rounded-full'
-        : 'h-ctl text-base px-4 rounded-full';
+        ? 'h-touch text-base px-4 rounded-md'
+        : 'h-ctl text-base px-4 rounded-md';
   return (
     <button
       ref={ref}
@@ -48,7 +48,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       aria-busy={loading || undefined}
       className={cn(
         'relative inline-flex select-none items-center justify-center gap-2 border border-transparent font-semibold whitespace-nowrap',
-        'motion-spring hover-nudge hover-lift',
+        'motion-spring hover-nudge',
         'disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none',
         height,
         VARIANT[variant],

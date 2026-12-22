@@ -39,7 +39,7 @@ export default function GuidePage() {
   ];
   const body = (
     <div className="grid min-w-0 content-start gap-3">
-      <Panel as="section" title="ארבעה צעדים ראשונים" icon={<Footprints />} tone="teal" spy="first-steps" id="first-steps">
+      <Panel as="section" title="ארבעה צעדים ראשונים" icon={<Footprints />} spy="first-steps" id="first-steps">
         <CardRow label="ארבעה צעדים ראשונים" min="9.5rem" cols={4}>
           {FIRST_STEPS.map((id, i) => {
             const g = GUIDE_BY_ID.get(id);
@@ -55,9 +55,9 @@ export default function GuidePage() {
       </Panel>
 
       {GUIDE.map((g) => {
-        const { icon, tone } = look(g.id);
+        const { icon } = look(g.id);
         return (
-          <Panel as="section" key={g.id} title={g.title} icon={icon} tone={tone === 'gray' ? 'indigo' : (tone as NavTone)} spy={`area-${g.id}`} id={`h-${g.id}`} bodyClassName="grid gap-3">
+          <Panel as="section" key={g.id} title={g.title} icon={icon} spy={`area-${g.id}`} id={`h-${g.id}`} bodyClassName="grid gap-3">
             <p className="m-0 text-base text-t1">{g.what}</p>
             <BoxGrid cols={3} min="13rem" equal label={`מה יש ב${g.title}`}>
               {g.parts.map((p, i) => (

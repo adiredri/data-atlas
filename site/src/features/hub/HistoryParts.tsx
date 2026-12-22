@@ -29,7 +29,6 @@ export function HistoryBody({ d, status }: { d: HubData; status: string }) {
               key={p.id}
               title={p.title}
               icon={done ? <CircleCheck /> : <Flag />}
-              tone={done ? 'green' : 'gray'}
               actions={
                 <Chip tone={done ? 'ok' : 'neutral'} dot>
                   {done ? 'הושלם' : 'עוד לא'}

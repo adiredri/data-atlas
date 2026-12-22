@@ -126,5 +126,5 @@ export function Section({ id, title, hint, children, className }: { id: string; 
 
 /** A plain bordered panel. */
 export function Panel({ children, className, role }: { children: ReactNode; className?: string; role?: 'status' | 'note' }) {
-  return <div role={role} className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-xl bg-s1 p-4 shadow-1 lg:p-5', className)}>{children}</div>;
+  return <div role={role} className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-xl border border-bd bg-s1 p-4 shadow-1 lg:p-5', className)}>{children}</div>;
 }

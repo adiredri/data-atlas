@@ -50,22 +50,22 @@ function Detail({ a, d }: { a: Adr; d: HubData }) {
         }
       />
       <BoxGrid cols={2} min="20rem">
-        <Box title="ההחלטה" icon={<Gavel />} tone="red">
+        <Box title="ההחלטה" icon={<Gavel />}>
           <p className="m-0 max-w-prose text-sm leading-relaxed"><IsoNode>{a.summary}</IsoNode></p>
         </Box>
-        <Box title="המסמך המלא" icon={<FileText />} tone="indigo">
+        <Box title="המסמך המלא" icon={<FileText />}>
           <div className="grid gap-2 text-sm">
             <span dir="ltr" className="min-w-0 text-start text-t2 [overflow-wrap:anywhere]">{a.title_en}</span>
             <CodeLink to={{ path: a.path }} label="המסמך המלא (באנגלית)" />
           </div>
         </Box>
         {a.tables.length > 0 && (
-          <Box title="טבלאות שההחלטה נוגעת בהן" icon={<Table2 />} tone="blue">
+          <Box title="טבלאות שההחלטה נוגעת בהן" icon={<Table2 />}>
             <div className="flex flex-wrap gap-1.5">{a.tables.map((t) => <TableChipLink key={t} k={t} byKey={byKey} />)}</div>
           </Box>
         )}
         {a.tags && a.tags.length > 0 && (
-          <Box title="נושאים" icon={<Tags />} tone="purple">
+          <Box title="נושאים" icon={<Tags />}>
             <div className="flex flex-wrap gap-1.5">{a.tags.map((t) => <Chip key={t}>{t}</Chip>)}</div>
           </Box>
         )}

@@ -7,39 +7,88 @@
   for the system setting, for data-theme="light|dark" on <html>, and for a nested preview frame.
 */
 
+@font-face {
+  font-family: 'Plex Hebrew';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/plex-hebrew-400.woff2') format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Plex Hebrew';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/plex-hebrew-600.woff2') format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Plex Hebrew';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/plex-hebrew-700.woff2') format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Plex Hebrew';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/plex-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2011-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plex Hebrew';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/plex-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2011-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plex Hebrew';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/plex-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2011-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light dark;
 
   /* surfaces and text. Light is paper white with ink; dark is true black (not navy). Spec: course/redesign. */
-  --bg: light-dark(#f2f2f7, #000000);
-  --s1: light-dark(#ffffff, #1c1c1e);
-  --s2: light-dark(#f2f2f7, #2c2c2e);
-  --bd: light-dark(rgb(60 60 67 / 0.18), rgb(84 84 88 / 0.55));
-  --t1: light-dark(#0a0a0a, #ffffff);
-  --t2: light-dark(rgb(60 60 67 / 0.84), rgb(235 235 245 / 0.7));
+  --bg: light-dark(#ffffff, #000000);
+  --s1: light-dark(#ffffff, #0b0d11);
+  --s2: light-dark(#eef2f9, #191b20);
+  --bd: light-dark(#d9e0ec, #272a31);
+  --t1: light-dark(#0a1430, #f3f5fa);
+  --t2: light-dark(#4f5b75, #a9b0bf);
   /* t3 is the quietest text colour (placeholders, chevrons). Z0: raised to 4.5:1 on --s1, --bg, --s2 and --fill in both themes (was 2.6:1 light, 3.2:1 dark) */
-  --t3: light-dark(rgb(60 60 67 / 0.74), rgb(235 235 245 / 0.6));
+  --t3: light-dark(#5f6a84, #959dae);
   /* neutral fills for segmented controls, tracks, switches and quiet buttons (iOS "fill" greys) */
-  --fill: light-dark(rgb(120 120 128 / 0.12), rgb(120 120 128 / 0.26));
-  --fill-2: light-dark(rgb(120 120 128 / 0.08), rgb(120 120 128 / 0.16));
-  --glass: light-dark(rgb(250 250 252 / 0.78), rgb(28 28 30 / 0.72));
-  --glass-b: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.08));
-  --scrim: light-dark(rgb(10 10 10 / 0.35), rgb(0 0 0 / 0.7));
+  --fill: light-dark(#edf1f8, #1c1f25);
+  --fill-2: light-dark(#f4f6fb, #14161b);
+  --glass: light-dark(rgb(255 255 255 / 0.9), rgb(0 0 0 / 0.86));
+  --glass-b: light-dark(#d9e0ec, #272a31);
+  --scrim: light-dark(rgb(10 20 48 / 0.4), rgb(0 0 0 / 0.72));
   /* the tile a brand logo sits on: paper in both themes, so dark marks (GitHub, Kafka) stay readable on black */
   --logo-tile: light-dark(#ffffff, #f2f3f6);
 
   /* brand: navy. Links and primary actions are navy on white, light navy on black. */
-  --pri: light-dark(#1d3a8a, #7d9bff);
-  --pri-2: light-dark(#2a4db3, #9bb3ff);
-  --pri-ink: light-dark(#1d3a8a, #9bb3ff);
-  --on-pri: light-dark(#ffffff, #000000);
-  --pri-s: light-dark(rgb(29 58 138 / 0.09), rgb(125 155 255 / 0.14));
-  --pri-m: light-dark(rgb(29 58 138 / 0.18), rgb(125 155 255 / 0.26));
+  --pri: light-dark(#1e3a8a, #8fa8ff);
+  --pri-2: light-dark(#2a4aa6, #a9bcff);
+  --pri-ink: light-dark(#1e3a8a, #a3b7ff);
+  --on-pri: light-dark(#ffffff, #050a1c);
+  --pri-s: light-dark(#e8eefb, #182347);
+  --pri-m: light-dark(#d3def6, #24336b);
   --vio: light-dark(#3b4a8f, #9aa9ff);
   --cy: light-dark(#0e6b8a, #5cc8e6);
-  --on-brand: light-dark(#ffffff, #000000);
+  --on-brand: light-dark(#ffffff, #050a1c);
   /* the glyph on a system-colour icon tile: white in both themes */
-  --on-sys: #ffffff;
+  --on-sys: light-dark(#ffffff, #050a1c);
 
   /* status */
   --ok: light-dark(#15692c, #30d158);
@@ -51,20 +100,32 @@
   --bad-ink: light-dark(#b01f17, #ff6961);
   --bad-s: light-dark(rgb(255 59 48 / 0.12), rgb(255 69 58 / 0.18));
 
-  /* Apple system colours: used only for icon tiles and area identity, never for text on a surface */
-  --sys-blue: light-dark(#007aff, #0a84ff);
-  --sys-green: light-dark(#34c759, #30d158);
-  --sys-orange: light-dark(#ff9500, #ff9f0a);
-  --sys-red: light-dark(#ff3b30, #ff453a);
-  --sys-indigo: light-dark(#5856d6, #5e5ce6);
-  --sys-teal: light-dark(#30b0c7, #40c8e0);
-  --sys-pink: light-dark(#ff2d55, #ff375f);
-  --sys-purple: light-dark(#af52de, #bf5af2);
-  --sys-yellow: light-dark(#ffcc00, #ffd60a);
+  /*
+    The map (UX10, ADR 0035). Five track lines run through the whole site: core, SQL, Python, Git and cloud. A line colour marks a track on the
+    maps, the stations and the bars; it is identity only, a label always sits next to it. All of them keep 3:1 on --s1, --bg and --map.
+  */
+  --line-core: light-dark(#1e3a8a, #8fa8ff);
+  --line-sql: light-dark(#d65f08, #ff9142);
+  --line-python: light-dark(#148a4e, #3fcf86);
+  --line-git: light-dark(#7a45d6, #b18cff);
+  --line-cloud: light-dark(#0788a6, #3cc6e4);
+  --map: light-dark(#ecf1fa, #090d16);
+  --grat: light-dark(#d3def0, #18213a);
+
+  /* icon tile hues: the line colours and four quiet extras; drawn as an outline and a glyph, never as text on a surface */
+  --sys-blue: light-dark(#1e3a8a, #8fa8ff);
+  --sys-green: light-dark(#148a4e, #3fcf86);
+  --sys-orange: light-dark(#d65f08, #ff9142);
+  --sys-red: light-dark(#c2362b, #ff8a80);
+  --sys-indigo: light-dark(#4655c4, #a5b0ff);
+  --sys-teal: light-dark(#0788a6, #3cc6e4);
+  --sys-pink: light-dark(#b8326e, #ff8dbb);
+  --sys-purple: light-dark(#7a45d6, #b18cff);
+  --sys-yellow: light-dark(#9a6700, #f0c04a);
 
   /* no gradients any more: --grad is a flat navy fill, kept as a token so existing uses (logo, ring, active step) keep working */
   --grad: linear-gradient(var(--grad-a), var(--grad-a));
-  --grad-a: light-dark(#10204a, #8ea6ff);
+  --grad-a: light-dark(#1e3a8a, #8fa8ff);
   --grad-b: var(--grad-a);
   --grad-c: var(--grad-a);
 
@@ -100,10 +161,10 @@
   --syn-cm: #8590b3;
 
   /* depth: 0 = hairline only, 1 = hover lift, 2 = floating layers */
-  --sh1: 0 1px 2px light-dark(rgb(0 0 0 / 0.05), transparent), 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.05));
+  --sh1: 0 0 0 0 transparent;
   --sh2: 0 6px 24px light-dark(rgb(15 23 42 / 0.08), rgb(0 0 0 / 0.4)), 0 1px 3px light-dark(rgb(15 23 42 / 0.06), transparent), 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.06));
   --sh3: 0 24px 60px light-dark(rgb(15 23 42 / 0.18), rgb(0 0 0 / 0.6)), 0 4px 12px light-dark(rgb(15 23 42 / 0.08), transparent), 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.08));
-  --sh-brand: 0 4px 14px light-dark(rgb(29 58 138 / 0.24), rgb(125 155 255 / 0.2));
+  --sh-brand: 0 0 0 0 transparent;
   /* focus ring for places that must draw it as a shadow (org chart cards): a gap, then a solid brand ring (3:1 or better in both themes).
      The global :focus-visible rule in index.css uses a real outline, which a shadow utility cannot override. */
   --ring: 0 0 0 2px var(--s1), 0 0 0 4px var(--pri);
@@ -169,6 +230,13 @@
   --color-sys-pink: var(--sys-pink);
   --color-sys-purple: var(--sys-purple);
   --color-sys-yellow: var(--sys-yellow);
+  --color-line-core: var(--line-core);
+  --color-line-sql: var(--line-sql);
+  --color-line-python: var(--line-python);
+  --color-line-git: var(--line-git);
+  --color-line-cloud: var(--line-cloud);
+  --color-map: var(--map);
+  --color-grat: var(--grat);
   --color-logo-tile: var(--logo-tile);
   --color-bd: var(--bd);
   --color-t1: var(--t1);
@@ -232,10 +300,10 @@
 
 @theme {
   --font-*: initial;
-  /* system font stack: SF Pro / SF Hebrew on Apple, Segoe UI on Windows. SF itself cannot be self-hosted, so there is no font download. */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Hebrew', 'Segoe UI', 'Inter', 'Heebo', system-ui, sans-serif;
-  --font-latin: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Inter', system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Hebrew', 'Segoe UI', 'Inter', 'Heebo', system-ui, sans-serif;
+  /* IBM Plex Sans Hebrew, self-hosted (ADR 0035): six small files, `swap`, with the system stack behind it. */
+  --font-sans: 'Plex Hebrew', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Heebo', system-ui, sans-serif;
+  --font-latin: 'Plex Hebrew', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Plex Hebrew', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Heebo', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* type scale 14/15/16/18/20/24/30/34 (Z0: caption and secondary text were 13/14; nothing renders below 14px at the default text size), and display 48-64 (home page and module openers only).
@@ -264,23 +332,25 @@
   --font-weight-*: initial;
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;
   --font-weight-display: 700;
   --font-weight-medium: 500;
 
   --tracking-*: initial;
-  --tracking-display: -0.03em;
+  --tracking-display: -0.01em;
   --tracking-label: 0.02em;
 
   --radius-*: initial;
-  /* three tiers: control 10, card 16, sheet 22 (md/lg and xl/2xl are aliases of the same tier); buttons, chips and tags are pills (full) */
-  --radius-sm: 0.625rem;
-  --radius-md: 1rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.375rem;
-  --radius-2xl: 1.375rem;
+  /* small mark 8, control 11, card 13, map panel 18 (at the 14px desktop root 7, 10, 12, 17). Nothing that holds text is a pill. */
+  --radius-cell: 0.25rem; /* the small square of one exercise (UX10) */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.6875rem;
+  --radius-lg: 0.8125rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
   --radius-full: 9999px;
-  --radius-seg: 0.75rem;
-  --radius-seg-thumb: 0.5625rem;
+  --radius-seg: 0.6875rem;
+  --radius-seg-thumb: 0.5rem;
   --radius-none: 0;
 
   /* 4-px grid, plus named sizes shared by the shell */
@@ -315,6 +385,8 @@
   --container-entry: 68rem; /* one glossary entry as a page or sheet: text column + a side column of links */
   --container-lesson: 96rem; /* lesson: text + outline + details panel + gaps (ADR 0027) */
   --container-lesson-text: 62rem; /* the lesson's text column, 992px: the outline sits at the start (right) edge, the text takes the rest (round 2) */
+  --container-lesson-prose: 48rem; /* a lesson's running text: 70-80 characters a line, notes in the margin beside it */
+  --container-margin: 17rem; /* the margin notes of a lesson */
   --container-form: 40rem;
   --container-find: 30rem;
   --container-pane: 60rem; /* container-query step: a page this wide splits into statement + editor (@pane:) */
@@ -335,7 +407,7 @@
   --card-w-l: 26rem; /* wide card column */
   --container-phone: 24.375rem;
   --container-toast: 28rem;
-  --container-search: 22.5rem;
+  --container-search: 25rem;
   --container-auth: 40rem;
   --container-palette: 35rem;
 
@@ -680,6 +752,13 @@
   --bad: light-dark(#a80f0f, #ff8f86);
   --bad-ink: light-dark(#8f0b0b, #ffb0a9);
   --bad-s: light-dark(#fde8e8, rgb(255 143 134 / 0.2));
+  --line-core: light-dark(#0a2570, #b3c4ff);
+  --line-sql: light-dark(#8a3a00, #ffb27a);
+  --line-python: light-dark(#0b5d27, #7af0ab);
+  --line-git: light-dark(#5423a8, #d0b8ff);
+  --line-cloud: light-dark(#045a70, #86e4f7);
+  --map: light-dark(#ffffff, #000000);
+  --grat: light-dark(#d9d9e0, #2a2d3a);
   --bw: 2px;
   --bw-strong: 3px;
 }
@@ -692,6 +771,12 @@
   --bad: light-dark(#d55e00, #ff9a4d);
   --bad-ink: light-dark(#a33c00, #ffb27a);
   --bad-s: light-dark(#fdeadb, rgb(255 154 77 / 0.16));
+  /* the lines differ in lightness as well as hue, and every one has its name beside it */
+  --line-core: light-dark(#1b2f6e, #a9baff);
+  --line-sql: light-dark(#c25400, #ff9a4d);
+  --line-python: light-dark(#007a5a, #35d0a5);
+  --line-git: light-dark(#a0447a, #e9a3cb);
+  --line-cloud: light-dark(#1f7fb8, #7cc8f2);
 }
 /* a high-contrast colour-blind reader gets both: the blue/orange hues over the stronger ink values */
 :root[data-contrast='high'][data-cb='on'] {
@@ -933,3 +1018,37 @@ html[data-resizing] {
   }
 }
 
+
+/* tile-line (UX10): an icon square drawn as an outline in its own colour, the same weight at every size. */
+@utility tile-line {
+  box-shadow: inset 0 0 0 var(--bw-strong) currentColor;
+}
+
+/* track-station (UX10): a station of the learning map is a link; the ring grows a little under the pointer and focus draws a frame. */
+.track-station {
+  cursor: pointer;
+  outline: none;
+}
+.track-station circle {
+  transition: stroke-width var(--dur-fast, 120ms) ease-out;
+}
+.track-station:focus-visible > circle:first-child {
+  stroke: var(--pri);
+  stroke-width: 3;
+}
+@media (hover: hover) {
+  .track-station:hover text {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+/* station-halo (UX10): the soft ring around the stop the learner is at. */
+@utility cell-open {
+  /* an exercise that is still open: a pale outline in its line's colour, on the card surface */
+  background-color: var(--s1);
+  border-color: color-mix(in srgb, currentColor 55%, var(--s1));
+}
+@utility station-halo {
+  box-shadow: 0 0 0 calc(var(--spacing) * 1.25) color-mix(in srgb, currentColor 22%, transparent);
+}

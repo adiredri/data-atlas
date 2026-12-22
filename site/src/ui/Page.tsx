@@ -47,7 +47,7 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn('flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-end lg:gap-6', className)}>
+    <header className={cn(hideTitleOnPhone && !actions && 'max-lg:sr-only', 'flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-end lg:gap-6', className)}>
       {/* from 1024px the title lives in the top bar (round 4, R1): the h1 stays for screen readers and the lead moves into an (i) */}
       <div className={cn('grid min-w-0 gap-1 lg:sr-only', hideTitleOnPhone && 'max-lg:sr-only')}>
         <h1 className="text-2xl font-semibold text-balance lg:text-3xl">{title}</h1>
@@ -93,7 +93,7 @@ export function SearchField({
     else timer.current = setTimeout(() => onChange(v), wait);
   };
   return (
-    <label className={cn('flex h-touch w-full max-w-find items-center gap-2 rounded-full bg-fill px-4 focus-ring-within lg:h-ctl', className)}>
+    <label className={cn('flex h-touch w-full max-w-find items-center gap-2 rounded-md bg-fill px-4 focus-ring-within lg:h-ctl', className)}>
       <Search className="size-4.5 shrink-0 text-t3" aria-hidden="true" />
       <span className="sr-only">{label}</span>
       <input
