@@ -60,7 +60,7 @@ export function Bubble({ m, mine, author, onReply, onDeleted, tutorContext, chat
   };
   if (chat) {
     return (
-      <article className={cn('grid min-w-0 max-w-[85%] gap-1.5 rounded-2xl px-3.5 py-2', mine ? 'justify-self-end rounded-es-md border border-pri/20 bg-pri-s text-t1' : 'justify-self-start rounded-ee-md border border-bd bg-s1 text-t1 shadow-1')} aria-label={`הודעה מ${mine ? 'אני' : (author?.display_name ?? 'חבר')}`}>
+      <article className={cn('grid min-w-0 max-w-[85%] gap-1.5 rounded-2xl px-3.5 py-2', mine ? 'justify-self-end rounded-es-md border border-pri/20 bg-pri-s text-t1 phone:bg-pri phone:text-on-pri' : 'justify-self-start rounded-ee-md border border-bd bg-s1 text-t1 shadow-1 phone:bg-fill phone:shadow-none')} aria-label={`הודעה מ${mine ? 'אני' : (author?.display_name ?? 'חבר')}`}>
         {shown ? (
           <p className="m-0 whitespace-pre-wrap break-words text-base">
             <UserText>{m.body}</UserText>

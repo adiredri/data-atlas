@@ -1,6 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -21,10 +23,36 @@ const previewHeaders = Object.fromEntries(
 // PROTO=1 builds a self-contained copy for the design review board (relative assets, hash routes, no server).
 const proto = process.env.PROTO === '1';
 
+// Writes the build's file names into dist/sw.js (ADR 0039): the worker changes with every build and knows what to keep.
+function serviceWorker(): Plugin {
+  return {
+    name: 'atlas-service-worker',
+    apply: 'build',
+    closeBundle() {
+      const dist = fileURLToPath(new URL('./dist/', import.meta.url));
+      const html = readFileSync(`${dist}index.html`, 'utf8');
+      const assets = readdirSync(`${dist}assets`)
+        .filter((f) => /\.(js|css|woff2)$/.test(f))
+        .sort()
+        .map((f) => `/assets/${f}`);
+      const shell = ['/index.html', '/theme-init.js', ...assets.filter((a) => html.includes(a))];
+      const source = readFileSync(`${dist}sw.js`, 'utf8');
+      const build = createHash('sha256').update(html).update(assets.join()).update(source).digest('hex').slice(0, 12);
+      writeFileSync(
+        `${dist}sw.js`,
+        source
+          .replace("'__BUILD__'", JSON.stringify(build))
+          .replace('self.__SHELL__ || []', JSON.stringify(shell))
+          .replace('self.__ASSETS__ || []', JSON.stringify(assets)),
+      );
+    },
+  };
+}
+
 export default defineConfig({
   base: proto ? './' : '/',
   define: { 'import.meta.env.VITE_PROTO': JSON.stringify(proto ? '1' : '') },
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), ...(proto ? [] : [serviceWorker()])],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   // course/guide/areas.yaml (the site guide) lives next to the rest of the course content, one level above site/
   server: { fs: { allow: ['..'] } },

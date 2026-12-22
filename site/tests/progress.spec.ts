@@ -57,6 +57,8 @@ test.describe('progress page', () => {
     await page.goto('/progress');
     await ready(page);
     await expect(page.getByRole('note')).toContainText('התחברו');
+    // a phone keeps the numbers on top and folds the rest (ADR 0038)
+    await page.getByText('כל שאר הנתונים').click();
     await expect(page.getByRole('progressbar', { name: /קריאות הפרויקט/ })).toBeVisible();
     await expect(page.getByRole('progressbar', { name: /שליטה ממוצעת/ })).toBeVisible();
     const radios = page.getByRole('radiogroup', { name: 'התפקיד שאני מכוון אליו' }).getByRole('radio');
@@ -77,6 +79,7 @@ test.describe('progress page', () => {
     for (const [path, name] of [['/', 'להמשיך בשיעור'], ['/progress', 'המשך לשיעור']] as const) {
       await page.goto(path);
       await ready(page);
+      if (path === '/progress') await page.getByText('כל שאר הנתונים').click();
       const card = page.getByRole('region', { name: 'המשך מאיפה שעצרת' }).or(page.locator('main'));
       await expect(card.getByRole('link', { name }).first()).toHaveAttribute('href', '/lesson/m05-l3');
     }

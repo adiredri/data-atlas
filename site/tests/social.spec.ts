@@ -181,12 +181,13 @@ test('a friend request, then a chat message, travel between two people', async (
   const dana = await openAs(browser, db, PEOPLE[0]!, '/friends');
   const eli = await openAs(browser, db, PEOPLE[1]!, '/friends');
 
-  // dana looks eli up by username and asks
+  // dana looks eli up by username and asks (on a phone the search lives in a sheet behind the + of the bar)
+  await dana.page.getByRole('button', { name: 'הוספת חבר' }).first().click();
   await dana.page.getByLabel('שם משתמש של חבר').fill('@Eli');
   await dana.page.getByRole('button', { name: 'חיפוש', exact: true }).click();
   await expect(dana.page.getByRole('list', { name: 'תוצאות החיפוש' })).toContainText('אלי');
   await dana.page.getByRole('button', { name: 'בקשת חברות' }).click();
-  await expect(dana.page.getByText('ממתין לאישור')).toBeVisible();
+  await expect(dana.page.getByText('ממתין לאישור').first()).toBeVisible();
 
   // eli sees the request and accepts it
   await eli.page.reload();
@@ -262,6 +263,25 @@ for (const scheme of ['light', 'dark'] as const) {
     await c.context.close();
   });
 }
+
+test('on a phone a chat fills the screen, with the input in place of the tab bar, and back returns to the list', async ({ browser }) => {
+  const db = new FakeDb();
+  db.tables.friendships!.push({ id: db.uuid(), requester: DANA, addressee: ELI, status: 'accepted', created_at: new Date().toISOString() });
+  const dana = await openAs(browser, db, PEOPLE[0]!, '/friends');
+
+  await dana.page.getByRole('link', { name: /אלי/ }).first().click();
+  await expect(dana.page).toHaveURL(/\/friends\/chat\/eli$/);
+  await expect(dana.page.locator('html')).toHaveAttribute('data-phone-action', '');
+  const input = dana.page.getByRole('group', { name: 'כתיבת הודעה' }).getByLabel('הודעה', { exact: true });
+  await input.fill('בדיקה מהטלפון');
+  await dana.page.getByRole('button', { name: 'שליחה' }).click();
+  await expect(dana.page.getByRole('log')).toContainText('בדיקה מהטלפון');
+
+  await dana.page.goBack();
+  await expect(dana.page).toHaveURL(/\/friends$/);
+  await expect(dana.page.locator('html')).not.toHaveAttribute('data-phone-action', '');
+  await dana.context.close();
+});
 
 test('visitors without an account are asked to sign in, not shown an error', async ({ page }) => {
   await loadLocalFonts(page);

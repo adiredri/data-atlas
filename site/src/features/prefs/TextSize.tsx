@@ -1,5 +1,8 @@
-import { cn } from '@/ui';
+import { SegmentedControl, cn, usePhone } from '@/ui';
 import { TEXT_SCALES, type TextScale } from './prefs';
+
+/** The names of the steps on a phone, in the order of TEXT_SCALES. */
+const NAMES: Record<TextScale, string> = { 100: 'רגיל', 115: 'גדול', 130: 'גדול יותר', 150: 'גדול מאוד' };
 
 /**
  * Text size as a stepped slider (board K-10): a small "א" at one end, a large "א" at the other, one dot per step, and a
@@ -8,6 +11,20 @@ import { TEXT_SCALES, type TextScale } from './prefs';
 export function TextSize({ value, onValueChange }: { value: TextScale; onValueChange: (v: TextScale) => void }) {
   const at = TEXT_SCALES.indexOf(value);
   const last = TEXT_SCALES.length - 1;
+  const phone = usePhone();
+  const preview = (
+    <p className="m-0 rounded-md bg-fill px-3.5 py-3 text-t1" style={{ fontSize: `${value}%` }}>
+      כך ייראה הטקסט באתר: ‏SELECT * FROM commissions
+    </p>
+  );
+  // a phone shows the steps as named segments (board K-10, phone): four dots are too small a target for a thumb
+  if (phone)
+    return (
+      <div className="grid gap-3">
+        <SegmentedControl label="גודל טקסט" items={TEXT_SCALES.map((s) => ({ value: String(s), label: NAMES[s] }))} value={String(value)} onValueChange={(v) => onValueChange(Number(v) as TextScale)} />
+        {preview}
+      </div>
+    );
   return (
     <div className="grid gap-3">
       <div className="flex items-center gap-3">
@@ -35,9 +52,7 @@ export function TextSize({ value, onValueChange }: { value: TextScale; onValueCh
           א
         </span>
       </div>
-      <p className="m-0 rounded-md bg-fill px-3.5 py-3 text-t1" style={{ fontSize: `${value}%` }}>
-        כך ייראה הטקסט באתר: ‏SELECT * FROM commissions
-      </p>
+      {preview}
     </div>
   );
 }

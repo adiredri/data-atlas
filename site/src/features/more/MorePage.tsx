@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { BookOpenText, Boxes, BriefcaseBusiness, CalendarDays, ChartNoAxesColumn, ChevronLeft, CircleHelp, Database, FileCode2, FileText, GitBranch, Mic, Network, NotebookPen, RefreshCw, Settings, Table2, Users } from 'lucide-react';
+import { BookOpenText, Boxes, BriefcaseBusiness, CalendarDays, ChartNoAxesColumn, ChevronLeft, CircleHelp, CirclePlus, Database, FileCode2, FileText, GitBranch, Mic, Network, NotebookPen, RefreshCw, Settings, Table2, Users } from 'lucide-react';
 import { AppLink, Avatar, PhoneTopRow, SearchButton } from '@/ui';
 import { avatarUrl } from '@/platform/profile';
+import { openGap } from '@/features/notebook/events';
 import { useAuth } from '@/platform/auth/store';
 
 interface Tile {
@@ -93,6 +94,14 @@ export default function MorePage() {
               </AppLink>
             </li>
           ))}
+          <li className="border-t border-bd">
+            <button type="button" onClick={() => openGap()} className="flex min-h-13 w-full items-center gap-3 border-0 bg-transparent px-3 text-start text-md font-semibold text-t1">
+              <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-sm border border-bd text-pri-ink [&_svg]:size-5">
+                <CirclePlus />
+              </span>
+              <span className="flex-1">חסר לי כאן</span>
+            </button>
+          </li>
         </ul>
       </section>
     </div>

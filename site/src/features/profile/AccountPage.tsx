@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Children, isValidElement, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
 import { BookOpen, Briefcase, Cloud, CloudOff, Database, Download, IdCard, KeyRound, Keyboard, Link2, Lock, LogOut, Palette, Pencil, Settings, ShieldCheck, Star, Target, Trophy, UserRound, Zap, type LucideIcon } from 'lucide-react';
-import { AppLink, Button, Callout, EmptyState, Ltr, Page, PhoneNavBar, Rule, Skeleton, StatTile, UserText, cn, useToast } from '@/ui';
+import { AppLink, Button, Callout, EmptyState, Ltr, Page, PhoneNavBar, Rule, Skeleton, StatTile, UserText, cn, usePhone, useToast } from '@/ui';
+import { PhoneRows } from '@/features/org/PhoneRows';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { Panel, WindowPane } from '@/ui/Panel';
 import { CardRow, StatStrip } from '@/ui/IconCard';
@@ -14,6 +15,8 @@ import { ageFromBirthDate, ageFromBirthYear, clampInt, isoDate, linkError, loadP
 import { countryOptions } from '@/platform/countries';
 import type { Privacy, ProfileDetails, ProgressSummary } from '@/platform/types';
 import { useDevice } from '@/ui/device';
+import { ListenNote } from '../listen/ListenNote';
+import { InstallRow } from '../offline/InstallRow';
 import { openShortcuts } from '../prefs/events';
 import { PrefsForm } from '../prefs/PrefsForm';
 import { FormList, FormRow, ROW_INPUT, SelectRow, TextRow } from './FormRows';
@@ -52,6 +55,13 @@ const MENU: SideItem[] = [
 ];
 const PHONE_NAV = [...PROFILE_SECTIONS, ...ACCOUNT_SECTIONS];
 
+/** A phone (ADR 0038): one screen for each group. The address says which one (`/me/settings#work`), so back and old links work. */
+const PHONE_GROUPS: Array<{ title: string; icon: LucideIcon; ids: string[] }> = [
+  { title: 'פרטים ותמונה', icon: UserRound, ids: ['identity', 'private', 'links'] },
+  { title: 'תפקיד יעד ויעדים', icon: Target, ids: ['work', 'goals'] },
+  { title: 'סיסמה ופרטיות', icon: Lock, ids: ['account', 'privacy', 'data'] },
+];
+
 /** One section: an anchor the side menu scrolls to and follows (scroll-spy), around a card. */
 function Section({ id, title, icon: Icon, info, children }: { id: string; title: string; icon: LucideIcon; info?: ReactNode; children: ReactNode }) {
   return (
@@ -74,8 +84,12 @@ function GroupLabel({ id, children, hidden = false }: { id: string; children: st
 
 function Anonymous({ children }: { children?: ReactNode }) {
   const local = useLocalProgress();
+  const phone = usePhone();
   return (
-    <Page kind="form" className="gap-5 py-6">
+    <Page kind="form" className="gap-5 py-6 phone:gap-3 phone:py-0">
+      {phone && <PhoneNavBar title="הגדרות" to="/more" />}
+      {/* a phone shows what can be changed first, and the invitation to sign in after it */}
+      {phone && children}
       <h1 className="sr-only">פרופיל והגדרות</h1>
       <EmptyState
         icon={<CloudOff />}
@@ -99,7 +113,7 @@ function Anonymous({ children }: { children?: ReactNode }) {
         <StatTile compact value={local.streak} label="ימים ברצף" />
         <StatTile compact value={local.minutes} label="דקות למידה" />
       </div>
-      {children}
+      {!phone && children}
     </Page>
   );
 }
@@ -108,6 +122,8 @@ function AppearanceBody() {
   return (
     <div className="grid gap-4">
       <PrefsForm inPage />
+      <InstallRow />
+      <ListenNote />
       <div>
         <Button variant="secondary" icon={<Keyboard className="size-4" />} onClick={openShortcuts}>
           קיצורי מקלדת
@@ -154,6 +170,7 @@ export default function AccountPage() {
   const navigate = useAnimatedNavigate();
   const { hash } = useLocation();
   const device = useDevice();
+  const phone = usePhone();
   const pending = usePendingCount();
   const pane = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -207,10 +224,16 @@ export default function AccountPage() {
   const ready = auth.status !== 'loading' && (auth.status === 'anon' || draft !== null);
   useEffect(() => {
     const id = hash.slice(1);
+    // a phone shows one group at a time, from its top
+    if (phone) {
+      // braces matter: newer Chrome returns a promise from scrollTo, and an effect must not return one
+      window.scrollTo(0, 0);
+      return;
+    }
     if (!id || !ready) return;
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
     return () => cancelAnimationFrame(frame);
-  }, [hash, ready]);
+  }, [hash, ready, phone]);
 
   if (auth.status === 'loading') return <Skeleton className="mx-auto my-6 h-64 max-w-3xl" />;
   if (auth.status === 'anon' || !userId) {
@@ -560,6 +583,40 @@ export default function AccountPage() {
         >
           {content}
         </WindowPane>
+      </Page>
+    );
+  }
+
+  if (phone) {
+    const open = PHONE_GROUPS.find((g) => g.ids.includes(hash.slice(1)));
+    // every section of the form stays one form with one save button; the others are only left out of this screen
+    const shown = new Set(open?.ids ?? []);
+    const inGroup = (node: ReactNode) => Children.toArray(isValidElement<{ children?: ReactNode }>(node) ? node.props.children : null).filter((c) => !isValidElement<{ id?: string }>(c) || !c.props.id || shown.has(c.props.id));
+    return (
+      <Page kind="form" className="gap-3 pb-6">
+        <PhoneNavBar title={open?.title ?? 'הגדרות'} heading to={open ? '/me/settings' : '/more'} />
+        {!open && (
+          <>
+            <h2 className="m-0 text-sm font-semibold text-t2">מראה ונגישות</h2>
+            <div id="appearance">
+              <AppearanceBody />
+            </div>
+            <h2 className="m-0 text-sm font-semibold text-t2">חשבון</h2>
+            <PhoneRows
+              label="חשבון"
+              rows={[
+                { key: 'me', title: 'הפרופיל שלי', lead: <IdCard aria-hidden="true" className="size-5 text-pri-ink" />, to: '/me' },
+                ...PHONE_GROUPS.map((g) => ({ key: g.ids[0]!, title: g.title, lead: <g.icon aria-hidden="true" className="size-5 text-pri-ink" />, to: `/me/settings#${g.ids[0]}` })),
+                { key: 'out', title: 'התנתקות', lead: <LogOut aria-hidden="true" className="size-5 text-bad" />, onClick: () => void logout().then(() => navigate('/')) },
+              ]}
+            />
+          </>
+        )}
+        {open && (open.ids.includes('account') ? inGroup(accountSections) : draft ? (
+          <form onSubmit={save} className="grid gap-3" noValidate>
+            {inGroup(profileForm)}
+          </form>
+        ) : <Skeleton className="h-96" />)}
       </Page>
     );
   }

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Flag, Goal, MessageCircle, Newspaper, Swords, Trophy, UserRound, Users } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, SkeletonBlock, cn, useDevice, type NavTone as Tone } from '@/ui';
+import { AppLink, Button, EmptyState, IsoNode, Ltr, Page, PhoneNavBar, SkeletonBlock, cn, useDevice, usePhone, type NavTone as Tone } from '@/ui';
 import { InnerSideMenu, type SideItem } from '@/ui/InnerSideMenu';
 import { RailPane } from '@/ui/ListRail';
 import { useAuth } from '@/platform/auth/store';
@@ -27,6 +27,10 @@ export const SOCIAL_NAV: NavLinkDef[] = [
 
 const SOCIAL_ICONS = [<Users key="f" />, <MessageCircle key="m" />, <Newspaper key="n" />, <Trophy key="t" />, <Swords key="s" />, <Goal key="g" />, <Flag key="c" />];
 const SOCIAL_TONES: Tone[] = ['green', 'blue', 'indigo', 'yellow', 'purple', 'teal', 'red'];
+
+const SOCIAL_HINTS = ['הוספה, פרופיל ופעילים עכשיו', 'השיחות שלי', 'מה חברים עשו', 'השבוע, החודש ותמיד', 'אתם מול חבר', 'יעד שבועי משותף', 'אתגר לחבר או מרוץ'];
+const socialSections = (pathname: string) =>
+  SOCIAL_NAV.map((n, i) => ({ ...n, hint: SOCIAL_HINTS[i], icon: SOCIAL_ICONS[i], current: i === 0 ? pathname === n.to : pathname === n.to || pathname.startsWith(`${n.to}/`) }));
 
 /**
  * Counts for the area menu (round 9, mockup): unread chat messages on "צ׳אט" and challenges waiting for my answer on "אתגרים".
@@ -62,6 +66,7 @@ export function SocialPage({
   rail,
   filters,
   bare = false,
+  phoneEnd,
 }: {
   title: string;
   lead?: string;
@@ -76,7 +81,10 @@ export function SocialPage({
   filters?: ReactNode;
   /** the content brings its own surface (the chat) */
   bare?: boolean;
+  /** a phone: the one action of the bar */
+  phoneEnd?: ReactNode;
 }) {
+  const phone = usePhone();
   const auth = useAuth();
   const device = useDevice();
   const { pathname } = useLocation();
@@ -107,7 +115,14 @@ export function SocialPage({
     );
   if (device === 'phone')
     return (
-      <AreaPage title={title} {...(lead ? { lead } : {})} nav={SOCIAL_NAV} navLabel="חברים ולמידה משותפת" narrow={narrow} phoneBar={<PhoneNavBar title={title} to={back ?? '/me'} heading {...(back ? {} : { backLabel: 'חזרה לחשבון' })} />}>
+      <AreaPage
+        title={title}
+        {...(lead ? { lead } : {})}
+        nav={SOCIAL_NAV}
+        navLabel="חברים ולמידה משותפת"
+        narrow={narrow}
+        phoneBar={<PhoneNavBar title={title} to={back ?? (phone ? '/more' : '/me')} heading {...(back ? {} : { backLabel: phone ? 'חזרה' : 'חזרה לחשבון' })} {...(phone ? { sections: socialSections(pathname), end: phoneEnd } : {})} />}
+      >
         {gate}
       </AreaPage>
     );

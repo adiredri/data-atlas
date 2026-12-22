@@ -32,6 +32,7 @@ ADRs 0001-0014 (the data platform) are in [atlas-platform](https://github.com/ad
 | [0036](0036-learning-map-design.md) | The learning map: five coloured lines and a self-hosted typeface | Accepted (amends 0024, 0028) |
 | [0037](0037-system-fonts-again.md) | Back to each device's system font | Accepted (amends 0036) |
 | [0038](0038-phone-design.md) | A phone has its own design; the iPad and the desktop do not change | Accepted |
+| [0039](0039-phone-offline-worker.md) | Offline on a phone with a hand-written service worker | Accepted |
 
 Note: two ADRs carry the number 0016 because two threads picked the free number at the same time (see lesson m45-l4). Both stay as they are, since ADRs are never renumbered and lessons link to both files. Numbering is shared with atlas-platform; the next free number is in `CLAUDE.md`.
 

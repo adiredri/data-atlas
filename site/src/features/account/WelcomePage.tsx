@@ -101,21 +101,21 @@ export function WelcomeView({
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative isolate flex items-center justify-center overflow-hidden px-5 py-8 safe-pb outline-none lg:px-10"
+        className="relative isolate flex items-center justify-center overflow-hidden px-5 py-8 safe-pb outline-none lg:px-10 phone:px-4 phone:py-3"
       >
         <WelcomeTracks />
-        <div className="grid w-full max-w-xl gap-6">
+        <div className="grid w-full max-w-xl gap-6 phone:gap-3">
           <header className="grid justify-items-center gap-1.5 text-center lg:hidden">
-            <BrandMark className="size-16" />
-            <p className="m-0 mt-2 text-base text-t2">ברוכים הבאים</p>
-            <h1 className="m-0 text-3xl font-bold tracking-tight text-t1">
+            <BrandMark className="size-16 phone:size-13" />
+            <p className="m-0 mt-2 text-base text-t2 phone:hidden">ברוכים הבאים</p>
+            <h1 className="m-0 text-3xl font-bold tracking-tight text-t1 phone:text-xl">
               <Ltr>The Atlas Data</Ltr>
             </h1>
             <p className="m-0 max-w-xs text-sm text-t2">
               לומדים את עולם הדאטה, צעד אחר צעד, מהפרויקט האמיתי.
             </p>
           </header>
-          <div className="rounded-2xl border border-bd bg-s1 p-4 lg:p-8">
+          <div className="rounded-2xl border border-bd bg-s1 p-4 lg:p-8 phone:p-3.5">
             <header className="mb-5 hidden gap-1 text-center lg:grid">
               <h2 className="m-0 text-2xl font-bold text-t1">
                 {tab === "login" ? "התחברות" : "פותחים חשבון"}

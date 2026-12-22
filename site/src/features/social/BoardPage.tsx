@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Award, Trophy } from 'lucide-react';
-import { Badge, Button, EmptyState, SegmentedControl, SkeletonBlock, cn } from '@/ui';
+import { Badge, Button, EmptyState, SegmentedControl, SkeletonBlock, cn, usePhone } from '@/ui';
 import { CardRow } from '@/ui/IconCard';
 import { Panel as Card } from '@/ui/Panel';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
@@ -54,6 +54,7 @@ function Podium({ board, people }: { board: BoardEntry[]; people: Map<string, Pe
 
 export default function BoardPage() {
   const f = useFriends();
+  const phone = usePhone();
   const [period, setPeriod] = useState<PeriodId>('week');
   const [now] = useState(() => new Date());
   const ids = f.me ? [f.me, ...f.lists.friends.filter((id) => f.visibility.has(id))] : [];
@@ -80,7 +81,7 @@ export default function BoardPage() {
         <EmptyState icon={<Trophy />} title="לא הצלחנו לטעון את הדירוג" action={<Button onClick={q.reload}>נסה שוב</Button>} />
       ) : (
         <div className="grid min-w-0 content-start gap-3">
-          <Podium board={board} people={f.people} />
+          {!phone && <Podium board={board} people={f.people} />}
           <Card
             title="הטבלה המלאה"
             icon={<Trophy />}
