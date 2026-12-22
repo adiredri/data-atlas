@@ -94,12 +94,15 @@ export function GapFab({ onOpen }: { onOpen: () => void }) {
       clearTimeout(wait);
       wait = setTimeout(measure, 80);
     };
+    // scrolling a page or a pane to its end can bring a marked bar into the button's corner (scroll does not bubble, so capture)
+    document.addEventListener('scroll', later, { capture: true, passive: true });
     const main = document.querySelector('#main-content');
     const mo = main ? new MutationObserver(later) : null;
     if (main) mo?.observe(main, { childList: true, subtree: true });
     return () => {
       window.removeEventListener('resize', measure);
       document.removeEventListener('click', again, true);
+      document.removeEventListener('scroll', later, true);
       ro?.disconnect();
       mo?.disconnect();
       clearTimeout(wait);

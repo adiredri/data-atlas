@@ -34,7 +34,7 @@ export default function HomePage() {
 
   return (
     <PagePane contentClassName="lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
-      <div className="grid min-h-full grid-cols-[minmax(0,1fr)] content-start gap-3.5 lg:grid-rows-[minmax(min-content,1.7fr)_minmax(min-content,1fr)_auto]">
+      <div className="grid min-h-full grid-cols-[minmax(0,1fr)] content-start gap-3.5 lg:h-full lg:grid-rows-[minmax(min-content,1.7fr)_minmax(min-content,1fr)_auto]">
         <h1 className="m-0 text-2xl font-bold tracking-tight lg:sr-only">
           <IsoNode>{hello}</IsoNode>
         </h1>
@@ -56,7 +56,7 @@ export default function HomePage() {
 function MapCard({ map, target }: { map: TrackMapData; target: ContinueTarget | null }) {
   return (
     <MapPanel label="המפה שלך" className="flex flex-col">
-      <TrackMap data={map} className="h-80 lg:h-auto lg:min-h-96 lg:flex-1" />
+      <TrackMap data={map} className="h-80 lg:h-auto lg:min-h-88 lg:flex-1" />
       <div className="px-2.5 pb-2.5 lg:px-5 lg:pb-4">
         <NextStation target={target} />
       </div>

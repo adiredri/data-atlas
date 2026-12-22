@@ -49,3 +49,21 @@ test('opening a lesson on a desktop does not shift the page', async ({ page }) =
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => (window as unknown as { cls: number }).cls)).toBeLessThan(0.1);
 });
+
+test('the home page fits a short laptop window, and the button makes way for the sign-in row at its end', async ({ page }) => {
+  await page.setViewportSize({ width: 1707, height: 772 });
+  await page.goto('/');
+  const today = page.getByRole('region', { name: 'היום בדרך' });
+  await expect(today.getByText('מושג היום')).toBeVisible();
+  const card = await today.boundingBox();
+  expect(card!.y + card!.height).toBeLessThanOrEqual(772);
+  const row = page.locator('[role="note"][data-fab-avoid]');
+  await row.scrollIntoViewIfNeeded();
+  await expect
+    .poll(async () => {
+      const fab = await boxOf(page, '[data-gap-fab]');
+      const bar = await row.boundingBox();
+      return fab.y + fab.height <= bar!.y;
+    })
+    .toBe(true);
+});
