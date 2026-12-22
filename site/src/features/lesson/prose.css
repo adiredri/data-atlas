@@ -113,6 +113,17 @@
   border-block-end: var(--bw) solid var(--bd);
   white-space: nowrap;
 }
+/* with room for it, long cells wrap instead of hiding behind a sideways scroll */
+@media (min-width: 64rem) {
+  .atlas-prose td {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  .atlas-prose td code,
+  .atlas-prose td:first-child {
+    white-space: nowrap;
+  }
+}
 .atlas-prose th {
   background: var(--s2);
   font-weight: 600;

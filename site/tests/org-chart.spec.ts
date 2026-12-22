@@ -32,6 +32,19 @@ test.describe('org chart pan and zoom', () => {
     expect(problems).toEqual([]);
   });
 
+  test('all departments open with the top person in the middle', async ({ page }) => {
+    await page.getByRole('button', { name: /^הכול/ }).first().click();
+    // far wider than the box, so being in the middle is not a given
+    await expect.poll(() => board(page).evaluate((el) => el.scrollWidth > el.clientWidth * 2)).toBe(true);
+    const offset = () =>
+      board(page).evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const card = el.querySelector('.org-card')!.getBoundingClientRect();
+        return Math.abs(card.left + card.width / 2 - box.left - box.width / 2);
+      });
+    await expect.poll(offset).toBeLessThan(20);
+  });
+
   test('the wheel zooms around the pointer and leaves the page still', async ({ page }) => {
     for (let i = 0; i < 4; i++) await bar(page).getByRole('button', { name: 'הגדלה' }).click();
     const card = board(page).locator('.org-card').filter({ visible: true }).first();

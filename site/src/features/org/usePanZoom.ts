@@ -244,6 +244,8 @@ export function usePanZoom({ enabled, minAuto, resetKey }: Options) {
     sizerStyle: (measured ? { width: size.w * scale, height: size.h * scale } : undefined) as CSSProperties | undefined,
     contentStyle: (measured ? { position: 'absolute', top: 0, left: 0, transform: `scale(${scale})`, transformOrigin: '0 0' } : undefined) as CSSProperties | undefined,
     ready: measured,
+    /** changes whenever the chart, its box or the zoom takes another size */
+    layout: `${size.boxW}:${size.w}:${scale}`,
     zoomIn: () => zoomTo((z) => stepZoom(z, 1)),
     zoomOut: () => zoomTo((z) => stepZoom(z, -1)),
     actualSize: () => zoomTo(() => 1),

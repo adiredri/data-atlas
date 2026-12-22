@@ -6,7 +6,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 - The site uses each device's system font again instead of IBM Plex Sans Hebrew (ADR 0037).
-- Org chart: drag to move, mouse wheel and pinch to zoom around the pointer, buttons for minus, 100%, plus and fit to screen, keys + - 0.
+- Org chart: drag to move, mouse wheel and pinch to zoom around the pointer, buttons for minus, 100%, plus and fit to screen, keys + - 0. The chart of all departments opens with the top person in the middle.
+- Lesson tables wrap their text on wide screens instead of being cut at the side.
 ### Added
 - Every glossary entry has its own mark: company logos in full colour for products and their features (Claude, OpenAI, Azure, AWS, Databricks, Git and more), and a glyph that fits the meaning for ideas. 17 missing terms were added (AI, DevOps, cache, session, IDE, I/O and others), and aliases that linked everyday words were removed.
 - Module m82 "לעבוד נכון עם AI" (working well with AI): eight lessons on which assistant or agent fits what, how the models evolved, choosing a model and effort level, writing a good task, tokens and context, working with agents, checking results, and privacy, each with a quiz; two offline practice widgets (`ai-token-budget`, `ai-task-brief`, new folder `site/src/features/ai-lab`), seven interview questions, the module on the core path and in every role track. Prices are dated 2026-12-22. No files renamed or removed. Label `update-visual`.
