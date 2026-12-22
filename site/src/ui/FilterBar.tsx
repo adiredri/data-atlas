@@ -187,9 +187,12 @@ function PhoneFilters({ label, count, summary, onClear, end, search, showLabel, 
             איפוס
           </button>
           {children}
-          <button type="button" onClick={() => setOpen(false)} className="h-touch rounded-md border-0 bg-pri text-md font-semibold text-on-pri">
-            {showLabel}
-          </button>
+          {/* always in reach, however long the list of choices is */}
+          <div className="sticky bottom-0 z-10 -mx-4 bg-s1 px-4 pt-2 shadow-[0_calc(var(--spacing)*8)_0_var(--s1)]">
+            <button type="button" onClick={() => setOpen(false)} className="h-touch w-full rounded-md border-0 bg-pri text-md font-semibold text-on-pri">
+              {showLabel}
+            </button>
+          </div>
         </div>
       </Sheet>
     </div>

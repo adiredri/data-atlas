@@ -72,7 +72,7 @@ export function PrefsForm({ onNavigate, inPage = false }: { onNavigate?: () => v
           איפוס הגדרות
         </Button>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <AppLink to="/accessibility" className="underline" onClick={onNavigate}>הצהרת נגישות</AppLink>
+          <AppLink to="/accessibility" className="underline phone:inline-flex phone:min-h-11 phone:items-center" onClick={onNavigate}>הצהרת נגישות</AppLink>
           {!inPage && (
             <AppLink to="/me/settings#appearance" className="underline" onClick={onNavigate}>
               עמוד הגדרות

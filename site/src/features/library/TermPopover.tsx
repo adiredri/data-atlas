@@ -56,7 +56,7 @@ export function TermPopoverBody({ id, onClose }: { id: string; onClose: () => vo
           <IsoNode>{t.short}</IsoNode>
         </p>
         {lessons.length > 0 && (
-          <Box title="מופיע בשיעורים" icon={<BookOpen />} bodyClassName="grid gap-1.5 p-2.5">
+          <Box title="מופיע בשיעורים" icon={<BookOpen />} bodyClassName="grid gap-1.5 p-2.5 phone:grid-cols-[minmax(0,1fr)]">
             {lessons.map((l) => (
               <AppLink key={l} to={`/lesson/${l}`} className="flex min-h-ctl items-center gap-2 rounded-md border border-bd px-2.5 py-1 text-sm font-semibold text-t1 no-underline transition-colors hover:bg-fill-2">
                 <span className="min-w-0 flex-1 truncate">

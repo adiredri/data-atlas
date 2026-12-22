@@ -54,7 +54,7 @@ export default function RecoverPage() {
           עדכון סיסמה
         </Button>
       </form>
-      <AppLink to="/login" className="text-sm">
+      <AppLink to="/login" className="text-sm phone:inline-flex phone:min-h-11 phone:items-center phone:justify-self-start">
         חזרה להתחברות
       </AppLink>
     </AuthCard>

@@ -41,7 +41,7 @@ export function RolePicker({
           <button
             type="button"
             aria-label={`${label}: ${current?.he ?? ''}`}
-            className="motion-spring inline-flex h-ctl items-center gap-2 justify-self-start rounded-md border-0 bg-fill px-4 text-base font-semibold text-t1"
+            className="motion-spring inline-flex h-ctl items-center gap-2 justify-self-start rounded-md border-0 bg-fill px-4 phone:h-touch text-base font-semibold text-t1"
           >
             <Briefcase className="size-4 text-t2" aria-hidden="true" />
             <span>

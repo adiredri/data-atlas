@@ -1014,7 +1014,12 @@ html[data-resizing] {
   A phone is a window under 700px wide, or a phone lying on its side (touch, under 480px tall). Keep the query equal to PHONE_QUERY in
   device.tsx.
 */
-@custom-variant phone (@media (max-width: 43.74rem), (max-height: 30rem) and (max-width: 63.99rem) and (pointer: coarse));
+/* the block form: in the short form a comma starts a second selector, and the lying phone was lost */
+@custom-variant phone {
+  @media (max-width: 43.74rem), (max-height: 30rem) and (max-width: 63.99rem) and (pointer: coarse) {
+    @slot;
+  }
+}
 
 @media (max-width: 43.74rem), (max-height: 30rem) and (max-width: 63.99rem) and (pointer: coarse) {
   /* the root is 14px here (index.css), like on a desktop: caption 12, secondary 13, body 14, card title 15, page title 17. Touch sizes stay in px. */

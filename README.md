@@ -26,6 +26,7 @@ It teaches with a **real platform**: every lesson that talks about code links to
 | GitHub as a platform, NumPy, PySpark in the browser, Python for data and infrastructure, command line and containers, cloud simulator and DevOps track, project management, business, law and AI roles, examples on every term (80 modules, 559 lessons, 694 problems, 2,568 terms, 526 interview questions) | done | 0.11.0 |
 | The learning map: every screen redesigned as a metro map of five lines (ADR 0036), phone and desktop, light and dark | done | 0.12.0 |
 | Finishing round: device fonts again (ADR 0037), a company logo or fitting glyph on every term, explanations on hover across the site, org chart with drag and zoom, module m82 on working well with AI | done | 0.13.0 |
+| Phone design of its own (ADR 0038): compact app-like screens, practice rounds of 5, 10 or 20 minutes, a tab for every other area, filters in a sheet, offline use from the home screen (ADR 0039); iPad and desktop unchanged | done | 0.14.0 |
 
 The version list lives in [`CHANGELOG.md`](CHANGELOG.md). The platform has its own changelog.
 

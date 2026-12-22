@@ -55,9 +55,9 @@ export function Frame<T>({ title, lead, state, children, wide = false, back, bar
 }
 
 /** A rounded link chip with a visible border: related documents, roles, meetings. One look for every list of links in the org area. */
-export const LINK_PILL = 'inline-flex min-h-ctl-sm items-center rounded-md border border-bd bg-s1 px-3 text-sm text-t1 no-underline hover:bg-s2';
+export const LINK_PILL = 'inline-flex min-h-ctl-sm phone:min-h-10 items-center rounded-md border border-bd bg-s1 px-3 text-sm text-t1 no-underline hover:bg-s2';
 /** The same pill in navy tint, for the link that leaves the page for a related meeting, document, template or file. */
-export const LINK_PILL_BRAND = 'inline-flex min-h-ctl-sm items-center gap-1.5 rounded-md border border-transparent bg-pri-s px-3 text-sm font-semibold text-pri-ink no-underline hover:bg-pri-m';
+export const LINK_PILL_BRAND = 'inline-flex min-h-ctl-sm phone:min-h-10 items-center gap-1.5 rounded-md border border-transparent bg-pri-s px-3 text-sm font-semibold text-pri-ink no-underline hover:bg-pri-m';
 
 export function Section({ id, title, hint, children, className }: { id?: string; title: string; hint?: string; children: ReactNode; className?: string }) {
   return (
