@@ -14,7 +14,7 @@ import re
 
 from .common import Content
 from .link_lessons import stale
-from .markup import match_ref, ref_links, term_refs
+from .markup import broken_ref_links, match_ref, ref_links, term_refs
 
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
@@ -162,6 +162,12 @@ def check_lessons(c: Content) -> None:
                     f"{c.rel(les.path)}:{les.body_line + line - 1}",
                     f"ref:{name} matches no entry of code_refs",
                 )
+        for line in broken_ref_links(les.body):
+            c.error(
+                "terms",
+                f"{c.rel(les.path)}:{les.body_line + line - 1}",
+                "a ref: link that cannot be read (unbalanced brackets or a line break in the name); the page would show it as raw text",
+            )
         introduced |= set(own)
         if f.get("status") == "ready":
             for t in used & set(c.terms):

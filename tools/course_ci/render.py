@@ -16,7 +16,7 @@ from mdit_py_plugins.container import container_plugin
 
 from .code_refs import RefError, ref_url, resolve
 from .iso import iso_html
-from .markup import CALLOUT_KINDS, TERM_REF, mask_code, match_ref
+from .markup import CALLOUT_KINDS, TERM_REF, mask_code, match_ref, number_refs
 
 ALLOWED_TAGS = {
     "p",
@@ -96,7 +96,7 @@ def _make_md(ctx: RenderContext) -> MarkdownIt:
             tok.attrSet("class", "term")
             tok.attrSet("data-term", tid)
         elif href.startswith("ref:"):
-            name = href[4:]
+            name = env["refs"][int(href[4:])]
             ref = match_ref(ctx.code_refs, name)
             if ref is None:
                 ctx.problems.append(name)
@@ -153,6 +153,7 @@ def sanitize(raw_html: str) -> str:
 def render_markdown(body: str, ctx: RenderContext | None = None) -> str:
     ctx = ctx or RenderContext()
     md = _make_md(ctx)
-    raw = md.render(expand_terms(body, ctx.term_names))
+    source, names = number_refs(body)
+    raw = md.render(expand_terms(source, ctx.term_names), {"refs": names})
     # internal links (/term/x, GitHub https) must survive the https-only sanitiser
     return iso_html(sanitize(raw))

@@ -18,7 +18,9 @@ CALLOUT_KINDS = ("tip", "trap", "interview", "repo")
 _FENCE_OPEN = re.compile(r"^(\s*)(`{3,}|~{3,})")
 _INLINE_CODE = re.compile(r"(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.S)
 TERM_REF = re.compile(r"\[\[([^\]|\n]+)(?:\|([^\]\n]*))?\]\]")
-REF_LINK = re.compile(r"\]\(ref:([^)\s]+)\)")
+# a symbol may hold spaces, quotes and one level of brackets: `set -euo pipefail`, `row_number() over`
+REF_LINK = re.compile(r"\]\(ref:((?:[^()\n]|\([^()\n]*\))+)\)")
+REF_LINK_START = re.compile(r"\]\(<?ref:")
 RAW_HTML = re.compile(r"</?[A-Za-z][A-Za-z0-9-]*(?:\s[^>\n]*)?/?>|<!--")
 # invisible bidi control characters: LRM, RLM, embeddings/overrides, isolates
 BIDI_CONTROLS = re.compile("[‎‏‪-‮⁦-⁩]")
@@ -55,6 +57,27 @@ def term_refs(body: str) -> list[tuple[str, int]]:
 def ref_links(body: str) -> list[tuple[str, int]]:
     masked = mask_code(body)
     return [(m.group(1), line_of(masked, m.start())) for m in REF_LINK.finditer(masked)]
+
+
+def broken_ref_links(body: str) -> list[int]:
+    """Lines where a `](ref:` starts but cannot be read as a link, so the learner would see raw text."""
+    masked = mask_code(body)
+    good = {m.start() for m in REF_LINK.finditer(masked)}
+    return [line_of(masked, m.start()) for m in REF_LINK_START.finditer(masked) if m.start() not in good]
+
+
+def number_refs(body: str) -> tuple[str, list[str]]:
+    """`](ref:<name>)` -> `](ref:<n>)` and the names. Markdown refuses a link target with a space and
+    percent-encodes the rest, so the renderer gets a plain number and looks the name up."""
+    names: list[str] = []
+    out, last = [], 0
+    for m in REF_LINK.finditer(mask_code(body)):
+        out.append(body[last : m.start()])
+        out.append(f"](ref:{len(names)})")
+        names.append(body[m.start(1) : m.end(1)])
+        last = m.end()
+    out.append(body[last:])
+    return "".join(out), names
 
 
 def match_ref(code_refs: list[dict], name: str) -> dict | None:

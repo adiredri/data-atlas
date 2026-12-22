@@ -87,7 +87,7 @@ terminal_setup:
   dirs:
   - commissions/out
   - commissions/scripts
-prompt: כתבו ל-`out/tiers.txt` שורה לכל סוכן בפורמט `מזהה רמה` (עם רווח בינהם, למשל `A001 Gold`), בלי שורת הכותרת, מתוך `data/agents.csv`.
+prompt: כתבו ל-`out/tiers.txt` שורה לכל סוכן בפורמט `מזהה רמה` (עם רווח ביניהם, למשל `A001 Gold`), בלי שורת הכותרת, מתוך `data/agents.csv`.
 hints:
 - 'עמודות ה-CSV מופרדות בפסיק: `awk -F,`.'
 - דלגו על הכותרת עם `NR>1`.

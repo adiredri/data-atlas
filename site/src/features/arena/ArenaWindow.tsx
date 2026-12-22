@@ -315,7 +315,7 @@ export function ArenaOverview({ lang }: { lang: ListLang }) {
       <Panel title="התקדמות לפי נושא" icon={<BarChart3 />} tone="indigo">
         <BoxGrid cols={4} min="11rem" equal className="gap-3">
           {byTopic.map(([t, n, done]) => (
-            <div key={t} className="grid content-start gap-1.5 rounded-md border border-bd bg-s1 p-2.5">
+            <div key={t} className="grid grid-cols-1 content-start gap-1.5 rounded-md border border-bd bg-s1 p-2.5">
               <span className="flex items-center justify-between gap-2 text-sm">
                 <span className="min-w-0 truncate font-semibold">{names[t] ?? t.replace(/-/g, ' ')}</span>
                 <span className="shrink-0 text-t2 tabular-nums [direction:ltr]">
