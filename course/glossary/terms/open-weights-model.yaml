@@ -1,0 +1,29 @@
+id: open-weights-model
+en: Open-weights model
+he: מודל עם משקלים פתוחים
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- open weights
+- open-weight model
+short: מודל שאפשר להוריד את הפרמטרים שלו ולהריץ בעצמך. זה לא אומר בהכרח שנתוני האימון או הרישיון פתוחים.
+long: null
+lessons: []
+see:
+- llama-models
+- deepseek
+- qwen
+- mistral-ai
+- llm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: כדי שלא לשלוח שמות סוכנים לשירות חיצוני, **שי כהן** (מהנדס ML) הציע מודל עם משקלים פתוחים בשרת פנימי. **איתן
+  קורן** (מהנדס פלטפורמה) חישב את עלות החומרה והתחזוקה מול API, וההחלטה נשארה ל-design review.
+example_cast:
+- shai-cohen
+- eitan-koren

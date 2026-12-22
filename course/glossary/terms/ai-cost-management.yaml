@@ -10,12 +10,12 @@ icon: null
 aliases:
 - AI FinOps
 - LLM cost management
-- token budget
 short: 'שליטה בעלות של מערכת AI כיחידה כלכלית: עלות לתשובה ולמשימה ולא רק חשבון חודשי. כוללת תקציב ותקרות, בחירת מודל לפי מורכבות, מטמון פרומפטים, אצווה, קיצור הקשר ומדידה לפי פיצ''ר ולקוח.'
 long: null
 lessons:
 - m71-l7
 see:
+- token-budget
 - cost-per-token
 - model-routing
 - prompt-caching

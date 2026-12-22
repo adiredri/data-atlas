@@ -1,0 +1,32 @@
+id: meta-muse
+en: Meta Muse
+he: Meta Muse (סוכן אישי)
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- Muse
+- מיוז
+- muse spark
+- Muse Spark
+short: סוכן אישי של Meta שפועל ממחשב ענן משלו ומבצע משימות כמו מייל, טפסים והזמנות. לפי פרסומים הושק בספטמבר 2026
+  למבוגרים בארצות הברית ובקנדה, ומבוסס על מודלי Muse Spark.
+long: library/meta-muse.md
+lessons: []
+see:
+- proactive-agent
+- always-on-agent
+- openai-dots
+- llama-models
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**אורן סבג** (מנהל שיווק) שאל אם אפשר לתת ל-Muse לנהל הזמנות לכנס סוכנים. **חן אביטל** (DPO) עצרה את הניסוי,
+  כי רשימת המוזמנים כוללת פרטים אישיים ולא נבדק היכן הם נשמרים.'
+example_cast:
+- oren-sabag
+- hen-avital

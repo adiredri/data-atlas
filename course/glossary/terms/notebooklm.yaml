@@ -1,0 +1,28 @@
+id: notebooklm
+en: NotebookLM
+he: NotebookLM (היום Gemini Notebook)
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- Gemini Notebook
+- Notebook LM
+short: כלי של Google שעונה ומסכם מתוך מקורות שהעלית, עם הפניות אליהם. ביולי 2026 שמו שונה ל-Gemini Notebook.
+long: null
+lessons: []
+see:
+- google-gemini
+- rag
+- grounding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**יובל נבון** (אנליסט עסקי) העלה שלושה מסמכי כללי עמלה ושאל מהו חלון ה-chargeback. התשובה הפנתה לסעיף
+  שקבע 90 יום, ו-**קרן חזן** (חשבת עמלות) בדקה את ההפניה במקור לפני שציטטה.'
+example_cast:
+- yuval-navon
+- keren-hazan

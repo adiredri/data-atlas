@@ -1,0 +1,25 @@
+id: success-criteria
+en: Success criteria
+he: קריטריוני הצלחה
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- תנאי סיום
+short: תנאים שאפשר לבדוק שקובעים מתי המשימה גמורה, למשל בדיקות שעוברות או מספר שמתאים. נכתבים לפני העבודה.
+long: null
+lessons: []
+see:
+- definition-of-done
+- evals
+- prompt-template
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**גלי צור** (מהנדסת QA) כתבה לסוכן שלושה תנאים: כל הבדיקות עוברות, סכום Gold שווה לדוח הכספים, ואין שינוי
+  בטבלאות Bronze. הסוכן המשיך עד שהשלושה התקיימו והציג את הפלט.'
+example_cast:
+- gali-tzur

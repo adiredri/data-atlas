@@ -1,0 +1,34 @@
+id: openai-dots
+en: OpenAI Dots
+he: OpenAI Dots (סוכנים שפועלים כל הזמן)
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- Dots
+- דוטס
+- דוט
+- dots agents
+short: סוכנים קבועים בתוך ChatGPT שממשיכים לעבוד ברקע על מטרה שהוגדרה להם, ממחשב ודפדפן בענן. הוכרזו ב-29.9.2026;
+  זמינות לפי תוכנית ומדינה משתנה, ובודקים אותה במקור.
+long: library/openai-dots.md
+lessons: []
+see:
+- chatgpt
+- always-on-agent
+- proactive-agent
+- meta-muse
+- claude-duet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**ליאור פרץ** (מנהל מוצר דאטה) שקל לתת ל-dot לעקוב אחרי שינויי מחירים אצל ספקי כלי BI ולשלוח סיכום שבועי.
+  **יעל דיין** (CISO) אישרה רק מקורות ציבוריים, בלי גישה לטבלאות `commissions_serving`, ובדקה שאפשר לכבות את הסוכן
+  בלחיצה.'
+example_cast:
+- lior-peretz
+- yael-dayan

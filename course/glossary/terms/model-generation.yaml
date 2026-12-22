@@ -1,0 +1,28 @@
+id: model-generation
+en: Model generation
+he: דור מודלים
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- model version
+- דור המודל
+short: 'גרסה חדשה של משפחת מודלים, למשל 4 לעומת 5. שינויים אפשריים: גודל הקשר, מחיר, אופן החשיבה והיכולת לעבוד לבד.'
+long: null
+lessons: []
+see:
+- model-family
+- model-deprecation
+- ai-benchmark
+- knowledge-cutoff
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: 'כשיצא דור חדש, **אורי שגב** (ארכיטקט פתרונות AI) לא החליף מיד: הוא הריץ את 50 שאלות הבדיקה על שני הדורות.
+  **טלי רגב** (FinOps) השוותה גם טוקנים בפועל, לא רק את המחיר למיליון.'
+example_cast:
+- ori-segev
+- tali-regev
