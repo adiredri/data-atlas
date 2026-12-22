@@ -15,6 +15,8 @@ import { ageFromBirthDate, ageFromBirthYear, clampInt, isoDate, linkError, loadP
 import { countryOptions } from '@/platform/countries';
 import type { Privacy, ProfileDetails, ProgressSummary } from '@/platform/types';
 import { useDevice } from '@/ui/device';
+import { ListenNote } from '../listen/ListenNote';
+import { InstallRow } from '../offline/InstallRow';
 import { openShortcuts } from '../prefs/events';
 import { PrefsForm } from '../prefs/PrefsForm';
 import { FormList, FormRow, ROW_INPUT, SelectRow, TextRow } from './FormRows';
@@ -120,6 +122,8 @@ function AppearanceBody() {
   return (
     <div className="grid gap-4">
       <PrefsForm inPage />
+      <InstallRow />
+      <ListenNote />
       <div>
         <Button variant="secondary" icon={<Keyboard className="size-4" />} onClick={openShortcuts}>
           קיצורי מקלדת
