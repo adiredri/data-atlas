@@ -1,5 +1,6 @@
 import { ArrowRight, Briefcase, Clock, ExternalLink, FileText, Lightbulb, ListOrdered, MessageSquareQuote, TriangleAlert, Users } from 'lucide-react';
-import { AppLink, Badge, Callout, CardShell, IsoNode, Ltr, useDevice } from '@/ui';
+import { AppLink, Badge, Callout, CardShell, IsoNode, Ltr, useDevice, usePhone } from '@/ui';
+import { PhoneRows } from './PhoneRows';
 import { ListRail } from '@/ui/ListRail';
 import { LINK_PILL, NotFound, OrgPage, Section } from './OrgFrame';
 import { PaneHeader } from '@/ui/PaneHeader';
@@ -10,7 +11,18 @@ import type { Params } from '@/app/router';
 
 export function MeetingsPage() {
   const device = useDevice();
+  const phone = usePhone();
   if (device !== 'phone') return <MeetingsWindow />;
+  if (phone)
+    return (
+      <OrgPage title="סוגי פגישות" barTitle="פגישות">
+        {(org) => <PhoneRows label="סוגי פגישות" rows={org.meetings.map((m) => {
+          // a long length ("3 to 5 meetings of 2 hours") would cut the name, so it leads the second line instead
+          const short = m.minutes.length <= 14;
+          return { key: m.slug, title: m.he, sub: short ? m.purpose : `${m.minutes} · ${m.purpose}`, end: short ? <IsoNode>{m.minutes}</IsoNode> : undefined, to: `/org/meeting/${m.slug}` };
+        })} />}
+      </OrgPage>
+    );
   return (
     <OrgPage title="סוגי פגישות" lead="כל פגישה: למה היא קיימת, מי משתתף, איך מנהלים אותה, מה מביאים, וביטויים באנגלית שאפשר להשתמש בהם.">
       {(org) => (

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronsDownUp, ChevronsUpDown, Hand, LayoutGrid, X } from 'lucide-react';
-import { Button, Chip, IconButton, IsoNode, ListToolbar, Ltr, NavTile, SearchField, SegmentedControl, Sheet, cn, useDevice, type NavTone } from '@/ui';
+import { Button, Chip, IconButton, IsoNode, ListToolbar, Ltr, NavTile, SearchField, SegmentedControl, Sheet, cn, useDevice, usePhone, type NavTone } from '@/ui';
+import { PhoneOrg } from './PhoneOrg';
 import { FilterBar } from '@/ui/FilterBar';
 import { Avatar } from './Avatar';
 import { OrgPage } from './OrgFrame';
@@ -26,6 +27,7 @@ const LEAD = 'חברת ביטוח מדומה עם עשרות דמויות. לח�
 
 export default function OrgChartPage() {
   const device = useDevice();
+  const phone = usePhone();
   const state = useOrg();
   // from 1024px (round 4, W5) the chart lives in a window: filters in the side menu, the chart and the person beside it
   if (device !== 'phone') {
@@ -37,6 +39,7 @@ export default function OrgChartPage() {
       </ShellData>
     );
   }
+  if (phone) return <PhoneOrg full={(org) => <Chart org={org} initialView="chart" />} />;
   return (
     <OrgPage wide title="תרשים הארגון" lead={LEAD}>
       {(org) => <Chart org={org} />}
@@ -44,9 +47,9 @@ export default function OrgChartPage() {
   );
 }
 
-function Chart({ org, win = false }: { org: OrgData; win?: boolean }) {
+function Chart({ org, win = false, initialView }: { org: OrgData; win?: boolean; initialView?: View }) {
   const device = useDevice();
-  const [view, setView] = useState<View>(device === 'phone' ? 'list' : 'chart');
+  const [view, setView] = useState<View>(initialView ?? (device === 'phone' ? 'list' : 'chart'));
   // the desktop window opens on the data department (round 9: a 3-level tree, not a wall of small cards); the phone shows everyone
   const [divisions, setDivisions] = useState<Set<string>>(() => (device === 'phone' ? new Set() : new Set(['data'])));
   const [query, setQuery] = useState('');

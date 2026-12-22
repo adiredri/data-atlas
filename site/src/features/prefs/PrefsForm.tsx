@@ -39,7 +39,7 @@ export function PrefsForm({ onNavigate, inPage = false }: { onNavigate?: () => v
       </Group>
 
       <Group title="קריאות">
-        <div className="grid divide-y divide-bd">
+        <div className="grid divide-y divide-bd phone:rounded-lg phone:border phone:border-bd phone:bg-s1 phone:px-3">
           <Toggle icon={<Rows3 />} label="ריווח שורות ואותיות" hint="רווחים גדולים יותר בין שורות, מילים ואותיות" checked={p.spacing === 'wide'} onCheckedChange={(v) => setPref('spacing', v ? 'wide' : 'normal')} />
           <Toggle icon={<Type />} label="גופן קריא" hint="גופן המערכת של המכשיר במקום הגופן של האתר" checked={p.font === 'system'} onCheckedChange={(v) => setPref('font', v ? 'system' : 'site')} />
           <Toggle icon={<BookOpenText />} label="מצב קריאה לשיעור" hint="עמודה צרה, בלי סרגלי ניווט, בעמודי שיעור" checked={p.reading} onCheckedChange={(v) => setPref('reading', v)} />
@@ -48,7 +48,7 @@ export function PrefsForm({ onNavigate, inPage = false }: { onNavigate?: () => v
       </Group>
 
       <Group title="ראייה ותנועה">
-        <div className="grid divide-y divide-bd">
+        <div className="grid divide-y divide-bd phone:rounded-lg phone:border phone:border-bd phone:bg-s1 phone:px-3">
           <Toggle icon={<Contrast />} label="ניגודיות גבוהה" hint="צבעים חדים וקווי מסגרת ברורים" checked={p.contrast === 'high'} onCheckedChange={(v) => setPref('contrast', v ? 'high' : 'normal')} />
           <Toggle icon={<Eye />} label="מצב לעיוורי צבעים" hint="סטטוסים גם עם סמל וצורה, ולא רק בצבע" checked={p.colorblind} onCheckedChange={(v) => setPref('colorblind', v)} />
           <Toggle icon={<Move />} label="הפחתת תנועה" hint="בלי אנימציות, גם אם המכשיר לא מבקש זאת" checked={p.motion === 'reduce'} onCheckedChange={(v) => setPref('motion', v ? 'reduce' : 'system')} />

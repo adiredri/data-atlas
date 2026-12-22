@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Network } from 'lucide-react';
-import { EmptyState, IsoNode, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn } from '@/ui';
+import { EmptyState, IsoNode, Page, PhoneNavBar, ScrollTabs, SkeletonBlock, cn, usePhone } from '@/ui';
+import { orgSections } from './phoneSections';
 import { useOrg, type Loaded } from './data';
 import type { OrgData } from './types';
 
@@ -17,27 +18,31 @@ const NAV = [
 /** The row of links between the parts of the org world. It scrolls sideways, with a fade, when it does not fit. */
 export function SubNav() {
   const { pathname } = useLocation();
-  const here = (to: string) => (to === '/org' ? pathname === '/org' || pathname.startsWith('/org/role/') : pathname === to || pathname.startsWith(`${to}/`) || (to === '/org/meetings' && pathname.startsWith('/org/meeting/')) || (to === '/org/documents' && pathname.startsWith('/org/document/')));
-  return <ScrollTabs items={NAV} label="חלקי עולם הארגון" isActive={here} />;
+  const phone = usePhone();
+  const here = (to: string) => (to === '/org' ? pathname === '/org' || (!phone && pathname.startsWith('/org/role/')) : to === '/org/roles' ? pathname === to || pathname.startsWith('/org/role/') : pathname === to || pathname.startsWith(`${to}/`) || (to === '/org/meetings' && pathname.startsWith('/org/meeting/')) || (to === '/org/documents' && pathname.startsWith('/org/document/')));
+  const items = phone ? orgSections(pathname).map(({ to, label }) => ({ to, label: label === 'תרשים הארגון' ? 'תרשים' : label })) : NAV;
+  return <ScrollTabs items={items} label="חלקי עולם הארגון" isActive={here} />;
 }
 
 /** Title, one-line lead and sub-navigation, then the page. `children` runs once the org data has arrived. */
-export function OrgPage({ title, lead, children, wide = false, back }: { title: ReactNode; lead?: string; children: (data: OrgData) => ReactNode; wide?: boolean; /** detail pages: where the phone back button goes */ back?: string }) {
+export function OrgPage({ title, lead, children, wide = false, back, barTitle, end }: { title: ReactNode; lead?: string; children: (data: OrgData) => ReactNode; wide?: boolean; /** detail pages: where the phone back button goes */ back?: string; barTitle?: string; end?: ReactNode }) {
   const org = useOrg();
   return (
-    <Frame title={title} lead={lead} state={org} wide={wide} {...(back ? { back } : {})}>
+    <Frame title={title} lead={lead} state={org} wide={wide} end={end} {...(back ? { back } : {})} {...(barTitle ? { barTitle } : {})}>
       {children}
     </Frame>
   );
 }
 
 /** The same frame for pages whose data is not the org area (templates, English). */
-export function Frame<T>({ title, lead, state, children, wide = false, back }: { title: ReactNode; lead?: string; state: Loaded<T>; children: (data: T) => ReactNode; wide?: boolean; back?: string }) {
-  const barTitle = typeof title === 'string' ? title : '';
+export function Frame<T>({ title, lead, state, children, wide = false, back, barTitle: short, end }: { title: ReactNode; lead?: string; state: Loaded<T>; children: (data: T) => ReactNode; wide?: boolean; back?: string; /** a phone: a shorter title for the bar */ barTitle?: string; end?: ReactNode }) {
+  const phone = usePhone();
+  const { pathname } = useLocation();
+  const barTitle = (phone && short) || (typeof title === 'string' ? title : '');
   return (
-    <Page kind={wide ? 'split' : 'list'} className="gap-5">
-      <PhoneNavBar title={barTitle} to={back ?? '/'} heading />
-      <header className="grid gap-2">
+    <Page kind={wide ? 'split' : 'list'} className="gap-5 phone:gap-3">
+      <PhoneNavBar title={barTitle} to={back ?? (phone ? '/more' : '/')} heading {...(phone ? { sections: orgSections(pathname), end } : {})} />
+      <header className="grid gap-2 phone:hidden">
         <h1 className="text-2xl font-semibold leading-tight max-lg:hidden lg:sr-only [text-wrap:balance]">{typeof title === 'string' ? <IsoNode>{title}</IsoNode> : title}</h1>
         {lead && <p className="max-w-prose text-md text-t2 max-lg:hidden lg:sr-only"><IsoNode>{lead}</IsoNode></p>}
       </header>

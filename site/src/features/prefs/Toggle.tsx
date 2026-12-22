@@ -20,8 +20,8 @@ export function Toggle({
 }) {
   const id = useId();
   return (
-    <div className="flex min-h-touch items-center gap-3 rounded-md py-1.5">
-      {icon && <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center text-t2 [&_svg]:size-5">{icon}</span>}
+    <div className="flex min-h-touch items-center gap-3 rounded-md py-1.5 phone:rounded-none">
+      {icon && <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center text-t2 phone:hidden [&_svg]:size-5">{icon}</span>}
       <label htmlFor={id} className="grid min-w-0 flex-1 cursor-pointer gap-0.5">
         <span className="text-base font-semibold text-t1">{label}</span>
         {hint && <span className="text-sm text-t2">{hint}</span>}
