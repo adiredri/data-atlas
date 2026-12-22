@@ -1,0 +1,26 @@
+id: plan-before-build
+en: Plan before build
+he: לתכנן לפני שבונים
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- plan first
+- תכנון לפני ביצוע
+short: 'קודם מבקשים תוכנית קצרה: קבצים, צעדים, סיכונים ובדיקות. מאשרים אותה, ורק אז נותנים לבנות.'
+long: null
+lessons: []
+see:
+- task-decomposition
+- success-criteria
+- adr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: לפני שינוי ב-`commissions_pipeline`, **ליאת בן־דוד** (ארכיטקטית דאטה) ביקשה מהסוכן תוכנית. התוכנית הציעה
+  לשנות טבלת Gold בלי backfill; היא תיקנה את זה בשתי שורות, במקום לגלות אחרי יום של עבודה.
+example_cast:
+- liat-ben-david

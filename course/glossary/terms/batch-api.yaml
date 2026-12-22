@@ -1,0 +1,28 @@
+id: batch-api
+en: Batch API
+he: עיבוד באצווה (Batch API)
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- message batches
+- batches
+short: שליחת הרבה בקשות יחד לעיבוד לא מיידי, בתמורה להנחה. ב-Claude API ההנחה היא 50% (נבדק 22.12.2026).
+long: null
+lessons: []
+see:
+- api
+- input-vs-output-tokens
+- token-budget
+- claude-haiku
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: את סיווג 20,000 הפניות ההיסטוריות **דנה מזרחי** (מדענית דאטה) שלחה כאצווה ולא אחת אחת. התוצאות חזרו עד
+  הבוקר, ו-**טלי רגב** (FinOps) ראתה חצי מהעלות.
+example_cast:
+- dana-mizrahi
+- tali-regev

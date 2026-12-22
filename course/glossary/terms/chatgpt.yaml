@@ -1,0 +1,30 @@
+id: chatgpt
+en: ChatGPT
+he: ChatGPT
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 1
+icon: null
+aliases:
+- chat gpt
+- צ'אט ג'יפיטי
+- צאט GPT
+short: האפליקציה של OpenAI לשיחה עם מודלי GPT. כוללת גם סוכנים, עבודה על קבצים וחיבור לכלים, בהתאם לתוכנית.
+long: null
+lessons: []
+see:
+- gpt-models
+- openai-codex
+- claude
+- google-gemini
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**שירה אלון** (יועצת משפטית) ביקשה לנסח תקציר לחוזה ספק בעזרת ChatGPT. **חן אביטל** (DPO) בדקה שזה חשבון
+  ארגוני ולא פרטי, והורתה להשמיט את שם הספק ואת המחירים לפני ההדבקה.'
+example_cast:
+- shira-alon
+- hen-avital

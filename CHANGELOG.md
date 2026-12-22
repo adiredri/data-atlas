@@ -7,6 +7,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ### Changed
 - The site uses each device's system font again instead of IBM Plex Sans Hebrew (ADR 0037).
 - Org chart: drag to move, mouse wheel and pinch to zoom around the pointer, buttons for minus, 100%, plus and fit to screen, keys + - 0.
+### Added
+- 57 glossary terms about working with AI: assistants and agents (Dots, Muse, Skydive, Gemini Spark and more), the Claude, GPT and Gemini model lines and how they evolved, agent ideas, and working well with tokens. Six of them have long entries.
+- Nine more people in the org chart have a portrait (chair, two directors, CSO, CISO, head of data, data architect, a data engineer and the BI developer), generated in Canva within its free allowance.
 
 ## [0.12.1] - 2026-12-22
 
