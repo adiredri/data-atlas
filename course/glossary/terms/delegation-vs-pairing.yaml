@@ -1,0 +1,28 @@
+id: delegation-vs-pairing
+en: Delegation vs pairing
+he: האצלה מול עבודה בזוג
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- delegate or pair
+- pair programming with AI
+short: 'האצלה: נותנים משימה מוגדרת וסוקרים את התוצאה. עבודה בזוג: מתקדמים יחד צעד צעד. האצלה מתאימה כשקל לבדוק,
+  זוג כשהכיוון לא ברור.'
+long: null
+lessons: []
+see:
+- coding-agent
+- plan-before-build
+- human-in-the-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**מתן ברק** (מהנדס דאטה) האציל שינוי שם של 30 עמודות עם בדיקות. את החקירה למה הסוכן של חיפה קיבל פחות
+  עשה בזוג עם המודל, ו-**משה ביטון** (מנהל סוכנות) קיבל הסבר באותו יום.'
+example_cast:
+- matan-barak
+- moshe-biton

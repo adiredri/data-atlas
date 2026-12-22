@@ -1,0 +1,27 @@
+id: model-deprecation
+en: Model deprecation
+he: הוצאת מודל משימוש
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- deprecation
+- model retirement
+short: ספק מכריז שמודל ייפסק בתאריך מסוים. מתכננים מעבר ובדיקות לפניו, אחרת קריאות ל-API נכשלות.
+long: null
+lessons: []
+see:
+- model-generation
+- api
+- ai-benchmark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**דניאל עופר** (DevOps/SRE) קיבל הודעה שמודל שהצינור קורא לו יוצא משימוש. **הדס לוין** (מהנדסת דאטה) מצאה
+  3 מקומות שבהם מזהה המודל כתוב בקוד, העבירה אותו לקובץ הגדרות, והריצה את הבדיקות על המודל החדש.'
+example_cast:
+- daniel-ofer
+- hadas-levin

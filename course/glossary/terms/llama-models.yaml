@@ -1,0 +1,29 @@
+id: llama-models
+en: Llama models
+he: Llama (המודלים הפתוחים של Meta)
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- Llama
+- לאמה
+- Meta Llama
+short: משפחת מודלים של Meta עם משקלים להורדה, תחת רישיון עם תנאים משלה.
+long: null
+lessons: []
+see:
+- open-weights-model
+- llm
+- meta-muse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**שי כהן** (מהנדס ML) בחר במודל Llama קטן לניסוי פנימי. **שירה אלון** (יועצת משפטית) קראה את תנאי הרישיון
+  לפני שהניסוי הפך למוצר, כי משקלים פתוחים אינם בהכרח רישיון קוד פתוח.'
+example_cast:
+- shai-cohen
+- shira-alon

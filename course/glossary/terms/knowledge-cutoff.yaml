@@ -1,0 +1,28 @@
+id: knowledge-cutoff
+en: Knowledge cutoff
+he: תאריך חיתוך הידע
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- training cutoff
+- cutoff date
+short: התאריך שעד אליו נתוני האימון של מודל מגיעים. אירועים אחריו הוא לא יודע, אלא אם נותנים לו חיפוש או מסמך.
+long: null
+lessons: []
+see:
+- llm
+- rag
+- hallucination
+- grounding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**יובל נבון** (אנליסט עסקי) קיבל ממודל שם ישן של שירות בענן. **אורי שגב** (ארכיטקט פתרונות AI) הסביר שהשינוי
+  קרה אחרי תאריך חיתוך הידע, ונתן למודל את עמוד התיעוד העדכני.'
+example_cast:
+- yuval-navon
+- ori-segev

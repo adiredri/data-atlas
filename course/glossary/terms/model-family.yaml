@@ -1,0 +1,28 @@
+id: model-family
+en: Model family
+he: משפחת מודלים
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- model lineup
+- model tiers
+short: כמה דגמים מאותו ספק בגדלים שונים, למשל חזק, בינוני וקטן, עם אותה צורת עבודה ומחירים שונים.
+long: null
+lessons: []
+see:
+- model-generation
+- model-routing
+- claude-opus
+- gpt-models
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**הדס לוין** (מהנדסת דאטה) הגדירה בצינור הסוכנים שלוש רמות מאותה משפחה: חזק לתכנון, בינוני לבנייה וקטן
+  לסיווג. **ליאור פרץ** (מנהל מוצר דאטה) ביקש לדעת איזו משימה קיבלה איזו רמה, ולמה.'
+example_cast:
+- hadas-levin
+- lior-peretz

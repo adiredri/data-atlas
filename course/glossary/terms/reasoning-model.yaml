@@ -1,0 +1,26 @@
+id: reasoning-model
+en: Reasoning model
+he: מודל חשיבה
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- thinking model
+short: מודל שמקדיש חלק מהתשובה לחשיבה פנימית לפני התוצאה. עוזר בבעיות רב-שלביות, ועולה יותר טוקנים וזמן.
+long: null
+lessons: []
+see:
+- extended-thinking
+- adaptive-thinking
+- effort-level
+- llm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: '**ליאת בן־דוד** (ארכיטקטית דאטה) נתנה למודל חשיבה לבדוק שתי אפשרויות ל-SCD2. התשובה ארכה יותר, אבל הוא
+  מצא מקרה של שתי שורות `is_current`, שהיה עובר בתשובה מהירה.'
+example_cast:
+- liat-ben-david

@@ -1,0 +1,28 @@
+id: proactive-agent
+en: Proactive agent
+he: סוכן יוזם
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- proactive assistant
+- סוכן פרואקטיבי
+short: 'סוכן שלא מחכה לשאלה: עוקב אחרי מקורות ומציע או מבצע פעולה. צריך גבולות ברורים ואישור לפעולות משמעותיות.'
+long: null
+lessons: []
+see:
+- claude-duet
+- openai-dots
+- meta-muse
+- approval-gate
+- human-in-the-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: סוכן יוזם שם לב שקובץ המקור של 19:30 לא הגיע, והציע ל-**דניאל עופר** (DevOps/SRE) להריץ שוב. הוא אישר,
+  וההרצה של 20:00 עברה; פעולה בטבלאות עצמן נשארה אסורה לסוכן.
+example_cast:
+- daniel-ofer

@@ -9,7 +9,7 @@ icon: null
 aliases:
 - manual approval
 - environment reviewers
-short: 'שלב בפריסה שממתין לאישור אדם לפני שממשיך. ב-GitHub: Environment עם reviewers נדרשים.'
+short: 'שלב שממתין לאישור אדם לפני שממשיכים: בפריסה (ב-GitHub: Environment עם reviewers נדרשים) או לפני שסוכן מבצע פעולה משמעותית.'
 lessons:
 - m11-l4
 see:

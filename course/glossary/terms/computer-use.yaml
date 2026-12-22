@@ -1,0 +1,28 @@
+id: computer-use
+en: Computer use
+he: שליטה במחשב בידי מודל
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- computer control
+- GUI agent
+short: המודל רואה צילומי מסך או וידאו ומפעיל עכבר ומקלדת. שימושי כשאין API, איטי ושביר יותר מקריאה ל-API.
+long: null
+lessons: []
+see:
+- browser-agent
+- chatgpt-skydive
+- tool-use
+- prompt-injection
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-22'
+example: מערכת ישנה של סוכנויות אין לה API. **אורי שגב** (ארכיטקט פתרונות AI) הדגים computer use שמוריד ממנה דוח,
+  ו-**איתן קורן** (מהנדס פלטפורמה) העדיף לבקש מהספק קובץ יומי, כי שינוי בכפתור שובר את הסוכן.
+example_cast:
+- ori-segev
+- eitan-koren
