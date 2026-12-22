@@ -223,7 +223,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             {!Widget && (lesson.widget?.startsWith('py-') || lesson.widget === 'spark-sandbox') && <PyLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             {!Widget && (lesson.widget?.startsWith('git-') || lesson.widget?.startsWith('github-')) && <GitLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             {!Widget && lesson.widget?.startsWith('cloud-') && <CloudLessonWidget widgetId={lesson.widget} />}
-            {!Widget && lesson.widget?.startsWith('term-') && <TerminalLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
+            {!Widget && lesson.widget?.[0] === 't' && <TerminalLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             <Prose html={s.html} />
           </>
         );
