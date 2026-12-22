@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { TriangleAlert } from 'lucide-react';
 import { useBarTitle } from '@/app/barTitle';
-import { AppLink, Badge, BarButton, Button, Callout, Chip, EmptyState, IconBack, IconForward, IsoNode, Page, PhoneNavBar, SkeletonBlock, TabPanel, Tabs, useDevice } from '@/ui';
+import { AppLink, Badge, BarButton, Button, Callout, Chip, EmptyState, IconBack, IconForward, IsoNode, Page, PhoneNavBar, SkeletonBlock, PhoneActionBar, SegmentedControl, TabPanel, Tabs, useDevice, usePhone } from '@/ui';
 import { loadTermNames } from './content';
 import { loadDesignCase, loadDesignList, type DesignCase, type ListItem } from './design';
 import { HintsPanel } from './panels';
@@ -92,6 +92,7 @@ export function DesignProblem({ id }: { id: string }) {
 function CaseView({ item, list }: { item: DesignCase; list: ListItem[] }) {
   const device = useDevice();
   const phone = device === 'phone';
+  const handset = usePhone();
   const { search } = useLocation();
   const solved = Boolean(useProgress()[item.id]?.passed);
   const [tab, setTab] = useState('question');
@@ -128,18 +129,8 @@ function CaseView({ item, list }: { item: DesignCase; list: ListItem[] }) {
   );
 
   const lessons = item.lessons ?? [];
-  const body = (
-    <Tabs
-      label="חלקי השאלה"
-      value={tab}
-      onValueChange={setTab}
-      items={[
-        { value: 'question', label: 'המקרה' },
-        { value: 'hints', label: hints > 0 ? `רמזים (${hints}/${item.hints.length})` : 'רמזים' },
-        { value: 'solution', label: 'פתרון' },
-      ]}
-    >
-      <TabPanel value="question" className="grid grid-cols-[minmax(0,1fr)] gap-4 pt-4">
+  const question = (
+    <>
         <Prose text={item.prompt} className="max-w-read text-base leading-relaxed" />
         {lessons.length > 0 && (
           <p className="text-sm text-t2">
@@ -152,11 +143,13 @@ function CaseView({ item, list }: { item: DesignCase; list: ListItem[] }) {
             ))}
           </p>
         )}
-      </TabPanel>
-      <TabPanel value="hints" className="pt-4">
+    </>
+  );
+  const hintsPart = (
         <HintsPanel hints={item.hints} opened={hints} locked={false} onOpen={setHints} />
-      </TabPanel>
-      <TabPanel value="solution" className="pt-4">
+  );
+  const solution = (
+    <>
         {revealed ? (
           <div className="grid max-w-read gap-3">
             <section aria-label="פתרון">
@@ -191,6 +184,27 @@ function CaseView({ item, list }: { item: DesignCase; list: ListItem[] }) {
             </Button>
           </div>
         )}
+    </>
+  );
+  const body = (
+    <Tabs
+      label="חלקי השאלה"
+      value={tab}
+      onValueChange={setTab}
+      items={[
+        { value: 'question', label: 'המקרה' },
+        { value: 'hints', label: hints > 0 ? `רמזים (${hints}/${item.hints.length})` : 'רמזים' },
+        { value: 'solution', label: 'פתרון' },
+      ]}
+    >
+      <TabPanel value="question" className="grid grid-cols-[minmax(0,1fr)] gap-4 pt-4">
+        {question}
+      </TabPanel>
+      <TabPanel value="hints" className="pt-4">
+        {hintsPart}
+      </TabPanel>
+      <TabPanel value="solution" className="pt-4">
+        {solution}
       </TabPanel>
     </Tabs>
   );
@@ -215,6 +229,58 @@ function CaseView({ item, list }: { item: DesignCase; list: ListItem[] }) {
       <IsoNode>{item.title_he}</IsoNode>
     </h1>
   );
+
+  if (handset)
+    return (
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3 pb-4">
+        <PhoneNavBar
+          title={<span>מקרה {idx + 1}</span>}
+          to="/arena?l=design"
+          backLabel="כל השאלות"
+          end={
+            next && (
+              <BarButton label={`שאלה ${next.number}`} to={`/arena/${next.id}?l=design`}>
+                <IconForward />
+              </BarButton>
+            )
+          }
+          below={
+            <div className="px-2 pb-1">
+              <SegmentedControl
+                label="חלקי השאלה"
+                value={tab}
+                onValueChange={setTab}
+                className="w-full"
+                items={[
+                  { value: 'question', label: 'המקרה' },
+                  { value: 'hints', label: hints > 0 ? `רמזים (${hints}/${item.hints.length})` : 'רמזים' },
+                  { value: 'solution', label: 'פתרון' },
+                ]}
+              />
+            </div>
+          }
+        />
+        {title}
+        <div className="flex flex-wrap items-center gap-1.5">{chips}</div>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3">{tab === 'question' ? question : tab === 'hints' ? hintsPart : solution}</div>
+        {prev && (
+          <AppLink to={`/arena/${prev.id}?l=design`} className="flex min-h-touch items-center text-sm font-semibold text-pri-ink">
+            למקרה הקודם
+          </AppLink>
+        )}
+        <PhoneActionBar>
+          {solved ? (
+            <Button variant="secondary" className="h-touch flex-1" onClick={() => unmarkSolved(item.id)}>
+              בטל סימון
+            </Button>
+          ) : (
+            <Button className="h-touch flex-1" onClick={() => markSolved(item.id, item.difficulty)}>
+              סימנתי שפתרתי
+            </Button>
+          )}
+        </PhoneActionBar>
+      </div>
+    );
 
   if (phone)
     return (

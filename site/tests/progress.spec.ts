@@ -107,10 +107,10 @@ test.describe('interview room', () => {
   test('overview lists the rounds of a role and the bank filters by round', async ({ page }) => {
     await page.goto('/interview');
     await ready(page);
-    await expect(page.getByRole('heading', { level: 2, name: /\d+ סבבים/ })).toBeVisible();
-    await page.getByRole('link', { name: /שאלות לתרגול/ }).first().click();
+    await expect(page.getByRole('heading', { level: 2, name: 'סבבים' })).toBeVisible();
+    await page.locator('#main-content a[href*="round="]').first().click();
     await ready(page);
-    await expect(page.getByRole('heading', { level: 2, name: /\d+ שאלות/ })).toBeVisible();
+    await expect(page.locator('#main-content a[href^="/interview/q/"]').first()).toBeVisible();
     expect(new URL(page.url()).searchParams.get('round')).toBeTruthy();
   });
 
@@ -119,8 +119,9 @@ test.describe('interview room', () => {
     await ready(page);
     await expect(page.getByRole('heading', { level: 2 }).first()).toContainText('idempotent');
     await page.getByLabel('התשובה שלי').fill('הרצה חוזרת נותנת אותה תוצאה');
-    await page.getByRole('button', { name: 'הצג תשובה לדוגמה' }).click();
-    await expect(page.getByText('תשובה לדוגמה').first()).toBeVisible();
+    await page.getByRole('button', { name: 'שליחה' }).click();
+    await page.getByRole('button', { name: 'תשובה לדוגמה' }).click();
+    await expect(page.getByRole('region', { name: 'תשובה לדוגמה' })).toBeVisible();
     const boxes = page.getByRole('checkbox');
     await boxes.nth(0).check();
     await boxes.nth(1).check();
@@ -130,10 +131,10 @@ test.describe('interview room', () => {
     const events = await page.evaluate(() => (JSON.parse(localStorage.getItem('atlas.progress.queue.v1') ?? '[]') as Array<{ kind: string; ref_id: string; payload: { correct: boolean } }>).filter((e) => e.kind === 'srs_review'));
     expect(events).toHaveLength(1);
     expect(events[0]).toMatchObject({ ref_id: 'iq-pipe-01', payload: { correct: true } });
-    // the draft survives a reload
+    // the draft survives a reload, as my message in the chat
     await page.reload();
     await ready(page);
-    await expect(page.getByLabel('התשובה שלי')).toHaveValue('הרצה חוזרת נותנת אותה תוצאה');
+    await expect(page.getByRole('log')).toContainText('הרצה חוזרת נותנת אותה תוצאה');
   });
 
   test('a mock interview runs three stages with a clock and ends with a summary', async ({ page }) => {
@@ -142,7 +143,7 @@ test.describe('interview room', () => {
     await page.getByRole('button', { name: 'התחל ראיון' }).click();
     await expect(page.getByRole('timer')).toContainText(/נשארו|הזמן/);
     for (let i = 0; i < 20; i++) {
-      await page.getByRole('button', { name: 'הצג תשובה לדוגמה' }).click();
+      await page.getByRole('button', { name: 'תשובה לדוגמה' }).click();
       await page.getByRole('checkbox').first().check();
       const last = page.getByRole('button', { name: 'לסיום הראיון' });
       if (await last.isVisible()) {
@@ -161,7 +162,7 @@ test.describe('interview room', () => {
     await page.goto('/interview/mock');
     await ready(page);
     await page.getByRole('button', { name: 'התחל ראיון' }).click();
-    await page.getByRole('button', { name: 'הצג תשובה לדוגמה' }).click();
+    await page.getByRole('button', { name: 'תשובה לדוגמה' }).click();
     await page.getByRole('button', { name: 'לשאלה הבאה' }).click();
     await expect(page.getByText(/שאלה 2 מתוך/)).toBeVisible();
     await page.reload();

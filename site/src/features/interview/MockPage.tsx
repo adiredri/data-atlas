@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Clock, Code2, Flame, Server, Sparkles, Timer } from 'lucide-react';
-import { AppLink, Button, EmptyState, IsoNode, Ltr, SkeletonBlock, useDevice } from '@/ui';
+import { AppLink, Button, EmptyState, IsoNode, Ltr, SkeletonBlock, PhoneActionBar, useDevice, usePhone } from '@/ui';
 import { PaneHeader } from '@/ui/PaneHeader';
 import { Panel as UiPanel } from '@/ui/Panel';
 import { CardRow, IconCard } from '@/ui/IconCard';
@@ -97,6 +97,7 @@ export default function MockPage() {
   const [finished, setFinished] = useState<MockRun | null>(null);
   const now = useNow(Boolean(run));
   const phone = useDevice() === 'phone';
+  const handset = usePhone();
   const mocks = useMockCount();
 
   const ready = roles.status === 'ready' && meta.status === 'ready' && bank.status === 'ready';
@@ -196,6 +197,7 @@ export default function MockPage() {
           <QuestionView
             key={cur.q.id}
             q={cur.q}
+            desktop={handset}
             round={meta.data.rounds.find((r) => r.id === cur.q.round)}
             doneLabel={run.i + 1 < flat.length ? 'לשאלה הבאה' : 'לסיום הראיון'}
             extra={(answer) => <InterviewerButton q={cur.q} answer={answer} />}
@@ -247,6 +249,7 @@ export default function MockPage() {
       </>
     );
   } else {
+    const startNow = () => update({ roleId, seed: Date.now() % 1_000_000, weak: weakSkills, startedAt: new Date().toISOString(), i: 0, scores: {} });
     body = (
       <>
         <Panel>
@@ -268,11 +271,21 @@ export default function MockPage() {
           {preview && preview.minutes === 0 ? (
             <p className="text-sm text-t2">אין עדיין מספיק שאלות לתפקיד הזה. נסו תפקיד אחר.</p>
           ) : (
-            <div className="flex flex-wrap gap-2">
-              <Button onClick={() => update({ roleId, seed: Date.now() % 1_000_000, weak: weakSkills, startedAt: new Date().toISOString(), i: 0, scores: {} })}>התחל ראיון</Button>
-            </div>
+            !handset && (
+              <div className="flex flex-wrap gap-2">
+                <Button onClick={startNow}>התחל ראיון</Button>
+              </div>
+            )
           )}
+          {handset && mocks > 0 && <p className="m-0 text-sm text-t2">ראיונות שסיימתם: {mocks}</p>}
         </Panel>
+        {handset && preview && preview.minutes > 0 && (
+          <PhoneActionBar>
+            <Button className="h-touch flex-1" onClick={startNow}>
+              התחל ראיון
+            </Button>
+          </PhoneActionBar>
+        )}
       </>
     );
   }

@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
-import { Code2, UserRound } from 'lucide-react';
-import { AppLink, Page, normalize, useDevice } from '@/ui';
+import { BookOpen, ChartColumn, CircleHelp, Code2, Mic, UserRound } from 'lucide-react';
+import { AppLink, Page, PhoneNavBar, normalize, useDevice, usePhone } from '@/ui';
 import { cn } from '@/ui/cn';
 import { FilterBar, FilterField, ToggleChip } from '@/ui/FilterBar';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
@@ -16,10 +16,19 @@ export type InterviewPart = 'overview' | 'mock' | 'stories' | 'bank' | 'question
  * The interview room (round 8, T3): from 1024px the overview, the question bank, the mock interview and the project story are ONE
  * window. The questions are the list rail (with its own search), the filters (role, round, level, "only my role") are a thin bar
  * above the content, and the four places are a segmented row on top of the content, which is one white pane. A question opens
- * as a chat with the interviewer. The filters live in the address, which the question links keep. A phone keeps the stacked pages.
+ * as a chat with the interviewer. The filters live in the address, which the question links keep. An iPad in portrait keeps the
+ * stacked pages; on a phone (ADR 0038) the title in the bar lists the four places.
  */
-export function InterviewShell({ title, lead, active, children }: { title: string; lead?: string; active: InterviewPart; children: ReactNode }) {
+export function InterviewShell({ title, lead, active, children, phoneBar }: { title: string; lead?: string; active: InterviewPart; children: ReactNode; /** a phone only: replaces the bar that lists the four places */ phoneBar?: ReactNode }) {
   const device = useDevice();
+  const handset = usePhone();
+  if (handset)
+    return (
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
+        {phoneBar ?? <PhoneNavBar title={title} heading to="/more" sections={TABS.map((t) => ({ to: t.to, label: t.label, ...SECTION[t.id], current: t.id === active }))} />}
+        {children}
+      </div>
+    );
   if (device === 'phone')
     return (
       <AreaPage title={title} {...(lead ? { lead } : {})} nav={INTERVIEW_NAV} navLabel="דפי חדר הראיונות">
@@ -43,6 +52,13 @@ const TABS: Array<{ id: InterviewPart; label: string; to: string }> = [
   { id: 'mock', label: 'ראיון מדומה', to: '/interview/mock' },
   { id: 'stories', label: 'הפרויקט כסיפור', to: '/interview/stories' },
 ];
+
+const SECTION: Partial<Record<InterviewPart, { hint: string; icon: ReactNode }>> = {
+  overview: { hint: 'מוכנות לתפקיד', icon: <ChartColumn aria-hidden="true" /> },
+  bank: { hint: 'שאלות עם תשובה לדוגמה', icon: <CircleHelp aria-hidden="true" /> },
+  mock: { hint: '45 דקות, שלושה שלבים', icon: <Mic aria-hidden="true" /> },
+  stories: { hint: 'איך לספר עליו בראיון', icon: <BookOpen aria-hidden="true" /> },
+};
 
 /** the four places of the interview room as one segmented row on top of the content (round 8, T3) */
 function InterviewTabs({ active }: { active: InterviewPart }) {
