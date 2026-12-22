@@ -285,3 +285,32 @@ describe('awk arrays, printf and if', () => {
     expect(out(s, `awk -F, 'NR==2 {print length($2), toupper($3)}' agents.csv`)).toBe('9 GOLD');
   });
 });
+
+describe('same results as a real bash', () => {
+  const run = (cmds: string[]) => {
+    const s = createSession({ cwd: 'w', files: { 'w/a.csv': 'id,tier\nA1,Gold\nA2,Silver\n' } });
+    return cmds.map((c) => execute(s, c).out);
+  };
+  it('applies redirections from left to right', () => {
+    expect(run(['ls nope a.csv > f 2>&1', 'grep -c "" f', 'ls nope a.csv 2>&1 > g', 'cat g'])).toEqual(['', '2', "ls: cannot access 'nope': No such file or directory", 'a.csv']);
+    expect(run(['ls nope > /dev/null 2>&1', 'ls nope 2>&1 | grep -c cannot'])).toEqual(['', '1']);
+  });
+  it('gives a child process only the exported variables', () => {
+    expect(run(['M=1', "bash -c 'echo [$M]'", 'export M', "bash -c 'echo [$M]'", "N=2 bash -c 'echo [$N]'", 'echo "[$N]"'])).toEqual(['', '[]', '', '[1]', '[2]', '[]']);
+  });
+  it('keeps the cd and the variables of a script in the script, and those of source in the shell', () => {
+    expect(run(["printf 'B=9\\ncd /\\n' > s.sh", 'bash s.sh', 'echo "[$B]"', 'pwd', '. ./s.sh', 'echo $B', 'pwd'])).toEqual(['', '', '[]', '/home/learner/w', '', '9', '/']);
+  });
+  it('does not split an assignment and computes $(( ))', () => {
+    expect(run(['A="x y"', 'B=$A', 'echo "$B"', 'N=4', 'echo $(( (N+2)*3 - 7/2 ))'])).toEqual(['', '', 'x y', '', '15']);
+  });
+  it('runs awk patterns without an action, sed -i.bak and an escaped &', () => {
+    expect(run(["awk 'NR==2' a.csv", "sed -i.bak 's/Gold/\\&/' a.csv", 'cat a.csv.bak', 'tail -n +2 a.csv'])).toEqual(['A1,Gold', '', 'id,tier\nA1,Gold\nA2,Silver', 'A1,&\nA2,Silver']);
+  });
+  it('applies the umask to chmod without a letter', () => {
+    expect(run(['chmod 600 a.csv', 'chmod +w a.csv', 'stat -c %a a.csv', 'chmod +x a.csv', 'stat -c %a a.csv'])).toEqual(['', '', '600', '', '711']);
+  });
+  it('says so when an option is not available, instead of ignoring it', () => {
+    expect(run(['echo a b | xargs -n1', 'sort -t, -k2 -k1 a.csv', "sed 's/A/B/2' a.csv", 'set -e']).every((t) => /available in this|not simulated/.test(t))).toBe(true);
+  });
+});

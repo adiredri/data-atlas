@@ -48,7 +48,8 @@ function expandVars(s: Session, text: string, depth: number): string {
           if (text[j] === '(') d++;
           else if (text[j] === ')' && --d === 0) break;
         }
-        out += substitute(s, text.slice(i + 2, j), depth);
+        const inner = text.slice(i + 2, j);
+        out += inner.startsWith('(') && inner.endsWith(')') ? arithmetic(s, inner.slice(1, -1), depth) : substitute(s, inner, depth);
         i = j;
       } else if (next === '{') {
         const end = text.indexOf('}', i);
@@ -70,6 +71,45 @@ function expandVars(s: Session, text: string, depth: number): string {
   return out;
 }
 
+/** `$(( ... ))` with integers, variables, + - * / % and parentheses. */
+function arithmetic(s: Session, src: string, depth: number): string {
+  const text = expandVars(s, src, depth).replace(/[A-Za-z_]\w*/g, (n) => lookupVar(s, n) || '0');
+  const toks = text.match(/\d+|[-+*/%()]|\S/g) ?? [];
+  let p = 0;
+  const bad = () => new TermError(`bash: ${src.trim()}: arithmetic syntax error (this simulator knows + - * / % and parentheses)`);
+  const atom = (): number => {
+    const t = toks[p++];
+    if (t === '-') return -atom();
+    if (t === '+') return atom();
+    if (t === '(') {
+      const v = sum();
+      if (toks[p++] !== ')') throw bad();
+      return v;
+    }
+    if (!t || !/^\d+$/.test(t)) throw bad();
+    return Number(t);
+  };
+  const product = (): number => {
+    let v = atom();
+    while (toks[p] === '*' || toks[p] === '/' || toks[p] === '%') {
+      const op = toks[p++];
+      const b = atom();
+      if (op !== '*' && b === 0) throw new TermError(`bash: ${src.trim()}: division by 0`);
+      v = op === '*' ? v * b : op === '/' ? Math.trunc(v / b) : v % b;
+    }
+    return v;
+  };
+  const sum = (): number => {
+    let v = product();
+    while (toks[p] === '+' || toks[p] === '-') v = toks[p++] === '+' ? v + product() : v - product();
+    return v;
+  };
+  if (toks.length === 0) return '0';
+  const v = sum();
+  if (p < toks.length) throw bad();
+  return String(v + 0);
+}
+
 function lookupVar(s: Session, name: string): string {
   if (name === '?') return String(s.status);
   if (name === '$') return '4242';
@@ -83,7 +123,7 @@ function lookupVar(s: Session, name: string): string {
 function substitute(s: Session, code: string, depth: number): string {
   if (depth >= MAX_DEPTH) throw new TermError('bash: command substitution nested too deeply');
   const sink: Sink = { show: [], stdout: [], err: [] };
-  const saved = { cwd: s.cwd, env: { ...s.env } };
+  const saved = { cwd: s.cwd, env: { ...s.env }, exported: [...s.exported] };
   try {
     runStmts(s, parse(code), sink, depth + 1);
   } catch (e) {
@@ -92,6 +132,7 @@ function substitute(s: Session, code: string, depth: number): string {
   // a command substitution runs in a subshell: its cd and variables do not leak out, its errors still show
   s.cwd = saved.cwd;
   s.env = saved.env;
+  s.exported = saved.exported;
   pendingErr.push(...sink.err);
   return sink.stdout.join('').replace(/\n+$/, '');
 }
@@ -136,6 +177,13 @@ function expandWords(s: Session, words: Word[], depth: number): string[] {
     }
   }
   return out;
+}
+
+/** The value side of `NAME=value`: variables expand, but the result is never split or globbed. */
+function assignText(s: Session, w: Word, depth: number): string {
+  return w
+    .map((p) => (p.q === 's' ? p.text : expandVars(s, p.q === 'n' ? p.text.replace(/=~(?=\/|$)/, `=${s.env.HOME ?? '/'}`) : p.text, depth)))
+    .join('');
 }
 
 // running ----------------------------------------------------------------------------------------------------------
@@ -223,7 +271,8 @@ function runSimple(s: Session, cmd: Simple, pipeIn: string | null, sink: Sink, d
   let errTo: Opened | 'null' | 'out' | null = null;
   for (const r of cmd.redirs) {
     if (r.op === '2>&1') {
-      errTo = 'out';
+      // where stdout goes at this moment: `> f 2>&1` sends both to f, `2>&1 > f` leaves the errors on the screen
+      errTo = outTo ?? 'out';
       continue;
     }
     const target = expandWords(s, [r.target as Word], depth)[0] ?? '';
@@ -240,14 +289,25 @@ function runSimple(s: Session, cmd: Simple, pipeIn: string | null, sink: Sink, d
       else outTo = o;
     }
   }
-  const argv = expandWords(s, cmd.words, depth);
+  const isAssign = (w: Word) => w[0]?.q === 'n' && /^[A-Za-z_]\w*=/.test(w[0].text);
+  const firstCmd = cmd.words.findIndex((w) => !isAssign(w));
+  const assigns = (firstCmd === -1 ? cmd.words : cmd.words.slice(0, firstCmd)).map((w) => {
+    const text = assignText(s, w, depth);
+    return [text.slice(0, text.indexOf('=')), text.slice(text.indexOf('=') + 1)] as const;
+  });
+  const argv = expandWords(s, firstCmd === -1 ? [] : cmd.words.slice(firstCmd), depth);
   flushPending(sink);
   // `NAME=value` alone sets a shell variable
-  if (argv.length > 0 && argv.every((a) => /^[A-Za-z_]\w*=/.test(a))) {
-    for (const a of argv) s.env[a.slice(0, a.indexOf('='))] = a.slice(a.indexOf('=') + 1);
+  if (argv.length === 0) {
+    for (const [k, v] of assigns) s.env[k] = v;
     return { stdout: '', status: 0 };
   }
-  if (argv.length === 0) return { stdout: '', status: 0 };
+  // `NAME=value cmd`: only that command sees it
+  const before = { env: { ...s.env }, exported: [...s.exported] };
+  for (const [k, v] of assigns) {
+    s.env[k] = v;
+    if (!s.exported.includes(k)) s.exported.push(k);
+  }
   const errText: string[] = [];
   const res = runArgv(s, argv, stdin, sink, depth, (t) => {
     if (errTo === 'out') errText.push(t);
@@ -255,14 +315,19 @@ function runSimple(s: Session, cmd: Simple, pipeIn: string | null, sink: Sink, d
     else if (errTo !== null) errText.push(t);
     else fail(sink, t);
   });
+  for (const [k] of assigns) {
+    if (before.env[k] === undefined) delete s.env[k];
+    else s.env[k] = before.env[k] as string;
+    if (!before.exported.includes(k)) s.exported = s.exported.filter((n) => n !== k);
+  }
   let stdout = res.stdout;
-  if (errTo === 'out') stdout += errText.join('');
-  else if (errTo !== null && errTo !== 'null') writeTo(s, errTo, errText.join(''));
   if (outTo === 'null') stdout = '';
   else if (outTo !== null) {
     writeTo(s, outTo, stdout);
     stdout = '';
   }
+  if (errTo === 'out') stdout += errText.join('');
+  else if (errTo !== null && errTo !== 'null') writeTo(s, errTo, errText.join(''));
   return { stdout, status: res.status };
 }
 
@@ -286,8 +351,8 @@ function runArgv(s: Session, argv: string[], stdin: string | null, sink: Sink, d
     },
     err,
     exec: (a, input) => runArgv(s, a, input, sink, depth + 1, err),
-    script: (src, a) => {
-      const r = runScript(s, src, a, depth + 1, err);
+    script: (src, a, sameShell) => {
+      const r = runScript(s, src, a, depth + 1, err, 'bash', sameShell);
       out += r.stdout;
       return r.status;
     },
@@ -315,8 +380,14 @@ function runArgv(s: Session, argv: string[], stdin: string | null, sink: Sink, d
 }
 
 /** Run a script text; its stdout is the command's stdout, its stderr goes to `err`. */
-function runScript(s: Session, src: string, args: string[], depth: number, err: (t: string) => void, name = 'bash'): { stdout: string; status: number } {
+function runScript(s: Session, src: string, args: string[], depth: number, err: (t: string) => void, name = 'bash', sameShell = false): { stdout: string; status: number } {
   if (depth >= MAX_DEPTH) throw new TermError('bash: scripts nested too deeply');
+  // a script is a child process: it sees only exported variables, and its cd and variables end with it (`source` runs in place)
+  const parent = { env: s.env, cwd: s.cwd, exported: s.exported };
+  if (!sameShell) {
+    s.env = Object.fromEntries(s.exported.filter((k) => s.env[k] !== undefined).map((k) => [k, s.env[k] as string]));
+    s.exported = [...s.exported];
+  }
   const saved: Record<string, string | undefined> = {};
   const keys = ['0', '#', ...Array.from({ length: 9 }, (_, i) => String(i + 1))];
   for (const k of keys) saved[k] = s.env[k];
@@ -336,7 +407,8 @@ function runScript(s: Session, src: string, args: string[], depth: number, err: 
       status = 2;
     } else throw e;
   }
-  for (const k of keys) {
+  if (!sameShell) Object.assign(s, parent);
+  else for (const k of keys) {
     if (saved[k] === undefined) delete s.env[k];
     else s.env[k] = saved[k] as string;
   }
