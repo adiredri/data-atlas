@@ -195,10 +195,11 @@ for (const vp of [{ w: 360, h: 800 }, { w: 1280, h: 900 }]) {
     }
 
     test('the panel itself is accessible and fits the screen', async ({ page }) => {
-      // not the home page: on a phone it has its own first row instead of the top bar with the account menu
       await page.goto('/accessibility');
       await ready(page);
-      await openPanel(page);
+      // the shortcut, not the account menu: a phone page with its own bar has no menu in it
+      await page.keyboard.press('Alt+Shift+A');
+      await expect(page.getByRole('dialog', { name: 'נראות ונגישות' })).toBeVisible();
       expect(await serious(page)).toEqual([]);
       const box = await page.getByRole('dialog', { name: 'נראות ונגישות' }).boundingBox();
       expect(box!.width).toBeLessThanOrEqual(vp.w);
