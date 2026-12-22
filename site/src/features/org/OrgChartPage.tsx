@@ -248,7 +248,7 @@ function Chart({ org, win = false, initialView }: { org: OrgData; win?: boolean;
               onKeyDown={onKeyDown}
               onFocus={onChartFocus}
               // on a big monitor the chart sits in the middle of the window, not at its top (auto margins never cut off a chart that does not fit)
-              className={cn(chart && 'org-dots org-pan min-[2200px]:flex min-[2200px]:flex-col min-[2200px]:[&>*]:my-auto min-[2200px]:[&>*]:shrink-0', 'scroll-start m-3 min-h-0 flex-1 overflow-auto rounded-md border border-bd bg-s2 p-3')}
+              className={cn(chart && 'org-dots org-pan 3xl:flex 3xl:flex-col 3xl:[&>*]:my-auto 3xl:[&>*]:shrink-0', 'scroll-start m-3 min-h-0 flex-1 overflow-auto rounded-md border border-bd bg-s2 p-3')}
             >
               {chartBody}
             </div>
