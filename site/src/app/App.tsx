@@ -287,6 +287,7 @@ function Shell() {
         sidebarFooter={SidebarProfile ? <SidebarProfile /> : undefined}
         collapsedFooter={SidebarProfile ? <SidebarProfile collapsed /> : undefined}
         scrolled={scrolled}
+        railBelow={matched?.def.railBelow}
         pageTitle={{ label: barTitle, icon: activeAreaDef?.icon, tone: activeAreaDef?.tone, crumbs: barCrumbs }}
       >
         {phone && <KeptPages slot={tabRoot} matched={matched} />}

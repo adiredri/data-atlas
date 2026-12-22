@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { BookOpen, Boxes, CircleHelp, LayoutGrid, ChartNoAxesColumn, Database, FileCode2, GitBranch, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound, Users } from 'lucide-react';
+import { BookOpen, Boxes, CircleHelp, LayoutGrid, ChartNoAxesColumn, Database, FileCode2, FolderTree, GitBranch, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound, Users } from 'lucide-react';
 import type { Domain, NavItem } from '@/ui';
 import type { Tone } from '@/ui/shell/Nav';
 
-/** The 13 areas of the site. 12 are in the desktop sidebar, in four groups (SQL, Python and Git nest under the path), 5 in the phone tab bar. */
+/** The areas of the site. The sidebar shows them in four groups (SQL, Python and Git nest under the path, the project files under the project), 5 in the phone tab bar. */
 export interface Area {
   id: string;
   /** the site path of the area's landing page */
@@ -33,6 +33,7 @@ export const AREAS: Area[] = [
   { id: 'arena', tone: 'red', group: 'מסלול', path: '/arena', label: 'זירה', icon: <Target />, blurb: 'מאות בעיות עם הרצה בדפדפן', domain: 'ingestion', sidebar: true, tab: { label: 'זירה', order: 3 } },
   { id: 'interview', tone: 'pink', group: 'מסלול', path: '/interview', label: 'ראיונות', icon: <Mic />, blurb: 'שאלות, תשובות לדוגמה וראיון מדומה', domain: 'generation', sidebar: true },
   { id: 'hub', tone: 'teal', group: 'הפרויקט והעסק', path: '/hub', label: 'הפרויקט', icon: <Boxes />, blurb: 'הטבלאות, המשימות וההחלטות של פרויקט העמלות', domain: 'storage', sidebar: true },
+  { id: 'files', parent: 'hub', tone: 'teal', group: 'הפרויקט והעסק', path: '/project/files', label: 'קבצי הפרויקט', icon: <FolderTree />, blurb: 'כל תיקייה וקובץ בפרויקט, עם הקוד וההסבר', domain: 'storage', sidebar: true },
   { id: 'org', tone: 'indigo', group: 'הפרויקט והעסק', path: '/org', label: 'ארגון ועסקים', icon: <Network />, blurb: 'מי עושה מה בחברה, פגישות, מסמכים ואנגלית עסקית', domain: 'cross', sidebar: true },
   { id: 'library', tone: 'orange', group: 'ספרייה', path: '/library', label: 'מילון וספרייה', icon: <BookOpen />, blurb: 'יותר מ-1,000 מונחים וכלים, בעברית ובאנגלית', domain: 'cross', sidebar: true, tab: { label: 'מילון', order: 4 } },
   { id: 'progress', tone: 'blue', group: 'אישי', path: '/progress', label: 'ההתקדמות שלי', icon: <ChartNoAxesColumn />, blurb: 'קריאוּת הפרויקט, שליטה במיומנויות ומוכנות לתפקיד', domain: 'serving', sidebar: true, tab: { label: 'חשבון', order: 5 } },

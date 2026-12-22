@@ -4,6 +4,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- "קבצי הפרויקט" (`/project/files`): an explorer of the pinned platform repository, like VS Code. A tree of every folder and file with search and "learned" marks, the code with line numbers and colours, and an explanation beside it; on a phone, the tree and then a screen with the tabs הסבר and קוד. A trail follows one payment through five files.
+- `course/files/`: the explanations the explorer shows (format in its README). `validate` checks that every path and trail line exists in the pinned platform, and will fail on a file without an explanation once `require_all` is on.
+
 ### Fixed
 - Arena and practice (site QA of 12-22): related lessons show their names instead of ids; English code in quiz answers is no longer mirrored (`df.count()`); feedback on a wrong Python answer no longer talks about SQL; "run" pressed while the engine is still loading now runs once it is ready; the IAM decisions of a cloud exercise are a list that fits beside the editor; the "next exercise" card stays in view on a laptop screen.
 - Home: the "this week" chart counts the account's activity, not only events this device had not sent yet.
