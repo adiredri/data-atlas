@@ -1,8 +1,9 @@
 import { useEffect, type MouseEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { Modal, PhoneNavBar, useDevice } from '@/ui';
+import { Modal, PhoneNavBar, useDevice, usePhone } from '@/ui';
 import { LibraryView } from './LibraryPage';
 import { libraryHref } from './memory';
+import { PhoneTerm } from './PhoneTerm';
 import { BackToLibrary, TermView } from './TermPage';
 
 /**
@@ -32,6 +33,8 @@ function TermPageBody({ id, device }: { id: string; device: ReturnType<typeof us
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
+  const phone = usePhone();
+  if (phone) return <PhoneTerm key={id} id={id} />;
   return (
     <div className="mx-auto grid max-w-entry gap-4 pb-8">
       {device === 'phone' ? <PhoneNavBar title="ערך במילון" to={libraryHref()} backLabel="חזרה למילון" /> : <nav aria-label="ניווט"><BackToLibrary /></nav>}

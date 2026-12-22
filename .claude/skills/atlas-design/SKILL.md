@@ -72,6 +72,14 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 - The desktop top bar spans the whole width and starts with `ShellBrand` (brand title + sidebar button); the sidebar sits under it. The sidebar button never moves, so do not add a second one in the sidebar. Sidebar row sizes come from `sb-rows` (continuous in the window height, floor = tile + hairline); a link in a column uses `w-full shrink-0`, never `flex-1` (it zeroes the height).
 - The floating "חסר לי כאן" button (`GapFab`) rests on a screen edge (`features/prefs/fabPosition.ts`), is clamped to the free area between the top bar, sidebar and tab bar, and is reset from the accessibility panel. A new fixed control must not sit in the corner it defaults to.
 
+## Phone (ADR 0038)
+- Phone styles use the `phone:` variant and `usePhone()` only. `max-lg:`, `sm:` and `useDevice() === 'phone'` also hit the iPad, whose screens must stay identical to the previous release.
+- One screen, one bar: `PhoneNavBar` (48px; `sections` opens every page of the area) on top, and either the tab bar or a `PhoneActionBar` with the screen's one main action at the bottom.
+- Search is `SearchField` (40px) with the filter button of `FilterBar` beside it, one row. Every filter lives in the bottom sheet. No rows of pills that scroll sideways.
+- Nothing is hidden on a phone: what a desktop shows beside the content goes into a `Sheet`, a section list or a page of its own. A wide table becomes rows of label and value.
+- Inputs and editors are at least 16px (iOS zoom). No sideways page scroll at 320px.
+- Tab pages stay mounted; do not reset state in an effect on mount.
+
 ## Components
 Reuse `site/src/ui` (Button, Cards, Chip, Menu, Modal, Sheet, Tabs, Status, Typography) and the `/ui` gallery. Add a new primitive there with a gallery entry, not inline in a feature.
 

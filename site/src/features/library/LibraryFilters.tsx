@@ -115,12 +115,31 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 }
 
 /** The same filters one under the other, for the phone's filter sheet. The caller adds the reset row and the done button. */
-export function LibraryFilterSheet({ filters, set, domainOptions, roles, letters }: LibraryFilterData & { letters: Map<string, number> }) {
+export function LibraryFilterSheet({ filters, set, domainOptions, roles, letters, pills }: LibraryFilterData & { letters: Map<string, number>; pills?: boolean }) {
   const list: string[] = filters.script === 'he' ? HE_LETTERS : EN_LETTERS;
   return (
     <div className="grid gap-5 pb-1">
       <Block title="תחום">
-        <MultiSelect inline label="תחום" placeholder="כל התחומים" searchLabel="חיפוש תחום" options={domainOptions} value={filters.domains} onChange={(domains) => set({ domains })} />
+        {pills ? (
+          // a phone: every domain as a tag that is pressed or not, all of them on screen and no list to open
+          <div className="flex flex-wrap gap-2">
+            <ToggleChip pressed={filters.domains.length === 0} onPressedChange={() => set({ domains: [] })}>
+              הכול
+            </ToggleChip>
+            {domainOptions.map((d) => (
+              <ToggleChip
+                key={d.value}
+                pressed={filters.domains.includes(d.value)}
+                onPressedChange={(on) => set({ domains: on ? [...filters.domains, d.value] : filters.domains.filter((x) => x !== d.value) })}
+                count={d.count}
+              >
+                {d.label}
+              </ToggleChip>
+            ))}
+          </div>
+        ) : (
+          <MultiSelect inline label="תחום" placeholder="כל התחומים" searchLabel="חיפוש תחום" options={domainOptions} value={filters.domains} onChange={(domains) => set({ domains })} />
+        )}
       </Block>
       <Block title="רמה">
         <SegmentedControl label="רמה" value={String(filters.tier)} onValueChange={(v) => set({ tier: setTier(v) })} items={tierItems} />

@@ -25,6 +25,6 @@ export { Display, Eyebrow, Rule } from './Typography';
 export { Page, PageHeader, SearchField, ListToolbar, type PageKind } from './Page';
 export { ScrollTabs, type ScrollTabItem } from './ScrollTabs';
 export { AppShell } from './shell/AppShell';
-export { PhoneNavBar, LargeTitle, BarButton, GLASS_ROUND } from './shell/PhoneBars';
+export { PhoneNavBar, PhoneActionBar, PhoneTopRow, SearchButton, LargeTitle, BarButton, GLASS_ROUND, type PhoneSection } from './shell/PhoneBars';
 export { Sidebar, TabBar, TopBar, Breadcrumbs, Stepper, SkipLink, BrandMark, type NavItem, type Crumb, type Tone as NavTone, NavTile } from './shell/Nav';
 export { OfflineBar, useOnline } from './OfflineBar';

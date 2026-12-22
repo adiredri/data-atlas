@@ -1,11 +1,13 @@
 import { useSearchParams, useLocation } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
 import { SearchX } from 'lucide-react';
-import { AppLink, Button, EmptyState, SegmentedControl, useDevice } from '@/ui';
+import { AppLink, Button, EmptyState, SegmentedControl, useDevice, usePhone } from '@/ui';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { NavTile } from '@/ui/shell/Nav';
 import { HubPage, LayerBadge, TablesRail, layerMark } from './HubFrame';
 import { TableBody } from './TablePage';
+import { useHub } from './data';
+import { NoTable, PhoneCatalog, PhoneTable } from './phone/PhoneTables';
 import { LAYERS, searchTables, tableHref } from './lib';
 import type { HubData, Layer, TableCard } from './types';
 
@@ -24,6 +26,9 @@ function TablesFrame({ id }: { id?: string }) {
   const navigate = useAnimatedNavigate();
   const { search } = useLocation();
   const device = useDevice();
+  const phone = usePhone();
+  const hub = useHub();
+  const name = hub.status === 'ready' ? hub.data.tables.find((t) => t.id === id)?.name : undefined;
   const layer = (IDS.includes(params.get('layer') ?? '') ? params.get('layer') : 'all') as Layer | 'all';
   const setLayer = (v: string) => {
     const p = new URLSearchParams(params);
@@ -35,7 +40,8 @@ function TablesFrame({ id }: { id?: string }) {
   return (
     <HubPage
       title="טבלאות"
-      phoneTitle={id ? `טבלה ${id}` : 'קטלוג הטבלאות'}
+      // a phone names the table itself (the frame loads the data, so the id stands in until then)
+      phoneTitle={phone ? (id ? (name ?? id) : 'טבלאות') : id ? `טבלה ${id}` : 'קטלוג הטבלאות'}
       back={id ? '/hub/tables' : '/hub'}
       lead="כל הטבלאות בצינור ובשכבת ההגשה. בחר טבלה כדי לראות את העמודות, הקוד והשושלת שלה."
       filters={(d) => {
@@ -62,6 +68,11 @@ function TablesFrame({ id }: { id?: string }) {
       rail={(d) => <TablesRail d={d} layer={layer} activeId={pickTable(d, id, layer)?.id} onSelect={open} />}
     >
       {(d) => {
+        if (phone) {
+          if (!id) return <PhoneCatalog d={d} layer={layer} setLayer={setLayer} />;
+          const one = pickTable(d, id, layer);
+          return one ? <PhoneTable key={one.id} t={one} d={d} /> : <NoTable />;
+        }
         if (device === 'phone' && !id) {
           // a phone has no third rail: the catalog is a plain list of links
           return (

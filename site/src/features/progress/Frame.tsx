@@ -88,9 +88,9 @@ export function AreaPage({ title, lead, nav, navLabel, children, phoneBar, narro
     );
   }
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 phone:gap-3">
       {phoneBar ?? <PhoneNavBar title={title} heading to="/me" backLabel="חזרה לחשבון" />}
-      <header className={cn('gap-2', phoneBar ? 'grid' : 'hidden lg:grid')}>
+      <header className={cn('gap-2', phoneBar ? 'grid phone:hidden' : 'hidden lg:grid')}>
         <h1 className={cn('text-2xl font-semibold leading-tight lg:text-3xl [text-wrap:balance]', phoneBar && 'hidden lg:block')}>
           <IsoNode>{title}</IsoNode>
         </h1>

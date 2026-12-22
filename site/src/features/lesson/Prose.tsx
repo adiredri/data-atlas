@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { highlight, type CodeLang } from '@/ui';
+import { highlight, Sheet, usePhone, type CodeLang } from '@/ui';
 import { TOKEN_CLASS } from '@/ui/highlight';
 import { autolinkHtml, usePreview, useTermLinks } from '@/features/library/linked';
 import { usePrefs } from '@/features/prefs/store';
@@ -112,7 +112,9 @@ export function Prose({ html, className }: { html: string; className?: string })
 
   // hover and keyboard focus show the short card, as on an entry page; a click or tap opens the full card below
   const preview = usePreview(links?.byId);
-  const hover = usePrefs().termHover ? preview.handlers : undefined;
+  // a phone has no hover: a tap on a term opens its short card in a bottom sheet
+  const phone = usePhone();
+  const hover = usePrefs().termHover && !phone ? preview.handlers : undefined;
 
   useEffect(() => {
     if (ref.current) enhance(ref.current);
@@ -157,7 +159,16 @@ export function Prose({ html, className }: { html: string; className?: string })
         }}
       />
       {preview.card}
-      {open && <TermPopup open={open} onClose={() => setOpen(null)} />}
+      {open && !phone && <TermPopup open={open} onClose={() => setOpen(null)} />}
+      {phone && (
+        <Sheet open={open !== null} onOpenChange={(o) => !o && setOpen(null)} title="הגדרת מונח" hideTitle hideClose fit>
+          {open && (
+            <div className="-mx-4">
+              <TermPopoverBody id={open.id} onClose={() => setOpen(null)} />
+            </div>
+          )}
+        </Sheet>
+      )}
     </>
   );
 }

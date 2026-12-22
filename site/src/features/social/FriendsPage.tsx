@@ -1,15 +1,18 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router';
 import { useAnimatedNavigate } from '@/app/transition';
-import { BookOpen, ChartNoAxesColumn, Check, Flame, ListChecks, MessageCircle, Search, Star, Swords, Target, UserMinus, UserPlus, Users, X } from 'lucide-react';
-import { AppLink, Badge, Button, Chip, EmptyState, IconButton, IsoNode, Modal, SegmentedControl, SkeletonBlock, useDevice, useToast } from '@/ui';
+import { BookOpen, ChartNoAxesColumn, Check, Flame, ListChecks, MessageCircle, MoreVertical, Plus, Search, Star, Swords, Target, UserMinus, UserPlus, Users, X } from 'lucide-react';
+import { AppLink, Badge, Button, Chip, EmptyState, IconButton, IsoNode, Modal, SegmentedControl, SkeletonBlock, Sheet, BarButton, cn, useDevice, usePhone, useToast } from '@/ui';
 import { StatStrip } from '@/ui/IconCard';
 import { BoxGrid, Wide } from '@/ui/BoxGrid';
 import { PaneHeader } from '@/ui/PaneHeader';
 import { FilterBar, FilterField } from '@/ui/FilterBar';
 import { ListRail, type RailItem } from '@/ui/ListRail';
 import { Panel as Card } from '@/ui/Panel';
-import { acceptFriend, deleteFriendship, errorText, loadFeed, loadFriendActivity, requestFriend, searchPeople, type Feed } from './api';
+import { mondayOf } from '@/features/progress/lib/summary';
+import { buildBoard } from './lib/leaderboard';
+import { ConversationRows } from './ConversationRows';
+import { acceptFriend, deleteFriendship, errorText, loadFeed, loadFriendActivity, loadWeek, requestFriend, searchPeople, type Feed } from './api';
 import { effectiveStreak } from '@/features/progress/lib/summary';
 import { feedText } from './FeedPage';
 import { useModuleNames } from './names';
@@ -26,7 +29,9 @@ const TIER_HE = { all: 'רואה הכול', summary: 'רואה סיכום', none
 export default function FriendsPage() {
   const f = useFriends();
   const device = useDevice();
+  const phone = usePhone();
   if (device !== 'phone') return <FriendsWindow f={f} />;
+  if (phone) return <PhoneFriends f={f} />;
   return (
     <SocialPage narrow title="חברים" lead="לימוד עם חברים הוא אופציה. כל חבר רואה רק מה שהגדרת בפרטיות, וההגנה על זה נאכפת במסד הנתונים עצמו.">
       {f.status === 'loading' ? <SkeletonBlock lines={5} /> : f.status === 'failed' ? <EmptyState icon={<Users />} title="לא הצלחנו לטעון את החברים" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={f.reload}>נסה שוב</Button>} /> : <Body f={f} />}
@@ -400,5 +405,165 @@ function AddFriend({ f, busy, act }: { f: Friends; busy: string | null; act: (id
         </ul>
       )}
     </div>
+  );
+}
+
+/**
+ * The friends of a phone (ADR 0038): requests that wait, the friends as rows with their last message, and this week's standings.
+ * A friend's numbers, activity and actions open in a sheet; adding a friend opens from the + of the bar.
+ */
+function PhoneFriends({ f }: { f: Friends }) {
+  const { show: toast } = useToast();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [nowMs] = useState(() => Date.now());
+  const act = async (id: string, fn: () => Promise<unknown>, done?: string) => {
+    setBusy(id);
+    try {
+      await fn();
+      if (done) toast({ title: done });
+      f.reload();
+    } catch (e) {
+      toast({ title: errorText(e) });
+    } finally {
+      setBusy(null);
+    }
+  };
+  const activity = useQuery(`friend-activity:${f.lists.friends.join(',')}`, () => loadFriendActivity(f.lists.friends));
+  const index = useIndex();
+  const total = index.status === 'ready' ? index.data.lessons.length : 0;
+  const info = (id: string) => (activity.status === 'ready' ? activity.value.get(id) : undefined);
+  const streakOf = (id: string) => {
+    const a = info(id);
+    return a ? effectiveStreak(a.streak, a.lastActive, new Date(nowMs)) : 0;
+  };
+  const about = (id: string) => {
+    const a = info(id);
+    if (!a) return 'עוד לא כתבתם. אפשר להתחיל.';
+    return [total ? `${percentDone(a.lessons, total)}% מהמסלול` : '', streakOf(id) > 0 ? `${streakOf(id)} ימי רצף` : '', presenceOf(a.updatedAt, nowMs) === 'online' ? 'פעיל עכשיו' : ''].filter(Boolean).join(' · ');
+  };
+  const person = picked ? f.people.get(picked) : undefined;
+  const a = picked ? info(picked) : undefined;
+  const tier = (picked && f.visibility.get(picked)) || 'none';
+  const row = picked ? f.rows.find((r) => r.status === 'accepted' && otherSide(r, f.me ?? '') === picked) : undefined;
+  const link = 'flex h-touch items-center justify-center gap-2 rounded-md border border-bd bg-s1 text-sm font-semibold text-t1 no-underline';
+
+  return (
+    <SocialPage
+      narrow
+      title="חברים"
+      phoneEnd={
+        <BarButton label="הוספת חבר" onClick={() => setAdding(true)}>
+          <Plus aria-hidden="true" />
+        </BarButton>
+      }
+    >
+      {f.status === 'loading' ? (
+        <SkeletonBlock lines={5} />
+      ) : f.status === 'failed' ? (
+        <EmptyState icon={<Users />} title="לא הצלחנו לטעון את החברים" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={f.reload}>נסה שוב</Button>} />
+      ) : (
+        <div className="grid min-w-0 gap-3">
+          {f.lists.incoming.length > 0 && (
+            <Section id="incoming" title="בקשות חברות שמחכות לך">
+              {f.lists.incoming.map((r) => (
+                <RowBox key={r.id} className="flex-wrap justify-between">
+                  <PersonLine person={f.people.get(r.requester)} />
+                  <span className="flex gap-1.5">
+                    <Button size="sm" loading={busy === r.id} onClick={() => void act(r.id, () => acceptFriend(r.id), 'הבקשה אושרה')}>אישור</Button>
+                    <Button size="sm" variant="secondary" onClick={() => void act(r.id, () => deleteFriendship(r.id))}>דחייה</Button>
+                  </span>
+                </RowBox>
+              ))}
+            </Section>
+          )}
+          {f.lists.friends.length === 0 ? (
+            <EmptyState icon={<Users />} title="עוד אין חברים" hint="חפשו חבר לפי שם המשתמש שלו ושלחו לו בקשה. אפשר להמשיך ללמוד לבד, והחשבון שלכם שומר את ההתקדמות בכל מקרה." action={<Button icon={<UserPlus className="size-4" aria-hidden="true" />} onClick={() => setAdding(true)}>הוספת חבר</Button>} />
+          ) : (
+            <>
+              <ConversationRows
+                f={f}
+                sub={about}
+                more={(id) => (
+                  <button type="button" onClick={() => setPicked(id)} aria-label={`עוד על ${displayName(f.people.get(id))}`} className="grid size-touch shrink-0 place-items-center border-0 bg-transparent text-t2">
+                    <MoreVertical aria-hidden="true" className="size-5" />
+                  </button>
+                )}
+              />
+              <ThisWeek f={f} />
+            </>
+          )}
+          {f.lists.outgoing.length > 0 && (
+            <Section id="sent" title="בקשות ששלחת">
+              {f.lists.outgoing.map((r) => (
+                <RowBox key={r.id} className="flex-wrap justify-between">
+                  <PersonLine person={f.people.get(r.addressee)} trailing={<Badge>ממתין לאישור</Badge>} />
+                  <Button size="sm" variant="quiet" loading={busy === r.id} onClick={() => void act(r.id, () => deleteFriendship(r.id), 'הבקשה בוטלה')}>ביטול</Button>
+                </RowBox>
+              ))}
+            </Section>
+          )}
+        </div>
+      )}
+      <Sheet open={adding} onOpenChange={setAdding} title="הוספת חבר" description="מקלידים את שם המשתמש (אותיות לועזיות, ספרות וקו תחתון). אין חיפוש לפי מייל, כי אין מיילים באתר." detents={['full']}>
+        <AddFriend f={f} busy={busy} act={act} />
+      </Sheet>
+      <Sheet open={Boolean(person)} onOpenChange={(o) => !o && setPicked(null)} title={person ? displayName(person) : 'חבר'} hideTitle detents={['half', 'full']}>
+        {person && picked && (
+          <div className="grid gap-3">
+            <PersonLine person={person} trailing={<Chip className="ms-auto" tone={tier === 'all' ? 'ok' : tier === 'summary' ? 'level' : 'neutral'}>{TIER_HE[tier]}</Chip>} />
+            <div className="grid grid-cols-3 gap-2">
+              <AppLink to={`/friends/chat/${person.username}`} className={link}><MessageCircle aria-hidden="true" className="size-4" />הודעה</AppLink>
+              <AppLink to={`/friends/challenges?to=${person.username}`} className={link}><Swords aria-hidden="true" className="size-4" />לאתגר</AppLink>
+              <AppLink to={`/friends/compare/${person.username}`} className={link}><ChartNoAxesColumn aria-hidden="true" className="size-4" />להשוות</AppLink>
+            </div>
+            <StatStrip
+              label="המספרים של החבר"
+              items={[
+                { icon: <Flame />, value: a ? streakOf(picked) : '–', label: 'ימי רצף' },
+                { icon: <BookOpen />, value: a ? a.lessons : '–', label: 'שיעורים' },
+                { icon: <Target />, value: a ? a.problems : '–', label: 'תרגילים' },
+                { icon: <Star />, value: a ? a.points.toLocaleString('en-US') : '–', label: 'נקודות' },
+              ]}
+            />
+            <Activity friendId={picked} f={f} tier={tier} />
+            {row && (
+              <Button variant="quiet" loading={busy === row.id} icon={<UserMinus className="size-4" aria-hidden="true" />} onClick={() => void act(row.id, () => deleteFriendship(row.id), 'החבר הוסר').then(() => setPicked(null))}>
+                הסרה מהחברים
+              </Button>
+            )}
+          </div>
+        )}
+      </Sheet>
+    </SocialPage>
+  );
+}
+
+/** This week's points of me and my friends, as rows; the whole board is one tap away. */
+function ThisWeek({ f }: { f: Friends }) {
+  const [now] = useState(() => new Date());
+  const ids = f.me ? [f.me, ...f.lists.friends.filter((id) => f.visibility.has(id))] : [];
+  const monday = mondayOf(now);
+  const q = useQuery(`board:${ids.join(',')}:week:${monday}:${f.status}`, () => loadWeek(ids, monday));
+  if (q.status !== 'ready' || !f.me) return null;
+  const board = buildBoard(q.value, ids, f.me);
+  return (
+    <section aria-label="השבוע" className="grid gap-2">
+      <div className="flex min-h-9 items-center justify-between gap-2">
+        <h2 className="m-0 text-lg font-semibold">השבוע</h2>
+        <AppLink to="/friends/board" className="hit-area text-sm font-semibold text-pri-ink no-underline">לוח המובילים</AppLink>
+      </div>
+      <ol className="m-0 list-none overflow-hidden rounded-lg border border-bd bg-s1 p-0">
+        {board.map((r) => (
+          <li key={r.user_id} aria-current={r.me ? 'true' : undefined} className={cn('flex min-h-12 items-center gap-3 border-t border-bd px-3 first:border-t-0', r.me && 'bg-pri-s')}>
+            <b className="w-5 text-center tabular-nums">{r.rank}</b>
+            <Avatar person={f.people.get(r.user_id)} size="sm" />
+            <span className="min-w-0 flex-1 truncate text-md font-semibold">{displayName(f.people.get(r.user_id))}</span>
+            <span className="text-sm text-t2">{r.points.toLocaleString('en-US')} נקודות</span>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

@@ -1,12 +1,13 @@
 import { Station } from '@/ui/Station';
 import { useState, type ReactNode } from 'react';
 import { ArrowLeft, BookOpen, ChevronLeft, Clock, History, LayoutGrid, ListChecks, Network, Server, Flag } from 'lucide-react';
-import { AppLink, IsoNode, Ltr, ProgressRing, SegmentedControl } from '@/ui';
+import { AppLink, IsoNode, Ltr, ProgressRing, SegmentedControl, usePhone } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { CardRow, IconCard, StatCard } from '@/ui/IconCard';
 import { NavTile } from '@/ui/shell/Nav';
 import { Box, HubPage, layerMark, seenHubPages } from './HubFrame';
 import { LAYERS } from './lib';
+import { PhoneNumbers, PhoneProgress, PhoneSchedule } from './phone/PhoneHome';
 import type { HubData } from './types';
 
 /** The short name of each reading guide for the switch on top of "where to start". */
@@ -44,7 +45,7 @@ function Pipeline({ d }: { d: HubData }) {
   const perLayer = LAYERS.map((l) => ({ ...l, n: d.tables.filter((t) => t.layer === l.id).length }));
   const cell = 'grid min-w-0 flex-1 content-start justify-items-center gap-1 rounded-md px-0 py-1 text-center';
   return (
-    <Box title="הצינור בקצרה" icon={<Network />} actions={<AppLink to="/hub/architecture" className="text-sm font-semibold no-underline">לתרשים</AppLink>}>
+    <Box title="הצינור בקצרה" icon={<Network />} actions={<AppLink to="/hub/architecture" className="text-sm font-semibold no-underline phone:hit-area">לתרשים</AppLink>}>
       <ol className="m-0 flex list-none items-start gap-1 p-0">
         <li className={cell}>
           <NavTile tone="navy" className="size-10 rounded-md [&_svg]:size-5"><Server /></NavTile>
@@ -71,6 +72,7 @@ function Pipeline({ d }: { d: HubData }) {
 }
 
 function Dashboard({ d }: { d: HubData }) {
+  const phone = usePhone();
   const scheduled = d.jobs.filter((j) => j.schedule?.time).sort((a, b) => (a.schedule?.time ?? '').localeCompare(b.schedule?.time ?? ''));
   const done = d.phases.filter((p) => p.status === 'done').length;
   const latest = [...d.history].sort((a, b) => b.date.localeCompare(a.date) || b.pr - a.pr).slice(0, 3);
@@ -78,6 +80,17 @@ function Dashboard({ d }: { d: HubData }) {
   const pages = 9 + d.tables.length + d.jobs.length;
   const seen = Math.min(pages, seenHubPages().filter((p) => p.startsWith('/hub')).length);
   const pct = Math.round((seen / pages) * 100);
+  // a phone: the pipeline first, then where to start, the numbers and the day; progress is folded at the end
+  if (phone)
+    return (
+      <>
+        <Pipeline d={d} />
+        <WhereToStart d={d} />
+        <PhoneNumbers d={d} />
+        <PhoneSchedule d={d} />
+        <PhoneProgress d={d} seen={seen} pages={pages} />
+      </>
+    );
   return (
     <BoxGrid cols={2} min="24rem" label="סקירת הפרויקט">
       <Stack>

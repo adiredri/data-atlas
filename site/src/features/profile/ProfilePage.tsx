@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, Cloud, CloudOff, Flame, Landmark, MapPin, Medal, Pencil, Rocket, Settings, Sparkles, Star, Target, Trophy, UserRound, Zap, type LucideIcon } from 'lucide-react';
-import { AppLink, Button, EmptyState, Ltr, NavTile, Page, PhoneNavBar, Skeleton, UserText, cn, useDevice, type NavTone } from '@/ui';
+import { AppLink, Button, EmptyState, Ltr, NavTile, Page, PhoneNavBar, Skeleton, UserText, cn, useDevice, usePhone, type NavTone } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { StatStrip } from '@/ui/IconCard';
 import { Chip } from '@/ui/Chip';
@@ -61,6 +61,7 @@ function badgesOf(s: ProgressSummary | null): Badge[] {
 export default function ProfilePage() {
   const auth = useAuth();
   const device = useDevice();
+  const phone = usePhone();
   const pending = usePendingCount();
   const userId = auth.status === 'authed' ? auth.userId : null;
   const profile = auth.profile;
@@ -71,7 +72,8 @@ export default function ProfilePage() {
   if (auth.status === 'loading') return <Skeleton className="mx-auto my-6 h-64 max-w-3xl" />;
   if (!userId) {
     return (
-      <Page kind="form" className="gap-5 py-6">
+      <Page kind="form" className="gap-5 py-6 phone:py-0">
+        {phone && <PhoneNavBar title="הפרופיל שלי" to="/more" />}
         <h1 className="sr-only">הפרופיל שלי</h1>
         <EmptyState
           icon={<CloudOff />}
@@ -252,7 +254,7 @@ export default function ProfilePage() {
 
   return device === 'phone' ? (
     <Page kind="form" className="gap-4 pb-24 pt-2">
-      <PhoneNavBar title="הפרופיל שלי" heading to="/" />
+      <PhoneNavBar title="הפרופיל שלי" heading to={phone ? '/more' : '/'} />
       {body}
     </Page>
   ) : (

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { CalendarDays, ChartNoAxesColumn, ChevronDown, Pencil, RefreshCw, Target } from 'lucide-react';
-import { Menu, useDevice } from '@/ui';
+import { Menu, PhoneNavBar, useDevice, usePhone } from '@/ui';
 import { TopTabs, type TopTabItem } from '@/ui/TopTabs';
 import { Page } from '@/ui/Page';
 import { RailPane } from '@/ui/ListRail';
@@ -20,6 +20,8 @@ const TABS: TopTabItem[] = [
   { id: 'journal', to: '/progress/journal', label: 'יומן למידה', icon: <CalendarDays /> },
   { id: 'notes', to: '/progress/notes', label: 'הערות שלי', icon: <Pencil /> },
 ];
+
+const HINTS = ['המספרים והשבוע', 'כרטיסיות שמחכות', 'מה כדאי לחזק', 'מה למדתי בכל יום', 'כל ההערות מהשיעורים'];
 
 function RangeMenu() {
   const [range, setRange] = useRange();
@@ -51,9 +53,17 @@ export function ProgressTabs({ range = false }: { range?: boolean }) {
 
 export function ProgressFrame({ title, lead, range = false, children }: { title: string; lead?: string; /** the page uses the range of weeks, so its menu shows */ range?: boolean; children: ReactNode }) {
   const device = useDevice();
+  const phone = usePhone();
+  const { pathname } = useLocation();
   if (device === 'phone')
     return (
-      <AreaPage title={title} {...(lead ? { lead } : {})} nav={PROGRESS_NAV} navLabel="דפי ההתקדמות">
+      <AreaPage
+        title={title}
+        {...(lead ? { lead } : {})}
+        nav={PROGRESS_NAV}
+        navLabel="דפי ההתקדמות"
+        {...(phone ? { phoneBar: <PhoneNavBar title={title} heading to="/more" sections={PROGRESS_NAV.map((n, i) => ({ ...n, icon: TABS[i]!.icon, hint: HINTS[i], current: i === 0 ? pathname === n.to : pathname.startsWith(n.to) }))} /> } : {})}
+      >
         {children}
       </AreaPage>
     );

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, BarChart3, BookOpen, BookOpenCheck, Briefcase, CalendarClock, Clock, ExternalLink, FileText, Flag, FlaskConical, Grid3x3, Layers, LayoutDashboard, Link2, ListChecks, Lock, Package, Scale, ShieldCheck, Target, TriangleAlert } from 'lucide-react';
-import { AppLink, Badge, Callout, CardShell, IsoNode, Ltr, useDevice, type NavTone } from '@/ui';
+import { AppLink, Badge, Callout, CardShell, IsoNode, Ltr, useDevice, usePhone, type NavTone } from '@/ui';
+import { PhoneRows } from './PhoneRows';
 import { ListRail } from '@/ui/ListRail';
 import { LINK_PILL_BRAND, NotFound, OrgPage, Section } from './OrgFrame';
 import { PaneHeader } from '@/ui/PaneHeader';
@@ -10,7 +11,14 @@ import type { Params } from '@/app/router';
 
 export function DocumentsPage() {
   const device = useDevice();
+  const phone = usePhone();
   if (device !== 'phone') return <DocumentsWindow />;
+  if (phone)
+    return (
+      <OrgPage title="סוגי מסמכים" barTitle="מסמכים">
+        {(org) => <PhoneRows label="סוגי מסמכים" rows={org.documents.map((d) => ({ key: d.slug, title: d.he, sub: d.what, to: `/org/document/${d.slug}` }))} />}
+      </OrgPage>
+    );
   return (
     <OrgPage title="סוגי מסמכים" lead="איזה מסמך כותבים בכל שלב, מי כותב אותו, מה בתוכו ובאילו טעויות נופלים. לרבים מהם יש תבנית להורדה.">
       {(org) => (

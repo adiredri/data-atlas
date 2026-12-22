@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { loginRequest, recoverRequest, signupRequest, type AuthResult } from '../api';
 import { supabase } from '../client';
+import { storedUserId, WEAK_SIGNAL_MS } from './offline';
 import { setRemember } from './remember';
 import { flushNow, startProgressSync } from '../progress/controller';
 import { queue, setProgressOwner, notifyProgress } from '../progress/store';
@@ -37,8 +38,19 @@ async function loadProfile(userId: string): Promise<Profile | null> {
   return (data as Profile | null) ?? null;
 }
 
+/** Opens the site for the person whose session is stored here, when the server cannot be asked (auth/offline.ts). */
+function applyStored(): boolean {
+  const userId = storedUserId();
+  if (!userId) return false;
+  setProgressOwner(userId);
+  if (state.userId !== userId || state.status !== 'authed') set({ status: 'authed', userId, profile: state.userId === userId ? state.profile : null });
+  return true;
+}
+
 async function apply(session: Session | null) {
   if (!session) {
+    // a real sign-out removes the stored session first, so it is not caught here
+    if (!navigator.onLine && applyStored()) return;
     setProgressOwner(null);
     set({ status: 'anon', userId: null, profile: null });
     return;
@@ -62,7 +74,14 @@ export function initAuth(): void {
     // never await supabase calls inside this callback (deadlock risk): hand over to a microtask
     queueMicrotask(() => void apply(session));
   });
-  void supabase.auth.getSession().then(({ data }) => apply(data.session));
+  if (!navigator.onLine) applyStored();
+  const weak = setTimeout(() => state.status === 'loading' && applyStored(), WEAK_SIGNAL_MS);
+  void supabase.auth.getSession().then(({ data, error }) => {
+    clearTimeout(weak);
+    // the server could not be reached (not a refusal): keep the stored sign-in
+    if (!data.session && error?.name === 'AuthRetryableFetchError' && applyStored()) return;
+    return apply(data.session);
+  });
 }
 
 async function adoptSession(res: AuthResult): Promise<boolean> {

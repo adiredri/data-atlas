@@ -22,6 +22,12 @@
       font-size: 87.5%;
     }
   }
+  /* the phone (ADR 0038, the `phone:` variant in tokens.css) reads at the same scale as the desktop; an iPad keeps 16px */
+  @media (max-width: 43.74rem), (max-height: 30rem) and (max-width: 63.99rem) and (pointer: coarse) {
+    html {
+      font-size: 87.5%;
+    }
+  }
   @media (min-width: 137.5rem) {
     html {
       font-size: 100%;

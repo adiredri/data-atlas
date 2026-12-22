@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CloudOff, Inbox, List, NotebookPen, Plus, Search, Send } from 'lucide-react';
 import { useBarTitle } from '@/app/barTitle';
-import { AppLink, Button, Chip, EmptyState, PhoneNavBar, SegmentedControl, UserText, cn, useDevice } from '@/ui';
+import { AppLink, Button, Chip, EmptyState, PhoneNavBar, SegmentedControl, UserText, cn, useDevice, usePhone } from '@/ui';
 import { FilterBar } from '@/ui/FilterBar';
 import { LibraryFrame } from '@/features/library/LibraryFrame';
 import { Box } from '@/features/library/LibraryParts';
@@ -31,6 +31,7 @@ export default function NotebookPage() {
   }, [notes]);
   const pending = notes.filter((n) => n.dirty && !n.error).length;
   const desk = useDevice() !== 'phone';
+  const phone = usePhone();
   const syncText = (
     <>
       {pending} פריטים ממתינים לסנכרון
@@ -50,7 +51,7 @@ export default function NotebookPage() {
 
   const body = (
     <div className={cn('grid gap-3', desk ? 'min-w-0' : 'mx-auto max-w-2xl gap-5 py-6')}>
-      {!desk && <PhoneNavBar title="המחברת שלי" heading to="/me" />}
+      {!desk && <PhoneNavBar title="המחברת שלי" heading to={phone ? '/more' : '/me'} />}
       {!desk && (
         <header className="grid gap-1.5">
           <div className="flex flex-wrap items-center justify-between gap-3">

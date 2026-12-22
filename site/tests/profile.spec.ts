@@ -56,7 +56,8 @@ for (const w of [360, 768, 1280, 2560]) {
       await page.setViewportSize({ width: w, height: 900 });
       await page.emulateMedia({ colorScheme: scheme });
       await signedIn(page);
-      for (const path of ['/me', '/me/settings']) {  // /me is the profile overview, /me/settings the forms
+      // /me is the profile overview, /me/settings the forms (on a phone one screen for each group, named in the address)
+      for (const path of ['/me', w < 700 ? '/me/settings#identity' : '/me/settings']) {
         await page.goto(path);
         await ready(page);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

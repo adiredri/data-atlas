@@ -1,4 +1,4 @@
-import { AppLink } from '@/ui';
+import { AppLink, PhoneNavBar, usePhone } from '@/ui';
 
 const UPDATED = '15 בדצמבר 2026';
 
@@ -20,10 +20,12 @@ const Ul = ({ items }: { items: string[] }) => (
 
 /** /accessibility: what is done, how it is checked, what is still missing, and how to report a barrier. */
 export default function AccessibilityStatement() {
+  const phone = usePhone();
   return (
-    <article className="mx-auto grid max-w-prose gap-6 py-6 text-md">
+    <article className="mx-auto grid max-w-prose gap-6 py-6 text-md phone:pt-0">
+      {phone && <PhoneNavBar heading title="הצהרת נגישות" />}
       <header className="grid gap-1.5">
-        <h1 className="m-0 text-2xl font-bold text-t1">הצהרת נגישות</h1>
+        {!phone && <h1 className="m-0 text-2xl font-bold text-t1">הצהרת נגישות</h1>}
         <p className="m-0 text-sm text-t2">עודכן לאחרונה: {UPDATED}</p>
       </header>
 

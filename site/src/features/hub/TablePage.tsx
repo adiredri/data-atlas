@@ -8,7 +8,7 @@ import { Box, CodeLink, LayerBadge, TableChipLink, layerMark } from './HubFrame'
 import { tableIndex } from './lib';
 import type { Column, HubData, TableCard } from './types';
 
-const MODE: Record<string, string> = {
+export const MODE: Record<string, string> = {
   append: 'append: כל הרצה מוסיפה שורות ולא נוגעת בקיימות',
   overwrite: 'overwrite: כל הרצה בונה את הטבלה מחדש מההתחלה',
   merge: 'merge: שורות חדשות נכנסות, ושורות קיימות מתעדכנות לפי המפתח',
@@ -44,7 +44,7 @@ function ColumnRow({ c, t, masked }: { c: Column; t: TableCard; masked: boolean 
 }
 
 /** Sample rows: a scrolling table on desktop, one readable card per row on a phone (board P-20). */
-function SampleRows({ t, cols }: { t: TableCard; cols: string[] }) {
+export function SampleRows({ t, cols }: { t: TableCard; cols: string[] }) {
   const device = useDevice();
   if (device === 'phone') {
     return (

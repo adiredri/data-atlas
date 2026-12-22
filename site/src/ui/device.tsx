@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 export type Device = 'phone' | 'desktop';
 
 const DESKTOP_QUERY = '(min-width: 64rem)';
+/** A real phone: under 700px wide, or lying on its side. Equal to the `phone:` variant in tokens.css; an iPad in portrait is outside it. */
+export const PHONE_QUERY = '(max-width: 43.74rem), (max-height: 30rem) and (max-width: 63.99rem) and (pointer: coarse)';
 
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(() => (typeof window !== 'undefined' ? window.matchMedia(query).matches : false));
@@ -30,6 +32,13 @@ export function useDevice(): Device {
   const d = useContext(DeviceContext);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   return d ?? (isDesktop ? 'desktop' : 'phone');
+}
+
+/** True on a phone only (ADR 0038). `useDevice() === 'phone'` also covers an iPad in portrait, whose screens do not follow the phone design. */
+export function usePhone(): boolean {
+  const d = useContext(DeviceContext);
+  const phone = useMediaQuery(PHONE_QUERY);
+  return phone && d !== 'desktop';
 }
 
 /**

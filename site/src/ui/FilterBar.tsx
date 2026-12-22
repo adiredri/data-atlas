@@ -1,6 +1,8 @@
 import { useCallback, useId, useState, type ReactNode } from 'react';
 import { ChevronsUpDown, EyeOff, ListFilter, X } from 'lucide-react';
 import { cn } from './cn';
+import { usePhone } from './device';
+import { Sheet } from './Modal';
 
 type Mode = 'open' | 'line' | 'hidden';
 
@@ -32,6 +34,8 @@ export function FilterBar({
   end,
   sticky = true,
   layout = 'line',
+  search,
+  showLabel = 'הצגת התוצאות',
   children,
   className,
 }: {
@@ -49,6 +53,10 @@ export function FilterBar({
    * row in its own element and use stacked `FilterField`s); the buttons of the bar stay at the top corners.
    */
   layout?: 'line' | 'wrap';
+  /** a phone only: the search field that shares the one row with the filter button */
+  search?: ReactNode;
+  /** a phone only: the button that closes the sheet, best with the live count ("הצגת 106 תרגילים") */
+  showLabel?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
@@ -67,6 +75,9 @@ export function FilterBar({
     },
     [key],
   );
+
+  const phone = usePhone();
+  if (phone) return <PhoneFilters label={label} count={count} summary={summary} onClear={onClear} end={end} search={search} showLabel={showLabel} className={className}>{children}</PhoneFilters>;
 
   const badge = count > 0 && (
     <span className="grid h-5 min-w-5 place-items-center rounded-sm bg-pri px-1.5 text-xs font-semibold text-on-pri tabular-nums">{count}</span>
@@ -150,6 +161,44 @@ export function FilterBar({
   );
 }
 
+/**
+ * The filters of a phone (ADR 0038): always one row, the search field and a filter button of the same height with the number of filters
+ * that are set. The filters open from the bottom, one under the other, so nothing hides at the end of a scrolling row.
+ */
+function PhoneFilters({ label, count, summary, onClear, end, search, showLabel, children, className }: { label: string; count: number; summary?: ReactNode; onClear?: () => void; end?: ReactNode; search?: ReactNode; showLabel: ReactNode; children: ReactNode; className?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div role="search" aria-label={label} data-filterbar="phone" className={cn('flex min-w-0 items-center gap-2', className)}>
+      <div className="min-w-0 flex-1">{search ?? <span className="block truncate text-sm text-t2">{end ?? summary ?? (count ? `${count} מסננים פעילים` : 'הכול מוצג')}</span>}</div>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label={count ? `${label}, ${count} מסננים פעילים` : label}
+        onClick={() => setOpen(true)}
+        className="hit-area relative grid size-searchbar shrink-0 place-items-center rounded-md border border-bd bg-s1 text-t1"
+      >
+        <ListFilter aria-hidden="true" className="size-5" />
+        {count > 0 && <span className="absolute -inset-s-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-pri px-1 text-xs font-semibold text-on-pri tabular-nums">{count}</span>}
+      </button>
+      <Sheet open={open} onOpenChange={setOpen} title={label} hideTitle hideClose fit>
+        <div className="grid gap-4">
+          <button type="button" disabled={!count || !onClear} onClick={onClear} className="-mt-3 h-touch justify-self-end border-0 bg-transparent px-1 text-sm font-semibold text-pri-ink disabled:text-t3">
+            איפוס
+          </button>
+          {children}
+          {/* always in reach, however long the list of choices is */}
+          <div className="sticky bottom-0 z-10 -mx-4 bg-s1 px-4 pt-2 shadow-[0_calc(var(--spacing)*8)_0_var(--s1)]">
+            <button type="button" onClick={() => setOpen(false)} className="h-touch w-full rounded-md border-0 bg-pri text-md font-semibold text-on-pri">
+              {showLabel}
+            </button>
+          </div>
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
 /** One filter in a `FilterBar`: a short label right beside its control, on one line. */
 export function FilterField({
   label,
@@ -166,12 +215,12 @@ export function FilterField({
   stacked?: boolean;
 }) {
   return (
-    <div role="group" aria-label={label} className={cn('flex shrink-0 gap-1.5', stacked ? 'flex-col items-stretch gap-1' : 'items-center whitespace-nowrap', className)}>
-      <span aria-hidden="true" className={cn('inline-flex shrink-0 items-center gap-1 text-t3 [&_svg]:size-4', stacked ? 'text-xs font-semibold text-t2' : 'text-sm')}>
+    <div role="group" aria-label={label} className={cn('flex shrink-0 gap-1.5', stacked ? 'flex-col items-stretch gap-1' : 'items-center whitespace-nowrap', 'phone:flex-col phone:items-stretch phone:gap-2', className)}>
+      <span aria-hidden="true" className={cn('inline-flex shrink-0 items-center gap-1 text-t3 [&_svg]:size-4', stacked ? 'text-xs font-semibold text-t2' : 'text-sm', 'phone:text-md phone:font-semibold phone:text-t1')}>
         {icon}
         {label}
       </span>
-      <div className={cn('flex items-center gap-1', stacked ? 'min-h-8 flex-wrap' : 'flex-nowrap')}>{children}</div>
+      <div className={cn('flex items-center gap-1', stacked ? 'min-h-8 flex-wrap' : 'flex-nowrap', 'phone:flex-wrap phone:gap-2')}>{children}</div>
     </div>
   );
 }
@@ -205,7 +254,7 @@ export function ToggleChip({
       disabled={disabled}
       onClick={() => onPressedChange(!pressed)}
       className={cn(
-        'motion-state inline-flex h-7 shrink-0 items-center gap-1.5 rounded-sm border px-2 text-sm whitespace-nowrap transition-colors [&_svg]:size-3.5',
+        'motion-state inline-flex h-7 shrink-0 items-center gap-1.5 rounded-sm border px-2 text-sm whitespace-nowrap transition-colors [&_svg]:size-3.5 phone:h-searchbar phone:rounded-md phone:px-3',
         'disabled:cursor-not-allowed disabled:opacity-40',
         pressed ? 'border-transparent bg-pri-s font-semibold text-pri-ink ring-2 ring-inset ring-pri' : 'border-bd bg-s1 font-medium text-t1 hover:bg-fill-2',
         className,

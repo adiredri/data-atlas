@@ -134,9 +134,9 @@ export function BeforeYouStart({ ids, beginner }: { ids: string[]; beginner: boo
           })}
         </ul>
       ) : (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 phone:gap-y-0">
           {ids.map((id) => (
-            <AppLink key={id} to={`/term/${id}`} className="no-underline" title={terms[id]?.short}>
+            <AppLink key={id} to={`/term/${id}`} className="no-underline phone:inline-flex phone:min-h-10 phone:items-center" title={terms[id]?.short}>
               <Chip>{terms[id] ? <Ltr>{terms[id]!.en}</Ltr> : <Ltr>{id}</Ltr>}</Chip>
             </AppLink>
           ))}
@@ -222,10 +222,10 @@ export function CodeRefs({ refs }: { refs: Lesson['code_refs'] }) {
   return (
     <section aria-label="הקוד בשיעור" className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5">
       <b className="text-sm text-t2">הקבצים והסמלים בשיעור (קישור לשורה ב-GitHub)</b>
-      <ul className="flex flex-wrap gap-1.5">
+      <ul className="flex flex-wrap gap-1.5 phone:gap-y-0">
         {refs.map((r) => (
           <li key={r.path + r.symbol} className="max-w-full">
-            <a href={r.url} target="_blank" rel="noopener noreferrer" className="block max-w-full no-underline" title={`${r.path}:${r.line}`}>
+            <a href={r.url} target="_blank" rel="noopener noreferrer" className="block max-w-full no-underline phone:flex phone:min-h-10 phone:items-center" title={`${r.path}:${r.line}`}>
               <Chip className="max-w-full" icon={<Terminal className="size-3.5 shrink-0" aria-hidden="true" />}>
                 <Ltr mono className="block max-w-full truncate">
                   {r.symbol === '@file' ? r.path.split('/').pop() : r.symbol}

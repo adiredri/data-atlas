@@ -2,11 +2,12 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { BookOpen, Layers, ListChecks, Search, Target } from 'lucide-react';
 import { cn } from '@/ui/cn';
-import { AppLink, Button, Chip, EmptyState, IsoNode, SkeletonBlock, normalize, useDevice } from '@/ui';
+import { AppLink, Button, Chip, EmptyState, IsoNode, SkeletonBlock, normalize, useDevice, usePhone } from '@/ui';
 import { Panel as UiPanel } from '@/ui/Panel';
 import { CardRow } from '@/ui/IconCard';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { NavTile, type Tone } from '@/ui/shell/Nav';
+import HandsetBank from './HandsetBank';
 import { InterviewShell } from './InterviewShell';
 import { AreaPage, INTERVIEW_NAV, Panel, Section } from '@/features/progress/Frame';
 import { useIndex, useInterviewMeta, useQuestions, useRoleChoice, useRoles } from '@/features/progress/hooks';
@@ -16,6 +17,8 @@ import { LEVEL_LABEL } from './QuestionView';
 /** The question bank with filters: round, level, "only my role", and a text search. Lesson interview questions follow below. */
 export default function BankPage() {
   const device = useDevice();
+  const handset = usePhone();
+  if (handset) return <HandsetBank />;
   return device === 'phone' ? (
     <BankPhone />
   ) : (

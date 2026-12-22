@@ -25,6 +25,7 @@ import {
   TabPanel,
   Tabs,
   useDevice,
+  usePhone,
 } from '@/ui';
 import { Panel } from '@/ui/Panel';
 import { Splitter, useStoredSize } from '@/ui/Splitter';
@@ -44,6 +45,8 @@ import { ProblemBanner, ProblemBoxes, ProblemDiscussion } from '@/features/socia
 import { ArenaWindow } from './ArenaWindow';
 import { isDesignId } from './design';
 import { DesignProblem } from './DesignProblem';
+import { HandsetProblem } from './HandsetProblem';
+import { HandsetSchema } from './HandsetSchema';
 import { SchemaPanel } from './SchemaPanel';
 import { SqlEditor } from './SqlEditor';
 import { GitPractice } from '@/features/git/GitPractice';
@@ -130,6 +133,7 @@ function ProblemLoader({ params, embedded }: { params: Params; embedded: boolean
 
 function ProblemView({ problem, list, embedded = false }: { problem: ArenaProblem; list: ArenaProblem[]; embedded?: boolean }) {
   const device = useDevice();
+  const handset = usePhone();
   const { search } = useLocation();
   const records = useProgress();
   const rec = records[problem.id];
@@ -292,9 +296,8 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
     </header>
   );
 
-  const questionBody = (
+  const material = (
     <>
-      <RichText text={problem.prompt} className="text-base leading-relaxed @ultra:text-md" />
       {isCloud ? (
         <Callout kind="tip" title="איך זה עובד">
           זו הדמיה בדפדפן, בלי חשבון ובלי עלות. עורכים את הקבצים, והטבלה והממצאים מתחת לעורך מתעדכנים תוך כדי. כשזה נראה נכון לוחצים "בדוק תשובה": הבדיקה בוחנת את הקבצים הסופיים, לא את הדרך שבה הגעתם אליהם.
@@ -328,11 +331,15 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
           </Callout>
         </>
       ) : (
-        <Panel title="הטבלאות" icon={<Database />}>
-          <SchemaPanel dataset={runner.dataset} />
-        </Panel>
+        handset ? (
+          <HandsetSchema dataset={runner.dataset} />
+        ) : (
+          <Panel title="הטבלאות" icon={<Database />}>
+            <SchemaPanel dataset={runner.dataset} />
+          </Panel>
+        )
       )}
-      {problem.lessons.length > 0 && (
+      {!handset && problem.lessons.length > 0 && (
         <p className="text-sm text-t2">
           רוצים להבין לפני שמנסים? השיעורים הקשורים:{' '}
           {problem.lessons.map((l, i) => (
@@ -343,6 +350,12 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
           ))}
         </p>
       )}
+    </>
+  );
+  const questionBody = (
+    <>
+      <RichText text={problem.prompt} className="text-base leading-relaxed @ultra:text-md" />
+      {material}
     </>
   );
 
@@ -504,6 +517,64 @@ function ProblemView({ problem, list, embedded = false }: { problem: ArenaProble
       </div>
     </section>
   );
+
+  if (handset) {
+    const simulated = isGit || Boolean(problem.raw.terminal_checks);
+    return (
+      <HandsetProblem
+        problem={problem}
+        search={search}
+        prev={prev}
+        next={next}
+        record={rec}
+        topicLabel={topicLabel}
+        material={material}
+        simulator={simulated ? editorSection : null}
+        code={code}
+        onCode={setCode}
+        editorRef={editor}
+        lastRun={lastRun}
+        outcome={outcome}
+        running={runner.running}
+        ready={runner.phase === 'ready'}
+        loadingLine={loadingLine}
+        onRunOnly={() => void run()}
+        onSubmit={() => void submit()}
+        onReset={reset}
+        hintsLabel={hintsOpen > 0 ? `רמז (${hintsOpen}/${problem.hints.length})` : 'רמז'}
+        hints={hintsPanel}
+        solution={(close) => (
+          <SolutionPanel
+            lang={problem.lang}
+            solution={problem.solution}
+            explanation={problem.explanation}
+            interviewerChecks={problem.interviewerChecks}
+            sparkNote={problem.sparkNote}
+            canCopy={!simulated}
+            revealed={revealed}
+            solved={solved}
+            locked={locked}
+            onReveal={() => setRevealed(true)}
+            onCopy={(c) => {
+              setCode(c);
+              close();
+            }}
+          />
+        )}
+        clock={interviewing ? null : <ElapsedChip />}
+        interview={
+          interviewing ? (
+            <InterviewBar left={left} total={total} onGiveUp={() => finishInterview('gave_up', false)} />
+          ) : mode === 'done' && result ? (
+            <InterviewSummary result={result} minutes={INTERVIEW_MINUTES[problem.difficulty]} onClose={() => setMode('off')} />
+          ) : null
+        }
+        offerInterview={showIntro ? startInterview : null}
+        banner={<ProblemBanner problemId={problem.id} />}
+        discussion={<ProblemDiscussion problemId={problem.id} />}
+      />
+    );
+  }
 
   if (embedded) {
     // the exercise inside the arena window (round 8, T3): the question column on the start side (title, tags, tabs, tables, the

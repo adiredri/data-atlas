@@ -4,6 +4,7 @@ import { cn } from '../cn';
 import { AppLink } from '../link';
 import { IsoNode } from '../bidi';
 import { DisclosureChevron } from '../Disclosure';
+import { usePhone } from '../device';
 
 export interface NavItem {
   /** the area id */
@@ -272,19 +273,28 @@ export function Sidebar({
 
 /** Phone bottom bar: five tabs on a flat bar, `--spacing-tabbar` tall plus the iPhone safe area. The current tab is bold navy with a short line above it. */
 export function TabBar({ items, activeId, className }: { items: NavItem[]; activeId?: string; className?: string }) {
+  // on a phone the tab answers the finger at once, before the page behind it is ready; the real current tab takes over when it arrives
+  const [pressed, setPressed] = useState<{ id: string; from?: string } | null>(null);
+  const phone = usePhone();
+  if (pressed && pressed.from !== activeId) setPressed(null);
+  const shown = phone && pressed ? pressed.id : activeId;
   return (
     <nav aria-label="ניווט ראשי" data-chrome="tabbar" className={cn('border-t border-bd bg-s1 safe-pb', className)}>
       <div className="mx-auto flex h-tabbar max-w-form items-stretch justify-around px-1.5">
         {items.map((it) => {
-          const current = it.id === activeId;
+          const current = it.id === shown;
           return (
             <AppLink
               key={it.id}
               to={it.to}
+              onClick={() => {
+                if (window.location.pathname === it.to.split('?')[0]) window.scrollTo({ top: 0, behavior: 'smooth' });
+                else if (it.id !== activeId) setPressed({ id: it.id, from: activeId });
+              }}
               aria-current={current ? 'page' : undefined}
               className={cn(
-                'motion-state relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md text-xs no-underline transition-colors [&_svg]:size-6',
-                current ? 'font-semibold text-pri-ink before:absolute before:inset-x-5 before:top-0 before:h-1 before:rounded-b-sm before:bg-pri' : 'text-t2',
+                'motion-state relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md text-xs no-underline transition-colors [&_svg]:size-6 phone:gap-0.5 phone:transition-none phone:[&_svg]:size-5.5',
+                current ? 'font-semibold text-pri-ink before:absolute before:inset-x-5 before:top-0 before:h-1 before:rounded-b-sm before:bg-pri phone:before:hidden' : 'text-t2',
               )}
             >
               {it.icon}

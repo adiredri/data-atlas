@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Eye, Lightbulb, Send, Timer } from 'lucide-react';
-import { AppLink, Avatar, Button, Chip, IsoNode, Ltr } from '@/ui';
+import { AppLink, Avatar, Button, Chip, IsoNode, Ltr, PhoneActionBar, usePhone } from '@/ui';
 import { cn } from '@/ui/cn';
 import { useAuth } from '@/platform/auth/store';
 import { ProfileAvatar } from '@/features/profile/ProfileAvatar';
@@ -96,13 +96,22 @@ export function ChatQuestion({
   useEffect(() => writeDraft(q.id, text.trim() ? text : sent), [q.id, text, sent]);
   const percent = scoreAnswer(ticked.length, q.rubric.length);
   const feed = useRef<HTMLDivElement>(null);
+  const handset = usePhone();
+  const end = useRef<HTMLSpanElement>(null);
+  const answer = useRef<HTMLElement>(null);
   const untouched = ticked.length === 0;
   useEffect(() => {
-    feed.current?.scrollTo?.({
-      top: feed.current.scrollHeight,
-      behavior: 'smooth',
-    });
-  }, [sent, shown, untouched]);
+    if (!handset) {
+      feed.current?.scrollTo?.({
+        top: feed.current.scrollHeight,
+        behavior: 'smooth',
+      });
+      return;
+    }
+    // on a phone the page scrolls: to the model answer when it opens, else to the last message (never on arrival)
+    if (shown && untouched) answer.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+    else if (!shown && sent !== readDraft(q.id)) end.current?.scrollIntoView?.({ block: 'end', behavior: 'smooth' });
+  }, [sent, shown, untouched, handset, q.id]);
 
   const send = () => {
     const t = text.trim();
@@ -113,11 +122,46 @@ export function ChatQuestion({
   };
   const topic = round?.he ?? 'צינורות נתונים';
 
+  const show = () => {
+    setShown(true);
+    setShownAt(new Date());
+  };
+  const field = (
+    <textarea
+      aria-label="התשובה שלי"
+      value={text}
+      rows={1}
+      maxLength={4000}
+      onChange={(e) => setText(e.target.value)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+          e.preventDefault();
+          send();
+        }
+      }}
+      placeholder={sent ? 'הוסיפו או תקנו את התשובה...' : 'כתבו את התשובה שלכם...'}
+      className="max-h-32 min-h-9 min-w-0 flex-1 resize-none rounded-md border border-bd bg-fill px-3 py-1.5 text-base leading-snug text-t1 placeholder:text-t3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pri phone:min-h-touch phone:py-2.5"
+    />
+  );
+  const model = (
+    <Button
+      variant="secondary"
+      size="sm"
+      onClick={show}
+      disabled={shown}
+      className="phone:h-touch"
+      icon={shown ? <Lightbulb className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
+    >
+      תשובה לדוגמה
+    </Button>
+  );
+  const sendButton = <Button size="sm" onClick={send} aria-label="שליחה" className="phone:size-touch" icon={<Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />} />;
+
   return (
-    <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)_auto]">
-      <header className="flex items-center gap-3 border-b border-bd bg-fill-2 px-4 py-2.5">
-        <Interviewer size={44} />
-        <div className="grid min-w-0 flex-1 gap-0.5">
+    <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] phone:-mx-4 phone:block phone:min-h-dvh phone:bg-fill-2 phone:pb-24">
+      <header className="flex items-center gap-3 border-b border-bd bg-fill-2 px-4 py-2.5 phone:flex-wrap phone:gap-y-1.5">
+        <Interviewer size={handset ? 34 : 44} />
+        <div className="grid min-w-0 flex-1 gap-0.5 phone:min-w-48">
           <b className="text-base font-semibold text-t1">אבי לוי · ראש צוות דאטה</b>
           <span className="truncate text-sm text-t2">ראיון {topic}</span>
         </div>
@@ -125,9 +169,9 @@ export function ChatQuestion({
           {round && <Chip>{round.he}</Chip>}
           <Chip tone="level">{LEVEL_LABEL[q.level]}</Chip>
         </span>
-        <span className="flex shrink-0 items-center gap-1.5 border-s border-bd ps-3 text-sm text-t2">
+        <span className="flex shrink-0 items-center gap-1.5 border-s border-bd ps-3 text-sm text-t2 phone:border-0 phone:ps-0">
           <Timer className="size-4" aria-hidden="true" />
-          {position && <span className="whitespace-nowrap">{`שאלה ${position.n} מתוך ${position.of}`}</span>}
+          {position && !handset && <span className="whitespace-nowrap">{`שאלה ${position.n} מתוך ${position.of}`}</span>}
           <Elapsed />
         </span>
       </header>
@@ -138,7 +182,7 @@ export function ChatQuestion({
         aria-label="השיחה עם המראיין"
         tabIndex={0}
         style={WALLPAPER}
-        className="grid min-h-0 content-start gap-3 overflow-y-auto bg-fill-2 px-5 py-4 scroll-start"
+        className="grid min-h-0 content-start gap-3 overflow-y-auto bg-fill-2 px-5 py-4 scroll-start phone:overflow-visible phone:px-3"
       >
         <span className="justify-self-center rounded-md border border-bd bg-s1 px-2.5 py-0.5 text-xs font-medium text-t2 shadow-1">היום</span>
         <Bubble from="them" at={opened}>נעים מאוד. בואו נדבר על {topic}.</Bubble>
@@ -157,7 +201,7 @@ export function ChatQuestion({
         {shown && (
           <>
             <Bubble from="them" {...(shownAt ? { at: shownAt } : {})}>
-              <section aria-label="תשובה לדוגמה" className="grid gap-1">
+              <section ref={answer} aria-label="תשובה לדוגמה" className="grid scroll-mt-20 gap-1">
                 <h3 className="m-0 text-sm font-semibold text-t2">תשובה לדוגמה</h3>
                 <p className="m-0 whitespace-pre-line">
                   <IsoNode>{q.model_answer}</IsoNode>
@@ -221,37 +265,29 @@ export function ChatQuestion({
         )}
       </div>
 
-      <div data-fab-avoid className="flex items-end gap-2 border-t border-bd bg-s1 px-3 py-2.5">
-        <AnswerRecorder key={q.id} />
-        <textarea
-          aria-label="התשובה שלי"
-          value={text}
-          rows={1}
-          maxLength={4000}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault();
-              send();
-            }
-          }}
-          placeholder={sent ? 'הוסיפו או תקנו את התשובה...' : 'כתבו את התשובה שלכם...'}
-          className="max-h-32 min-h-9 min-w-0 flex-1 resize-none rounded-md border border-bd bg-fill px-3 py-1.5 text-base leading-snug text-t1 placeholder:text-t3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pri"
-        />
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            setShown(true);
-            setShownAt(new Date());
-          }}
-          disabled={shown}
-          icon={shown ? <Lightbulb className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
-        >
-          תשובה לדוגמה
-        </Button>
-        <Button size="sm" onClick={send} aria-label="שליחה" icon={<Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />} />
-      </div>
+      <span ref={end} aria-hidden="true" className="block scroll-mb-40" />
+      {handset ? (
+        // the composer takes the tab bar's place and rides above the keyboard
+        <PhoneActionBar label="כתיבת תשובה">
+          <div className="grid w-full min-w-0 gap-2">
+            <div className="flex items-end gap-2">
+              {field}
+              {sendButton}
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <AnswerRecorder key={q.id} />
+              {model}
+            </div>
+          </div>
+        </PhoneActionBar>
+      ) : (
+        <div data-fab-avoid className="flex items-end gap-2 border-t border-bd bg-s1 px-3 py-2.5">
+          <AnswerRecorder key={q.id} />
+          {field}
+          {model}
+          {sendButton}
+        </div>
+      )}
     </div>
   );
 }

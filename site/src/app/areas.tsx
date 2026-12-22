@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { BookOpen, Boxes, CircleHelp, ChartNoAxesColumn, Database, FileCode2, GitBranch, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound, Users } from 'lucide-react';
+import { BookOpen, Boxes, CircleHelp, LayoutGrid, ChartNoAxesColumn, Database, FileCode2, GitBranch, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound, Users } from 'lucide-react';
 import type { Domain, NavItem } from '@/ui';
 import type { Tone } from '@/ui/shell/Nav';
 
@@ -55,6 +55,18 @@ export const TAB_ITEMS: NavItem[] = [
     .map((a) => ({ id: a.id, label: a.tab?.label ?? a.label, icon: a.icon, to: a.path })),
   { id: 'me', label: 'חשבון', icon: <UserRound />, to: '/me' },
 ];
+
+/**
+ * The tab bar of a real phone (ADR 0038): the last tab opens /more, one page with every area that has no tab of its own, and the
+ * account. An iPad keeps TAB_ITEMS.
+ */
+export const PHONE_TAB_ITEMS: NavItem[] = [...TAB_ITEMS.slice(0, -1), { id: 'more', label: 'עוד', icon: <LayoutGrid />, to: '/more' }];
+
+/** The phone tab an area belongs to: the academies sit under the path, everything without a tab under "more". */
+export function phoneTabOf(area: string | null | undefined): string {
+  if (area === 'sql' || area === 'python' || area === 'git') return 'path';
+  return PHONE_TAB_ITEMS.some((t) => t.id === area) ? (area as string) : 'more';
+}
 
 /** Pages reserved for the accounts workstream. Until it ships them, they show an "under construction" page. */
 export const RESERVED_PAGES: Record<string, { label: string; area: string; blurb: string }> = {

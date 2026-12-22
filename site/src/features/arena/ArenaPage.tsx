@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
 import { Cloud, Code2, Database, GitBranch, Lightbulb, SearchX, SlidersHorizontal, Swords, TriangleAlert } from 'lucide-react';
-import { AppLink, Button, cn, EmptyState, IconExpand, ListToolbar, Page, PageHeader, SearchField, SegmentedControl, SkeletonBlock, useDevice } from '@/ui';
+import { AppLink, Button, cn, EmptyState, IconExpand, ListToolbar, Page, PageHeader, SearchField, SegmentedControl, SkeletonBlock, useDevice, usePhone } from '@/ui';
 import { MapPanel, lineOf } from '@/ui/MapPanel';
 import { ArenaOverview, ArenaWindow, useArenaFilters } from './ArenaWindow';
 import { Cells } from './Cells';
 import { FilterSheet } from './FilterSheet';
+import HandsetArena from './HandsetArena';
 import { ProblemRow } from './ProblemRow';
 import { loadArenaList, loadTermNames, peekArenaList } from './content';
 import { useWindowList } from './design';
@@ -26,9 +27,11 @@ const filterButton =
 const filterOff = 'bg-fill text-t1';
 const filterOn = 'bg-pri-s text-pri-ink ring-2 ring-inset ring-pri';
 
-/** From 1024px the arena is one window (round 4, W3): filters + list in the inner side menu, the chosen exercise in the content. A phone keeps the card grid. */
+/** From 1024px the arena is one window (round 4, W3): filters + list in the inner side menu, the chosen exercise in the content. An iPad in portrait keeps the card grid, a phone has its own screen (ADR 0038). */
 export default function ArenaPage() {
   const device = useDevice();
+  const handset = usePhone();
+  if (handset) return <HandsetArena />;
   return device === 'phone' ? <ArenaPhone /> : <ArenaDesktop />;
 }
 

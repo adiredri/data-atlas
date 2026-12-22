@@ -126,7 +126,7 @@ export function PasswordField({ label = 'סיסמה', ...rest }: Omit<Parameters
           onClick={() => setShown((s) => !s)}
           aria-label={shown ? 'הסתרת הסיסמה' : 'הצגת הסיסמה'}
           aria-pressed={shown}
-          className="grid size-9 place-items-center rounded-full border-0 bg-transparent text-t2 motion-state transition-colors hover:bg-fill hover:text-t1"
+          className="hit-area grid size-9 place-items-center rounded-full border-0 bg-transparent text-t2 motion-state transition-colors hover:bg-fill hover:text-t1"
         >
           {shown ? <EyeOff aria-hidden="true" className="size-4.5" /> : <Eye aria-hidden="true" className="size-4.5" />}
         </button>

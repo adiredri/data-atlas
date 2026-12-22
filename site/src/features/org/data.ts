@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { content } from '@/content/client';
+import { getAuth, useAuth } from '@/platform/auth/store';
+import { asMe } from './me';
 import type { Division, DocumentType, Journey, Meeting, OrgData, OrgItem, Person, RoleCard, Template } from './types';
 
 /** Groups the flat `org` area by kind and builds the lookups the pages need. */
@@ -28,7 +30,7 @@ let orgLoaded: OrgData | undefined;
 /** The org data when it is already in memory, otherwise undefined and a background load starts. Used by the palette so a slow fetch never blocks the other groups. */
 export function peekOrg(): OrgData | undefined {
   if (!orgLoaded) void loadOrg().then((o) => (orgLoaded = o)).catch(() => undefined);
-  return orgLoaded;
+  return orgLoaded && asMe(orgLoaded, getAuth());
 }
 /** Loads the org area once per session. */
 export function loadOrg(): Promise<OrgData> {
@@ -54,7 +56,12 @@ function useLoaded<T>(load: () => Promise<T>): Loaded<T> {
   return state;
 }
 
-export const useOrg = (): Loaded<OrgData> => useLoaded(loadOrg);
+/** The org data with the learner's card filled in from the signed-in profile; follows sign-in and profile edits. */
+export function useOrg(): Loaded<OrgData> {
+  const state = useLoaded(loadOrg);
+  const auth = useAuth();
+  return useMemo(() => (state.status === 'ready' ? { status: 'ready', data: asMe(state.data, auth) } : state), [state, auth]);
+}
 
 const loadTemplates = () => content.all<Template>('templates');
 export const useTemplates = (): Loaded<Template[]> => useLoaded(loadTemplates);

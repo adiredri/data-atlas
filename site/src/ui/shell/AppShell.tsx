@@ -234,7 +234,7 @@ export function AppShell({
           <main
             id="main-content"
             tabIndex={-1}
-            className={cn('mx-auto w-full max-w-page flex-1 px-4 py-4 outline-none has-[[data-layout=split]]:max-w-split lg:px-8 lg:py-6 lg:pb-16 safe-ps safe-pe', !desktop && 'pb-28')}
+            className={cn('mx-auto w-full max-w-page flex-1 px-4 py-4 outline-none has-[[data-layout=split]]:max-w-split lg:px-8 lg:py-6 lg:pb-16 safe-ps safe-pe', !desktop && 'pb-28 phone:pt-0 phone:pb-[calc(var(--spacing-tabbar)+var(--safe-bottom)+var(--spacing)*5)]')}
           >
             {children}
           </main>

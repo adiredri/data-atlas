@@ -101,7 +101,7 @@ test.describe('org chart on a phone', () => {
   test('the chart has its zoom buttons at touch size', async ({ page }) => {
     await page.goto('/org');
     await ready(page);
-    await page.getByRole('radio', { name: 'תרשים' }).or(page.getByRole('button', { name: 'תרשים', exact: true })).first().click();
+    await page.getByRole('button', { name: 'התרשים המלא' }).click();
     const plus = bar(page).getByRole('button', { name: 'הגדלה' });
     await expect(plus).toBeVisible();
     expect((await plus.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
