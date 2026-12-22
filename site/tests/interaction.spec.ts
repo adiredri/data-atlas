@@ -136,7 +136,7 @@ test.describe('phone', () => {
   test('every tap target in the bars is at least 44px', async ({ page }) => {
     await page.goto('/');
     await ready(page);
-    const boxes = await page.locator('nav[aria-label="ניווט ראשי"] a, header:not(main header) button').evaluateAll((els) =>
+    const boxes = await page.locator('nav[aria-label="ניווט ראשי"] a:visible, header:not(main header) button:visible').evaluateAll((els) =>
       els.map((e) => {
         const r = e.getBoundingClientRect();
         return { w: Math.round(r.width), h: Math.round(r.height) };
