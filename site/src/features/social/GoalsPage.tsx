@@ -164,7 +164,7 @@ function GoalCard({ g, f, reload }: { g: GoalRow; f: Friends; reload: () => void
   const counts = progress && progress.percent !== null ? [progress.mine && `אני ${progress.mine.done}/${progress.mine.total}`, progress.theirs ? `${displayName(other)} ${progress.theirs.done}/${progress.theirs.total}` : 'החבר בפרטיות'].filter(Boolean).join(' · ') : null;
   return (
     <RowBox className="flex-wrap">
-      <span className="grid min-w-0 flex-1 gap-0.5">
+      <span className="grid min-w-40 flex-1 gap-0.5">
         <b className="truncate text-base text-t1">{g.title}</b>
         <span className="truncate text-xs text-t2">
           <IsoNode>{`עם ${displayName(other)}`}</IsoNode>

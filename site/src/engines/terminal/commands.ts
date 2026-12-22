@@ -17,7 +17,7 @@ export interface Ctx {
   /** run another command by name (for xargs and scripts); returns stdout and status */
   exec: (argv: string[], stdin: string | null) => { stdout: string; status: number };
   /** run a script text in the same session (bash file, source) */
-  script: (src: string, args: string[]) => number;
+  script: (src: string, args: string[], sameShell?: boolean) => number;
 }
 export type Command = (c: Ctx) => number;
 
@@ -352,7 +352,7 @@ const basename: Command = (c) => {
   c.out(`${b}\n`);
   return 0;
 };
-const dirname: Command = (c) => (c.out(`${c.args[0]?.includes('/') ? parentOf(normalize(c.args[0])) : '.'}\n`), 0);
+const dirname: Command = (c) => (c.out(`${/^(.*[^/])\/+[^/]+\/*$/.exec(c.args[0] ?? '')?.[1] ?? (c.args[0]?.startsWith('/') ? '/' : '.')}\n`), 0);
 
 // chmod ------------------------------------------------------------------------------------------------------------
 
@@ -362,14 +362,16 @@ function applyMode(spec: string, old: number, isDirNode: boolean): number | null
   for (const clause of spec.split(',')) {
     const m = /^([ugoa]*)([-+=])([rwxXst]*)$/.exec(clause);
     if (!m) return null;
+    // without a letter the umask (022) applies: `chmod +w` changes only the owner
     const who = m[1] || 'a';
+    const masked = m[1] ? 0 : 0o022;
     const op = m[2] as string;
     let bits = 0;
     for (const ch of m[3] as string) bits |= ch === 'r' ? 4 : ch === 'w' ? 2 : ch === 'x' ? 1 : ch === 'X' ? (isDirNode || old & 0o111 ? 1 : 0) : 0;
     for (const [letter, shift] of [['u', 6], ['g', 3], ['o', 0]] as const) {
       if (!(who.includes(letter) || who.includes('a'))) continue;
       const mask = 7 << shift;
-      const val = bits << shift;
+      const val = (bits << shift) & ~masked;
       if (op === '+') mode |= val;
       else if (op === '-') mode &= ~val;
       else mode = (mode & ~mask) | val;
@@ -539,6 +541,7 @@ const wc: Command = (c) => {
 
 const sort: Command = (c) => {
   const { flags, vals, pos } = opts(c.args, ['-k', '-t']);
+  if (c.args.filter((a) => /^-[a-z]*k/.test(a)).length > 1) return c.err('sort: only one -k key is available in this simulator\n'), 2;
   const { text, bad } = input(c, 'sort', pos);
   const sep = vals['-t'];
   const key = vals['-k'] ? Number(vals['-k'].split(/[,.]/)[0]) : 0;
@@ -805,20 +808,26 @@ const testCmd = (bracket: boolean): Command => (c) => {
 };
 
 const env: Command = (c) => {
-  for (const k of Object.keys(c.s.env).sort()) c.out(`${k}=${c.s.env[k]}\n`);
+  for (const k of [...c.s.exported].sort()) if (c.s.env[k] !== undefined) c.out(`${k}=${c.s.env[k]}\n`);
   return 0;
 };
 
 const exportCmd: Command = (c) => {
   for (const a of c.args) {
     const i = a.indexOf('=');
-    if (i > 0) c.s.env[a.slice(0, i)] = a.slice(i + 1);
+    const name = i > 0 ? a.slice(0, i) : a;
+    if (!/^[A-Za-z_]\w*$/.test(name)) continue;
+    if (i > 0) c.s.env[name] = a.slice(i + 1);
+    if (!c.s.exported.includes(name)) c.s.exported.push(name);
   }
   return 0;
 };
 
 const unset: Command = (c) => {
-  for (const a of c.args) delete c.s.env[a];
+  for (const a of c.args) {
+    delete c.s.env[a];
+    c.s.exported = c.s.exported.filter((n) => n !== a);
+  }
   return 0;
 };
 
@@ -839,6 +848,8 @@ const tee: Command = (c) => {
 const xargs: Command = (c) => {
   // options of xargs itself come first; everything from the command name on belongs to the command
   const first = c.args.findIndex((a) => !a.startsWith('-'));
+  const opt = c.args.slice(0, first === -1 ? undefined : first).find((a) => a !== '-r');
+  if (opt) return c.err(`xargs: ${opt} is not available in this simulator\n`), 1;
   const base = first === -1 ? ['echo'] : c.args.slice(first);
   const items = (c.stdin ?? '').split(/\s+/).filter(Boolean);
   if (items.length === 0 && !c.args.includes('-r')) return 0;
@@ -866,7 +877,7 @@ const help: Command = (c) => {
 
 const bash: Command = (c) => {
   const { vals, pos } = opts(c.args, ['-c']);
-  if (vals['-c'] !== undefined) return c.script(vals['-c'], pos);
+  if (vals['-c'] !== undefined) return c.script(vals['-c'], pos.slice(1)); // the first word after the text is $0
   const f = pos[0];
   if (!f) return 0;
   const t = readOrErr(c, 'bash', f);
@@ -877,7 +888,7 @@ const source: Command = (c) => {
   const f = c.args[0];
   if (!f) return c.err('bash: source: filename argument required\n'), 2;
   const t = readOrErr(c, 'bash', f);
-  return t === null ? 1 : c.script(t, c.args.slice(1));
+  return t === null ? 1 : c.script(t, c.args.slice(1), true);
 };
 
 const exit: Command = (c) => {
@@ -905,6 +916,7 @@ export const NOT_SIMULATED: Record<string, string> = {
   systemctl: 'systemctl is not simulated (no services run here).',
   ping: 'ping needs a network: there is none in this simulator.',
   nslookup: 'nslookup needs a network: there is none in this simulator.',
+  set: 'shell options (set -e, pipefail) are not simulated: every command runs, and a pipe returns the status of its last command.',
   git: 'git lives in the Git simulator, not in this terminal.',
   python: 'python is not part of the mini-terminal.',
   python3: 'python is not part of the mini-terminal.',

@@ -89,7 +89,7 @@ terminal_setup:
   - commissions/scripts
 prompt: כתבו ל-`out/status_counts.txt` את מספר התשלומים לכל סטטוס מתוך `data/payments.csv` (בלי שורת הכותרת), מהנפוץ אל הנדיר.
 hints:
-- 'שלוש שלבים: לחתוך את העמודה הרביעית, למיין, לספור.'
+- 'שלושה שלבים: לחתוך את העמודה הרביעית, למיין, לספור.'
 - '`uniq -c` סופר שורות סמוכות, ולכן חייבים `sort` לפניו.'
 - בסוף `sort -rn` מסדר לפי הספירה, מהגדול.
 solution: tail -n +2 data/payments.csv | cut -d, -f4 | sort | uniq -c | sort -rn > out/status_counts.txt

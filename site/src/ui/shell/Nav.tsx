@@ -341,14 +341,14 @@ export function TopBar({
           {title.crumbs?.length ? (
             <nav aria-label="מיקום" className="flex min-w-0 items-center gap-1 text-sm text-t2">
               {title.crumbs.map((c) => (
-                <span key={c.label} className="flex items-center gap-1">
-                  <AppLink to={c.to!} className="max-w-40 truncate text-t2 no-underline hover:text-t1"><IsoNode>{c.label}</IsoNode></AppLink>
+                <span key={c.label} className="flex min-w-0 items-center gap-1">
+                  <AppLink to={c.to!} className="min-w-0 max-w-40 truncate text-t2 no-underline hover:text-t1"><IsoNode>{c.label}</IsoNode></AppLink>
                   <ChevronLeft aria-hidden="true" className="size-3.5 shrink-0 text-t3" />
                 </span>
               ))}
             </nav>
           ) : null}
-          <p className="m-0 max-w-80 truncate text-lg font-semibold text-t1"><IsoNode>{title.label}</IsoNode></p>
+          <p className="m-0 min-w-0 max-w-80 shrink-[4] truncate text-lg font-semibold text-t1"><IsoNode>{title.label}</IsoNode></p>
         </div>
       )}
       <button

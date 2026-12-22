@@ -22,7 +22,7 @@ export function SettingsNav({ items }: { items: NavItem[] }) {
     return () => io.disconnect();
   }, [items]);
   return (
-    <nav aria-label="קטגוריות הגדרות" className="sticky top-0 z-10 min-w-0 -mx-4 bg-fill px-4 py-2 lg:top-6 lg:mx-0 lg:bg-transparent lg:p-0">
+    <nav aria-label="קטגוריות הגדרות" className="sticky top-15 z-10 min-w-0 -mx-4 bg-bg/90 px-4 py-2 backdrop-blur-md lg:top-6 lg:mx-0 lg:bg-transparent lg:p-0">
       <ul className="m-0 flex list-none gap-2 overflow-x-auto p-0 lg:grid lg:overflow-visible lg:gap-1">
         {items.map(({ id, label, icon: Icon }) => (
           <li key={id} className="shrink-0">

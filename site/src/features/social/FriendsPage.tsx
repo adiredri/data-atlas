@@ -296,7 +296,7 @@ function Body({ f }: { f: Friends }) {
               const tier = f.visibility.get(id) ?? 'none';
               const row = byFriend(id);
               return (
-                <li key={id} className="flex items-center gap-2 rounded-2xl border border-bd bg-s1 p-3 shadow-1">
+                <li key={id} className="flex flex-wrap items-center gap-2 rounded-2xl border border-bd bg-s1 p-3 shadow-1">
                   {(() => {
                     const a = activity.status === 'ready' ? activity.value.get(id) : undefined;
                     return <PersonLine person={person} {...(a ? { presence: presenceOf(a.updatedAt, nowMs), ...(total ? { percent: percentDone(a.lessons, total) } : {}) } : {})} />;

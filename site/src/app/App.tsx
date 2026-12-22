@@ -210,7 +210,7 @@ function Shell() {
   }
   if (bare) {
     return path === '/recover' ? (
-      <main id="main-content" tabIndex={-1} className="mx-auto grid min-h-dvh w-full max-w-md content-center gap-6 px-4 py-8 outline-none">
+      <main id="main-content" tabIndex={-1} className="mx-auto grid min-h-dvh w-full max-w-form content-center gap-6 px-4 py-8 outline-none">
         <Link to="/welcome" className="flex items-center gap-2 text-t1 no-underline">
           <BrandMark className="size-7" />
           <span className="font-display text-lg">אטלס הדאטה</span>

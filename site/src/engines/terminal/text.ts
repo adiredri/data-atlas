@@ -36,13 +36,17 @@ function readInput(c: Ctx, tool: string, files: string[]): { text: string; bad: 
 export const sed: Command = (c) => {
   let quiet = false;
   let inPlace = false;
+  let backup = '';
   let extended = false;
   const scripts: string[] = [];
   const files: string[] = [];
   for (let i = 0; i < c.args.length; i++) {
     const a = c.args[i] as string;
     if (a === '-n') quiet = true;
-    else if (a === '-i') inPlace = true;
+    else if (a.startsWith('-i')) {
+      inPlace = true;
+      backup = a.slice(2);
+    }
     else if (a === '-E' || a === '-r') extended = true;
     else if (a === '-e') scripts.push(c.args[++i] ?? '');
     else if (a.startsWith('-') && a.length > 1) return c.err(`sed: unknown option ${a}\n`), 1;
@@ -85,11 +89,12 @@ export const sed: Command = (c) => {
         } else cur += rest[i];
       }
       if (parts.length < 2) return c.err(`sed: -e expression #1: unterminated \`s' command\n`), 1;
-      const flags = rest.slice(i + 1);
+      const flags = rest.slice(i + 1).trim();
+      if (!/^[gpiI]*$/.test(flags)) return c.err(`sed: the flags \`${flags}' are not available in this simulator (it knows g, p and i)\n`), 1;
       try {
         cmd.sub = {
-          re: new RegExp(extended ? (parts[0] as string) : breToJs(parts[0] as string), flags.includes('i') ? 'i' : ''),
-          repl: (parts[1] as string).replace(/\\n/g, '\n').replace(/&/g, '$$&').replace(/\\&/g, '&').replace(/\\(\d)/g, '$$$1'),
+          re: new RegExp(extended ? (parts[0] as string) : breToJs(parts[0] as string), /i/i.test(flags) ? 'i' : ''),
+          repl: (parts[1] as string).replace(/\\([\s\S])|&|\$/g, (t, e: string | undefined) => (e === undefined ? (t === '&' ? '$&' : '$$') : e === 'n' ? '\n' : /[1-9]/.test(e) ? `$${e}` : e === '0' ? '$&' : e === '$' ? '$$' : e)),
           g: flags.includes('g'),
           p: flags.includes('p'),
         };
@@ -127,6 +132,7 @@ export const sed: Command = (c) => {
     for (const f of files) {
       const p = abs(c.s, f);
       const n = lookup(c.s, p);
+      if (n && n.t === 'f' && backup) putFile(c.s, `${p}${backup}`, n.c, n.m);
       if (n && n.t === 'f') putFile(c.s, p, out.length ? `${out.join('\n')}\n` : '');
     }
   } else c.out(out.length ? `${out.join('\n')}\n` : '');
@@ -157,9 +163,10 @@ function lex(src: string): Tk[] {
     const ch = src[i] as string;
     if (/\s/.test(ch)) i++;
     else if (/[0-9.]/.test(ch)) {
-      const m = /^\d*\.?\d+/.exec(src.slice(i)) as RegExpExecArray;
-      out.push({ k: 'num', v: m[0] });
-      i += m[0].length;
+      const m = /^(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/.exec(src.slice(i)) ?? ['.'];
+      const num = m[0] as string;
+      out.push({ k: 'num', v: num });
+      i += num.length;
     } else if (ch === '"') {
       let t = '';
       i++;
@@ -477,6 +484,11 @@ export const awk: Command = (c) => {
   // program := [BEGIN {..}] [cond] {..} [END {..}]  (rules separated by whitespace)
   const rules: Array<{ kind: 'begin' | 'end' | 'main'; cond: string; body: string }> = [];
   let rest = program.trim();
+  if (rest && !rest.includes('{')) {
+    if (splitTop(rest, ',').length > 1) return c.err('awk: range patterns are not available in this simulator\n'), 2;
+    rules.push({ kind: 'main', cond: rest, body: 'print' });
+    rest = '';
+  }
   while (rest) {
     const m = /^(BEGIN|END)?\s*([^{]*?)\s*\{/.exec(rest);
     if (!m) return c.err(`awk: syntax error in program: ${program}\n`), 2;
@@ -490,7 +502,6 @@ export const awk: Command = (c) => {
     rest = rest.slice(i).trim();
     if (!m[0].includes('{')) break;
   }
-  if (rules.length === 0 && /^[^{]+$/.test(program)) rules.push({ kind: 'main', cond: program, body: 'print' });
   const { text, bad } = readInput(c, 'awk', pos);
   const st: AwkState = { fields: [], line: '', nr: 0, vars, arrs: {} };
   const buf: string[] = [];

@@ -144,11 +144,13 @@ export function createSession(setup: TerminalSetup = {}): Session {
     cwd: HOME(user),
     user,
     env: { HOME: HOME(user), USER: user, PWD: HOME(user), SHELL: '/bin/bash', PATH: '/usr/local/bin:/usr/bin:/bin', ...(setup.env ?? {}) },
+    exported: [],
     status: 0,
     log: [],
     used: [],
     steps: 0,
   };
+  s.exported = Object.keys(s.env);
   mkdirs(s, HOME(user));
   mkdirs(s, '/tmp');
   mkdirs(s, '/etc');

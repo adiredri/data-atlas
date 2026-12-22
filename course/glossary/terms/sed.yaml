@@ -28,7 +28,7 @@ status: ready
 verified: '2026-12-21'
 example: '**מתן ברק** (מהנדס דאטה) היה צריך להחליף את `db.old.local` ב-`db.commissions.local` בשמונה קובצי
   הגדרות לפני ה-deploy. הוא הריץ `sed -i ''s/db.old.local/db.commissions.local/g'' config/*.env` על שמונה
-  קבצים, ואחרי שהתברר שאצל **גל צור** (מהנדסת QA) על macOS הפקודה נכשלת, הם כתבו ב-runbook את הגרסה עם
+  קבצים, ואחרי שהתברר שאצל **גלי צור** (מהנדסת QA) על macOS הפקודה נכשלת, הם כתבו ב-runbook את הגרסה עם
   `-i.bak`.'
 example_cast:
 - matan-barak

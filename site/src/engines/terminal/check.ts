@@ -70,7 +70,7 @@ function evaluate(s: Session, c: TerminalCheck): { ok: boolean; label: string } 
       return { ok: here === want, label: 'התיקייה הנוכחית' };
     }
     case 'env':
-      return { ok: s.env[str(c, 'name')] === str(c, 'value'), label: `המשתנה ${str(c, 'name')}` };
+      return { ok: s.exported.includes(str(c, 'name')) && s.env[str(c, 'name')] === str(c, 'value'), label: `המשתנה ${str(c, 'name')}` };
     case 'output': {
       // some command of the session printed this on stdout (scope "last": only the last command)
       const pool = c.scope === 'last' ? s.log.slice(-1) : s.log;

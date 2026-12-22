@@ -31,6 +31,8 @@ export interface Session {
   cwd: string;
   user: string;
   env: Record<string, string>;
+  /** names a child process sees; a plain `NAME=value` stays in the shell */
+  exported: string[];
   /** exit status of the last command (`$?`) */
   status: number;
   log: LogEntry[];

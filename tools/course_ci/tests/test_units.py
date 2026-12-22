@@ -11,6 +11,7 @@ from tools.course_ci.cli import load_content
 from tools.course_ci.code_refs import RefError, resolve
 from tools.course_ci.common import REPO_ROOT, read_lock
 from tools.course_ci.iso import iso_html, isolate_plain, unisolated_runs
+from tools.course_ci.markup import broken_ref_links, ref_links
 from tools.course_ci.render import RenderContext, render_markdown
 
 from .conftest import EXAMPLES
@@ -210,3 +211,17 @@ def test_cli_validate_exit_codes(tmp_path):
     assert main(["validate", "--root", str(EXAMPLES)]) == 0
     assert main(["validate", "--root", str(EXAMPLES), "--strict"]) == 1  # coverage warning
     assert main(["validate", "--root", str(EXAMPLES), "--enforce-coverage"]) == 1
+
+
+def test_ref_link_names_with_spaces_and_brackets_become_links():
+    refs = [
+        {"path": "scripts/run.sh", "symbol": "set -euo pipefail"},
+        {"path": "scripts/run.sh", "symbol": "row_number() over"},
+    ]
+    body = "[`strict`](ref:set -euo pipefail), [`rank`](ref:row_number() over). `](ref:in code)`\n"
+    assert [n for n, _ in ref_links(body)] == ["set -euo pipefail", "row_number() over"]
+    out = render_markdown(body, RenderContext(code_refs=refs, repo_root=REPO_ROOT))
+    assert out.count("<a ") == 2
+    assert 'data-ref="set -euo pipefail"' in out and 'data-ref="row_number() over"' in out
+    assert broken_ref_links(body) == []
+    assert broken_ref_links("ok\n[`x`](ref:open( name)\n") == [2]
