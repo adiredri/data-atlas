@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Boxes, Layers, Server } from 'lucide-react';
-import { AppLink, IsoNode, Ltr, ToolLogo, cn } from '@/ui';
+import { AppLink, IsoNode, Ltr, ToolLogo, cn, usePhone } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { Box, CodeLink, HubPage, MainAside, Section, TableChipLink } from './HubFrame';
 import { iconFor } from './icons';
 import { tableIndex } from './lib';
+import { PhoneArchitecture } from './phone/PhoneArchitecture';
 import type { ArchNode, HubData } from './types';
 
 function NodeButton({ n, on, onPick, card }: { n: ArchNode; on: boolean; onPick: (id: string) => void; card?: boolean }) {
@@ -90,9 +91,11 @@ function Detail({ n, d }: { n: ArchNode; d: HubData }) {
 
 export default function ArchitecturePage() {
   const [pick, setPick] = useState<string>('');
+  const phone = usePhone();
   return (
     <HubPage title="ארכיטקטורה" lead="כל החלקים בצינור, מימין למקורות ועד ההגשה משמאל. לחץ על חלק כדי לראות מה הוא עושה ובאיזה קוד.">
       {(d) => {
+        if (phone) return <PhoneArchitecture d={d} detail={(n) => <Detail n={n} d={d} />} />;
         const all = [...d.architecture.nodes, ...d.architecture.rails];
         const sel = all.find((n) => n.id === pick) ?? d.architecture.nodes[0];
         return (

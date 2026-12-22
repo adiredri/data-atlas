@@ -52,7 +52,8 @@ for (const vp of [
     for (const t of terms) {
       await page.goto(`/term/${t.id}`);
       await ready(page);
-      const head = page.locator('.entry-head header').first();
+      // a phone draws its own header (ADR 0038): the mark and meaning, the pronunciation buttons and the tags
+      const head = page.locator(vp.name === 'phone' ? '[data-term-head]' : '.entry-head header').first();
       await expect(head).toBeVisible();
       const r = await head.evaluate((h) => {
         const hb = h.getBoundingClientRect();

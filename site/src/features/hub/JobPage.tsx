@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Clock, Lightbulb, ListOrdered, SearchX, SlidersHorizontal, Workflow } from 'lucide-react';
 import { useBarTitle } from '@/app/barTitle';
-import { AppLink, Chip, EmptyState, IsoNode, Ltr, cn } from '@/ui';
+import { AppLink, Chip, EmptyState, IsoNode, Ltr, cn, usePhone } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { EntryHeader } from '@/ui/EntryHeader';
 import { Dag, type DagNode } from './Dag';
 import { Box, CodeLink, HubPage, Section, TableChipLink } from './HubFrame';
 import { jobLook } from './JobsPage';
+import { PhoneJob } from './phone/PhoneJob';
 import { KIND_LABEL, RUN_IF_LABEL, depths, formatDuration, jobTitle, retryText, tableIndex } from './lib';
 import type { HubData, Job, Task } from './types';
 
@@ -70,7 +71,9 @@ function TaskPanel({ t, d }: { t: Task; d: HubData }) {
 /** What one job is, as the page of its own (round 9): a header, the steps in order, and what it does and when it runs. */
 function Body({ job, d }: { job: Job; d: HubData }) {
   const [pick, setPick] = useState('');
-  const sel = job.tasks.find((t) => t.key === pick) ?? job.tasks[0];
+  const phone = usePhone();
+  // a phone opens one task in place, and can close it ('-')
+  const sel = job.tasks.find((t) => t.key === pick) ?? (phone && pick === '-' ? undefined : job.tasks[0]);
   const title = jobTitle(job.id, job.name);
   const look = jobLook(job.id);
   useBarTitle(title, [{ label: 'משימות מתוזמנות', to: '/hub/jobs' }]);
@@ -92,6 +95,17 @@ function Body({ job, d }: { job: Job; d: HubData }) {
     }));
     return { nodes, edges };
   }, [job, sel?.key]);
+  if (phone)
+    return (
+      <PhoneJob
+        job={job}
+        d={d}
+        sel={sel}
+        onPick={setPick}
+        panel={(t) => <TaskPanel t={t} d={d} />}
+        diagram={(choose) => <Dag bare nodes={nodes} edges={edges} nodeW={228} nodeH={52} gapX={44} gapY={10} label={`גרף המשימות של ${job.name}`} onSelect={choose} />}
+      />
+    );
   return (
     <>
       <EntryHeader
@@ -169,8 +183,9 @@ function Body({ job, d }: { job: Job; d: HubData }) {
 }
 
 export default function JobPage({ params }: { params: { id?: string } }) {
+  const phone = usePhone();
   return (
-    <HubPage title={<Ltr mono className="text-base [overflow-wrap:anywhere]">{params.id ?? ''}</Ltr>} phoneTitle={params.id ?? 'job'} back="/hub/jobs">
+    <HubPage title={<Ltr mono className="text-base [overflow-wrap:anywhere]">{params.id ?? ''}</Ltr>} phoneTitle={phone ? jobTitle(params.id ?? '', params.id ?? 'job') : (params.id ?? 'job')} back="/hub/jobs">
       {(d) => {
         const job = d.jobs.find((j) => j.id === params.id);
         if (!job) return <EmptyState icon={<SearchX />} title="אין job כזה" hint="ברשימת ה־jobs כל מה שקיים." />;

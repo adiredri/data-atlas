@@ -15,6 +15,7 @@ import {
   SegmentedControl,
   SkeletonBlock,
   useDevice,
+  usePhone,
 } from '@/ui';
 import { cn } from '@/ui/cn';
 import { FilterBar } from '@/ui/FilterBar';
@@ -28,6 +29,7 @@ import { useIcons } from './icons';
 import { Box, DomainCard, LibraryRail, NOTEBOOK_ROW, StatTile, type CategoryRow } from './LibraryParts';
 import { useSaved } from './saved';
 import { libraryMemory } from './memory';
+import { PhoneLibrary } from './PhoneLibrary';
 import {
   applyFilters,
   DEFAULT_FILTERS,
@@ -95,6 +97,7 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const rolesRes = useAsync(`roles:${tick}`, () => loadRoles().catch(() => NO_ROLES));
   const icons = useIcons(glossary.status !== 'loading');
   const device = useDevice();
+  const phone = usePhone();
   const split = device !== 'phone';
   const [live, setParams] = useSearchParams();
   const behindSheet = sheetId !== undefined;
@@ -120,7 +123,8 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   useEffect(() => {
     if (entryPane.current) entryPane.current.scrollTop = 0;
   }, [shownId, sheetId]);
-  const items = useMemo(() => (glossary.status === 'ready' ? prepare(glossary.value.terms) : []), [glossary]);
+  const source = glossary.status === 'ready' ? glossary.value.terms : undefined;
+  const items = useMemo(() => (source ? prepare(source) : []), [source]);
 
   const set = (patch: Partial<Filters>) => {
     setParams(filtersToParams({ ...filters, ...patch }), { replace: true });
@@ -142,6 +146,23 @@ export function LibraryView({ sheetId }: { sheetId?: string }) {
   const roleDef = roles.roles.find((r) => r.id === filters.role);
   const roleMods = filters.role === 'all' ? undefined : roleModules(roleDef, roles.skills);
   if (terms.length === 0) return <EmptyState icon={<BookOpen />} title="המילון עדיין ריק" hint="המונחים מתווספים עם כל שיעור." />;
+
+  if (phone)
+    return (
+      <PhoneLibrary
+        items={items}
+        terms={terms}
+        domains={domains}
+        roles={roles.roles}
+        roleMods={roleMods}
+        savedSet={savedSet}
+        icons={icons}
+        filters={filters}
+        paramsKey={params.toString()}
+        set={set}
+        setParams={(p) => setParams(p, { replace: true })}
+      />
+    );
 
   const base = applyFilters(items, { ...filters, domains: [] }, roleMods, savedSet);
   const visible = filters.domains.length ? base.filter((t) => filters.domains.some((d) => t.domains.includes(d))) : base;

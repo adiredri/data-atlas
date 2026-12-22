@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { ArrowLeft, GitBranch, Lightbulb } from 'lucide-react';
-import { AppLink, IsoNode, Ltr, useDevice } from '@/ui';
+import { AppLink, IsoNode, Ltr, useDevice, usePhone } from '@/ui';
 import { BoxGrid } from '@/ui/BoxGrid';
 import { CardRow, StatCard } from '@/ui/IconCard';
 import { Dag, type DagNode } from './Dag';
 import { Box, HubPage, Section, TableChipLink, TablesRail } from './HubFrame';
+import { PhoneLineage } from './phone/PhoneLineage';
 import { LAYERS, closure, depths, tableHref, tableIndex } from './lib';
 import type { HubData } from './types';
 
@@ -16,7 +17,7 @@ const breakable = (k: string) => k.split(/(?<=[._])/).flatMap((part, i) => (i ==
 /** Characters of a table name that fit on one line of a box. */
 const LINE = 16;
 
-function Graph({ d, sel, onPick }: { d: HubData; sel: string; onPick: (k: string) => void }) {
+function Graph({ d, sel, onPick, only }: { d: HubData; sel: string; onPick: (k: string) => void; only?: boolean }) {
   const { byKey } = tableIndex(d);
   const { nodes, edges, up, down, nodeH } = useMemo(() => {
     const up = closure(byKey, sel, 'upstream');
@@ -44,6 +45,9 @@ function Graph({ d, sel, onPick }: { d: HubData; sel: string; onPick: (k: string
     return { nodes, edges, up, down, nodeH: 18 + lines * 19 + 22 };
   }, [byKey, sel]);
   const t = byKey.get(sel);
+  const dag = <Dag bare nodes={nodes} edges={edges} nodeW={184} nodeH={nodeH} gapX={32} gapY={12} label={`גרף שושלת של ${sel}`} onSelect={onPick} />;
+  // the phone's full diagram: the drawing alone
+  if (only) return dag;
   return (
     <>
       <Box
@@ -52,7 +56,7 @@ function Graph({ d, sel, onPick }: { d: HubData; sel: string; onPick: (k: string
         actions={t && <AppLink to={tableHref(t.id)} className="inline-flex items-center gap-1 text-sm font-semibold text-pri-ink no-underline">לדף הטבלה <ArrowLeft aria-hidden="true" className="size-4" /></AppLink>}
         bodyClassName="grid gap-3 p-3"
       >
-        <Dag bare nodes={nodes} edges={edges} nodeW={184} nodeH={nodeH} gapX={32} gapY={12} label={`גרף שושלת של ${sel}`} onSelect={onPick} />
+        {dag}
         <p className="m-0 text-xs text-t2">החיצים מראים לאן הנתונים זורמים: מהמקורות (מימין) אל הטבלה שנבנית מהם (משמאל). {up.length} טבלאות במעלה הזרם, {down.length} במורד. לחיצה על טבלה בגרף בוחרת אותה.</p>
       </Box>
       {t && (
@@ -84,6 +88,7 @@ export default function LineagePage() {
   const [params, setParams] = useSearchParams();
   const asked = params.get('t') ?? DEFAULT;
   const pick = (k: string) => setParams({ t: k }, { replace: true });
+  const phone = usePhone();
   return (
     <HubPage
       title="שושלת נתונים"
@@ -98,6 +103,7 @@ export default function LineagePage() {
       {(d) => {
         const keys = d.tables.filter((t) => t.layer !== 'serving');
         const sel = keys.some((t) => t.key === asked) ? asked : DEFAULT;
+        if (phone) return <PhoneLineage d={d} sel={sel} onPick={pick} diagram={(choose) => <Graph only d={d} sel={sel} onPick={choose} />} />;
         return (
           <>
             {/* a phone has no rail: the table is chosen from a list here */}

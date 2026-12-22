@@ -42,7 +42,7 @@ export function EntryRow({ term: t, icons, onSelect, selected }: Props) {
     </>
   );
   const cls = cn(
-    'piano-row flex min-h-touch w-full items-center gap-3 border-0 bg-transparent px-3 py-2 text-start text-t1 no-underline lg:min-h-ctl',
+    'piano-row flex min-h-touch w-full items-center gap-3 border-0 bg-transparent px-3 py-2 text-start text-t1 no-underline lg:min-h-ctl phone:min-h-13 phone:gap-2.5 phone:py-1.5',
     selected && 'bg-pri-s',
   );
   return onSelect ? (
