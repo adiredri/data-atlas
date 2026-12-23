@@ -17,7 +17,7 @@ import { LessonList, RoleMenu, StageTimeline, visOf } from './PathMapView';
 import { progress, useProgress, type ProgressState } from './progress';
 import { ResetButton } from './ResetProgress';
 import { TrackMap } from './TrackMap';
-import { buildTrackMap } from './trackMap';
+import { buildTrackMap } from './trackMapData';
 import { MapPanel } from '@/ui/MapPanel';
 import { TOPIC_LABEL, TopicDesktop, type Topic } from './TopicPath';
 

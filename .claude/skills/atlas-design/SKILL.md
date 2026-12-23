@@ -12,7 +12,7 @@ Direction: **cartographic atlas**. Calm, editorial, high contrast. Palette is wh
 - **A sequence is a line with stations**: `Station` (`@/ui/Station`), `TrackMap` and `SectionStrip` (`features/lesson`). Numbered circles only through `Station`.
 - **Exercises are cells**: `Cells`, `CheckCell`, `CellLegend` (`features/arena/Cells`). **A share is a meter**: `LineMeter` with an optional `target`. **The learner's own numbers** are one `StatStrip` (`@/ui/IconCard`).
 - `MapPanel` (graticule) is for the one main thing of a screen, never for ordinary cards.
-- A new module gets a station or a place in `extra` in `features/lesson/trackMap.ts` (otherwise it is counted under management and career).
+- A new module gets a station or a place in `extra` in `features/lesson/trackMapData.ts` (otherwise it is counted under management and career).
 - The accessible name of a control must contain its visible label word for word (axe `label-content-name-mismatch`), at every width.
 - All of it is live in the gallery, `/ui`, block 24.
 

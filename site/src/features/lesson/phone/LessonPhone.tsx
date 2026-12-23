@@ -10,7 +10,7 @@ import { LessonDiscussion } from '@/features/social/ProblemSocial';
 import { DoneToggle, LessonDone } from '../LessonDone';
 import { BeforeYouStart, CodeRefs, SectionShell, useTerms } from '../Parts';
 import { PART_LABEL } from '../SectionStrip';
-import { lineOfModule } from '../trackMap';
+import { lineOfModule } from '../trackMapData';
 import type { Lesson, LessonIndexEntry } from '../types';
 import { placeOf, savePlace } from './place';
 import { LinkRow, ROW } from './rows';

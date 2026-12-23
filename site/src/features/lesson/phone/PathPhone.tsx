@@ -8,7 +8,7 @@ import type { MapColumn, Station } from '../pathMap';
 import { stageState } from '../PathMapView';
 import { progress } from '../progress';
 import { ResetButton } from '../ResetProgress';
-import { lineOfModule, type TrackMapData } from '../trackMap';
+import { lineOfModule, type TrackMapData } from '../trackMapData';
 import { PhoneMap } from './PhoneMap';
 import { CARD, ROW } from './rows';
 

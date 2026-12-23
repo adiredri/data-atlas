@@ -4,6 +4,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Fixed
+- The site builds and runs locally on Windows: the Python exercise checker keeps `SystemRoot`, and `features/lesson/trackMap.ts` is now `trackMapData.ts`, so it no longer collides with `TrackMap.tsx` on file systems that ignore case. The live site, built on Linux, was not affected.
+
 ## [0.15.0] - 2026-12-23
 
 The project files explained inside the site, a portrait for everyone in the org chart, and the fixes of a full-site QA round.

@@ -12,7 +12,7 @@ import type { PathModule } from '../order';
 import { useTerms } from '../Parts';
 import { statusOf, type ProgressState } from '../progress';
 import { ResetButton } from '../ResetProgress';
-import { lineOfModule } from '../trackMap';
+import { lineOfModule } from '../trackMapData';
 import { CARD, ICON, LinkRow, ROW } from './rows';
 
 /** "110 דקות" in words, rounded: כשעה, כשעתיים, כ-3 שעות. */

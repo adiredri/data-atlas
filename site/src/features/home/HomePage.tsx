@@ -10,7 +10,7 @@ import { content } from '@/features/lesson/content';
 import { useAsync } from '@/features/lesson/hooks';
 import { useProgress } from '@/features/lesson/progress';
 import { TrackMap } from '@/features/lesson/TrackMap';
-import { buildTrackMap, type TrackMapData } from '@/features/lesson/trackMap';
+import { buildTrackMap, type TrackMapData } from '@/features/lesson/trackMapData';
 import { useContinue, type ContinueTarget } from '@/features/progress/ContinueCard';
 import { useTerms } from '@/features/progress/hooks';
 import { useProgressData } from '@/features/progress/lib/data';

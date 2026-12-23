@@ -23,7 +23,7 @@ import { LineBar } from '@/ui/MapPanel';
 import { Station as StationMark } from '@/ui/Station';
 import { Tile, type TileTone } from '@/ui/kit';
 import { lessonStation } from './LessonParts';
-import { lineOfModule } from './trackMap';
+import { lineOfModule } from './trackMapData';
 import { ROLE_TRACKS } from './curriculum';
 import { statusOf, type ProgressState } from './progress';
 import type { MapColumn, Station } from './pathMap';
