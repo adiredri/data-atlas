@@ -21,7 +21,7 @@ import {
   usePhone,
 } from '@/ui';
 import { ListRail, RailPane, type RailItem } from '@/ui/ListRail';
-import { lineOfModule } from './trackMap';
+import { lineOfModule } from './trackMapData';
 import { ArchitectQuestion } from './Architect';
 import { BugHunt } from './BugHunt';
 import { content } from './content';

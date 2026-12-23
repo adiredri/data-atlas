@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { neighboursOf } from '@/features/library/TermMap';
 import type { GlossaryTerm } from '@/features/library/types';
 import { splitNotes } from './SideNotes';
-import { MAP_W, TRACK_LINES, buildTrackMap, lineOfModule, mapWindow } from './trackMap';
+import { MAP_W, TRACK_LINES, buildTrackMap, lineOfModule, mapWindow } from './trackMapData';
 import type { ProgressState } from './progress';
 import type { ModuleData } from './types';
 

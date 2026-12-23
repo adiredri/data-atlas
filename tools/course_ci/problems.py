@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -128,6 +129,12 @@ SQLITE_TYPES = {
 }
 
 
+def _child_env() -> dict[str, str]:
+    """A bare environment for the checker process. Windows cannot start Python without SystemRoot."""
+    keep = {k: os.environ[k] for k in ("SystemRoot",) if k in os.environ}
+    return {"PYTHONHASHSEED": "0", "PATH": "/usr/bin:/bin", **keep}
+
+
 def _ident(name: str) -> str:
     return '"' + name.replace('"', '""') + '"'
 
@@ -221,7 +228,7 @@ def run_python(
             text=True,
             timeout=PY_TIMEOUT_S,
             cwd=tmp,
-            env={"PYTHONHASHSEED": "0", "PATH": "/usr/bin:/bin"},
+            env=_child_env(),
         )
     if p.returncode != 0:
         raise RuntimeError((p.stderr.strip().splitlines() or ["python failed"])[-1])

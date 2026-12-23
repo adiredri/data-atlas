@@ -16,7 +16,7 @@ import { progress, type ProgressState } from './progress';
 import { ResetButton } from './ResetProgress';
 import { TopicField, type Topic } from './TopicPath';
 import { TrackMap } from './TrackMap';
-import { lineOfModule, type TrackMapData } from './trackMap';
+import { lineOfModule, type TrackMapData } from './trackMapData';
 
 const CHAPTER: Record<Station['state'], StationState> = { done: 'done', progress: 'started', next: 'current', idle: 'open', soon: 'open' };
 

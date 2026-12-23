@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { AppLink } from '@/ui';
 import { cn } from '@/ui/cn';
 import { LINE_LABEL, LINE_VAR } from '@/ui/MapPanel';
-import { MAP_H, MAP_W, MAP_Y, mapWindow, type MapStation, type TrackMapData } from './trackMap';
+import { MAP_H, MAP_W, MAP_Y, mapWindow, type MapStation, type TrackMapData } from './trackMapData';
 
 /** A station in words, for a screen reader: the shape and the fill say the same to the eye. */
 function describe(s: MapStation, here: boolean): string {

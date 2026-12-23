@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Sheet } from '@/ui';
 import { LINE_VAR } from '@/ui/MapPanel';
 import { TrackMap } from '../TrackMap';
-import type { TrackMapData } from '../trackMap';
+import type { TrackMapData } from '../trackMapData';
 
 const W = 358;
 const H = 170;
