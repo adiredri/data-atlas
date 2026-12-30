@@ -8,7 +8,7 @@ const USER_ID = '22222222-2222-4222-8222-222222222222';
 const exp = () => Math.floor(Date.now() / 1000) + 3600;
 const jwt = () => `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: USER_ID, role: 'authenticated', aud: 'authenticated', exp: exp() })}.sig`;
 
-async function signedIn(page: Page, saved: { details?: Record<string, unknown>; private?: Record<string, unknown>; password?: Record<string, unknown> } = {}) {
+async function signedIn(page: Page, saved: { details?: Record<string, unknown>; private?: Record<string, unknown>; password?: Record<string, unknown>; login?: Record<string, unknown> } = {}) {
   const user = { id: USER_ID, aud: 'authenticated', role: 'authenticated', email: 'x@users.data-atlas.invalid', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
   await page.addInitScript(
     ([key, value]) => localStorage.setItem(key!, value!),
@@ -39,6 +39,11 @@ async function signedIn(page: Page, saved: { details?: Record<string, unknown>; 
   await page.route('**/functions/v1/change-password', async (r) => {
     saved.password = r.request().postDataJSON();
     return r.fulfill({ json: { ok: true } });
+  });
+  // the server ends every session of a changed password, so the form signs in again
+  await page.route('**/functions/v1/login', async (r) => {
+    saved.login = r.request().postDataJSON();
+    return r.fulfill({ json: { session: { access_token: jwt(), refresh_token: 'r2' } } });
   });
   await page.route('**/rest/v1/progress_summary*', (r) => r.fulfill({ json: { user_id: USER_ID, lessons_completed: 12, problems_solved: 30, streak_current: 5, streak_best: 9, points_total: 840 } }));
   await page.route('**/rest/v1/notifications*', (r) => r.fulfill({ json: [] }));
@@ -93,7 +98,7 @@ test('saving the profile writes names, private details and links', async ({ page
 });
 
 test('changing the password checks the new one on the device, then calls the function', async ({ page }) => {
-  const saved: { password?: Record<string, unknown> } = {};
+  const saved: { password?: Record<string, unknown>; login?: Record<string, unknown> } = {};
   await signedIn(page, saved);
   await page.goto('/me/settings');
   await ready(page);
@@ -108,6 +113,7 @@ test('changing the password checks the new one on the device, then calls the fun
   await page.getByRole('button', { name: 'החלפת סיסמה' }).click();
   await expect(page.getByText('הסיסמה הוחלפה. מכשירים אחרים נותקו.', { exact: true })).toBeVisible();
   expect(saved.password).toEqual({ current_password: 'old password 1', new_password: 'a much longer one 2' });
+  expect(saved.login).toEqual({ username: 'dana', password: 'a much longer one 2' });
 });
 
 test('the form is a list: every label sits at the start and every row is the same height', async ({ page }) => {

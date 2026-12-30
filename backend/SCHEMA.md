@@ -12,7 +12,7 @@ All tables are in `public`, RLS is on everywhere, `anon` has no access. A signed
 | `profile_details` (bio, roles, goals, privacy, study time, timezone) | yes | yes | yes | no |
 | `progress_summary`, `weekly_stats`, `skill_mastery`, `activity_feed` | yes | yes | yes | no |
 | `lesson_state`, `attempts`, `weak_spots` | yes | no | yes | no |
-| `progress_events`, `srs_cards`, `notes`, `bookmarks`, `resume_state` | yes | no | no | no |
+| `progress_events`, `srs_cards`, `notes`, `bookmarks`, `resume_state`, `learned_files` | yes | no | no | no |
 | `friendships`, `notifications`, `kudos` (sent or received) | own rows | | | no |
 | `user_preferences`, `gap_notes` | yes | no | no | no (admin reads sent `gap_notes`) |
 | Lesson/problem discussion `messages` | author | yes (friends of the author) | yes | no |
@@ -94,6 +94,8 @@ Changing any of these numbers is a migration that replaces `private.apply_progre
 **Resume ("continue where I left off", WS-K):** `resume_state(user_id, ref_kind lesson|problem, ref_id, state jsonb ≤ 8000 bytes, updated_at)` is
 private memory of where the learner stopped and what they answered, so another device restores the same spot. Write only with
 `rpc('save_resume', {p_kind, p_ref, p_state})` (insert or replace); read with `select`, newest first by `updated_at`. At most 800 positions per user.
+
+**Learned files (migration 13):** `learned_files(user_id, path, created_at)`, one row per file or folder of the project explorer the member marked "למדתי". The owner reads, inserts and deletes their own rows; nobody else sees them. At most 2000 rows per member.
 
 **Taking completions back (UI3, migrations 11 and 12; 12 locks the rows so two calls at once take a reward back only once):** `rpc('unmark_lessons', {p_lessons: text[]})` (≤ 600 ids, own rows only, no-op for lessons not completed) puts `lesson_state` back to `in_progress`, deletes the `lesson_completed` events and feed rows (and a `module_completed` row of a module that lost a lesson), and reverses what the first completion earned: 10 points (summary and weekly stats), one lesson, 3 XP per skill listed in that event. Quiz counts, SRS cards and weak spots stay. Completing the lesson again earns the reward again. The position in `resume_state` is reset by the client through `save_resume`, with a `resetAt` tombstone so old copies cannot restore a completion.
 

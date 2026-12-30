@@ -99,6 +99,18 @@ export async function login(username: string, password: string, remember = true)
   await adoptSession(res);
 }
 
+/**
+ * The server ends every session of a member whose password changed, this tab's too. Signing in again with the new password
+ * keeps this device in. Returns false when that did not work, and the person has to sign in by hand.
+ */
+export async function renewSession(username: string, password: string): Promise<boolean> {
+  try {
+    return await adoptSession(await loginRequest({ username, password }));
+  } catch {
+    return false;
+  }
+}
+
 /** Returns the recovery code, which the person must be shown exactly once. */
 export async function signup(input: { username: string; password: string; invite_code?: string; display_name?: string }, remember = true): Promise<string> {
   setRemember(remember);
