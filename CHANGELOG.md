@@ -4,6 +4,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- The "למדתי" marks on the project files screen are saved to the account, so they follow you between computer and phone (migration `20261230000100_learned_files`).
+
+### Added
+- End-to-end tests against a local stack for sign out and sign in, password change across two devices, a message between friends, and the learned marks.
+
 ### Fixed
 - The site builds and runs locally on Windows: the Python exercise checker keeps `SystemRoot`, and `features/lesson/trackMap.ts` is now `trackMapData.ts`, so it no longer collides with `TrackMap.tsx` on file systems that ignore case. The live site, built on Linux, was not affected.
 

@@ -114,13 +114,13 @@ class Query implements PromiseLike<{ data: unknown; error: null }> {
       for (const p of Array.isArray(this.payload) ? this.payload : [this.payload!]) {
         const owner = OWNER[this.table] ?? 'user_id';
         const row: Row = { ...p };
-        if (row.id == null && this.table !== 'profile_private' && this.table !== 'user_preferences' && this.table !== 'challenge_entries' && this.table !== 'kudos') row.id = NUMERIC_ID.has(this.table) ? Math.max(0, ...rows.map((x) => Number(x.id) || 0)) + 1 : uuid();
+        if (row.id == null && this.table !== 'profile_private' && this.table !== 'user_preferences' && this.table !== 'challenge_entries' && this.table !== 'kudos' && this.table !== 'learned_files') row.id = NUMERIC_ID.has(this.table) ? Math.max(0, ...rows.map((x) => Number(x.id) || 0)) + 1 : uuid();
         if (row[owner] == null) row[owner] = ME;
         if (row.created_at == null) row.created_at = nowIso();
         if (this.table === 'friendships') row.status ??= 'pending';
         if (this.table === 'challenge_entries') row.status ??= 'invited';
         const key = this.table === 'profile_private' || this.table === 'user_preferences' ? 'user_id' : row.id != null ? 'id' : null;
-        const at = key ? rows.findIndex((x) => x[key] === row[key]) : -1;
+        const at = this.table === 'learned_files' ? rows.findIndex((x) => x.user_id === row.user_id && x.path === row.path) : key ? rows.findIndex((x) => x[key] === row[key]) : -1;
         if (at >= 0) {
           if (this.op === 'insert') return { data: null, error: { code: '23505', message: 'duplicate key' } };
           rows[at] = { ...rows[at], ...row };

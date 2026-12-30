@@ -256,3 +256,61 @@ async function record(client: ReturnType<typeof userClient>, events: unknown[]) 
   assert(!error, error?.message);
   return data as { inserted: number; duplicates: number; rejected: string[] };
 }
+
+Deno.test('sign out, sign in again and password change: the tab that changed it stays, other devices are signed out', async () => {
+  const a = await signup();
+  const password = 'correct horse 1';
+  const session = async (pw: string) => {
+    const res = await call('login', { username: a.username, password: pw });
+    assertEquals(res.status, 200);
+    const client = createClient(API, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
+    assert(!(await client.auth.setSession(res.body.session)).error);
+    return client;
+  };
+
+  // sign out: the refresh token of that session stops working, and signing in again works
+  const first = await session(password);
+  const gone = (await first.auth.getSession()).data.session!.refresh_token;
+  assert(!(await first.auth.signOut()).error);
+  assert((await createClient(API, ANON, { auth: { persistSession: false } }).auth.refreshSession({ refresh_token: gone })).error);
+
+  // the same steps as the password form: change, then sign the other devices out
+  const here = await session(password);
+  const elsewhere = await session(password);
+  const token = (await here.auth.getSession()).data.session!.access_token;
+  assertEquals((await call('change-password', { current_password: password, new_password: 'changed pw 99' }, token)).status, 200);
+  await here.auth.signOut({ scope: 'others' });
+  assert(!(await here.auth.refreshSession()).error, 'the device that changed the password stays signed in');
+  assert((await elsewhere.auth.refreshSession()).error, 'the other device is signed out');
+  await session('changed pw 99');
+});
+
+Deno.test('friends over the real API: a request, a yes, and a message the friend reads', async () => {
+  const a = await signup();
+  const b = await signup();
+  const ta = userClient(a.res.body.session.access_token);
+  const tb = userClient(b.res.body.session.access_token);
+  const aid = a.res.body.user.id as string;
+  const bid = b.res.body.user.id as string;
+  assert(!(await ta.from('friendships').insert({ addressee: bid })).error);
+  assert(!(await tb.from('friendships').update({ status: 'accepted' }).eq('requester', aid)).error);
+
+  const thread = await ta.rpc('open_direct_thread', { p_friend: bid });
+  assert(!thread.error, thread.error?.message);
+  const sent = await ta.from('messages').insert({ thread_id: thread.data, body: 'shalom' });
+  assert(!sent.error, sent.error?.message);
+  assertEquals((await tb.from('messages').select('body, sender_id').eq('thread_id', thread.data)).data, [{ body: 'shalom', sender_id: aid }]);
+});
+
+Deno.test('learned marks over the real API: mark twice, read, take back, private to the owner', async () => {
+  const a = await signup();
+  const b = await signup();
+  const ta = userClient(a.res.body.session.access_token);
+  const tb = userClient(b.res.body.session.access_token);
+  const mark = () => ta.from('learned_files').upsert([{ path: 'src' }, { path: 'README.md' }], { onConflict: 'user_id,path', ignoreDuplicates: true });
+  for (const res of [await mark(), await mark()]) assert(!res.error, res.error?.message);
+  assertEquals((await ta.from('learned_files').select('path')).data?.length, 2);
+  assertEquals((await tb.from('learned_files').select('path')).data?.length, 0);
+  assert(!(await ta.from('learned_files').delete().in('path', ['src'])).error);
+  assertEquals((await ta.from('learned_files').select('path')).data, [{ path: 'README.md' }]);
+});
