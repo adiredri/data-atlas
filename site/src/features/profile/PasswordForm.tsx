@@ -5,6 +5,7 @@ import { ApiError } from '@/platform/api';
 import { changePassword } from '@/platform/profile';
 import { passwordError } from '@/platform/validators';
 import { FormList, FormRow, ROW_INPUT } from './FormRows';
+import { renewSession } from '@/platform/auth/store';
 
 function PasswordRow({ label, hint, autoComplete, value, onChange }: { label: string; hint?: string; autoComplete: string; value: string; onChange: (v: string) => void }) {
   const id = useId();
@@ -35,11 +36,12 @@ export function PasswordForm({ username }: { username: string }) {
       const token = data.session?.access_token;
       if (!token) throw new ApiError(401, 'no_session', 'יש להתחבר מחדש.');
       await changePassword(token, current, next);
-      await supabase.auth.signOut({ scope: 'others' });
+      const stayed = await renewSession(username, next);
+      if (stayed) await supabase.auth.signOut({ scope: 'others' });
       setCurrent('');
       setNext('');
       setAgain('');
-      toast.show({ title: 'הסיסמה הוחלפה. מכשירים אחרים נותקו.' });
+      toast.show({ title: stayed ? 'הסיסמה הוחלפה. מכשירים אחרים נותקו.' : 'הסיסמה הוחלפה. יש להתחבר מחדש.' });
     } catch (err) {
       setError(err instanceof ApiError ? err.messageHe : 'משהו השתבש. נסה שוב.');
     } finally {

@@ -279,6 +279,9 @@ Deno.test('sign out, sign in again and password change: the tab that changed it 
   const elsewhere = await session(password);
   const token = (await here.auth.getSession()).data.session!.access_token;
   assertEquals((await call('change-password', { current_password: password, new_password: 'changed pw 99' }, token)).status, 200);
+  // the server ends every session of a changed password, so the form signs this device in again (renewSession on the site)
+  const renewed = await call('login', { username: a.username, password: 'changed pw 99' });
+  assert(!(await here.auth.setSession(renewed.body.session)).error);
   await here.auth.signOut({ scope: 'others' });
   assert(!(await here.auth.refreshSession()).error, 'the device that changed the password stays signed in');
   assert((await elsewhere.auth.refreshSession()).error, 'the other device is signed out');
