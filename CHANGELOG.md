@@ -4,6 +4,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+Live since 2026-12-30.
+
 ### Changed
 - The "למדתי" marks on the project files screen are saved to the account, so they follow you between computer and phone (migration `20261230000100_learned_files`).
 
