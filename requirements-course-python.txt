@@ -3,29 +3,29 @@
 # requirements-dev.txt (pandas 2.x for the pipeline) are not upgraded.
 pandas==3.1.2
 # Arena allowlist (ADR 0030): the Pyodide 314.0.8 versions, so CI judges solutions on the same library behaviour.
-polars==1.33.1
-pyarrow==22.0.0
-sqlalchemy==2.0.48
-pydantic==2.12.5
+polars==2.2.0
+pyarrow==27.0.0
+sqlalchemy==2.1.10
+pydantic==2.14.4
 # Pyodide ships scipy 1.18.0, but CI runs Python 3.11 and 1.18 needs 3.12: 1.17.1 is the nearest version here.
-scipy==1.17.1
+scipy==1.18.1
 # Mini-Spark engine (ADR 0032): sqlframe (PySpark API compiled to SQL) over duckdb. Same versions as the wheel pack that the
 # browser loads (site/src/engines/scripts/assets.config.json); CI judges Spark problems with them.
-sqlframe==4.12.0
-sqlglot==30.40.0
+sqlframe==4.13.4
+sqlglot==30.41.0
 prettytable==3.19.0
 # Tooling wheel pack (ADR 0030): the same versions the browser loads (assets.config.json "tooling"), so CI judges
 # solutions and authors can run lesson code on the same library behaviour.
 pandera==0.37.1
-typeguard==4.7.0
+typeguard==4.8.0
 typing_inspect==0.9.0
 mypy_extensions==1.2.0
-typer==0.29.5
+typer==0.31.0
 shellingham==1.5.4
 structlog==26.1.0
 tenacity==9.2.1
 pydantic-settings==2.16.4
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 # Python for infrastructure (m38, infra-010..012): httpx with MockTransport, the version in the Pyodide 314.0.8 lock.
 # The lock lists no dependencies for it, so browser code must also `import idna`.
-httpx==0.28.1
+httpx==0.29.0
